@@ -16,7 +16,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { markAll, printAnswer } from '../../src/shared/learning/grade';
 import type { Field, Mark, Marks } from '../../src/shared/learning/grade';
 import { metadata } from './topic';
-import { ASSESSMENT_LEAD, FIELD_HELP, SOLVE_LEAD, items, solved } from './content';
+import { ASSESSMENT_LEAD, FIELD_HELP, SOLVE_LEAD, items, optionKeys, solved } from './content';
 import type { MobilityProblem } from './content';
 import { Sketch } from './Sketch';
 
@@ -35,13 +35,15 @@ const WORD: Record<Mark, string> = { right: 'right', wrong: 'check this one', em
 /** A field's label at the head of a sentence about it. A label that is a question keeps its own mark; any other gets a colon. */
 const named = (label: string) => (/[?.!:]$/.test(label) ? label : label + ':');
 /** What to say after a check that is not all right: the first field that needs work and what to look at, never the answer.
- *  The problem's own slip for that field comes first; the general help for the kind of answer is used only when it has none. */
-export function adviceFor(p: MobilityProblem, res: Marks): string {
+ *  A wrong option of a choice gets the slip written for that option, so the learner reads the mistake they made (`picked` in content.ts).
+ *  Otherwise the problem's own slip for that field comes first; the general help for the kind of answer is used only when it has none. */
+export function adviceFor(p: MobilityProblem, res: Marks, values: readonly string[]): string {
   if (res.anyEmpty) return 'Fill in every answer, then check.';
   const i = res.marks.findIndex((m) => m !== 'right'), f = p.fields[i];
   if (!f) return '';
   if (res.marks[i] === 'not-a-number') return `${named(f.label)} type a whole number, with no unit.`;
-  return `Not yet. ${named(f.label)} ${p.slips[f.id] ?? FIELD_HELP[f.id] ?? ''}`;
+  const chosen = f.kind === 'choice' ? p.picked[optionKeys(f)[Number(values[i])] ?? ''] : undefined;
+  return `Not yet. ${named(f.label)} ${chosen ?? p.slips[f.id] ?? FIELD_HELP[f.id] ?? ''}`;
 }
 
 function FieldInput({ f, id, value, mark, onChange }: { f: Field; id: string; value: string; mark: Mark | null; onChange: (v: string) => void }) {
@@ -100,7 +102,7 @@ function Answerable({ p, onResult }: { p: MobilityProblem; onResult?: () => void
       {maySolve && <Button onClick={() => { keep(p.id, { solution: !solution }); setSolution(!solution); }} aria-expanded={solution} aria-controls={solution ? p.id + '-solution' : undefined} data-testid="mob-solution-button">{solution ? 'Hide the solution' : 'Show the solution'}</Button>}
     </div>
     {hint && mayHint && <p id={p.id + '-hint'} className="mob-hint" data-testid="mob-hint">{p.hint}</p>}
-    <p className="mob-feedback" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? praise : adviceFor(p, res)}</p>
+    <p className="mob-feedback" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? praise : adviceFor(p, res, values)}</p>
     {solving && <p id={p.id + '-solution'} className="mob-solution" data-testid="mob-solution">{p.explanation}</p>}
   </>;
 }

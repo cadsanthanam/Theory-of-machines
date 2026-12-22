@@ -730,6 +730,18 @@
       "joints": 4,
       "contacts": 0,
       "mobility": 1
+    },
+    "repeatedBar": {
+      "links": 5,
+      "joints": 6,
+      "contacts": 0,
+      "mobility": 0
+    },
+    "armWithCylinder": {
+      "links": 6,
+      "joints": 6,
+      "contacts": 0,
+      "mobility": 3
     }
   }
 }

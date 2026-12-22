@@ -172,14 +172,21 @@ const PROBLEMS = {
     joints: [pin('A', [0, 0], FRAME, 'left bar'), pin('B', [2, 0], 'left bar', 'right bar'), pin('C', [5, 0], 'right bar', FRAME)], special: true,
     hand: { links: 3, joints: 3, contacts: 0, mobility: 0, freedoms: 1, moving: ['left bar', 'right bar'] }, ask: ['links', 'joints', 'contacts', 'mobility', 'trust'] }
 };
-// Counts quoted in the reading text: the four-bar of Concepts, the excavator arm and the engine of the Overview and the Recap.
+// Counts quoted in the reading text: the four-bar of Concepts, the excavator arm and the engine of the Overview and the Recap, the
+// four-bar with a repeated bar (Concepts, special: it counts 0 and still moves) and the arm with one cylinder counted (Recap).
 const QUOTED = {
   fourBar: { parts: [FRAME, 'crank', 'coupler', 'rocker'], joints: [pin('A', [0, 0], FRAME, 'crank'), pin('B', [1, 2], 'crank', 'coupler'), pin('C', [4, 3], 'coupler', 'rocker'), pin('D', [5, 0], 'rocker', FRAME)],
     hand: { links: 4, joints: 4, contacts: 0, mobility: 1, freedoms: 1, moving: ['crank', 'coupler', 'rocker'] } },
   arm: { parts: [FRAME, 'boom', 'stick', 'bucket'], joints: [pin('A', [0, 0], FRAME, 'boom'), pin('B', [2, 2], 'boom', 'stick'), pin('C', [4, 2.5], 'stick', 'bucket')],
     hand: { links: 4, joints: 3, contacts: 0, mobility: 3, freedoms: 3, moving: ['boom', 'stick', 'bucket'] } },
   engine: { parts: [FRAME, 'crank', 'rod', 'piston'], joints: [pin('A', [0, 0], FRAME, 'crank'), pin('B', [0.8, 1.2], 'crank', 'rod'), pin('C', [3.5, 0.3], 'rod', 'piston'), slide('D', [3.5, 0.3], 0, FRAME, 'piston')],
-    hand: { links: 4, joints: 4, contacts: 0, mobility: 1, freedoms: 1, moving: ['crank', 'rod', 'piston'] } }
+    hand: { links: 4, joints: 4, contacts: 0, mobility: 1, freedoms: 1, moving: ['crank', 'rod', 'piston'] } },
+  repeatedBar: { special: true, parts: [FRAME, 'left bar', 'top bar', 'right bar', 'extra bar'], joints: [pin('A', [0, 0], FRAME, 'left bar'), pin('B', [1, 3], 'left bar', 'top bar'), pin('C', [7, 3], 'top bar', 'right bar'), pin('D', [6, 0], 'right bar', FRAME),
+    pin('E', [3, 0], FRAME, 'extra bar'), pin('F', [4, 3], 'extra bar', 'top bar')],
+    hand: { links: 5, joints: 6, contacts: 0, mobility: 0, freedoms: 1, moving: ['left bar', 'top bar', 'right bar', 'extra bar'] } },
+  armWithCylinder: { parts: [FRAME, 'boom', 'stick', 'bucket', 'tube', 'cylinder rod'], joints: [pin('A', [0, 0], FRAME, 'boom'), pin('B', [2, 2], 'boom', 'stick'), pin('C', [4, 2.5], 'stick', 'bucket'),
+    pin('D', [1, -1], FRAME, 'tube'), slide('E', [1, 0], 90, 'tube', 'cylinder rod'), pin('F', [1, 1], 'cylinder rod', 'boom')],
+    hand: { links: 6, joints: 6, contacts: 0, mobility: 3, freedoms: 3, moving: ['boom', 'stick', 'bucket', 'tube', 'cylinder rod'] } }
 };
 
 /** All three routes for one mechanism; throws unless they agree in the way the header describes. */
@@ -246,7 +253,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (process.argv.includes('--write')) { writeFileSync(file, text); console.log('M02 content reference written.'); }
     else if (process.argv.includes('--check')) {
       if (readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== text) { console.error('M02 content-reference.json is out of date: run reference.mjs --write and review the difference.'); process.exit(1); }
-      console.log('M02 content reference: 16 problems and 3 quoted counts agree by hand and by the ledger; mobility also agrees with the rank route, except where a problem is marked special.');
+      console.log('M02 content reference: 16 problems and 5 quoted counts agree by hand and by the ledger; mobility also agrees with the rank route, except where a mechanism is marked special.');
     } else process.stdout.write(text);
   }
 }
