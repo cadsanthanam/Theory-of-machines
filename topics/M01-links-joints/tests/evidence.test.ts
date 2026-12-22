@@ -62,7 +62,8 @@ it('still reads every kind of record saved before this model and content version
  expect(seen[1]!.rows[0]).toEqual(['Question','A three-body serial arm has no closed loop. A roof truss has no intended relative rigid-body motion. Classify the arm and truss.']);
  expect(seen[6]!.rows).toContainEqual(['Model version','0.1.0']);
  const run=(saved[6]!.data.scientific as {run:{runId:string}}).run.runId;
- expect(seen[6]!.rows).toContainEqual(['Run identity',run]);
+ // The run identity stays in the saved record and its JSON file; the learner's view carries no hash.
+ expect(run).toMatch(/^[0-9a-f]{64}$/);expect(JSON.stringify(seen.map(p=>p.rows))).not.toContain(run);
  expect(seen[8]!.diagrams).toHaveLength(3);expect(seen[9]!.diagrams).toHaveLength(1);
 });
 it('keeps credit for the earlier content because its answers are the answers of today',()=>{

@@ -91,7 +91,7 @@ it('marks non-finite values and failed positions invalid with a reason, never a 
 it('tells the learner what happened, and refuses without the topic versions or a mismatched topic',async()=>{
   vi.stubGlobal('__TOMM_BUILD_INFO__',{...build,lockSha256:'c'.repeat(64),catalogueSha256:'d'.repeat(64)});
   const first=ref();
-  expect(await saveBench(spec,0,'',topic,'csv',first)).toMatch(/^Downloaded K99-bench-case-1-[0-9a-f]{16}\.csv\.$/);
+  expect(await saveBench(spec,0,'',topic,'csv',first)).toBe('Downloaded the CSV file for this case.');
   expect(download).toHaveBeenLastCalledWith(expect.stringMatching(/^\uFEFF"sample"/),`K99-bench-case-1-${first.current!.exportId}.csv`,'text/csv;charset=utf-8');
   const nan={...spec,frame:(t:number)=>({...frame(t),cursor:t<0.02?Number.NaN:1})} as unknown as Spec;
   expect(await saveBench(nan,0,'',topic,'json',ref())).toBe('2 of 101 positions could not be calculated. They are marked “invalid” in the file, with the reason.');

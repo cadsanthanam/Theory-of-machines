@@ -70,7 +70,7 @@ export function InspectionTools({ stage, title, playing, onPlay, drive }: Props)
     <div className="inspect-head" onKeyDown={keys}>
       <Box size={18} aria-hidden />
       {route ? <select className="inspect-title" aria-label="Plant station" value={route.current} onChange={e => route.choose(e.target.value)}>
-        {route.stations.map(s => <option key={s.id} value={s.id}>{s.id} · {s.id === route.current ? title.split(':')[0] : s.title}</option>)}
+        {route.stations.map(s => <option key={s.id} value={s.id}>{s.id === route.current ? title.split(':')[0] : s.title}</option>)}
       </select> : <span className="inspect-title">{title.split(':')[0]}</span>}
       <span className="inspect-angle" aria-hidden data-orientation="" />
       {document.fullscreenEnabled && <button type="button" title={fullscreen ? 'Exit full screen' : 'Full screen'} aria-label={fullscreen ? 'Exit full screen' : 'Full screen'} onClick={() => void full()}>{fullscreen ? <Minimize /> : <Maximize />}</button>}

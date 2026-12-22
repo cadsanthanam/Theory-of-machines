@@ -44,8 +44,8 @@ const Plant: PlantVisitComponent = () => {
     <dl className="engine-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{CRANK_MM} mm</dd></div><div><dt>Rod</dt><dd>{ENGINE_ROD_MM} mm</dd></div><div><dt>Chosen joint is a</dt><dd data-testid="plant-pair">{pair.name.toLowerCase()} pair</dd></div><div><dt>Its freedoms and restraints</dt><dd data-testid="plant-freedoms">{pair.freedoms} and {pair.restraints}</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="engine-status-list" data-testid="plant-status-list">
-      <li>The motion of each joint is worked out from the M04 slider-crank model (the engine of station 4, crank 40 mm, rod 140 mm, in line). What a revolute or a prismatic pair allows, with its freedoms and restraints, is the M01 joint model&rsquo;s; unit tests compare the two.</li>
-      <li>Using this engine as station 1, and the three joints chosen, are proposals (chapter SSOT M01, OI-09, OI-10, OI-11). The chapter had deferred this station; it is built as a draft. The question and sentences are draft wording, faculty review pending.</li>
+      <li>The motion of each joint is worked out from the slider-crank model of station 4, the same engine (crank 40 mm, rod 140 mm, in line). What a revolute or a prismatic pair allows, with its freedoms and restraints, comes from the joint model used in this topic&rsquo;s Experiment; automatic tests compare the two.</li>
+      <li>Using this engine as station 1, and the three joints chosen, are proposals that teachers have not yet agreed. The station is a draft. The question and sentences are draft wording, faculty review pending.</li>
       <li>The engine is a cutaway teaching model drawn larger than life. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless joints. No force, friction or wear is modelled or implied.</li>
       <li>A bolted joint (two parts acting as one link) is not shown on this machine; the 2D experiment has one. The cam and spring follower and the windscreen wiper are not built.</li>
@@ -79,7 +79,7 @@ const Plant: PlantVisitComponent = () => {
     {learnedText && <p className="engine-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.rule && <div className="engine-count panel" data-testid="rule-panel">
       <h2>Show the joint type</h2>
-      <p>{conditionOf(joint) ? 'In the assembled engine this behaves as a' : 'The M01 joint model calls this a'} <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
+      <p>{conditionOf(joint) ? 'In the assembled engine this behaves as a' : 'The joint model calls this a'} <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
       {conditionOf(joint) && <p data-testid="rule-condition">{conditionOf(joint)}</p>}
       <details><summary>Show the equation</summary><p data-testid="rule-equation">{equation(joint)}</p></details>
       <p className="muted">{caveat}</p>

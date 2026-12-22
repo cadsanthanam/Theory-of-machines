@@ -122,7 +122,7 @@ function present(summary:string,objective:string,rows:[string,string][],captures
   const table:(string|number)[][]=[['Joint','Quantity','Unit','Value','Validity']];
   for(const c of captures){
     const s=c.run.input.parametersSI,p=c.query.data,name=joints[s.joint].name;
-    rows.push(['Joint',name],['Model version',c.modelVersion],['Run identity',c.run.runId],...(s.drive===null?[]:[['Motion coordinate',coordLabel[s.drive]],['Cursor ('+(angular(s.drive)?'rad':'m')+')',String(c.cursorSI)]] satisfies [string,string][]),
+    rows.push(['Joint',name],['Model version',c.modelVersion],...(s.drive===null?[]:[['Motion coordinate',coordLabel[s.drive]],['Cursor ('+(angular(s.drive)?'rad':'m')+')',String(c.cursorSI)]] satisfies [string,string][]),
       ['Position (m)',p.pM.join(', ')],['Orientation matrix (dimensionless)',p.R.map(r=>r.join(', ')).join('; ')],
       ['Freedoms / restraints',p.f+' / '+p.c],['Assumptions','Ideal rigid bilateral joint; no forces, friction or collision calculation.']);
     for(const [key,value] of Object.entries(p.effective)){

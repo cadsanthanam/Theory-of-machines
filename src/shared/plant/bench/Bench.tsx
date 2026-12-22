@@ -301,7 +301,7 @@ export async function saveBench(
     else downloadText(files.json, files.names.json);
     return files.invalidSamples
       ? files.invalidSamples + ' of 101 positions could not be calculated. They are marked “invalid” in the file, with the reason.'
-      : 'Downloaded ' + (format === 'csv' ? files.names.csv : files.names.json) + '.';
+      : 'Downloaded the ' + format.toUpperCase() + ' file for this case.';
   } catch (error) {
     if (error instanceof ExportRefusal) return error.message;
     return 'The file could not be made. Your observation is still here; try again.';
