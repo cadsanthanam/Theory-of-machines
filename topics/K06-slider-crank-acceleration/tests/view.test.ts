@@ -1,14 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { fixedScale } from '../../../src/shared/kinematics/arrows';
 import { velocitiesAt } from '../../K02-slider-crank-velocity/model';
-import { shortFormulaAccel } from '../model';
+import { accelerationsAt, shortFormulaAccel } from '../model';
 import {
-  BAR_MAX, FOLDED_DEG, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, L_MM, OBSERVATION_1, OMEGA, POLE, R_MM, RODS, ROW, SCALE_BAR_AT, STAGE, STOP_SENTENCE, at, badge, longestFor, observation2, observation3,
+  BAR_MAX, FOLDED_DEG, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, L_MM, OBSERVATION_1, OMEGA, POLE, R_MM, RODS, ROW, SCALE_BAR_AT, STAGE, STOP_SENTENCES, at, badge, longestFor, observation2, observation3,
   poseAt, rodsScale, shorterSide, stageScale, stateSentence, stopOf, toStage, DEG
 } from '../view';
 
 const inside = (p: readonly [number, number], margin = 0) => p[0] >= STAGE.x + margin && p[0] <= STAGE.x + STAGE.w - margin && p[1] >= STAGE.y + margin && p[1] <= STAGE.y + STAGE.h - margin;
 const words = (s: string) => s.trim().split(/\s+/).length;
+
+describe('K06 where the acceleration is greatest (the sentences of activity 1 and concept C3)', () => {
+  /** Independent of the model: second derivative of x = cos θ + √(n² − sin² θ) by its closed form, in units of r ω². */
+  const accel = (n: number, deg: number) => { const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG); return -(c + (n * n * (c * c - s * s) + s ** 4) / (n * n - s * s) ** 1.5); };
+  const outwardPeak = (n: number) => { let best = 90; for (let i = 9000; i <= 18000; i++) if (accel(n, i / 100) > accel(n, best) + 1e-12) best = i / 100; return best; };
+  // rod: the angle of the greatest outward value and that value at 100 rad/s; the stop itself is the greatest only from about 3.79 cranks up
+  it.each([[100, 124.44, 280.67, 240], [140, 154.84, 287.12, 285.71], [200, 180, 320, 320]])('rod %i mm: the greatest outward value is at %f degrees', (rod, deg, peak, atStop) => {
+    const n = rod / R_MM, found = outwardPeak(n); expect(found).toBeCloseTo(deg, 1); expect(accel(n, found) * 400).toBeCloseTo(peak, 1); expect(accel(n, 180) * 400).toBeCloseTo(atStop, 1);
+    const model = accelerationsAt(R_MM, rod, found * DEG, OMEGA); if (model.status !== 'valid') throw new Error(model.status); expect(model.aB![0]).toBeCloseTo(peak, 1);
+  });
+  it('covers every rod the topic offers, and the extended stop is the greatest size of the whole turn for each', () => {
+    expect([...RODS].sort((a, b) => a - b)).toEqual([100, 140, 200]);
+    for (const rod of RODS) { const n = rod / R_MM; for (let d = 1; d < 360; d++) expect(Math.abs(accel(n, d))).toBeLessThan(Math.abs(accel(n, 0))); }
+  });
+  it('the folded stop stops being the greatest outward value below n = 3.79, the root of n³ − 4n² + 3 = 0', () => { expect(3.79129 ** 3 - 4 * 3.79129 ** 2 + 3).toBeCloseTo(0, 3); expect(outwardPeak(3.78)).toBeLessThan(180); expect(outwardPeak(3.8)).toBe(180); });
+  it('the sentences say so', () => {
+    expect(OBSERVATION_1).toBe('The acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. It is zero where the piston is fastest, at 75° and 285°.');
+    expect(accel(L_MM / R_MM, 75.1356)).toBeCloseTo(0, 5); expect(accel(L_MM / R_MM, 284.8644)).toBeCloseTo(0, 5);
+    expect(STOP_SENTENCES.extended).toBe('The slider is still for this instant, and its acceleration is at its greatest here.');
+    expect(STOP_SENTENCES.folded).toBe('The slider is still for this instant, but its acceleration is not zero. It is a little greater just before and just after this stop.');
+  });
+});
 
 describe('K06 stage layout (KV2, KV4)', () => {
   const scale = stageScale();
@@ -66,7 +88,7 @@ describe('K06 sentences (KV7, KF3)', () => {
     expect(observation3(140)).toContain('about 1.24 %'); expect(observation3(200)).toContain('about 0.41 %');
   });
   it('every sentence is at most 20 words', () => {
-    const all = [observation2('extended'), observation2('folded'), ...RODS.map(observation3), OBSERVATION_1, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, STOP_SENTENCE, badge(true), badge(false), stateSentence(at(75.13558695385622)),
+    const all = [observation2('extended'), observation2('folded'), ...RODS.map(observation3), OBSERVATION_1, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, STOP_SENTENCES.extended, STOP_SENTENCES.folded, badge(true), badge(false), stateSentence(at(75.13558695385622)),
       stateSentence({ status: 'singular' }), stateSentence({ status: 'infeasible' })];
     for (const text of all) for (const s of text.split(/(?<=\.)\s+/)) expect(words(s)).toBeLessThanOrEqual(20);
   });

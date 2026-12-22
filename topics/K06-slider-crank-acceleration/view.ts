@@ -4,10 +4,10 @@ import { fixedScale, formatAccel, formatSpeed, lengthOf } from '../../src/shared
 import type { Scale, Vec } from '../../src/shared/kinematics/arrows';
 import { queryAt } from '../M04-single-slider-crank-inversions/model';
 import { rigInput } from '../K02-slider-crank-velocity/model';
-import { accelerationsAt, worstShortFormulaError } from './model';
+import { accelerationsAt, worstShortFormulaError, zeroAcceleration } from './model';
 import type { Accelerations } from './model';
 
-/** The preset rig (crank 40 mm; rod 140 mm, with 100 and 200 mm offered in activity 3), in line, crank speed 100 rad/s counter-clockwise (KV5, KD-7: draft). */
+/** The preset rig (crank 40 mm; rod 140 mm, with 100 and 200 mm offered in activity 3), in line, crank speed 100 rad/s anticlockwise (KV5, KD-7: draft). */
 export const R_MM = 40, L_MM = 140, OMEGA = 100;
 export const RODS = [100, 140, 200] as const;
 /** Slow motion of Play for the slider-crank: 1/20 (KV5). */
@@ -51,7 +51,10 @@ export const INSTRUCTION_3 = 'Choose a rod length and turn the crank.';
 export const LEGEND_3 = 'Upper arrow: the exact acceleration. Lower, faded arrow: the short formula, which is approximate.';
 export const COLLECT_LABEL = 'Collect the arrows';
 
-export const OBSERVATION_1 = 'The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°.';
+/** Observation of activity 1: the two angles of zero acceleration come from the model. That the extended stop is the greatest and the folded one is not
+ *  (for the rods up to about 3.79 cranks long) is checked for every rod the topic offers in tests/view.test.ts. */
+const zeroDeg = zeroAcceleration(R_MM, L_MM, OMEGA)! / DEG;
+export const OBSERVATION_1 = `The acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. It is zero where the piston is fastest, at ${zeroDeg.toFixed(0)}° and ${(360 - zeroDeg).toFixed(0)}°.`;
 
 /** The state of activity 2: which stop the crank is at, or neither. */
 export type Stop = 'extended' | 'folded' | null;
@@ -81,7 +84,10 @@ export function stateSentence(a: Accelerations): string {
   return '';
 }
 /** The sentence for a piston that is at rest: only when its speed is zero, which the caller knows from K02. */
-export const STOP_SENTENCE = 'The slider is still for this instant, and it is changing speed fastest here.';
+export const STOP_SENTENCES = {
+  extended: 'The slider is still for this instant, and its acceleration is at its greatest here.',
+  folded: 'The slider is still for this instant, but its acceleration is not zero. It is a little greater just before and just after this stop.'
+} as const;
 
 /** Whole-degree crank angle to the accelerations, for the preset rod or another one. */
 export const at = (deg: number, lMm: number = L_MM): Accelerations => accelerationsAt(R_MM, lMm, deg * DEG, OMEGA);

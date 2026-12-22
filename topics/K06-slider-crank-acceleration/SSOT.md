@@ -26,12 +26,12 @@ Plan note on identity: Prerequisites M04, K02. Owns slider-crank acceleration (K
 
 | ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
 |---|---|---|---|---|
-| LO1 | Find the piston's acceleration at a crank angle from the acceleration diagram and from the formula | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
-| LO2 | Explain why the acceleration is greatest at the ends of the stroke and why the two ends differ: r ω² (1 + r/l) and r ω² (1 - r/l) | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
-| LO3 | Relate zero acceleration to greatest speed | K06-A001; Concepts C3; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
-| LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio | Concepts C4 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
+| LO1 | Find the piston's acceleration at a crank angle from the acceleration diagram and from the exact formula | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO2 | Explain why the acceleration is greatest at the extended stop, r ω² (1 + r/l), and why it is smaller but not zero at the folded stop, r ω² (1 - r/l) | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
+| LO3 | Relate zero acceleration to greatest speed | K06-A001; Concepts C4; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
+| LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio | Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
 
-Excluded content, and why: Force, pressure, balancing and torque (D-family; master PV14, rule KS4). The crank speed varying beyond the single α input of problem K06-P2. Offset slider-cranks. Jerk.
+Excluded content, and why: Force, pressure, balancing and torque (D-family; master PV14, rule KS4). The crank speed varying beyond the single α input of problems K06-W3 and K06-P2. Offset slider-cranks. Jerk.
 
 ### 1.3 Application, question, misconceptions, scaffolds, transfer
 
@@ -80,7 +80,7 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 | e | Guide offset | m | fixed at 0 | - | 0 |
 | θ | Crank angle from the extended stop | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 0° at the station entry; 45° in K06-W1 |
 | ω | Crank angular speed | rad/s (rev/min in More) | finite, non-zero, \|ω\| ≤ 1000 rad/s `[New]` | preset values only | +100 rad/s |
-| α | Crank angular acceleration | rad/s² | finite, \|α\| ≤ 10⁵ rad/s² `[New]`; 0 except in K06-P2 (200 rad/s²) | preset values only | 0 |
+| α | Crank angular acceleration | rad/s² | finite, \|α\| ≤ 10⁵ rad/s² `[New]`; 0 except in K06-W3 (150 rad/s²) and K06-P2 (200 rad/s²) | preset values only | 0 |
 
 Cross-field constraints are those of the owner model(s) named in 2.1. No effective value is hidden: every input used by a shown number appears in More and in the export.
 
@@ -138,9 +138,9 @@ Each Concepts block carries its own subtopic ID (K06-C1, K06-C2, ...) in the ord
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
-| 1 | The piston's acceleration through a turn | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°." | Table; show the velocity arrow |
+| 1 | The piston's acceleration through a turn | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. It is zero where the piston is fastest, at 75° and 285°." | Table; show the velocity arrow |
 | 2 | The two parts at each stop | "Press Extended stop, then Folded stop, and collect the arrows at each." | Two position buttons (one action control, two states); action button Collect the arrows | "At both stops the crank pin's acceleration is 400 m/s² toward the crank shaft, and the rod adds a part of 114 m/s² along its own line, toward the crank pin. At the extended stop the two point the same way; at the folded stop they point opposite ways." | r ω² (1 + r/l) and r ω² (1 - r/l) with numbers. That the two stops differ, 514 against 286 m/s², is the finding of station 2.6 |
-| 3 | Short formula against exact | "Choose a rod length and turn the crank." | Rod 100, 140 or 200 mm; two arrows, exact and short | "With the 140 mm rod the short formula is out by about 1.24 % of r ω² at most. With the 100 mm rod, about 3.64 %." | Both formulas |
+| 3 | Short formula against exact | "Choose a rod length and turn the crank." | Rod 100, 140 or 200 mm; two arrows, exact and short | "With the 140 mm rod the short formula is out by about 1.24 % of r ω² at most. With the 100 mm rod, about 3.64 %." | The exact and the short formula, each written out, with the value of each at the shown angle |
 
 The acceleration diagram is built by the learner in Solved problems (KC1), not here, to keep three activities.
 
@@ -160,6 +160,7 @@ Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. 
 |---|---|---|---|---|---|
 | K06-W1 | worked, intermediate | replaced: new numbers, no source | Slider-crank rig at 45°, steady 100 rad/s | 285 m/s² toward the crank shaft (short formula 283); rod α3 1975 rad/s². Independent derivation: fixture K06-F15 | 2 percent (calculated), 5 percent (measured) |
 | K06-W2 | worked, intermediate | replaced: new numbers, no source | K02-W2 engine and position, 300 rev/min | 22.2 m/s² toward the crank shaft (short formula 22.2); α3 215 rad/s². Independent derivation: fixture K06-F16 | 2 percent (calculated), 5 percent (measured) |
+| K06-W3 | worked, intermediate | new numbers, no source (added 22 December 2026, draft) | Slider-crank 60, 210 mm, 50°, 30 rad/s, speeding up at 150 rad/s² | 40.5 m/s² toward the crank shaft; α3 +166 rad/s². Independent derivation: position formula and differences in time, in `tests/content.test.ts` | 2 percent (calculated), 5 percent (measured) |
 | K06-P1 | practice, intermediate | replaced: new numbers, no source | K02-P1 engine and position, steady 40 rad/s | 50.0 m/s² away from the crank shaft (short formula 50.0); α3 349 rad/s². Independent derivation: fixture K06-F17 | 2 percent (calculated), 5 percent (measured) |
 | K06-P2 | practice, intermediate | replaced: new numbers, no source | As P1, but the crank is also speeding up at 200 rad/s² | 42.4 m/s² away from the crank shaft; α3 375 rad/s². Independent derivation: fixture K06-F18 | 2 percent (calculated), 5 percent (measured) |
 
@@ -178,13 +179,13 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 | K06-T3 | LO2 | Calculate | Crank 35 mm, rod 140 mm, 600 rev/min, steady. Find the piston's acceleration at the extended stop and at the folded stop. Say which end is larger. | extended stop 173 m/s² (17.6 g); folded stop 104 m/s²; the extended stop is larger: r ω² (1 + r/l) against r ω² (1 - r/l) | Within 2 percent | If the two are equal: the rod's part toward the crank pin adds at one end and subtracts at the other. |
 | K06-T4 | LO2 | Calculate | Crank 90 mm, rod 270 mm, 150 rev/min, steady. Find the piston's acceleration at both stops. | extended stop 29.6 m/s²; folded stop 14.8 m/s² | Within 2 percent | Change rev/min to rad/s before squaring. |
 | K06-T5 | LO3 | Mark on a crank circle | Crank 40 mm, rod 100 mm. Mark the crank angle where the piston's acceleration is zero. | 70.7° from the extended stop (also 289.3°); accepted within 2°: the acceleration is zero where the speed is greatest | Direction within 2° (KC4) | If 90°: the acceleration is zero at the greatest speed, which is before the quarter turn. |
-| K06-T6 | LO3 | Choose the true statement | The crank turns at steady nonzero speed. On the signed piston velocity graph against crank angle, where is acceleration zero? (a) At the two ends. (b) At the horizontal tangents. (c) At zero speed. | (b) | One choice | With θ in radians, acceleration is ω times dv/dθ. Both interior extrema have horizontal tangents. At either stop the velocity crosses zero and acceleration is nonzero. |
-| K06-T7 | LO4 | Decide | Crank 40 mm, rod 200 mm (n = 5). Is the short formula within 1 percent of r ω² at every crank angle? | Yes: the largest difference is 0.41 percent of r ω² | One choice, with the value | The error falls as n grows: about 3.6 percent at n = 2.5, 1.2 percent at 3.5, 0.4 percent at 5. |
-| K06-T8 | LO4 | Decide | Crank 40 mm, rod 100 mm (n = 2.5). Is the short formula within 2 percent of r ω² at every crank angle? | No: the largest difference is 3.64 percent of r ω² | One choice, with the value | Use the exact formula when the rod is short. |
+| K06-T6 | LO3 | Choose the true statement | The crank turns at steady nonzero speed. On the signed piston velocity graph against crank angle, where is acceleration zero? (a) At crank angles of 90° and 270°. (b) At the horizontal tangents. (c) At zero speed. | (b) | One choice | (a): the slanting rod makes the piston fastest before the first quarter turn is complete. (c): the piston is reversing there. With θ in radians, acceleration is ω times dv/dθ. Both interior extrema have horizontal tangents. At either stop the velocity crosses zero and acceleration is nonzero. |
+| K06-T7 | LO4 | Decide | Crank 50 mm, rod 225 mm (n = 4.5). Is the short formula within 1 percent of r ω² at every crank angle? Give the largest difference. | Yes: the largest difference is 0.57 percent of r ω², at 90° and 270° | One choice, with the value | The error falls as n grows: about 3.6 percent at n = 2.5, 1.2 percent at 3.5, 0.4 percent at 5. |
+| K06-T8 | LO4 | Decide | Crank 60 mm, rod 165 mm (n = 2.75). Is the short formula within 2 percent of r ω² at every crank angle? Give the largest difference. | No: the largest difference is 2.67 percent of r ω², at 90° and 270° | One choice, with the value | Use the exact formula when the rod is short. |
 
 ### 3.5 Summary
 
-Take-away (draft): "The piston's acceleration is greatest where it stops and zero where it is fastest; it is larger at the extended stop than at the folded stop." Read-the-arrows item: four acceleration arrows at the extended stop, one correct in direction and relative size.
+Take-away (draft): "The piston's acceleration is greatest at the extended stop and zero where the piston is fastest. At the folded stop it is smaller, but not zero." Read-the-arrows item: four acceleration arrows at the extended stop, one correct in direction and relative size.
 
 ## 4. Topic-specific GUI and interaction contract
 
@@ -205,7 +206,8 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 
 | State | Learner sentence |
 |---|---|
-| Piston at a stop | "The slider is still for this instant, and it is changing speed fastest here." |
+| Piston at the extended stop | "The slider is still for this instant, and its acceleration is at its greatest here." |
+| Piston at the folded stop (preset rod) | "The slider is still for this instant, but its acceleration is not zero. It is a little greater just before and just after this stop." |
 | Acceleration zero | "The slider is not changing speed at this instant. It is at its greatest speed." |
 | Infeasible angle | "The crank cannot turn to this angle with these links." |
 | Short formula | "This is an approximation. The exact value is {exact}." |
@@ -222,11 +224,11 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Guess | At the fastest point / At both stops, equally / At the extended stop |
 | The one action | Press Run one full turn, or drag the crank pin from 0° to 180° |
 | What appears, in order | 1. At the extended stop: velocity 0.00 m/s; the acceleration bar is at its longest, 514 m/s², toward the crank. 2. At the fastest point (75°): velocity at its longest, 4.16 m/s; the acceleration bar shrinks to 0 and changes direction, exactly at the flag. 3. At the folded stop: velocity 0.00 m/s; acceleration 286 m/s², visibly less than at the extended stop. 4. Left on the rail: a flag at each stop with its value, and a zero ring at the fastest point |
-| Outcome line | "The slider's acceleration is greatest where it stops and zero where its speed is greatest: 514 and 286 m/s² at the two stops." |
+| Outcome line | "The slider's acceleration is greatest at the extended stop, 514 m/s². At the folded stop it is 286 m/s², and it is zero where the speed is greatest." |
 | Why? (on tap) | "At the fastest point, with the crank at 75°, the speed is 4.16 m/s and the acceleration is zero: the speed is neither rising nor falling there. The two stops differ because the rod's slant adds to the crank pin's 400 m/s² at one stop and takes from it at the other." |
 | What-if cards | Snap to the fastest point: "4.16 m/s on the upper bar, 0 m/s² on the lower." Longer rod, 280 mm: "457 and 343 m/s²: with a longer rod the two stops become more alike." Double the crank speed: "2057 m/s² at the extended stop: four times." |
 | Connect | Continue to Experiment: the acceleration diagram o', a', b', and the short formula compared with the exact value |
-| What did you learn (draft) | "The slider's acceleration is greatest at the ends of its stroke, where its speed is zero. It is not the same at the two ends. Where the speed is greatest the acceleration is zero." |
+| What did you learn (draft) | "The slider's acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. Where the speed is greatest the acceleration is zero." |
 | Different from the Experiment | The bench sets velocity and acceleration side by side on one stroke. The diagram and the short formula are the Experiment's (activity 3 already compares the formula; the review's "overlay short formula" card is not repeated here) |
 | Cut first if it must be simpler | The longer-rod card |
 | Kept out of the sentence | The comparison with free fall (52 times) is in More only (KS4). "Zero acceleration at top speed" is said for this straight-line motion only; on a curved path a point at top speed still has the part toward the centre (second review) |
@@ -279,16 +281,16 @@ None recorded: no source was opened (1.4). If the notes give a different answer 
 
 | Objective | Activity or content | Assessment items | Fixtures |
 |---|---|---|---|
-| LO1 | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO1 | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
 | LO2 | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
-| LO3 | K06-A001; Concepts C3; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
-| LO4 | Concepts C4 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
+| LO3 | K06-A001; Concepts C4; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
+| LO4 | Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
 
 Findings of slice a (gaps found while writing this file; none changes a number):
 
-1. LO4 has no Experiment task: it is a statement about an approximation, taught in Concepts C4 and assessed in K06-T7 and K06-T8. Slice c may add a More row to K06-A001 that shows the exact and the short value side by side.
+1. LO4 has no Experiment task: it is a statement about an approximation, taught in Concepts C5 and assessed in K06-T7 and K06-T8. Slice c may add a More row to K06-A001 that shows the exact and the short value side by side.
 2. The plan (6.6 table) says "the zero is at 75.139°". The root is 75.1356° by bisection of the exact formula and by the speed peak of K02 (K06-F4, K06-F19); both round to 75.14° and the short formula there is 3.33 m/s² as the table says. The plan's "75.139°" is a slip and is corrected in plan draft 1.7.
-3. Item K06-T7 and K06-T8 state a percentage that the model computes on a grid; the tests must use the same grid as K06-F12 to K06-F14.
+3. Item K06-T7 and K06-T8 state a percentage that the model computes on a grid; the tests must use the same grid as K06-F12 to K06-F14. *(22 December 2026: the tests also use the closed form 1/√(n² - 1) - 1/n, the difference at 90° and 270°.)*
 
 ## 6. Implementation and readiness
 
@@ -305,6 +307,26 @@ Draft for owner and faculty review. Nothing here approves a gate, a release or t
 **Run contract (master S2).** `run.ts` wraps the model and solves nothing; `model.ts` is unchanged and the outputs equal a direct model call bit for bit. `sliderCrankAccelerationRun` (model `slider-crank-acceleration`) takes the crank, the rod, the signed crank speed and the crank's angular acceleration in SI units. The crank angle is the query coordinate. A rod no longer than the crank is refused as `invalid-input`, as the model answers today, so such a case has no run ID; fixture K06-F20 asks for another status and stays open for the owner. The run ID is the SHA-256 of the canonical snapshot: topic, model and version, convention `K-xy-ccw-v1`, SI inputs and solver settings. Bad input is refused before any run exists, with a reason and no partial result. The solver settings are fixed for a model version; any other value is `unsupported`. Tests: `tests/run.test.ts`.
 
 **Bench export (master E2).** The strobe bench writes layout version 4. The JSON and the CSV both carry the input SI values, the solver settings, the run ID and the full-precision numbers behind the rounded readings and sentences, with units in the CSV headers; the readings stay rounded. The slider's velocity is K02's number, the declared owner of the velocities, not an output of this run. The two files share the export ID and time. A case that cannot supply one of these is refused, not exported with blanks. The bench exports 101 equal steps of the case on screen, not the 1° step of 2.1. Tests: `tests/scaffold/bench-export.test.ts`.
+
+### Lesson correction, preview candidate · 22 December 2026
+
+Draft, provisional until ratified. Nothing here approves a gate, a release or this specification. An independent review of the lesson was made on 22 December 2026 and its findings were checked again before use.
+
+- **A false statement corrected.** Earlier text said the acceleration is greatest where the piston stops. That is true at the extended stop only. The folded stop is the greatest outward value only when the rod is at least about 3.79 cranks long (the root of n³ - 4n² + 3 = 0). With the 40 mm crank at 100 rad/s:
+
+| Rod (mm) | Folded stop, 180° (m/s²) | Greatest outward value (m/s²) | At crank angle |
+|---|---|---|---|
+| 100 | 240.0 | 280.7 | 124.4° and 235.6° |
+| 140 | 285.7 | 287.1 | 154.8° and 205.2° |
+| 200 | 320.0 | 320.0 | 180° |
+
+  `tests/view.test.ts` finds these from a closed form that does not use the model. The guess and the question of station 2.6 are unaffected.
+- **Second zero.** The acceleration is zero at 75.1° and at 284.9°; both are now stated.
+- **Problems.** Every problem states the angle reference and the sense of turning. The equation method writes the equations across and along the stroke line with their numbers. K06-W3 (a crank that speeds up) is new and stands opposite K06-P2. T6 has one replaced option. T7 and T8 have new rod ratios, which the Experiment does not show, so their answers changed.
+- **Concept numbers.** LO3 is taught in C4 and LO4 in C5; 1.2, 5.4 and finding 1 now say so.
+- **Still open for the owner.** K06-F20 (status of a rod shorter than the crank) and K06-A003 (this file asks for a construction, the preview compares the exact and the short formula).
+
+**Proposed scope addition, draft, 22 December 2026, awaiting faculty; not built.** Klein's construction for the piston's acceleration with a steady crank.
 
 ### Historical implementation notes through 19 December 2026
 
