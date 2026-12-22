@@ -1,0 +1,382 @@
+F01 Friction and inclined plane: topic-local reference numbers. Ideal Coulomb model, not measurements.
+SI unless a unit is printed; angles printed in degrees. Full precision is %.15g. g = 9.81 m/s2.
+Signs: up the slope positive; theta from the up-slope direction, positive away from the surface.
+====================================================================================================
+1. PRESET CRATE (chapter plan 6.1 heading 6): 40 kg, mu_s 0.30, mu_k 0.25, run length 2 m
+    W=392.4 N; friction angle phi_s=16.6992442339936 deg (0.291456794477867 rad); steepest slope it stays on = phi_s
+    kinetic friction angle phi_k=14.0362434679265 deg
+    [preset 20 deg, no push] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=368.73538439639 N  need=134.208704240992 N  limit=110.620615318917 N  -> sliding-down (both routes)
+        friction on block=92.1838460990976 N (up-slope +); on ramp=-92.1838460990976 N; reaction=380.083734442262 N tilted 14.0362434679265 deg from the normal
+        acceleration a=-1.05062145354737 m/s2 (route B -1.05062145354737)
+        after 2 m: time 1.95122280543728 s (stepping 1.95122280542116 s); speed -2.04999654004329 m/s (stepping -2.04999654003569 m/s)
+    [preset 20 deg, along the plane] theta=0 deg: start up F_u=244.82931955991 N, N_u=368.73538439639 N (valid); route B 244.82931955991 N
+    [preset 20 deg, along the plane] theta=0 deg: limit down F_d=23.5880889220753 N, N_d=368.73538439639 N (valid); route B 23.5880889220753 N
+    [preset 20 deg] least effort F_min=234.50395766729 N at theta=16.6992442339936 deg (= phi), N there 301.351168003755 N (valid); search 234.50395766729 N at 16.6992444703528 deg
+    [preset 20 deg] horizontal push (theta = -alpha): start up 292.47789423026 N; limit down (signed) 22.6308348477096 N; route B 292.47789423026, 22.6308348477096
+    [preset 20 deg, pull straight off at W cos(alpha)] m=40 kg, alpha=20 deg, F=368.73538439639 N at theta=90 deg: N=0 N -> contact-lost (both routes)
+    contact is lost at a pull straight off of W cos(alpha) = 368.73538439639 N
+    [preset 20 deg, pull straight off 300 N] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=300 N at theta=90 deg
+        W=392.4 N  N=68.7353843963905 N  need=134.208704240992 N  limit=20.6206153189171 N  -> sliding-down (both routes)
+        friction on block=17.1838460990976 N (up-slope +); on ramp=-17.1838460990976 N; reaction=70.8508125209375 N tilted 14.0362434679265 deg from the normal
+        acceleration a=-2.92562145354737 m/s2 (route B -2.92562145354737)
+        after 2 m: time 1.16928648409473 s (stepping 1.16928648408606 s); speed -3.42088962321053 m/s (stepping -3.4208896231952 m/s)
+    [preset 20 deg, pull straight off] theta=90 deg: start up F_u=816.097731866365 N, N_u=-447.362347469974 N (infeasible); route B 816.097731866365 N
+    [preset 20 deg, pull straight off] theta=90 deg: limit down -> unsupported (theta + phi >= 90 deg)
+    [entry 15 deg, no push] m=40 kg, alpha=15 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=379.02929423583 N  need=101.560593298229 N  limit=113.708788270749 N  -> held (both routes)
+        friction on block=101.560593298229 N (up-slope +); on ramp=-101.560593298229 N; reaction=392.4 N tilted 15 deg from the normal
+    [entry 15 deg, along the plane] theta=0 deg: start up F_u=215.269381568978 N, N_u=379.02929423583 N (valid); route B 215.269381568978 N
+    [entry 15 deg, along the plane] theta=0 deg: limit down F_d=-12.14819497252 N, N_d=379.02929423583 N (valid); route B -12.14819497252 N
+    [10 deg, no push] m=40 kg, alpha=10 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=386.43856228199 N  need=68.1395449165035 N  limit=115.931568684597 N  -> held (both routes)
+        friction on block=68.1395449165035 N (up-slope +); on ramp=-68.1395449165035 N; reaction=392.4 N tilted 10 deg from the normal
+    [0 deg, no push] m=40 kg, alpha=0 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=392.4 N  need=0 N  limit=117.72 N  -> held (no friction needed) (both routes)
+        friction on block=0 N (up-slope +); on ramp=0 N; reaction=392.4 N tilted 0 deg from the normal
+    [at the friction angle, no push] m=40 kg, alpha=16.6992442339936 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=375.85103432078 N  need=112.755310296234 N  limit=112.755310296234 N  -> impending-down (both routes)
+        friction on block=112.755310296234 N (up-slope +); on ramp=-112.755310296234 N; reaction=392.4 N tilted 16.6992442339936 deg from the normal
+    [preset 20 deg, push = W sin(alpha) along] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=134.208704240992 N at theta=0 deg
+        W=392.4 N  N=368.73538439639 N  need=0 N  limit=110.620615318917 N  -> held (no friction needed) (both routes)
+        friction on block=0 N (up-slope +); on ramp=0 N; reaction=368.73538439639 N tilted 0 deg from the normal
+    [preset 20 deg, push = F_u along] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=244.82931955991 N at theta=0 deg
+        W=392.4 N  N=368.73538439639 N  need=-110.620615318917 N  limit=110.620615318917 N  -> impending-up (both routes)
+        friction on block=-110.620615318917 N (up-slope +); on ramp=110.620615318917 N; reaction=384.971043377927 N tilted 16.6992442339936 deg from the normal
+    [preset 20 deg, push = F_d along] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=23.5880889220753 N at theta=0 deg
+        W=392.4 N  N=368.73538439639 N  need=110.620615318917 N  limit=110.620615318917 N  -> impending-down (both routes)
+        friction on block=110.620615318917 N (up-slope +); on ramp=-110.620615318917 N; reaction=384.971043377927 N tilted 16.6992442339936 deg from the normal
+    [preset 20 deg, F_min at theta = phi] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=234.50395766729 N at theta=16.6992442339936 deg
+        W=392.4 N  N=301.351168003755 N  need=-90.4053504011264 N  limit=90.4053504011264 N  -> impending-up (both routes)
+        friction on block=-90.4053504011264 N (up-slope +); on ramp=90.4053504011264 N; reaction=314.61985607774 N tilted 16.6992442339936 deg from the normal
+====================================================================================================
+2. EXPERIMENT SWEEPS (SSOT 3.3)
+  A001 Tilt the ramp: 40 kg, mu_s 0.30, mu_k 0.25, no push, slope 0 to 30 deg in 0.5 deg steps
+    held for every slope from 0 to 16.5 deg; sliding down for every slope from 17 to 30 deg
+     0.0 deg: N=392.4 need=0 limit=117.72 -> held, F_f=0
+     5.0 deg: N=390.906799531201 need=34.1999134541811 limit=117.27203985936 -> held, F_f=34.1999134541811
+    10.0 deg: N=386.43856228199 need=68.1395449165035 limit=115.931568684597 -> held, F_f=68.1395449165035
+    15.0 deg: N=379.02929423583 need=101.560593298229 limit=113.708788270749 -> held, F_f=101.560593298229
+    16.5 deg: N=376.240863962279 need=111.447621261819 limit=112.872259188684 -> held, F_f=111.447621261819
+    17.0 deg: N=375.253986239895 need=114.726656933202 limit=112.576195871969 -> sliding-down, F_f=93.8134965599738  a=-0.522829009330703 m/s2, after 2 m: 2.76598714506626 s, -1.44613831887645 m/s
+    20.0 deg: N=368.73538439639 need=134.208704240992 limit=110.620615318917 -> sliding-down, F_f=92.1838460990976  a=-1.05062145354737 m/s2, after 2 m: 1.95122280543728 s, -2.04999654004329 m/s
+    25.0 deg: N=355.635175633181 need=165.83540590705 limit=106.690552689954 -> sliding-down, F_f=88.9087939082954  a=-1.92316529996888 m/s2, after 2 m: 1.44218737199655 s, -2.77356470987708 m/s
+    30.0 deg: N=339.828368445014 need=196.2 limit=101.948510533504 -> sliding-down, F_f=84.9570921112534  a=-2.78107269721866 m/s2, after 2 m: 1.1992889299263 s, -3.33530969909462 m/s
+  A002 Push it up: preset 20 deg, push along the plane 0 to 300 N in 10 N steps
+    F=  0.0 N: need=134.208704240992 -> sliding-down F_f=92.1838460990976 a=-1.05062145354737
+    F= 10.0 N: need=124.208704240992 -> sliding-down F_f=92.1838460990976 a=-0.80062145354737
+    F= 20.0 N: need=114.208704240992 -> sliding-down F_f=92.1838460990976 a=-0.55062145354737
+    F= 30.0 N: need=104.208704240992 -> held         F_f=104.208704240992 a=0
+    F= 40.0 N: need=94.2087042409924 -> held         F_f=94.2087042409924 a=0
+    F= 50.0 N: need=84.2087042409924 -> held         F_f=84.2087042409924 a=0
+    F= 60.0 N: need=74.2087042409924 -> held         F_f=74.2087042409924 a=0
+    F= 70.0 N: need=64.2087042409924 -> held         F_f=64.2087042409924 a=0
+    F= 80.0 N: need=54.2087042409924 -> held         F_f=54.2087042409924 a=0
+    F= 90.0 N: need=44.2087042409924 -> held         F_f=44.2087042409924 a=0
+    F=100.0 N: need=34.2087042409924 -> held         F_f=34.2087042409924 a=0
+    F=110.0 N: need=24.2087042409924 -> held         F_f=24.2087042409924 a=0
+    F=120.0 N: need=14.2087042409924 -> held         F_f=14.2087042409924 a=0
+    F=130.0 N: need=4.2087042409924 -> held         F_f=4.2087042409924 a=0
+    F=140.0 N: need=-5.7912957590076 -> held         F_f=-5.7912957590076 a=0
+    F=150.0 N: need=-15.7912957590076 -> held         F_f=-15.7912957590076 a=0
+    F=160.0 N: need=-25.7912957590076 -> held         F_f=-25.7912957590076 a=0
+    F=170.0 N: need=-35.7912957590076 -> held         F_f=-35.7912957590076 a=0
+    F=180.0 N: need=-45.7912957590076 -> held         F_f=-45.7912957590076 a=0
+    F=190.0 N: need=-55.7912957590076 -> held         F_f=-55.7912957590076 a=0
+    F=200.0 N: need=-65.7912957590076 -> held         F_f=-65.7912957590076 a=0
+    F=210.0 N: need=-75.7912957590076 -> held         F_f=-75.7912957590076 a=0
+    F=220.0 N: need=-85.7912957590076 -> held         F_f=-85.7912957590076 a=0
+    F=230.0 N: need=-95.7912957590076 -> held         F_f=-95.7912957590076 a=0
+    F=240.0 N: need=-105.791295759008 -> held         F_f=-105.791295759008 a=0
+    F=250.0 N: need=-115.791295759008 -> sliding-up   F_f=-92.1838460990976 a=0.590186241497749
+    F=260.0 N: need=-125.791295759008 -> sliding-up   F_f=-92.1838460990976 a=0.840186241497749
+    F=270.0 N: need=-135.791295759008 -> sliding-up   F_f=-92.1838460990976 a=1.09018624149775
+    F=280.0 N: need=-145.791295759008 -> sliding-up   F_f=-92.1838460990976 a=1.34018624149775
+    F=290.0 N: need=-155.791295759008 -> sliding-up   F_f=-92.1838460990976 a=1.59018624149775
+    F=300.0 N: need=-165.791295759008 -> sliding-up   F_f=-92.1838460990976 a=1.84018624149775
+    friction is zero at a push of W sin(alpha) = 134.208704240992 N; holds from F_d=23.5880889220753 N to F_u=244.82931955991 N
+  A003 Find the easiest pull: preset 20 deg, rope 0 to 50 deg in 1 deg steps, effort to start up
+    least of the 51 rope angles at 17 deg: 234.507188450571 N; falls to it yes, rises after it yes
+    rope  0 deg: F_u=244.82931955991 N, N_u=368.73538439639 N
+    rope 10 deg: F_u=236.116114007162 N, N_u=327.73425148125 N
+    rope 16 deg: F_u=234.521422308028 N, N_u=304.092519668964 N
+    rope 17 deg: F_u=234.507188450571 N, N_u=300.172117939361 N
+    rope 18 deg: F_u=234.564402573804 N, N_u=296.250997725678 N
+    rope 25 deg: F_u=236.986657179947 N, N_u=268.580495283262 N
+    rope 30 deg: F_u=240.967714633888 N, N_u=248.251527079446 N
+    rope 40 deg: F_u=255.328231045851 N, N_u=204.613561076935 N
+    rope 50 deg: F_u=280.574209356431 N, N_u=153.803070436396 N
+    hold mark at 17 deg minus the exact least 234.50395766729 N: 0.00323078328048609 N
+====================================================================================================
+3. SOLVED PROBLEMS (SSOT 3.4)
+  F01-P001 (worked; plan F01-W1): the preset crate on 20 deg
+    [P001] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=0 N at theta=0 deg
+        W=392.4 N  N=368.73538439639 N  need=134.208704240992 N  limit=110.620615318917 N  -> sliding-down (both routes)
+        friction on block=92.1838460990976 N (up-slope +); on ramp=-92.1838460990976 N; reaction=380.083734442262 N tilted 14.0362434679265 deg from the normal
+        acceleration a=-1.05062145354737 m/s2 (route B -1.05062145354737)
+        after 2 m: time 1.95122280543728 s (stepping 1.95122280542116 s); speed -2.04999654004329 m/s (stepping -2.04999654003569 m/s)
+        W sin(alpha)=134.208704240992 N, W cos(alpha)=368.73538439639 N, mu_k N=92.1838460990976 N
+    [P001] theta=0 deg: start up F_u=244.82931955991 N, N_u=368.73538439639 N (valid); route B 244.82931955991 N
+    [P001] theta=0 deg: limit down F_d=23.5880889220753 N, N_d=368.73538439639 N (valid); route B 23.5880889220753 N
+        mu_s W cos(alpha)=110.620615318917 N
+  F01-P002 (worked; plan F01-W2): 60 kg, 12 deg, mu = 0.25, rope at 25 deg
+    W=588.6 N, phi=14.0362434679265 deg, W sin=122.376821215333 N, W cos=575.737677791918 N
+    [P002 no rope] m=60 kg, alpha=12 deg, mu_s=0.25, mu_k=0.25, F=0 N at theta=0 deg
+        W=588.6 N  N=575.737677791918 N  need=122.376821215333 N  limit=143.93441944798 N  -> held (both routes)
+        friction on block=122.376821215333 N (up-slope +); on ramp=-122.376821215333 N; reaction=588.6 N tilted 12 deg from the normal
+    [P002 rope] theta=25 deg: start up F_u=263.163189828969 N, N_u=464.520107952262 N (valid); route B 263.163189828969 N
+    [P002 rope] theta=25 deg: limit down F_d=-26.9250127908392 N, N_d=587.116679894929 N (valid); route B -26.9250127908392 N
+    [P002 along] theta=0 deg: start up F_u=266.311240663313 N, N_u=575.737677791918 N (valid); route B 266.311240663313 N
+    [P002 along] theta=0 deg: limit down F_d=-21.5575982326463 N, N_d=575.737677791918 N (valid); route B -21.5575982326464 N
+    [P002] least effort F_min=258.359852833911 N at theta=14.0362434679265 deg (= phi), N there 513.07620940055 N (valid); search 258.359852833911 N at 14.036244553287 deg
+    [P002] horizontal push (theta = -alpha): start up 287.540444241221 N; limit down (signed) -20.9271566834823 N; route B 287.540444241221, -20.9271566834823
+        sin(alpha+phi)=0.438939607261147, cos(theta-phi)=0.981747686679968 at 25 deg
+  F01-P003 (worked, new): a box starts to slide when the board reaches 25 deg; 8 kg box at 15 deg
+    mu_s = tan 25 deg = 0.466307658154999
+    [P003 at 15 deg] m=8 kg, alpha=15 deg, mu_s=0.466307658154999, mu_k=0.466307658154999, F=0 N at theta=0 deg
+        W=78.48 N  N=75.8058588471661 N  need=20.3121186596458 N  limit=35.3488525134504 N  -> held (both routes)
+        friction on block=20.3121186596458 N (up-slope +); on ramp=-20.3121186596458 N; reaction=78.48 N tilted 15 deg from the normal
+    [P003 at 15 deg, 16 kg] m=16 kg, alpha=15 deg, mu_s=0.466307658154999, mu_k=0.466307658154999, F=0 N at theta=0 deg
+        W=156.96 N  N=151.611717694332 N  need=40.6242373192917 N  limit=70.6977050269008 N  -> held (both routes)
+        friction on block=40.6242373192917 N (up-slope +); on ramp=-40.6242373192917 N; reaction=156.96 N tilted 15 deg from the normal
+    [P003 at 25 deg] m=8 kg, alpha=25 deg, mu_s=0.466307658154999, mu_k=0.466307658154999, F=0 N at theta=0 deg
+        W=78.48 N  N=71.1270351266363 N  need=33.1670811814101 N  limit=33.1670811814101 N  -> impending-down (both routes)
+        friction on block=33.1670811814101 N (up-slope +); on ramp=-33.1670811814101 N; reaction=78.48 N tilted 25 deg from the normal
+    [P003 at 25 deg, 16 kg] m=16 kg, alpha=25 deg, mu_s=0.466307658154999, mu_k=0.466307658154999, F=0 N at theta=0 deg
+        W=156.96 N  N=142.254070253273 N  need=66.3341623628202 N  limit=66.3341623628202 N  -> impending-down (both routes)
+        friction on block=66.3341623628202 N (up-slope +); on ramp=-66.3341623628202 N; reaction=156.96 N tilted 25 deg from the normal
+        friction as a share of the limit at 15 deg: 0.57461889751349 (= tan 15 / tan 25 = 0.57461889751349)
+  F01-P004 (practice; plan F01-P1): 25 kg, 35 deg, mu = 0.40
+    W=245.25 N, phi=21.8014094863518 deg
+    [P004 along] theta=0 deg: start up F_u=221.028436559844 N, N_u=200.897038861875 N (valid); route B 221.028436559844 N
+    [P004 along] theta=0 deg: limit down F_d=60.3108054703439 N, N_d=200.897038861875 N (valid); route B 60.3108054703439 N
+    [P004] horizontal push (theta = -alpha): start up 374.801406932122 N; limit down (signed) 57.5165031227317 N; route B 374.801406932122, 57.5165031227317
+    [P004 no push] m=25 kg, alpha=35 deg, mu_s=0.4, mu_k=0.4, F=0 N at theta=0 deg
+        W=245.25 N  N=200.897038861875 N  need=140.669621015094 N  limit=80.3588155447501 N  -> sliding-down (both routes)
+        friction on block=80.3588155447501 N (up-slope +); on ramp=-80.3588155447501 N; reaction=216.372732707301 N tilted 21.8014094863518 deg from the normal
+        acceleration a=-2.41243221881376 m/s2 (route B -2.41243221881376)
+  F01-P005 (practice; plan F01-P2): 15 kg, 10 deg, mu_s 0.35, mu_k 0.30, pushes along the plane
+    [P005 push 0 N] m=15 kg, alpha=10 deg, mu_s=0.35, mu_k=0.3, F=0 N at theta=0 deg
+        W=147.15 N  N=144.914460855746 N  need=25.5523293436888 N  limit=50.7200612995112 N  -> held (both routes)
+        friction on block=25.5523293436888 N (up-slope +); on ramp=-25.5523293436888 N; reaction=147.15 N tilted 10 deg from the normal
+    [P005 push 20 N] m=15 kg, alpha=10 deg, mu_s=0.35, mu_k=0.3, F=20 N at theta=0 deg
+        W=147.15 N  N=144.914460855746 N  need=5.5523293436888 N  limit=50.7200612995112 N  -> held (both routes)
+        friction on block=5.5523293436888 N (up-slope +); on ramp=-5.5523293436888 N; reaction=145.020789289855 N tilted 2.19418754645775 deg from the normal
+    [P005 push 90 N] m=15 kg, alpha=10 deg, mu_s=0.35, mu_k=0.3, F=90 N at theta=0 deg
+        W=147.15 N  N=144.914460855746 N  need=-64.4476706563112 N  limit=50.7200612995112 N  -> sliding-up (both routes)
+        friction on block=-43.4743382567239 N (up-slope +); on ramp=43.4743382567239 N; reaction=151.295138890751 N tilted 16.6992442339936 deg from the normal
+        acceleration a=1.39822215997249 m/s2 (route B 1.39822215997249)
+        after 1.5 m: time 1.46478045677804 s (stepping 1.46478045677171 s); speed 2.04808849416168 m/s (stepping 2.04808849414399 m/s)
+    [P005] theta=0 deg: start up F_u=76.2723906432001 N, N_u=144.914460855746 N (valid); route B 76.2723906432 N
+    [P005] theta=0 deg: limit down F_d=-25.1677319558224 N, N_d=144.914460855746 N (valid); route B -25.1677319558224 N
+  F01-P006 (practice, new): 35 kg sledge, 10 deg, mu_s 0.15, rope at 30 deg
+    W=343.35 N, phi=8.53076560994813 deg
+    [P006 rope] theta=30 deg: start up F_u=117.257369097262 N, N_u=279.505057448111 N (valid); route B 117.257369097262 N
+    [P006 rope] theta=30 deg: limit down F_d=11.2537984998206 N, N_d=332.506842746831 N (valid); route B 11.2537984998206 N
+    [P006 along] theta=0 deg: start up F_u=110.342163101452 N, N_u=338.133741996742 N (valid); route B 110.342163101452 N
+    [P006 along] theta=0 deg: limit down F_d=8.90204050242929 N, N_d=338.133741996742 N (valid); route B 8.90204050242929 N
+    [P006] least effort F_min=109.121376345149 N at theta=8.53076560994813 deg (= phi), N there 321.946627605331 N (valid); search 109.121376345149 N at 8.5307655469473 deg
+        W sin(alpha+phi)=109.121376345149, cos(30 deg - phi)=0.930614230775, W cos(alpha)=338.133741996742 N
+  F01-P007 (practice, new): mu_s 0.62; 2.5 kg block on 30 deg
+    steepest slope atan(0.62) = 31.7989128242944 deg
+    [P007 at 30 deg] m=2.5 kg, alpha=30 deg, mu_s=0.62, mu_k=0.62, F=0 N at theta=0 deg
+        W=24.525 N  N=21.2392730278134 N  need=12.2625 N  limit=13.1683492772443 N  -> held (both routes)
+        friction on block=12.2625 N (up-slope +); on ramp=-12.2625 N; reaction=24.525 N tilted 30 deg from the normal
+====================================================================================================
+4. ASSESSMENT ITEMS (SSOT 3.5) and the values of the common slips
+  F01-P101: 30 kg, 25 deg, mu_s 0.55, mu_k 0.45, push 50 N up along the ramp
+    [P101] m=30 kg, alpha=25 deg, mu_s=0.55, mu_k=0.45, F=50 N at theta=0 deg
+        W=294.3 N  N=266.726381724886 N  need=74.3765544302879 N  limit=146.699509948687 N  -> held (both routes)
+        friction on block=74.3765544302879 N (up-slope +); on ramp=-74.3765544302879 N; reaction=276.90221118108 N tilted 15.5811089618192 deg from the normal
+        slips: mu_s N=146.699509948687 N; mu_k N=120.026871776199 N; W sin(alpha)=124.376554430288 N; W sin + 50=174.376554430288 N
+  F01-P102: 12 kg, 8 deg, mu_s 0.40, mu_k 0.32, rope 80 N at 30 deg above the ramp
+    [P102] m=12 kg, alpha=8 deg, mu_s=0.4, mu_k=0.32, F=80 N at theta=30 deg
+        W=117.72 N  N=76.5743570522577 N  need=-52.8985748577362 N  limit=30.6297428209031 N  -> sliding-up (both routes)
+        friction on block=-24.5037942567225 N (up-slope +); on ramp=24.5037942567225 N; reaction=80.3994284242272 N tilted 17.7446716250569 deg from the normal
+        acceleration a=2.36623171675114 m/s2 (route B 2.36623171675115)
+        slips: N taken as W cos(alpha)=116.574357052258 N gives friction 37.3037942567225 N and a=1.29956505008448 m/s2; mu_s N=30.6297428209031 N gives a=1.85573600306943
+        rope component along=69.2820323027551 N, across=40 N
+  F01-P103: 50 kg, 30 deg, mu_s 0.20, force along the plane
+    [P103] theta=0 deg: start up F_u=330.207092111253 N, N_u=424.785460556267 N (valid); route B 330.207092111253 N
+    [P103] theta=0 deg: limit down F_d=160.292907888747 N, N_d=424.785460556267 N (valid); route B 160.292907888747 N
+        slips: W sin(alpha)=245.25 N; cos and sin swapped: W cos - mu W sin=375.735460556267, W cos + mu W sin=473.835460556267
+  F01-P104: 20 kg, 25 deg, mu_s 0.30, horizontal push
+    [P104] horizontal push (theta = -alpha): start up 174.803181140746 N; limit down (signed) 28.6251276573278 N; route B 174.803181140746, 28.6251276573278
+    [P104 along (slip)] theta=0 deg: start up F_u=136.262979298502 N, N_u=177.817587816591 N (valid); route B 136.262979298502 N
+    [P104 along (slip)] theta=0 deg: limit down F_d=29.572426608548 N, N_d=177.817587816591 N (valid); route B 29.572426608548 N
+        slips: W (tan(alpha) + mu)=150.349562530011 N, W (tan(alpha) - mu)=32.6295625300107 N
+  F01-P105: 45 kg, 15 deg, mu_s 0.36: four directions and the least pull
+    along the ramp         theta=   0.0 deg: F_u=267.762531626019 N (valid)
+    20 deg above the ramp  theta=  20.0 deg: F_u=251.93594755207 N (valid)
+    35 deg above the ramp  theta=  35.0 deg: F_u=261.068841052653 N (valid)
+    horizontal             theta= -15.0 deg: F_u=306.802903478888 N (valid)
+    [P105] least effort F_min=251.934395377023 N at theta=19.7988763545249 deg (= phi), N there 341.072871573589 N (valid); search 251.934395377023 N at 19.7988767994862 deg
+  F01-P106: mu_s 0.45, steepest slope; a 26 deg ramp
+    steepest slope atan(0.45)=24.2277453179542 deg; tan 26 deg=0.487732588565861
+    [P106 at 26 deg (1 kg)] m=1 kg, alpha=26 deg, mu_s=0.45, mu_k=0.45, F=0 N at theta=0 deg
+        W=9.81 N  N=8.81716959419483 N  need=4.30042095000085 N  limit=3.96772631738767 N  -> sliding-down (both routes)
+        friction on block=3.96772631738767 N (up-slope +); on ramp=-3.96772631738767 N; reaction=9.6687812976861 N tilted 24.2277453179542 deg from the normal
+        acceleration a=-0.332694632613177 m/s2 (route B -0.332694632613177)
+        slip: 0.45 read as an angle in radians = 25.783100780887 deg
+====================================================================================================
+5. BOUNDARY, SINGULAR, INFEASIBLE AND PROPERTY CASES (SSOT 2.6, 5.1)
+  F01-F0 starter hand-check: 10 kg, 30 deg, no push, mu_s = mu_k = tan 30 deg = 0.577350269189626
+    [F0] m=10 kg, alpha=30 deg, mu_s=0.577350269189626, mu_k=0.577350269189626, F=0 N at theta=0 deg
+        W=98.1 N  N=84.9570921112534 N  need=49.05 N  limit=49.05 N  -> impending-down (both routes)
+        friction on block=49.05 N (up-slope +); on ramp=-49.05 N; reaction=98.1 N tilted 30 deg from the normal
+        N=84.9570921112534 N; down-slope part of the weight=49.05 N; least mu_s to stay=0.577350269189626
+    [F0 with mu_s 0.5] m=10 kg, alpha=30 deg, mu_s=0.5, mu_k=0.5, F=0 N at theta=0 deg
+        W=98.1 N  N=84.9570921112534 N  need=49.05 N  limit=42.4785460556267 N  -> sliding-down (both routes)
+        friction on block=42.4785460556267 N (up-slope +); on ramp=-42.4785460556267 N; reaction=94.9849165657369 N tilted 26.565051177078 deg from the normal
+        acceleration a=-0.657145394437327 m/s2 (route B -0.657145394437327)
+        after 2 m: time 2.46717105598301 s (stepping 2.46717105596684 s); speed -1.62129009672832 m/s (stepping -1.62129009671531 m/s)
+    [F0 with mu_s 0.6] m=10 kg, alpha=30 deg, mu_s=0.6, mu_k=0.6, F=0 N at theta=0 deg
+        W=98.1 N  N=84.9570921112534 N  need=49.05 N  limit=50.9742552667521 N  -> held (both routes)
+        friction on block=49.05 N (up-slope +); on ramp=-49.05 N; reaction=98.1 N tilted 30 deg from the normal
+  Push into the surface (preset 20 deg): start up is singular for theta <= phi - 90 deg = -73.3007557660064 deg
+    [push into surface] theta=-80 deg: start up -> singular (cos(theta - phi) <= 0)
+    [push into surface] theta=-80 deg: limit down F_d=50.2847291568023 N, N_d=418.256175528128 N (valid); route B 50.2847291568023 N
+    [push into surface, boundary + 0.1 deg] theta=-73.2007557660064 deg: start up F_u=134360.938748967 N, N_u=128995.593995963 N (valid); route B 134360.938748952 N
+    [push into surface, boundary + 0.1 deg] theta=-73.2007557660064 deg: limit down F_d=40.9361806664186 N, N_d=407.924544368805 N (valid); route B 40.9361806664187 N
+  Steep pull (preset 20 deg): start-up effort lifts the crate first
+    [steep pull 80 deg] theta=80 deg: start up F_u=521.923419247104 N, N_u=-145.258845356798 N (infeasible); route B 521.923419247104 N
+    [steep pull 80 deg] theta=80 deg: limit down -> unsupported (theta + phi >= 90 deg)
+    start-up effort lifts the crate for pulls at or above 70 deg (closed form 70 deg = 90 - alpha, a vertical pull)
+  Steep pull, limit down unsupported for theta >= 90 deg - phi = 73.3007557660064 deg
+    [steep pull 75 deg] theta=75 deg: start up F_u=446.28281223786 N, N_u=-62.3407097730734 N (infeasible); route B 446.28281223786 N
+    [steep pull 75 deg] theta=75 deg: limit down -> unsupported (theta + phi >= 90 deg)
+  alpha + phi_s >= 90 deg: least effort infeasible, horizontal start up singular
+    60 deg, mu_s 1.5: phi=56.3099324740202 deg; least effort 351.751130408434 N with N=-96.4746315900063 N (infeasible); horizontal singular
+    60 deg, mu_s tan 30: alpha + phi = 90 deg; least effort 392.4 N with N=2.08084861837827e-14 N (infeasible); horizontal singular
+    59.9 deg, mu_s tan 30: least effort 392.399402340774 N with N=0.593112090984008 N (valid)
+  Smooth ramp (mu_s = mu_k = 0)
+    [smooth, level] m=40 kg, alpha=0 deg, mu_s=0, mu_k=0, F=0 N at theta=0 deg
+        W=392.4 N  N=392.4 N  need=0 N  limit=0 N  -> held (no friction needed) (both routes)
+        friction on block=0 N (up-slope +); on ramp=0 N; reaction=392.4 N tilted 0 deg from the normal
+    [smooth, 10 deg] m=40 kg, alpha=10 deg, mu_s=0, mu_k=0, F=0 N at theta=0 deg
+        W=392.4 N  N=386.43856228199 N  need=68.1395449165035 N  limit=0 N  -> sliding-down (both routes)
+        friction on block=0 N (up-slope +); on ramp=0 N; reaction=386.43856228199 N tilted 0 deg from the normal
+        acceleration a=-1.70348862291259 m/s2 (route B -1.70348862291259)
+        after 2 m: time 1.53235848324062 s (stepping 1.53235848323298 s); speed -2.61035524242398 m/s (stepping -2.61035524240574 m/s)
+        g sin 10 deg = 1.70348862291259 m/s2
+    [smooth, 10 deg] theta=0 deg: start up F_u=68.1395449165035 N, N_u=386.43856228199 N (valid); route B 68.1395449165035 N
+    [smooth, 10 deg] theta=0 deg: limit down F_d=68.1395449165035 N, N_d=386.43856228199 N (valid); route B 68.1395449165035 N
+  Level floor, preset coefficients: symmetric efforts
+    [level] theta=0 deg: start up F_u=117.72 N, N_u=392.4 N (valid); route B 117.72 N
+    [level] theta=0 deg: limit down F_d=-117.72 N, N_d=392.4 N (valid); route B -117.72 N
+        F_u + F_d = 0 N (0 by symmetry); mu_s W = 117.72 N
+  Mass independence: states and the friction share of the limit do not change with m
+    m=0.1 kg at 15 deg: held, F_f/limit=0.893163974770409
+    m=40 kg at 15 deg: held, F_f/limit=0.893163974770409
+    m=1000 kg at 15 deg: held, F_f/limit=0.893163974770409
+  Gravity at the ends of its range (preset 20 deg, no push)
+    g=9.78: N=367.607753251447 N, a=-1.04740854390349 m/s2, sliding-down
+    g=9.84: N=369.863015541334 N, a=-1.05383436319125 m/s2, sliding-down
+  Classification band near the start-up effort (preset 20 deg, along the plane)
+    F = F_u -1.000e-06 N: held
+    F = F_u -3.186e-10 N: impending-up
+    F = F_u +0.000e+00 N: impending-up
+    F = F_u +3.186e-10 N: impending-up
+    F = F_u +1.000e-06 N: sliding-up
+  Classification band at the contact boundary (pull straight off, preset 20 deg)
+    F = W cos(alpha) -1e-06 N: sliding-down, N=9.99999997475243e-07 N
+    F = W cos(alpha) +0e+00 N: contact-lost, N=0 N
+    F = W cos(alpha) +1e-06 N: contact-lost, N=-9.99999997475243e-07 N
+  Reaction tilt: held -> at most phi_s; impending -> exactly phi_s (preset coefficients)
+    greatest tilt over the held slopes of A001: 16.5 deg (phi_s 16.6992442339936 deg)
+    at the friction angle: tilt 16.6992442339936 deg
+  Sliding time and speed beyond 60 s are not reached: smallest A001/A002 acceleration magnitude
+    0.55062145354737 m/s2 -> 2 m in 2.69527716196989 s
+====================================================================================================
+6. QUERIES OF THE SLIDE AND THE SAMPLE GRID (SSOT 2.8)
+  [preset 20 deg, released] a=-1.05062145354737 m/s2, run length 2 m: event end-of-run at t=1.95122280543728 s, speed there -2.04999654004329 m/s
+    t=0 s: s=0 m, v=0 m/s
+    t=0.5 s: s=-0.131327681693421 m, v=-0.525310726773685 m/s
+    t=1 s: s=-0.525310726773685 m, v=-1.05062145354737 m/s
+    t=1.95122280543728 s: s=-2 m, v=-2.04999654004329 m/s
+    export grid: 100 intervals, step 0.0195122280543728 s, both ends included; query at t=1.95222280543728 s is outside (unsupported)
+  [P005 push 90 N] a=1.39822215997249 m/s2, run length 1.5 m: event end-of-run at t=1.46478045677804 s, speed there 2.04808849416168 m/s
+    t=0 s: s=0 m, v=0 m/s
+    t=0.5 s: s=0.174777769996561 m, v=0.699111079986243 m/s
+    t=1 s: s=0.699111079986243 m, v=1.39822215997249 m/s
+    t=1.46478045677804 s: s=1.5 m, v=2.04808849416168 m/s
+    export grid: 100 intervals, step 0.0146478045677804 s, both ends included; query at t=1.46578045677804 s is outside (unsupported)
+  [entry 15 deg, held] query domain 0 to 60 s; at t=10 s: s=0 m, v=0 m/s (no motion); state held
+====================================================================================================
+7. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (scale in brackets)
+    2.41e-16  normal force N: plane axes (A) / world-frame projection (B)  [worst at: P102]
+    1.21e-16  friction needed: plane axes (A) / world-frame projection (B)  [worst at: P102]
+    6.04e-17  friction force: plane axes (A) / world-frame projection (B)  [worst at: P102]
+    1.36e-16  acceleration: plane axes (A) / world-frame net force (B)  [worst at: P102]
+    8.26e-12  slide over the run length: time, closed form (A) / time stepping (C)  [worst at: P001]
+    8.64e-12  slide over the run length: speed, work and energy (A) / time stepping (C)  [worst at: P005 push 90 N]
+    2.17e-16  slide over the run length: speed, v = a t (A) / sqrt(2 a L) (A')  [worst at: P005 push 90 N]
+    7.42e-14  normal at a limit: W cos(alpha) - F sin(theta) (A) / W cos(phi) cos(alpha + theta) / cos(theta -/+ phi) (A')  [worst at: start up]
+    1.05e-13  effort to start up: closed form (A) / vector balance (B)  [worst at: push into surface, boundary + 0.1 deg]
+    1.05e-13  normal at start up: closed form (A) / vector balance (B)  [worst at: push into surface, boundary + 0.1 deg]
+    8.47e-14  effort to start up: closed form (A) / bisection (C)  [worst at: push into surface, boundary + 0.1 deg]
+    1.63e-16  signed effort at the point of slipping down: closed form (A) / vector balance (B)  [worst at: push into surface, boundary + 0.1 deg]
+    3.31e-16  normal at the point of slipping down: closed form (A) / vector balance (B)  [worst at: P006 rope]
+    1.93e-16  least effort: W sin(alpha + phi) (A) / golden search on route B (C)  [worst at: P105]
+    1.89e-08  direction of least effort: phi (A) / golden search on route B (C), radians  [worst at: P002]
+    2.32e-16  horizontal effort: W tan(alpha +/- phi) (A) / vector balance at theta=-alpha (B)  [worst at: P004]
+    2.22e-16  pull direction at which the start-up effort lifts the crate: bisection (C) / 90 deg - alpha (A), radians  [worst at: preset]
+    scales: forces and normal forces relative to the larger of W and the value; accelerations relative to g; times relative
+    to the closed-form time; speeds relative to the closed-form speed; angles in radians
+====================================================================================================
+8. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH05-friction-drives/reference/ch05_reference_output.txt)
+    chapter output line  3 prints 392.40       yes
+    chapter output line  3 prints 16.699       yes
+    chapter output line  4 prints 368.735      yes
+    chapter output line  4 prints 134.209      yes
+    chapter output line  4 prints 110.621      yes
+    chapter output line  5 prints 244.829      yes
+    chapter output line  6 prints 23.588       yes
+    chapter output line  7 prints 234.504      yes
+    chapter output line  8 prints 292.478      yes
+    chapter output line  9 prints 1.0506       yes
+    chapter output line  9 prints 2.0500       yes
+    chapter output line  9 prints 1.9512       yes
+    chapter output line 10 prints 368.735      yes
+    chapter output line 11 prints 379.029      yes
+    chapter output line 11 prints 101.561      yes
+    chapter output line 11 prints 113.709      yes
+    chapter output line 12 prints 386.439      yes
+    chapter output line 12 prints 68.140       yes
+    chapter output line 12 prints 115.932      yes
+    chapter output line 13 prints 215.269      yes
+    chapter output line 14 prints -12.148      yes
+    chapter output line 16 prints 588.60       yes
+    chapter output line 16 prints 14.036       yes
+    chapter output line 17 prints 263.163      yes
+    chapter output line 17 prints 464.520      yes
+    chapter output line 18 prints -26.925      yes
+    chapter output line 18 prints 587.117      yes
+    chapter output line 19 prints 266.311      yes
+    chapter output line 19 prints 575.738      yes
+    chapter output line 20 prints -21.558      yes
+    chapter output line 21 prints 258.360      yes
+    chapter output line 22 prints 245.25       yes
+    chapter output line 22 prints 21.801       yes
+    chapter output line 23 prints 221.028      yes
+    chapter output line 23 prints 200.897      yes
+    chapter output line 23 prints 80.359       yes
+    chapter output line 24 prints 60.311       yes
+    chapter output line 25 prints 374.801      yes
+    chapter output line 25 prints 57.517       yes
+    chapter output line 26 prints 147.15       yes
+    chapter output line 26 prints 25.552       yes
+    chapter output line 27 prints 144.914      yes
+    chapter output line 27 prints +25.552      yes
+    chapter output line 27 prints 50.720       yes
+    chapter output line 28 prints +5.552       yes
+    chapter output line 29 prints -64.448      yes
+    chapter output line 29 prints -43.474      yes
+    chapter output line 29 prints +1.3982      yes
+    chapter output line 30 prints 76.272       yes
+    chapter output line 31 prints -25.168      yes
+    chapter output line 33 prints 84.957       yes
+    chapter output line 33 prints 49.050       yes
+    chapter output line 33 prints 0.57735      yes
+    53 of 53 cited values print the same digits in the chapter output
+end of output
