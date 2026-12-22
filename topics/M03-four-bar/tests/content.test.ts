@@ -6,13 +6,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import fixtures from './fixtures.json';
 import * as ref from './content-reference.mjs';
-import { BEHAVIOURS, KINDS, authoredLoops, bar, behaviourWithFixed, cases, examples, fixedFor, kindWithFixed, lengthTests, poseAt, practice, questions, swingOf, turningWithFixed, worked } from '../content';
+import { BEHAVIOURS, KINDS, accuracy, authoredLoops, bar, behaviourWithFixed, cases, examples, fixedFor, kindWithFixed, lengthTests, poseAt, practice, questions, swingOf, turningWithFixed, worked } from '../content';
 import type { FigureSpec, Linkage, Loop, Task } from '../content';
 import { activities, concepts, learningMap, outcomes, overview, practiceIds, questionIds, recap, workedIds } from '../lesson';
 import { queryAt, roles } from '../model';
 import { inputOf, lengthSets } from '../TryFourBar';
 import { metadata } from '../topic';
-import { markField, markNumber, printAnswer, tolerance } from '../../../src/shared/learning/grade';
+import { feedback, markAll, markField, markNumber, printAnswer, tolerance } from '../../../src/shared/learning/grade';
 import type { ChoiceField, NumberField } from '../../../src/shared/learning/grade';
 
 const DEG = Math.PI / 180, TIGHT = 1e-9;
@@ -44,9 +44,10 @@ describe('outcome 1: the pose at one input angle (model against the cosine rule)
     const pts = ref.pointsAt(k, deg);
     expect(Math.hypot(got.A[0] - pts.A[0], got.A[1] - pts.A[1])).toBeLessThan(TIGHT);
     expect(Math.hypot(got.B[0] - pts.B[0], got.B[1] - pts.B[1])).toBeLessThan(TIGHT);
-    expect(task(id).given).toContain(`Input angle ${deg}°, measured at O from the line OD`);
+    // The angle has its datum and its sense, and the assembly is stated in words and is the one drawn: B above the line AD.
+    expect(task(id).given.slice(4)).toEqual([`Input angle ${deg}°, measured anticlockwise at O from the line OD`, 'Pin B is on the upper side of the line AD, as drawn']);
+    expect(got.B[1]).toBeGreaterThan(got.A[1] + ((got.B[0] - got.A[0]) * (0 - got.A[1])) / (k.OD - got.A[0]));
     expect(task(id).given.slice(0, 4)).toEqual(linkageGivens(k));
-    expect(task(id).given).toHaveLength(5);
   });
   it('the printed answers are the hand-worked ones', () => {
     expect(printAnswer(number('M03-P007', 'AD'))).toBe('87.2 mm');
@@ -61,7 +62,7 @@ describe('outcome 1: the pose at one input angle (model against the cosine rule)
     expect(steps).toContain('cos 60° = 7600.');
     expect(steps).toContain(`√7600 = ${want.AD.toFixed(1)} mm`);
     expect(steps).toContain(`= ${Math.cos(want.mu * DEG).toFixed(4)}.`);
-    expect(steps).toContain(`is ${want.mu.toFixed(1)}°.`);
+    expect(steps).toContain(`the output: ${want.mu.toFixed(1)}°.`);
     const solution = task('M03-P011').steps!.join(' ');
     expect(solution).toContain('= 16900.');
     expect(solution).toContain('= 130.0 mm');
@@ -110,7 +111,7 @@ describe('outcome 2: can the links close, can a link turn fully (model margins a
     expect(number('M03-P018', 'pq').expected).toBe(190);
     expect(picked('M03-P018', 'turns')).toBe('Yes');
   });
-  it('hand values: 35, 95, 75, 90 closes and turns; 50, 120, 65, 90 closes and only rocks', () => {
+  it('hand values: 35, 95, 75, 90 closes and turns; 50, 90, 120, 65 closes and only rocks', () => {
     expect(ref.lengthTests(cases.W2)).toMatchObject({ shorterThree: 200, longest: 95, closes: true, shortLong: 130, middleTwo: 165, turns: true });
     expect(ref.lengthTests(cases.P2)).toMatchObject({ shorterThree: 205, longest: 120, closes: true, shortLong: 170, middleTwo: 155, turns: false });
     expect(task('M03-P008').steps!.join(' ')).toContain('35 + 75 + 90 = 200 mm');
@@ -142,25 +143,26 @@ describe('outcome 3: fix a different link (model classification against the plac
     }
     expect([1, 2, 3, 4].map(g => ref.turningBySweep(mm, g)).sort()).toEqual([0, 1, 1, 2]);
   });
-  it('65, 40, 100, 50 mm: no link on any fixed link turns fully, by the model, by the length rule and by the sweep; the lesson gives the case no name', () => {
+  it('65, 40, 100, 50 mm: no link on any fixed link turns fully, by the model, by the length rule and by the sweep; no problem asks for its name', () => {
     for (const g of [1, 2, 3, 4]) {
       expect(turningWithFixed(cases.Q6, g)).toBe(0);
       expect(ref.turningBySweep(cases.Q6, g)).toBe(0);
       expect(ref.kindWithFixed(cases.Q6, g)).toBe(3);
       expect(BEHAVIOURS[behaviourWithFixed(cases.Q6, g)]).toBe('Both only rock');
-      expect(() => kindWithFixed(cases.Q6, g)).toThrow(/no name/);
+      expect(() => kindWithFixed(cases.Q6, g)).toThrow(/not one of the three kinds/);
     }
     expect(KINDS).toHaveLength(3);
   });
   it('the loop, the fixed link and the choices shown are the case that was checked', () => {
     const fixedLabel = (mm: Loop, g: number) => `With the ${mm[g - 1]} mm link fixed, what is the linkage?`, inOrder = (mm: Loop) => `Four links are pinned in a loop in this order: ${listed(mm)} mm.`;
-    const turnsBecause = (mm: Loop) => { const s = [...mm].sort((a, b) => a - b); return ` A link can turn fully, because ${s[0]} + ${s[3]} is less than ${s[1]} + ${s[2]}.`; };
+    // The stem says that the rule holds; it does not print the sums, whose first number would be the shortest link, the key to every part of the problem.
+    const passes = ' Its lengths pass the shortest-plus-longest rule, so a link can turn fully.';
     expect(task('M03-P009').prompt).toBe(`${inOrder(cases.W3)} What does the linkage become when each link is fixed in turn?`);
     expect(labels('M03-P009')).toEqual([1, 2, 3, 4].map(g => fixedLabel(cases.W3, g)));
-    expect(task('M03-P013').prompt).toBe(inOrder(cases.P3) + turnsBecause(cases.P3));
+    expect(task('M03-P013').prompt).toBe(inOrder(cases.P3) + passes);
     expect(labels('M03-P013')).toEqual([fixedLabel(cases.P3, 1), fixedLabel(cases.P3, 2), 'Which link must be fixed so that both links pinned to it turn all the way round?']);
     expect(options('M03-P013', 'both')).toEqual(cases.P3.map(l => `The ${l} mm link`));
-    expect(task('M03-P019').prompt).toBe(inOrder(cases.Q5) + turnsBecause(cases.Q5));
+    expect(task('M03-P019').prompt).toBe(inOrder(cases.Q5) + passes);
     expect(labels('M03-P019')).toEqual([fixedLabel(cases.Q5, 4), 'Which link must be fixed so that both links pinned to it turn all the way round?']);
     expect(options('M03-P019', 'both')).toEqual(cases.Q5.map(l => `The ${l} mm link`));
     for (const mm of [cases.P3, cases.Q5]) expect(ref.lengthTests(mm).turns).toBe(true);
@@ -255,8 +257,8 @@ describe('outcome 4: how far the output swings (model reachable arc against two 
     const steps = task('M03-P010').steps!.join(' '), want = ref.swingOf(cases.W1);
     expect(steps).toContain('90 + 40 = 130 mm');
     expect(steps).toContain('90 − 40 = 50 mm');
-    expect(steps).toContain(`= −0.1429, so the angle at D is ${want.angleFar.toFixed(2)}°`);
-    expect(steps).toContain(`gives 0.8857, so the angle at D is ${want.angleNear.toFixed(2)}°`);
+    expect(steps).toContain(`= −0.14286, so the angle at D is ${want.angleFar.toFixed(2)}°`);
+    expect(steps).toContain(`(100² + 70² − 50²) / (2 × 100 × 70) = 0.88571, so the angle at D is ${want.angleNear.toFixed(2)}°`);
     expect(steps).toContain(`= ${want.swing.toFixed(2)}°, about ${want.swing.toFixed(1)}°`);
     expect(task('M03-P021').hint).toContain('115 mm and 55 mm');
     expect(task('M03-P021').hint).not.toContain(ref.swingOf(cases.Q7).swing.toFixed(1));
@@ -286,15 +288,19 @@ describe('outcome 4: how far the output swings (model reachable arc against two 
 describe('marking', () => {
   const numbers = all.flatMap(t => t.fields.filter((f): f is NumberField => f.kind === 'number').map(f => [t.id, f] as const));
   const choices = all.flatMap(t => t.fields.filter((f): f is ChoiceField => f.kind === 'choice').map(f => [t.id, f] as const));
-  it('the printed answer of every number is accepted, and a value one millimetre or one degree off is not', () => {
+  it('the printed answer of every number is accepted; a length is accepted within 0.5 percent or half the last digit, an angle within half a degree, and nothing beyond', () => {
     expect(numbers.length).toBeGreaterThan(20);
     for (const [id, f] of numbers) {
       expect(Number.isFinite(f.expected), id).toBe(true);
       expect(markNumber(f.expected.toFixed(f.decimals), f), `${id} ${f.id}`).toBe('right');
-      expect(tolerance(f), `${id} ${f.id}`).toBe(0.5);
-      expect(markNumber(String(f.expected + 1), f), `${id} ${f.id}`).toBe('wrong');
-      expect(markNumber(String(f.expected - 1), f), `${id} ${f.id}`).toBe('wrong');
       expect(['mm', '°']).toContain(f.unit);
+      // Worked out here from the rule itself (working convention C1-34), not read back from the field.
+      const allowed = f.unit === '°' ? 0.5 : Math.max(0.005 * f.expected, 0.5 / 10 ** f.decimals);
+      expect(tolerance(f), `${id} ${f.id}`).toBeCloseTo(allowed, 12);
+      for (const side of [1, -1]) {
+        expect(markNumber(String(f.expected + side * allowed * 0.99), f), `${id} ${f.id}`).toBe('right');
+        expect(markNumber(String(f.expected + side * allowed * 1.01), f), `${id} ${f.id}`).toBe('wrong');
+      }
     }
   });
   it('every choice has one right option and the others are marked wrong', () => {
@@ -305,8 +311,67 @@ describe('marking', () => {
       f.options.forEach((_, i) => expect(markField(String(i), f), `${id} ${f.id}`).toBe(i === f.answer ? 'right' : 'wrong'));
     }
   });
+  it('the page states the marking rule that is applied', () => {
+    expect(accuracy).toContain('A length is accepted within 0.5 percent, or within half of the last digit asked for if that is wider. An angle is accepted within half a degree.');
+    for (const [id, f] of numbers) expect(f.decimals, `${id} ${f.id}`).toBe(['three', 'sl', 'pq', 'far', 'near'].includes(f.id) ? 0 : 1); // sums in whole millimetres, the rest to one decimal
+  });
+  it('every wrong option is answered by its own slip and every wrong number by the slip of its field, and the reply names the field', () => {
+    for (const t of [...practice, ...questions]) t.fields.forEach((f, i) => {
+      const right = t.fields.map(x => (x.kind === 'number' ? x.expected.toFixed(x.decimals) : String(x.answer)));
+      const reply = (value: string) => { const values = right.map((v, k) => (k === i ? value : v)); return feedback(t.fields, values, markAll(values, t.fields), t.slip); };
+      if (f.kind === 'choice') {
+        expect(f.slips, `${t.id} ${f.id}`).toHaveLength(f.options.length);
+        f.options.forEach((_, o) => {
+          if (o === f.answer) { expect(f.slips![o]).toBe(''); return; }
+          expect(f.slips![o]!.length, `${t.id} ${f.id} ${o}`).toBeGreaterThan(25);
+          expect(reply(String(o))).toBe(`${f.label} · ${f.slips![o]}`);
+        });
+      } else { expect(f.slip!.length, `${t.id} ${f.id}`).toBeGreaterThan(25); expect(reply(String(f.expected * 1.5))).toBe(`${f.label} · ${f.slip}`); }
+    });
+  });
+  it('no named wrong method reaches a keyed number: each one is worked out here and refused', () => {
+    const acos = (v: number) => Math.acos(v) / DEG, refused: string[] = [];
+    const refuse = (id: string, field: string, method: string, value: number) => {
+      const f = number(id, field);
+      expect(Number.isFinite(value), `${id} ${method}`).toBe(true);
+      expect(markNumber(String(value), f), `${id} ${field}: ${method} gives ${value}, key ${f.expected}`).toBe('wrong');
+      refused.push(method);
+    };
+    for (const [id, k, deg] of [['M03-P011', cases.P1, 90], ['M03-P016', cases.Q2, 120]] as const) {
+      const c = Math.cos(deg * DEG), sq = k.OD ** 2 + k.OA ** 2, AD = Math.sqrt(sq - 2 * k.OD * k.OA * c), at = (p: number, q: number, far: number) => acos((p * p + q * q - far * far) / (2 * p * q));
+      if (deg !== 90) { refuse(id, 'AD', 'wrong sign of the cosine', Math.sqrt(sq + 2 * k.OD * k.OA * c)); refuse(id, 'AD', 'last term left out', Math.sqrt(sq)); }
+      refuse(id, 'AD', 'square root forgotten', AD * AD); refuse(id, 'AD', 'lengths added', k.OD + k.OA); refuse(id, 'AD', 'lengths subtracted', k.OD - k.OA);
+      refuse(id, 'mu', 'angle at A', at(k.AB, AD, k.DB)); refuse(id, 'mu', 'angle at D', at(k.DB, AD, k.AB)); refuse(id, 'mu', 'supplement', 180 - at(k.AB, k.DB, AD));
+      refuse(id, 'mu', 'radians', at(k.AB, k.DB, AD) * DEG); refuse(id, 'mu', 'fixed link used for AD', at(k.AB, k.DB, k.OD));
+    }
+    for (const [id, mm] of [['M03-P012', cases.P2], ['M03-P017', cases.Q3], ['M03-P018', cases.Q4], ['M03-P020', cases.Q6]] as const) {
+      const [a, b, c, d] = mm, [s, p, q, l] = [...mm].sort((x, y) => x - y) as [number, number, number, number], has = (x: string) => task(id).fields.some(f => f.id === x);
+      if (has('three')) { refuse(id, 'three', 'all four added', a + b + c + d); refuse(id, 'three', 'first three in the list', a + b + c); refuse(id, 'three', 'only two added', p + q); refuse(id, 'three', 'shortest left out', p + q + l); }
+      if (has('sl')) {
+        refuse(id, 'sl', 'first two in the list', a + b); refuse(id, 'sl', 'two shortest', s + p); refuse(id, 'sl', 'two longest', q + l); refuse(id, 'sl', 'the two sums swapped', p + q);
+        refuse(id, 'pq', 'last two in the list', c + d); refuse(id, 'pq', 'two longest', q + l); refuse(id, 'pq', 'the two sums swapped', s + l);
+      }
+    }
+    for (const [id, k] of [['M03-P014', cases.P1], ['M03-P021', cases.Q7], ['M03-P022', cases.Q8]] as const) {
+      const far = k.AB + k.OA, near = k.AB - k.OA, at = (ob: number) => acos((k.OD ** 2 + k.DB ** 2 - ob ** 2) / (2 * k.OD * k.DB)), atO = (ob: number) => acos((k.OD ** 2 + ob ** 2 - k.DB ** 2) / (2 * k.OD * ob));
+      if (id !== 'M03-P022') { refuse(id, 'swing', 'one end only, far', at(far)); refuse(id, 'swing', 'one end only, near', at(near)); refuse(id, 'swing', 'angles added', at(far) + at(near)); refuse(id, 'swing', 'angles at O', Math.abs(atO(far) - atO(near))); refuse(id, 'swing', 'radians', (at(far) - at(near)) * DEG); }
+      if (id !== 'M03-P021') { refuse(id, 'far', 'coupler alone', k.AB); refuse(id, 'far', 'fixed link and output', k.OD + k.DB); refuse(id, 'far', 'ends swapped', near); refuse(id, 'near', 'fixed link and output', k.OD - k.DB); refuse(id, 'near', 'ends swapped', far); }
+    }
+    expect(refused.length).toBeGreaterThan(55);
+  });
+  it('reading the neighbours from a sorted list, or skipping the length test, does not reach the keyed choices', () => {
+    for (const [id, mm, fields] of [['M03-P013', cases.P3, ['fix1']], ['M03-P019', cases.Q5, ['fix4']]] as const) for (const field of fields) {
+      const fixed = mm[Number(field.slice(3)) - 1]!, order = [...mm].sort((a, b) => a - b), place = Math.min(order.indexOf(fixed), 4 - order.indexOf(fixed));
+      expect(place, `${id}: beside the shortest in the sorted list`).toBe(1);
+      expect(picked(id, field)).not.toBe('A crank-rocker'); // which is what that reading gives
+    }
+    // Question 6 by the place of the fixed link alone would be a crank-rocker: one turns, the other rocks.
+    const at = cases.Q6.indexOf(Math.min(...cases.Q6));
+    expect(Math.abs(at - 0) % 2).toBe(1);
+    expect(picked('M03-P020', 'does')).not.toBe(BEHAVIOURS[1]);
+  });
   /** Everything a learner can read on a question before an answer is marked right: title, prompt, givens, labels, hint, wrong-answer feedback, figure text. */
-  const beforeRight = (q: Task) => [q.title, q.prompt, ...q.given, ...q.fields.map(f => f.label), q.hint, q.slip, q.figure?.caption ?? '', q.figure?.alt ?? ''].join(' ').toLowerCase();
+  const beforeRight = (q: Task) => [q.title, q.prompt, ...q.given, ...q.fields.flatMap(f => [f.label, f.slip ?? '', ...(f.kind === 'choice' ? f.slips ?? [] : [])]), q.hint, q.slip, q.figure?.caption ?? '', q.figure?.alt ?? ''].join(' ').toLowerCase();
   /** A keyed option as a phrase to look for: lower case, without a leading article. "Yes" and "No" are not phrases a text can give away by containing them. */
   const phrase = (option: string) => option.toLowerCase().replace(/^(the|a|an) /, '');
   it('no assessment question shows a numeric answer before a check: prompt, givens, hint, slip and figure caption do not contain it', () => {
@@ -372,8 +437,8 @@ describe('numbers are newly authored (plan D.7, rights item OI-14)', () => {
 
 describe('coverage and wording', () => {
   const strings = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
-  const taskText = (t: Task) => [t.title, t.prompt, ...t.given, ...(t.steps ?? []), t.hint, t.slip, t.explanation, ...t.fields.flatMap(f => [f.label, ...(f.kind === 'choice' ? f.options : [])]), t.figure?.alt ?? '', t.figure?.caption ?? ''];
-  const learnerText = [...strings(overview), ...strings(concepts), ...strings(recap), ...outcomes.map(o => o.text), ...all.flatMap(taskText), ...strings({ a: examples.closeNo, b: examples.closeFlatQuestion, c: examples.closeFlatAnswer, d: examples.turnYes, e: examples.turnNoQuestion, f: examples.turnNoAnswer })].filter(s => s && !s.startsWith('/'));
+  const taskText = (t: Task) => [t.title, t.prompt, ...t.given, ...(t.steps ?? []), t.hint, t.slip, t.explanation, ...t.fields.flatMap(f => [f.label, f.slip ?? '', ...(f.kind === 'choice' ? [...f.options, ...(f.slips ?? [])] : [])]), t.figure?.alt ?? '', t.figure?.caption ?? ''];
+  const learnerText = [...strings(overview), ...strings(concepts), ...strings(recap), ...outcomes.map(o => o.text), accuracy, ...all.flatMap(taskText), ...strings({ a: examples.closeNo, b: examples.closeFlatQuestion, c: examples.closeFlatAnswer, d: examples.turnYes, e: examples.turnNoQuestion, f: examples.turnNoAnswer })].filter(s => s && !s.startsWith('/'));
 
   it('four worked examples, four practice problems and eight questions, with stable ids that are unique', () => {
     expect(workedIds).toEqual(['M03-P007', 'M03-P008', 'M03-P009', 'M03-P010']);
@@ -410,13 +475,54 @@ describe('coverage and wording', () => {
       expect(s, s).not.toMatch(/not written yet|coming soon|undefined|NaN/i);
     }
   });
-  it('no inversion is tied to a named machine other than the station already built (chapter OI-02), and the borderline case is not taught', () => {
+  it('no inversion is tied to a named machine other than the station already built (chapter OI-02), and the borderline case is named but never asked about', () => {
     const text = learnerText.join(' ');
-    expect(text).not.toMatch(/locomotive|coupling rod|Watt|indicator|wiper|pump|drag.link|parallelogram|change.point/i);
+    expect(text).not.toMatch(/locomotive|coupling rod|Watt|indicator|wiper|pump|drag.link|parallelogram/i);
     // The beam engine is named once, in the Overview, as the plant visit's own exhibit; it is not called by an inversion name.
     expect(text.match(/beam engine/gi) ?? []).toHaveLength(1);
     for (const s of learnerText.filter(x => /beam/i.test(x))) expect(s).not.toMatch(/crank-rocker|double-crank|double-rocker|inversion/i);
-    expect(text).toContain('That borderline case is not covered in this lesson.');
+    expect(text).toContain('That borderline is called a change point. The experiment has one to try, and no problem here asks about it.');
+    for (const t of all) expect(taskText(t).join(' '), t.id).not.toMatch(/change.point|borderline/i);
+  });
+  it('engineering names follow the everyday words, once in Concepts and once in the Recap (working conventions C1-01 and C1-17)', () => {
+    const inConcepts = strings(concepts).join(' '), inRecap = strings(recap).join(' ');
+    for (const [plain, name] of [['shortest-plus-longest rule', 'Grashof’s rule'], ['all links rock', 'triple-rocker']] as const) for (const text of [inConcepts, inRecap]) {
+      expect(text.split(name), name).toHaveLength(2);
+      expect(text.toLowerCase().indexOf(plain), name).toBeGreaterThanOrEqual(0);
+      expect(text.toLowerCase().indexOf(plain), name).toBeLessThan(text.indexOf(name));
+    }
+    for (const t of all) expect(taskText(t).join(' '), t.id).not.toMatch(/triple-rocker|Grashof/);
+    for (const s of learnerText) expect(s).not.toMatch(/counter-?clockwise/i);
+  });
+  it('every printed sum reproduces from its own printed figures, and every printed cosine gives back the printed angle', () => {
+    /** Works a printed expression such as "(100² + 70² − 50²) / (2 × 100 × 70)" or "√7600", by hand-written precedence: + −, then × /, then √ ² cos. */
+    const work = (text: string): number => {
+      const tokens = text.match(/\d+(?:\.\d+)?|[()+−×/²√°]|cos/g)!; let at = 0;
+      const atom = (): number => {
+        const t = tokens[at++]!; let v: number;
+        if (t === '(') { v = sum(); at++; } else if (t === '√') v = Math.sqrt(atom()); else if (t === 'cos') v = Math.cos(atom() * DEG); else v = Number(t);
+        while (tokens[at] === '²' || tokens[at] === '°') { if (tokens[at] === '²') v *= v; at++; }
+        return v;
+      };
+      const product = (): number => { let v = atom(); while (tokens[at] === '×' || tokens[at] === '/') { const op = tokens[at++]; const w = atom(); v = op === '×' ? v * w : v / w; } return v; };
+      const sum = (): number => { let v = product(); while (tokens[at] === '+' || tokens[at] === '−') { const op = tokens[at++]; const w = product(); v = op === '+' ? v + w : v - w; } return v; };
+      return sum();
+    };
+    let sums = 0, angles = 0;
+    for (const s of new Set(learnerText)) {
+      for (const m of s.matchAll(/((?:\(|√)?\d(?:[\d²√+−×()/ .°]|cos )*?)(?: mm)? = (−?\d+(?:\.\d+)?)/g)) {
+        if (!/[+−×√²]/.test(m[1]!)) continue;
+        const shown = m[2]!.replace('−', '-'), digits = shown.split('.')[1]?.length ?? 0;
+        expect(work(m[1]!).toFixed(digits).replace(/^-(0\.?0*)$/, '$1'), s).toBe(shown); sums++;
+      }
+      for (const m of s.matchAll(/(−?0\.\d+)(?:, so the angle at D is |\. The inverse cosine gives [^:]*: )(\d+\.(\d+))°/g)) { expect((Math.acos(Number(m[1]!.replace('−', '-'))) / DEG).toFixed(m[3]!.length), s).toBe(m[2]); angles++; }
+      for (const m of s.matchAll(/(\d+)(?: mm)? is (not less|less|more) than (\d+)\b(?! \+)/g)) { const [a, b] = [Number(m[1]), Number(m[3])]; expect(m[2] === 'less' ? a < b : m[2] === 'more' ? a > b : a >= b, s).toBe(true); }
+    }
+    for (const t of [...worked, ...practice]) { // the angle at B is printed in the step after its cosine
+      const text = t.steps!.join(' '), m = text.match(/= (−?0\.\d+)\. The inverse cosine gives [^:]*: (\d+\.\d)°/);
+      if (m) { expect((Math.acos(Number(m[1]!.replace('−', '-'))) / DEG).toFixed(1)).toBe(m[2]); angles++; }
+    }
+    expect(sums).toBeGreaterThan(30); expect(angles).toBe(6);
   });
   it('sentences are short: none over 30 words, and the worked steps average under 20', () => {
     const sentences = (s: string) => s.split(/(?<=[.?!])\s+/).filter(Boolean), words = (s: string) => s.trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;

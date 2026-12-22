@@ -47,7 +47,7 @@ describe('M03 case envelope: what is written', () => {
   });
 
   it('every case of the Experiment makes the round trip, in one spelling each, inside the cap and in the URL-safe alphabet', () => {
-    expect(all).toHaveLength(8);
+    expect(all).toHaveLength(12);
     const seen = new Set<string>();
     for (const c of all) {
       const payload = encodeCase(c), text = Buffer.from(payload, 'base64url').toString('utf8'), snapshot = JSON.parse(text) as ReturnType<typeof good>;
@@ -63,7 +63,7 @@ describe('M03 case envelope: what is written', () => {
       expect(Object.keys(snapshot).sort()).toEqual(['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId']);
       seen.add(payload);
     }
-    expect(seen.size).toBe(8);
+    expect(seen.size).toBe(12);
     // No notes, scores or personal data: nothing in the envelope but the snapshot's own keys (master U1, E1).
     expect(STATION_JSON).not.toMatch(/note|score|name|mail|user/i);
   });
@@ -210,9 +210,9 @@ describe('M03 case envelope: what is refused', () => {
   });
 });
 
-describe('M03 case envelope and the shared problem board, which puts a plain problem id in the same parameter', () => {
-  // src/shared/learning/Board.tsx links to "/lab/<topic>/experiment?case=<problem id>" and looks the value up among problem ids, exactly.
-  // M03 does not use that board today. Neither reader can take the other's value for its own.
+describe('M03 case envelope and problem ids, which the shared problem board carries in a parameter of its own', () => {
+  // The board writes and reads `problem=<problem id>` (src/shared/learning/Board.tsx); `case` carries only the share-case envelope of master U1.
+  // Links made before 22 December 2026 could carry a problem id in `case`. Such a value is refused here, and no envelope can be read as a problem id.
   const problemIds = [...worked, ...practice, ...questions].map(p => p.id);
   it('a problem id is refused here', () => {
     expect(problemIds.length).toBeGreaterThan(0);
@@ -222,7 +222,7 @@ describe('M03 case envelope and the shared problem board, which puts a plain pro
       expect(openingFor(id).start).toEqual(startCase);
     }
   });
-  it('an envelope is never a problem id there', () => {
+  it('an envelope is never a problem id', () => {
     for (const c of all) {
       const payload = encodeCase(c);
       expect(payload.startsWith('eyJ')).toBe(true); // base64url of a JSON object always starts this way

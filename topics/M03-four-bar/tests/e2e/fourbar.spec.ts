@@ -42,7 +42,7 @@ test('M03 a limited input stops at its limit and says so; More shows the length 
   await expect(page.getByTestId('fb-pq')).toHaveText('60 + 70 = 130 mm');
   await expect(page.getByTestId('fb-class')).toHaveText('double-rocker');
   await page.getByLabel('Change the lengths').selectOption('rocking');
-  await expect(page.getByTestId('fb-class')).toHaveText('not Grashof: all links rock');
+  await expect(page.getByTestId('fb-class')).toHaveText('all links rock (triple-rocker)');
   await expect(page.getByTestId('fb-sl')).toHaveText('40 + 80 = 120 mm');
 });
 test('M03 Play turns the crank, and a hidden tab is not needed to pause it',async({page})=>{
@@ -118,4 +118,64 @@ test('M03 Assessment: a right answer is counted and a changed answer is not',asy
   await expect(page.getByTestId('fb-outcome-2')).toHaveText('1 of 2 right');
   await card.getByRole('textbox').fill('131');
   await expect(page.getByTestId('fb-count')).toHaveText('0 of 8 questions right');
+});
+test('M03 40, 60, 60, 80 mm: Play stops where the links line up, and "Carry on the other way" goes on in the other shape',async({page})=>{
+  if(mode!=='preview')return;
+  await page.getByText('More',{exact:true}).click();
+  await page.getByLabel('Change the lengths').selectOption('change');
+  await page.getByLabel('Fixed link',{exact:true}).selectOption('4');
+  const handle=page.getByLabel('Handle: input angle'),other=page.getByRole('button',{name:'Carry on the other way'}),shape=page.getByTestId('fb-shape');
+  await expect(other).toHaveCount(0);
+  await handle.fill('165');
+  await page.getByRole('button',{name:'Play'}).click();
+  await expect(other).toBeVisible();
+  await expect(handle).toHaveValue('180');
+  await expect(page.getByTestId('observation')).toContainText('two ways on');
+  const box=(await other.boundingBox())!;
+  expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+  await other.click();
+  await expect(shape).toHaveText('the other shape');
+  await expect(handle).toBeFocused();
+  await expect.poll(async()=>+(await handle.inputValue())).toBeGreaterThan(185);
+  await page.getByRole('button',{name:'Reset'}).click();
+  await expect(shape).toHaveText('the opening shape');
+  // The keyboard reaches the pose, is stopped there, and a new press goes on.
+  await handle.fill('179');await handle.press('ArrowRight');await expect(handle).toHaveValue('180');
+  await handle.press('ArrowRight');await expect(handle).toHaveValue('181');
+});
+test('M03 text contrast is at least 4.5 to 1 in both themes: station panel, Experiment, Recap names and marking rule',async({page,browserName})=>{
+  if(mode!=='preview'||browserName!=='chromium')return;
+  test.setTimeout(120000);
+  const places:[string,string][]=[['experiment?sub=plant','.plant-panel'],['experiment','.try-fourbar'],['summary','[data-testid="fb-names"]'],['solve','[data-testid="fb-accuracy"]']];
+  await page.setViewportSize({width:1280,height:800});
+  for(const theme of ['light','dark'])for(const [path,selector] of places){
+    await page.goto(`/Theory-of-machines/#/lab/M03/${path}`);
+    await expect(page.locator(selector).first()).toBeVisible({timeout:30000});
+    await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
+    if(path==='experiment'){await page.getByText('More',{exact:true}).click();await page.getByLabel('Change the lengths').selectOption('change');await page.getByLabel('Handle: input angle').press('ArrowRight');}
+    await page.waitForTimeout(400); // colour transitions
+    const got=await page.locator(selector).first().evaluate(root=>{
+      type C=[number,number,number,number];
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const g=canvas.getContext('2d',{willReadFrequently:true})!;
+      const read=(css:string):C=>{g.clearRect(0,0,1,1);g.fillStyle=css;g.fillRect(0,0,1,1);const d=g.getImageData(0,0,1,1).data;return [d[0]!,d[1]!,d[2]!,d[3]!/255];};
+      const over=(top:C,under:C):C=>[0,1,2].map(i=>top[i]!*top[3]+under[i]!*(1-top[3])).concat(1) as C;
+      const lum=(c:C)=>{const f=(v:number)=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);};
+      const backs=(el:Element):C[]=>{ // what is behind the text; where nothing solid is found (the panel over the 3D stage), the worst of black and white
+        const stack:C[]=[];
+        for(let e:Element|null=el;e;e=e.parentElement){const c=read(getComputedStyle(e).backgroundColor);if(c[3]>0)stack.push(c);if(c[3]>.99)break;}
+        const base:C[]=stack.length&&stack[stack.length-1]![3]>.99?[stack.pop()!]:[[0,0,0,1],[255,255,255,1]];
+        return base.map(b=>stack.reduceRight((under,top)=>over(top,under),b));
+      };
+      const out:{text:string;ratio:number}[]=[],walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      for(let n=walk.nextNode();n;n=walk.nextNode()){
+        const el=n.parentElement!,text=n.textContent!.trim();
+        if(!text||el.closest('svg,option,script,style,[aria-disabled="true"],:disabled')||!el.getClientRects().length)continue;
+        const back=backs(el),front=read(getComputedStyle(el).color);
+        out.push({text:text.slice(0,40),ratio:Math.min(...back.map(b=>{const [x,y]=[lum(over(front,b)),lum(b)];return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}))});
+      }
+      return out;
+    });
+    expect(got.length,`${theme} ${path}`).toBeGreaterThan(0);
+    expect(got.filter(x=>x.ratio<4.5),`${theme} ${path}`).toEqual([]);
+  }
 });

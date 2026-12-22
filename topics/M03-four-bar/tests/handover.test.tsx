@@ -6,7 +6,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { RouterProvider, createMemoryRouter, useSearchParams } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Plant from '../Plant';
-import { CASE_CAP, caseFor, encodeCase, experimentPathFor, lengthSets, openingFor, startCase, stationCase, stationExperimentPath } from '../experimentCase';
+import { CASE_CAP, caseFor, encodeCase, experimentPathFor, lengthSets, linkName, openingFor, startCase, stationCase, stationExperimentPath } from '../experimentCase';
 import { TryFourBar, inputOf } from '../TryFourBar';
 import { roles, runOf } from '../model';
 import { BEAM_MM, FRAME_MM, ROD_MM, START_CRANK, inputOf as stationInput } from '../station';
@@ -151,7 +151,7 @@ describe('M03 station to Experiment hand-over (audit A-19)', () => {
       const { view } = openAt(experimentPathFor({ setId: set.id, ground }));
       expect(setChoice()).toBe(set.id);
       expect(fixedLink().value).toBe(String(ground));
-      expect(shownOption()).toBe(`Fixed link: ${set.mm[ground - 1]} mm`);
+      expect(shownOption()).toBe(`Fixed link: ${linkName(set.mm, ground - 1)}`);
       expect(note()).toBeNull();
       expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy(); // paused
       view.unmount();
