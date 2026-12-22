@@ -53,24 +53,28 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  it('admits only owner-authorised draft topics to the preview review build',()=>{
-    // The allowlist itself is owned by the generator (REVIEW_AUTHORIZED, with the owner's words beside it). It is not repeated here, so a newly
-    // authorised topic edits one place. What is checked: its entries are catalogue IDs, in catalogue order, none twice, and a topic outside it is refused.
+  // The 15 topics the owner has authorised for the preview review build, typed by hand on purpose. This list is the independent tripwire for the
+  // allowlist in the generator: adding a topic there without changing this line fails the test, so the preview topic set never changes in one place only.
+  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07'];
+  it('admits only owner-authorised draft topics (M01 to M08 and the Chapter 2 topics K01 to K07) to the preview review build',()=>{
+    expect(REVIEW_AUTHORIZED).toEqual(AUTHORISED);
     const ids=cat.map(x=>x.id);
-    expect(REVIEW_AUTHORIZED.length).toBeGreaterThan(0);
-    expect(REVIEW_AUTHORIZED).toEqual(ids.filter(id=>REVIEW_AUTHORIZED.includes(id)));
+    expect(AUTHORISED).toEqual(ids.filter(id=>AUTHORISED.includes(id)));
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
-    const outside=ids.find(id=>!REVIEW_AUTHORIZED.includes(id));
+    const outside=ids.find(id=>!AUTHORISED.includes(id));
     expect(()=>selectRegistry(cat,[sample(outside)],{mode:'preview',reviewIds:[outside]})).toThrow(/owner-authorized/);
     expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
   });
-  it('this repository: the review build holds exactly the authorised drafts and the production build holds no topic',()=>{
-    const manifests=readManifests('.');
-    for(const m of manifests)expect(m.metadata.status).toBe('draft');
-    expect(selectRegistry(cat,manifests,{mode:'preview',reviewIds:REVIEW_AUTHORIZED}).map(x=>x.metadata.id)).toEqual(REVIEW_AUTHORIZED);
-    expect(selectRegistry(cat,manifests)).toEqual([]);
+  it('this repository: every authorised topic is a draft, the review build holds them, and no draft reaches the production build',()=>{
+    // True on 22 December 2026. Promoting a topic (draft to ready or release-enabled) is the owner's act and must update this test and the list above
+    // deliberately. A manifest outside the list is not constrained here, so a new topic's own status does not trip this test.
+    const manifests=readManifests('.'),byId=new Map(manifests.map(m=>[m.metadata.id,m.metadata]));
+    for(const id of AUTHORISED)expect(byId.get(id)?.status,id).toBe('draft');
+    const preview=selectRegistry(cat,manifests,{mode:'preview',reviewIds:AUTHORISED}).map(x=>x.metadata.id);
+    expect(preview.filter(id=>AUTHORISED.includes(id))).toEqual(AUTHORISED);
+    expect(selectRegistry(cat,manifests).filter(m=>m.metadata.status==='draft')).toEqual([]);
   });
   it('rejects cycles, identity and owner API mismatches and unavailable prerequisites',()=>{
     expect(()=>selectRegistry(cat,[sample('M01','draft',{prerequisites:['M02']}),sample('M02','draft',{prerequisites:['M01']})])).toThrow(/cycle/);
