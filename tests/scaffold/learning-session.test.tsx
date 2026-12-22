@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AssessmentPage, SolvePage, resetLearningSession } from '../../src/shared/learning/Learning';
+import { diagram } from '../../src/shared/learning/drawing';
 import type { Problem } from '../../src/shared/learning/types';
 
 // Codex finding on PR 84: answers were lost when the learner opened another section and came back (master U8).
@@ -51,5 +52,21 @@ describe('learning session (answers survive leaving the section)', () => {
     a.unmount(); resetLearningSession();
     render(<AssessmentPage title="X" items={[item]} />);
     expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('');
+  });
+});
+
+const drawing = diagram('m/s', ['b', [1, 0], 'Draw it to the right.']);
+const drawnItem: Problem = { ...item, id: 'X01-T2', diagram: drawing };
+
+describe('the line about checked drawings (OW-35)', () => {
+  it('is left out when no question has a drawing, and the count of right answers stays', () => {
+    render(<AssessmentPage title="X" items={[item]} />);
+    expect(screen.queryByTestId('lrn-parts')).toBeNull();
+    expect(screen.queryByText(/Checked drawings/)).toBeNull();
+    expect(screen.getByTestId('lrn-count').textContent).toBe('0 of 1 right so far');
+  });
+  it('counts only the questions with a drawing when there is one', () => {
+    render(<AssessmentPage title="X" items={[item, drawnItem]} />);
+    expect(screen.getByTestId('lrn-parts').textContent).toBe('Correct answer sets 0/2 · Checked drawings 0/1');
   });
 });

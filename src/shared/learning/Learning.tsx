@@ -107,7 +107,7 @@ export function AssessmentPage({ title, items, note }: { title: string; items: r
     <p className="lrn-lead">Try every question on {title}. You can change an answer and check again as often as you like. Nothing is saved.</p>
     {note ? <p className="lrn-note" data-testid="lrn-note">{note}</p> : null}
     <p className="lrn-count" role="status" data-testid="lrn-count">{right.length} of {items.length} right so far</p>
-    <p data-testid="lrn-parts">Correct answer sets {answers.length}/{items.length} · Checked drawings {checked.length}/{boards.length}</p>
+    {boards.length > 0 && <p data-testid="lrn-parts">Correct answer sets {answers.length}/{items.length} · Checked drawings {checked.length}/{boards.length}</p>}
     <div className="lrn-items">{items.map((p, i) => <ProblemCard key={p.id} p={p} number={i + 1} onResult={report} />)}</div>
   </div>;
 }
