@@ -297,12 +297,12 @@ def free_case(tag, m, k, x0, v0, times=(), speed_at=None, label=("x", "m", "v", 
         xb, vb = b_state(m, k, x0, v0, 0.37 * Tn)
         Xe = math.sqrt((k * xb * xb + m * vb * vb) / k)
         note("amplitude: hypot (A) / energy of route B state (B)", X, Xe, X, tag)
-        P("    v0/wn=%s m  X=%s m  psi=%s rad = %s deg  first +X at t=%s s (S: %s s)"
-          % (F(v0 / wn), F(X), F(psi), F(psi / DEG), F(tpk), F(tpk_b)))
+        P("    %s/wn=%s %s  X=%s %s  psi=%s rad = %s deg  first +X at t=%s s (S: %s s)"
+          % (names[3], F(v0 / wn), label[1], F(X), label[1], F(psi), F(psi / DEG), F(tpk), F(tpk_b)))
     else:
         P("    X=0: the mass stays at rest; psi and the first peak are not defined")
-    P("    vmax=wn X=%s m/s  amax=wn^2 X=%s m/s2  E=k X^2/2=%s J  (start: %s J)"
-      % (F(wn * X), F(wn * wn * X), F(E), F(0.5 * k * x0 * x0 + 0.5 * m * v0 * v0)))
+    P("    vmax=wn X=%s %s  amax=wn^2 X=%s %s2  E=%s X^2/2=%s J  (start: %s J)"
+      % (F(wn * X), label[3], F(wn * wn * X), label[3], names[1], F(E), F(0.5 * k * x0 * x0 + 0.5 * m * v0 * v0)))
     if label[0] == "x":
         P("    if hung vertically: d_st = m g / k = %s m" % F(m * G0 / k))
     for t in times:

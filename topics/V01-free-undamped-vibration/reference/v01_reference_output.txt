@@ -66,8 +66,8 @@ SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2.
     Jp=2.03575203952619e-09 m4 (Q: 2.03575203952619e-09)  kt=G Jp/L=271.433605270158 N.m/rad
 [V01-P003] J=0.06 kt=271.433605270158 theta0=0.0523598775598299 omega0=0 (SI)
     wn=67.2598945967752 rad/s  fn=10.7047446969166 Hz  Tn=0.0934165202732988 s   (C: timed period 0.0934165202732987 s)
-    v0/wn=0 m  X=0.0523598775598299 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
-    vmax=wn X=3.52171984577421 m/s  amax=wn^2 X=236.870505626145 m/s2  E=k X^2/2=0.372075320163598 J  (start: 0.372075320163598 J)
+    omega0/wn=0 rad  X=0.0523598775598299 rad  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=3.52171984577421 rad/s  amax=wn^2 X=236.870505626145 rad/s2  E=kt X^2/2=0.372075320163598 J  (start: 0.372075320163598 J)
     t=0.005 s: theta=0.0494267968988954 rad (B 0.0494267968988954)  omega=-1.16215391169217 rad/s (B -1.16215391169217)  spring E=0.331557268729756 J  motion E=0.0405180514338423 J
     t=0.01 s: theta=0.0409561638649465 rad (B 0.0409561638649465)  omega=-2.19410541183291 rad/s (B -2.19410541183291)  spring E=0.227652363416564 J  motion E=0.144422956747034 J
     angle after 0.005 s = 2.83194685715701 deg; after 0.010 s = 2.34661533450764 deg
@@ -89,8 +89,8 @@ SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2.
     Jp=1.5707963267949e-08 m4 (Q: 1.5707963267949e-08)  kt=2513.27412287183 N.m/rad
 [V01-P006] J=0.25 kt=2513.27412287183 theta0=0.0349065850398866 omega0=0 (SI)
     wn=100.26513098524 rad/s  fn=15.9576912160573 Hz  Tn=0.062665706865775 s   (C: timed period 0.062665706865775 s)
-    v0/wn=0 m  X=0.0349065850398866 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
-    vmax=wn X=3.49991332127165 m/s  amax=wn^2 X=350.919267594288 m/s2  E=k X^2/2=1.53117415705184 J  (start: 1.53117415705184 J)
+    omega0/wn=0 rad  X=0.0349065850398866 rad  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=3.49991332127165 rad/s  amax=wn^2 X=350.919267594288 rad/s2  E=kt X^2/2=1.53117415705184 J  (start: 1.53117415705184 J)
     t=0.01 s: theta=0.0187821655881395 rad (B 0.0187821655881386)  omega=-2.95007880892918 rad/s (B -2.95007880892904)  spring E=0.44330353469022 J  motion E=1.08787062236162 J
     angle after 0.01 s = 1.07613881831624 deg; greatest angular speed 3.49991332127165 rad/s
 -- V01-P007 (plan V01-P3): a motor settles 2.5 mm on its mounts
