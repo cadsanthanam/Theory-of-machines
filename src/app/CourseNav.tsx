@@ -3,9 +3,25 @@ import { useEffect,useId,useState } from 'react';
 import { listRecords } from '../shared/review-notebook';
 import { Link } from 'react-router-dom';
 import { catalogue,filterTopics,groupTopics,topicPath,topicStatus } from './course-view';
+import { inspectRecord } from './notebook-adapters';
 import { firstStationPath,plantMapPath } from './plant-visit';
 import type { BuildInfo } from './build-info';
 import type { CatalogueEntry } from '../shared/catalogue';
+
+// The sidebar ring counts assessment questions answered correctly, never topic completion. Only M01 has a ring so far, and the
+// topic does not yet publish its question count, so the total is stated here once.
+const ring={topicId:'M01',questions:8} as const;
+// Credit comes only from the topic's own validator, the same path the notebook uses (master E1, S3). A historical, stale,
+// tampered or unreadable record, or one this build cannot validate, earns nothing.
+async function correctQuestions(topicId:string):Promise<number>{
+  const title=catalogue.find(t=>t.id===topicId)?.title,ids=new Set<number>();
+  for(const record of await listRecords()){
+    if(record.kind!=='attempt'||record.topic!==title)continue;
+    try{const detail=await inspectRecord(record);if(!detail.historical&&detail.correctQuestion!==undefined)ids.add(detail.correctQuestion);}
+    catch{/* Unverified record: kept in the notebook, never credited. */}
+  }
+  return ids.size;
+}
 
 interface NavProps {
   mode:BuildInfo['mode'];
@@ -20,11 +36,14 @@ export function CourseNav({mode,activeId,showAll=false,onNavigate}:NavProps){
   const [correct,setCorrect]=useState(0);
   const activeFamily=catalogue.find(t=>t.id===activeId)?.family;
   useEffect(()=>{if(!showAll&&activeFamily)setOverrides(old=>({...old,[activeFamily]:true}));},[activeFamily,showAll]);
-  useEffect(()=>{if(showAll||mode!=='preview'||typeof indexedDB==='undefined')return;let mounted=true;const refresh=()=>{void listRecords().then(records=>{const ids=new Set<number>();for(const r of records){if(r.kind!=='attempt'||r.topic!=='Links, joints and constrained motion'||!r.data||typeof r.data!=='object')continue;const d=r.data as {question?:number;correct?:boolean;modelVersion?:string;contentVersion?:string};if(d.correct===true&&d.modelVersion==='0.1.0'&&d.contentVersion==='0.1.0'&&typeof d.question==='number'&&Number.isInteger(d.question)&&d.question>=1&&d.question<=8)ids.add(d.question);}if(mounted)setCorrect(ids.size);}).catch(()=>{if(mounted)setCorrect(0);});};refresh();window.addEventListener('tomm-notebook-changed',refresh);return()=>{mounted=false;window.removeEventListener('tomm-notebook-changed',refresh);};},[mode,showAll]);
+  useEffect(()=>{if(showAll||mode!=='preview'||typeof indexedDB==='undefined')return;let mounted=true,request=0;
+    // Only the latest recount may update the ring; a slower earlier one is discarded. A storage failure shows zero.
+    const refresh=()=>{const mine=++request,settle=(n:number)=>{if(mounted&&mine===request)setCorrect(n);};correctQuestions(ring.topicId).then(settle,()=>settle(0));};
+    refresh();window.addEventListener('tomm-notebook-changed',refresh);return()=>{mounted=false;window.removeEventListener('tomm-notebook-changed',refresh);};},[mode,showAll]);
   const id=useId(),matched=filterTopics(query);
   const item=(topic:CatalogueEntry)=><li key={topic.id}>
     <Link to={topicPath(topic.id)} onClick={onNavigate} aria-current={activeId===topic.id?'true':undefined} data-topic-id={topic.id}>
-      {!showAll&&mode==='preview'&&topic.id==='M01'&&<span className="topic-progress" title={correct+' of 8 questions answered correctly; not topic completion'} aria-label={correct+' of 8 questions answered correctly'}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--control-border)" strokeWidth="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray={(correct/8*44)+' 44'} transform="rotate(-90 10 10)"/></svg></span>}<span className="topic-link-text">{topic.title}{showAll&&<small className={topicStatus(topic,mode)==='Preview'?'status-preview':'status-planned'}>{topicStatus(topic,mode)}</small>}</span>
+      {!showAll&&mode==='preview'&&topic.id===ring.topicId&&<span className="topic-progress" title={correct+' of '+ring.questions+' questions answered correctly; not topic completion'} aria-label={correct+' of '+ring.questions+' questions answered correctly'}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--control-border)" strokeWidth="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray={(correct/ring.questions*44)+' 44'} transform="rotate(-90 10 10)"/></svg></span>}<span className="topic-link-text">{topic.title}{showAll&&<small className={topicStatus(topic,mode)==='Preview'?'status-preview':'status-planned'}>{topicStatus(topic,mode)}</small>}</span>
     </Link>
   </li>;
   return <div className="course-list">
