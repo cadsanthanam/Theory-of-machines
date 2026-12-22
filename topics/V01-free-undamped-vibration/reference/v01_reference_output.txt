@@ -232,3 +232,18 @@ SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2.
   time of first leftmost point: Tn/4 (A) / search on route B (S)                               1.28e-08  (V01-P104)
   equal-energy position: X/sqrt 2 (A) / search on route B (S)                                  2.20e-15  (V01-P108)
   negative stiffness: cosh closed form (A) / RK4 (C)                                           5.72e-15  (t=0.1 s)
+====================================================================================================
+9. QUERY AT THE END OF THE TIME DOMAIN (V01-F14): preset rig, t = 60 s
+    x(60 s) = 0.0199219164503761 m (B 0.0199219164504743 m, differs by 4.91e-12 of X)  v(60 s) = 0.0353114425886905 m/s (B 0.0353114425888977 m/s, differs by 5.18e-13 of wn X)
+====================================================================================================
+10. INTERMEDIATE VALUES OF THE WORKED STEPS (section 3.4 of the SSOT)
+    V01-P001 t=0.05 s    wn t=1.5 rad  cos=0.0707372016677029  sin=0.997494986604054
+    V01-P005 t=0.10 s    wn t=2.5 rad  cos=-0.801143615546934  sin=0.598472144103956
+    V01-P003 t=0.005 s   wn t=0.336299472983876 rad  cos=0.943982285719003  sin=0.329996127626865
+    V01-P003 t=0.010 s   wn t=0.672598945967752 rad  cos=0.782205111502548  sin=0.623020997671256
+    V01-P006 t=0.01 s    wn t=1.0026513098524 rad  cos=0.53806940915812  sin=0.842900534421608
+    V01-P103 t=0.08 s    wn t=2.4 rad  cos=-0.737393715541245  sin=0.675463180551151
+    V01-P104 t=0.03 s    wn t=1.2 rad  cos=0.362357754476674  sin=0.932039085967226
+    V01-P001 velocity terms at 0.05 s: -x0 wn sin=-0.239398796784973 m/s  v0 cos=-0.0318317407504663 m/s
+    V01-P005 velocity terms at 0.10 s: -x0 wn sin=0.104732625218192 m/s  v0 cos=-0.48068616932816 m/s
+    V01-P001 energy at the start: spring 0.144 J, motion 0.50625 J

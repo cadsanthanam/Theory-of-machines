@@ -630,3 +630,24 @@ if __name__ == "__main__":
     for q in ORDER:
         d, where = WORST[q]
         P("  %-92s %.2e  (%s)" % (q, d, where))
+
+    # -----------------------------------------------------------------------------------------
+    head("9. QUERY AT THE END OF THE TIME DOMAIN (V01-F14): preset rig, t = 60 s")
+    xa, va = a_state(2.5, 1000.0, 0.020, 0.0, 60.0)
+    xb, vb = b_state(2.5, 1000.0, 0.020, 0.0, 60.0)
+    P("    x(60 s) = %s m (B %s m, differs by %.2e of X)  v(60 s) = %s m/s (B %s m/s, differs by %.2e of wn X)"
+      % (F(xa), F(xb), abs(xa - xb) / 0.020, F(va), F(vb), abs(va - vb) / 0.4))
+
+    # -----------------------------------------------------------------------------------------
+    head("10. INTERMEDIATE VALUES OF THE WORKED STEPS (section 3.4 of the SSOT)")
+    for tag, w, t in (("V01-P001 t=0.05 s", 30.0, 0.05), ("V01-P005 t=0.10 s", 25.0, 0.10),
+                      ("V01-P003 t=0.005 s", math.sqrt(80e9 * a_polar(0.012) / 0.6 / 0.06), 0.005),
+                      ("V01-P003 t=0.010 s", math.sqrt(80e9 * a_polar(0.012) / 0.6 / 0.06), 0.010),
+                      ("V01-P006 t=0.01 s", math.sqrt(80e9 * a_polar(0.02) / 0.5 / 0.25), 0.01),
+                      ("V01-P103 t=0.08 s", 30.0, 0.08), ("V01-P104 t=0.03 s", 40.0, 0.03)):
+        P("    %-20s wn t=%s rad  cos=%s  sin=%s" % (tag, F(w * t), F(math.cos(w * t)), F(math.sin(w * t))))
+    P("    V01-P001 velocity terms at 0.05 s: -x0 wn sin=%s m/s  v0 cos=%s m/s"
+      % (F(-0.008 * 30.0 * math.sin(1.5)), F(-0.45 * math.cos(1.5))))
+    P("    V01-P005 velocity terms at 0.10 s: -x0 wn sin=%s m/s  v0 cos=%s m/s"
+      % (F(0.007 * 25.0 * math.sin(2.5)), F(0.6 * math.cos(2.5))))
+    P("    V01-P001 energy at the start: spring %s J, motion %s J" % (F(0.5 * 4500 * 0.008 ** 2), F(0.5 * 5 * 0.45 ** 2)))
