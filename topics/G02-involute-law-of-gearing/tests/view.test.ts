@@ -102,6 +102,24 @@ describe('sentences', () => {
     expect(view.spreadAnswers(meshOf(s), meshOf(far), view.NO_GUESS)[2]).toBe('The length of contact rises.');
     expect(view.cutShort(meshOf(s))).toContain('the driven gear reach past N1, and the tips of the driver reach past N2'); expect(view.cutShort(meshOf(START))).toBe('');
   });
+  it('where the length of contact does not fall, the page says why; the reason is in the geometry of the two shaft positions', () => {
+    let rises = 0, stays = 0, silent = 0;
+    for (const phiDeg of view.PRESSURE_ANGLES) for (const z1 of [12, 13, 14, 17, 25, 45, 60]) for (const z2 of [12, 13, 17, 32, 45, 120]) for (const extraMm of [0, 0.5, 1, 1.5, 2, 4]) {
+      const s = at({ z1, z2, phiDeg, extraMm }), a = meshOf({ ...s, extraMm: 0 }), b = meshOf(s), why = view.lengthReason(a, b), rb = (z: number) => 2 * z * Math.cos(phiDeg * DEG), ra = (z: number) => 2 * z + 4;
+      // The length again from the two triangles, without the model's own limits.
+      const length = (c: number) => { const t = Math.sqrt((c / (rb(z1) + rb(z2))) ** 2 - 1), l1 = Math.sqrt(ra(z1) ** 2 - rb(z1) ** 2), l2 = Math.sqrt(ra(z2) ** 2 - rb(z2) ** 2), all = (rb(z1) + rb(z2)) * t; return { n: Math.min(l1, all) + Math.min(l2, all) - all, past1: l2 > all, past2: l1 > all }; };
+      const p = length(2 * (z1 + z2)), q = length(2 * (z1 + z2) + extraMm), change = extraMm === 0 ? 0 : q.n - p.n;
+      expect(1000 * b.engagedLength_m).toBeCloseTo(q.n, 8);
+      if (extraMm === 0 || change < -1e-7) { expect(why).toBe(''); silent++; }
+      else if (change > 1e-7) { expect(p.past1 && p.past2).toBe(true); expect(why).toContain('past both N1 and N2 at the standard distance'); rises++; }
+      else { expect(q.past1 !== q.past2).toBe(true); expect(why).toContain('past one end of the line of action'); stays++; }
+      if (!p.past1 && !p.past2 && extraMm > 0) expect(change).toBeLessThan(0); // the rule of the lesson, with its condition
+    }
+    expect(Math.min(rises, stays, silent)).toBeGreaterThan(20);
+    // 12 and 12 teeth, 2 mm apart: the tips no longer reach N1 or N2, so the other note is gone and only this one explains the rise.
+    const few = at({ z1: 12, z2: 12, phiDeg: 14.5 }), far = { ...few, extraMm: 2 };
+    expect(view.cutShort(meshOf(far))).toBe(''); expect(view.lengthReason(meshOf(few), meshOf(far))).not.toBe('');
+  });
   it('hand-over: long enough, exactly at the limit and too short', () => {
     expect(view.handOver(START)).toContain('longer than one base pitch');
     const limit = ref.cases.find((c) => c.id === 'G02-L1')!.inputs as unknown as { centreDistance_m: number };
@@ -124,12 +142,22 @@ describe('build a flank', () => {
   it('a wrong string is drawn as asked and explained', () => {
     const said = (sizes: (number | string)[], way: build.WayId = 'back') => { const v = build.check(lay(sizes, way).present); expect(v.right).toBe(false); return v.text; };
     expect(said([10.47], 'out')).toContain('at right angles to the radius'); expect(said([10.47], 'on')).toContain('points back towards S');
-    expect(said([15])).toContain('used in degrees'); expect(said([arcs[0]!, arcs[1]!, 80 * Math.sin(22.5 * DEG), 80 * Math.sin(30 * DEG)])).toMatch(/at 60°.*straight line from S to T/); expect(said([20])).toContain('as long as the arc');
+    expect(said([15])).toContain('used in degrees'); expect(said([arcs[0]!, arcs[1]!, 80 * Math.sin(22.5 * DEG), 80 * Math.sin(30 * DEG)])).toMatch(/at 45°.*straight line from S to T/); expect(said([20])).toContain('as long as the arc');
     const p = build.drawnPoint(lay([30], 'out').present, 0)!; expect(Math.hypot(...p)).toBeCloseTo(70, 9);
+  });
+  it('refuses the value of every named slip at every radius, and names it', () => {
+    content.build.forEach((r, i) => {
+      const before = arcs.slice(0, i).map((x) => x.toFixed(2)), verdict = (x: string, way: build.WayId = 'back') => { const h = before.length ? lay(before) : build.begin(), d = build.drawString(h, way, x); return 'error' in d ? d.error : build.check(d.history.present).text; };
+      expect(verdict((80 * Math.sin((r.deg * DEG) / 2)).toFixed(2)), `chord at ${r.deg}`).toContain('straight line from S to T');
+      expect(verdict(String(40 * r.deg)), `degrees at ${r.deg}`).toContain('used in degrees'); expect(verdict(String(r.deg)), `angle at ${r.deg}`).toContain('used in degrees');
+      expect(verdict(r.string.toFixed(2), 'out')).toContain('at right angles to the radius'); expect(verdict(r.string.toFixed(2), 'on')).toContain('points back towards S');
+      for (const x of [r.string.toFixed(1), r.string.toFixed(2), ((40 * r.deg * 3.14) / 180).toFixed(1), ((40 * r.deg * 22) / 7 / 180).toFixed(2)]) expect(verdict(x), `right at ${r.deg}: ${x}`).toMatch(/^Right/);
+      expect(verdict((r.string + 0.6).toFixed(2))).toContain('one decimal place');
+    });
   });
   it('asks for a direction and a length, and can undo and redo', () => {
     expect(build.drawString(build.begin(), null, '10')).toEqual({ error: 'Choose a direction for the string.' });
-    for (const x of ['', 'ten', '0', '-4', '101']) expect(build.drawString(build.begin(), 'back', x)).toEqual({ error: 'Type the length in millimetres, from 0 to 100.' });
+    for (const x of ['', 'ten', '0', '-4', '101']) expect(build.drawString(build.begin(), 'back', x)).toEqual({ error: 'Type the length in millimetres: more than 0, and at most 100.' });
     const h = lay([10.47, 5]), back = undo(h); expect(back.present.items).toHaveLength(1); expect(build.check(back.present)).toEqual({ right: true, text: 'Right so far: 1 of 6 points.' }); expect(redo(back).present.items).toHaveLength(2);
     expect(build.describe(build.begin().present)).toBe('No string is drawn yet.'); expect(build.describe(back.present)).toContain('at 15° ending at x 41.3');
   });

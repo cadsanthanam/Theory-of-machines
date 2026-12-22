@@ -49,7 +49,7 @@ function LettersFigure() {
     <line x1={box.x} x2={box.x + box.width} y1={0} y2={0} stroke="var(--text)" strokeWidth={1.8 * u} />
     <line x1={end(-top / u2[1])[0]} y1={top} x2={end(top / u2[1])[0]} y2={-top} stroke="var(--text)" strokeWidth={1.8 * u} />
     <line x1={P[0]} x2={P[0]} y1={top} y2={-top} stroke="var(--text)" strokeWidth={1.8 * u} />
-    <Letter at={[box.x + box.width - 14 * u, 0]} dy={-8} u={u}>1</Letter><Letter at={end(top / u2[1])} dx={12} dy={-4} u={u}>2</Letter><Letter at={[P[0], top]} dx={-12} dy={-4} u={u}>3</Letter>
+    <Letter at={[box.x + box.width - 14 * u, 0]} dy={-8} u={u}>1</Letter><Letter at={end(top / u2[1])} dx={15} dy={10} u={u}>2</Letter><Letter at={[P[0], top]} dx={-12} dy={10} u={u}>3</Letter>
     {(Object.keys(LETTERS) as LetterId[]).map((k) => <g key={k}><Dot at={where[k]} u={u} colour="var(--marker)" /><Letter at={where[k]} dx={k === 'B' ? -16 : 20} dy={k === 'C' ? 20 : k === 'D' ? 12 : 6} u={u}>{k}</Letter></g>)}
   </MeshRig>}</Stage></Figure>;
 }
@@ -58,7 +58,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   string: <StringFigure caption="The arc from S to T has become the straight string from T to A." />,
   triangle: <TriangleFigure caption="The string is at right angles to the radius OT. This triangle gives every formula of a point." />,
   law: <MeshFigure s={START} turnDeg={0} zoom="whole" caption="The line of push crosses the line between the shafts at the pitch point P. Dotted: base circles." says="Two gears in mesh. A sloping line touches both base circles and crosses the line between the shafts at the pitch point P." />,
-  contact: <MeshFigure s={START} turnDeg={6} zoom="close" caption="The driver, on the left, turns anticlockwise. The arrow is the push at the contact point." says="Close view of two teeth in contact on the line of action, a little after the pitch point P. The thick part of the line runs from the first contact to the last contact." />,
+  contact: <MeshFigure s={START} turnDeg={11} zoom="close" caption="The driver, on the left, turns anticlockwise. The arrow is the push at the contact point." says="Close view of two teeth in contact on the line of action, after the pitch point P. The thick part of the line runs from the first contact to the last contact." />,
   spread: <div className="gear-figures">{[0, 1.5].map((x) => <MeshFigure key={x} s={spreadBy(x)} turnDeg={0} zoom="close" caption={x ? `Shafts ${x} mm further apart: the thick part is shorter.` : 'Standard distance.'} says={`Close view of the teeth with ${x ? `the shafts ${x} mm further apart` : 'the shafts at the standard distance'}. The part of the line that the teeth use is ${fig(1000 * meshOf(spreadBy(x)).engagedLength_m, 1)} mm long.`} />)}</div>,
   partBuilt: <PartBuiltFigure />,
   letters: <LettersFigure />,

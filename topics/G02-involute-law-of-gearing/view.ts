@@ -84,7 +84,7 @@ export function stringFigures(v: StringView): readonly (readonly [string, string
   const p = pointOf(v.baseMm, v.rollRad);
   return [
     ['Arc that the string has left', mmText(p.stringLength_m)], ['Straight string, from T to A', fig(measuredString(v), 2) + ' mm'],
-    ['Distance of A from the centre O', mmText(p.radius_m)], ['Pressure angle at A', degText(p.pressureAngleAtPoint_rad)],
+    ['Distance of A from the centre O', mmText(p.radius_m)], ['Pressure angle at A, between the curve and the line OA', degText(p.pressureAngleAtPoint_rad)],
   ];
 }
 /** Turn that brings the lower side of tooth 0 of the driver onto the curve: half the angle of a tooth at the base circle, π/2z + inv φ. */
@@ -163,6 +163,14 @@ export type SpreadGuess = Readonly<Record<AskKey, Change | null>>;
 export const NO_GUESS: SpreadGuess = { ratio: null, angle: null, length: null };
 /** What the change of centre distance did, each beside the guess. */
 export const spreadAnswers = (from: MeshData, to: MeshData, guess: SpreadGuess): readonly string[] => SPREAD_ASKS.map(({ key, asks, of }) => `${asks} ${changeOf(of(from), of(to))}.${guess[key] ? ` You guessed: ${guess[key]}.` : ''}`);
+/** Why the contact did not get shorter, where it did not. That needs a tip past N1 or N2 at the standard distance, which the picture no longer shows. */
+export function lengthReason(from: MeshData, to: MeshData): string {
+  const change = changeOf(from.engagedLength_m, to.engagedLength_m);
+  if (from.centres === to.centres || change === 'falls') return '';
+  return change === 'rises'
+    ? 'In most pairs the length of contact falls. Here the tips reached past both N1 and N2 at the standard distance, so contact used the whole line from N1 to N2. That line grows when the shafts move apart.'
+    : 'In most pairs the length of contact falls. Here a tip reaches past one end of the line of action, so contact uses one tooth from its base circle to its tip. That length does not depend on the distance between the shafts.';
+}
 export const spreadRows = (from: MeshData, to: MeshData): readonly (readonly [string, string, string])[] => {
   const row = (name: string, f: (d: MeshData) => string) => [name, f(from), f(to)] as const;
   return [row('ω2/ω1', (d) => fig(d.omega2OverOmega1, 3)), row('Pressure angle in use', (d) => degText(d.operatingPressureAngle_rad)), row('Pitch point, from the driver’s shaft', (d) => mmText(d.pitchPointX_m)), row('Length of contact', (d) => mmText(d.engagedLength_m)), row('Base pitch', (d) => mmText(d.basePitch_m)), row('Length of contact ÷ base pitch', (d) => fig(pitchesOf(d), 3))];

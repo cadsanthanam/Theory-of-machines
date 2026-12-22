@@ -98,6 +98,27 @@ describe('questions and feedback', () => {
       for (const says of [advice.otherwise, ...advice.slips.map((s) => s.says)]) expect(says.split(/[^\d.]+/).filter(Boolean).map((x) => x.replace(/\.$/, ''))).not.toContain(printed);
     });
   });
+  it('refuses values that wrong methods give, worked out here and not copied from the content', () => {
+    const { cos, sin, tan, sqrt, acos, asin, atan, PI } = Math, c20 = cos(20 * DEG), refuse = (id: string, name: string, values: readonly number[]) => { const f = field(id, name) as NumberField; for (const v of values) expect(markAll([v.toFixed(f.decimals)], [f]).marks[0], `${id} ${name} ${v}`).toBe('wrong'); return values.length; };
+    const pairSlips = (id: string, m: number, z1: number, z2: number, extra: number) => {
+      const std = (m * (z1 + z2)) / 2, a = std + extra, rb = [z1, z2].map((z) => (m * z * c20) / 2) as [number, number], ra = [z1, z2].map((z) => (m * z) / 2 + m) as [number, number], phi = acos((rb[0] + rb[1]) / a), pb = PI * m * c20;
+      const part = (i: 0 | 1, f: number) => sqrt(ra[i] ** 2 - rb[i] ** 2) - rb[i] * tan(f), right = part(0, phi) + part(1, phi), std20 = part(0, 20 * DEG) + part(1, 20 * DEG);
+      const lengths = [std20, part(0, phi), part(1, phi), part(0, phi) + part(1, 20 * DEG), part(0, 20 * DEG) + part(1, phi), part(0, phi) - part(1, phi), a * sin(phi), a * sin(20 * DEG), pb];
+      let n = 0; const has = (name: string) => byId(id).fields.some((f) => f.id === name && f.kind === 'number');
+      if (has('phi')) n += refuse(id, 'phi', [20, (20 * a) / std, (20 * std) / a, asin((rb[0] + rb[1]) / a) / DEG, acos((c20 * a) / std) / DEG, phi]);
+      if (has('ratio')) n += refuse(id, 'ratio', [z1 / z2, -z2 / z1, z2 / z1, -(z1 / (z1 + z2)), -ra[0] / ra[1]]);
+      if (has('length')) n += refuse(id, 'length', lengths);
+      if (has('pitches')) n += refuse(id, 'pitches', [std20 / pb, pb / right, right / (PI * m), right / (PI * m * cos(phi)), part(0, phi) / pb, part(1, phi) / pb, right / m]);
+      return n;
+    };
+    let n = pairSlips('P3', 5, 20, 30, 1.5) + pairSlips('T5', 5, 24, 36, 2) + pairSlips('T6', 4, 20, 20, 3);
+    const curve = (id: string, r: number, t: number) => { let k = 0; const all = { string: [(r * t) / DEG, 2 * r * sin(t / 2), r * sin(t), r * tan(t), r * t * DEG], radius: [r + r * t, r * t, r / cos(t), r * sqrt(1 - t * t), 2 * r], alpha: [t / DEG, atan(t), asin(t) / DEG, acos(t) / DEG, 90 - atan(t) / DEG], x: [r * (cos(t) - t * sin(t)), r * cos(t), r * sqrt(1 + t * t), r * (cos(t * DEG) + t * sin(t * DEG))], y: [r * (sin(t) + t * cos(t)), r * sin(t), r * t, r * (sin(t * DEG) - t * cos(t * DEG))] }; for (const [name, v] of Object.entries(all)) if (byId(id).fields.some((f) => f.id === name)) k += refuse(id, name, v); return k; };
+    n += curve('P1', 45, 0.8) + curve('T2', 60, 0.7) + refuse('T1', 'string', [50 * 60, 100 * sin(30 * DEG), 50 * sin(60 * DEG), 50 * tan(60 * DEG), (50 * 40 * PI) / 180, (50 * 20 * PI) / 180, 50]);
+    const rb = 45 * c20, tip = 48, al = acos(rb / tip);
+    n += refuse('P2', 'rb', [45, 90 * c20, 45 * sin(20 * DEG), tip * c20, 45 / c20]) + refuse('P2', 'alpha', [20, 90 - al / DEG, al, acos(45 / tip) / DEG, atan(rb / tip) / DEG]) + refuse('P2', 'roll', [al, tan(al) / DEG, sin(al), 1 / tan(al), tan(20 * DEG)]) + refuse('P2', 'string', [tip - rb, rb * al, tip * tan(al), 45 * tan(al), sqrt(tip ** 2 - 45 ** 2)]);
+    n += refuse('T4', 'ratio', [2, 50 / 150, 100 / 150, -0.5]);
+    expect(n).toBe(109);
+  });
   it('signed answers say which direction is positive', () => { for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.expected < 0) expect(f.label).toBe('ω2/ω1, with its sign'); });
 });
 
@@ -105,6 +126,11 @@ describe('language', () => {
   const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
   const { topicId: _t, ...text } = lesson; void _t;
   const learner = [...strings(text), ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...strings(p.methods), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)])];
+  it('the rule that the contact gets shorter always carries its condition, and the words of the law are explained where they first appear', () => {
+    for (const s of learner) if (/shorter part of the line|shortens the contact|length of contact falls/.test(s)) expect(s).toMatch(/no tip circle (reaches|reached) past N1 or N2|falls from/);
+    expect(learner.join(' ')).not.toContain('normal pair');
+    const by = (id: string) => lesson.concepts.find((c) => c.id === id)!; expect(by('law').gist).toMatch(/\(the line of push\).*\(the line of centres\)/); expect(by('line').body.join(' ')).toContain('is the pressure angle in use, φ′');
+  });
   it('uses the words of the chapter and no internal names', () => { for (const s of learner) { expect(s).not.toMatch(/counter-?clockwise|speed ratio|fixture|infeasible|invalid|undefined|NaN/i); if (!s.startsWith('/lab/')) expect(s).not.toMatch(/\bG0\d|\bLO\d.+/); } });
   it('worked steps have at most two sentences, each of at most 25 words', () => { for (const p of solved) for (const s of p.methods![0]!.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x.replace(/[=×/+−():√]/g, ' ')), x).toBeLessThanOrEqual(25); } });
   it('concept checks have one reply per option, and only the right one says so', () => { for (const c of lesson.concepts) { const k = c.check!; expect(k.replies).toHaveLength(k.options.length); k.replies.forEach((r, i) => expect(r.startsWith('Right.')).toBe(i === k.answer)); } });
