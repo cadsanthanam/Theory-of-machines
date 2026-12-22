@@ -7,13 +7,13 @@ const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as BuildInfo
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
 const sectionList=[['intro','Overview'],['concepts','Concepts'],['experiment','Experiment'],['solve','Solved problems'],['assessment','Assessment'],['summary','Recap']] as const;
 for(const base of ['/','/Theory-of-machines/']){
-  test('all 312 canonical section routes at '+base,async({page},testInfo)=>{
+  test('all 312 canonical section routes at '+base,async({page,baseURL},testInfo)=>{
     test.setTimeout(180000);
     expect(topics.length).toBe(52);
     const errors:string[]=[],failed:string[]=[],external:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>failed.push(r.url()));
-    page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
+    page.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL!).origin)external.push(r.url());});
     let checked=0;
     for(const topic of topics){
       for(const [section,label] of sectionList){

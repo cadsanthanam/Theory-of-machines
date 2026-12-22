@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 import type { BuildInfo } from '../../../src/app/build-info';
 const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as BuildInfo;
 for(const base of ['/','/Theory-of-machines/']){
-  test('actual build loads with relative assets and identity at '+base,async({page,browser})=>{
+  test('actual build loads with relative assets and identity at '+base,async({page,browser,baseURL})=>{
     const errors:string[]=[],failed:string[]=[],external:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>failed.push(r.url()));
-    page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
+    page.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL!).origin)external.push(r.url());});
     const response=await page.goto(base+'#/');
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeVisible();
