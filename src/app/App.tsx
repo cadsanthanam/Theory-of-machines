@@ -2,6 +2,7 @@ import { ChevronLeft,ChevronRight,BookOpen,Cog,Compass,Maximize,Minimize } from 
 import {useFocusMode} from './focus-mode';
 import { Panel } from '../shared/ui/Panel';
 import { InspectionRoute } from '../shared/plant/inspectionRoute';
+import { BenchTopic } from '../shared/plant/bench/benchTopic';
 import { ReviewNotebook } from './ReviewNotebook';
 import { RouteBoundary } from './RouteBoundary';
 import type { RouteLoader } from './RouteBoundary';
@@ -22,6 +23,8 @@ import type { BuildInfo } from './build-info';
 const lessons = new Map(topicRegistry.map(entry=>[entry.metadata.id,(async()=>{const manifest=await entry.load() as {load:RouteLoader<{section:SectionId}>};return manifest.load();}) as RouteLoader<{section:SectionId}>]));
 const plants = new Map(topicRegistry.filter(entry=>entry.metadata.plantVisit).map(entry=>[entry.metadata.id,(async()=>{const manifest=await entry.load() as {loadPlant:()=>Promise<{default:PlantVisitComponent}>};return manifest.loadPlant();}) as RouteLoader<{topicId:string}>]));
 const ChapterK=loadKinematics;
+// The versions a plant visit's export records (master E2), from the generated manifest registry.
+const versions = new Map(topicRegistry.map(({metadata:m})=>[m.id,{id:m.id,modelApiVersion:m.modelApiVersion??null,contentVersion:m.contentVersion}]));
 function Recovery(){
   return <><h1>Page not found</h1><p>The requested topic or section is not part of the current course catalogue.</p><Link className="primary-link" to="/topics">Browse course topics</Link> <Link to="/">Return to platform home</Link></>;
 }
@@ -82,7 +85,7 @@ function TopicPage({build}:{build:BuildInfo}){
       stations: availableStations().map(s => ({id:s.topicId!,title:s.title})),
       choose: id => { if (id !== topic.id && hasPlantVisit(id)) navigate(plantPath(id)+'&view=360'); },
       close: () => { if (query.get('view') === '360') navigate(plantPath(topic.id), {replace:true}); },
-    }}><RouteBoundary key={topic.id} load={Plant} props={{topicId:topic.id}} loading="Loading plant visit…" what="plant visit"/></InspectionRoute.Provider></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><RouteBoundary key={topic.id} load={Lesson} props={{section}} loading="Loading lesson…" what="lesson"/></>:<section className="panel placeholder" data-testid="topic-placeholder">
+    }}><BenchTopic.Provider value={versions.get(topic.id)??null}><RouteBoundary key={topic.id} load={Plant} props={{topicId:topic.id}} loading="Loading plant visit…" what="plant visit"/></BenchTopic.Provider></InspectionRoute.Provider></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><RouteBoundary key={topic.id} load={Lesson} props={{section}} loading="Loading lesson…" what="lesson"/></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
       <h2>{preview?'Four-bar demonstration':'Coming soon'}</h2>
