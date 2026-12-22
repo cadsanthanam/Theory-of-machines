@@ -1,0 +1,400 @@
+V04 vibration isolation: topic-local reference numbers (full precision unless a format is shown)
+Ideal linear model; steady running only; g = 9.80665 m/s^2. Not measurements. SI unless a unit is printed.
+====================================================================================================
+1. PRESET MACHINE m=100 kg, k=40000 N/m, c=400 N.s/m, F0=200 N
+    static deflection m g/k=24.516625 mm (g/wn^2=24.516625 mm); resonance 190.985931710274 rev/min; TR = 1 at 270.094894847132 rev/min
+[preset at 600 rev/min] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=3.14159265358979  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=0.112462770625876  X=0.562313853129381 mm  lag=175.947963382649 deg  TR=0.132819635594022  FT=26.5639271188045 N  isolation=86.7180364405978 %  spring part kX=22.4925541251752 N  damper part c w X=14.1324885600243 N
+    floor force lags the applied force by phi - alpha = 143.806055747307 deg (alpha = atan2(c w, k) = 32.1419076353421 deg); phasor FT=26.5639271188044 N and 26.5639271188044 N
+    time run: X=0.562313853118219 mm  FT=26.5639271184218 N
+[preset at r=1] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=20 rad/s (3.18309886183791 Hz, 190.985931710274 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=1  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=5  X=25 mm  lag=90 deg  TR=5.09901951359279  FT=1019.80390271856 N  isolation=-409.901951359279 %  spring part kX=1000 N  damper part c w X=200 N
+    floor force lags the applied force by phi - alpha = 78.6900675259798 deg (alpha = atan2(c w, k) = 11.3099324740202 deg); phasor FT=1019.80390271856 N and 1019.80390271856 N
+    time run: X=25.0000000016546 mm  FT=1019.80390278628 N
+[preset at r=sqrt 2] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=28.2842712474619 rad/s (4.50158158078553 Hz, 270.094894847132 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=1.4142135623731  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=0.962250448649376  X=4.81125224324688 mm  lag=164.206830951736 deg  TR=0.999999999999999  FT=200 N  isolation=5.55111512312578e-14 %  spring part kX=192.450089729875 N  damper part c w X=54.4331053951817 N
+    floor force lags the applied force by phi - alpha = 148.413661903472 deg (alpha = atan2(c w, k) = 15.793169048264 deg); phasor FT=200 N and 200 N
+====================================================================================================
+2. TRANSMISSIBILITY AGAINST r: the table, the crossing at sqrt 2, the largest TR, damping order
+    z=0: 1.33333333333333  no value  1  0.333333333333333  0.19047619047619  0.125  0.112744599959518  0.0666666666666667
+    z=0.1: 1.32822894853937  5.09901951359279  1  0.355861707107063  0.211999576001272  0.145365530138313  0.132819635594022  0.0852538260462372
+    z=0.2: 1.31382688313117  2.69258240356725  1  0.412461490721014  0.264616480662249  0.193095995737048  0.179274002672813  0.12507687915325
+    z=0.5: 1.24034734589208  1.4142135623731  1  0.620173672946042  0.463052637306841  0.370116605098803  0.350379242483809  0.265592581009216
+    r values: 0.5  1  1.4142135623731  2  2.5  3  3.14159265358979  4
+    z=0: TR=1/|1-r^2| = 1 at r=sqrt 2=1.4142135623731
+    z=0.05: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=0.1: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=0.2: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=0.5: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=1: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=2: TR(sqrt 2)=1; bisection crossing r=1.41421356237309
+    z=0.05: largest TR=10.0622137253413 at r=0.997521620628236 (derivative bisection 10.0622137253413 at 0.997521620628235; golden 10.0622137253413 at 0.997521619653299); TR(1)=sqrt(1+4z^2)/(2z)=10.0498756211209; MF_max=10.0125234864352
+    z=0.1: largest TR=5.12277357963916 at r=0.990334344316687 (derivative bisection 5.12277357963916 at 0.990334344316686; golden 5.12277357963917 at 0.990334344045282); TR(1)=sqrt(1+4z^2)/(2z)=5.09901951359278; MF_max=5.02518907629606
+    z=0.2: largest TR=2.73392111072598 at r=0.96472965548517 (derivative bisection 2.73392111072598 at 0.964729655485171; golden 2.73392111072598 at 0.964729656550855); TR(1)=sqrt(1+4z^2)/(2z)=2.69258240356725; MF_max=2.55155181539914
+    z=0.5: largest TR=1.46788982501387 at r=0.855599677167352 (derivative bisection 1.46788982501387 at 0.855599677167352; golden 1.46788982501387 at 0.855599682998442); TR(1)=sqrt(1+4z^2)/(2z)=1.4142135623731; MF_max=1.15470053837925
+    z=1: largest TR=1.15470053837925 at r=0.707106781186548 (derivative bisection 1.15470053837925 at 0.707106781186547; golden 1.15470053837925 at 0.70710679074056); TR(1)=sqrt(1+4z^2)/(2z)=1.11803398874989; MF_max=none
+    on r = 0.005 to 4 (step 0.005), z = 0, 0.05, 0.1, 0.2, 0.5, 1: below sqrt 2 more damping gives less TR: yes; above sqrt 2 more damping gives more TR: yes; above sqrt 2 TR falls as r rises: yes
+    TR axis 0 to 6: the largest TR leaves the top for z < 0.0848125076188904 (largest TR there 6)
+    slow limit r=0: TR=1 (z=0.1), X/Y=1, Z/Y=0
+    slow limit r=0.001: TR=1.00000100000096 (z=0.1), X/Y=1.00000100000096, Z/Y=1.00000098000094e-06
+    fast end r=10: TR=0.0225819376088572 (z=0.1), short form 1/(r^2-1)=0.0101010101010101, Z/Y=1.00989495114128
+====================================================================================================
+3. A001 SPEED STEPS OF 10 rev/min, 0 TO 760: the hold mark and the force at each step
+    180 rev/min: r=0.942477796076938 TR=4.64398804104873 FT=928.797608209746 N X=22.8181081218982 mm
+    190 rev/min: r=0.994837673636768 TR=5.11761379747524 FT=1023.52275949505 N X=25.0961364712503 mm
+    200 rev/min: r=1.0471975511966 TR=4.42958291941975 FT=885.91658388395 N X=21.6775746823487 mm
+    270 rev/min: r=1.41371669411541 TR=1.00130272147879 FT=200.260544295759 N X=4.81764532421395 mm
+    280 rev/min: r=1.46607657167524 TR=0.878526914877342 FT=175.705382975468 N X=4.2151702237781 mm
+    600 rev/min: r=3.14159265358979 TR=0.132819635594022 FT=26.5639271188045 N X=0.562313853129381 mm
+    760 rev/min: r=3.97935069454707 TR=0.0860258770123083 FT=17.2051754024617 N X=0.336551557021688 mm
+    largest on the grid: 1023.52275949505 N at 190 rev/min; true largest 1024.55471592783 N at r=0.990334344316687 (189.139927454006 rev/min); at 190.986 rev/min (r=1) 1019.80390271856 N
+    first grid speed with TR < 1: 280 rev/min (270 rev/min r=1.41371669411541 TR=1.00130272147879)
+    curve grid r = 0 to 4 step 0.005 plus the largest-TR point, r=1 and sqrt 2 (803 points): largest chord error 0.000308493339985699 of the largest TR near r=0.9975
+====================================================================================================
+4. A002 LIGHT AND HEAVY DAMPER; A003 THREE SETS OF MOUNTS
+[c=400 at r=1] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=20 rad/s (3.18309886183791 Hz, 190.985931710274 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=1  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=5  X=25 mm  lag=90 deg  TR=5.09901951359279  FT=1019.80390271856 N  isolation=-409.901951359279 %  spring part kX=1000 N  damper part c w X=200 N
+    floor force lags the applied force by phi - alpha = 78.6900675259798 deg (alpha = atan2(c w, k) = 11.3099324740202 deg); phasor FT=1019.80390271856 N and 1019.80390271856 N
+[c=400 at 600 rev/min] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=3.14159265358979  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=0.112462770625876  X=0.562313853129381 mm  lag=175.947963382649 deg  TR=0.132819635594022  FT=26.5639271188045 N  isolation=86.7180364405978 %  spring part kX=22.4925541251752 N  damper part c w X=14.1324885600243 N
+    floor force lags the applied force by phi - alpha = 143.806055747307 deg (alpha = atan2(c w, k) = 32.1419076353421 deg); phasor FT=26.5639271188044 N and 26.5639271188044 N
+[c=2000 at r=1] m=100 kg k=40000 N/m c=2000 N.s/m F0=200 N w=20 rad/s (3.18309886183791 Hz, 190.985931710274 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.5  r=1  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=1  X=5 mm  lag=90 deg  TR=1.4142135623731  FT=282.842712474619 N  isolation=-41.4213562373095 %  spring part kX=200 N  damper part c w X=200 N
+    floor force lags the applied force by phi - alpha = 45 deg (alpha = atan2(c w, k) = 45 deg); phasor FT=282.842712474619 N and 282.842712474619 N
+    time run: X=5.00000000033538 mm  FT=282.842712488763 N
+[c=2000 at 600 rev/min] m=100 kg k=40000 N/m c=2000 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.5  r=3.14159265358979  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=0.106275094602051  X=0.531375473010256 mm  lag=160.495976339938 deg  TR=0.350379242483809  FT=70.0758484967619 N  isolation=64.9620757516191 %  spring part kX=21.2550189204102 N  damper part c w X=66.7746112922728 N
+    floor force lags the applied force by phi - alpha = 88.1527634913504 deg (alpha = atan2(c w, k) = 72.3432128485871 deg); phasor FT=70.0758484967619 N and 70.0758484967619 N
+    time run: X=0.531375473007169 mm  FT=70.0758484968198 N
+    the heavier damper at 600 rev/min passes 2.63800785867823 times the force of the light one
+[mounts k=160000 at 600 rev/min] m=100 kg k=160000 N/m c=400 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=40 rad/s (381.971863420549 rev/min)  cc=8000 N.s/m  z=0.05  r=1.5707963267949  X0=1.25 mm  static deflection m g/k=6.12915625 mm
+    MF=0.677605690281169  X=0.847007112851461 mm  lag=173.889974732032 deg  TR=0.685914375569677  FT=137.182875113935 N  isolation=31.4085624430323 %  spring part kX=135.521138056234 N  damper part c w X=21.2876105861796 N
+    floor force lags the applied force by phi - alpha = 164.962919863072 deg (alpha = atan2(c w, k) = 8.92705486895993 deg); phasor FT=137.182875113935 N and 137.182875113935 N
+[mounts k=40000 at 600 rev/min] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=20 rad/s (190.985931710274 rev/min)  cc=4000 N.s/m  z=0.1  r=3.14159265358979  X0=5 mm  static deflection m g/k=24.516625 mm
+    MF=0.112462770625876  X=0.562313853129381 mm  lag=175.947963382649 deg  TR=0.132819635594022  FT=26.5639271188045 N  isolation=86.7180364405978 %  spring part kX=22.4925541251752 N  damper part c w X=14.1324885600243 N
+    floor force lags the applied force by phi - alpha = 143.806055747307 deg (alpha = atan2(c w, k) = 32.1419076353421 deg); phasor FT=26.5639271188044 N and 26.5639271188044 N
+[mounts k=25000 at 600 rev/min] m=100 kg k=25000 N/m c=400 N.s/m F0=200 N w=62.8318530717959 rad/s (10 Hz, 600 rev/min)
+    wn=15.8113883008419 rad/s (150.987636313461 rev/min)  cc=3162.27766016838 N.s/m  z=0.126491106406735  r=3.97383530631844  X0=8 mm  static deflection m g/k=39.2266 mm
+    MF=0.067451391190471  X=0.539611129523768 mm  lag=176.111816245243 deg  TR=0.0956442529937946  FT=19.1288505987589 N  isolation=90.4355747006205 %  spring part kX=13.4902782380942 N  damper part c w X=13.5619068824573 N
+    floor force lags the applied force by phi - alpha = 130.960109113078 deg (alpha = atan2(c w, k) = 45.1517071321653 deg); phasor FT=19.1288505987589 N and 19.1288505987589 N
+    time run: X=0.53961112951399 mm  FT=19.1288505985816 N
+====================================================================================================
+5. CHOOSING MOUNTS: the short form with no damping, the exact ratio with a stated damping ratio
+    TR=0.5: short form r=1.73205080756888 (check 0.5); with z=0.05 at that r TR=0.505552298531881; with z=0.1 0.521387245906701
+      exact with z=0: r=1.73205080756888 (bisection 1.73205080756888), check TR=0.5
+      exact with z=0.05: r=1.73854595264202 (bisection 1.73854595264202), check TR=0.5
+      exact with z=0.1: r=1.75802870162456 (bisection 1.75802870162456), check TR=0.5
+      exact with z=0.2: r=1.83580072799612 (bisection 1.83580072799612), check TR=0.5
+    TR=0.2: short form r=2.44948974278318 (check 0.2); with z=0.05 at that r TR=0.2056659515799; with z=0.1 0.221649199570773
+      exact with z=0: r=2.44948974278318 (bisection 2.44948974278318), check TR=0.2
+      exact with z=0.05: r=2.478986810746 (bisection 2.478986810746), check TR=0.2
+      exact with z=0.1: r=2.5685902190331 (bisection 2.5685902190331), check TR=0.2
+      exact with z=0.2: r=2.93652721571698 (bisection 2.93652721571698), check TR=0.2
+    TR=0.1: short form r=3.3166247903554 (check 0.1); with z=0.05 at that r TR=0.105298639194636; with z=0.1 0.11973686801785
+      exact with z=0: r=3.3166247903554 (bisection 3.3166247903554), check TR=0.1
+      exact with z=0.05: r=3.39949433850105 (bisection 3.39949433850105), check TR=0.1
+      exact with z=0.1: r=3.65602912922897 (bisection 3.65602912922897), check TR=0.1
+      exact with z=0.2: r=4.72047391078293 (bisection 4.72047391078293), check TR=0.1
+    TR=0.05: short form r=4.58257569495584 (check 0.05); with z=0.05 at that r TR=0.0549855681822797; with z=0.1 0.0677521973332871
+      exact with z=0: r=4.58257569495584 (bisection 4.58257569495584), check TR=0.05
+      exact with z=0.05: r=4.81593893973755 (bisection 4.81593893973755), check TR=0.05
+      exact with z=0.1: r=5.5570400442078 (bisection 5.5570400442078), check TR=0.05
+      exact with z=0.2: r=8.4514014527731 (bisection 8.4514014527731), check TR=0.05
+====================================================================================================
+6. MOVING SUPPORT: the instrument preset and A004
+[base preset / W3] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=50 rad/s (7.95774715459477 Hz)
+    wn=20 rad/s  cc=80  z=0.2  r=2.5  X/Y=0.264616480662249  X=0.529232961324498 mm  Z/Y=1.16945067431247  Z=2.33890134862494 mm  force in the mounts m w^2 X=2.64616480662249 N
+    phasor: X/Y=0.264616480662249 Z/Y=1.16945067431247 mount force (k + i c w) Z=2.64616480662249 N; slip |Y - X| = 1.4707670386755 mm
+    time run: X/Y=0.264616480662788 Z/Y=1.16945067431568 mount force 2.64616480662259 N
+    Z/Y for z=0.2 at r = 0.5, 1, sqrt 2, 2, 4: 0.322078313200415, 2.5, 1.74077655955698, 1.28831325280166, 1.06064981392206
+[A004 at 10 rad/s] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=10 rad/s (1.59154943091895 Hz)
+    wn=20 rad/s  cc=80  z=0.2  r=0.5  X/Y=1.31382688313117  X=2.62765376626235 mm  Z/Y=0.322078313200415  Z=0.644156626400831 mm  force in the mounts m w^2 X=0.525530753252469 N
+    phasor: X/Y=1.31382688313117 Z/Y=0.322078313200415 mount force (k + i c w) Z=0.525530753252469 N; slip |Y - X| = 0.627653766262347 mm
+    time run: X/Y=1.31382688344154 Z/Y=0.322078313500761 mount force 0.525530753694597 N
+[A004 at 20 rad/s] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=20 rad/s (3.18309886183791 Hz)
+    wn=20 rad/s  cc=80  z=0.2  r=1  X/Y=2.69258240356725  X=5.3851648071345 mm  Z/Y=2.5  Z=5 mm  force in the mounts m w^2 X=4.3081318457076 N
+    phasor: X/Y=2.69258240356725 Z/Y=2.5 mount force (k + i c w) Z=4.3081318457076 N; slip |Y - X| = 3.3851648071345 mm
+    time run: X/Y=2.69258240374542 Z/Y=2.50000000031135 mount force 4.30813184622593 N
+[A004 at 50 rad/s] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=50 rad/s (7.95774715459477 Hz)
+    wn=20 rad/s  cc=80  z=0.2  r=2.5  X/Y=0.264616480662249  X=0.529232961324498 mm  Z/Y=1.16945067431247  Z=2.33890134862494 mm  force in the mounts m w^2 X=2.64616480662249 N
+    phasor: X/Y=0.264616480662249 Z/Y=1.16945067431247 mount force (k + i c w) Z=2.64616480662249 N; slip |Y - X| = 1.4707670386755 mm
+    Z/Y at r=10 and 100 (z=0.2): 1.00927753008226, 1.00009200769657
+====================================================================================================
+7. SOLVED PROBLEMS V04-P001 TO V04-P008
+[V04-P001] unbalance 0.02 kg.m at 1500 rev/min: w=157.07963267949 rad/s, F0 = m_u e w^2 = 493.480220054468 N
+[V04-P001] m=200 kg k=320000 N/m c=800 N.s/m F0=493.48 N w=157.07963267949 rad/s (25 Hz, 1500 rev/min)
+    wn=40 rad/s (381.971863420549 rev/min)  cc=16000 N.s/m  z=0.05  r=3.92699081698724  X0=1.54212568767021 mm  static deflection m g/k=6.12915625 mm
+    MF=0.0693163891721816  X=0.106894584318967 mm  lag=178.440188578248 deg  TR=0.074469567398868  FT=36.7492585073544 N  isolation=92.5530432601132 %  spring part kX=34.2062669820693 N  damper part c w X=13.4327696322 N
+    floor force lags the applied force by phi - alpha = 157.000298076493 deg (alpha = atan2(c w, k) = 21.4398905017551 deg); phasor FT=36.7492585073544 N and 36.7492585073544 N
+    time run: X=0.106894584305715 mm  FT=36.7492585033308 N
+    slips: spring part only kX=34.2062669820693 N (the same number as MF x F0, 34.2062669820693 N); 1500 used as rad/s -> TR=0.00276180740453716
+[V04-P002] preset machine (m=100, k=40000), c=400 and 2000, F0=200 N at 150, 270.095, 600 rev/min
+    c=400 (z=0.1) at 150 rev/min: r=0.785398163397448 TR=2.44449417645877 FT=488.898835291754 N
+    c=400 (z=0.1) at 270.094894847132 rev/min: r=1.4142135623731 TR=0.999999999999999 FT=200 N
+    c=400 (z=0.1) at 600 rev/min: r=3.14159265358979 TR=0.132819635594022 FT=26.5639271188045 N
+    c=2000 (z=0.5) at 150 rev/min: r=0.785398163397448 TR=1.45507905962902 FT=291.015811925805 N
+    c=2000 (z=0.5) at 270.094894847132 rev/min: r=1.4142135623731 TR=1 FT=200 N
+    c=2000 (z=0.5) at 600 rev/min: r=3.14159265358979 TR=0.350379242483809 FT=70.0758484967619 N
+[V04-P003] m=80 kg at 1500 rev/min (157.07963267949 rad/s), TR <= 0.1, damping neglected: r=sqrt 11=3.3166247903554 wn=47.3612912549741 rad/s (7.53778361444409 Hz) k=179447.352747079 N/m static deflection g/wn^2=4.37193409649098 mm (m g/k=4.37193409649098 mm)
+    with z=0.05 at the short-form stiffness: TR=0.105298639194636; exact r for TR=0.1 with z=0.05: 3.39949433850105, wn=46.2067640179543 rad/s, k=170805.203280874 N/m, static deflection 4.59313876234736 mm, c=369.654112143635 N.s/m
+[V04-P003 check z=0.05] m=80 kg k=179447 N/m c=378.89 N.s/m F0=100 N w=157.07963267949 rad/s (25 Hz, 1500 rev/min)
+    wn=47.3612912549741 rad/s (452.267016866645 rev/min)  cc=7577.80660079586 N.s/m  z=0.05  r=3.3166247903554  X0=0.557266510032858 mm  static deflection m g/k=4.37193409649098 mm
+    MF=0.0999450453334462  X=0.0556960266080453 mm  lag=178.100410284877 deg  TR=0.105298639194636  FT=10.5298639194636 N  isolation=89.4701360805364 %  spring part kX=9.99450453334462 N  damper part c w X=3.31480215026102 N
+    floor force lags the applied force by phi - alpha = 159.751664216118 deg (alpha = atan2(c w, k) = 18.3487460687589 deg); phasor FT=10.5298639194636 N and 10.5298639194636 N
+    time run: X=0.0556960266080251 mm  FT=10.5298639194634 N
+    slips: r = sqrt(1/TR) = 3.16227766016838 -> k = 197392.088021787 N/m; r = 1/TR -> k = 19739.2088021787 N/m; static deflection without g: 0.445813208026286
+[V04-P004 (W3)] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=50 rad/s (7.95774715459477 Hz)
+    wn=20 rad/s  cc=80  z=0.2  r=2.5  X/Y=0.264616480662249  X=0.529232961324498 mm  Z/Y=1.16945067431247  Z=2.33890134862494 mm  force in the mounts m w^2 X=2.64616480662249 N
+    phasor: X/Y=0.264616480662249 Z/Y=1.16945067431247 mount force (k + i c w) Z=2.64616480662249 N; slip |Y - X| = 1.4707670386755 mm
+[V04-P005] m=50 kg k=180000 N/m c=600 N.s/m F0=300 N w=150.79644737231 rad/s (24 Hz, 1440 rev/min)
+    wn=60 rad/s (572.957795130823 rev/min)  cc=6000 N.s/m  z=0.1  r=2.51327412287183  X0=1.66666666666667 mm  static deflection m g/k=2.72406944444444 mm
+    MF=0.187256947775566  X=0.312094912959277 mm  lag=174.599004656124 deg  TR=0.209582429167447  FT=62.8747287502341 N  isolation=79.0417570832553 %  spring part kX=56.1770843326699 N  damper part c w X=28.2376824703376 N
+    floor force lags the applied force by phi - alpha = 147.912394553909 deg (alpha = atan2(c w, k) = 26.6866101022153 deg); phasor FT=62.8747287502341 N and 62.8747287502341 N
+    time run: X=0.312094912957203 mm  FT=62.8747287499204 N
+[V04-P006] m=50 kg k=180000 N/m c=600 N.s/m F0=300 N w=75.398223686155 rad/s (12 Hz, 720 rev/min)
+    wn=60 rad/s (572.957795130823 rev/min)  cc=6000 N.s/m  z=0.1  r=1.25663706143592  X0=1.66666666666667 mm  static deflection m g/k=2.72406944444444 mm
+    MF=1.58398306852882  X=2.63997178088136 mm  lag=156.540648156057 deg  TR=1.63324360405144  FT=489.973081215433 N  isolation=-63.3243604051443 %  spring part kX=475.194920558645 N  damper part c w X=119.429509716018 N
+    floor force lags the applied force by phi - alpha = 142.432845784467 deg (alpha = atan2(c w, k) = 14.1078023715901 deg); phasor FT=489.973081215433 N and 489.973081215433 N
+    time run: X=2.63997178071861 mm  FT=489.973081185511 N
+[V04-P007] m=120 kg at 960 rev/min (100.530964914873 rad/s), isolation 85 % (TR 0.15), z=0: r=2.76887462097269 (bisection 2.76887462097269) wn=36.3075179184377 rad/s k=158188.302887721 N/m static deflection 7.43922261328809 mm c=0 N.s/m
+[V04-P007] m=120 kg at 960 rev/min (100.530964914873 rad/s), isolation 85 % (TR 0.15), z=0.08: r=2.88591796561458 (bisection 2.88591796561458) wn=34.8350043600302 rad/s k=145617.303451599 N/m static deflection 8.08144342812358 mm c=668.83208371258 N.s/m
+    short-form stiffness with z=0.08: TR=0.163699913032042 (isolation 83.6300086967958 %)
+[V04-P008] m=5 kg k=4500 N/m c=60 N.s/m; base Y=1.5 mm at w=75.398223686155 rad/s (12 Hz)
+    wn=30 rad/s  cc=300  z=0.2  r=2.51327412287183  X/Y=0.262065434944804  X=0.393098152417205 mm  Z/Y=1.16740485423106  Z=1.75110728134659 mm  force in the mounts m w^2 X=11.173602974852 N
+    phasor: X/Y=0.262065434944804 Z/Y=1.16740485423106 mount force (k + i c w) Z=11.173602974852 N; slip |Y - X| = 1.10690184758279 mm
+    time run: X/Y=0.262065434943187 Z/Y=1.16740485423071 mount force 11.173602974844 N
+====================================================================================================
+8. ASSESSMENT ITEMS V04-P101 TO V04-P108 (answers and common slips)
+[V04-P101] m=150 kg k=600000 N/m c=1200 N.s/m F0=400 N w=188.495559215388 rad/s (30 Hz, 1800 rev/min)
+    wn=63.2455532033676 rad/s (603.950545253844 rev/min)  cc=18973.6659610103 N.s/m  z=0.0632455532033676  r=2.98037647973883  X0=0.666666666666667 mm  static deflection m g/k=2.4516625 mm
+    MF=0.126716153296765  X=0.0844774355311769 mm  lag=177.26188899443 deg  TR=0.135421707962624  FT=54.1686831850497 N  isolation=86.4578292037376 %  spring part kX=50.6864613187061 N  damper part c w X=19.1083457418372 N
+    floor force lags the applied force by phi - alpha = 156.605891612091 deg (alpha = atan2(c w, k) = 20.6559973823397 deg); phasor FT=54.1686831850497 N and 54.1686831850496 N
+    time run: X=0.0844774355327204 mm  FT=54.168683185961 N
+    slips: spring part only 50.6864613187061 N; isolation given as TR 13.5421707962624 %; MF for TR 0.126716153296765
+[V04-P102] m=60 kg k=96000 N/m c=480 N.s/m F0=250 N w=94.2477796076938 rad/s (15 Hz, 900 rev/min)
+    wn=40 rad/s (381.971863420549 rev/min)  cc=4800 N.s/m  z=0.1  r=2.35619449019234  X0=2.60416666666667 mm  static deflection m g/k=6.12915625 mm
+    MF=0.218532353746036  X=0.569094671213636 mm  lag=174.08914737817 deg  TR=0.24158117638436  FT=60.3952940960901 N  isolation=75.841882361564 %  spring part kX=54.6330884365091 N  damper part c w X=25.7452363912588 N
+    floor force lags the applied force by phi - alpha = 148.857510177302 deg (alpha = atan2(c w, k) = 25.2316372008678 deg); phasor FT=60.3952940960901 N and 60.3952940960901 N
+    time run: X=0.56909467123041 mm  FT=60.3952940976076 N
+    slips: 15 used as rad/s: r=0.375 TR=1.16248584574488 FT=290.621461436221 N; isolation given as TR 24.158117638436 %
+[V04-P103] m=40 kg k=36000 N/m (wn 30 rad/s) c=240 N.s/m (z=0.1); speeds 180, 300, 420, 900 rev/min
+    180 rev/min: r=0.628318530717959 TR=1.6305213604374 helps: no
+    300 rev/min: r=1.0471975511966 TR=4.42958291941975 helps: no
+    420 rev/min: r=1.46607657167524 TR=0.878526914877342 helps: yes
+    900 rev/min: r=3.14159265358979 TR=0.132819635594022 helps: yes
+    sqrt 2 wn = 405.142342270698 rev/min
+[V04-P104] z=0.05 and z=0.3 at r=3 and r=1
+    r=3: TR(z=0.05)=0.130412167520342 TR(z=0.3)=0.251112930267976
+    r=1: TR(z=0.05)=10.0498756211209 TR(z=0.3)=1.9436506316151
+[V04-P105] m=250 kg at 1200 rev/min (125.663706143592 rad/s), isolation 90 %, damping neglected: r=3.3166247903554 wn=37.8890330039793 rad/s k=358894.705494158 N/m static deflection 6.83114702576716 mm
+    slips: r=sqrt(1/0.1): k=394784.176043574 N/m; TR taken as 0.9: r=1.45296631451356 k=1870030.30757483 N/m
+[V04-P106] static deflection 5 mm, 1000 rev/min, damping neglected: wn=sqrt(g/dst)=44.2869055139327 rad/s r=2.36457602770902 TR=1/(r^2-1)=0.217807041605871 isolation 78.2192958394129 %
+    with z=0.1: TR=0.239667165515902; slip wn=sqrt(1/dst)=14.142135623731 r=7.40480489693061
+[V04-P107] m=3 kg k=2700 N/m c=36 N.s/m; base Y=1 mm at w=125.663706143592 rad/s (20 Hz)
+    wn=30 rad/s  cc=180  z=0.2  r=4.18879020478639  X/Y=0.117328681114958  X=0.117328681114958 mm  Z/Y=1.05504205200148  Z=1.05504205200148 mm  force in the mounts m w^2 X=5.55834080402977 N
+    phasor: X/Y=0.117328681114958 Z/Y=1.05504205200148 mount force (k + i c w) Z=5.55834080402977 N; slip |Y - X| = 0.882671318885042 mm
+    time run: X/Y=0.117328681113347 Z/Y=1.05504205199812 mount force 5.5583408040341 N
+[V04-P108] m=1.5 kg k=600 N/m c=12 N.s/m; base Y=3 mm at w=15 rad/s (2.38732414637843 Hz)
+    wn=20 rad/s  cc=60  z=0.2  r=0.75  X/Y=1.96809645714603  X=5.90428937143809 mm  Z/Y=1.06036566665911  Z=3.18109699997734 mm  force in the mounts m w^2 X=1.99269766286036 N
+    phasor: X/Y=1.96809645714603 Z/Y=1.06036566665911 mount force (k + i c w) Z=1.99269766286036 N; slip |Y - X| = 2.90428937143809 mm
+    time run: X/Y=1.96809645749413 Z/Y=1.06036566701366 mount force 1.99269766349395 N
+====================================================================================================
+9. NAMED STATES: no damper at resonance, the slow limit, the crossing, small damping
+    c=0 at r=1, from rest, t=0.5 s: floor force k x=784.669417987516 N (time run 784.669417986823 N); bound F0 wn t/2=1000 N
+    c=0 at r=1, from rest, t=1 s: floor force k x=-724.869598554021 N (time run -724.869598544316 N); bound F0 wn t/2=2000 N
+    c=0 at r=1, from rest, t=2 s: floor force k x=2742.26356265698 N (time run 2742.26356262089 N); bound F0 wn t/2=4000 N
+    the floor force grows by F0 wn/2 = 2000 N per second
+    r=1 with z=0.001: TR=500.000999999 (finite; only z=0 exactly at r=1 has no value)
+    r=1 with z=1e-06: TR=500000.000001 (finite; only z=0 exactly at r=1 has no value)
+    z=0, r=1-1e-09: TR=500000014.140966
+    z=0, r=1+1e-09: TR=499999958.629818
+    at r=sqrt 2 for z=0, 0.1, 1, 5: TR=1, 1, 1, 1; isolation 0 %
+    slow limit: TR -> 1, X/Y -> 1, Z/Y -> 0; at r=0.01 (z=0.1): TR=1.0001000096009 Z/Y=0.000100009800940688
+====================================================================================================
+10. STARTER HAND-CHECK V04-F0: z=0, r=2: stated T=1/3; crossover sqrt 2
+    TR(r=2, z=0)=0.333333333333333 (phasor 0.333333333333333, 1/3=0.333333333333333); crossing for z=0.3 by bisection 1.41421356237309; sqrt 2=1.4142135623731; stated values: CORRECT
+====================================================================================================
+11. AGREEMENT WITH THE CHAPTER OUTPUT (each cited line must contain the value printed here)
+    ch:L172  yes m g / k = 24.5166 mm
+    ch:L172  yes resonance at 190.986 rev/min
+    ch:L172  yes above 270.095 rev/min
+    ch:L173  yes w=62.8319 rad/s
+    ch:L174  yes r=3.141593
+    ch:L174  yes X0=F0/k=5.00000 mm
+    ch:L175  yes MF=0.112463
+    ch:L175  yes X=0.56231 mm
+    ch:L175  yes lag=175.9480 deg
+    ch:L175  yes TR=0.132820
+    ch:L175  yes FT=26.5639 N
+    ch:L175  yes isolation=86.72 %
+    ch:L178  yes MF=5.000000
+    ch:L178  yes X=25.00000 mm
+    ch:L178  yes TR=5.099020
+    ch:L178  yes FT=1019.8039 N
+    ch:L178  yes isolation=-409.90 %
+    ch:L181  yes 1.33333
+    ch:L181  yes no value
+    ch:L181  yes 1.00000
+    ch:L181  yes 0.33333
+    ch:L181  yes 0.19048
+    ch:L181  yes 0.12500
+    ch:L181  yes 0.11274
+    ch:L181  yes 0.06667
+    ch:L182  yes 1.32823
+    ch:L182  yes 5.09902
+    ch:L182  yes 1.00000
+    ch:L182  yes 0.35586
+    ch:L182  yes 0.21200
+    ch:L182  yes 0.14537
+    ch:L182  yes 0.13282
+    ch:L182  yes 0.08525
+    ch:L183  yes 1.31383
+    ch:L183  yes 2.69258
+    ch:L183  yes 1.00000
+    ch:L183  yes 0.41246
+    ch:L183  yes 0.26462
+    ch:L183  yes 0.19310
+    ch:L183  yes 0.17927
+    ch:L183  yes 0.12508
+    ch:L184  yes 1.24035
+    ch:L184  yes 1.41421
+    ch:L184  yes 1.00000
+    ch:L184  yes 0.62017
+    ch:L184  yes 0.46305
+    ch:L184  yes 0.37012
+    ch:L184  yes 0.35038
+    ch:L184  yes 0.26559
+    ch:L186  yes r=1.414213562
+    ch:L187  yes r=1.414213562
+    ch:L188  yes r=1.414213562
+    ch:L189  yes r=1.414213562
+    ch:L190  yes r=1.414213562
+    ch:L191  yes z=0.1: 5.1228
+    ch:L191  yes at r=0.9903;
+    ch:L191  yes z=0.2: 2.7339
+    ch:L191  yes at r=0.9647;
+    ch:L191  yes z=0.5: 1.4679
+    ch:L191  yes at r=0.8556
+    ch:L193  yes (z=0.10)
+    ch:L193  yes floor 1019.804 N at resonance
+    ch:L193  yes (TR 5.09902)
+    ch:L193  yes 26.5639 N at 600
+    ch:L193  yes (TR 0.132820)
+    ch:L194  yes (z=0.50)
+    ch:L194  yes floor 282.843 N at resonance
+    ch:L194  yes (TR 1.41421)
+    ch:L194  yes 70.0758 N at 600
+    ch:L194  yes (TR 0.350379)
+    ch:L196  yes wn=40.0000 rad/s
+    ch:L196  yes (381.97 rev/min)
+    ch:L196  yes z=0.05000
+    ch:L196  yes r=1.57080
+    ch:L196  yes TR=0.685914
+    ch:L196  yes floor 137.1829 N
+    ch:L196  yes isolation 31.41 %
+    ch:L196  yes deflection 6.129 mm
+    ch:L197  yes wn=20.0000 rad/s
+    ch:L197  yes (190.99 rev/min)
+    ch:L197  yes z=0.10000
+    ch:L197  yes r=3.14159
+    ch:L197  yes TR=0.132820
+    ch:L197  yes floor 26.5639 N
+    ch:L197  yes isolation 86.72 %
+    ch:L197  yes deflection 24.517 mm
+    ch:L198  yes wn=15.8114 rad/s
+    ch:L198  yes (150.99 rev/min)
+    ch:L198  yes z=0.12649
+    ch:L198  yes r=3.97384
+    ch:L198  yes TR=0.095644
+    ch:L198  yes floor 19.1289 N
+    ch:L198  yes isolation 90.44 %
+    ch:L198  yes deflection 39.227 mm
+    ch:L200  yes needs r=1.732051
+    ch:L200  yes (check: 0.500000)
+    ch:L200  yes gives TR=0.505552
+    ch:L200  yes 0.1, 0.521387
+    ch:L201  yes needs r=2.449490
+    ch:L201  yes (check: 0.200000)
+    ch:L201  yes gives TR=0.205666
+    ch:L201  yes 0.1, 0.221649
+    ch:L202  yes needs r=3.316625
+    ch:L202  yes (check: 0.100000)
+    ch:L202  yes gives TR=0.105299
+    ch:L202  yes 0.1, 0.119737
+    ch:L203  yes needs r=4.582576
+    ch:L203  yes (check: 0.050000)
+    ch:L203  yes gives TR=0.054986
+    ch:L203  yes 0.1, 0.067752
+    ch:L206  yes z=0.20000
+    ch:L206  yes r=2.500000
+    ch:L206  yes X/Y=0.264616
+    ch:L206  yes X=0.52923 mm
+    ch:L206  yes Z/Y=1.169451
+    ch:L206  yes Z=2.33890 mm
+    ch:L207  yes = 2.64616 N
+    ch:L208  yes 0.32208
+    ch:L208  yes 2.50000
+    ch:L208  yes 1.74078
+    ch:L208  yes 1.28831
+    ch:L208  yes 1.06065
+    ch:L210  yes = 493.4802 N
+    ch:L212  yes z=0.050000
+    ch:L212  yes r=3.926991
+    ch:L212  yes X0=F0/k=1.54213 mm
+    ch:L213  yes MF=0.069316
+    ch:L213  yes X=0.10689 mm
+    ch:L213  yes TR=0.074470
+    ch:L213  yes FT=36.7493 N
+    ch:L213  yes isolation=92.55 %
+    ch:L215  yes r=sqrt(11)=3.316625
+    ch:L215  yes wn=47.36129 rad/s
+    ch:L215  yes (7.5378 Hz)
+    ch:L215  yes k=179447.35 N/m
+    ch:L215  yes g/wn^2=4.37193 mm
+    ch:L216  yes TR=0.105299
+    ch:L219  yes TR=0.105299
+    ch:L221  yes z=0.100000
+    ch:L221  yes r=2.513274
+    ch:L222  yes TR=0.209582
+    ch:L222  yes FT=62.8747 N
+    ch:L222  yes isolation=79.04 %
+    ch:L224  yes r=1.256637
+    ch:L225  yes TR=1.633244
+    ch:L225  yes FT=489.9731 N
+    ch:L227  yes X/Y=0.262065
+    ch:L227  yes X=0.39310 mm
+    ch:L227  yes Z/Y=1.167405
+    ch:L227  yes Z=1.75111 mm
+    ch:L228  yes = 11.17360 N
+    ch:L320  yes T=0.333333333333333
+    ch:L320  yes r=1.414213562373 for z=0.3
+    153 of 153 cited chapter values print the same digits
+====================================================================================================
+12. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale named)
+    floor force F_T: closed form / phasor (k + i c w) X                                    5.68e-16  (c=400 at r=1)
+    floor force F_T: closed form / phasor F0 - m (i w)^2 X                                 5.68e-16  (c=400 at r=1)
+    floor force F_T: closed form / Runge-Kutta Fourier sum of k x + c v                    3.39e-10  (preset at r=1)
+    steady amplitude X: closed form / Runge-Kutta Fourier sum                              3.31e-10  (preset at r=1)
+    TR: closed form / phasor ratio (1 + 2 i z r)/(1 - r^2 + 2 i z r)                       3.34e-16  (z=0.1 r=0.5)
+    crossing TR = 1: sqrt 2 / bisection                                                    2.00e-15  (z=2)
+    largest TR position: closed form / derivative bisection                                1.67e-15  (z=0.05)
+    largest TR height: closed form / derivative bisection                                  1.92e-16  (z=1)
+    largest TR position: closed form / golden section on TR (flat maximum)                 9.55e-09  (z=1)
+    largest TR height: closed form / golden section on TR                                  3.47e-16  (z=0.1)
+    design ratio: quadratic in r^2 / bisection                                             2.10e-16  (TR=0.05 z=0.2)
+    X/Y: closed form / phasor algebra                                                      4.44e-16  (A004 at 20 rad/s)
+    Z/Y: closed form / phasor algebra                                                      2.22e-16  (V04-P108)
+    force in the mounts: m w^2 X / phasor (k + i c w) Z                                    2.78e-16  (A004 at 10 rad/s)
+    X/Y: closed form / Runge-Kutta Fourier sum                                             3.48e-10  (V04-P108)
+    Z/Y: closed form / Runge-Kutta Fourier sum                                             3.55e-10  (V04-P108)
+    force in the mounts: m w^2 X / Runge-Kutta Fourier sum of k z + c z'                   1.11e-09  (A004 at 10 rad/s)
+    no damper at r=1, floor force k x: closed form / Runge-Kutta                           9.02e-12  (t=2)
