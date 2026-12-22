@@ -789,6 +789,17 @@ def main():
     line("P106 slip: angle scale in degrees, 380 x 500 x 6", 380 * 500 * 6, "N m deg")
     line("P108: (1/2) energy swing of 300 sin theta, 2 x 300", 600.0, "J")
     line("P002, P107: 2 pi", TWO_PI)
+    R00 = run_case("both terms zero", H(1000.0, []), None, "harmonic", grids=(3600,), quiet=True)
+    line("Experiment, both terms zero: work per cycle", R00["W"], "J")
+    line("Experiment, both terms zero: fluctuation", R00["dE"], "J")
+    sq = (-400.0 + math.sqrt(400.0 ** 2 + 4 * 300.0 * 150.0)) / (2 * 300.0)
+    line("P005: s = sin 2theta, root of 300 s^2 + 400 s - 150 = 0", sq)
+    line("P005: first crossing asin(s) / 2", math.asin(sq) / 2 / DEG, "deg")
+    line("P005: second crossing (180 deg - asin(s)) / 2", (math.pi - math.asin(sq)) / 2 / DEG, "deg")
+    line("P005: E at the first crossing, by the closed form",
+         200 * (1 - math.cos(math.asin(sq))) - 37.5 * math.sin(2 * math.asin(sq)), "J")
+    line("P005: E at the second crossing, by the closed form",
+         200 * (1 - math.cos(math.pi - math.asin(sq))) - 37.5 * math.sin(2 * (math.pi - math.asin(sq))), "J")
     emit("END")
 
 

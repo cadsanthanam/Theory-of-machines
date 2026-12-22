@@ -609,4 +609,15 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   P106 slip: angle scale in degrees, 380 x 500 x 6           +1140000 N m deg
   P108: (1/2) energy swing of 300 sin theta, 2 x 300         +600 J
   P002, P107: 2 pi                                           +6.28318530717959
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717959  rel 0.0e+00  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +0  B +7.14315468392168e-13  rel 7.1e-13  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +0  B +7.14315468392168e-13  rel 7.1e-13  tol 1e-07  same
+  Experiment, both terms zero: work per cycle                +6283.18530717959 J
+  Experiment, both terms zero: fluctuation                   +0 J
+  P005: s = sin 2theta, root of 300 s^2 + 400 s - 150 = 0    +0.305158649140883
+  P005: first crossing asin(s) / 2                           +8.88385443518725 deg
+  P005: second crossing (180 deg - asin(s)) / 2              +81.1161455648128 deg
+  P005: E at the first crossing, by the closed form          -12.255534028346 J
+  P005: E at the second crossing, by the closed form         +412.255534028346 J
 END
