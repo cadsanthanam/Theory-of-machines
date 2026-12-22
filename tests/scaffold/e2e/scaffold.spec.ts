@@ -4,16 +4,28 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import type { BuildInfo } from '../../../src/app/build-info';
 const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as BuildInfo;
+// The registry the build in dist was made from: its hash is part of the build ID, so a registry regenerated in another mode is refused here.
+const registrySource=readFileSync('src/topic-registry.ts','utf8');
+const sha256=(text:string)=>createHash('sha256').update(text).digest('hex');
+if(sha256(JSON.stringify({commit:build.commit,lockSha256:build.lockSha256,catalogueSha256:build.catalogueSha256,registrySha256:sha256(registrySource),mode:build.mode}))!==build.buildId)throw new Error('src/topic-registry.ts is not the registry of the build in dist: generate and build in the same TOMM_BUILD_MODE before the browser tests');
+const registry=[...registrySource.matchAll(/^\{ metadata: (.*), load: \(\) => import\(/gm)].map(m=>JSON.parse(m[1]!) as {id:string;status:string});
+// Preview build: every registry entry is a preview lesson, and the M03 review is linked even without one (master Q4).
+// Independent tripwire, typed by hand: the preview allowlist as it stands on 22 December 2026 (REVIEW_AUTHORIZED in scripts/generate-catalogue.mjs).
+// The counts above come from the build, so a topic added to the allowlist would otherwise pass every test. Change this list only with the owner's authorisation.
+const AUTHORISED_PREVIEW_IDS=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07'];
+const lessonIds=new Set(build.mode==='preview'?registry.map(e=>e.id):[]);
+const previewIds=new Set(build.mode==='preview'?[...lessonIds,'M03']:[]);
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
 const sectionList=[['intro','Overview'],['concepts','Concepts'],['experiment','Experiment'],['solve','Solved problems'],['assessment','Assessment'],['summary','Recap']] as const;
 for(const base of ['/','/Theory-of-machines/']){
-  test('all 312 canonical section routes at '+base,async({page},testInfo)=>{
+  test('all 312 canonical section routes at '+base,async({page,baseURL},testInfo)=>{
     test.setTimeout(180000);
     expect(topics.length).toBe(52);
+    if(build.mode==='preview')expect(registry.map(e=>e.id),'preview registry against the hand-typed authorised list').toEqual(AUTHORISED_PREVIEW_IDS);
     const errors:string[]=[],failed:string[]=[],external:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>failed.push(r.url()));
-    page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
+    page.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL!).origin)external.push(r.url());});
     let checked=0;
     for(const topic of topics){
       for(const [section,label] of sectionList){
@@ -22,8 +34,8 @@ for(const base of ['/','/Theory-of-machines/']){
         await expect(page.getByTestId('current-section')).toHaveText(label);
         await expect(page.locator('.topic-head')).not.toContainText(new RegExp('\\b'+topic.id+'\\b'));
         await expect(page.locator('.topic-id')).toHaveCount(0);
-        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07'].includes(topic.id)?'Preview':'Coming soon');
-        if(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07'].includes(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
+        await expect(page.getByTestId('topic-status')).toHaveText(previewIds.has(topic.id)?'Preview':'Coming soon');
+        if(lessonIds.has(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);
         checked++;
       }
@@ -33,7 +45,7 @@ for(const base of ['/','/Theory-of-machines/']){
     expect(checked).toBe(312);
     expect(errors).toEqual([]);expect(failed).toEqual([]);expect(external).toEqual([]);
     expect(await page.evaluate(()=>localStorage.length)).toBe(0);
-    await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,checked,errors,failed,external}),contentType:'application/json'});
+    await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,buildId:build.buildId,checked,errors,failed,external}),contentType:'application/json'});
     console.log('Canonical routes checked',JSON.stringify({project:testInfo.project.name,mode:build.mode,base,checked}));
   });
 }
@@ -107,7 +119,7 @@ test('responsive shell, accessible drawer and theme preference',async({page},tes
   await page.getByRole('button',{name:'Switch to light theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
-  await testInfo.attach('reflow-coverage',{body:JSON.stringify({mode:build.mode,checked:reflowChecks,sizes}),contentType:'application/json'});
+  await testInfo.attach('reflow-coverage',{body:JSON.stringify({mode:build.mode,buildId:build.buildId,checked:reflowChecks,sizes}),contentType:'application/json'});
   console.log('Reflow checks',JSON.stringify({project:testInfo.project.name,mode:build.mode,checked:reflowChecks}));
 });
 test('preview-only exact M03 bytes and real legacy section navigation',async({page},testInfo)=>{
