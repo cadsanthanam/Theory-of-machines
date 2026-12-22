@@ -8,8 +8,7 @@ import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
 import { formatAccel, shapeOf } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { useCrank } from '../../src/shared/kinematics/useCrank';
-import { Rig } from '../K03-compound-linkage-velocity/Rig';
-import { at as velocitiesAt } from '../K03-compound-linkage-velocity/view';
+import { Rig } from './Rig';
 import { ARM_CASES, armAccel } from './model';
 import {
   ARM, CHOICES, CRANK_CENTRE, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, PLAY_DEG_PER_S, REASON_NEXT, RIGHT_1, SCALE_BAR_AT, SCALE_BAR_V_AT, SPEED_NOTE, STAGE, START_3, WRONG_1,
@@ -48,7 +47,7 @@ export function TryCoriolis() {
   const sA = useMemo(scaleArmA, []), sV = useMemo(scaleArmV, []), s3 = useMemo(scale3, []);
   const c = ARM_CASES[k]!, arm = armAccel(c), { t: tArm, e: eArm } = armDir(), block = blockAt(c.rho);
   const a = at3(deg, reversed), valid = a.status === 'valid';
-  const B = valid ? toStage(a.B!) : ([0, 0] as Vec), v3 = valid ? velocitiesAt(deg) : null;
+  const B = valid ? toStage(a.B!) : ([0, 0] as Vec);
   const go = (to: Step) => { crank.setPlaying(false); setStep(to); setPress(0); setAll(false); setReversed(false); if (to === 3) crank.move(START_3); };
   const reset = () => {
     crank.reset(); setPress(0); setAll(false); setReversed(false); setChoice(null); setVerdict('none'); setDone(false); setK(0);
@@ -77,8 +76,8 @@ export function TryCoriolis() {
         <ScaleBar at={SCALE_BAR_V_AT} scale={sV} unit="m/s" pxPerUnit={px} />
         <ScaleBar at={SCALE_BAR_AT} scale={sA} unit="m/s²" pxPerUnit={px} />
       </> : null}
-      {step === 3 && valid && v3 ? <>
-        <Rig v={v3} u={u} handle />
+      {step === 3 && valid ? <>
+        <Rig a={a} u={u} handle />
         {all ? <>
           {/* the other four parts: a part too short to draw (a chip or a zero ring) is left out here and is in the table under More, so the block is not covered */}
           {([['a', 'B', 'a', a.aB!], ['an', 'n', 'a', vec([-a.e![0], -a.e![1]], a.towardO!)], ['at', 't', 'a', vec(a.t!, a.path!)], ['a', 'S', 'a', vec(a.e!, a.slide!)]] as const)

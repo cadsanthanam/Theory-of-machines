@@ -16,6 +16,8 @@ export const START_1 = 30, START_3 = 90;
 export const STAGE = { x: -250, y: -385, w: 700, h: 430 } as const;
 export const CRANK_CENTRE: Vec = [0, -PRESET.dMm];
 export const SCALE_BAR_AT: Vec = [200, 12];
+/** The two ends of the ram's rail along x, in stage units. */
+export const RAIL_MM = [170, 360] as const;
 export const shorterSide = Math.min(STAGE.w, STAGE.h);
 export const toStage = (p: Vec): Vec => [p[0] * 1000, -p[1] * 1000];
 
