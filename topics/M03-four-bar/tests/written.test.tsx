@@ -6,13 +6,12 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { resetWrittenSession } from '../Written';
-import { resetExperimentCase } from '../experimentCase';
 import { practice, questions, worked } from '../content';
 import { concepts, outcomes, overview, recap } from '../lesson';
 import { printAnswer } from '../../../src/shared/learning/grade';
 import type { SectionId } from '../../../src/shared/catalogue';
 
-beforeEach(() => { resetWrittenSession(); resetExperimentCase(); });
+beforeEach(() => resetWrittenSession());
 afterEach(() => cleanup());
 
 const open = (section: SectionId) => render(<MemoryRouter><Lab section={section} /></MemoryRouter>);

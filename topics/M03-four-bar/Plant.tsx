@@ -17,7 +17,7 @@ import environmentUrl from './assets/beam-house.hdr?gz';
 import { BeamOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './beamView';
 import { beamSession, resetStation } from './plantStore';
-import { openOnStationFrame } from './experimentCase';
+import { stationExperimentPath } from './experimentCase';
 import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, endsLine, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
 import { Stage, bounds } from './TryFourBar';
 import { queryAt } from './model';
@@ -71,7 +71,7 @@ const Plant: PlantVisitComponent = () => {
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
-    <Link className="touch-link" to="/lab/M03/experiment" data-testid="plant-open-experiment" onClick={openOnStationFrame}>Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
+    <Link className="touch-link" to={stationExperimentPath()} data-testid="plant-open-experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   const driveControl = <label className="try-handle"><span className="beam-hand-name">Handle: crank angle</span>
           <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>;

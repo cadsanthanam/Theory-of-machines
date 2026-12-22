@@ -1,17 +1,17 @@
 // M03 Experiment, "Turn the crank / Fix a different link / Change a length" (chapter SSOT M03, sections 4 and 4A: X1, X8).
 // One screen: one instruction, the stage, one handle, one observation after an action, five controls.
 // Every pose and classification comes from model.ts; this file draws and times, it solves nothing.
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
 import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
-import { experimentSession, lengthSets } from './experimentCase';
-import type { LengthSetId } from './experimentCase';
+import { caseFor, lengthSets } from './experimentCase';
+import type { ExperimentCase, LengthSetId } from './experimentCase';
 
-// The length sets and the case on show (length set, fixed link) live in experimentCase.ts, so the Plant station can open this screen on its own frame (audit A-19).
+// The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
 export { lengthSets };
 export type { LengthSetId };
 const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45; // degrees per second at 1x
@@ -100,9 +100,15 @@ export function Stage({ run, q, view }: { run: Run; q: Query; view: { x: number;
   </svg>;
 }
 
+/** The Experiment. The opening case comes from the address (`sub`): a plain visit opens on the 60 mm link, the beam engine's link on its 80 mm frame.
+ * A change of opening case starts the bench again; the learner's own choices are the bench's state and are not kept when it is left. */
 export function TryFourBar() {
-  // The length set and the fixed link are the page session's: a direct visit opens on the 60 mm link, a visit from the beam engine on its 80 mm frame.
-  const { setId, ground } = useSyncExternalStore(experimentSession.subscribe, experimentSession.get, experimentSession.get);
+  const [query] = useSearchParams(), start = caseFor(query.get('sub'));
+  return <Bench key={`${start.setId}:${start.ground}`} start={start} />;
+}
+
+function Bench({ start }: { start: ExperimentCase }) {
+  const [setId, setSetId] = useState<LengthSetId>(start.setId), [ground, setGround] = useState(start.ground);
   const mm = lengthSets.find((s) => s.id === setId)!.mm;
   const x = useMemo(() => inputOf(mm, ground), [mm, ground]), run = useMemo(() => runOf(x), [x]);
   const view = useMemo(() => bounds(x, run), [x, run]);
@@ -114,7 +120,7 @@ export function TryFourBar() {
   const shown = q.A ? q : good.current;
   const choose = (nextSet: LengthSetId, nextGround: number) => {
     const m = lengthSets.find((s) => s.id === nextSet)!.mm, nx = inputOf(m, nextGround);
-    setPlaying(false); experimentSession.set({ setId: nextSet, ground: nextGround }); setDeg(startAngle(nx)); setTouched(false); setLimit(false); setDir(1);
+    setPlaying(false); setSetId(nextSet); setGround(nextGround); setDeg(startAngle(nx)); setTouched(false); setLimit(false); setDir(1);
   };
   const reset = () => choose(setId, ground);
   const move = (d: number) => {
