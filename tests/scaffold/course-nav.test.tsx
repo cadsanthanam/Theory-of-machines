@@ -30,8 +30,10 @@ const manifest={...m01,loadNotebookEvidence:async()=>({inspectNotebookRecord:asy
   try{return await evidence.inspectNotebookRecord(r);}finally{inspected.push(r.id);}
 }})};
 const entry=(load:()=>Promise<unknown>=()=>Promise.resolve(manifest))=>({metadata:m01.metadata,load});
-// The ring starts as "Checking", so each assertion below holds only after a count has actually finished.
-const label=(text:string)=>waitFor(()=>expect(screen.getByLabelText(text)).toBeTruthy());
+// The ring is an image named by its count. It starts as "Checking", so each assertion below holds only after a count has
+// actually finished.
+const named=(text:string)=>screen.getByRole('img',{name:text});
+const label=(text:string)=>waitFor(()=>expect(named(text)).toBeTruthy());
 const ring=(count:number)=>label(count+' of 8 questions answered correctly');
 const unknown=()=>label('Questions answered correctly could not be checked');
 const show=(mode:'preview'|'production'='preview')=>render(<MemoryRouter><CourseNav mode={mode} activeId="M01"/></MemoryRouter>);
@@ -39,18 +41,20 @@ const changed=()=>act(()=>{window.dispatchEvent(new Event('tomm-notebook-changed
 const deferred=<T,>()=>{let resolve!:(v:T)=>void;const promise=new Promise<T>(r=>{resolve=r;});return {promise,resolve};};
 // Lets the promise callbacks queued after a settled step run; no timer is involved.
 const flush=()=>act(async()=>{for(let i=0;i<20;i++)await Promise.resolve();});
+// With setTimeout faked, waitFor cannot run; this waits for a real condition on macrotasks that are not faked.
+const until=async(done:()=>boolean)=>{for(let i=0;i<500&&!done();i++)await act(()=>new Promise<void>(r=>{setImmediate(r);}));expect(done()).toBe(true);};
 
 beforeEach(()=>{
   registry.splice(0,registry.length,entry());
   vi.stubGlobal('indexedDB',{});
   store.listRecords.mockReset();inspected.length=0;
 });
-afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear();});
+afterEach(()=>{cleanup();vi.useRealTimers();vi.unstubAllGlobals();localStorage.clear();});
 
 it('starts as checking and credits current-version correct answers once each, through the topic validator',async()=>{
   const records=deferred<ReviewRecord[]>();store.listRecords.mockReturnValue(records.promise);
   show();
-  expect(screen.getByLabelText('Checking questions answered correctly')).toBeTruthy();
+  expect(named('Checking questions answered correctly')).toBeTruthy();
   records.resolve([attempt(1),attempt(2),attempt(1)]);
   await ring(2);
   expect(inspected).toHaveLength(3);
@@ -108,7 +112,7 @@ it('keeps the latest count when an earlier, slower count finishes last',async()=
   // The earlier count has really run to the end (its record was validated and credited) and still changes nothing.
   await waitFor(()=>expect(inspected).toContain(stale.id));
   await flush();
-  expect(screen.getByLabelText('2 of 8 questions answered correctly')).toBeTruthy();
+  expect(named('2 of 8 questions answered correctly')).toBeTruthy();
 });
 
 it('recounts when the notebook changes and has no ring in production',async()=>{
@@ -121,4 +125,27 @@ it('recounts when the notebook changes and has no ring in production',async()=>{
   show('production');
   expect(screen.queryByLabelText(/questions answered correctly/i)).toBeNull();
   expect(store.listRecords).not.toHaveBeenCalled();
+});
+
+it('falls from checking to could not be checked after ten seconds, and takes a late count that is still the latest',async()=>{
+  vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});
+  const never=deferred<ReviewRecord[]>();store.listRecords.mockReturnValue(never.promise);
+  show();
+  await act(()=>vi.advanceTimersByTimeAsync(9_999));
+  expect(named('Checking questions answered correctly')).toBeTruthy();
+  await act(()=>vi.advanceTimersByTimeAsync(1));
+  expect(named('Questions answered correctly could not be checked')).toBeTruthy();
+  never.resolve([attempt(1)]);
+  await until(()=>inspected.length===1);await flush();
+  expect(named('1 of 8 questions answered correctly')).toBeTruthy();
+});
+
+it('keeps a count that finished in time when the ten seconds run out',async()=>{
+  vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});
+  store.listRecords.mockResolvedValue([attempt(1),attempt(2)]);
+  show();
+  await until(()=>inspected.length===2);await flush();
+  expect(named('2 of 8 questions answered correctly')).toBeTruthy();
+  await act(()=>vi.advanceTimersByTimeAsync(20_000));
+  expect(named('2 of 8 questions answered correctly')).toBeTruthy();
 });

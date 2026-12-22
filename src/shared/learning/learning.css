@@ -11,7 +11,13 @@
 .lrn-field{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0;margin:0;padding:0;border:0}.lrn-field legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
 .lrn-number{display:flex;align-items:center;gap:8px}.lrn-number input{min-height:44px;width:100%;max-width:180px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-weight:400;font-variant-numeric:tabular-nums}
 .lrn-unit{font-weight:400;font-size:14px}
-.lrn-option{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+.lrn-option{display:flex;align-items:center;gap:2px;min-height:44px;font-weight:400;cursor:pointer}
+/* Each choice's radio button is a 44 by 44 px target (master U6, chapter SSOT X9) with a ring of ordinary size drawn inside it.
+   The same values as the lesson-scoped rules some topics carry, so those still win and nothing changes size there. */
+.lrn-option input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;box-shadow:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
+.lrn-option input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
+.lrn-option input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+@media(forced-colors:active){.lrn-option input[type=radio]{appearance:auto;-webkit-appearance:auto;background:none}}
 .lrn-mark{font-size:13px;font-weight:600}[data-mark=right] .lrn-mark{color:var(--success,inherit)}[data-mark=right] input[type=text]{border-color:var(--success,var(--border))}
 [data-mark=wrong] input[type=text],[data-mark=not-a-number] input[type=text],[data-mark=empty] input[type=text]{outline:2px solid var(--accent);outline-offset:1px}
 .lrn-actions{display:flex;flex-wrap:wrap;gap:8px}

@@ -31,6 +31,9 @@ async function correctQuestions(topicId:string):Promise<number>{
   }
   return ids.size;
 }
+// A count still running after this long (a store or download that never answers) is shown as not checked. If it finishes later,
+// and is still the latest, its result replaces that.
+const ringTimeoutMs=10_000;
 type Count={state:'checking'}|{state:'unknown'}|{state:'known';correct:number};
 const ringLabel=(count:Count)=>count.state==='known'?count.correct+' of '+ring.questions+' questions answered correctly':
   count.state==='checking'?'Checking questions answered correctly':'Questions answered correctly could not be checked';
@@ -49,16 +52,18 @@ export function CourseNav({mode,activeId,showAll=false,onNavigate}:NavProps){
   const [count,setCount]=useState<Count>(()=>typeof indexedDB==='undefined'?{state:'known',correct:0}:{state:'checking'});
   const activeFamily=catalogue.find(t=>t.id===activeId)?.family;
   useEffect(()=>{if(!showAll&&activeFamily)setOverrides(old=>({...old,[activeFamily]:true}));},[activeFamily,showAll]);
-  useEffect(()=>{if(showAll||mode!=='preview'||typeof indexedDB==='undefined')return;let mounted=true,request=0;
+  useEffect(()=>{if(showAll||mode!=='preview'||typeof indexedDB==='undefined')return;let mounted=true,request=0,timer:ReturnType<typeof setTimeout>|undefined;
     // Only the latest recount may update the ring; a slower earlier one is discarded. A count that could not be made is shown
     // as unknown and made again on the next notebook change.
     const refresh=()=>{const mine=++request,settle=(next:Count)=>{if(mounted&&mine===request)setCount(next);};
-      correctQuestions(ring.topicId).then(correct=>settle({state:'known',correct}),()=>settle({state:'unknown'}));};
-    refresh();window.addEventListener('tomm-notebook-changed',refresh);return()=>{mounted=false;window.removeEventListener('tomm-notebook-changed',refresh);};},[mode,showAll]);
+      clearTimeout(timer);timer=setTimeout(()=>settle({state:'unknown'}),ringTimeoutMs);
+      const done=(next:Count)=>{if(mine===request)clearTimeout(timer);settle(next);};
+      correctQuestions(ring.topicId).then(correct=>done({state:'known',correct}),()=>done({state:'unknown'}));};
+    refresh();window.addEventListener('tomm-notebook-changed',refresh);return()=>{mounted=false;clearTimeout(timer);window.removeEventListener('tomm-notebook-changed',refresh);};},[mode,showAll]);
   const id=useId(),matched=filterTopics(query);
   const item=(topic:CatalogueEntry)=><li key={topic.id}>
     <Link to={topicPath(topic.id)} onClick={onNavigate} aria-current={activeId===topic.id?'true':undefined} data-topic-id={topic.id}>
-      {!showAll&&mode==='preview'&&topic.id===ring.topicId&&<span className="topic-progress" data-state={count.state} title={ringLabel(count)+(count.state==='unknown'?'; checked again when the notebook changes':'; not topic completion')} aria-label={ringLabel(count)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--control-border)" strokeWidth="2" strokeDasharray={count.state==='known'?undefined:'3 3'}/>{count.state==='known'&&<circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray={(count.correct/ring.questions*44)+' 44'} transform="rotate(-90 10 10)"/>}</svg></span>}<span className="topic-link-text">{topic.title}{showAll&&<small className={topicStatus(topic,mode)==='Preview'?'status-preview':'status-planned'}>{topicStatus(topic,mode)}</small>}</span>
+      {!showAll&&mode==='preview'&&topic.id===ring.topicId&&<span className="topic-progress" role="img" data-state={count.state} title={ringLabel(count)+(count.state==='unknown'?'; checked again when the notebook changes':'; not topic completion')} aria-label={ringLabel(count)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--control-border)" strokeWidth="2" strokeDasharray={count.state==='known'?undefined:'3 3'}/>{count.state==='known'&&<circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray={(count.correct/ring.questions*44)+' 44'} transform="rotate(-90 10 10)"/>}</svg></span>}<span className="topic-link-text">{topic.title}{showAll&&<small className={topicStatus(topic,mode)==='Preview'?'status-preview':'status-planned'}>{topicStatus(topic,mode)}</small>}</span>
     </Link>
   </li>;
   return <div className="course-list">

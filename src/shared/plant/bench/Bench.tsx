@@ -72,13 +72,27 @@ const quantities = {
 } as const;
 const finite = (...xs: readonly number[]) => xs.every(Number.isFinite);
 const notFinite = 'not a finite number at this position';
+/**
+ * One identity for the CSV and JSON of one export: fixed at the first download for the current case and observation, and
+ * written in both files, so a pair downloaded by two presses still names the same export. A change of state starts a new one.
+ */
+export interface BenchStamp {
+  readonly key: string;
+  readonly exportId: string;
+  readonly savedUtc: string;
+}
+const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+export function nextStamp(previous: BenchStamp | null, key: string, now: Date = new Date()): BenchStamp {
+  return previous?.key === key ? previous : { key, exportId: randomId(), savedUtc: now.toISOString() };
+}
 /** Version of the layout of this export, not of any model. */
-export const BENCH_EXPORT_SCHEMA = 2;
+export const BENCH_EXPORT_SCHEMA = 3;
 /**
  * The bench's JSON record and its companion CSV sample table (master E2).
  *
  * Provided: export schema version; topic ID with the model API and content versions from the topic manifest; build commit,
- * build ID and mode; UTC save time; convention; case; assumptions; observation; sampling (coordinate, range, count); units;
+ * build ID and mode; one export ID and UTC save time shared by the pair (in the file names, every CSV row and the JSON); convention;
+ * case (its index, its name as the learner chose it, the "what to notice" sentence and the input description); assumptions; observation; sampling (coordinate, range, count); units;
  * per-sample and per-arrow validity with a reason, never a silent null; every drawn arrow (point in mm, vector in SI) at full
  * precision in both files; CSV units in headers, the explicit coordinate, a validity and reason column, the companion JSON
  * file name in every row, shared quoting and formula guard (notebook-codec csv()), UTF-8 with a byte-order mark.
@@ -96,10 +110,11 @@ export function benchExport(
   observation: string,
   topic: BenchTopicVersions,
   build: BenchBuild,
-  savedUtc: string,
+  stamp: Pick<BenchStamp, 'exportId' | 'savedUtc'>,
 ) {
+  const { exportId, savedUtc } = stamp;
   if (topic.id !== s.id) throw Error('This bench does not belong to the topic on screen.');
-  const stem = s.id + '-bench-case-' + (choice + 1),
+  const stem = s.id + '-bench-case-' + (choice + 1) + '-' + exportId,
     names = { csv: stem + '.csv', json: stem + '.json' };
   const samples = Array.from({ length: 101 }, (_, i) => {
     const fraction = i / 100;
@@ -137,20 +152,20 @@ export function benchExport(
   const header = [
     'sample', 'fraction of cycle (1)', 'cursor (deg)', 'validity', 'reason', 'arrow', 'quantity',
     'point x (mm)', 'point y (mm)', 'x component (m/s)', 'y component (m/s)', 'x component (m/s²)', 'y component (m/s²)',
-    'reading (display text, rounded)', 'companion JSON',
+    'reading (display text, rounded)', 'companion JSON', 'export id', 'saved (UTC)',
   ];
   const blank = (n: number) => Array<string>(n).fill('');
   const lines = samples.flatMap((r) => {
     const lead = [r.sample, r.fraction, r.cursorDeg ?? ''];
     if (r.arrows.length === 0)
-      return [[...lead, r.validity, r.reason ?? 'no arrows drawn at this position', ...blank(8), r.reading ?? '', names.json]];
+      return [[...lead, r.validity, r.reason ?? 'no arrows drawn at this position', ...blank(8), r.reading ?? '', names.json, exportId, savedUtc]];
     return r.arrows.map((a) => {
       const velocity = a.unit === 'm/s',
         v = a.vectorSI ?? ['', ''],
         p = a.atMM ?? ['', ''];
       return [
         ...lead, a.validity === 'invalid' ? 'invalid' : r.validity, a.reason ?? r.reason ?? '', a.arrow, a.quantity, p[0]!, p[1]!,
-        ...(velocity ? [v[0]!, v[1]!, '', ''] : ['', '', v[0]!, v[1]!]), r.reading ?? '', names.json,
+        ...(velocity ? [v[0]!, v[1]!, '', ''] : ['', '', v[0]!, v[1]!]), r.reading ?? '', names.json, exportId, savedUtc,
       ];
     });
   });
@@ -164,9 +179,11 @@ export function benchExport(
       contentVersion: topic.contentVersion,
     },
     app: { commit: build.commit, buildId: build.buildId, mode: build.mode },
+    exportId,
     savedUtc,
     convention: 'K-xy-ccw-v1',
-    case: { index: choice, label: s.cases[choice] ?? null, inputDescription: s.badge },
+    // The case's name as its button shows it, the sentence the learner is asked to notice, and the description on the badge.
+    case: { index: choice, name: ['Original', ...s.cards][choice] ?? null, notice: s.cases[choice] ?? null, inputDescription: s.badge },
     inputSI: null,
     inputSIReason: 'not available: the bench knows a case only by its description',
     solverConfig: null,
@@ -196,11 +213,19 @@ export function benchExport(
 const buildIdentity = (): BenchBuild | undefined =>
   typeof __TOMM_BUILD_INFO__ === 'undefined' ? undefined : __TOMM_BUILD_INFO__;
 /** Downloads one file and returns a plain sentence for the learner about what happened. */
-export function saveBench(s: Spec, choice: number, observation: string, topic: BenchTopicVersions | null, format: string): string {
+export function saveBench(
+  s: Spec,
+  choice: number,
+  observation: string,
+  topic: BenchTopicVersions | null,
+  format: string,
+  stamp: { current: BenchStamp | null },
+): string {
   const build = buildIdentity();
   if (!build || !topic) return 'The file could not be made: this page does not know which version of the lesson it is showing.';
   try {
-    const files = benchExport(s, choice, observation, topic, build, new Date().toISOString());
+    stamp.current = nextStamp(stamp.current, JSON.stringify([s.id, choice, observation]));
+    const files = benchExport(s, choice, observation, topic, build, stamp.current);
     if (format === 'csv') downloadText(files.csv, files.names.csv, 'text/csv;charset=utf-8');
     else downloadText(files.json, files.names.json);
     return files.invalidSamples
@@ -245,6 +270,7 @@ function Run({
   const [recall, emphasise] = useState(false);
   const [timing, report] = useState(''),
     [exported, tellExport] = useState(''),
+    stamp = useRef<BenchStamp | null>(null),
     benchTopic = useContext(BenchTopic),
     frames = useRef<number[]>([]);
   const [t, set] = useState(s.jump ?? 0),
@@ -562,7 +588,7 @@ function Run({
           </label>
           <div className="actions">
             {['csv', 'json'].map((fmt) => (
-              <button key={fmt} onClick={() => tellExport(saveBench(s, choice, observation, benchTopic, fmt))}>
+              <button key={fmt} onClick={() => tellExport(saveBench(s, choice, observation, benchTopic, fmt, stamp))}>
                 Download {fmt.toUpperCase()}
               </button>
             ))}
