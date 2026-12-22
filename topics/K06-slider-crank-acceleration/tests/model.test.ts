@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
 import { accelerationsAt, shortFormulaAccel, worstShortFormulaError, zeroAcceleration } from '../model';
-import { velocitiesAt } from '../../K02-slider-crank-velocity/model';
+import { peakPistonSpeed, velocitiesAt } from '../../K02-slider-crank-velocity/model';
+import k02ref from '../../K02-slider-crank-velocity/tests/reference.json';
 
 const tol = (natural: number) => Math.max(ref.tolerance.relative * natural, ref.tolerance.floor);
 const near = (a: number, b: number, natural: number) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol(natural));
@@ -49,18 +50,23 @@ describe('K06 stops and zero (F4, F8 to F11, F19)', () => {
     near(accelerationsAt(s.rMm, s.lMm, 0, s.omega).aB![0], s.extended, (s.rMm / 1000) * s.omega ** 2);
     near(accelerationsAt(s.rMm, s.lMm, Math.PI, s.omega).aB![0], s.folded, (s.rMm / 1000) * s.omega ** 2);
   });
-  it('the SSOT figures for the stops: 364 / 236, 514 / 286, 679 / 321, 2057 / 1143 m/s2; 52.4 g and 29.1 g', () => {
-    const rows: [number, number, number, number, number][] = [[30, 140, 100, 364, 236], [40, 140, 100, 514, 286], [50, 140, 100, 679, 321], [40, 140, 200, 2057, 1143]];
-    for (const [r, l, w, e, f] of rows) { expect(-accelerationsAt(r, l, 0, w).aB![0]).toBeCloseTo(e, 0); expect(accelerationsAt(r, l, Math.PI, w).aB![0]).toBeCloseTo(f, 0); }
-    expect(514.2857 / 9.80665).toBeCloseTo(52.4, 1); expect(285.7143 / 9.80665).toBeCloseTo(29.1, 1);
+  it('the SSOT 5.1 figures for the stops (F8 to F11): 364.3 / 235.7, 514.3 / 285.7, 678.6 / 321.4, 2057 / 1143 m/s2, and in g 37.1 / 24, 52.4 / 29.1, 69.2 / 32.8, 210 / 117', () => {
+    const rows: [number, number, number, string, string, string, string][] = [[30, 140, 100, '364.3', '235.7', '37.1', '24'], [40, 140, 100, '514.3', '285.7', '52.4', '29.1'], [50, 140, 100, '678.6', '321.4', '69.2', '32.8'], [40, 140, 200, '2057', '1143', '210', '117']];
+    // a value printed in the SSOT is matched to its last printed digit
+    const printed = (a: number, text: string) => expect(Math.abs(a - Number(text)), text).toBeLessThanOrEqual(0.5 * 10 ** -((text.split('.')[1] ?? '').length) + 1e-12);
+    for (const [r, l, w, e, f, ge, gf] of rows) {
+      const ext = -accelerationsAt(r, l, 0, w).aB![0], fold = accelerationsAt(r, l, Math.PI, w).aB![0];
+      printed(ext, e); printed(fold, f); printed(ext / 9.80665, ge); printed(fold / 9.80665, gf);
+    }
   });
-  it('the acceleration is zero at 75.1356 degrees, the same place as the greatest piston speed (F4, F19)', () => {
+  it('the acceleration is zero at 75.1356 degrees, within 1e-6 rad of the greatest piston speed of K02, model and reference (F4, F19)', () => {
     const z = zeroAcceleration(40, 140, 100)!;
     expect(Math.abs(z - ref.zero.thetaRad)).toBeLessThan(1e-9); expect(z / DEG).toBeCloseTo(75.1356, 4);
-    expect(Math.abs(accelerationsAt(40, 140, z, 100).aB![0])).toBeLessThan(1e-9);
-    // the speed is greatest there (rises before, falls after)
-    const sp = (d: number) => Math.abs(velocitiesAt(40, 140, d * DEG, 100).vB![0]);
-    expect(sp(75.1356)).toBeGreaterThan(sp(74)); expect(sp(75.1356)).toBeGreaterThan(sp(76.3));
+    near(accelerationsAt(40, 140, z, 100).aB![0], 0, 0.04 * 100 * 100);
+    // F19: the K02 speed peak, from the K02 model and from the K02 reference fixture K02-F8 (given on the other half of the turn)
+    const f8 = k02ref.peaks.find((p) => p.id === 'K02-F8')!;
+    expect(Math.abs(z - peakPistonSpeed(40, 140, 100)!.theta)).toBeLessThan(1e-6);
+    expect(Math.abs(ref.zero.thetaRad - (2 * Math.PI - f8.thetaRad))).toBeLessThan(1e-6);
   });
   it('the short formula at the zero is 3.37 m/s2, and at 90 degrees it is 114 against the exact 119 (F4, F5)', () => {
     expect(Math.abs(shortFormulaAccel(40, 140, ref.zero.thetaRad, 100))).toBeCloseTo(3.37, 2);
@@ -82,18 +88,30 @@ describe('K06 the short formula against the exact one (F12 to F14)', () => {
 
 describe('K06 signs, reversal and boundaries', () => {
   it('reversing the crank leaves the acceleration unchanged (it depends on omega squared); a_B and the rod angular acceleration keep their sign', () => {
-    const a = accelerationsAt(40, 140, 1.1, 100), b = accelerationsAt(40, 140, 1.1, -100);
-    expect(b.aB![0]).toBeCloseTo(a.aB![0], 9); expect(b.alpha3!).toBeCloseTo(a.alpha3!, 6);
+    for (const t of [0.3, 1.1, 2.5, 4.0, 5.6]) {
+      const a = accelerationsAt(40, 140, t, 100), b = accelerationsAt(40, 140, t, -100);
+      near(b.aB![0], a.aB![0], 0.04 * 100 * 100); near(b.alpha3!, a.alpha3!, (0.04 * 100 * 100) / 0.14);
+    }
   });
   it('a crank that is speeding up changes the answer (F18 differs from F17)', () => {
     const c17 = ref.cases.find((c) => c.id === 'K06-F17')!, c18 = ref.cases.find((c) => c.id === 'K06-F18')!;
     expect(Math.abs(c17.expected.aB[0]! - c18.expected.aB[0]!)).toBeGreaterThan(5);
-    expect(accelerationsAt(50, 200, 120 * DEG, 40).aB![0]).toBeCloseTo(50, 0); expect(accelerationsAt(50, 200, 120 * DEG, 40, 200).aB![0]).toBeCloseTo(42.4, 1);
+    const p1 = accelerationsAt(50, 200, 120 * DEG, 40).aB![0], p2 = accelerationsAt(50, 200, 120 * DEG, 40, 200).aB![0];
+    near(p1 - p2, c17.expected.aB[0]! - c18.expected.aB[0]!, 0.05 * (40 * 40 + 200));
+    expect(p1).toBeCloseTo(50, 1); expect(p2).toBeCloseTo(42.4, 1); // SSOT 5.1 prints 50 and 42.4
   });
-  it('invalid input says so: l <= r, a zero or oversized speed, a huge alpha', () => {
+  it('invalid input says so: l <= r, a zero or oversized speed, a huge alpha, an angle outside 0 to 2 pi', () => {
     expect(accelerationsAt(60, 50, 1, 100).status).toBe('invalid-input');
     for (const w of [0, NaN, 1001]) expect(accelerationsAt(40, 140, 1, w).status).toBe('invalid-input');
     expect(accelerationsAt(40, 140, 1, 100, 2e5).status).toBe('invalid-input');
     expect(accelerationsAt(40, 140, 7, 100).status).toBe('invalid-input');
+  });
+  it('K06-F21: a 10 mm crank (below the M04 range) is invalid input and the sentence names the range 20 to 120 mm', () => {
+    const a = accelerationsAt(10, 140, 1, 100); expect(a.status).toBe('invalid-input'); expect(a.message).toBe('Crank from 20 to 120 mm, rod from 40 to 300 mm.'); expect(a.aB).toBeUndefined();
+  });
+  // Open for the owner: topic SSOT 5.1 (K06-F20) expects 'infeasible' for r 60, l 50 mm at 90 degrees; the K02 layer the model uses refuses l <= r first
+  // and returns 'invalid-input'. This test pins the current behaviour; it does not settle which is right.
+  it('K06-F20 (r 60, l 50, 90 degrees): the model returns invalid-input, not the infeasible of topic SSOT 5.1 (open for the owner)', () => {
+    expect(accelerationsAt(60, 50, Math.PI / 2, 100).status).toBe('invalid-input');
   });
 });

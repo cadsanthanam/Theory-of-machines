@@ -3,11 +3,13 @@ import { items, solved } from '../content';
 import { markAll } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
+import ref from './reference.json';
 
 const num = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id === id)!; if (f.kind !== 'number') throw new Error('not a number'); return f.expected; };
 const ans = (p: Problem, id: string) => (p.fields.find((x) => x.id === id) as unknown as { answer: number }).answer;
 const byId = (list: readonly Problem[], id: string) => list.find((p) => p.id === id)!;
-// Right-hand sides are the values printed in the topic SSOT (3.3, 3.4; fixtures K06-F15 to K06-F18), computed by the independent reference script.
+// Literal right-hand sides are the values printed in the topic SSOT (3.3, 3.4; fixtures K06-F15 to K06-F18). Full-precision checks use reference.json
+// (from the chapter reference script), never the production model.
 describe('K06 solved problems against the SSOT values', () => {
   it('has the four problems of the SSOT', () => { expect(solved.map((p) => p.id)).toEqual(['K06-W1', 'K06-W2', 'K06-P1', 'K06-P2']); });
   it('W1: 285 m/s² toward the shaft, |α3| 1975; W2: 22.2, |α3| 215', () => {
@@ -20,7 +22,25 @@ describe('K06 solved problems against the SSOT values', () => {
     expect(Math.abs(num(a, 'aB') - 50)).toBeLessThan(0.06); expect(ans(a, 'dir')).toBe(1); expect(Math.abs(Math.abs(num(a, 'alpha3')) - 349)).toBeLessThan(1);
     expect(Math.abs(num(b, 'aB') - 42.4)).toBeLessThan(0.06); expect(ans(b, 'dir')).toBe(1); expect(Math.abs(Math.abs(num(b, 'alpha3')) - 375)).toBeLessThan(1);
   });
-  it('the printed answers are marked right', () => { for (const p of solved) { const v = p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : String(f.answer))); expect(markAll(v, p.fields).allRight, p.id).toBe(true); } });
+  it('the answers printed in the SSOT table 3.3 are marked right; a piston acceleration 10 percent high or the wrong direction is marked wrong', () => {
+    // field order: piston acceleration, direction (0 toward the crank shaft, 1 away), rod angular acceleration
+    const printed: Record<string, string[]> = { 'K06-W1': ['285', '0', '1975'], 'K06-W2': ['22.2', '0', '215'], 'K06-P1': ['50.0', '1', '349'], 'K06-P2': ['42.4', '1', '375'] };
+    for (const p of solved) {
+      const v = printed[p.id]!;
+      expect(p.fields.map((f) => f.id), p.id).toEqual(['aB', 'dir', 'alpha3']);
+      expect(markAll(v, p.fields).allRight, p.id).toBe(true);
+      expect(markAll([String(Number(v[0]) * 1.1), v[1]!, v[2]!], p.fields).marks[0], p.id).toBe('wrong');
+      expect(markAll([v[0]!, v[1] === '0' ? '1' : '0', v[2]!], p.fields).marks[1], p.id).toBe('wrong');
+    }
+  });
+  it('every expected value equals reference fixtures K06-F15 to K06-F18 to the model tolerance (1e-9 of r (ω² + |α|))', () => {
+    for (const [id, f] of [['K06-W1', 'K06-F15'], ['K06-W2', 'K06-F16'], ['K06-P1', 'K06-F17'], ['K06-P2', 'K06-F18']] as const) {
+      const c = ref.cases.find((x) => x.id === f)!, p = byId(solved, id), natural = (c.rMm / 1000) * (c.omega ** 2 + Math.abs(c.alpha));
+      expect(Math.abs(num(p, 'aB') - Math.abs(c.expected.aB[0]!)), id).toBeLessThanOrEqual(1e-9 * natural);
+      expect(ans(p, 'dir'), id).toBe(c.expected.aB[0]! < 0 ? 0 : 1);
+      expect(Math.abs(num(p, 'alpha3') - c.expected.alpha3), id).toBeLessThanOrEqual((1e-9 * natural) / (c.lMm / 1000));
+    }
+  });
   it('worked examples: two methods, one or two sentences a step, 22 words or fewer each; W2 starts with the rev/min change', () => {
     for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(22); } }
     expect(byId(solved, 'K06-W2').methods![1]!.steps[0]).toBe('Change the speed first: ω2 = 300 × 2π / 60 = 31.42 rad/s.');
@@ -44,5 +64,5 @@ describe('K06 assessment items against the SSOT answers', () => {
   it('T7 yes, 0.41 percent; T8 no, 3.64 percent', () => {
     const a = byId(items, 'K06-T7'), b = byId(items, 'K06-T8'); expect(ans(a, 'yes')).toBe(0); expect(num(a, 'share')).toBeCloseTo(0.41, 2); expect(ans(b, 'yes')).toBe(1); expect(num(b, 'share')).toBeCloseTo(3.64, 2);
   });
-  it('each sentence of a prompt and a slip is 30 words or fewer', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
+  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
 });

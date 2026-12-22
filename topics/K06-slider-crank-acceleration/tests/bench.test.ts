@@ -3,11 +3,21 @@ import { bench } from '../bench';
 import { lesson } from '../lesson';
 import { trace } from '../../../src/shared/plant/bench/spec';
 import { project } from '../../../src/shared/plant/bench/Plate';
-it('uses the independent chapter reference for the station finding', () => {
-  const s = bench();
-  expect([s.outcome, ...s.why].join(' ')).toContain('514 m/s²');
-  expect(lesson.concepts.length).toBe(6);
+import ref from './reference.json';
+import k02ref from '../../K02-slider-crank-velocity/tests/reference.json';
+// The station finding against the reference: the stop accelerations of K06-F9 (100 rad/s) and K06-F11 (200 rad/s), printed by the bench to three
+// significant figures below 1000 m/s² and as whole numbers above; the zero of K06-F4 and the K02-F8 peak speed for the Why? line.
+const accText = (a: number) => (Math.abs(a) >= 1000 ? String(Math.round(Math.abs(a))) : String(Number(Math.abs(a).toPrecision(3)))) + ' m/s²';
+it.each([[0, 'K06-F9'], [3, 'K06-F11']] as const)('case %i: the outcome gives the stop accelerations of reference fixture %s', (choice, id) => {
+  const f = ref.stops.find((x) => x.id === id)!;
+  expect(bench(choice).outcome).toBe('The slider reverses at ' + accText(f.extended) + ' at the extended stop and ' + accText(f.folded) + ' at the folded stop.');
 });
+it('case 0: the first pause and the Why? line are at the reference zero of the acceleration (K06-F4), where the speed is the K02-F8 peak', () => {
+  const s = bench(0), peak = k02ref.peaks.find((p) => p.id === 'K02-F8')!;
+  expect(Math.abs(s.stops[0]! * 2 * Math.PI - ref.zero.thetaRad)).toBeLessThan(1e-9);
+  expect(s.why[0]).toBe('At ' + Math.round((ref.zero.thetaRad * 180) / Math.PI) + '° the speed reaches ' + peak.speed.toFixed(2) + ' m/s and acceleration vanishes.');
+});
+it('the lesson has the six Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(6); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {
   const s = bench(choice);
   expect(s.stops[0]).toBeGreaterThan(0);
