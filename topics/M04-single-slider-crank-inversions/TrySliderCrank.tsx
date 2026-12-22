@@ -22,7 +22,7 @@ export const atDeadCentre = (deg: number) => { const m = ((deg % 180) + 180) % 1
 export function observationFor(strokeMm: number, touched: boolean, deadCentre: boolean): string {
   if (!touched) return '';
   if (deadCentre) return 'Dead centre: the crank and rod line up, so the piston stops for an instant and turns back.';
-  return `The piston travels ${strokeMm} mm between its two dead centres: twice the crank length.`;
+  return `The piston travels ${strokeMm} mm between the two ends of its travel, the dead centres: twice the crank length.`;
 }
 
 /**
@@ -64,7 +64,7 @@ export function TrySliderCrank() {
   return <section className="try-slider" data-testid="try-slider" aria-label="Turn the crank">
     <p className="try-instruction">{instruction}</p>
     <Stage x={x} run={run} deg={deg} />
-    <ul className="sc-key" aria-label="Key"><li><i className="key-ground" aria-hidden="true" />Fixed guide</li><li><i className="key-in" aria-hidden="true" />Crank (handle)</li><li><i className="key-co" aria-hidden="true" />Rod</li><li><i className="key-out" aria-hidden="true" />Slider</li><li><i className="key-arc" aria-hidden="true" />Stroke</li></ul>
+    <ul className="sc-key" aria-label="Key"><li><i className="key-ground" aria-hidden="true" />Cylinder (the fixed guide)</li><li><i className="key-in" aria-hidden="true" />Crank (handle)</li><li><i className="key-co" aria-hidden="true" />Rod</li><li><i className="key-out" aria-hidden="true" />Piston (the slider)</li><li><i className="key-arc" aria-hidden="true" />Stroke</li></ul>
     <div className="try-handle"><label><span className="try-cue" aria-hidden={touched}>{touched ? '' : 'Drag me'}</span>
       <input type="range" min={0} max={360} step={1} value={Math.round(deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(deg) + ' degrees'} onChange={(e) => move(+e.target.value)} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); toggle(); } }} /></label></div>
     <p className="try-observation" role="status" data-testid="observation">{observationFor(strokeMm, touched, !playing && atDeadCentre(deg))}</p>
@@ -79,13 +79,13 @@ export function TrySliderCrank() {
       <dl className="sc-numbers" data-testid="sc-numbers">
         <div><dt>Crank</dt><dd data-testid="sc-crank">{crank} mm</dd></div>
         <div><dt>Rod</dt><dd>{ROD_MM} mm</dd></div>
-        <div><dt>Slider, from the crank pivot</dt><dd data-testid="sc-x">{(q.x! * MM).toFixed(1)} mm</dd></div>
+        <div><dt>Piston pin, from the crank pivot</dt><dd data-testid="sc-x">{(q.x! * MM).toFixed(1)} mm</dd></div>
         <div><dt>Dead centres</dt><dd data-testid="sc-dead">{(run.xMin! * MM).toFixed(0)} mm and {(run.xMax! * MM).toFixed(0)} mm</dd></div>
         <div><dt>Stroke</dt><dd data-testid="sc-stroke">{strokeMm} mm = 2 × {crank} mm</dd></div>
       </dl>
       <p>At a dead centre the crank and the rod lie on one line. The piston reaches the end of its travel there and turns back.</p>
       <p>Fixing a different link gives other machines (oscillating cylinder, rotary engine, hand pump). That part is not built yet.</p>
-      <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; positions only, no forces or speeds. The guide line passes through the crank pivot. Draft content, faculty review pending.</p></details>
+      <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; positions only, no forces or speeds. The centre line of the cylinder passes through the crank pivot, and the rod is longer than the crank. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;
 }

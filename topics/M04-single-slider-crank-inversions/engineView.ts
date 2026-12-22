@@ -51,7 +51,7 @@ export interface PartLabel {
   readonly anchor: (pose: ReturnType<typeof poseMm>) => Vec3;
   /** Where the label chip stands, in the engine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). The words are those of Concepts (lesson.ts, "Four links and four joints"), as chapter SSOT PV6 asks; draft wording `[New]`. */
   readonly role: string;
   /** Where the part can be tapped: line pieces along it in the engine frame, for the pose on show (plan item P2-4). */
   readonly reach: (pose: ReturnType<typeof poseMm>) => readonly (readonly [Vec3, Vec3])[];
@@ -60,13 +60,13 @@ const mid = (a: readonly [number, number], b: readonly [number, number]) => [(a[
 // Short names, four chips: the three moving links and the frame (the cylinder is part of the frame). Chips stand where the floating panel (right 38% of the stage) does not: above the engine and below the deck.
 export const LABELS: readonly PartLabel[] = [
   { id: 'crank', text: 'Crank OA', chip: [-9.2, 15.1, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], ENGINE.armZ + ENGINE.thick / 2); },
-    role: 'The crank turns about the fixed pivot O. It is the link you turn.', reach: p => [[toScene(0, 0, ENGINE.armZ), toScene(p.a[0], p.a[1], ENGINE.armZ)]] },
+    role: 'The crank OA turns about O. It is the link you turn.', reach: p => [[toScene(0, 0, ENGINE.armZ), toScene(p.a[0], p.a[1], ENGINE.armZ)]] },
   { id: 'rod', text: 'Rod AB', chip: [-2.6, 15.1, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], ENGINE.rodZ + ENGINE.thick / 2); },
-    role: 'The rod joins the crank pin A to the piston pin B. It carries the crank\u2019s motion to the piston.', reach: p => [[toScene(p.a[0], p.a[1], ENGINE.rodZ), toScene(p.b[0], p.b[1], ENGINE.rodZ)]] },
+    role: 'The rod AB is pinned to the crank at A and to the piston at B. It carries the crank\u2019s motion to the piston.', reach: p => [[toScene(p.a[0], p.a[1], ENGINE.rodZ), toScene(p.b[0], p.b[1], ENGINE.rodZ)]] },
   { id: 'piston', text: 'Piston B', chip: [4.0, 15.1, 2.6], anchor: p => toScene(p.b[0] + 14, p.b[1], 0.1),
-    role: 'The piston slides to and fro along the cylinder. It is the link that is driven.', reach: p => { const b = toScene(p.b[0], p.b[1], 0); return [[[b[0] - ENGINE.skirt, b[1], 0], [b[0] + ENGINE.crown, b[1], 0]]]; } },
+    role: 'The piston slides in the cylinder. Here you turn the crank, and the piston follows.', reach: p => { const b = toScene(p.b[0], p.b[1], 0); return [[[b[0] - ENGINE.skirt, b[1], 0], [b[0] + ENGINE.crown, b[1], 0]]]; } },
   { id: 'frame', text: 'Frame (fixed)', chip: [-6.4, 4.0, 2.6], anchor: () => [ENGINE.o.x - 2.2, ENGINE.o.y - 3.0, -0.6],
-    role: 'The frame does not move. It carries the crank pivot O and the cylinder that guides the piston.',
+    role: 'The frame is the fixed link. It carries the crank pivot O and the cylinder.',
     // the crankcase wall around the wheel (its lower and left edges), the two walls of the cylinder, the head and the pedestal deck, as built in the exhibit's assets/src/engine.py
     reach: () => {
       const { x, y } = ENGINE.o, at = (px: number, py: number): Vec3 => [px, py, 0];

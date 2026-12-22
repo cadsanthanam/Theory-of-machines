@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ENGINE, LABELS, LIGHT, MOTION, VIEW, ghostPoses, poseMm, project, stepMarks, toScene, verticalFov } from '../engineView';
 import type { GhostPose } from '../engineView';
+import { concepts } from '../lesson';
 import { queryAt } from '../model';
 import { CRANKS, DEAD_CENTRES, DEG, ROD_MM, STEP_DEG, innerMm, inputOf, outerMm, sliderMm } from '../station';
+import { sentences } from '../../../src/shared/learning/authoring';
 
 describe('the fixed camera', () => {
   it('puts the point the camera looks at near the middle of the stage', () => {
@@ -57,6 +59,11 @@ describe('the labels', () => {
       expect(at.x, l.id).toBeGreaterThan(0); expect(at.x, l.id).toBeLessThan(1); expect(at.y, l.id).toBeGreaterThan(0); expect(at.y, l.id).toBeLessThan(1);
       expect(chip.x, l.id).toBeGreaterThan(0.02); expect(chip.x, l.id).toBeLessThan(0.74);
     }
+  });
+  it('describes each part in the words of Concepts', () => {
+    const links = concepts.find(c => c.id === 'links')!.body.join(' ');
+    for (const l of LABELS) expect(links, l.id).toContain(sentences(l.role)[l.id === 'frame' ? 1 : 0]!.replace(/^It /, ''));
+    expect(links).toContain('The frame is the fixed link.');
   });
   it('has text that matches the model names', () => { expect(LABELS.find(l => l.id === 'crank')!.text).toContain('Crank OA'); expect(LABELS.find(l => l.id === 'rod')!.text).toContain('Rod AB'); });
 });
