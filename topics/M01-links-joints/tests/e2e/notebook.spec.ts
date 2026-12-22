@@ -4,7 +4,7 @@ const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as {mode:str
 test('M01 notebook backup import validates all records atomically and preserves history',async({page})=>{
  await page.goto('/Theory-of-machines/#/notebook');
  if(build.mode!=='preview'){await expect(page.getByRole('heading',{name:'Your notebook is empty'})).toBeVisible();return;}
- const base={schemaVersion:3,topicId:'M01',modelVersion:'0.1.0',contentVersion:'0.2.0',appCommit:build.commit};
+ const base={schemaVersion:3,topicId:'M01',modelVersion:'0.2.0',contentVersion:'0.3.0',appCommit:build.commit};
  const row=(n:number,kind:string,note:string,data:unknown)=>({id:'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),topic:'Links, joints and constrained motion',kind,note,created:'2026-12-03T12:00:00.000Z',data});
  const note=row(1,'note','Saved local note',{...base,section:'concepts'});
  const correct=row(2,'attempt','Question 1: Correct',{...base,problemId:'M01-P009',question:1,response:['3'],correct:true});
@@ -30,4 +30,15 @@ test('M01 notebook backup import validates all records atomically and preserves 
  await expect(page.getByText('Saved local note',{exact:true})).toHaveCount(0);
  await upload([note,correct,old]);await expect(page.getByRole('status')).toContainText('3 record(s) imported');
  await page.reload();await expect(page.getByText('Saved local note',{exact:true})).toBeVisible();
+});
+test('M01 notebook keeps records of the earlier lesson version readable, with details and credit',async({page})=>{
+ await page.goto('/Theory-of-machines/#/notebook');
+ if(build.mode!=='preview'){await expect(page.getByRole('heading',{name:'Your notebook is empty'})).toBeVisible();return;}
+ const records=JSON.parse(readFileSync('topics/M01-links-joints/tests/fixtures/records-0.2.0.json','utf8')) as unknown[];
+ await page.getByLabel('Notebook backup file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'tomm-review-notebook',version:2,records}))});
+ await expect(page.getByRole('status')).toContainText('11 record(s) imported');
+ await expect(page.getByText(/Validated assessment responses: 8 correct/)).toBeVisible();
+ await expect(page.getByText(/Unverified record/)).toHaveCount(0);
+ const screw=page.locator('article.notebook-record',{hasText:'Question 7: Correct'});
+ await screw.getByText('View record details').click();await expect(screw).toContainText('Model version');await expect(screw).toContainText('0.1.0');
 });

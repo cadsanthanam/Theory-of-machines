@@ -1,10 +1,13 @@
+import {readFileSync} from 'node:fs';
 import {it,expect} from 'vitest';
 import {inspectNotebookRecord,revalidateJointEvidence,checkAnswer} from '../evidence';
 import {captureJointEvidence} from '../run';
 import {home,makeCase} from '../model';
 import {questions} from '../lesson';
+import {archivedQuestions} from '../lessonArchive';
+import {metadata} from '../topic';
 import type {ReviewRecord} from '../../../src/shared/notebook-codec';
-const base={schemaVersion:3,topicId:'M01',modelVersion:'0.1.0',contentVersion:'0.2.0',appCommit:'a'.repeat(40)};
+const base={schemaVersion:3,topicId:'M01',modelVersion:'0.2.0',contentVersion:'0.3.0',appCommit:'a'.repeat(40)};
 const record=(kind:ReviewRecord['kind'],note:string,data:unknown):ReviewRecord=>({
  id:'00000000-0000-4000-8000-000000000001',topic:'Links, joints and constrained motion',created:'2026-12-03T12:00:00.000Z',kind,note,data
 });
@@ -45,4 +48,34 @@ it('requires the actual screw observation case and preserves recognized historic
  expect(old.historical).toBe(true);expect(old.correctQuestion).toBeUndefined();
  const oldNote=await inspectNotebookRecord(record('note','historical text',{section:'concepts',contentVersion:'0.1.0'}));expect(oldNote.historical).toBe(true);
  await expect(inspectNotebookRecord(record('note','unsupported',{...base,schemaVersion:99,section:'concepts'}))).rejects.toThrow();
+});
+
+// Eleven records written by the lesson as it stood at commit e5a281d (model 0.1.0, content 0.2.0), with the run identities that code computed.
+const saved=JSON.parse(readFileSync(new URL('./fixtures/records-0.2.0.json',import.meta.url),'utf8')) as (ReviewRecord&{data:Record<string,unknown>})[];
+it('still reads every kind of record saved before this model and content version, with its details, credit and original versions',async()=>{
+ expect([metadata.modelApiVersion,metadata.contentVersion]).toEqual(['0.2.0','0.3.0']);
+ expect(saved).toHaveLength(11);
+ const seen=[];for(const r of saved)seen.push(await inspectNotebookRecord(r));
+ expect(seen.every(p=>!p.historical)).toBe(true);
+ expect(seen.map(p=>p.correctQuestion)).toEqual([1,2,3,4,5,6,7,8,undefined,undefined,undefined]);
+ // The question is shown as the learner read it, not as it is worded now.
+ expect(seen[1]!.rows[0]).toEqual(['Question','A three-body serial arm has no closed loop. A roof truss has no intended relative rigid-body motion. Classify the arm and truss.']);
+ expect(seen[6]!.rows).toContainEqual(['Model version','0.1.0']);
+ const run=(saved[6]!.data.scientific as {run:{runId:string}}).run.runId;
+ expect(seen[6]!.rows).toContainEqual(['Run identity',run]);
+ expect(seen[8]!.diagrams).toHaveLength(3);expect(seen[9]!.diagrams).toHaveLength(1);
+});
+it('keeps credit for the earlier content because its answers are the answers of today',()=>{
+ expect(archivedQuestions.map(q=>q.fields.map(f=>f.value))).toEqual(questions.map(q=>q.fields.map(f=>f.value)));
+});
+it('refuses an earlier record whose score, versions or saved pose has been changed',async()=>{
+ const edit=(i:number,data:Record<string,unknown>)=>inspectNotebookRecord({...saved[i]!,data:{...saved[i]!.data,...data}});
+ await expect(edit(0,{response:['2']})).rejects.toThrow(/regrading/);
+ await expect(edit(0,{modelVersion:'0.2.0'})).rejects.toThrow(/Unsupported/); // no release had this pair of versions
+ await expect(edit(0,{contentVersion:'0.3.0'})).rejects.toThrow(/Unsupported/);
+ await expect(edit(0,{contentVersion:'9.9.9'})).rejects.toThrow(/Unsupported/);
+ const scientific=saved[6]!.data.scientific as Record<string,unknown>;
+ await expect(edit(6,{scientific:{...scientific,cursorSI:1}})).rejects.toThrow();
+ await expect(edit(6,{scientific:{...scientific,modelVersion:'0.2.0',contentVersion:'0.3.0'}})).rejects.toThrow();
+ await expect(edit(6,{scientific:await captureJointEvidence(makeCase('H',{gRad:4*Math.PI/3}))})).rejects.toThrow();
 });
