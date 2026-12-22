@@ -1,0 +1,1375 @@
+D01 Slider-crank forces and torque: independent reference (DRAFT, newly authored numbers)
+Python 3.11, standard library only. Convention D-xy-ccw-v1. Standard gravity 9.80665 m/s2.
+Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural scale.
+
+================================================================================================
+1. D01-F0, the starter hand-check
+================================================================================================
+  check piston position (closed form / loop bisection): A +0.193649167310371  B +0.193649167310371  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.05  B -0.05  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0129099444873581  B +0.0129099444873581  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.05  B -0.0499999999999852  rel 3.0e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0129099444873581  B +0.0129099444930632  rel 1.1e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A -1000  B -1000  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A -1032.79555898864  B -1032.79555898864  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A -258.198889747161  B -258.198889747161  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A -258.198889747161  B -258.198889747161  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A -1000  B -1000  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +258.198889747161  B +258.198889747161  rel 5.7e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A -50  B -50  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A -50  B -50  rel 0.0e+00  tol 1e-12  same
+  r 0.05 m, l 0.20 m, theta 90 deg, 1000 N on the piston AWAY from the shaft (F_L = -1000 N), at rest, no mass
+  theta                                                      90 deg = +1.5707963267949 rad
+  piston position x                                          +0.193649167310371 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.05 m/rad
+  d2x/dtheta2                                                +0.0129099444873581 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.252680255142079 rad = 14.477512 deg
+  gas load F_L (toward the shaft)                            -1000 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +0 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       -1000 N
+  rod force F_Q (compression)                                -1032.79555898864 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        -258.198889747161 N
+  guide force with the weight across, F_N + m g cos beta     -258.198889747161 N
+  crank-pin effort F_T (counter-clockwise tangent)           -1000 N
+  radial force F_R (toward the shaft)                        +258.198889747161 N
+  crank torque T (counter-clockwise)                         -50 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.05  B -0.0499999999999968  rel 6.4e-14  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0125  B +0.0124999999772298  rel 4.6e-10  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              -1000 N
+  short form (approximate): T                                -50 N m
+  short form minus exact: T                                  +0 N m
+  starter: generalized torque = F_x dx/dtheta with F_x = +1000 N along +x-50 N m
+  this model: T = -F_P dx/dtheta with F_P = -1000 N          -50 N m
+
+================================================================================================
+2. D01-F1, the engine rig: r 40 mm, l 140 mm, m_R 0.8 kg, 100 rad/s, F_L 1200 N, horizontal
+================================================================================================
+  n = l / r                                                  +3.5
+  r w^2                                                      +400 m/s2
+  m r w^2                                                    +320 N
+
+  check piston position (closed form / loop bisection): A +0.18  B +0.18  rel 1.5e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0514285714285714  B -0.0514285714285714  rel 1.7e-16  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0  B +0  rel 0.0e+00  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0514285714285714  B -0.0514285714755166  rel 1.2e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +788.571428571429  B +788.571428571428  rel 1.4e-16  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +788.571428571429  B +788.571428571429  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +7.84532  B +7.84532  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +788.571428571429  B +788.571428571428  rel 1.4e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  preset at 0 deg
+  theta                                                      0 deg = +0 rad
+  piston position x                                          +0.18 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0 m/rad
+  d2x/dtheta2                                                -0.0514285714285714 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      -514.285714285714 m/s2
+  rod slant phi                                              +0 rad = 0.000000 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             +411.428571428571 N
+  piston effort F_P (toward the shaft)                       +788.571428571429 N
+  rod force F_Q (compression)                                +788.571428571429 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +0 N
+  guide force with the weight across, F_N + m g cos beta     +7.84532 N
+  crank-pin effort F_T (counter-clockwise tangent)           +0 N
+  radial force F_R (toward the shaft)                        +788.571428571429 N
+  crank torque T (counter-clockwise)                         +0 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0  B +9.25185853854297e-15  rel 2.3e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0514285714285714  B -0.0514285714107536  rel 4.5e-10  tol 1e-06  same
+  short form (approximate): a                                -514.285714285714 m/s2
+  short form (approximate): F_P                              +788.571428571429 N
+  short form (approximate): T                                +0 N m
+  short form minus exact: T                                  +0 N m
+
+  check piston position (closed form / loop bisection): A +0.173205080756888  B +0.173205080756888  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.025  B -0.025  rel 8.7e-17  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0405949408023956  B -0.0405949408023956  rel 1.7e-16  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.025  B -0.0250000000000204  rel 5.1e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0405949408023956  B -0.0405949407839001  rel 4.6e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +875.240473580835  B +875.240473580835  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +884.310565298214  B +884.310565298214  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +126.330080756888  B +126.330080756888  rel 1.8e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +134.175400756888  B +134.175400756888  rel 1.8e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +547.025295988022  B +547.025295988022  rel 7.1e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +694.815444162883  B +694.815444162882  rel 7.1e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +21.8810118395209  B +21.8810118395209  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +21.8810118395209  B +21.8810118395209  rel 0.0e+00  tol 1e-12  same
+  preset at 30 deg
+  theta                                                      30 deg = +0.523598775598299 rad
+  piston position x                                          +0.173205080756888 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.025 m/rad
+  d2x/dtheta2                                                -0.0405949408023956 m/rad2
+  piston velocity v                                          -2.5 m/s
+  piston acceleration a                                      -405.949408023956 m/s2
+  rod slant phi                                              +0.143347568905365 rad = 8.213211 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             +324.759526419165 N
+  piston effort F_P (toward the shaft)                       +875.240473580835 N
+  rod force F_Q (compression)                                +884.310565298214 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +126.330080756888 N
+  guide force with the weight across, F_N + m g cos beta     +134.175400756888 N
+  crank-pin effort F_T (counter-clockwise tangent)           +547.025295988022 N
+  radial force F_R (toward the shaft)                        +694.815444162883 N
+  crank torque T (counter-clockwise)                         +21.8810118395209 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0249487165930539  B -0.0249487165930387  rel 3.8e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0403553018656633  B -0.0403553018848979  rel 4.8e-10  tol 1e-06  same
+  short form (approximate): a                                -403.553018656633 m/s2
+  short form (approximate): F_P                              +877.157585074694 N
+  short form (approximate): T                                +21.8839559974761 N m
+  short form minus exact: T                                  +0.00294415795524472 N m
+
+  check piston position (closed form / loop bisection): A +0.155646599662505  B +0.155646599662505  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.03974855533593  B -0.03974855533593  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0142946373487888  B -0.0142946373487888  rel 4.3e-17  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.03974855533593  B -0.0397485553359315  rel 3.7e-14  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0142946373487888  B -0.0142946373996959  rel 1.3e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1085.64290120969  B +1085.64290120969  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1120.48519128024  B +1120.48519128024  rel 1.4e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +277.248182917987  B +277.248182917987  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +285.093502917987  B +285.093502917987  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +1078.81842334482  B +1078.81842334482  rel 1.4e-16  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +302.717481044793  B +302.717481044793  rel 7.1e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +43.152736933793  B +43.152736933793  rel 1.1e-16  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +43.152736933793  B +43.152736933793  rel 0.0e+00  tol 1e-12  same
+  preset at 60 deg
+  theta                                                      60 deg = +1.0471975511966 rad
+  piston position x                                          +0.155646599662505 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.03974855533593 m/rad
+  d2x/dtheta2                                                -0.0142946373487888 m/rad2
+  piston velocity v                                          -3.974855533593 m/s
+  piston acceleration a                                      -142.946373487888 m/s2
+  rod slant phi                                              +0.250032893098804 rad = 14.325830 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             +114.35709879031 N
+  piston effort F_P (toward the shaft)                       +1085.64290120969 N
+  rod force F_Q (compression)                                +1120.48519128024 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +277.248182917987 N
+  guide force with the weight across, F_N + m g cos beta     +285.093502917987 N
+  crank-pin effort F_T (counter-clockwise tangent)           +1078.81842334482 N
+  radial force F_R (toward the shaft)                        +302.717481044793 N
+  crank torque T (counter-clockwise)                         +43.152736933793 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0395897327444315  B -0.0395897327444434  rel 3.0e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0142857142857143  B -0.0142857143498968  rel 1.6e-09  tol 1e-06  same
+  short form (approximate): a                                -142.857142857143 m/s2
+  short form (approximate): F_P                              +1085.71428571429 N
+  short form (approximate): T                                +42.9831384082399 N m
+  short form minus exact: T                                  -0.169598525553077 N m
+
+  check piston position (closed form / loop bisection): A +0.134164078649987  B +0.134164078649987  rel 1.5e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.04  B -0.04  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0119256958799989  B +0.0119256958799989  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.04  B -0.0399999999999961  rel 9.9e-14  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0119256958799989  B +0.0119256959562238  rel 1.9e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1295.40556703999  B +1295.40556703999  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1351.75362295544  B +1351.75362295544  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +386.215320844411  B +386.215320844411  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +394.060640844411  B +394.060640844411  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +1295.40556703999  B +1295.40556703999  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -386.21532084441  B -386.215320844411  rel 7.1e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +51.8162226815996  B +51.8162226815996  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +51.8162226815996  B +51.8162226815996  rel 0.0e+00  tol 1e-12  same
+  preset at 90 deg
+  theta                                                      90 deg = +1.5707963267949 rad
+  piston position x                                          +0.134164078649987 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.04 m/rad
+  d2x/dtheta2                                                +0.0119256958799989 m/rad2
+  piston velocity v                                          -4 m/s
+  piston acceleration a                                      +119.256958799989 m/s2
+  rod slant phi                                              +0.289751701436047 rad = 16.601550 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             -95.405567039991 N
+  piston effort F_P (toward the shaft)                       +1295.40556703999 N
+  rod force F_Q (compression)                                +1351.75362295544 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +386.215320844411 N
+  guide force with the weight across, F_N + m g cos beta     +394.060640844411 N
+  crank-pin effort F_T (counter-clockwise tangent)           +1295.40556703999 N
+  radial force F_R (toward the shaft)                        -386.21532084441 N
+  crank torque T (counter-clockwise)                         +51.8162226815996 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.04  B -0.0399999999999914  rel 2.1e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0114285714285714  B +0.0114285715173875  rel 2.2e-09  tol 1e-06  same
+  short form (approximate): a                                +114.285714285714 m/s2
+  short form (approximate): F_P                              +1291.42857142857 N
+  short form (approximate): T                                +51.6571428571429 N m
+  short form minus exact: T                                  -0.159079824456789 N m
+
+  check piston position (closed form / loop bisection): A +0.115646599662505  B +0.115646599662505  rel 1.5e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0295334769668251  B -0.0295334769668251  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0257053626512112  B +0.0257053626512112  rel 1.7e-16  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0295334769668251  B -0.0295334769668069  rel 4.5e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0257053626512112  B +0.0257053626532648  rel 5.1e-11  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1405.64290120969  B +1405.64290120969  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1450.75517306721  B +1450.75517306721  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +358.968809870827  B +358.968809870827  rel 3.5e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +366.814129870827  B +366.814129870827  rel 3.5e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +1037.83805616144  B +1037.83805616144  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1013.69755911925  B -1013.69755911925  rel 7.1e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +41.5135222464575  B +41.5135222464575  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +41.5135222464575  B +41.5135222464575  rel 0.0e+00  tol 1e-12  same
+  preset at 120 deg
+  theta                                                      120 deg = +2.0943951023932 rad
+  piston position x                                          +0.115646599662505 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0295334769668251 m/rad
+  d2x/dtheta2                                                +0.0257053626512112 m/rad2
+  piston velocity v                                          -2.95334769668251 m/s
+  piston acceleration a                                      +257.053626512112 m/s2
+  rod slant phi                                              +0.250032893098804 rad = 14.325830 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             -205.64290120969 N
+  piston effort F_P (toward the shaft)                       +1405.64290120969 N
+  rod force F_Q (compression)                                +1450.75517306721 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +358.968809870827 N
+  guide force with the weight across, F_N + m g cos beta     +366.814129870827 N
+  crank-pin effort F_T (counter-clockwise tangent)           +1037.83805616144 N
+  radial force F_R (toward the shaft)                        -1013.69755911925 N
+  crank torque T (counter-clockwise)                         +41.5135222464575 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0296922995583236  B -0.0296922995583065  rel 4.3e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0257142857142857  B +0.0257142856683693  rel 1.1e-09  tol 1e-06  same
+  short form (approximate): a                                +257.142857142857 m/s2
+  short form (approximate): F_P                              +1405.71428571429 N
+  short form (approximate): T                                +41.7388896648435 N m
+  short form minus exact: T                                  +0.225367418385957 N m
+
+  check piston position (closed form / loop bisection): A +0.103923048454133  B +0.103923048454133  rel 1.5e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.015  B -0.015  rel 8.7e-17  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0286870915003595  B +0.0286870915003595  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.015  B -0.0150000000000081  rel 2.0e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0286870915003595  B +0.0286870915610267  rel 1.5e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1429.49673200288  B +1429.49673200288  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1444.31056529821  B +1444.31056529821  rel 1.4e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +206.330080756888  B +206.330080756888  rel 3.5e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +214.175400756888  B +214.175400756888  rel 3.5e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +536.061274501079  B +536.061274501079  rel 7.1e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1341.14552491977  B -1341.14552491977  rel 1.4e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +21.4424509800431  B +21.4424509800431  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +21.4424509800431  B +21.4424509800431  rel 0.0e+00  tol 1e-12  same
+  preset at 150 deg
+  theta                                                      150 deg = +2.61799387799149 rad
+  piston position x                                          +0.103923048454133 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.015 m/rad
+  d2x/dtheta2                                                +0.0286870915003595 m/rad2
+  piston velocity v                                          -1.5 m/s
+  piston acceleration a                                      +286.870915003595 m/s2
+  rod slant phi                                              +0.143347568905365 rad = 8.213211 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             -229.496732002876 N
+  piston effort F_P (toward the shaft)                       +1429.49673200288 N
+  rod force F_Q (compression)                                +1444.31056529821 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +206.330080756888 N
+  guide force with the weight across, F_N + m g cos beta     +214.175400756888 N
+  crank-pin effort F_T (counter-clockwise tangent)           +536.061274501079 N
+  radial force F_R (toward the shaft)                        -1341.14552491977 N
+  crank torque T (counter-clockwise)                         +21.4424509800431 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0150512834069461  B -0.0150512834069469  rel 2.2e-14  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0289267304370918  B +0.0289267304519336  rel 3.7e-10  tol 1e-06  same
+  short form (approximate): a                                +289.267304370918 m/s2
+  short form (approximate): F_P                              +1431.41384349673 N
+  short form (approximate): T                                +21.5446154310953 N m
+  short form minus exact: T                                  +0.10216445105215 N m
+
+  check piston position (closed form / loop bisection): A +0.1  B +0.1  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -3.49899085470672e-18  B -3.49899085470672e-18  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0285714285714286  B +0.0285714285714286  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -3.49899085470672e-18  B +0  rel 8.7e-17  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0285714285714286  B +0.0285714285656417  rel 1.4e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1428.57142857143  B +1428.57142857143  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1428.57142857143  B +1428.57142857143  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +4.99855836386675e-14  B +4.9737991503207e-14  rel 1.5e-19  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +7.84532000000005  B +7.84532000000005  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +1.74949542735336e-13  B +1.24963959096669e-13  rel 3.1e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1428.57142857143  B -1428.57142857143  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +6.99798170941345e-15  B +4.99855836386675e-15  rel 3.1e-17  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +4.99855836386675e-15  B +4.99855836386675e-15  rel 0.0e+00  tol 1e-12  same
+  preset at 180 deg
+  theta                                                      180 deg = +3.14159265358979 rad
+  piston position x                                          +0.1 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -3.49899085470672e-18 m/rad
+  d2x/dtheta2                                                +0.0285714285714286 m/rad2
+  piston velocity v                                          -3.49899085470672e-16 m/s
+  piston acceleration a                                      +285.714285714286 m/s2
+  rod slant phi                                              +3.49899085470672e-17 rad = 0.000000 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             -228.571428571429 N
+  piston effort F_P (toward the shaft)                       +1428.57142857143 N
+  rod force F_Q (compression)                                +1428.57142857143 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +4.99855836386675e-14 N
+  guide force with the weight across, F_N + m g cos beta     +7.84532000000005 N
+  crank-pin effort F_T (counter-clockwise tangent)           +1.74949542735336e-13 N
+  radial force F_R (toward the shaft)                        -1428.57142857143 N
+  crank torque T (counter-clockwise)                         +6.99798170941345e-15 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -3.49899085470672e-18  B +1.15648231731787e-15  rel 2.9e-14  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0285714285714286  B +0.0285714285945537  rel 5.8e-10  tol 1e-06  same
+  short form (approximate): a                                +285.714285714286 m/s2
+  short form (approximate): F_P                              +1428.57142857143 N
+  short form (approximate): T                                +4.99855836386675e-15 N m
+  short form minus exact: T                                  -1.9994233455467e-15 N m
+
+================================================================================================
+3. Over one turn of the engine rig
+================================================================================================
+  check angle of the longest torque arm (golden max of -dx/dtheta / root of d2x/dtheta2): A +1.3113633766954  B +1.31136337776329  rel 1.1e-09  tol 1e-07  same
+  torque arm -dx/dtheta greatest at                          75.135587 deg
+  longest torque arm                                         +0.0416097633651467 m
+  longest torque arm / r                                     +1.04024408412867
+  check greatest torque, preset (closed form, grid 3600 / vector, grid 36000): A +51.8623513253626  B +51.8623513253626  rel 1.4e-16  tol 1e-12  same
+  check angle of the greatest torque, preset (same two routes): A +1.53602688262522  B +1.53602687084679  rel 1.2e-08  tol 1e-06  same
+  greatest torque on 0 to 180 deg at 100 rad/s               +51.8623513253626 N m
+    at                                                       88.0079 deg
+  check greatest torque at rest (golden max / F_L x longest arm): A +49.931716038176  B +49.931716038176  rel 1.4e-16  tol 1e-12  same
+  greatest torque on 0 to 180 deg at rest (w = 0)            +49.931716038176 N m
+    at                                                       75.1356 deg
+  most negative torque on 180 to 360 deg at 100 rad/s        -51.8623513253626 N m
+    at                                                       271.9921 deg
+  smallest piston effort over the turn at 100 rad/s          +788.571428571429 N
+    at                                                       0.0000 deg
+  largest piston effort over the turn at 100 rad/s           +1429.69700830202 N
+    at                                                       154.8399 deg
+  largest rod force over the turn at 100 rad/s               +1455.30292482904 N
+    at                                                       129.7391 deg
+  largest side thrust on 0 to 180 deg at 100 rad/s           +394.347972246235 N
+    at                                                       99.6629 deg
+  work of the torque (gas load and inertia, preset), two routes:
+  check work 0 to 180 deg (Simpson 4000 / F_L (x_a - x_b) - change of (1/2) m v^2): A +96  B +96.0000000000001  rel 8.9e-16  tol 1e-10  same
+    work of the crank torque, 0 to 180 deg                   +96 J
+  check work 180 to 360 deg (Simpson 4000 / F_L (x_a - x_b) - change of (1/2) m v^2): A -96  B -95.9999999999999  rel 1.5e-15  tol 1e-10  same
+    work of the crank torque, 180 to 360 deg                 -96 J
+  check work 0 to 360 deg (Simpson 4000 / F_L (x_a - x_b) - change of (1/2) m v^2): A -6.34673854148495e-31  B -1.29429858814061e-14  rel 1.3e-16  tol 1e-10  same
+    work of the crank torque, 0 to 360 deg                   +0 J
+  mean torque over a turn with a constant gas load           +0 N m
+
+================================================================================================
+4. Speeds and gas loads (the Experiment's what-if tables)
+================================================================================================
+      0 rad/s: extended stop F_I +0.00 N, F_P +1200.00 N; 30 deg F_P +1200.00 N, T +30.000 N m; at 75.14 deg T +49.932 N m
+     50 rad/s: extended stop F_I +102.86 N, F_P +1097.14 N; 30 deg F_P +1118.81 N, T +27.970 N m; at 75.14 deg T +49.932 N m
+    100 rad/s: extended stop F_I +411.43 N, F_P +788.57 N; 30 deg F_P +875.24 N, T +21.881 N m; at 75.14 deg T +49.932 N m
+    150 rad/s: extended stop F_I +925.71 N, F_P +274.29 N; 30 deg F_P +469.29 N, T +11.732 N m; at 75.14 deg T +49.932 N m
+    200 rad/s: extended stop F_I +1645.71 N, F_P -445.71 N; 30 deg F_P -99.04 N, T -2.476 N m; at 75.14 deg T +49.932 N m
+    300 rad/s: extended stop F_I +3702.86 N, F_P -2502.86 N; 30 deg F_P -1722.84 N, T -43.071 N m; at 75.14 deg T +49.932 N m
+  gas load      0 N at 90 deg: F_P +95.41 N, F_Q +99.56 N, F_N 28.44 N, T +3.816 N m
+  gas load    600 N at 90 deg: F_P +695.41 N, F_Q +725.65 N, F_N 207.33 N, T +27.816 N m
+  gas load   1200 N at 90 deg: F_P +1295.41 N, F_Q +1351.75 N, F_N 386.22 N, T +51.816 N m
+  gas load   2400 N at 90 deg: F_P +2495.41 N, F_Q +2603.95 N, F_N 743.99 N, T +99.816 N m
+
+================================================================================================
+5. D01-F2, the short (two-term) forms against exact, largest error over a turn
+================================================================================================
+  check short acceleration error, n 2.5 (grid 3600 / grid 36000): A +0.0364357804719847  B +0.0364357804719848  rel 8.3e-17  tol 1e-12  same
+  check short speed-ratio error, n 2.5 (grid 3600 / grid 36000): A +0.0114417148667755  B +0.0114417148667757  rel 2.6e-16  tol 1e-12  same
+  n = 2.5: acceleration error, share of r w^2                3.643578 % at 270.0000 deg
+  n = 2.5: speed-ratio error, share of r                     1.144171 % at 240.8173 deg
+  check short acceleration error, n 3.5 (grid 3600 / grid 36000): A +0.0124281112856863  B +0.0124281112856863  rel 4.3e-17  tol 1e-12  same
+  check short speed-ratio error, n 3.5 (grid 3600 / grid 36000): A +0.00397134010239643  B +0.0039713401023966  rel 1.7e-16  tol 1e-12  same
+  n = 3.5: acceleration error, share of r w^2                1.242811 % at 90.0000 deg
+  n = 3.5: speed-ratio error, share of r                     0.397134 % at 60.3977 deg
+  check short acceleration error, n 5.0 (grid 3600 / grid 36000): A +0.00412414523193144  B +0.00412414523193144  rel 0.0e+00  tol 1e-12  same
+  check short speed-ratio error, n 5.0 (grid 3600 / grid 36000): A +0.00132907587648261  B +0.00132907587648261  rel 0.0e+00  tol 1e-12  same
+  n = 5.0: acceleration error, share of r w^2                0.412415 % at 90.0000 deg
+  n = 5.0: speed-ratio error, share of r                     0.132908 % at 60.1903 deg
+  check short torque error, preset (grid 3600 / grid 36000): A +0.249498846603075  B +0.249498846603061  rel 2.7e-16  tol 1e-12  same
+  preset, 0 to 180 deg: largest |short - exact| torque       0.249499 N m at 75.5434 deg
+    as a share of the greatest torque                        0.481079 %
+  preset, whole turn: largest |short - exact| torque         0.249499 N m at 75.5434 deg
+
+================================================================================================
+6. D01-F3, vertical engine (cylinder above): r 60, l 240 mm, 1.5 kg, 900 rev/min, 40 deg, 0.70 MPa on a 90 mm bore
+================================================================================================
+  check bore area (pi d^2 / 4 / polygon of 2^24 sides): A +0.00636172512351933  B +0.00636172512351918  rel 2.3e-14  tol 1e-12  same
+  crank speed                                                +94.2477796076938 rad/s
+  bore area                                                  +0.00636172512351933 m2
+  check piston position (closed form / loop bisection): A +0.282843579114511  B +0.282843579114511  rel 1.9e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0460505693416375  B -0.0460505693416375  rel 1.2e-16  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0488380920581246  B -0.0488380920581246  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0460505693416375  B -0.046050569341626  rel 1.9e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0488380920581246  B -0.0488380919918171  rel 1.1e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +3817.20048623467  B +3817.20048623467  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +3867.46279774847  B +3867.46279774847  rel 1.7e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +621.489291829089  B +621.489291829089  rel 2.1e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +621.489291829089  B +621.489291829089  rel 2.1e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +2929.7375947047  B +2929.7375947047  rel 8.3e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +2524.65960441053  B +2524.65960441053  rel 8.3e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +175.784255682282  B +175.784255682282  rel 8.7e-17  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +175.784255682282  B +175.784255682282  rel 0.0e+00  tol 1e-12  same
+  vertical, 40 deg
+  theta                                                      40 deg = +0.698131700797732 rad
+  piston position x                                          +0.282843579114511 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0460505693416375 m/rad
+  d2x/dtheta2                                                -0.0488380920581246 m/rad2
+  piston velocity v                                          -4.34016391011947 m/s
+  piston acceleration a                                      -433.811383485906 m/s2
+  rod slant phi                                              +0.161396691191158 rad = 9.247349 deg
+  gas load F_L (toward the shaft)                            +4453.20758646353 N
+  weight along the stroke (toward the shaft)                 +14.709975 N
+  weight across the stroke (on the guide)                    +9.00726189964379e-16 N
+  inertia force F_I = -m a (away from the shaft)             +650.717075228859 N
+  piston effort F_P (toward the shaft)                       +3817.20048623467 N
+  rod force F_Q (compression)                                +3867.46279774847 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +621.489291829089 N
+  guide force with the weight across, F_N + m g cos beta     +621.489291829089 N
+  crank-pin effort F_T (counter-clockwise tangent)           +2929.7375947047 N
+  radial force F_R (toward the shaft)                        +2524.65960441053 N
+  crank torque T (counter-clockwise)                         +175.784255682282 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0459533147287839  B -0.0459533147288092  rel 4.2e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0485673892521426  B -0.0485673890965321  rel 2.6e-09  tol 1e-06  same
+  short form (approximate): a                                -431.40682684113 m/s2
+  short form (approximate): F_P                              +3820.80732120184 N
+  short form (approximate): T                                +175.57876134923 N m
+  short form minus exact: T                                  -0.205494333052428 N m
+  check piston position (closed form / loop bisection): A +0.282843579114511  B +0.282843579114511  rel 1.9e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0460505693416375  B -0.0460505693416375  rel 1.2e-16  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0488380920581246  B -0.0488380920581246  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0460505693416375  B -0.046050569341626  rel 1.9e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0488380920581246  B -0.0488380919918171  rel 1.1e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +3802.49051123467  B +3802.49051123467  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +3852.55913175727  B +3852.55913175727  rel 1.7e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +619.094318869576  B +619.094318869576  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +633.804293869576  B +633.804293869576  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +2918.44754930885  B +2918.44754930885  rel 8.3e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +2514.93056874727  B +2514.93056874727  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +175.106852958531  B +175.106852958531  rel 8.7e-17  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +175.106852958531  B +175.106852958531  rel 0.0e+00  tol 1e-12  same
+  same engine laid horizontal, 40 deg
+  theta                                                      40 deg = +0.698131700797732 rad
+  piston position x                                          +0.282843579114511 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0460505693416375 m/rad
+  d2x/dtheta2                                                -0.0488380920581246 m/rad2
+  piston velocity v                                          -4.34016391011947 m/s
+  piston acceleration a                                      -433.811383485906 m/s2
+  rod slant phi                                              +0.161396691191158 rad = 9.247349 deg
+  gas load F_L (toward the shaft)                            +4453.20758646353 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +14.709975 N
+  inertia force F_I = -m a (away from the shaft)             +650.717075228859 N
+  piston effort F_P (toward the shaft)                       +3802.49051123467 N
+  rod force F_Q (compression)                                +3852.55913175727 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +619.094318869576 N
+  guide force with the weight across, F_N + m g cos beta     +633.804293869576 N
+  crank-pin effort F_T (counter-clockwise tangent)           +2918.44754930885 N
+  radial force F_R (toward the shaft)                        +2514.93056874727 N
+  crank torque T (counter-clockwise)                         +175.106852958531 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0459533147287839  B -0.0459533147288092  rel 4.2e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0485673892521426  B -0.0485673890965321  rel 2.6e-09  tol 1e-06  same
+  short form (approximate): a                                -431.40682684113 m/s2
+  short form (approximate): F_P                              +3806.09734620184 N
+  short form (approximate): T                                +174.902789238402 N m
+  short form minus exact: T                                  -0.204063720128715 N m
+
+================================================================================================
+7. D01-F4, horizontal double-acting: r 100, l 300 mm, bore 150, piston rod 30 mm, 0.50 / 0.10 MPa, 12 kg, 240 rev/min, 60 deg
+================================================================================================
+  check cover-side area (pi d^2 / 4 / polygon): A +0.0176714586764426  B +0.0176714586764422  rel 2.3e-14  tol 1e-12  same
+  check crank-side area (difference of closed forms / of polygons): A +0.0169646003293849  B +0.0169646003293845  rel 2.2e-14  tol 1e-12  same
+  cover-side area                                            +0.0176714586764426 m2
+  crank-side area (bore less piston rod)                     +0.0169646003293849 m2
+  gas load p_cover A_cover - p_crank A_crank                 +7139.26930528281 N
+  check piston position (closed form / loop bisection): A +0.337228132326901  B +0.337228132326901  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.101678107607332  B -0.101678107607332  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0333834964769561  B -0.0333834964769561  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.101678107607332  B -0.101678107607297  rel 3.5e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0333834964769561  B -0.0333834965134579  rel 3.7e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +6886.22720320072  B +6886.22720320072  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +7192.42973946925  B +7192.42973946925  rel 2.2e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +2076.27562310502  B +2076.27562310502  rel 5.6e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +2193.95542310502  B +2193.95542310502  rel 5.6e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +7001.7855057558  B +7001.7855057558  rel 1.1e-16  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +1645.00616673305  B +1645.00616673305  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +700.17855057558  B +700.17855057558  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +700.17855057558  B +700.17855057558  rel 1.4e-16  tol 1e-12  same
+  double-acting, 60 deg
+  theta                                                      60 deg = +1.0471975511966 rad
+  piston position x                                          +0.337228132326901 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.101678107607332 m/rad
+  d2x/dtheta2                                                -0.0333834964769561 m/rad2
+  piston velocity v                                          -2.55544956712085 m/s
+  piston acceleration a                                      -21.0868418401739 m/s2
+  rod slant phi                                              +0.292842771728576 rad = 16.778655 deg
+  gas load F_L (toward the shaft)                            +7139.26930528281 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +117.6798 N
+  inertia force F_I = -m a (away from the shaft)             +253.042102082087 N
+  piston effort F_P (toward the shaft)                       +6886.22720320072 N
+  rod force F_Q (compression)                                +7192.42973946925 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +2076.27562310502 N
+  guide force with the weight across, F_N + m g cos beta     +2193.95542310502 N
+  crank-pin effort F_T (counter-clockwise tangent)           +7001.7855057558 N
+  radial force F_R (toward the shaft)                        +1645.00616673305 N
+  crank torque T (counter-clockwise)                         +700.17855057558 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.101036297108185  B -0.101036297108161  rel 2.4e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0333333333333333  B -0.0333333332140177  rel 1.2e-09  tol 1e-06  same
+  short form (approximate): a                                -21.0551560556573 m/s2
+  short form (approximate): F_P                              +6886.60743261492 N
+  short form (approximate): T                                +695.797314629113 N m
+  short form minus exact: T                                  -4.38123594646731 N m
+  short-form torque error as a share of the exact torque     -0.625731 %
+
+================================================================================================
+8. D01-F5, the speed at which the piston effort reverses
+================================================================================================
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +170.782512765993  B +170.782512765993  rel 1.7e-16  tol 1e-12  same
+  check effort at 0.9 of the reversal speed (direct / 0.19 (F_L + W)): A +228  B +228  rel 2.8e-16  tol 1e-12  same
+  check effort at 1.1 of the reversal speed (direct / -0.21 (F_L + W)): A -252  B -252  rel 1.9e-16  tol 1e-12  same
+  preset, horizontal, extended stop                          +170.782512765993 rad/s = 1630.8529 rev/min
+    F_P at 0.9 x and at 1.1 x                                +228.0000 N, -252.0000 N
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +171.339871389522  B +171.339871389521  rel 1.7e-16  tol 1e-12  same
+  check effort at 0.9 of the reversal speed (direct / 0.19 (F_L + W)): A +229.4906108  B +229.4906108  rel 2.4e-17  tol 1e-12  same
+  check effort at 1.1 of the reversal speed (direct / -0.21 (F_L + W)): A -253.6475172  B -253.6475172  rel 4.7e-17  tol 1e-12  same
+  preset, cylinder above, extended stop                      +171.339871389522 rad/s = 1636.1752 rev/min
+    F_P at 0.9 x and at 1.1 x                                +229.4906 N, -253.6475 N
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +170.22332920477  B +170.22332920477  rel 0.0e+00  tol 1e-12  same
+  check effort at 0.9 of the reversal speed (direct / 0.19 (F_L + W)): A +226.5093892  B +226.5093892  rel 2.4e-17  tol 1e-12  same
+  check effort at 1.1 of the reversal speed (direct / -0.21 (F_L + W)): A -250.3524828  B -250.3524828  rel 4.8e-17  tol 1e-12  same
+  preset, cylinder below, extended stop                      +170.22332920477 rad/s = 1625.5131 rev/min
+    F_P at 0.9 x and at 1.1 x                                +226.5094 N, -250.3525 N
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +323.935883202006  B +323.935883202006  rel 0.0e+00  tol 1e-12  same
+  check effort at 0.9 of the reversal speed (direct / 0.19 (F_L + W)): A +228  B +228  rel 0.0e+00  tol 1e-12  same
+  check effort at 1.1 of the reversal speed (direct / -0.21 (F_L + W)): A -252  B -252  rel 3.8e-16  tol 1e-12  same
+  preset, horizontal, 60 deg                                 +323.935883202006 rad/s = 3093.3598 rev/min
+    F_P at 0.9 x and at 1.1 x                                +228.0000 N, -252.0000 N
+  preset, horizontal, 120 deg                                none (inertia acts with the load at this angle); d2x/dtheta2 = +0.025705 m
+  check lowest reversal speed in the turn (grid and golden / closed form at the extended stop): A +170.782512765993  B +170.782512765993  rel 0.0e+00  tol 1e-12  same
+  lowest reversal speed in the turn (preset, horizontal)     170.782513 rad/s at 0.0000 deg
+  no reversal speed between (preset geometry, F_L + W > 0)   75.1356 and 284.8644 deg
+    reversal speed at 75 deg                                 3519.6640 rad/s (above the 1000 rad/s of the model)
+    reversal speed at 90 deg                                 none (inertia acts with the load at this angle)
+    reversal speed at 300 deg                                323.9359 rad/s
+
+================================================================================================
+9. D01-F6 and D01-F8: crank at rest, and the two stops
+================================================================================================
+  check piston position (closed form / loop bisection): A +0.173205080756888  B +0.173205080756888  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.025  B -0.025  rel 8.7e-17  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0405949408023956  B -0.0405949408023956  rel 1.7e-16  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.025  B -0.0250000000000204  rel 5.1e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0405949408023956  B -0.0405949407839001  rel 4.6e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1200  B +1200  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1212.43556529821  B +1212.43556529821  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +173.205080756888  B +173.205080756888  rel 2.4e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +181.050400756888  B +181.050400756888  rel 2.4e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +750  B +750  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +952.627944162883  B +952.627944162883  rel 9.5e-17  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +30  B +30  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +30  B +30  rel 0.0e+00  tol 1e-12  same
+  at rest, 30 deg
+  theta                                                      30 deg = +0.523598775598299 rad
+  piston position x                                          +0.173205080756888 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.025 m/rad
+  d2x/dtheta2                                                -0.0405949408023956 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.143347568905365 rad = 8.213211 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +1200 N
+  rod force F_Q (compression)                                +1212.43556529821 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +173.205080756888 N
+  guide force with the weight across, F_N + m g cos beta     +181.050400756888 N
+  crank-pin effort F_T (counter-clockwise tangent)           +750 N
+  radial force F_R (toward the shaft)                        +952.627944162883 N
+  crank torque T (counter-clockwise)                         +30 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0249487165930539  B -0.0249487165930387  rel 3.8e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0403553018656633  B -0.0403553018848979  rel 4.8e-10  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +1200 N
+  short form (approximate): T                                +29.9384599116647 N m
+  short form minus exact: T                                  -0.0615400883352777 N m
+  stop at 0 deg: a, F_I, F_P, F_Q                            -514.2857 m/s2, +411.429 N, +788.571 N, +788.571 N
+  stop at 0 deg: torque (zero to rounding)                   +0.00e+00 N m
+  stop at 180 deg: a, F_I, F_P, F_Q                          +285.7143 m/s2, -228.571 N, +1428.571 N, +1428.571 N
+  stop at 180 deg: torque (zero to rounding)                 +7.00e-15 N m
+  extended stop, a exactly -r w^2 (1 + 1/n)                  -514.285714285714 m/s2
+  folded stop, a exactly +r w^2 (1 - 1/n)                    +285.714285714286 m/s2
+
+================================================================================================
+10. D01-F7, inputs the model refuses
+================================================================================================
+  rod 40 mm, crank 50 mm                                     invalid-input: D01.rod-not-longer-than-crank
+  rod equal to crank, 50 mm                                  invalid-input: D01.rod-not-longer-than-crank
+  crank 150 mm                                               invalid-input: D01.crank-out-of-range
+  speed 1200 rad/s                                           invalid-input: D01.speed-out-of-range
+  clockwise, -100 rad/s                                      invalid-input: D01.speed-out-of-range
+  stroke direction 45 deg                                    invalid-input: D01.stroke-direction-unknown
+  rod 350 mm                                                 invalid-input: D01.rod-out-of-range
+  reciprocating mass 60 kg                                   invalid-input: D01.mass-out-of-range
+  piston rod 150 mm on a 150 mm bore                         invalid-input: D01.piston-rod-not-smaller-than-bore
+  the preset                                                 valid
+
+================================================================================================
+11. D01-F9, the inertia torque alone (F_L = 0, horizontal)
+================================================================================================
+  check inertia work 0 to 60 deg (-(1/2) m v^2 / Simpson 4000): A -6.31979060517397  B -6.31979060517397  rel 0.0e+00  tol 1e-10  same
+  inertia work 0 to 60 deg                                   -6.319790605 J
+  check inertia work 0 to 75 deg (-(1/2) m v^2 / Simpson 4000): A -6.92544194980266  B -6.92544194980267  rel 1.1e-15  tol 1e-10  same
+  inertia work 0 to 75 deg                                   -6.925441950 J
+  check inertia work 0 to 180 deg (-(1/2) m v^2 / Simpson 4000): A -4.89717480052852e-32  B -3.04895723347311e-13  rel 4.8e-14  tol 1e-10  same
+  inertia work 0 to 180 deg                                  +0.000000000 J
+  check inertia work 0 to 360 deg (-(1/2) m v^2 / Simpson 4000): A -6.34673854148496e-31  B +1.41707737238468e-15  rel 2.2e-16  tol 1e-10  same
+  inertia work 0 to 360 deg                                  +0.000000000 J
+  largest inertia torque (and its mirror at 360 deg less)    8.396944 N m at 35.9872 deg
+  (1/2) m (r w)^2                                            +6.4 J
+
+================================================================================================
+12. The weight across the stroke (horizontal engine): not in F_N, but on the guide
+================================================================================================
+  preset at 0 deg: F_N, guide force F_N + m g                +0.0000 N, +7.8453 N
+  preset at 30 deg: F_N, guide force F_N + m g               +126.3301 N, +134.1754 N
+  preset at 90 deg: F_N, guide force F_N + m g               +386.2153 N, +394.0606 N
+  preset at 270 deg: F_N, guide force F_N + m g              -386.2153 N, -378.3700 N
+  m_R g (0.8 kg)                                             +7.84532 N
+
+================================================================================================
+13. Solved problems (practice) and assessment items: new numbers
+================================================================================================
+
+  check piston position (closed form / loop bisection): A +0.145345372011871  B +0.145345372011871  rel 1.2e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0261047994383861  B -0.0261047994383861  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0316354501303298  B +0.0316354501303298  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0261047994383861  B -0.0261047994383803  rel 1.3e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0316354501303298  B +0.0316354501252632  rel 1.1e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +2869.25008734852  B +2869.25008734852  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +2915.16100390856  B +2915.16100390856  rel 1.3e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +515.332528528581  B +515.332528528581  rel 3.2e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +526.119843528581  B +526.119843528581  rel 3.2e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +1664.47106819566  B +1664.47106819566  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -2393.2613191728  B -2393.2613191728  rel 1.3e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +74.9011980688048  B +74.9011980688048  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +74.9011980688048  B +74.9011980688048  rel 0.0e+00  tol 1e-12  same
+  D01-F10, P002 practice O1 and P004 practice O2: horizontal, r 45, l 180 mm, 1.1 kg, 1500 rev/min, 135 deg, 0.40 MPa on an 80 mm bore
+  theta                                                      135 deg = +2.35619449019234 rad
+  piston position x                                          +0.145345372011871 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0261047994383861 m/rad
+  d2x/dtheta2                                                +0.0316354501303298 m/rad2
+  piston velocity v                                          -4.10053230695343 m/s
+  piston acceleration a                                      +780.573444591866 m/s2
+  rod slant phi                                              +0.177710600845112 rad = 10.182067 deg
+  gas load F_L (toward the shaft)                            +2010.61929829747 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +10.787315 N
+  inertia force F_I = -m a (away from the shaft)             -858.630789051053 N
+  piston effort F_P (toward the shaft)                       +2869.25008734852 N
+  rod force F_Q (compression)                                +2915.16100390856 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +515.332528528581 N
+  guide force with the weight across, F_N + m g cos beta     +526.119843528581 N
+  crank-pin effort F_T (counter-clockwise tangent)           +1664.47106819566 N
+  radial force F_R (toward the shaft)                        -2393.2613191728 N
+  crank torque T (counter-clockwise)                         +74.9011980688048 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0261948051533946  B -0.0261948051533956  rel 2.1e-14  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0318198051533946  B +0.0318198051333744  rel 4.4e-10  tol 1e-06  same
+  short form (approximate): a                                +785.122222459374 m/s2
+  short form (approximate): F_P                              +2874.25374300278 N
+  short form (approximate): T                                +75.290516759373 N m
+  short form minus exact: T                                  +0.389318690568203 N m
+    crank speed                                              +157.07963267949 rad/s
+    reversal speed at 135 deg                                none (inertia acts with the load at this angle)
+    gas load                                                 +2010.61929829747 N
+
+  check piston position (closed form / loop bisection): A +0.108624891000163  B +0.108624891000163  rel 8.7e-17  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0.0296245502799108  B +0.0296245502799108  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0196637407757253  B +0.0196637407757253  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0.0296245502799108  B +0.0296245502799282  rel 5.0e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0196637407757253  B +0.0196637407919031  rel 4.6e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1039.3576452076  B +1039.3576452076  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1077.31716532259  B +1077.31716532259  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A -283.457157339896  B -283.457157339896  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A -283.457157339896  B -283.457157339896  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A -879.728651978919  B -879.72865197892  rel 2.3e-16  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -621.843849841782  B -621.843849841782  rel 1.7e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A -30.7905028192622  B -30.7905028192622  rel 2.0e-16  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A -30.7905028192622  B -30.7905028192622  rel 0.0e+00  tol 1e-12  same
+  D01-F11, P006 practice O3: cylinder below, r 35, l 125 mm, 0.6 kg, 2400 rev/min, 250 deg, F_L 300 N
+  theta                                                      250 deg = +4.36332312998582 rad
+  piston position x                                          +0.108624891000163 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0.0296245502799108 m/rad
+  d2x/dtheta2                                                +0.0196637407757253 m/rad2
+  piston velocity v                                          +7.44546156202155 m/s
+  piston acceleration a                                      +1242.06939201266 m/s2
+  rod slant phi                                              -0.266248450373407 rad = -15.254913 deg
+  gas load F_L (toward the shaft)                            +300 N
+  weight along the stroke (toward the shaft)                 -5.88399 N
+  weight across the stroke (on the guide)                    +3.60290475985752e-16 N
+  inertia force F_I = -m a (away from the shaft)             -745.241635207597 N
+  piston effort F_P (toward the shaft)                       +1039.3576452076 N
+  rod force F_Q (compression)                                +1077.31716532259 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        -283.457157339896 N
+  guide force with the weight across, F_N + m g cos beta     -283.457157339896 N
+  crank-pin effort F_T (counter-clockwise tangent)           -879.728651978919 N
+  radial force F_R (toward the shaft)                        -621.843849841782 N
+  crank torque T (counter-clockwise)                         -30.7905028192622 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0.0297395824400428  B +0.0297395824400611  rel 5.3e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0194779405589644  B +0.0194779405486567  rel 2.9e-10  tol 1e-06  same
+  short form (approximate): a                                +1230.33323433544 m/s2
+  short form (approximate): F_P                              +1032.31595060126 N
+  short form (approximate): T                                -30.7006453170773 N m
+  short form minus exact: T                                  +0.0898575021848558 N m
+    crank speed                                              +251.327412287183 rad/s
+    reversal speed at 250 deg                                none (inertia acts with the load at this angle)
+
+  check piston position (closed form / loop bisection): A +0.246252178707998  B +0.246252178707998  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0211331966597981  B -0.0211331966597981  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0566769752393661  B -0.0566769752393661  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0211331966597981  B -0.0211331966598014  rel 6.7e-14  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0566769752393661  B -0.0566769752750422  rel 7.1e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +900  B +900  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +903.308150804683  B +903.308150804683  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +77.2373958013657  B +77.2373958013657  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +89.0053758013656  B +89.0053758013656  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +380.397539876366  B +380.397539876366  rel 6.3e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +819.306613525233  B +819.306613525233  rel 1.3e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +19.0198769938183  B +19.0198769938183  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +19.0198769938183  B +19.0198769938183  rel 0.0e+00  tol 1e-12  same
+  D01-F12, P008 practice O4: horizontal, r 50, l 200 mm, 1.2 kg, F_L 900 N, 20 deg (speed from the reversal)
+  theta                                                      20 deg = +0.349065850398866 rad
+  piston position x                                          +0.246252178707998 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0211331966597981 m/rad
+  d2x/dtheta2                                                -0.0566769752393661 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.0856095695841584 rad = 4.905067 deg
+  gas load F_L (toward the shaft)                            +900 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +11.76798 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +900 N
+  rod force F_Q (compression)                                +903.308150804683 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +77.2373958013657 N
+  guide force with the weight across, F_N + m g cos beta     +89.0053758013656 N
+  crank-pin effort F_T (counter-clockwise tangent)           +380.397539876366 N
+  radial force F_R (toward the shaft)                        +819.306613525233 N
+  crank torque T (counter-clockwise)                         +19.0198769938183 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0211184297268243  B -0.021118429726831  rel 1.3e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0565601865782826  B -0.0565601865690213  rel 1.9e-10  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +900 N
+  short form (approximate): T                                +19.0065867541419 N m
+  short form minus exact: T                                  -0.0132902396764081 N m
+    crank speed                                              +0 rad/s
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +115.034285515024  B +115.034285515024  rel 1.2e-16  tol 1e-12  same
+    reversal speed at 20 deg                                 +115.034285515024 rad/s = 1098.4965 rev/min
+
+  check piston position (closed form / loop bisection): A +0.15  B +0.15  rel 1.9e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0375  B -0.0375  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0  B -4.62592926927149e-15  rel 1.5e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0375  B -0.0374999999987654  rel 4.1e-11  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A -1050.55082520425  B -1050.55082520425  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A -1050.55082520425  B -1050.55082520425  rel 8.6e-17  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +4.903325  B +4.903325  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1050.55082520425  B -1050.55082520425  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  D01-F13, P101 O1: horizontal, r 30, l 120 mm, 0.5 kg, 3000 rev/min, extended stop, F_L 800 N
+  theta                                                      0 deg = +0 rad
+  piston position x                                          +0.15 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0 m/rad
+  d2x/dtheta2                                                -0.0375 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      -3701.10165040851 m/s2
+  rod slant phi                                              +0 rad = 0.000000 deg
+  gas load F_L (toward the shaft)                            +800 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +4.903325 N
+  inertia force F_I = -m a (away from the shaft)             +1850.55082520425 N
+  piston effort F_P (toward the shaft)                       -1050.55082520425 N
+  rod force F_Q (compression)                                -1050.55082520425 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +0 N
+  guide force with the weight across, F_N + m g cos beta     +4.903325 N
+  crank-pin effort F_T (counter-clockwise tangent)           +0 N
+  radial force F_R (toward the shaft)                        -1050.55082520425 N
+  crank torque T (counter-clockwise)                         +0 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0  B -6.93889390390723e-15  rel 2.3e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0375  B -0.0375000000010783  rel 3.6e-11  tol 1e-06  same
+  short form (approximate): a                                -3701.10165040851 m/s2
+  short form (approximate): F_P                              -1050.55082520425 N
+  short form (approximate): T                                +0 N m
+  short form minus exact: T                                  +0 N m
+    crank speed                                              +314.159265358979 rad/s
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +206.559111797729  B +206.559111797729  rel 0.0e+00  tol 1e-12  same
+    reversal speed at 0 deg                                  +206.559111797729 rad/s = 1972.4942 rev/min
+    gas load                                                 +800 N
+
+  check piston position (closed form / loop bisection): A +0.150468956148431  B +0.150468956148431  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0.0208878794205569  B +0.0208878794205569  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0397756810915962  B +0.0397756810915962  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0.0208878794205569  B +0.0208878794205475  rel 1.7e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0397756810915962  B +0.0397756810497733  rel 7.6e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1275.83805890542  B +1275.83805890542  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1288.07247164163  B +1288.07247164163  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A -177.109964850724  B -177.109964850724  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A -177.109964850724  B -177.109964850724  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A -484.537300628615  B -484.537300628615  rel 2.5e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1193.46315255248  B -1193.46315255248  rel 1.0e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A -26.6495515345738  B -26.6495515345738  rel 2.9e-17  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A -26.6495515345738  B -26.6495515345738  rel 2.9e-17  tol 1e-12  same
+  D01-F14, P102 O1: cylinder above, r 55, l 200 mm, 2.0 kg, 1200 rev/min, 210 deg, F_L 0
+  theta                                                      210 deg = +3.66519142918809 rad
+  piston position x                                          +0.150468956148431 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0.0208878794205569 m/rad
+  d2x/dtheta2                                                +0.0397756810915962 m/rad2
+  piston velocity v                                          +2.62484834146764 m/s
+  piston acceleration a                                      +628.112379452711 m/s2
+  rod slant phi                                              -0.137936996418385 rad = -7.903208 deg
+  gas load F_L (toward the shaft)                            +0 N
+  weight along the stroke (toward the shaft)                 +19.6133 N
+  weight across the stroke (on the guide)                    +1.20096825328584e-15 N
+  inertia force F_I = -m a (away from the shaft)             -1256.22475890542 N
+  piston effort F_P (toward the shaft)                       +1275.83805890542 N
+  rod force F_Q (compression)                                +1288.07247164163 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        -177.109964850724 N
+  guide force with the weight across, F_N + m g cos beta     -177.109964850724 N
+  crank-pin effort F_T (counter-clockwise tangent)           -484.537300628615 N
+  radial force F_R (toward the shaft)                        -1193.46315255248 N
+  crank torque T (counter-clockwise)                         -26.6495515345738 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0.0209506828838802  B +0.0209506828838963  rel 2.9e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0400688972081441  B +0.0400688972349017  rel 4.9e-10  tol 1e-06  same
+  short form (approximate): a                                +632.742662771674 m/s2
+  short form (approximate): F_P                              +1285.09862554335 N
+  short form (approximate): T                                -26.923693778269 N m
+  short form minus exact: T                                  -0.274142243695167 N m
+    crank speed                                              +125.663706143592 rad/s
+    reversal speed at 210 deg                                none (inertia acts with the load at this angle)
+
+  check piston position (closed form / loop bisection): A +0.202896341624763  B +0.202896341624763  rel 1.2e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0455113554354574  B -0.0455113554354574  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.029901411156615  B -0.029901411156615  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0455113554354574  B -0.0455113554354616  rel 8.2e-14  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.029901411156615  B -0.0299014112220553  rel 1.3e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +2400  B +2400  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +2459.63618229642  B +2459.63618229642  rel 1.9e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +538.3401798693  B +538.3401798693  rel 4.7e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +538.3401798693  B +538.3401798693  rel 4.7e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +2184.54506090196  B +2184.54506090196  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +1130.29775995115  B +1130.29775995115  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +109.227253045098  B +109.227253045098  rel 1.2e-16  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +109.227253045098  B +109.227253045098  rel 1.2e-16  tol 1e-12  same
+  D01-F15, P103 O2: r 50, l 175 mm, at rest, F_L 2400 N, 50 deg
+  theta                                                      50 deg = +0.872664625997165 rad
+  piston position x                                          +0.202896341624763 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0455113554354574 m/rad
+  d2x/dtheta2                                                -0.029901411156615 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.220656077976054 rad = 12.642662 deg
+  gas load F_L (toward the shaft)                            +2400 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +0 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +2400 N
+  rod force F_Q (compression)                                +2459.63618229642 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +538.3401798693 N
+  guide force with the weight across, F_N + m g cos beta     +538.3401798693 N
+  crank-pin effort F_T (counter-clockwise tangent)           +2184.54506090196 N
+  radial force F_R (toward the shaft)                        +1130.29775995115 N
+  crank torque T (counter-clockwise)                         +109.227253045098 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0453365632488932  B -0.0453365632489012  rel 1.6e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0296586922319423  B -0.0296586921896824  rel 8.5e-10  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +2400 N
+  short form (approximate): T                                +108.807751797344 N m
+  short form minus exact: T                                  -0.419501247754027 N m
+    crank speed                                              +0 rad/s
+
+  check piston position (closed form / loop bisection): A +0.127278830626822  B +0.127278830626822  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0207226292138315  B -0.0207226292138315  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A +0.0287248274107685  B +0.0287248274107685  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0207226292138315  B -0.0207226292138415  rel 2.5e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A +0.0287248274107685  B +0.0287248274587667  rel 1.2e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1500  B +1500  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1519.75098440404  B +1519.75098440404  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +244.219275645959  B +244.219275645959  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +244.219275645959  B +244.219275645959  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +777.098595518681  B +777.09859551868  rel 7.6e-17  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A -1306.04778911031  B -1306.04778911031  rel 1.5e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +31.0839438207472  B +31.0839438207472  rel 5.9e-17  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +31.0839438207472  B +31.0839438207472  rel 5.9e-17  tol 1e-12  same
+  D01-F16, P104 O2: r 40, l 160 mm, at rest, F_L 1500 N, 140 deg
+  theta                                                      140 deg = +2.44346095279206 rad
+  piston position x                                          +0.127278830626822 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0207226292138315 m/rad
+  d2x/dtheta2                                                +0.0287248274107685 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.161396691191158 rad = 9.247349 deg
+  gas load F_L (toward the shaft)                            +1500 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +0 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +1500 N
+  rod force F_Q (compression)                                +1519.75098440404 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +244.219275645959 N
+  guide force with the weight across, F_N + m g cos beta     +244.219275645959 N
+  crank-pin effort F_T (counter-clockwise tangent)           +777.098595518681 N
+  radial force F_R (toward the shaft)                        -1306.04778911031 N
+  crank torque T (counter-clockwise)                         +31.0839438207472 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0207874656224005  B -0.0207874656224007  rel 4.3e-15  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A +0.0289052959480898  B +0.0289052959669596  rel 4.7e-10  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +1500 N
+  short form (approximate): T                                +31.1811984336008 N m
+  short form minus exact: T                                  +0.0972546128535861 N m
+    crank speed                                              +0 rad/s
+
+  check piston position (closed form / loop bisection): A +0.302301393518233  B +0.302301393518233  rel 1.6e-16  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A -0.0703234087498074  B -0.0703234087498074  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0182077991468289  B -0.0182077991468289  rel 9.9e-17  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A -0.0703234087498074  B -0.0703234087497765  rel 4.4e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0182077991468289  B -0.0182077992127994  rel 9.4e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +3000  B +3000  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +3080.10342252152  B +3080.10342252152  rel 1.5e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +697.880429177373  B +697.880429177373  rel 7.6e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +697.880429177373  B +697.880429177373  rel 7.6e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +3013.86037499174  B +3013.86037499174  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +635.360317838166  B +635.360317838166  rel 1.5e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +210.970226249422  B +210.970226249422  rel 1.4e-16  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +210.970226249422  B +210.970226249422  rel 0.0e+00  tol 1e-12  same
+  D01-F17, P105 O3: r 70, l 280 mm, at rest, F_L 3000 N, 65 deg
+  theta                                                      65 deg = +1.13446401379631 rad
+  piston position x                                          +0.302301393518233 m
+  dx/dtheta (torque arm is -dx/dtheta)                       -0.0703234087498074 m/rad
+  d2x/dtheta2                                                -0.0182077991468289 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0.22856178514059 rad = 13.095626 deg
+  gas load F_L (toward the shaft)                            +3000 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +0 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +3000 N
+  rod force F_Q (compression)                                +3080.10342252152 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +697.880429177373 N
+  guide force with the weight across, F_N + m g cos beta     +697.880429177373 N
+  crank-pin effort F_T (counter-clockwise tangent)           +3013.86037499174 N
+  radial force F_R (toward the shaft)                        +635.360317838166 N
+  crank torque T (counter-clockwise)                         +210.970226249422 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A -0.0701444339698566  B -0.0701444339697849  rel 1.0e-12  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0183344951523345  B -0.0183344952784751  rel 1.8e-09  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +3000 N
+  short form (approximate): T                                +210.43330190957 N m
+  short form minus exact: T                                  -0.536924339852476 N m
+    crank speed                                              +0 rad/s
+
+  check piston position (closed form / loop bisection): A +0.155646599662505  B +0.155646599662505  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0.03974855533593  B +0.03974855533593  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0142946373487888  B -0.0142946373487888  rel 4.3e-17  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0.03974855533593  B +0.0397485553359431  rel 3.3e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0142946373487888  B -0.0142946373511236  rel 5.8e-11  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +500  B +500  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +516.04684654214  B +516.04684654214  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A -127.688479613812  B -127.688479613812  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A -127.688479613812  B -127.688479613812  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A -496.856941699125  B -496.856941699125  rel 1.1e-16  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +139.418532883827  B +139.418532883827  rel 1.1e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A -19.874277667965  B -19.874277667965  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A -19.874277667965  B -19.874277667965  rel 1.8e-16  tol 1e-12  same
+  D01-F18, P106 O3: the engine rig at rest, F_L 500 N, 300 deg
+  theta                                                      300 deg = +5.23598775598299 rad
+  piston position x                                          +0.155646599662505 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0.03974855533593 m/rad
+  d2x/dtheta2                                                -0.0142946373487888 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              -0.250032893098804 rad = -14.325830 deg
+  gas load F_L (toward the shaft)                            +500 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +0 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +500 N
+  rod force F_Q (compression)                                +516.04684654214 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        -127.688479613812 N
+  guide force with the weight across, F_N + m g cos beta     -127.688479613812 N
+  crank-pin effort F_T (counter-clockwise tangent)           -496.856941699125 N
+  radial force F_R (toward the shaft)                        +139.418532883827 N
+  crank torque T (counter-clockwise)                         -19.874277667965 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0.0395897327444315  B +0.0395897327444434  rel 3.0e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0142857142857143  B -0.014285714336019  rel 1.3e-09  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +500 N
+  short form (approximate): T                                -19.7948663722157 N m
+  short form minus exact: T                                  +0.0794112957492743 N m
+    crank speed                                              +0 rad/s
+
+  check piston position (closed form / loop bisection): A +0.27  B +0.27  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0771428571428571  B -0.0771428571428571  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0  B +4.62592926927149e-15  rel 7.7e-14  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0771428571428571  B -0.0771428573196712  rel 2.9e-09  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1500  B +1500  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1500  B +1500  rel 1.5e-16  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A +13.72931  B +13.72931  rel 0.0e+00  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +1500  B +1500  rel 0.0e+00  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  D01-F19, P107 O4: horizontal, r 60, l 210 mm, 1.4 kg, F_L 1500 N, extended stop
+  theta                                                      0 deg = +0 rad
+  piston position x                                          +0.27 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0 m/rad
+  d2x/dtheta2                                                -0.0771428571428571 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              +0 rad = 0.000000 deg
+  gas load F_L (toward the shaft)                            +1500 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +13.72931 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +1500 N
+  rod force F_Q (compression)                                +1500 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        +0 N
+  guide force with the weight across, F_N + m g cos beta     +13.72931 N
+  crank-pin effort F_T (counter-clockwise tangent)           +0 N
+  radial force F_R (toward the shaft)                        +1500 N
+  crank torque T (counter-clockwise)                         +0 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0  B -9.25185853854297e-15  rel 1.5e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0771428571428571  B -0.0771428574075639  rel 4.4e-09  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +1500 N
+  short form (approximate): T                                +0 N m
+  short form minus exact: T                                  +0 N m
+    crank speed                                              +0 rad/s
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +117.851130197758  B +117.851130197758  rel 0.0e+00  tol 1e-12  same
+    reversal speed at 0 deg                                  +117.851130197758 rad/s = 1125.3954 rev/min
+
+  check piston position (closed form / loop bisection): A +0.173205080756888  B +0.173205080756888  rel 0.0e+00  tol 1e-12  same
+  check dx/dtheta (closed form / velocity loop): A +0.025  B +0.025  rel 0.0e+00  tol 1e-12  same
+  check d2x/dtheta2 (closed form / acceleration loop): A -0.0405949408023955  B -0.0405949408023955  rel 1.7e-16  tol 1e-12  same
+  check dx/dtheta, finite difference (closed form / five-point): A +0.025  B +0.0250000000000343  rel 8.6e-13  tol 1e-09  same
+  check d2x/dtheta2, finite difference (closed form / five-point): A -0.0405949408023955  B -0.0405949408162816  rel 3.5e-10  tol 1e-06  same
+  check piston effort (angle form / vector equilibrium): A +1200  B +1200  rel 0.0e+00  tol 1e-12  same
+  check rod force (angle form / vector equilibrium): A +1212.43556529821  B +1212.43556529821  rel 0.0e+00  tol 1e-12  same
+  check side thrust (angle form / vector equilibrium): A -173.205080756888  B -173.205080756888  rel 2.4e-17  tol 1e-12  same
+  check guide force (angle form / vector equilibrium): A -165.359760756888  B -165.359760756888  rel 2.4e-17  tol 1e-12  same
+  check crank-pin effort (angle form / vector equilibrium): A -750.000000000001  B -750.000000000001  rel 2.8e-16  tol 1e-12  same
+  check radial force (angle form / vector equilibrium): A +952.627944162882  B +952.627944162882  rel 2.8e-16  tol 1e-12  same
+  check crank torque (F_T r / virtual work -F_P dx/dtheta): A -30  B -30  rel 3.0e-16  tol 1e-12  same
+  check crank torque (virtual work / moment of the vector force): A -30  B -30  rel 7.4e-17  tol 1e-12  same
+  D01-F20, P108 O4: the engine rig (0.8 kg, F_L 1200 N, horizontal) at 30, 110 and 330 deg
+  theta                                                      330 deg = +5.75958653158129 rad
+  piston position x                                          +0.173205080756888 m
+  dx/dtheta (torque arm is -dx/dtheta)                       +0.025 m/rad
+  d2x/dtheta2                                                -0.0405949408023955 m/rad2
+  piston velocity v                                          +0 m/s
+  piston acceleration a                                      +0 m/s2
+  rod slant phi                                              -0.143347568905365 rad = -8.213211 deg
+  gas load F_L (toward the shaft)                            +1200 N
+  weight along the stroke (toward the shaft)                 +0 N
+  weight across the stroke (on the guide)                    +7.84532 N
+  inertia force F_I = -m a (away from the shaft)             +0 N
+  piston effort F_P (toward the shaft)                       +1200 N
+  rod force F_Q (compression)                                +1212.43556529821 N
+  side thrust F_N = F_P tan phi (guide on piston, +y)        -173.205080756888 N
+  guide force with the weight across, F_N + m g cos beta     -165.359760756888 N
+  crank-pin effort F_T (counter-clockwise tangent)           -750.000000000001 N
+  radial force F_R (toward the shaft)                        +952.627944162882 N
+  crank torque T (counter-clockwise)                         -30 N m
+  check short dx/dtheta (series form / five-point of the two-term position): A +0.024948716593054  B +0.0249487165930757  rel 5.4e-13  tol 1e-09  same
+  check short d2x/dtheta2 (series form / five-point of the two-term position): A -0.0403553018656632  B -0.040355301945035  rel 2.0e-09  tol 1e-06  same
+  short form (approximate): a                                +0 m/s2
+  short form (approximate): F_P                              +1200 N
+  short form (approximate): T                                -29.9384599116647 N m
+  short form minus exact: T                                  +0.0615400883352955 N m
+    crank speed                                              +0 rad/s
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +192.22491313078  B +192.22491313078  rel 1.5e-16  tol 1e-12  same
+    reversal speed at 30 deg                                 +192.22491313078 rad/s = 1835.6127 rev/min
+    reversal speed at 110 deg                                none (inertia acts with the load at this angle)
+  check reversal speed (closed form / bisection of F_P(w) = 0): A +192.22491313078  B +192.22491313078  rel 1.5e-16  tol 1e-12  same
+    reversal speed at 330 deg                                +192.22491313078 rad/s = 1835.6127 rev/min
+  P008 part (b): F_P at 1500 rev/min, 20 deg                 -778.13797278864 N
+  P008 part (b): rod force at 1500 rev/min, 20 deg           -780.998192522902 N
+
+================================================================================================
+14. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
+================================================================================================
+  ch:L13   printed    -0.050000   here    -0.050000   same
+  ch:L13   printed   -50.000000   here   -50.000000   same
+  ch:L15   printed       400.00   here       400.00   same
+  ch:L15   printed       320.00   here       320.00   same
+  ch:L17   printed      180.000   here      180.000   same
+  ch:L17   printed     -514.286   here     -514.286   same
+  ch:L17   printed      +411.43   here      +411.43   same
+  ch:L17   printed      +788.57   here      +788.57   same
+  ch:L17   printed      +788.57   here      +788.57   same
+  ch:L25   printed      173.205   here      173.205   same
+  ch:L25   printed     -405.949   here     -405.949   same
+  ch:L25   printed      +324.76   here      +324.76   same
+  ch:L25   printed      +875.24   here      +875.24   same
+  ch:L25   printed      +884.31   here      +884.31   same
+  ch:L25   printed      -2.5000   here      -2.5000   same
+  ch:L25   printed      +126.33   here      +126.33   same
+  ch:L25   printed      +547.03   here      +547.03   same
+  ch:L25   printed      +694.82   here      +694.82   same
+  ch:L25   printed      +21.881   here      +21.881   same
+  ch:L25   printed     -403.553   here     -403.553   same
+  ch:L25   printed      +877.16   here      +877.16   same
+  ch:L25   printed      +21.884   here      +21.884   same
+  ch:L33   printed      155.647   here      155.647   same
+  ch:L33   printed     -142.946   here     -142.946   same
+  ch:L33   printed      +114.36   here      +114.36   same
+  ch:L33   printed     +1085.64   here     +1085.64   same
+  ch:L33   printed     +1120.49   here     +1120.49   same
+  ch:L33   printed      -3.9749   here      -3.9749   same
+  ch:L33   printed      +277.25   here      +277.25   same
+  ch:L33   printed     +1078.82   here     +1078.82   same
+  ch:L33   printed      +302.72   here      +302.72   same
+  ch:L33   printed      +43.153   here      +43.153   same
+  ch:L33   printed     -142.857   here     -142.857   same
+  ch:L33   printed     +1085.71   here     +1085.71   same
+  ch:L33   printed      +42.983   here      +42.983   same
+  ch:L41   printed      134.164   here      134.164   same
+  ch:L41   printed     +119.257   here     +119.257   same
+  ch:L41   printed       -95.41   here       -95.41   same
+  ch:L41   printed     +1295.41   here     +1295.41   same
+  ch:L41   printed     +1351.75   here     +1351.75   same
+  ch:L41   printed      -4.0000   here      -4.0000   same
+  ch:L41   printed      +386.22   here      +386.22   same
+  ch:L41   printed     +1295.41   here     +1295.41   same
+  ch:L41   printed      -386.22   here      -386.22   same
+  ch:L41   printed      +51.816   here      +51.816   same
+  ch:L41   printed     +114.286   here     +114.286   same
+  ch:L41   printed     +1291.43   here     +1291.43   same
+  ch:L41   printed      +51.657   here      +51.657   same
+  ch:L49   printed      115.647   here      115.647   same
+  ch:L49   printed     +257.054   here     +257.054   same
+  ch:L49   printed      -205.64   here      -205.64   same
+  ch:L49   printed     +1405.64   here     +1405.64   same
+  ch:L49   printed     +1450.76   here     +1450.76   same
+  ch:L49   printed      -2.9533   here      -2.9533   same
+  ch:L49   printed      +358.97   here      +358.97   same
+  ch:L49   printed     +1037.84   here     +1037.84   same
+  ch:L49   printed     -1013.70   here     -1013.70   same
+  ch:L49   printed      +41.514   here      +41.514   same
+  ch:L49   printed     +257.143   here     +257.143   same
+  ch:L49   printed     +1405.71   here     +1405.71   same
+  ch:L49   printed      +41.739   here      +41.739   same
+  ch:L57   printed      103.923   here      103.923   same
+  ch:L57   printed     +286.871   here     +286.871   same
+  ch:L57   printed      -229.50   here      -229.50   same
+  ch:L57   printed     +1429.50   here     +1429.50   same
+  ch:L57   printed     +1444.31   here     +1444.31   same
+  ch:L57   printed      -1.5000   here      -1.5000   same
+  ch:L57   printed      +206.33   here      +206.33   same
+  ch:L57   printed      +536.06   here      +536.06   same
+  ch:L57   printed     -1341.15   here     -1341.15   same
+  ch:L57   printed      +21.442   here      +21.442   same
+  ch:L57   printed     +289.267   here     +289.267   same
+  ch:L57   printed     +1431.41   here     +1431.41   same
+  ch:L57   printed      +21.545   here      +21.545   same
+  ch:L65   printed      100.000   here      100.000   same
+  ch:L65   printed     +285.714   here     +285.714   same
+  ch:L65   printed      -228.57   here      -228.57   same
+  ch:L65   printed     +1428.57   here     +1428.57   same
+  ch:L65   printed     +1428.57   here     +1428.57   same
+  ch:L73   printed       75.136   here       75.136   same
+  ch:L73   printed      41.6098   here      41.6098   same
+  ch:L73   printed      1.04024   here      1.04024   same
+  ch:L74   printed       51.862   here       51.862   same
+  ch:L75   printed       49.932   here       49.932   same
+  ch:L77   printed        +0.00   here        +0.00   same
+  ch:L77   printed     +1200.00   here     +1200.00   same
+  ch:L77   printed     +1200.00   here     +1200.00   same
+  ch:L77   printed      +30.000   here      +30.000   same
+  ch:L77   printed      +49.932   here      +49.932   same
+  ch:L78   printed      +102.86   here      +102.86   same
+  ch:L78   printed     +1097.14   here     +1097.14   same
+  ch:L78   printed     +1118.81   here     +1118.81   same
+  ch:L78   printed      +27.970   here      +27.970   same
+  ch:L78   printed      +49.932   here      +49.932   same
+  ch:L79   printed      +411.43   here      +411.43   same
+  ch:L79   printed      +788.57   here      +788.57   same
+  ch:L79   printed      +875.24   here      +875.24   same
+  ch:L79   printed      +21.881   here      +21.881   same
+  ch:L79   printed      +49.932   here      +49.932   same
+  ch:L80   printed      +925.71   here      +925.71   same
+  ch:L80   printed      +274.29   here      +274.29   same
+  ch:L80   printed      +469.29   here      +469.29   same
+  ch:L80   printed      +11.732   here      +11.732   same
+  ch:L80   printed      +49.932   here      +49.932   same
+  ch:L81   printed     +1645.71   here     +1645.71   same
+  ch:L81   printed      -445.71   here      -445.71   same
+  ch:L81   printed       -99.04   here       -99.04   same
+  ch:L81   printed       -2.476   here       -2.476   same
+  ch:L81   printed      +49.932   here      +49.932   same
+  ch:L82   printed     +3702.86   here     +3702.86   same
+  ch:L82   printed     -2502.86   here     -2502.86   same
+  ch:L82   printed     -1722.84   here     -1722.84   same
+  ch:L82   printed      -43.071   here      -43.071   same
+  ch:L82   printed      +49.932   here      +49.932   same
+  ch:L83   printed       +95.41   here       +95.41   same
+  ch:L83   printed       +99.56   here       +99.56   same
+  ch:L83   printed        28.44   here        28.44   same
+  ch:L83   printed       +3.816   here       +3.816   same
+  ch:L84   printed      +695.41   here      +695.41   same
+  ch:L84   printed      +725.65   here      +725.65   same
+  ch:L84   printed       207.33   here       207.33   same
+  ch:L84   printed      +27.816   here      +27.816   same
+  ch:L85   printed     +1295.41   here     +1295.41   same
+  ch:L85   printed     +1351.75   here     +1351.75   same
+  ch:L85   printed       386.22   here       386.22   same
+  ch:L85   printed      +51.816   here      +51.816   same
+  ch:L86   printed     +2495.41   here     +2495.41   same
+  ch:L86   printed     +2603.95   here     +2603.95   same
+  ch:L86   printed       743.99   here       743.99   same
+  ch:L86   printed      +99.816   here      +99.816   same
+  ch:L88   printed        3.644   here        3.644   same
+  ch:L88   printed        1.144   here        1.144   same
+  ch:L89   printed        1.243   here        1.243   same
+  ch:L89   printed        0.397   here        0.397   same
+  ch:L90   printed        0.412   here        0.412   same
+  ch:L90   printed        0.133   here        0.133   same
+  ch:L91   printed       0.2495   here       0.2495   same
+  ch:L91   printed        0.481   here        0.481   same
+  ch:L100  printed      94.2478   here      94.2478   same
+  ch:L100  printed      4453.21   here      4453.21   same
+  ch:L100  printed       14.710   here       14.710   same
+  ch:L100  printed     -433.811   here     -433.811   same
+  ch:L100  printed      +650.72   here      +650.72   same
+  ch:L101  printed      3817.20   here      3817.20   same
+  ch:L101  printed      3867.46   here      3867.46   same
+  ch:L101  printed       621.49   here       621.49   same
+  ch:L101  printed      2929.74   here      2929.74   same
+  ch:L101  printed      2524.66   here      2524.66   same
+  ch:L101  printed      175.784   here      175.784   same
+  ch:L101  printed        9.247   here        9.247   same
+  ch:L102  printed      3802.49   here      3802.49   same
+  ch:L102  printed      175.107   here      175.107   same
+  ch:L102  printed      175.579   here      175.579   same
+  ch:L111  printed     17671.46   here     17671.46   same
+  ch:L111  printed     16964.60   here     16964.60   same
+  ch:L111  printed      7139.27   here      7139.27   same
+  ch:L111  printed      25.1327   here      25.1327   same
+  ch:L112  printed      -21.087   here      -21.087   same
+  ch:L112  printed      +253.04   here      +253.04   same
+  ch:L112  printed      6886.23   here      6886.23   same
+  ch:L112  printed      7192.43   here      7192.43   same
+  ch:L112  printed      2076.28   here      2076.28   same
+  ch:L112  printed      7001.79   here      7001.79   same
+  ch:L112  printed      700.179   here      700.179   same
+  ch:L113  printed      -21.055   here      -21.055   same
+  ch:L113  printed      6886.61   here      6886.61   same
+  ch:L113  printed      695.797   here      695.797   same
+  ch:L116  printed     170.7825   here     170.7825   same
+  ch:L116  printed       1630.9   here       1630.9   same
+  ch:L116  printed      +228.00   here      +228.00   same
+  ch:L116  printed      -252.00   here      -252.00   same
+  ch:L118  printed     171.3399   here     171.3399   same
+  ch:L118  printed       1636.2   here       1636.2   same
+  ch:L118  printed      +229.49   here      +229.49   same
+  ch:L118  printed      -253.65   here      -253.65   same
+  ch:L120  printed     170.2233   here     170.2233   same
+  ch:L120  printed       1625.5   here       1625.5   same
+  ch:L120  printed      +226.51   here      +226.51   same
+  ch:L120  printed      -250.35   here      -250.35   same
+  ch:L122  printed     323.9359   here     323.9359   same
+  ch:L122  printed       3093.4   here       3093.4   same
+  ch:L122  printed      +228.00   here      +228.00   same
+  ch:L122  printed      -252.00   here      -252.00   same
+  ch:L123  printed    +0.025705   here    +0.025705   same
+  ch:L131  printed      1200.00   here      1200.00   same
+  ch:L131  printed       30.000   here       30.000   same
+  ch:L141  printed    -514.2857   here    -514.2857   same
+  ch:L141  printed     +411.429   here     +411.429   same
+  ch:L141  printed     +788.571   here     +788.571   same
+  ch:L144  printed    +285.7143   here    +285.7143   same
+  ch:L144  printed     -228.571   here     -228.571   same
+  ch:L144  printed    +1428.571   here    +1428.571   same
+  ch:L147  printed    -6.319791   here    -6.319791   same
+  ch:L149  printed    -6.925442   here    -6.925442   same
+  ch:L154  printed        8.397   here        8.397   same
+  ch:L154  printed         36.0   here         36.0   same
+  196 of 196 same
+
+  Chapter values NOT reproduced here (recorded as discrepancies, not cited as holding):
+  ch:L74   printed    88.00 deg   here  88.0079 deg   the chapter prints the best point of a 0.05 deg grid; the refined peak lies between grid points
+  ch:L75   printed    75.15 deg   here  75.1356 deg   same 0.05 deg grid; the chapter's own line 73 gives 75.136 deg for the same angle
+
+================================================================================================
+15. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale)
+================================================================================================
+  angle of the greatest torque, preset                 1.2e-08  (tolerance 1e-06)
+  angle of the longest torque arm                      1.1e-09  (tolerance 1e-07)
+  bore area                                            2.3e-14  (tolerance 1e-12)
+  cover-side area                                      2.3e-14  (tolerance 1e-12)
+  crank torque                                         3.0e-16  (tolerance 1e-12)
+  crank-pin effort                                     2.8e-16  (tolerance 1e-12)
+  crank-side area                                      2.2e-14  (tolerance 1e-12)
+  d2x/dtheta2                                          1.7e-16  (tolerance 1e-12)
+  d2x/dtheta2, finite difference                       2.9e-09  (tolerance 1e-06)
+  dx/dtheta                                            1.2e-16  (tolerance 1e-12)
+  dx/dtheta, finite difference                         8.6e-13  (tolerance 1e-09)
+  effort at 0.9 of the reversal speed                  2.8e-16  (tolerance 1e-12)
+  effort at 1.1 of the reversal speed                  3.8e-16  (tolerance 1e-12)
+  greatest torque at rest                              1.4e-16  (tolerance 1e-12)
+  greatest torque, preset                              1.4e-16  (tolerance 1e-12)
+  guide force                                          7.6e-17  (tolerance 1e-12)
+  inertia work 0 to 180 deg                            4.8e-14  (tolerance 1e-10)
+  inertia work 0 to 360 deg                            2.2e-16  (tolerance 1e-10)
+  inertia work 0 to 60 deg                             0.0e+00  (tolerance 1e-10)
+  inertia work 0 to 75 deg                             1.1e-15  (tolerance 1e-10)
+  lowest reversal speed in the turn                    0.0e+00  (tolerance 1e-12)
+  piston effort                                        1.4e-16  (tolerance 1e-12)
+  piston position                                      1.9e-16  (tolerance 1e-12)
+  radial force                                         2.8e-16  (tolerance 1e-12)
+  reversal speed                                       1.7e-16  (tolerance 1e-12)
+  rod force                                            2.2e-16  (tolerance 1e-12)
+  short acceleration error, n 2.5                      8.3e-17  (tolerance 1e-12)
+  short acceleration error, n 3.5                      4.3e-17  (tolerance 1e-12)
+  short acceleration error, n 5.0                      0.0e+00  (tolerance 1e-12)
+  short d2x/dtheta2                                    4.4e-09  (tolerance 1e-06)
+  short dx/dtheta                                      1.0e-12  (tolerance 1e-09)
+  short speed-ratio error, n 2.5                       2.6e-16  (tolerance 1e-12)
+  short speed-ratio error, n 3.5                       1.7e-16  (tolerance 1e-12)
+  short speed-ratio error, n 5.0                       0.0e+00  (tolerance 1e-12)
+  short torque error, preset                           2.7e-16  (tolerance 1e-12)
+  side thrust                                          7.6e-17  (tolerance 1e-12)
+  work 0 to 180 deg                                    8.9e-16  (tolerance 1e-10)
+  work 0 to 360 deg                                    1.3e-16  (tolerance 1e-10)
+  work 180 to 360 deg                                  1.5e-15  (tolerance 1e-10)
+
+  route pairs that differ beyond tolerance: 0
+
+================================================================================================
+16. Intermediate steps and slip answers quoted in the specification
+================================================================================================
+  P001: bore area pi (0.090)^2 / 4                           +0.00636172512351933 m2
+  P003: sin phi = (60/240) sin 40                            +0.160696902421635
+  P003: cos phi                                              +0.987003802197383
+  P003: theta + phi                                          49.2473 deg
+  P005: piston-rod area pi (0.030)^2 / 4                     +706.858347057703 mm2
+  P005: theta + phi                                          76.7787 deg
+  P007: m_R x'' at the extended stop                         -0.0411428571428571 kg m
+  P101 slip: m r w^2 (no rod part)                           +1480.4406601634 N
+  P101 slip: 800 - m r w^2                                   -680.440660163404 N
+  P102 slip: piston effort without the weight                +1256.22475890542 N
+  P103 slip: 2400 tan 50 deg                                 +2860.2086222261 N
+  P105 slip: 3000 x 0.070                                    +210 N m
+  P107 slip: sqrt(1500 / (1.4 x 0.060))                      +133.630620956212 rad/s
+  P105: short-form torque error, share of exact              -0.2545 %
+  P001 (F3): short-form torque error, share of exact         -0.1169 %
+  rig at 200 rad/s: largest |T| over a turn                  66.5375 N m at 258.3076 deg
+  rig at 300 rad/s: largest |T| over a turn                  95.9020 N m at 107.4337 deg
+END

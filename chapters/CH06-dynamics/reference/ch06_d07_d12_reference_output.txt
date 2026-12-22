@@ -1,0 +1,522 @@
+Reference numbers for D07 to D12 (plan draft 1.0). Python standard library only.
+g = 9.80665 m/s^2 unless stated; 1 rev/min = pi/30 rad/s
+
+==============================================================================
+D07 ROTATING MASS BALANCE: ONE PLANE
+==============================================================================
+Preset (Experiment): three masses on one disc, correction radius 160 mm
+  preset at 1200 rev/min
+    mass 1: 0.2 kg at 150 mm, 0 deg; m r = 30 kg mm
+    mass 2: 0.15 kg at 120 mm, 90 deg; m r = 18 kg mm
+    mass 3: 0.1 kg at 180 mm, 210 deg; m r = 18 kg mm
+  unbalance U = sum m r (x, y) kg mm                   (14.4115, 9)
+  unbalance |U| kg mm, angle deg                       16.991 at 31.9848
+  speed rev/min (rad/s)                                1200 (125.664)
+  rotating force on the bearings N                     268.31
+  correction at 160 mm: mass kg, angle deg             0.106193 at 211.985
+  largest force after correction (samples) N           4.7e-13
+  force at 600 rev/min N                               67.0776
+  force at 1200 rev/min N                              268.31
+  force at 2400 rev/min N                              1073.24
+  correction put opposite the heaviest mass: left kg mm 9.3623 (55.1 % of before)
+    its force at 1200 rev/min N                        147.84
+  three equal m r at 120 deg: |U| kg m                 3.5e-17 (rounding only; angle not defined)
+
+D07-W1: four masses in one plane, balance mass at 150 mm, 450 rev/min
+  W1
+    mass 1: 1.2 kg at 100 mm, 30 deg; m r = 120 kg mm
+    mass 2: 0.8 kg at 140 mm, 100 deg; m r = 112 kg mm
+    mass 3: 1.5 kg at 90 mm, 200 deg; m r = 135 kg mm
+    mass 4: 0.6 kg at 120 mm, 300 deg; m r = 72 kg mm
+  unbalance U = sum m r (x, y) kg mm                   (-6.38405, 61.7719)
+  unbalance |U| kg mm, angle deg                       62.1009 at 95.9005
+  speed rev/min (rad/s)                                450 (47.1239)
+  rotating force on the bearings N                     137.905
+  correction at 150 mm: mass kg, angle deg             0.414006 at 275.9
+  largest force after correction (samples) N           3.7e-13
+
+D07-W2: measured unbalance 2400 g mm at 75 deg; remove at 90 mm or add at 120 mm
+  mass to remove at 90 mm g, angle deg                 26.6667 at 75
+  mass to add at 120 mm g, angle deg                   20 at 255
+  force at 3000 rev/min before N                       236.871
+
+D07-P1: three masses, correction at 180 mm, 900 rev/min
+  P1
+    mass 1: 0.5 kg at 200 mm, 0 deg; m r = 100 kg mm
+    mass 2: 0.7 kg at 150 mm, 135 deg; m r = 105 kg mm
+    mass 3: 0.4 kg at 250 mm, 250 deg; m r = 100 kg mm
+  unbalance U = sum m r (x, y) kg mm                   (-8.44823, -19.7231)
+  unbalance |U| kg mm, angle deg                       21.4563 at 246.812
+  speed rev/min (rad/s)                                900 (94.2478)
+  rotating force on the bearings N                     190.588
+  correction at 180 mm: mass kg, angle deg             0.119201 at 66.8125
+  largest force after correction (samples) N           1.0e-12
+
+D07-P2: 3 kg at 120 mm, 40 deg and 2 kg at 150 mm, 160 deg; a 2.5 kg mass balances them
+  unbalance of the two kg mm, angle deg                334.066 at 91.0517
+  radius of the 2.5 kg mass mm, angle deg              133.626 at 271.052
+
+==============================================================================
+D08 ROTATING MASS BALANCE: TWO PLANES
+==============================================================================
+Preset (Experiment): bearings at z = 0 and 800 mm, correction planes 100 and 700 mm, 125 mm
+  preset at 900 rev/min
+    mass 1: 1.2 kg at 100 mm, 0 deg, plane z = 200 mm; m r = 120 kg mm, m r z = 12000 kg mm^2 about L
+    mass 2: 1 kg at 120 mm, 120 deg, plane z = 400 mm; m r = 120 kg mm, m r z = 36000 kg mm^2 about L
+    mass 3: 0.8 kg at 150 mm, 250 deg, plane z = 600 mm; m r = 120 kg mm, m r z = 60000 kg mm^2 about L
+  force phasor sum m r: kg mm at deg                   20.9174 at 335
+  couple phasor about L: kg mm^2 at deg                36587.5 at 223.542
+  plane L (z = 100 mm): m r kg mm at deg               71.3388 at 207.706
+    mass at 125 mm kg                                  0.570711
+  plane M (z = 700 mm): m r kg mm at deg               60.9792 at 43.542
+    mass at 125 mm kg                                  0.487834
+  bearings z = 0, 800 mm at 900 rev/min: loads N       489.679, 398.333
+  largest bearing load after correction N              9.8e-13
+
+Activity A: two equal masses opposite, at z = 200 and 600 mm (balanced at rest only)
+  force phasor |sum m r| kg m                          1.2e-17
+  couple phasor |sum m r z| kg mm^2                    40000
+  shaking couple at 900 rev/min N m                    355.306
+  bearing loads N (equal and opposite)                 444.132, 444.132
+
+Activity B: the preset corrected in plane L only, by the one-plane rule
+  force phasor after, kg m                             2.2e-17
+  couple left, kg mm^2 and N m at 900 rev/min          36587.5; 324.994
+  bearing loads N                                      406.243, 406.243
+
+D08-W1: four masses, correction planes at the bearings z = 0 and 750 mm, 150 mm, 600 rev/min
+  W1
+    mass 1: 2 kg at 120 mm, 0 deg, plane z = 150 mm; m r = 240 kg mm, m r z = 36000 kg mm^2 about L
+    mass 2: 1.5 kg at 100 mm, 90 deg, plane z = 300 mm; m r = 150 kg mm, m r z = 45000 kg mm^2 about L
+    mass 3: 1.8 kg at 80 mm, 200 deg, plane z = 450 mm; m r = 144 kg mm, m r z = 64800 kg mm^2 about L
+    mass 4: 1 kg at 140 mm, 300 deg, plane z = 600 mm; m r = 140 kg mm, m r z = 84000 kg mm^2 about L
+  force phasor sum m r: kg mm at deg                   175.882 at 353.308
+  couple phasor about L: kg mm^2 at deg                52759.8 at 288.921
+  plane L (z = 0 mm): m r kg mm at deg                 158.702 at 196.868
+    mass at 150 mm kg                                  1.05801
+  plane M (z = 750 mm): m r kg mm at deg               70.3464 at 108.921
+    mass at 150 mm kg                                  0.468976
+  bearings z = 0, 750 mm at 600 rev/min: loads N       626.53, 277.716
+  largest bearing load after correction N              6.2e-13
+
+D08-W2: one mass overhung outside the planes; planes z = 0 and 500 mm, 100 mm, 1000 rev/min
+  W2
+    mass 1: 1 kg at 100 mm, 0 deg, plane z = -100 mm; m r = 100 kg mm, m r z = -10000 kg mm^2 about L
+    mass 2: 1.5 kg at 120 mm, 150 deg, plane z = 250 mm; m r = 180 kg mm, m r z = 45000 kg mm^2 about L
+  force phasor sum m r: kg mm at deg                   105.939 at 121.838
+  couple phasor about L: kg mm^2 at deg                53892.7 at 155.323
+  plane L (z = 0 mm): m r kg mm at deg                 61.5942 at 226.936
+    mass at 100 mm kg                                  0.615942
+  plane M (z = 500 mm): m r kg mm at deg               107.785 at 335.323
+    mass at 100 mm kg                                  1.07785
+  bearings z = 0, 500 mm at 1000 rev/min: loads N      675.457, 1182
+  largest bearing load after correction N              1.6e-12
+
+D08-P1: three masses, planes z = 0 and 600 mm, 120 mm, 750 rev/min
+  P1
+    mass 1: 0.9 kg at 150 mm, 45 deg, plane z = 100 mm; m r = 135 kg mm, m r z = 13500 kg mm^2 about L
+    mass 2: 1.2 kg at 110 mm, 160 deg, plane z = 350 mm; m r = 132 kg mm, m r z = 46200 kg mm^2 about L
+    mass 3: 0.7 kg at 130 mm, 280 deg, plane z = 500 mm; m r = 91 kg mm, m r z = 45500 kg mm^2 about L
+  force phasor sum m r: kg mm at deg                   52.5653 at 104.069
+  couple phasor about L: kg mm^2 at deg                32450.4 at 216.851
+  plane L (z = 0 mm): m r kg mm at deg                 88.825 at 249.918
+    mass at 120 mm kg                                  0.740208
+  plane M (z = 600 mm): m r kg mm at deg               54.084 at 36.8506
+    mass at 120 mm kg                                  0.4507
+  bearings z = 0, 600 mm at 750 rev/min: loads N       547.917, 333.617
+  largest bearing load after correction N              9.0e-13
+
+D08-P2: three equal m r at 0, 120, 240 deg in planes 100, 300, 500 mm; planes 0 and 600 mm, 1200 rev/min
+  shaking couple at 1200 rev/min N m                   273.515
+  P2
+    mass 1: 0.5 kg at 100 mm, 0 deg, plane z = 100 mm; m r = 50 kg mm, m r z = 5000 kg mm^2 about L
+    mass 2: 0.5 kg at 100 mm, 120 deg, plane z = 300 mm; m r = 50 kg mm, m r z = 15000 kg mm^2 about L
+    mass 3: 0.5 kg at 100 mm, 240 deg, plane z = 500 mm; m r = 50 kg mm, m r z = 25000 kg mm^2 about L
+  force phasor sum m r: kg mm at deg                   0 (angle not defined)
+  couple phasor about L: kg mm^2 at deg                17320.5 at 210
+  plane L (z = 0 mm): m r kg mm at deg                 28.8675 at 210
+    mass at 100 mm kg                                  0.288675
+  plane M (z = 600 mm): m r kg mm at deg               28.8675 at 30
+    mass at 100 mm kg                                  0.288675
+  bearings z = 0, 600 mm at 1200 rev/min: loads N      455.858, 455.858
+  largest bearing load after correction N              8.2e-13
+
+Coincident correction planes (z_L = z_M)
+  result                                               singular: no pair of corrections exists
+
+==============================================================================
+D09 RECIPROCATING MASS BALANCE
+==============================================================================
+Engine rig of D01 (crank 40 mm, rod 140 mm, reciprocating mass 0.8 kg, 100 rad/s)
+  one cylinder: r = 40 mm, l = 140 mm (n = 3.5), m = 0.8 kg, 100 rad/s (954.93 rev/min)
+  primary amplitude m r w^2 N                          320
+  secondary amplitude m r w^2 / n N                    91.4286
+  exact force on the frame at 0 deg N (+ away from shaft) 411.429
+  exact force on the frame at 180 deg N (+ away from shaft) -228.571
+  largest |exact - (primary + secondary)| N, at deg    3.977 at 90
+    as a share of the primary amplitude %              1.243
+  exact force: 1st, 2nd, 4th, 6th harmonic N           320, 93.3695, 1.98737, 0.0475903
+  2nd harmonic against the short form m r w^2/n N      93.3695 against 91.4286
+
+Activity B: one cylinder, counterweight opposite the crank carrying a share c of m r
+  c = 0: largest along / across / any direction N      320 / 0 / 320
+  c = 0.5: largest along / across / any direction N    160 / 160 / 160
+  c = 0.6667: largest along / across / any direction N 106.667 / 213.333 / 213.333
+  c = 1: largest along / across / any direction N      0 / 320 / 320
+
+Activity C: in-line engines, the same cylinder, cylinder pitch 100 mm, z from the centre plane
+  two cylinders, cranks 0 and 180 deg
+  largest primary force N; primary couple N m          0; 32
+  largest secondary force N; secondary couple N m      182.857; 0
+  three cylinders, cranks 0, 120, 240 deg
+  largest primary force N; primary couple N m          0; 55.4256
+  largest secondary force N; secondary couple N m      0; 15.8359
+  four cylinders, cranks 0, 180, 180, 0 deg
+  largest primary force N; primary couple N m          0; 0
+  largest secondary force N; secondary couple N m      365.714; 0
+  six cylinders, cranks 0, 240, 120, 120, 240, 0 deg
+  largest primary force N; primary couple N m          0; 0
+  largest secondary force N; secondary couple N m      0; 0
+
+D09-W1: single cylinder r 60 mm, l 240 mm, 2.4 kg, 600 rev/min, counterweight for 2/3, crank at 30 deg
+  W1: r = 60 mm, l = 240 mm (n = 4), m = 2.4 kg, 62.8319 rad/s (600 rev/min)
+  primary amplitude m r w^2 N                          568.489
+  secondary amplitude m r w^2 / n N                    142.122
+  exact force on the frame at 0 deg N (+ away from shaft) 710.612
+  exact force on the frame at 180 deg N (+ away from shaft) -426.367
+  primary at 30 deg N                                  492.326
+  secondary at 30 deg N                                71.0612
+  exact at 30 deg N (short form sum)                   565.654 (563.387)
+  counterweight m r kg mm (2/3 of m r)                 96
+  primary left along the stroke at 30 deg N            164.109
+  force across the stroke at 30 deg N                  -189.496
+  largest primary residual over a turn N               378.993
+
+D09-W2: two cylinders, cranks at 90 deg, pitch 120 mm, 1.5 kg, r 50 mm, l 200 mm, 1200 rev/min
+  W2
+  largest primary force N; primary couple N m          1674.93; 100.496
+  largest secondary force N; secondary couple N m      0; 35.5306
+
+D09-P1: single cylinder r 50 mm, l 225 mm, 1.8 kg, 900 rev/min, crank at 45 deg
+  P1: r = 50 mm, l = 225 mm (n = 4.5), m = 1.8 kg, 94.2478 rad/s (900 rev/min)
+  primary amplitude m r w^2 N                          799.438
+  secondary amplitude m r w^2 / n N                    177.653
+  exact force on the frame at 0 deg N (+ away from shaft) 977.091
+  exact force on the frame at 180 deg N (+ away from shaft) -621.785
+  primary, secondary at 45 deg N                       565.288, 0
+  sum of the two, exact at 45 deg N                    565.288, 567.565
+
+D09-P2: four cylinders 0, 180, 180, 0, pitch 110 mm, 1.2 kg, r 45 mm, l 160 mm, 3000 rev/min
+  P2
+  largest primary force N; primary couple N m          0; 0
+  largest secondary force N; secondary couple N m      5995.78; 0
+
+==============================================================================
+D10 DYNAMIC LINK FORCES
+==============================================================================
+Kinematics at 10 rad/s against the published K01 and K05 fixture values (plan check)
+  w3, w4 rad/s (K01-F4: -2.168, +3.606)                -2.16795, 3.60555
+  al3, al4 rad/s^2 (K05-F4: +31, +26.2)                30.9844, 26.1731
+  |vB| m/s (K01-F4: 0.2524); |aB| m/s^2 (K05-F4: 2.05) 0.252388; 2.04567
+
+Preset (Experiment and D10-W1): coupler 0.20 kg, rocker 0.24 kg, slender bars, crank balanced
+  preset: four-bar 30/60/70/80 mm, crank 90 deg, 100 rad/s, horizontal (no weight)
+    m3 = 0.2 kg, I3 = 6e-05 kg m^2; m4 = 0.24 kg, I4 = 9.8e-05 kg m^2
+  B (mm)                                               (49.96, 63.2265)
+  w3, w4 rad/s                                         -21.6795, 36.0555
+  al3, al4 rad/s^2                                     3098.44, 2617.31
+  aG3 (x, y) m/s^2; size                               (-63.2159, -230.409); 238.924
+  aG4 (x, y) m/s^2; size                               (-63.2159, -80.4093); 102.283
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (12.6432, 46.0819); -0.185906
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (15.1718, 19.2982); -0.256497
+  frame on crank at O2 (x, y) N; size                  (-30.4313, -42.7965); 52.5129
+  coupler on crank at A (x, y) N; size                 (30.4313, 42.7965); 52.5129
+  rocker on coupler at B (x, y) N; size                (17.7881, -3.28536); 18.0889
+  frame on rocker at O4 (x, y) N; size                 (2.61628, -22.5836); 22.7346
+  driving torque on crank T2 N m (+ counter-clockwise) 0.912938
+  force of the links on the frame (x, y) N             (27.815, 65.3801)
+
+Activity A: the same linkage turned very slowly, with a resisting torque of 1.5 N m on the rocker
+  static (no inertia: masses set to zero): four-bar 30/60/70/80 mm, crank 90 deg, 100 rad/s, horizontal (no weight), torque on rocker -1.5 N m
+    m3 = 0 kg, I3 = 0 kg m^2; m4 = 0 kg, I4 = 0 kg m^2
+  B (mm)                                               (49.96, 63.2265)
+  w3, w4 rad/s                                         -21.6795, 36.0555
+  al3, al4 rad/s^2                                     3098.44, 2617.31
+  aG3 (x, y) m/s^2; size                               (-63.2159, -230.409); 238.924
+  aG4 (x, y) m/s^2; size                               (-63.2159, -80.4093); 102.283
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (0, 0); 0
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (0, 0); 0
+  frame on crank at O2 (x, y) N; size                  (-18.0277, -11.9896); 21.6506
+  coupler on crank at A (x, y) N; size                 (18.0277, 11.9896); 21.6506
+  rocker on coupler at B (x, y) N; size                (18.0277, 11.9896); 21.6506
+  frame on rocker at O4 (x, y) N; size                 (18.0277, 11.9896); 21.6506
+  driving torque on crank T2 N m (+ counter-clockwise) 0.540832
+  force of the links on the frame (x, y) N             (0, 0)
+  virtual work: T2 = -M4 w4 / w2 N m                   0.540832
+
+Activity B: inertia and the same load together at 100 rad/s
+  inertia and load: four-bar 30/60/70/80 mm, crank 90 deg, 100 rad/s, horizontal (no weight), torque on rocker -1.5 N m
+    m3 = 0.2 kg, I3 = 6e-05 kg m^2; m4 = 0.24 kg, I4 = 9.8e-05 kg m^2
+  B (mm)                                               (49.96, 63.2265)
+  w3, w4 rad/s                                         -21.6795, 36.0555
+  al3, al4 rad/s^2                                     3098.44, 2617.31
+  aG3 (x, y) m/s^2; size                               (-63.2159, -230.409); 238.924
+  aG4 (x, y) m/s^2; size                               (-63.2159, -80.4093); 102.283
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (12.6432, 46.0819); -0.185906
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (15.1718, 19.2982); -0.256497
+  frame on crank at O2 (x, y) N; size                  (-48.459, -54.7861); 73.1423
+  coupler on crank at A (x, y) N; size                 (48.459, 54.7861); 73.1423
+  rocker on coupler at B (x, y) N; size                (35.8158, 8.70424); 36.8583
+  frame on rocker at O4 (x, y) N; size                 (20.644, -10.594); 23.2036
+  driving torque on crank T2 N m (+ counter-clockwise) 1.45377
+  force of the links on the frame (x, y) N             (27.815, 65.3801)
+
+Activity B, speed: driving torque and pin force at A at 10, 50, 100 rad/s (no load)
+  10 rad/s: T2 N m; |F32| N                            0.00912938; 0.525129
+  50 rad/s: T2 N m; |F32| N                            0.228234; 13.1282
+  100 rad/s: T2 N m; |F32| N                           0.912938; 52.5129
+
+Activity C: the driving torque over one turn at 100 rad/s, no load
+  mean over a turn N m (Simpson; plain average)        2.3e-17; 4.9e-16
+  largest driving torque N m at deg                    1.80802 at 329.125
+  most negative driving torque N m at deg              -2.95356 at 15.1358
+
+D10-W2: the preset linkage in a vertical plane at 10 rad/s, crank 0.15 kg at O2, no load
+  W2: four-bar 30/60/70/80 mm, crank 90 deg, 10 rad/s, vertical plane (weight on)
+    m3 = 0.2 kg, I3 = 6e-05 kg m^2; m4 = 0.24 kg, I4 = 9.8e-05 kg m^2; crank 0.15 kg at O2
+  B (mm)                                               (49.96, 63.2265)
+  w3, w4 rad/s                                         -2.16795, 3.60555
+  al3, al4 rad/s^2                                     30.9844, 26.1731
+  aG3 (x, y) m/s^2; size                               (-0.632159, -2.30409); 2.38924
+  aG4 (x, y) m/s^2; size                               (-0.632159, -0.804093); 1.02283
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (0.126432, 0.460819); -0.00185906
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (0.151718, 0.192982); -0.00256497
+  frame on crank at O2 (x, y) N; size                  (0.47461, 2.54173); 2.58566
+  coupler on crank at A (x, y) N; size                 (-0.47461, -1.07073); 1.17121
+  rocker on coupler at B (x, y) N; size                (-0.601041, 0.429779); 0.738891
+  frame on rocker at O4 (x, y) N; size                 (-0.752759, 2.59039); 2.69755
+  driving torque on crank T2 N m (+ counter-clockwise) -0.0142383
+  force of the links on the frame (x, y) N             (0.27815, -5.13212)
+  W2 at 100 rad/s for comparison: four-bar 30/60/70/80 mm, crank 90 deg, 100 rad/s, vertical plane (weight on)
+    m3 = 0.2 kg, I3 = 6e-05 kg m^2; m4 = 0.24 kg, I4 = 9.8e-05 kg m^2; crank 0.15 kg at O2
+  B (mm)                                               (49.96, 63.2265)
+  w3, w4 rad/s                                         -21.6795, 36.0555
+  al3, al4 rad/s^2                                     3098.44, 2617.31
+  aG3 (x, y) m/s^2; size                               (-63.2159, -230.409); 238.924
+  aG4 (x, y) m/s^2; size                               (-63.2159, -80.4093); 102.283
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (12.6432, 46.0819); -0.185906
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (15.1718, 19.2982); -0.256497
+  frame on crank at O2 (x, y) N; size                  (-29.6523, -39.8268); 49.6532
+  coupler on crank at A (x, y) N; size                 (29.6523, 41.2978); 50.8406
+  rocker on coupler at B (x, y) N; size                (17.0092, -2.82273); 17.2418
+  frame on rocker at O4 (x, y) N; size                 (1.83736, -19.7674); 19.8526
+  driving torque on crank T2 N m (+ counter-clockwise) 0.88957
+  force of the links on the frame (x, y) N             (27.815, 59.5942)
+  weight alone (no inertia): T2 N m                    -0.0233677
+  inertia alone at 10 rad/s: T2 N m                    0.00912938
+  weight torque / inertia torque at 10 rad/s; at 100 rad/s 2.56; 0.0256
+
+D10-P1: the preset at crank 180 deg, 100 rad/s
+  P1: four-bar 30/60/70/80 mm, crank 180 deg, 100 rad/s, horizontal (no weight)
+    m3 = 0.2 kg, I3 = 6e-05 kg m^2; m4 = 0.24 kg, I4 = 9.8e-05 kg m^2
+  B (mm)                                               (19.0909, 34.4976)
+  w3, w4 rad/s                                         27.2727, 27.2727
+  al3, al4 rad/s^2                                     3502.03, -2822.53
+  aG3 (x, y) m/s^2; size                               (221.337, 73.1292); 233.105
+  aG4 (x, y) m/s^2; size                               (71.3373, 73.1292); 102.161
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (-44.2675, -14.6258); -0.210122
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (-17.121, -17.551); 0.276608
+  frame on crank at O2 (x, y) N; size                  (55.46, 26.4519); 61.4452
+  coupler on crank at A (x, y) N; size                 (-55.46, -26.4519); 61.4452
+  rocker on coupler at B (x, y) N; size                (-11.1925, -11.8261); 16.2828
+  frame on rocker at O4 (x, y) N; size                 (5.92847, 5.72489); 8.24143
+  driving torque on crank T2 N m (+ counter-clockwise) -0.793558
+  force of the links on the frame (x, y) N             (-61.3884, -32.1768)
+
+D10-P2: four-bar 50/120/100/150 mm at 45 deg, 40 rad/s; coupler 0.40 kg, rocker 0.30 kg; resisting 3 N m on the rocker
+  P2: four-bar 50/120/100/150 mm, crank 45 deg, 40 rad/s, horizontal (no weight), torque on rocker -3 N m
+    m3 = 0.4 kg, I3 = 0.00048 kg m^2; m4 = 0.3 kg, I4 = 0.00025 kg m^2
+  B (mm)                                               (136.993, 99.1505)
+  w3, w4 rad/s                                         -14.5422, 4.9066
+  al3, al4 rad/s^2                                     521.704, 1126.14
+  aG3 (x, y) m/s^2; size                               (-83.9566, -36.8017); 91.6683
+  aG4 (x, y) m/s^2; size                               (-55.6723, -8.51748); 56.3201
+  inertia force of coupler -m3 aG3 N; couple -I3 al3 N m (33.5826, 14.7207); -0.250418
+  inertia force of rocker -m4 aG4 N; couple -I4 al4 N m (16.7017, 2.55524); -0.281536
+  frame on crank at O2 (x, y) N; size                  (-71.3477, -44.0678); 83.8598
+  coupler on crank at A (x, y) N; size                 (71.3477, 44.0678); 83.8598
+  rocker on coupler at B (x, y) N; size                (37.7651, 29.3471); 47.8273
+  frame on rocker at O4 (x, y) N; size                 (21.0634, 26.7918); 34.0803
+  driving torque on crank T2 N m (+ counter-clockwise) 0.964492
+  force of the links on the frame (x, y) N             (50.2843, 17.2759)
+
+==============================================================================
+D11 GOVERNORS
+==============================================================================
+Preset (Experiment): Porter governor, balls 1.5 kg each, sleeve 12 kg, four arms 250 mm, pivots on the axis
+  r = 150 mm: h mm; Porter rev/min; Watt rev/min       200; 200.603; 66.8678
+  r = 175 mm: h mm; Porter rev/min; Watt rev/min       178.536; 212.32; 70.7733
+  r = 200 mm: h mm; Porter rev/min; Watt rev/min       150; 231.637; 77.2122
+  sleeve lift over the travel mm                       100
+  speed range rev/min; range / mean speed              31.0334; 0.143594
+  ratio Porter / Watt speed = sqrt((m + ms)/m)         3
+
+Activity A, load change (illustrative throttle: full open at the lowest sleeve, shut at the top)
+  load 100 % of full: sleeve lift mm; speed rev/min    0; 200.603
+  load 50 % of full: sleeve lift mm; speed rev/min     50; 214.454
+  load 0 % of full: sleeve lift mm; speed rev/min      100; 231.637
+
+Activity B: friction 20 N at the sleeve, at the lowest position (r = 150 mm)
+  sleeve starts to rise / to fall at rev/min           215.223 / 184.831
+  band where the sleeve does not move rev/min; share of mean 30.3923; 0.151941
+
+Activity C: Hartnell (spring-loaded) governor; balls 2.0 kg, ball arm 120 mm, sleeve arm 80 mm,
+  fulcrum at 120 mm radius, ball radius 100 to 140 mm, sleeve 5 kg, spring 20 kN/m
+  preload for equal speed at every radius (isochronous) N 1284.3
+  preload 1000 N (stable): rev/min at 100, 120, 140 mm 399.292, 408.21, 414.463
+  preload 1284.3 N (isochronous): rev/min at 100, 120, 140 mm 450.158, 450.158, 450.158
+  preload 1500 N (unstable): rev/min at 100, 120, 140 mm 485.206, 479.543, 475.456
+  sleeve lift over the travel mm                       26.6667
+
+D11-W1: Porter, balls 2.5 kg, sleeve 20 kg, arms 300 mm, ball radius 180 to 220 mm
+  r = 180 mm: h mm; speed rad/s; rev/min               240; 19.1768; 183.125
+  r = 220 mm: h mm; speed rad/s; rev/min               203.961; 20.8022; 198.646
+  sleeve lift mm; speed range rev/min                  72.0784; 15.521
+
+D11-W2: the W1 governor with 30 N of friction at the sleeve, at r = 180 mm
+  rises at / falls at rev/min                          195.177 / 170.221
+  dead band rev/min; share of mean                     24.9561; 0.136596
+
+D11-P1: Watt governor at 75 and 80 rev/min
+  75 rev/min: height h mm                              158.979
+  80 rev/min: height h mm                              139.728
+  fall of the balls mm                                 19.2514
+
+D11-P2: Hartnell design: balls 1.8 kg, ball arm 100 mm, sleeve arm 60 mm, sleeve 4 kg,
+  300 rev/min at 90 mm and 315 rev/min at 120 mm ball radius
+  spring force at 90 mm N                              493.732
+  spring force at 120 mm N                             744.223
+  spring stiffness N/m; sleeve lift mm                 13916.1; 18
+
+==============================================================================
+D12 GYROSCOPIC EFFECTS
+==============================================================================
+Frame: x forward (bow, nose), y to port (left), z up; right-handed. Spin 'clockwise seen
+from behind' points forward (+x). The couple on the rotor is Omega x H; the frame feels -Omega x H.
+
+Preset (Experiment): demonstration wheel 1.2 kg, radius 60 mm (I = m R^2 / 2), 3000 rev/min,
+  axle horizontal, centre 100 mm from the pivot of the stand, held by its weight
+  3000 rev/min: weight couple N m; precession rad/s (rev/min) 1.1768; 1.7342 (16.5604)
+  6000 rev/min: weight couple N m; precession rad/s (rev/min) 1.1768; 0.867098 (8.28018)
+  1500 rev/min: weight couple N m; precession rad/s (rev/min) 1.1768; 3.46839 (33.1207)
+  I of the wheel kg m^2                                0.00216
+
+Starter case and the parallel case
+  starter: H = 2 i, Omega = 3 k (I = 2, spin chosen so that I w = 2)
+  rotor I kg m^2; spin rev/min (rad/s)                 2; 9.5493 (1)
+  angular momentum H N m s, along                      2 along +x
+  precession rate rad/s, about                         3 about +z
+  couple on the rotor N m, about (Omega x H)           6 about +y
+  reaction couple of the rotor on its frame, about     6 about -y
+  Omega parallel to H: no couple, direction not defined
+  rotor I kg m^2; spin rev/min (rad/s)                 2; 9.5493 (1)
+  angular momentum H N m s, along                      2 along +x
+  precession rate rad/s, about                         3 about +x
+  couple on the rotor N m, about (Omega x H)           0 about not defined (zero)
+  reaction couple of the rotor on its frame, about     0 about not defined (zero)
+
+D12-W1: ship turbine rotor 1800 kg, radius of gyration 0.35 m, 3600 rev/min clockwise seen from
+  the stern; ship turns to port at 12 m/s on a 240 m radius; rotor bearings 1.5 m apart
+  W1
+  rotor I kg m^2; spin rev/min (rad/s)                 220.5; 3600 (376.991)
+  angular momentum H N m s, along                      83126.5 along +x
+  precession rate rad/s, about                         0.05 about +z
+  couple on the rotor N m, about (Omega x H)           4156.33 about +y
+  reaction couple of the rotor on its frame, about     4156.33 about -y
+  bearing forces from the couple, span 1.5 m N         2770.88
+  each bearing: weight share N; larger / smaller load N 8825.98; 11596.9 / 6055.1
+  front bearing pushes the rotor along; rotor pushes the front bearing along -z; +z
+  downward load of the rotor on the front / back bearing N 6055.1 / 11596.9
+
+D12-W2: aircraft engine and propeller 40 kg, radius of gyration 0.25 m, 2400 rev/min clockwise seen
+  from the cockpit; the aircraft turns right at 60 m/s on a 150 m radius
+  W2
+  rotor I kg m^2; spin rev/min (rad/s)                 2.5; 2400 (251.327)
+  angular momentum H N m s, along                      628.319 along +x
+  precession rate rad/s, about                         0.4 about -z
+  couple on the rotor N m, about (Omega x H)           251.327 about -y
+  reaction couple of the rotor on its frame, about     251.327 about +y
+
+D12-P1: the W1 ship pitching, bow rising at its fastest 0.03 rad/s
+  P1
+  rotor I kg m^2; spin rev/min (rad/s)                 220.5; 3600 (376.991)
+  angular momentum H N m s, along                      83126.5 along +x
+  precession rate rad/s, about                         0.03 about -y
+  couple on the rotor N m, about (Omega x H)           2493.8 about +z
+  reaction couple of the rotor on its frame, about     2493.8 about -z
+  bearing forces from the couple, span 1.5 m N         1662.53
+  front bearing pushes the rotor along; rotor pushes the front bearing along +y; -y
+
+D12-P2: disc 5 kg, radius 150 mm (I = m R^2 / 2), 1500 rev/min about +x, on a turntable turning
+  at 30 rev/min counter-clockwise seen from above; bearings 300 mm apart
+  P2
+  rotor I kg m^2; spin rev/min (rad/s)                 0.05625; 1500 (157.08)
+  angular momentum H N m s, along                      8.83573 along +x
+  precession rate rad/s, about                         3.14159 about +z
+  couple on the rotor N m, about (Omega x H)           27.7583 about +y
+  reaction couple of the rotor on its frame, about     27.7583 about -y
+  bearing forces from the couple, span 0.3 m N         92.5275
+  front bearing pushes the rotor along; rotor pushes the front bearing along -z; +z
+
+==============================================================================
+STARTER HAND-CHECKS (section 5 of each starter, as stated there)
+==============================================================================
+  D07 stated: 2 kg at 180 deg; computed                2 kg at 180 deg -> correct
+  D08 stated: -0.05 kg m in each plane; computed       -0.05 and -0.05 kg m (imaginary 0e+00) -> correct
+  D09 stated: primary 10 N, secondary 2.5 N; computed  10 N, 2.5 N -> correct
+    (the exact force's 2nd harmonic is larger than the short form's 2.5 N) 2.5402504
+  D10 stated: net force (6, 0) N, moment 0.4 N m; computed (6, 0) N, 0.4 N m -> correct
+  D11 stated: 6.26418 rad/s, 59.819 rev/min (g = 9.81); computed 6.264183905 rad/s, 59.818550 rev/min
+    rounded to the starter's digits                    6.26418 rad/s, 59.819 rev/min -> correct
+    the same height with g = 9.80665                   6.263114 rad/s, 59.8083 rev/min
+  D12 stated: +6 j N m; computed (cross; rotate)       (0, 6, 0); (0.0e+00, 6.000000000000, 0.0e+00) -> correct
+
+==============================================================================
+LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale named in the code)
+==============================================================================
+  D07 force grows with speed squared                         phasor, samples  0.0e+00
+  D07 removal at the same angle                              phasor, samples  0.0e+00
+  D07 residual after correction                              phasor, samples  5.4e-15
+  D07 residual of a misplaced correction                     phasor, samples  1.2e-15
+  D07 unbalance force direction (as m r)                     phasor, samples  4.6e-16
+  D07 unbalance force size                                   phasor, samples  4.3e-15
+  D08 bearing loads after correction                         phasor, samples  2.0e-15
+  D08 bearing loads before correction                        phasor, samples  1.5e-15
+  D08 correction phasors: two reference planes               phasor, phasor   8.7e-16
+  D09 engine primary couple amplitude                        phasor, samples  4.4e-16
+  D09 engine primary force amplitude                         phasor, samples  1.9e-15
+  D09 engine secondary couple amplitude                      phasor, samples  2.6e-16
+  D09 engine secondary force amplitude                       phasor, samples  1.0e-15
+  D09 exact shaking force                                    closed, fd       3.3e-10
+  D09 harmonic amplitudes of the exact force                 samples, samples 5.3e-16
+  D09 largest primary residual with a counterweight          closed, samples  8.9e-17
+  D09 largest short-form error over a turn                   samples, samples 4.4e-17
+  D09 primary amplitude                                      phasor, samples  1.1e-15
+  D10 angular accelerations                                  closed, fd       3.2e-10
+  D10 angular speeds                                         closed, fd       1.4e-11
+  D10 driving torque                                         solve, power     1.2e-08
+  D10 extreme driving torque over a turn                     golden, grid     6.8e-13
+  D10 force on the frame                                     solve, closed    2.1e-16
+  D10 mass-centre accelerations                              closed, fd       3.6e-10
+  D10 mean driving torque over a turn                        samples, samples 1.6e-16
+  D10 pin forces                                             solve, hand+fd   5.9e-09
+  D11 Hartnell equilibrium speed                             closed, vwork    2.6e-10
+  D11 Porter equilibrium speed                               closed, vwork    3.3e-11
+  D11 Porter speed with sleeve friction                      closed, vwork    1.4e-11
+  D11 Watt equilibrium speed                                 closed, vwork    3.5e-16
+  D12 bearing forces make the couple                         closed, cross    1.3e-16
+  D12 couple size I w Omega sin(angle)                       closed, cross    0.0e+00
+  D12 gyroscopic couple vector                               cross, rotate    1.7e-13
+  D12 precession rate of the wheel                           closed, rotate   0.0e+00
+
+  34 quantities compared; largest overall 1.2e-08
