@@ -1,0 +1,367 @@
+Reference numbers for the vibration part (V01 to V05) of the Dynamics and vibrations chapter.
+Ideal linear models. Not measurements. Units: SI unless a unit is printed.
+====================================================================================================
+V01 FREE UNDAMPED VIBRATION
+-- V01 preset rig: m=2.5 kg, k=1000 N/m
+    wn=20.000000 rad/s  fn=3.183099 Hz  Tn=0.314159 s  (190.9859 rev/min equivalent)
+    hung vertically it would rest 24.5166 mm lower: d_st = m g / k; sqrt(g/d_st) = 20.000000 rad/s
+    release from x0=20 mm at rest: amplitude 20 mm, total energy 0.200000 J, greatest speed 0.400000 m/s, greatest acceleration 8.0000 m/s2
+    t (s)        x closed (mm)   x RK4 (mm)     v closed (m/s)  spring E (J)  motion E (J)  total (J)
+    0.000000 (0.000 Tn)   +20.00000   +20.00000      +0.00000      0.200000      0.000000      0.200000
+    0.039270 (0.125 Tn)   +14.14214   +14.14214      -0.28284      0.100000      0.100000      0.200000
+    0.078540 (0.250 Tn)    +0.00000    +0.00000      -0.40000      0.000000      0.200000      0.200000
+    0.117810 (0.375 Tn)   -14.14214   -14.14214      -0.28284      0.100000      0.100000      0.200000
+    0.157080 (0.500 Tn)   -20.00000   -20.00000      +0.00000      0.200000      0.000000      0.200000
+    0.314159 (1.000 Tn)   +20.00000   +20.00000      +0.00000      0.200000      0.000000      0.200000
+    1.570796 (5.000 Tn)   +20.00000   +20.00000      +0.00000      0.200000      0.000000      0.200000
+    period timed from the time run (downward zero crossings), for three release distances:
+      release   10 mm: timed period 0.314159265 s (formula 0.314159265 s, differs by 8.1e-13)
+      release   20 mm: timed period 0.314159265 s (formula 0.314159265 s, differs by 8.1e-13)
+      release   30 mm: timed period 0.314159265 s (formula 0.314159265 s, differs by 8.1e-13)
+-- V01 preset, second start: x0=12 mm, v0=+0.32 m/s
+    v0/wn=16.00000 mm  amplitude X=20.00000 mm  x = X cos(wn t - psi), psi=53.13010 deg  first peak at t=0.046365 s
+    time run: first peak 20.00000 mm at t=0.046365 s; energy 0.200000 J = 0.200000 J
+    t=0.05 s: x=+19.94716 mm  v=-0.02906 m/s
+    t=0.10 s: x=+9.55500 mm  v=-0.35140 m/s
+-- V01 what-ifs on the preset (release 20 mm at rest)
+    as built                   m= 2.50 kg k=  1000 N/m: wn=20.00000 rad/s fn=3.18310 Hz Tn=0.31416 s vmax=0.40000 m/s E=0.20000 J
+    four times the mass        m=10.00 kg k=  1000 N/m: wn=10.00000 rad/s fn=1.59155 Hz Tn=0.62832 s vmax=0.20000 m/s E=0.20000 J
+    four times the stiffness   m= 2.50 kg k=  4000 N/m: wn=40.00000 rad/s fn=6.36620 Hz Tn=0.15708 s vmax=0.80000 m/s E=0.80000 J
+    twice the mass             m= 5.00 kg k=  1000 N/m: wn=14.14214 rad/s fn=2.25079 Hz Tn=0.44429 s vmax=0.28284 m/s E=0.20000 J
+    half the mass              m= 1.25 kg k=  1000 N/m: wn=28.28427 rad/s fn=4.50158 Hz Tn=0.22214 s vmax=0.56569 m/s E=0.20000 J
+-- V01 solved and practice cases
+[V01-W1] m=5 kg k=4500 N/m x0=+8 mm v0=-0.45 m/s
+    wn=30.00000 rad/s fn=4.77465 Hz Tn=0.20944 s  v0/wn=-15.0000 mm  X=17.0000 mm  psi=-61.9275 deg
+    x(0.05 s)=-14.39653 mm  v(0.05 s)=-0.27123 m/s  vmax=0.51000 m/s  E=0.650250 J (start: 0.650250 J)
+[V01-W2] machine of 120 kg settles 6.0 mm on its springs
+    wn=sqrt(g/d_st)=40.42823 rad/s fn=6.43435 Hz Tn=0.15542 s  k=m g/d_st=196133.00 N/m  check sqrt(k/m)=40.42823
+[V01-P1] m=0.8 kg k=500 N/m x0=-7 mm v0=+0.6 m/s
+    wn=25.00000 rad/s fn=3.97887 Hz Tn=0.25133 s  v0/wn=24.0000 mm  X=25.0000 mm  psi=106.2602 deg
+    x(0.10 s)=+19.97134 mm  v(0.10 s)=-0.37595 m/s  vmax=0.62500 m/s  E=0.156250 J
+[V01-P2] disc J=0.25 kg.m2 on a steel shaft d=20 mm, L=0.5 m, G=80 GPa (torsional)
+    polar second moment=1.570796e-08 m4  kt=G Jp/L=2513.2741 N.m/rad  wn=100.26513 rad/s fn=15.95769 Hz Tn=0.062666 s
+    twisted 2 deg and released: greatest angular speed 3.49991 rad/s; angle after 0.01 s +1.07614 deg
+[V01-P3] a motor settles 2.5 mm on its mounts: wn=62.63114 rad/s fn=9.96806 Hz Tn=0.10032 s (598.083 rev/min)
+-- V01 boundary cases (not vibration)
+    k=0: no restoring force, x = x0 + v0 t; no period exists
+    k=-1000 N/m, m=2.5 kg: x = x0 cosh(20 t); the displacement doubles in 0.06585 s
+    at t=0.1 s: 75.24391 mm (closed) 75.24391 mm (time run)
+====================================================================================================
+V02 FREE DAMPED VIBRATION
+-- V02 preset rig: m=2.5 kg, k=1000 N/m, critical damping cc=2 sqrt(k m)=100.000000 N.s/m; release 20 mm at rest
+    c= 10.0: z=0.1000 under-damped  wd=19.899749 rad/s  Td=0.315742 s  log decrement=0.631484  peak ratio=1.880399  (next peak = 0.531802 of the last)
+        peaks at t = n Td (mm): 20.0000, 10.6360, 5.6563, 3.0080, 1.5997, 0.8507
+        time run: period 0.315741942 s (differs by 1.6e-11); decrement over 3 cycles 0.631483883 (differs by 4.6e-13)
+        last time the mass is 1 mm or more from rest: 1.448393 s (time run 1.448393 s, differs by 4.8e-11)
+        x(0.05)=+11.3794  x(0.10)=-5.1614  x(0.20)=-9.9665  x(0.30)=+10.1021  x(0.50)=-6.7370  x(1.00)=+1.5823 mm
+    c= 16.0: z=0.1600 under-damped  wd=19.742340 rad/s  Td=0.318259 s  log decrement=1.018430  peak ratio=2.768844  (next peak = 0.361161 of the last)
+        peaks at t = n Td (mm): 20.0000, 7.2232, 2.6088, 0.9422, 0.3403, 0.1229
+        time run: period 0.318259397 s (differs by 9.9e-12); decrement over 3 cycles 1.018430069 (differs by 5.2e-13)
+        last time the mass is 1 mm or more from rest: 0.841898 s (time run 0.841898 s, differs by 8.9e-11)
+        x(0.05)=+11.6974  x(0.10)=-3.5364  x(0.20)=-8.5296  x(0.30)=+6.7278  x(0.50)=-3.9248  x(1.00)=+0.6143 mm
+    c=100.0: z=1.0000 critically damped  x = (x0 + (v0 + wn x0) t) exp(-wn t), repeated root -20.0000 1/s
+        last time the mass is 1 mm or more from rest: 0.237193 s (time run 0.237193 s, differs by 1.3e-10)
+        x(0.05)=+14.7152  x(0.10)=+8.1201  x(0.20)=+1.8316  x(0.30)=+0.3470  x(0.50)=+0.0100  x(1.00)=+0.0000 mm
+    c=200.0: z=2.0000 over-damped  roots -5.358984 and -74.641016 1/s
+        last time the mass is 1 mm or more from rest: 0.572914 s (time run 0.572914 s, differs by 2.5e-14)
+        x(0.05)=+16.4453  x(0.10)=+12.6072  x(0.20)=+7.3775  x(0.30)=+4.3169  x(0.50)=+1.4781  x(1.00)=+0.1014 mm
+-- V02 how good the short forms are
+    z=0.05: wd/wn=0.998749 (0.125 % below wn)  delta=0.314553  2 pi z=0.314159 (0.125 % low)  peak ratio 1.3696
+    z=0.10: wd/wn=0.994987 (0.501 % below wn)  delta=0.631484  2 pi z=0.628319 (0.501 % low)  peak ratio 1.8804
+    z=0.16: wd/wn=0.987117 (1.288 % below wn)  delta=1.018430  2 pi z=1.005310 (1.288 % low)  peak ratio 2.7688
+    z=0.20: wd/wn=0.979796 (2.020 % below wn)  delta=1.282550  2 pi z=1.256637 (2.020 % low)  peak ratio 3.6058
+    z=0.30: wd/wn=0.953939 (4.606 % below wn)  delta=1.975970  2 pi z=1.884956 (4.606 % low)  peak ratio 7.2136
+    z=0.50: wd/wn=0.866025 (13.397 % below wn)  delta=3.627599  2 pi z=3.141593 (13.397 % low)  peak ratio 37.6224
+-- V02 boundary: a critically damped mass crosses the rest position at most once
+    c=100, x0=20 mm, v0=-1.0 m/s: x = 0 at t = x0 / -(v0 + wn x0) = 0.033333 s (closed form gives 0.00e+00 mm there); with v0=0 it never crosses
+-- V02 solved and practice cases
+[V02-W1] m=4 kg k=2500 N/m c=40 N.s/m, released 10 mm at rest
+    wn=25.00000 rad/s  cc=200.0000 N.s/m  z=0.20000  wd=24.494897 rad/s  Td=0.256510 s  delta=1.282550  peak ratio=3.60582
+    x(Td)=+2.77329 mm
+    x(0.1 s)=-3.87963 mm
+    x(2 Td)=+0.76912 mm
+[V02-W2] peaks 12.0 mm and 3.0 mm, 4 cycles apart; damped period 0.25 s; m=3 kg
+    delta=ln(4)/4=0.346574  z=delta/sqrt(4 pi^2 + delta^2)=0.055075  (short form delta/2pi=0.055159)
+    wd=25.13274 rad/s  wn=25.17095 rad/s  k=1900.729 N/m  c=8.3178 N.s/m  cc=151.026 N.s/m
+    back-check by a time run with these k and c: 4th peak 3.000000 mm, period 0.25000000 s
+[V02-P1] m=10 kg k=9000 N/m c=90 N.s/m
+    wn=30.00000 rad/s  cc=600.0000 N.s/m  z=0.15000  wd=29.660580 rad/s  Td=0.211836 s  delta=0.953263  peak ratio=2.59416
+    cycles for the peaks to fall to one tenth: ln(10)/delta=2.41548, so 3 whole cycles; after 3 cycles the peak is 0.05728 of the first
+[V02-P2] m=2 kg k=50 N/m, pushed 50 mm and released at rest: wn=5.00000 rad/s cc=20.00000 N.s/m
+    c=20.0: z=1.0000 critically damped; x(0.5 s)=+14.36487 mm; last time 2.5 mm or more from rest: 0.94877 s
+    c=52.0: z=2.6000 over-damped, roots -1.00000 and -25.00000 1/s; x(0.5 s)=+31.59013 mm; last time 2.5 mm or more from rest: 3.03655 s
+    c= 8.0: z=0.4000 under-damped, wd=4.58258 rad/s, delta=2.74221; x(0.5 s)=-6.10276 mm; last time 2.5 mm or more from rest: 1.52176 s
+[V02-P3] peaks 9.0 mm and 2.0 mm, 3 cycles apart; m=1.2 kg, k=3000 N/m
+    delta=0.501359  z=0.079541 (short form 0.079794)  wn=50.00000 rad/s  cc=120.0000 N.s/m  c=9.54492 N.s/m  wd=49.84158 rad/s  Td=0.126063 s
+    back-check by a time run with this c: 3rd peak 2.000000 mm
+====================================================================================================
+V03 FORCED VIBRATION AND RESONANCE
+-- V03 preset rig: m=2.5 kg, k=1000 N/m, c=10 N.s/m (z=0.100), F0=20 N: X0=F0/k=20.000 mm, wn=20.000 rad/s
+    r      w (rad/s)   MF         X (mm)      lag (deg)
+    0.25     5.000     1.065153   21.30306      3.0529
+    0.5     10.000     1.321637   26.43274      7.5946
+    0.75    15.000     2.162162   43.24324     18.9246
+    0.9     18.000     3.820804   76.41607     43.4518
+    0.95    19.000     4.682608   93.65216     62.8350
+    1       20.000     5.000000  100.00000     90.0000
+    1.05    21.000     4.279360   85.58720    116.0168
+    1.1     22.000     3.287980   65.75959    133.6678
+    1.25    25.000     1.624554   32.49108    156.0375
+    1.5     30.000     0.777910   15.55820    166.5043
+    2       40.000     0.330409    6.60819    172.4054
+    3       60.000     0.124650    2.49300    175.7108
+    the three rows r = 0.5, 1 and 2 were also found by time integration (differences in the last block)
+-- V03 where the amplitude peaks (r_peak = sqrt(1 - 2 z^2), MF_max = 1 / (2 z sqrt(1 - z^2)))
+    z=0.05: r_peak=0.997497  MF_max=10.012523  (search: 0.997497, 10.012523)  MF at r=1: 10.000000  short form 1/(2z)=10.0000 (0.13 % low)
+    z=0.10: r_peak=0.989949  MF_max=5.025189  (search: 0.989949, 5.025189)  MF at r=1: 5.000000  short form 1/(2z)=5.0000 (0.50 % low)
+    z=0.20: r_peak=0.959166  MF_max=2.551552  (search: 0.959166, 2.551552)  MF at r=1: 2.500000  short form 1/(2z)=2.5000 (2.02 % low)
+    z=0.30: r_peak=0.905539  MF_max=1.747141  (search: 0.905539, 1.747141)  MF at r=1: 1.666667  short form 1/(2z)=1.6667 (4.61 % low)
+    z=0.50: r_peak=0.707107  MF_max=1.154701  (search: 0.707107, 1.154701)  MF at r=1: 1.000000  short form 1/(2z)=1.0000 (13.40 % low)
+    z=0.70: r_peak=0.141421  MF_max=1.000200  (search: 0.141421, 1.000200)  MF at r=1: 0.714286  short form 1/(2z)=0.7143 (28.59 % low)
+    z=0.707107 (1/sqrt 2) and above: no peak; MF falls from 1 at r=0. Check z=0.75: MF(0.2)=0.994250 MF(0.5)=0.942809 MF(1)=0.666667
+    half-power points for z=0.1: r1=0.883743 r2=1.085817; (r2 - r1)/2=0.101037 against z=0.1 (short form, 1.04 % high)
+    preset peak: w=19.79899 rad/s, X=100.50378 mm; at w=wn exactly: X=100.00000 mm
+    doubling the force to 40 N: X at r=1 becomes 200.0000 mm; the peak stays at 19.79899 rad/s
+-- V03 starting from rest at r=1 (preset): the swing builds up
+    t=0.10 s: x=+15.80766 mm (time run +15.80766 mm); envelope X(1 - exp(-z wn t))=18.1269 mm
+    t=0.25 s: x=-18.51115 mm (time run -18.51115 mm); envelope X(1 - exp(-z wn t))=39.3469 mm
+    t=0.50 s: x=+50.22198 mm (time run +50.22198 mm); envelope X(1 - exp(-z wn t))=63.2121 mm
+    t=1.00 s: x=-32.89660 mm (time run -32.89660 mm); envelope X(1 - exp(-z wn t))=86.4665 mm
+    t=2.00 s: x=+65.92740 mm (time run +65.92740 mm); envelope X(1 - exp(-z wn t))=98.1684 mm
+    t=3.00 s: x=+94.99321 mm (time run +94.99321 mm); envelope X(1 - exp(-z wn t))=99.7521 mm
+    the swing first reaches 95 mm (95 % of 100 mm) at t=1.563958 s (time run 1.563958 s, differs by 8.8e-12); the envelope estimate ln(20)/(z wn) is 1.49787 s
+    transient left after 1 s: 13.5335 %, after 2 s: 1.8316 %, after 3 s: 0.2479 % of its start
+-- V03 no damper at all, forced at wn (preset, c=0): no steady state
+    t=0.5 s: x=+78.4669 mm (time run +78.4669 mm); swing so far about X0 wn t / 2 = 100.00 mm
+    t=1.0 s: x=-72.4870 mm (time run -72.4870 mm); swing so far about X0 wn t / 2 = 200.00 mm
+    t=2.0 s: x=+274.2264 mm (time run +274.2264 mm); swing so far about X0 wn t / 2 = 400.00 mm
+    t=3.0 s: x=+568.3997 mm (time run +568.3997 mm); swing so far about X0 wn t / 2 = 600.00 mm
+    the swing grows by X0 wn / 2 = 200.000 mm in every second and never settles
+-- V03 no damper, forced at r=0.9 (preset, c=0): beating
+    t=0.5000 s: x=+94.9197 mm
+    t=1.0000 s: x=-165.5408 mm
+    t=1.5708 s: x=+0.0000 mm
+    t=2.0000 s: x=-174.9874 mm
+    steady part 105.2632 mm; the swing swells and fades every 2 pi/(wn - w) = 3.14159 s, reaching up to 200.0000 mm
+-- V03 solved and practice cases
+[V03-W1] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=15 rad/s (2.3873 Hz, 143.24 rev/min)
+    wn=20.000000 rad/s  cc=400 N.s/m  z=0.100000  r=0.750000  X0=F0/k=12.50000 mm
+    MF=2.162162  X=27.02703 mm  lag=18.9246 deg  [time route differs by 2.0e-10, 1.8e-11, 2.0e-10]
+[V03-W2 same system at w=wn] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=20 rad/s (3.1831 Hz, 190.99 rev/min)
+    wn=20.000000 rad/s  cc=400 N.s/m  z=0.100000  r=1.000000  X0=F0/k=12.50000 mm
+    MF=5.000000  X=62.50000 mm  lag=90.0000 deg  [time route differs by 4.5e-11, 8.0e-11, 4.6e-11]
+[V03-W2 same system at its peak] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=19.799 rad/s (3.1511 Hz, 189.07 rev/min)
+    wn=20.000000 rad/s  cc=400 N.s/m  z=0.100000  r=0.989949  X0=F0/k=12.50000 mm
+    MF=5.025189  X=62.81486 mm  lag=84.2318 deg
+    peak at r=0.989949 (w=19.79899 rad/s, 3.15111 Hz): X=62.81486 mm against 62.50000 mm at w=wn
+[V03-P1 (6 Hz)] m=20 kg k=18000 N/m c=240 N.s/m F0=90 N w=37.6991 rad/s (6 Hz, 360 rev/min)
+    wn=30.000000 rad/s  cc=1200 N.s/m  z=0.200000  r=1.256637  X0=F0/k=5.00000 mm
+    MF=1.304033  X=6.52017 mm  lag=139.0440 deg  [time route differs by 3.2e-12, 1.5e-11, 6.1e-12]
+[V03-P2] m=5 kg k=2000 N/m; 10 N at w=wn gives a measured swing of 40 mm
+    X0=5.0000 mm  MF=8.0000  z=1/(2 MF)=0.062500  cc=200.0000 N.s/m  c=12.50000 N.s/m
+[V03-P2 forward check] m=5 kg k=2000 N/m c=12.5 N.s/m F0=10 N w=20 rad/s (3.1831 Hz, 190.99 rev/min)
+    wn=20.000000 rad/s  cc=200 N.s/m  z=0.062500  r=1.000000  X0=F0/k=5.00000 mm
+    MF=8.000000  X=40.00000 mm  lag=90.0000 deg  [time route differs by 1.2e-11, 1.4e-10, 1.3e-11]
+[V03-P3] the V03-W1 system started from rest at w=wn: how long until the swing is within 5 % of 62.50 mm?
+    envelope estimate ln(20)/(z wn)=1.49787 s; the full response first reaches 95 % at 1.56396 s (time run 1.56396 s)
+====================================================================================================
+V04 VIBRATION ISOLATION
+-- V04 preset: machine m=100 kg on mounts k=40 000 N/m, c=400 N.s/m; shaking force 200 N at 600 rev/min
+    static deflection m g / k = 24.5166 mm; resonance at 190.986 rev/min; isolation begins above 270.095 rev/min (r = sqrt 2)
+[V04 preset at 600 rev/min] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=62.8319 rad/s (10 Hz, 600 rev/min)
+    wn=20.000000 rad/s  cc=4000 N.s/m  z=0.100000  r=3.141593  X0=F0/k=5.00000 mm
+    MF=0.112463  X=0.56231 mm  lag=175.9480 deg  TR=0.132820  FT=26.5639 N  isolation=86.72 %  [time route differs by 1.1e-10, 8.8e-12, 8.3e-11]
+[V04 preset passing resonance (r=1)] m=100 kg k=40000 N/m c=400 N.s/m F0=200 N w=20 rad/s (3.1831 Hz, 190.99 rev/min)
+    wn=20.000000 rad/s  cc=4000 N.s/m  z=0.100000  r=1.000000  X0=F0/k=5.00000 mm
+    MF=5.000000  X=25.00000 mm  lag=90.0000 deg  TR=5.099020  FT=1019.8039 N  isolation=-409.90 %  [time route differs by 4.5e-11, 8.0e-11, 4.6e-11]
+-- V04 transmissibility for four damping ratios (the plot of the lesson)
+    r:         0.50000   1.00000   1.41421   2.00000   2.50000   3.00000   3.14159   4.00000
+    z=0.0:     1.33333    no value   1.00000   0.33333   0.19048   0.12500   0.11274   0.06667
+    z=0.1:     1.32823   5.09902   1.00000   0.35586   0.21200   0.14537   0.13282   0.08525
+    z=0.2:     1.31383   2.69258   1.00000   0.41246   0.26462   0.19310   0.17927   0.12508
+    z=0.5:     1.24035   1.41421   1.00000   0.62017   0.46305   0.37012   0.35038   0.26559
+    every curve passes through TR = 1 at r = sqrt 2 = 1.414213562; crossing found by bisection:
+      z=0.05: TR = 1 at r=1.414213562
+      z=0.10: TR = 1 at r=1.414213562
+      z=0.20: TR = 1 at r=1.414213562
+      z=0.50: TR = 1 at r=1.414213562
+      z=1.00: TR = 1 at r=1.414213562
+    largest TR for each damping ratio (search): z=0.1: 5.1228 at r=0.9903; z=0.2: 2.7339 at r=0.9647; z=0.5: 1.4679 at r=0.8556
+-- V04 activity 2: light and heavy damping on the preset machine (same mounts, 200 N)
+    c=   400 (z=0.10): force on the floor 1019.804 N at resonance (TR 5.09902), 26.5639 N at 600 rev/min (TR 0.132820)
+    c=  2000 (z=0.50): force on the floor 282.843 N at resonance (TR 1.41421), 70.0758 N at 600 rev/min (TR 0.350379)
+-- V04 activity 3: three sets of mounts under the same machine (c=400 N.s/m, 200 N at 600 rev/min)
+    k= 160000 N/m: wn=40.0000 rad/s (381.97 rev/min)  z=0.05000  r=1.57080  TR=0.685914  force on floor 137.1829 N  isolation 31.41 %  static deflection 6.129 mm
+    k=  40000 N/m: wn=20.0000 rad/s (190.99 rev/min)  z=0.10000  r=3.14159  TR=0.132820  force on floor 26.5639 N  isolation 86.72 %  static deflection 24.517 mm
+    k=  25000 N/m: wn=15.8114 rad/s (150.99 rev/min)  z=0.12649  r=3.97384  TR=0.095644  force on floor 19.1289 N  isolation 90.44 %  static deflection 39.227 mm
+-- V04 design short form with no damping: TR = 1/(r^2 - 1) for r > sqrt 2, so r = sqrt(1 + 1/TR)
+    TR=0.50 needs r=1.732051 (check: 0.500000); with z=0.05 the same r gives TR=0.505552; with z=0.1, 0.521387
+    TR=0.20 needs r=2.449490 (check: 0.200000); with z=0.05 the same r gives TR=0.205666; with z=0.1, 0.221649
+    TR=0.10 needs r=3.316625 (check: 0.100000); with z=0.05 the same r gives TR=0.105299; with z=0.1, 0.119737
+    TR=0.05 needs r=4.582576 (check: 0.050000); with z=0.05 the same r gives TR=0.054986; with z=0.1, 0.067752
+-- V04 base excitation preset: instrument m=2 kg on k=800 N/m, c=16 N.s/m; base moves 2 mm at 50 rad/s
+[V04 base preset / V04-W3] m=2 kg k=800 N/m c=16 N.s/m; base Y=2 mm at w=50 rad/s (7.9577 Hz)
+    wn=20.00000 rad/s  z=0.20000  r=2.500000  X/Y=0.264616  X=0.52923 mm  Z/Y=1.169451  Z=2.33890 mm  [time route differs by 8.2e-12, 9.2e-12]
+    force in the mounts = m w^2 X = 2.64616 N
+    relative motion Z/Y at r = 0.5, 1, sqrt 2, 2, 4 for z=0.2: 0.32208, 2.50000, 1.74078, 1.28831, 1.06065
+-- V04 solved and practice cases
+[V04-W1] m=200 kg on mounts k=320 000 N/m, c=800 N.s/m; 1500 rev/min; unbalance 0.02 kg.m gives F0 = m_u e w^2 = 493.4802 N
+[V04-W1] m=200 kg k=320000 N/m c=800 N.s/m F0=493.48 N w=157.08 rad/s (25 Hz, 1500 rev/min)
+    wn=40.000000 rad/s  cc=16000 N.s/m  z=0.050000  r=3.926991  X0=F0/k=1.54213 mm
+    MF=0.069316  X=0.10689 mm  lag=178.4402 deg  TR=0.074470  FT=36.7493 N  isolation=92.55 %  [time route differs by 1.4e-10, 1.0e-11, 1.2e-10]
+[V04-W2] m=80 kg at 1500 rev/min (157.07963 rad/s); no more than one tenth of the force may reach the floor; damping neglected
+    r=sqrt(11)=3.316625  wn=47.36129 rad/s (7.5378 Hz)  total k=179447.35 N/m  static deflection g/wn^2=4.37193 mm (check m g/k=4.37193 mm)
+    with mounts of z=0.05 at this stiffness: TR=0.105299
+[V04-W2 check with z=0.05] m=80 kg k=179447 N/m c=378.89 N.s/m F0=100 N w=157.08 rad/s (25 Hz, 1500 rev/min)
+    wn=47.361291 rad/s  cc=7577.81 N.s/m  z=0.050000  r=3.316625  X0=F0/k=0.55727 mm
+    MF=0.099945  X=0.05570 mm  lag=178.1004 deg  TR=0.105299  FT=10.5299 N  isolation=89.47 %  [time route differs by 1.2e-10, 1.1e-11, 1.0e-10]
+[V04-P1 (1440 rev/min)] m=50 kg k=180000 N/m c=600 N.s/m F0=300 N w=150.796 rad/s (24 Hz, 1440 rev/min)
+    wn=60.000000 rad/s  cc=6000 N.s/m  z=0.100000  r=2.513274  X0=F0/k=1.66667 mm
+    MF=0.187257  X=0.31209 mm  lag=174.5990 deg  TR=0.209582  FT=62.8747 N  isolation=79.04 %  [time route differs by 1.2e-10, 1.1e-12, 9.4e-11]
+[V04-P2 (same machine at 720 rev/min)] m=50 kg k=180000 N/m c=600 N.s/m F0=300 N w=75.3982 rad/s (12 Hz, 720 rev/min)
+    wn=60.000000 rad/s  cc=6000 N.s/m  z=0.100000  r=1.256637  X0=F0/k=1.66667 mm
+    MF=1.583983  X=2.63997 mm  lag=156.5406 deg  TR=1.633244  FT=489.9731 N  isolation=-63.32 %  [time route differs by 1.2e-10, 2.4e-11, 1.1e-10]
+[V04-P3 (12 Hz)] m=5 kg k=4500 N/m c=60 N.s/m; base Y=1.5 mm at w=75.3982 rad/s (12 Hz)
+    wn=30.00000 rad/s  z=0.20000  r=2.513274  X/Y=0.262065  X=0.39310 mm  Z/Y=1.167405  Z=1.75111 mm  [time route differs by 5.1e-11, 1.2e-11]
+    force in the mounts = m w^2 X = 11.17360 N
+====================================================================================================
+V05 TWO-DEGREE-OF-FREEDOM VIBRATION
+-- V05 preset A: wall - k - m - kc - m - k - wall, m=2 kg each, k=800 N/m each, coupling kc=500 N/m
+[V05 preset A] two equal masses between two walls
+    M=diag(2, 2)  K=[[1300, -500], [-500, 1300]]  (kg, N/m)
+    mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+1.000000  [timed period 0.314159265 s, differs by 8.1e-13]
+    mode 2: w^2=900.000000  w=30.000000 rad/s  f=4.774648 Hz  period=0.209440 s  X2/X1=-1.000000  [timed period 0.209439510 s, differs by 4.3e-12]
+    orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 2)
+    single-mass guesses that are NOT natural frequencies of the pair: sqrt(k/m)=20.0000, sqrt((k+kc)/m)=25.4951 rad/s
+    pull mass 1 by 10 mm, hold mass 2 at rest position, release:
+      t=0.05000 s: x1=+3.05520 mm  x2=+2.34783 mm  (time run +3.05520, +2.34783)
+      t=0.10000 s: x1=-7.03070 mm  x2=+2.86923 mm  (time run -7.03070, +2.86923)
+      t=0.20000 s: x1=+1.53263 mm  x2=-8.06907 mm  (time run +1.53263, -8.06907)
+      t=0.31416 s: x1=+0.00000 mm  x2=+10.00000 mm  (time run +0.00000, +10.00000)
+      t=0.50000 s: x1=-7.99380 mm  x2=-0.39692 mm  (time run -7.99380, -0.39692)
+    the swing has passed wholly to mass 2 at t = pi/(w2 - w1) = 0.314159 s and is back at mass 1 at 0.628319 s
+-- V05 what-if: weak coupling spring kc=41 N/m
+[V05 weak coupling] the same with kc=41 N/m
+    M=diag(2, 2)  K=[[841, -41], [-41, 841]]  (kg, N/m)
+    mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+1.000000  [timed period 0.314159265 s, differs by 8.1e-13]
+    mode 2: w^2=441.000000  w=21.000000 rad/s  f=3.342254 Hz  period=0.299199 s  X2/X1=-1.000000  [timed period 0.299199300 s, differs by 5.1e-12]
+    orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 2)
+    the swing passes to mass 2 in pi/(w2 - w1) = 3.141593 s
+    at that time x1=+0.000000 mm, x2=+10.000000 mm
+-- V05 boundary: no coupling spring (kc=0): the frequency equation has a double root
+    discriminant 0.000e+00; both roots w^2=400.0000 (w=20.0000 rad/s); any amplitude ratio satisfies the equations
+-- V05 solved and practice cases
+[V05-W1] chain wall-k1-m1-k2-m2, m1=3 m2=1.5 kg, k1=2400 k2=1200 N/m
+    M=diag(3, 1.5)  K=[[3600, -1200], [-1200, 1200]]  (kg, N/m)
+    mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+2.000000  [timed period 0.314159265 s, differs by 8.1e-13]
+    mode 2: w^2=1600.000000  w=40.000000 rad/s  f=6.366198 Hz  period=0.157080 s  X2/X1=-1.000000  [timed period 0.157079633 s, differs by 1.1e-11]
+    orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 3)
+    mode 2 node: the point of spring k2 at fraction 1/(1 - X2/X1) = 0.500000 of its length from m1 stays still
+[V05-W3] the V05-W1 chain: m1 pulled 6 mm, m2 held at its rest position, released
+    mode amplitudes at m1: 2.00000 mm (mode 1), 4.00000 mm (mode 2)
+    t=0.05 s: x1=-0.58398 mm  x2=+3.82580 mm
+    t=0.10 s: x1=-3.44687 mm  x2=+0.94999 mm
+    t=0.25 s: x1=-2.78896 mm  x2=+4.49093 mm
+[V05-P1] chain wall-k1-m1-k2-m2, m1=5 m2=2 kg, k1=4000 k2=1500 N/m
+    M=diag(5, 2)  K=[[5500, -1500], [-1500, 1500]]  (kg, N/m)
+    mode 1: w^2=419.406290  w=20.479411 rad/s  f=3.259400 Hz  period=0.306805 s  X2/X1=+2.268646  [timed period 0.306804976 s, differs by 6.7e-13]
+    mode 2: w^2=1430.593710  w=37.823190 rad/s  f=6.019748 Hz  period=0.166120 s  X2/X1=-1.101979  [timed period 0.166119920 s, differs by 2.0e-12]
+    orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 8.882e-16 (should be 0 on the scale m1 = 5)
+    mode 2 node at fraction 0.475742 of spring k2 from m1
+    m2 pulled 10 mm, m1 held at its rest position, released:
+    mode amplitudes at m1: +2.96681 mm (mode 1), -2.96681 mm (mode 2)
+      t=0.05 s: x1=+2.47696 mm  x2=+2.47023 mm
+      t=0.10 s: x1=+1.01589 mm  x2=-5.71193 mm
+[V05-P2] two rotors on a shaft, J1=0.4 J2=0.6 kg.m2, kt=2160 N.m/rad, free at both ends
+    M=diag(0.4, 0.6)  K=[[2160, -2160], [-2160, 2160]]  (kg.m2, N.m/rad)
+    mode 1: w^2=0.000000  w=0.000000 rad/s  f=0.000000 Hz  period=inf s  X2/X1=+1.000000
+    mode 2: w^2=9000.000000  w=94.868330 rad/s  f=15.098764 Hz  period=0.066231 s  X2/X1=-0.666667  [timed period 0.066230589 s, differs by 9.3e-10]
+    orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 5.551e-17 (should be 0 on the scale m1 = 0.4)
+    mode 1 is w=0: both rotors turn together and the shaft carries no twist (not a vibration)
+    short form sqrt(kt (J1 + J2)/(J1 J2)) = 94.868330 rad/s (15.09876 Hz, 905.926 rev/min); node at J2/(J1+J2) = 0.6000 of the shaft length from rotor 1
+-- V05 vibration absorber, activity 3: main m1=20 kg on k1=8000 N/m, 40 N at w=20 rad/s (its own resonance)
+    without an absorber: k1 - m1 w^2 = 0.000 N/m, so no steady amplitude exists at this speed; X0=F0/k1=5.000 mm
+    [tuned] m2=4 kg k2=1600 N/m at w=20 rad/s: X1=+0.00000 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)
+    with the absorber the pair has natural frequencies 16.02177 and 24.96604 rad/s (152.997 and 238.408 rev/min); short form gives 16.02177 and 24.96604
+    time run of 10 periods started on that solution: largest main-mass movement 8.807e-11 mm, largest absorber swing 25.000000 mm
+    [absorber spring 1200 N/m] m2=4 kg k2=1200 N/m at w=20 rad/s: X1=+8.33333 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)
+    [absorber spring 1400 N/m] m2=4 kg k2=1400 N/m at w=20 rad/s: X1=+3.57143 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)
+    [absorber spring 1800 N/m] m2=4 kg k2=1800 N/m at w=20 rad/s: X1=-2.77778 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)
+    [absorber spring 2000 N/m] m2=4 kg k2=2000 N/m at w=20 rad/s: X1=-5.00000 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)
+    [tuned absorber, speed 19 rad/s] m2=4 kg k2=1600 N/m at w=19 rad/s: X1=-2.85098 mm  X2=-29.24083 mm  (absorber spring force -42.2238 N)
+        without the absorber at 19 rad/s the main mass would swing +51.2821 mm
+    [tuned absorber, speed 21 rad/s] m2=4 kg k2=1600 N/m at w=21 rad/s: X1=+2.44055 mm  X2=-23.81023 mm  (absorber spring force -42.0013 N)
+        without the absorber at 21 rad/s the main mass would swing -48.7805 mm
+[V05-W2] machine m1=150 kg on k1=540 000 N/m runs at its resonance, 60 rad/s (572.958 rev/min); shaking force 180 N; the absorber may swing 4 mm
+    k2 = F0/X2 = 45000.00 N/m  m2 = k2/w^2 = 12.50000 kg  mass ratio 0.083333
+    [V05-W2] m2=12.5 kg k2=45000 N/m at w=60 rad/s: X1=+0.00000 mm  X2=-4.00000 mm  (absorber spring force -180.0000 N)
+    new natural frequencies 51.96152 and 69.28203 rad/s (496.196 and 661.595 rev/min); ratios 0.866025 and 1.154701
+[V05-P3] m1=60 kg on k1=96 000 N/m, 120 N at w=40 rad/s; absorber m2=6 kg
+    [V05-P3 tuned] m2=6 kg k2=9600 N/m at w=40 rad/s: X1=+0.00000 mm  X2=-12.50000 mm  (absorber spring force -120.0000 N)
+    k2=9600.0 N/m; new natural frequencies 34.17236 and 46.82147 rad/s (326.322 and 447.112 rev/min)
+    [V05-P3 at 42 rad/s] m2=6 kg k2=9600 N/m at w=42 rad/s: X1=+1.28454 mm  X2=-12.53211 mm  (absorber spring force -132.6399 N)
+        without the absorber at 42 rad/s: -12.1951 mm
+====================================================================================================
+STARTER HAND-CHECKS (section 5 of each starter specification), executed
+[V01] m=2, k=200, x0=0.01, v0=0: stated wn=10, E=0.01 J, x(pi/20)=0
+    computed wn=10.000000000000 rad/s  E=0.010000000000 J  x(pi/20)=6.123e-19 m (closed form), 1.243e-16 m (time run)  -> CORRECT
+[V02] m=1, k=100, c=10: stated z=0.5, wd~8.660254, delta~3.627599
+    computed z=0.500000000000  wd=8.660254038 rad/s  delta=3.627598728; time run: wd=8.660254038, delta=3.627598728  -> CORRECT
+[V03] m=1, k=100, c=2, F0=1, w=10: stated X=0.05 m, phase pi/2
+    computed X=0.050000000000 m  phase=1.570796326795 rad (pi/2=1.570796326795); phasor X=0.050000000000; time run X=0.0500000000, phase=1.5707963270  -> CORRECT
+[V04] z=0, r=2: stated T=1/3; crossover sqrt 2
+    computed T=0.333333333333333 (1/3=0.333333333333333); T=1 at r=1.414213562373 for z=0 and r=1.414213562373 for z=0.3 (sqrt 2=1.414213562373)  -> CORRECT
+[V05] M=I kg, K=[[200,-100],[-100,200]]: stated w^2=100, 300; modes (1,1), (1,-1)
+    computed w^2=100.000000000, 300.000000000; ratios +1.000000000, -1.000000000; Jacobi w^2=100.000000000, 300.000000000; timed w^2=100.000000, 300.000000  -> CORRECT
+====================================================================================================
+LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale of the quantity)
+  V01 natural frequency: sqrt(k/m) / sqrt(g/static deflection)                                 0.00e+00   (V01-W2)
+  V01 displacement: closed form / time integration                                             5.39e-13   (V01-W1)
+  V01 velocity: closed form / time integration                                                 4.19e-12   (preset, t=5.000 Tn)
+  V01 total energy kept by the time run                                                        6.38e-15   (preset, t=0.375 Tn)
+  V01 period: 2 pi / wn / timed zero crossings                                                 8.09e-13   (release 30 mm)
+  V01 amplitude: sqrt(x0^2 + (v0/wn)^2) / first peak of the time run                           1.17e-13   (second start)
+  V01 time of first peak: psi/wn / time run                                                    5.76e-11   (second start)
+  V02 peak heights: x0 exp(-n delta) / time integration                                        4.21e-13   (V02-P1, 3rd peak)
+  V02 peak heights: x0 exp(-n delta) / closed-form response                                    8.67e-17   (c=10, peak 1)
+  V02 damped period: 2 pi / wd / timed peaks                                                   1.59e-11   (c=10)
+  V02 log decrement: 2 pi z / sqrt(1 - z^2) / measured on the time run                         5.24e-13   (c=16)
+  V02 time to stay within a band: closed form / time integration                               1.85e-09   (V02-P2, c=8)
+  V02 displacement: closed form / time integration                                             4.25e-13   (V02-W1, t=Td)
+  V02 back-check of a measured case: peak ratio over 4 cycles                                  1.83e-12   (V02-W2)
+  V02 back-check of a measured case: damped period                                             3.23e-13   (V02-W2)
+  V02 back-check of a measured case: peak ratio over 3 cycles                                  6.43e-14   (V02-P3)
+  V03 steady amplitude X: formula / phasor algebra                                             2.66e-16   (V03-P1 (6 Hz))
+  V03 phase lag: formula / phasor algebra                                                      1.41e-16   (V03-W2 same system at its peak)
+  V04 transmitted force: formula / phasor algebra                                              4.22e-16   (V03 preset r=1.1)
+  V03 steady amplitude X: formula / time integration                                           2.37e-10   (V03 preset r=0.5)
+  V03 phase lag: formula / time integration                                                    1.43e-10   (V03-P2 forward check)
+  V04 transmitted force: formula / time integration                                            2.32e-10   (V03 preset r=0.5)
+  V03 peak position r_peak: formula / golden-section search                                    3.99e-07   (z=0.7)
+  V03 peak height MF_max: formula / golden-section search                                      2.22e-16   (z=0.7)
+  V03 full response from rest: closed form / time integration                                  7.66e-13   (preset r=1, t=1)
+  V03 time to reach 95 % of the steady swing: closed form / time integration                   8.76e-12   (preset r=1)
+  V03 undamped resonance from rest: closed form / time integration                             2.11e-12   (t=2)
+  V03 undamped beating from rest: closed form / time integration                               5.00e-12   (t=2)
+  V04 crossover r where TR = 1: sqrt 2 / bisection                                             1.57e-16   (z=0.5)
+  V04 absolute motion ratio X/Y: formula / phasor algebra                                      2.12e-16   (V04-P3 (12 Hz))
+  V04 relative motion ratio Z/Y: formula / phasor algebra                                      1.90e-16   (V04 base preset / V04-W3)
+  V04 absolute motion ratio X/Y: formula / time integration                                    5.14e-11   (V04-P3 (12 Hz))
+  V04 relative motion ratio Z/Y: formula / time integration                                    1.22e-11   (V04-P3 (12 Hz))
+  V05 natural frequency squared: frequency equation / Jacobi rotation                          2.53e-16   (V05 preset A)
+  V05 mode ratio X2/X1: first equation / Jacobi rotation                                       2.22e-16   (V05-W1)
+  V05 mode ratio X2/X1: first equation / second equation                                       3.92e-16   (V05-P1)
+  V05 natural period: frequency equation / timed zero crossings                                9.30e-10   (V05-P2)
+  V05 mode ratio X2/X1: kept over five periods of the time run                                 1.42e-14   (V05-P2)
+  V05 free response: sum of the two modes / time integration                                   7.91e-12   (V05-W3 x1, t=0.25)
+  V05 free response: sum of the two modes / product (beat) form                                8.67e-17   (preset A x1)
+  V05 two-rotor frequency: sqrt(kt (J1+J2)/(J1 J2)) / frequency equation                       0.00e+00   (V05-P2)
+  V05 forced amplitudes: Cramer's rule / sum over the modes                                    2.78e-16   (absorber spring 1200 N/m)
+  V05 absorber: the two new natural frequencies, recalled short form / frequency equation      1.52e-16   (V05-P3)
+  V05 absorber: main mass stays still in a 10-period time run (relative to the absorber swing) 3.52e-12   (tuned)
+  V05 absorber: absorber swing in the time run / Cramer's rule                                 4.16e-12   (tuned)
+Two algebraic routes (14 quantities): largest disagreement 4.22e-16
+An algebraic route against a time run, a timed crossing or a search (31 quantities): largest disagreement 3.99e-07
+The largest figure is the position of the response peak found by a search: the top of a smooth peak is
+flat, so a search fixes its position only to about the square root of the rounding error, while the
+height of the same peak agrees to rounding error. Every other quantity agrees to 2e-09 or better.
