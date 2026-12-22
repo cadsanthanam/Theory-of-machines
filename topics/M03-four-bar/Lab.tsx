@@ -1,5 +1,5 @@
 // M03 lab (preview, DRAFT): the Experiment and the five written sections. Words in lesson.ts, numbers in content.ts (from model.ts), pages in Written.tsx.
-// The written pages load on demand, so opening the Experiment fetches no more than it did before they existed.
+// The JavaScript of the written pages loads on demand, so the Experiment does not wait for it. (lesson.css, with their styles, still loads here.)
 import { Suspense, lazy } from 'react';
 import type { SectionId } from '../../src/shared/catalogue';
 import { TryFourBar } from './TryFourBar';

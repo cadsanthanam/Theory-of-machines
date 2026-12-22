@@ -23,7 +23,12 @@ const session = new Map<string, Draft>();
 const draftOf = (id: string): Draft => session.get(id) ?? {};
 const keep = (id: string, patch: Draft) => { session.set(id, { ...draftOf(id), ...patch }); };
 /** Forget every draft (tests, and a learner who starts over). */
-export function resetWrittenSession(): void { session.clear(); }
+export function resetWrittenSession(): void { session.clear(); place.question = 0; }
+/** Where the learner is in the Assessment, kept with the drafts: after a visit to the Experiment the same question is on show again
+ * (master U8, Assessment: "return to same unanswered question, preserving draft answer"). */
+const place = { question: 0 };
+/** What marking sees of an answer: the text without the spaces round it. A choice is stored as its index and has none. */
+const meaning = (v: string) => v.trim();
 /** True when the learner's last check of this problem had every answer right. */
 export const isRight = (id: string): boolean => !!draftOf(id).result?.allRight;
 
@@ -51,8 +56,9 @@ function Worked({ task }: { task: Task }) {
   return <>
     {shown > 0 && <Steps steps={steps.slice(0, shown)} />}
     <div className="fb-actions">
-      <Button onClick={() => setShown(shown + 1)} disabled={shown >= steps.length} data-testid="fb-step">{shown === 0 ? 'Show the first step' : shown < steps.length ? 'Show the next step' : 'All steps shown'}</Button>
-      <Button tone="primary" onClick={() => setAnswers(!answers)} aria-expanded={answers} aria-controls={task.id + '-answers'} data-testid="fb-answers">{answers ? 'Hide the answers' : 'Show the answers'}</Button>
+      {/* At the last step the button says so and stops acting, but stays in the tab order: a disabled button would drop the focus the learner has on it. */}
+      <Button onClick={() => { if (shown < steps.length) setShown(shown + 1); }} aria-disabled={shown >= steps.length || undefined} data-testid="fb-step">{shown === 0 ? 'Show the first step' : shown < steps.length ? 'Show the next step' : 'All steps shown'}</Button>
+      <Button tone="primary" onClick={() => setAnswers(!answers)} aria-expanded={answers} aria-controls={answers ? task.id + '-answers' : undefined} data-testid="fb-answers">{answers ? 'Hide the answers' : 'Show the answers'}</Button>
     </div>
     {answers && <dl className="fb-answers" id={task.id + '-answers'} data-testid="fb-answer-list">{task.fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{printAnswer(field)}</dd></div>)}</dl>}
   </>;
@@ -60,7 +66,12 @@ function Worked({ task }: { task: Task }) {
 
 function Answerable({ task, onResult }: { task: Task; onResult?: () => void }) {
   const [values, setValues] = useState<string[]>(() => draftOf(task.id).values ?? task.fields.map(() => '')), [result, setResult] = useState<Marks | null>(() => draftOf(task.id).result ?? null), [hint, setHintState] = useState(() => draftOf(task.id).hint ?? false);
-  const set = (i: number, v: string) => { const next = values.map((x, k) => (k === i ? v : x)); keep(task.id, { values: next, result: null }); setValues(next); setResult(null); onResult?.(); };
+  const set = (i: number, v: string) => {
+    const next = values.map((x, k) => (k === i ? v : x));
+    // An edit that changes only the spaces round an answer changes nothing that was marked: the marks and the credit stay.
+    if (meaning(v) === meaning(values[i]!)) { keep(task.id, { values: next }); setValues(next); return; }
+    keep(task.id, { values: next, result: null }); setValues(next); setResult(null); onResult?.();
+  };
   const check = () => { const r = markAll(values, task.fields); keep(task.id, { result: r }); setResult(r); onResult?.(); };
   const setHint = (v: boolean) => { keep(task.id, { hint: v }); setHintState(v); };
   const message = !result ? '' : result.allRight ? 'Right. ' + task.explanation
@@ -71,7 +82,7 @@ function Answerable({ task, onResult }: { task: Task; onResult?: () => void }) {
     <div className="fb-fields">{task.fields.map((field, i) => <FieldInput key={field.id} field={field} id={`${task.id}-${field.id}`} value={values[i]!} mark={result ? result.marks[i]! : null} onChange={v => set(i, v)} />)}</div>
     <div className="fb-actions">
       <Button tone="primary" onClick={check} data-testid="fb-check">Check my answer</Button>
-      <Button onClick={() => setHint(!hint)} aria-expanded={hint} aria-controls={task.id + '-hint'} data-testid="fb-hint-button">{hint ? 'Hide the hint' : 'Hint'}</Button>
+      <Button onClick={() => setHint(!hint)} aria-expanded={hint} aria-controls={hint ? task.id + '-hint' : undefined} data-testid="fb-hint-button">{hint ? 'Hide the hint' : 'Hint'}</Button>
     </div>
     {hint && <p className="fb-hint" id={task.id + '-hint'} data-testid="fb-hint">{task.hint}</p>}
     <p className="fb-result" role="status" data-testid="fb-result">{message}</p>
@@ -160,7 +171,8 @@ export function SolvePage() {
 }
 
 export function AssessmentPage() {
-  const [current, setCurrent] = useState(0), [, refresh] = useState(0);
+  const [current, setCurrentState] = useState(() => place.question), [, refresh] = useState(0), last = questions.length - 1;
+  const setCurrent = (n: number) => { const to = Math.min(last, Math.max(0, n)); place.question = to; setCurrentState(to); };
   const report = () => refresh(n => n + 1), right = questions.filter(q => isRight(q.id)), task = questions[current]!;
   return <div className="fb-page" data-testid="fb-assessment">
     <h2>Check your understanding</h2>
@@ -169,7 +181,7 @@ export function AssessmentPage() {
       <div className="panel fb-navigator">
         <h3>Question {current + 1} of {questions.length}</h3>
         <nav aria-label="Assessment questions" className="fb-question-grid">{questions.map((q, i) => <Button key={q.id} aria-label={`Question ${i + 1}${isRight(q.id) ? ', right' : ''}`} aria-current={current === i ? 'step' : undefined} tone={current === i ? 'primary' : 'secondary'} onClick={() => setCurrent(i)}>{i + 1}{isRight(q.id) ? ' ✓' : ''}</Button>)}</nav>
-        <div className="fb-actions"><Button disabled={current === 0} onClick={() => setCurrent(c => c - 1)}>Previous question</Button><Button disabled={current === questions.length - 1} onClick={() => setCurrent(c => c + 1)}>Next question</Button></div>
+        <div className="fb-actions"><Button aria-disabled={current === 0 || undefined} onClick={() => setCurrent(current - 1)}>Previous question</Button><Button aria-disabled={current === last || undefined} onClick={() => setCurrent(current + 1)}>Next question</Button></div>
       </div>
       <TaskCard key={task.id} task={task} label={`Question ${current + 1}`} onResult={report} />
     </div>

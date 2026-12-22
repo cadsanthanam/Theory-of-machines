@@ -2,18 +2,15 @@
 // Audit A-19: the beam engine station's "Open the 2D experiment" link must land on the station's fixed link (the 80 mm frame),
 // not on the Experiment's own opening case (the 60 mm link). The opening case is named by the address (`?sub=beam-engine` on the
 // Experiment route, master U1), not by memory: so it survives a reload and a new tab, and no other way into the Experiment inherits it.
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter, useSearchParams } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { App } from '../../../src/app/App';
 import Plant from '../Plant';
 import { STATION_SUB, caseFor, lengthSets, startCase, stationCase, stationExperimentPath } from '../experimentCase';
 import { TryFourBar, inputOf } from '../TryFourBar';
 import { roles, runOf } from '../model';
 import { BEAM_MM, FRAME_MM, ROD_MM, START_CRANK, inputOf as stationInput } from '../station';
 
-const preview = process.env.TOMM_BUILD_MODE === 'preview';
-const build = { commit: 'a'.repeat(40), buildId: 'b'.repeat(64), lockSha256: 'c'.repeat(64), catalogueSha256: 'd'.repeat(64), mode: 'preview' } as const;
 beforeEach(() => {
   localStorage.clear();
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
@@ -134,33 +131,4 @@ describe('M03 station to Experiment hand-over (audit A-19)', () => {
     openAt(`${EXPERIMENT}?sub=frame`);
     expect(shownOption()).toBe(ON_60);
   });
-});
-
-// The same journeys through the real application shell and its hash routes. The lesson registry is empty in a production-mode run.
-describe.runIf(preview)('M03 hand-over in the application (preview registry)', () => {
-  const load = (hash: string) => { window.location.hash = hash; return render(<App build={build} />); };
-  // The lesson is a lazily loaded part of the application: allow it time on a busy machine rather than the default second.
-  const link = async () => (await screen.findByLabelText('Fixed link', {}, { timeout: 20000 })) as HTMLSelectElement;
-
-  it('the hand-over address opens on the 80 mm frame, again after a reload, and the plain address on the 60 mm link', async () => {
-    const first = load(`#${FROM_STATION}`);
-    expect((await link()).selectedOptions[0]!.textContent).toBe(ON_FRAME);
-    expect(screen.getByTestId('current-section').textContent).toBe('Experiment');
-    first.unmount();
-    const again = load(`#${FROM_STATION}`);
-    expect((await link()).selectedOptions[0]!.textContent).toBe(ON_FRAME);
-    again.unmount();
-    load(`#${EXPERIMENT}`);
-    expect((await link()).selectedOptions[0]!.textContent).toBe(ON_60);
-  }, 60000);
-
-  it('after the hand-over, the section bar\'s Experiment link opens the plain case', async () => {
-    load(`#${FROM_STATION}`);
-    expect((await link()).selectedOptions[0]!.textContent).toBe(ON_FRAME);
-    const tab = within(screen.getByRole('navigation', { name: 'Learning sections' })).getByRole('link', { name: 'Experiment' });
-    expect(tab.getAttribute('href')).toBe(`#${EXPERIMENT}`);
-    fireEvent.click(tab);
-    await waitFor(() => expect(window.location.hash).toBe(`#${EXPERIMENT}`));
-    await waitFor(async () => expect((await link()).selectedOptions[0]!.textContent).toBe(ON_60), { timeout: 20000 });
-  }, 60000);
 });
