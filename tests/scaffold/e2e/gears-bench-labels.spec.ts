@@ -13,11 +13,11 @@ const fill = (page: Page, id: string, value: string) => page.getByTestId(id).loc
 /** Centre and radius on the screen, without the edge line. */
 const disc = (page: Page, selector: string) => page.locator(selector).evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, r: r.width / 2 }; });
 const badge = (page: Page) => disc(page, '[data-pitch-point] circle:last-of-type');
-/** The driver as a disc: its shaft, and the largest half-width of its outline before it is turned. */
-const driver = (page: Page, stage: string) => page.locator(`[data-testid=${stage}] [data-gear] [data-angle]`).nth(1).evaluate((e: SVGGElement) => { const m = e.getScreenCTM()!, b = e.getBBox(); return { x: m.e, y: m.f, r: (Math.max(b.width, b.height) / 2) * Math.hypot(m.a, m.b) }; });
-/** Free space between the letters of a name and the driver. Negative when the name lies over the gear. The box of a word is taller than its letters, so the height comes from the base line. */
-const room = async (page: Page, stage: string, name: string) => {
-  const g = await driver(page, stage), b = await page.getByTestId(stage).getByText(name, { exact: true }).evaluate((e: SVGTextElement) => { const m = e.getScreenCTM()!, r = e.getBoundingClientRect(), base = m.d * Number(e.getAttribute('y')) + m.f, size = m.d * Number(e.getAttribute('font-size')); return { x0: r.left, x1: r.right, y0: base - 0.73 * size, y1: base }; });
+/** A gear as a disc: its shaft, and the largest half-width of its outline before it is turned. The driven gear is drawn first. */
+const gear = (page: Page, stage: string, which: 'driver' | 'driven') => page.locator(`[data-testid=${stage}] [data-gear] [data-angle]`).nth(which === 'driver' ? 1 : 0).evaluate((e: SVGGElement) => { const m = e.getScreenCTM()!, b = e.getBBox(); return { x: m.e, y: m.f, r: (Math.max(b.width, b.height) / 2) * Math.hypot(m.a, m.b) }; });
+/** Free space between the letters of a name and a gear. Negative when the name lies over the gear. The box of a word is taller than its letters, so the height comes from the base line. */
+const room = async (page: Page, stage: string, name: string, which: 'driver' | 'driven') => {
+  const g = await gear(page, stage, which), b = await page.getByTestId(stage).getByText(name, { exact: true }).evaluate((e: SVGTextElement) => { const m = e.getScreenCTM()!, r = e.getBoundingClientRect(), base = m.d * Number(e.getAttribute('y')) + m.f, size = m.d * Number(e.getAttribute('font-size')); return { x0: r.left, x1: r.right, y0: base - 0.73 * size, y1: base }; });
   return Math.hypot(Math.max(b.x0 - g.x, 0, g.x - b.x1), Math.max(b.y0 - g.y, 0, g.y - b.y1)) - g.r;
 };
 
@@ -31,12 +31,13 @@ for (const id of ['G02', 'G03'] as const) test(`${id} at 320 px: the contact dot
   expect(b.x - now!.x).toBeCloseTo(before.x - stage!.x, 1); expect(b.y - now!.y).toBeCloseTo(before.y - stage!.y, 1);
 });
 
-for (const id of ['G02', 'G03'] as const) test(`${id} at 320 px, the whole of 12 and 120 teeth: the names and the badge P are off the small driver`, async ({ page }) => {
+for (const id of ['G02', 'G03'] as const) test(`${id} at 320 px, the whole of 12 and 120 teeth: the names and the badge P are off the small driver, and its name is off the driven gear`, async ({ page }) => {
   if (!(await open(page, id))) return;
   const t = id.toLowerCase(); await activity(page, id === 'G02' ? 3 : 2);
   await page.getByText('More', { exact: true }).click();
   await fill(page, `${t}-z1`, '12'); await fill(page, `${t}-z2`, '120'); await page.getByLabel('Whole gears').check();
-  for (const name of id === 'G02' ? ['Driver', 'N1'] : ['Driver']) expect(await room(page, `${t}-stage`, name), name).toBeGreaterThan(0);
-  const b = await badge(page), g = await driver(page, `${t}-stage`);
+  for (const name of id === 'G02' ? ['Driver', 'N1'] : ['Driver']) expect(await room(page, `${t}-stage`, name, 'driver'), name).toBeGreaterThan(0);
+  expect(await room(page, `${t}-stage`, 'Driver', 'driven')).toBeGreaterThan(0); // nor on the teeth of the other gear
+  const b = await badge(page), g = await gear(page, `${t}-stage`, 'driver');
   expect(Math.hypot(b.x - g.x, b.y - g.y)).toBeGreaterThan(b.r + g.r);
 });
