@@ -48,24 +48,25 @@ export const toScene = (p: { x: number; y: number }, z = 0): Vec3 => [FIXTURE.pi
 export type BarId = 'AB' | 'BC' | 'CD' | 'DE' | 'BD';
 export type BarRole = 'input' | 'coupler' | 'output' | 'brace';
 export interface BarDef { readonly id: BarId; readonly from: string; readonly to: string; readonly layer: number; readonly role: BarRole; readonly name: string }
-/** Which bars each rig has, in which layer, and what the label says. The pose's `bars` and `brace` follow the same order (mechanisms.ts). */
+/** Which bars each rig has, in which layer, and what the label says. The names are the lesson's (sketches.ts, the four-bar) and the hand sliders' (crank).
+ * The pose's `bars` and `brace` follow the same order (mechanisms.ts). */
 export const BARS: Readonly<Record<RigId, readonly BarDef[]>> = {
   fourbar: [
-    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Input bar AB · Hand 1' },
+    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Crank AB · Hand 1' },
     { id: 'BC', from: 'B', to: 'C', layer: 1, role: 'coupler', name: 'Coupler BC' },
-    { id: 'CD', from: 'C', to: 'D', layer: 2, role: 'output', name: 'Output bar CD' },
+    { id: 'CD', from: 'C', to: 'D', layer: 2, role: 'output', name: 'Rocker CD' },
   ],
   braced: [
-    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Input bar AB' },
+    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Crank AB' },
     { id: 'BC', from: 'B', to: 'C', layer: 1, role: 'coupler', name: 'Coupler BC' },
-    { id: 'CD', from: 'C', to: 'D', layer: 2, role: 'output', name: 'Output bar CD' },
+    { id: 'CD', from: 'C', to: 'D', layer: 2, role: 'output', name: 'Rocker CD' },
     { id: 'BD', from: 'B', to: 'D', layer: 3, role: 'brace', name: 'Brace BD' },
   ],
   fivebar: [
-    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Input bar AB · Hand 1' },
+    { id: 'AB', from: 'A', to: 'B', layer: 0, role: 'input', name: 'Left crank AB · Hand 1' },
     { id: 'BC', from: 'B', to: 'C', layer: 1, role: 'coupler', name: 'Link BC' },
     { id: 'CD', from: 'C', to: 'D', layer: 2, role: 'output', name: 'Link CD' },
-    { id: 'DE', from: 'D', to: 'E', layer: 3, role: 'input', name: 'Hand 2 · bar DE' },
+    { id: 'DE', from: 'D', to: 'E', layer: 3, role: 'input', name: 'Right crank DE · Hand 2' },
   ],
 };
 /** The pins that carry a hand knob: the free end of each input bar (the joint a hand turns its bar by). */
@@ -105,7 +106,7 @@ const mid = (pose: Pose, a: string, b: string, z: number): Vec3 => {
   return toScene({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, z);
 };
 // Chips stand where the floating choice panel (right 36% of the stage) does not: a column left of the rig, a row above it, and one under pin E.
-const CHIPS: Readonly<Record<BarId, Vec3>> = { AB: [-6.2, 12.6, 2.6], BC: [1.2, 16.5, 2.6], BD: [-3.4, 16.5, 2.6], CD: [6.2, 16.5, 2.6], DE: [7, 8.5, 2.6] };
+const CHIPS: Readonly<Record<BarId, Vec3>> = { AB: [-6.2, 12.6, 2.6], BC: [1.2, 16.5, 2.6], BD: [-3.4, 16.5, 2.6], CD: [6.2, 16.5, 2.6], DE: [5.2, 8.5, 2.6] };
 export function labelsFor(rig: RigId): readonly BarLabel[] {
   const bars = BARS[rig].map<BarLabel>(b => ({
     id: b.id, text: b.name, chip: CHIPS[b.id],
