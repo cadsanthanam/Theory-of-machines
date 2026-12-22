@@ -137,7 +137,9 @@ test('K06 pictures of the lesson: no label lies on another one at phone and desk
     const picture = page.locator('.kin-still svg');
     await expect(picture.getByText('Crank', { exact: true })).toBeVisible();
     await expect.poll(() => picture.evaluate((svg) => {
-      const t = [...svg.querySelectorAll('text')].map((e) => [e.textContent, e.getBoundingClientRect()] as const);
+      // The boxes of the letters, without the text outline: Firefox adds the outline to getBoundingClientRect, getBBox leaves it out in every browser.
+      const letters = (e: SVGTextElement) => { const b = e.getBBox(), m = e.getScreenCTM()!, c = [0, 1, 2, 3].map((i) => new DOMPoint(b.x + (i % 2) * b.width, b.y + (i > 1 ? b.height : 0)).matrixTransform(m)), xs = c.map((q) => q.x), ys = c.map((q) => q.y); return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) }; };
+      const t = [...svg.querySelectorAll('text')].map((e) => [e.textContent, letters(e)] as const);
       return t.flatMap(([a, p], i) => t.slice(i + 1).filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1).map(([b]) => a + ' on ' + b));
     }), section + ' ' + width).toEqual([]);
     if (section === 'concepts') await expect(page.getByTestId('k06-arrow-size')).toHaveText('The arrow at B is the slider’s acceleration at the extended stop: 514 m/s², toward the crank shaft.'); // fixture K06-F1
