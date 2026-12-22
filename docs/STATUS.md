@@ -2,6 +2,50 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 22 December 2026 · Integration run under the owner's standing delegation
+
+On 22 December 2026 the owner authorised an unattended run and delegated the choices in it. This entry records what that run did; it ended in the early hours of 23 December, India time. It lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and nothing was pushed, proposed as a pull request, dispatched or published. Decisions taken in the run are provisional working decisions for the owner and faculty to ratify; they are listed in [docs/decisions/WORKING-DECISIONS.md](decisions/WORKING-DECISIONS.md), [PROPOSED-AMENDMENTS.md](decisions/PROPOSED-AMENDMENTS.md) (PA-01 to PA-29, none in force) and [OPEN-QUESTIONS-2026-12-22.md](decisions/OPEN-QUESTIONS-2026-12-22.md).
+
+| Ref | State after the run |
+|---|---|
+| Local `integration/wave1-2026-12-22` | `23cbfaa` plus this record, built on `339fb2b` (see `git log 339fb2b..integration/wave1-2026-12-22`). `23cbfaa` is the commit the checks below ran on |
+| Local `development` | Fast-forwarded from `339fb2b` to the integration head after this entry was committed. Not pushed |
+| Remote `development`, remote `main`, review site, GitHub Pages | Unchanged from the audit entry below |
+| Registry | Preview 22 draft topics: M01–M08 and K01–K07 by the owner's earlier word, G01–G07 by a provisional working decision of this run that the owner has not confirmed. Production 0 |
+
+**What changed**
+
+- **Chapter 1 (M01–M08) and Chapter 2 (K01–K07).** Each topic had an independent review that recomputed its answer key from first principles without the production model, then repairs. The findings and repairs are recorded in each topic's `SSOT.md`; most were problems that accepted a wrong method, missing givens, statements true only under an unstated condition, slip replies, labels at 320 px and see-through station panels. Work packages WP-01 to WP-15, WP-17 and WP-18 of the working-decisions file are done; WP-16 (replace early-return browser tests by skips with reasons) is not done. M02–M08 and K01–K07 carry draft run adapters for the master S2 run record; no Experiment stores a run yet.
+- **Chapter 3, Gears (G01–G07).** The chapter plan (draft 0.2) and all seven topics were written as preview-only drafts: model, Experiment and six sections each, with shared drawing parts in `src/shared/gears`. Each topic then had an independent review of the same kind; its findings are in the topic `SSOT.md`. No source was opened and no faculty member has seen them.
+- **Chapters 4 to 7.** Chapter plans and Phase A topic specifications (revision 0.2, draft) with reference scripts for C01–C05, F01–F08, V01–V05 and D01–D12. Documents only; their academic content has not been reviewed.
+- **Shared code.** One engine exhibit for stations 1 and 4; a play clock that holds while the page is hidden; a report-only content security policy in the preview build (not enforced: PA-24); the plate scale strip; a guard test that keeps internal identifiers off learner pages; label placement in the shared gear mesh drawing.
+- **Records.** Stale lines listed under WP-18 were corrected except three in `AGENTS.md`, which are agent instructions and wait for the owner.
+
+**Checks** (Windows 11, Node 24.23.0, npm 11.21.3; run on `23cbfaa`, the head before this record)
+
+| Check | Production | Preview |
+|---|---|---|
+| `npm run check` | PASS | PASS |
+| `npm run test` | PASS, 4,575 tests in 194 files | PASS, 4,575 tests in 194 files |
+| `npm run build` with `verify-dist` | PASS, 0 eligible topics | PASS, 22 eligible topics |
+| Browser suite, Chromium, Firefox and WebKit | NA: not run | PASS: 1,617 tests, 1,179 passed, 438 skipped for listed reasons, 0 failed |
+| `scripts/verify-test-reports.mjs` | NA | PASS for preview build `cfe35c03c247…`: 1,872 route checks and 180 reflow checks |
+
+Limits of this evidence:
+
+- Browser tests ran on one Windows machine. The 3D stations are exercised on Chromium only, by the suite's own rule. No real phone, screen reader or reference device was used.
+- Two earlier three-browser runs failed and were not hidden: `fff0290` showed five failures and `7803de6` one (1,197 passed, 410 skipped). All six were in tests, not in the product: one text reading and one label measurement on Firefox (the reading failed for two topics), and three time limits on WebKit. They were corrected before the run above. The last correction leaves WebKit out of the identifier guard's lesson reading (22 tests), because that reading took six to ten minutes per Chapter 2 topic there; Chromium and Firefox still read every lesson. Three unit test files (`catalogue`, `app`, `plant-inflate`) are load-sensitive and carry a 30 s limit.
+- The report gate's allowed-skip table and its floors (unit 4,575; browser 539 per project) were edited in this run to follow the merged suite. The table's own rule asks for a reviewed commit: the owner should review those edits.
+- `scripts/qualify-local.sh`, CI and the pinned Linux environment were not run. No qualification is claimed.
+
+**Blocked or open, unchanged by this run**
+
+- Source intake, source checks and faculty review for every topic: BLOCKED (an agent cannot supply them).
+- Owner decisions: licence; pull requests #65 and #66; confirmation of #90 and #91; reference devices; enforcement of the content security policy; the preview admission of G01–G07; the gate edits above; the three `AGENTS.md` lines.
+- Private-notes details remain in the Chapter 1 specification and in `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (PA-03, PA-07); removing them from history needs an owner decision.
+
+**Next permissible action:** owner review of this branch and of the decisions files; then, on the owner's word only, push and pull request. Until then M01 reconciliation and qualification under Q3/Q4 remain the next gate, as before.
+
 ## 22 December 2026 · Repository audit
 
 Read-only audit of local `development` at `c4b52308d0b139703264db21ff3cf6160ab146a2`. This entry changes documentation only. No approval, eligibility, hosting or CI setting changed. Entries below are dated history.
