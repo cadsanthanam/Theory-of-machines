@@ -3,11 +3,15 @@ import { bench } from '../bench';
 import { lesson } from '../lesson';
 import { trace } from '../../../src/shared/plant/bench/spec';
 import { project } from '../../../src/shared/plant/bench/Plate';
-it('uses the independent chapter reference for the station finding', () => {
-  const s = bench();
-  expect([s.outcome, ...s.why].join(' ')).toContain('2.00 m/s');
-  expect(lesson.concepts.length).toBe(7);
+// Fixture K04-F1 (topic SSOT 5.1), closed form: R 0.100 m, centre 1.00 m/s, so 10 rad/s; the top is 0.2 m from the contact.
+it('case 0 wheel: the outcome names the contact point and the Why? gives the K04-F1 speeds, top 2.00 m/s and hub 1.00 m/s', () => {
+  const s = bench(0), w = 1.0 / 0.1;
+  expect(s.outcome).toBe('For this instant the wheel turns about its contact point, with no pin holding it there.');
+  expect(s.why[0]).toBe('The top moves at ' + (w * 0.2).toFixed(2) + ' m/s while the hub moves at ' + (w * 0.1).toFixed(2) + ' m/s.');
+  expect(s.why[0]).toContain('2.00 m/s');
+  expect(s.why[0]).toContain('1.00 m/s');
 });
+it('the lesson has the seven Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(7); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {
   const s = bench(choice);
   expect(s.stops[0]).toBeGreaterThan(0);
