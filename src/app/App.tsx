@@ -1,10 +1,10 @@
 import { ChevronLeft,ChevronRight,BookOpen,Cog,Compass,Maximize,Minimize } from 'lucide-react';
 import {useFocusMode} from './focus-mode';
 import { Panel } from '../shared/ui/Panel';
-import { lazy,Suspense } from 'react';
-import type { ComponentType } from 'react';
 import { InspectionRoute } from '../shared/plant/inspectionRoute';
 import { ReviewNotebook } from './ReviewNotebook';
+import { RouteBoundary } from './RouteBoundary';
+import type { RouteLoader } from './RouteBoundary';
 import { HashRouter,Link,Navigate,Route,Routes,useNavigate,useParams,useSearchParams } from 'react-router-dom';
 import { courseCatalogue } from '../course-catalogue';
 import { loadKinematics,topicRegistry } from '../topic-registry';
@@ -18,9 +18,10 @@ import { availableStations,firstStationPath,plantMapPath,plantStations,stationPa
 import type { PlantVisitComponent } from '../shared/plant/contract';
 import type { BuildInfo } from './build-info';
 
-const lessons = new Map(topicRegistry.map(entry=>[entry.metadata.id,lazy(async()=>{const manifest=await entry.load() as {load:()=>Promise<{default:ComponentType<{section:SectionId}>}>};return manifest.load();})]));
-const plants = new Map(topicRegistry.filter(entry=>entry.metadata.plantVisit).map(entry=>[entry.metadata.id,lazy(async()=>{const manifest=await entry.load() as {loadPlant:()=>Promise<{default:PlantVisitComponent}>};return manifest.loadPlant();})]));
-const ChapterK=loadKinematics?lazy(loadKinematics):null;
+// Loaders, not lazy components: RouteBoundary makes the lazy component, so a failed fetch can be tried again.
+const lessons = new Map(topicRegistry.map(entry=>[entry.metadata.id,(async()=>{const manifest=await entry.load() as {load:RouteLoader<{section:SectionId}>};return manifest.load();}) as RouteLoader<{section:SectionId}>]));
+const plants = new Map(topicRegistry.filter(entry=>entry.metadata.plantVisit).map(entry=>[entry.metadata.id,(async()=>{const manifest=await entry.load() as {loadPlant:()=>Promise<{default:PlantVisitComponent}>};return manifest.loadPlant();}) as RouteLoader<{topicId:string}>]));
+const ChapterK=loadKinematics;
 function Recovery(){
   return <><h1>Page not found</h1><p>The requested topic or section is not part of the current course catalogue.</p><Link className="primary-link" to="/topics">Browse course topics</Link> <Link to="/">Return to platform home</Link></>;
 }
@@ -76,13 +77,13 @@ function TopicPage({build}:{build:BuildInfo}){
   return <article className="topic-page">
     <div className="topic-head"><div className="topic-heading"><p className="eyebrow"><Link to="/topics">{topic.family}</Link><ChevronRight size={14} aria-hidden="true"/></p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Preview':'Coming soon'}</span></div>
     <TopicSections topic={topic} section={section} plant={plant} plantActive={plantActive} canFocus={Boolean(Lesson)&&!plantActive}/>
-    {Plant?<><p className="sr-only" data-testid="current-section">{plantVisitLabel}</p><Suspense fallback={<p role="status">Loading plant visit…</p>}><InspectionRoute.Provider value={{
+    {Plant?<><p className="sr-only" data-testid="current-section">{plantVisitLabel}</p><InspectionRoute.Provider value={{
       current: topic.id,
       direct: query.get('view') === '360',
       stations: availableStations().map(s => ({id:s.topicId!,title:s.title})),
       choose: id => { if (id !== topic.id && hasPlantVisit(id)) navigate(plantPath(id)+'&view=360'); },
       close: () => { if (query.get('view') === '360') navigate(plantPath(topic.id), {replace:true}); },
-    }}><Plant key={topic.id} topicId={topic.id}/></InspectionRoute.Provider></Suspense></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
+    }}><RouteBoundary key={topic.id} load={Plant} props={{topicId:topic.id}} loading="Loading plant visit…" what="plant visit"/></InspectionRoute.Provider></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><RouteBoundary key={topic.id} load={Lesson} props={{section}} loading="Loading lesson…" what="lesson"/></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
       <h2>{preview?'Four-bar demonstration':'Coming soon'}</h2>
@@ -108,7 +109,7 @@ export function App({build}:{build:BuildInfo}){
   return <HashRouter><ScaffoldShell build={build}><Routes>
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
-    {build.mode==='preview'&&ChapterK&&<Route path="/chapter/K" element={<Suspense fallback={<p role="status">Opening Kinematics…</p>}><ChapterK/></Suspense>}/>}
+    {build.mode==='preview'&&ChapterK&&<Route path="/chapter/K" element={<RouteBoundary load={ChapterK} props={{}} loading="Opening Kinematics…" what="chapter map"/>}/>}
     <Route path={plantMapPath} element={<PlantMap/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
     <Route path="/notebook" element={build.mode==='preview'?<ReviewNotebook/>:<Information page="notebook"/>}/>

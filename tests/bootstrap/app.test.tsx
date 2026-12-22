@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { it,expect,afterEach,beforeEach,vi } from 'vitest';
-import { render,screen,cleanup } from '@testing-library/react';
+import { render,screen,cleanup,fireEvent,waitFor } from '@testing-library/react';
+import type { ComponentType } from 'react';
 import { App } from '../../src/app/App';
+import { RouteBoundary } from '../../src/app/RouteBoundary';
 const build={commit:'a'.repeat(40),buildId:'b'.repeat(64),lockSha256:'c'.repeat(64),catalogueSha256:'d'.repeat(64),mode:'production'} as const;
 beforeEach(()=>{
   localStorage.clear();
@@ -48,4 +50,46 @@ it('shows no Plant visit link and recovers from sub=plant where no station is de
   window.location.hash='#/lab/G01/experiment?sub=plant';
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Page not found'})).toBeTruthy();
+});
+
+// A route whose code cannot be fetched (offline, or a redeploy replaced its files) shows a plain message and a retry (master U5, U6).
+const offline=()=>new TypeError('Failed to fetch dynamically imported module');
+it('offers a retry that fetches a failed route again, with focus on the message',async()=>{
+  vi.spyOn(console,'error').mockImplementation(()=>{});
+  const Body:ComponentType<{word:string}>=({word})=><p>Route body {word}</p>;
+  const load=vi.fn().mockRejectedValueOnce(offline()).mockResolvedValue({default:Body});
+  render(<RouteBoundary load={load} props={{word:'ready'}} loading="Loading lesson…" what="lesson"/>);
+  expect(screen.getByRole('status').textContent).toBe('Loading lesson…');
+  const alert=await screen.findByRole('alert');
+  const heading=screen.getByRole('heading',{name:'This lesson could not be opened'});
+  expect(alert.contains(heading)).toBe(true);
+  await waitFor(()=>expect(document.activeElement).toBe(heading));
+  expect(alert.textContent).not.toMatch(/\b[MKGCFDV]\d\d\b|chunk|import|TypeError/);
+  expect(screen.getByRole('button',{name:'Reload the page'})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Try again'}));
+  expect(await screen.findByText('Route body ready')).toBeTruthy();
+  expect(load).toHaveBeenCalledTimes(2);
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+it('keeps the shell and navigation usable while a lesson has failed to load',async()=>{
+  vi.spyOn(console,'error').mockImplementation(()=>{});
+  const Lesson:ComponentType<{section:string}>=({section})=><p>Lesson body for {section}</p>;
+  const topic=vi.fn().mockRejectedValueOnce(offline()).mockResolvedValue({load:()=>Promise.resolve({default:Lesson})});
+  vi.resetModules();
+  vi.doMock('../../src/topic-registry',()=>({loadKinematics:null,topicRegistry:[{load:topic,metadata:{id:'M01',title:'Links, joints and constrained motion',family:'Mechanisms',slug:'links-joints',prerequisites:[],objectives:[],difficulty:'introductory',estimatedMinutes:1,synonyms:[],modelDependencies:[],modelApiVersion:'0.1.0',contentVersion:'0.1.0',status:'draft',sections:['intro','concepts','experiment','solve','assessment','summary'],workspaceLayout:'simulation-first',visualizationPolicy:'2d-only'}}]}));
+  try{
+    const {App:Fresh}=await import('../../src/app/App');
+    window.location.hash='#/lab/M01/concepts';
+    render(<Fresh build={{...build,mode:'preview'}}/>);
+    expect(await screen.findByRole('heading',{name:'This lesson could not be opened'})).toBeTruthy();
+    // The topic heading, section links, header and footer are all still there.
+    expect(screen.getByRole('heading',{level:1,name:'Links, joints and constrained motion'})).toBeTruthy();
+    expect(screen.getByRole('navigation',{name:'Learning sections'})).toBeTruthy();
+    expect(screen.getByRole('navigation',{name:'Project information'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Try again'}));
+    expect(await screen.findByText('Lesson body for concepts')).toBeTruthy();
+    expect(topic).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole('link',{name:'Help'}));
+    expect(await screen.findByRole('heading',{level:1,name:'Help'})).toBeTruthy();
+  }finally{vi.doUnmock('../../src/topic-registry');vi.resetModules();}
 });
