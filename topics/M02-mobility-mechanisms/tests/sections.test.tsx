@@ -59,15 +59,28 @@ describe('M02 Lab: the five written sections', () => {
     show('solve');
     expect(screen.getAllByRole('article')).toHaveLength(8);
     const card = screen.getByTestId('mob-M02-P003');
-    expect(within(card).queryByTestId('mob-steps')).toBeNull();
+    expect((within(card).getByTestId('mob-steps') as HTMLElement).hidden).toBe(true);
+    expect(within(card).getByTestId('mob-steps').getAttribute('aria-live')).toBe('polite'); // a new step is announced
     expect(within(card).queryByTestId('mob-answer-list')).toBeNull();
     fireEvent.click(within(card).getByTestId('mob-step'));
     expect(within(card).getByTestId('mob-steps').querySelectorAll('li')).toHaveLength(1);
     for (let i = 0; i < 10; i++) fireEvent.click(within(card).getByTestId('mob-step'));
     expect(within(card).getByTestId('mob-steps').querySelectorAll('li')).toHaveLength(7);
-    expect(within(card).getByTestId('mob-step').textContent).toBe('All steps shown');
-    fireEvent.click(within(card).getByTestId('mob-answers'));
+    // The finished step button keeps the keyboard focus: it is marked as unavailable, not removed from the tab order.
+    const step = within(card).getByTestId('mob-step') as HTMLButtonElement;
+    expect(step.textContent).toBe('All steps shown');
+    expect(step.disabled).toBe(false);
+    expect(step.getAttribute('aria-disabled')).toBe('true');
+    // "Show the answers" is a real toggle that says whether its panel is open; it is not a pressed-state button.
+    const answers = within(card).getByTestId('mob-answers');
+    expect(answers.getAttribute('aria-pressed')).toBeNull();
+    expect(answers.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(answers);
+    expect(answers.getAttribute('aria-expanded')).toBe('true');
+    expect(within(card).getByTestId('mob-answer-list').id).toBe(answers.getAttribute('aria-controls'));
     expect(within(card).getByTestId('mob-answer-list').textContent).toContain('Mobility (M)1');
+    fireEvent.click(answers);
+    expect(within(card).queryByTestId('mob-answer-list')).toBeNull();
   });
   it('Practice: starts empty, a wrong count gets the method and not the answer, the solution opens only after a try', () => {
     show('solve');
@@ -79,8 +92,15 @@ describe('M02 Lab: the five written sections', () => {
     answer('M02-P006', ['5', '2', '2']); // the shared pin counted once
     expect(within(card).getByTestId('mob-result').textContent).toContain('A pin through k links counts as k − 1');
     expect(within(card).getByTestId('mob-result').textContent).not.toContain('4');
-    fireEvent.click(within(card).getByTestId('mob-solution-button'));
+    const solve = within(card).getByTestId('mob-solution-button');
+    expect(solve.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(solve);
+    expect(solve.getAttribute('aria-expanded')).toBe('true');
     expect(within(card).getByTestId('mob-solution').textContent).toContain('4 joints from 2 pins');
+    // Editing after the check keeps the solution on offer and open.
+    fireEvent.change(within(card).getByLabelText('Links, counting the frame'), { target: { value: '6' } });
+    expect(within(card).getByTestId('mob-solution-button')).toBeTruthy();
+    expect(within(card).getByTestId('mob-solution')).toBeTruthy();
     answer('M02-P006', right('M02-P006'));
     expect(within(card).getByTestId('mob-result').textContent).toMatch(/^Right\. /);
   });
@@ -106,6 +126,54 @@ describe('M02 Lab: the five written sections', () => {
     expect(screen.getByTestId('mob-count').textContent).toBe('1 of 8 right so far');
     expect(screen.getByRole('button', { name: 'Question 1, right' })).toBeTruthy();
     expect(screen.getByTestId('mob-progress').textContent).toContain('1 of 4');
+  });
+  it('Assessment: a hint that is open stays open while the learner edits, and the old marks are cleared by a real change', () => {
+    show('assessment');
+    answer('M02-P009', ['2', '2']);
+    expect(screen.getAllByTestId('mob-mark').length).toBeGreaterThan(0);
+    const hint = screen.getByTestId('mob-hint-button');
+    expect(hint.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(hint);
+    expect(hint.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByTestId('mob-hint').id).toBe(hint.getAttribute('aria-controls'));
+    fireEvent.change(screen.getByLabelText('Links, counting the frame'), { target: { value: '3' } });
+    expect(screen.getByTestId('mob-hint').textContent).toBe('Which link does not move? It still counts.');
+    expect(screen.getByTestId('mob-hint-button')).toBeTruthy();
+    expect(screen.queryAllByTestId('mob-mark')).toHaveLength(0); // the marks described the old answer
+    expect(screen.getByTestId('mob-result').textContent).toBe('');
+    fireEvent.click(screen.getByTestId('mob-check'));
+    expect(screen.getByTestId('mob-result').textContent).toMatch(/^Right\. /);
+    expect(screen.getByTestId('mob-hint-button')).toBeTruthy(); // once earned, the hint stays on offer
+  });
+  it('Assessment: credit survives an edit that changes only spaces, and is withdrawn by an edit that changes the answer', () => {
+    show('assessment');
+    answer('M02-P009', right('M02-P009'));
+    expect(screen.getByTestId('mob-count').textContent).toBe('1 of 8 right so far');
+    const links = screen.getByLabelText('Links, counting the frame');
+    fireEvent.change(links, { target: { value: '3 ' } });
+    expect(screen.getByTestId('mob-count').textContent).toBe('1 of 8 right so far');
+    expect(screen.getByTestId('mob-result').textContent).toMatch(/^Right\. /);
+    expect(screen.getByRole('button', { name: 'Question 1, right' })).toBeTruthy();
+    fireEvent.change(links, { target: { value: '4' } });
+    expect(screen.getByTestId('mob-count').textContent).toBe('0 of 8 right so far');
+    expect(screen.getByTestId('mob-result').textContent).toBe('');
+  });
+  it('Assessment: moving to another question puts the focus on its heading; arriving in the section focuses nothing', () => {
+    show('assessment');
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Question 2' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Question 5' }));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Question 5' }));
+  });
+  it('a choice is tied to its mark: the group and each option point at it', () => {
+    show('assessment');
+    fireEvent.click(screen.getByRole('button', { name: 'Question 5' }));
+    const p = items[4]!, wrong = p.fields.map((f) => (f.kind === 'number' ? String(f.expected) : String((f.answer + 1) % f.options.length)));
+    const card = answer(p.id, wrong), group = card.querySelector('fieldset')!;
+    const mark = card.querySelector('#' + group.getAttribute('aria-describedby'))!;
+    expect(mark.textContent).toBe('check this one');
+    for (const radio of group.querySelectorAll('input[type=radio]')) expect(radio.getAttribute('aria-describedby')).toBe(mark.id);
   });
   it('Assessment: all eight can be answered right, four for each objective', () => {
     show('assessment');
