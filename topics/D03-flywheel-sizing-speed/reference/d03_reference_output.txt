@@ -1,0 +1,389 @@
+D03 Flywheel sizing and speed: independent reference (DRAFT, newly authored numbers)
+Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inertia in kg m2, speeds in rad/s.
+'check' lines compare two routes; rel is |A - B| / natural scale.
+
+================================================================================================
+1. D03-F0, the starter hand-check: I = 2 kg m2, speed between 9 and 11 rad/s
+================================================================================================
+  check energy, F0 (half I (w_max^2 - w_min^2) / I w_mid^2 C_s): A +40  B +40  rel 0.0e+00  tol 1e-12  same
+  fluctuation of energy                                      +40 J
+  midpoint speed                                             +10 rad/s
+  coefficient of fluctuation of speed                        +0.2
+
+================================================================================================
+2. The energy curve consumed: D02's preset, T - T_L = 400 sin 2theta - 150 cos 4theta N m
+================================================================================================
+  check fluctuation of energy, D02 preset (crossings / direct search): A +424.511068056692  B +424.511068056692  rel 1.3e-16  tol 1e-12  same
+  highest stored energy                                      +412.255534 J at 81.1161 deg
+  lowest stored energy                                       -12.255534 J at 8.8839 deg
+  fluctuation of energy (D02-F1)                             +424.511068056692 J
+
+================================================================================================
+3. D03-F1, sizing: 424.511 J, midpoint 300 rev/min, speed within 2 % in total
+================================================================================================
+  check w_min, F1 (midpoint identity / bisection on the midpoint): A +31.101767270539  B +31.101767270539  rel 0.0e+00  tol 1e-12  same
+  check w_max, F1 (midpoint identity / bisection on the midpoint): A +31.7300858012569  B +31.7300858012569  rel 1.1e-16  tol 1e-12  same
+  check energy, F1 (half I (w_max^2 - w_min^2) / the fluctuation): A +424.511068056693  B +424.511068056692  rel 3.2e-15  tol 1e-12  same
+  midpoint speed                                             +31.4159265358979 rad/s
+  inertia I = dE / (w_mid^2 C_s)                             +21.5059819423885 kg m2
+  highest speed                                              31.730086 rad/s = 303.0000 rev/min
+  lowest speed                                               31.101767 rad/s = 297.0000 rev/min
+  energy of the flywheel at the midpoint speed               +10612.7767014173 J
+  fluctuation as a share of it (= 2 C_s)                     4.000000 %
+  read as 2 % above and below (4 % in total)                 +10.7529909711943 kg m2
+  inertia x 0.5: coefficient of fluctuation of speed         +0.04
+  inertia x 2.0: coefficient of fluctuation of speed         +0.01
+  what-if table for the Experiment (midpoint 300 rev/min):
+    I =   2.0 kg m2: coefficient 0.215060, speed 267.7410 to 332.2590 rev/min
+    I =   5.0 kg m2: coefficient 0.086024, speed 287.0964 to 312.9036 rev/min
+    I =  10.0 kg m2: coefficient 0.043012, speed 293.5482 to 306.4518 rev/min
+    I =  20.0 kg m2: coefficient 0.021506, speed 296.7741 to 303.2259 rev/min
+    I =  40.0 kg m2: coefficient 0.010753, speed 298.3871 to 301.6129 rev/min
+    I =   0.2 kg m2: coefficient would be 2.150598 (2 or more): no running speed
+    I =   0.1 kg m2: coefficient would be 4.301196 (2 or more): no running speed
+  check no-running-speed limit, 300 rev/min (dE / (2 w_mid^2) / bisection on C_s = 2): A +0.215059819423885  B +0.215059819423885  rel 0.0e+00  tol 1e-12  same
+  smallest inertia with a running speed at 300 rev/min       +0.215059819423885 kg m2
+
+================================================================================================
+4. D03-F2, the speed curve: exact energy balance, linearised form and time stepping
+================================================================================================
+  check w_max on the curve, F2a (energy balance at the high / midpoint identity): A +31.7300858012569  B +31.7300858012569  rel 1.1e-16  tol 1e-12  same
+  check cycle time, F2a (Simpson of dtheta / w / time stepping 1e-4 s): A +0.200003786283685  B +0.200003786283677  rel 3.8e-14  tol 1e-08  same
+  check speed after one cycle, F2a (w_min / time stepping): A +31.101767270539  B +31.101767270539  rel 1.8e-15  tol 1e-08  same
+  check whole curve, F2a (largest |time stepping - energy balance| / w_mid): A +3.30212254928834e-14  B +0  rel 3.3e-14  tol 1e-08  same
+  F2a sized
+  inertia                                                    +21.5059819423885 kg m2
+  coefficient of fluctuation of speed                        +0.02
+  highest speed (at the energy high)                         31.730086 rad/s at 81.1161 deg
+  lowest speed (at the energy low)                           31.101767 rad/s at 8.8839 deg
+  largest |exact - linearised|                               1.5708e-03 rad/s = 0.0050 % of w_mid
+    at (the curve repeats every half turn)                   44.89 and 224.89 deg
+  cycle time (Simpson of dtheta / w)                         +0.200003786283685 s
+  cycle time by time stepping, dt 1e-4 / 2e-4 s              0.200003786 / 0.200003786 s
+  largest |time stepping - exact|, dt 1e-4 / 2e-4 s          1.037e-12 / 1.641e-11 rad/s
+  time-mean speed (turn / cycle time)                        +31.4153317991067 rad/s
+  angle-mean speed                                           +31.4167755002848 rad/s
+  time-mean less midpoint, share of midpoint                 -0.0019 %
+  check w_max on the curve, F2b (energy balance at the high / midpoint identity): A +37.6991118430775  B +37.6991118430775  rel 0.0e+00  tol 1e-12  same
+  check cycle time, F2b (Simpson of dtheta / w / time stepping 1e-4 s): A +0.201556630816522  B +0.201556630816704  rel 9.0e-13  tol 1e-08  same
+  check speed after one cycle, F2b (w_min / time stepping): A +25.1327412287183  B +25.1327412287122  rel 2.0e-13  tol 1e-08  same
+  check whole curve, F2b (largest |time stepping - energy balance| / w_mid): A +1.30207667919541e-12  B +0  rel 1.3e-12  tol 1e-08  same
+  F2b twenty times lighter
+  inertia                                                    +1.07529909711943 kg m2
+  coefficient of fluctuation of speed                        +0.4
+  highest speed (at the energy high)                         37.699112 rad/s at 81.1161 deg
+  lowest speed (at the energy low)                           25.132741 rad/s at 8.8839 deg
+  largest |exact - linearised|                               6.2832e-01 rad/s = 2.0000 % of w_mid
+    at (the curve repeats every half turn)                   42.78 and 222.78 deg
+  cycle time (Simpson of dtheta / w)                         +0.201556630816522 s
+  cycle time by time stepping, dt 1e-4 / 2e-4 s              0.201556631 / 0.201556631 s
+  largest |time stepping - exact|, dt 1e-4 / 2e-4 s          4.091e-11 / 6.664e-10 rad/s
+  time-mean speed (turn / cycle time)                        +31.1732999392077 rad/s
+  angle-mean speed                                           +31.7559561838873 rad/s
+  time-mean less midpoint, share of midpoint                 -0.7723 %
+
+================================================================================================
+5. D03-F3, speed stated at an angle: 1.075299 kg m2, 31.415927 rad/s at 0 deg
+================================================================================================
+  check whole curve, F3 (largest |time stepping - energy balance| / w_ref): A +1.26136557927268e-12  B +0  rel 1.3e-12  tol 1e-08  same
+  check speed after one cycle, F3 (start speed / time stepping): A +31.4159265358979  B +31.4159265358955  rel 7.7e-14  tol 1e-08  same
+  check highest speed, F3 (energy balance at the energy high / direct search): A +41.8776090626968  B +41.8776090626968  rel 0.0e+00  tol 1e-12  same
+  exact highest / lowest speed                               41.877609 / 31.051019 rad/s
+  linearised highest / lowest speed                          43.619509 / 31.053138 rad/s
+  linearised error at the top / bottom                       +4.1595 % / +0.0068 %
+  exact coefficient about the midpoint                       +0.296909189336901
+  midpoint of the exact speeds                               +36.4643140940078 rad/s
+
+================================================================================================
+6. D03-F4, stall: 60 rev/min at the fastest point (81.116 deg), flywheel 0.8 of the smallest that carries the cycle
+================================================================================================
+  check stall angle, F4 (energy balance / time stepping): A +2.83175104849124  B +2.83175104849123  rel 5.3e-15  tol 1e-06  same
+  check smallest inertia, F4 (2 dE / w^2 / bisection on a 36000-cell scan for a stall): A +21.5059819423885  B +21.5059818974058  rel 2.1e-09  tol 1e-07  same
+  speed stated                                               6.283185 rad/s at 81.1161 deg
+  smallest inertia that completes the cycle, 2 dE / w^2      +21.5059819423885 kg m2
+  inertia tried (0.8 of it)                                  +17.2047855539108 kg m2
+  energy of the flywheel at the stated point                 +339.608854445354 J
+  stall angle (energy balance)                               +162.247383710294 deg
+  stall angle and time (time stepping)                       162.247384 deg after 0.422802 s
+  check stall angle, F4b (energy balance / time stepping): A +2.88825691377192  B +2.8882569137719  rel 2.3e-14  tol 1e-06  same
+  F4b proposal: 90 rev/min at the fastest point, I = 8 kg m2 
+    smallest inertia that completes the cycle                +9.55821419661712 kg m2
+    energy of the flywheel at the stated point               +355.305758439217 J
+    stall angle                                              +165.484931308612 deg
+    stall at 0.8 of the smallest inertia, any stated speed   +162.247383710294 deg
+
+================================================================================================
+7. D03-F5, no running speed: midpoint 60 rev/min, I = 4.838846 kg m2 (0.9 of the limit)
+================================================================================================
+  inertia                                                    +4.83884593703742 kg m2
+  2 I w_mid^2 (the most the band can hold)                   +382.059961251023 J
+  the formula's coefficient                                  +2.22222222222222
+  the formula's lowest speed w_mid (1 - C_s / 2)             -0.698131700797732 rad/s
+  route B finds a running speed?                             no
+  status                                                     infeasible: D03.no-running-speed
+
+================================================================================================
+8. D03-F6, rim-type flywheel (optional, FD-8): 21.506 kg m2 at a mean rim radius of 0.45 m, 7200 kg/m3
+================================================================================================
+  check hoop stress, F6 (rho v^2 / half-rim force balance by quadrature): A +1467911.98694457  B +1467911.98694463  rel 3.6e-14  tol 1e-10  same
+  check inertia recovered, F6 (m R^2 / given): A +21.5059819423885  B +21.5059819423885  rel 0.0e+00  tol 1e-12  same
+  rim mass m = I / R^2                                       +106.202379962412 kg
+  rim section A = m / (rho 2 pi R)                           +5216.86226516716 mm2
+  thickness and width (width twice the thickness)            51.0728 mm x 102.1456 mm
+  rim speed at the highest speed                             +14.2785386105656 m/s
+  hoop stress rho v^2                                        +1.46791198694457 MPa
+  rim speed allowed by 6 MPa                                 +28.8675134594813 m/s
+
+================================================================================================
+9. D03-F7, the size of the usual idealisation: the D01 engine rig, both strokes driving, I = 0.05 kg m2
+================================================================================================
+  work per turn of the gas load (4 r F)                      +192 J
+  usual method: fluctuation of the D02 curve at 100 rad/s    +28.1526971803695 J
+  usual method: speed band                                   97.184730 to 102.815270 rad/s
+  usual method: coefficient                                  +0.056305394360739
+  check speed with the moving mass, F7 (energy equation / Runge-Kutta in angle (largest difference / w)): A +2.1316282072803e-15  B +0  rel 2.1e-15  tol 1e-09  same
+  check work per turn, F7 (gas work closed form / Simpson of the gas torque): A +192  B +192  rel 1.9e-15  tol 1e-10  same
+  with the moving mass: speed band                           97.215366 to 102.784634 rad/s
+  with the moving mass: coefficient                          +0.0556926894492707
+  usual less with-mass coefficient, share of the with-mass one+1.1002 %
+  largest m (dx/dtheta)^2                                    +0.0013850979258428 kg m2
+
+================================================================================================
+10. The flywheel D05 cites: four-stroke triangles -30, -220, +1050, -50 J on 720 deg, 4 % in total at 1500 rev/min
+================================================================================================
+  check fluctuation of energy, D05 preset (crossings / direct search): A +870.870535714286  B +870.870535714286  rel 0.0e+00  tol 1e-12  same
+  check w_min, D05 flywheel (midpoint identity / bisection on the midpoint): A +153.9380400259  B +153.9380400259  rel 1.8e-16  tol 1e-12  same
+  net work per cycle                                         +750 J
+  fluctuation of energy (D02 integral of D05's curve)        +870.870535714286 J
+  inertia for 4 % in total at 1500 rev/min                   +0.882376334778082 kg m2
+  speed band                                                 1470.0000 to 1530.0000 rev/min
+
+================================================================================================
+11. Solved problems and assessment items: new numbers
+================================================================================================
+  check fluctuation of energy, D02-F2 (crossings / direct search): A +496.950701780368  B +496.950701780368  rel 2.3e-16  tol 1e-12  same
+  check fluctuation of energy, D02-F3 (crossings / direct search): A +1085.05846960575  B +1085.05846960575  rel 0.0e+00  tol 1e-12  same
+  check fluctuation of energy, D02-F12 (crossings / direct search): A +533.333333333333  B +533.333333333333  rel 0.0e+00  tol 1e-12  same
+  check fluctuation of energy, D02-F13 (crossings / direct search): A +534.344137562887  B +534.344137562887  rel 2.1e-16  tol 1e-12  same
+  D02-F2: fluctuation; high and low                          496.950702 J; +218.475351 J at 53.7288 deg; -278.475351 J at 126.2712 deg
+  D02-F3: fluctuation; high and low                          1085.058470 J; +1067.241567 J at 166.8750 deg; -17.816903 J at 11.6667 deg
+  D02-F12: fluctuation; high and low                         533.333333 J; +500.000000 J at 90.0000 deg; -33.333333 J at 199.4712 deg
+  D02-F13: fluctuation; high and low                         534.344138 J; +517.172069 J at 161.4139 deg; -17.172069 J at 18.5861 deg
+
+  D03-F8, P002 practice O1: D02-F3 curve at 240 rev/min, 3 % in total
+  inertia                                                    +57.2601085737488 kg m2
+  speed band                                                 236.4000 to 243.6000 rev/min = 24.755750 to 25.509732 rad/s
+
+  D03-F9, P004 practice O2: D02-F2 curve, I = 6 kg m2, midpoint 400 rev/min
+  check w_max, P004 (midpoint identity / bisection on the midpoint): A +42.8765540561306  B +42.8765540561306  rel 0.0e+00  tol 1e-12  same
+  coefficient                                                +0.04720465623401
+  highest speed                                              42.876554 rad/s = 409.4409 rev/min at 53.7288 deg
+  lowest speed                                               40.899250 rad/s = 390.5591 rev/min at 126.2712 deg
+
+  D03-F10, P006 practice O3: D02-F13 curve, 200 rev/min at 0 deg, I = 3 kg m2
+  check whole curve, P006 (largest |time stepping - energy balance| / w_ref): A +1.52666624710249e-14  B +0  rel 1.5e-14  tol 1e-08  same
+  exact highest / lowest                                     27.989828 / 20.668842 rad/s
+  linearised highest / lowest                                29.175000 / 20.670649 rad/s
+  linearised error at the top                                +4.2343 %
+
+  D03-F11, P008 practice O3: D02 preset, I = 2 kg m2, midpoint 300 rev/min: midpoint against time mean
+  check cycle time, P008 (Simpson of dtheta / w / time stepping 1e-4 s): A +0.200441228054598  B +0.200441228054623  rel 1.3e-13  tol 1e-08  same
+  coefficient                                                +0.215059819423885
+  speed band                                                 28.037775 to 34.794078 rad/s
+  cycle time                                                 +0.200441228054598 s
+  time-mean speed                                            +31.3467711616101 rad/s
+  time-mean less midpoint, share of midpoint                 -0.2201 %
+
+  D03-F12, P010 practice O4: D02-F2 curve, 100 rev/min at its fastest point, I = 6 kg m2
+  check stall angle, P010 (energy balance / time stepping): A +1.70104699748657  B +1.70104699748656  rel 8.9e-15  tol 1e-06  same
+  smallest inertia that completes the cycle                  +9.06329399692991 kg m2
+  energy of the flywheel at the stated point                 +328.986813369645 J
+  stall angle                                                +97.462813709381 deg
+
+  D03-F13, P012 practice (optional rim): I = 10 kg m2, mean rim radius 0.3 m, steel 7850 kg/m3, 500 rev/min
+  rim mass                                                   +111.111111111111 kg
+  rim section                                                +7509.07964576057 mm2
+  thickness and width (width twice the thickness)            61.2743 mm x 122.5486 mm
+  rim speed                                                  +15.707963267949 m/s
+  hoop stress                                                +1.93690986371379 MPa
+
+  D03-F14, P101 O1: D02-F2 curve, I = 8 kg m2, midpoint 450 rev/min
+  coefficient of fluctuation of speed                        +0.027973129620154
+  slip: rev/min used in place of rad/s                       +0.000306759692457017
+
+  D03-F15, P102 O1: D02-F3 curve within 1.5 % above and below 360 rev/min
+  inertia (3 % in total)                                     +25.4489371438884 kg m2
+  slip: 1.5 % read as the total                              +50.8978742877767 kg m2
+
+  D03-F16, P103 O2: D02-F13 curve, I = 4 kg m2, midpoint 250 rev/min
+  coefficient                                                +0.194905369764777
+  highest speed                                              28.731244 rad/s = 274.3632 rev/min at 161.4139 deg
+  lowest speed                                               23.628633 rad/s = 225.6368 rev/min at 18.5861 deg
+
+  D03-F17, P104 O2: D02-F12 curve; the fastest and slowest points
+  fastest point (energy high)                                90.0000 deg (+500.000000 J)
+  slowest point (energy low)                                 199.4712 deg (-33.333333 J)
+  largest net torque (slip)                                  38.9518 deg
+
+  D03-F18, P105 O3: D02-F2 curve, 30 rad/s at 0 deg, I = 2 kg m2
+  exact highest speed                                        +33.4436145009804 rad/s
+  linearised highest speed                                   +33.6412558481697 rad/s
+  linearised error at the top                                +0.5910 %
+  exact lowest speed                                         +24.9303960881053 rad/s
+
+  D03-F19, P107 O4: D02-F3 curve, 120 rev/min at its fastest point, I = 10 kg m2
+  check stall angle, P107 (energy balance / time stepping): A +5.24061457086992  B +5.24061460533881  rel 3.4e-08  tol 1e-06  same
+  smallest inertia that completes the cycle                  +13.7424260576997 kg m2
+  energy of the flywheel at the stated point                 +789.568352087149 J
+  stall angle (beyond 360 deg means the next turn)           +300.265096965609 deg
+
+  D03-F20, P108 O4: D02 preset, midpoint 150 rev/min: the lightest flywheel with a running speed
+  limit dE / (2 w_mid^2)                                     +0.860239277695541 kg m2
+  slip: dE / w_mid^2 (coefficient 1)                         +1.72047855539108 kg m2
+
+================================================================================================
+12. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
+================================================================================================
+  ch:L233  printed         40.000   here         40.000   same
+  ch:L233  printed          0.200   here          0.200   same
+  ch:L234  printed       424.5111   here       424.5111   same
+  ch:L240  printed        0.04000   here        0.04000   same
+  ch:L241  printed        0.01000   here        0.01000   same
+  ch:L237  printed      31.415927   here      31.415927   same
+  ch:L237  printed      21.505982   here      21.505982   same
+  ch:L237  printed      31.730086   here      31.730086   same
+  ch:L237  printed        303.000   here        303.000   same
+  ch:L237  printed      31.101767   here      31.101767   same
+  ch:L237  printed        297.000   here        297.000   same
+  ch:L238  printed      10612.777   here      10612.777   same
+  ch:L238  printed          4.000   here          4.000   same
+  ch:L239  printed      10.752991   here      10.752991   same
+  ch:L243  printed        0.21506   here        0.21506   same
+  ch:L243  printed         267.74   here         267.74   same
+  ch:L243  printed         332.26   here         332.26   same
+  ch:L244  printed        0.08602   here        0.08602   same
+  ch:L244  printed         287.10   here         287.10   same
+  ch:L244  printed         312.90   here         312.90   same
+  ch:L245  printed        0.04301   here        0.04301   same
+  ch:L245  printed         293.55   here         293.55   same
+  ch:L245  printed         306.45   here         306.45   same
+  ch:L246  printed        0.02151   here        0.02151   same
+  ch:L246  printed         296.77   here         296.77   same
+  ch:L246  printed         303.23   here         303.23   same
+  ch:L247  printed        0.01075   here        0.01075   same
+  ch:L247  printed         298.39   here         298.39   same
+  ch:L247  printed         301.61   here         301.61   same
+  ch:L248  printed          2.151   here          2.151   same
+  ch:L249  printed          4.301   here          4.301   same
+  ch:L250  printed       0.215060   here       0.215060   same
+  ch:L252  printed      31.730086   here      31.730086   same
+  ch:L252  printed      31.101767   here      31.101767   same
+  ch:L255  printed      1.571e-03   here      1.571e-03   same
+  ch:L255  printed         0.0050   here         0.0050   same
+  ch:L255  printed          224.9   here          224.9   same
+  ch:L257  printed    0.200003786   here    0.200003786   same
+  ch:L262  printed      31.415332   here      31.415332   same
+  ch:L262  printed      31.416776   here      31.416776   same
+  ch:L262  printed        -0.0019   here        -0.0019   same
+  ch:L263  printed      37.699112   here      37.699112   same
+  ch:L263  printed      25.132741   here      25.132741   same
+  ch:L266  printed      6.283e-01   here      6.283e-01   same
+  ch:L266  printed         2.0000   here         2.0000   same
+  ch:L266  printed          222.8   here          222.8   same
+  ch:L268  printed    0.201556631   here    0.201556631   same
+  ch:L273  printed      31.173300   here      31.173300   same
+  ch:L273  printed      31.755956   here      31.755956   same
+  ch:L273  printed        -0.7723   here        -0.7723   same
+  ch:L263  printed       1.075299   here       1.075299   same
+  ch:L277  printed      41.877609   here      41.877609   same
+  ch:L277  printed      31.051019   here      31.051019   same
+  ch:L277  printed      43.619509   here      43.619509   same
+  ch:L277  printed      31.053138   here      31.053138   same
+  ch:L278  printed         4.1595   here         4.1595   same
+  ch:L278  printed         0.0068   here         0.0068   same
+  ch:L278  printed       0.296909   here       0.296909   same
+  ch:L281  printed       6.283185   here       6.283185   same
+  ch:L281  printed      21.505982   here      21.505982   same
+  ch:L282  printed      17.204786   here      17.204786   same
+  ch:L282  printed       339.6089   here       339.6089   same
+  ch:L283  printed       162.2474   here       162.2474   same
+  ch:L283  printed        0.42280   here        0.42280   same
+  ch:L285  printed       4.838846   here       4.838846   same
+  ch:L285  printed       382.0600   here       382.0600   same
+  ch:L285  printed        -0.6981   here        -0.6981   same
+  ch:L289  printed        106.202   here        106.202   same
+  ch:L289  printed         5216.9   here         5216.9   same
+  ch:L289  printed          51.07   here          51.07   same
+  ch:L289  printed         102.15   here         102.15   same
+  ch:L290  printed        14.2785   here        14.2785   same
+  ch:L290  printed         1.4679   here         1.4679   same
+  ch:L290  printed         28.868   here         28.868   same
+  ch:L293  printed        28.1527   here        28.1527   same
+  ch:L293  printed        97.1847   here        97.1847   same
+  ch:L293  printed       102.8153   here       102.8153   same
+  ch:L293  printed       0.056305   here       0.056305   same
+  ch:L294  printed        97.2154   here        97.2154   same
+  ch:L294  printed       102.7846   here       102.7846   same
+  ch:L294  printed       0.055693   here       0.055693   same
+  ch:L294  printed          1.100   here          1.100   same
+  ch:L295  printed       0.001385   here       0.001385   same
+  ch:L307  printed     870.870536   here     870.870536   same
+  ch:L315  printed       0.882376   here       0.882376   same
+  85 of 85 same
+
+  Notes on chapter values (not discrepancies):
+  ch:L281  21.505982 kg m2: equal to F1's sized inertia; 2 dE / (2 pi)^2 equals dE / ((10 pi)^2 x 0.02): a coincidence of 60 and 300 rev/min with 2 %
+  ch:L255  224.9 deg: 44.9 and 224.9 deg; the preset repeats every half turn, so the largest difference occurs twice; the chapter prints the second
+  ch:L294  +1.100 %: (usual - with mass) / with mass; the chapter's sign word: the usual method's coefficient is 1.100 % larger
+
+================================================================================================
+13. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale)
+================================================================================================
+  cycle time, F2a                                              3.8e-14  (tolerance 1e-08)
+  cycle time, F2b                                              9.0e-13  (tolerance 1e-08)
+  cycle time, P008                                             1.3e-13  (tolerance 1e-08)
+  energy, F0                                                   0.0e+00  (tolerance 1e-12)
+  energy, F1                                                   3.2e-15  (tolerance 1e-12)
+  fluctuation of energy, D02 preset                            1.3e-16  (tolerance 1e-12)
+  fluctuation of energy, D02-F12                               0.0e+00  (tolerance 1e-12)
+  fluctuation of energy, D02-F13                               2.1e-16  (tolerance 1e-12)
+  fluctuation of energy, D02-F2                                2.3e-16  (tolerance 1e-12)
+  fluctuation of energy, D02-F3                                0.0e+00  (tolerance 1e-12)
+  fluctuation of energy, D05 preset                            0.0e+00  (tolerance 1e-12)
+  highest speed, F3                                            0.0e+00  (tolerance 1e-12)
+  hoop stress, F6                                              3.6e-14  (tolerance 1e-10)
+  inertia recovered, F6                                        0.0e+00  (tolerance 1e-12)
+  no-running-speed limit, 300 rev/min                          0.0e+00  (tolerance 1e-12)
+  smallest inertia, F4                                         2.1e-09  (tolerance 1e-07)
+  speed after one cycle, F2a                                   1.8e-15  (tolerance 1e-08)
+  speed after one cycle, F2b                                   2.0e-13  (tolerance 1e-08)
+  speed after one cycle, F3                                    7.7e-14  (tolerance 1e-08)
+  speed with the moving mass, F7                               2.1e-15  (tolerance 1e-09)
+  stall angle, F4                                              5.3e-15  (tolerance 1e-06)
+  stall angle, F4b                                             2.3e-14  (tolerance 1e-06)
+  stall angle, P010                                            8.9e-15  (tolerance 1e-06)
+  stall angle, P107                                            3.4e-08  (tolerance 1e-06)
+  w_max on the curve, F2a                                      1.1e-16  (tolerance 1e-12)
+  w_max on the curve, F2b                                      0.0e+00  (tolerance 1e-12)
+  w_max, F1                                                    1.1e-16  (tolerance 1e-12)
+  w_max, P004                                                  0.0e+00  (tolerance 1e-12)
+  w_min, D05 flywheel                                          1.8e-16  (tolerance 1e-12)
+  w_min, F1                                                    0.0e+00  (tolerance 1e-12)
+  whole curve, F2a                                             3.3e-14  (tolerance 1e-08)
+  whole curve, F2b                                             1.3e-12  (tolerance 1e-08)
+  whole curve, F3                                              1.3e-12  (tolerance 1e-08)
+  whole curve, P006                                            1.5e-14  (tolerance 1e-08)
+  work per turn, F7                                            1.9e-15  (tolerance 1e-10)
+
+  route pairs that differ beyond tolerance: 0
+
+================================================================================================
+14. Intermediate steps quoted in the specification
+================================================================================================
+  300 rev/min in rad/s (300 x 2 pi / 60)                     +31.4159265358979 rad/s
+  w_mid^2 at 300 rev/min                                     +986.960440108936 rad2/s2
+  F1: speed band w_mid C_s                                   +0.628318530717959 rad/s
+  F2b: w_max - w_min = dE / (I w_mid)                        +12.5663706143592 rad/s
+  F3: 2 dE_high / I                                          +766.773700699127 rad2/s2
+  F4: 60 rev/min in rad/s, squared                           +39.4784176043574 rad2/s2
+END
