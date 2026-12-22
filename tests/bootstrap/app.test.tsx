@@ -6,7 +6,6 @@ import { Link,MemoryRouter } from 'react-router-dom';
 import { App } from '../../src/app/App';
 import { RouteBoundary } from '../../src/app/RouteBoundary';
 import { topicRegistry } from '../../src/topic-registry';
-import { REVIEW_AUTHORIZED } from '../../scripts/generate-catalogue.mjs';
 const build={commit:'a'.repeat(40),buildId:'b'.repeat(64),lockSha256:'c'.repeat(64),catalogueSha256:'d'.repeat(64),mode:'production'} as const;
 beforeEach(()=>{
   localStorage.clear();
@@ -19,11 +18,10 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeTruthy();
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
-  // Production has no eligible topic; preview has exactly the owner-authorized draft reviews, derived from the generated registry.
+  // Pinned on purpose: production has no eligible topic, preview exactly these owner-authorized draft reviews.
   const preview=process.env.TOMM_BUILD_MODE==='preview';
-  expect(topicRegistry.map(x=>x.metadata.id).every(id=>REVIEW_AUTHORIZED.includes(id))).toBe(true);
-  expect(topicRegistry.length>0).toBe(preview);
-  expect(screen.getByTestId('registry-count').textContent).toBe(String(preview?topicRegistry.length:0));
+  expect(topicRegistry.map(x=>x.metadata.id)).toEqual(preview?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07']:[]);
+  expect(screen.getByTestId('registry-count').textContent).toBe(preview?'15':'0');
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
@@ -159,6 +157,6 @@ it('shows every open station on the plant map in preview and recovers in product
   window.location.hash='#/plant';
   const preview=process.env.TOMM_BUILD_MODE==='preview';
   render(<App build={{...build,mode:preview?'preview':'production'}}/>);
-  if(preview)expect(screen.getByRole('list',{name:'Plant stations'}).querySelectorAll('a')).toHaveLength(topicRegistry.filter(x=>x.metadata.plantVisit&&/^M0[1-8]$/.test(x.metadata.id)).length);
+  if(preview)expect(screen.getByRole('list',{name:'Plant stations'}).querySelectorAll('a')).toHaveLength(8);
   else expect(screen.getByRole('heading',{name:'Page not found'})).toBeTruthy();
 });
