@@ -70,6 +70,7 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
     shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 1.86488627401219 m
     bracket [0.35, 0.950221285621786] m; centre distance 0.938204556667697 m (secant on B 0.938204556667697); check length 3 m
     short formula centre distance 0.938230630408254 m (ok), 0.0260737405575195 mm from the exact
+    by hand: exact length at the short-formula centre distance 3.00005147669984 m (gamma there 9.19966423376044 deg, 2 cos gamma 1.97427440399199); one correction C + (L - L(C))/(2 cos gamma) gives 0.938204556677201 m, 9.50373113539627e-09 mm from the exact
     at that centre distance: gamma 9.19992212270519 deg; wrap on the driver 161.60015575459 deg, on the driven pulley 198.39984424541 deg
 
 ==== 3. SOLVED PROBLEMS (SSOT 3.4)
@@ -106,17 +107,20 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
     shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 1.86488627401219 m
     bracket [0.35, 1.05022128562179] m; centre distance 1.0393786063878 m (secant on B 1.0393786063878); check length 3.2 m
     short formula centre distance 1.03939770972321 m (ok), 0.0191033354033365 mm from the exact
+    by hand: exact length at the short-formula centre distance 3.20003780671195 m (gamma there 8.29757646863087 deg, 2 cos gamma 1.97906378849846); one correction C + (L - L(C))/(2 cos gamma) gives 1.03937860639154 m, 3.7345682102341e-09 mm from the exact
     at that centre distance: gamma 8.29773004975828 deg; wrap on the driver 163.404539900483 deg, on the driven pulley 196.595460099517 deg
   [P005 crossed] crossed drive, driver 0.2 m, driven 0.5 m, belt 3.2 m
     shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 2.19911485751286 m
     bracket [0.35, 1.05022128562179] m; centre distance 0.987522157240216 m (secant on B 0.987522157240216); check length 3.2 m
     short formula centre distance 0.98824257562623 m (ok), 0.720418386013444 mm from the exact
+    by hand: exact length at the short-formula centre distance 3.20134737600592 m (gamma there 20.7422200754204 deg, 2 cos gamma 1.87036661715942); one correction C + (L - L(C))/(2 cos gamma) gives 0.987522194929975 m, 3.76897588694192e-05 mm from the exact
     at that centre distance: gamma 20.758050444347 deg; wrap on the driver 221.516100888694 deg, on the driven pulley 221.516100888694 deg
   F05-P006 (practice, new): crossed, pulleys 250 and 350 mm, belt 3.000 m
   [P006] crossed drive, driver 0.25 m, driven 0.35 m, belt 3 m
     shortest belt that fits (pulleys touching, centres R + r = 0.3 m): 1.88495559215388 m
     bracket [0.3, 1.02876110196153] m; centre distance 0.982598007838634 m (secant on B 0.982598007838634); check length 3 m
     short formula centre distance 0.982982035429199 m (ok), 0.384027590565217 mm from the exact
+    by hand: exact length at the short-formula centre distance 3.00073139679554 m (gamma there 17.7698223640106 deg, 2 cos gamma 1.90458054022651); one correction C + (L - L(C))/(2 cos gamma) gives 0.982598015546559 m, 7.70792485393912e-06 mm from the exact
     at that centre distance: gamma 17.7769990546454 deg; wrap on the driver 215.553998109291 deg, on the driven pulley 215.553998109291 deg
 
 ==== 4. ASSESSMENT ITEMS (SSOT 3.5) and the values of their common slips
@@ -169,11 +173,14 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
     wrap on the driver 2.73887681200913 rad = 156.926081934369 deg; on the driven pulley 3.54430849517045 rad = 203.073918065631 deg; on the smaller pulley 156.926081934369 deg
     each straight span 0.489897948556636 m; arc on the driver 0.41083152180137 m, on the driven pulley 0.886077123792614 m
     exact length 2.27670454270725 m (B 2.27670454270725, C 2.2767045426996); short formula 2.27663706143592 m; short by 0.0674812713370443 mm (0.00296398896172982 %); estimate (R -/+ r)^4/(12 C^3) 0.0666666666666667 mm
+    slip: short formula with the open-drive term (R - r)^2/C: 2.27663706143592 m, short by 321.83617440129 mm
   [P107] open drive, driver 0.2 m, driven 0.4 m, belt 3 m
     shortest belt that fits (pulleys touching, centres R + r = 0.3 m): 1.576130602917 m
     bracket [0.3, 1.02876110196153] m; centre distance 1.02387379449008 m (secant on B 1.02387379449008); check length 3 m
     short formula centre distance 1.02387770624984 m (ok), 0.00391175975300584 mm from the exact
+    by hand: exact length at the short-formula centre distance 3.00000778611559 m (gamma there 5.60489434977897 deg, 2 cos gamma 1.9904381211474); one correction C + (L - L(C))/(2 cos gamma) gives 1.02387379449016 m, 7.19424519957101e-11 mm from the exact
     at that centre distance: gamma 5.6049158321204 deg; wrap on the driver 168.790168335759 deg, on the driven pulley 191.209831664241 deg
+    slip: diameters in place of radii in the short formula: 0.518985480338929 m
   [P108 (a)] crossed drive, driver 0.2 m, driven 0.3 m, belt 1.2 m
     shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.5707963267949 m
     belt too short: no centre distance (infeasible); short formula none (no-root)
@@ -181,6 +188,7 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
     shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.5707963267949 m
     bracket [0.25, 0.807300918301276] m; centre distance 0.766137835166895 m (secant on B 0.766137835166895); check length 2.4 m
     short formula centre distance 0.766532937609602 m (ok), 0.395102442707129 mm from the exact
+    by hand: exact length at the short-formula centre distance 2.40074697367561 m (gamma there 19.0348889278076 deg, 2 cos gamma 1.89064030637315); one correction C + (L - L(C))/(2 cos gamma) gives 0.766137847293855 m, 1.21269601027763e-05 mm from the exact
     at that centre distance: gamma 19.0450835008154 deg; wrap on the driver 218.090167001631 deg, on the driven pulley 218.090167001631 deg
   [P108 slip open] open drive, driver 0.2 m, driven 0.3 m, belt 1.2 m
     shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.29543190403312 m

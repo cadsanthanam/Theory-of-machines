@@ -387,6 +387,12 @@ def centre_case(tag, drive, d1, d2, L):
     P("    bracket [%s, %s] m; centre distance %s m (secant on B %s); check length %s m"
       % (F(lo), F(hi), F(C), F(Cb), F(Lx)))
     P("    short formula centre distance %s m (%s), %s mm from the exact" % (F(Cs), st, F(((Cs or 0) - C) * 1000)))
+    Lcs = a_length_at(drive, d1, d2, Cs)
+    gcs = a_gamma(drive, d1, d2, Cs)
+    C1 = Cs + (L - Lcs) / (2 * math.cos(gcs))
+    P("    by hand: exact length at the short-formula centre distance %s m (gamma there %s deg, 2 cos gamma %s); "
+      "one correction C + (L - L(C))/(2 cos gamma) gives %s m, %s mm from the exact"
+      % (F(Lcs), F(deg(gcs)), F(2 * math.cos(gcs)), F(C1), F((C1 - C) * 1000)))
     P("    at that centre distance: gamma %s deg; wrap on the driver %s deg, on the driven pulley %s deg"
       % (F(deg(g)), F(deg(w1)), F(deg(w2))))
     return C, Cs, Lmin
@@ -466,7 +472,11 @@ if __name__ == "__main__":
       % (F(q5["L"] - 2 * q5["g"] * 0.18), F(q5["L"] + PI * 0.42)))
     q6 = drive_case("P106", "crossed", 0.3, 0.5, 0.5)
     q6o = drive_case("P106 open, for the slip", "open", 0.3, 0.5, 0.5)
+    P("    slip: short formula with the open-drive term (R - r)^2/C: %s m, short by %s mm"
+      % (F(2 * 0.5 + PI * 0.4 + 0.1 ** 2 / 0.5), F((q6["L"] - (2 * 0.5 + PI * 0.4 + 0.1 ** 2 / 0.5)) * 1000)))
     q7 = centre_case("P107", "open", 0.2, 0.4, 3.0)
+    bq = 3.0 - PI * 0.6
+    P("    slip: diameters in place of radii in the short formula: %s m" % F((bq + math.sqrt(bq * bq - 8 * 0.2 ** 2)) / 4))
     q8a = centre_case("P108 (a)", "crossed", 0.2, 0.3, 1.2)
     q8b = centre_case("P108 (b)", "crossed", 0.2, 0.3, 2.4)
     P("    slip in (a): the open-drive shortest belt %s m" % F(centre_case("P108 slip open", "open", 0.2, 0.3, 1.2)[2]))
