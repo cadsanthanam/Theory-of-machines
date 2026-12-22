@@ -35,7 +35,7 @@
 .try-drive .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-drive .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-drive .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -45,7 +45,7 @@
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-drive .plant-panel-bar,.try-drive .plant-reopen{display:none}
 .drive-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:drive/inline-size}
@@ -86,5 +86,9 @@
 .try-drive .drive-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-drive .drive-found{font-size:13px;font-weight:600}
 .drive-rule-note{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
 .drive-pin{background:#fff}
-
-
+/* The parts drawn apart (display only): the tag on the stage, the line under it, and the control in More. The still-image view has nothing to draw apart. */
+.drive-apart-tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#f59e0b;color:#0f172a;border-radius:999px;padding:4px 12px;font-size:13px;line-height:18px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.3)}
+.try-drive .drive-apart-note{margin:4px 0 0;font-size:15px;line-height:22px}
+.try-drive .drive-apart-note:empty{margin:0} /* stays in the page while empty, so a screen reader hears it fill */
+.try-drive .drive-apart p{margin:6px 0;font-size:14px;line-height:20px}
+.try-drive:has([data-rung="poster"]) .drive-apart{display:none}

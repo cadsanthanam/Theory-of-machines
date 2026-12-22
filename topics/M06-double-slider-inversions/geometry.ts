@@ -1,7 +1,7 @@
 // Part shapes of the drive line's moving parts, built in code (chapter SSOT R3): a hub with a tongue and an index mark (input and output), the middle disc with a groove
 // across each face, shafts, and the circle drawn on request. Units: 1 unit = 100 mm in the scene. Parts lie in the xy plane and are thick along z; the scene turns and places them.
 import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, RingGeometry, Shape, SphereGeometry, Vector2 } from 'three';
-import { DRIVE } from './driveView';
+import { DRIVE, GRIP } from './driveView';
 
 function extrude(shape: Shape | Shape[], depth: number): ExtrudeGeometry {
   const b = Math.min(0.03, depth / 6), g = new ExtrudeGeometry(shape, { depth: depth - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 2, curveSegments: 40 });
@@ -39,6 +39,16 @@ export function shaftGeometry(z0: number, z1: number, radius: number): CylinderG
 }
 /** The index mark on a hub's rim: a small block at local +x, the same on both hubs, so the learner can compare their angles by eye. */
 export const markGeometry = (): BoxGeometry => new BoxGeometry(0.7, 0.5, 0.3);
+/** The turning bar through the input hub: a flat bar with round ends along local y, square to the tongue, centred on z = 0. */
+export function gripBarGeometry(): ExtrudeGeometry {
+  const w = GRIP.barWidth / 2, s = new Shape();
+  s.absarc(0, GRIP.r, w, 0, Math.PI, false); s.absarc(0, -GRIP.r, w, Math.PI, 2 * Math.PI, false); s.closePath();
+  return extrude(s, GRIP.barDepth);
+}
+/** The pin that carries a knob: from the bar forward to the middle of the knob. */
+export const gripPinGeometry = (): CylinderGeometry => shaftGeometry(DRIVE.inHubZ, GRIP.z, 0.17);
+/** A round knob at the end of the turning bar. */
+export const gripKnobGeometry = (): SphereGeometry => new SphereGeometry(GRIP.radius, 28, 20);
 /** The path of the disc centre, shown on request: a flat ring of diameter `d` (scene units). */
 export const circleGeometry = (d: number): RingGeometry => new RingGeometry(Math.max(d / 2 - 0.06, 0.01), d / 2 + 0.06, 96);
 /** The disc centre, shown with the circle. */
