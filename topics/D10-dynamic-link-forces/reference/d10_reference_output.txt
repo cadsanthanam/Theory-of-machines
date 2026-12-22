@@ -1,0 +1,656 @@
+D10 Dynamic link forces: topic-local reference (revision 0.2 of the topic specification)
+Python standard library only; g = 9.80665 m/s^2; SI units unless a label says otherwise
+
+==============================================================================
+1. CONSUMED KINEMATICS AGAINST THE PUBLISHED K01 AND K05 FIXTURES (D10-F1)
+==============================================================================
+  preset 30/60/70/80 mm, crank 90 deg, 10 rad/s              
+  w3, w4 rad/s (K01-F4: -2.168, +3.606)                      -2.16795364043204, 3.60554905146422
+  al3, al4 rad/s^2 (K05-F4: +31, +26.2)                      30.9843965453684, 26.1731443021215
+  |vB| m/s (K01-F4: 0.2524); |aB| m/s^2 (K05-F4: 2.05)       0.252388433602495; 2.04566908904105
+  aA (m/s^2) (K05-F4: |aA| 3)                                (-1.83697019872103e-16, -3)
+  aG3 = (aA + aB)/2 against the rigid-body form (m/s^2)      (-0.632158637464132, -2.3040932548803) ; (-0.632158637464132, -2.3040932548803)
+  aG4 = aB/2 against the rigid-body form (m/s^2)             (-0.632158637464132, -0.804093254880302) ; (-0.632158637464132, -0.804093254880302)
+  K01-F4 and K05-F4 printed digits reproduced                yes
+
+==============================================================================
+2. PRESET (D10-F2, D10-P001): coupler 0.20 kg, rocker 0.24 kg, slender bars, crank 0.15 kg at O2
+==============================================================================
+  I3 = m3 b^2/12; I4 = m4 c^2/12 (kg m^2)                    6e-05; 9.8e-05
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -1.02598725664316
+  coupler about A: (B-A) x F43 (N m)                         -0.755173078027428
+  F12 frame on crank at O2 (N); size                         (-30.4312647615159, -42.7965078257153); 52.5128837244917
+  F32 coupler on crank at A (N); size                        (30.4312647615159, 42.7965078257153); 52.5128837244917
+  F43 rocker on coupler at B (N); size                       (17.7880920122332, -3.28535727189076); 18.0889410922707
+  F14 frame on rocker at O4 (N); size                        (2.61628471309406, -22.583595389018); 22.7346371511587
+  T driving torque on crank (N m, + ccw)                     0.912937942845476
+  T by power balance (N m)                                   0.912937942845476
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 65.3801032147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  worked steps (P001):
+    step 2 weight + inertia force at G3, G4 (N)              (12.6431727492826, 46.0818650976061); (15.1718072991392, 19.2982381171273)
+    step 3 rocker about O4: (G4-O4) x P4 + C4 (N m)          -1.02598725664316
+    step 3 coupler about A: -((G3-A) x P3 + C3) (N m)        -0.755173078027428
+    step 4 u = B - O4; w = B - A (m)                         (-0.0300400468294576, 0.0632265417881129); (0.0499599531705424, 0.0332265417881129)
+
+==============================================================================
+3. SLOW-TURNING LIMIT WITH A LOAD (D10-F3, D10-A001, D10-P005): M4 = -1.5 N m
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.216795364043204, 0.360554905146422
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0263983198885747, -0.00541554311759458); (-0.0113983198885747, -0.00541554311759458)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-18.0277452573211, -11.9895955285046); 21.650635094611
+  F32 coupler on crank at A (N); size                        (18.0277452573211, 11.9895955285046); 21.650635094611
+  F43 rocker on coupler at B (N); size                       (18.0277452573211, 11.9895955285046); 21.650635094611
+  F14 frame on rocker at O4 (N); size                        (18.0277452573211, 11.9895955285046); 21.650635094611
+  T driving torque on crank (N m, + ccw)                     0.540832357719632
+  T by virtual work (N m)                                    0.540832357719632
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  the same with every mass and inertia zero (the chapter's route):
+    T; |F12| |F32| |F43| |F14| (N m; N)                      0.540832357719632; 21.650635094611, 21.650635094611, 21.650635094611, 21.650635094611
+  T = -M4 (w4/w2) (N m)                                      0.540832357719632
+  pin force = |M4| / (c sin(angle between coupler and rocker)) (N) 21.650635094611
+  sin of the angle between coupler and rocker at B           0.989743318610787
+
+==============================================================================
+4. INERTIA AND LOAD TOGETHER (D10-F4): preset at 100 rad/s with M4 = -1.5 N m
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -2.52598725664316
+  coupler about A: (B-A) x F43 (N m)                         -0.755173078027428
+  F12 frame on crank at O2 (N); size                         (-48.4590100188369, -54.7861033542199); 73.1422776015691
+  F32 coupler on crank at A (N); size                        (48.4590100188369, 54.7861033542199); 73.1422776015691
+  F43 rocker on coupler at B (N); size                       (35.8158372695543, 8.70423825661384); 36.8583499759158
+  F14 frame on rocker at O4 (N); size                        (20.6440299704151, -10.5939998605134); 23.2036377851396
+  T driving torque on crank (N m, + ccw)                     1.45377030056511
+  T by power balance (N m)                                   1.45377030056511
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 0; -54.0832357719632
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 65.3801032147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+
+==============================================================================
+5. SPEED SQUARED (D10-F5, D10-A002, D10-P107): preset, no load
+==============================================================================
+  10 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)         0.00912937942845476; 0.525128837244917; 0.180889410922707; 0.227346371511587
+  50 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)         0.228234485711369; 13.1282209311229; 4.52223527306768; 5.68365928778967
+  100 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)        0.912937942845476; 52.5128837244917; 18.0889410922707; 22.7346371511587
+  150 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)        2.05411037140232; 118.153988380106; 40.7001174576092; 51.1529335901071
+  -100 rad/s (crank reversed): T (N m); |F32| (N)            0.912937942845476; 52.5128837244917
+    power T w2 at +100 and -100 rad/s (W)                    91.2937942845476; -91.2937942845476
+
+==============================================================================
+6. ONE TURN AT 100 rad/s (D10-F6, D10-A003, D10-P108)
+==============================================================================
+  mean T over a turn, no load, 3600 equal steps (N m)        4.75668886994956e-16
+  mean T over a turn, no load, 1440 equal steps (N m)        1.23512311489549e-16
+  greatest T (N m) at crank angle (deg): golden              1.80802254943937 at 329.124772557037
+  greatest T (N m) at crank angle (deg): slope               1.80802254943937 at 329.124772702646
+  least T (N m) at crank angle (deg): golden                 -2.95355554824488 at 15.1358160879747
+  least T (N m) at crank angle (deg): slope                  -2.95355554824488 at 15.1358160391683
+  T at 15 deg and at 330 deg, no load (N m)                  -2.95343014106761; 1.80613452361063
+  grid of 360 intervals: greatest T at deg; least T at deg (N m) 1.80798524348364 at 329; -2.95343014106761 at 15
+  grid of 3600 intervals: greatest T at deg; least T at deg (N m) 1.8080210746861 at 329.1; -2.95354683406805 at 15.1
+  mean T over a turn with M4 = -1.5 N m, 3600 steps (N m)    5.3537421409702e-17
+  mean T over a turn, slow-turning limit, M4 = -1.5 N m (N m) 2.44557460702153e-17
+  largest and least T over a turn, slow-turning limit (N m)  0.650824087964315; -0.913874857051938
+  rocker swing over a turn (deg)                             51.6116604020507
+  work of the load on one swing |M4| x swing (J)             1.35119010965545
+  T over a turn, no load, every 30 deg (N m):
+   0: -1.48380290658834; 30: -1.79989700437993; 60: 0.952083603583455; 90: 0.912937942845476; 120: 0.123587136905978; 150: -0.610475157977571; 180: -0.793558254483486; 210: -0.409623946825432; 240: -0.0216506350946112; 270: 0.338088343299269; 300: 0.991041412867225; 330: 1.80613452361063
+
+==============================================================================
+7. ROCKER AT A STOP (D10-F7): extended stop, cos(theta2) = 2/3
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 48.1896851042214 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.02, 0.0223606797749979)
+  B (m)                                                      (0.06, 0.0670820393249937)
+  G3, G4 (m)                                                 (0.04, 0.0447213595499958); (0.07, 0.0335410196624968)
+  w3, w4 (rad/s)                                             -50, 0
+  vG3, vG4 (m/s)                                             (-1.11803398874989, 1); (0, 0)
+  al3, al4 (rad/s^2)                                         4611.89020359332, 7546.72942406179
+  aG3 (m/s^2); size                                          (-353.125, -187.270693115607); 399.709367071876
+  aG4 (m/s^2); size                                          (-253.125, -75.4672942406179); 264.135529842163
+  inertia force of coupler -m3 aG3 (N); size                 (70.625, 37.4541386231215); 79.9418734143753
+  inertia couple of coupler -I3 al3 (N m)                    -0.276713412215599
+  inertia force of rocker -m4 aG4 (N); size                  (60.75, 18.1121506177483); 63.3925271621191
+  inertia couple of rocker -I4 al4 (N m)                     -0.739579483558056
+  rocker about O4: (B-O4) x F43 (N m)                        -2.95831793423222
+  coupler about A: (B-A) x F43 (N m)                         1.1068536488624
+  F12 frame on crank at O2 (N); size                         (-97.5125, -95.1866187171942); 136.268778665777
+  F32 coupler on crank at A (N); size                        (97.5125, 95.1866187171942); 136.268778665777
+  F43 rocker on coupler at B (N); size                       (26.8875, 57.7324800940727); 63.6865520660563
+  F14 frame on rocker at O4 (N); size                        (-33.8625, 39.6203294763244); 52.1194725036862
+  T driving torque on crank (N m, + ccw)                     0.2767134122156
+  T by power balance (N m)                                   0.276713412215599
+    rate of kinetic energy; weight power; load power (W)     27.6713412215599; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (131.375, 55.5662892408698)
+  determinant of the 9 x 9 system                            -0.00357770876399966
+  w4 at the stop (rad/s)                                     0
+  the same stop, slow-turning limit with M4 = -1.5 N m:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 48.1896851042214 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.02, 0.0223606797749979)
+  B (m)                                                      (0.06, 0.0670820393249937)
+  G3, G4 (m)                                                 (0.04, 0.0447213595499958); (0.07, 0.0335410196624968)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.5, 0
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0111803398874989, 0.01); (0, 0)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-16.7705098312484, -18.75); 25.1557647468726
+  F32 coupler on crank at A (N); size                        (16.7705098312484, 18.75); 25.1557647468726
+  F43 rocker on coupler at B (N); size                       (16.7705098312484, 18.75); 25.1557647468726
+  F14 frame on rocker at O4 (N); size                        (16.7705098312484, 18.75); 25.1557647468726
+  T driving torque on crank (N m, + ccw)                     5.55111512312578e-17
+  T by virtual work (N m)                                    0
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00357770876399966
+  folded stop 240 deg, slow-turning limit with M4 = -1.5 N m:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 240 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (-0.015, -0.0259807621135332)
+  B (m)                                                      (0.015, 0.0259807621135332)
+  G3, G4 (m)                                                 (-6.93889390390723e-18, 3.46944695195361e-18); (0.0475, 0.0129903810567666)
+  w3, w4 (rad/s) per rad/s of crank speed                    0.5, 5.30287619362453e-17
+  vG3, vG4 (m/s) per rad/s of crank speed                    (0.0129903810567666, -0.00750000000000001); (-6.88863824520386e-19, -1.72343476292797e-18)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-10.8253175473055, -18.75); 21.650635094611
+  F32 coupler on crank at A (N); size                        (10.8253175473055, 18.75); 21.650635094611
+  F43 rocker on coupler at B (N); size                       (10.8253175473055, 18.75); 21.650635094611
+  F14 frame on rocker at O4 (N); size                        (10.8253175473055, 18.75); 21.650635094611
+  T driving torque on crank (N m, + ccw)                     1.62630325872826e-16
+  T by virtual work (N m)                                    7.9543142904368e-17
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+
+==============================================================================
+8. D10-P002 (plan D10-W2): vertical plane, 10 rad/s, crank 0.15 kg at O2, no load (D10-F8)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 10 rad/s, vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -2.16795364043204, 3.60554905146422
+  vG3, vG4 (m/s)                                             (-0.263983198885747, -0.0541554311759458); (-0.113983198885747, -0.0541554311759458)
+  al3, al4 (rad/s^2)                                         30.9843965453684, 26.1731443021215
+  aG3 (m/s^2); size                                          (-0.632158637464132, -2.3040932548803); 2.38924052161046
+  aG4 (m/s^2); size                                          (-0.632158637464132, -0.804093254880302); 1.02283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (0.126431727492826, 0.46081865097606); 0.477848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.00185906379272211
+  inertia force of rocker -m4 aG4 (N); size                  (0.151718072991392, 0.192982381171273); 0.245480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.00256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        0.0250911944623805
+  coupler about A: (B-A) x F43 (N m)                         0.0414422466957156
+  F12 frame on crank at O2 (N); size                         (0.474609612459171, 2.54173019362525); 2.58566174536131
+  F32 coupler on crank at A (N); size                        (-0.474609612459171, -1.07073269362525); 1.17120569732077
+  F43 rocker on coupler at B (N); size                       (-0.601041339951998, 0.429778655398689); 0.738891321486183
+  F14 frame on rocker at O4 (N); size                        (-0.75275941294339, 2.59039227422742); 2.69755053115821
+  T driving torque on crank (N m, + ccw)                     -0.0142382883737751
+  T by power balance (N m)                                   -0.0142382883737752
+    rate of kinetic energy; weight power; load power (W)     0.0912937942845476; 0.233676678022299; 0
+  force of the links on the frame -(F12 + F14) (N)           (0.278149800484218, -5.13212246785267)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  the same at 100 rad/s:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -0.990636189614353
+  coupler about A: (B-A) x F43 (N m)                         -0.706179100551438
+  F12 frame on crank at O2 (N); size                         (-29.6523425014415, -39.8268125538329); 49.6531611684587
+  F32 coupler on crank at A (N); size                        (29.6523425014415, 41.2978100538329); 50.8406385784567
+  F43 rocker on coupler at B (N); size                       (17.0091697521589, -2.82272504377316); 17.2417989876492
+  F14 frame on rocker at O4 (N); size                        (1.83736245301973, -19.7673671609004); 19.8525742728144
+  T driving torque on crank (N m, + ccw)                     0.889570275043246
+  T by power balance (N m)                                   0.889570275043246
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 2.33676678022299; 0
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 59.5941797147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  weight alone (slow-turning limit, vertical):
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, slow-turning limit (w2 -> 0), vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.216795364043204, 0.360554905146422
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0263983198885747, -0.00541554311759458); (-0.0113983198885747, -0.00541554311759458)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        0.0353510670288121
+  coupler about A: (B-A) x F43 (N m)                         0.0489939774759899
+  F12 frame on crank at O2 (N); size                         (0.77892226007433, 2.9696952718824); 3.07014818780462
+  F32 coupler on crank at A (N); size                        (-0.77892226007433, -1.4986977718824); 1.68902779689518
+  F43 rocker on coupler at B (N); size                       (-0.77892226007433, 0.462632228117597); 0.905951690617305
+  F14 frame on rocker at O4 (N); size                        (-0.77892226007433, 2.8162282281176); 2.92196189572788
+  T driving torque on crank (N m, + ccw)                     -0.0233676678022299
+  T by virtual work (N m)                                    -0.0233676678022299
+  force of the links on the frame -(F12 + F14) (N)           (0, -5.7859235)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  weight alone T; inertia alone at 10 rad/s T (N m)          -0.0233676678022299; 0.00912937942845476
+  ratio |weight T / inertia T| at 10 and at 100 rad/s        2.55961185372543; 0.0255961185372543
+  speed at which weight and inertia T are equal in size (rad/s) 15.9987869969115
+
+==============================================================================
+9. D10-P003 (plan D10-P1): preset at crank 180 deg, 100 rad/s (D10-F9)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 180 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (-0.03, 3.67394039744206e-18)
+  B (m)                                                      (0.0190909090909091, 0.0344975744745641)
+  G3, G4 (m)                                                 (-0.00545454545454545, 0.0172487872372821); (0.0495454545454545, 0.0172487872372821)
+  w3, w4 (rad/s)                                             27.2727272727273, 27.2727272727273
+  vG3, vG4 (m/s)                                             (-0.470421470107693, -2.33057851239669); (-0.470421470107693, -0.830578512396694)
+  al3, al4 (rad/s^2)                                         3502.0264996906, -2822.52882064616
+  aG3 (m/s^2); size                                          (221.337340345605, 73.1291558076504); 233.105323106114
+  aG4 (m/s^2); size                                          (71.3373403456048, 73.1291558076504); 102.161096101815
+  inertia force of coupler -m3 aG3 (N); size                 (-44.267468069121, -14.6258311615301); 46.6210646212228
+  inertia couple of coupler -I3 al3 (N m)                    -0.210121589981436
+  inertia force of rocker -m4 aG4 (N); size                  (-17.1209616829452, -17.5509973938361); 24.5186630644356
+  inertia couple of rocker -I4 al4 (N m)                     0.276607824423323
+  rocker about O4: (B-O4) x F43 (N m)                        1.10643129769329
+  coupler about A: (B-A) x F43 (N m)                         -0.19444087431118
+  F12 frame on crank at O2 (N); size                         (55.4599549211119, 26.4519418161162); 61.445193674485
+  F32 coupler on crank at A (N); size                        (-55.4599549211119, -26.4519418161162); 61.445193674485
+  F43 rocker on coupler at B (N); size                       (-11.192486851991, -11.8261106545861); 16.2827717280108
+  F14 frame on rocker at O4 (N); size                        (5.92847483095417, 5.72488673924998); 8.24142839552085
+  T driving torque on crank (N m, + ccw)                     -0.793558254483486
+  T by power balance (N m)                                   -0.793558254483486
+    rate of kinetic energy; weight power; load power (W)     -79.3558254483486; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (-61.3884297520661, -32.1768285553662)
+  determinant of the 9 x 9 system                            -0.00379473319220206
+
+==============================================================================
+10. D10-P004 (plan D10-P2): 50/120/100/150 mm at 45 deg, 40 rad/s, M4 = -3 N m (D10-F10)
+==============================================================================
+  inputs: 0.05/0.12/0.1/0.15 m, crank 45 deg, w2 40 rad/s, horizontal plane, M4 -3 N m
+          m2 0 kg at O2; m3 0.4 kg, I3 0.00048 kg m^2; m4 0.3 kg, I4 0.00025 kg m^2
+  A (m)                                                      (0.0353553390593274, 0.0353553390593274)
+  B (m)                                                      (0.136992844096685, 0.0991504608930632)
+  G3, G4 (m)                                                 (0.086174091578006, 0.0672528999761953); (0.143496422048342, 0.0495752304465316)
+  w3, w4 (rad/s)                                             -14.5422146544447, 4.90659551532647
+  vG3, vG4 (m/s)                                             (-0.950352384566776, 0.675196354775368); (-0.243245603380228, -0.0319104264111799)
+  al3, al4 (rad/s^2)                                         521.70431002851, 1126.14473348213
+  aG3 (m/s^2); size                                          (-83.9565843708652, -36.8017490931801); 91.6682976581304
+  aG4 (m/s^2); size                                          (-55.6723131234033, -8.51747784571816); 56.3201018941067
+  inertia force of coupler -m3 aG3 (N); size                 (33.5826337483461, 14.720699637272); 36.6673190632522
+  inertia couple of coupler -I3 al3 (N m)                    -0.250418068813685
+  inertia force of rocker -m4 aG4 (N); size                  (16.701693937021, 2.55524335371545); 16.896030568232
+  inertia couple of rocker -I4 al4 (N m)                     -0.281536183370533
+  rocker about O4: (B-O4) x F43 (N m)                        -4.12614473348213
+  coupler about A: (B-A) x F43 (N m)                         0.573534582782089
+  F12 frame on crank at O2 (N); size                         (-71.3476932163286, -44.0677517073124); 83.8597642962861
+  F32 coupler on crank at A (N); size                        (71.3476932163286, 44.0677517073124); 83.8597642962861
+  F43 rocker on coupler at B (N); size                       (37.7650594679825, 29.3470520700403); 47.8272849095776
+  F14 frame on rocker at O4 (N); size                        (21.0633655309615, 26.7918087163249); 34.0802931587015
+  T driving torque on crank (N m, + ccw)                     0.964491581569887
+  T by power balance (N m)                                   0.964491581569887
+    rate of kinetic energy; weight power; load power (W)     23.8598767168161; 0; -14.7197865459794
+  force of the links on the frame -(F12 + F14) (N)           (50.2843276853671, 17.2759429909875)
+  determinant of the 9 x 9 system                            -0.0109071985640374
+
+==============================================================================
+11. D10-P006 (new practice): preset at 50 rad/s with M4 = -1.5 N m, by superposition (D10-F11)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 50 rad/s, horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -10.8397682021602, 18.0277452573211
+  vG3, vG4 (m/s)                                             (-1.31991599442873, -0.270777155879729); (-0.569915994428733, -0.270777155879729)
+  al3, al4 (rad/s^2)                                         774.60991363421, 654.328607553038
+  aG3 (m/s^2); size                                          (-15.8039659366033, -57.6023313720076); 59.7310130402614
+  aG4 (m/s^2); size                                          (-15.8039659366033, -20.1023313720076); 25.5708636130131
+  inertia force of coupler -m3 aG3 (N); size                 (3.16079318732066, 11.5204662744015); 11.9462026080523
+  inertia couple of coupler -I3 al3 (N m)                    -0.0464765948180526
+  inertia force of rocker -m4 aG4 (N); size                  (3.79295182478479, 4.82455952928181); 6.13700726712314
+  inertia couple of rocker -I4 al4 (N m)                     -0.0641242035401978
+  rocker about O4: (B-O4) x F43 (N m)                        -1.75649681416079
+  coupler about A: (B-A) x F43 (N m)                         -0.188793269506857
+  F12 frame on crank at O2 (N); size                         (-25.6355614477, -22.6887224849334); 34.2339033523367
+  F32 coupler on crank at A (N); size                        (25.6355614477, 22.6887224849334); 34.2339033523367
+  F43 rocker on coupler at B (N); size                       (22.4747682603794, 11.1682562105319); 25.0967160230545
+  F14 frame on rocker at O4 (N); size                        (18.6818164355946, 6.34369668125009); 19.7294894236256
+  T driving torque on crank (N m, + ccw)                     0.769066843431001
+  T by power balance (N m)                                   0.769066843431001
+    rate of kinetic energy; weight power; load power (W)     11.4117242855685; 0; -27.0416178859816
+  force of the links on the frame -(F12 + F14) (N)           (6.95374501210545, 16.3450258036833)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  F12 by superposition (N); size                             (-25.6355614477, -22.6887224849334); 34.2339033523367
+  F32 by superposition (N); size                             (25.6355614477, 22.6887224849334); 34.2339033523367
+  F43 by superposition (N); size                             (22.4747682603794, 11.1682562105319); 25.0967160230545
+  F14 by superposition (N); size                             (18.6818164355946, 6.34369668125009); 19.7294894236256
+  T by superposition (N m)                                   0.769066843431001
+
+==============================================================================
+12. STARTER HAND-CHECK (D10-F0)
+==============================================================================
+  Newton-Euler: net force m aG (N); net moment about G I al (N m) (6, 0); 0.4
+  momentum route: d(m vG)/dt (N); d(I w)/dt (N m)            (6, 0); 0.4
+  stated: net force (6, 0) N, moment 0.4 N m                 correct
+
+==============================================================================
+13. SINGULAR, INFEASIBLE AND RANK (D10-F12 to D10-F14)
+==============================================================================
+  det(9 x 9) / ((B - A) x (B - O4)) at 0, 37, 90, 150, 210, 300 deg -1; -1; -1; -1; -1; -1
+  preset: least |sin(coupler - rocker angle)| over a turn    0.699854212223765
+  K01-F18 pose 40/30/50/60 mm at acos(-1/4) deg; |O4 - A| (m) 104.47751218593; 0.08
+    b + c (m): the circles touch, coupler and rocker in one line 0.08
+    height of B above the line A-O4 squared (m^2)            2.16840434497101e-19
+  K01-F19 50/40/30/100 mm at 90 deg: |O4 - A| and b + c (m)  0.111803398874989; 0.07
+    route angle returns                                      no assembly
+
+==============================================================================
+14. ZERO CASES (D10-F15, D10-F16)
+==============================================================================
+  all masses, inertias and load zero, horizontal: T; |F12| (N m; N) 0; 0
+  preset masses, slow-turning limit, no load, horizontal: T; |F12| 0; 0
+
+==============================================================================
+15. ASSESSMENT ANSWERS (D10-F17 to D10-F24)
+==============================================================================
+  P101 I_G (kg m^2); inertia force (N); size; inertia couple (N m) 0.0002025; (12, -7.5); 14.1509716980849; 0.30375
+  P102 I_G (kg m^2); inertia couple (N m); inertia force (N); size 0.000208333333333333; -0.166666666666667; (-1.25, 30); 30.0260303736608
+P103: 40/100/90/110 mm, crank 60 deg, 60 rad/s, horizontal, coupler 0.30 kg, rocker 0.25 kg, no load
+  inputs: 0.04/0.1/0.09/0.11 m, crank 60 deg, w2 60 rad/s, horizontal plane, M4 0 N m
+          m2 0 kg at O2; m3 0.3 kg, I3 0.00025 kg m^2; m4 0.25 kg, I4 0.00016875 kg m^2
+  A (m)                                                      (0.02, 0.0346410161513775)
+  B (m)                                                      (0.103437697488705, 0.0897604377537802)
+  G3, G4 (m)                                                 (0.0617188487443523, 0.0622007269525789); (0.106718848744352, 0.0448802188768901)
+  w3, w4 (rad/s)                                             -15.4566608156095, 13.66413528849
+  vG3, vG4 (m/s)                                             (-1.6524798670522, 0.555165905340831); (-0.613249382510869, -0.0448340946591687)
+  al3, al4 (rad/s^2)                                         1306.84443695838, 1840.36214238941
+  aG3 (m/s^2); size                                          (-117.983236628219, -76.7718581550385); 140.762077030171
+  aG4 (m/s^2); size                                          (-81.9832366282191, -14.4180290825589); 83.2413998600701
+  inertia force of coupler -m3 aG3 (N); size                 (35.3949709884657, 23.0315574465116); 42.2286231090512
+  inertia couple of coupler -I3 al3 (N m)                    -0.326711109239595
+  inertia force of rocker -m4 aG4 (N); size                  (20.4958091570548, 3.60450727063973); 20.8103499650175
+  inertia couple of rocker -I4 al4 (N m)                     -0.310561111528212
+  rocker about O4: (B-O4) x F43 (N m)                        -1.24224444611285
+  coupler about A: (B-A) x F43 (N m)                         0.341336212040745
+  F12 frame on crank at O2 (N); size                         (-48.31161663272, -35.6552788661711); 60.0442437931509
+  F32 coupler on crank at A (N); size                        (48.31161663272, 35.6552788661711); 60.0442437931509
+  F43 rocker on coupler at B (N); size                       (12.9166456442543, 12.6237214196596); 18.0609544925069
+  F14 frame on rocker at O4 (N); size                        (-7.57916351280047, 9.01921414901983); 11.7809143711193
+  T driving torque on crank (N m, + ccw)                     0.960457914749793
+  T by power balance (N m)                                   0.960457914749793
+    rate of kinetic energy; weight power; load power (W)     57.6274748849876; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (55.8907801455205, 26.6360647171513)
+  determinant of the 9 x 9 system                            -0.00785111457055621
+  P103 F43 from givens rounded to 4 figures; relative change 18.0596064191796; -7.46402039735986e-05
+  P103 T from givens rounded to 4 figures; relative change   0.960307615609067; -0.000156486961497938
+P104: 45/110/85/120 mm, crank 200 deg, 6 rad/s, vertical, crank 0.20 kg at O2, coupler 0.35 kg, rocker 0.28 kg
+  inputs: 0.045/0.11/0.085/0.12 m, crank 200 deg, w2 6 rad/s, vertical plane, M4 0 N m
+          m2 0.2 kg at O2; m3 0.35 kg, I3 0.000352916666666667 kg m^2; m4 0.28 kg, I4 0.000168583333333333 kg m^2
+  A (m)                                                      (-0.0422861679353659, -0.0153909064496551)
+  B (m)                                                      (0.0487508696485239, 0.04635257731948)
+  G3, G4 (m)                                                 (0.00323235085657901, 0.0154808354349124); (0.0843754348242619, 0.02317628865974)
+  w3, w4 (rad/s)                                             2.12786070836085, 0.842155855599482
+  vG3, vG4 (m/s)                                             (0.0266546721431014, -0.156859939972031); (-0.0195180472058639, -0.0300014361659332)
+  al3, al4 (rad/s^2)                                         7.10590471516795, -13.3936514801323
+  aG3 (m/s^2); size                                          (1.09683204089162, 0.7377420884446); 1.321856238397
+  aG4 (m/s^2); size                                          (0.335681018055034, 0.460705772350808); 0.570027678766407
+  inertia force of coupler -m3 aG3 (N); size                 (-0.383891214312067, -0.25820973095561); 0.462649683438951
+  inertia couple of coupler -I3 al3 (N m)                    -0.00250779220572802
+  inertia force of rocker -m4 aG4 (N); size                  (-0.0939906850554096, -0.128997616258226); 0.159607750054594
+  inertia couple of rocker -I4 al4 (N m)                     0.00225794641202564
+  rocker about O4: (B-O4) x F43 (N m)                        0.106851925430685
+  coupler about A: (B-A) x F43 (N m)                         0.158644190025358
+  F12 frame on crank at O2 (N); size                         (2.82394394211203, 5.5641355313905); 6.23973265451922
+  F32 coupler on crank at A (N); size                        (-2.82394394211203, -3.6028055313905); 4.57764864151993
+  F43 rocker on coupler at B (N); size                       (-2.44005272779996, 0.0877316995651061); 2.44162940790625
+  F14 frame on rocker at O4 (N); size                        (-2.34606204274455, 2.96259131582333); 3.77901500565935
+  T driving torque on crank (N m, + ccw)                     -0.108885782706727
+  T by power balance (N m)                                   -0.108885782706727
+    rate of kinetic energy; weight power; load power (W)     -0.0325402071125526; 0.620774489127812; 0
+  force of the links on the frame -(F12 + F14) (N)           (-0.477881899367476, -8.52672684721384)
+  determinant of the 9 x 9 system                            -0.00861897084696501
+  P104 F12 from givens rounded to 4 figures; relative change 6.2396480401018; -1.35605837788701e-05
+  P104 T from givens rounded to 4 figures; relative change   -0.108892797150146; 6.44201955833951e-05
+  P104 weight alone: T (N m); share of T from weight         -0.103462414854635; 0.950192139714885
+P105: preset at 300 deg, 100 rad/s, M4 = +1.0 N m (resisting: the rocker turns clockwise)
+  inputs: 0.03/0.06/0.07/0.08 m, crank 300 deg, w2 100 rad/s, horizontal plane, M4 1 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.015, -0.0259807621135332)
+  B (m)                                                      (0.0187571305406266, 0.0339014887635063)
+  G3, G4 (m)                                                 (0.0168785652703133, 0.00396036332498658); (0.0493785652703133, 0.0169507443817532)
+  w3, w4 (rad/s)                                             28.5293862911431, -26.2428694593734
+  vG3, vG4 (m/s)                                             (1.74387427772621, 1.55359431426989); (0.444836172049556, 0.803594314269893)
+  al3, al4 (rad/s^2)                                         -5245.11214335005, -3505.85943025744
+  aG3 (m/s^2); size                                          (5.51554772833225, 225.584478688847); 225.651896274023
+  aG4 (m/s^2); size                                          (80.5155477283321, 95.680668121181); 125.050164646469
+  inertia force of coupler -m3 aG3 (N); size                 (-1.10310954566645, -45.1168957377693); 45.1303792548045
+  inertia couple of coupler -I3 al3 (N m)                    0.314706728601003
+  inertia force of rocker -m4 aG4 (N); size                  (-19.3237314547997, -22.9633603490834); 30.0120395151525
+  inertia couple of rocker -I4 al4 (N m)                     0.343574224165229
+  rocker about O4: (B-O4) x F43 (N m)                        2.37429689666092
+  coupler about A: (B-A) x F43 (N m)                         -0.26298003644291
+  F12 frame on crank at O2 (N); size                         (-0.79033283760832, 84.9335704603583); 84.9372475250926
+  F32 coupler on crank at A (N); size                        (0.79033283760832, -84.9335704603583); 84.9372475250926
+  F43 rocker on coupler at B (N); size                       (1.89344238327477, -39.816674722589); 39.8616696843376
+  F14 frame on rocker at O4 (N); size                        (21.2171738380745, -16.8533143735056); 27.0961744725576
+  T driving torque on crank (N m, + ccw)                     1.25347010746096
+  T by power balance (N m)                                   1.25347010746096
+    rate of kinetic energy; weight power; load power (W)     99.1041412867225; 0; -26.2428694593734
+  force of the links on the frame -(F12 + F14) (N)           (-20.4268410004662, -68.0802560868528)
+  determinant of the 9 x 9 system                            -0.00379473319220206
+  P105 T by power from givens rounded to 4 figures; relative change 1.2536671748; 0.000157217422152239
+  P105 terms: m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W) 72.017037057908; -8.97838982867996; 27.0491205431209; 9.01637351437362
+P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
+  inputs: 0.05/0.12/0.1/0.15 m, crank 45 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -4 N m
+          m2 0 kg at O2; m3 0 kg, I3 0 kg m^2; m4 0 kg, I4 0 kg m^2
+  A (m)                                                      (0.0353553390593274, 0.0353553390593274)
+  B (m)                                                      (0.136992844096685, 0.0991504608930632)
+  G3, G4 (m)                                                 (0.086174091578006, 0.0672528999761953); (0.143496422048342, 0.0495752304465316)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.363555366361118, 0.122664887883162
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0237588096141694, 0.0168799088693842); (-0.0060811400845057, -0.000797760660279497)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -4
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-37.2735508354897, -23.3956029897824); 44.0076337825763
+  F32 coupler on crank at A (N); size                        (37.2735508354897, 23.3956029897824); 44.0076337825763
+  F43 rocker on coupler at B (N); size                       (37.2735508354897, 23.3956029897824); 44.0076337825763
+  F14 frame on rocker at O4 (N); size                        (37.2735508354897, 23.3956029897824); 44.0076337825763
+  T driving torque on crank (N m, + ccw)                     0.490659551532647
+  T by virtual work (N m)                                    0.490659551532647
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.0109071985640374
+  P106 w4/w2 (K01-F14: 0.9813 rad/s at 8 rad/s -> 0.1226625) 0.122664887883162; 0.1226625
+  P106 T = 4 x (w4/w2), exact ratio; with 0.9813/8           0.490659551532647; 0.49065
+  P107 at 150 rad/s: T (N m); |F43| (N)                      2.05411037140232; 40.7001174576092
+  P107 from the 100 rad/s values to 4 figures x 2.25         2.054025; 40.7025
+  P001 aA; aB (m/s^2)                                        (-1.83697019872103e-14, -300); (-126.431727492826, -160.81865097606)
+  P001 (G4-O4) x P4; (G3-A) x P3 (N m)                       -0.769490442482373; 0.941079457299639
+  P001 power terms m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W) 58.3316846017335; -4.03036411722729; 27.744355350031; 9.24811845001033
+  largest |F12|, |F43|, |F14| over a turn at 100 rad/s, 0.1 deg grid (N at deg) 166.411564101775 at 28.4; 93.4750043683032 at 26.3; 76.0625481469949 at 29.3
+
+==============================================================================
+16. CHAPTER OUTPUT VALUES CITED BY THE SPECIFICATION (ch06_d07_d12_reference_output.txt)
+==============================================================================
+  L218  printed -2.16795     recomputed -2.16795     same
+  L218  printed 3.60555      recomputed 3.60555      same
+  L219  printed 30.9844      recomputed 30.9844      same
+  L219  printed 26.1731      recomputed 26.1731      same
+  L220  printed 0.252388     recomputed 0.252388     same
+  L220  printed 2.04567      recomputed 2.04567      same
+  L225  printed 49.96        recomputed 49.96        same
+  L225  printed 63.2265      recomputed 63.2265      same
+  L226  printed -21.6795     recomputed -21.6795     same
+  L226  printed 36.0555      recomputed 36.0555      same
+  L227  printed 3098.44      recomputed 3098.44      same
+  L227  printed 2617.31      recomputed 2617.31      same
+  L228  printed -63.2159     recomputed -63.2159     same
+  L228  printed -230.409     recomputed -230.409     same
+  L228  printed 238.924      recomputed 238.924      same
+  L229  printed -80.4093     recomputed -80.4093     same
+  L229  printed 102.283      recomputed 102.283      same
+  L230  printed 12.6432      recomputed 12.6432      same
+  L230  printed 46.0819      recomputed 46.0819      same
+  L230  printed -0.185906    recomputed -0.185906    same
+  L231  printed 15.1718      recomputed 15.1718      same
+  L231  printed 19.2982      recomputed 19.2982      same
+  L231  printed -0.256497    recomputed -0.256497    same
+  L232  printed -30.4313     recomputed -30.4313     same
+  L232  printed -42.7965     recomputed -42.7965     same
+  L232  printed 52.5129      recomputed 52.5129      same
+  L233  printed 30.4313      recomputed 30.4313      same
+  L233  printed 42.7965      recomputed 42.7965      same
+  L234  printed 17.7881      recomputed 17.7881      same
+  L234  printed -3.28536     recomputed -3.28536     same
+  L234  printed 18.0889      recomputed 18.0889      same
+  L235  printed 2.61628      recomputed 2.61628      same
+  L235  printed -22.5836     recomputed -22.5836     same
+  L235  printed 22.7346      recomputed 22.7346      same
+  L236  printed 0.912938     recomputed 0.912938     same
+  L237  printed 27.815       recomputed 27.815       same
+  L237  printed 65.3801      recomputed 65.3801      same
+  L249  printed -18.0277     recomputed -18.0277     same
+  L249  printed -11.9896     recomputed -11.9896     same
+  L249  printed 21.6506      recomputed 21.6506      same
+  L252  printed 18.0277      recomputed 18.0277      same
+  L252  printed 11.9896      recomputed 11.9896      same
+  L253  printed 0.540832     recomputed 0.540832     same
+  L255  printed 0.540832     recomputed 0.540832     same
+  L267  printed -48.459      recomputed -48.459      same
+  L267  printed -54.7861     recomputed -54.7861     same
+  L267  printed 73.1423      recomputed 73.1423      same
+  L269  printed 35.8158      recomputed 35.8158      same
+  L269  printed 8.70424      recomputed 8.70424      same
+  L269  printed 36.8583      recomputed 36.8583      same
+  L270  printed 20.644       recomputed 20.644       same
+  L270  printed -10.594      recomputed -10.594      same
+  L270  printed 23.2036      recomputed 23.2036      same
+  L271  printed 1.45377      recomputed 1.45377      same
+  L275  printed 0.00912938   recomputed 0.00912938   same
+  L275  printed 0.525129     recomputed 0.525129     same
+  L276  printed 0.228234     recomputed 0.228234     same
+  L276  printed 13.1282      recomputed 13.1282      same
+  L277  printed 0.912938     recomputed 0.912938     same
+  L277  printed 52.5129      recomputed 52.5129      same
+  L281  printed 1.80802      recomputed 1.80802      same
+  L281  printed 329.125      recomputed 329.125      same
+  L282  printed -2.95356     recomputed -2.95356     same
+  L282  printed 15.1358      recomputed 15.1358      same
+  L294  printed 0.47461      recomputed 0.47461      same
+  L294  printed 2.54173      recomputed 2.54173      same
+  L294  printed 2.58566      recomputed 2.58566      same
+  L295  printed 1.17121      recomputed 1.17121      same
+  L296  printed 0.738891     recomputed 0.738891     same
+  L297  printed 2.69755      recomputed 2.69755      same
+  L298  printed -0.0142383   recomputed -0.0142383   same
+  L313  printed 0.88957      recomputed 0.88957      same
+  L315  printed -0.0233677   recomputed -0.0233677   same
+  L316  printed 0.00912938   recomputed 0.00912938   same
+  L317  printed 2.56         recomputed 2.56         same
+  L317  printed 0.0256       recomputed 0.0256       same
+  L322  printed 19.0909      recomputed 19.0909      same
+  L322  printed 34.4976      recomputed 34.4976      same
+  L323  printed 27.2727      recomputed 27.2727      same
+  L324  printed 3502.03      recomputed 3502.03      same
+  L324  printed -2822.53     recomputed -2822.53     same
+  L329  printed 61.4452      recomputed 61.4452      same
+  L331  printed 16.2828      recomputed 16.2828      same
+  L332  printed 8.24143      recomputed 8.24143      same
+  L333  printed -0.793558    recomputed -0.793558    same
+  L339  printed 136.993      recomputed 136.993      same
+  L339  printed 99.1505      recomputed 99.1505      same
+  L340  printed -14.5422     recomputed -14.5422     same
+  L340  printed 4.9066       recomputed 4.9066       same
+  L341  printed 521.704      recomputed 521.704      same
+  L341  printed 1126.14      recomputed 1126.14      same
+  L346  printed 83.8598      recomputed 83.8598      same
+  L348  printed 47.8273      recomputed 47.8273      same
+  L349  printed 34.0803      recomputed 34.0803      same
+  L350  printed 0.964492     recomputed 0.964492     same
+  L478  printed 6            recomputed 6            same
+  L478  printed 0.4          recomputed 0.4          same
+  cited values printing the same digits                      97 of 97
+
+==============================================================================
+17. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale named in the code)
+==============================================================================
+  D10 consumed angular accelerations                             angle, jet         5.5e-16
+  D10 consumed angular speeds                                    angle, jet         1.8e-16
+  D10 consumed mass-centre accelerations                         angle, jet         8.0e-16
+  D10 consumed mass-centre velocities                            angle, jet         2.3e-16
+  D10 consumed pose (B)                                          angle, jet         9.3e-16
+  D10 driving torque                                             solve, hand        3.0e-16
+  D10 driving torque, slow-turning limit                         solve, vwork       1.5e-16
+  D10 extreme driving torque over a turn                         golden, slope      6.0e-16
+  D10 force of the links on the frame                            solve, direct      1.5e-16
+  D10 force system singular exactly where K01 is                 det, cross         4.4e-16
+  D10 forces grow with the square of the speed                   solve, scaled      2.0e-16
+  D10 mass centre on AB from aA and aB                           angle, interp      1.5e-16
+  D10 mean driving torque over a turn is zero                    sum, exact 0       1.6e-16
+  D10 pin forces                                                 solve, hand        2.8e-16
+  D10 reversing the crank leaves the forces unchanged            +w, -w             0.0e+00
+  D10 slow-turning limit equals the massless links               limit, massless    0.0e+00
+  D10 starter hand-check                                         newton, momentum   0.0e+00
+  D10 superposition of inertia and load                          solve, sum         1.1e-16
+  D10 superposition of weight and inertia                        solve, sum         8.9e-17
+
+  19 quantities compared; largest overall 9.3e-16
