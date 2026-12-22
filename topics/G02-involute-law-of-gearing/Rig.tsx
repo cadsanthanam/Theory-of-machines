@@ -9,8 +9,8 @@ import type { Box, Layout, StringView } from './view';
 
 export const path = (points: readonly Vec[]) => 'M' + points.map((p) => `${p[0].toFixed(3)} ${(-p[1]).toFixed(3)}`).join('L');
 const ends = (a: Vec, b: Vec) => ({ x1: a[0], y1: -a[1], x2: b[0], y2: -b[1] });
-export function Letter({ at, dx = 0, dy = 0, u, children }: { at: Vec; dx?: number; dy?: number; u: number; children: string }) {
-  return <text x={at[0] + dx * u} y={-at[1] + dy * u} fontSize={14 * u} fontWeight={600} textAnchor="middle" fill="var(--text)" {...halo(u)}>{children}</text>;
+export function Letter({ at, dx = 0, dy = 0, size = 14, u, children }: { at: Vec; dx?: number; dy?: number; size?: number; u: number; children: string }) {
+  return <text x={at[0] + dx * u} y={-at[1] + dy * u} fontSize={size * u} fontWeight={600} textAnchor="middle" fill="var(--text)" {...halo(u)}>{children}</text>;
 }
 export const Dot = ({ at, u, colour = 'var(--text)' }: { at: Vec; u: number; colour?: string }) => <circle cx={at[0]} cy={-at[1]} r={4.5 * u} fill={colour} stroke="var(--surface)" strokeWidth={1.2 * u} />;
 export const Ground = ({ box }: { box: Box }) => <rect x={box.x} y={box.y} width={box.width} height={box.height} fill="var(--stage)" />;
@@ -49,6 +49,24 @@ export function StringRig({ v, tipMm, box, u, tooth }: { v: StringView; tipMm: n
   </>;
 }
 
+/** A label and the places where it may go, best first: centre of the text and its base line, in screen pixels from the top left corner of the stage. */
+interface Label { readonly text: string; readonly spots: readonly Vec[] }
+interface Block { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
+const halfWidth = (text: string) => text.length * 3.9 + 1;
+const around = ([x, y]: Vec, r: number): Block => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
+/** Puts each label in its first free place inside the stage. A label with no free place is left out. */
+function placeLabels(labels: readonly Label[], marks: readonly Block[], width: number, height: number): { text: string; at: Vec }[] {
+  const taken = [...marks], placed: { text: string; at: Vec }[] = [];
+  for (const { text, spots } of labels) for (const at of spots) {
+    const b: Block = { x0: at[0] - halfWidth(text), x1: at[0] + halfWidth(text), y0: at[1] - 11, y1: at[1] + 4 };
+    if (b.x0 < 2 || b.x1 > width - 2 || b.y0 < 2 || b.y1 > height - 2 || taken.some((t) => b.x0 < t.x1 && t.x0 < b.x1 && b.y0 < t.y1 && t.y0 < b.y1)) continue;
+    taken.push(b); placed.push({ text, at }); break;
+  }
+  return placed;
+}
+/** Places beside a point: on the wanted side first (-1 left, 1 right), then further up and down, then on the other side. */
+const beside = ([x, y]: Vec, text: string, side: 1 | -1, down: readonly number[]): Vec[] => [side, -side].flatMap((s) => [8, 16, 28].flatMap((gap) => down.map((dy): Vec => [x + s * (halfWidth(text) + gap), y + dy])));
+
 export interface MeshRigProps {
   readonly at: Layout;
   readonly box: Box;
@@ -69,7 +87,20 @@ const HIDE = { pitchCircles: false, rootCircles: false };
 export function MeshRig({ at, box, u, angles, contactMm, push, base = true, tip = false, line = true, pitchPoint = true, names = true, paint = true, children }: MeshRigProps) {
   const { line: l } = at, inside = ([x, y]: Vec) => x > box.x + 12 * u && x < box.x + box.width - 12 * u && -y > box.y + 14 * u && -y < box.y + box.height - 14 * u;
   const flank = push && contactMm ? { a: [contactMm[0] + push.direction[1] * push.lengthMm, contactMm[1] - push.direction[0] * push.lengthMm] as Vec, b: [contactMm[0] - push.direction[1] * push.lengthMm, contactMm[1] + push.direction[0] * push.lengthMm] as Vec, head: [contactMm[0] + push.direction[0] * push.lengthMm, contactMm[1] + push.direction[1] * push.lengthMm] as Vec } : null;
-  const close = box.width < at.gear2.centreMm[0];
+  // The close view does not hold both gears. Labels are placed in screen pixels, so that none covers another or a marked point.
+  const close = box.width < at.gear1.tipMm + at.gear2.centreMm[0] + at.gear2.tipMm, width = box.width / u, height = box.height / u;
+  const px = ([x, y]: Vec): Vec => [(x - box.x) / u, (-y - box.y) / u], P = px(at.pitchPointMm), low = [12, 5, 18, -4, 28, -14], high = [-2, 5, -10, 14, -20, 24];
+  const shaft = (text: string, g: Layout['gear1'], side: -1 | 1): Label => {
+    const c = px(g.centreMm), half = halfWidth(text), edge = side < 0 ? 6 + half : width - 6 - half, fits = close || (g.rootMm / u) ** 2 > 28 ** 2 + half ** 2;
+    return { text, spots: [...(fits ? [[c[0], c[1] + 24], [c[0], c[1] - 14]] as Vec[] : []), [edge, 18], [edge, height - 8]] };
+  };
+  const labels: Label[] = !(names && line) ? [] : [
+    shaft('Driver', at.gear1, -1), shaft('Driven', at.gear2, 1),
+    ...(inside(l.n1Mm) ? [{ text: 'N1', spots: beside(px(l.n1Mm), 'N1', -1, low) }] : []), ...(inside(l.n2Mm) ? [{ text: 'N2', spots: beside(px(l.n2Mm), 'N2', 1, high) }] : []),
+    ...(close ? [{ text: 'first contact', spots: beside(px(l.firstContactMm), 'first contact', 1, low) }, { text: 'last contact', spots: beside(px(l.lastContactMm), 'last contact', -1, high) }] : []),
+  ];
+  const marks = [around(P, 5), around([P[0], P[1] - 18], 10), ...[l.n1Mm, l.n2Mm, ...(close ? [l.firstContactMm, l.lastContactMm] : [])].map((p) => around(px(p), 5))];
+  const placed = placeLabels(labels, marks, width, height);
   return <>
     <Ground box={box} />
     <MeshBench u={u} show={{ ...HIDE, baseCircles: base, tipCircles: tip, pitchPoint, lineOfAction: line }} pitchPointMm={at.pitchPointMm} lineOfAction={l} {...(contactMm ? { contactPointsMm: [contactMm] } : {})}
@@ -80,10 +111,9 @@ export function MeshRig({ at, box, u, angles, contactMm, push, base = true, tip 
         <path fill="var(--marker)" stroke="none" d={`M${flank.head[0] + push.direction[0] * 9 * u} ${-flank.head[1] - push.direction[1] * 9 * u}L${flank.head[0] + push.direction[1] * 6 * u} ${-flank.head[1] + push.direction[0] * 6 * u}L${flank.head[0] - push.direction[1] * 6 * u} ${-flank.head[1] - push.direction[0] * 6 * u}Z`} />
       </g> : null}
       {names && line ? <>
-        {inside(l.n1Mm) ? <><Dot at={l.n1Mm} u={u} /><Letter at={l.n1Mm} dx={-16} dy={14} u={u}>N1</Letter></> : null}
-        {inside(l.n2Mm) ? <><Dot at={l.n2Mm} u={u} /><Letter at={l.n2Mm} dx={18} dy={-6} u={u}>N2</Letter></> : null}
-        {close ? <><Dot at={l.firstContactMm} u={u} colour="var(--coupler)" /><Letter at={l.firstContactMm} dx={50} dy={12} u={u}>first contact</Letter><Dot at={l.lastContactMm} u={u} colour="var(--coupler)" /><Letter at={l.lastContactMm} dx={-50} dy={-2} u={u}>last contact</Letter></>
-          : <><Letter at={at.gear1.centreMm} dy={24} u={u}>Driver</Letter><Letter at={at.gear2.centreMm} dy={24} u={u}>Driven</Letter></>}
+        {inside(l.n1Mm) ? <Dot at={l.n1Mm} u={u} /> : null}{inside(l.n2Mm) ? <Dot at={l.n2Mm} u={u} /> : null}
+        {close ? <><Dot at={l.firstContactMm} u={u} colour="var(--coupler)" /><Dot at={l.lastContactMm} u={u} colour="var(--coupler)" />{contactMm ? <Dot at={contactMm} u={u} colour="var(--marker)" /> : null}</> : null}
+        {placed.map(({ text, at: [x, y] }) => <Letter key={text} at={[box.x + x * u, -(box.y + y * u)]} u={u}>{text}</Letter>)}
       </> : null}
       {children}
     </MeshBench>
