@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "topicId": "M04",
- "source": "content-reference.mjs: sine-rule position, searched dead centres, closure check. Millimetres and degrees. Independent of model.ts. Draft; not faculty-approved.",
+ "source": "content-reference.mjs: piston pin found on the line of stroke by bisection, cosine-rule check, searched dead centres. Millimetres and degrees. Independent of model.ts. Draft; not faculty-approved.",
  "example": {
   "given": {
    "r": 35,
@@ -10,16 +10,16 @@
   },
   "oc": 26.81155550916423,
   "ac": 22.497566339028875,
-  "cb": 122.95877158145733,
+  "cb": 122.95877158145731,
   "x": 149.77032709062155,
-  "far": 159.99999999999997,
+  "far": 160,
   "near": 90,
-  "stroke": 69.99999999999997,
-  "mid": 124.99999999999999,
-  "quarterX": 120,
-  "pastMid": 4.999999999999986,
-  "firstQuarter": 39.99999999999997,
-  "secondQuarter": 30
+  "stroke": 70,
+  "mid": 125,
+  "quarterX": 119.99999999999997,
+  "pastMid": 5.000000000000028,
+  "firstQuarter": 40.00000000000003,
+  "secondQuarter": 29.99999999999997
  },
  "problems": {
   "M04-P101": {
@@ -43,8 +43,8 @@
    },
    "answers": {
     "ac": 24.513422179807296,
-    "cb": 112.35698524361773,
-    "x": 91.78778173364847
+    "cb": 112.3569852436177,
+    "x": 91.78778173364844
    }
   },
   "M04-P103": {
@@ -54,12 +54,12 @@
     "deg": 90
    },
    "answers": {
-    "far": 239.99999999999997,
-    "near": 130.00000000000003,
+    "far": 240,
+    "near": 130.00000000000006,
     "stroke": 109.99999999999994,
-    "mid": 185,
+    "mid": 185.00000000000003,
     "quarter": 176.63521732655693,
-    "past": 8.364782673443074
+    "past": 8.364782673443102
    }
   },
   "M04-P104": {
@@ -69,8 +69,8 @@
    },
    "answers": {
     "crank": 48.000000000000014,
-    "far": 219.99999999999997,
-    "near": 123.99999999999999
+    "far": 220,
+    "near": 124
    }
   },
   "M04-P105": {
@@ -83,6 +83,9 @@
     "rod": 2,
     "ac": 36.70518139898459,
     "x": 139.74944031706173
+   },
+   "choices": {
+    "rod": "One end goes round a circle and the other end slides along a line."
    }
   },
   "M04-P106": {
@@ -92,10 +95,13 @@
     "deg": 215
    },
    "answers": {
-    "x": 132.88745824693854,
+    "x": 132.88745824693848,
     "half": 0
    },
-   "midStroke": 178
+   "midStroke": 178,
+   "choices": {
+    "half": "Between mid-stroke and the folded dead centre, nearer the crank"
+   }
   },
   "M04-P107": {
    "given": {
@@ -104,12 +110,15 @@
     "longer": 10
    },
    "answers": {
-    "far": 262.99999999999994,
-    "near": 147.00000000000003,
-    "stroke": 115.99999999999991,
+    "far": 263,
+    "near": 147.00000000000006,
+    "stroke": 115.99999999999994,
     "longer": 2
    },
-   "gain": 20.00000000000003
+   "gain": 20.000000000000057,
+   "choices": {
+    "longer": "It grows by 20 mm."
+   }
   },
   "M04-P108": {
    "given": {
@@ -117,8 +126,8 @@
     "near": 143
    },
    "answers": {
-    "stroke": 88,
-    "crank": 44.000000000000014,
+    "stroke": 87.99999999999994,
+    "crank": 43.999999999999986,
     "rod": 187
    }
   }

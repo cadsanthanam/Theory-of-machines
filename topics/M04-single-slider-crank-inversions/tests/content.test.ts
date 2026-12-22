@@ -11,12 +11,12 @@ import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
 
 // The right-hand sides come from tests/content-reference.json, written by tests/content-reference.mjs: a dependency-free script that does not
-// import model.ts (sine-rule positions, searched dead centres, closure check). Lengths in millimetres.
+// import model.ts (piston pin found on the line by bisection, cosine-rule check, searched dead centres). Lengths in millimetres.
 const TOL = 1e-9, close = (a: number, b: number) => Math.abs(a - b) <= TOL + TOL * Math.abs(b);
 const DIR = 'topics/M04-single-slider-crank-inversions/';
 const all: readonly Problem[] = [...solved, ...items];
 const byId = (id: string) => { const p = all.find((x) => x.id === id); if (!p) throw new Error('no problem ' + id); return p; };
-type Ref = { given: Record<string, number>; answers: Record<string, number> };
+type Ref = { given: Record<string, number>; answers: Record<string, number>; choices?: Record<string, string> };
 const refs = reference.problems as unknown as Record<string, Ref>;
 const printed = (fields: readonly Field[]) => fields.map((x) => (x.kind === 'number' ? x.expected.toFixed(x.decimals) : String(x.answer)));
 const withAnswer = (p: Problem, id: string, value: string) => p.fields.map((x, i) => (x.id === id ? value : printed(p.fields)[i]!));
@@ -42,7 +42,11 @@ describe('M04 written sections against the independent reference', () => {
       for (const field of p.fields) {
         const want = ref.answers[field.id]!;
         if (field.kind === 'number') expect(close(field.expected, want), `${p.id} ${field.id}: ${field.expected} against ${want}`).toBe(true);
-        else expect(field.answer, `${p.id} ${field.id}`).toBe(want);
+        else {
+          expect(field.answer, `${p.id} ${field.id}`).toBe(want);
+          // The index alone would stay right if the options were reordered, so the keyed option's words are checked too.
+          expect(field.options[field.answer], `${p.id} ${field.id} keyed option`).toBe(ref.choices![field.id]);
+        }
       }
     });
     it(`${p.id}: the learner is given the dimensions the reference solved`, () => {
@@ -74,7 +78,7 @@ describe('M04 written sections against the independent reference', () => {
     expect(w2[1]).toContain(`185 − 55 = ${b.near!.toFixed(0)} mm`);
     expect(w2[2]).toBe('Stroke = 240 − 130 = 110 mm. That is twice the 55 mm crank.');
     expect(w2[3]).toContain(`= ${b.mid!.toFixed(0)} mm`);
-    expect(w2[4]).toContain(`√(185² − 55²) = ${b.quarter!.toFixed(2)} mm`);
+    expect(w2[4]).toBe(`At 90° OC = 55 × cos 90° = 0, and the crank pin is 55 mm from the line of stroke. So x = 0 + √(185² − 55²) = ${b.quarter!.toFixed(2)} mm.`);
     expect(w2[5]).toContain(`${b.past!.toFixed(2)} mm past mid-stroke`);
     expect([b.quarter!.toFixed(2), b.past!.toFixed(2)]).toEqual(['176.64', '8.36']);
   });
@@ -154,6 +158,39 @@ describe('M04 lesson structure and scope', () => {
       else expect(p.hint).toBeTruthy();
     }
     for (const p of items) { expect(p.slip.length).toBeGreaterThan(20); expect(p.explanation.length).toBeGreaterThan(20); }
+  });
+  it('a question states its crank angle the way the worked examples do, and its feedback gives no answer away', () => {
+    const reference = 'measured from the line of stroke with 0° pointing at the piston';
+    for (const p of all) if ('deg' in refs[p.id]!.given && p.id !== 'M04-P103') expect(p.given!.join(' '), p.id).toContain(reference);
+    for (const p of items) {
+      expect(p.hint, p.id).toBeUndefined(); // the shared page shows no hint for a question
+      expect(p.slip, p.id).not.toMatch(/[=√²]|\d/); // no formula, no number
+      for (const x of p.fields) if (x.kind === 'choice') for (const o of x.options) expect(p.slip, p.id).not.toContain(o.replace(/\.$/, ''));
+    }
+    // Measuring from the side away from the piston gives these values; both are refused.
+    expect(markAll(withAnswer(byId('M04-P105'), 'x', '120.1'), byId('M04-P105').fields).allRight).toBe(false);
+    expect(markAll(withAnswer(byId('M04-P106'), 'x', '218.1'), byId('M04-P106').fields).allRight).toBe(false);
+  });
+  it('the reading pages do not send the learner to something that is not there', () => {
+    // The Experiment has a fixed rod, so the Overview may only promise a test of the crank guess there.
+    expect(overview.guess).not.toMatch(/rod/i);
+    expect(overview.guessNote).toMatch(/Concepts then asks whether a longer rod/);
+    // The next topic's Experiment is on the development branch; its Overview is a separate change.
+    expect(recap.next.to).toBe('/lab/M05/experiment');
+    expect(readFileSync('topics/M05-quick-return-mechanisms/Lab.tsx', 'utf8')).toContain("section==='experiment'");
+    // The quarter-turn gist must not read as "not there yet", which is one of the wrong options below it.
+    const gist = concepts.find((c) => c.id === 'quarter')!.gist;
+    expect(gist).not.toMatch(/does not reach|not yet/i);
+    for (const o of checks.quarter.options) expect(gist).not.toContain(o);
+  });
+  it('the topic style still finds the shared parts it restyles', () => {
+    const css = readFileSync(DIR + 'reading.css', 'utf8'), shared = readFileSync('src/shared/learning/Learning.tsx', 'utf8');
+    expect(css).toContain('.slider-lesson [data-testid=lrn-parts]{display:none}');
+    expect(shared).toContain('data-testid="lrn-parts"');
+    expect(css).toContain('.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]{appearance:none;flex:none;width:44px;height:44px');
+    expect(shared).toContain('className="lrn-option"');
+    expect(readFileSync(DIR + 'Lab.tsx', 'utf8')).toContain('className="slider-lesson"');
+    expect(readFileSync(DIR + 'Sections.tsx', 'utf8')).toContain("className={'sc-option'");
   });
   // Every string a learner can read, gathered from the data (keys that are never shown are left out).
   const HIDDEN = new Set(['id', 'lo', 'objective', 'to', 'figure', 'check', 'kind', 'unit', 'activity']);
