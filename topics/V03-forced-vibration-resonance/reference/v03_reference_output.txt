@@ -1,0 +1,346 @@
+V03 forced vibration and resonance: topic-local reference numbers (full precision unless a format is shown)
+Ideal linear model m x'' + c x' + k x = F0 sin(w t), switched on at t = 0. Not measurements. SI unless a unit is printed.
+====================================================================================================
+1. PRESET m=2.5 kg, k=1000 N/m, c=10 N.s/m (z=0.1), F0=20 N: steady response against r
+    wn=20 rad/s  cc=100 N.s/m  z=0.1  X0=20 mm  wd=19.8997487421324 rad/s
+    r=0.25  w=5      MF=1.06515285832302  X=21.3030571664603 mm  lag=3.05288251479243 deg
+    r=0.5   w=10     MF=1.32163720091018  X=26.4327440182036 mm  lag=7.59464336859144 deg  (time run X=26.4327440245032 mm lag=7.59464336820775 deg)
+    r=0.75  w=15     MF=2.16216216216216  X=43.2432432432432 mm  lag=18.9246444160512 deg
+    r=0.9   w=18     MF=3.82080359950435  X=76.416071990087 mm  lag=43.451842301022 deg
+    r=0.95  w=19     MF=4.68260816647986  X=93.6521633295972 mm  lag=62.8350149426681 deg
+    r=1     w=20     MF=5  X=100 mm  lag=90 deg  (time run X=100.000000006417 mm lag=90.0000000159536 deg)
+    r=1.05  w=21     MF=4.27936000537761  X=85.5872001075523 mm  lag=116.016782940774 deg
+    r=1.1   w=22     MF=3.28797974610714  X=65.7595949221429 mm  lag=133.66778014613 deg
+    r=1.25  w=25     MF=1.62455386421379  X=32.4910772842758 mm  lag=156.037511025422 deg
+    r=1.5   w=30     MF=0.777909841584414  X=15.5581968316883 mm  lag=166.504266719204 deg
+    r=2     w=40     MF=0.330409300227545  X=6.6081860045509 mm  lag=172.405356631409 deg  (time run X=6.60818600432548 mm lag=172.405356631847 deg)
+    r=3     w=60     MF=0.124649913736057  X=2.49299827472114 mm  lag=175.710846671181 deg  (time run X=2.49299827466247 mm lag=175.710846671183 deg)
+    w=0 (slow push): MF=1 X=20 mm lag=0
+    r=5: MF=0.0416305447121813 (1/(r^2-1)=0.0416666666666667) lag=177.614055969611 deg
+    r=10: MF=0.0100989495114128 (1/(r^2-1)=0.0101010101010101) lag=178.84266693187 deg
+====================================================================================================
+2. WHERE THE AMPLITUDE PEAKS: closed form, derivative bisection, golden section
+    z=0.05: r_peak=0.997496867163 MF_max=10.0125234864352 | bisection 0.997496867163 10.0125234864352 | golden 0.997496867659972 10.0125234864352 | MF(1)=1/(2z)=10 (0.125078222809096 % low) | wd/wn=0.998749217771909 | lag at peak 87.1304238041041 deg
+    z=0.10: r_peak=0.989949493661167 MF_max=5.02518907629606 | bisection 0.989949493661167 5.02518907629606 | golden 0.98994949492432 5.02518907629606 | MF(1)=1/(2z)=5 (0.501256289338002 % low) | wd/wn=0.99498743710662 | lag at peak 84.2318188138118 deg
+    z=0.15: r_peak=0.977241014284603 MF_max=3.37147824949449 | bisection 0.977241014284603 3.37147824949449 | golden 0.977241015326895 3.37147824949449 | MF(1)=1/(2z)=3.33333333333333 (1.13140033357405 % low) | wd/wn=0.988685996664259 | lag at peak 81.273585405885 deg
+    z=0.20: r_peak=0.959166304662544 MF_max=2.55155181539914 | bisection 0.959166304662544 2.55155181539914 | golden 0.959166305445633 2.55155181539914 | MF(1)=1/(2z)=2.5 (2.02041028867287 % low) | wd/wn=0.979795897113271 | lag at peak 78.2217678454493 deg
+    z=0.30: r_peak=0.905538513813742 MF_max=1.74714139453653 | bisection 0.905538513813742 1.74714139453653 | golden 0.905538521415965 1.74714139453653 | MF(1)=1/(2z)=1.66666666666667 (4.60607985830543 % low) | wd/wn=0.953939201416946 | lag at peak 71.670246255926 deg
+    z=0.50: r_peak=0.707106781186548 MF_max=1.15470053837925 | bisection 0.707106781186547 1.15470053837925 | golden 0.707106787076749 1.15470053837925 | MF(1)=1/(2z)=1 (13.3974596215561 % low) | wd/wn=0.866025403784439 | lag at peak 54.7356103172454 deg
+    z=0.70: r_peak=0.14142135623731 MF_max=1.00020006002001 | bisection 0.14142135623731 1.00020006002001 | golden 0.141421417407121 1.00020006002001 | MF(1)=1/(2z)=0.714285714285714 (28.5857157145715 % low) | wd/wn=0.714142842854285 | lag at peak 11.4217536589623 deg
+    no peak from z = 1/sqrt 2 = 0.707106781186547: r_peak^2 = 1 - 2 z^2 <= 0
+    z=0.75: MF(0.2)=0.994249977119823 MF(0.5)=0.942809041582063 MF(1)=0.666666666666667
+    z=0.80: MF(0)=1 MF(0.5)=0.911921505175106 MF(1)=0.625 MF(2)=0.227980376293777
+    half-power z=0.1: r1=0.883743465366888 r2=1.08581650725218 (bisection 0.883743465366888 1.08581650725218); (r2-r1)/2=0.101036520942646 (1.0365209426462 % high)
+    preset: w_peak=19.7989898732233 rad/s  X_peak=100.503781525921 mm; w=wn: X=100 mm; wd=19.8997487421324 rad/s (X there 100.377122645699 mm)
+    F0=40 N: X at r=1 200 mm; peak still at 19.7989898732233 rad/s (bisection on 40 N 19.7989898732233)
+    MF axis 0 to 6: the peak leaves the top for z < 0.0836262602796832 (MF_max there 6)
+    a heavier damper for the second curve, c=20 (z=0.2): r_peak=0.959166304662544 MF_max=2.55155181539914 X_peak=51.0310363079829 mm
+====================================================================================================
+3. SWEEP SAMPLING: the learner's 1 rad/s steps, the hold mark, and the drawn curve
+    w=18 rad/s: X=76.416071990087 mm
+    w=19 rad/s: X=93.6521633295972 mm
+    w=20 rad/s: X=100 mm
+    w=21 rad/s: X=85.5872001075523 mm
+    w=22 rad/s: X=65.7595949221429 mm
+    largest on the 1 rad/s grid: 100 mm at 20 rad/s; true peak 100.503781525921 mm at 19.7989898732233 rad/s (the grid misses it by 0.503781525921198 mm)
+    z=0.10: curve on r = 0 to 3 in steps 0.005 plus r_peak and r=1 (602 points): largest chord error 0.000310689077904343 of MF_max near r=0.9925
+    z=0.05: curve on r = 0 to 3 in steps 0.005 plus r_peak and r=1 (602 points): largest chord error 0.0012077119977878 of MF_max near r=1.0025
+====================================================================================================
+4. PRESET STARTED FROM REST AT r=1 (w=20 rad/s)
+    steady X=100 mm; the free part starts from x=100 mm, v=-1.22464679914735e-16 m/s (x0 + X sin phi, v0 - w X cos phi)
+    t=0.10 s: x=15.8076573107596 mm (matrix 15.8076573107594, time run 15.8076573107594); X(1-exp(-z wn t))=18.1269246922018 mm; start left 81.8730753077982 %
+    t=0.25 s: x=-18.511151784464 mm (matrix -18.5111517844637, time run -18.5111517844643); X(1-exp(-z wn t))=39.3469340287367 mm; start left 60.6530659712633 %
+    t=0.50 s: x=50.2219848486039 mm (matrix 50.2219848486014, time run 50.2219848485432); X(1-exp(-z wn t))=63.2120558828558 mm; start left 36.7879441171442 %
+    t=1.00 s: x=-32.8966038194431 mm (matrix -32.8966038194386, time run -32.8966038188054); X(1-exp(-z wn t))=86.4664716763387 mm; start left 13.5335283236613 %
+    t=2.00 s: x=65.9274015823558 mm (matrix 65.9274015823339, time run 65.927401579718); X(1-exp(-z wn t))=98.1684361111266 mm; start left 1.83156388887342 %
+    t=3.00 s: x=94.9932089760868 mm (matrix 94.99320897608, time run 94.9932089756434); X(1-exp(-z wn t))=99.7521247823334 mm; start left 0.247875217666636 %
+    first |x| >= 95 mm at 1.56395753269942 s (time run 1.56395753269727 s); short form ln(20)/(z wn) = 1.497866136777 s
+    largest |x| on 0 to 3 s (1 ms grid): 99.7587866751571 mm
+====================================================================================================
+5. NO DAMPER (preset c=0): growth at r=1, beating at r=0.9, the domain limit
+    t=0.5 s: x=78.4669417987515 mm (matrix 78.4669417987414, time run 78.4669417986823); X0 wn t/2=100 mm
+    t=1.0 s: x=-72.4869598554021 mm (matrix -72.4869598553822, time run -72.4869598544316); X0 wn t/2=200 mm
+    t=2.0 s: x=274.226356265698 mm (matrix 274.226356265564, time run 274.226356262089); X0 wn t/2=400 mm
+    t=3.0 s: x=568.399682038072 mm (matrix 568.399682038004, time run 568.399682040127); X0 wn t/2=600 mm
+    growth X0 wn/2 = 200 mm per second
+    domain limit: (X0/2)(1 + wn t) <= 1 m until t = 4.95 s
+    first |x| >= 125 mm at 0.623163263285167 s (time run 0.623163263285549 s)
+    r=0.9, t=0.5 s: x=94.9197352675989 mm (form X0/(1-r^2)(sin wt - r sin wn t) 94.9197352675989, matrix 94.9197352675911)
+    r=0.9, t=1 s: x=-165.540839202794 mm (form X0/(1-r^2)(sin wt - r sin wn t) -165.540839202794, matrix -165.540839202767)
+    r=0.9, t=1.5707963267949 s: x=2.32038340891077e-13 mm (form X0/(1-r^2)(sin wt - r sin wn t) 2.32038340891078e-13, matrix 2.65409039775029e-11)
+    r=0.9, t=2 s: x=-174.987441881529 mm (form X0/(1-r^2)(sin wt - r sin wn t) -174.98744188153, matrix -174.987441881479)
+    steady part 105.263157894737 mm; beat period 2 pi/(wn - w) = 3.14159265358979 s; largest X0/(1 - r) = 200 mm
+    largest |x| over 0 to 3.2 s (0.5 ms grid): 199.316865918391 mm
+    c=0, r=0.98995: steady X=X0/|1-r^2|=1000.05012751264 mm
+    c=0, r=0.99: steady X=X0/|1-r^2|=1005.02512562814 mm
+    c=0, r=1.01: steady X=X0/|1-r^2|=995.02487562189 mm
+    c=0 steady X reaches 1 m when |1 - r^2| = X0/1 m: r = 0.989949493661167 and 1.00995049383621
+====================================================================================================
+6. SOLVED PROBLEMS V03-P001 TO V03-P010
+[V03-P001] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=15 rad/s (2.38732414637843 Hz, 143.239448782706 rev/min)
+    wn=20 rad/s  cc=400 N.s/m  z=0.1  r=0.75  X0=F0/k=12.5 mm
+    MF=2.16216216216216  X=27.027027027027 mm  lag=18.9246444160512 deg (0.330297354829254 rad)  phasor X=27.027027027027 mm lag=18.9246444160512 deg
+    time run X=27.0270270323373 mm lag=18.9246444174037 deg; steps: 1-r^2=0.4375  2 z r=0.15  sqrt(...)=0.4625
+[V03-P002 at w=wn] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=20 rad/s (3.18309886183791 Hz, 190.985931710274 rev/min)
+    wn=20 rad/s  cc=400 N.s/m  z=0.1  r=1  X0=F0/k=12.5 mm
+    MF=5  X=62.5 mm  lag=90 deg (1.5707963267949 rad)  phasor X=62.5 mm lag=90 deg
+[V03-P002 at its peak] m=10 kg k=4000 N/m c=40 N.s/m F0=50 N w=19.7989898732233 rad/s (3.15110710654987 Hz, 189.066426392992 rev/min)
+    wn=20 rad/s  cc=400 N.s/m  z=0.1  r=0.989949493661167  X0=F0/k=12.5 mm
+    MF=5.02518907629606  X=62.8148634537008 mm  lag=84.2318188138118 deg (1.47012257324432 rad)  phasor X=62.8148634537008 mm lag=84.2318188138118 deg
+    peak at r=0.989949493661167, w=19.7989898732233 rad/s (3.15110710654987 Hz); X=62.8148634537008 mm against 62.5 mm at wn; wd=19.8997487421324 rad/s
+[V03-P003] m=8 kg k=7200 N/m; 18 N at w=wn=30 rad/s gives 30 mm: X0=2.5 mm MF=12 z=1/(2 MF)=0.0416666666666667 cc=480 c=20 N.s/m
+    forward check by phasor algebra: X=30 mm lag=90 deg
+    at r = 1 exactly MF = 1/(2 z) holds exactly: MF(1) for z=0.0416666666666667 is 12; slip z = 1/MF (the 2 forgotten) = 0.0833333333333333, c = 40 N.s/m; slip MF = X0/X = 0.0833333333333333
+[V03-P004] m=4 kg k=1600 N/m c=24 N.s/m F0=16 N switched on at w=wn=20 rad/s from rest
+    cc=160 z=0.15 X0=10 mm MF=3.33333333333333 X=33.3333333333333 mm; z wn=3 1/s; short form ln(20)/(z wn)=0.998577424517997 s; first |x| >= 95 % of X at 1.09005509116503 s (time run 1.09005509116484 s)
+    start left after 0.5 s: 22.313016014843 %; x(0.5 s)=20.8083325068385 mm (matrix 20.808332506837 mm)
+[V03-P005] m=2 kg k=800 N/m no damper, F0=8 N: wn=20 X0=10 mm; at w=wn from rest the swing grows by 100 mm/s; x(1 s)=-36.2434799277011 mm (matrix -36.2434799276911); sin 20=0.912945250727628 cos 20=0.408082061813392
+    at w=18 rad/s (r=0.9): steady part X0/(1-r^2)=52.6315789473684 mm, lag 0; beat period 2 pi/(wn-w)=3.14159265358979 s; largest X0/(1-r)=100 mm
+    domain limit for the growing case: t <= (2/X0 - 1)/wn = 9.95 s
+[V03-P006] m=20 kg k=18000 N/m c=240 N.s/m F0=90 N w=37.6991118430775 rad/s (6 Hz, 360 rev/min)
+    wn=30 rad/s  cc=1200 N.s/m  z=0.2  r=1.25663706143592  X0=F0/k=5 mm
+    MF=1.30403347196978  X=6.52016735984889 mm  lag=139.044041283211 deg (2.42677632567095 rad)  phasor X=6.52016735984889 mm lag=139.044041283211 deg
+    time run X=6.52016735968784 mm lag=139.044041286424 deg; slip w=6 put in as rad/s: r=0.2 MF=1.03806849817175 X=5.19034249085875 mm lag=4.76364169072618 deg
+    slip: lag taken as atan of 2 z r/(1-r^2) without the quadrant: -40.9559587167893 deg
+[V03-P007] m=1.5 kg k=2400 N/m c=36 N.s/m F0=48 N: wn=40 cc=120 z=0.3 X0=20 mm; peak r=0.905538513813742 w=36.2215405525497 rad/s MF=1.74714139453653 X=34.9428278907306 mm; at wn X=33.3333333333333 mm; wd=38.1575680566778 rad/s; lag at peak 71.670246255926 deg
+[V03-P008] m=5 kg k=2000 N/m; 10 N at wn gives 40 mm: X0=5 mm MF=8 z=0.0625 cc=200 c=12.5 N.s/m; forward: phasor 40 mm 90 deg, time run 40.0000000025641 mm 90.0000000251312 deg
+[V03-P009] the P001 system from rest at wn: X=62.5 mm; short form 1.497866136777 s; first 95 % at 1.56395753269942 s (time run 1.56395753269727 s)
+[V03-P010] m=0.5 kg k=450 N/m no damper F0=4.5 N: wn=30 X0=10 mm; growth 150 mm/s; x(0.5 s) at wn=60.2280326651972 mm (matrix 60.2280326651954); at 27 rad/s (r=0.9): steady 52.6315789473684 mm, beat period 2.0943951023932 s, largest 100 mm
+    largest |x| over 0 to 2.2 s (0.5 ms grid) at 27 rad/s: 99.6581786343669 mm
+====================================================================================================
+7. ASSESSMENT ITEMS V03-P101 TO V03-P108 (answers and common slips)
+[V03-P101] m=4 kg k=3600 N/m c=48 N.s/m F0=36 N w=24 rad/s (3.81971863420549 Hz, 229.183118052329 rev/min)
+    wn=30 rad/s  cc=240 N.s/m  z=0.2  r=0.8  X0=F0/k=10 mm
+    MF=2.0761369963435  X=20.761369963435 mm  lag=41.6335393365702 deg (0.726642340681726 rad)  phasor X=20.761369963435 mm lag=41.6335393365702 deg
+    slip: damping left out, MF = 1/(1 - r^2) = 2.77777777777778 -> X = 27.7777777777778 mm, lag 0
+[V03-P102] m=0.5 kg k=800 N/m c=4 N.s/m F0=12 N w=56.5486677646163 rad/s (9 Hz, 540 rev/min)
+    wn=40 rad/s  cc=40 N.s/m  z=0.1  r=1.41371669411541  X0=F0/k=15 mm
+    MF=0.963529064842789  X=14.4529359726418 mm  lag=164.190997837394 deg (2.86567351439741 rad)  phasor X=14.4529359726418 mm lag=164.190997837394 deg
+    slip: 9 Hz put in as 9 rad/s: r=0.225 MF=1.05214328173432 X=15.7821492260148 mm lag=2.71376617359465 deg
+    slip: lag without the quadrant: -15.8090021626064 deg
+[V03-P103] z=0.05, natural 12 Hz, forced at 3, 12, 36 Hz:
+    3 Hz: r=0.25 MF=1.06628760955922 lag=1.52752544221293 deg
+    12 Hz: r=1 MF=10 lag=90 deg
+    36 Hz: r=3 MF=0.124912201963648 lag=177.852414571702 deg
+[V03-P104] z=0.2 at r=0.5, 1, 2:
+    r=0.5: MF=1.28831325280166 lag=14.9314171781376 deg
+    r=1: MF=2.5 lag=90 deg
+    r=2: MF=0.322078313200415 lag=165.068582821862 deg
+[V03-P105] m=8 kg k=12800 N/m c=96 N.s/m F0=64 N: wn=40 cc=640 z=0.15 X0=5 mm; peak w=39.0896405713841 rad/s X=16.8573912474725 mm; at wn X=16.6666666666667 mm; at wd=39.5474398665704 rad/s X=16.80909685531 mm
+    slip short form 1/(2z) for the peak: X=16.6666666666667 mm
+[V03-P106] z=0.8: 1 - 2 z^2 = -0.28 < 0, no peak; MF(0)=1 MF(0.5)=0.911921505175106 MF(1)=0.625; MF falls for every r > 0 (checked on a 0.001 grid: yes)
+    slip: peak placed at r=1 with MF 0.625 (= 1/(2z) = 0.625)
+[V03-P107] m=3 kg k=4800 N/m c=24 N.s/m F0=12 N at wn from rest: wn=40 z=0.1 z wn=4 X=12.5 mm; short form 0.748933068388498 s; first 95 % 0.781978766349711 s (time run 0.781978766350046); start left after 0.5 s 13.5335283236613 %
+    slip ln(20)/wn=0.0748933068388498 s; slip ln(20)/z=29.9573227355399; slip e^(-z t) share 95.1229424500714 %
+[V03-P108] m=1 kg k=400 N/m c=8 N.s/m F0=8 N w=30 rad/s (4.77464829275686 Hz, 286.478897565412 rev/min)
+    wn=20 rad/s  cc=40 N.s/m  z=0.2  r=1.5  X0=F0/k=20 mm
+    MF=0.721218445974619  X=14.4243689194924 mm  lag=154.358994175695 deg (2.69407267843262 rad)  phasor X=14.4243689194924 mm lag=154.358994175695 deg
+    start x0=0 mm: free part starts at 6.24187256176853 mm, 0.390117035110533 m/s; at 2 s x=9.91581514237489 mm (steady part 9.90856764241209, matrix 9.91581514237366); start left 0.0335462627902512 % of its size
+    start x0=30 mm: free part starts at 36.2418725617685 mm, 0.390117035110533 m/s; at 2 s x=9.91864807758604 mm (steady part 9.90856764241209, matrix 9.91864807758481); start left 0.0335462627902512 % of its size
+    slip: steady swing taken as X + 30 mm = 44.4243689194924 mm
+====================================================================================================
+8. PLOT SCALES, AXES AND PLAYBACK
+    response curve: r 0 to 3 (w 0 to 60 rad/s), MF 0 to 6; preset MF_max 5.02518907629606 fits
+    A002 traces: span 0 to 2 pi/10 = 0.628318530717959 s (1, 2, 4 forcing periods at 10, 20, 40 rad/s); X at 10, 20, 40 rad/s 26.4327440182036, 100, 6.6081860045509 mm; scale +-125 mm (100 mm = 80 %); force +-25 N
+    A002 lags rounded to whole degrees: 10 rad/s 8, 20 rad/s 90, 40 rad/s 172; lag as time behind the force: 0.0132551532296674 s, 0.0785398163397448 s, 0.075226028032328 s
+    A003: span 0 to 3 s; scale +-125 mm; the undamped trace leaves it at the time printed in section 5
+    trace sampling over 3 s: N = 200 x ceil(3/Tn) = 2000 intervals, step 0.0015 s
+    slow-motion factor 4: one forcing period at 20 rad/s lasts 1.25663706143592 s on screen; the 3 s span lasts 12 s
+====================================================================================================
+8b. DOMAIN AND STATES: the free part handed to V02, the swing limit, the time limit of a growing swing
+    preset r=1: X=0.1 m; free part starts x=0.1 m v=-1.22464679914735e-16 m/s; its swing sqrt(x^2 + m v^2/k)=0.1 m; X sqrt(sin^2 phi + r^2 cos^2 phi)=0.1 m
+    preset r=0.5: X=0.0264327440182036 m; free part starts x=0.00349344978165939 m v=-0.262008733624454 m/s; its swing sqrt(x^2 + m v^2/k)=0.0135582311757729 m; X sqrt(sin^2 phi + r^2 cos^2 phi)=0.0135582311757729 m
+    preset r=2: X=0.0066081860045509 m; free part starts x=0.000873362445414846 m v=0.262008733624454 m/s; its swing sqrt(x^2 + m v^2/k)=0.0131295164876619 m; X sqrt(sin^2 phi + r^2 cos^2 phi)=0.0131295164876619 m
+    preset c=0 r=0.9: X=0.105263157894737 m; free part starts x=0 m v=-1.89473684210526 m/s; its swing sqrt(x^2 + m v^2/k)=0.0947368421052632 m; X sqrt(sin^2 phi + r^2 cos^2 phi)=0.0947368421052632 m
+    P108 x0=30 mm: X=0.0144243689194924 m; free part starts x=0.0362418725617685 m v=0.390117035110533 m/s; its swing sqrt(x^2 + m v^2/k)=0.0411576430264423 m; X sqrt(sin^2 phi + r^2 cos^2 phi)=0.0204802154721561 m
+    preset at r=1 with F0=200 N: X=1 m (limit 1 m)
+    preset at r=1 with F0=199 N: X=0.995 m (limit 1 m)
+    preset c=0, F0=20 N, w=19.9 rad/s: X=X0/|1-r^2|=2.00501253132829 m
+    preset c=0, F0=20 N, w=20.1 rad/s: X=X0/|1-r^2|=1.9950124688279 m
+    preset c=0 at r=1: the bound (X0/2)(1 + wn t) reaches 1 m at t=4.95 s; largest |x| on 0 to that time (20000 steps) 0.973892005664025 m
+    preset c=0 at r=1: (X0/2) sqrt(1 + (wn t)^2) at that time 0.990050503762308 m
+    preset at r=1 with z=0.001: MF=500 X=10 m lag=90 deg (finite: only z=0 at r=1 is singular)
+    preset at r=1 with z=1e-06: MF=500000 X=10000 m lag=90 deg (finite: only z=0 at r=1 is singular)
+    c=0, r=1-1e-09: MF=500000069.652127 lag=0 deg
+    c=0, r=1+1e-09: MF=499999958.629818 lag=180 deg
+====================================================================================================
+9. STARTER HAND-CHECK V03-F0: m=1, k=100, c=2, F0=1, w=10: stated X=0.05 m, phase pi/2
+    closed form X=0.05 m lag=1.5707963267949 rad; phasor 0.05 m 1.5707963267949 rad; time run 0.0500000000032087 m 1.57079632707334 rad
+    stated values equal the computed ones: CORRECT
+====================================================================================================
+10. AGREEMENT WITH THE CHAPTER OUTPUT (each cited line must contain the value printed here)
+    ch:L101  yes (z=0.100)
+    ch:L101  yes X0=F0/k=20.000 mm
+    ch:L101  yes wn=20.000 rad/s
+    ch:L103  yes 5.000
+    ch:L103  yes 1.065153
+    ch:L103  yes 21.30306
+    ch:L103  yes 3.0529
+    ch:L104  yes 10.000
+    ch:L104  yes 1.321637
+    ch:L104  yes 26.43274
+    ch:L104  yes 7.5946
+    ch:L105  yes 15.000
+    ch:L105  yes 2.162162
+    ch:L105  yes 43.24324
+    ch:L105  yes 18.9246
+    ch:L106  yes 18.000
+    ch:L106  yes 3.820804
+    ch:L106  yes 76.41607
+    ch:L106  yes 43.4518
+    ch:L107  yes 19.000
+    ch:L107  yes 4.682608
+    ch:L107  yes 93.65216
+    ch:L107  yes 62.8350
+    ch:L108  yes 20.000
+    ch:L108  yes 5.000000
+    ch:L108  yes 100.00000
+    ch:L108  yes 90.0000
+    ch:L109  yes 21.000
+    ch:L109  yes 4.279360
+    ch:L109  yes 85.58720
+    ch:L109  yes 116.0168
+    ch:L110  yes 22.000
+    ch:L110  yes 3.287980
+    ch:L110  yes 65.75959
+    ch:L110  yes 133.6678
+    ch:L111  yes 25.000
+    ch:L111  yes 1.624554
+    ch:L111  yes 32.49108
+    ch:L111  yes 156.0375
+    ch:L112  yes 30.000
+    ch:L112  yes 0.777910
+    ch:L112  yes 15.55820
+    ch:L112  yes 166.5043
+    ch:L113  yes 40.000
+    ch:L113  yes 0.330409
+    ch:L113  yes 6.60819
+    ch:L113  yes 172.4054
+    ch:L114  yes 60.000
+    ch:L114  yes 0.124650
+    ch:L114  yes 2.49300
+    ch:L114  yes 175.7108
+    ch:L117  yes r_peak=0.997497
+    ch:L117  yes MF_max=10.012523
+    ch:L117  yes MF at r=1: 10.000000
+    ch:L117  yes (0.13 % low)
+    ch:L118  yes r_peak=0.989949
+    ch:L118  yes MF_max=5.025189
+    ch:L118  yes MF at r=1: 5.000000
+    ch:L118  yes (0.50 % low)
+    ch:L119  yes r_peak=0.959166
+    ch:L119  yes MF_max=2.551552
+    ch:L119  yes MF at r=1: 2.500000
+    ch:L119  yes (2.02 % low)
+    ch:L120  yes r_peak=0.905539
+    ch:L120  yes MF_max=1.747141
+    ch:L120  yes MF at r=1: 1.666667
+    ch:L120  yes (4.61 % low)
+    ch:L121  yes r_peak=0.707107
+    ch:L121  yes MF_max=1.154701
+    ch:L121  yes MF at r=1: 1.000000
+    ch:L121  yes (13.40 % low)
+    ch:L122  yes r_peak=0.141421
+    ch:L122  yes MF_max=1.000200
+    ch:L122  yes MF at r=1: 0.714286
+    ch:L122  yes (28.59 % low)
+    ch:L123  yes MF(0.2)=0.994250
+    ch:L123  yes MF(0.5)=0.942809
+    ch:L123  yes MF(1)=0.666667
+    ch:L124  yes r1=0.883743
+    ch:L124  yes r2=1.085817
+    ch:L124  yes (r2 - r1)/2=0.101037
+    ch:L124  yes (short form, 1.04 % high)
+    ch:L125  yes w=19.79899 rad/s
+    ch:L125  yes X=100.50378 mm;
+    ch:L125  yes X=100.00000 mm
+    ch:L126  yes becomes 200.0000 mm
+    ch:L126  yes stays at 19.79899
+    ch:L128  yes x=+15.80766 mm
+    ch:L128  yes =18.1269 mm
+    ch:L129  yes x=-18.51115 mm
+    ch:L129  yes =39.3469 mm
+    ch:L130  yes x=+50.22198 mm
+    ch:L130  yes =63.2121 mm
+    ch:L131  yes x=-32.89660 mm
+    ch:L131  yes =86.4665 mm
+    ch:L132  yes x=+65.92740 mm
+    ch:L132  yes =98.1684 mm
+    ch:L133  yes x=+94.99321 mm
+    ch:L133  yes =99.7521 mm
+    ch:L134  yes at t=1.563958 s
+    ch:L134  yes is 1.49787 s
+    ch:L135  yes 1 s: 13.5335 %
+    ch:L135  yes 2 s: 1.8316 %
+    ch:L135  yes 3 s: 0.2479 %
+    ch:L137  yes x=+78.4669 mm
+    ch:L137  yes = 100.00 mm
+    ch:L138  yes x=-72.4870 mm
+    ch:L138  yes = 200.00 mm
+    ch:L139  yes x=+274.2264 mm
+    ch:L139  yes = 400.00 mm
+    ch:L140  yes x=+568.3997 mm
+    ch:L140  yes = 600.00 mm
+    ch:L141  yes = 200.000 mm in every
+    ch:L143  yes x=+94.9197 mm
+    ch:L144  yes x=-165.5408 mm
+    ch:L145  yes x=+0.0000 mm
+    ch:L146  yes x=-174.9874 mm
+    ch:L147  yes steady part 105.2632 mm
+    ch:L147  yes = 3.14159 s
+    ch:L147  yes up to 200.0000 mm
+    ch:L149  yes (2.3873 Hz
+    ch:L149  yes 143.24 rev/min
+    ch:L150  yes wn=20.000000
+    ch:L150  yes r=0.750000
+    ch:L150  yes X0=F0/k=12.50000 mm
+    ch:L151  yes MF=2.162162
+    ch:L151  yes X=27.02703 mm
+    ch:L151  yes lag=18.9246 deg
+    ch:L154  yes MF=5.000000
+    ch:L154  yes X=62.50000 mm
+    ch:L154  yes lag=90.0000 deg
+    ch:L157  yes MF=5.025189
+    ch:L157  yes X=62.81486 mm
+    ch:L157  yes lag=84.2318 deg
+    ch:L158  yes 3.15111 Hz
+    ch:L159  yes w=37.6991 rad/s
+    ch:L160  yes wn=30.000000
+    ch:L160  yes r=1.256637
+    ch:L160  yes X0=F0/k=5.00000 mm
+    ch:L161  yes MF=1.304033
+    ch:L161  yes X=6.52017 mm
+    ch:L161  yes lag=139.0440 deg
+    ch:L163  yes X0=5.0000 mm
+    ch:L163  yes MF=8.0000
+    ch:L163  yes z=1/(2 MF)=0.062500
+    ch:L163  yes cc=200.0000 N.s/m
+    ch:L163  yes c=12.50000 N.s/m
+    ch:L166  yes X=40.00000 mm
+    ch:L166  yes lag=90.0000 deg
+    ch:L168  yes =1.49787 s
+    ch:L168  yes at 1.56396 s
+    ch:L318  yes X=0.050000000000 m
+    ch:L318  yes phase=1.570796326795 rad
+    153 of 153 cited chapter values print the same digits
+====================================================================================================
+11. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale named)
+    steady amplitude X: closed form / phasor algebra                                       6.94e-16  (preset r=1.1)
+    lag: closed form / phasor algebra                                                      1.41e-16  (V03-P002 at its peak)
+    steady amplitude X: closed form / Runge-Kutta Fourier sum                              5.13e-10  (P008 forward)
+    lag: closed form / Runge-Kutta Fourier sum                                             1.40e-10  (P008 forward)
+    peak position: closed form / derivative bisection                                      3.89e-16  (z=0.70)
+    peak height: closed form / derivative bisection                                        2.22e-16  (z=0.70)
+    peak position: closed form / golden section on MF (flat peak)                          6.12e-08  (z=0.70)
+    peak height: closed form / golden section on MF                                        3.81e-16  (z=0.30)
+    half-power points: quadratic / bisection                                               2.22e-16  (z=0.1 r2)
+    whole motion: steady + free / 4-state matrix exponential                               2.19e-13  (preset r=1 t=2)
+    whole motion: steady + free / Runge-Kutta                                              2.64e-11  (preset r=1 t=2)
+    whole motion: steady + free / the plan's printed form                                  0.00e+00  (preset r=1 t=3)
+    first time the swing reaches 95 %: closed form + bisection / Runge-Kutta               6.86e-12  (P009)
+    undamped resonance: closed form / 4-state matrix exponential                           3.35e-13  (t=2)
+    undamped resonance: closed form / Runge-Kutta                                          9.02e-12  (t=2)
+    time a growing swing first reaches a level: closed form + bisection / Runge-Kutta      1.22e-12  (125 mm)
+    undamped beating: steady + free / product form                                         5.27e-16  (t=2)
+    undamped beating: steady + free / 4-state matrix exponential                           4.81e-13  (t=2)
+    resonance test: measured swing / phasor algebra with the found c                       0.00e+00  (P008)
