@@ -13,7 +13,7 @@ export interface Layout {
   readonly names: Readonly<Record<number, string>>;
   /** Free end of a bar that carries a joint at one end only. */
   readonly tips?: Readonly<Record<number, P2>>;
-  /** Direction of a guide or of a flat track, in degrees from the x axis (0 when omitted). */
+  /** Direction of a guide, of a flat track, or of the tangent at a contact, in degrees from the x axis (0 when omitted). */
   readonly angle?: Readonly<Record<string, number>>;
   /** A round part (disk or cam): centre and radius. */
   readonly disks?: Readonly<Record<number, { readonly c: P2; readonly r: number }>>;
@@ -38,12 +38,13 @@ export const LAYOUTS: Readonly<Record<string, Layout>> = {
   F09: L({ at: { J1: [0, 0], J2: [0.7, 1.3], J3: [2.3, 2.5], J4: [2.5, 1], J5: [4.1, 2.2], J6: [4.6, 0] }, names: { 1: 'the first bar', 2: 'the upper bar', 3: 'the lower bar', 4: 'the top bar', 5: 'the three-cornered plate' }, label: { J1: [-0.42, 0.1], J2: [-0.42, 0.12], J4: [-0.05, -0.42], J6: [0.2, 0.1] } }),
   F10: L({ at: { J1: [1.6, 0] }, tips: { 1: [0.3, 1.3], 2: [1.6, 1.9], 3: [3, 1.2] }, names: { 1: 'the first bar', 2: 'the second bar', 3: 'the third bar' }, label: { J1: [0.24, -0.02] } }),
   F12: L({ at: { J1: [0, 0] }, tips: { 1: [1.5, 1.4] }, loose: { 2: [[2.5, 0.5], [4, 1.3]] }, names: { 1: 'the pinned bar', 2: 'the loose bar' }, label: { J1: [-0.42, 0.1] } }),
-  F13: L({ at: { J1: [0, 0], J2: [0, 2.5], J3: [0, 1.15] }, angle: { J2: 90 }, disks: { 1: { c: [0, 0.35], r: 0.8 } }, names: { 1: 'the cam', 2: 'the follower' }, label: { J1: [-0.46, -0.1], J2: [0.5, 0], J3: [0.42, 0.05] } }),
+  // The cam is drawn part-way up its lift: the contact is to one side of the cam's pin, so turning the cam moves the follower at this pose.
+  F13: L({ at: { J1: [0, 0], J2: [0.3, 2.4], J3: [0.3, 1] }, angle: { J2: 90 }, disks: { 1: { c: [0.3, 0.2], r: 0.8 } }, names: { 1: 'the cam', 2: 'the follower' }, label: { J1: [-0.46, -0.1], J2: [0.5, 0], J3: [0.42, 0.05] } }),
   F14: L({ at: { J1: [0, 0], J2: [1.6, 0], J3: [3.2, 0] }, names: { 1: 'the left bar', 2: 'the right bar' }, label: { J1: [-0.42, 0.1], J3: [0.2, 0.1] } }),
   F16: L({ at: { J1: [0, 1.5], J2: [2.3, 0.8], J3: [2.3, 0] }, disks: { 2: { c: [2.3, 0.8], r: 0.8 } }, names: { 1: 'the arm', 2: 'the disk' }, label: { J1: [-0.42, 0.1], J3: [0.14, -0.36] } }),
   F17: L({ at: { J1: [0, 0], J2: [1.4, 1.5], J3: [3, 1.9] }, tips: { 3: [3.6, 0.7] }, names: { 1: 'the boom', 2: 'the stick', 3: 'the bucket' }, label: { J1: [-0.42, 0.1] } }),
   F18: L({ at: { J1: [1.2, 0], J2: [2.6, 1.3] }, tips: { 1: [0.1, 1.4], 3: [4.2, 0.9] }, names: { 1: 'the free bar', 2: 'the middle bar', 3: 'the end bar' }, label: { J1: [0.24, -0.02] } }),
-  F19: L({ at: { J1: [1.2, 0.3], J2: [2.2, 0.3], J3: [1.7, 0.3] }, names: { 1: 'the left block', 2: 'the right block' }, label: { J1: [-0.14, 0.42], J2: [-0.14, 0.42], J3: [-0.12, 0.72] } }),
+  F19: L({ at: { J1: [1.2, 0.3], J2: [2.2, 0.3], J3: [1.7, 0.3] }, angle: { J3: 90 }, names: { 1: 'the left block', 2: 'the right block' }, label: { J1: [-0.14, 0.42], J2: [-0.14, 0.42], J3: [-0.12, 0.72] } }),
   F21: L({ at: { J1: [0, 0], J2: [1.5, 1], J3: [1.76, 0.6], J4: [3.3, 0.3] }, angle: { J2: 33.69 }, tips: { 1: [2.7, 1.8], 4: [4.3, 1.4] }, names: { 1: 'the arm', 2: 'the sleeve', 3: 'the link', 4: 'the end bar' }, label: { J1: [-0.42, 0.1], J2: [-0.5, 0.4], J3: [0, -0.46], J4: [0.05, -0.46] } }),
   F22: L({ at: { J1: [1.5, 0], J2: [2.9, 1.1] }, tips: { 1: [0.2, 1.2], 2: [1.4, 1.9], 4: [4.2, 0.5] }, names: { 1: 'the first bar', 2: 'the second bar', 3: 'the third bar', 4: 'the end bar' }, label: { J1: [0.24, -0.02] } })
 };

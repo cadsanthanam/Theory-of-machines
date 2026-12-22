@@ -15,14 +15,14 @@
       "joints": "2",
       "contacts": "1",
       "mobility": "1",
-      "means": "One input holds every part in place."
+      "means": "inputs:1"
     },
     "M02-P004": {
       "links": "2",
       "joints": "2",
       "contacts": "0",
       "mobility": "-1",
-      "slides": "Yes. The second guide repeats the first, so it takes nothing more away."
+      "slides": "slides:yes"
     },
     "M02-P005": {
       "links": "5",
@@ -38,14 +38,15 @@
       "joints": "2",
       "contacts": "1",
       "mobility": "1",
-      "means": "One input holds every part in place."
+      "means": "inputs:1",
+      "free": "moves:disk"
     },
     "M02-P008": {
       "links": "3",
       "joints": "3",
       "contacts": "0",
       "mobility": "0",
-      "means": "No input is needed. Nothing can move, so the assembly is rigid."
+      "means": "inputs:0"
     },
     "M02-P009": {
       "links": "3",
@@ -63,35 +64,652 @@
     },
     "M02-P012": {
       "links": "2",
-      "loose": "Leave it out. It has no joint, so it is not part of the mechanism."
+      "loose": "loose:leave-out"
     },
     "M02-P013": {
       "links": "2",
       "joints": "0",
       "contacts": "1",
       "mobility": "2",
-      "means": "Two separate inputs are needed to hold every part in place."
+      "means": "inputs:2"
     },
     "M02-P014": {
       "links": "3",
       "joints": "2",
       "contacts": "1",
       "mobility": "1",
-      "means": "One input holds every part in place."
+      "means": "inputs:1"
     },
     "M02-P015": {
       "links": "4",
       "joints": "3",
       "contacts": "0",
       "mobility": "3",
-      "means": "Three separate inputs are needed to hold every part in place."
+      "means": "inputs:3"
     },
     "M02-P016": {
       "links": "3",
       "joints": "3",
       "contacts": "0",
       "mobility": "0",
-      "trust": "The count assumes ordinary shapes. Bars in one straight line are a special shape, so the real geometry must be checked as well."
+      "trust": "trust:check-geometry"
+    }
+  },
+  "facts": {
+    "M02-P001": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "D",
+          "kind": "slide",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 4,
+        "joints": 4,
+        "contacts": 0,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "crank",
+          "rod",
+          "block"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    "M02-P002": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 3
+        }
+      ],
+      "count": {
+        "links": 4,
+        "joints": 4,
+        "contacts": 0,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "third bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    "M02-P003": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "slide",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "touch",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 2,
+        "contacts": 1,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "cam",
+          "follower"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "M02-P004": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "slide",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "slide",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 2,
+        "joints": 2,
+        "contacts": 0,
+        "mobility": -1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "block"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "M02-P005": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "slide",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "D",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 5,
+        "joints": 4,
+        "contacts": 0,
+        "mobility": 4
+      },
+      "motion": {
+        "freedoms": 4,
+        "moving": [
+          "arm",
+          "sleeve",
+          "link",
+          "end bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ]
+    },
+    "M02-P006": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 4
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 5,
+        "joints": 4,
+        "contacts": 0,
+        "mobility": 4
+      },
+      "motion": {
+        "freedoms": 4,
+        "moving": [
+          "first bar",
+          "second bar",
+          "third bar",
+          "end bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ]
+    },
+    "M02-P007": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "touch",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 2,
+        "contacts": 1,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "disk"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "M02-P008": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 3,
+        "contacts": 0,
+        "mobility": 0
+      },
+      "motion": {
+        "freedoms": 0,
+        "moving": []
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "M02-P009": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 2,
+        "contacts": 0,
+        "mobility": 2
+      },
+      "motion": {
+        "freedoms": 2,
+        "moving": [
+          "first bar",
+          "second bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "M02-P010": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 3
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 4,
+        "joints": 3,
+        "contacts": 0,
+        "mobility": 3
+      },
+      "motion": {
+        "freedoms": 3,
+        "moving": [
+          "free bar",
+          "middle bar",
+          "end bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9
+      ]
+    },
+    "M02-P011": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 3
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "D",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "E",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "F",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 6,
+        "joints": 7,
+        "contacts": 0,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "first bar",
+          "upper bar",
+          "lower bar",
+          "top bar",
+          "three-cornered plate"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        14,
+        15
+      ]
+    },
+    "M02-P012": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "M02-P013": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "touch",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 2,
+        "joints": 0,
+        "contacts": 1,
+        "mobility": 2
+      },
+      "motion": {
+        "freedoms": 2,
+        "moving": [
+          "disk"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "M02-P014": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "slide",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "slide",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "touch",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 2,
+        "contacts": 1,
+        "mobility": 1
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "left block",
+          "right block"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "M02-P015": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 4
+        }
+      ],
+      "count": {
+        "links": 4,
+        "joints": 3,
+        "contacts": 0,
+        "mobility": 3
+      },
+      "motion": {
+        "freedoms": 3,
+        "moving": [
+          "first bar",
+          "second bar",
+          "third bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9
+      ]
+    },
+    "M02-P016": {
+      "places": [
+        {
+          "letter": "A",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "B",
+          "kind": "pin",
+          "links": 2
+        },
+        {
+          "letter": "C",
+          "kind": "pin",
+          "links": 2
+        }
+      ],
+      "count": {
+        "links": 3,
+        "joints": 3,
+        "contacts": 0,
+        "mobility": 0
+      },
+      "motion": {
+        "freedoms": 1,
+        "moving": [
+          "left bar",
+          "right bar"
+        ]
+      },
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
     }
   },
   "quoted": {

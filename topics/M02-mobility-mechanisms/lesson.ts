@@ -1,6 +1,7 @@
 // M02 reading content: Overview, Concepts and Recap. DRAFT wording [New], not faculty-reviewed; nothing here is copied from a source.
-// Every count that appears in a sentence is read from the counting model (model.ts) and checked in tests/content.test.ts
-// against the independent reference (tests/reference.mjs). The count is not named after a person on learner screens:
+// The three counts quoted in the reading text (the four-bar, the arm, the engine) are read from the counting model (model.ts) and
+// compared in tests/content.test.ts with tests/reference.mjs; the head of that file says how far the comparison is independent.
+// Other numbers in the reading text are part of the explanation and are not machine-checked. The count is not named after a person on learner screens:
 // which name and spelling to show is a faculty choice (topic SSOT 3A, proposal P-1).
 import { caseById, countMobility } from './model';
 import type { MobilityCount } from './model';

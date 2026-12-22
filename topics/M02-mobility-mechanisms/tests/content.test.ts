@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import reference from './content-reference.json';
-import { FIELD_HELP, items, solved } from '../content';
+import { FIELD_HELP, items, optionKeys, solved } from '../content';
 import type { MobilityProblem } from '../content';
 import { activityIds, concepts, examples, jointTable, learningMap, overview, practiceIds, prediction, questionIds, recap, slips, workedIds } from '../lesson';
 import { CASES, caseById } from '../model';
@@ -15,7 +15,22 @@ import { sentences, words } from '../../../src/shared/learning/authoring';
 
 const all: readonly MobilityProblem[] = [...solved, ...items];
 const expected = reference.problems as Record<string, Record<string, string>>;
-const printed = (p: MobilityProblem) => Object.fromEntries(p.fields.map((f) => [f.id, printAnswer(f)]));
+/** What the lesson marks right: the number of a count, and for a choice the key of its right option (the reference never sees a sentence). */
+const printed = (p: MobilityProblem) => Object.fromEntries(p.fields.map((f) => [f.id, f.kind === 'number' ? printAnswer(f) : optionKeys(f)[f.answer]]));
+interface Facts { places: { letter: string; kind: string; links: number }[]; count?: { links: number; joints: number; contacts: number; mobility: number }; motion?: { freedoms: number; moving: string[] }; numbers: number[] }
+const facts = reference.facts as unknown as Record<string, Facts>;
+const KIND = { R: 'pin', P: 'slide', H: 'touch' } as const;
+const partName = (caseId: string, body: number) => (body === 0 ? 'frame' : LAYOUTS[caseId]!.names[body]!.replace(/^the /, ''));
+/** The rank route of the reference script (it never uses the counting formula), run on mechanisms sent to it as data. */
+function rankRoute(asked: readonly { id: string; parts: string[]; joints: unknown[] }[]): Record<string, { freedoms: number; moving: string[] }> {
+  return JSON.parse(execFileSync(process.execPath, ['topics/M02-mobility-mechanisms/tests/reference.mjs', '--motion'], { encoding: 'utf8', input: JSON.stringify(asked) }));
+}
+/** A drawing of the lesson as the rank route reads it: the case's own incidence at the places and directions of the layout. */
+function drawn(caseId: string) {
+  const k = caseById(caseId)!, layout = LAYOUTS[caseId]!;
+  return { id: caseId, parts: Array.from({ length: k.n }, (_, b) => partName(caseId, b)),
+    joints: k.joints.map((j) => ({ letter: letterOf(j.id), kind: KIND[j.type], at: layout.at[j.id], deg: layout.angle?.[j.id] ?? 0, parts: j.members.map((b) => partName(caseId, b)) })) };
+}
 const rightValues = (p: MobilityProblem) => p.fields.map((f) => (f.kind === 'number' ? String(f.expected) : String(f.answer)));
 /** Every sentence a learner can read in the written sections. */
 const learnerText = (): string[] => [
@@ -28,9 +43,9 @@ const learnerText = (): string[] => [
 ].filter(Boolean);
 
 describe('M02 written sections against the independent reference (tests/reference.mjs)', () => {
-  it('the reference script agrees with itself by three routes and with the committed file', () => {
+  it('the reference script agrees with itself (hand, ledger and rank routes) and with the committed file', () => {
     const out = execFileSync(process.execPath, ['topics/M02-mobility-mechanisms/tests/reference.mjs', '--check'], { encoding: 'utf8' });
-    expect(out).toContain('16 problems and 3 quoted counts agree');
+    expect(out).toContain('16 problems and 3 quoted counts agree by hand and by the ledger');
   });
   it('has four worked examples, four practice problems and eight questions with their stable ids', () => {
     expect(solved.map((p) => p.id)).toEqual([...workedIds, ...practiceIds]);
@@ -42,8 +57,23 @@ describe('M02 written sections against the independent reference (tests/referenc
   for (const p of all) {
     it(`${p.id}: every marked answer equals the reference`, () => {
       expect(printed(p)).toEqual(expected[p.id]);
+      for (const f of p.fields) if (f.kind === 'choice') expect(optionKeys(f), `${p.id} ${f.id}`).toHaveLength(f.options.length);
     });
   }
+  it('each joint of a problem joins as many links as the reference says: the per-pin numbers in the steps are read from these cases', () => {
+    for (const p of all) {
+      const k = caseById(p.caseId)!;
+      expect(k.joints.map((j) => ({ letter: letterOf(j.id), kind: KIND[j.type], links: j.members.length })), p.id).toEqual(facts[p.id]!.places);
+    }
+  });
+  it('every number a step, an explanation, a hint or a slip states is a count of that mechanism or a constant of the rule', () => {
+    const WORD: Record<string, number> = { four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+    for (const p of all) {
+      const allowed = new Set(facts[p.id]!.numbers), text = [p.hint ?? '', ...Object.values(p.slips), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps)].join(' ');
+      const stated = [...text.matchAll(/\d+/g)].map((m) => Number(m[0])).concat([...text.matchAll(/\b(four|five|six|seven|eight|nine|ten)\b/gi)].map((m) => WORD[m[1]!.toLowerCase()]!));
+      for (const n of stated) expect(allowed.has(n), `${p.id} states ${n}`).toBe(true);
+    }
+  });
   it('the counts quoted in the reading text equal the reference', () => {
     const quoted = reference.quoted as Record<string, { links: number; joints: number; contacts: number; mobility: number }>;
     for (const [name, c] of Object.entries(examples)) expect({ links: c.n, joints: c.j1, contacts: c.j2, mobility: c.mobility }, name).toEqual(quoted[name]);
@@ -202,5 +232,39 @@ describe('M02 styles of the written sections', () => {
     for (const file of ['TryMobility.tsx', 'Plant.tsx', 'PlantOverlay.tsx', 'PlantScene.tsx']) expect(readFileSync('topics/M02-mobility-mechanisms/' + file, 'utf8'), file).not.toContain('mob-written');
     const lab = readFileSync('topics/M02-mobility-mechanisms/Lab.tsx', 'utf8');
     expect(lab.indexOf('<TryMobility />')).toBeLessThan(lab.indexOf('className="mob-written"'));
+  });
+});
+
+describe('M02 real motion: what the lesson says can move, against a calculation that never uses the counting formula', () => {
+  const counted = all.filter((p) => p.motion);
+  it('every counted problem says what can move, and the reference agrees on its own geometry', () => {
+    expect(all.filter((p) => !p.motion).map((p) => p.id)).toEqual(['M02-P012']); // the loose bar: nothing is counted there
+    for (const p of counted) {
+      const said = { freedoms: p.motion!.freedoms, moving: p.motion!.moving.map((b) => partName(p.caseId, b)) };
+      expect(said, p.id).toEqual(facts[p.id]!.motion);
+    }
+  });
+  it('the drawing of each problem, read at the places where it is drawn, can move in exactly the way the lesson says', () => {
+    const got = rankRoute(counted.map((p) => drawn(p.caseId)));
+    for (const p of counted) expect(got[p.caseId], `${p.id} as drawn`).toEqual({ freedoms: p.motion!.freedoms, moving: p.motion!.moving.map((b) => partName(p.caseId, b)) });
+  });
+  it('the count equals the real freedoms for ordinary shapes and differs only for the two special cases the lesson names', () => {
+    const differs = counted.filter((p) => facts[p.id]!.count!.mobility !== p.motion!.freedoms).map((p) => p.id);
+    expect(differs).toEqual(['M02-P004', 'M02-P016']);
+  });
+  it('a choice about real motion is keyed by that motion: the arm with a disk on a track moves only its disk', () => {
+    const p = solved.find((x) => x.id === 'M02-P007')!, free = p.fields.find((f) => f.id === 'free')!;
+    expect(free.kind === 'choice' && optionKeys(free)[free.answer]).toBe('moves:disk');
+    expect(p.explanation).toContain('The arm cannot swing.');
+    expect(p.explanation).not.toMatch(/set the angle of the arm/i);
+  });
+  it('the rank route tells an arm that can swing from one that cannot (it would refuse the earlier wording of that problem)', () => {
+    const disk = drawn('F16'), crank = drawn('F04');
+    // The same arm and disk on a track that is a circle about the arm's pin: the tangent at the contact is square to the arm, and the arm is free again.
+    const round = { ...disk, id: 'round-track', joints: disk.joints.map((j) => (j.kind === 'touch' ? { ...j, at: [3.1, 0.8], deg: 90 } : j.letter === 'A' ? { ...j, at: [0, 0.8] } : j)) };
+    const got = rankRoute([disk, crank, round]);
+    expect(got.F16).toEqual({ freedoms: 1, moving: ['disk'] });
+    expect(got.F04).toEqual({ freedoms: 1, moving: ['crank', 'rod', 'block'] });
+    expect(got['round-track']).toEqual({ freedoms: 2, moving: ['arm', 'disk'] });
   });
 });
