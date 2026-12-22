@@ -1,6 +1,7 @@
 // M04 Overview, Concepts and Recap (master L1, U8). Topic-local: the Chapter 2 reading component needs a strobe bench and Chapter 2 links,
 // so it does not fit here. The text is in lesson.ts, the figures in Figures.tsx; this file only lays them out. Nothing is stored.
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { CircleCheck, Clock } from 'lucide-react';
 import { EndsFigure, LinkageFigure } from './Figures';
@@ -11,10 +12,22 @@ import './reading.css';
 
 const BASE = '/lab/M04/';
 
-/** One-tap check above the explanation that answers it. Unmarked and not stored; a wrong pick gives no answer away. */
+/** Paper cannot open a closed explanation. Every closed one inside the page is opened for printing and closed again afterwards. */
+function usePrintOpen(root: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const opened: HTMLDetailsElement[] = [];
+    const before = () => { root.current?.querySelectorAll<HTMLDetailsElement>('details:not([open])').forEach((d) => { d.open = true; opened.push(d); }); };
+    const after = () => { while (opened.length) opened.pop()!.open = false; };
+    window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after);
+    return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); after(); };
+  }, [root]);
+}
+
+/** One-tap check above the explanation that answers it. Unmarked and not stored; a wrong pick gives no answer away.
+    The question is inside the legend, so a screen reader announces the group with its question. */
 function QuickCheck({ task, options, answer, explanation }: { task: string; options: readonly string[]; answer: number; explanation: string }) {
   const name = useId(), [picked, setPicked] = useState<number | null>(null);
-  return <fieldset className="sc-check" data-testid="sc-check"><legend>Quick check</legend><p>{task}</p>
+  return <fieldset className="sc-check" data-testid="sc-check"><legend><span className="sc-check-tag">Quick check</span>{' '}<span className="sc-check-task">{task}</span></legend>
     <div className="sc-options">{options.map((o, i) => <label key={o} className={'sc-option' + (picked === i ? ' is-picked' : '')}>
       <input type="radio" name={name} value={i} checked={picked === i} onChange={() => setPicked(i)} />{o}</label>)}</div>
     <p role="status" className="sc-check-result">{picked === null ? '' : picked === answer ? 'Correct. ' + explanation : 'Not quite. Open the full explanation below, then try again.'}</p>
@@ -50,7 +63,9 @@ export function Overview() {
 }
 
 export function Concepts() {
-  return <div className="sc-read" data-testid="sc-concepts">
+  const root = useRef<HTMLDivElement>(null);
+  usePrintOpen(root);
+  return <div className="sc-read" data-testid="sc-concepts" ref={root}>
     <section className="panel"><h2>Symbols</h2>
       <div className="sc-scroll" role="region" aria-label="Table of symbols" tabIndex={0}><table className="sc-table sc-symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead>
         <tbody>{symbols.map(([s, meaning, unit]) => <tr key={s}><th scope="row">{s}</th><td>{meaning}</td><td>{unit}</td></tr>)}</tbody></table></div>
@@ -72,7 +87,9 @@ export function Concepts() {
 }
 
 export function Recap() {
-  return <div className="sc-read" data-testid="sc-summary">
+  const root = useRef<HTMLDivElement>(null);
+  usePrintOpen(root);
+  return <div className="sc-read" data-testid="sc-summary" ref={root}>
     <section className="panel"><p className="eyebrow">Remember</p><h2>Key ideas</h2>
       <ul className="sc-ideas">{recap.ideas.map((x) => <li key={x}>{x}</li>)}</ul>
     </section>

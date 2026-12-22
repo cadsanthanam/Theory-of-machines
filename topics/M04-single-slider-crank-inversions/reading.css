@@ -18,11 +18,20 @@
 .sc-scroll{overflow:auto;max-width:100%}.sc-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sc-table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}.sc-table th,.sc-table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}.sc-table thead th{font-weight:600;color:var(--muted)}.sc-table tbody th{font-weight:600}.sc-symbols tbody th{font-style:italic}
 .sc-ideas{margin:0;padding-left:20px}.sc-ideas li{margin:6px 0}
-.sc-check{margin:12px 0;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-control,10px);background:var(--soft);min-width:0}.sc-check legend{font-weight:600;padding:0 6px}.sc-check p{margin:4px 0 8px}
-.sc-options{display:flex;flex-wrap:wrap;gap:8px}.sc-option{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--control-border);border-radius:var(--radius-control,10px);background:var(--surface);cursor:pointer}
-.sc-option.is-picked{border-color:var(--accent);background:var(--accent-soft)}.sc-option input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.sc-check-result{min-height:25px;margin-bottom:0!important;font-size:14px}
+.sc-check{margin:12px 0;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-control,10px);background:var(--soft);min-width:0}.sc-check legend{float:left;width:100%;padding:0;margin:0 0 8px}.sc-check-tag{display:block;font-size:14px;font-weight:600;color:var(--muted)}.sc-check-task{display:block}.sc-check p{margin:4px 0 8px}
+.sc-options{clear:both;display:flex;flex-wrap:wrap;gap:8px}.sc-option{display:flex;align-items:center;gap:2px;min-height:44px;padding:0 14px 0 2px;border:1px solid var(--control-border);border-radius:var(--radius-control,10px);background:var(--surface);cursor:pointer}
+.sc-option.is-picked{border-color:var(--accent);background:var(--accent-soft)}.sc-check-result{min-height:25px;margin-bottom:0!important;font-size:14px}
 @container lesson (max-width:899px){.sc-intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sc-intro{grid-template-columns:minmax(0,1fr);gap:12px}.sc-table{font-size:13px}.sc-table th,.sc-table td{padding:6px}.sc-eq,.sc-formula{white-space:normal}}
+/* Every radio button of this topic, in Concepts and on the shared Solved problems and Assessment pages, is a 44 by 44 px target (chapter SSOT X9)
+   with a ring of ordinary size drawn inside it. Scoped to this topic's lesson root; the shared stylesheet is not changed. */
+.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]{appearance:none;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;box-shadow:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
+.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
+.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+.slider-lesson .lrn-option{gap:2px;cursor:pointer}
+@media(forced-colors:active){.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]{appearance:auto;background:none}}
+/* On paper the closed explanations are opened by Sections.tsx before printing, so only their "Full explanation" line is dropped here. */
 @media print{.sc-read .actions,.sc-check{display:none}.sc-read .panel{border:0;box-shadow:none;break-inside:avoid}.sc-more>summary{display:none}}
-/* This topic has no drawing board, so the shared page's "Checked drawings 0/0" line would only confuse. The count of right answers above it stays. */
+/* This topic has no drawing board, so the shared page's "Checked drawings 0/0" line would only confuse. The count of right answers above it stays.
+   The selector is the shared page's own test id; tests/content.test.ts fails if that id is renamed, so the rule cannot go stale unnoticed. */
 .slider-lesson [data-testid=lrn-parts]{display:none}
