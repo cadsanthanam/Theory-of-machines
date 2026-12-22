@@ -123,7 +123,7 @@ export function read<B extends Box>(box: B, texts: Texts, good: Cases): Reading<
     const now = s as Helical, { min, max, most } = distanceRange(now);
     if (r.status === 'valid' && now.distance <= most * (1 + 1e-12)) return { settings: s, errors, message: helicalOf(now).classification === 'spur-limit' ? 'At this centre distance the teeth are straight: this is a spur pair.' : '', fix: null };
     const same = must(solveHelical({ normalModule_m: now.moduleMm / 1000, z1: now.z1, z2: now.z2, helixAngle_rad: helicalOf(good.helical).helixAngle_rad })), near = Math.min(max, Math.max(min, Math.round(mm(same.centreDistance_m) * 2) / 2));
-    return refused(r.status === 'valid' ? `At more than ${fig(max, 1)} mm the helix angle would be larger than 45°, which this page does not show.` : r.diagnostics[0]!.message, { key: 'distance', value: String(near), text: `Set the centre distance to ${near} mm` });
+    return refused(r.status === 'valid' ? `At more than ${fig(Math.floor(most * 100 + 1e-7) / 100, 2)} mm the helix angle would be larger than 45°, which this page does not show.` : r.diagnostics[0]!.message, { key: 'distance', value: String(near), text: `Set the centre distance to ${near} mm` });
   }
   if (r.status !== 'valid') { const to = widestAngle((s as Bevel).z1, (s as Bevel).z2); return refused(r.diagnostics[0]!.message, box === 'bevel' ? { key: 'sigma', value: String(to), text: `Set the shaft angle to ${to}°` } : null); }
   const b = s as Bevel, mitre = box === 'bevel' && b.z1 === b.z2 && b.sigma === 90;
@@ -146,7 +146,7 @@ export function shown(box: Box, c: Cases): Shown {
     const s = c.bevel, d = bevelOf(s), out = textRpm(d.omega2Magnitude_rad_s!);
     return { ratio: d.omega2OverOmega1Magnitude,
       figures: [['Size of ω2/ω1 (driven over driver)', fig(d.omega2OverOmega1Magnitude, 4)], ['Output speed', out], ['Pitch cone angles, γ1 and γ2', `${textDeg(d.pitchConeAngle1_rad)} and ${textDeg(d.pitchConeAngle2_rad)}`]],
-      sizes: [['Shaft angle, Σ', fig(s.sigma, 2) + '°'], ['The larger gear becomes flat at a shaft angle of', textDeg(d.largestShaftAngle_rad)]],
+      sizes: [['Shaft angle, Σ', fig(s.sigma, 2) + '°'], s.z1 === s.z2 ? ['Shaft angle at which a gear would become flat', 'None below 180°'] : ['The larger gear becomes flat at a shaft angle of', textDeg(d.largestShaftAngle_rad)]],
       run: s.rpm ? `The driver turns at ${fig(s.rpm, 1)} rev/min. The driven gear turns at ${out}.` : REST };
   }
   const s = c.worm, d = wormOf(s), out = textRpm(d.omegaWheelMagnitude_rad_s);
@@ -159,16 +159,19 @@ export type Guess = 'rises' | 'falls' | 'stays';
 export const GUESSES: readonly (readonly [Guess, string])[] = [['rises', 'It rises'], ['falls', 'It falls'], ['stays', 'It stays the same']];
 /** The change that each guess is about, and the control that makes it. */
 export const TRY: Readonly<Record<Box, { readonly key: string; readonly ask: string; readonly then: string }>> = {
-  helical: { key: 'distance', ask: 'My guess: you move the shafts farther apart. What happens to the output speed?', then: 'Now move the shafts apart with the centre distance.' },
-  bevel: { key: 'sigma', ask: 'My guess: you open the angle between the shafts. What happens to the output speed?', then: 'Now open the shaft angle.' },
-  worm: { key: 'q', ask: 'My guess: you make the worm twice as thick. What happens to the output speed?', then: 'Now make the worm thicker, from 10 to 20 modules.' },
+  helical: { key: 'distance', ask: 'My guess: you move the shafts farther apart. What happens to the output speed?', then: 'Now move the shafts apart with the centre distance. Each new distance is a new pair of gears with the same tooth counts, cut to fit.' },
+  bevel: { key: 'sigma', ask: 'My guess: you open the angle between the shafts. What happens to the output speed?', then: 'Now open the shaft angle. Each new angle is a new pair of cones with the same tooth counts.' },
+  worm: { key: 'q', ask: 'My guess: you make the worm twice as thick. What happens to the output speed?', then: 'Now make the worm thicker, from 10 to 20 modules. Each new worm gets a wheel cut to fit it, with the same number of teeth.' },
 };
 const GUESSED: Record<Guess, string> = { rises: 'rise', falls: 'fall', stays: 'stay the same' };
 /** What a change of one input did, in words, with the guess when it was about this input. */
 export function changeSentence(box: Box, from: Cases, to: Cases, guess: Guess | null): string {
-  const a = from[box] as unknown as Record<string, number>, b = to[box] as unknown as Record<string, number>, key = Object.keys(b).find((k) => a[k] !== b[k]);
+  const a = from[box] as unknown as Record<string, number>, b = to[box] as unknown as Record<string, number>, changed = Object.keys(b).filter((k) => a[k] !== b[k]), key = changed[0];
   if (!key || key === 'rpm') return '';
-  const was = shown(box, from), is = shown(box, to), angle = `from ${was.figures[2]![1]} to ${is.figures[2]![1]}`, opening = guess && key === TRY[box].key ? `You guessed that the output speed would ${GUESSED[guess]}. It stayed the same. ` : '';
+  const was = shown(box, from), is = shown(box, to);
+  // After a refused entry the learner may have changed more than one value. A reason for one change would then be false.
+  if (changed.length > 1) return `More than one value changed. The size of ω2/ω1 ${is.ratio === was.ratio ? `is still ${fig(is.ratio, 4)}, because the ratio of the counts is the same` : `changed from ${fig(was.ratio, 4)} to ${fig(is.ratio, 4)}, because the counts changed`}.`;
+  const angle = `from ${was.figures[2]![1]} to ${is.figures[2]![1]}`, opening = guess && key === TRY[box].key ? `You guessed that the output speed would ${GUESSED[guess]}. It stayed the same. ` : '';
   if (key === 'distance') return `${opening}The helix angle changed ${angle}, and both pitch circles changed size in the same proportion. The tooth counts are the same, so ω2/ω1 is the same.`;
   if (key === 'sigma') return `${opening}The two cone angles changed ${angle}. The tooth counts are the same, so ω2/ω1 is the same.`;
   if (key === 'q') return `${opening}The lead angle changed ${angle}, because the same lead now goes round a worm of another thickness. The starts and the wheel teeth are the same, so ω2/ω1 is the same.`;

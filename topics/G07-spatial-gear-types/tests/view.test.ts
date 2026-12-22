@@ -20,7 +20,7 @@ describe('printed figures equal the chapter fixtures, rounded', () => {
   });
   it.each([['G07-F2', {}], ['G07-F3', { sigma: 75 }], ['G07-F7', { sigma: 110 }], ['G07-F6', { z1: 48, z2: 20, sigma: 100, rpm: 300 }], ['G07-F4', { z1: 30, z2: 30, rpm: 500 }]] as const)('bevel, %s', (id, patch) => {
     const o = out(id), s = view.shown('bevel', at('bevel', patch));
-    expect(values(s.figures)).toEqual([f(o.omega2OverOmega1Magnitude!, 4), rpm(o.omega2Magnitude_rad_s!), `${deg(o.pitchConeAngle1_rad!)} and ${deg(o.pitchConeAngle2_rad!)}`]); expect(s.sizes[1]![1]).toBe(deg(o.largestShaftAngle_rad!));
+    expect(values(s.figures)).toEqual([f(o.omega2OverOmega1Magnitude!, 4), rpm(o.omega2Magnitude_rad_s!), `${deg(o.pitchConeAngle1_rad!)} and ${deg(o.pitchConeAngle2_rad!)}`]); expect(s.sizes[1]).toEqual(id === 'G07-F4' ? ['Shaft angle at which a gear would become flat', 'None below 180°'] : ['The larger gear becomes flat at a shaft angle of', deg(o.largestShaftAngle_rad!)]);
   });
   it('worm, F5', () => {
     const o = out('G07-F5'), s = view.shown('worm', START);
@@ -43,7 +43,8 @@ describe('typed values', () => {
   it.each([['helical', { z1: '20.5' }, 'z1', 'A gear has a whole number of teeth.'], ['helical', { z2: '' }, 'z2', 'Enter the number of teeth.'], ['helical', { z1: '101' }, 'z1', 'Use from 12 to 100 teeth.'], ['helical', { distance: 'far' }, 'distance', 'Enter the distance as a number.'], ['helical', { rpm: '-5' }, 'rpm', 'Use from 0 to 3000 rev/min.'],
     ['bevel', { sigma: '0' }, 'sigma', 'Use from 60 to 120°.'], ['bevel', { sigma: '121' }, 'sigma', 'Use from 60 to 120°.'], ['worm', { starts: '2.5' }, 'starts', 'A worm has a whole number of starts.'], ['worm', { starts: '0' }, 'starts', 'Use from 1 to 6 starts.'], ['worm', { z: '19' }, 'z', 'Use from 20 to 100 teeth.'], ['worm', { q: '21' }, 'q', 'Use from 8 to 20 modules.'], ['worm', { moduleMm: '1' }, 'moduleMm', 'Use from 2 to 10 mm.']] as const)('%s %o', (box, texts, key, says) => { const r = read(box, texts as unknown as view.Texts); expect(r.settings).toBeNull(); expect(r.errors).toEqual({ [key]: says }); });
   it('too close, too far, and straight teeth', () => {
-    expect(read('helical', { distance: '110' })).toMatchObject({ settings: null, message: 'These gears cannot be brought closer than 115.5 mm.' }); expect(read('helical', { distance: '164' })).toMatchObject({ settings: null, message: expect.stringContaining('larger than 45°') as string });
+    expect(read('helical', { distance: '110' })).toMatchObject({ settings: null, message: 'These gears cannot be brought closer than 115.5 mm.' }); expect(read('helical', { distance: '164' })).toMatchObject({ settings: null, message: 'At more than 163.34 mm the helix angle would be larger than 45°, which this page does not show.' }); // 115.5 √2 = 163.341
+    expect(read('helical', { distance: '163.3' }).settings).not.toBeNull();
     expect(read('helical', { distance: '115.5' }).message).toBe('At this centre distance the teeth are straight: this is a spur pair.');
   });
   it('every refusal of a helical distance or a bevel angle offers a value that works', () => {
@@ -51,6 +52,7 @@ describe('typed values', () => {
     const wide = at('bevel', { z1: 30, z2: 30, sigma: 120 }), r = read('bevel', { z1: '30', z2: '60', sigma: '120' }, wide);
     expect(r.message).toContain('internal bevel gear, which this page does not show'); expect(r.fix).toEqual({ key: 'sigma', value: '115', text: 'Set the shaft angle to 115°' });
   });
+  it('exactly at the limit the larger gear is flat, and the message allows for it', () => { const r = read('bevel', { z1: '30', z2: '60', sigma: '120' }); expect(r.settings).toBeNull(); expect(r.message).toContain('a flat gear or an internal bevel gear'); });
   it('mitre gears are named', () => { expect(read('bevel', { z1: '30', z2: '30' }).message).toContain('mitre gears'); expect(read('bevel', { z1: '30', z2: '30', sigma: '80' }).message).toBe(''); });
 });
 
@@ -59,6 +61,10 @@ describe('sentences', () => {
     const say = <B extends Box>(box: B, patch: Partial<Cases[B]>, guess: view.Guess | null = null) => view.changeSentence(box, START, at(box, patch), guess);
     expect(say('worm', { q: 20 }, 'falls')).toBe('You guessed that the output speed would fall. It stayed the same. The lead angle changed from 16.70° to 8.53°, because the same lead now goes round a worm of another thickness. The starts and the wheel teeth are the same, so ω2/ω1 is the same.');
     expect(say('helical', { distance: 130 }, 'stays')).toContain('You guessed that the output speed would stay the same. It stayed the same.'); expect(say('bevel', { sigma: 110 })).toContain('to 24.54° and 85.46°');
+    // Two values can change together after a refused entry. The reason for a single change would then be false.
+    expect(say('helical', { moduleMm: 2, z1: 40, distance: 120 }, 'falls')).toBe('More than one value changed. The size of ω2/ω1 changed from 0.4000 to 0.7273, because the counts changed.');
+    expect(say('worm', { q: 20, rpm: 2000 }, 'falls')).toBe('More than one value changed. The size of ω2/ω1 is still 0.0556, because the ratio of the counts is the same.');
+    expect(say('helical', { z1: 20, z2: 50 })).toContain('is still 0.4000');
     expect(say('worm', { starts: 1 }, 'falls')).toBe('Each turn of the worm now moves 1 tooth of the wheel. The size of ω2/ω1 is 1/54 = 0.0185.'); expect(say('bevel', { z1: 24 })).toContain('from 0.4167 to 0.5000'); expect(say('worm', { rpm: 10 })).toBe('');
   });
 });

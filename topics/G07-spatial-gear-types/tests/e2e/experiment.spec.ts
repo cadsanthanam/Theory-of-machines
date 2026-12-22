@@ -91,6 +91,22 @@ test('G07 worm: twice as thick, the lead angle falls and the wheel speed stays; 
   await page.getByText('Sizes of this pair').click(); await expect(figure(page, 'Lead', 'g07-sizes')).toHaveText('47.12 mm');
 });
 
+test('G07 drawings keep every label inside the picture and off the dividing line, at 320 px and on a wide screen', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const cut = () => page.locator('.g07-view svg').evaluateAll((all) => all.flatMap((s) => { const S = s.getBoundingClientRect(); return [...s.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < S.left || r.right > S.right || r.top < S.top - 1 || r.bottom > S.bottom + 1; }).map((t) => t.textContent); }));
+  for (const width of [320, 1366]) {
+    await page.setViewportSize({ width, height: 900 }); await page.goto('about:blank'); await open(page);
+    for (let i = 0; i < 3; i++) {
+      expect(await page.locator('.g07-view svg').evaluate((s) => { const y = s.querySelector('[data-line=divider]')!.getBoundingClientRect(); return [...s.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.top + 2 < y.top && r.bottom - 2 > y.bottom; }).map((t) => t.textContent); }), `shafts ${i + 1} at ${width}`).toEqual([]);
+      expect(await cut()).toEqual([]); await page.getByTestId('g07-next-task').click();
+    }
+    await activity(page, 2);
+    for (const [z1, z2] of [['100', '12'], ['12', '100'], ['12', '12']] as const) { await field(page, 'z1').fill(z1); await field(page, 'z2').fill(z2); if (await page.getByTestId('g07-fix').count()) await page.getByTestId('g07-fix').click(); await expect(page.getByTestId('g07-previous')).toHaveCount(0); expect(await cut(), `${z1}:${z2} at ${width}`).toEqual([]); }
+    await page.getByLabel('Worm and wheel, crossed shafts').check(); await field(page, 'starts').fill('1');
+    for (const q of ['8', '20']) { await field(page, 'q').fill(q); expect(await cut(), `worm ${q} at ${width}`).toEqual([]); }
+  }
+});
+
 test('G07 every activity and gearbox works by keyboard, has 44 px targets and does not overflow at 320 px', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.setViewportSize({ width: 320, height: 640 }); await open(page);

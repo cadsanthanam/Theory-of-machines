@@ -44,9 +44,9 @@ export function ShaftViews({ layout, caption = 'Two views of the same two shafts
   const views = (['top', 'front'] as const).map((v) => ({ v, drawn: project(layout, v) }));
   const xs = views.flatMap(({ drawn }) => drawn.flatMap((s) => [s.c[0], s.d[0]])), x0 = Math.min(...xs, -120), x1 = Math.max(...xs, 120);
   const sized = views.map(({ v, drawn }) => { const ys = drawn.flatMap((s) => [s.c[1], s.d[1]]); return { v, drawn, low: Math.min(...ys, -40), high: Math.max(...ys, 40) }; });
-  const gap = 60, [top, front] = sized as [(typeof sized)[0], (typeof sized)[0]], shift = { top: front.high - top.low + gap, front: 0 };
+  const gap = 56, [top, front] = sized as [(typeof sized)[0], (typeof sized)[0]], stacked = front.high - top.low;
   const words = (v: 'top' | 'front') => (v === 'top' ? top : front).drawn.map((s) => { const dx = Math.abs(s.b[0] - s.a[0]), dy = Math.abs(s.b[1] - s.a[1]); return `shaft ${s.name} ${s.endOn ? 'is seen end-on' : dy < 1e-6 ? 'runs left to right' : dx < 1e-6 ? 'runs up the page' : 'runs at a slant'} and passes ${fig(s.c[0], 0)} mm across, ${fig(s.c[1], 0)} mm up, and ${fig(s.d[0], 0)} mm across, ${fig(s.d[1], 0)} mm up`; }).join('; ');
-  return <Stage name="shafts" caption={caption} says={`Two views of two shafts. From above: ${words('top')}. From the front: ${words('front')}.`} area={[x0, x1, front.low, shift.top + top.high]} space={{ left: 24, right: 24, top: 34, bottom: 14 }}>{(u) => <>
+  return <Stage name="shafts" caption={caption} says={`Two views of two shafts. From above: ${words('top')}. From the front: ${words('front')}.`} area={[x0, x1, front.low, stacked + top.high]} space={{ left: 24, right: 24, top: 34 + gap, bottom: 14 }}>{(u) => { const shift = { top: stacked + gap * u, front: 0 }; return <>
     {sized.map(({ v, drawn, high }) => { const up = shift[v], lift = ([x, y]: Vec): Vec => [x, y + up]; return <g key={v} data-projection={v}>
       <Label at={[x0 - 16 * u, high + up + 14 * u]} u={u} anchor="start" bold={false}>{v === 'top' ? 'Seen from above' : 'Seen from the front'}</Label>
       {drawn.map((s, i) => { const colour = i ? 'var(--output)' : 'var(--moving)', [x, y] = lift(s.b);
@@ -54,14 +54,14 @@ export function ShaftViews({ layout, caption = 'Two views of the same two shafts
         const n = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), side: Vec = [(-(s.b[1] - s.a[1]) / n) * 15 * u, ((s.b[0] - s.a[0]) / n) * 15 * u];
         return <g key={s.name} data-shaft={s.name}><line {...seg(lift(s.a), lift(s.b))} stroke={colour} strokeWidth={8 * u} strokeLinecap="round" opacity={0.55} /><Centre a={lift(s.c)} b={lift(s.d)} u={u} /><Label at={[x + side[0], y + side[1] - 4 * u]} u={u}>{s.name}</Label></g>; })}
     </g>; })}
-    <line {...seg([x0, shift.top + top.low - gap / 2], [x1, shift.top + top.low - gap / 2])} stroke="var(--border)" strokeWidth={1.2 * u} />
-  </>}</Stage>;
+    <line {...seg([x0, front.high + 40 * u], [x1, front.high + 40 * u])} stroke="var(--border)" strokeWidth={1.2 * u} data-line="divider" />
+  </>; }}</Stage>;
 }
 
 export function HelicalViews({ s, turned = [0, 0], running = false }: { s: Helical; turned?: readonly [number, number]; running?: boolean }) {
   const { r1, r2, distance: a, frame, strip } = drawHelical(s), { width: w, height: h, beta } = strip, gap = w * 0.12, name = fig(beta * (180 / Math.PI), 2) + '°';
   const mark = (c: Vec, r: number, angle: number, colour: string, u: number) => <line {...seg(c, [c[0] + r * Math.cos(angle), c[1] + r * Math.sin(angle)])} stroke={colour} strokeWidth={3 * u} data-mark={angle.toFixed(4)} />;
-  const mid: Vec = [w / 2, h / 2], next: Vec = [w / 2 + strip.pitch, h / 2], foot: Vec = [next[0] - strip.normalPitch * Math.cos(beta), next[1] + strip.normalPitch * Math.sin(beta)], reach = h * 0.3;
+  const next: Vec = [w / 2 + strip.pitch, h / 2], foot: Vec = [next[0] - strip.normalPitch * Math.cos(beta), next[1] + strip.normalPitch * Math.sin(beta)], reach = h * 0.3, low = h * 0.27, across: Vec = [w / 2 + (low - h / 2) * Math.tan(beta), low];
   return <div className="g07-views">
     <Stage name="along-shafts" says={`Seen along the shafts: the pitch circles of a driver with ${s.z1} teeth and a driven gear with ${s.z2} teeth touch at the pitch point P. The shafts are ${fig(a, 2)} mm apart.`}
       caption="Seen along the two shafts, to scale. The dashed circles are the pitch circles. The teeth are not drawn."
@@ -69,9 +69,9 @@ export function HelicalViews({ s, turned = [0, 0], running = false }: { s: Helic
       <Circle c={[0, 0]} r={r1} u={u} colour="var(--moving)" /><Circle c={[a, 0]} r={r2} u={u} colour="var(--output)" />
       {mark([0, 0], r1, Math.PI / 2 + turned[0], 'var(--moving)', u)}{mark([a, 0], r2, Math.PI / 2 + turned[1], 'var(--output)', u)}
       {running ? <><TurnArrow centreMm={[0, 0]} radiusMm={r1 * 0.6} sense={1} u={u} /><TurnArrow centreMm={[a, 0]} radiusMm={r2 * 0.6} sense={-1} u={u} colour="var(--output)" /></> : null}
-      <Dim a={[0, 0]} b={[a, 0]} u={u} /><Label at={[r1 + 12 * u, 8 * u]} u={u} anchor="start">{`a = ${fig(a, 2)} mm`}</Label><PitchPoint at={[r1, 0]} u={u} side={[10, -18]} />
+      <Dim a={[0, 0]} b={[a, 0]} u={u} />{/* The label lies in the larger gear, where there is always room for it. */}<Label at={[r1 + (r2 < r1 ? -12 : 12) * u, 8 * u]} u={u} anchor={r2 < r1 ? 'end' : 'start'}>{`a = ${fig(a, 2)} mm`}</Label><PitchPoint at={[r1, 0]} u={u} side={[r2 < r1 ? -10 : 10, -18]} />
     </>}</Stage>
-    <Stage name="unrolled" says={`Strips of the two pitch cylinders unrolled flat. The tooth lines of the driver lean to the right at ${name} to the shaft, and those of the driven gear lean to the left at the same angle.`}
+    <Stage name="unrolled" says={beta > 0 ? `Strips of the two pitch cylinders unrolled flat. The tooth lines of the driver lean to the right at ${name} to the shaft, and those of the driven gear lean to the left at the same angle.` : 'Strips of the two pitch cylinders unrolled flat. The tooth lines of both gears run straight along the shaft.'}
       caption="A strip of each pitch cylinder, unrolled flat, with the shaft direction up the page. The lines are the centre lines of the teeth, at their true angle and spacing. The height of the strip is not the width of the gear."
       area={[0, 2 * w + gap, 0, h]} space={{ left: 10, right: 10, top: 26, bottom: 26 }}>{(u) => <>
       {[strip.driver, strip.driven].map((lines, i) => <g key={i} transform={`translate(${i * (w + gap)} 0)`} data-strip={i ? 'driven' : 'driver'}>
@@ -79,11 +79,11 @@ export function HelicalViews({ s, turned = [0, 0], running = false }: { s: Helic
         {lines.map(([p, q], k) => <line key={k} {...seg(p, q)} stroke={i ? 'var(--output)' : 'var(--moving)'} strokeWidth={2.4 * u} data-line="tooth" />)}
         <Centre a={[w / 2, 0]} b={[w / 2, h]} u={u} />
         {beta > 0 ? <g transform={`translate(${w / 2} ${-h / 2})`}><Arc from={Math.PI / 2} to={Math.PI / 2 - (i ? -1 : 1) * beta} r={reach} u={u} /></g> : null}
-        <Label at={[w / 2 + (i ? -1 : 1) * reach * Math.sin(beta / 2) * 1.1, h / 2 + reach + 7 * u]} u={u}>β</Label>
-        <Label at={[w / 2, h + 10 * u]} u={u}>{i ? 'Driven gear, left-hand' : 'Driver, right-hand'}</Label>
+        {beta > 0 ? <Label at={[w / 2 + (i ? -1 : 1) * reach * Math.sin(beta / 2) * 1.1, h / 2 + reach + 7 * u]} u={u}>β</Label> : null}
+        <Label at={[w / 2, h + 10 * u]} u={u}>{i ? beta > 0 ? 'Driven, left-hand' : 'Driven gear' : beta > 0 ? 'Driver, right-hand' : 'Driver'}</Label>
       </g>)}
-      <Dim a={mid} b={next} u={u} />{beta > 0 ? <line {...seg(foot, next)} stroke="var(--marker)" strokeWidth={2 * u} data-line="normal-pitch" /> : null}
-      <Label at={[(mid[0] + next[0]) / 2, h / 2 - 18 * u]} u={u}>π × mt</Label>{beta > 0 ? <Label at={[(foot[0] + next[0]) / 2, foot[1] + 8 * u]} u={u}>π × mn</Label> : null}
+      <Dim a={across} b={[across[0] + strip.pitch, low]} u={u} />{beta > 0 ? <line {...seg(foot, next)} stroke="var(--marker)" strokeWidth={2 * u} data-line="normal-pitch" /> : null}
+      <Label at={[across[0] + strip.pitch / 2, low - 16 * u]} u={u}>π × mt</Label>{beta > 0 ? <Label at={[(foot[0] + next[0]) / 2, h / 2 - 15 * u]} u={u}>π × mn</Label> : null}
     </>}</Stage>
   </div>;
 }
@@ -111,7 +111,7 @@ export function BevelViews({ s }: { s: Bevel }) {
 }
 
 export function WormViews({ s }: { s: Worm }) {
-  const w = drawWorm(s), half = Math.max(w.wheel, w.length / 2), lambda = fig(w.leadAngle * (180 / Math.PI), 2) + '°', starts = `${s.starts} ${s.starts === 1 ? 'start' : 'starts'}`;
+  const w = drawWorm(s), half = Math.max(w.wheel, w.length / 2), lambda = fig(w.leadAngle * (180 / Math.PI), 2) + '°', single = s.starts === 1, starts = `${s.starts} ${single ? 'start' : 'starts'}`;
   return <div className="g07-views">
     <Stage name="along-wheel" says={`Seen along the shaft of the wheel: the pitch circle of a wheel with ${s.z} teeth, and above it a worm with ${starts}. The shafts cross at 90° and stay ${fig(w.a, 2)} mm apart.`}
       caption="Seen along the shaft of the wheel, to scale. The lines on the worm are the near halves of its thread lines at the pitch diameter; one thread is thicker. The teeth are not drawn, and the length of the worm is not a design size."
@@ -125,12 +125,12 @@ export function WormViews({ s }: { s: Worm }) {
     </>}</Stage>
     <Stage name="worm-unrolled" says={`One turn of the worm's pitch cylinder, unrolled flat. It is ${fig(w.round, 2)} mm long and the thread rises by the lead, ${fig(w.lead, 2)} mm. The lead angle is ${lambda}.`}
       caption="One turn of the worm at its pitch diameter, unrolled flat, with the shaft of the worm up the page. The thick line is one thread. Along it you go once round the worm and rise by one lead."
-      area={[0, w.widest, 0, w.lead]} space={{ left: 12, right: 12, top: 26, bottom: 30 }}>{(u) => <>
+      area={[0, w.widest, 0, w.lead]} space={{ left: 12, right: 12, top: single ? 42 : 26, bottom: 30 }}>{(u) => <>
       <rect x={0} y={-w.lead} width={w.round} height={w.lead} fill="var(--surface)" stroke="var(--border)" strokeWidth={1.4 * u} />
       {w.unrolled.map((t, i) => <line key={i} {...seg(t.line[0], t.line[1])} stroke="var(--moving)" strokeWidth={(t.first ? 3.6 : 1.6) * u} data-thread={t.first ? 'first' : 'other'} />)}
-      <Arc from={0} to={w.leadAngle} r={w.round * 0.3} u={u} /><Label at={[w.round * 0.3 + 12 * u, Math.min(w.lead * 0.2, 12 * u)]} u={u}>λ</Label>
+      <Arc from={0} to={w.leadAngle} r={w.round * 0.55} u={u} />{/* One start leaves no room under the thread for the letter. */}<Label at={single ? [w.round * 0.55, w.lead + 6 * u] : [w.round * 0.7, w.lead * 0.35 - 5 * u]} u={u}>λ</Label>
       <Dim a={[0, -8 * u]} b={[w.round, -8 * u]} u={u} /><Label at={[w.round / 2, -25 * u]} u={u}>{`π × d1 = ${fig(w.round, 2)} mm`}</Label>
-      <Label at={[w.round, w.lead + 8 * u]} u={u} anchor="end">{`lead = ${fig(w.lead, 2)} mm`}</Label>
+      <Label at={[w.round, w.lead + (single ? 24 : 8) * u]} u={u} anchor="end">{`lead = ${fig(w.lead, 2)} mm`}</Label>
     </>}</Stage>
   </div>;
 }
