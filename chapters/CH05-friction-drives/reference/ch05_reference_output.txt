@@ -34,6 +34,7 @@ F01 Friction and inclined plane
 ====================================================================================================
 F02 Power screws and screw jack
 [F02 preset] square thread, outside dia 30 mm, pitch 6 mm -> mean dia 27 mm
+    one turn unwrapped is a ramp 6 mm high on a base of pi x dm = 84.823 mm (85.035 mm along the slope)
 [F02 preset, single start] W = 8000 N, mean dia 27 mm, lead 6 mm, mu = 0.15
     lead angle 4.046 deg, friction angle 8.531 deg -> self-locking (the load stays)
     thread torque to raise 24.095 N.m (force balance 24.095, work balance 24.095)
@@ -116,6 +117,7 @@ F04 Friction clutches
     rounded to 80 and 120 mm: axial force at the pressure limit 2010.62 N, torque 120.6372 N.m
 [F04-P1 multi-plate, 3 + 2 discs = 4 pairs] uniform wear: W = 1500 N, mu = 0.1, radii 60/90 mm -> torque 45.0000 N.m (integration 45.0000), inner-edge pressure 0.1326 MPa
 [F04-P1 multi-plate, 3 + 2 discs = 4 pairs] uniform pressure: W = 1500 N, mu = 0.1, radii 60/90 mm -> torque 45.6000 N.m (integration 45.6000), inner-edge pressure 0.1061 MPa
+    [F04-P1] axial force for 60 N.m (uniform wear): 2000.00 N; inner-edge pressure then 0.1768 MPa
 [F04-P2 cone clutch] half-angle 12.5 deg, mean radius 100 mm, face width 50 mm -> radii 94.589 and 105.411 mm; W = 600 N, mu = 0.25
     uniform wear: torque 69.3034 N.m (integration over the cone 69.3034); total normal force 2772.14 N = W / sin(beta) = 2772.14 N; slant length 50.000 mm
     uniform pressure: torque 69.3710 N.m (integration over the cone 69.3710); total normal force 2772.14 N = W / sin(beta) = 2772.14 N; slant length 50.000 mm
@@ -125,6 +127,8 @@ F04 Friction clutches
     common speed 37.5000 rad/s (time stepping 37.5000); slip lasts 0.46875 s (time stepping 0.46875)
     kinetic energy before 5625.00 J, after 1406.25 J; heat 4218.75 J (summed 4218.75), which is 75.00 % of the starting energy
     driver held at 150 rad/s by its engine: slip lasts 1.87500 s; work put in 33750.00 J; energy given to rotor 2 16875.00 J; heat 16875.00 J (summed 16875.00)
+[F04-P3 slip] rotor 1: 0.8 kg.m2 at 120 rad/s; rotor 2: 2.4 kg.m2 at 30 rad/s, same direction; friction torque 90 N.m
+    common speed 52.5000 rad/s (time stepping 52.5000); slip lasts 0.60000 s (time stepping 0.60000); kinetic energy 6840.00 J -> 4410.00 J; heat 2430.00 J (summed 2430.00)
 -- F04 starter hand-check (2 faces, W 1000 N, mu 0.3, Reff 0.05 m)
     torque 30.000000 N.m (starter 30)
 ====================================================================================================
@@ -193,6 +197,7 @@ F06 Belt tension and power
     tight side at its limit 1200.000 N -> slack side 269.444 N, pull on the rim 930.556 N, power 18611.13 W, initial tension 734.722 N
     same case with the belt's mass ignored: slack side 126.281 N, power 21474.38 W (15.38 % too high)
     belts needed for 40 kW: 2.149 -> 3
+    most power per belt 22635.98 W at 31.6228 m/s (search 22635.98 W at 31.6228 m/s)
 -- F06 starter hand-check (mu 0.3, wrap pi, slack-side gripping tension 100 N, 10 m/s)
     tight 256.633 N (starter 256.633; belt elements 256.633); power 1566.33 W (starter 1566.33)
 ====================================================================================================
@@ -213,9 +218,13 @@ F07 Brakes and dynamometers
 -- F07 solved and practice cases
 [F07-P1] braking torque 60 N.m, drum radius 150 mm, mu = 0.3, a/b/c = 750/300/50 mm, drum counter-clockwise: N = 1333.333 N, effort 506.667 N (check: torque from this effort 60.0000 N.m)
 [F07-P1] braking torque 60 N.m, drum radius 150 mm, mu = 0.3, a/b/c = 750/300/50 mm, drum clockwise: N = 1333.333 N, effort 560.000 N (check: torque from this effort 60.0000 N.m)
-[F07-P2 rope brake] dead weight 400 N, spring balance 35 N, drum 1200 mm, rope 20 mm, 250 rev/min: torque 222.650 N.m, power 5828.96 W (work per turn route 5828.96); ignoring the rope's thickness 5733.41 W
+[F07-P2 band brake] braking torque 400 N.m, drum radius 250 mm, wrap 270 deg, mu = 0.3, lever 800 mm, band end at 120 mm: ratio 4.11121, T1 - T2 = 1600.000 N, tight 2114.270 N, slack 514.270 N
+    effort with the slack end on the lever 77.140 N; with the tight end on the lever 317.140 N
+[F07-W3 rope brake] dead weight 400 N, spring balance 35 N, drum 1200 mm, rope 20 mm, 250 rev/min: torque 222.650 N.m, power 5828.96 W (work per turn route 5828.96); ignoring the rope's thickness 5733.41 W
     if the rope makes 1 turn(s) and is slipping, mu = ln(400/35) / wrap = 0.3877
     if the rope makes 1.5 turn(s) and is slipping, mu = ln(400/35) / wrap = 0.2585
+[F07-P3 rope brake] dead weight 650 N, spring balance 48 N, drum 1500 mm, rope 25 mm, 180 rev/min: torque 459.025 N.m, power 8652.42 W (work per turn route 8652.42); ignoring the rope's thickness 8510.57 W
+    if the rope makes 1 turn(s) and is slipping, mu = ln(650/48) / wrap = 0.4147
 -- F07 starter hand-check (tight 300 N, slack 100 N, r 0.2 m, 10 rad/s)
     torque 40.000000 N.m (starter 40), power 400.000000 W (starter 400)
 ====================================================================================================
@@ -267,19 +276,19 @@ Largest relative disagreement between the two methods, per quantity
     1.21e-14  F04 cone clutch torque (integration over the cone vs closed form)
     9.19e-14  F04 cone normal force (integration vs W / sin(beta))
     3.65e-12  F04 slip time (time stepping vs closed form)
-    1.61e-12  F04 common speed after slip (time stepping vs momentum balance)
+    2.03e-12  F04 common speed after slip (time stepping vs momentum balance)
     1.49e-12  F04 heat in the slip (summed T x slip speed x dt vs energy balance)
     0.00e+00  F04 heat in the slip (closed form vs kinetic energy lost)
     2.01e-16  F05 belt length (tangent construction vs closed form)
     2.22e-16  F05 angle of wrap (tangent construction vs closed form)
     7.15e-11  F06 tension ratio at the point of slipping (belt elements vs exp(mu theta))
-    5.27e-09  F06 belt speed for most power (search vs sqrt(Tmax / 3m))
+    6.66e-09  F06 belt speed for most power (search vs sqrt(Tmax / 3m))
     3.57e-16  F06 greatest power (search vs closed form)
     2.52e-16  F06 power at slip for a given initial tension (2 x 2 solve vs closed form)
     0.00e+00  F07 block brake normal force (vector moments vs lever formula)
     0.00e+00  F07 block brake torque (vector moment about the drum centre vs mu N r)
-    2.31e-11  F07 band tension ratio (band elements vs exp(mu theta))
-    6.82e-13  F07 band brake torque (summed element friction vs (T1 - T2) r)
+    5.40e-11  F07 band tension ratio (band elements vs exp(mu theta))
+    1.42e-11  F07 band brake torque (summed element friction vs (T1 - T2) r)
     0.00e+00  F07 dynamometer power (work per turn x turns per second vs torque x angular speed)
     2.17e-16  F08 pitch radius (bisection on the chord vs p / (2 sin(pi/z)))
     6.69e-11  F08 greatest and least chain speed (finite differences vs closed form)

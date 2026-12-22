@@ -266,6 +266,7 @@ def block_f02():
     W, do, pitch, mu = 8000.0, 0.030, 0.006, 0.15
     dm = do - pitch / 2
     print(f"[F02 preset] square thread, outside dia {do*1e3:g} mm, pitch {pitch*1e3:g} mm -> mean dia {dm*1e3:g} mm")
+    print(f"    one turn unwrapped is a ramp {pitch*1e3:g} mm high on a base of pi x dm = {math.pi*dm*1e3:.3f} mm ({math.hypot(pitch, math.pi*dm)*1e3:.3f} mm along the slope)")
     f02_case("F02 preset, single start", W, dm, pitch, mu, 0.12, 0.020, 0.400)
     f02_case("F02 preset, two starts", W, dm, 2 * pitch, mu, 0.12, 0.020, 0.400)
     f02_case("F02 preset, three starts", W, dm, 3 * pitch, mu, 0.12, 0.020, 0.400)
@@ -400,6 +401,8 @@ def block_f04():
         Tn, _, p_in, p_out = annulus_numeric(W, mu2, ri, ro, law)
         note("F04 plate clutch torque (integration vs effective radius)", T, pairs * Tn)
         print(f"[F04-P1 multi-plate, 3 + 2 discs = {pairs} pairs] {name}: W = {W:g} N, mu = {mu2}, radii {ri*1e3:g}/{ro*1e3:g} mm -> torque {T:.4f} N.m (integration {pairs*Tn:.4f}), inner-edge pressure {p_in/1e6:.4f} MPa")
+    W60 = 60.0 / (pairs * mu2 * reff_wear(ri, ro))
+    print(f"    [F04-P1] axial force for 60 N.m (uniform wear): {W60:.2f} N; inner-edge pressure then {W60/(TAU*ri*(ro-ri))/1e6:.4f} MPa")
     beta, rm, face, muc, Wc = 12.5 * DEG, 0.100, 0.050, 0.25, 600.0
     ri, ro = rm - 0.5 * face * math.sin(beta), rm + 0.5 * face * math.sin(beta)
     print(f"[F04-P2 cone clutch] half-angle {beta/DEG:g} deg, mean radius {rm*1e3:g} mm, face width {face*1e3:g} mm -> radii {ri*1e3:.3f} and {ro*1e3:.3f} mm; W = {Wc:g} N, mu = {muc}")
@@ -431,6 +434,18 @@ def block_f04():
     note("F04 slip time (time stepping vs closed form)", ts2, t_s)
     note("F04 heat in the slip (summed T x slip speed x dt vs energy balance)", heat2, h_s)
     print(f"    driver held at {w1:g} rad/s by its engine: slip lasts {ts2:.5f} s; work put in {T*w1*ts2:.2f} J; energy given to rotor 2 {0.5*I2*w1**2:.2f} J; heat {heat2:.2f} J (summed {h_s:.2f})")
+    I1, w1, I2, w2, T = 0.8, 120.0, 2.4, 30.0, 90.0
+    wc = (I1 * w1 + I2 * w2) / (I1 + I2)
+    ts = I1 * I2 * (w1 - w2) / ((I1 + I2) * T)
+    heat = 0.5 * I1 * I2 / (I1 + I2) * (w1 - w2) ** 2
+    ke0, ke1 = 0.5 * I1 * w1 ** 2 + 0.5 * I2 * w2 ** 2, 0.5 * (I1 + I2) * wc ** 2
+    t_s, w_s, h_s = slip_sim(I1, w1, I2, w2, T)
+    note("F04 slip time (time stepping vs closed form)", ts, t_s)
+    note("F04 common speed after slip (time stepping vs momentum balance)", wc, w_s)
+    note("F04 heat in the slip (summed T x slip speed x dt vs energy balance)", heat, h_s)
+    note("F04 heat in the slip (closed form vs kinetic energy lost)", heat, ke0 - ke1)
+    print(f"[F04-P3 slip] rotor 1: {I1} kg.m2 at {w1:g} rad/s; rotor 2: {I2} kg.m2 at {w2:g} rad/s, same direction; friction torque {T:g} N.m")
+    print(f"    common speed {wc:.4f} rad/s (time stepping {w_s:.4f}); slip lasts {ts:.5f} s (time stepping {t_s:.5f}); kinetic energy {ke0:.2f} J -> {ke1:.2f} J; heat {heat:.2f} J (summed {h_s:.2f})")
     print("-- F04 starter hand-check (2 faces, W 1000 N, mu 0.3, Reff 0.05 m)")
     print(f"    torque {2*0.3*1000*0.05:.6f} N.m (starter 30)")
 
@@ -583,6 +598,11 @@ def block_f06():
     mu2, beta2, th2, m2, v2, Tm2 = 0.28, 19.0 * DEG, 150.0 * DEG, 0.40, 20.0, 1200.0
     k2, Tc2, T12, T22, P2 = f06_case("F06-P2 V-belt, groove angle 38 deg", mu2 / math.sin(beta2), th2, m2, v2, Tmax=Tm2)
     print(f"    belts needed for 40 kW: {40000.0/P2:.3f} -> {math.ceil(40000.0/P2)}")
+    vb = math.sqrt(Tm2 / (3.0 * m2))
+    v_b, negp = golden_min(lambda x: -belt_power(Tm2, m2, x, k2), 0.1, math.sqrt(Tm2 / m2))
+    note("F06 belt speed for most power (search vs sqrt(Tmax / 3m))", vb, v_b)
+    note("F06 greatest power (search vs closed form)", -negp, belt_power(Tm2, m2, vb, k2))
+    print(f"    most power per belt {belt_power(Tm2, m2, vb, k2):.2f} W at {vb:.4f} m/s (search {-negp:.2f} W at {v_b:.4f} m/s)")
     print("-- F06 starter hand-check (mu 0.3, wrap pi, slack-side gripping tension 100 N, 10 m/s)")
     k = math.exp(0.3 * math.pi)
     k_el, fr = ratio_elements(0.3, math.pi)
@@ -657,14 +677,23 @@ def block_f07():
         N_a, N_b, M, _ = block_brake(P, a, b, c, r, mu, w_sign)
         note("F07 block brake normal force (vector moments vs lever formula)", N_a, N_b)
         print(f"[F07-P1] braking torque {Mreq:g} N.m, drum radius {r*1e3:g} mm, mu = {mu}, a/b/c = {a*1e3:g}/{b*1e3:g}/{c*1e3:g} mm, drum {word}: N = {N:.3f} N, effort {P:.3f} N (check: torque from this effort {M:.4f} N.m)")
-    Wd, S, D, d, n = 400.0, 35.0, 1.200, 0.020, 250.0
-    M = (Wd - S) * (D + d) / 2
-    P_a = M * rpm(n)
-    P_b = (Wd - S) * math.pi * (D + d) * n / 60.0          # work done against the rope in one turn, times turns per second
-    note("F07 dynamometer power (work per turn x turns per second vs torque x angular speed)", P_a, P_b)
-    print(f"[F07-P2 rope brake] dead weight {Wd:g} N, spring balance {S:g} N, drum {D*1e3:g} mm, rope {d*1e3:g} mm, {n:g} rev/min: torque {M:.3f} N.m, power {P_a:.2f} W (work per turn route {P_b:.2f}); ignoring the rope's thickness {(Wd-S)*D/2*rpm(n):.2f} W")
-    for turns in (1.0, 1.5):
-        print(f"    if the rope makes {turns:g} turn(s) and is slipping, mu = ln({Wd:g}/{S:g}) / wrap = {math.log(Wd/S)/(turns*TAU):.4f}")
+    Mreq, rb2, mub2, thb2, ab2, bb2 = 400.0, 0.250, 0.30, 270.0 * DEG, 0.800, 0.120
+    k2 = math.exp(mub2 * thb2)
+    k_el, fr = ratio_elements(mub2, thb2)
+    note("F07 band tension ratio (band elements vs exp(mu theta))", k2, k_el)
+    diff = Mreq / rb2
+    t2, t1 = diff / (k2 - 1.0), diff * k2 / (k2 - 1.0)
+    note("F07 band brake torque (summed element friction vs (T1 - T2) r)", Mreq, fr * t2 * rb2)
+    print(f"[F07-P2 band brake] braking torque {Mreq:g} N.m, drum radius {rb2*1e3:g} mm, wrap {thb2/DEG:g} deg, mu = {mub2}, lever {ab2*1e3:g} mm, band end at {bb2*1e3:g} mm: ratio {k2:.5f}, T1 - T2 = {diff:.3f} N, tight {t1:.3f} N, slack {t2:.3f} N")
+    print(f"    effort with the slack end on the lever {t2*bb2/ab2:.3f} N; with the tight end on the lever {t1*bb2/ab2:.3f} N")
+    for tag, Wd, S, D, d, n, turns in (("F07-W3 rope brake", 400.0, 35.0, 1.200, 0.020, 250.0, (1.0, 1.5)), ("F07-P3 rope brake", 650.0, 48.0, 1.500, 0.025, 180.0, (1.0,))):
+        M = (Wd - S) * (D + d) / 2
+        P_a = M * rpm(n)
+        P_b = (Wd - S) * math.pi * (D + d) * n / 60.0      # work done against the rope in one turn, times turns per second
+        note("F07 dynamometer power (work per turn x turns per second vs torque x angular speed)", P_a, P_b)
+        print(f"[{tag}] dead weight {Wd:g} N, spring balance {S:g} N, drum {D*1e3:g} mm, rope {d*1e3:g} mm, {n:g} rev/min: torque {M:.3f} N.m, power {P_a:.2f} W (work per turn route {P_b:.2f}); ignoring the rope's thickness {(Wd-S)*D/2*rpm(n):.2f} W")
+        for t in turns:
+            print(f"    if the rope makes {t:g} turn(s) and is slipping, mu = ln({Wd:g}/{S:g}) / wrap = {math.log(Wd/S)/(t*TAU):.4f}")
     print("-- F07 starter hand-check (tight 300 N, slack 100 N, r 0.2 m, 10 rad/s)")
     print(f"    torque {(300-100)*0.2:.6f} N.m (starter 40), power {(300-100)*0.2*10:.6f} W (starter 400)")
 
