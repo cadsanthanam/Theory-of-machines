@@ -6,9 +6,26 @@ import { useLocation } from 'react-router-dom';
 // course list and footer stay usable and the learner gets a plain explanation and a way out (master U5, U6).
 export type RouteLoader<P> = () => Promise<{ default: ComponentType<P> }>;
 
-// Marks a failure to fetch the route's code, as distinct from an error while the loaded route renders.
+// Marks a rejection of the route's import, as distinct from an error while the loaded route renders.
 class RouteLoadError extends Error {
   constructor(cause: unknown) { super('The route could not be loaded.', { cause }); }
+}
+// A failed download, as far as the platform tells it apart from a defect: browsers reject a dynamic import whose file could not
+// be fetched with a TypeError naming the import (Chromium, Firefox, WebKit wording), and the build's preload helper rejects a
+// stylesheet with "Unable to preload CSS". Anything else (an error thrown while the module evaluates) is a code error.
+const downloadFailure = /dynamically imported module|importing a module script failed|unable to preload css/i;
+export function isDownloadFailure(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return (error instanceof TypeError || /preload css/i.test(error.message)) && downloadFailure.test(error.message);
+}
+// Once a download has failed, a stylesheet that failed with it is never requested again in this page (the preload helper marks
+// every file as seen before it loads). So from then on, opening any lazily loaded route is a full page load instead.
+let downloadFailed = false;
+/** The page actions the boundary takes; an object so tests can observe them (jsdom cannot navigate). */
+export const routePage = { reload: () => window.location.reload() };
+function ReloadNow() {
+  useEffect(() => { routePage.reload(); }, []);
+  return <p role="status">Opening the page again…</p>;
 }
 // One lazy component per loader, so moving between sections of a topic does not reload it. React caches a rejected import,
 // so a failed load evicts the entry and the next visit creates a fresh lazy component that fetches again.
@@ -44,7 +61,7 @@ function Failed({ what, failure, onRetry }: { what: string; failure: Failure; on
   const heading = useRef<HTMLHeadingElement>(null), id = useId();
   // Move focus to the message so keyboard and screen-reader users learn what happened and where the way out is.
   useEffect(() => { heading.current?.focus(); }, []);
-  const reload = <button type="button" onClick={() => window.location.reload()}>Reload the page</button>;
+  const reload = <button type="button" onClick={() => routePage.reload()}>Reload the page</button>;
   return <section className="panel" role="alert" aria-labelledby={id} data-testid="route-error" data-failure={failure}>
     {failure === 'load' ? <>
       <h2 id={id} ref={heading} tabIndex={-1}>This {what} could not be opened</h2>
@@ -70,7 +87,8 @@ export function RouteBoundary<P extends object>({ load, props, loading, what }: 
   const location = useLocation(), route = location.pathname + location.search;
   const [failure, setFailure] = useState<Failure | null>(null), [generation, setGeneration] = useState(0),
     [seen, setSeen] = useState(route), [refocus, setRefocus] = useState(false);
-  // Any route change clears a failure and mounts the route afresh; without a failure the route keeps its state.
+  // Any route change clears a failure; without a failure the route keeps its state. After a failed download the next route is
+  // opened by a full page load (below), so its stylesheets are requested again.
   if (seen !== route) {
     setSeen(route);
     if (failure) { setFailure(null); setGeneration(n => n + 1); }
@@ -84,10 +102,15 @@ export function RouteBoundary<P extends object>({ load, props, loading, what }: 
   };
   const [onShown] = useState(() => () => shown.current());
   if (failure) return <Failed what={what} failure={failure} onRetry={() => { setFailure(null); setGeneration(n => n + 1); setRefocus(true); }} />;
+  if (downloadFailed) return <ReloadNow />;
   const Route = lazyFor(load);
   return <Catch key={generation} onError={error => {
-      if (error instanceof RouteLoadError) { loaded.delete(load); setFailure('load'); }
-      else { report(error); setFailure('render'); }
+      // A retry that fails again must not later pull focus away from wherever the learner has gone.
+      setRefocus(false);
+      const cause = error instanceof RouteLoadError ? error.cause : error;
+      if (error instanceof RouteLoadError) loaded.delete(load);
+      if (error instanceof RouteLoadError && isDownloadFailure(cause)) { downloadFailed = true; setFailure('load'); }
+      else { report(cause); setFailure('render'); }
     }}>
       <Suspense fallback={<p role="status">{loading}</p>}>{createElement(Route as ComponentType<P>, props)}<Shown onShown={onShown} /></Suspense>
     </Catch>;
