@@ -149,7 +149,7 @@ const P014: Problem = {
 export const solved: readonly Problem[] = [P011, P012, P013, P014];
 
 // Assessment. Each choice question is a new case that has to be reasoned out; none repeats a sentence of the Concepts or Recap text
-// (tests/content.test.ts checks that). Every option makes a claim, and the key is the one claim the model confirms, so no key is typed in.
+// (tests/content.test.ts checks that). The advice after a wrong answer names what to check, never a formula, a number or the method. Every option makes a claim, and the key is the one claim the model confirms, so no key is typed in.
 const close = (x: number, y: number) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
 const up = (after: number, before: number) => after > before && !close(after, before);
 interface Claim { readonly text: string; readonly ok: boolean }
@@ -163,12 +163,14 @@ const restOfDrive = { d: EXPERIMENT.d, L: EXPERIMENT.L, rod: EXPERIMENT.rod }; /
 const P015_CUT_S = 0.7, P015_BACK_S = 0.5, P015_TURN_S = P015_CUT_S + P015_BACK_S;
 const a015 = design({ ...restOfDrive, rpm: 60 / P015_TURN_S }, P015_CUT_S / P015_BACK_S);
 const share = (time: number) => (360 * time) / P015_TURN_S; // a steady crank: angle in proportion to time
-const WHY: readonly Claim[] = [
-  { text: `The ram travels ${n(P015_CUT_S / P015_BACK_S, 1)} times as far on the cut as on the return.`, ok: close(a015.cutSpeed * a015.cutTime, (P015_CUT_S / P015_BACK_S) * a015.backSpeed * a015.backTime) },
-  { text: 'The crank turns faster during the return than during the cut.', ok: up(a015.back / a015.backTime, a015.cut / a015.cutTime) },
-  { text: 'The crank turns through 180° on each stroke.', ok: close(a015.cut, 180) && close(a015.back, 180) },
-  { text: `The crank turns through ${n(share(P015_CUT_S), 0)}° during the cut and ${n(share(P015_BACK_S), 0)}° during the return.`, ok: close(a015.cut, share(P015_CUT_S)) && close(a015.back, share(P015_BACK_S)) && close(a015.cutTime, P015_CUT_S) },
+// Four ways to share out the turn, each giving a pair of angles (cut, return). Every option is the same kind of answer.
+const P015_PAIRS: readonly (readonly [number, number])[] = [
+  [180, 180], // half a turn each: the two times ignored
+  [(180 * P015_CUT_S) / P015_BACK_S, 360 - (180 * P015_CUT_S) / P015_BACK_S], // half a turn multiplied by the time ratio
+  [share(P015_BACK_S), share(P015_CUT_S)], // the right shares, given to the wrong strokes
+  [share(P015_CUT_S), share(P015_BACK_S)], // angle in proportion to time
 ];
+const WHY: readonly Claim[] = P015_PAIRS.map(([cut, back]) => ({ text: `${n(cut, 0)}° during the cut and ${n(back, 0)}° during the return.`, ok: close(a015.cut, cut) && close(a015.back, back) && close(a015.cutTime, P015_CUT_S) }));
 // P016: the cutting angle is given; the model run that has this cutting angle supplies the answers.
 const P016_RPM = 50, P016_CUT = 225;
 const a016 = design({ ...restOfDrive, rpm: P016_RPM }, P016_CUT / (360 - P016_CUT));
@@ -193,31 +195,31 @@ const a020 = design(FIXED_P020, Q_P020);
 const options = (claims: readonly Claim[]) => claims.map((c) => c.text);
 
 export const items: readonly Problem[] = [
-  item('M05-P015', 'LO1', `On one shaper the cut takes ${P015_CUT_S} s and the return takes ${P015_BACK_S} s. The crank turns at a steady speed. Which statement is true?`,
-    [choice('share', 'The true statement', options(WHY), keyOf('M05-P015', WHY))],
-    'A steady crank turns through equal angles in equal times. Share out the 360° of one turn between the two times.',
-    `One turn takes ${P015_CUT_S} + ${P015_BACK_S} = ${n(P015_TURN_S, 2)} s. The cut is ${P015_CUT_S} / ${n(P015_TURN_S, 2)} of the turn, so its angle is ${n(a015.cut, 0)}°. The ram travels the same distance both ways.`),
+  item('M05-P015', 'LO1', `On one shaper the cut takes ${P015_CUT_S} s and the return takes ${P015_BACK_S} s. The crank turns at a steady speed. Through what angle does the crank turn during each stroke?`,
+    [choice('share', 'The two crank angles', options(WHY), keyOf('M05-P015', WHY))],
+    'The crank speed is steady. Check that your two angles compare in the same way as the two times, and that together they make one full turn.',
+    `One turn takes ${P015_CUT_S} + ${P015_BACK_S} = ${n(P015_TURN_S, 2)} s. The cut is ${P015_CUT_S} / ${n(P015_TURN_S, 2)} of the turn, so its angle is ${n(a015.cut, 0)}°. The return has the rest, ${n(a015.back, 0)}°.`),
   item('M05-P016', 'LO1', 'The crank of a shaper turns through 225° while the tool cuts. Find the return angle, the two times and the time ratio.',
     [num('back', 'Return angle of the crank', 'degrees', a016.back, 1, ANGLE), num('cutTime', 'Cutting time', 's', a016.cutTime, 2), num('backTime', 'Return time', 's', a016.backTime, 2), num('ratio', RATIO, '', a016.ratio, 2)],
-    'The two angles add up to 360°. Each time is the same share of one turn as its angle.',
+    'Check that your two times add up to the time for one turn, and that the longer time goes with the larger angle.',
     `The return angle is 360° − ${P016_CUT}° = ${n(a016.back, 1)}°. One turn takes ${n(a016.turn, 2)} s, so the cut takes ${n(a016.cutTime, 2)} s and the return ${n(a016.backTime, 2)} s.`,
     { given: [`Cutting angle of the crank: ${P016_CUT}°`, `Crank speed: ${P016_RPM} rev/min, steady`] }),
   item('M05-P017', 'LO1', `At ${P017_SLOW_RPM} rev/min the cut of a shaper takes ${P017_CUT_S} s and the return takes ${P017_BACK_S} s. The crank speed is raised to ${P017_FAST_RPM} rev/min and no length is changed. What are the new cutting time and the new time ratio?`,
     [choice('faster', 'New cutting time and time ratio', options(FASTER), keyOf('M05-P017', FASTER))],
-    'The lengths fix the share of a turn that each stroke takes. Find the time for one turn at the new speed, then share it out as before.',
+    'A change of speed changes no length. Ask which of your two answers depends on the lengths only, and which depends on the speed.',
     `The time ratio is ${P017_CUT_S} / ${P017_BACK_S} = ${n(fast.ratio, 2)} at any speed. One turn now takes ${n(fast.turn, 2)} s, not ${n(slow.turn, 2)} s, so the cut takes ${P017_CUT_S} × ${n(fast.turn, 2)} / ${n(slow.turn, 2)} = ${n(fast.cutTime, 2)} s.`),
   item('M05-P018', 'LO2', 'Find the cutting and return angles of the crank, the two times, the time ratio and the stroke of this shaper.',
     timing(a018),
-    'Find α from sin α = r / d first. Check that the two angles add up to 360° and the two times add up to one turn.',
+    'Check that your two angles make one full turn and your two times make the time for one turn. The stroke cannot be more than twice the lever length.',
     `sin α = ${n(a018.k, 2)}, so α = ${alphaText(a018)}°. The crank turns ${n(a018.cut, 1)}° on the cut and ${n(a018.back, 1)}° on the return, so the time ratio is ${n(a018.ratio, 2)}.`,
     { given: givenShaper(CASE_P018) }),
   item('M05-P019', 'LO2', `Shaper A has its fixed pivots ${CASE_A.d} mm apart and a crank radius of ${CASE_A.r} mm. Shaper B has its fixed pivots ${CASE_B.d} mm apart and a crank radius of ${CASE_B.r} mm. Both levers are ${CASE_A.L} mm long from O to the rod pin. How do the two shapers compare?`,
     [choice('compare', 'The comparison', options(COMPARE), keyOf('M05-P019', COMPARE))],
-    'The time ratio comes from α, and sin α = r / d. Work out r / d for each shaper before you compare.',
+    'A longer crank does not by itself mean a wider swing of the lever. Compare each crank with the distance between its own fixed pivots.',
     `For A, r / d = ${CASE_A.r} / ${CASE_A.d} = ${n(sa.k, 3)}. For B, r / d = ${CASE_B.r} / ${CASE_B.d} = ${n(sb.k, 3)}. So α, the time ratio (${n(sa.ratio, 2)}) and the stroke (${n(sa.stroke, 0)} mm) are the same for both.`),
   item('M05-P020', 'LO2', `A shaper must spend ${Q_P020} times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.`,
     chosen(a020),
-    'Find α from the time ratio first, then use r = d × sin α. The stroke is 2 × L × sin α.',
+    'Check that your angle gives back the wanted time ratio and that your calculator works in degrees. The crank must be shorter than the distance between the fixed pivots.',
     `α = ${alphaText(a020)}°, so the crank turns ${n(a020.cut, 1)}° on the cut and ${n(a020.back, 1)}° on the return. The crank radius is ${n(a020.shaper.r, 1)} mm.`,
     { given: givenDesign(FIXED_P020, Q_P020) }),
 ];

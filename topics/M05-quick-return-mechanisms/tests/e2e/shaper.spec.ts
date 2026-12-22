@@ -135,11 +135,11 @@ test('M05 Assessment: nothing disclosed at the start, free retry, count of right
  await expect(page.locator('input[type=radio]:checked')).toHaveCount(0);
  await expect(page.getByTestId('lrn-hint-button')).toHaveCount(0);
  const why=page.getByTestId('lrn-M05-P015');
- await why.getByLabel('The crank turns through 180° on each stroke.').check();
+ await why.getByLabel('180° during the cut and 180° during the return.').check();
  await why.getByTestId('lrn-check').click();
- await expect(why.getByTestId('lrn-result')).toContainText('Not yet. The true statement');
+ await expect(why.getByTestId('lrn-result')).toContainText('Not yet. The two crank angles');
  await expect(page.getByTestId('lrn-count')).toHaveText('0 of 6 right so far');
- await why.getByLabel(`The crank turns through ${answer('M05-P015','cutAngleDeg',0)}° during the cut and ${answer('M05-P015','returnAngleDeg',0)}° during the return.`).check();
+ await why.getByLabel(`${answer('M05-P015','cutAngleDeg',0)}° during the cut and ${answer('M05-P015','returnAngleDeg',0)}° during the return.`).check();
  await why.getByTestId('lrn-check').click();
  await expect(why.getByTestId('lrn-result')).toContainText('Right.');
  const angle=page.getByTestId('lrn-M05-P016');
