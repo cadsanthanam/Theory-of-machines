@@ -67,7 +67,7 @@ export function bench(choice = 0): Spec {
       'Here the crossing lies between the two fixed pivots.',
       'Follow P under the hub. Each 30° turn brings a different point of the rim into contact.',
     ],
-    machine: engine ? ['M04','The piston rod moves relative to the engine frame.'] : link ? ['M03','A beam engine links the crank to the rocker.'] : ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
+    machine: engine ? ['M04','The connecting rod moves relative to the engine frame.'] : link ? ['M03','A beam engine links the crank to the rocker.'] : ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
     term: ['Instantaneous centre', 'The point of zero relative velocity at this instant.'],
     centre: engine ? [70, 115] : link ? [40, -4] : [moving ? 85 : 20, 105],
     width: engine ? 720 : link ? 290 : 630,

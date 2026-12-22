@@ -78,7 +78,7 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 | r | Crank radius | m (mm shown) | 0.02 to 0.12 inclusive (M04 `R_RANGE`) `[Repo]` | 1 mm | 40 mm |
 | l | Rod length | m (mm shown) | 0.04 to 0.30 inclusive (M04 `L_RANGE`) `[Repo]`; K02 offers only l > r (n = l / r > 1) | 1 mm | 140 mm (n = 3.5) |
 | e | Offset of the guide line from the crank shaft | m | fixed at 0 in K02 (M04 allows -0.08 to 0.08) | - | 0 |
-| θ | Crank angle from the extended stop, counter-clockwise (KV6) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 60° (the Chapter 1 start), 0° at the station entry |
+| θ | Crank angle from the extended stop, counter-clockwise (KV6) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | Experiment activity 1 and station entry 0°; activities 2 and 3 at 75° |
 | ω | Crank angular speed, steady | rad/s (rev/min in More) | finite, non-zero, \|ω\| ≤ 1000 rad/s `[New]` (test bound) | preset values only | +100 rad/s |
 | ρ | Radius of a pin, for the rubbing speed | m (mm shown) | 0.001 to 0.100 `[New]` | 1 mm | 15 mm (crank pin of K02-W2), 10 mm (piston pin) |
 
@@ -135,7 +135,7 @@ Each Concepts block carries its own subtopic ID (K02-C1, K02-C2, ...) in the ord
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | Watch the piston's speed | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The piston stops at both ends of its stroke. The crank pin never changes speed." | Table; Collect the arrows |
-| 2 | Why faster than the pin | "Collect the arrows at the fastest point." | Crank pin, opening at 75°, the fastest point found in station 2.2 (KS9); action button Collect the arrows | "In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is almost at right angles to the crank, so the rod's side is short and tips the slider's side past the pin's." | Piston speed = ω x OM, where M is the point where the rod's line meets the line through the crank shaft at right angles to the stroke; OM is longest, 41.6 mm, at 75°. The finding itself (where the fastest point is) belongs to station 2.2 |
+| 2 | Why faster than the pin | "Collect the arrows at the fastest point." | Crank pin, opening at 75°, the fastest point found in station 2.2 (KS9); action button Collect the arrows | "In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The pin's side and the rod's side meet at 91°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side." | Piston speed = ω x OM, where M is the point where the rod's line meets the line through the crank shaft at right angles to the stroke; OM is longest, 41.6 mm, at 75°. The finding itself (where the fastest point is) belongs to station 2.2 |
 | 3 | Build the triangle | "Draw the pin's velocity, then the two lines that fix the piston's." | Construction tools; Compare | "Your triangle gives {measured} m/s. The model gives {exact} m/s." | Steps as text |
 
 Stable IDs: row 1 is K02-A001, row 2 is K02-A002, row 3 is K02-A003. Policy: `2d-only` (U7). Controls: Play, Reset this, one action, More, Next (V2, KF12). Task contract:
@@ -168,9 +168,9 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 | ID | LO | Type | Learner wording (given and ask) | Accepted answer | Marking | Feedback on the common slip |
 |---|---|---|---|---|---|---|
 | K02-T1 | LO1 | Build and read | Slider-crank, crank 50 mm, rod 200 mm, crank at 35° from the extended stop, 80 rad/s. Build the velocity triangle. Read the piston speed and the sense of the rod's turning. | piston 2.77 m/s toward the crank shaft; rod turning 16.6 rad/s, clockwise | Geometry marked, read values within 5 percent (KC4) | If the piston arrow is not along the stroke line: its direction is fixed by the guide. |
-| K02-T2 | LO1 | Build and read | Slider-crank, crank 60 mm, rod 180 mm, crank at 150°, 40 rad/s. Build the triangle and read the piston speed and ω3 with its sense. | piston 0.849 m/s toward the crank shaft; ω3 11.7 rad/s, counter-clockwise | As K02-T1 | Hint ladder: which direction is known at the piston? at the crank pin? |
+| K02-T2 | LO1 | Build and read | Slider-crank, crank 60 mm, rod 180 mm, crank at 210° from the extended stop, 40 rad/s anticlockwise. Build the triangle and read the piston speed and ω3 with its sense. | piston 0.849 m/s away from the crank shaft (return stroke; the crank was at 150° until 22 December 2026); ω3 11.7 rad/s, anticlockwise | As K02-T1 | Hint ladder: which direction is known at the piston? at the crank pin? |
 | K02-T3 | LO2 | Mark on a crank circle | Crank 40 mm, rod 140 mm. Mark on the crank circle the crank angle where the piston is fastest. | 75.14° or 284.86° from the extended stop, within 2° (the quarter turn, 90°, and mid-stroke, 82°, are the two common wrong marks) | Direction within 2° (KC4) | If 90°: at the quarter turn the speeds of slider and pin are equal, and the inward peak has already passed. |
-| K02-T4 | LO2 | Choose the reason | Why can the greatest piston speed exceed the crank pin speed? (a) The rod is longer than the crank. (b) Before the quarter turn, shortening of the rod’s axial projection adds inward speed. (c) The piston is smaller. | (b) | One choice | Compare the components along the guide. At 90° the projection is momentarily stationary and the two speeds agree. |
+| K02-T4 | LO2 | Choose the reason | Why can the greatest piston speed exceed the crank pin speed? (a) The rod is longer than the crank, so its far end sweeps faster. (b) The tilting rod adds to the pin's motion along the guide. (c) The rod pushes the piston hardest just before the quarter turn. | (b) | One choice | Compare the components along the guide. At 90° the projection is momentarily stationary and the two speeds agree. |
 | K02-T5 | LO3 | Calculate | Crank 45 mm, rod 160 mm, crank at 50° from the extended stop, 900 rev/min. Use the formula to find the piston speed. | 94.25 rad/s; piston 3.85 m/s toward the crank shaft (short formula 3.84 m/s, accepted too) | Within 2 percent | If 900 x 0.045 x ...: change rev/min to rad/s first. |
 | K02-T6 | LO3 | Calculate | Crank 100 mm, rod 300 mm, crank at 110°, 250 rev/min. Find the piston speed and the rod's angular speed with its sense. | piston 2.16 m/s toward the crank shaft; ω3 3.14 rad/s, counter-clockwise | Within 2 percent | Check the sign of cos θ beyond 90°: the rod turns the other way. |
 | K02-T7 | LO4 | Calculate | Crank 55 mm, rod 220 mm, crank at 40°, 480 rev/min. The crank pin is 24 mm in diameter. How fast do the two surfaces rub at the crank pin? | relative angular speed 60 rad/s; rubbing speed 0.72 m/s | Within 2 percent | If only ω2 is used: the rod is turning too; the rubbing is due to the difference. |
@@ -288,6 +288,14 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 4. The offset slider-crank (e not zero) is in the M04 domain but is not taught here; K06 and K04 also use e = 0.
 
 ## 6. Implementation and readiness
+
+### Lesson review corrections · 22 December 2026 (draft)
+
+An independent lesson review of the draft was worked through. No keyed answer was wrong. Feedback now gives the slip written for the item, the answer or the option chosen; the general sentence is used only where an item has no slip. Each wrong option of the Summary quiz has its own reply. "By construction" starts by drawing the linkage to scale. "By the equations" shows every angle, component equation and elimination, each worked from the figures printed before it. The learner text uses "anticlockwise" throughout and writes a relative velocity as v_BA, read "the velocity of B relative to A". Tests: `tests/scaffold/kinematics-wrong-methods.test.ts` (a known wrong method is refused for every number asked), `tests/scaffold/kinematics-printed-arithmetic.test.ts` (every printed sum) and `tests/scaffold/kinematics-quiz-feedback.test.ts`. All wording stays draft `[New]` with no faculty review.
+
+Changes to this topic: the sentence of activity 2 gave a wrong reason. The right angle between crank and rod does not make the rod's side short; it makes the slider's side lie opposite the largest corner (at 75° the sides are 4.00, 1.08 and 4.16 m/s, and the corner is 91°). The recap now says where the slider is faster than the pin: about 61° to 90°, and again on the return. K02-T2 is at 210°, the first direction question whose answer is away from the shaft. Every problem states the extended stop and, where a sign or direction is marked, the sense of the crank. The three options of K02-T4 are real slips of about equal length. K02-W1 also works the short formula.
+
+Proposed additions, awaiting faculty (draft, not built): naming Klein's construction beside the OM line that activity 2 shows under More.
 
 ### Current preview candidate · 20 December 2026
 

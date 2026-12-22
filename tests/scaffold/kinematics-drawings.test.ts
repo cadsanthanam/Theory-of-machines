@@ -20,7 +20,7 @@ describe('Diagram scales, directions and problem identity', () => {
     it('all worked and practice cases and diagram items have a finite drawing in K0' + (n + 1) + ', and every step drawn 5 degrees off is refused', () => {
       expect(topic.solved.filter((p) => p.diagram)).toHaveLength([4, 5].includes(n) ? 5 : 4);
       const drawings = topic.items.filter((p) => p.diagram);
-      expect(drawings.length).toBe([4, 4, 2, 3, 2, 2, 2][n]);
+      expect(drawings.length).toBe([3, 4, 2, 3, 2, 2, 2][n]);
       for (const p of [...topic.solved, ...drawings]) {
         const d = p.diagram!,
           { longest, radius } = limits(d);
@@ -44,7 +44,7 @@ describe('Diagram scales, directions and problem identity', () => {
 // independent one: the board and the numeric marking key both come from the topic's content.ts (and so from its model).
 // The numeric keys are compared with the independent reference values in each topic's tests/content.test.ts.
 // Items whose required result is one component, not the final endpoint, compare that component.
-it('the drawing board and the numeric marking key agree on all 49 Chapter 2 boards (consistency of one content source)', () => {
+it('the drawing board and the numeric marking key agree on all 48 Chapter 2 boards (consistency of one content source)', () => {
   let count = 0;
   for (const topic of [k1, k2, k3, k4, k5, k6, k7]) {
     for (const problem of [...topic.solved, ...topic.items]) {
@@ -94,5 +94,5 @@ it('the drawing board and the numeric marking key agree on all 49 Chapter 2 boar
       count++;
     }
   }
-  expect(count).toBe(49);
+  expect(count).toBe(48);
 });

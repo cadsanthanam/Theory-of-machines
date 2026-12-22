@@ -41,7 +41,7 @@ describe('K02 solved problems against the SSOT values', () => {
     near(num(w2, 'rubB'), (ref.f19.pistonPinRadiusMm / 1000) * ref.f19.pistonPin.relative, 0.010 * omega);
   });
   it('the answers printed in the SSOT table 3.3 are marked right; a reversed rod sense or a piston speed 10 percent high is marked wrong', () => {
-    // field order: pin, piston, direction (0 toward the crank shaft), ω3 signed counter-clockwise positive, then the W2 extras
+    // field order: pin, piston, direction (0 toward the crank shaft), ω3 signed anticlockwise positive, then the W2 extras
     const printed: Record<string, string[]> = {
       'K02-W1': ['5.03', '4.29', '0', '-25.92'],
       'K02-W2': ['1.88', '1.84', '0', '-4.02', '35.44', '0.53', '0.04'],
@@ -64,9 +64,9 @@ describe('K02 solved problems against the SSOT values', () => {
 });
 describe('K02 assessment items against the SSOT answers', () => {
   it('has the eight items, two per objective', () => { expect(items.map((p) => p.id)).toEqual(['K02-T1', 'K02-T2', 'K02-T3', 'K02-T4', 'K02-T5', 'K02-T6', 'K02-T7', 'K02-T8']); for (const lo of ['LO1', 'LO2', 'LO3', 'LO4']) expect(items.filter((p) => p.lo === lo)).toHaveLength(2); });
-  it('T1 piston 2.77 toward the shaft, rod -16.6; T2 piston 0.849, rod +11.7', () => {
+  it('T1 piston 2.77 toward the shaft, rod -16.6; T2 (return stroke) piston 0.849 away from the shaft, rod +11.7', () => {
     const a = byId(items, 'K02-T1'), b = byId(items, 'K02-T2'); expect(num(a, 'piston')).toBeCloseTo(2.77, 2); expect(dir(a)).toBe(0); expect(num(a, 'w3')).toBeCloseTo(-16.6, 1);
-    expect(num(b, 'piston')).toBeCloseTo(0.849, 3); expect(dir(b)).toBe(0); expect(num(b, 'w3')).toBeCloseTo(11.7, 1);
+    expect(num(b, 'piston')).toBeCloseTo(0.849, 3); expect(dir(b)).toBe(1); expect(num(b, 'w3')).toBeCloseTo(11.7, 1);
   });
   it('T3 the peak is at 75.14° (reference fixture K02-F8) and 90° or 82° are refused; the mirror 284.9° is right too; T4 the second reason', () => {
     const t3 = byId(items, 'K02-T3'), f8 = ref.peaks.find((p) => p.id === 'K02-F8')!;
@@ -84,7 +84,7 @@ describe('K02 assessment items against the SSOT answers', () => {
     const t7 = byId(items, 'K02-T7'), t8 = byId(items, 'K02-T8'); expect(num(t7, 'rel')).toBeCloseTo(60, 1); expect(num(t7, 'rub')).toBeCloseTo(0.72, 2); expect(num(t8, 'rel')).toBeCloseTo(2.65, 2); expect(num(t8, 'rub')).toBeCloseTo(0.0238, 4);
   });
   it('T1, T2, T5 to T8 equal the SSOT 2.4 closed forms, worked here by hand, to the model tolerance', () => {
-    const rows: [string, number, number, number, number][] = [['K02-T1', 50, 200, 35, 80], ['K02-T2', 60, 180, 150, 40], ['K02-T5', 45, 160, 50, 900 * RPM], ['K02-T6', 100, 300, 110, 250 * RPM]];
+    const rows: [string, number, number, number, number][] = [['K02-T1', 50, 200, 35, 80], ['K02-T2', 60, 180, 210, 40], ['K02-T5', 45, 160, 50, 900 * RPM], ['K02-T6', 100, 300, 110, 250 * RPM]];
     for (const [id, r, l, d, w] of rows) {
       const p = byId(items, id), h = hand(r, l, d, w);
       near(num(p, 'piston'), Math.abs(h.v), h.natural);

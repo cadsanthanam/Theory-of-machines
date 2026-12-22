@@ -27,8 +27,8 @@ test('K04 activity 1: Measure shows the still contact point and the two speeds f
   await t(page, 'vel-slider').fill('120');
   await t(page, 'k04-measure-button').click();
   await expect(t(page, 'vel-state')).toHaveText('The contact point is still for this instant, though the wheel is moving.');
-  await expect(arrow(page, 'vI')).toHaveAttribute('data-shape', 'zero');
-  await expect(arrow(page, 'vP')).toHaveAttribute('data-shape', 'arrow'); await expect(arrow(page, 'vQ')).toHaveAttribute('data-shape', 'arrow');
+  await expect(arrow(page, 'vP')).toHaveAttribute('data-shape', 'zero');
+  await expect(arrow(page, 'vS')).toHaveAttribute('data-shape', 'arrow'); await expect(arrow(page, 'vT')).toHaveAttribute('data-shape', 'arrow');
   await expect(t(page, 'vel-observation')).toContainText('10 rad/s × 0.141 m = 1.41 m/s');
   await expect(t(page, 'vel-observation')).toContainText('10 rad/s × 0.200 m = 2.00 m/s');
   await page.getByText('More', { exact: true }).click();

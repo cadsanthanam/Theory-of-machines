@@ -61,7 +61,7 @@ describe('K03 solved problems against the SSOT values', () => {
   });
   it('worked examples: two methods, one or two sentences a step, each 22 words or fewer; W1 starts the equations with the speed change', () => {
     for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(22); } }
-    expect(byId(solved, 'K03-W1').methods![1]!.steps[0]).toBe('Change the speed first: ω = 30 × 2π / 60 = 3.14 rad/s.');
+    expect(byId(solved, 'K03-W1').methods![1]!.steps[0]).toBe('Change the speed first: ω = 30 × 2π / 60 = 3.142 rad/s.');
   });
 });
 describe('K03 assessment items against the SSOT answers', () => {

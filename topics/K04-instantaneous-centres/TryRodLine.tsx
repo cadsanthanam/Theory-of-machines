@@ -33,7 +33,7 @@ export function TryRodLine() {
       {seg ? <line x1={seg[0][0]} y1={seg[0][1]} x2={seg[1][0]} y2={seg[1][1]} stroke="var(--accent)" strokeWidth={2 * u} strokeDasharray={`${7 * u} ${5 * u}`} data-testid="k04-extension" /> : null}
       {extended && c.status === 'valid' && onStage ? <g data-testid="k04-i24">
         <circle cx={c.I24!} cy={0} r={5} fill="var(--accent)" stroke="var(--stage)" strokeWidth={1.5} />
-        {label('I', c.I24!, -12 * u)}
+        {label('I₂₄', c.I24!, -12 * u)}
         {label(`${c.d12!.toFixed(1)} mm`, c.I24! / 2, -16 * u)}
         {label(`${c.d14!.toFixed(1)} mm`, (c.I24! + g) / 2, 24 * u)}
       </g> : null}
@@ -60,7 +60,7 @@ export function TryRodLine() {
       </dl>
       <p data-testid="vel-equation">ω<sub>4</sub> / ω<sub>2</sub> = I<sub>12</sub>I<sub>24</sub> / I<sub>14</sub>I<sub>24</sub>. The centres I<sub>23</sub> (pin A), I<sub>34</sub> (pin B) and I<sub>24</sub> lie on one line, the coupler's.</p>
       <p data-testid="vel-count">A mechanism of n links has n (n − 1) / 2 centres. This four-bar has 4 links, so {centreCount(4)} centres.</p>
-      <p data-testid="vel-hidden">Links: crank {FOUR[0]} mm, coupler {FOUR[1]} mm, rocker {FOUR[2]} mm, frame {FOUR[3]} mm. Crank speed {FOUR_OMEGA} rad/s counter-clockwise, steady. Open assembly, rocker above the frame line.</p>
+      <p data-testid="vel-hidden">Links: crank {FOUR[0]} mm, coupler {FOUR[1]} mm, rocker {FOUR[2]} mm, frame {FOUR[3]} mm. Crank speed {FOUR_OMEGA} rad/s anticlockwise, steady. Open assembly, rocker above the frame line.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the three-centres rule is stated, not proved, here. Forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

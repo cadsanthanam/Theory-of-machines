@@ -4,7 +4,7 @@ export const lesson: Lesson = {
   question: 'Is the piston fastest in the middle?',
   intro:
     'A crank pin goes round while a piston can only slide. Use the connecting rod to explain why their speeds differ.',
-  task: 'Compare the widest spacing of the slider marks with the halfway mark on the rail.',
+  task: 'In the Experiment, turn the crank through the first quarter turn. Find where the piston’s arrow is longest.',
   prior: [
     ['M04', 'The piston pin can travel only on its guide.'],
     ['K01', 'Adding relative velocity completes the velocity triangle.'],
@@ -12,13 +12,13 @@ export const lesson: Lesson = {
   concepts: [
     [
       'Three directions',
-      'A moves across the crank. B moves along the rail. Relative to A, B moves across the rod. Only the length of A’s arrow is known at first.',
-      'vA ⟂ OA   ·   vB ∥ rail   ·   vB/A ⟂ AB',
+      'A moves across the crank. B moves along the rail. The velocity of B relative to A, v_BA, is across the rod. Only the length of A’s arrow is known at first.',
+      'v_A ⟂ OA   ·   v_B ∥ rail   ·   v_BA ⟂ AB',
     ],
     [
       'Close the triangle',
       'Draw the crank-pin arrow from o. The perpendicular to AB through its head crosses the rail direction through o at b. Read ob to scale.',
-      'vB = vA + vB/A',
+      'v_B = v_A + v_BA',
     ],
     [
       'The rod at a quarter turn',
@@ -46,9 +46,15 @@ export const lesson: Lesson = {
     'What changes if you lengthen the rod?',
     'Its slant changes less. Peak speed approaches crank-pin speed and the peak moves toward a quarter turn.',
   ],
-  recap: 'The slider stops at both ends. It beats the crank pin just before mid-stroke on the inward stroke.',
+  recap: 'The slider stops at both ends. On this rig it is faster than the crank pin from about 61° to 90° of crank angle, and again on the return. It is fastest at about 75°, just before mid-stroke.',
   quiz: 'Which piston arrow is impossible on this horizontal guide?',
   options: ['Left during the inward stroke', 'Right during the return', 'Up at a quarter turn', 'Zero at an end'],
   key: 2,
   reason: 'The guide rules out vertical travel at every instant.',
+  feedback: [
+    'The inward stroke does carry the piston left, along the guide. This arrow is possible.',
+    'The return stroke does carry the piston right, along the guide. This arrow is possible.',
+    '',
+    'The piston stops for an instant at each end before it turns back. This arrow is possible.',
+  ],
 };

@@ -19,17 +19,17 @@ export const lesson: Lesson = {
     [
       'Split the pin velocity',
       'Resolve the pin arrow along and across the slot. Sliding accounts for the along component. Only the across component turns the lever.',
-      'vB = s e + ρωL t',
+      'v_B = v_along + v_across',
     ],
     [
       'Use the new radius',
       'The block’s distance ρ changes. The rod pin is fixed on the lever at radius L. Both share the same angular speed at this instant.',
-      'ωL = vacross / ρ   ·   vP = LωL t',
+      'ω_L = v_across / ρ   ·   v_P = L ω_L',
     ],
     [
       'Reach the ram',
-      'Draw the relative velocity perpendicular to the rod PR through the tip of the P arrow. Intersect the horizontal through the pole.',
-      'vR = vP + vR/P',
+      'Draw v_RP, the velocity of R relative to P, perpendicular to the rod PR through the tip of the P arrow. Intersect the horizontal through the pole.',
+      'v_R = v_P + v_RP',
     ],
     [
       'Compare like quantities',
@@ -52,4 +52,10 @@ export const lesson: Lesson = {
   ],
   key: 3,
   reason: 'The slot gives two perpendicular directions. Sliding and carriage add as vectors.',
+  feedback: [
+    'Two arrows on one line can never make an arrow that points off that line. The pin also moves across the slot.',
+    'Two arrows across the slot leave out the sliding. The block also moves along the slot.',
+    'The rod is not connected to the crank pin, and the pin does not follow the frame. Use the directions of the slot.',
+    '',
+  ],
 };

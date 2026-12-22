@@ -46,7 +46,7 @@ describe('K03 sentences (KV7, KF3)', () => {
     expect(stateSentence(at(210))).toBe(REST_SENTENCE); expect(stateSentence(at(330))).toBe(REST_SENTENCE);
     for (const d of [0, 30, 90, 150, 270]) expect(stateSentence(at(d))).toBe('');
   });
-  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady 30 rev/min'); expect(badge(true)).toBe('Slow motion: 1/5 of real speed'); expect(OMEGA).toBeCloseTo(Math.PI, 12); });
+  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady 30 rev/min'); expect(badge(true)).toBe('Real speed: one turn in 2 s'); expect(OMEGA).toBeCloseTo(Math.PI, 12); });
 });
 
 describe('K03 activity 3: when a stroke counts as seen', () => {

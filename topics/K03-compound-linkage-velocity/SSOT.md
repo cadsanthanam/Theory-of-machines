@@ -26,7 +26,7 @@ Plan note on identity: Prerequisites M05, K01, K02. Owns slotted-lever velocity 
 
 | ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
 |---|---|---|---|---|
-| LO1 | Carry velocity through a six-link mechanism in the right order: start at the driven link, and move on only to a point whose velocity can be fixed by two known directions | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14 |
+| LO1 | Carry velocity through a six-link mechanism in the right order: start at the driving link, and move on only to a point whose velocity can be fixed by two known directions | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14 |
 | LO2 | At a block sliding in a slot, split the pin's velocity into a part along the slot (sliding) and a part across it (which turns the slotted link) | K03-A001; Concepts C2, C3 | K03-T3, K03-T4 | K03-F1 to K03-F7, K03-F15, K03-F16 |
 | LO3 | Find the ram's velocity at a given crank angle and compare the greatest cutting and return speeds | K03-A003; Concepts C5; station 2.3 (K03-S2.3) | K03-T5, K03-T6 | K03-F8 to K03-F10 |
 
@@ -78,7 +78,7 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 | r | Crank radius | m (mm shown) | 0 or 0.01 d to 0.8 d, and at most 0.40 (M05 `DOMAIN.r` and the ratio rule) `[Repo]`; K03 offers r < d only | 1 mm | 100 mm |
 | L | Distance from O to the rod pin P on the lever | m (mm shown) | 0.02 to 0.30 (M05 `DOMAIN.L`) `[Repo]` | 1 mm | 180 mm |
 | rod | Rod length PR | m (mm shown) | 1.1 L to 3 L, within 0.022 to 0.90 (M05) `[Repo]` | 1 mm | 270 mm |
-| θ | Crank angle of the M05 frame (crank pin B = C + r (cos θ, sin θ)) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 90° (mid-cut) at the station entry |
+| θ | Crank angle of the M05 frame (crank pin B = C + r (cos θ, sin θ)) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | Experiment activities 1 and 2 at 30°, activity 3 at 90°; station entry at the ram reversal, 330° |
 | ω | Crank angular speed, steady | rad/s (rev/min in More) | π/3 to 4π inclusive (M05 `DOMAIN.omega`) `[Repo]`; sign + only in the learner path; reversal is a what-if | preset values only | +π rad/s (30 rev/min) |
 
 Cross-field constraints are those of the owner model(s) named in 2.1. No effective value is hidden: every input used by a shown number appears in More and in the export.
@@ -117,7 +117,7 @@ The closed form for ω_L agrees with the loop solution to 7 x 10⁻¹⁶ `[Deriv
 | 100 mm | 0.19 | 0.57 | 3.00 | 2.00 | 0.135, 0.270 |
 | 120 mm | 0.21 | 0.85 | 4.00 | 2.39 | 0.153, 0.366 |
 
-In this model both top speeds fall exactly at mid-stroke (90° and 270°).
+In this model both top speeds fall exactly where the lever is upright (90° and 270°). That is close to mid-stroke but not at it: for the preset the ram pin is then 270.00 mm from the lever pivot line, and the middle of its travel is at 268.92 mm. (Corrected 22 December 2026; the sentence said "exactly at mid-stroke".)
 
 ## 3. Teaching content and experiment design
 
@@ -168,9 +168,9 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 |---|---|---|---|---|---|---|
 | K03-T1 | LO1 | Put in order | To find the ram's velocity from the crank pin's velocity you do four things: (a) fix the ram's velocity from the rod pin P's arrow and the rod's direction; (b) draw the crank pin's arrow; (c) find the rod pin P's arrow; (d) split the crank pin's arrow along and across the slot. Put them in order. | (b), (d), (c), (a) | Order exactly right; one point per placed step | If (c) before (d): the lever's turning comes from the across-slot part only. |
 | K03-T2 | LO1 | Choose the next point | You know the crank pin's velocity, the slot's direction and the lever pivot. Which point can you do next? (a) The ram. (b) The rod pin P. (c) The rod's middle. | (b) the rod pin P: its direction is at right angles to the lever and its size follows from the lever's turning | One choice | The ram needs the rod pin P first; the rod's middle needs the rod's ends. |
-| K03-T3 | LO2 | Split an arrow | Shaper: d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Split the pin's arrow into the part along the slot and the part across it. Give both sizes with directions, and the lever's angular speed. | pin 0.335 m/s; along the slot 0.166 m/s away from O; across 0.291 m/s; ω_L 1.02 rad/s, counter-clockwise | Direction within 2°, sizes within 5 percent when measured, 2 percent calculated | If the two parts do not add to the pin's arrow: they are at right angles; check with Pythagoras. |
-| K03-T4 | LO2 | Split an arrow | Shaper: d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Split the pin's arrow along and across the slot and give ω_L with its sense. | pin 0.27 m/s; along the slot 0.166 m/s toward O; across 0.213 m/s; ω_L 2.13 rad/s, clockwise | As K03-T3 | Which way is the lever turning when the across-slot part is on the crank's side of the slot? Use the sign of sin θ + r/d. |
-| K03-T5 | LO3 | Calculate | Shaper: d 240, r 80 mm, 40 rev/min. Find the lever's angular speed at mid-cut and at mid-return, and say how many times faster the lever turns on the return. | mid-cut ω_L = ω r / (d + r) = 1.05 rad/s; mid-return ω_L = -ω r / (d - r) = 2.09 rad/s in the opposite sense; ratio (d + r) / (d - r) = 2 | Within 2 percent | If the ratio is 1: the pin is farther from O at mid-cut, so the same crank speed turns the lever more slowly there. |
+| K03-T3 | LO2 | Split an arrow | Shaper: d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Split the pin's arrow into the part along the slot and the part across it. Give both sizes with directions, and the lever's angular speed. | pin 0.335 m/s; along the slot 0.166 m/s away from O; across 0.291 m/s; ω_L 1.02 rad/s, anticlockwise | Direction within 2°, sizes within 5 percent when measured, 2 percent calculated | If the two parts do not add to the pin's arrow: they are at right angles; check with Pythagoras. |
+| K03-T4 | LO2 | Split an arrow | Shaper: d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Split the pin's arrow along and across the slot and give ω_L with its sense. | pin 0.27 m/s; along the slot 0.166 m/s toward O; across 0.213 m/s; ω_L 2.13 rad/s, clockwise | As K03-T3 | The lever turns with the part across the slot. The pin is always above the lever pivot, so a part pointing right turns the lever clockwise, which is negative. |
+| K03-T5 | LO3 | Calculate | Shaper: d 240, r 80 mm, 40 rev/min. Find the lever's angular speed at mid-cut and at mid-return, and say how many times faster the lever turns on the return. | mid-cut ω_L = ω r / (d + r) = 1.05 rad/s; mid-return ω r / (d - r) = 2.09 rad/s in the opposite sense (sizes are asked, without a sign); ratio (d + r) / (d - r) = 2 | Within 2 percent | If the ratio is 1: the pin is farther from O at mid-cut, so the same crank speed turns the lever more slowly there. |
 | K03-T6 | LO3 | Calculate and compare | Shaper: d 250, r 100, L 240, rod 360 mm; 30 rev/min. Read the signed velocity trace and compare magnitudes. what are the greatest ram speeds on the cutting stroke and on the return, and how many times faster is the return? | cutting 0.215 m/s, return 0.503 m/s, ratio 2.33 (equal to (d + r)/(d - r) = 2.33: the greatest speeds are at 90° and 270°, where the rod is not turning) | Within 2 percent | The ratio of the times is not the ratio of the top speeds. |
 
 ### 3.5 Summary
@@ -207,15 +207,15 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 
 | Element | Content |
 |---|---|
-| Rig | A crank and slotted lever with a horizontal ram on a top rail. Pivots 200 mm apart, the lever pivot O4 below the crank centre O2. Crank 100 mm with a bronze block on its pin. The slotted bar is 340 mm long with its slot milled from 80 to 320 mm from O4, because the block travels from 100 to 300 mm from O4. The rod pin C is on a boss in the rear plane, 180 mm from O4, so the block passes it; rod 270 mm; ram guide 180 mm above O4 (KV6, FK-12). An etched ruler along the lever reads the block's distance from O4. A ring round the crank. 30 rev/min, shown in real time |
-| On entry | The rig at rest with the ram at one end of its stroke (the lever touching the crank circle as a tangent; block 173 mm from O4 on the etched ruler), the badge "Crank: 30 rev/min, steady" |
+| Rig | A crank and slotted lever with a horizontal ram on a top rail. Pivots 200 mm apart, the lever pivot O below the crank centre C. Crank 100 mm with a bronze block on its pin. The slotted bar is 340 mm long with its slot milled from 80 to 320 mm from O, because the block travels from 100 to 300 mm from O. The rod pin P is on a boss in the rear plane, 180 mm from O, so the block passes it; rod 270 mm; ram guide 180 mm above O (KV6, FK-12). An etched ruler along the lever reads the block's distance from O. A ring round the crank. 30 rev/min, shown in real time |
+| On entry | The rig at rest with the ram at one end of its stroke (the lever touching the crank circle as a tangent; block 173 mm from O on the etched ruler), the badge "Crank: 30 rev/min, steady" |
 | Question | "The crank turns at one steady speed. Does the ram come back faster than it goes out, and how many times faster?" |
 | Guess | The same speed / Top speed 2 times / Top speed 3 times |
 | The one action | Press Run one full cycle, or drag the crank pin once round |
-| What appears, in order | 1. Forward stroke: solid ticks above the rail, close together, 16 gaps; the ruler shows the block far from O4, up to 300 mm. 2. Return stroke: hollow ticks below the rail, wide apart, 8 gaps over the same 180 mm; the block is close to O4, down to 100 mm. 3. The crank ring is painted as the crank goes, in the same two patterns: 240° and 120°. 4. Two markers at the middle of the rail: top forward speed 0.19 m/s, top return speed 0.57 m/s |
+| What appears, in order | 1. Forward stroke: solid ticks above the rail, close together, 16 gaps; the ruler shows the block far from O, up to 300 mm. 2. Return stroke: hollow ticks below the rail, wide apart, 8 gaps over the same 180 mm; the block is close to O, down to 100 mm. 3. The crank ring is painted as the crank goes, in the same two patterns: 240° and 120°. 4. Two markers at the middle of the rail: top forward speed 0.19 m/s, top return speed 0.57 m/s |
 | Outcome line | "The return stroke takes half the time of the forward stroke, and its top speed is three times as great." |
 | Why? (on tap) | "The forward stroke uses 240° of the crank's turn and the return 120°. Top speeds: 0.19 m/s forward, 0.57 m/s on the return. When the lever stands upright, the block is 300 mm from its pivot in the forward stroke and 100 mm in the return. That is one third as far, so the lever turns three times as fast." |
-| What-if cards | Shorter crank, 60 mm: "Return 145°, forward 215°. Top speeds 0.13 and 0.24 m/s: 1.86 times. A shorter crank makes the quick return weaker." Compare the middles: switches between the middle of the forward stroke (block 300 mm from O4) and the middle of the return (100 mm). Lever only: hides the rod and the ram: "The lever alone already swings 3 times as fast on the way back: 3.14 against 1.05 rad/s." |
+| What-if cards | Shorter crank, 60 mm: "Return 145°, forward 215°. Top speeds 0.13 and 0.24 m/s: 1.86 times. A shorter crank makes the quick return weaker." Compare the middles: switches between the middle of the forward stroke (block 300 mm from O) and the middle of the return (100 mm). Lever only: hides the rod and the ram: "The lever alone already swings 3 times as fast on the way back: 3.14 against 1.05 rad/s." |
 | Connect | Continue to Experiment: the same crank angle, where the pin's velocity is split into a part along the slot and a part across it |
 | What did you learn (draft) | "A steady crank does not give a steady ram. The return uses a smaller part of the turn and is faster. There the crank pin passes close to the lever's pivot." |
 | Different from the Experiment | The bench compares two whole strokes: time, top speed and the reason. It does not mention the two coincident points at the block; the Experiment does |
@@ -279,6 +279,16 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 3. The starter named a six-bar, a toggle and an offset slider; this file plans the shaper drive only (FK-3).
 
 ## 6. Implementation and readiness
+
+### Lesson review corrections · 22 December 2026 (draft)
+
+An independent lesson review of the draft was worked through. No keyed answer was wrong. Feedback now gives the slip written for the item, the answer or the option chosen; the general sentence is used only where an item has no slip. Each wrong option of the Summary quiz has its own reply. "By construction" starts by drawing the linkage to scale. "By the equations" shows every angle, component equation and elimination, each worked from the figures printed before it. The learner text uses "anticlockwise" throughout and writes a relative velocity as v_BA, read "the velocity of B relative to A". Tests: `tests/scaffold/kinematics-wrong-methods.test.ts` (a known wrong method is refused for every number asked), `tests/scaffold/kinematics-printed-arithmetic.test.ts` (every printed sum) and `tests/scaffold/kinematics-quiz-feedback.test.ts`. All wording stays draft `[New]` with no faculty review.
+
+Changes to this topic: every problem states its layout (what the crank angle is measured from, the lever pivot directly below the crank centre, the ram line and its side) and gives L as the distance from the lever pivot to the rod pin P (KV6), no longer as "lever 180 mm". LO1 starts at the driving link. K03-T3 and K03-T4 have a board of two arrows, the parts along and across the slot, which is what they ask. K03-T5 asks for sizes without a sign. Play runs in real time, one turn in 2 s, as KV5 says for this rig. Table 4.1 uses the letters O, C and P of the lesson.
+
+Known limit: in K03-P2 the parts along and across the slot (0.269 and 0.264 m/s) are within 2 percent of each other, so a learner who exchanges them is not caught by the sizes. The case is tied to fixture K03-F14 and was left unchanged.
+
+Proposed additions, awaiting faculty (draft, not built): the speed of a general point of the rod from its instantaneous centre I13, and the coincident points of the pin and the lever, which K07 needs.
 
 ### Current preview candidate · 20 December 2026
 

@@ -150,15 +150,15 @@ export function TryVelocity() {
         <div><dt>Speed of A</dt><dd>{formatSpeed(lengthOf(v.vA ?? [0, 0]))} m/s</dd></div>
         <div><dt>Speed of B</dt><dd>{sizes ? formatSpeed(sizes.B) : 'no value'}{sizes ? ' m/s' : ''}</dd></div>
         <div><dt>Speed of B as seen from A</dt><dd>{sizes ? formatSpeed(sizes.BA) : 'no value'}{sizes ? ' m/s' : ''}</dd></div>
-        <div><dt>Turning rate of the coupler (counter-clockwise +)</dt><dd data-testid="vel-w3">{signed(v.omega3)}{v.omega3 === undefined ? '' : ' rad/s'}</dd></div>
-        <div><dt>Turning rate of the rocker (counter-clockwise +)</dt><dd data-testid="vel-w4">{signed(v.omega4)}{v.omega4 === undefined ? '' : ' rad/s'}</dd></div>
+        <div><dt>Turning rate of the coupler (anticlockwise +)</dt><dd data-testid="vel-w3">{signed(v.omega3)}{v.omega3 === undefined ? '' : ' rad/s'}</dd></div>
+        <div><dt>Turning rate of the rocker (anticlockwise +)</dt><dd data-testid="vel-w4">{signed(v.omega4)}{v.omega4 === undefined ? '' : ' rad/s'}</dd></div>
       </dl>
       <p data-testid="vel-equation">v<sub>B</sub> = v<sub>A</sub> + v<sub>BA</sub>, and v<sub>BA</sub> is at right angles to AB.</p>
       <details><summary>Why at right angles?</summary><p>A turning link cannot stretch, so each point moves round its pivot, at right angles to its radius.</p></details>
       <label className="vel-point">Add a point on the rod, measured from A along AB
         <select value={u} onChange={(e) => setU(+e.target.value)} data-testid="vel-point-select">{[0.25, 0.5, 0.75].map((x) => <option key={x} value={x}>{x} of the way to B</option>)}</select></label>
       <p data-testid="vel-point">{vP ? `Speed of that point: ${formatSpeed(lengthOf(vP))} m/s` : 'No value at this position.'}</p>
-      <p data-testid="vel-hidden">Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Open assembly, rocker above the frame line. Crank speed {OMEGA} rad/s counter-clockwise.</p>
+      <p data-testid="vel-hidden">Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Open assembly, rocker above the frame line. Crank speed {OMEGA} rad/s anticlockwise.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

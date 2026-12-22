@@ -6,7 +6,7 @@ import { queryAt } from '../M04-single-slider-crank-inversions/model';
 import { peakPistonSpeed, rigInput, velocitiesAt } from './model';
 import type { Velocities } from './model';
 
-/** The preset rig (crank and rod in mm), in line, declared crank speed 100 rad/s counter-clockwise (KV5, KD-7: draft). */
+/** The preset rig (crank and rod in mm), in line, declared crank speed 100 rad/s anticlockwise (KV5, KD-7: draft). */
 export const R_MM = 40, L_MM = 140, OMEGA = 100;
 /** Slow motion of Play for the slider-crank: 1/20 (KV5). */
 export const SLOW = 20;
@@ -50,13 +50,14 @@ export const BAR_MAX = 5;
 
 /** Observation of activity 1 (K02-A001), shown after the first move. */
 export const OBSERVATION_1 = 'The piston stops at both ends of its stroke. The crank pin never changes speed.';
-/** Observation of activity 2 (K02-A002): the sentences are cut to the sentence limit of KF3; numbers from the model at 75 degrees. */
 /** Observation of activity 2 (K02-A002), from the model at the crank angle shown (default: the fastest piston, 75 degrees). The "slider's side is longer" explanation is given only where it is true. */
 export function observation2(deg: number = FAST_DEG): string {
   const v = velocitiesAt(R_MM, L_MM, deg * DEG, OMEGA);
   if (v.status !== 'valid') return '';
+  // the corner a of the triangle, between the pin's side (back to o) and the rod's side
+  const corner = Math.round(Math.acos(-(v.vA![0] * v.vBA![0] + v.vA![1] * v.vBA![1]) / (lengthOf(v.vA!) * lengthOf(v.vBA!) || 1)) / DEG);
   const slider = lengthOf(v.vB!), pin = lengthOf(v.vA!);
-  if (slider > pin) return `In the triangle the slider's side is longer than the pin's: ${formatSpeed(slider)} against ${formatSpeed(pin)} m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.`;
+  if (slider > pin) return `In the triangle the slider's side is longer than the pin's: ${formatSpeed(slider)} against ${formatSpeed(pin)} m/s. The pin's side and the rod's side meet at ${corner}°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side.`;
   return `In the triangle the slider's side is ${formatSpeed(slider)} m/s and the pin's is ${formatSpeed(pin)} m/s. Turn the crank to about ${FAST_DEG}° to see the slider's side the longer.`;
 }
 
