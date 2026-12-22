@@ -15,8 +15,8 @@ import { MeshRig as Rig4 } from '../../topics/G04-interference-minimum-teeth/Rig
 type P = readonly [number, number];
 interface Rect { readonly name: string; readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
 interface Drawn { readonly badge: P; readonly pitch: P; readonly texts: readonly Rect[]; readonly px: (mm: P) => P }
-/** Radius of the badge, of a contact dot with its ring, and of a point such as N1, each with its edge. */
-const BADGE = 9.7, CONTACT = 10.2, POINT = 5.1;
+/** Radius of the badge, of a contact dot with its ring, of a point such as N1, and of the red ring in G04, each with its edge. */
+const BADGE = 9.7, CONTACT = 10.2, POINT = 5.1, RING = 9.25;
 const WIDTHS = [296, 860], TEETH = [12, 13, 15, 18, 24, 30, 45, 60, 90, 120], PAIRS = TEETH.flatMap((z1) => TEETH.map((z2) => [z1, z2] as const));
 const PHI = [14.5, 20, 25], ZOOMS = ['close', 'whole'] as const;
 
@@ -66,7 +66,7 @@ function draw3(s: G03.Settings, zoom: G03.Zoom, width: number, part = 0.5) {
 }
 function draw4(s: G04.Settings, zoom: G04.Zoom, width: number) {
   const at = G04.layout(s, 2), box = G04.boxOf(at, zoom), u = box.width / width;
-  return { d: read(<Rig4 at={at} box={box} u={u} />, box, width), known: { line: { n1Mm: at.n1Mm, n2Mm: at.n2Mm, firstContactMm: at.usedMm[0], lastContactMm: at.usedMm[1] }, gears: [at.gear1, at.gear2!], mmPerPx: u } as Known };
+  return { d: read(<Rig4 at={at} box={box} u={u} />, box, width), known: { line: { n1Mm: at.n1Mm, n2Mm: at.n2Mm, firstContactMm: at.usedMm[0], lastContactMm: at.usedMm[1] }, gears: [at.gear1, at.gear2!], mmPerPx: u } as Known, past: at.tips.filter((t) => t.past).map((t) => t.atMm) };
 }
 
 describe.each(WIDTHS)('labels of two gears on a stage of %i px, 12 to 120 teeth', (width) => {
@@ -82,9 +82,11 @@ describe.each(WIDTHS)('labels of two gears on a stage of %i px, 12 to 120 teeth'
     const bad = PAIRS.flatMap(([z1, z2]) => PHI.flatMap((phiDeg) => [0.5, 1, 1.2].flatMap((addendum) => [750, -750].flatMap((rpm) => { const { d, known } = draw3({ ...G03.START, z1, z2, phiDeg, addendum, rpm }, zoom, width); return [...badgeFaults(d, known), ...namesOnSmall(d, known, ['Driver', 'Driven'])].map((f) => `${z1} ${z2} ${phiDeg} ${addendum} ${rpm}: ${f}`); }))));
     expect(bad).toEqual([]);
   }, 60000);
-  // G04 places the name N2 itself, with the badge taken as 18 px above P. Until it asks pitchBadgeMm, N2 can touch P (120 and 12 teeth, 25 degrees), so that one is left out.
-  it.each(ZOOMS)('G04, %s view: P is clear of the line of action, of a small gear and of the names other than N2', (zoom) => {
-    const bad = PAIRS.flatMap(([z1, z2]) => PHI.flatMap((phiDeg) => [0.5, 1, 1.2].flatMap((k) => { const { d, known } = draw4({ ...G04.START, z1, z2, phiDeg, k1: k, k2: k }, zoom, width); return badgeFaults(d, known).filter((f) => f !== 'P on N2').map((f) => `${z1} ${z2} ${phiDeg} ${k}: ${f}`); })));
+  it.each(ZOOMS)('G04, %s view: P is clear of the line of action, the names and the red ring of a tip past its end; no name is on a small gear', (zoom) => {
+    const bad = PAIRS.flatMap(([z1, z2]) => PHI.flatMap((phiDeg) => [0.5, 1, 1.2].flatMap((k) => {
+      const { d, known, past } = draw4({ ...G04.START, z1, z2, phiDeg, k1: k, k2: k }, zoom, width), rings = zoom === 'close' ? past.filter((t) => apart(d.badge, d.px(t)) < BADGE + RING - 0.01).map(() => 'P on a red ring') : [];
+      return [...badgeFaults(d, known), ...namesOnSmall(d, known, ['Pinion', 'Wheel', 'N1', 'N2']), ...rings].map((f) => `${z1} ${z2} ${phiDeg} ${k}: ${f}`);
+    })));
     expect(bad).toEqual([]);
   }, 60000);
   it('P stays where it is while the gears turn from first to last contact', () => {
