@@ -8,7 +8,7 @@ import type { RigId } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
-import type { PartInfo } from '../../src/shared/plant/partPick';
+import type { PartInfo } from '../../src/shared/plant/pickStore';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -116,7 +116,7 @@ export function labelsFor(rig: RigId): readonly BarLabel[] {
   return [...bars, { id: 'frame', text: 'Frame (fixed): counts as one link', anchor: () => [-3.2, FIXTURE.tableTop, 2.4], chip: [-3.4, 5.4, 2.6],
     role: `The plate does not move. It carries the fixed pins ${FIXED_PINS[rig].join(' and ')}.`, reach: () => [] }];
 }
-/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/pickStore.ts). */
 export const partsFor = (rig: RigId): readonly PartInfo[] => labelsFor(rig).map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The pose of a rig for the hand angles on show. The poses are the topic model's; this only scales them into the scene. */

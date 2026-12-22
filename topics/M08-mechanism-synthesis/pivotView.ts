@@ -5,7 +5,7 @@
 // 6 times life size; drawing millimetres (x right, y up the board, height off the paper) map to the scene through toScene.
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
-import type { PartInfo } from '../../src/shared/plant/partPick';
+import type { PartInfo } from '../../src/shared/plant/pickStore';
 import { MM, caseOf, marksMm, pivotMm } from './station';
 import type { StationSnapshot } from './station';
 
@@ -72,7 +72,7 @@ export const LABELS: readonly PartLabel[] = [
   { id: 'board', text: 'Drawing board (fixed)', anchor: () => toScene(78, -70, 0), chip: toScene(60, -92, 20),
     role: 'The drawing board does not move. It is the frame the peg is set in.', reach: () => [] },
 ];
-/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/pickStore.ts). */
 export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));
 /** The crossing of the two centre lines, drawing mm. */
 export const crossing = (s: StationSnapshot): readonly [number, number] => pivotMm(s.case);

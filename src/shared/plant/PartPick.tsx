@@ -8,8 +8,8 @@
 // The line that names the part is drawn by the shell under the stage (PlantVisit.tsx). No three.js import.
 import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import type { CSSProperties, RefObject } from 'react';
-import { TAP_SLOP_PX, namePart, plantPick } from './partPick';
-import type { PartInfo } from './partPick';
+import { TAP_SLOP_PX, namePart, plantPick } from './pickStore';
+import type { PartInfo } from './pickStore';
 import { pickPart } from './picking';
 import type { Px } from './picking';
 

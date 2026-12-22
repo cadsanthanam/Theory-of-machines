@@ -4,7 +4,7 @@
 // stations. Units: 1 unit = 100 mm in the scene; x right, y up, z toward the viewer, floor at y = 0. The clamp is drawn 6 times life size and seen from the side.
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
-import type { PartInfo } from '../../src/shared/plant/partPick';
+import type { PartInfo } from '../../src/shared/plant/pickStore';
 import { DIMS, MM, OVER, pinsMm } from './station';
 
 export type Vec3 = readonly [number, number, number];
@@ -91,7 +91,7 @@ export const LABELS: readonly PartLabel[] = [
   { id: 'work', text: 'Workpiece', anchor: () => toScene(-135, -42, 0), chip: [-8.6, 1.0, 2.8],
     role: 'The workpiece is the block under the pad. It is not a link of the clamp.', reach: () => [] },
 ];
-/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/pickStore.ts). */
 export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The lighting that matches the backdrop: the sun that casts the window patches on its floor (assets/src/shop.py), and the light map yaw. */

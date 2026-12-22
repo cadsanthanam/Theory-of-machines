@@ -8,7 +8,7 @@ import { inspect, inspection } from './inspection';
 import { InspectionTools } from './InspectionTools';
 import { ViewTools } from './ViewTools';
 import { frameLine, plantFrames, showFrameReadout } from './frameStats';
-import { plantPick } from './partPick';
+import { plantPick } from './pickStore';
 import { plantView, setLooking } from './viewStore';
 
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.

@@ -8,7 +8,7 @@ import { Calculator, Check, PanelTop, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PartSelect } from '../../src/shared/plant/PartPick';
-import { namePart, plantPick } from '../../src/shared/plant/partPick';
+import { namePart, plantPick } from '../../src/shared/plant/pickStore';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';

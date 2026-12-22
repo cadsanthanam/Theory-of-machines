@@ -7,7 +7,7 @@ import type { OffsetMm } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
-import type { PartInfo } from '../../src/shared/plant/partPick';
+import type { PartInfo } from '../../src/shared/plant/pickStore';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -80,7 +80,7 @@ export const LABELS: readonly PartLabel[] = [
   { id: 'frame', text: 'Frame (fixed)', anchor: () => [-6.2, 3.0, DRIVE.panelZ + 0.3], chip: [-5.6, 2.2, 2.6],
     role: 'The frame does not move. It carries the two shafts.', reach: () => [] },
 ];
-/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/pickStore.ts). */
 export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The lighting that matches the backdrop: the sun that casts the window patches on its floor (assets/src/house.py), and the light map yaw. */

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { MIN_TARGET_PX, distanceToPiece, pickPart } from '../../src/shared/plant/picking';
 import type { PickShape, Px } from '../../src/shared/plant/picking';
-import { TAP_SLOP_PX, namePart, plantPick } from '../../src/shared/plant/partPick';
-import type { PartInfo } from '../../src/shared/plant/partPick';
+import { TAP_SLOP_PX, namePart, plantPick } from '../../src/shared/plant/pickStore';
+import type { PartInfo } from '../../src/shared/plant/pickStore';
 import * as m02 from '../../topics/M02-mobility-mechanisms/fixtureView';
 import { poseOf } from '../../topics/M02-mobility-mechanisms/mechanisms';
 import { RIGS, mechanismOf } from '../../topics/M02-mobility-mechanisms/station';
