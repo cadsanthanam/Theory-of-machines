@@ -76,6 +76,8 @@
 .shaper-lesson .lrn-option input[type=radio]{appearance:none;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;box-shadow:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
 .shaper-lesson .lrn-option input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
 .shaper-lesson .lrn-option input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+/* High-contrast mode drops background images, so the drawn ring would vanish: give the radio back to the system there. */
+@media(forced-colors:active){.shaper-lesson .lrn-option input[type=radio]{appearance:auto;background:none}}
 .shaper-lesson .lrn-option{gap:2px;cursor:pointer}
 .shaper-table:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 /* This topic has no drawing tasks, so the shared line that counts checked drawings (always 0/0 here) is not shown. */

@@ -80,7 +80,9 @@ describe('M05 solved problems and questions against the independent reference', 
     const share = byId('M05-P015'), g15 = given('M05-P015');
     near(ref('M05-P015', 'builtCutAngleDeg'), ref('M05-P015', 'cutAngleDeg'), 1e-7, 'cutting angle of the built shaper'); near(ref('M05-P015', 'builtReturnAngleDeg'), ref('M05-P015', 'returnAngleDeg'), 1e-7, 'return angle of the built shaper');
     near(ref('M05-P015', 'cutPathMm'), ref('M05-P015', 'returnPathMm'), 1e-7, 'distance on the cut against distance on the return');
-    expect(picked(share, 'share')).toBe(`The crank turns through ${text(ref('M05-P015', 'cutAngleDeg'), 0)}° during the cut and ${text(ref('M05-P015', 'returnAngleDeg'), 0)}° during the return.`);
+    expect(picked(share, 'share')).toBe(`${text(ref('M05-P015', 'cutAngleDeg'), 0)}° during the cut and ${text(ref('M05-P015', 'returnAngleDeg'), 0)}° during the return.`);
+    // Every option is the same kind of answer, a pair of angles, so the form of an option gives nothing away.
+    for (const option of (field(share, 'share') as { options: readonly string[] }).options) expect(option).toMatch(/^\d+° during the cut and \d+° during the return\.$/);
     expect(share.prompt).toContain(`the cut takes ${g15.cutTimeS} s and the return takes ${g15.returnTimeS} s`);
     // P017: the same shaper at a higher speed. Both times scale with the time for one turn; the ratio does not move.
     const faster = byId('M05-P017'), g17 = given('M05-P017');
@@ -104,6 +106,25 @@ describe('M05 solved problems and questions against the independent reference', 
       for (const x of [...sentences(p.prompt), ...f.options.flatMap(sentences)].map((y) => y.toLowerCase())) expect(lessonText.some((line) => line.includes(x) || x.includes(line)), `${p.id} repeats the reading text: ${x}`).toBe(false);
       // Each question brings its own numbers, so it cannot be answered by recalling a sentence.
       expect(/\d/.test(p.prompt), p.id).toBe(true);
+    }
+  });
+  it('advice after a wrong assessment answer names what to check: no formula, no number, no option and not the method', () => {
+    for (const p of items) {
+      expect(p.slip.length, p.id).toBeGreaterThan(20);
+      expect(p.slip, p.id).not.toMatch(/[=×÷√²°+−/]|\d|\bsin\b|α/);
+      expect(p.slip, p.id).not.toMatch(/share out|\bfind\b|work out|first\b|\bthen\b/i);
+      for (const f of p.fields) if (f.kind === 'choice') for (const o of f.options) expect(p.slip, p.id).not.toContain(o.replace(/\.$/, ''));
+    }
+  });
+  it('α in radians used in place of sin α is refused in every design problem that is marked', () => {
+    const marked = all.filter((p) => p.kind !== 'worked' && p.fields.some((f) => f.id === 'radius'));
+    expect(marked.map((p) => p.id)).toEqual(['M05-P014', 'M05-P020']); // M05-P013 is a worked example: its answers are shown, not marked
+    for (const p of marked) {
+      const g = given(p.id), radians = (ref(p.id, 'alphaDeg') * Math.PI) / 180, sine = ref(p.id, 'crankRadiusMm') / g.d!;
+      // The slip misses by at least three times the 2 percent tolerance, so it cannot pass by rounding.
+      expect((radians - sine) / sine, p.id).toBeGreaterThan(0.06);
+      expect(markField((g.d! * radians).toFixed(1), field(p, 'radius')), `${p.id} radius`).toBe('wrong');
+      expect(markField((2 * g.L! * radians).toFixed(1), field(p, 'stroke')), `${p.id} stroke`).toBe('wrong');
     }
   });
   it('the printed answers are marked right, and the usual slips are marked wrong', () => {
@@ -186,7 +207,12 @@ describe('M05 reading sections', () => {
     expect(heights.map((h) => h.railMm)).toEqual([100, 180, 260]);
     for (const h of heights) { near(h.strokeMm, ref('M05-P011', 'strokeMm'), 1e-7, `stroke with the rail at ${h.railMm} mm`); near(h.cutAngleDeg, ref('M05-P011', 'cutAngleDeg'), 1e-7, `cutting angle with the rail at ${h.railMm} mm`); }
     const body = concepts[4]!.body.join(' ');
-    expect(body).toContain('The rail is at right angles to the line OC.'); expect(body).toContain('The height of the rail and the length of the rod do not change the stroke.');
+    // The claim and its condition are read together: a rod long enough to keep the ram moving one way between its two ends.
+    expect(body).toContain('The rail is at right angles to the line OC.');
+    expect(body).toContain('This needs a rod long enough to keep the ram moving one way between its two ends. Then the height of the rail and the length of the rod do not change the stroke.');
+    const highRail = (stored as unknown as { checks: { experimentWithHighRail: { railMm: number; rodMm: number; reversals: number; travelMm: number }[] } }).checks.experimentWithHighRail;
+    expect(highRail.map((x) => [x.railMm, x.rodMm, x.reversals])).toEqual([[260, 150, 2], [260, 110, 4]]);
+    near(highRail[0]!.travelMm, ref('M05-P011', 'strokeMm'), 1e-6, 'travel with a 150 mm rod'); expect(Math.abs(highRail[1]!.travelMm - ref('M05-P011', 'strokeMm'))).toBeGreaterThan(1);
     expect(recap.limits.join(' ')).toContain('The stroke formula needs the rail at right angles to the line through O and C.');
     for (const s of [...reading, ...problems]) expect(/this layout only|level with the pin P/.test(s), s).toBe(false);
   });

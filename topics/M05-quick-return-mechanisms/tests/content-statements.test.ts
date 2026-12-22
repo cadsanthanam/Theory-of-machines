@@ -163,7 +163,7 @@ describe('M05 worked steps and explanations carry the reference numbers', () => 
       expect((180 + 2 * shown(id)).toFixed(1), id).toBe(ref(id, 'cutAngleDeg').toFixed(1)); expect((180 - 2 * shown(id)).toFixed(1), id).toBe(ref(id, 'returnAngleDeg').toFixed(1));
     }
     const g15 = given('M05-P015'), g16 = given('M05-P016'), g17 = given('M05-P017'), pair = REF['M05-P019']!.given as unknown as Record<'A' | 'B', Record<string, number>>;
-    expect(why('M05-P015')).toEqual([g15.cutTimeS, g15.returnTimeS, r2('M05-P015', 'turnS'), g15.cutTimeS, r2('M05-P015', 'turnS'), r0('M05-P015', 'cutAngleDeg')]);
+    expect(why('M05-P015')).toEqual([g15.cutTimeS, g15.returnTimeS, r2('M05-P015', 'turnS'), g15.cutTimeS, r2('M05-P015', 'turnS'), r0('M05-P015', 'cutAngleDeg'), r0('M05-P015', 'returnAngleDeg')]);
     expect(why('M05-P016')).toEqual([360, g16.cutAngleDeg, r1('M05-P016', 'returnAngleDeg'), r2('M05-P016', 'turnS'), r2('M05-P016', 'cutTimeS'), r2('M05-P016', 'returnTimeS')]);
     const after = 60 / g17.rpmAfter!, before = 60 / g17.rpmBefore!;
     expect(why('M05-P017')).toEqual([g17.cutTimeBeforeS, g17.returnTimeBeforeS, r2('M05-P017', 'ratioAfter'), after, before, g17.cutTimeBeforeS, after, before, r2('M05-P017', 'cutTimeAfterS')]);
