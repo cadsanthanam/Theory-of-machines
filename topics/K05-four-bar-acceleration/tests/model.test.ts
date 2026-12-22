@@ -30,25 +30,32 @@ describe('K05 properties (SSOT 5.1)', () => {
     }
   });
   it('at a steady crank every acceleration is 3.00 m/s2 at the pin, whatever the angle (a_A = omega2^2 a), toward the crank shaft', () => {
-    for (const d of [0, 45, 90, 200, 300]) { const a = accelerationsAt(P, d * DEG, 10); expect(len(a.aA!)).toBeCloseTo(3, 12); expect(a.aAt![0] === 0 && a.aAt![1] === 0).toBe(true); }
-    const up = accelerationsAt(P, Math.PI / 2, 10); expect(up.aA![0]).toBeCloseTo(0, 12); expect(up.aA![1]).toBeCloseTo(-3, 12);
+    // toward the crank shaft: a_A = -omega2^2 times the crank vector (a cos theta, a sin theta)
+    for (const d of [0, 45, 90, 200, 300]) { const a = accelerationsAt(P, d * DEG, 10); near(a.aA![0], -3 * Math.cos(d * DEG), 3); near(a.aA![1], -3 * Math.sin(d * DEG), 3); expect(a.aAt![0] === 0 && a.aAt![1] === 0).toBe(true); }
   });
   it('the two stops of the rocker end are at 48.19 and 240.00 degrees (F2, F6), where the part toward the pivot vanishes', () => {
     const s = rockerStopAngles(P);
-    expect(s.length).toBe(2); expect(s[0]! / DEG).toBeCloseTo(48.1897, 3); expect(s[1]! / DEG).toBeCloseTo(240, 6);
+    expect(s.length).toBe(2); expect(Math.abs(s[0]! - ref.stops.extendedRad)).toBeLessThan(1e-9); expect(Math.abs(s[1]! - ref.stops.foldedRad)).toBeLessThan(1e-9);
+    expect(s[0]! / DEG).toBeCloseTo(48.19, 2); expect(s[1]! / DEG).toBeCloseTo(240, 6);
     for (const t of s) { const a = accelerationsAt(P, t, 10); expect(len(a.aBn!)).toBeLessThan(1e-6); }
+    // the chapter reference output prints a_B = 5.2827 and 1.5155 m/s2 at the two stops
     const e = accelerationsAt(P, s[0]!, 10), f = accelerationsAt(P, s[1]!, 10);
-    expect(len(e.aB!)).toBeCloseTo(5.2827, 3); expect(len(f.aB!)).toBeCloseTo(1.5155, 3);
+    expect(len(e.aB!)).toBeCloseTo(5.2827, 4); expect(len(f.aB!)).toBeCloseTo(1.5155, 4);
   });
-  it('the square law: doubling the crank speed multiplies every acceleration by 4 and leaves the angular accelerations times 4 (F8)', () => {
-    const one = accelerationsAt(P, Math.PI / 2, 10), two = accelerationsAt(P, Math.PI / 2, 20);
-    expect(len(two.aA!)).toBeCloseTo(12, 10); expect(len(two.aB!) / len(one.aB!)).toBeCloseTo(4, 10); expect(two.alpha3! / one.alpha3!).toBeCloseTo(4, 9); expect(two.alpha4! / one.alpha4!).toBeCloseTo(4, 9);
-    expect(len(two.aB!)).toBeCloseTo(8.18, 2);
+  it('the square law: doubling the crank speed multiplies every acceleration and both angular accelerations by 4 (F8)', () => {
+    for (const t of [0.4, Math.PI / 2, 2.8, 5.1]) {
+      const one = accelerationsAt(P, t, 10), two = accelerationsAt(P, t, 20);
+      for (const k of ['aA', 'aBn', 'aBt', 'aB', 'aBAn', 'aBAt'] as const) for (const j of [0, 1]) near(two[k]![j]!, 4 * one[k]![j]!, 12);
+      near(two.alpha3!, 4 * one.alpha3!, 12 / 0.06); near(two.alpha4!, 4 * one.alpha4!, 12 / 0.07);
+    }
+    expect(len(accelerationsAt(P, Math.PI / 2, 20).aB!)).toBeCloseTo(8.18, 2);
   });
   it('reversing the crank leaves the accelerations unchanged (F9)', () => {
-    const a = accelerationsAt(P, 1.3, 10), b = accelerationsAt(P, 1.3, -10);
-    for (let k = 0; k < 2; k++) { expect(b.aB![k]).toBeCloseTo(a.aB![k]!, 10); expect(b.aBAt![k]).toBeCloseTo(a.aBAt![k]!, 10); }
-    expect(b.alpha3!).toBeCloseTo(a.alpha3!, 9);
+    for (const t of [0.4, 1.3, 2.8, 5.1]) {
+      const a = accelerationsAt(P, t, 10), b = accelerationsAt(P, t, -10);
+      for (const k of ['aA', 'aBn', 'aBt', 'aB', 'aBAn', 'aBAt'] as const) for (const j of [0, 1]) near(b[k]![j]!, a[k]![j]!, 3);
+      near(b.alpha3!, a.alpha3!, 3 / 0.06); near(b.alpha4!, a.alpha4!, 3 / 0.07);
+    }
   });
   it('the stopped-end values at 20 rad/s are 21.1 and 6.06 m/s2, a factor of 3.49 (F10)', () => {
     const s = rockerStopAngles(P), e = len(accelerationsAt(P, s[0]!, 20).aB!), f = len(accelerationsAt(P, s[1]!, 20).aB!);
@@ -67,7 +74,7 @@ describe('K05 boundaries (F15 to F17)', () => {
   it('coupler and rocker in one line is singular (F15, crank arccos(-1/4) taken exactly)', () => { expect(accelerationsAt([40, 30, 50, 60], Math.acos(-0.25), 10).status).toBe('singular'); });
   it('no assembly is infeasible (F16) and a short link is invalid input with the M03 message (F17)', () => {
     expect(accelerationsAt([50, 40, 30, 100], Math.PI / 2, 10).status).toBe('infeasible');
-    const v = accelerationsAt([8, 60, 70, 80], 1, 10); expect(v.status).toBe('invalid-input'); expect(v.message).toBeTruthy();
+    const v = accelerationsAt([8, 60, 70, 80], 1, 10); expect(v.status).toBe('invalid-input'); expect(v.message).toBe('lengths must be four whole millimetres from 10 to 300');
   });
   it('rejects a zero or oversized crank speed and a huge alpha2', () => {
     for (const w of [0, NaN, 1001]) expect(accelerationsAt(P, 1, w).status).toBe('invalid-input');
