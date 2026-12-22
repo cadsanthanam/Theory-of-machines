@@ -27,10 +27,19 @@ describe('K06 run outputs equal the direct model call exactly', () => {
 });
 
 describe('K06 statuses', () => {
-  // Open for the owner: topic SSOT 5.1 expects 'infeasible'. The adapter passes on what the model says today.
-  it('K06-F20 (r 60, l 50): refused as invalid-input with the model sentence, so no run (open for the owner)', () => {
-    const checked = sliderCrankAccelerationRun.model.validate(metres(60, 50, 100));
-    expect(checked.ok ? '' : checked.diagnostics[0]!.message).toBe('This topic offers a rod longer than the crank.');
+  it('K06-F20 (r 60, l 50): the run exists and is limited by events; it answers infeasible at 90 degrees and singular at exactly arcsin(5/6)', async () => {
+    const run = await sliderCrankAccelerationRun.run(metres(60, 50, 100)), end = Math.asin(5 / 6), ends = [end, Math.PI - end, Math.PI + end, 2 * Math.PI - end];
+    if (run.result.status !== 'event-limited') throw new Error(run.result.status);
+    const { periodic, intervals, events } = run.result.data;
+    expect(periodic).toBe(false);
+    [0, ...ends, 2 * Math.PI].forEach((x, i) => expect(Math.abs(intervals.flatMap((v) => [v.minSI, v.maxSI])[i]! - x)).toBeLessThan(1e-15));
+    expect(intervals).toHaveLength(3); expect(events.map((e) => e.kind)).toEqual(['tangent', 'tangent', 'tangent', 'tangent']);
+    const infeasible = sliderCrankAccelerationRun.model.query(run, Math.PI / 2);
+    expect(infeasible).toEqual({ status: 'infeasible', diagnostics: [{ code: 'infeasible', message: 'The rod cannot reach the stroke line at this crank angle.', fields: [] }] });
+    const singular = sliderCrankAccelerationRun.model.query(run, end);
+    expect(singular.status).toBe('singular'); expect(singular.diagnostics[0]!.message).toBe('The rod is at right angles to the stroke, so the accelerations are not fixed here.');
+    expect(sliderCrankAccelerationRun.model.query(run, (56.4427 * Math.PI) / 180).status).toBe('infeasible');
+    expect(sliderCrankAccelerationRun.model.query(run, 0.5).status).toBe('valid');
   });
 });
 
@@ -66,7 +75,6 @@ describe('K06 run identity', () => {
 
 describe('K06 refusals', () => {
   const REFUSED: Record<string, unknown>[] = [
-    metres(60, 50, 100),
     metres(10, 140, 100),
     metres(40, 140, 0),
     metres(40, 140, 1001),

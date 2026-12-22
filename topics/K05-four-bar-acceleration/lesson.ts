@@ -1,7 +1,7 @@
 import type { Lesson } from '../../src/shared/kinematics/Reading';
 export const lesson: Lesson = {
   id: 'K05',
-  question: 'What makes the rocker come back?',
+  question: 'Its speed is zero for a moment. Is its acceleration zero too?',
   intro:
     'The end of the rocker is at rest for an instant only, and then it moves back. Its direction of travel changes there. Compare the velocity just before and just after that instant.',
   task: 'Step over a stop. Look at the change of the velocity arrow while its length passes through zero.',
@@ -22,7 +22,7 @@ export const lesson: Lesson = {
     ],
     [
       'Change speed along a path',
-      'A link that speeds up or slows down gives its end a part along the path, at right angles to the link (books also call it the tangential part). Its sense follows the angular acceleration, α. This is the rate at which the angular speed changes.',
+      'A link that speeds up or slows down gives its end a part along the path, at right angles to the link. Books also call it the tangential part. Its sense follows the angular acceleration, α. This is the rate at which the angular speed changes.',
       'aₜ = αr',
     ],
     [

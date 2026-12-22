@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { items, solved } from '../content';
+import { bench } from '../bench';
+import { lesson } from '../lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
@@ -74,8 +76,8 @@ describe('K05 solved problems against the SSOT values', () => {
       close(num(p, 'alpha3'), c.expected.al3, (1e-9 * natural) / (c.lengthsMm[1]! / 1000)); close(num(p, 'alpha4'), c.expected.al4, (1e-9 * natural) / (c.lengthsMm[2]! / 1000));
     }
   });
-  it('worked examples: two methods, one to three sentences a step, 24 words or fewer each; W1 says the rocker is not turning', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(3); for (const x of sentences(s)) expect(prose(x), x).toBeLessThanOrEqual(24); } }
+  it('worked examples: two methods, one to three sentences a step, 25 words or fewer each; W1 says the rocker is not turning', () => {
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(3); for (const x of sentences(s)) expect(prose(x), x).toBeLessThanOrEqual(25); } }
     expect(byId(solved, 'K05-W1').methods![1]!.steps.join(' ')).toContain('The rocker is not turning at this instant');
     expect(byId(solved, 'K05-W1').methods![0]!.steps.join(' ')).toContain('There is nothing to draw for it.'); // no zero-length line to draw
   });
@@ -95,5 +97,19 @@ describe('K05 assessment items against the SSOT answers', () => {
     expect(num(b, 'aB')).toBeCloseTo(1.14, 2); expect(num(b, 'alpha3')).toBeCloseTo(7.11, 2); expect(num(b, 'alpha4')).toBeCloseTo(-13.4, 1);
   });
   it('T7 4.6 m/s² (2.05 × 2.25); T8 the first statement', () => { expect(num(byId(items, 'K05-T7'), 'aB')).toBeCloseTo(4.6, 1); expect(ans(byId(items, 'K05-T8'), 'which')).toBe(0); });
-  it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
+});
+
+it('K05 opens with a question about what can be seen, not about what made the rocker move', () => {
+  expect(lesson.question).toBe('Its speed is zero for a moment. Is its acceleration zero too?');
+  expect(lesson.intro).toMatch(/^The end of the rocker is at rest for an instant only/); // says at once whose speed is meant
+});
+describe('K05 sentence limit (working decision of 22 December 2026, provisional)', () => {
+  it('no sentence of the lesson, the problems, the items or the station is longer than 25 words (in a worked step, symbols and numbers of a printed equation are not counted)', () => {
+    const text: string[] = [lesson.question, lesson.intro, lesson.task, lesson.trap, ...lesson.transfer, lesson.recap, lesson.quiz, ...lesson.options, lesson.reason, ...(lesson.feedback ?? []), ...lesson.prior.map((p) => p[1]), ...lesson.concepts.flatMap((c) => [c[0], c[1]])];
+    for (const p of [...solved, ...items]) text.push(p.prompt, ...(p.given ?? []), p.hint ?? '', p.slip, p.explanation, ...p.fields.flatMap((f) => [f.label, f.slip ?? '', ...(f.kind === 'choice' ? [...f.options, ...(f.slips ?? [])] : [])]));
+    for (const choice of [0, 1, 2, 3]) { const s = bench(choice); text.push(s.title, s.question, ...s.guess, s.instruction, ...s.cards, ...s.cases, ...s.machine, ...s.term, ...s.captions, s.outcome, ...s.why, s.learned); }
+    expect(text.length).toBeGreaterThan(150);
+    for (const s of text) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(25);
+    for (const p of solved) for (const m of p.methods ?? []) for (const s of m.steps) for (const x of sentences(s)) expect(prose(x), x).toBeLessThanOrEqual(25);
+  });
 });

@@ -31,8 +31,8 @@ export const fourBarAccelerationRun = defineSweptRun({
     rockerM: { label: 'rocker length', unitSI: 'm', inMillimetres: true },
     frameM: { label: 'frame length', unitSI: 'm', inMillimetres: true },
     branch: { label: 'assembly, +1 open or -1 crossed', unitSI: '1' },
-    omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
-    alpha2RadS2: { label: 'crank angular acceleration, counter-clockwise positive', unitSI: 'rad/s²' },
+    omega2RadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
+    alpha2RadS2: { label: 'crank angular acceleration, anticlockwise positive', unitSI: 'rad/s²' },
   },
   // Topic SSOT 2.1, Method: the velocity solve of K01, then one more with the same determinant.
   solver: {

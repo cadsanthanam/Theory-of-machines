@@ -38,7 +38,7 @@ Excluded content, and why: Force and torque (master PV14, rule KS4: "what made i
 | Item | Content |
 |---|---|
 | Application | The rocker end of the Chapter 1 beam engine: it stops and comes back. What changes its motion? |
-| Driving question | "The rocker end stops and comes back. What made it come back?" |
+| Driving question | "Its speed is zero for a moment. Is its acceleration zero too?" (the rocker end at a stop) |
 | Weak-learner scaffolds | The chapter rules KF1 to KF13 (one caption at a time, hint ladder, slow replay, part names, plain words on tap, five fixed controls). No scaffold is specific to this topic except those named in section 4. Test with at least two students who find the subject hard (KD-5). |
 | Transfer goal | The two-part split of acceleration (toward the pivot, along the path) and the diagram built in the same order as the velocity triangle carry to K06 (piston) and K07 (the sliding block). |
 
@@ -114,7 +114,7 @@ At 20 rad/s and 90°: a_B = 8.18 m/s², exactly four times 2.05. At 20 rad/s the
 
 ### 3.1 Introduction and Concepts
 
-Overview: the four-bar rig again; "The rocker end stops and comes back. What made it come back?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
+Overview: the four-bar rig again; "Its speed is zero for a moment. Is its acceleration zero too?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
 
 Each Concepts block carries its own subtopic ID (K05-C1, K05-C2, ...) in the order listed. Every figure of the blocks is a still of the Experiment rig (no figure that the Experiment cannot show). Prerequisite refresher: one sentence and a link per prerequisite topic. Prediction before the first Experiment is the optional unmarked guess of X5.
 
@@ -180,7 +180,7 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
 | Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
 | Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
-| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, decided 18 December 2026). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
 | Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
 | Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
 | Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
@@ -297,6 +297,14 @@ Draft, provisional until ratified. Nothing here approves a gate, a release or th
 - **Tests.** `tests/content.test.ts` solves K05-W3, T5 and T6 without the model. `tests/scaffold/acceleration-printed-arithmetic.test.ts` works out every printed sum again from the printed figures.
 
 **Proposed scope addition, draft, 22 December 2026, awaiting faculty; not built.** The acceleration image: the acceleration of a third point of the coupler, read from a triangle similar to the coupler drawn on a'b'.
+
+### Words · 22 December 2026 (draft)
+
+Working decision of the coordinating agent under the owner's standing delegation of 22 December 2026, **provisional until ratified**. It approves no gate, release or specification.
+
+**Sentence limit.** No learner sentence of the lesson, the problems, the items or the station is longer than 25 words; one test holds this limit (`tests/content.test.ts`).
+
+**Opening question.** "Its speed is zero for a moment. Is its acceleration zero too?" replaces the question of what made the rocker come back, which could invite an answer about force (KS4). This settles finding 1 of 5.4 for the draft.
 
 ### Historical implementation notes through 19 December 2026
 

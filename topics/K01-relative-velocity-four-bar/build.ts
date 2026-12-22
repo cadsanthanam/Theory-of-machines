@@ -31,7 +31,7 @@ export function target(): Target {
 export const STEPS: readonly StepSpec[] = [
   { tool: 'vector', link: 'crank', vector: { from: 'o', size: lengthOf(target().a), name: 'a', sizeText: 'Length 0.30 m/s.' },
     caption: 'Draw the velocity of A, starting at o. Its length is 0.30 m/s. Choose its link and way.',
-    hints: { plain: 'A point on a turning link moves at right angles to that link.', tool: 'Choose the crank O2A and at right angles to it. The crank turns counter-clockwise.', shown: 'The faint arrow is the velocity of A.' } },
+    hints: { plain: 'A point on a turning link moves at right angles to that link.', tool: 'Choose the crank O2A and at right angles to it. The crank turns anticlockwise.', shown: 'The faint arrow is the velocity of A.' } },
   { tool: 'line', link: 'rod', line: { id: 'l1' }, caption: 'Draw the line along which B moves as seen from A. It passes through a.',
     hints: { plain: 'Seen from A, the end B can only swing round A, so it moves at right angles to the rod.', tool: 'Start at a. Choose the rod AB and at right angles to it.', shown: 'The faint line is the direction of B as seen from A.' } },
   { tool: 'line', link: 'rocker', line: { id: 'l2' }, caption: 'Draw the line along which B moves. It passes through o.',
@@ -93,7 +93,7 @@ export function compare(c: Construction, t: Target = target()): Comparison | nul
   };
 }
 
-/** Turning rates read from the learner's triangle: omega3 = v_BA / AB and omega4 = v_B / O4B, with the sign of the turn (counter-clockwise +). */
+/** Turning rates read from the learner's triangle: omega3 = v_BA / AB and omega4 = v_B / O4B, with the sign of the turn (anticlockwise +). */
 export function readOmegas(c: Construction): { omega3: number; omega4: number } | null {
   const a = c.points['a'], b = c.points['b'];
   if (!a || !b) return null;

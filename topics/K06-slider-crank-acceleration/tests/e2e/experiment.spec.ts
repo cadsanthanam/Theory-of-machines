@@ -128,3 +128,18 @@ test('K06 nothing drawn on the stage is clipped at the narrowest width (320 px),
     expect(bad).toEqual([]);
   }
 });
+
+test('K06 pictures of the lesson: no label lies on another one at phone and desktop widths, and the size of the arrow is given in words', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const width of [320, 390, 1366]) for (const section of ['intro', 'concepts']) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('/Theory-of-machines/#/lab/K06/' + section);
+    const picture = page.locator('.kin-still svg');
+    await expect(picture.getByText('Crank', { exact: true })).toBeVisible();
+    await expect.poll(() => picture.evaluate((svg) => {
+      const t = [...svg.querySelectorAll('text')].map((e) => [e.textContent, e.getBoundingClientRect()] as const);
+      return t.flatMap(([a, p], i) => t.slice(i + 1).filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1).map(([b]) => a + ' on ' + b));
+    }), section + ' ' + width).toEqual([]);
+    if (section === 'concepts') await expect(page.getByTestId('k06-arrow-size')).toHaveText('The arrow at B is the slider’s acceleration at the extended stop: 514 m/s², toward the crank shaft.'); // fixture K06-F1
+  }
+});

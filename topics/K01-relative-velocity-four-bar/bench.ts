@@ -66,7 +66,7 @@ export function bench(choice = 0): Spec {
     interval: (Math.abs(w) * 0.02) / (2 * Math.PI),
     stops: [0.23, 0.58, 1],
     captions: [
-      'Each dot marks one flash. Wide gaps mean fast motion. Close gaps mean slow motion.',
+      'Each dot marks one flash, and the flashes are equal times apart. Wide gaps mean fast motion. Close gaps mean slow motion.',
       'Compare the steady arrow at A with the changing arrow at B.',
       'The outline marks the fastest pose. The rings mark both stops.',
     ],

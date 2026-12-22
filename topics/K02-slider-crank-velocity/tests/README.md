@@ -17,7 +17,7 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - Against `reference.json` and the hand closed forms: KM3 of topic SSOT 2.1, 1e-9 relative to the natural scale, with an absolute floor of 1e-12.
 - Against an SSOT print: within half a unit of the last printed digit. A printed 0 is an exact zero and gets the KM3 tolerance.
 - Marking uses each field's own tolerance from the topic SSOT (2 percent for a calculated answer, 5 percent for a measured one), or half a unit of the printed digit if that is larger.
-- Word limits on worked steps and on item prompts and slips are the limits each topic was built to. No SSOT clause sets them; the titles give the number.
+- No learner sentence is longer than 25 words: one limit for the lesson, the problems, the items and the station (working decision of 22 December 2026, provisional until ratified).
 
 ## Files
 
@@ -28,8 +28,6 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - `build.test.ts`: consistency checks only: the construction steps against the topic model. These do not use independent values.
 - Browser tests (Playwright, `e2e/`): `build.spec.ts`, `experiment.spec.ts`.
 
-## Open for the owner
+## Ruled on 22 December 2026, provisional until ratified
 
-- K02-F21 and K02-F22: the model returns invalid-input where topic SSOT 5.1 expects infeasible and singular (`model.test.ts`).
-
-These tests pin what the code does now and say so in their titles. They do not settle the disagreement.
+- K02-F21 (infeasible) and K02-F22 (singular at exactly arcsin(5/6)): the model now gives the status of topic SSOT 5.1 (`model.test.ts`, `run.test.ts`).
