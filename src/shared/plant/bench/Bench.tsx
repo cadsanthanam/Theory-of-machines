@@ -91,9 +91,13 @@ export const BENCH_EXPORT_SCHEMA = 4;
 const inUnit = (name: string, unit: string) => (unit ? name + ' (' + unit + ')' : name);
 /** A full-precision number, or an explicit reason in its place; never a silent null. */
 const fullPrecision = (q: Quantity) =>
-  Number.isFinite(q.valueSI)
+  q.valueSI === null
+    ? { name: q.name, valueSI: null, unitSI: q.unitSI, validity: 'not-applicable' as const, reason: q.notApplicable }
+    : Number.isFinite(q.valueSI)
     ? { name: q.name, valueSI: q.valueSI, unitSI: q.unitSI, validity: 'valid' as const }
     : { name: q.name, valueSI: null, unitSI: q.unitSI, validity: 'invalid' as const, reason: notFinite };
+/** The CSV cell: the number, or for a quantity that does not apply its reason in words, so it cannot be read as zero. */
+const cell = (q: ReturnType<typeof fullPrecision>) => (q.validity === 'not-applicable' ? 'not applicable: ' + q.reason : (q.valueSI ?? ''));
 const supplied = (value: unknown): string | number => {
   if (typeof value !== 'number' && typeof value !== 'string') throw Error('This case does not supply one of its inputs or solver settings.');
   return value;
@@ -204,7 +208,7 @@ export function benchExport(
   ];
   const blank = (n: number) => Array<string>(n).fill('');
   const constant = [
-    ...results.map((q) => q.valueSI ?? ''), ...inputs.map(([, v]) => v), ...settings.map(([, v]) => v),
+    ...results.map(cell), ...inputs.map(([, v]) => v), ...settings.map(([, v]) => v),
     input.modelId, input.modelVersion, run.runId,
     names.json, exportId, savedUtc,
   ];
@@ -213,7 +217,7 @@ export function benchExport(
       rest = [
         r.reading ?? '',
         ...(coordinate ? [r.coordinateSI ?? ''] : []),
-        ...(r.quantities.length ? r.quantities.map((q) => q.valueSI ?? '') : blank(kinds.length)),
+        ...(r.quantities.length ? r.quantities.map(cell) : blank(kinds.length)),
         ...constant,
       ];
     if (r.arrows.length === 0) return [[...lead, r.validity, r.reason ?? 'no arrows drawn at this position', ...blank(8), ...rest]];

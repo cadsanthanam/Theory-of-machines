@@ -51,6 +51,29 @@ describe('K04 centre at infinity', () => {
     }
     expect(engineCentresRun.model.query(run, 60 * DEG).diagnostics).toEqual([]);
   });
+  // One step of topic SSOT 2.1 is 1 degree. Four-bar 60/100/70/120: the coupler AB is level where cos(theta) = -0.375 (A and B at one height).
+  const LEVEL = Math.acos(-0.375), LINKS: Lengths = [60, 100, 70, 120];
+  const POSES = [
+    { name: 'engine at 90 degrees', theta: 90 * DEG, centre: 'I13', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
+    { name: 'engine at 270 degrees', theta: 270 * DEG, centre: 'I13', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
+    { name: 'four-bar with the coupler level', theta: LEVEL, centre: 'I24', run: () => fourBarCentresRun.run(fourBar(LINKS, 10)), at: fourBarCentresRun.model.query, direct: (t: number) => fourBarCentres(LINKS, t, 10) },
+  ] as const;
+  it.each(POSES)('$name: the centre is absent and named there, and present without a diagnostic one step either side', async (pose) => {
+    const run = await pose.run(), at = pose.at as (r: unknown, t: number) => ReturnType<typeof engineCentresRun.model.query>;
+    const q = at(run, pose.theta);
+    expect(q.status).toBe('valid');
+    expect(q.data).toEqual(pose.direct(pose.theta));
+    expect(q.data!.status).toBe('at-infinity');
+    expect(Object.keys(q.data!)).not.toContain(pose.centre);
+    expect(codes(q)).toEqual([['centre-at-infinity', pose.centre]]);
+    expect(q.diagnostics[0]!.message).toMatch(/turn/);
+    expect(JSON.stringify(q)).not.toContain('null');
+    for (const step of [-DEG, DEG]) {
+      const near = at(run, pose.theta + step);
+      expect(near).toEqual({ status: 'valid', data: pose.direct(pose.theta + step), diagnostics: [] });
+      expect(Object.keys(near.data!)).toContain(pose.centre);
+    }
+  });
   it('a diagnostic is there exactly when the model leaves a centre out', async () => {
     let missing = 0;
     for (const mm of [[30, 60, 70, 80], [40, 80, 40, 80], [50, 120, 100, 150]]) {

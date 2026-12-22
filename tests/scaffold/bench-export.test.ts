@@ -20,7 +20,8 @@ import {sliderCrankVelocityRun} from '../../topics/K02-slider-crank-velocity/run
 import {bench as k03} from '../../topics/K03-compound-linkage-velocity/bench';
 import {metadata as k03Meta} from '../../topics/K03-compound-linkage-velocity/topic';
 import {shaperVelocityRun} from '../../topics/K03-compound-linkage-velocity/run';
-import {bench as k04} from '../../topics/K04-instantaneous-centres/bench';
+import {bench as k04,engineNumbers,linkNumbers} from '../../topics/K04-instantaneous-centres/bench';
+import {engineCentres,fourBarCentres} from '../../topics/K04-instantaneous-centres/model';
 import {metadata as k04Meta} from '../../topics/K04-instantaneous-centres/topic';
 import {engineCentresRun,fourBarCentresRun,wheelRun} from '../../topics/K04-instantaneous-centres/run';
 import {bench as k05} from '../../topics/K05-four-bar-acceleration/bench';
@@ -196,9 +197,43 @@ const PER:Record<string,[string,number]>={'m/s':['m/s',1],'m/s²':['m/s²',1],'r
 function covered(sentence:string,values:readonly Quantity[]):void{
   for(const m of sentence.matchAll(/(\d+(?:\.\d+)?) ?(rad\/s|m\/s²|m\/s|mm|°|s\b)/gu)){
     const [unit,scale]=PER[m[2]!]!,shown=Number(m[1]),half=0.5*10**-((m[1]!.split('.')[1]??'').length)+1e-9;
-    expect(values.some(v=>v.unitSI===unit&&Math.abs(Math.abs(v.valueSI*scale)-shown)<=half),`${m[0]} in "${sentence}"`).toBe(true);
+    expect(values.some(v=>v.unitSI===unit&&v.valueSI!==null&&Math.abs(Math.abs(v.valueSI*scale)-shown)<=half),`${m[0]} in "${sentence}"`).toBe(true);
   }
 }
+
+// No case on the bench today stands where a K04 centre is at infinity, so the same number functions are swept through such a position.
+const DEG=Math.PI/180,LEVEL=Math.acos(-0.375);
+it.each([
+  {name:'engine',choice:1,pose:90*DEG,make:()=>engineCentresRun.source({crankM:0.04,rodM:0.14,omegaRadS:100}),at:(x:number)=>engineNumbers(engineCentres(40,140,x,100)),adapter:engineCentresRun,rest:[0,4]},
+  {name:'four-bar',choice:2,pose:LEVEL,make:()=>fourBarCentresRun.source({crankM:0.06,couplerM:0.1,rockerM:0.07,frameM:0.12,omega2RadS:10}),at:(x:number)=>linkNumbers(fourBarCentres([60,100,70,120],x,10)),adapter:fourBarCentresRun,rest:[1,10]},
+])('K04 $name: at a centre at infinity both files say not applicable with the reason, and the inputs still give the same run ID',async({choice,pose,make,at,adapter:made,rest})=>{
+  const place=(t:number)=>pose+(t-0.5)*10*DEG,base=k04(choice),source=make(),captured=await source.capture();
+  const s:Spec={...base,run:source,results:at(pose),frame:t=>({...base.frame(t),coordinateSI:place(t),quantities:at(place(t))})};
+  const out=benchExport(s,choice,'',k04Meta,build,stamp,captured),record=JSON.parse(out.json),rows=readCsv(out.csv);
+  const again=await adapter(made).run(record.inputSI);
+  expect(again.runId).toBe(record.runId);expect(out.invalidSamples).toBe(0);
+  const query=(x:number)=>(made as typeof engineCentresRun).model.query(again as never,x);
+  const reason=query(record.samples[50].coordinateSI).diagnostics[0]!.message;
+  for(const i of [49,50,51]){
+    const sample=record.samples[i],row=rows.find(r=>r.sample===i)!,inCsv=(k:number)=>row[`value: ${sample.quantities[k].name} (${sample.quantities[k].unitSI})`];
+    expect(sample.validity).toBe('valid');expect(row.validity).toBe('valid');
+    for(const k of [0,1]){
+      if(i===50){
+        expect(sample.quantities[k]).toEqual({name:s.results[k]!.name,valueSI:null,unitSI:'m',validity:'not-applicable',reason});
+        expect(inCsv(k)).toBe('not applicable: '+reason);
+      }else{
+        expect(query(sample.coordinateSI).diagnostics).toEqual([]);
+        expect(sample.quantities[k].validity).toBe('valid');expect(Math.abs(sample.quantities[k].valueSI)).toBeGreaterThan(0);expect(inCsv(k)).toBe(sample.quantities[k].valueSI);
+      }
+    }
+    for(const k of [2,3])expect(sample.quantities[k].validity).toBe('valid');
+  }
+  for(const k of [0,1]){
+    expect(record.caseResults[k]).toMatchObject({valueSI:null,validity:'not-applicable',reason});
+    expect(rows[0]![`case result: ${s.results[k]!.name} (m)`]).toBe('not applicable: '+reason);
+    expect(record.samples[50].quantities[k+2].valueSI).toBeCloseTo(rest[k]!,9);
+  }
+});
 
 it('covers every topic that has a bench',()=>{
   const benches=readdirSync('topics').filter(d=>existsSync(`topics/${d}/bench.ts`)).map(d=>d.split('-')[0]);
@@ -241,7 +276,7 @@ describe.each(CASES)('$id bench export',({make,meta,adapter:of,outputs})=>{
     expect(record.samples).toHaveLength(101);
     for(let i=0;i<=100;i++){
       const f=s.frame(i/100),sample=record.samples[i],row=rows.find(r=>r.sample===i)!;
-      const zero=(x:number)=>x===0?0:x; // JSON and CSV have no negative zero
+      const zero=(x:number|null)=>x===0?0:x; // JSON and CSV have no negative zero
       expect(sample).toMatchObject({fraction:i/100,cursorDeg:f.cursor,validity:'valid',reading:f.read});
       expect(sample.quantities).toEqual(f.quantities.map(q=>({...q,valueSI:zero(q.valueSI),validity:'valid'})));
       expect(f.quantities.map(q=>row[`value: ${q.name} (${q.unitSI})`])).toEqual(f.quantities.map(q=>zero(q.valueSI)));

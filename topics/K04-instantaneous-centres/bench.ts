@@ -1,11 +1,27 @@
-import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { bar, O, pin, rad, add, times, polar, slider, four, speed, quantity } from '../../src/shared/plant/bench/spec';
+import type { Quantity, Spec, V } from '../../src/shared/plant/bench/spec';
+import { bar, O, pin, rad, add, times, polar, slider, four, speed, quantity, notApplicable } from '../../src/shared/plant/bench/spec';
 import { wheelAt, wheelVelocity, engineCentres, fourBarCentres } from './model';
-import { engineCentresRun, fourBarCentresRun, wheelRun } from './run';
+import type { EngineCentres, FourBarCentres } from './model';
+import { engineCentresRun, fourBarCentresRun, ROD_NOT_TURNING, SAME_SPEED, wheelRun } from './run';
 const wheel = wheelAt(0.1, 1)!;
 const rotate = (p: V, t: number): V => [
   p[0] * Math.cos(t) - p[1] * Math.sin(t),
   p[0] * Math.sin(t) + p[1] * Math.cos(t),
+];
+/** Lengths in mm from the model, or the reason there is none: a centre at infinity has no distance. */
+const length = (name: string, mm: number | undefined, reason: string): Quantity =>
+  mm === undefined ? notApplicable(name, 'm', reason) : quantity(name, mm / 1000, 'm');
+export const engineNumbers = (c: EngineCentres): Quantity[] => [
+  length('height of the rod centre above the slider', c.I13?.[1], ROD_NOT_TURNING),
+  length('distance from the crank pin to the rod centre', c.distA, ROD_NOT_TURNING),
+  quantity('turning speed of the rod, size', c.omega3!, 'rad/s'),
+  quantity('speed of the slider, size', c.pistonSpeed!, 'm/s'),
+];
+export const linkNumbers = (c: FourBarCentres): Quantity[] => [
+  length('distance from the crossing to the crank pivot', c.d12, SAME_SPEED),
+  length('distance from the crossing to the rocker pivot', c.d14, SAME_SPEED),
+  quantity('rocker speed over crank speed, size', c.ratio!, '1'),
+  quantity('turning speed of the rocker, size', c.omega4!, 'rad/s'),
 ];
 export function bench(choice = 0): Spec {
   const engine = choice === 1,
@@ -18,19 +34,9 @@ export function bench(choice = 0): Spec {
     cross: V = [fb.I24!, 0];
   // The scene of a case does not change while it plays, so its numbers are the same in every frame.
   const numbers = engine
-    ? [
-        quantity('height of the rod centre above the slider', target[1] / 1000, 'm'),
-        quantity('distance from the crank pin to the rod centre', sc.distA! / 1000, 'm'),
-        quantity('turning speed of the rod, size', sc.omega3!, 'rad/s'),
-        quantity('speed of the slider, size', sc.pistonSpeed!, 'm/s'),
-      ]
+    ? engineNumbers(sc)
     : link
-      ? [
-          quantity('distance from the crossing to the crank pivot', fb.d12! / 1000, 'm'),
-          quantity('distance from the crossing to the rocker pivot', fb.d14! / 1000, 'm'),
-          quantity('rocker speed over crank speed, size', fb.ratio!, '1'),
-          quantity('turning speed of the rocker, size', fb.omega4!, 'rad/s'),
-        ]
+      ? linkNumbers(fb)
       : [
           quantity('speed of P, the contact point', wheel.contact.speed, 'm/s'),
           quantity('speed of C, the hub', wheel.centre, 'm/s'),

@@ -44,8 +44,12 @@ export const slider = (a: V, b: V, l: number): Part[] => [
 export type Arrow = { at: V; value: V; kind: 'v' | 'a' | 'n' | 'c' | 'Δv'; max: number };
 export type Path = { pts: V[]; style?: 'hollow' | 'line' | 'chalk' | 'ticks' | 'dash' | 'dots' };
 /** A full-precision number in SI units behind something the bench shows rounded (master E2). */
-export type Quantity = { readonly name: string; readonly valueSI: number; readonly unitSI: string };
+export type Quantity =
+  | { readonly name: string; readonly valueSI: number; readonly unitSI: string }
+  // Correctly has no value here, for example the distance to a centre at infinity. The reason goes into the export in its place.
+  | { readonly name: string; readonly valueSI: null; readonly unitSI: string; readonly notApplicable: string };
 export const quantity = (name: string, valueSI: number, unitSI: string): Quantity => ({ name, valueSI, unitSI });
+export const notApplicable = (name: string, unitSI: string, reason: string): Quantity => ({ name, valueSI: null, unitSI, notApplicable: reason });
 export type Frame = {
   // Where this frame sits on the coordinate of the case's run, in SI units. Left out only when the model has no coordinate.
   coordinateSI?: number;

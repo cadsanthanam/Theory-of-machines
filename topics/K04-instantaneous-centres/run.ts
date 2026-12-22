@@ -13,6 +13,10 @@ const closedForm = { label: 'method', unitSI: '', value: 'closed form' } as cons
 const parallelRelative = { label: 'relative cross product taken as parallel lines', unitSI: '1', value: 1e-9 } as const;
 const crankAngle = { label: 'crank angle', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI } as const;
 
+/** What is so at the instant when a centre is at infinity; the diagnostics and the bench export say the same. */
+export const ROD_NOT_TURNING = 'The two lines never cross: the rod is not turning at this instant.';
+export const COUPLER_NOT_TURNING = 'The crank and the rocker are parallel: the coupler is not turning at this instant.';
+export const SAME_SPEED = 'The coupler is parallel to the frame: the crank and the rocker turn at the same speed.';
 const atInfinity = (centre: string, message: string): Diagnostic => ({ code: 'centre-at-infinity', message, fields: [centre] });
 /**
  * Master S2 has no status for a centre at infinity. DRAFT reading, awaiting the owner (topic SSOT 6): it is a correct answer, so the
@@ -72,7 +76,7 @@ export const engineCentresRun = defineSweptRun({
     const c = engineAt(p, theta);
     return outcomeOfCentres(
       c,
-      c.I13 ? [] : [atInfinity('I13', 'The two lines never cross: the rod is not turning at this instant.')],
+      c.I13 ? [] : [atInfinity('I13', ROD_NOT_TURNING)],
       { infeasible: 'The rod cannot reach the stroke line at this crank angle.' },
     );
   },
@@ -111,8 +115,8 @@ export const fourBarCentresRun = defineSweptRun({
     return outcomeOfCentres(
       c,
       [
-        ...(c.I13 ? [] : [atInfinity('I13', 'The crank and the rocker are parallel: the coupler is not turning at this instant.')]),
-        ...(c.I24 === undefined ? [atInfinity('I24', 'The coupler is parallel to the frame: the crank and the rocker turn at the same speed.')] : []),
+        ...(c.I13 ? [] : [atInfinity('I13', COUPLER_NOT_TURNING)]),
+        ...(c.I24 === undefined ? [atInfinity('I24', SAME_SPEED)] : []),
       ],
       { infeasible: 'The links cannot reach this crank angle.' },
     );
