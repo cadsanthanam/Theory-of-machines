@@ -1,0 +1,390 @@
+V02 free damped vibration: topic-local reference numbers (full precision unless a format is shown)
+Ideal linear model m x'' + c x' + k x = 0. Not measurements. SI unless a unit is printed.
+====================================================================================================
+1. PRESET RIG m=2.5 kg, k=1000 N/m, released from x0=20 mm at rest
+    wn=20 rad/s  Tn=0.314159265358979 s  cc=2 sqrt(k m)=100 N.s/m  cc=2 m wn=100
+-- c=10 N.s/m: z=0.1 under-damped
+    wd=19.8997487421324 rad/s  wd/wn=0.99498743710662  Td=0.315741941699828 s  delta=0.631483883399655
+    peak ratio exp(delta)=1.88039880262149  next top = 0.53180208294426 of the last
+    z back from delta: exact 0.1  by search 0.1  short form delta/2pi=0.100503781525921
+    curve through the tops x0 exp(-z wn t); bounding envelope factor 1/sqrt(1-z^2)=1.00503781525921
+    tops x0 exp(-n delta) (mm): 20, 10.6360416588852, 5.65626910847707, 3.00801569358137, 1.5996690113756, 0.850707312270927
+    tops: times (A, s) 0, 0.315741941699828, 0.631483883399655, 0.947225825099483, 1.26296776679931, 1.57870970849914
+    tops: times (B search, s) 0, 0.315741941699828, 0.631483883399655, 0.947225825099483, 1.26296776679931, 1.57870970849914
+    route C: tops at 0, 0.315741941699803, 0.631483883399599, 0.947225825099394 s; Td from tops 1 to 3 0.315741941699799; delta from tops 1 to 3 0.631483883399633
+    band 1 mm: last time |x| >= 1 mm  1.44839269677605 s (closed form + bisection)  1.44839269677691 s (route C)
+    t=0.05 s: x=11.379437818922 mm  v=-0.305103071404095 m/s
+    t=0.10 s: x=-5.16140526879093 mm  v=-0.300646200850396 m/s
+    t=0.20 s: x=-9.96651204328691 mm  v=0.200369757554009 m/s
+    t=0.30 s: x=10.1021111853254 mm  v=0.0679900197729513 m/s
+    t=0.50 s: x=-6.73703361180827 mm  v=0.0741382827938423 m/s
+    t=1.00 s: x=1.58232047237925 mm  v=-0.0471989678225764 m/s
+-- c=16 N.s/m: z=0.16 under-damped
+    wd=19.7423402868049 rad/s  wd/wn=0.987117014340245  Td=0.318259396601478 s  delta=1.01843006912473
+    peak ratio exp(delta)=2.76884445561642  next top = 0.361161493911861 of the last
+    z back from delta: exact 0.16  by search 0.16  short form delta/2pi=0.162088179694622
+    curve through the tops x0 exp(-z wn t); bounding envelope factor 1/sqrt(1-z^2)=1.01305112309138
+    tops x0 exp(-n delta) (mm): 20, 7.22322987823722, 2.60875249369294, 0.942180947868435, 0.340279478667457, 0.122895844863088
+    tops: times (A, s) 0, 0.318259396601478, 0.636518793202957, 0.954778189804435, 1.27303758640591, 1.59129698300739
+    tops: times (B search, s) 0, 0.318259396601479, 0.636518793202957, 0.954778189804435, 1.27303758640591, 1.59129698300739
+    route C: tops at 0, 0.318259396601453, 0.636518793202899, 0.954778189804344 s; Td from tops 1 to 3 0.318259396601449; delta from tops 1 to 3 1.0184300691247
+    band 1 mm: last time |x| >= 1 mm  0.841898012521802 s (closed form + bisection)  0.841898012521726 s (route C)
+    t=0.05 s: x=11.6973912982691 mm  v=-0.288137434379113 m/s
+    t=0.10 s: x=-3.53644947708111 mm  v=-0.27062708688872 m/s
+    t=0.20 s: x=-8.52955377453697 mm  v=0.154297118117459 m/s
+    t=0.30 s: x=6.72783924821642 mm  v=0.0547276327159384 m/s
+    t=0.50 s: x=-3.92481283388762 mm  v=0.0353196488552492 m/s
+    t=1.00 s: x=0.614273089645187 mm  v=-0.0128643190353422 m/s
+-- c=70 N.s/m: z=0.7 under-damped
+    wd=14.2828568570857 rad/s  wd/wn=0.714142842854285  Td=0.439910962495049 s  delta=6.15875347493069
+    peak ratio exp(delta)=472.838302530387  next top = 0.00211488789010644 of the last
+    z back from delta: exact 0.7  by search 0.7  short form delta/2pi=0.980196058819607
+    curve through the tops x0 exp(-z wn t); bounding envelope factor 1/sqrt(1-z^2)=1.40028008402801
+    tops x0 exp(-n delta) (mm): 20, 0.0422977578021288, 8.94550157543774e-05
+    tops: times (A, s) 0, 0.439910962495049, 0.879821924990099
+    tops: times (B search, s) 0, 0.439910962495048, 0.879821924990097
+    route C: tops at 0, 0.439910962495005, 0.879821924990002, 1.31973288748571 s; Td from tops 1 to 3 0.439910962495001; delta from tops 1 to 3 6.15875347493069
+    band 1 mm: last time |x| >= 1 mm  0.144991026303561 s (closed form + bisection)  0.144991026303552 s (route C)
+    t=0.05 s: x=13.8810876019628 mm  v=-0.182175569527293 m/s
+    t=0.10 s: x=5.48573738409414 mm  v=-0.136721720490505 m/s
+    t=0.20 s: x=-0.831937874373074 mm  v=-0.00957704434265008 m/s
+    t=0.30 s: x=-0.391863382402232 mm  v=0.0076432062963883 m/s
+    t=0.50 s: x=0.0254502151725844 mm  v=-0.000386486630176124 m/s
+    t=1.00 s: x=1.37141832034303e-05 mm  v=-4.60815086363805e-07 m/s
+    first swing past the centre (trough at Td/2): -0.919758205205354 mm  (x0 exp(-delta/2) = -0.919758205205355 mm)
+-- c=100 N.s/m: z=1 critically damped
+    repeated root -wn = -20 1/s; x = (x0 + (v0 + wn x0) t) exp(-wn t)
+    band 1 mm: 0.237193225919529 s (closed form + bisection)  0.237193225919511 s (route C)
+    t=0.05 s: x=14.7151776468577 mm  v=-0.147151776468577 m/s
+    t=0.10 s: x=8.12011699419676 mm  v=-0.10826822658929 m/s
+    t=0.20 s: x=1.83156388887342 mm  v=-0.0293050222219747 m/s
+    t=0.30 s: x=0.34702530473329 mm  v=-0.00594900522399926 m/s
+    t=0.50 s: x=0.00998798454774667 mm  v=-0.000181599719049939 m/s
+    t=1.00 s: x=8.65684521424194e-07 mm  v=-1.64892289795085e-08 m/s
+    smallest x over 0 to 60 s at 1 ms steps: 0 m (never below zero: yes)
+-- c=200 N.s/m: z=2 over-damped
+    roots s1=-5.35898384862245 s2=-74.6410161513775 1/s (s1 from s1 s2 = wn^2; directly -wn(z - sqrt(z^2-1)) = -5.35898384862246)
+    band 1 mm: 0.572913994949625 s (closed form + bisection)  0.57291399494957 s (route C)
+    t=0.05 s: x=16.4452684780362 mm  v=-0.0855636521041118 m/s
+    t=0.10 s: x=12.6072004455604 mm  v=-0.0675003374674057 m/s
+    t=0.20 s: x=7.37753820895015 mm  v=-0.0395360728773186 m/s
+    t=0.30 s: x=4.31691786708138 mm  v=-0.0231342931053231 m/s
+    t=0.50 s: x=1.47808143819246 mm  v=-0.00792101455422203 m/s
+    t=1.00 s: x=0.10139342795043 mm  v=-0.000543365742742818 m/s
+    smallest x over 0 to 60 s at 1 ms steps: 4.90636751522699e-142 m (never below zero: yes)
+====================================================================================================
+2. SHORT FORMS: delta ~ 2 pi z, wd ~ wn, z ~ delta/2pi
+    z=0.05: wd/wn=0.998749217771909 (0.125078222809105 % below)  delta=0.3145527022888  2 pi z=0.314159265358979 (0.125078222809108 % low)  peak ratio 1.3696465341605  delta/2pi=0.0500626174321759 (0.125234864351773 % high)
+    z=0.10: wd/wn=0.99498743710662 (0.501256289338003 % below)  delta=0.631483883399655  2 pi z=0.628318530717959 (0.501256289337997 % low)  peak ratio 1.88039880262149  delta/2pi=0.100503781525921 (0.50378152592119 % high)
+    z=0.16: wd/wn=0.987117014340245 (1.28829856597547 % below)  delta=1.01843006912473  2 pi z=1.00530964914873 (1.28829856597547 % low)  peak ratio 2.76884445561642  delta/2pi=0.162088179694622 (1.30511230913847 % high)
+    z=0.20: wd/wn=0.979795897113271 (2.02041028867288 % below)  delta=1.28254983016186  2 pi z=1.25663706143592 (2.02041028867288 % low)  peak ratio 3.60582224798409  delta/2pi=0.204124145231932 (2.06207261596575 % high)
+    z=0.30: wd/wn=0.953939201416946 (4.60607985830543 % below)  delta=1.97597036514909  2 pi z=1.88495559215388 (4.60607985830543 % low)  peak ratio 7.21361610038026  delta/2pi=0.314485451016575 (4.82848367219183 % high)
+    z=0.50: wd/wn=0.866025403784439 (13.3974596215561 % below)  delta=3.62759872846844  2 pi z=3.14159265358979 (13.3974596215561 % low)  peak ratio 37.6223665453171  delta/2pi=0.577350269189626 (15.4700538379251 % high)
+    short form high by 1 % at z where delta/2pi = 1.01 z: z = sqrt(1 - 1/1.01^2) = 0.14037076117582
+====================================================================================================
+3. ZERO DAMPING (hand-back to V01) AND NEGATIVE DAMPING
+    c=0: z=0 undamped; wd=wn=20; Td=Tn=0.314159265358979; delta=0; peak ratio=1
+    t=0.05 s: damped formula x=0.0108060461173628 m; V01 formula 0.0108060461173628 m; route B 0.0108060461173628 m
+    t=0.1 s: damped formula x=-0.00832293673094285 m; V01 formula -0.00832293673094285 m; route B -0.00832293673094281 m
+    t=0.5 s: damped formula x=-0.0167814305815291 m; V01 formula -0.0167814305815291 m; route B -0.0167814305815269 m
+    t=1 s: damped formula x=0.00816164123626784 m; V01 formula 0.00816164123626784 m; route B 0.00816164123626572 m
+    t=60 s: damped formula x=0.0199219164503761 m; V01 formula 0.0199219164503761 m; route B 0.0199219164504743 m
+    x0=0.012 m v0=0.32 m/s, t=0.1 s: damped formula 0.0095549967906452 m; V01 formula 0.0095549967906452 m
+    x0=0 m v0=0.4 m/s, t=0.1 s: damped formula 0.0181859485365136 m; V01 formula 0.0181859485365136 m
+    c=1e-09: x(1 s) = 0.0081616412348181 m, V01 0.00816164123626784 m, difference 7.24869816948193e-11 of x0 (continuous as c -> 0)
+    c=1e-06: x(1 s) = 0.00816163978652884 m, V01 0.00816164123626784 m, difference 7.24869502095882e-08 of x0 (continuous as c -> 0)
+    c=-10 (rejected by the model): z=-0.1; each top would be 1.88039880262149 times the last (route C tops 20, 37.6079760524288, 70.7179931380031)
+====================================================================================================
+4. CRITICAL DAMPING: crossing, never crossing, continuity at z = 1
+    c=100, x0=20 mm, v0=-1.0 m/s: crossing t = x0/-(v0 + wn x0) = 0.0333333333333333 s; x there 0 m; route C crossing 0.0333333333333352 s
+    furthest past the centre at t=0.0833333333333333 s: x=-5.66626808512685 mm
+    v0=0: x = x0 (1 + wn t) exp(-wn t) > 0 for every t >= 0 (both factors positive); never crosses
+    z=1-1e-06: x(0.10) regime form 0.00812010977631066 m  one-form A2 0.00812010977631066 m  route B 0.00812010977631066 m  critical 0.00812011699419676 m  (under-damped)
+        regime form against A2: 8.67361737988404e-17 of x0
+    z=1-1e-09: x(0.10) regime form 0.00812011698697888 m  one-form A2 0.00812011698697888 m  route B 0.00812011698697879 m  critical 0.00812011699419676 m  (under-damped)
+        regime form against A2: 0 of x0
+    z=1-1e-14: x(0.10) regime form 0.00812011699419669 m  one-form A2 0.00812011699419669 m  route B 0.00812011699419654 m  critical 0.00812011699419676 m  (under-damped)
+        regime form against A2: 0 of x0
+    z=1+0e+00: x(0.10) regime form 0.00812011699419676 m  one-form A2 0.00812011699419676 m  route B 0.00812011699419659 m  critical 0.00812011699419676 m  (critically damped)
+        regime form against A2: 0 of x0
+    z=1+1e-14: x(0.10) regime form 0.0081201169959968 m  one-form A2 0.00812011699419683 m  route B 0.00812011699419664 m  critical 0.00812011699419676 m  (over-damped)
+        regime form against A2: 8.99981478230671e-11 of x0
+    z=1+1e-09: x(0.10) regime form 0.00812011700141468 m  one-form A2 0.00812011700141465 m  route B 0.00812011700141468 m  critical 0.00812011699419676 m  (over-damped)
+        regime form against A2: 1.90819582357449e-15 of x0
+    z=1+1e-06: x(0.10) regime form 0.00812012421207386 m  one-form A2 0.0081201242120742 m  route B 0.00812012421207417 m  critical 0.00812011699419676 m  (over-damped)
+        regime form against A2: 1.70002900645727e-14 of x0
+    critical value x(0.10) = (x0 + wn x0 t) exp(-wn t) = 0.00812011699419676 m
+====================================================================================================
+5. TOPS AFTER A START WITH A VELOCITY (preset c=10, struck at rest position: x0=0, v0=+0.4 m/s)
+    tops (A): t=0.0739018831187387 s x=17.252007393017 mm; t=0.389643824818566 s x=9.17465346657619 mm; t=0.705385766518394 s x=4.87909982381699 mm; t=1.02112770821822 s x=2.59471544919885 mm
+    tops (B search): t=0.0739018831187385 s x=17.252007393017 mm; t=0.389643824818566 s x=9.17465346657742 mm; t=0.705385766518394 s x=4.87909982381706 mm; t=1.02112770821822 s x=2.59471544919953 mm
+    ratio of top 1 to top 2: 1.88039880262149 (exp(delta) = 1.88039880262149); spacing 0.315741941699828 s (Td = 0.315741941699828)
+    ratio of top 2 to top 3: 1.88039880262149 (exp(delta) = 1.88039880262149); spacing 0.315741941699828 s (Td = 0.315741941699828)
+    ratio of top 3 to top 4: 1.88039880262149 (exp(delta) = 1.88039880262149); spacing 0.315741941699828 s (Td = 0.315741941699828)
+====================================================================================================
+6. PRESET BAND TIME (1 mm, i.e. 5 % of the 20 mm release) AGAINST THE DAMPING RATIO
+    z=0.1   c=10     band time 1.44839269677605 s  first swing past the centre 14.5849522857534 mm
+    z=0.3   c=30     band time 0.506854737144869 s  first swing past the centre 7.44652209853173 mm
+    z=0.5   c=50     band time 0.264454661015216 s  first swing past the centre 3.26067069643161 mm
+    z=0.6   c=60     band time 0.261452422030889 s  first swing past the centre 1.8956044968431 mm
+    z=0.65  c=65     band time 0.251531671821465 s  first swing past the centre 1.36153290203756 mm
+    z=0.69  c=69     band time 0.219141063669982 s  first swing past the centre 1.00088480937295 mm
+    z=0.7   c=70     band time 0.144991026303561 s  first swing past the centre 0.919758205205355 mm
+    z=0.75  c=75     band time 0.156251836545296 s  first swing past the centre 0.567508834914101 mm
+    z=0.8   c=80     band time 0.169267519569115 s  first swing past the centre 0.303292397290931 mm
+    z=0.9   c=90     band time 0.200717123476245 s  first swing past the centre 0.0304751164103882 mm
+    z=1     c=100    band time 0.237193225919529 s
+    z=1.5   c=150    band time 0.412790257925509 s
+    z=2     c=200    band time 0.572913994949625 s
+    swing past the centre equals 1 mm when pi z/sqrt(1-z^2) = ln 20: z = 0.690106730559822 (c = 69.0106730559822 N.s/m)
+    just above that, z=0.690107730559822: band time 0.142953733613862 s (route C 0.142953733613853 s) = shortest band time of any damper
+====================================================================================================
+7. SOLVED PROBLEMS V02-P001 TO V02-P007
+[V02-P001] m=4 kg k=2500 N/m c=40 N.s/m, x0=10 mm at rest
+    wn=25 rad/s  cc=200 N.s/m  z=0.2 under-damped  wd=24.4948974278318 rad/s  Td=0.256509966032373 s
+    delta=1.28254983016186  peak ratio=3.60582224798409  next top fraction=0.277329255639008  short form 2 pi z=1.25663706143592
+    x(Td)=2.77329255639007 mm  v=1.73316905198759e-17 m/s  (B 2.77329255639034 mm, C 2.77329255639035 mm)
+    x(0.1 s)=-3.87962695283453 mm  v=-0.0987609186228576 m/s  (B -3.87962695283445 mm, C -3.87962695283456 mm)
+    x(2 Td)=0.76911516033286 mm  v=9.61316966168568e-18 m/s  (B 0.769115160333007 mm, C 0.76911516033301 mm)
+    steps at 0.1 s: z wn t=0.5  exp(-z wn t)=0.606530659712633  wd t=2.44948974278318 rad  cos=-0.769905729749893  sin=0.638157635148467  B=(v0+z wn x0)/wd=2.04124145231932 mm
+    x0 exp(-delta)=2.77329255639007 mm  x0 exp(-2 delta)=0.76911516033286 mm
+[V02-P002] tops 12.0 mm and 3.0 mm, 4 cycles apart; Td=0.25 s; m=3 kg
+    delta=ln(4)/4=0.346573590279973  z=0.0550751804337496 (search 0.0550751804337496)  short form 0.0551589000381629
+    wd=25.1327412287183 rad/s  wn=25.1709454277226 rad/s  k=1900.72948117617 N/m  cc=151.025672566336 N.s/m  c=8.31776616671934 N.s/m  (c = 2 m z wn = 8.31776616671934)
+    back-check route C (released 12 mm at rest): 5th top (4 cycles on) 3.00000000000035 mm; period over 4 cycles 0.24999999999998 s
+    steps: 2 pi=6.28318530717959  4 pi^2 + delta^2=39.598530857837  sqrt=6.29273635693066  1 - z^2=0.99696672450019
+[V02-P003] m=0.5 kg k=1250 N/m c=2.5 N.s/m, x0=25 mm at rest
+    wn=50 rad/s  cc=50 N.s/m  z=0.05 under-damped  wd=49.9374608885954 rad/s  Td=0.12582108091552 s
+    delta=0.3145527022888  peak ratio=1.3696465341605  next top fraction=0.730115380179406  short form 2 pi z=0.314159265358979
+    4th top after release (t=4 Td=0.50328432366208 s): x0 exp(-4 delta)=7.10404979937887 mm (route B search 7.1040497993799 mm at 0.503284323662081 s)
+    tops below one fifth (5 mm): ln 5/delta=5.11659222992918 -> 6 whole cycles; short form ln 5/(2 pi z)=5.12299998726776
+    after 5 cycles the top is 0.207471040803477 of the first (5.18677602008694 mm); route B 5.1867760200894 mm
+    after 6 cycles the top is 0.151477797832448 of the first (3.7869449458112 mm); route B 3.78694494581385 mm
+    slip: fixed mm decrease: first fall 6.74711549551486 mm, so 20 mm in 2.96422967908212 cycles
+[V02-P004] m=8 kg k=800 N/m, released 30 mm at rest; dampers 160 and 400 N.s/m; then thrown at 0.9 m/s toward rest
+    wn=10 rad/s  cc=160 N.s/m
+    c=160: z=1 critically damped
+        x(0.2 s)=12.1801754912951 mm (B 12.1801754912951, C 12.1801754912952)
+        x(0.5 s)=1.21283045983538 mm (B 1.21283045983537, C 1.2128304598354)
+        last time 1.5 mm or more from rest: 0.474386451839058 s (route C 0.474386451839015 s)
+    c=400: z=2.5 over-damped  roots -2.0871215252208, -47.9128784747792 1/s  C1=31.3663417676994 mm  C2=-1.36634176769943 mm  sqrt(z^2-1)=2.29128784747792
+        x(0.2 s)=20.6622122587734 mm (B 20.6622122587738, C 20.6622122587735)
+        x(0.5 s)=11.0471738730557 mm (B 11.0471738730561, C 11.0471738730557)
+        last time 1.5 mm or more from rest: 1.45668101015012 s (route C 1.45668101015099 s)
+    thrown: v0 + wn x0=-0.6 m/s; crosses at t=x0/-(v0+wn x0)=0.05 s (route C 0.0500000000000011 s)
+    furthest past the centre at t=(B - wn x0)/(wn B)=0.15 s (route C 0.149999999999992 s): x=-13.3878096089058 mm  exp(-wn t)=0.22313016014843
+    steps: (x0 + B t) at 0.2 s=90 mm, exp(-2)=0.135335283236613; at 0.5 s 180 mm, exp(-5)=0.00673794699908547
+[V02-P005] m=10 kg k=9000 N/m c=90 N.s/m, x0=10 mm at rest
+    wn=30 rad/s  cc=600 N.s/m  z=0.15 under-damped  wd=29.6605798999278 rad/s  Td=0.211836226006993 s
+    delta=0.95326301703147  peak ratio=2.59416065434465  next top fraction=0.385481137540661  short form 2 pi z=0.942477796076938
+    ln(10)/delta=2.41547721022941 -> 3 whole cycles; after 3 cycles the top is 0.0572808423220733 of the first; after 2 cycles 0.148595707399642
+    route C tops (released 10 mm): 10, 3.85481137540718, 1.48595707399687, 0.57280842322099
+[V02-P006] tops 9.0 mm and 2.0 mm, 3 cycles apart; m=1.2 kg, k=3000 N/m
+    delta=0.501359132258758  z=0.0795409653801222 (search 0.0795409653801221)  short form 0.0797937841632447  wn=50 rad/s  cc=120 N.s/m  c=9.54491584561466 N.s/m  wd=49.8415799013835 rad/s  Td=0.126063124796836 s
+    back-check route C (released 9 mm at rest): 4th top (3 cycles on) 2.00000000000383 mm
+[V02-P007] m=2 kg k=50 N/m, pushed 50 mm and released at rest; dampers 8, 20, 52 N.s/m; band 2.5 mm
+    wn=5 rad/s  cc=20 N.s/m
+    c=8: z=0.4 under-damped  wd=4.58257569495584 rad/s  delta=2.74220688338903
+        x(0.5 s)=-6.10276472674404 mm (B -6.10276472674404)  last time 2.5 mm or more from rest 1.52175627748845 s (route C 1.52175627748945 s)
+    c=20: z=1 critically damped
+        x(0.5 s)=14.3648747591823 mm (B 14.3648747591822)  last time 2.5 mm or more from rest 0.948772903678116 s (route C 0.948772903678022 s)
+    c=52: z=2.6 over-damped  roots -1, -25 1/s
+        x(0.5 s)=31.5901307628389 mm (B 31.5901307628392)  last time 2.5 mm or more from rest 3.03655426807425 s (route C 3.03655426807381 s)
+====================================================================================================
+8. ASSESSMENT ITEMS V02-P101 TO V02-P108 (answers and common slips)
+[V02-P101] m=6 kg k=5400 N/m c=300 N.s/m: wn=30 cc=360 z=0.833333333333333 under-damped wd=16.583123951777 rad/s Td=0.378890330039793 s
+    slip cc = sqrt(k m) = 180 -> z = 1.66666666666667 (would read as over-damped)
+    slip wd = wn: Td = 0.20943951023932 s
+[V02-P102] m=0.4 kg k=1000 N/m: cc=40 N.s/m (2 m wn=40); with c=cc/2=20: z=0.5 wd=43.3012701892219 rad/s Td=0.145103949138737 s
+    slip cc = sqrt(k m) = 20; slip 2 sqrt(k/m) = 100; slip Td = 2 pi/wn = 0.125663706143592 s
+[V02-P103] tops 15.0 mm and 4.0 mm, 5 cycles apart: delta=0.264351167996464 z=0.0420356075114795 (search 0.0420356075114794) short form 0.0420727950987533
+    slip: not divided by 5: delta=1.32175583998232 z=0.205858357509265; slip log10: delta=0.114806253545544 z=0.0182689333221962
+    back-check route C with m=2 kg, k=2000 N/m, c=z cc=5.3171305026063: 6th top 4.00000000000109 mm
+[V02-P104] m=2 kg k=3200 N/m, successive tops 10.0 and 3.0 mm: delta=1.20397280432594 z=0.18819435172945 (search 0.18819435172945) wn=40 cc=160 c=30.111096276712 N.s/m
+    slip short form: z=0.191618223156684 (1.81932741114159 % high) c=30.6589157050694; slip cc=sqrt(k m): c=15.055548138356
+    back-check route C: 2nd top 3.00000000000179 mm
+[V02-P105] m=5 kg k=8000 N/m c=24 N.s/m, released 18 mm: wn=40 cc=400 z=0.06 wd=39.9279350830969 Td=0.157363141722786 delta=0.377671540134687
+    3rd top after release at 3 Td=0.472089425168359 s: 5.79709620279299 mm (route B search 5.79709620279464 mm at 0.472089425168359 s)
+    slips: exp(-3 z) 15.0348638054029 mm; 3 Tn=0.471238898038469 s; short form delta: 5.80894169880688 mm; fixed mm decrease 1.01460285096607 mm
+[V02-P106] each top 0.80 of the one before: delta=0.22314355131421 z=0.0354920237062702 (search 0.0354920237062702); ln 20/delta=13.4251348780216 -> 14 cycles
+    0.8^13=0.0549755813888  0.8^14=0.04398046511104; slip fixed fall of 0.2 of the first: 4.75 cycles; slip 0.8^n<0.05 rounded down: 13
+[V02-P107] preset rig released 20 mm; traces A (c=250), B (c=50), C (c=100) at 0.1 to 0.4 s (mm) and lowest value
+    A c=250 z=2.5 over-damped: 13.7748081725156, 9.07407712803735, 5.97746985065285, 3.93760657907908; lowest 0.00495075192836093 mm at 2 s; band 1 mm 0.728340505075059 s
+    B c=50 z=0.5 under-damped: 3.01148730291775, -3.06245536828099, -0.0457898801543659, 0.419867464390681; lowest -3.26066130327139 mm at 0.1815 s; band 1 mm 0.264454661015216 s
+    C c=100 z=1 critically damped: 8.12011699419676, 1.83156388887342, 0.34702530473329, 0.0603832730224521; lowest 3.4836504893391e-15 mm at 2 s; band 1 mm 0.237193225919529 s
+[V02-P108] m=4 kg k=400 N/m, released 40 mm at rest; dampers 40 and 160 N.s/m; band 2 mm: wn=10 cc=80
+    c=40 z=0.5 under-damped: last time 2 mm or more from rest 0.528909322030431 s (route C 0.528909322030381 s)  first swing past the centre 6.52134139286322 mm
+    c=160 z=2 over-damped: last time 2 mm or more from rest 1.14582798989925 s (route C 1.14582798989946 s)  roots -2.67949192431123, -37.3205080756888
+    c=80 z=1 critically damped: last time 2 mm or more from rest 0.474386451839058 s (route C 0.474386451839014 s)
+====================================================================================================
+9. SAMPLING, PLOT SCALES AND PLAYBACK (preset rig, released 20 mm)
+    time axis 5 Tn = 1.5707963267949 s; intervals N = 200 x ceil(axis/Tn) = 1000; step 0.0015707963267949 s
+    c=10: largest straight-line (chord) error over the axis 0.000122965477391927 of x0
+    c=16: largest straight-line (chord) error over the axis 0.000122734063957852 of x0
+    c=70: largest straight-line (chord) error over the axis 0.000120674058421734 of x0
+    c=100: largest straight-line (chord) error over the axis 0.000119547066085822 of x0
+    c=200: largest straight-line (chord) error over the axis 0.000115878277553647 of x0
+    chord bound for a cosine sampled 200 per period: 1 - cos(pi/200) = 0.000123367518339412
+    fixed displacement scale: largest |x| 20 mm is 80 % of the half-height -> half-height 25 mm
+    slow-motion factor 4: Td of c=10 lasts 1.26296776679931 s on screen; the axis lasts 6.28318530717959 s
+====================================================================================================
+10. STARTER HAND-CHECK V02-F0: m=1, k=100, c=10: stated z=.5, wd~8.660254, delta~3.627599
+    z=0.5  wd=8.66025403784439 rad/s  delta=3.62759872846844  Td=0.725519745693687 s
+    route C (released 10 mm): wd from tops 8.66025403785235 rad/s  delta from tops 3.62759872846843
+    stated values equal the computed ones to the digits stated: CORRECT
+====================================================================================================
+11. AGREEMENT WITH THE CHAPTER OUTPUT (each cited line must contain the value printed here)
+    ch:L51   yes 100.000000
+    ch:L52   yes z=0.1000
+    ch:L52   yes wd=19.899749
+    ch:L52   yes Td=0.315742
+    ch:L52   yes log decrement=0.631484
+    ch:L52   yes peak ratio=1.880399
+    ch:L52   yes = 0.531802 of the last
+    ch:L53   yes delta^2)=0.100000
+    ch:L53   yes delta/2pi=0.100504
+    ch:L54   yes (mm): 20.0000, 10.6360, 5.6563, 3.0080, 1.5997, 0.8507
+    ch:L55   yes period 0.315741942
+    ch:L55   yes 3 cycles 0.631483883
+    ch:L56   yes rest: 1.448393 s
+    ch:L57   yes x(0.05)=+11.3794  x(0.10)=-5.1614  x(0.20)=-9.9665  x(0.30)=+10.1021  x(0.50)=-6.7370  x(1.00)=+1.5823
+    ch:L58   yes z=0.1600
+    ch:L58   yes wd=19.742340
+    ch:L58   yes Td=0.318259
+    ch:L58   yes log decrement=1.018430
+    ch:L58   yes peak ratio=2.768844
+    ch:L58   yes = 0.361161 of the last
+    ch:L59   yes delta^2)=0.160000
+    ch:L59   yes delta/2pi=0.162088
+    ch:L60   yes (mm): 20.0000, 7.2232, 2.6088, 0.9422, 0.3403, 0.1229
+    ch:L61   yes period 0.318259397
+    ch:L61   yes 3 cycles 1.018430069
+    ch:L62   yes rest: 0.841898 s
+    ch:L63   yes x(0.05)=+11.6974  x(0.10)=-3.5364  x(0.20)=-8.5296  x(0.30)=+6.7278  x(0.50)=-3.9248  x(1.00)=+0.6143
+    ch:L64   yes repeated root -20.0000
+    ch:L65   yes rest: 0.237193 s
+    ch:L66   yes x(0.05)=+14.7152  x(0.10)=+8.1201  x(0.20)=+1.8316  x(0.30)=+0.3470  x(0.50)=+0.0100  x(1.00)=+0.0000
+    ch:L67   yes roots -5.358984
+    ch:L67   yes and -74.641016
+    ch:L68   yes rest: 0.572914 s
+    ch:L69   yes x(0.05)=+16.4453  x(0.10)=+12.6072  x(0.20)=+7.3775  x(0.30)=+4.3169  x(0.50)=+1.4781  x(1.00)=+0.1014
+    ch:L71   yes wd/wn=0.998749
+    ch:L71   yes (0.125 % below
+    ch:L71   yes delta=0.314553
+    ch:L71   yes 2 pi z=0.314159
+    ch:L71   yes (0.125 % low)
+    ch:L71   yes peak ratio 1.3696
+    ch:L72   yes wd/wn=0.994987
+    ch:L72   yes (0.501 % below
+    ch:L72   yes delta=0.631484
+    ch:L72   yes 2 pi z=0.628319
+    ch:L72   yes (0.501 % low)
+    ch:L72   yes peak ratio 1.8804
+    ch:L73   yes wd/wn=0.987117
+    ch:L73   yes (1.288 % below
+    ch:L73   yes delta=1.018430
+    ch:L73   yes 2 pi z=1.005310
+    ch:L73   yes (1.288 % low)
+    ch:L73   yes peak ratio 2.7688
+    ch:L74   yes wd/wn=0.979796
+    ch:L74   yes (2.020 % below
+    ch:L74   yes delta=1.282550
+    ch:L74   yes 2 pi z=1.256637
+    ch:L74   yes (2.020 % low)
+    ch:L74   yes peak ratio 3.6058
+    ch:L75   yes wd/wn=0.953939
+    ch:L75   yes (4.606 % below
+    ch:L75   yes delta=1.975970
+    ch:L75   yes 2 pi z=1.884956
+    ch:L75   yes (4.606 % low)
+    ch:L75   yes peak ratio 7.2136
+    ch:L76   yes wd/wn=0.866025
+    ch:L76   yes (13.397 % below
+    ch:L76   yes delta=3.627599
+    ch:L76   yes 2 pi z=3.141593
+    ch:L76   yes (13.397 % low)
+    ch:L76   yes peak ratio 37.6224
+    ch:L78   yes = 0.033333 s
+    ch:L81   yes wn=25.00000
+    ch:L81   yes cc=200.0000
+    ch:L81   yes z=0.20000
+    ch:L81   yes wd=24.494897
+    ch:L81   yes Td=0.256510
+    ch:L81   yes delta=1.282550
+    ch:L81   yes peak ratio=3.60582
+    ch:L82   yes =+2.77329 mm
+    ch:L83   yes =-3.87963 mm
+    ch:L84   yes =+0.76912 mm
+    ch:L86   yes =0.346574
+    ch:L86   yes delta^2)=0.055075
+    ch:L86   yes delta/2pi=0.055159
+    ch:L87   yes wd=25.13274
+    ch:L87   yes wn=25.17095
+    ch:L87   yes k=1900.729
+    ch:L87   yes c=8.3178
+    ch:L87   yes cc=151.026
+    ch:L88   yes 3.000000 mm
+    ch:L88   yes 0.25000000 s
+    ch:L90   yes wn=30.00000
+    ch:L90   yes cc=600.0000
+    ch:L90   yes z=0.15000
+    ch:L90   yes wd=29.660580
+    ch:L90   yes Td=0.211836
+    ch:L90   yes delta=0.953263
+    ch:L90   yes peak ratio=2.59416
+    ch:L91   yes delta=2.41548
+    ch:L91   yes is 0.05728 of
+    ch:L97   yes delta=0.501359
+    ch:L97   yes z=0.079541
+    ch:L97   yes short form 0.079794
+    ch:L97   yes wn=50.00000
+    ch:L97   yes cc=120.0000
+    ch:L97   yes c=9.54492
+    ch:L97   yes wd=49.84158
+    ch:L97   yes Td=0.126063
+    ch:L98   yes 2.000000 mm
+    ch:L92   yes wn=5.00000
+    ch:L92   yes cc=20.00000
+    ch:L95   yes wd=4.58258
+    ch:L95   yes delta=2.74221
+    ch:L95   yes x(0.5 s)=-6.10276 mm
+    ch:L95   yes rest: 1.52176 s
+    ch:L93   yes x(0.5 s)=+14.36487 mm
+    ch:L93   yes rest: 0.94877 s
+    ch:L94   yes roots -1.00000
+    ch:L94   yes and -25.00000
+    ch:L94   yes x(0.5 s)=+31.59013 mm
+    ch:L94   yes rest: 3.03655 s
+    ch:L316  yes z=0.500000000000
+    ch:L316  yes wd=8.660254038
+    ch:L316  yes delta=3.627598728
+    124 of 124 cited chapter values print the same digits
+====================================================================================================
+12. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale named)
+    cc: 2 sqrt(k m) / 2 m wn                                                               0.00e+00  (P102)
+    z from delta: closed inverse / bisection on the decrement formula                      1.11e-16  (c=70)
+    z from delta: closed inverse / the z it came from                                      1.11e-16  (c=70)
+    top height: x0 exp(-n delta) / route A at n Td                                         8.67e-17  (c=10 top 1)
+    top height: x0 exp(-n delta) / route B search                                          1.06e-13  (P003 top 6)
+    top time: n Td / route B search                                                        8.37e-15  (c=16 top 5)
+    damped period: 2 pi / wd / timed tops (C)                                              9.20e-13  (starter)
+    decrement: 2 pi z / sqrt(1 - z^2) / measured on route C                                3.55e-14  (c=10)
+    band time: closed form + bisection / route C                                           2.75e-12  (c=10)
+    displacement: route A / route B                                                        2.71e-14  (P107 A t=0.2)
+    displacement: route A / route C                                                        2.71e-14  (P001 t=Td)
+    velocity: route A / route B                                                            1.71e-14  (c=10 t=0.2)
+    swing past the centre: closed form at Td/2 / x0 exp(-delta/2)                          2.71e-17  (c=70)
+    over-damped slow root: wn^2/s2 / -wn(z - sqrt(z^2-1))                                  8.88e-17  (c=200)
+    short-form error: (1 - wd/wn) / (delta - 2 pi z)/delta                                 6.07e-17  (z=0.10)
+    c=0: damped formula / the undamped (V01) formula                                       0.00e+00  (x0=0 v0=0.4)
+    c=0: undamped formula / route B                                                        4.91e-12  (t=60)
+    negative damping growth: exp(-delta) / route C tops                                    5.04e-14  (c=-10)
+    critical crossing time: x0/-(v0+wn x0) / route C                                       5.94e-15  (preset v0=-1)
+    near-critical: one-form A2 / route B                                                   9.45e-15  (z=1+1e-14)
+    top after a struck start: route A / route B search                                     6.19e-14  (top 1)
+    successive-top ratio after a struck start / exp(delta)                                 2.22e-16  (tops 0,1)
+    c: z cc / 2 m z wn                                                                     2.14e-16  (P002)
+    back-check of a measured case: top ratio over the stated cycles (C)                    1.92e-12  (P006)
+    back-check of a measured case: damped period (C)                                       8.17e-14  (P002)
+    critical furthest point: closed form / route C                                         1.27e-14  (P004)
+    top height: x0 exp(-n delta) / route C                                                 2.57e-14  (P005 top 3)
