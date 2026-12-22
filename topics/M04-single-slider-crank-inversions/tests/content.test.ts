@@ -25,7 +25,7 @@ describe('M04 written sections against the independent reference', () => {
   it('the reference file is what the reference script computes', () => {
     const out = execFileSync(process.execPath, [DIR + 'tests/content-reference.mjs', '--check'], { encoding: 'utf8' });
     expect(out).toContain('check passed: 8 problems');
-  });
+  }, 30000); // a child process: about one second alone, longer when the machine is busy
   it('the reference script does not import the production model or the content', () => {
     const source = readFileSync(DIR + 'tests/content-reference.mjs', 'utf8');
     expect([...source.matchAll(/^import .*$/gm)].map((m) => m[0])).toEqual(["import { readFileSync, writeFileSync } from 'node:fs';"]);
@@ -165,6 +165,7 @@ describe('M04 lesson structure and scope', () => {
     for (const p of items) {
       expect(p.hint, p.id).toBeUndefined(); // the shared page shows no hint for a question
       expect(p.slip, p.id).not.toMatch(/[=√²]|\d/); // no formula, no number
+      expect(p.slip, p.id).not.toMatch(/both ends|twice|double|half/i); // and not the step of reasoning that gives the answer
       for (const x of p.fields) if (x.kind === 'choice') for (const o of x.options) expect(p.slip, p.id).not.toContain(o.replace(/\.$/, ''));
     }
     // Measuring from the side away from the piston gives these values; both are refused.
@@ -191,6 +192,15 @@ describe('M04 lesson structure and scope', () => {
     expect(shared).toContain('className="lrn-option"');
     expect(readFileSync(DIR + 'Lab.tsx', 'utf8')).toContain('className="slider-lesson"');
     expect(readFileSync(DIR + 'Sections.tsx', 'utf8')).toContain("className={'sc-option'");
+  });
+  it('every rule of the topic style is scoped to the reading pages or to the lesson root', () => {
+    const css = readFileSync(DIR + 'reading.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const lists = [...css.matchAll(/([^{}]+)\{/g)].map((m) => m[1]!.trim()).filter((x) => !x.startsWith('@'));
+    const selectors = lists.flatMap((list) => list.split(/,(?![^(]*\))/).map((x) => x.trim()));
+    expect(selectors.length).toBeGreaterThan(60);
+    for (const x of selectors) expect(x, x).toMatch(/^\.(sc-read|slider-lesson)(?![\w-])/);
+    // The three reading pages and the lesson root carry those two classes.
+    expect(readFileSync(DIR + 'Sections.tsx', 'utf8').match(/<div className="sc-read"/g)).toHaveLength(3);
   });
   // Every string a learner can read, gathered from the data (keys that are never shown are left out).
   const HIDDEN = new Set(['id', 'lo', 'objective', 'to', 'figure', 'check', 'kind', 'unit', 'activity']);
