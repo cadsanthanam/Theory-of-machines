@@ -1,0 +1,271 @@
+// Common shape of a topic's run adapter (master S2) and what the bench export reads from it (master E2).
+// Model-neutral: a topic passes in its own model calls; no equation, range or tolerance of any topic is written here.
+import { createRun, immutableJson } from '../../scientific-run';
+import type { Diagnostic, Failure, Model, Outcome, Run, Snapshot } from '../../scientific-run';
+import { exact } from '../../notebook-codec';
+
+export interface Field {
+  readonly label: string;
+  readonly unitSI: string;
+}
+/** Every parameter of these runs is one number in SI units (a branch is +1 or -1 with unit 1). */
+export type Parameters = Readonly<Record<string, number>>;
+export interface Coordinate extends Field {
+  readonly minSI: number;
+  readonly maxSI: number;
+}
+/** A solver setting with the only value this model version supports. Any other value is refused, never ignored. */
+export interface Setting extends Field {
+  readonly value: string | number;
+}
+export type SweepDomain = {
+  coordinate: string;
+  unitSI: string;
+  intervals: { minSI: number; maxSI: number; includeMin: boolean; includeMax: boolean }[];
+  events: { atSI: number; kind: string }[];
+  periodic: boolean;
+};
+
+/** Raised before any hash or solve; carries the contract's status and no partial result. */
+export class RunRefusal extends Error {
+  constructor(
+    readonly status: Failure,
+    readonly diagnostics: Diagnostic[],
+  ) {
+    super(diagnostics[0]?.message ?? 'The run was refused.');
+  }
+}
+
+/**
+ * The millimetre number a model takes for a length recorded in metres: the one that gives back exactly these metres when
+ * the model divides by 1000, so 0.07 m is 70 mm and not 70.00000000000001 mm.
+ */
+export function millimetres(metres: number): number {
+  const product = metres * 1000;
+  for (const mm of [Math.round(product), Number(product.toPrecision(15))]) if (mm / 1000 === metres) return mm;
+  return product;
+}
+
+/** An independent frozen copy with every bit kept (canonical JSON would turn -0 into 0). */
+export function frozenCopy<T>(value: T): T {
+  const freeze = (v: unknown): void => {
+    if (v === null || typeof v !== 'object') return;
+    Object.values(v).forEach(freeze);
+    Object.freeze(v);
+  };
+  const copy = structuredClone(value);
+  freeze(copy);
+  return copy;
+}
+
+/** A model output that already carries one of the contract's statuses, repackaged with nothing changed. */
+export function outcomeOf<Q extends { readonly status: 'valid' | Failure; readonly message?: string }>(
+  output: Q,
+  sentences: Partial<Record<Failure, string>> = {},
+): Outcome<Q> {
+  if (output.status === 'valid') return { status: 'valid', data: frozenCopy(output), diagnostics: [] };
+  const status: Failure = output.status,
+    message = output.message ?? sentences[status] ?? 'The model gives no result here.',
+    diagnostics = [{ code: status, message, fields: [] }];
+  const partial = status !== 'invalid-input' && Object.keys(output).some((k) => k !== 'status' && k !== 'message');
+  return { status, ...(partial ? { data: frozenCopy(output) as Partial<Q> } : {}), diagnostics };
+}
+
+/** The whole range of the coordinate, for a mechanism that has a pose everywhere in it. */
+export const wholeRange = (c: Coordinate, periodic: boolean): Outcome<SweepDomain> => ({
+  status: 'valid',
+  data: {
+    coordinate: c.label,
+    unitSI: c.unitSI,
+    intervals: [{ minSI: c.minSI, maxSI: c.maxSI, includeMin: true, includeMax: true }],
+    events: [],
+    periodic,
+  },
+  diagnostics: [],
+});
+
+/** The reachable intervals and events that the owner of the positions (M03) reports, repackaged. */
+export function rangeFromPositions(
+  c: Coordinate,
+  run: {
+    readonly status: 'valid' | 'event-limited' | 'infeasible' | 'invalid-input';
+    readonly reason?: string;
+    readonly domain?: {
+      readonly intervals: readonly (readonly [number, number])[];
+      readonly events: readonly { readonly theta: number; readonly kind: string }[];
+      readonly fullAngularCoverage: boolean;
+    };
+  },
+): Outcome<SweepDomain> {
+  if ((run.status !== 'valid' && run.status !== 'event-limited') || !run.domain) {
+    const status = run.status === 'invalid-input' ? 'invalid-input' : 'infeasible';
+    return { status, diagnostics: [{ code: status, message: run.reason ?? 'The mechanism has no position.', fields: ['parametersSI'] }] };
+  }
+  return {
+    status: run.status,
+    data: {
+      coordinate: c.label,
+      unitSI: c.unitSI,
+      intervals: run.domain.intervals.map(([minSI, maxSI]) => ({ minSI, maxSI, includeMin: true, includeMax: true })),
+      events: run.domain.events.map((e) => ({ atSI: e.theta, kind: e.kind })),
+      periodic: run.domain.fullAngularCoverage,
+    },
+    diagnostics: [],
+  };
+}
+
+interface Definition<P extends Parameters, O> {
+  readonly topicId: string;
+  readonly modelId: string;
+  readonly modelVersion: string;
+  readonly conventionId: string;
+  readonly parameters: { readonly [K in keyof P]: Field };
+  readonly solver: Readonly<Record<string, Setting>>;
+  /** The model's own reason to refuse these finite numbers, or null. */
+  readonly refuse: (p: P) => string | null;
+  readonly solve: (p: P) => Outcome<O>;
+}
+interface Sweep<P, Q> {
+  readonly coordinate: Coordinate;
+  readonly at: (p: P, coordinateSI: number) => Outcome<Q>;
+}
+const SCHEMA_VERSION = 1;
+const SNAPSHOT_KEYS = ['topicId', 'modelId', 'modelVersion', 'schemaVersion', 'conventionId', 'parametersSI', 'solverConfig'];
+const refusal = (status: Failure, code: string, message: string, fields: string[]) =>
+  new RunRefusal(status, [{ code, message, fields }]);
+
+export type BenchRun = Run<Parameters, unknown>;
+/** What the bench export needs from a topic: units for the headers and one captured run of the case on screen. */
+export interface RunSource {
+  readonly parameters: Readonly<Record<string, Field>>;
+  readonly solver: Readonly<Record<string, Setting>>;
+  /** Null for a static model, which has no coordinate to sweep. */
+  readonly coordinate: Coordinate | null;
+  readonly capture: () => Promise<BenchRun>;
+}
+
+function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
+  const keys = Object.keys(d.parameters),
+    solverConfig = Object.fromEntries(Object.entries(d.solver).map(([k, s]) => [k, s.value]));
+  function parametersOf(raw: unknown): P {
+    let p: unknown;
+    try {
+      p = immutableJson(raw);
+    } catch {
+      throw refusal('invalid-input', 'not-finite-json', 'Every input must be a finite number.', ['parametersSI']);
+    }
+    if (!exact(p, keys)) throw refusal('invalid-input', 'input-names', 'An input is missing or is not known to this model.', ['parametersSI']);
+    const wrong = keys.filter((k) => typeof (p as Record<string, unknown>)[k] !== 'number');
+    if (wrong.length) throw refusal('invalid-input', 'not-a-number', 'Every input must be a finite number.', wrong);
+    const reason = d.refuse(p as unknown as P);
+    if (reason !== null) throw refusal('invalid-input', 'outside-model-range', reason, ['parametersSI']);
+    return p as unknown as P;
+  }
+  function validateSnapshot(raw: unknown): Snapshot<P> {
+    if (!exact(raw, SNAPSHOT_KEYS)) throw refusal('unsupported', 'snapshot-shape', 'This is not a run of this model.', ['input']);
+    const other = (['topicId', 'modelId', 'modelVersion', 'conventionId'] as const).filter((k) => raw[k] !== d[k]);
+    if (other.length || raw.schemaVersion !== SCHEMA_VERSION)
+      throw refusal('unsupported', 'other-model', 'This run belongs to another model or model version.', other.length ? other : ['schemaVersion']);
+    const config = raw.solverConfig;
+    const settings = Object.keys(solverConfig);
+    if (!exact(config, settings) || settings.some((k) => config[k] !== solverConfig[k]))
+      throw refusal('unsupported', 'solver-setting', 'This model version does not support these solver settings.', ['solverConfig']);
+    return snapshotOf(parametersOf(raw.parametersSI));
+  }
+  const snapshotOf = (parametersSI: P): Snapshot<P> =>
+    immutableJson({
+      topicId: d.topicId,
+      modelId: d.modelId,
+      modelVersion: d.modelVersion,
+      schemaVersion: SCHEMA_VERSION,
+      conventionId: d.conventionId,
+      parametersSI,
+      solverConfig,
+    });
+  const failed = (error: unknown): { status: Failure; diagnostics: Diagnostic[] } => {
+    if (error instanceof RunRefusal) return { status: error.status, diagnostics: error.diagnostics };
+    throw error;
+  };
+  const model = {
+    validate(raw: unknown): { ok: true; value: P } | { ok: false; diagnostics: Diagnostic[] } {
+      try {
+        return { ok: true, value: parametersOf(raw) };
+      } catch (error) {
+        return { ok: false, diagnostics: failed(error).diagnostics };
+      }
+    },
+    solve(input: Snapshot<P>): Outcome<O> {
+      try {
+        return d.solve(validateSnapshot(input).parametersSI);
+      } catch (error) {
+        return failed(error);
+      }
+    },
+  };
+  /** Refuses bad input with a RunRefusal before anything is hashed or solved. */
+  const run = async (parametersSI: P): Promise<Run<P, O>> =>
+    createRun(snapshotOf(parametersOf(parametersSI)), validateSnapshot, model.solve);
+  return {
+    model,
+    validateSnapshot,
+    failed,
+    run,
+    snapshot: (parametersSI: P) => snapshotOf(parametersOf(parametersSI)),
+    source: (parametersSI: P, coordinate: Coordinate | null): RunSource => ({
+      parameters: d.parameters,
+      solver: d.solver,
+      coordinate,
+      capture: () => run(parametersSI),
+    }),
+  };
+}
+
+export function defineStaticRun<P extends Parameters, O>(d: Definition<P, O>) {
+  const base = adapterBase(d);
+  const model: Extract<Model<P, O, never>, { kind: 'static' }> = { kind: 'static', ...base.model };
+  return {
+    model,
+    run: base.run,
+    snapshot: base.snapshot,
+    validateSnapshot: base.validateSnapshot,
+    source: (p: P) => base.source(p, null),
+  };
+}
+
+export function defineSweptRun<P extends Parameters, O, Q>(d: Definition<P, O> & Sweep<P, Q>) {
+  const base = adapterBase(d),
+    { coordinate } = d;
+  const model: Extract<Model<P, O, Q>, { kind: 'swept' }> = {
+    kind: 'swept',
+    ...base.model,
+    query(run, coordinateSI) {
+      const { result } = run;
+      if (result.status !== 'valid' && result.status !== 'event-limited') return { status: result.status, diagnostics: result.diagnostics };
+      // A bound may be missed by one rounding step (0.3 - 0.25 is just under 0.05). The value is passed on unchanged.
+      const slack = 8 * Number.EPSILON * Math.max(1, Math.abs(coordinate.maxSI));
+      if (!Number.isFinite(coordinateSI) || coordinateSI < coordinate.minSI - slack || coordinateSI > coordinate.maxSI + slack)
+        return {
+          status: 'invalid-input',
+          diagnostics: [
+            {
+              code: 'outside-coordinate-range',
+              message: `The ${coordinate.label} must be from ${coordinate.minSI} to ${coordinate.maxSI} ${coordinate.unitSI}.`,
+              fields: ['coordinateSI'],
+            },
+          ],
+        };
+      try {
+        return d.at(base.validateSnapshot(run.input).parametersSI, coordinateSI);
+      } catch (error) {
+        return base.failed(error);
+      }
+    },
+  };
+  return {
+    model,
+    run: base.run,
+    snapshot: base.snapshot,
+    validateSnapshot: base.validateSnapshot,
+    source: (p: P) => base.source(p, coordinate),
+  };
+}
