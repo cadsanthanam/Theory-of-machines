@@ -182,22 +182,22 @@
     "L": 250,
     "rod": 400,
     "rpm": 48,
-    "Q": 1.25
+    "Q": 2.6
    },
-   "alphaDeg": 9.999999999997842,
-   "cutAngleDeg": 199.99999999999568,
-   "returnAngleDeg": 160.0000000000043,
+   "alphaDeg": 40.000000000000135,
+   "cutAngleDeg": 260.00000000000034,
+   "returnAngleDeg": 99.99999999999969,
    "turnS": 1.25,
-   "cutTimeS": 0.6944444444444294,
-   "returnTimeS": 0.5555555555555705,
-   "ratio": 1.2499999999999394,
-   "xLeftMm": 356.5699235855435,
-   "xRightMm": 443.3940124189901,
-   "strokeMm": 86.82408883344658,
-   "meanCutMmPerS": 125.02668792016578,
-   "meanReturnMmPerS": 156.28335990019966,
+   "cutTimeS": 0.9027777777777789,
+   "returnTimeS": 0.3472222222222211,
+   "ratio": 2.6000000000000116,
+   "xLeftMm": 235.00380497952747,
+   "xRightMm": 556.397609822798,
+   "strokeMm": 321.3938048432706,
+   "meanCutMmPerS": 356.00544536485313,
+   "meanReturnMmPerS": 925.6141579486223,
    "midCutMovesLeft": true,
-   "crankRadiusMm": 39.93908086338544
+   "crankRadiusMm": 147.84115022790445
   }
  },
  "checks": {

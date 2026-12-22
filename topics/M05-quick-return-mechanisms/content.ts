@@ -70,7 +70,8 @@ const CASE_P012: Shaper = { d: 250, r: 90, L: 220, rod: 330, rpm: 40 };
 const CASE_P018: Shaper = { d: 220, r: 154, L: 160, rod: 280, rpm: 60 };
 const FIXED_P013 = { d: 240, L: 200, rod: 300, rpm: 45 }, Q_P013 = 1.5;
 const FIXED_P014 = { d: 180, L: 150, rod: 300, rpm: 20 }, Q_P014 = 3;
-const FIXED_P020 = { d: 230, L: 250, rod: 400, rpm: 48 }, Q_P020 = 1.25;
+// P020 is marked, so its α is large enough for "α in radians in place of sin α" to miss the tolerance (tests/content.test.ts).
+const FIXED_P020 = { d: 230, L: 250, rod: 400, rpm: 48 }, Q_P020 = 2.6;
 
 const DRAWING_SCALE = 2; // machine millimetres for each millimetre on paper in the "By drawing" method
 /** The Experiment's shaper worked through; the Concepts and Recap text takes its example numbers from here. */
@@ -214,7 +215,7 @@ export const items: readonly Problem[] = [
     [choice('compare', 'The comparison', options(COMPARE), keyOf('M05-P019', COMPARE))],
     'The time ratio comes from α, and sin α = r / d. Work out r / d for each shaper before you compare.',
     `For A, r / d = ${CASE_A.r} / ${CASE_A.d} = ${n(sa.k, 3)}. For B, r / d = ${CASE_B.r} / ${CASE_B.d} = ${n(sb.k, 3)}. So α, the time ratio (${n(sa.ratio, 2)}) and the stroke (${n(sa.stroke, 0)} mm) are the same for both.`),
-  item('M05-P020', 'LO2', 'A shaper must spend 1.25 times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.',
+  item('M05-P020', 'LO2', `A shaper must spend ${Q_P020} times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.`,
     chosen(a020),
     'Find α from the time ratio first, then use r = d × sin α. The stroke is 2 × L × sin α.',
     `α = ${alphaText(a020)}°, so the crank turns ${n(a020.cut, 1)}° on the cut and ${n(a020.back, 1)}° on the return. The crank radius is ${n(a020.shaper.r, 1)} mm.`,

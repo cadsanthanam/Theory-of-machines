@@ -106,6 +106,17 @@ describe('M05 solved problems and questions against the independent reference', 
       expect(/\d/.test(p.prompt), p.id).toBe(true);
     }
   });
+  it('α in radians used in place of sin α is refused in every design problem that is marked', () => {
+    const marked = all.filter((p) => p.kind !== 'worked' && p.fields.some((f) => f.id === 'radius'));
+    expect(marked.map((p) => p.id)).toEqual(['M05-P014', 'M05-P020']); // M05-P013 is a worked example: its answers are shown, not marked
+    for (const p of marked) {
+      const g = given(p.id), radians = (ref(p.id, 'alphaDeg') * Math.PI) / 180, sine = ref(p.id, 'crankRadiusMm') / g.d!;
+      // The slip misses by at least three times the 2 percent tolerance, so it cannot pass by rounding.
+      expect((radians - sine) / sine, p.id).toBeGreaterThan(0.06);
+      expect(markField((g.d! * radians).toFixed(1), field(p, 'radius')), `${p.id} radius`).toBe('wrong');
+      expect(markField((2 * g.L! * radians).toFixed(1), field(p, 'stroke')), `${p.id} stroke`).toBe('wrong');
+    }
+  });
   it('the printed answers are marked right, and the usual slips are marked wrong', () => {
     for (const p of all) expect(markAll(printed(p), p.fields).allRight, p.id).toBe(true);
     const p = byId('M05-P012'), swapped = printed(p);

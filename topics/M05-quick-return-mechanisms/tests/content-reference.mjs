@@ -109,7 +109,7 @@ export function buildReference() {
   // Design cases: the time ratio Q is given and the crank radius is wanted.
   const P013 = design({ d: 240, L: 200, rod: 300, rpm: 45, Q: 1.5 });
   const P014 = design({ d: 180, L: 150, rod: 300, rpm: 20, Q: 3 });
-  const P020 = design({ d: 230, L: 250, rod: 400, rpm: 48, Q: 1.25 });
+  const P020 = design({ d: 230, L: 250, rod: 400, rpm: 48, Q: 2.6 });
   // P016: the cutting angle is given, so only arithmetic on a steady turn is needed.
   const p016 = { rpm: 50, cutAngleDeg: 225 };
   const turn = 60 / p016.rpm, back = 360 - p016.cutAngleDeg;
