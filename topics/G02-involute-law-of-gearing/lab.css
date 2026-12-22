@@ -1,0 +1,8 @@
+/* G02 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g02-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g02-previous{margin:6px 0;font-weight:600;color:var(--error)}
+.g02-hand{margin:4px 0;font-weight:600}
+.g02-guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:8px 0}
+.g02-build-form{display:grid;gap:10px;margin-top:10px}.g02-build-form p{margin:0}.g02-build-form .gear-error{font-weight:600;color:var(--error);min-height:22px}
+.g02-ways{display:grid;grid-template-columns:minmax(0,1fr)}
+.gear-lesson .g02-tall svg{max-width:520px}
