@@ -92,8 +92,18 @@
    "crankRadiusMm": 127.27922061357968
   },
   "M05-P015": {
-   "returnAngleSmallerInEveryCase": true,
-   "cutMovesLeftInEveryCase": true
+   "given": {
+    "cutTimeS": 0.7,
+    "returnTimeS": 0.5
+   },
+   "turnS": 1.2,
+   "cutAngleDeg": 209.99999999999997,
+   "returnAngleDeg": 150,
+   "ratio": 1.4,
+   "builtCutAngleDeg": 210.00000000000125,
+   "builtReturnAngleDeg": 149.9999999999988,
+   "cutPathMm": 93.17485623691138,
+   "returnPathMm": 93.17485623691138
   },
   "M05-P016": {
    "given": {
@@ -108,19 +118,17 @@
   },
   "M05-P017": {
    "given": {
-    "from": {
-     "d": 200,
-     "r": 100,
-     "L": 180,
-     "rod": 270,
-     "rpm": 30
-    },
-    "toRpm": 60
+    "rpmBefore": 24,
+    "cutTimeBeforeS": 1.6,
+    "returnTimeBeforeS": 0.9,
+    "rpmAfter": 60
    },
-   "cutTimeFactor": 0.5,
-   "returnTimeFactor": 0.5,
-   "ratioFactor": 1,
-   "strokeFactor": 1
+   "cutTimeBeforeS": 1.599999999999998,
+   "returnTimeBeforeS": 0.900000000000002,
+   "ratioBefore": 1.7777777777777717,
+   "cutTimeAfterS": 0.6399999999999992,
+   "returnTimeAfterS": 0.3600000000000008,
+   "ratioAfter": 1.7777777777777717
   },
   "M05-P018": {
    "given": {
@@ -146,19 +154,27 @@
   },
   "M05-P019": {
    "given": {
-    "from": {
-     "d": 200,
-     "r": 100,
-     "L": 180,
-     "rod": 270,
-     "rpm": 30
+    "A": {
+     "d": 180,
+     "r": 60,
+     "L": 150,
+     "rod": 300,
+     "rpm": 40
     },
-    "toR": 120
+    "B": {
+     "d": 270,
+     "r": 90,
+     "L": 150,
+     "rod": 300,
+     "rpm": 40
+    }
    },
-   "ratioBefore": 1.9999999999999987,
-   "ratioAfter": 2.3879099046365737,
-   "strokeBeforeMm": 180,
-   "strokeAfterMm": 216
+   "ratioA": 1.5521496560597716,
+   "ratioB": 1.5521496560597716,
+   "strokeAMm": 100,
+   "strokeBMm": 100,
+   "alphaADeg": 19.471220634490695,
+   "alphaBDeg": 19.471220634490695
   },
   "M05-P020": {
    "given": {

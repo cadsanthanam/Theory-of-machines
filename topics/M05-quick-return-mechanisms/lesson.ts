@@ -121,9 +121,10 @@ export const mistakes: readonly (readonly [string, string])[] = [
   ['"Use the distance from O to the crank pin as the lever length."', 'That distance changes as the block slides. Use the fixed pin P, a distance L from O.'],
 ];
 
+// Shown at the top of Concepts, before any text that answers it. It is not reused as an assessment question.
 export const think = {
-  prompt: 'The motor is changed so that the crank turns twice as fast. Nothing else changes. What happens to the cutting time, the return time and the time ratio?',
-  answer: 'Both times are halved. The time ratio stays the same, because the two crank angles have not changed.',
+  prompt: 'The motor is changed so that the crank turns twice as fast. Nothing else changes. Does the tool still spend the same share of each turn on the cut?',
+  answer: 'Yes. Both times are halved, so each stroke keeps its share of the turn. The share is set by the lengths of the parts, not by the motor speed.',
 } as const;
 
 export const recap = {

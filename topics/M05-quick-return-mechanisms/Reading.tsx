@@ -33,6 +33,12 @@ function Overview(){
 }
 function Concepts(){
  return <div className="shaper-read" data-testid="shaper-concepts">
+  {/* Asked before the ideas below answer it. */}
+  <section className="panel" data-testid="shaper-think">
+   <h2>Think first</h2>
+   <p>{think.prompt}</p>
+   <details><summary>Show the answer</summary><p>{think.answer}</p></details>
+  </section>
   {concepts.map((c,i)=><section className="panel shaper-concept" key={c.title} data-concept={i+1}>
    <h2>{i+1}. {c.title}</h2>
    <p className="shaper-gist">{c.gist}</p>
@@ -51,11 +57,6 @@ function Concepts(){
   <section className="panel">
    <h2>Common mistakes</h2>
    <dl className="shaper-mistakes">{mistakes.map(([wrong,right])=><div key={wrong}><dt>{wrong}</dt><dd>{right}</dd></div>)}</dl>
-  </section>
-  <section className="panel" data-testid="shaper-think">
-   <h2>Think first</h2>
-   <p>{think.prompt}</p>
-   <details><summary>Show the answer</summary><p>{think.answer}</p></details>
   </section>
   <div className="shaper-actions"><Link className="primary-link" to={base+'experiment'}>Open the experiment<ArrowRight size={16} aria-hidden="true"/></Link></div>
  </div>;

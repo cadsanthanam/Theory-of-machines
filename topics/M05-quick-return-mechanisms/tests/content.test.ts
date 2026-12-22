@@ -76,19 +76,35 @@ describe('M05 solved problems and questions against the independent reference', 
     expect(p.prompt).toContain(`${g.cutAngleDeg}°`); expect(p.given!.join(' | ')).toContain(`${g.rpm} rev/min`);
   });
   it('the keys of the three choice questions follow from the reference, not from the content file', () => {
-    expect(REF['M05-P015']).toEqual({ returnAngleSmallerInEveryCase: true, cutMovesLeftInEveryCase: true });
-    expect(picked(byId('M05-P015'), 'why')).toBe('The crank turns through a smaller angle during the return.');
-    // P017: twice the speed. Both times halve, the ratio and the stroke stay.
-    near(ref('M05-P017', 'cutTimeFactor'), 0.5, 1e-12, 'cutting time factor'); near(ref('M05-P017', 'returnTimeFactor'), 0.5, 1e-12, 'return time factor');
-    near(ref('M05-P017', 'ratioFactor'), 1, 1e-12, 'ratio factor'); near(ref('M05-P017', 'strokeFactor'), 1, 1e-12, 'stroke factor');
-    expect(picked(byId('M05-P017'), 'faster')).toBe('Both times are halved and the time ratio stays the same.');
-    expect(byId('M05-P017').prompt).toContain('30 rev/min'); expect(byId('M05-P017').prompt).toContain('60 rev/min');
-    // P019: a longer crank. Both the ratio and the stroke grow.
-    expect(ref('M05-P019', 'ratioAfter')).toBeGreaterThan(ref('M05-P019', 'ratioBefore') + 0.1);
-    expect(ref('M05-P019', 'strokeAfterMm')).toBeGreaterThan(ref('M05-P019', 'strokeBeforeMm') + 1);
-    expect(picked(byId('M05-P019'), 'longer')).toBe('Both get bigger.');
-    for (const part of ['100 mm to 120 mm', '200 mm apart', '180 mm long']) expect(byId('M05-P019').prompt).toContain(part);
-    expect(byId('M05-P019').explanation).toBe(`A longer crank gives a bigger α. The time ratio goes from ${text(ref('M05-P019', 'ratioBefore'), 2)} to ${text(ref('M05-P019', 'ratioAfter'), 2)} and the stroke from ${text(ref('M05-P019', 'strokeBeforeMm'), 0)} mm to ${text(ref('M05-P019', 'strokeAfterMm'), 0)} mm.`);
+    // P015: the two times are given. The crank angles are the shares of one turn, and a shaper built for that ratio travels equally far both ways.
+    const share = byId('M05-P015'), g15 = given('M05-P015');
+    near(ref('M05-P015', 'builtCutAngleDeg'), ref('M05-P015', 'cutAngleDeg'), 1e-7, 'cutting angle of the built shaper'); near(ref('M05-P015', 'builtReturnAngleDeg'), ref('M05-P015', 'returnAngleDeg'), 1e-7, 'return angle of the built shaper');
+    near(ref('M05-P015', 'cutPathMm'), ref('M05-P015', 'returnPathMm'), 1e-7, 'distance on the cut against distance on the return');
+    expect(picked(share, 'share')).toBe(`The crank turns through ${text(ref('M05-P015', 'cutAngleDeg'), 0)}° during the cut and ${text(ref('M05-P015', 'returnAngleDeg'), 0)}° during the return.`);
+    expect(share.prompt).toContain(`the cut takes ${g15.cutTimeS} s and the return takes ${g15.returnTimeS} s`);
+    // P017: the same shaper at a higher speed. Both times scale with the time for one turn; the ratio does not move.
+    const faster = byId('M05-P017'), g17 = given('M05-P017');
+    near(ref('M05-P017', 'cutTimeBeforeS'), g17.cutTimeBeforeS!, 1e-9, 'cutting time before'); near(ref('M05-P017', 'returnTimeBeforeS'), g17.returnTimeBeforeS!, 1e-9, 'return time before');
+    near(ref('M05-P017', 'ratioAfter'), ref('M05-P017', 'ratioBefore'), 1e-9, 'ratio after against before');
+    expect(picked(faster, 'faster')).toBe(`The cut takes ${text(ref('M05-P017', 'cutTimeAfterS'), 2)} s and the time ratio is ${text(ref('M05-P017', 'ratioAfter'), 2)}.`);
+    for (const part of [`At ${g17.rpmBefore} rev/min`, `cut of a shaper takes ${g17.cutTimeBeforeS} s`, `return takes ${g17.returnTimeBeforeS} s`, `raised to ${g17.rpmAfter} rev/min`]) expect(faster.prompt).toContain(part);
+    // P019: two shapers with the same r / d and the same lever length have the same time ratio and the same stroke.
+    const compare = byId('M05-P019'), pair = REF['M05-P019']!.given as unknown as Record<'A' | 'B', Record<string, number>>;
+    near(ref('M05-P019', 'ratioB'), ref('M05-P019', 'ratioA'), 1e-9, 'time ratio of B against A'); near(ref('M05-P019', 'strokeBMm'), ref('M05-P019', 'strokeAMm'), 1e-7, 'stroke of B against A');
+    expect(pair.B.r).toBeGreaterThan(pair.A.r!); expect(pair.B.L).toBe(pair.A.L);
+    expect(picked(compare, 'compare')).toBe('The time ratios are the same and the strokes are the same.');
+    for (const part of [`Shaper A has its fixed pivots ${pair.A.d} mm apart and a crank radius of ${pair.A.r} mm`, `Shaper B has its fixed pivots ${pair.B.d} mm apart and a crank radius of ${pair.B.r} mm`, `Both levers are ${pair.A.L} mm long`]) expect(compare.prompt).toContain(part);
+  });
+  it('the three choice questions are new cases: none repeats the reading text, and the right option is not always in the same place', () => {
+    const choices = items.flatMap((p) => p.fields.flatMap((f) => (f.kind === 'choice' ? [{ p, f }] : [])));
+    expect(choices.map((c) => c.p.id)).toEqual(['M05-P015', 'M05-P017', 'M05-P019']);
+    expect(new Set(choices.map((c) => c.f.answer)).size).toBe(choices.length);
+    const lessonText = [...concepts.flatMap((c) => [c.gist, ...c.body, c.example ?? '']), ...mistakes.flat(), think.prompt, think.answer, ...recap.ideas, ...recap.recall.flatMap((r) => [r.prompt, r.answer])].flatMap(sentences).map((x) => x.toLowerCase());
+    for (const { p, f } of choices) {
+      for (const x of [...sentences(p.prompt), ...f.options.flatMap(sentences)].map((y) => y.toLowerCase())) expect(lessonText.some((line) => line.includes(x) || x.includes(line)), `${p.id} repeats the reading text: ${x}`).toBe(false);
+      // Each question brings its own numbers, so it cannot be answered by recalling a sentence.
+      expect(/\d/.test(p.prompt), p.id).toBe(true);
+    }
   });
   it('the printed answers are marked right, and the usual slips are marked wrong', () => {
     for (const p of all) expect(markAll(printed(p), p.fields).allRight, p.id).toBe(true);
@@ -108,8 +124,7 @@ describe('M05 solved problems and questions against the independent reference', 
     const worked = solved.filter((p) => p.kind === 'worked');
     expect(worked.map((p) => p.methods!.map((m) => m.name))).toEqual([['By calculation', 'By drawing'], ['By calculation', 'By sharing out the turn']]);
     for (const p of worked) for (const m of p.methods!) for (const step of m.steps) { expect(sentences(step).length, step).toBeLessThanOrEqual(2); for (const x of sentences(step)) expect(words(x), x).toBeLessThanOrEqual(26); }
-    expect(byId('M05-P011').methods![0]!.steps[0]).toBe('The ram turns back where the crank is at right angles to the lever. There sin α = r / d = 100 / 200 = 0.5, so α = 30°.');
-    expect(byId('M05-P013').methods![0]!.steps[1]).toBe(`The crank radius is r = d × sin α = 240 × 0.309 = ${text(ref('M05-P013', 'crankRadiusMm'), 1)} mm.`);
+    // The numbers of every step are checked in content-statements.test.ts.
   });
   it('practice problems have a hint, and every answerable problem says what to check and why the answer is right', () => {
     for (const p of solved.filter((x) => x.kind === 'practice')) expect(p.hint, p.id).toBeTruthy();
@@ -150,7 +165,7 @@ describe('M05 reading sections', () => {
   it('covers the crank and slotted lever only, in six concepts, with a common mistake and a question to think about', () => {
     expect(concepts).toHaveLength(6);
     expect(concepts.map((c) => c.figure ?? null)).toEqual(['parts', 'ends', null, null, null, null]);
-    expect(mistakes.length).toBeGreaterThanOrEqual(1); expect(think.answer).toContain('halved');
+    expect(mistakes.length).toBeGreaterThanOrEqual(1); expect(think.answer).toContain('Both times are halved');
     for (const s of [...reading, ...problems]) expect(/whitworth/i.test(s), s).toBe(false);
     expect(recap.recall.map((r) => r.objective)).toEqual(expect.arrayContaining(metadata.objectives.map((o) => o.id)));
   });

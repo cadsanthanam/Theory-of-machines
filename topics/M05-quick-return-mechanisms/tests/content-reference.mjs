@@ -8,6 +8,7 @@
 // chain rule, finds the two angles where dx/dtheta = 0 by bisection, and reads every answer from those two angles:
 // the stroke is x at one minus x at the other, the stroke angles are the two arcs between them, the times are those arcs at the
 // given steady speed. A design case (find the crank radius for a time ratio) is solved by bisection on the radius.
+// Three assessment cases start from times or from two shapers; they are built from the same pieces (see buildReference).
 // Inputs are the numbers printed in the learner's problems (mm, rev/min); content.test.ts also checks the printed givens.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -67,6 +68,13 @@ function forward(c) {
   };
 }
 
+/** Distance the ram covers while the crank turns from angle a through the arc "sweep", summed over 2000 small steps (no formula for the stroke). */
+function path(c, a, sweep) {
+  let sum = 0, before = ram(c, a).x;
+  for (let i = 1; i <= 2000; i++) { const x = ram(c, a + (sweep * i) / 2000).x; sum += Math.abs(x - before); before = x; }
+  return sum;
+}
+
 /** Crank radius that gives the wanted time ratio: bisection on r between 1 and 80 percent of d (the ratio rises with r). */
 function design(c) {
   let lo = 0.01 * c.d, hi = 0.8 * c.d;
@@ -94,15 +102,30 @@ export function buildReference() {
   const p016 = { rpm: 50, cutAngleDeg: 225 };
   const turn = 60 / p016.rpm, back = 360 - p016.cutAngleDeg;
   const P016 = { given: p016, returnAngleDeg: back, turnS: turn, cutTimeS: (turn * p016.cutAngleDeg) / 360, returnTimeS: (turn * back) / 360, ratio: p016.cutAngleDeg / back };
-  // P015: same distance both ways, steady speed, smaller crank angle on the return (checked on every forward case).
-  const all = [P011, P012, P018, P013, P014, P020];
-  const P015 = { returnAngleSmallerInEveryCase: all.every((q) => q.returnAngleDeg < q.cutAngleDeg), cutMovesLeftInEveryCase: all.every((q) => q.midCutMovesLeft) };
-  // P017: the same shaper at twice the speed.
-  const fast = forward({ ...experiment, rpm: 60 });
-  const P017 = { given: { from: experiment, toRpm: 60 }, cutTimeFactor: fast.cutTimeS / P011.cutTimeS, returnTimeFactor: fast.returnTimeS / P011.returnTimeS, ratioFactor: fast.ratio / P011.ratio, strokeFactor: fast.strokeMm / P011.strokeMm };
-  // P019: the crank radius of the same shaper goes from 100 mm to 120 mm.
-  const longer = forward({ ...experiment, r: 120 });
-  const P019 = { given: { from: experiment, toR: 120 }, ratioBefore: P011.ratio, ratioAfter: longer.ratio, strokeBeforeMm: P011.strokeMm, strokeAfterMm: longer.strokeMm };
+  // P015: the two times are given. A steady crank shares out the turn in proportion to time. A shaper with that time ratio is then
+  // found by bisection, and the distance the ram covers on each stroke is summed along the path to show the two distances are equal.
+  const p015 = { cutTimeS: 0.7, returnTimeS: 0.5 };
+  const turn015 = p015.cutTimeS + p015.returnTimeS;
+  const built015 = design({ d: experiment.d, L: experiment.L, rod: experiment.rod, rpm: 60 / turn015, Q: p015.cutTimeS / p015.returnTimeS });
+  const ends015 = reversals({ ...built015.given, r: built015.crankRadiusMm });
+  const P015 = {
+    given: p015, turnS: turn015, cutAngleDeg: (360 * p015.cutTimeS) / turn015, returnAngleDeg: (360 * p015.returnTimeS) / turn015, ratio: p015.cutTimeS / p015.returnTimeS,
+    builtCutAngleDeg: built015.cutAngleDeg, builtReturnAngleDeg: built015.returnAngleDeg,
+    cutPathMm: path({ ...built015.given, r: built015.crankRadiusMm }, ends015.right, (built015.cutAngleDeg / DEG)),
+    returnPathMm: path({ ...built015.given, r: built015.crankRadiusMm }, ends015.left, (built015.returnAngleDeg / DEG)),
+  };
+  // P017: the two times at one speed are given; the same shaper (found by bisection) is then run at another speed.
+  const p017 = { rpmBefore: 24, cutTimeBeforeS: 1.6, returnTimeBeforeS: 0.9, rpmAfter: 60 };
+  const slow = design({ d: experiment.d, L: experiment.L, rod: experiment.rod, rpm: p017.rpmBefore, Q: p017.cutTimeBeforeS / p017.returnTimeBeforeS });
+  const fast = forward({ d: experiment.d, L: experiment.L, rod: experiment.rod, rpm: p017.rpmAfter, r: slow.crankRadiusMm });
+  const P017 = {
+    given: p017, cutTimeBeforeS: slow.cutTimeS, returnTimeBeforeS: slow.returnTimeS, ratioBefore: slow.ratio,
+    cutTimeAfterS: fast.cutTimeS, returnTimeAfterS: fast.returnTimeS, ratioAfter: fast.ratio,
+  };
+  // P019: two shapers with the same r / d and the same lever length.
+  const shaperA = { d: 180, r: 60, L: 150, rod: 300, rpm: 40 }, shaperB = { d: 270, r: 90, L: 150, rod: 300, rpm: 40 };
+  const A = forward(shaperA), B = forward(shaperB);
+  const P019 = { given: { A: shaperA, B: shaperB }, ratioA: A.ratio, ratioB: B.ratio, strokeAMm: A.strokeMm, strokeBMm: B.strokeMm, alphaADeg: A.alphaDeg, alphaBDeg: B.alphaDeg };
   // The stroke with the rail (still at right angles to the line OC) at other heights: the lesson says the height does not change the stroke.
   const railHeights = [100, 180, 260].map((rail) => { const q = forward({ ...experiment, rail }); return { railMm: rail, strokeMm: q.strokeMm, cutAngleDeg: q.cutAngleDeg }; });
   return {

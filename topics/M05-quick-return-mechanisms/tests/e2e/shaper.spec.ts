@@ -91,11 +91,12 @@ test('M05 Overview states the goals and leads to the experiment; Concepts opens 
  await expect(page.getByTestId('shaper-ends-figure').locator('[data-arc]')).toHaveCount(2);
  await expect(page.getByTestId('shaper-ends-figure').locator('[data-pin=B]')).toHaveCount(2);
  await expect(page.getByText('sin α = r / d',{exact:true})).toBeVisible();
- // The answer to the question to think about stays closed until it is asked for.
+ // The question to think about comes before the first idea, and its answer stays closed until it is asked for.
  const think=page.getByTestId('shaper-think');
- await expect(think.getByText('Both times are halved.',{exact:false})).toBeHidden();
+ expect(await think.evaluate(node=>!!(node.compareDocumentPosition(document.querySelector('[data-concept="1"]')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await expect(think.getByText('Both times are halved',{exact:false})).toBeHidden();
  await think.getByText('Show the answer',{exact:true}).click();
- await expect(think.getByText('Both times are halved.',{exact:false})).toBeVisible();
+ await expect(think.getByText('Both times are halved',{exact:false})).toBeVisible();
 });
 test('M05 Solved problems: steps on request, a hint, advice after a slip and the right answers accepted',async({page})=>{
  if(mode!=='preview')return;
@@ -134,11 +135,11 @@ test('M05 Assessment: nothing disclosed at the start, free retry, count of right
  await expect(page.locator('input[type=radio]:checked')).toHaveCount(0);
  await expect(page.getByTestId('lrn-hint-button')).toHaveCount(0);
  const why=page.getByTestId('lrn-M05-P015');
- await why.getByLabel('The return path is shorter.').check();
+ await why.getByLabel('The crank turns through 180° on each stroke.').check();
  await why.getByTestId('lrn-check').click();
- await expect(why.getByTestId('lrn-result')).toContainText('Not yet. The reason');
+ await expect(why.getByTestId('lrn-result')).toContainText('Not yet. The true statement');
  await expect(page.getByTestId('lrn-count')).toHaveText('0 of 6 right so far');
- await why.getByLabel('The crank turns through a smaller angle during the return.').check();
+ await why.getByLabel(`The crank turns through ${answer('M05-P015','cutAngleDeg',0)}° during the cut and ${answer('M05-P015','returnAngleDeg',0)}° during the return.`).check();
  await why.getByTestId('lrn-check').click();
  await expect(why.getByTestId('lrn-result')).toContainText('Right.');
  const angle=page.getByTestId('lrn-M05-P016');
