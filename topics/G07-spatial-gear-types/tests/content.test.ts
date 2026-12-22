@@ -36,6 +36,19 @@ describe('values that known slips give, worked out without the model', () => {
   });
 });
 
+/** More wrong methods, worked out here from the given data and not from the content. None may be accepted, so no tolerance is too wide. */
+describe('other wrong methods are refused', () => {
+  const D = Math.PI / 180, at = (x: number) => Math.atan(x) / D, sin = (x: number) => Math.sin(x * D), cos = (x: number) => Math.cos(x * D);
+  it.each([
+    ['P1', 'beta', 'sum of the radii not halved', Math.acos(170 / 360) / D], ['P1', 'beta', 'radians', Math.acos(170 / 180)], ['P1', 'd1', 'radius', (50 * 180) / 170], ['P1', 'd1', 'driven gear', (240 * 180) / 170], ['P1', 'ratio', 'teeth over the sum of the teeth', -25 / 85], ['P1', 'ratio', 'cosine kept', (-25 / 60) * (170 / 180)], ['P1', 'n2', 'cosine kept', -400 * (170 / 180)],
+    ['T7', 'beta', 'tangent for cosine', at(0.95)], ['T7', 'beta', 'tangent of the inverse', at(1 / 0.95)], ['T4', 'ratio', 'cosine kept', -0.4 * (122.5 / 130)],
+    ['P2', 'g1', 'cos left out', at((sin(110) * 18) / 30)], ['P2', 'g1', 'sin left out', at(1 / (30 / 18 + cos(110)))], ['P2', 'g1', 'sin and cos swapped', 180 + at(cos(110) / (30 / 18 + sin(110)))], ['P2', 'g2', 'rule for 90 degrees', at(30 / 18)], ['P2', 'g2', 'angle shared like the teeth', (110 * 30) / 48], ['P2', 'n2', 'by the cone angles', (800 * 35.35) / 74.65],
+    ['T8', 'g1', 'cos left out', at((sin(60) * 20) / 50)], ['T8', 'g1', 'cos subtracted', at(sin(60) / (2.5 - 0.5))], ['T8', 'g1', 'angle shared like the teeth', (60 * 20) / 70], ['T8', 'g2', 'rule for 90 degrees', at(2.5)], ['T5', 'n2', 'sin kept', 360 * sin(80)],
+    ['P3', 'lead', 'starts squared', 16 * Math.PI], ['P3', 'lambda', 'sine for tangent', Math.asin(2 / 12) / D], ['P3', 'lambda', 'π lost above', at(8 / (48 * Math.PI))], ['T9', 'lambda', 'sine for tangent', Math.asin(3 / 11) / D], ['T9', 'lambda', 'one pitch', at(1 / 11)], ['T6', 'n2', 'diameters', (1500 * 60) / 300],
+    ['T3', 'gap', 'one coordinate only', 80], ['T3', 'gap', 'along the shaft', 250],
+  ] as [string, string, string, number][])('%s %s: %s', (id, field, _slip, value) => { const p = byId(id), i = p.fields.findIndex((f) => f.id === field); expect(markAll(answers(p).map((x, k) => (k === i ? String(value) : x)), p.fields).marks[i]).toBe('wrong'); });
+});
+
 /** Every "expression = number" in a text, worked out again from the printed figures. Angles are in degrees. */
 function printedSums(text: string): { shown: string; got: number; want: number; digits: number }[] {
   const D = Math.PI / 180;
@@ -89,5 +102,15 @@ describe('language', () => {
   it('uses the words of the chapter and no internal names', () => { for (const s of learner) { expect(s).not.toMatch(/counter-?clockwise|speed ratio|fixture|efficient drive|self-locking|infeasible|invalid|undefined|NaN/i); if (!s.startsWith('/lab/')) expect(s).not.toMatch(/\bG0\d|\bLO\d.+/); } });
   it('worked steps have at most two sentences, each of at most 25 words', () => { for (const p of solved) for (const s of p.methods![0]!.steps) { expect(sentences(s).length).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x.replace(/[=×/+−():]/g, ' ').replace(/\d+(?:\.\d+)?/g, '')), x).toBeLessThanOrEqual(25); } });
   it('concept checks have one reply per option, and only the right one says so', () => { for (const c of lesson.concepts) { const k = c.check!; expect(k.replies).toHaveLength(k.options.length); k.replies.forEach((r, i) => expect(r.startsWith('Right.')).toBe(i === k.answer)); } });
+  it('each term is explained in text that is always open, not only under "Full explanation"', () => {
+    const gist = (id: string) => lesson.concepts.find((c) => c.id === id)!.gist;
+    expect(gist('count')).toContain('starts are its separate threads'); expect(gist('helical')).toMatch(/tilted .* helix angle β/); expect(gist('bevel')).toMatch(/cone angle γ goes from .* shaft angle Σ is/); expect(gist('worm')).toMatch(/lead is the distance .* lead angle λ is/);
+    expect(lesson.concepts.find((c) => c.id === 'helical')!.body.join(' ')).toContain('Right-hand teeth rise to the right'); expect(lesson.symbols.find((s) => s[0] === 'Σ')![1]).toContain('on the side where the cones touch');
+  });
+  it('a pair of another size is a new pair: no worm is fitted to an old wheel, and no gear is called wider', () => {
+    for (const s of learner) expect(s).not.toMatch(/\bwid(?:er|ens)\b|one set of teeth/);
+    expect(byId('T6').prompt).toMatch(/new pair .* wheel has the same number of teeth/); expect(lesson.overview.guess).toMatch(/new pair.* wheel has the same number of teeth/); expect(lesson.concepts.find((c) => c.id === 'worm')!.body.join(' ')).toMatch(/shafts cross at 90°.* needs its own wheel/);
+  });
+  it('question 3 gives two points of the second shaft and leaves the learner to see that it is parallel', () => { expect(byId('T3').prompt).toContain('(60, 80, 250) and (60, 80, 400)'); expect(byId('T3').prompt).not.toMatch(/parallel/); });
   it('recalls every objective', () => { expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id)); });
 });

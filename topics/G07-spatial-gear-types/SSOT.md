@@ -100,10 +100,13 @@ Only the helical view turns, because only there is the direction modelled. The t
 |---|---|
 | Count not whole, or outside the control | "A gear has a whole number of teeth."; "A worm has a whole number of starts."; "Use from 12 to 100 teeth." The previous pair stays and is labelled previous |
 | Centre distance too small | "These gears cannot be brought closer than 115.5 mm.", with a button that sets a distance that works |
-| Helix angle above 45° | "At more than 163.0 mm the helix angle would be larger than 45°, which this page does not show." |
+| Helix angle above 45° | "At more than 163.34 mm the helix angle would be larger than 45°, which this page does not show." |
 | Straight teeth | "At this centre distance the teeth are straight: this is a spur pair." |
-| Shaft angle too wide | The larger gear would have to be an internal bevel gear, which this page does not show; a button sets the widest angle |
+| Shaft angle too wide | The larger gear would have to be a flat gear or an internal bevel gear, which this page does not show; a button sets the widest angle |
 | Equal bevel gears at 90° | Named as mitre gears |
+| Equal bevel gears | No gear becomes flat below 180°, and the list of sizes says so |
+| More than one value changed since the last accepted pair | "More than one value changed.", with the old and the new size of ω2/ω1; no single cause is named |
+| Another centre distance, shaft angle or worm diameter | The page says that each is a new pair with the same tooth counts, cut to fit |
 
 ### 3.3 Solved problems
 
@@ -124,10 +127,10 @@ Free retry, one reply per known slip, no hint and no answer shown before a right
 |---|---|---|---|
 | T1 | LO1 | Two views, shafts meeting at 75° | They meet; bevel |
 | T2 | LO1 | Two views, shafts 130 mm apart at 90° | They cross without meeting; worm, or crossed helical |
-| T3 | LO1 | Two shafts given by coordinates | 100 mm; spur or helical |
+| T3 | LO1 | Two shafts given by coordinates, the second by two points; the prompt does not say that they are parallel | 100 mm; spur or helical |
 | T4 | LO2 | mn 2.5, 28 drives 70, a 130 mm, 1500 rev/min clockwise | −0.4; +600 rev/min |
 | T5 | LO2 | 16 drives 40, Σ 80°, 900 rev/min | 0.4; 360 rev/min |
-| T6 | LO2 | 4 starts, 60 teeth, 1500 rev/min; then a worm twice as thick | 0.0667; 100 rev/min; stays the same |
+| T6 | LO2 | 4 starts, 60 teeth, 1500 rev/min; then a new pair with a worm twice as thick and the same wheel teeth | 0.0667; 100 rev/min; stays the same |
 | T7 | LO3 | mn 5, 19 and 38 teeth, a 150 mm | β 18.19° |
 | T8 | LO3 | 20 and 50 teeth, Σ 60° | 16.10° and 43.90° |
 | T9 | LO3 | 3 starts, m 6, d1 66 mm | lead 56.55 mm; λ 15.26° |
@@ -165,7 +168,9 @@ Expected values come from `chapters/CH03-gears/reference/ch03_reference.py`, nev
 
 The starter's hand-check (2 starts, 40 teeth, 1000 rev/min gives 50 rev/min) was recomputed and is fixture G07-F0. Codes without a chapter fixture have their own tests in `tests/model.test.ts`. Numbers of sections 3.2 to 3.4 are checked against `tests/content-reference.json`, written by `reference/make_content_reference.py`.
 
-**Checks still missing:** independent review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
+**Development review, 22 December 2026.** A second agent recomputed the numbers, the model and the drawings with its own script and repaired wording, labels and one sentence of the Experiment. It is not a source review or a faculty review.
+
+**Checks still missing:** faculty review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
 
 ## 6. Readiness and open questions
 
@@ -178,6 +183,6 @@ The starter's hand-check (2 starts, 40 teeth, 1000 rev/min gives 50 rev/min) was
 | Notebook, evidence and export | BLOCKED | Not built |
 | Release | BLOCKED | Not authorised; the manifest stays `draft` and production lists no G topic |
 
-Open for faculty: FG-1 (ω2/ω1 in full), FG-8 (is this topic taught, and is demonstration level enough), FG-10 (all numbers and sentences), FG-14 (rounding), FG-15 (the wrong ideas); whether the direction of a bevel or worm wheel should be taught. Open for the owner: OG-5 (2D only, or a 3D view later), and admission of G07 to the preview build, which rests on the standing delegation only.
+Open for faculty: FG-1 (ω2/ω1 in full), FG-8 (is this topic taught, and is demonstration level enough), FG-10 (all numbers and sentences), FG-14 (rounding), FG-15 (the wrong ideas); whether the direction of a bevel or worm wheel should be taught. Proposal, not on any page: (1) look at each bevel gear from its own back, along its shaft towards the point where the shafts meet; one turns clockwise and the other anticlockwise. (2) Right-hand worm: curl the fingers of the right hand the way the worm turns; where the wheel touches the worm, its rim moves opposite to the thumb. For a left-hand worm use the left hand. Open for the owner: OG-5 (2D only, or a 3D view later), and admission of G07 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; four model functions; preview build of six sections.
+**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; four model functions; preview build of six sections. Same day, after a development review: shaft angle, hand, starts, lead and lead angle defined in the open text; a changed worm or helix angle is called a new pair; T3 and T6 reworded; labels moved; the sentence for several changes.

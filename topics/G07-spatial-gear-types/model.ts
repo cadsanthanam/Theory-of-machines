@@ -123,7 +123,7 @@ export function solveHelical(input: HelicalInput): Outcome<HelicalData> {
   else if (a !== undefined && !positive(a)) bad.push(note('centre-distance-not-positive', 'The centre distance must be greater than 0.', 'centreDistance_m'));
   else if (given !== undefined && !(given >= 0 && given < Math.PI / 2)) bad.push(note('helix-angle-out-of-range', 'The helix angle must be at least 0° and less than 90°.', 'helixAngle_rad'));
   if (bad.length) return refuse(bad);
-  // With straight teeth the pair is a spur pair of module mn. Tilting the teeth widens both gears by 1/cos(beta).
+  // With straight teeth the pair is a spur pair of module mn. Tilting the teeth makes both pitch diameters larger by 1/cos(beta).
   const spur = centreDistance(mn, z1, z2, 'external'), limit = { smallestCentreDistance_m: spur, centreDistanceAt45Degrees_m: spur / Math.cos(Math.PI / 4) };
   if (a !== undefined && a < spur * (1 - 1e-12)) return { status: 'infeasible', data: limit, diagnostics: [note('centre-distance-too-small', `These gears cannot be brought closer than ${Number((spur * 1000).toFixed(2))} mm.`, 'centreDistance_m')] };
   const straight = a === undefined ? given === 0 : a <= spur * (1 + 1e-12); // one rounding step either side of the spur distance is the spur distance
@@ -149,7 +149,7 @@ export function solveBevel(input: BevelInput): Outcome<BevelData> {
   // Two arguments, because z2/z1 + cos(sigma) is negative when gear 1 would have a cone angle above 90 degrees.
   const cone = (own: number, other: number) => Math.atan2(Math.sin(sigma), other / own + Math.cos(sigma));
   const omega2OverOmega1Magnitude = z1 / z2, largestShaftAngle_rad = Math.acos(-Math.min(z1, z2) / Math.max(z1, z2)), g1 = cone(z1, z2), g2 = cone(z2, z1);
-  if (Math.max(g1, g2) >= Math.PI / 2 - 1e-9) return { status: 'unsupported', data: { omega2OverOmega1Magnitude, largestShaftAngle_rad }, diagnostics: [note('crown-or-internal-bevel-not-modelled', 'At this angle the larger gear would have to be an internal bevel gear, which this page does not show.', 'shaftAngle_rad')] };
+  if (Math.max(g1, g2) >= Math.PI / 2 - 1e-9) return { status: 'unsupported', data: { omega2OverOmega1Magnitude, largestShaftAngle_rad }, diagnostics: [note('crown-or-internal-bevel-not-modelled', 'At this angle the larger gear would have to be a flat gear or an internal bevel gear, which this page does not show.', 'shaftAngle_rad')] };
   return { status: 'valid', diagnostics: [], data: { classification: 'intersecting', omega2OverOmega1Magnitude, largestShaftAngle_rad, pitchConeAngle1_rad: g1, pitchConeAngle2_rad: g2, ...(w1 === undefined ? {} : { omega2Magnitude_rad_s: omega2OverOmega1Magnitude * Math.abs(w1) }) } };
 }
 
