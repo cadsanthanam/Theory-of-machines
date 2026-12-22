@@ -1,8 +1,13 @@
 /* A radio or checkbox row in a Chapter 2 activity whose whole row is the control (chapter rule X9: targets of 44 by 44 px).
    The label carries kin-choice; the native input is stretched over the row and is see-through, and a drawn dot (kin-choice-dot) shows its state.
-   The selectors are heavier than the 20 px input rules in lab.css, so the order of the two files does not matter. */
-.try-velocity label.kin-choice,.vel-rods label.kin-choice{position:relative;display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;cursor:pointer}
-/* one pixel past the row on every side: a row with a 1 px border is then covered to its outer edge */
+   The sizing selectors are heavier than the 20 px input rules in lab.css, so the order of the two files does not matter. */
+/* The row layout is deliberately light, so a layout an activity already gives its rows wins whichever file loads first
+   (the construction kit's "Which way" rows are a grid, dot above text; the others are a flex row). */
+.kin-choice{display:flex;align-items:center;gap:8px}
+.try-velocity label.kin-choice,.vel-rods label.kin-choice{position:relative;min-width:44px;min-height:44px;cursor:pointer}
+/* one pixel past the row's inner box: a row with a 1 px border is then covered to its outer edge at the top, bottom and left.
+   The app's rule for every input (max-width:100% in bootstrap.css) holds the width to the inner box, so nothing hangs out sideways;
+   a click on the strip left at the right edge still lands on the label, which passes it to the input. */
 .try-velocity label.kin-choice input[type],.vel-rods label.kin-choice input[type]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);margin:0;opacity:0;cursor:inherit}
 .kin-choice .kin-choice-dot{box-sizing:border-box;width:20px;height:20px;flex:none;border:2px solid var(--control-border);border-radius:50%;background:var(--surface)}
 .kin-choice input[type=checkbox]~.kin-choice-dot{border-radius:4px}
