@@ -3,6 +3,7 @@
 // Every number the learner is marked against, and every number in a worked step, is computed here from the topic model (model.ts).
 // tests/content.test.ts compares each one with tests/content-reference.json, which tests/content-reference.mjs computes without the model.
 // The numbers are newly authored for this topic (audit plan D.7, rights item OI-14); the first worked example is the shaper of the Experiment.
+// A printed line can be retraced: a learner who works from the numbers shown reaches the result shown (tests/content.test.ts).
 // Convention as in the Experiment (topic SSOT 2A, 2C): the crank turns counter-clockwise and the tool cuts while the ram moves left.
 import { cslRun, crankRadiusForRatio } from './model';
 import type { Problem } from '../../src/shared/learning/types';
@@ -35,6 +36,14 @@ export function design(fixed: Omit<Shaper, 'r'>, Q: number): Answers {
 
 /** A number for a sentence: rounded, without trailing zeros (240, 21.1, 0.67). */
 export const n = (v: number, digits: number): string => String(Number(v.toFixed(digits)));
+/** α for a sentence, with the fewest decimals (one to three) from which 180° ± 2α gives the printed cutting and return angles again. */
+export const alphaText = (a: Answers): string => {
+  for (let digits = 1; digits < 3; digits++) {
+    const shown = Number(a.alpha.toFixed(digits));
+    if ((180 + 2 * shown).toFixed(1) === a.cut.toFixed(1) && (180 - 2 * shown).toFixed(1) === a.back.toFixed(1)) return String(shown);
+  }
+  return n(a.alpha, 3);
+};
 const ANGLE = { abs: 0.5 }; // an angle is accepted within half a degree
 const RATIO = 'Time ratio (cutting ÷ return)';
 const timing = (a: Answers): Problem['fields'] => [
@@ -67,7 +76,7 @@ const FIXED_P020 = { d: 230, L: 250, rod: 400, rpm: 48 }, Q_P020 = 1.25;
 export const example = solve(EXPERIMENT);
 
 function workedTiming(id: string, prompt: string, s: Shaper): Problem {
-  const a = solve(s), cut = n(a.cut, 1), back = n(a.back, 1), alpha = n(a.alpha, 1), turn = n(a.turn, 2);
+  const a = solve(s), cut = n(a.cut, 1), back = n(a.back, 1), alpha = alphaText(a), turn = n(a.turn, 2);
   return {
     id, kind: 'worked', prompt, given: givenShaper(s), slip: '', explanation: '', fields: timing(a),
     methods: [
@@ -94,7 +103,7 @@ function workedTiming(id: string, prompt: string, s: Shaper): Problem {
   };
 }
 function workedDesign(id: string, prompt: string, fixed: Omit<Shaper, 'r'>, Q: number): Problem {
-  const a = design(fixed, Q), alpha = n(a.alpha, 1), cut = n(a.cut, 1), back = n(a.back, 1), turn = n(a.turn, 2), sin = n(a.k, 3);
+  const a = design(fixed, Q), alpha = alphaText(a), cut = n(a.cut, 1), back = n(a.back, 1), turn = n(a.turn, 2), sin = n(a.k, 3);
   return {
     id, kind: 'worked', prompt, given: givenDesign(fixed, Q), slip: '', explanation: '', fields: chosen(a),
     methods: [
@@ -122,7 +131,7 @@ const P012: Problem = {
   given: givenShaper(CASE_P012), fields: timing(a012),
   hint: 'Start with sin α = r / d. The cutting angle is 180° + 2α and one turn takes 60 / N seconds.',
   slip: 'Find α from sin α = r / d first. Check that the two angles add up to 360° and the two times add up to one turn.',
-  explanation: `sin α = ${n(a012.k, 2)}, so α = ${n(a012.alpha, 1)}°. The crank turns ${n(a012.cut, 1)}° on the cut and ${n(a012.back, 1)}° on the return. The rod length does not change these answers.`,
+  explanation: `sin α = ${n(a012.k, 2)}, so α = ${alphaText(a012)}°. The crank turns ${n(a012.cut, 1)}° on the cut and ${n(a012.back, 1)}° on the return. The rod length does not change these answers.`,
 };
 const P013 = workedDesign('M05-P013', 'A shaper must spend 1.5 times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.', FIXED_P013, Q_P013);
 const a014 = design(FIXED_P014, Q_P014);
@@ -131,7 +140,7 @@ const P014: Problem = {
   given: givenDesign(FIXED_P014, Q_P014), fields: chosen(a014),
   hint: 'Use α = 90° × (Q − 1) / (Q + 1) first. Then r = d × sin α.',
   slip: 'Find α from the time ratio first, then use r = d × sin α. The stroke is 2 × L × sin α.',
-  explanation: `α = ${n(a014.alpha, 1)}°, so the crank turns ${n(a014.cut, 1)}° on the cut and ${n(a014.back, 1)}° on the return. The crank radius is ${n(a014.shaper.r, 1)} mm.`,
+  explanation: `α = ${alphaText(a014)}°, so the crank turns ${n(a014.cut, 1)}° on the cut and ${n(a014.back, 1)}° on the return. The crank radius is ${n(a014.shaper.r, 1)} mm.`,
 };
 export const solved: readonly Problem[] = [P011, P012, P013, P014];
 
@@ -178,7 +187,7 @@ export const items: readonly Problem[] = [
   item('M05-P018', 'LO2', 'Find the cutting and return angles of the crank, the two times, the time ratio and the stroke of this shaper.',
     timing(a018),
     'Find α from sin α = r / d first. Check that the two angles add up to 360° and the two times add up to one turn.',
-    `sin α = ${n(a018.k, 2)}, so α = ${n(a018.alpha, 1)}°. The crank turns ${n(a018.cut, 1)}° on the cut and ${n(a018.back, 1)}° on the return, so the time ratio is ${n(a018.ratio, 2)}.`,
+    `sin α = ${n(a018.k, 2)}, so α = ${alphaText(a018)}°. The crank turns ${n(a018.cut, 1)}° on the cut and ${n(a018.back, 1)}° on the return, so the time ratio is ${n(a018.ratio, 2)}.`,
     { given: givenShaper(CASE_P018) }),
   item('M05-P019', 'LO2', `The crank radius of a shaper is changed from ${EXPERIMENT.r} mm to ${LONG_R} mm. The fixed pivots stay ${EXPERIMENT.d} mm apart and the lever stays ${EXPERIMENT.L} mm long. What happens to the time ratio and the stroke?`,
     [choice('longer', 'What happens', LONGER, longerKey)],
@@ -187,7 +196,7 @@ export const items: readonly Problem[] = [
   item('M05-P020', 'LO2', 'A shaper must spend 1.25 times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.',
     chosen(a020),
     'Find α from the time ratio first, then use r = d × sin α. The stroke is 2 × L × sin α.',
-    `α = ${n(a020.alpha, 1)}°, so the crank turns ${n(a020.cut, 1)}° on the cut and ${n(a020.back, 1)}° on the return. The crank radius is ${n(a020.shaper.r, 1)} mm.`,
+    `α = ${alphaText(a020)}°, so the crank turns ${n(a020.cut, 1)}° on the cut and ${n(a020.back, 1)}° on the return. The crank radius is ${n(a020.shaper.r, 1)} mm.`,
     { given: givenDesign(FIXED_P020, Q_P020) }),
 ];
 
