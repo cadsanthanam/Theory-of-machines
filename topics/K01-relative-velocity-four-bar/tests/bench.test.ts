@@ -5,11 +5,16 @@ import { bench } from '../bench';
 import { lesson } from '../lesson';
 import { trace } from '../../../src/shared/plant/bench/spec';
 import { project } from '../../../src/shared/plant/bench/Plate';
-it('uses the independent chapter reference for the station finding', () => {
-  const s = bench();
-  expect([s.outcome, ...s.why].join(' ')).toContain('0.43 m/s');
-  expect(lesson.concepts.length).toBe(7);
+import reference from './reference.json';
+// The station finding against the reference: the greatest rocker-end speed K01-F10 (0.4265 m/s at 354.52 degrees, 10 rad/s), the crank pin's
+// 0.30 m/s (K01-F1) and the two rocker stops of the chapter reference output (48.19 and 240.00 degrees). The bench prints m/s to two decimals.
+it.each([[0, 10], [1, 20]] as const)('case %i (%i rad/s): the outcome and Why? give the K01-F10 peak, the pin speed and the two stops of the reference', (choice, w) => {
+  const s = bench(choice), f10 = reference.peaks.find((p) => p.id === 'K01-F10')!, pin = Math.hypot(...(reference.cases.find((c) => c.id === 'K01-F1')!.expected.vA as [number, number]));
+  expect(s.outcome).toBe('The crank pin keeps moving at ' + ((pin * w) / 10).toFixed(2) + ' m/s while the rocker end stops twice each turn.');
+  expect(s.why[0]).toBe('At its fastest B reaches ' + ((f10.speed * w) / 10).toFixed(2) + ' m/s at ' + Math.round((f10.thetaRad * 180) / Math.PI) + '° of crank turn.');
+  expect(s.why[1]).toBe('The crank and coupler line up at ' + Math.round(48.19) + '° and ' + Math.round(240.0) + '°.');
 });
+it('the lesson has the seven Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(7); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {
   const s = bench(choice);
   expect(s.stops[0]).toBeGreaterThan(0);
