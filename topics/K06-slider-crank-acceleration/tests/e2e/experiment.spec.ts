@@ -53,7 +53,8 @@ test('K06 dragging the crank pin turns the crank, and Play runs in slow motion 1
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]!, o[1]! - r, { steps: 6 });
   await page.mouse.up();
-  expect(Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/20 of real speed');
