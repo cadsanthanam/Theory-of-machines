@@ -7,13 +7,15 @@ Draft topic, preview only. A passing test here is not a qualification result; th
 | File | What it checks |
 |---|---|
 | `model.test.ts` | `model.ts` against the independent rows in `reference-csl.json` (F-C0 to F-C5, F-C8), closure residuals, phase labels, rejected inputs, the pilot preset |
-| `content.test.ts` | every marked answer in `content.ts` and every example sentence in `lesson.ts` against `content-reference.json`; marking of right answers and typical slips; the objective map; the copy rules |
+| `content.test.ts` | every marked answer in `content.ts` and every example sentence in `lesson.ts` against `content-reference.json`; marking of right answers and typical slips; the objective map; the copy rules; choice questions that do not repeat the reading text |
+| `content-statements.test.ts` | every number in every worked step and explanation; every printed sum reworked from its printed numbers; every formula statement in the text evaluated for two reference cases; wrong signs and inverted formulas are caught |
+| `reading.test.tsx` | the Concepts page rendered to static markup: "Think first" before the ideas that answer it, and the crank pin B labelled at both turn-back positions |
 | `geometry.test.ts`, `shaper-view.test.ts`, `part-looks.test.ts`, `parts-store.test.ts`, `what-if.test.ts` | the Plant station's code-built parts, camera, looks, shared session and the 81 what-if cases |
 
 ## Independent references
 
 - `reference-csl.json`: cross-check rows for the model, computed in Python and recorded on branch `authoring/m05`.
-- `content-reference.mjs` and `content-reference.json`: the answers of problems M05-P011 to M05-P020. The script uses only Node built-ins and does not import the production model. Regenerate with `node topics/M05-quick-return-mechanisms/tests/content-reference.mjs > topics/M05-quick-return-mechanisms/tests/content-reference.json`; verify with the same command and `--check`. Change a given in `content.ts` and in the script together, then regenerate.
+- `content-reference.mjs` and `content-reference.json`: the answers of problems M05-P011 to M05-P020, and the stroke of the Experiment's shaper with the rail at three heights. The script uses only Node built-ins and does not import the production model. Regenerate with `node topics/M05-quick-return-mechanisms/tests/content-reference.mjs > topics/M05-quick-return-mechanisms/tests/content-reference.json`; verify with the same command and `--check`. Change a given in `content.ts` and in the script together, then regenerate.
 
 Both are independent calculations, not human review.
 
