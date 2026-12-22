@@ -10,7 +10,7 @@ const mode=(JSON.parse(readFileSync('dist/build-info.json','utf8')) as {mode:str
 const base='/Theory-of-machines/#/';
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const included=(ids:string[])=>ids.filter(id=>!EXCLUDED_TOPICS.includes(id));
-const mechanisms=included(['M01','M02','M03','M04','M05','M06','M07','M08']),kinematics=included(['K01','K02','K03','K04','K05','K06','K07']),gears=included(['G01','G02','G05','G07']);
+const mechanisms=included(['M01','M02','M03','M04','M05','M06','M07','M08']),kinematics=included(['K01','K02','K03','K04','K05','K06','K07']),gears=included(['G01','G02','G03','G04','G05','G06','G07']);
 
 // Runs in the page: opens everything the page offers and returns every distinct line of text and accessible name seen on the way.
 async function openAndRead():Promise<{lines:string[]}>{
@@ -23,7 +23,11 @@ async function openAndRead():Promise<{lines:string[]}>{
  const read=()=>{
   const add=(t:string|null|undefined)=>{for(const l of (t??'').split('\n'))if(l.trim())lines.add(l.trim());};
   for(const root of [main,...document.querySelectorAll<HTMLElement>('dialog[open]')]){
+   // Drawings are read text by text below. Firefox runs the texts of one drawing together in innerText ("P" and "126.00 mm" read as "P126.00 mm"), so they are hidden for this one reading.
+   const drawings=[...root.querySelectorAll<SVGSVGElement>('svg')],was=drawings.map(d=>d.style.visibility);
+   for(const d of drawings)d.style.visibility='hidden';
    add(root.innerText);
+   drawings.forEach((d,i)=>{d.style.visibility=was[i]??'';});
    for(const e of root.querySelectorAll('*')){
     for(const a of ['aria-label','title','alt','placeholder','aria-description','aria-valuetext','aria-roledescription'])add(e.getAttribute(a));
     if(e.matches('option,optgroup,svg title,svg desc,svg text'))add(e.textContent);

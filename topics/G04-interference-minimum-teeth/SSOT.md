@@ -60,8 +60,8 @@ Always round up. Then the wheel must be whole: the smallest whole pair is found 
 
 | Status | Code | When |
 |---|---|---|
-| `valid` | `wheel-tip-interference`, `pinion-tip-interference` | excess above 10⁻⁹ module; class `interference` |
-| `valid` | `interference-at-limit` | largest excess within 10⁻⁹ module of zero; class `limit` |
+| `valid` | `wheel-tip-interference`, `pinion-tip-interference` | tip crossing more than 10⁻⁹ module past the interference point; class `interference` |
+| `valid` | `interference-at-limit` | the furthest tip crossing within 10⁻⁹ module of its interference point; class `limit` |
 | `valid` | `rack-tip-interference` | **new here**: the same for `checkRack` |
 | `valid` | `no-whole-pair-in-range` | **new here**: a limit exists, but no whole pair up to 500 teeth has the ratio |
 | `infeasible` | `wheel-teeth-not-whole` | the ratio needs a fraction of a tooth; gives the next pair that works |
@@ -69,7 +69,7 @@ Always round up. Then the wheel must be whole: the smallest whole pair is found 
 | `invalid-input` | `gear-ratio-below-one`, `gear-ratio-not-finite`, and the pair codes of G02 | as named |
 | `invalid-input` | `pinion-teeth-not-finite`, `-not-integer`, `-out-of-range` | **new here**: the field is `pinionTeeth`, not z1 |
 
-With interference the contact ratio is withheld as in G03. `checkPair` also returns `classification`, `contactRatio` and `contactClassification`. The band of G03 is along the line of action and this one along a radius, so within a few 10⁻⁹ of a module a pair can be `limit` here while G03 already withholds its contact ratio.
+With interference the contact ratio is withheld as in G03. `checkPair` also returns `classification`, `contactRatio` and `contactClassification`. For a pair the band is measured along the line of action, on the same lengths as in G03, so the two topics always agree on whether there is interference. For a rack, which G03 does not treat, it is measured along a radius.
 
 ### 2.5 Run contract (master S2)
 
@@ -93,14 +93,14 @@ The plan proposed a choice between a pair mode and a ratio mode. Here the mode b
 | G04-A002 How few teeth? | Guesses the smallest pinion for 5:2; changes ratio, angle, addendum; tries the rack | The pair, or the reason why there is no whole wheel; the formula's answer behind a button; the rack with its tip line |
 | G04-A003 A pair that works | Repairs 12 and 30 teeth, ratio kept | Three repairs, each ticked with its cost; another module does not help; a contact ratio below 1 as a second failure |
 
-**What the drawing shows.** The drawn flank is a true involute outside the base circle and a simple line below it. No undercut tooth is drawn, and the page says so beside the picture. A drawn overlap marks interference, not a cut.
+**What the drawing shows.** The drawn flank is a true involute outside the base circle and a simple line below it. No undercut tooth is drawn, and the page says so beside the picture. A drawn overlap marks interference, not a cut. A tip past the end has a red ring and the words "too far", so colour is not the only sign. When a real pinion would be undercut by a rack-shaped cutter as high as the wheel’s addendum, the note beside the picture says so.
 
 | State | Learner sentence |
 |---|---|
 | Clear | "No interference." and "The wheel’s tip circle clears its limit by 0.92 mm." |
 | Limit | "The tip passes exactly through the interference point. This is the largest addendum this pair allows." |
 | Interference | "Interference. The wheel’s tips reach too far. These teeth would dig in."; the contact ratio is "Not defined" |
-| No whole wheel | "15 teeth cannot make 5:2 with a whole wheel. The next pair that works is 16 and 40."; the previous pair stays, labelled |
+| No whole wheel | "15 teeth cannot make 5:2 with a whole wheel. The next pair that works is 16 and 40."; the previous pair stays, labelled. "That works" is said only when the next pair also has a contact ratio above 1 |
 | Bad entry | A message at the field; the previous pair stays, labelled |
 
 ### 3.3 Solved problems
@@ -153,7 +153,7 @@ Expected values come from `chapters/CH03-gears/reference/ch03_reference.py`, nev
 
 Codes without a chapter fixture have their own tests in `tests/model.test.ts`. Numbers of sections 3.3 and 3.4 are checked against `tests/content-reference.json`.
 
-**Checks still missing:** independent review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
+**Checks still missing:** faculty review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
 
 ## 6. Readiness and open questions
 
@@ -168,4 +168,4 @@ Codes without a chapter fixture have their own tests in `tests/model.test.ts`. N
 
 Open for faculty: FG-1 (symbols), FG-2 (20° full depth), FG-4 (form of the minimum-teeth formula, and whether 17 or 18 is taught), FG-5 (how much undercutting and profile shift), FG-9 and FG-10 (all numbers and sentences), FG-12 (wording), FG-14 (rounding in answers), FG-15 (the wrong ideas). Open for the owner: OG-2 (no station in this pass), OG-9 (student test), and admission of G04 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; mesh and cutting kept apart; three-activity Experiment with a rack; preview build of six sections.
+**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; mesh and cutting kept apart; three-activity Experiment with a rack; preview build of six sections. After an independent development review the same day: class of a pair measured as in G03; rack tip marked; wording, conditions and replies repaired. That review is not a source review or a faculty approval.
