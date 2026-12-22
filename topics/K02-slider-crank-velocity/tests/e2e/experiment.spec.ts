@@ -68,7 +68,7 @@ test('K02 Collect the arrows at 75 degrees: a pure translation into a closed tri
   const len = (s: [number, number], t: [number, number]) => Math.hypot(t[0] - s[0], t[1] - s[1]);
   const lenA = len(await pair(page, 'vA', 'data-start'), await pair(page, 'vA', 'data-tip')), lenBA = len(await pair(page, 'vBA', 'data-start'), await pair(page, 'vBA', 'data-tip'));
   await page.getByTestId('vel-collect').click();
-  await expect(page.getByTestId('vel-observation')).toHaveText("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
+  await expect(page.getByTestId('vel-observation')).toHaveText("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The pin's side and the rod's side meet at 91°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side.");
   const pole = await pair(page, 'vA', 'data-start');
   expect(near(await pair(page, 'vB', 'data-start'), pole)).toBe(true);
   expect(near(await pair(page, 'vBA', 'data-start'), await pair(page, 'vA', 'data-tip'))).toBe(true);

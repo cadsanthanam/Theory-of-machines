@@ -22,7 +22,7 @@ it('diagnoses rpm conversion separately from a wrong direction', () => {
   const p = first[0]!;
   const cue = (v: string[]) => feedback(p.fields, v, markAll(v, p.fields), p.slip);
   expect(cue(['10.8', '2'])).toContain('rev/min');
-  expect(cue(['1.131', '0'])).toContain('positive direction');
+  expect(cue(['1.131', '0'])).toContain('at right angles to the crank');
 });
 it('distinguishes a rank loss from distinct parallel centre lines', () => {
   const change = fourBarCentres([40, 100, 60, 120], Math.PI, 10);

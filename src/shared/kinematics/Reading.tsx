@@ -18,7 +18,17 @@ export type Lesson = {
   options: string[];
   key: number;
   reason: string;
+  /** What each quiz option gets wrong, in the order of `options`; the entry of the right option is empty. */
+  feedback?: readonly string[];
 };
+/** Shown for a wrong quiz option whose lesson has no text of its own for it. */
+export const NEUTRAL_RETRY = 'Look at the picture of your choice again, then try another answer.';
+/** The status line under the quiz: the reason for the right answer, or what the chosen option gets wrong. */
+export function quizReply(l: Pick<Lesson, 'key' | 'reason' | 'feedback'>, pick: number | undefined): string {
+  if (pick === undefined) return 'Try any answer. This is unmarked.';
+  if (pick === l.key) return 'Correct. ' + l.reason;
+  return 'Try again. ' + (l.feedback?.[pick] || NEUTRAL_RETRY);
+}
 export const walk = ['K02', 'K01', 'K03', 'K04', 'K06', 'K05', 'K07'] as const;
 export function CheckArrow({ lesson: l, station }: { lesson: Lesson; station: Spec }) {
   const [pick, choose] = useState<number>();
@@ -33,13 +43,7 @@ export function CheckArrow({ lesson: l, station }: { lesson: Lesson; station: Sp
           </button>
         ))}
       </div>
-      <p role="status">
-        {pick === undefined
-          ? 'Try any answer. This is unmarked.'
-          : pick === l.key
-            ? 'Correct. ' + l.reason
-            : 'Try again. ' + l.trap}
-      </p>
+      <p role="status">{quizReply(l, pick)}</p>
     </div>
   );
 }

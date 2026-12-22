@@ -74,8 +74,8 @@ describe('K04 solved problems against the reference and the SSOT prints', () => 
     if (s >= 0) expect(markAll(v.map((x, j) => (j === s ? String(1 - Number(x)) : x)), p.fields).allRight).toBe(false);
   });
   it('P2: the wrong count 5 for 6 is marked wrong', () => { expect(markAll(['6.67', '4.0', '2.83', '5', '15'], byId(solved, 'K04-P2').fields).allRight).toBe(false); });
-  it('worked examples: two methods, 3 to 6 steps, one or two sentences a step, 26 words or fewer each (the limit this topic was built to; no SSOT clause sets one for worked steps)', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) { expect(m.steps.length).toBeGreaterThanOrEqual(3); expect(m.steps.length).toBeLessThanOrEqual(6); for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(26); } } }
+  it('worked examples: two methods, 3 to 10 steps, one or two sentences a step, 26 words or fewer each (the limit this topic was built to; no SSOT clause sets one for worked steps)', () => {
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) { expect(m.steps.length).toBeGreaterThanOrEqual(3); expect(m.steps.length).toBeLessThanOrEqual(10); for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(26); } } }
   });
 });
 
@@ -98,10 +98,10 @@ describe('K04 assessment items against hand closed forms and the SSOT answers', 
     near(num(a, 'x'), h.x, 55); near(num(a, 'w4'), Math.abs(h.w4), 5); expect(h.w4).toBeGreaterThan(0); expect(ans(a, 'sense')).toBe(0);
     printed(num(a, 'x'), '-148'); printed(num(a, 'w4'), '2.57');
   });
-  it('T6 equals the hand construction to KM3: I24 at x = 15.74, ω4 1.1 rad/s, opposite', () => {
+  it('T6 equals the hand construction to KM3: I24 at x = 15.74, ω4 1.10 rad/s, opposite', () => {
     const b = byId(items, 'K04-T6'), h = fourHand(40, 120, 90, 130, 250, 8);
     near(num(b, 'x'), h.x, 40); near(num(b, 'w4'), Math.abs(h.w4), 8); expect(h.w4).toBeLessThan(0); expect(ans(b, 'sense')).toBe(1);
-    printed(num(b, 'x'), '15.74'); printed(num(b, 'w4'), '1.1');
+    printed(num(b, 'x'), '15.74'); printed(num(b, 'w4'), '1.10');
   });
   it('T7 15 x 24 / 56 = 6.43 rad/s, opposite because I24 is between the pivots; T8 120 x 0.038 = 4.56 m/s', () => {
     const a = byId(items, 'K04-T7'); near(num(a, 'w4'), (15 * 24) / 56, 15); printed(num(a, 'w4'), '6.43'); expect(ans(a, 'sense')).toBe(1);

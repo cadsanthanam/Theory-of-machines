@@ -26,9 +26,9 @@ const make = (k: Kit): BuildSpec => {
     </>,
     arrows: () => [],
     describe: (c) => describeItems(c, k),
-    readouts: (c) => { const w = readings(c, k); return w ? [{ key: 'build-w3', label: 'Rod, from your point', text: `${w.omega3.toFixed(2)} rad/s, ${w.sense}` }] : null; },
-    equations: <>ω<sub>3</sub> = v<sub>A</sub> / AI, where I is the rod's still point.</>,
-    facts: <>Links: crank {ENGINE.r} mm, rod {ENGINE.l} mm, in line. Crank speed {ENGINE.omega} rad/s counter-clockwise, crank at {k.deg}°. At 90° the lines are parallel and the rod is not turning.</>,
+    readouts: (c) => { const w = readings(c, k); return w ? [{ key: 'build-w3', label: 'Rod, from your point', text: `${w.omega3.toFixed(2)} rad/s, ${w.sense === 'clockwise' ? 'clockwise' : 'anticlockwise'}` }] : null; },
+    equations: <>ω<sub>3</sub> = v<sub>A</sub> / AI, where I is the rod's still point (its instantaneous centre).</>,
+    facts: <>Links: crank {ENGINE.r} mm, rod {ENGINE.l} mm, in line. Crank speed {ENGINE.omega} rad/s anticlockwise, crank at {k.deg}°. At 90° the lines are parallel and the rod is not turning.</>,
     stepLabel: 'Activity 2 of 3', badge: badge(ENGINE.omega), note: speedNote(ENGINE.omega), diagramTitle: 'Construction on the rig',
     ariaStage: (items) => `Slider-crank with the crank at ${k.deg} degrees, and the lines you are drawing over it. ${items}`,
     doneCaption: DONE_CAPTION, refusal: refusalFor(k), farSentence: 'The crossing point is off the page, so this point is far from the model.', letterPx: 80

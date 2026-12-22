@@ -49,13 +49,13 @@ export function TryWheel({ onNext }: { onNext: () => void }) {
         <line x1={contact[0]} y1={contact[1]} x2={side[0]} y2={side[1]} stroke="var(--text)" strokeWidth={1.5 * u} strokeDasharray={`${5 * u} ${4 * u}`} />
         <line x1={contact[0]} y1={contact[1]} x2={top[0]} y2={top[1]} stroke="var(--text)" strokeWidth={1.5 * u} strokeDasharray={`${5 * u} ${4 * u}`} />
         {[contact, side, top].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill="var(--text)" />)}
-        <Arrow at={side} vec={vSide} scale={scale} kind="v" base="v" sub="P" pxPerUnit={px} labelAt="tip" />
-        <Arrow at={top} vec={vTop} scale={scale} kind="v" base="v" sub="Q" pxPerUnit={px} labelAt="mid" />
-        <Arrow at={contact} vec={[0, 0]} scale={scale} kind="v" base="v" sub="I" pxPerUnit={px} />
+        <Arrow at={side} vec={vSide} scale={scale} kind="v" base="v" sub="S" pxPerUnit={px} labelAt="tip" />
+        <Arrow at={top} vec={vTop} scale={scale} kind="v" base="v" sub="T" pxPerUnit={px} labelAt="mid" />
+        <Arrow at={contact} vec={[0, 0]} scale={scale} kind="v" base="v" sub="P" pxPerUnit={px} />
         {label(`${w.side.distance.toFixed(3)} m`, mid(contact, side), -28, 12)}
         {label(`${w.top.distance.toFixed(3)} m`, mid(contact, top), -44, 4)}
-        {label('contact point', contact, 0, 22)}
-        {label('P', side, 12, -10)}{label('Q', top, -12, -8)}
+        {label('contact point P', contact, 0, 22)}
+        {label('S', side, 12, -10)}{label('T', top, -12, -8)}
       </g> : null}
       <ScaleBar at={[STAGE_W.x + 10, -228]} scale={scale} unit="m/s" pxPerUnit={px} />
     </svg>
@@ -72,10 +72,10 @@ export function TryWheel({ onNext }: { onNext: () => void }) {
     </div>
     <details className="vel-more"><summary>More</summary><div className="vel-more-body">
       <dl className="vel-numbers" data-testid="vel-numbers" aria-label="Speeds of four points of the wheel">
-        <div><dt>Contact point</dt><dd data-testid="vel-contact">{formatSpeed(w.contact.speed)} m/s</dd></div>
+        <div><dt>Contact point P</dt><dd data-testid="vel-contact">{formatSpeed(w.contact.speed)} m/s</dd></div>
         <div><dt>Centre</dt><dd data-testid="vel-centre">{formatSpeed(w.centre)} m/s</dd></div>
-        <div><dt>Rim point level with the centre</dt><dd data-testid="vel-side">{formatSpeed(w.side.speed)} m/s</dd></div>
-        <div><dt>Top of the wheel</dt><dd data-testid="vel-top">{formatSpeed(w.top.speed)} m/s</dd></div>
+        <div><dt>Rim point S, level with the centre</dt><dd data-testid="vel-side">{formatSpeed(w.side.speed)} m/s</dd></div>
+        <div><dt>Top of the wheel, T</dt><dd data-testid="vel-top">{formatSpeed(w.top.speed)} m/s</dd></div>
       </dl>
       <p data-testid="vel-equation">Speed of a point = ω × its distance from the contact point, at right angles to the line joining them.</p>
       <p data-testid="vel-hidden">Wheel radius {R} mm, centre moving at {WHEEL_V} m/s, so it turns at {w.omega} rad/s. It rolls without slipping. The wheel has turned {phi}°.</p>

@@ -86,11 +86,11 @@ export function TrySlider() {
         <div><dt>Piston position from the crank shaft</dt><dd>{v.xMm === undefined ? 'no value' : v.xMm.toFixed(1) + ' mm'}</dd></div>
         <div><dt>Speed of the crank pin</dt><dd>{formatSpeed(lengthOf(vA))} m/s</dd></div>
         <div><dt>Speed of the piston (negative toward the crank shaft)</dt><dd data-testid="vel-v">{v.vB ? signed(v.vB[0]) + ' m/s' : 'no value'}</dd></div>
-        <div><dt>Turning rate of the rod (counter-clockwise +)</dt><dd data-testid="vel-w3">{signed(v.omega3)}{v.omega3 === undefined ? '' : ' rad/s'}</dd></div>
+        <div><dt>Turning rate of the rod (anticlockwise +)</dt><dd data-testid="vel-w3">{signed(v.omega3)}{v.omega3 === undefined ? '' : ' rad/s'}</dd></div>
       </dl>
       <p data-testid="vel-equation">v<sub>B</sub> = v<sub>A</sub> + v<sub>BA</sub>, and v<sub>BA</sub> is at right angles to the rod.</p>
       <p data-testid="vel-om">{OM === null ? '' : `Piston speed = ω × OM, where M is where the rod's line meets the line through O at right angles to the stroke. Here OM = ${OM.toFixed(1)} mm.`}</p>
-      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {L_MM} mm, in line. Crank speed {OMEGA} rad/s counter-clockwise (about 955 rev/min). Angle measured from the extended stop.</p>
+      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {L_MM} mm, in line. Crank speed {OMEGA} rad/s anticlockwise (about 955 rev/min). Angle measured from the extended stop.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;
