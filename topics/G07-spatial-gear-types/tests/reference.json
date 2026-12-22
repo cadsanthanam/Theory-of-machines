@@ -1,0 +1,665 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G07, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G07-A1",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Two shafts side by side",
+   "inputs": {
+    "axis1": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    },
+    "axis2": {
+     "point_m": [
+      0.12,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "parallel",
+    "diagnostics": [],
+    "outputs": {
+     "shaftDistance_m": 0.12
+    }
+   },
+   "methods": [
+    "A: cross product and scalar triple product",
+    "B: closest approach of the two lines (distances compared, not only the family)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-A2",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Two shafts that meet at a right angle",
+   "inputs": {
+    "axis1": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    },
+    "axis2": {
+     "point_m": [
+      0,
+      0,
+      0.05
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "shaftDistance_m": 0.0
+    }
+   },
+   "methods": [
+    "A: cross product and scalar triple product",
+    "B: closest approach of the two lines (distances compared, not only the family)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-A3",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Two shafts that cross at a right angle without meeting",
+   "inputs": {
+    "axis1": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    },
+    "axis2": {
+     "point_m": [
+      0,
+      0.16,
+      0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "skew",
+    "diagnostics": [],
+    "outputs": {
+     "shaftDistance_m": 0.16
+    }
+   },
+   "methods": [
+    "A: cross product and scalar triple product",
+    "B: closest approach of the two lines (distances compared, not only the family)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-A4",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Two shafts that meet at 75 degrees",
+   "inputs": {
+    "axis1": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    "axis2": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0.25881904510252074,
+      0.9659258262890683,
+      0
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "shaftDistance_m": 0.0
+    }
+   },
+   "methods": [
+    "A: cross product and scalar triple product",
+    "B: closest approach of the two lines (distances compared, not only the family)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-A5",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Two parallel shafts given by points that are not opposite each other",
+   "inputs": {
+    "axis1": {
+     "point_m": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      0,
+      2
+     ]
+    },
+    "axis2": {
+     "point_m": [
+      0.09,
+      0.12,
+      0.4
+     ],
+     "direction": [
+      0,
+      0,
+      -1
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "parallel",
+    "diagnostics": [],
+    "outputs": {
+     "shaftDistance_m": 0.15
+    }
+   },
+   "methods": [
+    "A: cross product and scalar triple product",
+    "B: closest approach of the two lines (distances compared, not only the family)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F1",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Helical pair on parallel shafts: helix angle for a required centre distance",
+   "inputs": {
+    "normalModule_m": 0.003,
+    "z1": 22,
+    "z2": 55,
+    "centreDistance_m": 0.12,
+    "omega1_rad_s": 115.19173063162575
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "parallel",
+    "diagnostics": [],
+    "outputs": {
+     "helixAngle_rad": 0.2747243978341316,
+     "transverseModule_m": 0.0031168831168831164,
+     "pitchDiameter1_m": 0.06857142857142856,
+     "pitchDiameter2_m": 0.1714285714285714,
+     "axialPitch_m": 0.03474166760762503,
+     "omega2OverOmega1": -0.4,
+     "omega2_rad_s": -46.0766922526503,
+     "smallestCentreDistance_m": 0.1155,
+     "centreDistanceAt45Degrees_m": 0.16334166645409248
+    }
+   },
+   "methods": [
+    "A: cos(beta) = mn (z1 + z2) / 2a and d = mn z / cos(beta)",
+    "B: bisection on the centre distance for the helix angle",
+    "restated check: diameters and axial pitch from the transverse pitch"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-L1",
+   "topic": "G07",
+   "kind": "limit",
+   "purpose": "Helix angle zero: the helical pair becomes a spur pair",
+   "inputs": {
+    "normalModule_m": 0.003,
+    "z1": 22,
+    "z2": 55,
+    "helixAngle_rad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "spur-limit",
+    "diagnostics": [],
+    "outputs": {
+     "centreDistance_m": 0.1155,
+     "transverseModule_m": 0.003
+    }
+   },
+   "methods": [
+    "A: helical formulas at beta = 0",
+    "restated check: G01 centre distance m (z1 + z2)/2"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-I1",
+   "topic": "G07",
+   "kind": "limit",
+   "purpose": "A centre distance smaller than the spur centre distance",
+   "inputs": {
+    "normalModule_m": 0.003,
+    "z1": 22,
+    "z2": 55,
+    "centreDistance_m": 0.11
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "centre-distance-too-small"
+    ],
+    "outputs": {
+     "smallestCentreDistance_m": 0.1155
+    }
+   },
+   "methods": [
+    "cos(beta) > 1"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G07-F2",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Bevel pair: pitch cone angles",
+   "inputs": {
+    "shaftAngle_rad": 1.5707963267948966,
+    "z1": 20,
+    "z2": 48,
+    "omega1_rad_s": 75.39822368615503
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 0.4166666666666667,
+     "largestShaftAngle_rad": 2.000571758099424,
+     "pitchConeAngle1_rad": 0.39479111969976155,
+     "pitchConeAngle2_rad": 1.176005207095135,
+     "omega2Magnitude_rad_s": 31.41592653589793
+    }
+   },
+   "methods": [
+    "A: gamma1 = atan2(sin Sigma, z2/z1 + cos Sigma), gamma2 = atan2(sin Sigma, z1/z2 + cos Sigma)",
+    "B: direction of the relative angular velocity of the two shafts",
+    "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F3",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Bevel pair: pitch cone angles",
+   "inputs": {
+    "shaftAngle_rad": 1.3089969389957472,
+    "z1": 20,
+    "z2": 48,
+    "omega1_rad_s": 75.39822368615503
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 0.4166666666666667,
+     "largestShaftAngle_rad": 2.000571758099424,
+     "pitchConeAngle1_rad": 0.34846620522518923,
+     "pitchConeAngle2_rad": 0.960530733770558,
+     "omega2Magnitude_rad_s": 31.41592653589793
+    }
+   },
+   "methods": [
+    "A: gamma1 = atan2(sin Sigma, z2/z1 + cos Sigma), gamma2 = atan2(sin Sigma, z1/z2 + cos Sigma)",
+    "B: direction of the relative angular velocity of the two shafts",
+    "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F4",
+   "topic": "G07",
+   "kind": "property",
+   "purpose": "Bevel pair: pitch cone angles (equal gears at a right angle: both 45 degrees)",
+   "inputs": {
+    "shaftAngle_rad": 1.5707963267948966,
+    "z1": 30,
+    "z2": 30,
+    "omega1_rad_s": 52.35987755982988
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 1.0,
+     "largestShaftAngle_rad": 3.141592653589793,
+     "pitchConeAngle1_rad": 0.7853981633974483,
+     "pitchConeAngle2_rad": 0.7853981633974483,
+     "omega2Magnitude_rad_s": 52.35987755982988
+    }
+   },
+   "methods": [
+    "A: gamma1 = atan2(sin Sigma, z2/z1 + cos Sigma), gamma2 = atan2(sin Sigma, z1/z2 + cos Sigma)",
+    "B: direction of the relative angular velocity of the two shafts",
+    "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F6",
+   "topic": "G07",
+   "kind": "property",
+   "purpose": "Bevel pair: pitch cone angles (the larger gear drives, on a shaft angle above 90 degrees)",
+   "inputs": {
+    "shaftAngle_rad": 1.7453292519943295,
+    "z1": 48,
+    "z2": 20,
+    "omega1_rad_s": 31.41592653589793
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 2.4,
+     "largestShaftAngle_rad": 2.000571758099424,
+     "pitchConeAngle1_rad": 1.3288623786381424,
+     "pitchConeAngle2_rad": 0.4164668733561871,
+     "omega2Magnitude_rad_s": 75.39822368615503
+    }
+   },
+   "methods": [
+    "A: gamma1 = atan2(sin Sigma, z2/z1 + cos Sigma), gamma2 = atan2(sin Sigma, z1/z2 + cos Sigma)",
+    "B: direction of the relative angular velocity of the two shafts",
+    "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F7",
+   "topic": "G07",
+   "kind": "limit",
+   "purpose": "Bevel pair: pitch cone angles (the widest shaft angle the control allows for this pair)",
+   "inputs": {
+    "shaftAngle_rad": 1.9198621771937625,
+    "z1": 20,
+    "z2": 48,
+    "omega1_rad_s": 75.39822368615503
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "intersecting",
+    "diagnostics": [],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 0.4166666666666667,
+     "largestShaftAngle_rad": 2.000571758099424,
+     "pitchConeAngle1_rad": 0.42833656127871644,
+     "pitchConeAngle2_rad": 1.491525615915046,
+     "omega2Magnitude_rad_s": 31.41592653589793
+    }
+   },
+   "methods": [
+    "A: gamma1 = atan2(sin Sigma, z2/z1 + cos Sigma), gamma2 = atan2(sin Sigma, z1/z2 + cos Sigma)",
+    "B: direction of the relative angular velocity of the two shafts",
+    "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-L2",
+   "topic": "G07",
+   "kind": "limit",
+   "purpose": "A shaft angle so wide that the larger bevel gear would be an internal gear",
+   "inputs": {
+    "shaftAngle_rad": 2.007128639793479,
+    "z1": 20,
+    "z2": 48
+   },
+   "expected": {
+    "status": "unsupported",
+    "classification": null,
+    "diagnostics": [
+     "crown-or-internal-bevel-not-modelled"
+    ],
+    "outputs": {
+     "omega2OverOmega1Magnitude": 0.4166666666666667,
+     "largestShaftAngle_rad": 2.000571758099424
+    }
+   },
+   "methods": [
+    "A: atan2 form of the cone angle",
+    "restated check: shaft angle minus the other cone angle"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G07-I2",
+   "topic": "G07",
+   "kind": "invalid",
+   "purpose": "Shaft angle zero is not a bevel pair",
+   "inputs": {
+    "shaftAngle_rad": 0.0,
+    "z1": 20,
+    "z2": 48
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "shaft-angle-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G07-F0",
+   "topic": "G07",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check: 2-start worm, 40-tooth wheel",
+   "inputs": {
+    "wormStarts": 2,
+    "wheelTeeth": 40,
+    "omegaWorm_rad_s": 104.71975511965977
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "skew",
+    "diagnostics": [],
+    "outputs": {
+     "omegaWheelOverOmegaWormMagnitude": 0.05,
+     "omegaWheelMagnitude_rad_s": 5.235987755982988
+    }
+   },
+   "methods": [
+    "A: wheel speed = worm speed x starts / wheel teeth"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-F5",
+   "topic": "G07",
+   "kind": "nominal",
+   "purpose": "Worm and wheel: 3 starts, 54 teeth, axial module 5 mm, worm pitch diameter 50 mm",
+   "inputs": {
+    "wormStarts": 3,
+    "wheelTeeth": 54,
+    "omegaWorm_rad_s": 150.79644737231007,
+    "axialModule_m": 0.005,
+    "wormPitchDiameter_m": 0.05
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "skew",
+    "diagnostics": [],
+    "outputs": {
+     "omegaWheelOverOmegaWormMagnitude": 0.05555555555555555,
+     "omegaWheelMagnitude_rad_s": 8.377580409572781,
+     "axialPitch_m": 0.015707963267948967,
+     "lead_m": 0.0471238898038469,
+     "wheelPitchDiameter_m": 0.27,
+     "leadAngle_rad": 0.2914567944778671,
+     "centreDistance_m": 0.16,
+     "diameterQuotient": 10.0
+    }
+   },
+   "methods": [
+    "A: wheel speed = worm speed x starts / wheel teeth",
+    "B: axial advance of the thread, one lead per turn, equals the wheel's pitch-line travel"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G07-I3",
+   "topic": "G07",
+   "kind": "invalid",
+   "purpose": "Non-integer number of starts",
+   "inputs": {
+    "wormStarts": 2.5,
+    "wheelTeeth": 40
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "starts-not-integer"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G07-I4",
+   "topic": "G07",
+   "kind": "invalid",
+   "purpose": "Zero starts",
+   "inputs": {
+    "wormStarts": 0,
+    "wheelTeeth": 40
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "starts-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G07-I5",
+   "topic": "G07",
+   "kind": "limit",
+   "purpose": "Wheel driving the worm is outside the demonstration model",
+   "inputs": {
+    "wormStarts": 1,
+    "wheelTeeth": 40,
+    "driver": "wheel"
+   },
+   "expected": {
+    "status": "unsupported",
+    "classification": null,
+    "diagnostics": [
+     "wheel-driving-worm-not-modelled"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "scope rule of plan section 3.7"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  }
+ ]
+}
