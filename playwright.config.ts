@@ -16,7 +16,8 @@ export default defineConfig({
   testDir:'.',testMatch:['**/tests/bootstrap/e2e/**/*.spec.ts','**/tests/scaffold/e2e/**/*.spec.ts','**/tests/plant/e2e/**/*.spec.ts','**/topics/**/tests/e2e/**/*.spec.ts'],
   forbidOnly:true,retries:0,workers:2,
   outputDir:'w1-evidence/playwright-results',
-  reporter:[['list'],['json',{outputFile:'w1-evidence/browser-results.json'}]],
+  // A listing (playwright test --list) records no results, so it must not overwrite the run's report evidence.
+  reporter:process.argv.includes('--list')?[['list']]:[['list'],['json',{outputFile:'w1-evidence/browser-results.json'}]],
   use:{baseURL:origin,trace:'retain-on-failure',screenshot:'only-on-failure'},
   webServer:{command:'node scripts/serve-build.mjs',url:origin+'/',reuseExistingServer:false,timeout:15000},
   projects:[
