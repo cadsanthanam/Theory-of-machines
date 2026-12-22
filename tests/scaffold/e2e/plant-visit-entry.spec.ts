@@ -37,7 +37,7 @@ test('the Next link of every station leads to a page that exists',async({page})=
   M02:{name:'Next: Solved problems',url:/#\/lab\/M02\/solve$/},M03:{name:'Next: Solved problems',url:/#\/lab\/M03\/solve$/},
   M04:{name:'Next: Solved problems',url:/#\/lab\/M04\/solve$/},M05:{name:'Next: Solved problems',url:/#\/lab\/M05\/solve$/},
   M06:{name:'Next: Solved problems',url:/#\/lab\/M06\/solve$/},M07:{name:'Next: Station 8',url:/#\/lab\/M08\/experiment\?sub=plant$/},
-  M08:{name:'Back to all stations',url:/#\/plant$/},
+  M08:{name:'Next: Solved problems',url:/#\/lab\/M08\/solve$/},
  };
  for(const [id,exit] of Object.entries(exits)){
   await page.goto(base+`lab/${id}/experiment?sub=plant`);
@@ -47,7 +47,7 @@ test('the Next link of every station leads to a page that exists',async({page})=
   await next.click();
   await expect(page).toHaveURL(exit.url);
   await expect(page.getByRole('heading',{name:'Draft: not written yet'})).toHaveCount(0);
-  if(id==='M08')await expect(page.getByRole('heading',{name:'Visit the plant'})).toBeVisible();
+  if(exit.name==='Back to all stations')await expect(page.getByRole('heading',{name:'Visit the plant'})).toBeVisible();
   else if(exit.name.startsWith('Next: Station'))await expect(page.getByTestId('plant-station')).toBeVisible();
  }
 });

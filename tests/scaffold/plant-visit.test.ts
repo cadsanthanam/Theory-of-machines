@@ -31,7 +31,7 @@ describe('plant visit stations',()=>{
       // In preview the next station is open; in production no station is offered, so the exit falls back to the map.
       expect(stationExit(id)).toEqual(preview?{label:`Next: Station ${n}`,path:`/lab/M0${n}/experiment?sub=plant`}:{label:'Back to all stations',path:plantMapPath});
     }
-    expect(stationExit('M08')).toEqual({label:'Back to all stations',path:plantMapPath});
+    expect(stationExit('M08')).toEqual({label:'Next: Solved problems',path:'/lab/M08/solve'});
     // Every exit is one of three kinds: a written Solved problems page, a station, or the station map.
     for(const s of plantStations){
       const id=s.topicId!,path=stationExit(id).path;
