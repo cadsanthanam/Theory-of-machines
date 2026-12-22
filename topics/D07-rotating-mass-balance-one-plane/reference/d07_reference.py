@@ -541,7 +541,7 @@ out("largest speed for 50 N: omega rad/s (full); rev/min (full; 4 s.f.)", f"{ful
 
 # ----------------------------------------------------------------------------------
 head("5. ASSESSMENT ITEMS D07-P101 TO D07-P108 (fixtures D07-F32 to D07-F39)")
-RT = 0.01
+RT = 0.005                      # learner rtol, SSOT 3.6 (plan CY-14: 0.5 percent)
 P101 = [(0.6, 0.110, 25.0), (0.45, 0.140, 150.0), (0.8, 0.075, 290.0)]
 a1 = report("P101 (LO1): three masses, find |U| and its angle", P101)
 e_size, e_ang = a1["size"] * 1000, ang360(a1["ang"])
@@ -613,7 +613,7 @@ N6 = w6 / RPM
 N6b = 1000.0 * math.sqrt(200.0 / ((1000 * RPM) ** 2 * 0.018))
 note("D07 P106 speed for a force", "cart, ratio", N6, N6b, N6)
 out("omega rad/s (full); rev/min (full; 4 s.f.)", f"{full(w6)}; {full(N6)}; {fig(N6, 4)}")
-slip("P106", "printed answer 1010 rev/min accepted (atol 0.5, rtol 0.01)", accept(1010.0, N6, RT, 0.5))
+slip("P106", "printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005)", accept(1010.0, N6, RT, 0.5))
 slip("P106", "omega in rad/s given as rev/min (105 rev/min)", accept(w6, N6, RT, 0.5))
 slip("P106", "force taken as omega |U| (no square)", accept((200.0 / 0.018) / RPM, N6, RT, 0.5))
 slip("P106", "|U| kept in kg mm (rev/min)", accept(math.sqrt(200.0 / 18.0) / RPM, N6, RT, 0.5))

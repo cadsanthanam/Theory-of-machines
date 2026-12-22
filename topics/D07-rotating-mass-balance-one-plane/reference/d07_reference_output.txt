@@ -336,7 +336,7 @@ P108 (LO4): |U| = 12 kg mm, heavy side level with the axis at the right (3 o'clo
   P105: printed answers 216 N and 24.0 N accepted            accepted
   P105: force in proportion to speed: 144 N                  rejected
   P105: force in proportion to speed: 48 N                   rejected
-  P106: printed answer 1010 rev/min accepted (atol 0.5, rtol 0.01) accepted
+  P106: printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005) accepted
   P106: omega in rad/s given as rev/min (105 rev/min)        rejected
   P106: force taken as omega |U| (no square)                 rejected
   P106: |U| kept in kg mm (rev/min)                          rejected
