@@ -113,7 +113,9 @@ describe('M02 marking', () => {
       p.fields.forEach((f, i) => {
         const values = rightValues(p).map((v, k) => (k !== i ? v : f.kind === 'number' ? String(f.expected + 1) : String((f.answer + 1) % f.options.length)));
         const said = adviceFor(p, markAll(values, p.fields));
-        expect(said).toBe(`Not yet. ${f.label}: ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
+        // A label that is itself a question keeps its question mark and gets no colon after it.
+        expect(said).toBe(`Not yet. ${f.label}${/\?$/.test(f.label) ? '' : ':'} ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
+        expect(said).not.toMatch(/[?.!:]:/);
         if (f.kind === 'choice') expect(said).not.toContain(f.options[f.answer]!);
       });
       const typed = rightValues(p).map((v, k) => (k === 0 ? 'four' : v));
@@ -134,6 +136,11 @@ describe('M02 marking', () => {
   });
   it('an assessment hint does not say which kind a joint of the question is: sorting the joints is the task', () => {
     for (const p of items) expect(p.hint, p.id).not.toMatch(/\b(is|are) (a|an|the|its own)? ?(contact|slide|pin) joints?\b|\bown (slide|pin|contact) joint\b/i);
+  });
+  it('feedback on a choice whose label is a question reads as two sentences, with no colon after the question mark', () => {
+    const p = solved.find((x) => x.id === 'M02-P007')!, i = p.fields.findIndex((f) => f.id === 'free'), f = p.fields[i]!;
+    const values = rightValues(p).map((v, k) => (k === i && f.kind === 'choice' ? String((f.answer + 1) % f.options.length) : v));
+    expect(adviceFor(p, markAll(values, p.fields))).toBe('Not yet. Which part can move? The track keeps the centre of the disk at one height. Ask what that does to the arm.');
   });
   it('a hint or a slip never states the mobility or the full count of its own problem', () => {
     for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips)]) {
@@ -225,6 +232,13 @@ describe('M02 lesson drawings', () => {
     expect(nose && nose.kind === 'disk' && touch && touch.kind === 'touch' && Math.hypot(touch.p[0] - nose.c[0], touch.p[1] - nose.c[1])).toBeCloseTo(nose && nose.kind === 'disk' ? nose.r : -1, 9);
     expect(s.shapes.filter((x) => x.kind === 'foot' || x.kind === 'bar')).toHaveLength(0);
     expect(items.find((p) => p.caseId === 'F19')!.prompt).toContain('rounded nose');
+    // The nose is no taller than its block, sits on the block's end face, and stays clear of the guide the blocks stand on.
+    const block = s.shapes.find((x) => x.kind === 'block' && x.body === 1);
+    if (!nose || nose.kind !== 'disk' || !block || block.kind !== 'block') throw new Error('nose and block expected');
+    expect(nose.r).toBeLessThanOrEqual(block.h / 2);
+    expect(nose.c[1]).toBeCloseTo(block.c[1], 9);
+    expect(nose.c[0]).toBeCloseTo(block.c[0] + block.w / 2, 9);
+    for (const t of s.shapes) if (t.kind === 'track') expect(Math.min(t.a[1], t.b[1])).toBeLessThanOrEqual(nose.c[1] - nose.r);
   });
   it('the words under a drawing list every joint with the parts it joins, and a part with no joint', () => {
     expect(sketchFor('F03').words).toEqual(['Pin A joins the frame and the left bar.', 'Pin B joins the frame and the right bar.', 'Pin C joins the left bar, the right bar and the third bar.']);

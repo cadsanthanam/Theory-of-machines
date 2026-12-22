@@ -32,14 +32,16 @@ export function resetProblems(): void { session.clear(); current = 0; }
 const sameAnswer = (a: string, b: string) => a.trim() === b.trim();
 const WORD: Record<Mark, string> = { right: 'right', wrong: 'check this one', empty: 'needs an answer', 'not-a-number': 'enter a whole number' };
 
+/** A field's label at the head of a sentence about it. A label that is a question keeps its own mark; any other gets a colon. */
+const named = (label: string) => (/[?.!:]$/.test(label) ? label : label + ':');
 /** What to say after a check that is not all right: the first field that needs work and what to look at, never the answer.
  *  The problem's own slip for that field comes first; the general help for the kind of answer is used only when it has none. */
 export function adviceFor(p: MobilityProblem, res: Marks): string {
   if (res.anyEmpty) return 'Fill in every answer, then check.';
   const i = res.marks.findIndex((m) => m !== 'right'), f = p.fields[i];
   if (!f) return '';
-  if (res.marks[i] === 'not-a-number') return `${f.label}: type a whole number, with no unit.`;
-  return `Not yet. ${f.label}: ${p.slips[f.id] ?? FIELD_HELP[f.id] ?? ''}`;
+  if (res.marks[i] === 'not-a-number') return `${named(f.label)} type a whole number, with no unit.`;
+  return `Not yet. ${named(f.label)} ${p.slips[f.id] ?? FIELD_HELP[f.id] ?? ''}`;
 }
 
 function FieldInput({ f, id, value, mark, onChange }: { f: Field; id: string; value: string; mark: Mark | null; onChange: (v: string) => void }) {
@@ -60,11 +62,12 @@ function Worked({ p }: { p: MobilityProblem }) {
   const toggle = () => { keep(p.id, { answers: !answers }); setAnswers(!answers); };
   // The step button is never removed from the keyboard order: after the last step it stays focusable and says that it is finished
   // (aria-disabled, not disabled), so the focus is not lost. A new step is announced because the list is a live region.
+  // A reveal button names the panel it opens (aria-controls) only while that panel is on the page; aria-expanded says the rest.
   return <>
     <ol className="mob-steps" data-testid="mob-steps" aria-live="polite" hidden={shown === 0}>{steps.slice(0, shown).map((s) => <li key={s}>{s}</li>)}</ol>
     <div className="mob-actions">
       <Button tone="primary" onClick={next} aria-disabled={done || undefined} data-testid="mob-step">{shown === 0 ? 'Show the first step' : done ? 'All steps shown' : 'Show the next step'}</Button>
-      <Button onClick={toggle} aria-expanded={answers} aria-controls={p.id + '-answers'} data-testid="mob-answers">{answers ? 'Hide the answers' : 'Show the answers'}</Button>
+      <Button onClick={toggle} aria-expanded={answers} aria-controls={answers ? p.id + '-answers' : undefined} data-testid="mob-answers">{answers ? 'Hide the answers' : 'Show the answers'}</Button>
     </div>
     {answers && <dl id={p.id + '-answers'} className="mob-answer-list" data-testid="mob-answer-list">{p.fields.map((f) => <div key={f.id}><dt>{f.label}</dt><dd>{printAnswer(f)}</dd></div>)}</dl>}
   </>;
@@ -86,16 +89,19 @@ function Answerable({ p, onResult }: { p: MobilityProblem; onResult?: () => void
   };
   const mayHint = !!p.hint && (p.kind === 'practice' || tried); // rule 3
   const maySolve = p.kind === 'practice' && attempted; // rule 4
+  // The explanation is on the page once. After a right check it follows "Right.", unless the solution is open: then the solution
+  // already says it, and the status line only points there.
+  const solving = solution && maySolve, praise = solving ? 'Right. The solution below says why.' : `Right. ${p.explanation}`;
   return <>
     <div className="mob-fields">{p.fields.map((f, i) => <FieldInput key={f.id} f={f} id={`${p.id}-${f.id}`} value={values[i]!} mark={res ? res.marks[i]! : null} onChange={(v) => set(i, v)} />)}</div>
     <div className="mob-actions">
       <Button tone="primary" onClick={check} data-testid="mob-check">Check my answer</Button>
-      {mayHint && <Button onClick={() => { keep(p.id, { hint: !hint }); setHint(!hint); }} aria-expanded={hint} aria-controls={p.id + '-hint'} data-testid="mob-hint-button">{hint ? 'Hide the hint' : 'Hint'}</Button>}
-      {maySolve && <Button onClick={() => { keep(p.id, { solution: !solution }); setSolution(!solution); }} aria-expanded={solution} aria-controls={p.id + '-solution'} data-testid="mob-solution-button">{solution ? 'Hide the solution' : 'Show the solution'}</Button>}
+      {mayHint && <Button onClick={() => { keep(p.id, { hint: !hint }); setHint(!hint); }} aria-expanded={hint} aria-controls={hint ? p.id + '-hint' : undefined} data-testid="mob-hint-button">{hint ? 'Hide the hint' : 'Hint'}</Button>}
+      {maySolve && <Button onClick={() => { keep(p.id, { solution: !solution }); setSolution(!solution); }} aria-expanded={solution} aria-controls={solution ? p.id + '-solution' : undefined} data-testid="mob-solution-button">{solution ? 'Hide the solution' : 'Show the solution'}</Button>}
     </div>
     {hint && mayHint && <p id={p.id + '-hint'} className="mob-hint" data-testid="mob-hint">{p.hint}</p>}
-    <p className="mob-feedback" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? `Right. ${p.explanation}` : adviceFor(p, res)}</p>
-    {solution && maySolve && <p id={p.id + '-solution'} className="mob-solution" data-testid="mob-solution">{p.explanation}</p>}
+    <p className="mob-feedback" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? praise : adviceFor(p, res)}</p>
+    {solving && <p id={p.id + '-solution'} className="mob-solution" data-testid="mob-solution">{p.explanation}</p>}
   </>;
 }
 

@@ -9,6 +9,10 @@ import { resetGuesses } from '../Sections';
 import { metadata } from '../topic';
 import type { SectionId } from '../../../src/shared/catalogue';
 
+/** Every aria-controls on the page names an element that is on the page. */
+function controlsExist() {
+  for (const el of document.querySelectorAll('[aria-controls]')) expect(document.getElementById(el.getAttribute('aria-controls')!), el.textContent ?? '').not.toBeNull();
+}
 const show = (section: SectionId) => render(<MemoryRouter><Lab section={section} /></MemoryRouter>);
 const right = (id: string) => (id.startsWith('M02-P0') ? [...solved, ...items].find((p) => p.id === id)! : undefined)!.fields.map((f) => (f.kind === 'number' ? String(f.expected) : String(f.answer)));
 /** Types or picks the given answers on the card of one problem. */
@@ -75,12 +79,16 @@ describe('M02 Lab: the five written sections', () => {
     const answers = within(card).getByTestId('mob-answers');
     expect(answers.getAttribute('aria-pressed')).toBeNull();
     expect(answers.getAttribute('aria-expanded')).toBe('false');
+    expect(answers.getAttribute('aria-controls')).toBeNull(); // the panel is not on the page yet, so nothing is named
+    controlsExist();
     fireEvent.click(answers);
     expect(answers.getAttribute('aria-expanded')).toBe('true');
     expect(within(card).getByTestId('mob-answer-list').id).toBe(answers.getAttribute('aria-controls'));
     expect(within(card).getByTestId('mob-answer-list').textContent).toContain('Mobility (M)1');
+    controlsExist();
     fireEvent.click(answers);
     expect(within(card).queryByTestId('mob-answer-list')).toBeNull();
+    expect(answers.getAttribute('aria-controls')).toBeNull();
   });
   it('Practice: starts empty, a wrong count gets the method and not the answer, the solution opens only after a try', () => {
     show('solve');
@@ -94,8 +102,12 @@ describe('M02 Lab: the five written sections', () => {
     expect(within(card).getByTestId('mob-result').textContent).not.toContain('4');
     const solve = within(card).getByTestId('mob-solution-button');
     expect(solve.getAttribute('aria-expanded')).toBe('false');
+    expect(solve.getAttribute('aria-controls')).toBeNull();
+    controlsExist();
     fireEvent.click(solve);
     expect(solve.getAttribute('aria-expanded')).toBe('true');
+    expect(within(card).getByTestId('mob-solution').id).toBe(solve.getAttribute('aria-controls'));
+    controlsExist();
     expect(within(card).getByTestId('mob-solution').textContent).toContain('4 joints from 2 pins');
     // Editing after the check keeps the solution on offer and open.
     fireEvent.change(within(card).getByLabelText('Links, counting the frame'), { target: { value: '6' } });
@@ -103,6 +115,16 @@ describe('M02 Lab: the five written sections', () => {
     expect(within(card).getByTestId('mob-solution')).toBeTruthy();
     answer('M02-P006', right('M02-P006'));
     expect(within(card).getByTestId('mob-result').textContent).toMatch(/^Right\. /);
+    // The solution is still open, so the explanation is on the card once: in the solution, not a second time after "Right."
+    const why = solved.find((p) => p.id === 'M02-P006')!.explanation;
+    expect(within(card).getByTestId('mob-solution').textContent).toBe(why);
+    expect(within(card).getByTestId('mob-result').textContent).toBe('Right. The solution below says why.');
+    expect(card.textContent!.split(why)).toHaveLength(2);
+    // With the solution closed, the explanation follows "Right." instead, again once.
+    fireEvent.click(within(card).getByTestId('mob-solution-button'));
+    expect(within(card).queryByTestId('mob-solution')).toBeNull();
+    expect(within(card).getByTestId('mob-result').textContent).toBe(`Right. ${why}`);
+    expect(card.textContent!.split(why)).toHaveLength(2);
   });
   it('Assessment: one question at a time, no hint before a try, a count of right answers, and answers kept when the learner leaves and returns', () => {
     const first = show('assessment');
@@ -133,7 +155,10 @@ describe('M02 Lab: the five written sections', () => {
     expect(screen.getAllByTestId('mob-mark').length).toBeGreaterThan(0);
     const hint = screen.getByTestId('mob-hint-button');
     expect(hint.getAttribute('aria-expanded')).toBe('false');
+    expect(hint.getAttribute('aria-controls')).toBeNull();
+    controlsExist();
     fireEvent.click(hint);
+    controlsExist();
     expect(hint.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByTestId('mob-hint').id).toBe(hint.getAttribute('aria-controls'));
     fireEvent.change(screen.getByLabelText('Links, counting the frame'), { target: { value: '3' } });
