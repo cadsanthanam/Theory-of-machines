@@ -24,16 +24,16 @@ export function TryBuild() {
   return <div data-testid="g02-build" data-drawn={n}>
     <svg ref={svg} className="vel-stage" viewBox={viewBox(BOX)} role="img" data-testid="g02-build-stage" aria-label={`A base circle of radius ${BASE_MM} mm with the start S on the right and radii every 15 degrees up to 90 degrees. ${describe(c)}`}>
       <Ground box={BOX} /><BaseCircle baseMm={BASE_MM} u={u} />
-      {TANGENTS.map((d, i) => { const T = tangentPoint(d); return <g key={d}><line x1={0} y1={0} x2={T[0]} y2={-T[1]} stroke={i === n ? 'var(--accent)' : 'var(--ground)'} strokeWidth={(i === n ? 3 : 1.2) * u} /><Dot at={T} u={u} /><Letter at={[T[0] * 0.86, T[1] * 0.86]} dy={5} u={u}>{d + '°'}</Letter></g>; })}
+      {TANGENTS.map((d, i) => { const T = tangentPoint(d); return <g key={d}><line x1={0} y1={0} x2={T[0]} y2={-T[1]} stroke={i === n ? 'var(--accent)' : 'var(--ground)'} strokeWidth={(i === n ? 3 : 1.2) * u} /><Dot at={T} u={u} /><Letter at={[T[0] * 0.87, T[1] * 0.87]} dy={5} size={12} u={u}>{d + '°'}</Letter></g>; })}
       {curve ? <path d={path(stringView(BASE_MM, 90 * DEG).curveMm)} fill="none" stroke="var(--accent)" strokeWidth={7 * u} opacity={0.35} data-testid="g02-true-curve" /> : null}
       {points.map((p, i) => { const T = tangentPoint(TANGENTS[i]!); return <g key={i} data-string={i}><line x1={T[0]} y1={-T[1]} x2={p[0]} y2={-p[1]} stroke="var(--accent)" strokeWidth={2 * u} /><Dot at={p} u={u} colour="var(--output)" /></g>; })}
       {done ? <path d={path([[BASE_MM, 0] as Vec, ...points])} fill="none" stroke="var(--output)" strokeWidth={2.5 * u} /> : null}
       <Dot at={[BASE_MM, 0]} u={u} /><Letter at={[BASE_MM, 0]} dx={12} dy={16} u={u}>S</Letter>
-      <g stroke="var(--text)" strokeWidth={2 * u} aria-hidden="true"><path fill="none" d={`M66 8v2h20v-2`} /><text x={88} y={11} fontSize={12 * u} fill="var(--text)" stroke="none">20 mm</text></g>
+      <g stroke="var(--text)" strokeWidth={2 * u} aria-hidden="true"><path fill="none" d={`M66 8v2h20v-2`} /><text x={66} y={8 - 5 * u} fontSize={12 * u} fill="var(--text)" stroke="none">20 mm</text></g>
     </svg>
     <form className="g02-build-form" onSubmit={(e) => { e.preventDefault(); draw(); }} aria-label="Draw the next string">
       {all ? <p><strong>All six strings are drawn.</strong> Check your points.</p> : <>
-        <p data-testid="g02-build-task"><strong>String {n + 1} of {TANGENTS.length}.</strong> The string touches the circle at the end of the radius at {deg}°. Radius of the circle: {BASE_MM} mm.</p>
+        <p data-testid="g02-build-task"><strong>String {n + 1} of {TANGENTS.length}.</strong> The string touches the circle at the end of the radius at {deg}°. Radius of the circle: {BASE_MM} mm. Give the length to one decimal place or better.</p>
         <fieldset className="gear-options g02-ways"><legend>Which way does the string run from there?</legend>{WAYS.map((w) => <label key={w.id} className={way === w.id ? 'gear-option picked' : 'gear-option'}><input type="radio" name="g02-way" value={w.id} checked={way === w.id} onChange={() => { setWay(w.id); setError(''); }} /><span className="gear-dot" aria-hidden="true" />{w.name}</label>)}</fieldset>
         <div className="gear-field"><label htmlFor="g02-string">Length of the string<span className="gear-unit"> (mm)</span></label><input id="g02-string" type="text" autoComplete="off" value={size} aria-invalid={size !== '' && length === null ? true : undefined} aria-describedby="g02-build-error" onChange={(e) => { setSize(e.target.value); setError(''); }} /></div>
       </>}

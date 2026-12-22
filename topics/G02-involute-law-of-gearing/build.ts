@@ -8,8 +8,9 @@ import { fig, pointOf } from './view';
 
 export const BASE_MM = 40;
 export const TANGENTS = [15, 30, 45, 60, 75, 90] as const;
-/** Greatest distance between a learner's point and the true one. A working value: the marking tolerance is a question for faculty. */
-export const POINT_MM = 1;
+/** Greatest distance between a learner's point and the true one. A working value: the marking tolerance is a question for faculty.
+ * The lengths are calculated and typed, so one decimal place is enough. A wider limit would accept the chord from S to T as the string. */
+export const POINT_MM = 0.2;
 export const WAYS = [
   { id: 'out', name: 'Along the radius, away from O', relation: 'parallel', sense: 1 },
   { id: 'back', name: 'At right angles to the radius, back towards the start S', relation: 'perpendicular', sense: -1 },
@@ -30,13 +31,18 @@ export function drawString(h: History, way: WayId | null, text: string): Drawn {
   const deg = TANGENTS[h.present.items.length], w = WAYS.find((x) => x.id === way), size = parseNumber(text);
   if (deg === undefined) return { error: 'All six strings are drawn.' };
   if (!w) return { error: 'Choose a direction for the string.' };
-  if (size === null || size <= 0 || size > 100) return { error: 'Type the length in millimetres, from 0 to 100.' };
+  if (size !== null && Math.abs(size - BASE_MM * deg) < 0.5) return { error: 'The angle was used in degrees. Change it to radians first.' }; // too long for the drawing, so it is named here
+  if (size === null || size <= 0 || size > 100) return { error: 'Type the length in millimetres: more than 0, and at most 100.' };
   const r = apply(h, RADII, { tool: 'vector', from: 'T' + deg, link: 'r' + deg, relation: w.relation, sense: w.sense, size, name: 'A' + deg });
   return r.ok ? { history: r.history } : { error: 'That string cannot be drawn.' };
 }
+/** The straight distance from S to T, which is a little shorter than the arc. */
+const chord = (deg: number) => 2 * BASE_MM * Math.sin((deg * DEG) / 2);
+/** A length that is the chord to its two printed decimals. At 15° the chord is so close to the arc that no useful tolerance separates them. */
+const isChord = (size: number, deg: number) => Math.abs(size - chord(deg)) < 0.0051;
 /** Position of the first drawn point that is not on the true curve, or null. */
 export function firstWrong(c: Construction): number | null {
-  const i = c.items.findIndex((_, k) => dist(drawnPoint(c, k)!, truePoint(TANGENTS[k]!)) > POINT_MM);
+  const i = c.items.findIndex((_, k) => dist(drawnPoint(c, k)!, truePoint(TANGENTS[k]!)) > POINT_MM || isChord(dist(drawnPoint(c, k)!, tangentPoint(TANGENTS[k]!)), TANGENTS[k]!));
   return i < 0 ? null : i;
 }
 export interface Verdict { readonly right: boolean; readonly text: string }
@@ -48,8 +54,9 @@ export function check(c: Construction): Verdict {
   if (item.relation === 'parallel') return { right: false, text: head + 'A taut string leaves a circle along the tangent, so it is at right angles to the radius.' + tail };
   if (item.sense === 1) return { right: false, text: head + 'The end of the string began at S, so the string points back towards S.' + tail };
   const near = (x: number) => Math.abs(size - x) <= Math.max(0.05, 0.005 * x), t = deg * DEG;
-  const why = near(BASE_MM * deg) || near(deg) ? 'The angle was used in degrees. Change it to radians first.'
-    : near(2 * BASE_MM * Math.sin(t / 2)) ? 'This is the straight line from S to T. The string was lying along the arc, which is longer.'
+  const why = near(deg) ? 'The angle was used in degrees. Change it to radians first.'
+    : near(chord(deg)) ? 'This is the straight line from S to T. The string was lying along the arc, which is longer.'
+    : Math.abs(size - BASE_MM * t) <= 1 ? 'The length is close, but not close enough. Work it out again and give one decimal place.'
     : 'The string is as long as the arc from S to T. That is the radius times the angle in radians.';
   return { right: false, text: head + why + tail };
 }
