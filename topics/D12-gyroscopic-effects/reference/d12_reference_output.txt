@@ -1,0 +1,383 @@
+D12 Gyroscopic effects: topic-local reference (topics/D12-gyroscopic-effects/reference/d12_reference.py)
+SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2. 1 rev/min = pi/30 rad/s.
+Vehicle frame D12-vehicle-xyz-v1: x forward, y to port, z up. Stand frame D12-stand-xyz-v1: x pivot to wheel, z up.
+====================================================================================================
+1. WHEEL ON A STAND (Experiment activity D12-A001; fixtures D12-F1 to D12-F5, D12-F27)
+  disc 1.2 kg, radius 0.060 m: radius of gyration k = R/sqrt(2) = 0.0424264068711928 m; I = 0.00216 kg m2
+  weight couple m g d about +y N m          1.176798
+  spin 1500 rev/min = 157.07963267949 rad/s, spin vector +x (away from the stand)
+    H N m s 0.339292006587698; precession 3.46839293927141 rad/s about z = 33.1207128522044 rev/min, anticlockwise seen from above (about +z)
+    one turn round the stand takes 1.81155521222444 s; Omega / w = 0.0220804752348029
+  spin 3000 rev/min = 314.159265358979 rad/s, spin vector +x (away from the stand)
+    H N m s 0.678584013175395; precession 1.73419646963571 rad/s about z = 16.5603564261022 rev/min, anticlockwise seen from above (about +z)
+    one turn round the stand takes 3.62311042444889 s; Omega / w = 0.00552011880870073
+  spin 6000 rev/min = 628.318530717959 rad/s, spin vector +x (away from the stand)
+    H N m s 1.35716802635079; precession 0.867098234817853 rad/s about z = 8.2801782130511 rev/min, anticlockwise seen from above (about +z)
+    one turn round the stand takes 7.24622084889777 s; Omega / w = 0.00138002970217518
+  ratios: 1500/3000 precession 2; 6000/3000 0.5
+  spin reversed (vector -x), 3000 rev/min: precession -1.73419646963571 rad/s, clockwise seen from above (about -z)
+  no spin: status infeasible (no steady precession exists: the wheel falls)
+  query of the 3000 rev/min run (stand frame, axle azimuth psi about +z):
+    t = 0    t = 0 s: psi = 0 rad; centre (0.1, 0, 0) m; H (0.678584013175395, 0, 0); weight couple (0, 1.176798, 0)
+    t = T/4  t = 0.905777606112222 s: psi = 1.5707963267949 rad; centre (6.12323399573677e-18, 0.1, 0) m; H (4.15512869843907e-17, 0.678584013175395, 0); weight couple (-1.176798, 7.20580951971503e-17, 0)
+    t = T/2  t = 1.81155521222444 s: psi = 3.14159265358979 rad; centre (-0.1, 1.22464679914735e-17, 0) m; H (-0.678584013175395, 8.31025739687813e-17, 0); weight couple (-1.44116190394301e-16, -1.176798, 0)
+    t = T    t = 3.62311042444889 s: psi = 6.28318530717959 rad; centre (0.1, -2.44929359829471e-17, 0) m; H (0.678584013175395, -1.66205147937563e-16, 0); weight couple (2.88232380788601e-16, 1.176798, 0)
+    t = 10 s: psi = 17.3419646963571 rad = 273.621385566132 deg after whole turns
+    t = 60 s: psi = 104.051788178142 rad = 201.728313396792 deg after whole turns
+  sampling: one turn in 72 equal intervals (5 deg), step 0.0503209781173457 s at 3000 rev/min; 0.0251604890586728 s at 1500; 0.100641956234691 s at 6000
+  route R, release from rest with the axle level (disc transverse k_t = R/2 about the centre; massless axle):
+    1500 rev/min: mean precession 3.36251515256952 rad/s against steady 3.46839293927141 (ratio 0.969473531818417); greatest dip 14.5143285122408 deg (fast-top estimate 15.3219851583456 deg); nod rate 25.9397558553286 rad/s
+    3000 rev/min: mean precession 1.73189352157262 rad/s against steady 1.73419646963571 (ratio 0.998672037394028); greatest dip 3.81634832101704 deg (fast-top estimate 3.8304962895864 deg); nod rate 51.8795117106571 rad/s
+    6000 rev/min: mean precession 0.866630762850274 rad/s against steady 0.867098234817853 (ratio 0.999460877731256); greatest dip 0.957401265056226 deg (fast-top estimate 0.9576240723966 deg); nod rate 103.759023421314 rad/s
+====================================================================================================
+2. ROTOR IN A VEHICLE (fixtures D12-F0, D12-F6 to D12-F16)
+  D12-F0 starter: m 2 kg, k 1 m (I = 2), w = 1 rad/s, spin +x; Omega 3 rad/s about +z
+    I = m k^2 kg m2                          2
+    H N m s (vector; size)                   (2, 0, 0); 2
+    Omega rad/s (vector)                     (0, 0, 3)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 6, 0)  about +y
+    reactive couple on frame N m (vector)    (0, -6, 0)  about -y
+    size N m                                 6
+    effect on the vehicle                    bow (nose) rises
+  D12-F11 parallel: as F0 with Omega about +x
+    I = m k^2 kg m2                          2
+    H N m s (vector; size)                   (2, 0, 0); 2
+    Omega rad/s (vector)                     (3, 0, 0)
+    angle between H and Omega deg            0
+    active couple on rotor N m (vector)      (0, 0, 0)  about not defined
+    reactive couple on frame N m (vector)    (0, 0, 0)  about not defined
+    size N m                                 0
+    direction not defined: the spin axis is turning about itself
+    effect on the vehicle                    no gyroscopic effect
+  D12-F12 antiparallel: as F0 with Omega about -x
+    I = m k^2 kg m2                          2
+    H N m s (vector; size)                   (2, 0, 0); 2
+    Omega rad/s (vector)                     (-3, 0, 0)
+    angle between H and Omega deg            180
+    active couple on rotor N m (vector)      (0, 0, 0)  about not defined
+    reactive couple on frame N m (vector)    (0, 0, 0)  about not defined
+    size N m                                 0
+    direction not defined: the spin axis is turning about itself
+    effect on the vehicle                    no gyroscopic effect
+  D12-F6 = D12-P001 (plan W1): ship rotor 1800 kg, k 0.35 m, 3600 rev/min clockwise from the stern; turn to port 12 m/s on 240 m; bearings 1.5 m
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0, 0.05)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 4156.3270806993, 0)  about +y
+    reactive couple on frame N m (vector)    (0, -4156.3270806993, 0)  about -y
+    size N m                                 4156.3270806993
+    effect on the vehicle                    bow (nose) rises
+    bearing span m; couple pair M/s N        1.5; 2770.8847204662
+    couple part, front bearing on rotor N    (0, 0, -2770.8847204662)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -6055.1002795338)
+    rotor on back bearing N (total)          (0, 0, -11596.8697204662)
+    downward load on front / back N          6055.1002795338 / 11596.8697204662
+    spin rad/s 376.991118430775; turn rate v/R 0.05 rad/s
+    not in the model: force to carry the rotor's centre round the turn m v^2/R = 1080 N toward port (540 N per bearing, horizontal)
+  D12-F7 ship turning to starboard (A002)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0, -0.05)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, -4156.3270806993, 0)  about -y
+    reactive couple on frame N m (vector)    (0, 4156.3270806993, 0)  about +y
+    size N m                                 4156.3270806993
+    effect on the vehicle                    bow (nose) falls
+    bearing span m; couple pair M/s N        1.5; 2770.8847204662
+    couple part, front bearing on rotor N    (0, 0, 2770.8847204662)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -11596.8697204662)
+    rotor on back bearing N (total)          (0, 0, -6055.1002795338)
+    downward load on front / back N          11596.8697204662 / 6055.1002795338
+  D12-F8 ship turning to port, spin reversed: anticlockwise from the stern (A003)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (-83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0, 0.05)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, -4156.3270806993, 0)  about -y
+    reactive couple on frame N m (vector)    (0, 4156.3270806993, 0)  about +y
+    size N m                                 4156.3270806993
+    effect on the vehicle                    bow (nose) falls
+    bearing span m; couple pair M/s N        1.5; 2770.8847204662
+    couple part, front bearing on rotor N    (0, 0, 2770.8847204662)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -11596.8697204662)
+    rotor on back bearing N (total)          (0, 0, -6055.1002795338)
+    downward load on front / back N          11596.8697204662 / 6055.1002795338
+  D12-F9 ship turning to starboard, spin reversed (A003)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (-83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0, -0.05)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 4156.3270806993, 0)  about +y
+    reactive couple on frame N m (vector)    (0, -4156.3270806993, 0)  about -y
+    size N m                                 4156.3270806993
+    effect on the vehicle                    bow (nose) rises
+    bearing span m; couple pair M/s N        1.5; 2770.8847204662
+    couple part, front bearing on rotor N    (0, 0, -2770.8847204662)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -6055.1002795338)
+    rotor on back bearing N (total)          (0, 0, -11596.8697204662)
+    downward load on front / back N          6055.1002795338 / 11596.8697204662
+  D12-F10 ship straight ahead, Omega = 0 (A002 More)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0, 0)
+    angle between H and Omega deg            not defined
+    active couple on rotor N m (vector)      (0, 0, 0)  about not defined
+    reactive couple on frame N m (vector)    (0, 0, 0)  about not defined
+    size N m                                 0
+    direction not defined: the spin axis is not being turned
+    effect on the vehicle                    no gyroscopic effect
+    bearing span m; couple pair M/s N        1.5; 0
+    couple part, front bearing on rotor N    (0, 0, 0)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -8825.985)
+    rotor on back bearing N (total)          (0, 0, -8825.985)
+    downward load on front / back N          8825.985 / 8825.985
+  D12-F13 ship rolling at 0.05 rad/s about +x (A002 More)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0.05, 0, 0)
+    angle between H and Omega deg            0
+    active couple on rotor N m (vector)      (0, 0, 0)  about not defined
+    reactive couple on frame N m (vector)    (0, 0, 0)  about not defined
+    size N m                                 0
+    direction not defined: the spin axis is turning about itself
+    effect on the vehicle                    no gyroscopic effect
+    bearing span m; couple pair M/s N        1.5; 0
+    couple part, front bearing on rotor N    (0, 0, 0)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -8825.985)
+    rotor on back bearing N (total)          (0, 0, -8825.985)
+    downward load on front / back N          8825.985 / 8825.985
+  D12-F14 rotor stopped (w = 0), ship turning to port
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (0, 0, 0); 0
+    Omega rad/s (vector)                     (0, 0, 0.05)
+    angle between H and Omega deg            not defined
+    active couple on rotor N m (vector)      (0, 0, 0)  about not defined
+    reactive couple on frame N m (vector)    (0, 0, 0)  about not defined
+    size N m                                 0
+    direction not defined: the rotor is not spinning
+    effect on the vehicle                    no gyroscopic effect
+    bearing span m; couple pair M/s N        1.5; 0
+    couple part, front bearing on rotor N    (0, 0, 0)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 0, -8825.985)
+    rotor on back bearing N (total)          (0, 0, -8825.985)
+    downward load on front / back N          8825.985 / 8825.985
+  D12-F15 = D12-P004 (plan P1): the ship pitching, bow rising at 0.03 rad/s (A002 More)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, -0.03, 0)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 0, 2493.79624841958)  about +z
+    reactive couple on frame N m (vector)    (0, 0, -2493.79624841958)  about -z
+    size N m                                 2493.79624841958
+    effect on the vehicle                    bow (nose) swings to starboard (right)
+    bearing span m; couple pair M/s N        1.5; 1662.53083227972
+    couple part, front bearing on rotor N    (0, 1662.53083227972, 0)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, -1662.53083227972, -8825.985)
+    rotor on back bearing N (total)          (0, 1662.53083227972, -8825.985)
+    downward load on front / back N          8825.985 / 8825.985
+  D12-F16 the ship pitching, bow falling at 0.03 rad/s (A002 More)
+    I = m k^2 kg m2                          220.5
+    H N m s (vector; size)                   (83126.5416139859, 0, 0); 83126.5416139859
+    Omega rad/s (vector)                     (0, 0.03, 0)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 0, -2493.79624841958)  about -z
+    reactive couple on frame N m (vector)    (0, 0, 2493.79624841958)  about +z
+    size N m                                 2493.79624841958
+    effect on the vehicle                    bow (nose) swings to port (left)
+    bearing span m; couple pair M/s N        1.5; 1662.53083227972
+    couple part, front bearing on rotor N    (0, -1662.53083227972, 0)
+    weight share per bearing N               8825.985
+    rotor on front bearing N (total)         (0, 1662.53083227972, -8825.985)
+    rotor on back bearing N (total)          (0, -1662.53083227972, -8825.985)
+    downward load on front / back N          8825.985 / 8825.985
+====================================================================================================
+3. SOLVED PROBLEMS NOT ABOVE (fixtures D12-F17 to D12-F20)
+  D12-F17 = D12-P002 (plan W2): aircraft engine and propeller 40 kg, k 0.25 m, 2400 rev/min clockwise from the cockpit; turn right 60 m/s on 150 m
+    I = m k^2 kg m2                          2.5
+    H N m s (vector; size)                   (628.318530717959, 0, 0); 628.318530717959
+    Omega rad/s (vector)                     (0, 0, -0.4)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, -251.327412287183, 0)  about -y
+    reactive couple on frame N m (vector)    (0, 251.327412287183, 0)  about +y
+    size N m                                 251.327412287183
+    effect on the vehicle                    bow (nose) falls
+    spin rad/s 251.327412287183; turn rate 0.4 rad/s
+  D12-F18 = D12-P005 (plan P2): disc 5 kg, radius 0.15 m (k = R/sqrt 2), 1500 rev/min, spin +x; turntable 30 rev/min anticlockwise from above; bearings 0.300 m
+    I = m k^2 kg m2                          0.05625
+    H N m s (vector; size)                   (8.83572933822129, 0, 0); 8.83572933822129
+    Omega rad/s (vector)                     (0, 0, 3.14159265358979)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 27.7582623780638, 0)  about +y
+    reactive couple on frame N m (vector)    (0, -27.7582623780638, 0)  about -y
+    size N m                                 27.7582623780638
+    effect on the vehicle                    bow (nose) rises
+    bearing span m; couple pair M/s N        0.3; 92.5275412602127
+    couple part, front bearing on rotor N    (0, 0, -92.5275412602127)
+    weight share per bearing N               24.516625
+    rotor on front bearing N (total)         (0, 0, 68.0109162602127)
+    rotor on back bearing N (total)          (0, 0, -117.044166260213)
+    downward load on front / back N          -68.0109162602127 / 117.044166260213
+    spin rad/s 157.07963267949; turntable rad/s 3.14159265358979
+  D12-F19 = D12-P003 (new, worked): bicycle wheel 2.2 kg, k 0.30 m, 240 rev/min, spin vector from the string to the wheel (+x); axle level, held by a string 0.18 m from the wheel's centre
+    I 0.198 kg m2; w 25.1327412287183 rad/s; H 4.97628276328623 N m s; weight couple 3.8834334 N m
+    precession 0.780388411336068 rad/s = 7.45216039174599 rev/min, anticlockwise seen from above (about +z); one turn 8.05135649877531 s
+    route R release (thin-rim transverse k_t = k/sqrt 2): mean 0.779047106879216 rad/s (ratio 0.998281234783388); greatest dip 3.05276975121424 deg
+    slip: spin left in rev/min: Omega = 0.0817220833333333 rad/s
+  D12-F20 = D12-P006 (new, practice): toy gyroscope rotor 0.15 kg, k 25 mm, axle level on a pivot, centre 40 mm out; seen precessing at 0.5 rev/s clockwise from above. Find the spin and its sense
+    I 9.375e-05 kg m2; weight couple 0.0588399 N m; Omega 3.14159265358979 rad/s about -z
+    spin w = m g d/(I Omega) = 199.779433302033 rad/s = 1907.75306028697 rev/min; H 0.0187293218720656 N m s
+    check with the stand model at that spin, spin vector -x: precession -3.14159265358979 rad/s (clockwise seen from above (about -z))
+    sense: spin vector toward the pivot (-x): anticlockwise seen from the pivot end, clockwise seen from the outer end
+    slip: 0.5 rev/s used as rad/s: spin 11986.765998122 rev/min
+====================================================================================================
+4. ASSESSMENT ITEMS D12-P101 TO D12-P108 (fixtures D12-F21 to D12-F26)
+  P101 generator rotor 600 kg, k 0.25 m, 1500 rev/min; ship turning at 0.02 rad/s
+    I 37.5; w 157.07963267949; H 5890.48622548086; couple 117.809724509617 N m
+    slips: rev/min not converted 1125; I = m k (no square) 471.238898038469
+  P102 wheel 2.5 kg, k 0.12 m, 1200 rev/min, centre 0.15 m from the pivot
+    I 0.036; H 4.5238934211693; weight couple 3.67749375; precession 0.812904595141737 rad/s = 7.76266707473541 rev/min
+    at 600 rev/min: 1.62580919028347 rad/s = 15.5253341494708 rev/min
+    slips: Omega in rad/s given as rev/min 0.812904595141737; halved instead of doubled 3.8813335373677 rev/min; Omega = I w/(m g d) 1.23015665796014
+  P103 H = 40 N m s along +x; frame turns at 0.5 rad/s about +y
+    active (0, 0, -20) about -z; reactive about +z; size 20; effect: bow (nose) swings to port (left)
+  P104 reversals of a rotor whose active couple is about +y (spin +x, turn about +z):
+    as given             active about +y; reactive about -y
+    (a) spin reversed    active about -y; reactive about +y
+    (b) turn reversed    active about -y; reactive about +y
+    (c) both reversed    active about +y; reactive about -y
+  P105 ship, spin anticlockwise from the stern (-x), turn to starboard (-z): active +y, reactive -y: bow (nose) rises
+  P106 aircraft, propeller clockwise from the cockpit (+x), pulling up, nose rising (-y): active +z, reactive -z: bow (nose) swings to starboard (right)
+  P107 rotor 250 kg, k 0.20 m, 3000 rev/min clockwise from the stern; turn to port 0.04 rad/s; bearings 0.8 m; rotor centred
+    I = m k^2 kg m2                          10
+    H N m s (vector; size)                   (3141.59265358979, 0, 0); 3141.59265358979
+    Omega rad/s (vector)                     (0, 0, 0.04)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 125.663706143592, 0)  about +y
+    reactive couple on frame N m (vector)    (0, -125.663706143592, 0)  about -y
+    size N m                                 125.663706143592
+    effect on the vehicle                    bow (nose) rises
+    bearing span m; couple pair M/s N        0.8; 157.07963267949
+    couple part, front bearing on rotor N    (0, 0, -157.07963267949)
+    weight share per bearing N               1225.83125
+    rotor on front bearing N (total)         (0, 0, -1068.75161732051)
+    rotor on back bearing N (total)          (0, 0, -1382.91088267949)
+    downward load on front / back N          1068.75161732051 / 1382.91088267949
+    slip: front and back swapped 1382.91088267949 / 1068.75161732051; couple pair taken as M/(s/2) 314.159265358979
+  P108 pump rotor 24 kg, k 0.25 m (I 1.5 kg m2), 6000 rev/min clockwise from the stern; bow rising at 0.1 rad/s; bearings 0.5 m; rotor centred
+    I = m k^2 kg m2                          1.5
+    H N m s (vector; size)                   (942.477796076938, 0, 0); 942.477796076938
+    Omega rad/s (vector)                     (0, -0.1, 0)
+    angle between H and Omega deg            90
+    active couple on rotor N m (vector)      (0, 0, 94.2477796076938)  about +z
+    reactive couple on frame N m (vector)    (0, 0, -94.2477796076938)  about -z
+    size N m                                 94.2477796076938
+    effect on the vehicle                    bow (nose) swings to starboard (right)
+    bearing span m; couple pair M/s N        0.5; 188.495559215388
+    couple part, front bearing on rotor N    (0, 188.495559215388, 0)
+    weight share per bearing N               117.6798
+    rotor on front bearing N (total)         (0, -188.495559215388, -117.6798)
+    rotor on back bearing N (total)          (0, 188.495559215388, -117.6798)
+    downward load on front / back N          117.6798 / 117.6798
+    slip: bearing forces taken as vertical (the turning-ship habit): 188.495559215388 N up or down
+====================================================================================================
+5. DIRECTION TABLE: spin sense x precession axis (fixture D12-F28; property tests)
+  spin +x  Omega +z:  active +y   reactive -y    bow (nose) rises                         M.H + M.Omega = 0
+  spin +x  Omega -z:  active -y   reactive +y    bow (nose) falls                         M.H + M.Omega = 0
+  spin +x  Omega -y:  active +z   reactive -z    bow (nose) swings to starboard (right)   M.H + M.Omega = 0
+  spin +x  Omega +y:  active -z   reactive +z    bow (nose) swings to port (left)         M.H + M.Omega = 0
+  spin +x  Omega +x:  active none reactive none  no gyroscopic effect                     M.H + M.Omega = 0
+  spin +x  Omega -x:  active none reactive none  no gyroscopic effect                     M.H + M.Omega = 0
+  spin -x  Omega +z:  active -y   reactive +y    bow (nose) falls                         M.H + M.Omega = 0
+  spin -x  Omega -z:  active +y   reactive -y    bow (nose) rises                         M.H + M.Omega = 0
+  spin -x  Omega -y:  active -z   reactive +z    bow (nose) swings to port (left)         M.H + M.Omega = 0
+  spin -x  Omega +y:  active +z   reactive -z    bow (nose) swings to starboard (right)   M.H + M.Omega = 0
+  spin -x  Omega +x:  active none reactive none  no gyroscopic effect                     M.H + M.Omega = 0
+  spin -x  Omega -x:  active none reactive none  no gyroscopic effect                     M.H + M.Omega = 0
+====================================================================================================
+6. ROUTE C: THE ROTOR'S TRANSVERSE INERTIA ADDS NOTHING HERE (fixture D12-F29)
+  steady rotation about +z, I_t = 0: whole-rotor dH/dt (-2.42531920472781e-10, 4156.32708069916, 0); Omega x H (0, 4156.3270806993, 0)
+  steady rotation about -z, I_t = 0: whole-rotor dH/dt (-2.42531920472781e-10, -4156.32708069916, 0); Omega x H (0, -4156.3270806993, 0)
+  steady rotation about +x, I_t = 0: whole-rotor dH/dt (0, 0, 0); Omega x H (0, 0, 0)
+  pitch theta = A sin(0.5 t), fastest rate -0.03 rad/s at t = 0, I_t = 0: (-2.42531920472781e-08, 0, 2493.79624841958); Omega x H (0, 0, 2493.79624841958)
+  steady rotation about +z, I_t = 132.3: whole-rotor dH/dt (-2.42531920472781e-10, 4156.32708069916, 1.11022302462516e-14); Omega x H (0, 4156.3270806993, 0)
+  steady rotation about -z, I_t = 132.3: whole-rotor dH/dt (-2.42531920472781e-10, -4156.32708069916, -1.11022302462516e-14); Omega x H (0, -4156.3270806993, 0)
+  steady rotation about +x, I_t = 132.3: whole-rotor dH/dt (0, 0, 0); Omega x H (0, 0, 0)
+  pitch theta = A sin(0.5 t), fastest rate -0.03 rad/s at t = 0, I_t = 132.3: (-2.42531920472781e-08, -1.85037170770859e-13, 2493.79624841958); Omega x H (0, 0, 2493.79624841958)
+  steady rotation about +z, I_t = 441: whole-rotor dH/dt (-2.42531920472781e-10, 4156.32708069916, 4.44089209850063e-14); Omega x H (0, 4156.3270806993, 0)
+  steady rotation about -z, I_t = 441: whole-rotor dH/dt (-2.42531920472781e-10, -4156.32708069916, -4.44089209850063e-14); Omega x H (0, -4156.3270806993, 0)
+  steady rotation about +x, I_t = 441: whole-rotor dH/dt (0, 0, 0); Omega x H (0, 0, 0)
+  pitch theta = A sin(0.5 t), fastest rate -0.03 rad/s at t = 0, I_t = 441: (-2.42531920472781e-08, 0, 2493.79624841958); Omega x H (0, 0, 2493.79624841958)
+  (a steady turn or the instant of fastest pitch: the transverse inertia drops out and M = Omega x H is the whole
+   couple on the rotor; at other instants of a pitch the rotor also needs I_t times the pitch acceleration)
+====================================================================================================
+7. TURN-RATE HELPER Omega = v / R (fixture D12-F30)
+  v 12 m/s, R 240 m: Omega 0.05 rad/s; one full circle in 125.663706143592 s
+  v 60 m/s, R 150 m: Omega 0.4 rad/s; one full circle in 15.707963267949 s
+  v 200 m/s, R 2000 m: Omega 0.1 rad/s; one full circle in 62.8318530717959 s
+====================================================================================================
+8. STARTER HAND-CHECK (D12-F0): H = 2 i, Omega = 3 k; stated +6 j N m on the rotor
+  route A (0, 6, 0); route B (0, 5.9999999999998, 0); reactive (0, -6, 0)
+  -> CORRECT
+====================================================================================================
+9. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH06-dynamics/reference/ch06_d07_d12_reference_output.txt)
+    chapter output line  409 contains '1.1768; 1.7342 (16.5604)'         yes
+    chapter output line  410 contains '1.1768; 0.867098 (8.28018)'       yes
+    chapter output line  411 contains '1.1768; 3.46839 (33.1207)'        yes
+    chapter output line  412 contains '0.00216'                          yes
+    chapter output line  416 contains '2; 9.5493 (1)'                    yes
+    chapter output line  417 contains '2 along +x'                       yes
+    chapter output line  418 contains '3 about +z'                       yes
+    chapter output line  419 contains '6 about +y'                       yes
+    chapter output line  420 contains '6 about -y'                       yes
+    chapter output line  482 contains '(0, 6, 0)'                        yes
+    chapter output line  424 contains '3 about +x'                       yes
+    chapter output line  425 contains '0 about not defined (zero)'       yes
+    chapter output line  431 contains '220.5; 3600 (376.991)'            yes
+    chapter output line  432 contains '83126.5 along +x'                 yes
+    chapter output line  433 contains '0.05 about +z'                    yes
+    chapter output line  434 contains '4156.33 about +y'                 yes
+    chapter output line  435 contains '4156.33 about -y'                 yes
+    chapter output line  436 contains '2770.88'                          yes
+    chapter output line  437 contains '8825.98; 11596.9 / 6055.1'        yes
+    chapter output line  438 contains '-z; +z'                           yes
+    chapter output line  439 contains '6055.1 / 11596.9'                 yes
+    chapter output line  452 contains '220.5; 3600 (376.991)'            yes
+    chapter output line  453 contains '83126.5 along +x'                 yes
+    chapter output line  454 contains '0.03 about -y'                    yes
+    chapter output line  455 contains '2493.8 about +z'                  yes
+    chapter output line  456 contains '2493.8 about -z'                  yes
+    chapter output line  457 contains '1662.53'                          yes
+    chapter output line  458 contains '+y; -y'                           yes
+    chapter output line  444 contains '2.5; 2400 (251.327)'              yes
+    chapter output line  445 contains '628.319 along +x'                 yes
+    chapter output line  446 contains '0.4 about -z'                     yes
+    chapter output line  447 contains '251.327 about -y'                 yes
+    chapter output line  448 contains '251.327 about +y'                 yes
+    chapter output line  463 contains '0.05625; 1500 (157.08)'           yes
+    chapter output line  464 contains '8.83573 along +x'                 yes
+    chapter output line  465 contains '3.14159 about +z'                 yes
+    chapter output line  466 contains '27.7583 about +y'                 yes
+    chapter output line  467 contains '27.7583 about -y'                 yes
+    chapter output line  468 contains '92.5275'                          yes
+    chapter output line  469 contains '-z; +z'                           yes
+    40 of 40 cited values agree with the chapter output at its printed digits
+====================================================================================================
+10. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale)
+  wheel: rate of change of H equals the weight couple                                  4.63e-14  (D12-P006)
+  wheel precession rate (closed form against bisection)                                3.36e-14  (D12-P006)
+  wheel: whole angular momentum about the pivot (transverse inertia and orbit)         8.68e-14  (wheel 3000 rev/min, spin reversed)
+  active couple vector                                                                 4.44e-14  (P103)
+  couple size I w Omega sin(beta)                                                      1.22e-16  (table)
+  bearing forces (couple pair against moments about the back bearing)                  1.85e-16  (P107)
+  whole-rotor dH/dt, steady turn (route C against route A)                             5.84e-14  (It=441 -z)
+  whole-rotor dH/dt at the instant of fastest pitch                                    9.73e-12  (It=441)
