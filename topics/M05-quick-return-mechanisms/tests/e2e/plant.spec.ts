@@ -271,14 +271,16 @@ test('M05 Plant: the detailed machine stays within its render budget and does no
 
 // ---- Light (plan phase 4): bundled studio map, soft shadow on the full rung only, graceful fallback ----
 const environment=(page:Page)=>page.locator('canvas').getAttribute('data-environment');
-test('M05 Plant: the full rung loads the bundled workshop map once, from this site, and casts a soft shadow',async({page})=>{
+test('M05 Plant: the full rung loads the bundled workshop map once, from this site, and casts a soft shadow',async({page,baseURL})=>{
  const hdr:string[]=[];
  page.on('response',r=>{if(/\.hdr/.test(r.url()))hdr.push(r.url()+' '+r.status());});
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect.poll(()=>environment(page)).toBe('workshop');
  expect(hdr.length).toBe(1);
- expect(hdr[0]).toContain('127.0.0.1:4173/Theory-of-machines/assets/');
+ // "This site" is the origin the tests run against (Playwright's baseURL), whatever its port.
+ expect(baseURL,'Playwright baseURL').toBeTruthy();
+ expect(hdr[0]).toContain(new URL('/Theory-of-machines/assets/',baseURL).href);
  expect(hdr[0]).toMatch(/ 200$/);
  await expect(page.locator('canvas')).toHaveAttribute('data-shadows','true');
 });
