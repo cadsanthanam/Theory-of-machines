@@ -26,9 +26,12 @@ function Shell({build,children}:{build:BuildInfo;children:ReactNode}){
   const [theme,setTheme]=useState<Theme>(()=>{const stored=getPref('tomm-v1-theme');return stored==='dark'||stored==='light'?stored:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';});
   const [drawerOpen,setDrawerOpen]=useState(false);
   const drawer=useRef<HTMLDialogElement>(null),menu=useRef<HTMLButtonElement>(null),main=useRef<HTMLElement>(null),navigateClose=useRef(false);
+  // The visible tab, not the whole address: the Plant visit shares the Experiment's path (master U1), so it counts as a view of its own,
+  // while another case or problem in the address is the same view with other numbers and must not move the page.
+  const view=location.pathname+(new URLSearchParams(location.search).get('sub')==='plant'?'?sub=plant':'');
   useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
   useEffect(()=>{if(desktop&&drawer.current?.open)drawer.current.close();},[desktop]);
-  useEffect(()=>{if(drawer.current?.open){navigateClose.current=true;drawer.current.close();}main.current?.focus({preventScroll:true});window.scrollTo(0,0);},[location.pathname]);
+  useEffect(()=>{if(drawer.current?.open){navigateClose.current=true;drawer.current.close();}main.current?.focus({preventScroll:true});window.scrollTo(0,0);},[view]);
   useEffect(()=>{if(!location.pathname.endsWith('/experiment'))setFocused(false);},[location.pathname,setFocused]);
   useEffect(()=>{if(!focused)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&!document.querySelector('.joint-expanded')&&!['INPUT','TEXTAREA','SELECT'].includes((e.target as HTMLElement)?.tagName)){setFocused(false);requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('[data-focus-toggle]')?.focus());}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[focused,setFocused]);
   const closeDrawer=()=>drawer.current?.close();
