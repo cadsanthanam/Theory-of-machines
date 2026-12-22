@@ -1,4 +1,4 @@
-// M05 Plant visit: one station, a generic shaper drive (chapter SSOT PV1 to PV14, pilot decisions 0.6 and 0.7). Preview only.
+// M05 Plant visit: one station, a generic shaper drive (chapter SSOT PV1 to PV14, pilot decisions 0.6 and 0.7), in the teaching loop of PV15 (station.ts). Preview only.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
@@ -14,6 +14,7 @@ import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { ShaperOverlay } from './PlantOverlay';
 import { LIGHT } from './shaperView';
 import { cslRun } from './model';
+import { GUESSES, arrive, equation, finishTurn, guessLabel, learned, outcome, progressText, question, recordOf, setGuess } from './station';
 import { hiddenByCover, isPartId, partById, parts } from './parts';
 import type { PartId } from './parts';
 import { chooseValue, resetStation, selectPart, shaperSession, undoChange } from './plantStore';
@@ -26,16 +27,6 @@ const loadScene = () => import('./PlantScene');
 // The sun and the light map of the rendered room behind the machine (assets/src/room.py); they travel with the backdrop.
 const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 const noMarks: ReadonlySet<number> = new Set();
-export const arrive = 'Press Play and compare the time the ram takes to cut with the time it takes to return.';
-export const outcomeFor = (rMm: number, ratio: number) => `With the ${rMm} mm crank, cutting takes about ${ratio.toFixed(1)} times as long as the return.`;
-/** The reason that goes with the outcome, for the part the learner changed last. Every sentence is a property of the model (see tests/what-if.test.ts). */
-export const reasonFor = (last: CaseKey | null, strokeMm: number): string => ({
-  r: 'The crank radius sets how unequal the two strokes are: a longer crank, a quicker return.',
-  L: `The lever length sets the ram stroke (now ${strokeMm} mm) but not the time ratio.`,
-  d: 'The pivot distance sets how unequal the two strokes are: further apart, more nearly equal.',
-  rod: 'The rod length shifts the ram along its guide; the stroke and the time ratio stay the same.',
-})[last ?? 'r'];
-export const takeAway = reasonFor('r', 0);
 const caseOf = (c: CaseValues): CaseValues => ({ r: c.r, L: c.L, d: c.d, rod: c.rod });
 const nameOf: Readonly<Record<CaseKey, string>> = { r: 'crank', L: 'lever', d: 'pivot distance', rod: 'rod' };
 
@@ -43,34 +34,40 @@ const Plant: PlantVisitComponent = () => {
   // The case and the angle live in the shared page session, so the 2D Experiment and this station show the same case.
   const store = shaperSession;
   const snap = useSyncExternalStore(store.subscribe, store.get);
-  const [playing, setPlaying] = useState(false), [played, setPlayed] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const turned = useRef(0); // crank angle played since this case started, rad
   const [panelOpen, setPanelOpen] = useState(true), [labelsOn, setLabelsOn] = useState(true); // display only: the learner clears the view of the machine
   const host = useRef<HTMLDivElement>(null);
   const run = useMemo(() => cslRun({ d: snap.d / 1000, r: snap.r / 1000, L: snap.L / 1000, rodLength: snap.rod / 1000, omega: OMEGA }), [snap.d, snap.r, snap.L, snap.rod]);
   // Constant-speed playback, so the elapsed cycle is a real measurement of the model's timing.
   usePlayClock(playing, seconds => {
     const step = run.params.omega * seconds;
-    store.set({ theta: (store.get().theta + step) % TURN }); // Same positive angle as Experiment and the K03/K07 models.
-    setPlayed(p => p + step);
+    turned.current += step;
+    const now = store.get();
+    store.set({ theta: (now.theta + step) % TURN, ...(turned.current >= TURN ? finishTurn(now) : {}) }); // Same positive angle as Experiment and the K03/K07 models.
   });
-  const reset = () => { setPlaying(false); setPlayed(0); resetStation(store); };
-  const choose = (key: CaseKey, value: number) => { setPlaying(false); setPlayed(0); chooseValue(store, key, value); };
-  const undo = () => { setPlaying(false); setPlayed(0); undoChange(store); };
+  const restart = () => { setPlaying(false); turned.current = 0; };
+  const reset = () => { restart(); resetStation(store); };
+  const choose = (key: CaseKey, value: number) => { restart(); chooseValue(store, key, value); };
+  const undo = () => { restart(); undoChange(store); };
   const select = (id: PartId | null) => selectPart(store, id, hiddenByCover);
   // The part shown in the panel: the selected one, or the crank (the pilot's one what-if) before anything is selected.
   const part = partById(snap.selected ?? 'crank'), shown = caseOf(snap);
   const previous = snap.history[snap.history.length - 1];
   const toggle = () => setPlaying(x => !x);
-  const done = played >= TURN && 'ratio' in run.timing;
-  const outcome = done && 'ratio' in run.timing ? outcomeFor(snap.r, run.timing.ratio) : '';
+  const rec = recordOf(snap), text = outcome(snap), learnedText = learned(snap);
   const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} selected={snap.selected} onSelect={select} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
-  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. In the front view the crank turns counter-clockwise. The ram cuts to the left and returns to the right, just as in Experiment. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
+  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. In the front view the crank turns anticlockwise. The ram cuts to the left and returns to the right, just as in Experiment. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
   const driveControl = <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
     <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} onPlay={toggle} drive={driveControl} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay labels={labelsOn} onSelect={select} />} />
     <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
+      <p className="shaper-question" data-testid="plant-question">{question(shown)}</p>
+      <div className="shaper-guess" role="group" aria-label="Your guess, optional">
+        {GUESSES.map(g => <Button key={g} aria-pressed={rec.guess === g} disabled={rec.tested} tone={rec.guess === g ? 'primary' : 'secondary'} onClick={() => store.set(setGuess(store.get(), g))}>{guessLabel(shown, g)}</Button>)}
+      </div>
       <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
         <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
           <option value="">Choose a part</option>
@@ -90,7 +87,10 @@ const Plant: PlantVisitComponent = () => {
       {previous && <Button tone="quiet" data-testid="plant-undo-closed" onClick={undo}><RotateCcw size={16} aria-hidden="true" />Undo</Button>}
     </div>
     </div>
-    <p className="try-observation" role="status" data-testid="plant-outcome">{outcome}{done ? ' ' + reasonFor(snap.last, Math.round(run.stroke * 1000)) : ''}</p>
+    <p className="try-observation" role="status" data-testid="plant-outcome">{text}</p>
+    <p className="shaper-progress" data-testid="plant-progress">{progressText(snap)}</p>
+    {text && <details className="shaper-equation" data-testid="plant-equation"><summary>Show the equation</summary>{equation(shown).map(line => <p key={line}>{line}</p>)}</details>}
+    {learnedText && <p className="shaper-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     <div className="try-controls">
       <Button tone="primary" onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>

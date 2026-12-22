@@ -11,6 +11,7 @@ test.skip(({browserName})=>browserName!=='chromium','WebGL runs on Chromium only
 test.skip(mode!=='preview','The M05 Plant station exists only in the preview build');
 const url='/Theory-of-machines/#/lab/M05/experiment?sub=plant';
 const stage=(page:Page)=>page.getByTestId('plant-stage');
+const noWebGL=(page:Page)=>page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,id:string,...rest:unknown[]){return /webgl/.test(id)?null:(original as (...a: unknown[])=>unknown).call(this,id,...rest);} as typeof original;});
 test('M05 Plant station opens paused with the five controls and three choices',async({page})=>{
  await page.goto(url);
  await expect(page.getByTestId('current-section')).toHaveText('Plant visit');
@@ -27,7 +28,8 @@ test('M05 Plant station opens paused with the five controls and three choices',a
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
  // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
  expect(visible.filter(label=>label==='Inspect 360°')).toHaveLength(1);
- expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(13);
+ // The three optional guesses of the teaching loop (PV15) sit in the choice panel.
+ expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(16);
  await expect(station.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
  await expect(page.getByTestId('plant-undo')).toHaveCount(0);
  await expect(page.getByTestId('plant-role')).toHaveText('Tap a part of the machine, or pick one here, to see what it does.');
@@ -231,7 +233,7 @@ test('M05 Plant: the outcome gives the reason for the part just changed, Undo go
  await page.getByLabel('Part',{exact:true}).selectOption('lever');
  await page.getByRole('button',{name:'Lever 210 mm'}).click();
  await page.getByRole('button',{name:'Play',exact:true}).click();
- await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return. The lever length sets the ram stroke (now 210 mm) but not the time ratio.');
+ await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return. The lever length sets the ram stroke (now 210 mm). The two times do not depend on it.');
  await page.getByRole('button',{name:'Pause'}).click();
  await expect(page.getByTestId('plant-undo')).toContainText('Undo (lever back to 180 mm)');
  // the 2D Experiment shows the same case
@@ -358,4 +360,56 @@ test('M05 Plant station: on a phone the panel stays below the stage and shows no
  await expect(page.getByTestId('plant-grip')).toBeHidden();
  await expect(page.getByTestId('plant-hide')).toBeHidden();
  await expect(page.getByTestId('plant-reopen')).toBeHidden();
+});
+
+// ---- The teaching loop (chapter SSOT PV15): question, optional guess, outcome, equation on request, learned line ----
+test('M05 Plant station: a guess is optional and locks after the test, and the learned line comes after all three cranks',async({page})=>{
+ test.setTimeout(120000); // three full turns
+ await noWebGL(page); // the poster rung has the same loop and runs at full speed
+ await page.goto(url);
+ const guesses=page.getByRole('group',{name:'Your guess, optional'}),outcome=page.getByTestId('plant-outcome');
+ await expect(page.getByTestId('plant-question')).toHaveText('The ram goes equally far both ways. How does the time for the cut compare with the time for the return?');
+ await expect(guesses.getByRole('button')).toHaveText(['Less time','The same time','More time']);
+ for(const box of await guesses.getByRole('button').evaluateAll(n=>n.map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height];})))expect(Math.min(...box)).toBeGreaterThanOrEqual(44);
+ await expect(page.getByTestId('plant-equation')).toHaveCount(0);
+ await guesses.getByRole('button',{name:'The same time'}).click();
+ const turn=async(text:string)=>{await page.getByRole('button',{name:'Play',exact:true}).click();await expect(outcome).toContainText(text);await page.getByRole('button',{name:'Pause',exact:true}).click();};
+ await turn('about 2.0 times as long as the return. You guessed the same time; the cut takes more time. The distance is the same both ways, but the crank turns 240° during the cut and only 120° during the return.');
+ await expect(guesses.getByRole('button',{name:'More time'})).toBeDisabled();
+ await page.getByText('Show the equation',{exact:true}).click();
+ await expect(page.getByTestId('plant-equation')).toContainText('cutting time / return time = 240 / 120 = 2.');
+ await expect(page.getByTestId('plant-progress')).toHaveText('Cranks tested: 1 of 3');
+ await expect(page.getByTestId('plant-learned')).toHaveCount(0);
+ await page.getByRole('button',{name:'Crank 80 mm'}).click();
+ await expect(page.getByTestId('plant-question')).toContainText('Compared with the start machine');
+ await guesses.getByRole('button',{name:'A smaller share'}).click();
+ await turn('You guessed a smaller share: that matches.');
+ await page.getByRole('button',{name:'Crank 120 mm'}).click();
+ await turn('about 2.4 times as long as the return. The crank radius'); // no guess, no comment on one
+ await expect(page.getByTestId('plant-learned')).toContainText('cutting took about 1.7, 2.0 and 2.4 times as long as the return for cranks of 80, 100 and 120 mm.');
+ await expect(page.getByTestId('plant-learned')).toContainText('Draft wording, faculty review pending.');
+ expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(page.getByTestId('plant-learned')).toHaveCount(0);await expect(outcome).toHaveText('');
+});
+for(const colorScheme of ['light','dark'] as const)test('M05 Plant station: text in the floating panel has a contrast of at least 4.5 to 1 in the '+colorScheme+' theme',async({page})=>{
+ await page.emulateMedia({colorScheme});
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const measured=await page.getByTestId('plant-panel').evaluate(panel=>{
+  const ctx=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true})!;
+  const rgba=(css:string)=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=css;ctx.fillRect(0,0,1,1);const [r,g,b,a]=ctx.getImageData(0,0,1,1).data;return [r!,g!,b!,a!/255];};
+  const lum=(c:number[])=>{const f=(v:number)=>{const x=v/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4;};return .2126*f(c[0]!)+.7152*f(c[1]!)+.0722*f(c[2]!);};
+  const over=(top:number[],under:number[])=>[0,1,2].map(i=>top[i]!*top[3]!+under[i]!*(1-top[3]!));
+  const base=rgba(getComputedStyle(panel).backgroundColor);
+  // The worst case behind the slightly see-through panel: a pure black and a pure white picture.
+  const ratios=[...panel.querySelectorAll('p,label,button')].filter(n=>n.textContent?.trim()).map(n=>{
+   const s=getComputedStyle(n),own=rgba(s.backgroundColor),ink=rgba(s.color);
+   return Math.min(...[[0,0,0],[255,255,255]].map(behind=>{const bg=over(own,over(base,behind)),fg=over(ink,bg),a=lum(bg),b=lum(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);}));
+  });
+  return {alpha:base[3]!,count:ratios.length,least:Math.min(...ratios)};
+ });
+ console.log('M05 panel contrast',colorScheme,JSON.stringify(measured));
+ expect(measured.alpha).toBeGreaterThan(.9);expect(measured.count).toBeGreaterThan(8);expect(measured.least).toBeGreaterThanOrEqual(4.5);
 });
