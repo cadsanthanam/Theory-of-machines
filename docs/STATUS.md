@@ -2,6 +2,59 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 22 December 2026 · Repository audit
+
+Read-only audit of local `development` at `c4b52308d0b139703264db21ff3cf6160ab146a2`. This entry changes documentation only. No approval, eligibility, hosting or CI setting changed. Entries below are dated history.
+
+| Ref | State on 22 December 2026 |
+|---|---|
+| Local `development` | `c4b5230`, one commit ahead of the remote: the plant part store rename that removes a file-name pair differing only in case. Not pushed; no pull request checks have run on it |
+| Remote `development` | `7f07662048b91118e317d44130ad2cda6c1bb15c` |
+| Remote `main` | `aaca01573930ed867ae7fc57fa4e11d1ed0e1ac0`; the Cloudflare review site served this commit in preview mode (its `build-info.json`, read over HTTPS) |
+| GitHub Pages | Still the 3 December build `740e8ee` |
+| Registry | Preview 15 draft topics (M01–M08, K01–K07); production 0. The other 37 catalogue entries have starter specifications only |
+| Open pull requests | [#65](https://github.com/cadsanthanam/Theory-of-machines/pull/65) and [#66](https://github.com/cadsanthanam/Theory-of-machines/pull/66) (draft) |
+
+Merges after the 20 December entry, not recorded until now:
+
+- [#89](https://github.com/cadsanthanam/Theory-of-machines/pull/89) merged the Chapter 2 repairs (`79c879e`) into development as `fbdb296`.
+- [#90](https://github.com/cadsanthanam/Theory-of-machines/pull/90) promoted `fbdb296` to main as `aaca015`. This is the build now on the review site.
+- [#91](https://github.com/cadsanthanam/Theory-of-machines/pull/91) merged `723e02d` into development as `7f07662`: the M05 shaper direction (a draft A-13/X-2 correction) and narrow-screen Chapter 2 diagrams. It is not on main. The Chapter 2 plan and review record still list X-2 as open.
+
+The pull request checks passed on `79c879e`, `fbdb296` and `723e02d`. The owner's authorisation for #90 and #91 is not recorded in this repository; the owner should confirm it here.
+
+Correction to the 20 December entry and the [Chapter 2 review record](../chapters/CH02-kinematics/REVIEW.md): the tested candidate `264641e7cc1fcdfdf06458e96f67235e3b564f14` is not an object in this repository or on GitHub. The tree recorded for it, `2f3a24560cfffc0096a5a85c5a2507fc53fa67c3`, is the tree of `6ee819b`, which is in the history. Cite `6ee819b` for that evidence.
+
+Checks run on `c4b5230` (Windows 11, Node 24.23.0, npm 11.21.3), each in production and preview mode:
+
+| Check | Result |
+|---|---|
+| `npm run check` | PASS |
+| `npm run test` | PASS, 1,215 tests in 99 files per mode |
+| M03 `reference.mjs --check` and `edge-reference.mjs --check` | PASS |
+| `npm run build` with `verify-dist` | PASS. Production 7 files, home 124,418 B gzip. Preview 171 files, home 128,974 B gzip, largest station M02 at 1,744,604 B against the 2,097,152 B cap |
+| Lock file against the pin in `platform-ci.yml` | PASS |
+| `npm audit` | 0 reported |
+| Browser tests | BLOCKED: no Playwright browsers on this machine |
+| Python reference scripts | BLOCKED: Python is not installed on this machine |
+| `scripts/qualify-local.sh` | NA: needs Linux |
+
+Scan of every blob reachable from all 130 refs: no credential, key or token and no secrets file. `git fsck` is clean. The three frozen `preview/` blobs equal their pinned IDs. All 36 tracked binary assets match the hashes in their provenance records.
+
+Found and not changed here:
+
+- `scripts/verify-test-reports.mjs` still requires zero skipped browser tests and the 3 December suite titles, so `platform-ci.yml` cannot pass (open since 16 December). The last formal qualification is still run 47141528857 on `740e8ee`. Firefox and WebKit have not run on the current code.
+- Master A3: M01 imports M04's scene, view, station and assets with no declared dependency. K04, K05 and K07 import `Rig` and `view` from K01 and K03. The generator checks only the `src/shared` boundary.
+- Master S2: the M03, M04, K01, K02, K05 and K06 models do not use the common run contract.
+- `AGENTS.md` item 4 and its last line, the README (master revision and live link), the headers and readiness sections of the M02 and M04–M08 topic specifications, and 13 `tests/README.md` files describe an earlier state.
+- The Chapter 2 sequence exception, F17, F18, FK-1 to FK-16 and CK-41 remain open.
+- Four tracked files give the file name and hash of the private lecture notes, and the Chapter 1 specification states the given dimensions of two of their problems. Whether this may stay public is the owner's decision under OI-14.
+- The repository has no licence file (master D2 leaves the licences undecided).
+- A compiled Python cache file was committed and removed on 18 December; `__pycache__/` is not ignored.
+- 72 of the 128 remote branches are unmerged. `learner-interface-polish` holds a six-entry tree and must not be merged.
+
+Next permissible action: the owner decides whether to open a pull request for `c4b5230` and records the authorisation for #90 and #91. The review listed in the 20 December entry is unchanged. Keep the production allowlist closed.
+
 ## 20 December 2026 · Chapter 2 local review
 
 [Current record and finding dispositions](../chapters/CH02-kinematics/REVIEW.md). The repair starts from development `5274908b7a742e5f1998d0a178effd6d06c1fb07`. Main `03037e918c9b24068dfd67d60c1e4e78444b7ae0` had the same tree. Public metadata identified a preview build. Candidate code `264641e7cc1fcdfdf06458e96f67235e3b564f14` passed both local build modes, lint, type checking and 1,215 tests per mode. The record links the focused tests and identifies the measured builds. The subsequent record-only commit does not change the application.
