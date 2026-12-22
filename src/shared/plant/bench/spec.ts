@@ -1,4 +1,5 @@
 // The bench accepts millimetre coordinates in the model plane (+y up). Rates remain SI.
+import { formatAccel } from '../../kinematics/arrows';
 import type { RunSource } from './runAdapter';
 export type V = readonly [number, number];
 export const O: V = [0, 0],
@@ -103,8 +104,8 @@ export type Spec = {
 };
 export type MakeSpec = (choice: number) => Spec;
 export const speed = (n: number) => Math.abs(n).toFixed(2) + ' m/s';
-export const acc = (n: number) =>
-  (Math.abs(n) >= 1000 ? Math.round(Math.abs(n)) : Number(Math.abs(n).toPrecision(3))) + ' m/s²';
+/** Size of an acceleration to three significant figures (KV7), by the rule of the topic pages: 3.00 keeps its zeros, below 0.005 it is 0. */
+export const acc = (n: number) => formatAccel(n) + ' m/s²';
 export const deg = (a: number) => Math.round(a / rad) + '°';
 export const trace = (spec: Spec) => {
   const rows: V[][] = [];
