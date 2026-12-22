@@ -657,9 +657,9 @@ def tol(expected, atol, rtol=0.01):
     return atol + rtol * abs(expected)
 
 
-def judge(label, expected, atol, slips):
+def judge(label, expected, atol, slips, rtol=0.01):
     """Print the answer, its acceptance band, and confirm each slip falls outside it."""
-    t = tol(expected, atol)
+    t = tol(expected, atol, rtol)
     bad = [(name, val) for name, val in slips if abs(val - expected) <= t]
     print("    %-34s %s (accept +/- %s)%s" % (label, g(expected), g(t),
                                              "" if not slips else "; slips rejected: " + (
@@ -668,14 +668,14 @@ def judge(label, expected, atol, slips):
 
 
 def block_items():
-    rule("5. Assessment items C02-P101 to C02-P108 (answer rule |x - e| <= atol + 0.01 |e|)")
+    rule("5. Assessment items C02-P101 to C02-P108 (answer rule |x - e| <= atol + rtol |e|; rtol 0.01, angles 0)")
     ok = True
     # P101
     w = 180 * RPM
     print("  C02-P101 lift 24 mm; rise 150, dwell 30, return 120, dwell 60 at 180 rev/min (w %s rad/s)" % g(w))
     ok &= judge("rise time s", 150 * DEG / w, 0.0002, [("dwell time", 30 * DEG / w), ("return", 120 * DEG / w)])
     ok &= judge("return time s", 120 * DEG / w, 0.0002, [("rise", 150 * DEG / w), ("one turn", TAU / w)])
-    ok &= judge("back at lowest, cam angle deg", 300.0, 0.5, [("start of return", 180.0)])
+    ok &= judge("back at lowest, cam angle deg", 300.0, 0.5, [("start of return", 180.0)], rtol=0.0)
     # P102
     wneed = 90 * DEG / 0.05
     print("  C02-P102 a 90 deg rise in 0.050 s: w %s rad/s" % g(wneed))
@@ -701,7 +701,7 @@ def block_items():
     print("  C02-P104 UAR rise 28 mm in 140 deg at 250 rev/min: T %s s" % g(pk[2]))
     ok &= judge("largest v m/s", pk[3], 0.002, [("h/T (uniform velocity)", 0.028 / pk[2]), ("SHM pi/2", PI / 2 * 0.028 / pk[2])])
     ok &= judge("largest a m/s2", pk[4], 0.02, [("2h/T^2", 2 * 0.028 / pk[2] ** 2), ("SHM", PI ** 2 / 2 * 0.028 / pk[2] ** 2)])
-    ok &= judge("cam angle of largest v deg", 70.0, 0.5, [("end of rise", 140.0)])
+    ok &= judge("cam angle of largest v deg", 70.0, 0.5, [("end of rise", 140.0)], rtol=0.0)
     ok &= judge("s at 105 deg mm", s / MM, 0.02, [("first-half formula 2u^2 h", 2 * 0.75 ** 2 * 28)])
     print("    v at 105 deg %s m/s, a %s m/s2" % (g(v), g(a)))
     # P105

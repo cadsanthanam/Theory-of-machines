@@ -194,11 +194,11 @@ C02 follower motion laws reference run (c02_reference.py). SI unless stated; ful
     CYC   |v| 1.2 m/s, |a| 188.49555921538757 m/s2, finite |j| 59217.62640653614 m/s3
     at 250 rev/min every acceleration is divided by 4.0; cycloidal 47.12388980384689 m/s2
 ====================================================================================================
-5. Assessment items C02-P101 to C02-P108 (answer rule |x - e| <= atol + 0.01 |e|)
+5. Assessment items C02-P101 to C02-P108 (answer rule |x - e| <= atol + rtol |e|; rtol 0.01, angles 0)
   C02-P101 lift 24 mm; rise 150, dwell 30, return 120, dwell 60 at 180 rev/min (w 18.84955592153876 rad/s)
     rise time s                        0.1388888888888889 (accept +/- 0.001588888888888889); slips rejected: all
     return time s                      0.1111111111111111 (accept +/- 0.0013111111111111112); slips rejected: all
-    back at lowest, cam angle deg      300.0 (accept +/- 3.5); slips rejected: all
+    back at lowest, cam angle deg      300.0 (accept +/- 0.5); slips rejected: all
   C02-P102 a 90 deg rise in 0.050 s: w 31.41592653589793 rad/s
     cam speed rev/min                  300.0 (accept +/- 3.5); slips rejected: all
     45 deg dwell time s                0.025 (accept +/- 0.00045); slips rejected: all
@@ -210,7 +210,7 @@ C02 follower motion laws reference run (c02_reference.py). SI unless stated; ful
   C02-P104 UAR rise 28 mm in 140 deg at 250 rev/min: T 0.09333333333333334 s
     largest v m/s                      0.6 (accept +/- 0.008); slips rejected: all
     largest a m/s2                     12.857142857142856 (accept +/- 0.14857142857142855); slips rejected: all
-    cam angle of largest v deg         70.0 (accept +/- 1.2000000000000002); slips rejected: all
+    cam angle of largest v deg         70.0 (accept +/- 0.5); slips rejected: all
     s at 105 deg mm                    24.500000000000004 (accept +/- 0.26500000000000007); slips rejected: all
     v at 105 deg 0.2999999999999998 m/s, a -12.857142857142856 m/s2
   C02-P105 lift 18 mm; rise 0-100 cycloidal, dwell to 160, return 160-280 SHM, dwell; 240 rev/min
