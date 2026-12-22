@@ -2,7 +2,10 @@ import { expect, it } from 'vitest';
 import { velocitiesAt } from '../model';
 import reference from './reference.json';
 
-it('keeps the positive input speed contract for the velocity model', () => {
+// Open for the owner: topic SSOT 5.1 fixture K03-F19 (preset, 30 degrees, ω = -π rad/s, motor reversed) expects every velocity to change sign;
+// the K03 velocity model accepts only a positive crank speed and refuses it (K07 passes the size and applies the sign itself). This pins the
+// current behaviour; it does not settle which is right.
+it('K03-F19 (motor reversed, ω = -π rad/s at 30 degrees): the model returns invalid-input, not the sign-changed velocities of topic SSOT 5.1 (open for the owner)', () => {
   expect(velocitiesAt(reference.cases[0]!.rig, Math.PI / 6, -Math.PI).status).toBe('invalid-input');
 });
 
