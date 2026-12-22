@@ -97,14 +97,14 @@ export const diametralPitch = (moduleMm: number): number => 25.4 / moduleMm;
 
 export const CIRCLES = [
   { key: 'pitchCircles', name: 'Pitch circles', says: 'The pitch circles touch at P, the pitch point. The gears move like two cylinders of these sizes that roll without slipping.' },
-  { key: 'baseCircles', name: 'Base circles', says: 'The curved side of each tooth starts at the base circle. It is always inside the pitch circle.' },
+  { key: 'baseCircles', name: 'Base circles', says: 'The curve of a tooth side begins at the base circle, which is always inside the pitch circle. On a gear with many teeth the base circle lies below the bottoms of the spaces, so only the outer part of the curve is used.' },
   { key: 'tipCircles', name: 'Tip circles', says: 'The tip circle runs along the tops of the teeth. It is also called the addendum circle.' },
   { key: 'rootCircles', name: 'Root circles', says: 'The root circle runs along the bottoms of the spaces. It is also called the dedendum circle.' },
 ] as const;
 export type CircleKey = (typeof CIRCLES)[number]['key'];
 /** On a ring the teeth point inward, so tip and root swap sides. */
 export const RING_NOTE = 'The teeth of the ring point inward, so its tip circle is inside its pitch circle and its root circle is outside.';
-export const PICTURE_NOTE = 'This picture does not check whether the teeth of an internal pair foul each other, or whether some teeth are always in contact. It is a model of the two pitch circles.';
+export const PICTURE_NOTE = 'This picture does not check whether teeth foul each other, or whether some teeth are always in contact. It is a model of the two pitch circles.';
 
 export type Speeder = 'driver' | 'driven' | 'same';
 export type Direction = 'same way' | 'opposite way';
@@ -117,15 +117,18 @@ export function runSentence(s: Settings, d: PairData): string {
   return `The driver turns ${way(s.rpm)} at ${fig(Math.abs(s.rpm), 1)} rev/min. The driven gear turns ${way(d.omega2_rad_s)} at ${fig(Math.abs(rpmOf(d.omega2_rad_s)), 1)} rev/min.`;
 }
 export const guessSentence = (d: PairData, g: { faster: Speeder | null; way: Direction | null }): string =>
-  !g.faster || !g.way ? '' : `You guessed that ${FASTER[g.faster]} and the driven gear turns the ${g.way}. The run shows that ${FASTER[faster(d)]} and the driven gear turns the ${direction(d)}.`;
+  !g.faster || !g.way || d.omega2_rad_s === 0 ? '' // at rest the run shows neither answer
+    : `You guessed that ${FASTER[g.faster]} and the driven gear turns the ${g.way}. The run shows that ${FASTER[faster(d)]} and the driven gear turns the ${direction(d)}.`;
 /** Whole teeth of a gear that have passed the pitch point after it has turned by this angle. */
 export const teethPassed = (turned: number, z: number): number => Math.floor((Math.abs(turned) / (2 * Math.PI)) * z + 1e-9);
 export const turnsText = (turned: number): string => fig(Math.abs(turned) / (2 * Math.PI), 2) + ' turns';
 
 /** What a change of the inputs did, in one sentence. */
 export function changeSentence(from: Settings, to: Settings): string {
+  // Several inputs differ when a wrong entry was on the page while another input was changed.
+  if ((['moduleMm', 'phiDeg', 'mesh', 'z1', 'z2'] as const).filter((k) => from[k] !== to[k]).length > 1) return 'More than one input has changed since the last picture, so compare the new sizes with care.';
   if (from.moduleMm !== to.moduleMm) return 'Every circle and the centre distance changed in the same proportion as the module. ω2/ω1 did not change: the tooth counts are the same.';
-  if (from.phiDeg !== to.phiDeg) return 'Only the base circles and the base pitch changed. The pitch circles and ω2/ω1 stayed the same.';
+  if (from.phiDeg !== to.phiDeg) return 'The base circles, the base pitch and the slope of the tooth sides changed. The pitch circles and ω2/ω1 stayed the same.';
   if (from.mesh !== to.mesh) return to.mesh === 'internal' ? 'Gear 2 is now a ring with its teeth inside. The shafts are closer together.' : 'Both gears now have their teeth outside. The shafts are farther apart.';
   if (from.z1 !== to.z1 || from.z2 !== to.z2) return `The ${from.z1 !== to.z1 ? 'driver' : 'driven gear'} changed size, because the teeth stayed the same size and their number changed. The centre distance changed too.`;
   return '';
