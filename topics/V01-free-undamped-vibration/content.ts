@@ -163,7 +163,7 @@ const th3a = w3 * 0.005, th3b = w3 * 0.01;
 const P003: GearProblem = {
   id: 'V01-P003', kind: 'worked', figure: 'disc',
   prompt: 'A disc on a steel shaft. A disc with J = 0.06 kg·m² is fixed to the free end of a solid steel shaft 12 mm in diameter and 0.6 m long. The other end of the shaft is held. Take G = 80 GPa. The disc is twisted 3° and let go. Find the torsional stiffness, the natural frequency, the greatest angular speed, and the angle after 0.005 s and after 0.010 s.',
-  given: ['J = 0.06 kg·m²', 'd = 0.012 m', 'L = 0.6 m', 'G = 80 × 10⁹ Pa', 'θ0 = 3°, let go at rest'],
+  given: ['J = 0.06 kg·m²', 'd = 12 mm', 'L = 0.6 m', 'G = 80 GPa', 'θ0 = 3°, let go at rest'],
   fields: [ans('kt', 'Torsional stiffness kt', 'N·m/rad', kt3, 0, 0.1), ans('wn', 'Natural angular frequency ωn', 'rad/s', w3, 1, 0.01), ans('fn', 'Natural frequency fn', 'Hz', p3.naturalFrequencyHz, 1, 0.001), ans('tn', 'Period Tn', 's', p3.naturalPeriodS, 4, 0.0001),
     ans('om', 'Greatest angular speed', 'rad/s', p3.greatestSpeed, 2, 0.001), ans('th1', 'Angle at 0.005 s (starting side positive)', '°', p3a.displacement / DEG, 2, 0.01), ans('th2', 'Angle at 0.010 s (starting side positive)', '°', p3b.displacement / DEG, 2, 0.01)],
   methods: [{ name: 'Solution', steps: [
@@ -180,7 +180,7 @@ const th6 = w6 * 0.01;
 const P006: GearProblem = {
   ...hinted('V01-P006'), kind: 'practice',
   prompt: 'A disc on a thicker shaft. A disc with J = 0.25 kg·m² is fixed to the free end of a solid steel shaft 20 mm in diameter and 0.5 m long, held at its other end. G = 80 GPa. The disc is twisted 2° and let go. Find the torsional stiffness, the natural frequency, the greatest angular speed and the angle after 0.01 s.',
-  given: ['J = 0.25 kg·m²', 'd = 20 mm', 'L = 0.5 m', 'G = 80 × 10⁹ Pa', 'θ0 = 2°, let go at rest'],
+  given: ['J = 0.25 kg·m²', 'd = 20 mm', 'L = 0.5 m', 'G = 80 GPa', 'θ0 = 2°, let go at rest'],
   fields: [ans('kt', 'Torsional stiffness kt', 'N·m/rad', kt6, 0, 0.1), ans('wn', 'Natural angular frequency ωn', 'rad/s', w6, 1, 0.01), ans('fn', 'Natural frequency fn', 'Hz', p6.naturalFrequencyHz, 1, 0.001), ans('tn', 'Period Tn', 's', p6.naturalPeriodS, 4, 0.0001),
     ans('om', 'Greatest angular speed', 'rad/s', p6.greatestSpeed, 2, 0.001), ans('th', 'Angle at 0.01 s (starting side positive)', '°', p6t.displacement / DEG, 2, 0.01)],
   advice: {
