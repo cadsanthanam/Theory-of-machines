@@ -295,3 +295,41 @@ Largest relative disagreement between the two methods, per quantity
     2.78e-16  F08 mean chain speed (distance per tooth over time per tooth vs z p n)
     2.18e-16  F08 centre distance for a whole number of links (bisection vs quadratic formula)
 Largest of all: 5.61e-08
+====================================================================================================
+Corrections of 24 December 2026 (appended; the lines above are unchanged)
+-- F01 preset: where the start-up formula stops meaning a force that starts the crate (contact is needed)
+    angle 69 deg: formula 383.48 N, normal force at that force 10.73 N (closed form 10.73 N)
+    angle 70 deg: formula 392.40 N, normal force at that force 0.00 N (closed form 0.00 N)
+    angle 71 deg: formula 401.87 N, normal force at that force -11.24 N (closed form -11.24 N)
+    angle 90 deg: formula 816.10 N, normal force at that force -447.36 N (closed form -447.36 N)
+    start-up formula valid for an angle below 90 - 20 = 70 deg; straight up, contact is lost at 368.74 N
+    holding formula valid for an angle below the smaller of 90 - alpha = 70 deg and 90 - phi = 73.30 deg
+-- F01: the three states at and beside the boundary (mu_s 0.30, mu_k 0.25, no applied force)
+    15 deg: held
+    just below the friction angle: held
+    at the friction angle: on the point of slipping
+    just above the friction angle: sliding down
+    20 deg: sliding down
+-- F02 preset, three starts: overall efficiency to one decimal
+    overall efficiency 38.4507 %, which rounds to 38.5 % (the plan's table had 38.4 %)
+-- F02 preset, one start: one turn of the thread
+    ramp: rise 6 mm, base 84.823 mm, length along the slope 85.035 mm
+    work put in 151.39 J (by the work balance 151.39 J), to the load 48.00 J, to friction 103.39 J
+    ratio 31.71 %; from the work in whole joules 31.79 %
+-- F04: the preset faces pushed with 2000 N (two pairs, radii 80 and 120 mm, mu 0.30, uniform wear)
+    torque the faces can carry 120.000 N.m (by integration of the pressure 120.000 N.m)
+-- F05 open preset: the short formula's error, and the belt's centre line for a 5 mm belt
+    short formula falls short by 0.0245 mm, which is 0.02 mm to two decimals (the plan had 0.03 mm)
+    centre line longer than the belt on the pulley radii by 15.708 mm (pi t = 15.708 mm)
+-- F06 preset: whole tensions against gripping tensions, and two readings of the initial tension
+    at the limit: gripping tensions in the ratio 2.38043; whole tensions 900.0 N and 396.112 N, ratio 2.27209
+    initial tension with the whole tensions 648.056 N; with the gripping tensions 616.967 N
+    400 N of initial tension read with the whole tensions: the belt slips at 2839.65 W
+    400 N of initial tension read with the gripping tensions: the belt slips at 3078.96 W
+-- F07-W3: the coefficient from one and a half turns, to three decimals
+    mu = 0.258480 (by bisection 0.258480), which is 0.258 to three decimals (the plan had 0.259)
+    leaving out the rope's thickness gives 5733.41 W against 5828.96 W, 1.6 % low
+====================================================================================================
+Additions of 24 December 2026 after the topic audits (appended; the lines above are unchanged)
+[F05-P1 speed] driver's rim speed 11.310 m/s; middle line of the 6 mm belt 11.762 m/s
+[F06 best speed] tight side kept at 900 N at 29.28 m/s: slack side 552.1 N, initial tension 726.0 N
