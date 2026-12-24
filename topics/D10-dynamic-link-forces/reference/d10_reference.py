@@ -1406,10 +1406,12 @@ def fixtures():
           "plane": "horizontal", "rockerLoadCoupleNm": 0.0}
     add("D10-F12", "Coupler and rocker in one line (K01-F18)",
         {"crankM": 0.040, "couplerM": 0.030, "rockerM": 0.050, "frameM": 0.060, **pm,
+         "couplerInertiaKgM2": bar(PROP["m3"], 0.030), "rockerInertiaKgM2": bar(PROP["m4"], 0.050),
          "query": {"crankAngleRad": math.acos(-0.25)}}, {}, "singular",
         note="K01's status and sentence are passed on; no pin force or torque is reported", ln=KEPT["F12.singular"][1])
     add("D10-F13", "No assembly (K01-F19)",
         {"crankM": 0.050, "couplerM": 0.040, "rockerM": 0.030, "frameM": 0.100, **pm,
+         "couplerInertiaKgM2": bar(PROP["m3"], 0.040), "rockerInertiaKgM2": bar(PROP["m4"], 0.030),
          "query": {"crankAngleRad": math.pi / 2}}, {}, "infeasible",
         note="K01's status and sentence are passed on", ln=KEPT["F13.infeasible"][1])
     anyq = inputs_of("F2", query=False)
