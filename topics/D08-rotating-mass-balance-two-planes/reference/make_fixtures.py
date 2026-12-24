@@ -740,7 +740,7 @@ FIX.append(f.done())
 doc = {
     "topic": "D08",
     "title": "Rotating mass balance: two planes",
-    "ssotRevision": "0.4",
+    "ssotRevision": "0.5",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d08-two-plane-balance",
     "modelVersion": "0.1.0",

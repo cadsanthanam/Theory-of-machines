@@ -539,7 +539,7 @@ def main():
     document = {
         "topic": "F08",
         "title": "Chain drives",
-        "ssotRevision": "0.4",
+        "ssotRevision": "0.5",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f08-chain-drive",
         "modelVersion": "0.1.0",

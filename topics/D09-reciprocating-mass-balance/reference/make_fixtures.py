@@ -775,7 +775,7 @@ assert used == set(UNITS), (sorted(used - set(UNITS)), sorted(set(UNITS) - used)
 doc = {
     "topic": "D09",
     "title": "Reciprocating mass balance",
-    "ssotRevision": "0.4",
+    "ssotRevision": "0.5",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d09-reciprocating-balance",
     "modelVersion": "0.1.0",
