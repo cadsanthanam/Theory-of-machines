@@ -422,4 +422,57 @@ Signs: up the slope positive; theta from the up-slope direction, positive away f
         W=196.2 N  N=196.2 N  need=-98.1 N  limit=98.1 N  -> impending-up (both routes)
         friction on block=-98.1 N (up-slope +); on ramp=98.1 N; reaction=219.358268592729 N tilted 26.565051177078 deg from the normal
     P002 push down the ramp with phi rounded to 0.1 deg: 21.1707041500964 N
+====================================================================================================
+12. VALUES THE LESSON SCREENS SHOW THAT NO FIXTURE ENTRY HOLDS (runtime wave 2)
+    c1.normalRope240At30 = 248.73538439639 N
+    figure2.normalRope100At25 = 326.473558222321 N
+    figure2.frictionRope100At25 = 43.5779255373274 N
+    figure5.normalPull400 = -31.2646156036095 N
+    c7.netForceDownSlope = 42.0248581418948 N
+    p001.alphaPlusPhi = 36.6992442339936 deg
+    a003.frictionLimitRope0 = 110.620615318917 N
+    a003.frictionLimitRope30 = 74.4754581238339 N
+    a003.startUpRope15 = 234.607125834593 N
+    p002.sinAlphaPlusPhi = 0.438939607261147 1
+    p002.cosThetaMinusPhi = 0.981747686679968 1
+    p002.weightAcross = 575.737677791918 N
+    p002.ropeAcross = 111.217569839656 N
+    p002.alphaPlusPhi = 26.0362434679265 deg
+    p002.ropeMinusLeast = 4.80333699505746 N
+    p002.horizontalMinusLeast = 29.1805914073099 N
+    p004.frictionLimit = 80.3588155447501 N
+    p004.weightAlong = 140.669621015094 N
+    p004.alphaMinusPhi = 13.1985905136482 deg
+    p004.alphaPlusPhi = 56.8014094863518 deg
+    p004.slipTanMinusMu = 73.6258987459313 N
+    p004.slipTanPlusMu = 269.825898745931 N
+    p005.need90 = -64.4476706563112 N
+    p005.netForce90 = 20.9733323995873 N
+    p005.slipNeedPlus20 = 45.5523293436888 N
+    p005.slipAccelerationMuStatic = 0.915173957119997 m/s2
+    p005.slipAccelerationNoFriction = 4.29651137708741 m/s2
+    p005.slipAccelerationFrictionAdded = 7.19480059420234 m/s2
+    p006.weightAlong = 59.6221018019405 N
+    p006.weightAcross = 338.133741996742 N
+    p006.ropeAcross = 58.6286845486309 N
+    p006.alphaPlusPhi = 18.5307656099481 deg
+    p006.thetaMinusPhi = 21.4692343900519 deg
+    p006.slipNormalWCos = 127.412155139178 N
+    p007.slipRadians = 35.523383298111 deg
+    p007.slipMuWeight = 15.2055 N
+    p101.slipNeedPlus50 = 174.376554430288 N
+    p102.weightAcross = 116.574357052258 N
+    p102.weightAlong = 16.3834574450189 N
+    p102.ropeAlong = 69.2820323027551 N
+    p102.ropeAcross = 40 N
+    p103.weightAlong = 245.25 N
+    p103.frictionLimit = 84.9570921112534 N
+    p103.slipSwappedHold = 375.735460556267 N
+    p103.slipSwappedStart = 473.835460556267 N
+    p104.alphaPlusPhi = 41.6992442339936 deg
+    p104.alphaMinusPhi = 8.30075576600638 deg
+    p105.alphaPlusPhi = 34.7988763545249 deg
+    p105.thetaMinusPhi = 15.2011236454751 deg
+    p105.slipNormalWCos35 = 326.87769443148 N
+    p106.slipRadians = 25.783100780887 deg
 end of output

@@ -444,6 +444,100 @@ def horizontal(tag, m, al_d, mus, g=G):
 
 
 # ---------------------------------------------------------------------------------------------
+# Added for the lesson screens (runtime wave 2). Numbers that the lesson shows a learner and that no
+# fixture entry holds: intermediate steps and the values of wrong methods. Each comes from the
+# equations of SSOT 2.4 and 2.5 through route A. Section 12 prints them; make_fixtures.py writes them
+# to the "lesson" block of the fixture file.
+def lesson_values():
+    """Ordered (key, value, unit)."""
+    out = []
+
+    def add(key, value, unit):
+        out.append((key, value, unit))
+
+    W = 40.0 * G
+    a20, mus, muk = 20 * DEG, 0.30, 0.25
+    ph = math.atan(mus)
+    add("c1.normalRope240At30", a_state(40.0, a20, mus, muk, 240.0, 30 * DEG)["N"], "N")
+    rope = a_state(40.0, a20, mus, muk, 100.0, 25 * DEG)
+    add("figure2.normalRope100At25", rope["N"], "N")
+    add("figure2.frictionRope100At25", rope["Ff"], "N")
+    add("figure5.normalPull400", a_state(40.0, a20, mus, muk, 400.0, 90 * DEG)["N"], "N")
+    add("c7.netForceDownSlope", W * math.sin(a20) - muk * W * math.cos(a20), "N")
+    add("p001.alphaPlusPhi", (a20 + ph) / DEG, "deg")
+    for d in (0, 30):
+        add("a003.frictionLimitRope%d" % d, mus * a_up(W, a20, mus, d * DEG)[1], "N")
+    add("a003.startUpRope15", a_up(W, a20, mus, 15 * DEG)[0], "N")
+
+    w2, a12, mu2 = 60.0 * G, 12 * DEG, 0.25
+    ph2 = math.atan(mu2)
+    rope_up, rope_normal = a_up(w2, a12, mu2, 25 * DEG)[:2]
+    least2 = a_least(w2, a12, mu2)[0]
+    add("p002.sinAlphaPlusPhi", math.sin(a12 + ph2), "1")
+    add("p002.cosThetaMinusPhi", math.cos(25 * DEG - ph2), "1")
+    add("p002.weightAcross", w2 * math.cos(a12), "N")
+    add("p002.ropeAcross", rope_up * math.sin(25 * DEG), "N")
+    add("p002.alphaPlusPhi", (a12 + ph2) / DEG, "deg")
+    add("p002.ropeMinusLeast", rope_up - least2, "N")
+    add("p002.horizontalMinusLeast", a_horizontal(w2, a12, mu2)[0] - least2, "N")
+
+    w4, a35, mu4 = 25.0 * G, 35 * DEG, 0.40
+    ph4 = math.atan(mu4)
+    add("p004.frictionLimit", mu4 * w4 * math.cos(a35), "N")
+    add("p004.weightAlong", w4 * math.sin(a35), "N")
+    add("p004.alphaMinusPhi", (a35 - ph4) / DEG, "deg")
+    add("p004.alphaPlusPhi", (a35 + ph4) / DEG, "deg")
+    add("p004.slipTanMinusMu", w4 * (math.tan(a35) - mu4), "N")
+    add("p004.slipTanPlusMu", w4 * (math.tan(a35) + mu4), "N")
+
+    w5, a10 = 15.0 * G, 10 * DEG
+    n5, along5 = w5 * math.cos(a10), w5 * math.sin(a10)
+    add("p005.need90", along5 - 90.0, "N")
+    add("p005.netForce90", 90.0 - along5 - 0.30 * n5, "N")
+    add("p005.slipNeedPlus20", along5 + 20.0, "N")
+    add("p005.slipAccelerationMuStatic", (90.0 - along5 - 0.35 * n5) / 15.0, "m/s2")
+    add("p005.slipAccelerationNoFriction", (90.0 - along5) / 15.0, "m/s2")
+    add("p005.slipAccelerationFrictionAdded", (90.0 - along5 + 0.30 * n5) / 15.0, "m/s2")
+
+    w6, ph6 = 35.0 * G, math.atan(0.15)
+    add("p006.weightAlong", w6 * math.sin(a10), "N")
+    add("p006.weightAcross", w6 * math.cos(a10), "N")
+    add("p006.ropeAcross", a_up(w6, a10, 0.15, 30 * DEG)[0] * math.sin(30 * DEG), "N")
+    add("p006.alphaPlusPhi", (a10 + ph6) / DEG, "deg")
+    add("p006.thetaMinusPhi", 30.0 - ph6 / DEG, "deg")
+    add("p006.slipNormalWCos", (w6 * math.sin(a10) + 0.15 * w6 * math.cos(a10)) / math.cos(30 * DEG), "N")
+
+    add("p007.slipRadians", 0.62 / DEG, "deg")
+    add("p007.slipMuWeight", 0.62 * 2.5 * G, "N")
+
+    add("p101.slipNeedPlus50", 30.0 * G * math.sin(25 * DEG) + 50.0, "N")
+
+    w8, a8 = 12.0 * G, 8 * DEG
+    add("p102.weightAcross", w8 * math.cos(a8), "N")
+    add("p102.weightAlong", w8 * math.sin(a8), "N")
+    add("p102.ropeAlong", 80.0 * math.cos(30 * DEG), "N")
+    add("p102.ropeAcross", 80.0 * math.sin(30 * DEG), "N")
+
+    w9, a30 = 50.0 * G, 30 * DEG
+    add("p103.weightAlong", w9 * math.sin(a30), "N")
+    add("p103.frictionLimit", 0.20 * w9 * math.cos(a30), "N")
+    add("p103.slipSwappedHold", w9 * (math.cos(a30) - 0.20 * math.sin(a30)), "N")
+    add("p103.slipSwappedStart", w9 * (math.cos(a30) + 0.20 * math.sin(a30)), "N")
+
+    ph10 = math.atan(0.30)
+    add("p104.alphaPlusPhi", (25 * DEG + ph10) / DEG, "deg")
+    add("p104.alphaMinusPhi", (25 * DEG - ph10) / DEG, "deg")
+
+    w11, a15, ph11 = 45.0 * G, 15 * DEG, math.atan(0.36)
+    add("p105.alphaPlusPhi", (a15 + ph11) / DEG, "deg")
+    add("p105.thetaMinusPhi", 35.0 - ph11 / DEG, "deg")
+    add("p105.slipNormalWCos35", (w11 * math.sin(a15) + 0.36 * w11 * math.cos(a15)) / math.cos(35 * DEG), "N")
+
+    add("p106.slipRadians", 0.45 / DEG, "deg")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
 def check_chapter(lines, rows):
     """rows: (line number, format, value). The formatted value must appear in that chapter line."""
     bad = 0
@@ -874,4 +968,9 @@ if __name__ == "__main__":
     ph2r = round(math.atan(0.25) / DEG, 1) * DEG
     P("    P002 push down the ramp with phi rounded to 0.1 deg: %s N"
       % F(-w2 * math.sin(12 * DEG - ph2r) / math.cos(ph2r)))
+    # -----------------------------------------------------------------------------------------
+    # Added for the lesson screens (runtime wave 2). Sections 1 to 11 are unchanged.
+    head("12. VALUES THE LESSON SCREENS SHOW THAT NO FIXTURE ENTRY HOLDS (runtime wave 2)")
+    for key, value, unit in lesson_values():
+        P("    %s = %s %s" % (key, F(value), unit))
     P("end of output")
