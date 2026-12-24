@@ -1,0 +1,24 @@
+D09 extra numbers for SSOT revision 0.3 (d09_extra.py); standard library only
+
+1. Exact harmonics for a rod barely longer than the crank (r 120 mm, 0.8 kg, 100 rad/s)
+   n = l / r ; points at which doubling stops ; last change of P ; error of the 360-point values of P
+   n 1.25 ; points 360 ; step 1.2e-16 ; 360-point error 1.2e-16
+   n 1.05 ; points 360 ; step 4.7e-16 ; 360-point error 4.7e-16
+   n 1.01 ; points 360 ; step 1.2e-16 ; 360-point error 1.2e-16
+   n 1.002 ; points 720 ; step 4.7e-16 ; 360-point error 2.3e-09
+   n 1.0001 ; points 2880 ; step 2.3e-14 ; 360-point error 4.8e-02
+   n 1 + 1e-9 ; points not converged by 131072 ; step 7.0e-01
+
+2. Rod-to-crank ratio at which the short form misses by 5 % of P, at a quarter turn
+   n from 1/sqrt(n^2 - 1) - 1/n = 0.05 (full; 4 s.f.)  2.2724418421469803; 2.272
+   largest gap over a turn at that n, % of P; at deg   5; 90
+
+3. Numbers used in learner text or feedback that the main output does not print
+   P001: crank angle of the largest exact force left in any direction, deg (full; 3 s.f.)  97.35406765843337; 97.4
+   P101 slip: S taken as P times n = 4, N (full; 4 s.f.)  3618.8549470660982; 3619
+
+4. The parts of the exact force F = P [cos t + A / B] shown in the worked solutions (4 s.f.)
+   case ; n, t deg ; A = n^2 cos 2t + sin^4 t ; B = (n^2 - sin^2 t)^1.5 ; A / B ; cos t + A / B ; F N
+   P001 ; 4, 30 ; 8.063 ; 62.51 ; 0.129 ; 0.995 ; 565.7
+   P005 ; 4.5, 45 ; 0.25 ; 87.77 ; 0.002848 ; 0.71 ; 567.6
+   P102 ; 3, 90 ; -8 ; 22.63 ; -0.3536 ; -0.3536 ; -348.9

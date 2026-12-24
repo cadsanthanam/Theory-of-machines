@@ -1,0 +1,168 @@
+D08 ROTATING MASS BALANCE: TWO PLANES - additional values (d08_extra.py, specification revision 0.4)
+Python 3.11.9
+
+------------------------------------------------------------------------------
+E1. CONCEPT VALUES
+------------------------------------------------------------------------------
+  A001 pair: pull of one mass at 900 rev/min, m r omega^2, N   888.2643960980421
+  preset, planes centred at 400 mm, gap 600 mm: masses L, M kg 0.5707106679051799, 0.4878339462044093
+  preset, planes centred at 400 mm, gap 300 mm: masses L, M kg 1.0927544080056468, 1.0092842916804716
+
+------------------------------------------------------------------------------
+E2. COUPLE POLYGON OF THE PRESET ABOUT PLANE M (z = 700 mm)
+------------------------------------------------------------------------------
+  mass 1: m r z about M kg mm^2; arrow direction deg           -60000; 180
+  mass 2: m r z about M kg mm^2; arrow direction deg           -36000; 300
+  mass 3: m r z about M kg mm^2; arrow direction deg           -12000; 70
+  U_z about M: kg mm^2 at deg                                  42803.3 at 207.706
+  closing side from the last head back to O: direction deg     27.7058
+  C_L = U_z / (z_M - z_L): kg mm at deg                        71.3388 at 207.706
+
+------------------------------------------------------------------------------
+E3. ACTIVITY A003: EVERY WHOLE-DEGREE PAIR THAT SHOWS BOTH CLOSED MARKERS
+------------------------------------------------------------------------------
+  L 207 deg, M 43 deg: force left kg mm; loads A, B N          0.361; 6.22, 3.55
+  L 208 deg, M 43 deg: force left kg mm; loads A, B N          0.935; 3.47, 4.88
+  L 208 deg, M 44 deg: force left kg mm; loads A, B N          0.168; 2.33, 3.40
+  number of pairs                                              3
+
+------------------------------------------------------------------------------
+E4. ITEM P107 WITH THE NEW MASS AS PRINTED (planes and bearings of P107, 1000 rev/min)
+------------------------------------------------------------------------------
+  mass 1.414 kg: loads A, B N                                  645.76, 645.96; both accepted
+  mass 1.41 kg: loads A, B N                                   642.53, 646.49; NOT both accepted
+
+------------------------------------------------------------------------------
+E5. WORKING VALUES FOR THE STEPS AND THE DRAWINGS
+------------------------------------------------------------------------------
+  P001 m r x parts kg mm (2 decimals)                          240.00, 0.00, -135.32, 70.00
+  P001 m r y parts kg mm (2 decimals)                          0.00, 150.00, -49.25, -121.24
+  P002: drawing reading 35.8 units = 35800 kg mm^2; divided by 600 mm, kg mm 59.7
+  P006: drawing reading 41.1 units = 41100 kg mm^2; divided by 700 mm, kg mm 58.7
+  P001: C_M x, y kg mm                                         -22.81, 66.55
+  P001: C_L x, y kg mm                                         -151.87, -46.05
+  P105: lever shares of B (z/600) for the two masses           0.250, 0.833
+  P001: couple sums x, y kg mm^2 (4 s.f.)                      17110, -49910
+  P003: couple sums x, y kg mm^2 (4 s.f.)                      -48970, 22500
+  P005: couple sums x, y kg mm^2 (4 s.f.)                      -25970, -19460
+  P007 about M: couple sums x, y kg mm^2 (4 s.f.)              -44350, -42680
+  P004: revolutions per second at 1500 rev/min                 25
+  P007 slip: L mass placed along the closing side, angle deg   43.9044
+
+------------------------------------------------------------------------------
+E6. FIXTURE VALUES
+------------------------------------------------------------------------------
+  F19: one mass 1.0 kg at 100 mm, 0 deg, z -100 mm; planes 0, 500 mm: masses L, M kg 1.2, 0.20000000000000004
+  F19: correction angles L, M deg                              180, 0
+
+------------------------------------------------------------------------------
+E7. PARTS WITH ONE MORE FIGURE, WHERE THE ROUNDED PARTS DO NOT ADD TO THE PRINTED SUM
+------------------------------------------------------------------------------
+  P005 mass 2: m r x kg mm; m r z x kg mm^2                    -124.04; -43414
+  P005: couple sum x kg mm^2 (5 s.f.)                          -25967
+  P003 mass 2: m r x kg mm                                     -155.88
+
+------------------------------------------------------------------------------
+E8. FULL VALUES THE FIXTURES CITE (fixture identifier and key; SI, angles in degrees)
+------------------------------------------------------------------------------
+  D08-F1 correctionL (kg m)                                    0.07133883348814749
+  D08-F1 correctionM (kg m)                                    0.060979243275551154
+  D08-F1 bearingForceAAngle (deg)                              25.54340592321083
+  D08-F1 bearingForceBAngle (deg)                              226.65263460982806
+  D08-F1 bearingForceAfterCorrection (N)                       9.099386826154683e-13
+  D08-F2 reference0.couple (kg m^2)                            0.03587520629227276
+  D08-F2 reference0.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference0.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference1.couple (kg m^2)                            0.042803300092888484
+  D08-F2 reference1.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference1.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference2.couple (kg m^2)                            0.03931929812587159
+  D08-F2 reference2.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference2.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference3.couple (kg m^2)                            0.03428234432572469
+  D08-F2 reference3.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference3.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference4.couple (kg m^2)                            0.05459055708742732
+  D08-F2 reference4.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference4.correctionM (kg m)                         0.060979243275551154
+  D08-F5 bearingForceAAngle (deg)                              3.5083546492674396e-15
+  D08-F7 couplePlaneM43.residualCouple (kg m^2)                0.000346091843825829
+  D08-F7 couplePlaneM44.residualCouple (kg m^2)                0.00029247922939221015
+  D08-F8 closingCoupleUnits (drawing unit)                     36.58754596533069
+  D08-F8 forceArrowMUnits (drawing unit)                       30.489621637775578
+  D08-F8 closingForceUnits (drawing unit)                      35.66941674407374
+  D08-F24 correctionL (kg m)                                   0.15870195428365844
+  D08-F24 correctionM (kg m)                                   0.07034635656517876
+  D08-F25 correctionL (kg m)                                   0.05652318671531587
+  D08-F25 correctionM (kg m)                                   0.059636460957341736
+  D08-F26 correctionL (kg m)                                   0.06159424711980921
+  D08-F26 correctionM (kg m)                                   0.10778539536330504
+  D08-F28 correctionL (kg m)                                   0.0888249994822517
+  D08-F28 correctionM (kg m)                                   0.0540839709322301
+  D08-F29 correctionL (kg m)                                   0.06949658632050987
+  D08-F29 correctionM (kg m)                                   0.05877855363435665
+  D08-F30 correctionL (kg m)                                   0.123106306926524
+  D08-F30 correctionM (kg m)                                   0.05332512467079815
+  D08-F31 correctionL (kg m)                                   0.028867513459481294
+  D08-F31 correctionM (kg m)                                   0.028867513459481294
+  D08-F34 correctionL (kg m)                                   0.07274404413357237
+  D08-F34 correctionM (kg m)                                   0.08019703542103239
+  D08-F35 correctionL (kg m)                                   0.08121480311924574
+  D08-F35 correctionM (kg m)                                   0.08857075573523554
+  D08-F25 worstDrawingErrorM (kg m)                            0.005182532572789559
+  D08-F25 boundM (kg m)                                        0.006140911523933544
+  D08-F25 worstDrawingErrorL (kg m)                            0.014699313078332051
+  D08-F25 boundL (kg m)                                        0.018494902715749984
+  D08-F29 worstDrawingErrorM (kg m)                            0.004852595633491752
+  D08-F29 boundM (kg m)                                        0.005394463840858917
+  D08-F29 worstDrawingErrorL (kg m)                            0.013877892476700732
+  D08-F29 boundL (kg m)                                        0.01705134233973058
+  D08-F33 worstCoupleReading (kg m^2)                          0.0022730252214430784
+
+------------------------------------------------------------------------------
+E9. PRACTICE FEEDBACK AND PRINTED PRACTICE ANSWERS (fixture D08-F40)
+------------------------------------------------------------------------------
+  P005 slip, divided by 500 mm: masses L, M kg                 0.817, 0.541
+  P005 slip, M mass left out of the force sum: mass L kg; angle deg 0.438; 284.1
+  P007 slip, z used as the arm: couple sum size kg mm^2; mass L kg 25850; 0.517
+  P005: printed answers and loads accepted                     accepted
+  P005: couple divided by 500 mm (mass in M)                   rejected
+  P005: couple divided by 500 mm (mass in L)                   rejected
+  P005: M mass left out of the force sum (mass in L)           rejected
+  P006: printed answers accepted                               accepted
+  P007: printed answers accepted                               accepted
+  P007: L mass placed along the closing side (angle)           rejected
+  P007: z used as the arm (mass in L)                          rejected
+  P008: printed load and masses accepted                       accepted
+  practice items behaving as intended                          9 of 9
+
+------------------------------------------------------------------------------
+E10. WORKING VALUES ADDED IN REVISION 0.4
+------------------------------------------------------------------------------
+  A001: distance between the two masses m; moment N m          0.400; 355.3
+  preset: share of each pull on B, z / 800                     0.250, 0.500, 0.750
+  preset: m r shares on B; on A (kg mm)                        30.0, 60.0, 90.0; 90.0, 60.0, 30.0
+  preset bearing B: x parts kg mm                              30.00, -30.00, -30.78
+  preset bearing B: y parts kg mm                              0.00, 51.96, -84.57
+  preset bearing B: sum x, y; size kg mm at deg                -30.78, -32.61; 44.84 at 226.7
+  preset bearing A: x parts kg mm                              90.00, -30.00, -10.26
+  preset bearing A: y parts kg mm                              0.00, 51.96, -28.19
+  preset bearing A: sum x, y; size kg mm at deg                49.74, 23.77; 55.13 at 25.5
+  P003 about M: m r x arm kg mm^2                              -60000, -45000
+  P003 about M: x parts; y parts kg mm^2                       -60000, 38971; 0, -22500
+  P003 about M: couple sums x, y; size kg mm^2 at deg          -21029, -22500; 30797 at 226.9
+  P003 about M: L mass m r = U_z / 500, kg mm                  61.59
+  P001: C_M x; U x; C_L x (kg mm, 2 decimals)                  -22.81; 174.68; -151.87
+  P001: C_M y; U y; C_L y (kg mm, 3 decimals)                  66.545; -20.494; -46.051
+  P002 drawing: couple closing side units; kg mm^2; / 600 mm   35.78; 35782; 59.64
+  P002 drawing: M arrow units; L closing side units; kg mm     29.82; 28.26; 56.52
+  P006 drawing: couple closing side units; kg mm^2; / 700 mm   41.145; 41145; 58.78
+  P006 drawing: L closing side units; kg mm; mass kg           34.75; 69.50; 0.5791
+  concept 5: U_z about M kg mm^2; / 600 mm                     42803; 71.34
+  P008: omega rad/s; U_z kg m^2; couple N m; force N           125.66; 0.017321; 273.51; 455.86
+  P104: U_z about M kg mm^2 (1 decimal)                        48728.9
+  P002: arrows within 1 deg and 1 percent: worst C_M, C_L error kg mm 3.52, 11.58
+  P006: arrows within 1 deg and 1 percent: worst C_M, C_L error kg mm 3.01, 10.05
+  P007 couple about L: size kg mm^2; angle deg (more figures)  26662.56; 173.4501
+  P002: within 1 deg and 1 percent or half a unit: worst C_M, C_L error kg mm 4.11, 12.14
+  P006: within 1 deg and 1 percent or half a unit: worst C_M, C_L error kg mm 3.65, 10.99

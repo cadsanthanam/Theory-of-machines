@@ -142,12 +142,33 @@ def golden_max(f, a, b, it=200):
     return t, f(t)
 
 
-def turn_max(f, n=3600):
-    """Largest of f over a turn: grid of n points, then golden-section refinement."""
-    best = max(range(n), key=lambda i: f(2 * math.pi * i / n))
+def turn_max(f, scale=None, n=3600):
+    """Largest of f over a turn: grid of n points, then golden-section refinement.
+
+    With a scale, the angle follows the tie rule of SSOT 2.5: of the angles in
+    [0, 2 pi) whose value is within 1e-9 * scale of the largest, the smallest
+    (0 when f does not vary by more than that). Without a scale only the value
+    is meant to be used.
+    """
     h = 2 * math.pi / n
-    t, v = golden_max(f, (best - 1) * h, (best + 1) * h)
-    return t % (2 * math.pi), v
+    g = [f(2 * math.pi * i / n) for i in range(n)]
+    top = max(g)
+    if scale is None:
+        best = g.index(top)
+        t, v = golden_max(f, (best - 1) * h, (best + 1) * h)
+        return t % (2 * math.pi), v
+    tie = 1e-9 * scale
+    if top - min(g) <= tie:
+        return 0.0, top
+    near = top - 1e-3 * max(abs(top), scale)
+    found = []
+    for i in range(n):
+        if g[i] >= near and g[i] >= g[i - 1] and g[i] >= g[(i + 1) % n]:
+            t, v = golden_max(f, (i - 1) * h, (i + 1) * h)
+            t %= 2 * math.pi
+            found.append((0.0 if t < 1e-6 or t > 2 * math.pi - 1e-6 else t, v))
+    best = max(v for _, v in found)
+    return min(t for t, v in found if v >= best - tie), best
 
 
 # ---------------------------------------------------------------------------
@@ -171,7 +192,7 @@ def cylinder(name, m, r, l, w, angles=(), c=None, rc=None, quiet=False):
         dis("exact force at the stops", key, F0, P * (1 + 1 / n), P)
         dis("exact force at the stops", key, F180, -P * (1 - 1 / n), P)
     gap = lambda t: abs(force_exact(m, r, l, w, t) - P * math.cos(t) - S * math.cos(2 * t))
-    tg, vg = turn_max(gap)
+    tg, vg = turn_max(gap, P)
     if not quiet:
         print(name)
         out("r, l mm; n = l / r; m_R kg", f"{r*1000:g}, {l*1000:g}; {n:.6g}; {m:g}")
@@ -222,9 +243,9 @@ def counterweight(key, m, r, l, w, c, rc, angles, quiet):
     sany = turn_max(lambda t: math.hypot((1 - c) * P * math.cos(t), c * P * math.sin(t)))[1]
     for a, b in ((pa, sa), (pc, sc), (pany, sany)):
         dis("largest primary residual with a counterweight", key, a, b, P if P else 1)
-    ea_t, ea = turn_max(lambda t: abs(along(t)))
-    ey_t, ey = turn_max(lambda t: abs(across(t)))
-    en_t, en = turn_max(lambda t: math.hypot(along(t), across(t)))
+    ea_t, ea = turn_max(lambda t: abs(along(t)), P)
+    ey_t, ey = turn_max(lambda t: abs(across(t)), P)
+    en_t, en = turn_max(lambda t: math.hypot(along(t), across(t)), P)
     res = dict(c=c, mcrc=c * m * r, pa=pa, pc=pc, pany=pany, ea=ea, eaang=ea_t / RAD, ey=ey,
                en=en, enang=en_t / RAD, cw={})
     if not quiet:
@@ -315,8 +336,8 @@ def engine(name, m, r, l, w, alphas, zs, quiet=False):
     # exact: harmonic amplitudes of the engine and the largest exact force and couple over a turn
     EF = lambda t: math.fsum(force_exact(m, r, l, w, t + a * RAD) for a in alphas)
     EC = lambda t: math.fsum(z * force_exact(m, r, l, w, t + a * RAD) for a, z in zip(alphas, zs))
-    ef_t, ef = turn_max(lambda t: abs(EF(t)))
-    ec_t, ec = turn_max(lambda t: abs(EC(t)))
+    ef_t, ef = turn_max(lambda t: abs(EF(t)), P)
+    ec_t, ec = turn_max(lambda t: abs(EC(t)), P * Zs if Zs else P)
     # second route for the exact largest: harmonic sum to the 8th order
     if not quiet or key != "sweep":
         H40 = harmonics_series(m, r, l, w, kmax=40)
@@ -360,18 +381,24 @@ def centred(N, pitch):
     return [(i - (N - 1) / 2) * pitch for i in range(N)]
 
 
+def snap(t):
+    """An angle (rad) within the search noise of a multiple of 15 degrees, written as that multiple."""
+    k = round(t / (math.pi / 12))
+    return k * math.pi / 12 if abs(t - k * math.pi / 12) < 1e-6 else t
+
+
 # ---------------------------------------------------------------------------
 # Answer rule
 # ---------------------------------------------------------------------------
 
-def accept(ans, exp, atol):
-    return abs(ans - exp) <= atol + RT * abs(exp)
+def accept(ans, exp, atol, rtol=RT):
+    return abs(ans - exp) <= atol + rtol * abs(exp)
 
 
-def check(label, ans, exp, atol, want):
-    ok = accept(ans, exp, atol) == want
+def check(label, ans, exp, atol, want, rtol=RT):
+    ok = accept(ans, exp, atol, rtol) == want
     CHECKS.append((label, ok))
-    out(label, ("accepted" if accept(ans, exp, atol) else "rejected") + ("" if ok else "  <-- NOT AS INTENDED"))
+    out(label, ("accepted" if accept(ans, exp, atol, rtol) else "rejected") + ("" if ok else "  <-- NOT AS INTENDED"))
 
 
 # ===========================================================================
@@ -542,7 +569,7 @@ check("P001: exact at 30 deg 566 N", 566.0, P001["at"][30]["exact"], 0.05, True)
 check("P001: short form 563.4 N offered for the exact force", 563.4, P001["at"][30]["exact"], 0.05, True)
 check("P002: across at 45 deg -837 N", -837.0, P002["cw"][45]["ac"], 0.05, True)
 check("P101: S 225 N", 225.0, P101["S"], 0.05, True)
-check("P101: S slip P n = 3600 N", P101["P"] * 4, P101["S"], 0.05, False)
+check("P101: S slip P n = 3620 N", P101["P"] * 4, P101["S"], 0.05, False)
 check("P102: exact at 90 deg", round(P102["at"][90]["exact"], 0), P102["at"][90]["exact"], 0.05, True)
 check("P102: short form offered for the exact at 90 deg", P102["at"][90]["short"], P102["at"][90]["exact"], 0.05, False)
 check("P102: slip S = P n", -P102["P"] * 3, P102["at"][90]["exact"], 0.05, False)
@@ -674,3 +701,240 @@ for a in (0, 45, 90, 360):
 d = abs(math.fsum(force_exact(0.8, 0.04, 0.14, 100.0, 2 * math.pi + q * RAD) for q in al4) -
         math.fsum(force_exact(0.8, 0.04, 0.14, 100.0, q * RAD) for q in al4))
 out("seam: direct evaluation at 2 pi differs from 0 by, N", f"{d:.1e}")
+print()
+
+
+# ---------------------------------------------------------------------------
+# Sections 12 to 14, added in SSOT revision 0.4. Appended only: no earlier line moves.
+# ---------------------------------------------------------------------------
+
+def put(fid, label, *values):
+    """One line of full-precision values of fixture D09-F<fid>."""
+    out(f"F{fid} {label}", "; ".join(full(v) for v in values))
+
+
+def top(f, scale):
+    """Largest of |f| over a turn and the angle (rad) at which it is reached, tie rule of SSOT 2.5."""
+    t, v = turn_max(lambda x: abs(f(x)), scale)
+    return v, snap(t)
+
+
+def amps(e):
+    return e["A1"], e["C1"], e["A2"], e["C2"]
+
+
+def total(m, r, l, w, alphas):
+    return lambda t: math.fsum(force_exact(m, r, l, w, t + a * RAD) for a in alphas)
+
+
+def quiet_cylinder(m, r, l, w, **kw):
+    return cylinder("full", m, r, l, w, quiet=True, **kw)
+
+
+def quiet_engine(m, r, l, w, alphas, zs):
+    return engine("full", m, r, l, w, list(alphas), list(zs), quiet=True)
+
+
+head("12. FULL VALUES OF THE FIXTURE EXPECTATIONS (fixtures D09-F0 to D09-F42)")
+c = quiet_cylinder(2.0, 0.050, 0.200, 10.0)
+put(0, "P; S; H2; F(0); F(180), N", c["P"], c["S"], c["H"][2], c["F0"], c["F180"])
+
+c = quiet_cylinder(0.8, 0.040, 0.140, 100.0)
+put(1, "n; P; S; F(0); F(180)", c["n"], c["P"], c["S"], c["F0"], c["F180"])
+put(1, "exact harmonics 1, 2, 4, 6, 8, N", *(c["H"][k] for k in (1, 2, 4, 6, 8)))
+gap, gap_t = top(lambda t: force_exact(0.8, 0.04, 0.14, 100.0, t) - c["P"] * math.cos(t)
+                 - c["S"] * math.cos(2 * t), c["P"])
+put(1, "short-form gap N; its angle rad; % of P", gap, gap_t, 100 * gap / c["P"])
+
+for a in (0, 30, 60, 90, 120, 150, 180, 270):
+    t = a * RAD
+    put(2, f"at {a} deg: exact; primary; secondary, N", force_exact(0.8, 0.04, 0.14, 100.0, t),
+        0.0 if a in (90, 270) else 320.0 * math.cos(t), 320.0 / 3.5 * math.cos(2 * t))
+
+SHARES = (0.0, 0.5, 2.0 / 3.0, 1.0)
+for i, share in enumerate(SHARES):
+    w_ = counterweight("full", 0.8, 0.04, 0.14, 100.0, share, None, (), True)
+    put(3, f"case {i}: primary along; across; any, N", w_["pa"], w_["pc"], w_["pany"])
+    put(3, f"case {i}: exact along; across; any, N", w_["ea"], w_["ey"], w_["en"])
+H = quiet_cylinder(0.8, 0.040, 0.140, 100.0)["H"]
+for i, share in enumerate(SHARES):
+    put(4, f"case {i}: 1st along; across; 2nd; 4th; 6th, N",
+        (1 - share) * 320.0, share * 320.0, H[2], abs(H[4]), abs(H[6]))
+
+for fid, sets in ((5, ([0], [0, 180])), (6, ([0, 120, 240],)), (7, ([0, 180, 180, 0],)),
+                  (8, ([0, 240, 120, 120, 240, 0],))):
+    for al in sets:
+        e = quiet_engine(0.8, 0.04, 0.14, 100.0, al, centred(len(al), 0.100))
+        v, t = top(total(0.8, 0.04, 0.14, 100.0, al), e["P"])
+        put(fid, f"{len(al)} cyl: F1; M1; F2; M2", *amps(e))
+        put(fid, f"{len(al)} cyl: largest exact force N; at rad", v, t)
+
+c = quiet_cylinder(0.8, 0.04, 0.14, 200.0)
+put(9, "200 rad/s: P; S; F(0), N", c["P"], c["S"], c["F0"])
+put(9, "1.6 kg: F(0), N", quiet_cylinder(1.6, 0.04, 0.14, 100.0)["F0"])
+
+for fid, al in ((13, [37, 217, 217, 37]), (14, [240, 120, 0])):
+    e = quiet_engine(0.8, 0.04, 0.14, 100.0, al, centred(len(al), 0.100))
+    put(fid, "F1; M1; F2; M2", *amps(e))
+
+for al, zs in (([0, 90], [-0.060, 0.060]), ([0, 90], [0.0, 0.120]), ([0, 90], [-0.120, 0.0]),
+               ([0, 180, 180, 0], [z + 0.3 for z in centred(4, 0.100)])):
+    put(15, f"cranks {len(al)}, first plane {zs[0]*1000:g} mm: primary couple N m",
+        quiet_engine(0.8, 0.04, 0.14, 100.0, al, zs)["C1"])
+put(16, "primary left size N; directions at 0 and 90 deg, rad", 160.0, 0.0, 270 * RAD)
+
+c = quiet_cylinder(0.8, 0.120, 0.150, 100.0)
+put(17, "P; S; H2, N", c["P"], c["S"], c["H"][2])
+put(17, "short-form gap N; % of P", c["gap"], 100 * c["gap"] / c["P"])
+c = quiet_cylinder(50.0, 0.120, 0.300, 1000.0)
+put(18, "P; S; F(0), N; short-form gap % of P", c["P"], c["S"], c["F0"], 100 * c["gap"] / c["P"])
+
+al = [0, 180, 90, 270, 270, 90, 180, 0]
+e = quiet_engine(0.8, 0.04, 0.14, 100.0, al, centred(8, 0.100))
+put(19, "F1; M1; F2; M2", *amps(e))
+put(19, "4th-order force N", abs(e["H"][4]) * abs(e[4]["f"]))
+put(19, "largest exact force N; at rad", *top(total(0.8, 0.04, 0.14, 100.0, al), e["P"]))
+
+for i, (m, r, l) in enumerate(((0.8, 0.040, 0.140), (0.8, 0.120, 0.150))):
+    hs = harmonics_series(m, r, l, 100.0)
+    put(20, f"case {i}: harmonics 1, 2, 4, 6, 8, N", *(hs[k] for k in (1, 2, 4, 6, 8)))
+for x in (0.100, 0.140, 0.200):
+    c = quiet_cylinder(0.8, 0.04, x, 100.0)
+    put(21, f"rod {x*1000:g} mm: short-form gap % of P", 100 * c["gap"] / c["P"])
+
+
+def full_counterweight(fid, m, r, l, rpm, share, rc, deg, extra):
+    w = rpm * RPM
+    c = quiet_cylinder(m, r, l, w, angles=(deg,), c=share, rc=rc)
+    P = c["P"]
+    put(fid, "P; S, N; counterweight mass kg", P, c["S"], share * m * r / rc)
+    put(fid, f"primary left at {deg} deg along; across; largest, N",
+        c["cw"][deg]["al"], c["cw"][deg]["ac"], c["pany"])
+    if extra == "exact":
+        put(fid, f"exact and short force at {deg} deg, N", c["at"][deg]["exact"], c["at"][deg]["short"])
+        v, t = top(lambda x: math.hypot(force_exact(m, r, l, w, x) - share * P * math.cos(x),
+                                        share * P * math.sin(x)), P)
+        put(fid, "exact largest left any direction N; at rad", v, t)
+    else:
+        put(fid, f"exact force left along at {deg} deg, N", c["cw"][deg]["tot"])
+
+
+full_counterweight(27, 2.4, 0.060, 0.240, 600, 2.0 / 3.0, 0.080, 30, "exact")
+w = 1500 * RPM
+c = quiet_cylinder(1.6, 0.050, 0.200, w, angles=(45,), c=0.6, rc=0.080)
+half = counterweight("full", 1.6, 0.050, 0.200, w, 0.5, None, (), True)
+put(28, "P, N; counterweight mass kg", c["P"], 0.6 * 1.6 * 0.050 / 0.080)
+put(28, "primary left at 45 deg along; across; largest, N", c["cw"][45]["al"], c["cw"][45]["ac"], c["pany"])
+put(28, "share 0.5: largest primary left, N", half["pany"])
+
+
+def full_engine(fid, m, r, l, rpm, al, pitch, exact_force=False):
+    w = rpm * RPM
+    e = quiet_engine(m, r, l, w, al, centred(len(al), pitch))
+    put(fid, f"cranks {', '.join(str(a) for a in al)}: F1; M1; F2; M2", *amps(e))
+    if exact_force:
+        put(fid, "largest exact force N; at rad", *top(total(m, r, l, w, al), e["P"]))
+
+
+full_engine(29, 1.5, 0.050, 0.200, 1200, [0, 90], 0.120)
+full_engine(30, 1.0, 0.040, 0.160, 2000, [0, 120, 240], 0.150, True)
+
+c = quiet_cylinder(1.8, 0.050, 0.225, 900 * RPM, angles=(45,))
+put(31, "P; S; primary; exact at 45 deg, N", c["P"], c["S"], c["at"][45]["pri"], c["at"][45]["exact"])
+put(31, "F(0); F(180), N", c["F0"], c["F180"])
+full_counterweight(32, 2.0, 0.045, 0.180, 1200, 0.5, 0.060, 120, "along")
+full_engine(33, 1.2, 0.045, 0.160, 3000, [0, 180, 180, 0], 0.110)
+full_engine(33, 1.2, 0.045, 0.160, 3000, [0, 180, 0, 180], 0.110)
+full_engine(34, 1.0, 0.040, 0.150, 1800, [0, 90, 270, 180], 0.100, True)
+
+c = quiet_cylinder(1.5, 0.055, 0.220, 1000 * RPM, angles=(60,))
+put(35, "P; S, N", c["P"], c["S"])
+put(35, "primary; secondary; short form at 60 deg, N", c["at"][60]["pri"], c["at"][60]["sec"], c["at"][60]["short"])
+c = quiet_cylinder(1.0, 0.040, 0.120, 1500 * RPM, angles=(90,))
+put(36, "exact; short form at 90 deg, N; apart % of P", c["at"][90]["exact"], c["at"][90]["short"],
+    100 * abs(c["at"][90]["exact"] - c["at"][90]["short"]) / c["P"])
+c = quiet_cylinder(3.0, 0.060, 0.300, 600 * RPM, angles=(60,), c=0.75)
+put(37, "primary left at 60 deg along; across; largest, N", c["cw"][60]["al"], c["cw"][60]["ac"], c["pany"])
+c = quiet_cylinder(2.0, 0.050, 0.200, 1200 * RPM, c=0.5, rc=0.075)
+put(38, "largest primary left N; counterweight mass kg", c["pany"], 0.5 * 2.0 * 0.050 / 0.075)
+full_engine(39, 1.0, 0.045, 0.150, 2400, [0, 180, 0, 180], 0.090)
+full_engine(39, 1.0, 0.045, 0.150, 2400, [0, 180, 180, 0], 0.090)
+full_engine(40, 1.2, 0.040, 0.140, 3000, [0, 120], 0.100)
+for a in (0, 45, 90, 360):
+    t = (a % 360) * RAD
+    put(42, f"at {a} deg: exact engine force; secondary, N",
+        math.fsum(force_exact(0.8, 0.04, 0.14, 100.0, t + q * RAD) for q in al4),
+        0.0 if a == 45 else math.fsum(320.0 / 3.5 * math.cos(2 * (t + q * RAD)) for q in al4))
+print()
+
+head("13. NUMBERS FOR THE LEARNER TEXT OF REVISION 0.4 (full precision)")
+for nm, m, r, rpm, n in (("P001", 2.4, 0.060, 600, 4), ("P002", 1.6, 0.050, 1500, 4), ("P003", 1.5, 0.050, 1200, 4),
+                          ("P004", 1.0, 0.040, 2000, 4), ("P005", 1.8, 0.050, 900, 4.5), ("P006", 2.0, 0.045, 1200, 4),
+                          ("P007", 1.2, 0.045, 3000, 160 / 45), ("P008", 1.0, 0.040, 1800, 150 / 40),
+                          ("P101", 1.5, 0.055, 1000, 4), ("P102", 1.0, 0.040, 1500, 3), ("P103", 3.0, 0.060, 600, 5),
+                          ("P104", 2.0, 0.050, 1200, 4), ("P105", 1.0, 0.045, 2400, 150 / 45),
+                          ("P106", 1.2, 0.040, 3000, 3.5)):
+    w = rpm * RPM
+    out(f"{nm}: omega rad/s; P; S, N", "; ".join(full(v) for v in (w, m * r * w * w, m * r * w * w / n)))
+out("P003: length of the sum at alpha; z sum length mm", f"{full(math.hypot(1, 1))}; {full(math.hypot(60, 60))}")
+out("P004: z sum length mm; P008: z sum length mm", f"{full(math.hypot(225, 75 * math.sqrt(3)))}; {full(math.hypot(300, 100))}")
+out("P102: (n^2 - 1)^1.5; A / B", f"{full(8 ** 1.5)}; {full(-8 / 8 ** 1.5)}")
+out("P005: exact minus short form at 45 deg, N", full(P005["at"][45]["exact"] - P005["at"][45]["short"]))
+w = P005["P"] / (1.8 * 0.050)
+out("P005 slips: P too big by, r in mm; rev/min as rad/s", f"{full(1000.0)}; {full(900.0 ** 2 / w)}")
+out("P006 at 120 deg: along left with primary and secondary only",
+    full(P006["cw"][120]["al"] + P006["S"] * math.cos(240 * RAD)))
+for al in ([0, 180, 0, 180], [0, 180, 180, 0]):
+    name = ", ".join(str(a) for a in al)
+    zs = centred(4, 0.100)
+    e = quiet_engine(0.8, 0.04, 0.14, 100.0, al, zs)
+    out(f"preset four, {name}, 100 mm: F1; M1; F2; M2", "; ".join(full(v) for v in amps(e)))
+    out(f"preset four, {name}: z cos alpha, mm",
+        "; ".join(f"{z*1000*math.cos(a*RAD):g}" for a, z in zip(al, zs)))
+e = quiet_engine(1.2, 0.045, 0.160, 3000 * RPM, [0, 180, 0, 180], centred(4, 0.110))
+out("P007 before, 0, 180, 0, 180: F1; M1; F2; M2", "; ".join(full(v) for v in amps(e)))
+out("P007 before: z cos alpha, mm; their sum", "; ".join(
+    f"{z*1000*math.cos(a*RAD):g}" for a, z in zip([0, 180, 0, 180], centred(4, 0.110))) + "; "
+    + f"{math.fsum(z*1000*math.cos(a*RAD) for a, z in zip([0, 180, 0, 180], centred(4, 0.110))):g}")
+out("P106 slip: the arms added without their directions, N m", full(P106["A1"] * 0.100))
+out("cos 45 deg; sin 60 deg", f"{full(math.cos(45 * RAD))}; {full(math.sin(60 * RAD))}")
+print()
+
+head("14. ANSWER RULE: practice problems and the remaining slips (fixture D09-F41)")
+done = len(CHECKS)
+a5, a6 = P005["at"][45], P006["cw"][120]
+m6 = P006["mcrc"] / 0.060
+before = quiet_engine(1.2, 0.045, 0.160, 3000 * RPM, [0, 180, 0, 180], centred(4, 0.110))
+check("P005: primary 565 N", 565.0, a5["pri"], 0.05, True)
+check("P005: short form 565 N, rtol 0.001", 565.0, a5["short"], 0.05, True, 0.001)
+check("P005: exact 568 N, rtol 0.001", 568.0, a5["exact"], 0.05, True, 0.001)
+check("P005: exact offered for the short form, rtol 0.001", a5["exact"], a5["short"], 0.05, False, 0.001)
+check("P005: short form offered for the exact, rtol 0.001", a5["short"], a5["exact"], 0.05, False, 0.001)
+check("P005: outer end +977 N", 977.0, P005["F0"], 0.05, True)
+check("P005: inner end -622 N", -622.0, P005["F180"], 0.05, True)
+check("P005: slip inner end +622 N", 622.0, P005["F180"], 0.05, False)
+check("P005: slip r left in mm", P005["P"] * 1000, P005["P"], 0.05, False)
+check("P005: slip speed left in rev/min", P005["P"] * 900.0 ** 2 / (P005["P"] / (1.8 * 0.050)), P005["P"], 0.05, False)
+check("P006: counterweight mass 0.750 kg", 0.75, m6, 0.0005, True)
+check("P006: along -355 N", -355.0, a6["al"], 0.05, True)
+check("P006: across -615 N", -615.0, a6["ac"], 0.05, True)
+check("P006: largest 711 N", 711.0, P006["pany"], 0.05, True)
+check("P006: slip across +615 N", 615.0, a6["ac"], 0.05, False)
+check("P006: slip along +355 N", 355.0, a6["al"], 0.05, False)
+check("P007: twice-a-turn force 5996 N", 5996.0, P007["A2"], 0.05, True)
+check("P007: couple before 1173 N m", 1173.0, before["C1"], 0.05, True)
+check("P007: slip twice-a-turn force 0", 0.0, P007["A2"], 0.05, False)
+check("P007: slip couple before 0", 0.0, before["C1"], 0.05, False)
+check("P007: slip couple after 1173 N m", 1173.0, P007["C1"], 0.05, False)
+check("P008: once-a-turn couple 449 N m", 449.0, P008["C1"], 0.05, True)
+check("P008: slip couple 0", 0.0, P008["C1"], 0.05, False)
+check("P101: slip secondary +113 N", 113.1, P101["at"][60]["sec"], 0.05, False)
+check("P102: apart 2.02 % of P", 2.02, 100 * abs(P102["at"][90]["exact"] - P102["at"][90]["short"]) / P102["P"],
+      0.05, True)
+check("P103: slip across +461.6 N", 461.6, P103["cw"][60]["ac"], 0.05, False)
+check("P104: largest 789.6 N", 789.6, P104["pany"], 0.05, True)
+check("P105: slip twice-a-turn force 0", 0.0, P105b["A2"], 0.05, False)
+check("P105: slip couple after 512 N m", 512.0, P105b["C1"], 0.05, False)
+check("P106: slip arms added without direction, 474 N m", P106["A1"] * 0.100, P106["C1"], 0.05, False)
+more = CHECKS[done:]
+out("further checks behaving as intended", f"{sum(ok for _, ok in more)} of {len(more)}")

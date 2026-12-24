@@ -52,6 +52,8 @@ TWO_PI = 2.0 * math.pi
 RPM = TWO_PI / 60.0
 ROWS = []
 ZMIN, ZMAX = 7, 150
+BAND = 1e-9    # band used at every whole-number step: the handover, the least tooth count, whole links
+TOUCH = 1e-12  # relative band of the touching test of the two pitch circles
 
 
 def P(text=""):
@@ -96,7 +98,7 @@ def a_query(p, z, w, phi):
     """Strand displacement (m), speed (m/s) and height of the carrying pin (m) at driver angle phi."""
     R = a_radius(p, z)
     step = TWO_PI / z
-    k = math.floor(phi / step)
+    k = math.floor(phi / step + BAND)  # a whole number of teeth belongs to the pin that takes over
     psi = phi - k * step - math.pi / z
     s = k * p + R * (math.sin(psi) + math.sin(math.pi / z))
     return {"psi": psi, "s": s, "v": abs(w) * R * math.cos(psi), "y": R * math.cos(psi), "k": k}
@@ -117,7 +119,7 @@ def a_C_for_K(p, z1, z2, K):
 
 def a_least_teeth(r):
     x = math.pi / math.acos(1.0 - r)
-    z = math.floor(x) + 1
+    z = math.floor(x + BAND) + 1
     return z, x
 
 
@@ -128,7 +130,7 @@ def a_belt(R1, R2, C):
 
 
 def even_up(K):
-    n = math.ceil(K - 1e-9)
+    n = math.ceil(K - BAND)
     return n if n % 2 == 0 else n + 1
 
 
@@ -142,7 +144,7 @@ def chain_state(p, z1, z2, C=None, K=None):
     if min(z1, z2) < ZMIN:
         return "unsupported", "f08.too-few-teeth"
     Cmin = a_radius(p, z1) + a_radius(p, z2)
-    if C is not None and C <= Cmin:
+    if C is not None and C <= Cmin * (1.0 + TOUCH):
         return "infeasible", "f08.sprockets-overlap"
     if K is not None:
         if K != int(K):
@@ -529,7 +531,8 @@ if __name__ == "__main__":
 
     head("8. ANSWER RULE (SSOT 3.6): |answer - expected| <= atol + rtol |expected|")
     TOL = {"length": (0.05, 0.002), "speed": (0.0005, 0.001), "shaft": (0.05, 0.002),
-           "ripple": (0.005, 0.002), "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0)}
+           "ripple": (0.005, 0.002), "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0),
+           "rise": (0.005, 0.002)}
     checks = [
         ("P101 driven speed 291.1", "shaft", 291.1, n1q, True),
         ("P101 driven speed from diameters", "shaft", 720 * a_radius(0.0127, 19) / a_radius(0.0127, 47), n1q, False),
@@ -547,7 +550,7 @@ if __name__ == "__main__":
         ("P105 teeth 18", "count", 18, z105, False),
         ("P106 links %d" % L106["n"], "count", L106["n"], L106["n"], True),
         ("P106 links rounded down", "count", math.floor(L106["K"]), L106["n"], False),
-        ("P107 rise 1.83 mm", "length", 1.83, q7["rise"] * 1e3, True),
+        ("P107 rise 1.83 mm", "rise", 1.83, q7["rise"] * 1e3, True),
         ("P107 ripples per second 27.5", "rate", 27.5, q7["rate"], True),
         ("P107 turns per second", "rate", 2.5, q7["rate"], False),
         ("P108 centres %.1f mm" % (C8 * 1e3), "length", round(C8 * 1e3, 1), C8 * 1e3, True),
@@ -606,3 +609,90 @@ if __name__ == "__main__":
     ]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited chapter values print the same digits" % (len(rows) - bad, len(rows)))
+
+    # Appended for SSOT revision 0.4 (audit repair). Nothing above this line changed, so every earlier
+    # output line keeps its number and its text.
+    head("11. AUDIT REPAIR (SSOT revision 0.4); lines 1 to 295 are as before")
+    P("  Pitch-circle diameters marked in the lesson. The rows of section 8 that mark a diameter with the")
+    P("  length rule are replaced by the diameter rule below (atol 0.06 mm, rtol 0).")
+    marked = [("P101 driver", 0.0127, 19), ("P101 driven", 0.0127, 47), ("P102 driven", 0.015875, 45),
+              ("P003 driver", 0.01905, 21), ("P003 driven", 0.01905, 57), ("P004 drive A", 0.0127, 11),
+              ("P004 drive B", 0.0127, 25), ("P006 sprocket A", 0.0254, 32), ("P006 sprocket B", 0.0508, 16)]
+    for name, p, z in marked:
+        d = 2e3 * a_radius(p, z)
+        arc = 1e3 * z * p / math.pi
+        old = 0.05 + 0.002 * d
+        s5 = float("%.5g" % math.sin(math.pi / z))
+        typed = round(1e3 * p / s5, 1)
+        P("    %-16s d %s mm (closure walk %s); from the arc pitch z p / pi %s mm, %s mm less; length rule allows %s mm, so it would %s the slip; diameter rule %s the slip and %s %.1f mm (from a five-figure sine)" %
+          (name, F(d), F(2e3 * b_radius_closure(p, z)), F(arc), F(d - arc), F(old),
+           "accept" if d - arc <= old else "reject", "rejects" if d - arc > 0.06 else "ACCEPTS",
+           "accepts" if abs(typed - d) <= 0.06 else "REJECTS", typed))
+
+    P("  Further slips named in the lesson's feedback:")
+    P("    P101 driven speed turned upside down, 720 x 47 / 19: %s rev/min" % F(720 * 47 / 19))
+    P("    P102 teeth, 15 x 300 / 900: %s" % F(15 * 300 / 900))
+    P("    P003 links rounded down: %d" % math.floor(a_K(0.01905, 21, 57, 0.760)))
+    P("    P006 least teeth, one too few: %d" % (a_least_teeth(0.005)[0] - 1))
+
+    P("  Answer rule, further checks (|answer - expected| <= atol + rtol |expected|):")
+    D = lambda p, z: 2e3 * a_radius(p, z)
+    arc_mm = lambda p, z: 1e3 * z * p / math.pi
+    more = [
+        ("P101 driver diameter 77.2 mm, diameter rule", "diameter", 77.2, D(0.0127, 19), True),
+        ("P101 driven diameter 190.1 mm", "diameter", 190.1, D(0.0127, 47), True),
+        ("P101 driver diameter from the arc", "diameter", arc_mm(0.0127, 19), D(0.0127, 19), False),
+        ("P101 driven diameter from the arc", "diameter", arc_mm(0.0127, 47), D(0.0127, 47), False),
+        ("P102 diameter 227.6 mm, diameter rule", "diameter", 227.6, D(0.015875, 45), True),
+        ("P102 diameter from the arc", "diameter", arc_mm(0.015875, 45), D(0.015875, 45), False),
+        ("P102 diameter as 3 x driver, diameter rule", "diameter", 3 * D(0.015875, 15), D(0.015875, 45), False),
+        ("P003 driver diameter 127.8 mm", "diameter", 127.8, D(0.01905, 21), True),
+        ("P003 driver diameter from the arc", "diameter", arc_mm(0.01905, 21), D(0.01905, 21), False),
+        ("P003 driven diameter 345.8 mm", "diameter", 345.8, D(0.01905, 57), True),
+        ("P003 driven diameter from the arc", "diameter", arc_mm(0.01905, 57), D(0.01905, 57), False),
+        ("P004 drive A diameter 45.1 mm", "diameter", 45.1, D(0.0127, 11), True),
+        ("P004 drive B diameter 101.3 mm", "diameter", 101.3, D(0.0127, 25), True),
+        ("P006 sprocket A diameter 259.1 mm", "diameter", 259.1, D(0.0254, 32), True),
+        ("P006 sprocket B diameter 260.4 mm", "diameter", 260.4, D(0.0508, 16), True),
+        ("P006 sprocket A diameter from the arc", "diameter", arc_mm(0.0254, 32), D(0.0254, 32), False),
+        ("P101 driven speed upside down", "shaft", 720 * 47 / 19, n1q, False),
+        ("P102 teeth 5", "count", 15 * 300 / 900, 45, False),
+        ("P003 links rounded down to 119", "count", math.floor(a_K(0.01905, 21, 57, 0.760)), 120, False),
+        ("P006 teeth 31", "count", 31, 32, False),
+    ]
+    TOL["diameter"] = (0.06, 0.0)
+    good = 0
+    for name, kind, ans, exp, want in more:
+        atol, rtol = TOL[kind]
+        got = accept(ans, exp, atol, rtol)
+        good += 1 if got == want else 0
+        P("    %-44s answer %-18s expected %-18s %s -> %s (intended %s)" %
+          (name, F(ans), F(exp), kind, "accept" if got else "reject", "accept" if want else "reject"))
+    P("    %d of %d behave as intended" % (good, len(more)))
+
+    P("  P003 sprockets, can a chain be too short (21 and 57 teeth, pitch 19.05 mm):")
+    Ra, Rb = a_radius(0.01905, 21), a_radius(0.01905, 57)
+    S = Ra + Rb
+    Kt = a_K(0.01905, 21, 57, S)
+    P("    R1 %s mm, R2 %s mm, R1 + R2 %s mm; (z1 + z2)/2 %s, 2C/p %s, last part %s; pitches needed %s" %
+      (F(1e3 * Ra), F(1e3 * Rb), F(1e3 * S), F((21 + 57) / 2), F(2 * S / 0.01905),
+       F(((57 - 21) / TWO_PI) ** 2 * 0.01905 / S), F(Kt)))
+    P("    exact belt on the pitch circles at touching %s pitches (comparison); smallest even number of links above %s: %d" %
+      (F(a_belt(Ra, Rb, S) / 0.01905), F(Kt), even_up(Kt + 1e-9)))
+    for k in (60, 68):
+        st = chain_state(0.01905, 21, 57, K=k)
+        C = a_C_for_K(0.01905, 21, 57, k) if st[0] == "valid" else None
+        P("    %d links: state %s %s; centres %s mm" % (k, st[0], st[1] or "-", F(1e3 * C) if C else "none"))
+
+    P("  Rounding to the nearest even number instead of up (preset, 500 mm wanted):")
+    P("    pitches %s; nearest even number 90; next even number up 92; centres for 90 links %s mm (bisection %s), %s mm closer than wanted" %
+      (F(a_K(0.015875, 17, 38, 0.5)), F(1e3 * a_C_for_K(0.015875, 17, 38, 90)), F(1e3 * b_C_for_K(0.015875, 17, 38, 90)),
+       F(500 - 1e3 * a_C_for_K(0.015875, 17, 38, 90))))
+
+    P("  Ripple rate as a worked step (P001 d): 17 x 300 / 60 = %s a second" % F(17 * 300 / 60))
+
+    P("  A chain the model allows and no belt on the pitch circles fits (7 and 12 teeth, pitch 15.875 mm):")
+    S = a_radius(0.015875, 7) + a_radius(0.015875, 12)
+    P("    short formula at touching %s pitches; belt at touching %s pitches; 16 links: state %s; centres %s mm, pitch circles touch at %s mm" %
+      (F(a_K(0.015875, 7, 12, S)), F(a_belt(a_radius(0.015875, 7), a_radius(0.015875, 12), S) / 0.015875),
+       chain_state(0.015875, 7, 12, K=16)[0], F(1e3 * a_C_for_K(0.015875, 7, 12, 16)), F(1e3 * S)))

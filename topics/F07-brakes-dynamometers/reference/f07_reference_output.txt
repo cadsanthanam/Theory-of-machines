@@ -217,7 +217,7 @@ s = +1 drum counter-clockwise, -1 clockwise. Torques are sizes against the rotat
     c = -40 mm, clockwise: N 477.87610619469 N; c = +40 mm, counter-clockwise: N 477.87610619469 N
   Property: reversing the band's drum divides the torque by exp(mu theta) for the same pull (preset): 200.294039404984 / 75.0413113314531 = 2.66911699504154
   Property: friction on the drum always opposes its rotation: sign of the signed torque times s
-    largest value of (signed torque x s) over 22 cases: 0 (never positive)
+    largest value of (signed torque x s) over 12 cases: 0 (never positive)
   Very small wrap: band preset with wrap 1e-6 deg: ratio 1.00000000436332, torque 5.23598760082678e-07 N.m
   Upper domain: block F 5000 N, a 3 m, b 0.01 m, c 0, r 1 m, mu 1, 500 rad/s
   [upper block] F 5000 N, a 3000 mm, b 10 mm, c 0 mm, r 1000 mm, mu 1, drum counter-clockwise, 4774.64829275686 rev/min

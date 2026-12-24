@@ -107,7 +107,7 @@ A003-three cylinders
   secondary couple amplitude N m (full; 6 s.f.)               15.83589309777259; 15.8359
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.142771, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         55.4256, 16.1721, 0.344223, 0, 0.000194952
-  largest exact force over a turn N; at deg                   0.142773; 90
+  largest exact force over a turn N; at deg                   0.142773; 30
   largest exact couple over a turn N m; at deg                62.3127; 126.5
   state                                                       neither order fully balanced
 
@@ -137,7 +137,7 @@ A003-six cylinders
   secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.285542, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
-  largest exact force over a turn N; at deg                   0.285545; 90
+  largest exact force over a turn N; at deg                   0.285545; 30
   largest exact couple over a turn N m; at deg                0
   state                                                       primary and secondary fully balanced
 
@@ -164,7 +164,7 @@ F0 starter: m 2 kg, r 50 mm, l 200 mm, 10 rad/s
   exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           10, 2.54025, -0.0409811, 0.00074379, -1.33329e-05
   exact 2nd harmonic (full) against S                         2.5402504230697525 against 2.5
   odd harmonics 3, 5, 7 (trapezoid, N)                        -9.5e-16, -9.4e-16, -9.2e-16
-  largest |exact - (P cos + S cos 2)| N; at deg; % of P       0.0819889; 270; 0.819889
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       0.0819889; 90; 0.819889
   at 0 deg: exact; primary; secondary; P + S sum, N           12.5; 10; 2.5; 12.5
   at 0 deg: exact (full); short form misses, % of P           12.5; 0
   at 90 deg: exact; primary; secondary; P + S sum, N          -2.58199; 6.12323e-16; -2.5; -2.5
@@ -316,7 +316,7 @@ P004: cranks 0, 120, 240 deg, pitch 150 mm, 1.0 kg, r 40, l 160 mm, 2000 rev/min
   secondary couple amplitude N m (full; 6 s.f.)               113.96437515528106; 113.964
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.391516, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         455.858, 115.799, 1.86815, 0, 0.000607791
-  largest exact force over a turn N; at deg                   0.391518; 90
+  largest exact force over a turn N; at deg                   0.391518; 30
   largest exact couple over a turn N m; at deg                501.251; 128.4
   state                                                       neither order fully balanced
 
@@ -530,7 +530,7 @@ P106: cranks 0, 120 deg, pitch 100 mm, 1.2 kg, r 40, l 140 mm, 3000 rev/min
   P001: short form 563.4 N offered for the exact force        accepted
   P002: across at 45 deg -837 N                               accepted
   P101: S 225 N                                               accepted
-  P101: S slip P n = 3600 N                                   rejected
+  P101: S slip P n = 3620 N                                   rejected
   P102: exact at 90 deg                                       accepted
   P102: short form offered for the exact at 90 deg            rejected
   P102: slip S = P n                                          rejected
@@ -660,3 +660,159 @@ P106: cranks 0, 120 deg, pitch 100 mm, 1.2 kg, r 40, l 140 mm, 3000 rev/min
   crank 90 deg: exact force N; primary; secondary; exact couple N m -381.62226815996416; -7.8e-14; -365.714; 0.0e+00
   crank 360 deg: exact force N; primary; secondary; exact couple N m 365.7142857142855; 0.0e+00; 365.714; 0.0e+00
   seam: direct evaluation at 2 pi differs from 0 by, N        0.0e+00
+
+------------------------------------------------------------------------------
+12. FULL VALUES OF THE FIXTURE EXPECTATIONS (fixtures D09-F0 to D09-F42)
+------------------------------------------------------------------------------
+  F0 P; S; H2; F(0); F(180), N                                10.0; 2.5; 2.5402504230697525; 12.5; -7.5
+  F1 n; P; S; F(0); F(180)                                    3.5000000000000004; 320.0; 91.42857142857142; 411.4285714285714; -228.57142857142864
+  F1 exact harmonics 1, 2, 4, 6, 8, N                         320.0; 93.36945274371813; -1.9873716468048648; 0.04759027214211431; -0.0011255561764732587
+  F1 short-form gap N; its angle rad; % of P                  3.9769956114196248; 1.5707963267948966; 1.2428111285686327
+  F2 at 0 deg: exact; primary; secondary, N                   411.4285714285714; 320.0; 91.42857142857143
+  F2 at 30 deg: exact; primary; secondary, N                  324.75952641916456; 277.1281292110204; 45.71428571428572
+  F2 at 60 deg: exact; primary; secondary, N                  114.35709879031018; 160.00000000000003; -45.714285714285694
+  F2 at 90 deg: exact; primary; secondary, N                  -95.405567039991; 0.0; -91.42857142857143
+  F2 at 120 deg: exact; primary; secondary, N                 -205.64290120968985; -159.99999999999994; -45.71428571428576
+  F2 at 150 deg: exact; primary; secondary, N                 -229.49673200287626; -277.1281292110204; 45.71428571428572
+  F2 at 180 deg: exact; primary; secondary, N                 -228.57142857142864; -320.0; 91.42857142857143
+  F2 at 270 deg: exact; primary; secondary, N                 -95.40556703999107; 0.0; -91.42857142857143
+  F3 case 0: primary along; across; any, N                    320.0; 0.0; 320.0
+  F3 case 0: exact along; across; any, N                      411.42857142857133; 0.0; 411.42857142857133
+  F3 case 1: primary along; across; any, N                    160.0; 160.0; 160.0
+  F3 case 1: exact along; across; any, N                      251.42857142857136; 159.99999999999997; 251.42857142857136
+  F3 case 2: primary along; across; any, N                    106.66666666666669; 213.33333333333331; 213.33333333333331
+  F3 case 2: exact along; across; any, N                      198.09523809523805; 213.3333333333333; 236.5251172311056
+  F3 case 3: primary along; across; any, N                    0.0; 320.0; 320.0
+  F3 case 3: exact along; across; any, N                      95.40556703999101; 319.99999999999994; 333.9194846399685
+  F4 case 0: 1st along; across; 2nd; 4th; 6th, N              320.0; 0.0; 93.36945274371813; 1.9873716468048648; 0.04759027214211431
+  F4 case 1: 1st along; across; 2nd; 4th; 6th, N              160.0; 160.0; 93.36945274371813; 1.9873716468048648; 0.04759027214211431
+  F4 case 2: 1st along; across; 2nd; 4th; 6th, N              106.66666666666669; 213.33333333333331; 93.36945274371813; 1.9873716468048648; 0.04759027214211431
+  F4 case 3: 1st along; across; 2nd; 4th; 6th, N              0.0; 320.0; 93.36945274371813; 1.9873716468048648; 0.04759027214211431
+  F5 1 cyl: F1; M1; F2; M2                                    320.0; 0.0; 91.42857142857143; 0.0
+  F5 1 cyl: largest exact force N; at rad                     411.42857142857133; 0.0
+  F5 2 cyl: F1; M1; F2; M2                                    0.0; 32.0; 182.85714285714286; 0.0
+  F5 2 cyl: largest exact force N; at rad                     190.8111340799822; 1.5707963267948966
+  F6 3 cyl: F1; M1; F2; M2                                    0.0; 55.425625842204084; 0.0; 15.83589309777259
+  F6 3 cyl: largest exact force N; at rad                     0.14277262370305266; 0.5235987755982988
+  F7 4 cyl: F1; M1; F2; M2                                    0.0; 0.0; 365.7142857142857; 0.0
+  F7 4 cyl: largest exact force N; at rad                     381.6222681599644; 1.5707963267948966
+  F8 6 cyl: F1; M1; F2; M2                                    0.0; 0.0; 0.0; 0.0
+  F8 6 cyl: largest exact force N; at rad                     0.2855452474061053; 0.5235987755982988
+  F9 200 rad/s: P; S; F(0), N                                 1280.0; 365.71428571428567; 1645.7142857142856
+  F9 1.6 kg: F(0), N                                          822.8571428571428
+  F13 F1; M1; F2; M2                                          0.0; 0.0; 365.7142857142857; 0.0
+  F14 F1; M1; F2; M2                                          0.0; 55.425625842204084; 0.0; 15.83589309777259
+  F15 cranks 2, first plane -60 mm: primary couple N m        27.15290039756342
+  F15 cranks 2, first plane 0 mm: primary couple N m          38.4
+  F15 cranks 2, first plane -120 mm: primary couple N m       38.4
+  F15 cranks 4, first plane 150 mm: primary couple N m        0.0
+  F16 primary left size N; directions at 0 and 90 deg, rad    160.0; 0.0; 4.71238898038469
+  F17 P; S; H2, N                                             960.0; 768.0; 952.4402294822064
+  F17 short-form gap N; % of P                                512.0000000000002; 53.33333333333336
+  F18 P; S; F(0), N; short-form gap % of P                    6000000.0; 2400000.0; 8400000.0; 3.6435780471984764
+  F19 F1; M1; F2; M2                                          0.0; 0.0; 0.0; 0.0
+  F19 4th-order force N                                       15.898973174438918
+  F19 largest exact force N; at rad                           15.907982445678812; 0.0
+  F20 case 0: harmonics 1, 2, 4, 6, 8, N                      320.0; 93.36945274371813; -1.9873716468048648; 0.04759027214211431; -0.0011255561764732587
+  F20 case 1: harmonics 1, 2, 4, 6, 8, N                      960.0; 952.4402294822064; -236.2125535116969; 66.16687235464956; -18.334915326342472
+  F21 rod 100 mm: short-form gap % of P                       3.6435780471984813
+  F21 rod 140 mm: short-form gap % of P                       1.2428111285686327
+  F21 rod 200 mm: short-form gap % of P                       0.41241452319314753
+  F27 P; S, N; counterweight mass kg                          568.4892135027469; 142.12230337568673; 1.1999999999999997
+  F27 primary left at 30 deg along; across; largest, N        164.1087002236048; -189.4964045009156; 378.99280900183123
+  F27 exact and short force at 30 deg, N                      565.6543166842972; 563.3872523586577
+  F27 exact largest left any direction N; at rad              410.89690968957285; 1.6991490208489886
+  F28 P, N; counterweight mass kg                             1973.9208802178723; 0.6
+  F28 primary left at 45 deg along; across; largest, N        558.3091359711105; -837.4637039566659; 1184.3525281307234
+  F28 share 0.5: largest primary left, N                      986.9604401089362
+  F29 cranks 0, 90: F1; M1; F2; M2                            1674.9274079133313; 100.49564447479986; 0.0; 35.530575843921696
+  F30 cranks 0, 120, 240: F1; M1; F2; M2                      0.0; 455.8575006211245; 0.0; 113.96437515528106
+  F30 largest exact force N; at rad                           0.39151769346068477; 0.5235987755982988
+  F31 P; S; primary; exact at 45 deg, N                       799.4379564882379; 177.65287921960842; 565.2880001707491; 567.5650583286882
+  F31 F(0); F(180), N                                         977.0908357078463; -621.7850772686295
+  F32 P; S, N; counterweight mass kg                          1421.2230337568676; 355.3057584392169; 0.75
+  F32 primary left at 120 deg along; across; largest, N       -355.30575843921673; -615.4076258385181; 710.6115168784338
+  F32 exact force left along at 120 deg, N                    -532.8000747407605
+  F33 cranks 0, 180, 180, 0: F1; M1; F2; M2                   0.0; 0.0; 5995.784673661785; 0.0
+  F33 cranks 0, 180, 0, 180: F1; M1; F2; M2                   0.0; 1172.5090028494158; 5995.784673661785; 0.0
+  F34 cranks 0, 90, 270, 180: F1; M1; F2; M2                  0.0; 449.4301849766072; 0.0; 0.0
+  F34 largest exact force N; at rad                           28.4788050597366; 0.0
+  F35 P; S, N                                                 904.7137367665246; 226.17843419163114
+  F35 primary; secondary; short form at 60 deg, N             452.3568683832624; -113.08921709581551; 339.2676512874469
+  F36 exact; short form at 90 deg, N; apart % of P            -348.9432099819439; -328.98681336964523; 2.0220057259940387
+  F37 primary left at 60 deg along; across; largest, N        88.82643960980424; -461.55571937888857; 532.9586376588254
+  F38 largest primary left N; counterweight mass kg           789.5683520871486; 0.6666666666666667
+  F39 cranks 0, 180, 0, 180: F1; M1; F2; M2                   0.0; 511.6402921524724; 3410.9352810164823; 0.0
+  F39 cranks 0, 180, 180, 0: F1; M1; F2; M2                   0.0; 0.0; 3410.9352810164823; 0.0
+  F40 cranks 0, 120: F1; M1; F2; M2                           4737.4101125228935; 410.2717505590121; 1353.5457464351114; 117.22050015971776
+  F42 at 0 deg: exact engine force; secondary, N              365.7142857142855; 365.7142857142857
+  F42 at 45 deg: exact engine force; secondary, N             7.9449867709491855; 0.0
+  F42 at 90 deg: exact engine force; secondary, N             -381.62226815996416; -365.7142857142857
+  F42 at 360 deg: exact engine force; secondary, N            365.7142857142855; 365.7142857142857
+
+------------------------------------------------------------------------------
+13. NUMBERS FOR THE LEARNER TEXT OF REVISION 0.4 (full precision)
+------------------------------------------------------------------------------
+  P001: omega rad/s; P; S, N                                  62.83185307179586; 568.4892135027469; 142.12230337568673
+  P002: omega rad/s; P; S, N                                  157.07963267948966; 1973.9208802178723; 493.4802200544681
+  P003: omega rad/s; P; S, N                                  125.66370614359172; 1184.3525281307232; 296.0881320326808
+  P004: omega rad/s; P; S, N                                  209.43951023931953; 1754.5963379714412; 438.6490844928603
+  P005: omega rad/s; P; S, N                                  94.24777960769379; 799.4379564882379; 177.65287921960842
+  P006: omega rad/s; P; S, N                                  125.66370614359172; 1421.2230337568676; 355.3057584392169
+  P007: omega rad/s; P; S, N                                  314.1592653589793; 5329.586376588253; 1498.9461684154462
+  P008: omega rad/s; P; S, N                                  188.49555921538757; 1421.2230337568674; 378.9928090018313
+  P101: omega rad/s; P; S, N                                  104.71975511965977; 904.7137367665246; 226.17843419163114
+  P102: omega rad/s; P; S, N                                  157.07963267948966; 986.9604401089358; 328.9868133696453
+  P103: omega rad/s; P; S, N                                  62.83185307179586; 710.6115168784338; 142.12230337568676
+  P104: omega rad/s; P; S, N                                  125.66370614359172; 1579.1367041742972; 394.7841760435743
+  P105: omega rad/s; P; S, N                                  251.32741228718345; 2842.446067513735; 852.7338202541205
+  P106: omega rad/s; P; S, N                                  314.1592653589793; 4737.410112522893; 1353.5457464351123
+  P003: length of the sum at alpha; z sum length mm           1.4142135623730951; 84.8528137423857
+  P004: z sum length mm; P008: z sum length mm                259.8076211353316; 316.22776601683796
+  P102: (n^2 - 1)^1.5; A / B                                  22.627416997969522; -0.35355339059327373
+  P005: exact minus short form at 45 deg, N                   2.277058157939109
+  P005 slips: P too big by, r in mm; rev/min as rad/s         1000.0; 91.18906527810402
+  P006 at 120 deg: along left with primary and secondary only -532.9586376588254
+  preset four, 0, 180, 0, 180, 100 mm: F1; M1; F2; M2         0.0; 64.00000000000001; 365.7142857142857; 0.0
+  preset four, 0, 180, 0, 180: z cos alpha, mm                -150; 50; 50; -150
+  preset four, 0, 180, 180, 0, 100 mm: F1; M1; F2; M2         0.0; 0.0; 365.7142857142857; 0.0
+  preset four, 0, 180, 180, 0: z cos alpha, mm                -150; 50; -50; 150
+  P007 before, 0, 180, 0, 180: F1; M1; F2; M2                 0.0; 1172.5090028494158; 5995.784673661785; 0.0
+  P007 before: z cos alpha, mm; their sum                     -165; 55; 55; -165; -220
+  P106 slip: the arms added without their directions, N m     473.74101125228935
+  cos 45 deg; sin 60 deg                                      0.7071067811865476; 0.8660254037844386
+
+------------------------------------------------------------------------------
+14. ANSWER RULE: practice problems and the remaining slips (fixture D09-F41)
+------------------------------------------------------------------------------
+  P005: primary 565 N                                         accepted
+  P005: short form 565 N, rtol 0.001                          accepted
+  P005: exact 568 N, rtol 0.001                               accepted
+  P005: exact offered for the short form, rtol 0.001          rejected
+  P005: short form offered for the exact, rtol 0.001          rejected
+  P005: outer end +977 N                                      accepted
+  P005: inner end -622 N                                      accepted
+  P005: slip inner end +622 N                                 rejected
+  P005: slip r left in mm                                     rejected
+  P005: slip speed left in rev/min                            rejected
+  P006: counterweight mass 0.750 kg                           accepted
+  P006: along -355 N                                          accepted
+  P006: across -615 N                                         accepted
+  P006: largest 711 N                                         accepted
+  P006: slip across +615 N                                    rejected
+  P006: slip along +355 N                                     rejected
+  P007: twice-a-turn force 5996 N                             accepted
+  P007: couple before 1173 N m                                accepted
+  P007: slip twice-a-turn force 0                             rejected
+  P007: slip couple before 0                                  rejected
+  P007: slip couple after 1173 N m                            rejected
+  P008: once-a-turn couple 449 N m                            accepted
+  P008: slip couple 0                                         rejected
+  P101: slip secondary +113 N                                 rejected
+  P102: apart 2.02 % of P                                     accepted
+  P103: slip across +461.6 N                                  rejected
+  P104: largest 789.6 N                                       accepted
+  P105: slip twice-a-turn force 0                             rejected
+  P105: slip couple after 512 N m                             rejected
+  P106: slip arms added without direction, 474 N m            rejected
+  further checks behaving as intended                         30 of 30

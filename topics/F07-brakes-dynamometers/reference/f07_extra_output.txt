@@ -1,0 +1,193 @@
+F07 working values for draft/content.md. Ideal models with teaching values of mu.
+1. CONVERSIONS
+  180 rev/min = 18.8496 rad/s
+  250 rev/min = 26.1799 rad/s
+  300 rev/min = 31.4159 rad/s
+  400 rev/min = 41.8879 rad/s
+  600 rev/min = 62.8319 rad/s
+  210 deg = 3.66519 rad
+  225 deg = 3.92699 rad
+  240 deg = 4.18879 rad
+  270 deg = 4.71239 rad
+  1 turns = 6.28319 rad
+  1.5 turns = 9.42478 rad
+  2 turns = 12.5664 rad
+  6 turns = 37.6991 rad
+  10 turns = 62.8319 rad
+2. PRESET BLOCK BRAKE, lever moments (Concepts C3, activity A001, P001)
+  c = 0 mm: b - mu c = 0.24 m; b + mu c = 0.24 m
+  c = 40 mm: b - mu c = 0.226 m; b + mu c = 0.254 m
+  c = 400 mm: b - mu c = 0.1 m; b + mu c = 0.38 m
+  c = 600 mm: b - mu c = 0.03 m; b + mu c = 0.45 m
+  c = 700 mm: b - mu c = -0.005 m; b + mu c = 0.485 m
+  preset, c 40 mm: F a = 108 N.m; mu c = 0.014 m; arm with help b - mu c = 0.226 m; arm against b + mu c = 0.254 m
+    friction helps: N = 477.876 N; friction mu N = 167.257 N; moment of N, N b = 114.69 N.m; moment of friction, mu N c = 6.69027 N.m; torque mu N r = 26.7611 N.m; heat rate 840.724 W
+    friction fights: N = 425.197 N; friction mu N = 148.819 N; moment of N, N b = 102.047 N.m; moment of friction, mu N c = 5.95276 N.m; torque mu N r = 23.811 N.m; heat rate 748.045 W
+  torque with the face level (c = 0): 25.2 N.m; at 400 mm over level: 2.4 times; at 600 mm over level: 8 times
+  grips by itself at c = b / mu = 685.714 mm; 700 mm is 14.2857 mm past it
+3. PRESET BAND BRAKE (Concepts C5, C6; activity A002; P002)
+  preset wrap: wrap 225 deg = 3.92699 rad; mu theta = 0.981748; ratio e^(mu theta) = 2.66912; ratio - 1 = 1.66912
+  lever end slack: F a = 60 N.m; T2 = F a / b = 600 N; T1 = 1601.47 N; T1 - T2 = 1001.47 N; torque = 200.294 N.m
+  lever end tight: T1 = 600 N; T2 = 224.793 N; T1 - T2 = 375.207 N; torque = 75.0413 N.m
+  for 150 N.m: T1 - T2 = M / r = 750 N; T2 = 449.339 N; T1 = 1199.34 N; pull, slack end on lever = 89.8679 N; tight end on lever = 239.868 N
+4. ROPE BRAKES (Concepts C7, activity A003, P003)
+  P003: W - S = 365 N; (D + d)/2 = 0.61 m; D/2 = 0.6 m; omega = 26.1799 rad/s; turns per second = 4.16667; D + d = 1.22 m; pi (D + d) = 3.83274 m
+    torque = 222.65 N.m; power = 5828.96 W; thin-rope torque = 219 N.m; thin-rope power = 5733.41 W; d/(D + d) = 1.63934 per cent
+    W/S = 11.4286; ln(W/S) = 2.43612; theta = 9.42478 rad (1.5 turns); mu = 0.25848
+  A003, weight 200 N: W - S = 182.5 N; (D + d)/2 = 0.61 m; D/2 = 0.6 m; omega = 26.1799 rad/s; turns per second = 4.16667; D + d = 1.22 m; pi (D + d) = 3.83274 m
+    torque = 111.325 N.m; power = 2914.48 W; thin-rope torque = 109.5 N.m; thin-rope power = 2866.7 W; d/(D + d) = 1.63934 per cent
+  A003, weight 600 N: W - S = 547.5 N; (D + d)/2 = 0.61 m; D/2 = 0.6 m; omega = 26.1799 rad/s; turns per second = 4.16667; D + d = 1.22 m; pi (D + d) = 3.83274 m
+    torque = 333.975 N.m; power = 8743.45 W; thin-rope torque = 328.5 N.m; thin-rope power = 8600.11 W; d/(D + d) = 1.63934 per cent
+5. PRACTICE PROBLEMS P004 TO P007
+  P004: mu r = 0.045 m; N = M / (mu r) = 1333.33 N; mu c = 0.015 m; b - mu c = 0.285 m; b + mu c = 0.315 m; pulls 506.667 N and 560 N
+  P005: wrap 270 deg = 4.71239 rad; mu theta = 1.41372; ratio e^(mu theta) = 4.11121; ratio - 1 = 3.11121
+  P005: M / r = 1600 N; T2 = 514.27 N; T1 = 2114.27 N; b / a = 0.15; pulls 77.1405 N and 317.14 N
+  P006: W - S = 602 N; (D + d)/2 = 0.7625 m; D/2 = 0.75 m; omega = 18.8496 rad/s; turns per second = 3; D + d = 1.525 m; pi (D + d) = 4.79093 m
+    torque = 459.025 N.m; power = 8652.42 W; thin-rope torque = 451.5 N.m; thin-rope power = 8510.57 W; d/(D + d) = 1.63934 per cent
+    W/S = 13.5417; ln(W/S) = 2.60577; theta = 6.28319 rad (1 turns); mu = 0.414721
+  P007 (a): F a = 70 N.m; mu c = 0.032 m; arm with help b - mu c = 0.218 m; arm against b + mu c = 0.282 m
+    friction helps: N = 321.101 N; friction mu N = 128.44 N; moment of N, N b = 80.2752 N.m; moment of friction, mu N c = 10.2752 N.m; torque mu N r = 19.2661 N.m
+    friction fights: N = 248.227 N; friction mu N = 99.2908 N; moment of N, N b = 62.0567 N.m; moment of friction, mu N c = 7.94326 N.m; torque mu N r = 14.8936 N.m
+  P007 (b): b / mu = 625 mm; b / c = 3.125
+  P007 (c), face 600 mm below the pivot: F a = 70 N.m; mu c = 0.24 m; arm with help b - mu c = 0.01 m; arm against b + mu c = 0.49 m
+    friction helps: N = 7000 N; friction mu N = 2800 N; moment of N, N b = 1750 N.m; moment of friction, mu N c = 1680 N.m; torque mu N r = 420 N.m
+    friction fights: N = 142.857 N; friction mu N = 57.1429 N; moment of N, N b = 35.7143 N.m; moment of friction, mu N c = 34.2857 N.m; torque mu N r = 8.57143 N.m
+  P007 (c): face level: N = 280 N, torque 16.8 N.m; torque at 600 mm over level: 25 times; mu 0.42: b - mu c = -0.002 m
+6. ASSESSMENT ITEMS P101 TO P108
+  P101: F a = 160 N.m; mu c = 0.018 m; arm with help b - mu c = 0.282 m; arm against b + mu c = 0.318 m
+    friction helps: N = 567.376 N; friction mu N = 170.213 N; moment of N, N b = 170.213 N.m; moment of friction, mu N c = 10.2128 N.m; torque mu N r = 34.0426 N.m; heat rate 1425.97 W
+    friction fights: N = 503.145 N; friction mu N = 150.943 N; moment of N, N b = 150.943 N.m; moment of friction, mu N c = 9.0566 N.m; torque mu N r = 30.1887 N.m; heat rate 1264.54 W
+  P102: mu r = 0.063 m; N = 714.286 N; mu c = 0.0175 m; b - mu c = 0.2325 m; b + mu c = 0.2675 m; pulls 276.786 N and 318.452 N; level face 297.619 N
+  P103: F a = 40 N.m; mu c = 0.04 m; arm with help b - mu c = 0.11 m; arm against b + mu c = 0.19 m
+    friction helps: N = 363.636 N; friction mu N = 145.455 N; moment of N, N b = 54.5455 N.m; moment of friction, mu N c = 14.5455 N.m; torque mu N r = 14.5455 N.m
+    friction fights: N = 210.526 N; friction mu N = 84.2105 N; moment of N, N b = 31.5789 N.m; moment of friction, mu N c = 8.42105 N.m; torque mu N r = 8.42105 N.m
+  P103: b / mu = 375 mm; new lining mu 0.60: mu c = 0.06 m; b - mu c = 0.09 m; torque 26.6667 N.m; b / c = 1.5; N helping over N fighting = 1.72727; N helping over N level = 1.36364
+  P104 (pivot 80 mm below the face): F a = 72 N.m; mu c = 0.024 m; arm with help b - mu c = 0.176 m; arm against b + mu c = 0.224 m
+    friction helps: N = 409.091 N; friction mu N = 122.727 N; moment of N, N b = 81.8182 N.m; moment of friction, mu N c = 9.81818 N.m; torque mu N r = 18.4091 N.m
+    friction fights: N = 321.429 N; friction mu N = 96.4286 N; moment of N, N b = 64.2857 N.m; moment of friction, mu N c = 7.71429 N.m; torque mu N r = 14.4643 N.m
+  P104: b / mu = 666.667 mm
+  P105: wrap 240 deg = 4.18879 rad; mu theta = 1.25664; ratio e^(mu theta) = 3.51359; ratio - 1 = 2.51359
+  P105: F a = 90 N.m; T2 = F a / b = 750 N; T1 = 2635.19 N; T1 - T2 = 1885.19 N; torque 471.297 N.m
+    slip, lever end taken as tight: T1 = 750 N; T2 = 213.457 N; torque 134.136 N.m
+  P106: wrap 210 deg = 3.66519 rad; mu theta = 0.916298; ratio e^(mu theta) = 2.50002; ratio - 1 = 1.50002
+  P106: M / r = 1000 N; T2 = 666.659 N; T1 = 1666.66 N; b / a = 0.111111; pull, slack end on lever 74.0732 N; tight end on lever 185.184 N
+  P107: W - S = 440 N; (D + d)/2 = 0.459 m; D/2 = 0.45 m; omega = 31.4159 rad/s; turns per second = 5; D + d = 0.918 m; pi (D + d) = 2.88398 m
+    torque = 201.96 N.m; power = 6344.76 W; thin-rope torque = 198 N.m; thin-rope power = 6220.35 W; d/(D + d) = 1.96078 per cent
+    slips: thin rope 6220.35 W; W in place of W - S 7209.96 W; diameter in place of radius 12689.5 W
+  P108: W - S = 260 N; (D + d)/2 = 0.255 m; D/2 = 0.25 m; omega = 62.8319 rad/s; turns per second = 10; D + d = 0.51 m; pi (D + d) = 1.60221 m
+    torque = 66.3 N.m; power = 4165.75 W; thin-rope torque = 65 N.m; thin-rope power = 4084.07 W; d/(D + d) = 1.96078 per cent
+    W/S = 7.5; ln(W/S) = 2.0149; theta = 12.5664 rad (2 turns); mu = 0.160341
+    slips: mu with turns in place of radians 1.00745; with one turn 0.320682
+7. ANSWERS AS PRINTED IN THE MANUSCRIPT against the answer rule of SSOT 3.6
+  P106 pull, slack end on lever (one decimal)  expected 74.0732, printed 74.1: accepted
+  P106 pull, tight end on lever                expected 185.184, printed 185.2: accepted
+  P103 torque, new lining                      expected 26.6667, printed 26.67: accepted
+  P104 distance, pivot below face (m)          expected 0.666667, printed 0.6667: accepted
+  P107 torque                                  expected 201.96, printed 202: accepted
+  5 of 5 accepted
+8. FIXTURE VALUES at full precision (SI: m, N, N m, W); zero outputs are printed as 0
+  F07-F0 band s=-1 mu=0.34969915256606: ratio 3; pull 100; T1 300; T2 100; lever end 100; torque 40; signed 40; heat 400
+  F07-F1 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed -26.7610619469027; heat 840.723556146508; pin (167.256637168142, -297.87610619469); bearing (-167.256637168142, 477.87610619469)
+  F07-F2 block s=-1 c=0.04 mu=0.35: arm 0.254; lock height -0.685714285714286; lock mu 6; factor 0.94488188976378; pull 180; N 425.196850393701; friction 148.818897637795; torque 23.8110236220472; signed 23.8110236220472; heat 748.045368854766; pin (-148.818897637795, -245.196850393701); bearing (148.818897637795, 425.196850393701)
+  F07-F3 block s=+1 c=0 mu=0.35: arm 0.24; lock height 0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed -25.2; heat 791.681348704628; pin (157.5, -270); bearing (-157.5, 450)
+  F07-F3 block s=-1 c=0 mu=0.35: arm 0.24; lock height -0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed 25.2; heat 791.681348704628; pin (-157.5, -270); bearing (157.5, 450)
+  F07-F4 block s=+1 c=0 mu=0.35: arm 0.24; lock height 0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed -25.2; heat 791.681348704628; pin (157.5, -270); bearing (-157.5, 450)
+  F07-F4 block s=-1 c=0 mu=0.35: arm 0.24; lock height -0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed 25.2; heat 791.681348704628; pin (-157.5, -270); bearing (157.5, 450)
+  F07-F4 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed -26.7610619469027; heat 840.723556146508; pin (167.256637168142, -297.87610619469); bearing (-167.256637168142, 477.87610619469)
+  F07-F4 block s=-1 c=0.04 mu=0.35: arm 0.254; lock height -0.685714285714286; lock mu 6; factor 0.94488188976378; pull 180; N 425.196850393701; friction 148.818897637795; torque 23.8110236220472; signed 23.8110236220472; heat 748.045368854766; pin (-148.818897637795, -245.196850393701); bearing (148.818897637795, 425.196850393701)
+  F07-F4 block s=+1 c=0.2 mu=0.35: arm 0.17; lock height 0.685714285714286; lock mu 1.2; factor 1.41176470588235; pull 180; N 635.294117647059; friction 222.352941176471; torque 35.5764705882353; signed -35.5764705882353; heat 1117.66778640653; pin (222.352941176471, -455.294117647059); bearing (-222.352941176471, 635.294117647059)
+  F07-F4 block s=-1 c=0.2 mu=0.35: arm 0.31; lock height -0.685714285714286; lock mu 1.2; factor 0.774193548387097; pull 180; N 348.387096774194; friction 121.935483870968; torque 19.5096774193548; signed 19.5096774193548; heat 612.914592545518; pin (-121.935483870968, -168.387096774194); bearing (121.935483870968, 348.387096774194)
+  F07-F4 block s=+1 c=0.4 mu=0.35: arm 0.1; lock height 0.685714285714286; lock mu 0.6; factor 2.4; pull 180; N 1080; friction 378; torque 60.48; signed -60.48; heat 1900.03523689111; pin (378, -900); bearing (-378, 1080)
+  F07-F4 block s=-1 c=0.4 mu=0.35: arm 0.38; lock height -0.685714285714286; lock mu 0.6; factor 0.631578947368421; pull 180; N 284.210526315789; friction 99.4736842105263; torque 15.9157894736842; signed 15.9157894736842; heat 500.009272866081; pin (-99.4736842105263, -104.210526315789); bearing (99.4736842105263, 284.210526315789)
+  F07-F4 block s=+1 c=0.6 mu=0.35: arm 0.03; lock height 0.685714285714286; lock mu 0.4; factor 8; pull 180; N 3600; friction 1260; torque 201.6; signed -201.6; heat 6333.45078963702; pin (1260, -3420); bearing (-1260, 3600)
+  F07-F4 block s=-1 c=0.6 mu=0.35: arm 0.45; lock height -0.685714285714286; lock mu 0.4; factor 0.533333333333333; pull 180; N 240; friction 84; torque 13.44; signed 13.44; heat 422.230052642468; pin (-84, -60); bearing (84, 240)
+  F07-F4 block s=+1 c=0.7 mu=0.35: arm -0.00499999999999998; lock height 0.685714285714286; lock mu 0.342857142857143; grips by itself
+  F07-F4 block s=-1 c=0.7 mu=0.35: arm 0.485; lock height -0.685714285714286; lock mu 0.342857142857143; factor 0.494845360824742; pull 180; N 222.680412371134; friction 77.9381443298969; torque 12.4701030927835; signed 12.4701030927835; heat 391.75984265796; pin (-77.9381443298969, -42.680412371134); bearing (77.9381443298969, 222.680412371134)
+  F07-F5 block s=+1 c=0.6857136 mu=0.35: arm 2.39999999984697e-07; lock height 0.685714285714286; lock mu 0.35000035000035; factor 1000000.00006376; pull 180; N 450000000.028693; friction 157500000.010043; torque 25200000.0016068; signed -25200000.0016068; heat 0; pin (157500000.010043, -449999820.028693); bearing (-157500000.010043, 450000000.028693)
+  F07-F5 block s=+1 c=0.685714285714217 mu=0.35: arm 2.4008572907519e-14; lock height 0.685714285714286; lock mu 0.350000000000035; grips by itself
+  F07-F5 block s=+1 c=0.685714285714286 mu=0.35: arm 0; lock height 0.685714285714286; lock mu 0.35; grips by itself
+  F07-F5 block s=+1 c=0.685714971428571 mu=0.35: arm -2.39999999984697e-07; lock height 0.685714285714286; lock mu 0.34999965000035; grips by itself
+  F07-F5 block s=-1 c=0.685714285714217 mu=0.35: arm 0.479999999999976; lock height -0.685714285714286; lock mu 0.350000000000035; factor 0.500000000000025; pull 180; N 225.000000000011; friction 78.7500000000039; torque 12.6000000000006; signed 12.6000000000006; heat 0; pin (-78.7500000000039, -45.0000000000113); bearing (78.7500000000039, 225.000000000011)
+  F07-F5 block s=-1 c=0.685714285714286 mu=0.35: arm 0.48; lock height -0.685714285714286; lock mu 0.35; factor 0.5; pull 180; N 225; friction 78.75; torque 12.6; signed 12.6; heat 0; pin (-78.75, -45); bearing (78.75, 225)
+  F07-F5 block s=-1 c=0.685714971428571 mu=0.35: arm 0.48000024; lock height -0.685714285714286; lock mu 0.34999965000035; factor 0.499999750000125; pull 180; N 224.999887500056; friction 78.7499606250197; torque 12.5999937000032; signed 12.5999937000032; heat 0; pin (-78.7499606250197, -44.9998875000563); bearing (78.7499606250197, 224.999887500056)
+  F07-F6 band s=-1 mu=0.25: ratio 2.66911699504154; pull 120; T1 1601.47019702492; T2 600; lever end 600; torque 200.294039404984; signed 200.294039404984; heat 6292.42282752524
+  F07-F7 band s=+1 mu=0.25: ratio 2.66911699504154; pull 120; T1 600; T2 224.793443342735; lever end 600; torque 75.0413113314531; signed -75.0413113314531; heat 2357.49232394637
+  F07-F8 band s=-1 mu=0.25: ratio 2.66911699504154; pull 89.8678765153111; T1 1199.33938257656; T2 449.339382576556; lever end 449.339382576556; torque 150; signed 150; heat 4712.38898038469
+  F07-F8 band s=+1 mu=0.25: ratio 2.66911699504154; pull 239.867876515311; T1 1199.33938257656; T2 449.339382576556; lever end 1199.33938257656; torque 150; signed -150; heat 4712.38898038469
+  F07-F12 block s=+1 c=0.05 mu=0.3: arm 0.285; lock height 1; lock mu 6; factor 1.05263157894737; pull 506.666666666667; N 1333.33333333333; friction 400; torque 60; signed -60; heat 0; pin (400, -826.666666666667); bearing (-400, 1333.33333333333)
+  F07-F12 block s=-1 c=0.05 mu=0.3: arm 0.315; lock height -1; lock mu 6; factor 0.952380952380952; pull 560; N 1333.33333333333; friction 400; torque 60; signed 60; heat 0; pin (-400, -773.333333333334); bearing (400, 1333.33333333333)
+  F07-F13 band s=-1 mu=0.3: ratio 4.11120714288535; pull 77.1404760203213; T1 2114.26984013548; T2 514.269840135475; lever end 514.269840135475; torque 400; signed 400; heat 0
+  F07-F13 band s=+1 mu=0.3: ratio 4.11120714288535; pull 317.140476020321; T1 2114.26984013548; T2 514.269840135475; lever end 2114.26984013548; torque 400; signed -400; heat 0
+  F07-F15 block s=+1 c=0.08 mu=0.4: arm 0.218; lock height 0.625; lock mu 3.125; factor 1.14678899082569; pull 100; N 321.100917431193; friction 128.440366972477; torque 19.2660550458716; signed -19.2660550458716; heat 0; pin (128.440366972477, -221.100917431193); bearing (-128.440366972477, 321.100917431193)
+  F07-F15 block s=-1 c=0.08 mu=0.4: arm 0.282; lock height -0.625; lock mu 3.125; factor 0.886524822695035; pull 100; N 248.22695035461; friction 99.290780141844; torque 14.8936170212766; signed 14.8936170212766; heat 0; pin (-99.290780141844, -148.22695035461); bearing (99.290780141844, 248.22695035461)
+  F07-F15 block s=+1 c=0.6 mu=0.4: arm 0.01; lock height 0.625; lock mu 0.416666666666667; factor 25; pull 100; N 6999.99999999999; friction 2800; torque 420; signed -420; heat 0; pin (2800, -6899.99999999999); bearing (-2800, 6999.99999999999)
+  F07-F15 block s=+1 c=0 mu=0.4: arm 0.25; lock height 0.625; factor 1; pull 100; N 280; friction 112; torque 16.8; signed -16.8; heat 0; pin (112, -180); bearing (-112, 280)
+  F07-F15 block s=+1 c=0.6 mu=0.42: arm -0.002; lock height 0.595238095238095; lock mu 0.416666666666667; grips by itself
+  F07-F16 block s=-1 c=0.06 mu=0.3: arm 0.318; lock height -1; lock mu 5; factor 0.943396226415094; pull 200; N 503.14465408805; friction 150.943396226415; torque 30.188679245283; signed 30.188679245283; heat 1264.5404391808; pin (-150.943396226415, -303.14465408805); bearing (150.943396226415, 503.14465408805)
+  F07-F17 block s=+1 c=0.05 mu=0.35: arm 0.2325; lock height 0.714285714285714; lock mu 5; factor 1.0752688172043; pull 276.785714285714; N 714.285714285714; friction 250; torque 45; signed -45; heat 0; pin (250, -437.5); bearing (-250, 714.285714285714)
+  F07-F17 block s=-1 c=0.05 mu=0.35: arm 0.2675; lock height -0.714285714285714; lock mu 5; factor 0.934579439252336; pull 318.452380952381; N 714.285714285714; friction 250; torque 45; signed 45; heat 0; pin (-250, -395.833333333333); bearing (250, 714.285714285714)
+  F07-F18 block s=+1 c=0.1 mu=0.4: arm 0.11; lock height 0.375; lock mu 1.5; factor 1.36363636363636; pull 80; N 363.636363636364; friction 145.454545454545; torque 14.5454545454545; signed -14.5454545454545; heat 0; pin (145.454545454545, -283.636363636364); bearing (-145.454545454545, 363.636363636364)
+  F07-F18 block s=-1 c=0.1 mu=0.4: arm 0.19; lock height -0.375; lock mu 1.5; factor 0.789473684210526; pull 80; N 210.526315789474; friction 84.2105263157895; torque 8.42105263157895; signed 8.42105263157895; heat 0; pin (-84.2105263157895, -130.526315789474); bearing (84.2105263157895, 210.526315789474)
+  F07-F18 block s=+1 c=0.1 mu=0.6: arm 0.09; lock height 0.25; lock mu 1.5; factor 1.66666666666667; pull 80; N 444.444444444444; friction 266.666666666667; torque 26.6666666666667; signed -26.6666666666667; heat 0; pin (266.666666666667, -364.444444444444); bearing (-266.666666666667, 444.444444444444)
+  F07-F19 block s=+1 c=-0.08 mu=0.3: arm 0.224; lock height 0.666666666666667; lock mu 2.5; factor 0.892857142857143; pull 120; N 321.428571428571; friction 96.4285714285714; torque 14.4642857142857; signed -14.4642857142857; heat 0; pin (96.4285714285714, -201.428571428571); bearing (-96.4285714285714, 321.428571428571)
+  F07-F19 block s=-1 c=-0.08 mu=0.3: arm 0.176; lock height -0.666666666666667; lock mu 2.5; factor 1.13636363636364; pull 120; N 409.090909090909; friction 122.727272727273; torque 18.4090909090909; signed 18.4090909090909; heat 0; pin (-122.727272727273, -289.090909090909); bearing (122.727272727273, 409.090909090909)
+  F07-F20 band s=-1 mu=0.3: ratio 3.51358562428573; pull 150; T1 2635.1892182143; T2 750; lever end 750; torque 471.297304553575; signed 471.297304553575; heat 0
+  F07-F21 band s=-1 mu=0.25: ratio 2.50001781362063; pull 74.0731943995513; T1 1666.65874959596; T2 666.658749595961; lever end 666.658749595961; torque 300; signed 300; heat 0
+  F07-F21 band s=+1 mu=0.25: ratio 2.50001781362063; pull 185.184305510662; T1 1666.65874959596; T2 666.658749595961; lever end 1666.65874959596; torque 300; signed -300; heat 0
+  F07-F24 block s=+1 c=0.04 mu=0: arm 0.24; lock mu 6; factor 1; pull 180; N 450; friction 0; torque 0; signed 0; heat 0; pin (0, -270); bearing (0, 450)
+  F07-F24 band s=-1 mu=0: ratio 1; pull 120; T1 600; T2 600; lever end 600; torque 0; signed 0; heat 0
+  F07-F25 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 0; N 0; friction 0; torque 0; signed 0; heat 0; pin (0, 0); bearing (0, 0)
+  F07-F25 band s=-1 mu=0.25: ratio 2.66911699504154; pull 0; T1 0; T2 0; lever end 0; torque 0; signed 0; heat 0
+  F07-F26 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed -26.7610619469027; heat 0; pin (167.256637168142, -297.87610619469); bearing (-167.256637168142, 477.87610619469)
+  F07-F27 block s=-1 c=-0.04 mu=0.35: arm 0.226; lock height -0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed 26.7610619469027; heat 840.723556146508; pin (-167.256637168142, -297.87610619469); bearing (167.256637168142, 477.87610619469)
+  F07-F28 block s=+1 c=-0.3 mu=0.35: arm 0.345; lock height 0.685714285714286; lock mu 0.8; factor 0.695652173913043; pull 180; N 313.04347826087; friction 109.565217391304; torque 17.5304347826087; signed -17.5304347826087; heat 0; pin (109.565217391304, -133.04347826087); bearing (-109.565217391304, 313.04347826087)
+  F07-F28 block s=+1 c=-0.04 mu=0.35: arm 0.254; lock height 0.685714285714286; lock mu 6; factor 0.94488188976378; pull 180; N 425.196850393701; friction 148.818897637795; torque 23.8110236220472; signed -23.8110236220472; heat 0; pin (148.818897637795, -245.196850393701); bearing (-148.818897637795, 425.196850393701)
+  F07-F28 block s=+1 c=0 mu=0.35: arm 0.24; lock height 0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed -25.2; heat 0; pin (157.5, -270); bearing (-157.5, 450)
+  F07-F28 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed -26.7610619469027; heat 0; pin (167.256637168142, -297.87610619469); bearing (-167.256637168142, 477.87610619469)
+  F07-F28 block s=+1 c=0.3 mu=0.35: arm 0.135; lock height 0.685714285714286; lock mu 0.8; factor 1.77777777777778; pull 180; N 800; friction 280; torque 44.8; signed -44.8; heat 0; pin (280, -620); bearing (-280, 800)
+  F07-F28 block s=-1 c=-0.3 mu=0.35: arm 0.135; lock height -0.685714285714286; lock mu 0.8; factor 1.77777777777778; pull 180; N 800; friction 280; torque 44.8; signed 44.8; heat 0; pin (-280, -620); bearing (280, 800)
+  F07-F28 block s=-1 c=-0.04 mu=0.35: arm 0.226; lock height -0.685714285714286; lock mu 6; factor 1.06194690265487; pull 180; N 477.87610619469; friction 167.256637168142; torque 26.7610619469027; signed 26.7610619469027; heat 0; pin (-167.256637168142, -297.87610619469); bearing (167.256637168142, 477.87610619469)
+  F07-F28 block s=-1 c=0 mu=0.35: arm 0.24; lock height -0.685714285714286; factor 1; pull 180; N 450; friction 157.5; torque 25.2; signed 25.2; heat 0; pin (-157.5, -270); bearing (157.5, 450)
+  F07-F28 block s=-1 c=0.04 mu=0.35: arm 0.254; lock height -0.685714285714286; lock mu 6; factor 0.94488188976378; pull 180; N 425.196850393701; friction 148.818897637795; torque 23.8110236220472; signed 23.8110236220472; heat 0; pin (-148.818897637795, -245.196850393701); bearing (148.818897637795, 425.196850393701)
+  F07-F28 block s=-1 c=0.3 mu=0.35: arm 0.345; lock height -0.685714285714286; lock mu 0.8; factor 0.695652173913043; pull 180; N 313.04347826087; friction 109.565217391304; torque 17.5304347826087; signed 17.5304347826087; heat 0; pin (-109.565217391304, -133.04347826087); bearing (109.565217391304, 313.04347826087)
+  F07-F28 band s=+1 mu=0.25: ratio 2.66911699504154; pull 120; T1 600; T2 224.793443342735; lever end 600; torque 75.0413113314531; signed -75.0413113314531; heat 2357.49232394637
+  F07-F28 band s=-1 mu=0.25: ratio 2.66911699504154; pull 120; T1 1601.47019702492; T2 600; lever end 600; torque 200.294039404984; signed 200.294039404984; heat 6292.42282752524
+  F07-F29 band s=-1 mu=0.25: ratio 1.00000000436332; pull 120; T1 600.000002617994; T2 600; lever end 600; torque 5.23598760082678e-07; signed 5.23598760082678e-07; heat 0
+  F07-F31 rope W=400: S 399.999; torque 0.00060999999999467; power 0.0159697626553705; thin torque 0.000599999999985812; thin power 0.0157079632675775; work per turn 0.00383274303728892
+  F07-F32 block s=+1 c=0.04 mu=0.35: arm 0.226; lock height 0.685714285714286; lock mu 6; factor 1.06194690265487; pull 360; N 955.752212389381; friction 334.513274336283; torque 53.5221238938053; signed -53.5221238938053; heat 1681.44711229302; pin (334.513274336283, -595.752212389381); bearing (-334.513274336283, 955.752212389381)
+end of output
+9. ANSWER RULE IN THE UNIT OF EACH BOX (SSOT 3.6, revision 0.4); appended, the lines above are unchanged
+  P101 torque printed                                  [N m] expected 30.188679245283, answer 30.19, atol 0.005, rtol 0.01: accepted (as intended)
+  P101 slip, friction taken as helping (torque)        [N m] expected 30.188679245283, answer 34.0425531914894, atol 0.005, rtol 0.01: rejected (as intended)
+  P101 heat rate printed                               [kW] expected 1.2645404391808, answer 1.26, atol 0.0005, rtol 0.01: accepted (as intended)
+  P102 pull printed                                    [N] expected 276.785714285714, answer 276.8, atol 0.05, rtol 0.01: accepted (as intended)
+  P102 slip, clockwise pull for the ccw drum           [N] expected 276.785714285714, answer 318.452380952381, atol 0.05, rtol 0.01: rejected (as intended)
+  P102 slip, friction's moment left out                [N] expected 276.785714285714, answer 297.619047619048, atol 0.05, rtol 0.01: rejected (as intended)
+  P103 normal-force ratio printed                      [1] expected 1.72727272727273, answer 1.727, atol 0.0005, rtol 0.002: accepted (as intended)
+  P103 self-grip height printed                        [mm] expected 375, answer 375, atol 0.05, rtol 0.002: accepted (as intended)
+  P104 cw torque printed                               [N m] expected 18.4090909090909, answer 18.41, atol 0.005, rtol 0.01: accepted (as intended)
+  P104 slip, ccw torque given for cw                   [N m] expected 18.4090909090909, answer 14.4642857142857, atol 0.005, rtol 0.01: rejected (as intended)
+  P105 torque printed                                  [N m] expected 471.297304553575, answer 471.3, atol 0.005, rtol 0.01: accepted (as intended)
+  P105 slip, lever end taken as tight                  [N m] expected 471.297304553575, answer 134.135710624494, atol 0.005, rtol 0.01: rejected (as intended)
+  P106 pull, slack end on lever, two decimals          [N] expected 74.0731943995513, answer 74.07, atol 0.05, rtol 0.01: accepted (as intended)
+  P106 slip, the two ends swapped                      [N] expected 74.0731943995513, answer 185.184305510662, atol 0.05, rtol 0.01: rejected (as intended)
+  P107 power printed                                   [kW] expected 6.34476052318995, answer 6.34, atol 0.0005, rtol 0.01: accepted (as intended)
+  P107 slip, rope thickness left out                   [kW] expected 6.34476052318995, answer 6.22035345410779, atol 0.0005, rtol 0.01: rejected (as intended)
+  P107 slip, W in place of W - S                       [kW] expected 6.34476052318995, answer 7.20995513998858, atol 0.0005, rtol 0.01: rejected (as intended)
+  P108 mu printed                                      [1] expected 0.160340887785046, answer 0.1603, atol 0.0005, rtol 0.005: accepted (as intended)
+  P108 slip, one turn in place of two                  [1] expected 0.160340887785046, answer 0.320681775570092, atol 0.0005, rtol 0.005: rejected (as intended)
+  P108 power printed                                   [kW] expected 4.16575185866007, answer 4.17, atol 0.0005, rtol 0.01: accepted (as intended)
+  P106 pull, slack end on lever, one decimal           [N] expected 74.0731943995513, answer 74.1, atol 0.05, rtol 0.01: accepted (as intended)
+  P101 slip, friction taken as helping (force)         [N] expected 503.14465408805, answer 567.375886524823, atol 0.05, rtol 0.01: rejected (as intended)
+  P103 slip, compared with a level face                [1] expected 1.72727272727273, answer 1.36363636363636, atol 0.0005, rtol 0.002: rejected (as intended)
+  P104 slip, cw torque given for ccw                   [N m] expected 14.4642857142857, answer 18.4090909090909, atol 0.005, rtol 0.01: rejected (as intended)
+  P104 distance printed                                [mm] expected 666.666666666667, answer 666.7, atol 0.05, rtol 0.002: accepted (as intended)
+  P105 slip, degrees in the exponent (tight tension)   [N] expected 2635.1892182143, answer 1.3940038089631e+34, atol 0.05, rtol 0.01: rejected (as intended)
+  P107 slip, diameter in place of radius               [kW] expected 6.34476052318995, answer 12.6895210463799, atol 0.0005, rtol 0.01: rejected (as intended)
+  P108 slip, turns in place of radians                 [1] expected 0.160340887785046, answer 1.00745151027113, atol 0.0005, rtol 0.005: rejected (as intended)
+  P004 slip, the two pulls swapped                     [N] expected 506.666666666667, answer 560, atol 0.05, rtol 0.01: rejected (as intended)
+  P005 slip, the two pulls swapped                     [N] expected 77.1404760203213, answer 317.140476020321, atol 0.05, rtol 0.01: rejected (as intended)
+  P006 slip, diameter in place of radius               [kW] expected 8.65241740688433, answer 17.3048348137687, atol 0.0005, rtol 0.01: rejected (as intended)
+  P006 slip, turns in place of radians                 [1] expected 0.414721391235153, answer 2.60577135198179, atol 0.0005, rtol 0.005: rejected (as intended)
+  32 of 32 as intended
+end of section 9
