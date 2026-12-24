@@ -23,6 +23,8 @@ Here is the one idea of this topic. A moving link needs a force to speed up its 
 
 You will meet one linkage all the way through. The crank is 30 mm, the coupler 60 mm, the rocker 70 mm and the frame 80 mm. The crank turns at a steady 100 rad/s.
 
+Time: about 50 minutes.
+
 By the end you can:
 - find the inertia force and the inertia couple of each moving link;
 - draw each link on its own and solve for the four pin forces and the driving torque;
