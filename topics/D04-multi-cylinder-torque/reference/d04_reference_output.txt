@@ -128,7 +128,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
 
   check combined work (n x one cylinder / area of the summed curve): A +3000  B +2999.99999999999  rel 2.1e-15  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.50066625792533e-11  B +0  rel 2.2e-14  tol 1e-12  same
-  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +187.500000000002  B +187.500000000005  rel 1.7e-14  tol 1e-06  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +187.5  B +187.500000000005  rel 2.7e-14  tol 1e-06  same
   check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +2.45816827570341e-12  B +0  rel 3.7e-15  tol 1e-12  same
   check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +5.82443448463658e-12  B +0  rel 8.7e-15  tol 1e-12  same
   F2-4 four, 180 deg apart: firing delays                               0, 180, 360, 540 deg
@@ -136,16 +136,16 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   F2-4 four, 180 deg apart: combined mean torque                        +238.732414637843 N m
   F2-4 four, 180 deg apart: largest and smallest combined torque        +477.464829, +0.000000 N m
   F2-4 four, 180 deg apart: lowest stored energy                        -93.750000 J at 45.0000 deg
-  F2-4 four, 180 deg apart: highest stored energy                       +93.750000 J at 495.0000 deg
-  F2-4 four, 180 deg apart: combined fluctuation of energy              +187.500000000002 J
-  F2-4 four, 180 deg apart: combined coefficient                        +0.0625000000000009
+  F2-4 four, 180 deg apart: highest stored energy                       +93.750000 J at 135.0000 deg
+  F2-4 four, 180 deg apart: combined fluctuation of energy              +187.5 J
+  F2-4 four, 180 deg apart: combined coefficient                        +0.0625000000000003
   F2-4 four, 180 deg apart: equal basis: one cylinder of the same work, fluctuation+3483.48214285714 J
-  F2-4 four, 180 deg apart: equal basis ratio                           +18.5785714285712
-  F2-4 four, 180 deg apart: combined fluctuation against one cylinder's +0.215301806997311
+  F2-4 four, 180 deg apart: equal basis ratio                           +18.5785714285714
+  F2-4 four, 180 deg apart: combined fluctuation against one cylinder's +0.215301806997309
 
   check combined work (n x one cylinder / area of the summed curve): A +4500  B +4500  rel 6.1e-16  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.22826201934367e-11  B +0  rel 3.3e-14  tol 1e-12  same
-  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294122  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294115  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
   check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.39541088767016e-12  B +0  rel 2.1e-15  tol 1e-12  same
   check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.80447927303746e-12  B +0  rel 5.7e-15  tol 1e-12  same
   F2-6 six, 120 deg apart: firing delays                                0, 120, 240, 360, 480, 600 deg
@@ -153,14 +153,14 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   F2-6 six, 120 deg apart: combined mean torque                         +358.098621956764 N m
   F2-6 six, 120 deg apart: largest and smallest combined torque         +534.760609, +261.014107 N m
   F2-6 six, 120 deg apart: lowest stored energy                         -73.581495 J at 65.5147 deg
-  F2-6 six, 120 deg apart: highest stored energy                        +1.914828 J at 594.4853 deg
-  F2-6 six, 120 deg apart: combined fluctuation of energy               +75.4963235294122 J
-  F2-6 six, 120 deg apart: combined coefficient                         +0.0167769607843138
+  F2-6 six, 120 deg apart: highest stored energy                        +1.914828 J at 114.4853 deg
+  F2-6 six, 120 deg apart: combined fluctuation of energy               +75.4963235294115 J
+  F2-6 six, 120 deg apart: combined coefficient                         +0.0167769607843137
   F2-6 six, 120 deg apart: equal basis: one cylinder of the same work, fluctuation+5225.22321428571 J
-  F2-6 six, 120 deg apart: equal basis ratio                            +69.2116247521649
-  F2-6 six, 120 deg apart: combined fluctuation against one cylinder's  +0.0866906393468581
+  F2-6 six, 120 deg apart: equal basis ratio                            +69.2116247521655
+  F2-6 six, 120 deg apart: combined fluctuation against one cylinder's  +0.0866906393468573
 
-  check four cylinders: fluctuation (exact segments / net work of one cylinder / 4): A +187.500000000002  B +187.5  rel 1.2e-14  tol 1e-12  same
+  check four cylinders: fluctuation (exact segments / net work of one cylinder / 4): A +187.5  B +187.5  rel 2.4e-15  tol 1e-12  same
   check four cylinders: largest torque (merged corners / 2 x net work of one / pi): A +477.464829275685  B +477.464829275686  rel 2.1e-15  tol 1e-12  same
   F2-2: combined torque at 0, 90, 270, 450, 630 deg                     +0.000000, +649.352168, -171.887339, +649.352168, -171.887339 N m
   F2-2: one cylinder at 450 deg and its partner at 90 deg               +668.450761 + -19.098593 N m
@@ -239,7 +239,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): equal basis ratio+1.83661140353477
   F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined fluctuation against one cylinder's+2.17792397036277
   F8: status and notes                                                  valid, D04.uneven-firing
-  F8 against even firing (F2-4): fluctuation ratio                      +10.1156790123455
+  F8 against even firing (F2-4): fluctuation ratio                      +10.1156790123456
 
   check combined work (n x one cylinder / area of the summed curve): A +2250  B +2249.99999999999  rel 2.8e-15  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.56319401867222e-11  B +0  rel 2.3e-14  tol 1e-12  same
@@ -315,10 +315,10 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   P004: delays of cylinders 1 to 6                                      0, 480, 240, 600, 120, 360 deg
   check combined work (n x one cylinder / area of the summed curve): A +4500  B +4500  rel 6.1e-16  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.22826201934367e-11  B +0  rel 3.3e-14  tol 1e-12  same
-  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294123  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294116  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
   check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.38530779968249e-12  B +0  rel 2.1e-15  tol 1e-12  same
   check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.80447927303746e-12  B +0  rel 5.7e-15  tol 1e-12  same
-  check six cylinders by firing order (fluctuation / even spacing): A +75.4963235294123  B +75.4963235294122  rel 5.6e-16  tol 1e-12  same
+  check six cylinders by firing order (fluctuation / even spacing): A +75.4963235294116  B +75.4963235294115  rel 1.1e-15  tol 1e-12  same
 
   P005 (worked, O3) is D04-F1 (section 2)
   D04-F12, P006 (practice, O3): two cylinders 180 deg apart on 360 deg; each 300 + 120 sin th + 80 cos 2th - 40 sin 3th + 30 sin 4th
@@ -350,7 +350,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   D04-F14, P102, P105, P106: three of those cylinders, 240 deg apart
   check combined work (n x one cylinder / area of the summed curve): A +2430  B +2430  rel 1.3e-15  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.41016095969826e-11  B +0  rel 3.4e-14  tol 1e-12  same
-  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +450.775418061665  B +450.775358024693  rel 1.3e-07  tol 1e-06  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +450.775418061664  B +450.775358024693  rel 1.3e-07  tol 1e-06  same
   check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.35499202968665e-12  B +0  rel 1.9e-15  tol 1e-12  same
   check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.0633540225079e-12  B +0  rel 4.4e-15  tol 1e-12  same
   P102: firing delays                                                   0, 240, 480 deg
@@ -358,8 +358,8 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   P102: combined mean torque                                            +193.373255856653 N m
   P102: largest and smallest combined torque                            +646.169069, -103.981229 N m
   P102: lowest stored energy                                            -419.601252 J at 149.4839 deg
-  P102: highest stored energy                                           +31.174166 J at 499.3773 deg
-  P102: combined fluctuation of energy                                  +450.775418061665 J
+  P102: highest stored energy                                           +31.174166 J at 19.3773 deg
+  P102: combined fluctuation of energy                                  +450.775418061664 J
   P102: combined coefficient                                            +0.185504287268175
   P102: equal basis: one cylinder of the same work, fluctuation         +2720.45880681818 J
   P102: equal basis ratio                                               +6.03506468590537
@@ -391,7 +391,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   P108 at 90 deg: combined fluctuation against one cylinder's           +2.19696033372255
   check combined work (n x one cylinder / area of the summed curve): A +3240  B +3239.99999999999  rel 2.0e-15  tol 1e-12  same
   check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.62572177941911e-11  B +0  rel 2.3e-14  tol 1e-12  same
-  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +202.500000000002  B +202.500000000006  rel 1.7e-14  tol 1e-06  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +202.5  B +202.500000000006  rel 2.7e-14  tol 1e-06  same
   check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +2.43763894915861e-12  B +0  rel 3.5e-15  tol 1e-12  same
   check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +6.1196379652837e-12  B +0  rel 8.7e-15  tol 1e-12  same
   P108 at 180 deg: firing delays                                        0, 180, 360, 540 deg
@@ -399,13 +399,13 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   P108 at 180 deg: combined mean torque                                 +257.83100780887 N m
   P108 at 180 deg: largest and smallest combined torque                 +515.662016, +0.000000 N m
   P108 at 180 deg: lowest stored energy                                 -101.250000 J at 45.0000 deg
-  P108 at 180 deg: highest stored energy                                +101.250000 J at 495.0000 deg
-  P108 at 180 deg: combined fluctuation of energy                       +202.500000000002 J
-  P108 at 180 deg: combined coefficient                                 +0.0625000000000008
+  P108 at 180 deg: highest stored energy                                +101.250000 J at 135.0000 deg
+  P108 at 180 deg: combined fluctuation of energy                       +202.5 J
+  P108 at 180 deg: combined coefficient                                 +0.0625000000000002
   P108 at 180 deg: equal basis: one cylinder of the same work, fluctuation+3627.27840909091 J
-  P108 at 180 deg: equal basis ratio                                    +17.9124859708191
-  P108 at 180 deg: combined fluctuation against one cylinder's          +0.223307920883585
-  P108: fluctuation ratio, 90 deg spacing / 180 deg spacing             +9.8382552890628
+  P108 at 180 deg: equal basis ratio                                    +17.9124859708193
+  P108 at 180 deg: combined fluctuation against one cylinder's          +0.223307920883583
+  P108: fluctuation ratio, 90 deg spacing / 180 deg spacing             +9.83825528906289
 
 ================================================================================================
 11. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
@@ -496,12 +496,12 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   combined curve under two firing orders, P104                           1.6e-16  (tolerance 1e-12)
   combined fluctuation                                                   4.3e-07  (tolerance 1e-06)
   combined work                                                          5.8e-15  (tolerance 1e-12)
-  four cylinders: fluctuation                                            1.2e-14  (tolerance 1e-12)
+  four cylinders: fluctuation                                            2.4e-15  (tolerance 1e-12)
   four cylinders: largest torque                                         2.1e-15  (tolerance 1e-12)
   harmonics that cancel                                                  3.7e-15  (tolerance 1e-12)
   harmonics that survive                                                 8.7e-15  (tolerance 1e-12)
   one rig: fluctuation                                                   1.5e-09  (tolerance 1e-07)
-  six cylinders by firing order                                          5.6e-16  (tolerance 1e-12)
+  six cylinders by firing order                                          1.1e-15  (tolerance 1e-12)
   two rigs: fluctuation                                                  8.1e-09  (tolerance 1e-07)
   work per turn, one rig                                                 2.2e-15  (tolerance 1e-09)
 

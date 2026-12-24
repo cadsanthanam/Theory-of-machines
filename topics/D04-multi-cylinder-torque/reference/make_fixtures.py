@@ -61,7 +61,8 @@ def parse(s):
     v = float(s)
     frac = s.partition(".")[2]
     significant = len(s.lstrip("+-").replace(".", "").lstrip("0"))
-    rounded = bool(frac) and significant < 13 and (frac.endswith("0") or not s.startswith("+"))
+    # A positive value printed with six fixed decimals is rounded too (the stored energies).
+    rounded = bool(frac) and significant < 13 and (len(frac) == 6 or frac.endswith("0") or not s.startswith("+"))
     half = 0.5 * 10.0 ** -len(frac) if rounded else 0.0
     return (0.0 if v == 0 else v), half
 
