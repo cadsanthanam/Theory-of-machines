@@ -418,13 +418,13 @@ def revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12):
     line("P101 slip: radius in the sheared area", 400e6 * math.pi * 0.008 * 0.008 * 0.008 * 0.5, "J")
     line("P102 slip: 1200 J / 45", 1200.0 / 45.0, "W")
     line("P103 slip: motor / flywheel with no motor during the hole", "0 / 1800 J")
-    line("P104 slip: inertia with C_s = 0.025 (5 % halved)", 1800.0 * 0.92 / (0.025 * (250 * RPM) ** 2), "kg m2")
+    line("P104 old data (see 25): slip, C_s = 0.025", 1800.0 * 0.92 / (0.025 * (250 * RPM) ** 2), "kg m2")
     line("P105 slip: energy grows like the thickness", 15.0 / 10.0)
     line("P105 slip: energy grows like its cube", (15.0 / 10.0) ** 3)
     line("P106 slip: speed after with P t_op left out, rad/s", math.sqrt((280 * RPM) ** 2 - 2 * 6000.0 / 25.0), "rad/s")
     k7 = 0.5 * 3.0 * wm ** 2
-    line("P107 slip: stall angle from the punch torque alone", k7 / Tp / DEG, "deg")
-    line("P107 slip: smallest inertia from the whole energy", 2 * Eh / wm ** 2, "kg m2")
+    line("P107 old data (see 25): slip, punch torque alone", k7 / Tp / DEG, "deg")
+    line("P107 old data (see 25): slip, whole energy", 2 * Eh / wm ** 2, "kg m2")
 
     emit("")
     emit(f"  route pairs that differ beyond tolerance in sections 14 to 19: {len(FAILS) - before}")
@@ -460,7 +460,7 @@ def lesson_numbers(Eh, pr, I1, wm, E9):
     line("P102: cycle time 60 / 45", f"{60 / 45:.6f} s")
     line("P103: motor / flywheel", f"{1800 * 0.08:.0f} J / {1800 * 0.92:.0f} J; share {0.08}")
     w = 250 * RPM
-    line("P104: w, w^2, w^2 x 0.05", f"{w:.6f}, {w * w:.6f}, {w * w * 0.05:.6f}")
+    line("P104 old data (see 25): w, w^2, w^2 x 0.05", f"{w:.6f}, {w * w:.6f}, {w * w * 0.05:.6f}")
     w = 280 * RPM
     line("P106: E; w, w^2 before; w^2 after", f"{6000:.0f} J; {w:.6f}, {w * w:.6f}, {w * w - 2 * 4920 / 25:.6f}")
     line("P108: energy per hole", f"{2000:.0f} J")
@@ -845,7 +845,7 @@ def main():
     keep("F13.Em", Em13); keep("F13.dE", dE13)
     line("inertia", I13, "kg m2")
     keep("F13.I", I13)
-    line("the same by the midpoint form (228 rev/min, C_s 0.10)", dE13 / ((0.5 * (wa + wb)) ** 2 * (wa - wb) / (0.5 * (wa + wb))), "kg m2")
+    line("the same by the midpoint form (228 rev/min, C_s 24/228)", dE13 / ((0.5 * (wa + wb)) ** 2 * (wa - wb) / (0.5 * (wa + wb))), "kg m2")
     line("slip: rev/min used in place of rad/s", 2 * dE13 / (240.0 ** 2 - 216.0 ** 2), "kg m2")
     line("slip: whole 2500 J from the flywheel", 2 * E13 / (wa * wa - wb * wb), "kg m2")
 
@@ -915,9 +915,9 @@ def main():
     line("P103: 1800 J a hole, 8 % of the cycle: motor / flywheel during the hole", f"{E103 * f103:.4f} / {E103 * (1 - f103):.4f} J")
     keep("F19.Em", E103 * f103); keep("F19.dE", E103 * (1 - f103))
     I104 = E103 * (1 - f103) / (0.05 * (250 * RPM) ** 2)
-    line("P104: that flywheel's share, 250 rev/min mean, 5 % in total: inertia", I104, "kg m2")
+    line("P104 old data (see 25): 250 rev/min, 5 %: inertia", I104, "kg m2")
     keep("F20.I", I104)
-    line("P104 slip: whole 1800 J", E103 / (0.05 * (250 * RPM) ** 2), "kg m2")
+    line("P104 old data (see 25): slip, whole 1800 J", E103 / (0.05 * (250 * RPM) ** 2), "kg m2")
     fmA, EA, _ = punch(0.020, 0.010, 300e6, 0.1)
     fmB, EB, _ = punch(0.020, 0.015, 300e6, 0.1)
     line("P105: 10 mm to 15 mm plate: energy ratio", EB / EA)
@@ -931,11 +931,11 @@ def main():
     keep("F22.w2", w106b)
     line("P106 slip: whole 6 kJ from the flywheel", f"{rpm(math.sqrt(w106 ** 2 - 2 * E106 / I106)):.4f} rev/min")
     I107, w107 = 3.0, 270 * RPM
-    line("P107: F1's press, 3 kg m2 entering at 270 rev/min: energy held", 0.5 * I107 * w107 ** 2, "J")
+    line("P107 old data (see 25): F1 press, 3 kg m2: energy held", 0.5 * I107 * w107 ** 2, "J")
     keep("F23.held", 0.5 * I107 * w107 ** 2)
-    line("P107: stall angle", (0.5 * I107 * w107 ** 2) / (pr["Tp"] - pr["Tm"]) / DEG, "deg")
+    line("P107 old data (see 25): stall angle", (0.5 * I107 * w107 ** 2) / (pr["Tp"] - pr["Tm"]) / DEG, "deg")
     keep("F23.th", (0.5 * I107 * w107 ** 2) / (pr["Tp"] - pr["Tm"]))
-    line("P107: smallest inertia that gets through", 2 * pr["dE"] / w107 ** 2, "kg m2")
+    line("P107 old data (see 25): smallest inertia", 2 * pr["dE"] / w107 ** 2, "kg m2")
     keep("F23.Imin", 2 * pr["dE"] / w107 ** 2)
     line("P108: 2 kJ a hole every 2.5 s, 0.25 s punching: motor power", 2000.0 / 2.5, "W")
     keep("F24.P", 2000.0 / 2.5)
@@ -979,7 +979,202 @@ def main():
     line("P003: cycle time 60 / 24", 60.0 / 24.0, "s")
     line("P009: motor energy during the rivet, 2200 x 0.8", 2200.0 * 0.8, "J")
     revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12)
+    audit_repair(Eh, pr, I1, w1, wm, I12, p12, w12, E9)
+    audit_items()
     emit("END")
+
+
+def audit_items():
+    """Section 25: P104 and P107 part 1 with data of their own, so that no other block of the lesson solves them."""
+    before = len(FAILS)
+    header("25. P104 (D06-F20) and P107 part 1 (D06-F23) with data of their own; these replace the lines marked old data")
+
+    E4, Em4, w4, C4 = 2350.0, 190.0, 220 * RPM, 0.06
+    dE4 = E4 - Em4
+    I4 = dE4 / (C4 * w4 * w4)
+
+    def spread(I):
+        a, b = band_B(dE4, I, w4)
+        return (a - b) / w4
+
+    I4B = bisect(lambda I: spread(I) - C4, 10.0, 1000.0)
+    agree("inertia, P104", "dE / (C_s w^2) / bisection on the spread of the two speeds", I4, I4B, I4, 1e-10)
+    line("P104: a hole takes, the motor gives in the punch", f"{E4:.0f} J, {Em4:.0f} J")
+    line("P104: flywheel's share", dE4, "J")
+    keep("F20.dE", dE4)
+    line("P104: w, w^2, w^2 x 0.06", f"{w4:.6f} rad/s, {w4 * w4:.6f}, {w4 * w4 * C4:.6f}")
+    line("P104: inertia for 6 % in total about 220 rev/min", I4, "kg m2")
+    keep("F20.I", I4)
+    line("P104 slip: whole 2350 J", E4 / (C4 * w4 * w4), "kg m2")
+    line("P104 slip: C_s = 0.03 (6 % halved)", dE4 / (0.03 * w4 * w4), "kg m2")
+    line("P104 shown: answer and slips", f"{sig4(I4)}, {sig4(E4 / (C4 * w4 * w4))}, {sig4(dE4 / (0.03 * w4 * w4))} kg m2")
+
+    Tp, Tm, thd, I7, w7 = 500.0, 20.0, 172.8, 3.5, 230 * RPM
+    thp = thd * DEG
+    dE7 = (Tp - Tm) * thp
+    E7 = Tp * thp
+    held = 0.5 * I7 * w7 * w7
+    th = held / (Tp - Tm)
+    _, _, thS, st = rk4_time(lambda th_, w_: Tm - Tp, I7, w7, thp, 1e-5)
+    agree("stall angle, P107 new", "energy held / net torque / time stepping", th, thS, thp, 1e-9)
+    net = Net([(0.0, Tm - Tp), (thp, Tm - Tp), (thp, Tm), (thp * 25.0, Tm)])
+    Imin = 2 * dE7 / (w7 * w7)
+    IminB = bisect(lambda I: 0.5 * I * w7 * w7 + net.extremes(2000)[1][1], 1.0, 100.0)
+    agree("smallest inertia, P107 new", "2 dE / w^2 / bisection on the lowest stored energy", Imin, IminB, Imin, 1e-10)
+    line("P107: punch torque, motor torque, punch angle", f"{Tp:.0f} N m, {Tm:.0f} N m, {thd:.1f} deg")
+    line("P107: punch energy T_p x angle; share of 12 turns", f"{E7:.4f} J; {thd / (360 * 12):.4f}")
+    keep("F23.E", E7)
+    line("P107: energy the punch takes from the flywheel", dE7, "J")
+    keep("F23.need", dE7)
+    line("P107: flywheel, speed at the start of the punch", f"{I7:.1f} kg m2, {w7:.6f} rad/s = {rpm(w7):.0f} rev/min")
+    line("P107: w^2", w7 * w7)
+    line("P107: status", "stalls inside the punch" if st else "gets through")
+    line("P107: energy held", held, "J")
+    keep("F23.held", held)
+    line("P107: stall angle", f"{th:.6f} rad = {th / DEG:.4f} deg = {100 * th / thp:.2f} % of the punch")
+    keep("F23.th", th)
+    line("P107: net braking torque", Tp - Tm, "N m")
+    line("P107: smallest inertia that gets through", Imin, "kg m2")
+    keep("F23.Imin", Imin)
+    line("P107 slip: stall angle from the punch torque alone", held / Tp / DEG, "deg")
+    line("P107 slip: smallest inertia from the whole energy", 2 * E7 / (w7 * w7), "kg m2")
+    line("P107 shown: held, angle, inertia; energy taken as given", f"{sig4(held)} J, {sig4(th / DEG)} deg, {sig4(Imin)} kg m2; {dE7:.1f} J")
+    line("P107 shown: slips", f"{sig4(held / Tp / DEG)} deg, {sig4(2 * E7 / (w7 * w7))} kg m2")
+
+    emit("")
+    emit(f"  route pairs that differ beyond tolerance in section 25: {len(FAILS) - before}")
+
+
+def sig4(v):
+    """A value at four significant figures, without exponent."""
+    if v == 0:
+        return "0"
+    places = 3 - int(math.floor(math.log10(abs(v))))
+    return f"{round(v, places):.{max(0, places)}f}"
+
+
+def audit_repair(Eh, pr, I1, w1, wm, I12, p12, w12, E9):
+    """Sections 21 to 24: added by the audit repair of revision 0.3, after every earlier line."""
+    before = len(FAILS)
+    span, thp, Tm = pr["span"], pr["thp"], pr["Tm"]
+
+    header("21. Audit repair: the press's punch on the crank, and P007's change of speed")
+    turns = span / TWO_PI
+    crank = thp / turns / DEG
+    line("F1: punch angle on the crank, flywheel angle / 9 turns", crank, "deg")
+    line("F1: share on the crank and on the flywheel", f"{crank / 360.0:.4f} / {thp / span:.4f}")
+    line("F1 slip: the crank's degrees divided by the flywheel's 3240", Eh * crank / (span / DEG), "J")
+    wa, wb = 240 * RPM, 216 * RPM
+    mid = 0.5 * (wa + wb)
+    Cs = (wa - wb) / mid
+    agree("inertia at C_s 24/228, P007", "dE / (w_mid^2 C_s) / 2 dE / (w1^2 - w2^2)",
+          1900.0 / (mid * mid * Cs), 2 * 1900.0 / (wa * wa - wb * wb), 31.66, 1e-12)
+    line("P007: change of speed as a share of 228 rev/min, 24 / 228", f"{100 * Cs:.2f} %")
+    line("P007 slip: C_s taken as 0.10", 1900.0 / (mid * mid * 0.10), "kg m2")
+
+    header("22. The punch force falling from its largest value (as in assumption a) against the flat pulse, F3's flywheel")
+    I3 = 0.15 * I1
+    w270 = 270 * RPM
+    held = 0.5 * I3 * w270 * w270
+    Tpk = 2 * Eh / thp
+    k = Tpk / (2 * thp)
+    A = Tpk - Tm
+    th_a = (A - math.sqrt(A * A - 4 * k * held)) / (2 * k)
+    net = Net([(0.0, Tm - Tpk), (thp, Tm), (thp, Tm), (span, Tm)])
+    th_b = bisect(lambda th: net.E(th) + held, 0.0, thp * (1 - Tm / Tpk))
+    _, _, th_c, st = rk4_time(lambda th, w: Tm - Tpk * (1 - th / thp), I3, w270, thp, 1e-5)
+    agree("stall angle, falling pulse", "root of the quadratic / bisection on the segment integral", th_a, th_b, thp, 1e-12)
+    agree("stall angle, falling pulse (stepped)", "root of the quadratic / time stepping", th_a, th_c, thp, 1e-8)
+    dEf = -net.extremes()[1][1]
+    agree("flywheel's share, falling pulse", "E (1 - T_m / T_peak)^2 / segment search", Eh * (1 - Tm / Tpk) ** 2, dEf, Eh, 1e-12)
+    line("peak torque 2 E / punch angle", Tpk, "N m")
+    line("flywheel's share with the falling pulse", dEf, "J")
+    line("against the flat pulse", f"{100 * (dEf - pr['dE']) / pr['dE']:+.4f} %")
+    line("status with the F3 flywheel", "stalls" if st else "gets through")
+    line("stall angle with the falling pulse", f"{th_a / DEG:.4f} deg")
+    line("stall angle with the flat pulse", f"{held / (pr['Tp'] - Tm) / DEG:.4f} deg")
+    line("smallest inertia that gets through, falling pulse", 2 * dEf / w270 ** 2, "kg m2")
+    line("power during the punch on average, E / punch time", f"{Eh / 0.12 / 1000:.2f} kW")
+
+    header("23. Assessment fields added for O4: P106's refill time, P107's second press (D06-F30)")
+    P, E6, to, I6, w6 = 1800.0, 6000.0, 0.6, 25.0, 280 * RPM
+    d6 = E6 - P * to
+    w6b = math.sqrt(w6 * w6 - 2 * d6 / I6)
+    tr = d6 / P
+    n = 20000
+    h = tr / n
+    w = w6b
+    g = lambda v: P / (I6 * v)
+    for _ in range(n):
+        k1 = g(w); k2 = g(w + 0.5 * h * k1); k3 = g(w + 0.5 * h * k2); k4 = g(w + h * k3)
+        w += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6.0
+    agree("speed after the refill time, P106", "speed before / time stepping at steady power", w6, w, w6, 1e-10)
+    line("P106: time to refill the flywheel, share / P", tr, "s")
+    keep("F22.tr", tr)
+    line("P106 slip: the whole 6 kJ refilled", E6 / P, "s")
+    P30, E30, t30, G30 = 400.0, 1400.0, 3.0, 9.0
+    short = E30 - P30 * t30
+    sp = TWO_PI * G30
+    T30 = P30 * t30 / sp
+    th_p = 0.1 * sp
+    net = Net([(0.0, T30 - E30 / th_p), (th_p, T30 - E30 / th_p), (th_p, T30), (sp, T30)])
+    agree("shortfall per cycle, P107", "E - P t_c / segment integral of the net torque over the cycle", short, -net.E(sp), E30, 1e-12)
+    line("P107(b): motor energy in one 3 s cycle, 400 W", P30 * t30, "J")
+    keep("F30.in", P30 * t30)
+    line("P107(b): energy short in each cycle, 1400 J a hole", short, "J")
+    keep("F30.short", short)
+    line("P107(b): most holes a minute with this motor", 60 * P30 / E30, "holes a minute")
+    keep("F30.rate", P30 / E30)
+    line("P107(b) slip: 1400 J less 400 W, the 3 s left out", E30 - P30, "J")
+
+    header("24. Lesson manuscript: the values shown at four significant figures, and the data restated")
+    fm1, _, _ = punch(0.020, 0.012, 300e6, 0.100)
+    fm9, _, _ = punch(0.025, 0.010, 350e6, 0.080)
+    fm101, E101, _ = punch(0.016, 0.008, 400e6, 0.06)
+    for tag, d, t in (("P001", 0.020, 0.012), ("P002", 0.025, 0.010), ("P101", 0.016, 0.008)):
+        line(f"{tag}: sheared area", f"{sig4(math.pi * d * t)} m2")
+    line("C1: sheared area in mm2", f"{sig4(math.pi * 0.020 * 0.012 * 1e6)} mm2")
+    line("P001, P002, P101: largest force", f"{sig4(fm1 / 1000)}, {sig4(fm9 / 1000)}, {sig4(fm101 / 1000)} kN")
+    line("P001, P002, P101: energy per hole", f"{sig4(Eh)}, {sig4(E9)}, {sig4(E101)} J")
+    line("C2 and A002: energy for 8, 12, 16, 20 mm", ", ".join(sig4(punch(0.020, m / 1000, 300e6, 0.1)[1]) for m in (8, 12, 16, 20)) + " J")
+    line("A002: motor power at 8 and 20 mm", ", ".join(sig4(punch(0.020, m / 1000, 300e6, 0.1)[1] / 2.0) for m in (8, 20)) + " W")
+    line("A002: largest force at 8 and 20 mm", ", ".join(sig4(punch(0.020, m / 1000, 300e6, 0.1)[0] / 1000) for m in (8, 20)) + " kN")
+    line("press: E, motor, motor in the punch, flywheel", f"{sig4(Eh)} J, {sig4(pr['P'])} W, {sig4(pr['Em'])} J, {sig4(pr['dE'])} J")
+    line("P002 slips", f"{sig4(math.pi * 350e6 * 0.0125 * 0.010 / 1000)} kN, {sig4(350e6 * math.pi * 0.025 ** 2 / 4 / 1000)} kN, {sig4(fm9 * 0.010)} J")
+    line("P004 answer and slips", f"{sig4(E9 / 3.0)} W, {sig4(E9 * 20.0)} W, {sig4(E9 / 20.0)} W")
+    line("P006: share, motor, flywheel, inertia", f"{sig4(0.0625)}, {sig4(p12['Em'])} J, {sig4(p12['dE'])} J, {sig4(p12['dE'] / (0.08 * w12 * w12))} kg m2")
+    line("P006 slips: motor, flywheel, inertias", f"{sig4(E9 * 0.125)} J, {sig4(E9 * 0.875)} J, {sig4(E9 / (0.08 * w12 ** 2))}, {sig4(p12['dE'] / (0.04 * w12 ** 2))}, {sig4(p12['dE'] / (0.08 * 300.0 ** 2))} kg m2")
+    line("P007: inertia", f"{sig4(2 * 1900.0 / (wa * wa - wb * wb))} kg m2")
+    w300, w285, w320 = 300 * RPM, 285 * RPM, 320 * RPM
+    line("P008: inertia and slips", f"{sig4(4800.0 / (w300 ** 2 - w285 ** 2))}, {sig4(6000.0 / (w300 ** 2 - w285 ** 2))}, {sig4(4800.0 / (300.0 ** 2 - 285.0 ** 2))} kg m2")
+    w9 = math.sqrt(w320 ** 2 - 2 * 6240.0 / 30.0)
+    line("P009: speed after, time to refill, rivets an hour", f"{sig4(rpm(w9))} rev/min, {sig4(6240.0 / 2200.0)} s, {sig4(3600 * 2200.0 / 8000.0)}")
+    w10 = math.sqrt(w300 ** 2 - 2 * 4250.0 / 20.0)
+    line("P010: speed after, time to refill, rivets an hour", f"{sig4(rpm(w10))} rev/min, {sig4(4250.0 / 1500.0)} s, {sig4(3600 * 1500.0 / 5000.0)}")
+    line("P010 slips: speed, time, rate", f"{sig4(rpm(math.sqrt(w300 ** 2 - 500.0)))} rev/min, {sig4(5000.0 / 1500.0)} s, {sig4(3600.0 / (4250.0 / 1500.0))}")
+    Imin = 2 * pr["dE"] / w270 ** 2
+    line("P011: held, stall angle, smallest inertia", f"{sig4(held)} J, {sig4(held / (pr['Tp'] - Tm) / DEG)} deg, {sig4(Imin)} kg m2")
+    line("P011: short in each cycle, holes a minute", f"{sig4(Eh - 1000.0)} J, {sig4(60 * 500.0 / Eh)}")
+    I16 = 0.1 * I12
+    k16 = 0.5 * I16 * w12 ** 2
+    line("P012: inertia as given", f"{I16:.5f} kg m2")
+    line("P012: held, stall angle, smallest inertia", f"{sig4(k16)} J, {sig4(k16 / (p12['Tp'] - p12['Tm']) / DEG)} deg, {sig4(2 * p12['dE'] / w12 ** 2)} kg m2")
+    line("P012: punch torque, motor torque as given", f"{p12['Tp']:.2f}, {p12['Tm']:.2f} N m")
+    line("P012 slips: held, stall angle, smallest inertia", f"{sig4(2 * k16)} J, {sig4(k16 / p12['Tp'] / DEG)} deg, {sig4(2 * E9 / w12 ** 2)} kg m2")
+    w250 = 250 * RPM
+    line("P101 slips", f"{sig4(fm101 * 0.008)} J, {sig4(E101 / 2)} J")
+    line("P102 slip", f"{sig4(1200.0 / 45.0)} W")
+    line("P104 old data (see 25): answer and slips", f"{sig4(1656.0 / (0.05 * w250 ** 2))}, {sig4(1800.0 / (0.05 * w250 ** 2))}, {sig4(1656.0 / (0.025 * w250 ** 2))} kg m2")
+    line("P106: speed after, slip, time to refill, slip", f"{sig4(rpm(w6b))} rev/min, {sig4(rpm(math.sqrt(w6 ** 2 - 2 * E6 / I6)))} rev/min, {sig4(tr)} s, {sig4(E6 / P)} s")
+    held7 = 0.5 * 3.0 * w270 ** 2
+    line("P107 old data (see 25): held, angle, inertia", f"{sig4(held7)} J, {sig4(held7 / (pr['Tp'] - Tm) / DEG)} deg, {sig4(Imin)} kg m2")
+    line("P107 old data (see 25): slips", f"{sig4(held7 / pr['Tp'] / DEG)} deg, {sig4(2 * Eh / w270 ** 2)} kg m2")
+    line("P108 slip", f"{sig4(2000.0 * 36.0 / 3240.0)} J")
+    line("P005: 1 + C_s / 2 and 1 - C_s / 2 for C_s = 0.10", f"{1 + 0.10 / 2:.2f}, {1 - 0.10 / 2:.2f}")
+    line("speeds with F1's flywheel, before and after", f"{sig4(rpm(w1))} and {sig4(rpm(band(pr['dE'], I1, wm)[2]))} rev/min")
+
+    emit("")
+    emit(f"  route pairs that differ beyond tolerance in sections 21 to 23: {len(FAILS) - before}")
 
 
 # ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
@@ -990,9 +1185,7 @@ def fx(key, unit=None, rtol=1e-9, atol=0.0, pick=None, times=1.0, scale=None):
     if pick is not None:
         value = value[pick]
     value = value * times
-    out = {"value": value}
-    if unit:
-        out["unit"] = unit
+    out = {"value": value, "unit": unit or "1"}
     out["line"] = f"d06:L{ln}"
     out["tolerance"] = {"rtol": rtol, "atol": atol, "scale": scale if scale is not None else (abs(value) or 1.0)}
     return out
@@ -1179,14 +1372,17 @@ def fixtures():
         {"motorPowerW": W("F18.P")})
     add("D06-F19", "P103", {"energyPerOperationJ": 1800.0, "share": 0.08},
         {"motorEnergyDuringOperationJ": J("F19.Em"), "flywheelEnergyJ": J("F19.dE")})
-    add("D06-F20", "P104", {"fluctuationOfEnergyJ": KEPT["F19.dE"][0], "speedMidRadS": 250 * RPM, "allowedCoefficient": 0.05},
-        {"inertiaKgM2": kgm2("F20.I")})
+    add("D06-F20", "P104", {"energyPerOperationJ": 2350.0, "motorEnergyDuringOperationJ": 190.0, "speedMidRadS": 220 * RPM,
+                              "allowedCoefficient": 0.06},
+        {"flywheelEnergyJ": J("F20.dE"), "inertiaKgM2": kgm2("F20.I")})
     add("D06-F21", "P105", {"plateThicknessFromM": 0.010, "plateThicknessToM": 0.015, "holeDiameterM": 0.020},
         {"energyRatio": share("F21.ratio")})
     add("D06-F22", "P106", timed_params(timed_in(6000.0, 0.6), I=25.0, w=280 * RPM, motor=power_motor(1800.0)),
-        {"flywheelEnergyJ": J("F22.dE"), "speedAfterRadS": speed("F22.w2")})
-    add("D06-F23", "P107: does F1's press get through with 3 kg m2", press_in(f1, 2.0, 9, I=3.0, spd=before(w270)),
-        {"energyHeldJ": J("F23.held"), "stallAngleRad": rad("F23.th"), "smallestInertiaKgM2": kgm2("F23.Imin")},
+        {"flywheelEnergyJ": J("F22.dE"), "speedAfterRadS": speed("F22.w2"), "rechargeTimeS": secs("F22.tr")})
+    add("D06-F23", "P107, first part: does a press of its own get through with 3.5 kg m2",
+        press_in(energy_in(KEPT["F23.E"][0], 0.04), 12 * 60.0 / 230.0, 12, I=3.5, spd=before(230 * RPM)),
+        {"energyHeldJ": J("F23.held"), "energyNeededJ": J("F23.need"), "stallAngleRad": rad("F23.th"),
+         "smallestInertiaKgM2": kgm2("F23.Imin")},
         "event-limited", ["D06.stall", "D03.stall"])
     add("D06-F24", "P108", {**timed_params(timed_in(2000.0, 0.25), tc=2.5), "flywheelTurnsPerCycle": 9},
         {"motorPowerW": W("F24.P"), "motorEnergyDuringOperationJ": J("F24.Em"), "dutyFraction": share("F24.share")})
@@ -1217,6 +1413,10 @@ def fixtures():
          "smallestInertiaKgM2": kgm2("F28.Imin")})
     add("D06-F29", "Plate thicker than the stroke", punch_in(0.040, 0.030, 300e6, 0.010),
         {"line": f"d06:L{KEPT['F29'][1]}"}, "invalid-input", ["D06.plate-too-thick"])
+    add("D06-F30", "P107, second part: a 400 W motor, 1400 J a hole every 3 s",
+        {"energyPerOperationJ": 1400.0, "cycleTimeS": 3.0, "motor": torque_motor(400.0)},
+        {"energyInPerCycleJ": J("F30.in"), "shortfallJ": J("F30.short"), "fastestSteadyRatePerS": fx("F30.rate", "1/s")},
+        "infeasible", ["D06.motor-too-small"])
 
     return {"topic": "D06", "title": "Intermittent machines", "ssotRevision": "0.3",
             "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
