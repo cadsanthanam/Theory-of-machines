@@ -473,7 +473,8 @@ def f08_section(linesch):
     P("  whole link counts above F08's limit and not above the belt's shortest length (teeth 7 to 150, z1 <= z2): "
       "%d tooth pairs; with an even count: %d" % (len(gap), sum(1 for g in gap if g[2] % 2 == 0)))
     first = [g for g in gap if g[2] % 2 == 0][0]
-    P("    first even one: %d and %d teeth, %d links: chain limit %s pitches, belt limit %s pitches" % first)
+    P("    first even one: %d and %d teeth, %d links: chain limit %s pitches, belt limit %s pitches"
+      % (first[0], first[1], first[2], F(first[3]), F(first[4])))
     P("    %d of %d quoted F08 and chapter values agree" % (sum(rows), len(rows)))
     return rows.count(False)
 

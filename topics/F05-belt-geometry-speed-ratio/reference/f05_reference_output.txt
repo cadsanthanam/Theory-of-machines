@@ -439,7 +439,7 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
   domain: F08 allows p 0.005 to 0.1 m and 7 to 150 teeth: pitch diameters 0.0115238243548124 to 4.77499737647178 m; up to 4000 links: 400 m
   shortest chain against shortest belt, pitch circles touching, 19 and 57 teeth: F08's short formula 65.2477330544699 pitches (its chain-too-short limit), exact belt 65.3639605761684 pitches
   whole link counts above F08's limit and not above the belt's shortest length (teeth 7 to 150, z1 <= z2): 1724 tooth pairs; with an even count: 868
-    first even one: 7 and 12 teeth, 16 links: chain limit 15.873788972038977 pitches, belt limit 16.05593743762339 pitches
+    first even one: 7 and 12 teeth, 16 links: chain limit 15.873788972039 pitches, belt limit 16.0559374376234 pitches
     8 of 8 quoted F08 and chapter values agree
 
 ==== 10. LESSON INTERMEDIATE VALUES (draft/content.md)
