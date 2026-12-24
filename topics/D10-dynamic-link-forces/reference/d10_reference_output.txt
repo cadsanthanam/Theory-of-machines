@@ -820,3 +820,9 @@ P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
   P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.30; 90; (-40, 25); -1500
   P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.25; 100; (5, -120); 800
   quick-check choices for the torque at ten times the speed  10, 100, 1000
+  F6 greatestAt in rad                                       5.74431093099777
+  F6 leastAt in rad                                          0.264169825711486
+  F6 grid360greatestAt in rad                                5.74213323906134
+  F6 grid360leastAt in rad                                   0.261799387799149
+  F6 grid3600greatestAt in rad                               5.74387856831334
+  F6 grid3600leastAt in rad                                  0.263544717051144

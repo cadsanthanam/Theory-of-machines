@@ -414,23 +414,23 @@ def run(case, label="", show=True, quasi=False, key=None):
     sw = abs(w2) if not quasi else 1.0
     agree("D10 consumed pose (B)", "angle, jet", Ka["B"][0], Kj["B"][0], geo[0])
     agree("D10 consumed pose (B)", "angle, jet", Ka["B"][1], Kj["B"][1], geo[0])
-    for key in ("w3", "w4"):
-        agree("D10 consumed angular speeds", "angle, jet", Ka[key], Kj[key], sw)
-    for key in ("vG3", "vG4"):
-        agree_v("D10 consumed mass-centre velocities", "angle, jet", Ka[key], Kj[key], sv)
+    for q in ("w3", "w4"):
+        agree("D10 consumed angular speeds", "angle, jet", Ka[q], Kj[q], sw)
+    for q in ("vG3", "vG4"):
+        agree_v("D10 consumed mass-centre velocities", "angle, jet", Ka[q], Kj[q], sv)
     if not quasi:
-        for key in ("al3", "al4"):
-            agree("D10 consumed angular accelerations", "angle, jet", Ka[key], Kj[key], w2 * w2)
-        for key in ("aG3", "aG4"):
-            agree_v("D10 consumed mass-centre accelerations", "angle, jet", Ka[key], Kj[key], sa)
+        for q in ("al3", "al4"):
+            agree("D10 consumed angular accelerations", "angle, jet", Ka[q], Kj[q], w2 * w2)
+        for q in ("aG3", "aG4"):
+            agree_v("D10 consumed mass-centre accelerations", "angle, jet", Ka[q], Kj[q], sa)
     S = forces_solve(case, Ka)
     H = forces_hand(case, Kj)
     gscale = G0 if case["vertical"] else 0.0
     fscale = max((case["m2"] + case["m3"] + case["m4"]) * max(w2 * w2 * geo[0] if not quasi else 0.0, gscale)
                  + abs(case["M4"]) / min(geo[1], geo[2]), 1e-12)
     tscale = fscale * geo[0]
-    for key in ("F12", "F32", "F43", "F14"):
-        agree_v("D10 pin forces", "solve, hand", S[key], H[key], fscale)
+    for q in ("F12", "F32", "F43", "F14"):
+        agree_v("D10 pin forces", "solve, hand", S[q], H[q], fscale)
     agree("D10 driving torque", "solve, hand", S["T"], H["T"], tscale)
     if quasi:
         Tp = torque_vwork(case, Ka)
@@ -1218,6 +1218,11 @@ def section_givens():
     line("P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)", "0.30; 90; (-40, 25); -1500")
     line("P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)", "0.25; 100; (5, -120); 800")
     line("quick-check choices for the torque at ten times the speed", "10, 100, 1000")
+    for name in ("greatestAt", "leastAt", "grid360greatestAt", "grid360leastAt", "grid3600greatestAt",
+                 "grid3600leastAt"):
+        value = KEPT[f"F6.{name}"][0]
+        line(f"F6 {name} in rad", full(value))
+        keep(f"F6.{name}", value)
 
 
 def main():
@@ -1245,6 +1250,231 @@ def main():
     section_givens()
 
 
+# ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
+
+def clean(v):
+    """Lists for tuples, and no negative zero."""
+    if isinstance(v, (list, tuple)):
+        return [clean(x) for x in v]
+    return v + 0.0
+
+
+def inputs_of(key, query=True):
+    """The inputs of a solved case under the logical names of SSOT 2.2, in SI units."""
+    case, quasi = CASES[key]
+    a, b, c, g = case["geo"]
+    out = {"crankM": a, "couplerM": b, "rockerM": c, "frameM": g, "branch": 1,
+           "crankSpeedRadPerS": 0.0 if quasi else case["w2"], "crankMassKg": case["m2"],
+           "couplerMassKg": case["m3"], "couplerInertiaKgM2": case["I3"], "rockerMassKg": case["m4"],
+           "rockerInertiaKgM2": case["I4"], "plane": "vertical" if case["vertical"] else "horizontal",
+           "rockerLoadCoupleNm": case["M4"]}
+    if query:
+        out["query"] = {"crankAngleRad": case["th2"]}
+    return out
+
+
+def scales(key):
+    """Natural scales of SSOT 5.1 for one case: force, torque, speed w2."""
+    case, quasi = CASES[key]
+    a, b, c, g = case["geo"]
+    w2 = 0.0 if quasi else abs(case["w2"])
+    mass = case["m2"] + case["m3"] + case["m4"]
+    force = mass * max(w2 * w2 * a, G0 if case["vertical"] else 0.0) + abs(case["M4"]) / min(b, c)
+    return force, force * a, w2
+
+
+def fx(name, unit, atol, rtol=1e-9):
+    """One expected value, as the run kept it, with the output line that printed it."""
+    value, ln = KEPT[name]
+    out = {"value": clean(value)}
+    if unit:
+        out["unit"] = unit
+    out["line"] = f"d10:L{ln}"
+    out["tolerance"] = {"rtol": rtol, "atol": atol}
+    return out
+
+
+def fixtures():
+    out = []
+
+    def add(fid, purpose, inputs, expected, status="valid", codes=None, note=None, ln=None):
+        item = {"id": fid, "purpose": purpose, "inputs": inputs, "status": status}
+        if codes:
+            item["codes"] = codes
+        if note:
+            item["note"] = note
+        if ln:
+            item["line"] = f"d10:L{ln}"
+        item["expected"] = expected
+        out.append(item)
+
+    def solved(key, names, zero=False):
+        """Expected values of one solved case; names are those kept by run()."""
+        force, torque, w2 = scales(key)
+        case, quasi = CASES[key]
+        a, b, c, g = case["geo"]
+        fa = 1e-12 if zero else 1e-9 * force
+        ta = 1e-14 if zero else 1e-9 * torque
+        spd = 1.0 if quasi else w2
+        kind = {"A": ("m", 1e-9 * a), "B": ("m", 1e-9 * a),
+                "w3": ("1" if quasi else "rad/s", 1e-9 * spd), "w4": ("1" if quasi else "rad/s", 1e-9 * spd),
+                "al3": ("rad/s2", 1e-9 * spd * spd), "al4": ("rad/s2", 1e-9 * spd * spd),
+                "inertiaForce3": ("N", fa), "inertiaForce4": ("N", fa),
+                "inertiaCouple3": ("N m", ta), "inertiaCouple4": ("N m", ta),
+                "F12": ("N", fa), "F32": ("N", fa), "F43": ("N", fa), "F14": ("N", fa),
+                "F12size": ("N", fa), "F32size": ("N", fa), "F43size": ("N", fa), "F14size": ("N", fa),
+                "T": ("N m", ta), "Tcheck": ("N m", ta), "frameForce": ("N", fa),
+                "dKE": ("W", 1e-9 * torque * spd), "loadPower": ("W", 1e-9 * torque * spd),
+                "weightPower": ("W", 1e-9 * torque * spd), "determinant": ("m2", 1e-9 * b * c)}
+        res = {}
+        for n in names:
+            unit, atol = kind[n]
+            res[n] = fx(f"{key}.{n}", None if unit == "1" else unit, atol)
+        return res
+
+    pins = ["F12", "F32", "F43", "F14"]
+    sizes = ["F12size", "F32size", "F43size", "F14size"]
+
+    add("D10-F0", "Starter hand-check: one body",
+        {"massKg": 2.0, "accelerationMS2": [3.0, 0.0], "inertiaKgM2": 0.1, "angularAccelerationRadS2": 4.0},
+        {"netForce": fx("F0.netForce", "N", 6e-9), "netMoment": fx("F0.netMoment", "N m", 4e-10)})
+
+    a, w = 0.030, 10.0
+    add("D10-F1", "Consumed kinematics reproduce K01-F4 and K05-F4; the mass-centre rule", inputs_of("F1"),
+        {"omega3": fx("F1.w3", "rad/s", 1e-9 * w), "omega4": fx("F1.w4", "rad/s", 1e-9 * w),
+         "alpha3": fx("F1.al3", "rad/s2", 1e-9 * w * w), "alpha4": fx("F1.al4", "rad/s2", 1e-9 * w * w),
+         "speedB": fx("F1.vB", "m/s", 1e-9 * a * w), "accelerationB": fx("F1.aB", "m/s2", 1e-9 * a * w * w),
+         "aG3": fx("F1.aG3", "m/s2", 1e-9 * a * w * w), "aG4": fx("F1.aG4", "m/s2", 1e-9 * a * w * w)})
+
+    add("D10-F2", "Preset at 90 deg and 100 rad/s, horizontal, no load (P001)", inputs_of("F2"),
+        solved("F2", ["B", "inertiaForce3", "inertiaCouple3", "inertiaForce4", "inertiaCouple4"] + pins + sizes
+               + ["T", "Tcheck", "dKE", "frameForce", "determinant"]))
+    add("D10-F3", "Slow-turning limit with M4 = -1.5 N m (A001, P005); w3, w4 are ratios to the crank speed",
+        inputs_of("F3"), solved("F3", ["w3", "w4"] + pins + ["F12size", "T", "Tcheck", "frameForce"]))
+    add("D10-F4", "Inertia and load together", inputs_of("F4"),
+        solved("F4", ["F12", "F12size", "F43", "F43size", "F14", "F14size", "T", "loadPower"]))
+
+    for tag, label in (("10", "10"), ("50", "50"), ("100", "100"), ("150", "150"), ("reversed", "-100")):
+        force, torque, w2 = scales(f"F5-{tag}")
+        tname = f"F5.T{tag}" if tag != "reversed" else "F5.Treversed"
+        fname = f"F5.F32size{tag}" if tag != "reversed" else "F5.F32sizereversed"
+        expected = {"T": fx(tname, "N m", 1e-9 * torque), "F32size": fx(fname, "N", 1e-9 * force)}
+        if tag == "100":
+            expected["power"] = fx("F5.power", "W", 1e-9 * torque * w2)
+        if tag == "reversed":
+            expected["power"] = fx("F5.powerReversed", "W", 1e-9 * torque * w2)
+        add(f"D10-F5-{tag}", f"Speed squared: the preset at {label} rad/s", inputs_of(f"F5-{tag}"), expected)
+
+    force, torque, w2 = scales("F6")
+    turn = {"meanT": fx("F6.mean3600", "N m", 1e-12, 0.0), "meanT1440": fx("F6.mean1440", "N m", 1e-12, 0.0),
+            "meanTWithLoad": fx("F6.meanLoad", "N m", 1e-12, 0.0),
+            "greatestT": fx("F6.greatestT", "N m", 1e-9 * torque),
+            "greatestAt": fx("F6.greatestAt", "rad", 1e-6, 0.0),
+            "leastT": fx("F6.leastT", "N m", 1e-9 * torque), "leastAt": fx("F6.leastAt", "rad", 1e-6, 0.0)}
+    for n in (360, 3600):
+        for which in ("greatest", "least"):
+            turn[f"grid{n}{which}"] = fx(f"F6.grid{n}{which}", "N m", 1e-9 * torque)
+            turn[f"grid{n}{which}At"] = fx(f"F6.grid{n}{which}At", "rad", 1e-12, 0.0)
+    turn["every30degT"] = fx("F6.every30", "N m", 1e-9 * torque)
+    add("D10-F6", "One turn at 100 rad/s, no load; meanTWithLoad is with M4 = -1.5 N m",
+        inputs_of("F6", query=False), turn, note="swept run over 0 to 2 pi; a mean of zero passes within 1e-12 N m")
+
+    add("D10-F7-1", "Extended rocker stop at speed", inputs_of("F7a"),
+        solved("F7a", ["w3", "w4", "F43", "F14", "F12size", "T"]))
+    for fid, key, stop in (("D10-F7-2", "F7b", "Extended"), ("D10-F7-3", "F7c", "Folded")):
+        expected = solved(key, pins + ["T"])
+        expected["T"]["tolerance"] = {"rtol": 0.0, "atol": 1e-12}
+        add(fid, f"{stop} rocker stop, slow with load: no torque", inputs_of(key), expected)
+
+    add("D10-F8-1", "Vertical plane at 10 rad/s (P002)", inputs_of("F8a"),
+        solved("F8a", ["F12", "F12size", "F32size", "F43size", "F14size", "T", "frameForce"]))
+    add("D10-F8-2", "Vertical plane at 100 rad/s", inputs_of("F8b"), solved("F8b", ["T", "F12size"]))
+    slow = solved("F8c", ["F12", "T", "frameForce"])
+    slow["weightOverInertiaTorqueAt10"] = fx("F8.ratio10", None, 1e-9)
+    slow["weightOverInertiaTorqueAt100"] = fx("F8.ratio100", None, 1e-11)
+    slow["speedOfEqualTorques"] = fx("F8.equalSpeed", "rad/s", 1e-8)
+    add("D10-F8-3", "Vertical plane, slow-turning limit: weights alone", inputs_of("F8c"), slow)
+
+    add("D10-F9", "Preset at 180 deg (P003)", inputs_of("F9"),
+        solved("F9", ["B", "w3", "w4", "al3", "al4", "F12size", "F43", "F43size", "F14size", "T"]))
+    add("D10-F10", "Another linkage with a load (P004)", inputs_of("F10"),
+        solved("F10", ["B", "w3", "w4", "al3", "al4", "F12size", "F43", "F43size", "F14size", "T", "dKE",
+                       "loadPower"]))
+    add("D10-F11", "Preset at 50 rad/s with M4 = -1.5 N m (P006)", inputs_of("F11"),
+        solved("F11", ["F12", "F12size", "F43", "F43size", "F14size", "T"]))
+
+    pm = {"branch": 1, "crankSpeedRadPerS": 10.0, "crankMassKg": PROP["m2"], "couplerMassKg": PROP["m3"],
+          "couplerInertiaKgM2": PROP["I3"], "rockerMassKg": PROP["m4"], "rockerInertiaKgM2": PROP["I4"],
+          "plane": "horizontal", "rockerLoadCoupleNm": 0.0}
+    add("D10-F12", "Coupler and rocker in one line (K01-F18)",
+        {"crankM": 0.040, "couplerM": 0.030, "rockerM": 0.050, "frameM": 0.060, **pm,
+         "query": {"crankAngleRad": math.acos(-0.25)}}, {}, "singular",
+        note="K01's status and sentence are passed on; no pin force or torque is reported", ln=KEPT["F12.singular"][1])
+    add("D10-F13", "No assembly (K01-F19)",
+        {"crankM": 0.050, "couplerM": 0.040, "rockerM": 0.030, "frameM": 0.100, **pm,
+         "query": {"crankAngleRad": math.pi / 2}}, {}, "infeasible",
+        note="K01's status and sentence are passed on", ln=KEPT["F13.infeasible"][1])
+    anyq = inputs_of("F2", query=False)
+    add("D10-F14", "Rank is lost only at K01's singular pose",
+        {**anyq, "crankAnglesDeg": [0, 37, 90, 150, 210, 300]},
+        {"determinantOverCross": fx("F14.ratio", None, 1e-9), "leastAbsSinOverTurn": fx("F14.leastSin", None, 1e-9)})
+    add("D10-F15", "No masses and no load", inputs_of("F15"),
+        {"T": fx("F15.T", "N m", 1e-14, 0.0), "F12size": fx("F15.F12size", "N", 1e-12, 0.0)},
+        note="every force direction is Not defined")
+    add("D10-F16", "Slow-turning limit without load", inputs_of("F16"),
+        {"T": fx("F16.T", "N m", 1e-14, 0.0), "F12size": fx("F16.F12size", "N", 1e-12, 0.0)})
+
+    add("D10-F17", "Inertia load of one link (P101)",
+        {"massKg": 0.30, "lengthM": 0.090, "accelerationMS2": [-40.0, 25.0], "angularAccelerationRadS2": -1500.0},
+        {"inertiaKgM2": fx("F17.inertia", "kg m2", 1e-13), "inertiaForce": fx("F17.force", "N", 1e-8),
+         "inertiaForceSize": fx("F17.forceSize", "N", 1e-8), "inertiaCouple": fx("F17.couple", "N m", 1e-9)})
+    add("D10-F18", "Inertia load of one link (P102)",
+        {"massKg": 0.25, "lengthM": 0.100, "accelerationMS2": [5.0, -120.0], "angularAccelerationRadS2": 800.0},
+        {"inertiaKgM2": fx("F18.inertia", "kg m2", 1e-13), "inertiaCouple": fx("F18.couple", "N m", 1e-9),
+         "inertiaForce": fx("F18.force", "N", 1e-8), "inertiaForceSize": fx("F18.forceSize", "N", 1e-8)})
+    add("D10-F19", "P103", inputs_of("F19"),
+        solved("F19", ["B", "F43", "F43size", "F12size", "F14size", "T", "Tcheck"]))
+    p104 = solved("F20", ["F12", "F12size", "F32size", "T", "Tcheck"])
+    p104["weightAloneT"] = fx("F20.weightAloneT", "N m", 1e-9 * scales("F20")[1])
+    add("D10-F20", "P104, vertical plane", inputs_of("F20"), p104)
+    add("D10-F21", "P105, power balance", inputs_of("F21"), solved("F21", ["T", "Tcheck", "dKE", "loadPower"]))
+    p106 = solved("F22", ["T", "Tcheck", "F12size", "F32size", "F43size", "F14size"])
+    p106["omega4OverOmega2"] = fx("F22.ratio", None, 1e-9)
+    add("D10-F22", "P106, slow turning with light links", inputs_of("F22"), p106)
+    force, torque, w2 = scales("F23")
+    add("D10-F23", "P107, the preset at 150 rad/s", inputs_of("F23"),
+        {"T": fx("F23.T", "N m", 1e-9 * torque), "F43size": fx("F23.F43size", "N", 1e-9 * force)})
+    force, torque, w2 = scales("F24")
+    add("D10-F24", "P108: mean with the load; T at 15 and 330 deg without it", inputs_of("F24", query=False),
+        {"meanTWithLoad": fx("F24.meanLoad", "N m", 1e-12, 0.0), "T15NoLoad": fx("F24.T15", "N m", 1e-9 * torque),
+         "T330NoLoad": fx("F24.T330", "N m", 1e-9 * torque)},
+        note="T15NoLoad and T330NoLoad have rockerLoadCoupleNm 0")
+
+    purposes = {"F25": "Negative mass", "F26": "Inertia without mass", "F27": "Inertia too large",
+                "F28": "Speed out of range", "F29-1": "Unknown plane", "F29-2": "A key missing",
+                "F29-3": "An extra key", "F30": "Geometry refused by K01 (K01-F20)"}
+    for name, purpose in purposes.items():
+        (status, code), ln = KEPT[name]
+        add(f"D10-{name}", purpose, {**CASES[name][0], "query": {"crankAngleRad": math.pi / 2}}, {}, status,
+            None if code == "K01" else [code],
+            "K01's status and message are passed on; K01 has no code" if code == "K01" else None, ln)
+    for name in ("F31-1", "F31-2"):
+        (status, code, th), ln = KEPT[name]
+        add(f"D10-{name}", "Query outside one turn", {**PRESET_INPUT, "query": {"crankAngleRad": th}}, {}, status,
+            [code], ln=ln)
+
+    return {"topic": "D10", "title": "Dynamic link forces", "ssotRevision": "0.3",
+            "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
+                      "source check or faculty approval",
+            "generatedBy": "reference/d10_reference.py --fixtures (pure data; do not edit by hand)",
+            "lineSource": "reference/d10_reference_output.txt; 'd10:Ln' is line n, the line that prints the value",
+            "convention": "K-xy-ccw-v1 with the force rules D10-forces-v1 (F_ij is the force of link i on link j); "
+                          "SI; angles in rad; open assembly",
+            "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * |expected|, element "
+                             "by element for a list. Statuses and codes are exact",
+            "fixtures": out}
+
+
 if __name__ == "__main__":
     main()
     text = "\n".join(OUT) + "\n"
@@ -1256,5 +1486,9 @@ if __name__ == "__main__":
     if "--write" in sys.argv:
         with open(OUTFILE, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    elif "--fixtures" not in sys.argv:
+    if "--fixtures" in sys.argv:
+        os.makedirs(os.path.dirname(FIXFILE), exist_ok=True)
+        with open(FIXFILE, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(fixtures(), indent=2, ensure_ascii=False) + "\n")
+    if "--write" not in sys.argv and "--fixtures" not in sys.argv:
         sys.stdout.write(text)
