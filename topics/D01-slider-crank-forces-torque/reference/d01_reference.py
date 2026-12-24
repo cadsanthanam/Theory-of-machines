@@ -897,6 +897,7 @@ def main():
         line(f"rig at {w:g} rad/s: largest |T| over a turn", f"{vq:.4f} N m at {math.degrees(tq):.4f} deg")
 
     section_17(T_of)
+    section_18()
     emit("END")
 
 
@@ -974,6 +975,43 @@ def section_17(T_of):
     line("D01-F26 and D01-F27 loads", "valid" if not (validate_half_turns(c26["FLlist"]) or validate_half_turns(loads))
          else "INVALID")
     emit(f"  route pairs in this section that differ beyond tolerance: {len(FAILS) - fails_before}")
+
+
+def section_18():
+    """Phase B: intermediate values that the lesson manuscript (draft/content.md) quotes in its
+    solution steps and slip feedback and that no earlier line prints. Appended at the end."""
+    header("18. Phase B: steps and slips quoted in the lesson manuscript (draft/content.md)")
+    deg = math.radians
+    rpm = lambda n: n * 2 * math.pi / 60.0
+    sphi = lambda r, l, d: r / l * math.sin(deg(d))
+    cphi = lambda r, l, d: math.sqrt(1.0 - sphi(r, l, d) ** 2)
+    tsum = lambda r, l, d: d + math.degrees(math.asin(sphi(r, l, d)))
+    c10 = dict(r=0.045, l=0.180, m=1.1, w=rpm(1500), FL=0.40e6 * math.pi * 0.08 ** 2 / 4, beta=0)
+    R10 = forces_A(c10, deg(135.0))
+    line("P002: bore area pi (0.080)^2 / 4", math.pi * 0.08 ** 2 / 4, "m2")
+    line("P002 slip: F_L + F_I (inertia force subtracted, wrong sign)", c10["FL"] + R10["FI"], "N")
+    line("P004: sin phi = (45/180) sin 135", sphi(0.045, 0.18, 135.0))
+    line("P004: cos phi", cphi(0.045, 0.18, 135.0))
+    line("P004: theta + phi", f"{tsum(0.045, 0.18, 135.0):.4f} deg")
+    c11 = dict(r=0.035, l=0.125, m=0.6, w=rpm(2400), FL=300.0, beta=-90)
+    R11 = forces_A(c11, deg(250.0))
+    line("P006: theta + phi", f"{tsum(0.035, 0.125, 250.0):.4f} deg")
+    line("P006 route 1: T = F_T x r, r = 0.035 m", R11["FT"] * 0.035, "N m")
+    line("P006 slip: torque without the weight, -(F_L - F_I) dx/dtheta", -(300.0 - R11["FI"]) * R11["x1"], "N m")
+    line("P007: 0.9^2 and 1.1^2", f"{0.9 ** 2:.2f} and {1.1 ** 2:.2f}")
+    x2_20 = kin_A(0.05, 0.2, deg(20.0))[2]
+    line("P008: m_R d2x/dtheta2 at 20 deg, 1.2 x", 1.2 * x2_20, "kg m")
+    line("P008: cos phi at 20 deg (r 50, l 200 mm)", cphi(0.05, 0.2, 20.0))
+    line("P008 slip: sqrt(900 / (1.2 x 0.050 cos 20 deg)), rod part left out",
+         math.sqrt(900.0 / (1.2 * 0.05 * math.cos(deg(20.0)))), "rad/s")
+    line("P103: sin phi = (50/175) sin 50", sphi(0.05, 0.175, 50.0))
+    line("P103: cos phi", cphi(0.05, 0.175, 50.0))
+    line("P104: theta + phi", f"{tsum(0.04, 0.16, 140.0):.4f} deg")
+    line("P105: theta + phi", f"{tsum(0.07, 0.28, 65.0):.4f} deg")
+    line("P107: m_R d2x/dtheta2 at the extended stop, 1.4 x", 1.4 * kin_A(0.06, 0.21, 0.0)[2], "kg m")
+    line("P108: d2x/dtheta2 at 110 deg (the rig)", kin_A(0.04, 0.14, deg(110.0))[2], "m/rad2")
+    line("P108: m_R d2x/dtheta2 at 330 deg, 0.8 x", 0.8 * kin_A(0.04, 0.14, deg(330.0))[2], "kg m")
+    line("C5: theta + phi at 30 deg (the rig)", f"{tsum(0.04, 0.14, 30.0):.4f} deg")
 
 
 if __name__ == "__main__":
