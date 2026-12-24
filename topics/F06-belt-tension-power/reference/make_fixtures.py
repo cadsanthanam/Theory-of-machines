@@ -586,6 +586,11 @@ DOC = {
     "fixtures": FX,
 }
 
+# Numbers of the written lesson and the lab's text (section 12 of the output). Not fixtures: nothing in "fixtures" changes.
+SECTION12 = (int(src("12. LESSON SCREENS")[5:]), len(OUT))
+DOC["lesson"] = [{"key": k, "value": v, "unit": u, "source": src("  %s = %s %s" % (k, R.F(v), u), SECTION12)}
+                 for k, v, u in R.lesson_values()]
+
 if __name__ == "__main__":
     ids = [f["id"] for f in FX]
     assert ids == ["F06-F%d" % i for i in range(39)], ids

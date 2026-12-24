@@ -514,3 +514,29 @@ describe('F06 input rules', () => {
     expect(over.data?.powerW).toBeUndefined();
   });
 });
+
+// ---------------------------------------------------------------- the short piece, against section 12 of the reference output
+describe('F06 forces on a short piece', () => {
+  const lesson = (file as unknown as { lesson: { key: string; value: number }[] }).lesson;
+  const ref = (key: string): number => lesson.find((e) => e.key === key)!.value;
+  const run = runOf(M.F06_DEFAULT_INPUT), degree = Math.PI / 180;
+
+  it('gives the end tensions, the push, the friction limit and the end pulls of a 1 degree piece at 90 degrees', () => {
+    const out = M.pieceForces(run, 90 * degree, degree);
+    if (out.status !== 'valid') throw Error(out.diagnostics[0]!.code);
+    const d = out.data;
+    for (const [got, key] of [
+      [d.slackEndTensionN, 'c1.slackEndTension'], [d.tightEndTensionN, 'c1.tightEndTension'], [d.differenceN, 'c1.difference'],
+      [d.rimPushN, 'c1.rimPush'], [d.frictionLimitN, 'c1.frictionLimit'], [d.inwardPullN, 'c1.inwardPull'],
+      [d.alongPullN, 'c1.alongPull'], [d.remainderN, 'c1.remainder'],
+    ] as const) close(got, ref(key), key, 'N', 1e-9);
+    close(M.flankPushN(d.rimPushN, 40 * degree), ref('c1.flankPush'), 'c1.flankPush', 'N', 1e-9);
+  });
+
+  it('refuses a piece with no width or with an end off the arc, and a run with no tension round the wrap', () => {
+    for (const width of [0, -1, Number.NaN, Math.PI]) expect(M.pieceForces(run, 1, width).status).toBe('invalid-input');
+    expect(M.pieceForces(run, 0, degree).status).toBe('unsupported');
+    expect(M.pieceForces(run, 200 * degree, degree).status).toBe('unsupported');
+    expect(M.pieceForces(runOf({ ...M.F06_DEFAULT_INPUT, beltSpeedMPerS: 55 }), 1, degree).status).toBe('infeasible');
+  });
+});
