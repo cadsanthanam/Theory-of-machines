@@ -1,15 +1,76 @@
 {
   "topic": "D09",
   "title": "Reciprocating mass balance",
-  "ssotRevision": "0.3",
+  "ssotRevision": "0.4",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "d09-reciprocating-balance",
   "modelVersion": "0.1.0",
   "conventionId": "D-xy-ccw-v1",
   "units": "SI (kg, m, rad, rad/s, N, N m); angles in radians; a key ending in PercentOfP is in percent",
+  "expectedUnits": {
+    "accepted": "none",
+    "apartPercentOfP": "% of P",
+    "balanceState": "none",
+    "code": "none",
+    "counterweightMassKg": "kg",
+    "diagnostics": "none",
+    "engineExactCouple": "N m",
+    "engineExactForce": "N",
+    "enginePrimaryForce": "N",
+    "engineSecondaryForce": "N",
+    "exactForce": "N",
+    "exactForceLeftAlong": "N",
+    "exactFourthOrderForce": "N",
+    "exactHarmonic1": "N",
+    "exactHarmonic2": "N",
+    "exactHarmonic4": "N",
+    "exactHarmonic6": "N",
+    "exactHarmonic8": "N",
+    "exactLargestForce": "N",
+    "exactLargestForceAngleRad": "rad",
+    "exactLeftLargestAcross": "N",
+    "exactLeftLargestAlong": "N",
+    "exactLeftLargestAny": "N",
+    "exactLeftLargestAnyAngleRad": "rad",
+    "exactSecondHarmonic": "N",
+    "firstAcross": "N",
+    "firstAlong": "N",
+    "forceAtExtendedStop": "N",
+    "forceAtFoldedStop": "N",
+    "fourth": "N",
+    "motionState": "none",
+    "orderState": "none",
+    "primary": "N",
+    "primaryAmplitude": "N",
+    "primaryCouple": "N m",
+    "primaryCoupleBalanced": "none",
+    "primaryForce": "N",
+    "primaryForceBalanced": "none",
+    "primaryLeftAcross": "N",
+    "primaryLeftAlong": "N",
+    "primaryLeftDirectionRad": "rad",
+    "primaryLeftLargestAcross": "N",
+    "primaryLeftLargestAlong": "N",
+    "primaryLeftLargestAny": "N",
+    "primaryLeftSize": "N",
+    "rodToCrankRatio": "ratio, no unit",
+    "second": "N",
+    "secondary": "N",
+    "secondaryAmplitude": "N",
+    "secondaryCouple": "N m",
+    "secondaryCoupleBalanced": "none",
+    "secondaryForce": "N",
+    "secondaryForceBalanced": "none",
+    "shortForm": "N",
+    "shortFormLargestError": "N",
+    "shortFormLargestErrorAngleRad": "rad",
+    "shortFormLargestErrorPercentOfP": "% of P",
+    "sixth": "N",
+    "status": "none"
+  },
   "generator": "reference/make_fixtures.py, from reference/d09_reference.py; values computed, never typed",
   "sourceKey": "d09:Ln is line n of reference/d09_reference_output.txt",
-  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1); 'exact' for booleans, states, statuses, codes and values that are zero by rule; a tolerance beside a list or under 'cases' applies to every number in it",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1); 'exact' for booleans, states, statuses, codes and values that are zero by rule; a tolerance beside a list or under 'cases' applies to every number in it; angles (keys ending in Rad) are compared modulo 2 pi: the difference actual - expected is first brought into (-pi, pi], so 2 pi - e matches 0",
   "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; a size that is zero in exact arithmetic is written 0.0",
   "fixtures": [
     {
@@ -58,7 +119,7 @@
           "atol": 1e-08
         }
       },
-      "source": "d09:L157, d09:L161, d09:L162, d09:L163, d09:L164"
+      "source": "d09:L157, d09:L161, d09:L162, d09:L163, d09:L165"
     },
     {
       "id": "D09-F1",
@@ -89,7 +150,7 @@
         "exactHarmonic6": 0.04759027214211431,
         "exactHarmonic8": -0.0011255561764732587,
         "shortFormLargestError": 3.9769956114196248,
-        "shortFormLargestErrorAngleRad": 1.570796352983594,
+        "shortFormLargestErrorAngleRad": 1.5707963267948966,
         "shortFormLargestErrorPercentOfP": 1.2428111285686327
       },
       "tolerance": {
@@ -148,7 +209,7 @@
           "atol": 1.0000000000000001e-07
         }
       },
-      "source": "d09:L8, d09:L10, d09:L11, d09:L12, d09:L13, d09:L14, d09:L17"
+      "source": "d09:L10, d09:L11, d09:L12, d09:L13, d09:L15, d09:L668, d09:L669, d09:L670"
     },
     {
       "id": "D09-F2",
@@ -223,7 +284,7 @@
           "atol": 3.2e-07
         }
       },
-      "source": "d09:L18, d09:L20, d09:L22, d09:L24, d09:L26, d09:L28, d09:L30"
+      "source": "d09:L18, d09:L19, d09:L21, d09:L23, d09:L25, d09:L27, d09:L29, d09:L30, d09:L31, d09:L33, d09:L671, d09:L672, d09:L673, d09:L674, d09:L675, d09:L676"
     },
     {
       "id": "D09-F3",
@@ -334,7 +395,7 @@
           "atol": 3.2e-07
         }
       },
-      "source": "d09:L51, d09:L52, d09:L53, d09:L54, d09:L55, d09:L56, d09:L58"
+      "source": "d09:L51, d09:L53, d09:L680, d09:L682, d09:L683, d09:L684, d09:L686"
     },
     {
       "id": "D09-F4",
@@ -441,7 +502,7 @@
           "atol": 3.2e-07
         }
       },
-      "source": "d09:L63, d09:L64, d09:L65"
+      "source": "d09:L63, d09:L64, d09:L687, d09:L689"
     },
     {
       "id": "D09-F5",
@@ -513,7 +574,7 @@
             },
             "balanceState": "neither-balanced",
             "exactLargestForce": 190.8111340799822,
-            "exactLargestForceAngleRad": 1.570796338718662
+            "exactLargestForceAngleRad": 1.5707963267948966
           }
         ]
       },
@@ -579,7 +640,7 @@
           }
         ]
       },
-      "source": "d09:L70, d09:L71, d09:L80, d09:L90, d09:L91, d09:L95"
+      "source": "d09:L70, d09:L71, d09:L76, d09:L90, d09:L91, d09:L691, d09:L692, d09:L694"
     },
     {
       "id": "D09-F6",
@@ -626,7 +687,7 @@
             },
             "balanceState": "neither-balanced",
             "exactLargestForce": 0.14277262370305266,
-            "exactLargestForceAngleRad": 0.5235988102033935
+            "exactLargestForceAngleRad": 0.5235987755982988
           }
         ]
       },
@@ -666,7 +727,7 @@
           }
         ]
       },
-      "source": "d09:L100, d09:L105, d09:L107, d09:L110"
+      "source": "d09:L100, d09:L105, d09:L107, d09:L696"
     },
     {
       "id": "D09-F7",
@@ -717,7 +778,7 @@
             },
             "balanceState": "primary-balanced-only",
             "exactLargestForce": 381.6222681599644,
-            "exactLargestForceAngleRad": 1.570796338718662
+            "exactLargestForceAngleRad": 1.5707963267948966
           }
         ]
       },
@@ -757,7 +818,7 @@
           }
         ]
       },
-      "source": "d09:L115, d09:L121, d09:L125"
+      "source": "d09:L115, d09:L121, d09:L698"
     },
     {
       "id": "D09-F8",
@@ -816,7 +877,7 @@
             },
             "balanceState": "primary-and-secondary-balanced",
             "exactLargestForce": 0.2855452474061053,
-            "exactLargestForceAngleRad": 0.5235988102033935
+            "exactLargestForceAngleRad": 0.5235987755982988
           }
         ]
       },
@@ -856,7 +917,7 @@
           }
         ]
       },
-      "source": "d09:L130, d09:L140"
+      "source": "d09:L130, d09:L700"
     },
     {
       "id": "D09-F9",
@@ -907,7 +968,7 @@
           "atol": 1.28e-06
         }
       },
-      "source": "d09:L151, d09:L152"
+      "source": "d09:L151, d09:L701, d09:L702"
     },
     {
       "id": "D09-F10",
@@ -1209,7 +1270,7 @@
           "atol": 3.84e-08
         }
       },
-      "source": "d09:L187, d09:L188"
+      "source": "d09:L187, d09:L188, d09:L705"
     },
     {
       "id": "D09-F16",
@@ -1255,7 +1316,7 @@
           "atol": 1e-09
         }
       },
-      "source": "d09:L59, d09:L60"
+      "source": "d09:L59, d09:L709"
     },
     {
       "id": "D09-F17",
@@ -1307,7 +1368,7 @@
         },
         "diagnostics": "exact"
       },
-      "source": "d09:L195, d09:L196, d09:L199, d09:L202"
+      "source": "d09:L195, d09:L196, d09:L200, d09:L711"
     },
     {
       "id": "D09-F18",
@@ -1350,7 +1411,7 @@
           "atol": 1.0000000000000001e-07
         }
       },
-      "source": "d09:L209, d09:L210, d09:L211, d09:L216"
+      "source": "d09:L209, d09:L210, d09:L211, d09:L712"
     },
     {
       "id": "D09-F19",
@@ -1452,7 +1513,7 @@
           "atol": 1e-06
         }
       },
-      "source": "d09:L220, d09:L229, d09:L231"
+      "source": "d09:L220, d09:L713, d09:L714, d09:L715"
     },
     {
       "id": "D09-F20",
@@ -1514,7 +1575,7 @@
           "atol": 3.2e-07
         }
       },
-      "source": "d09:L14, d09:L199, d09:L236"
+      "source": "d09:L14, d09:L15, d09:L199, d09:L236, d09:L716, d09:L717"
     },
     {
       "id": "D09-F21",
@@ -1578,7 +1639,7 @@
           "atol": 1.0000000000000001e-07
         }
       },
-      "source": "d09:L241, d09:L242, d09:L243"
+      "source": "d09:L718, d09:L719, d09:L720"
     },
     {
       "id": "D09-F22",
@@ -2149,7 +2210,7 @@
           "atol": 1e-06
         }
       },
-      "source": "d09:L251, d09:L252, d09:L259, d09:L262, d09:L263, d09:L264, d09:L266"
+      "source": "d09:L251, d09:L252, d09:L260, d09:L262, d09:L722, d09:L723, d09:L724"
     },
     {
       "id": "D09-F28",
@@ -2212,7 +2273,7 @@
           "atol": 1.9739208802178723e-06
         }
       },
-      "source": "d09:L269, d09:L272, d09:L284, d09:L287, d09:L291"
+      "source": "d09:L269, d09:L272, d09:L726, d09:L727"
     },
     {
       "id": "D09-F29",
@@ -2317,7 +2378,7 @@
         },
         "balanceState": "neither-balanced",
         "exactLargestForce": 0.39151769346068477,
-        "exactLargestForceAngleRad": 0.0
+        "exactLargestForceAngleRad": 0.5235987755982988
       },
       "tolerance": {
         "status": "exact",
@@ -2352,7 +2413,7 @@
           "atol": 1e-06
         }
       },
-      "source": "d09:L308, d09:L314, d09:L316, d09:L319"
+      "source": "d09:L308, d09:L314, d09:L316, d09:L730"
     },
     {
       "id": "D09-F31",
@@ -2413,7 +2474,7 @@
           "atol": 7.994379564882379e-07
         }
       },
-      "source": "d09:L326, d09:L327, d09:L328, d09:L329, d09:L334"
+      "source": "d09:L326, d09:L327, d09:L328, d09:L329, d09:L335, d09:L731"
     },
     {
       "id": "D09-F32",
@@ -2478,78 +2539,152 @@
           "atol": 1.4212230337568676e-06
         }
       },
-      "source": "d09:L340, d09:L341, d09:L351, d09:L352, d09:L355, d09:L356"
+      "source": "d09:L340, d09:L341, d09:L351, d09:L734, d09:L735"
     },
     {
       "id": "D09-F33",
-      "purpose": "Practice case P007",
+      "purpose": "Practice case P007: the arrangement asked for, and the one it is compared with",
       "inputs": {
-        "crankRadiusM": 0.045,
-        "rodLengthM": 0.16,
-        "reciprocatingMassKg": 1.2,
-        "crankSpeedRadS": 314.1592653589793,
-        "cylinders": [
+        "cases": [
           {
-            "crankAngleRad": 0.0,
-            "axialM": -0.165
+            "crankRadiusM": 0.045,
+            "rodLengthM": 0.16,
+            "reciprocatingMassKg": 1.2,
+            "crankSpeedRadS": 314.1592653589793,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.165
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.055
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.055
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.165
+              }
+            ],
+            "solverConfig": {}
           },
           {
-            "crankAngleRad": 3.141592653589793,
-            "axialM": -0.055
-          },
-          {
-            "crankAngleRad": 3.141592653589793,
-            "axialM": 0.055
-          },
-          {
-            "crankAngleRad": 0.0,
-            "axialM": 0.165
+            "crankRadiusM": 0.045,
+            "rodLengthM": 0.16,
+            "reciprocatingMassKg": 1.2,
+            "crankSpeedRadS": 314.1592653589793,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.165
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.055
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.055
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.165
+              }
+            ],
+            "solverConfig": {}
           }
-        ],
-        "solverConfig": {}
+        ]
       },
       "expected": {
-        "status": "valid",
-        "primaryForce": 0.0,
-        "primaryCouple": 0.0,
-        "secondaryForce": 5995.784673661785,
-        "secondaryCouple": 0.0,
-        "primaryForceBalanced": true,
-        "primaryCoupleBalanced": true,
-        "secondaryForceBalanced": false,
-        "secondaryCoupleBalanced": true,
-        "orderState": {
-          "1": "fully-balanced",
-          "2": "couple-balanced-only"
-        },
-        "balanceState": "primary-balanced-only"
+        "cases": [
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 0.0,
+            "secondaryForce": 5995.784673661785,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": true,
+            "secondaryForceBalanced": false,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "fully-balanced",
+              "2": "couple-balanced-only"
+            },
+            "balanceState": "primary-balanced-only"
+          },
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 1172.5090028494158,
+            "secondaryForce": 5995.784673661785,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": false,
+            "secondaryForceBalanced": false,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "force-balanced-only",
+              "2": "couple-balanced-only"
+            },
+            "balanceState": "neither-balanced"
+          }
+        ]
       },
       "tolerance": {
-        "status": "exact",
-        "primaryForce": {
-          "rtol": 1e-09,
-          "atol": 2.1318345506353015e-05
-        },
-        "primaryCouple": {
-          "rtol": 1e-09,
-          "atol": 2.345018005698832e-06
-        },
-        "secondaryForce": {
-          "rtol": 1e-09,
-          "atol": 2.1318345506353015e-05
-        },
-        "secondaryCouple": {
-          "rtol": 1e-09,
-          "atol": 2.345018005698832e-06
-        },
-        "primaryForceBalanced": "exact",
-        "primaryCoupleBalanced": "exact",
-        "secondaryForceBalanced": "exact",
-        "secondaryCoupleBalanced": "exact",
-        "orderState": "exact",
-        "balanceState": "exact"
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 2.1318345506353015e-05
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.345018005698832e-06
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 2.1318345506353015e-05
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.345018005698832e-06
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact"
+          },
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 2.1318345506353015e-05
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.345018005698832e-06
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 2.1318345506353015e-05
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.345018005698832e-06
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact"
+          }
+        ]
       },
-      "source": "d09:L358, d09:L365"
+      "source": "d09:L358, d09:L365, d09:L737"
     },
     {
       "id": "D09-F34",
@@ -2630,7 +2765,7 @@
           "atol": 1e-06
         }
       },
-      "source": "d09:L373, d09:L379, d09:L384"
+      "source": "d09:L373, d09:L379, d09:L738, d09:L739"
     },
     {
       "id": "D09-F35",
@@ -2679,7 +2814,7 @@
           "atol": 9.047137367665246e-07
         }
       },
-      "source": "d09:L412, d09:L413, d09:L420"
+      "source": "d09:L412, d09:L413, d09:L741"
     },
     {
       "id": "D09-F36",
@@ -2718,7 +2853,7 @@
           "atol": 1.0000000000000001e-07
         }
       },
-      "source": "d09:L433, d09:L434"
+      "source": "d09:L435, d09:L742"
     },
     {
       "id": "D09-F37",
@@ -2760,7 +2895,7 @@
           "atol": 7.106115168784338e-07
         }
       },
-      "source": "d09:L452, d09:L455"
+      "source": "d09:L743"
     },
     {
       "id": "D09-F38",
@@ -2795,7 +2930,7 @@
           "atol": 1e-09
         }
       },
-      "source": "d09:L471, d09:L472"
+      "source": "d09:L471, d09:L744"
     },
     {
       "id": "D09-F39",
@@ -2973,7 +3108,7 @@
         "orderState": "exact",
         "balanceState": "exact"
       },
-      "source": "d09:L509, d09:L513, d09:L515"
+      "source": "d09:L512, d09:L513, d09:L514, d09:L515"
     },
     {
       "id": "D09-F41",
@@ -2985,140 +3120,400 @@
             "answer": 568.0,
             "expectedValue": 568.4892135027469,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P001: exact at 30 deg 566 N",
             "answer": 566.0,
             "expectedValue": 565.6543166842972,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P001: short form 563.4 N offered for the exact force",
             "answer": 563.4,
             "expectedValue": 565.6543166842972,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P002: across at 45 deg -837 N",
             "answer": -837.0,
             "expectedValue": -837.4637039566659,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P101: S 225 N",
             "answer": 225.0,
             "expectedValue": 226.17843419163114,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P101: S slip P n",
             "answer": 3618.8549470660982,
             "expectedValue": 226.17843419163114,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P102: exact at 90 deg",
             "answer": -349.0,
             "expectedValue": -348.9432099819439,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P102: short form offered for the exact at 90 deg",
             "answer": -328.98681336964523,
             "expectedValue": -348.9432099819439,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P102: slip S = P n",
             "answer": -2960.8813203268073,
             "expectedValue": -348.9432099819439,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P103: across at 60 deg",
             "answer": -462.0,
             "expectedValue": -461.55571937888857,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P103: across slip (1 - c) P sin",
             "answer": -153.8519064596295,
             "expectedValue": -461.55571937888857,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P104: share 0.5",
             "answer": 0.5,
             "expectedValue": 0.5,
             "atol": 0.005,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "share of m_R r"
           },
           {
             "case": "P104: share 1 offered",
             "answer": 1.0,
             "expectedValue": 0.5,
             "atol": 0.005,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "share of m_R r"
           },
           {
             "case": "P104: counterweight mass",
             "answer": 0.667,
             "expectedValue": 0.6666666666666667,
             "atol": 0.0005,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "kg"
           },
           {
             "case": "P105: after, secondary force",
             "answer": 3410.0,
             "expectedValue": 3410.9352810164823,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P106: primary force P",
             "answer": 4737.0,
             "expectedValue": 4737.4101125228935,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P106: slip 2 P",
             "answer": 9474.820225045785,
             "expectedValue": 4737.4101125228935,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
           },
           {
             "case": "P106: primary couple",
             "answer": 410.3,
             "expectedValue": 410.2717505590121,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N m"
           },
           {
             "case": "P106: slip full pitch",
             "answer": 820.5435011180242,
             "expectedValue": 410.2717505590121,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N m"
           },
           {
             "case": "P005: secondary at 45 deg is 0",
             "answer": 0.0,
             "expectedValue": 1.087810149478024e-14,
             "atol": 0.05,
-            "rtol": 0.005
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: primary 565 N",
+            "answer": 565.0,
+            "expectedValue": 565.2880001707491,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: short form 565 N, rtol 0.001",
+            "answer": 565.0,
+            "expectedValue": 565.2880001707491,
+            "atol": 0.05,
+            "rtol": 0.001,
+            "unit": "N"
+          },
+          {
+            "case": "P005: exact 568 N, rtol 0.001",
+            "answer": 568.0,
+            "expectedValue": 567.5650583286882,
+            "atol": 0.05,
+            "rtol": 0.001,
+            "unit": "N"
+          },
+          {
+            "case": "P005: exact offered for the short form, rtol 0.001",
+            "answer": 567.5650583286882,
+            "expectedValue": 565.2880001707491,
+            "atol": 0.05,
+            "rtol": 0.001,
+            "unit": "N"
+          },
+          {
+            "case": "P005: short form offered for the exact, rtol 0.001",
+            "answer": 565.2880001707491,
+            "expectedValue": 567.5650583286882,
+            "atol": 0.05,
+            "rtol": 0.001,
+            "unit": "N"
+          },
+          {
+            "case": "P005: outer end +977 N",
+            "answer": 977.0,
+            "expectedValue": 977.0908357078463,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: inner end -622 N",
+            "answer": -622.0,
+            "expectedValue": -621.7850772686295,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: slip inner end +622 N",
+            "answer": 622.0,
+            "expectedValue": -621.7850772686295,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: slip r left in mm",
+            "answer": 799437.9564882378,
+            "expectedValue": 799.4379564882379,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P005: slip speed left in rev/min",
+            "answer": 72900.0,
+            "expectedValue": 799.4379564882379,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P006: counterweight mass 0.750 kg",
+            "answer": 0.75,
+            "expectedValue": 0.75,
+            "atol": 0.0005,
+            "rtol": 0.005,
+            "unit": "kg"
+          },
+          {
+            "case": "P006: along -355 N",
+            "answer": -355.0,
+            "expectedValue": -355.30575843921673,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P006: across -615 N",
+            "answer": -615.0,
+            "expectedValue": -615.4076258385181,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P006: largest 711 N",
+            "answer": 711.0,
+            "expectedValue": 710.6115168784338,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P006: slip across +615 N",
+            "answer": 615.0,
+            "expectedValue": -615.4076258385181,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P006: slip along +355 N",
+            "answer": 355.0,
+            "expectedValue": -355.30575843921673,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P007: twice-a-turn force 5996 N",
+            "answer": 5996.0,
+            "expectedValue": 5995.784673661785,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P007: couple before 1173 N m",
+            "answer": 1173.0,
+            "expectedValue": 1172.5090028494158,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P007: slip twice-a-turn force 0",
+            "answer": 0.0,
+            "expectedValue": 5995.784673661785,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P007: slip couple before 0",
+            "answer": 0.0,
+            "expectedValue": 1172.5090028494158,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P007: slip couple after 1173 N m",
+            "answer": 1173.0,
+            "expectedValue": 0.0,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P008: once-a-turn couple 449 N m",
+            "answer": 449.0,
+            "expectedValue": 449.4301849766072,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P008: slip couple 0",
+            "answer": 0.0,
+            "expectedValue": 449.4301849766072,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P101: slip secondary +113 N",
+            "answer": 113.1,
+            "expectedValue": -113.08921709581551,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P102: apart 2.02 % of P",
+            "answer": 2.02,
+            "expectedValue": 2.0220057259940387,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "% of P"
+          },
+          {
+            "case": "P103: slip across +461.6 N",
+            "answer": 461.6,
+            "expectedValue": -461.55571937888857,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P104: largest 789.6 N",
+            "answer": 789.6,
+            "expectedValue": 789.5683520871486,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P105: slip twice-a-turn force 0",
+            "answer": 0.0,
+            "expectedValue": 3410.9352810164823,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N"
+          },
+          {
+            "case": "P105: slip couple after 512 N m",
+            "answer": 512.0,
+            "expectedValue": 0.0,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
+          },
+          {
+            "case": "P106: slip arms added without direction, 474 N m",
+            "answer": 473.74101125228935,
+            "expectedValue": 410.2717505590121,
+            "atol": 0.05,
+            "rtol": 0.005,
+            "unit": "N m"
           }
         ]
       },
@@ -3183,11 +3578,101 @@
           },
           {
             "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
           }
         ]
       },
       "tolerance": "exact",
-      "source": "d09:L528 to L547, L552"
+      "source": "d09:L528 to L547, L552; d09:L788 to L818"
     },
     {
       "id": "D09-F42",
@@ -3269,7 +3754,7 @@
           "atol": 1.28e-07
         }
       },
-      "source": "d09:L658, d09:L659, d09:L660"
+      "source": "d09:L658, d09:L659, d09:L660, d09:L748, d09:L750"
     }
   ]
 }

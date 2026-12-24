@@ -4,9 +4,9 @@
 Python 3.11 standard library only. It imports the topic's own reference script d09_reference.py
 (nothing else of the repository), with that script's printing captured, checks that the captured
 text is the committed d09_reference_output.txt, and computes every value with the script's own
-functions. Each number's source line (d09:Ln) is found mechanically: the value must be printed, in
-full or rounded to three or more figures, on a line inside the window that SSOT 5.1 cites for the
-fixture, or the run stops. Rule cases (invalid inputs) carry their expected status and code,
+functions. Each number's source line (d09:Ln) is found mechanically: the value must be printed in
+full (reading the printed number gives the same float), on a line of the fixture's window in SSOT 5.1
+or on one of its own lines in section 12 of the output, or the run stops. Rule cases (invalid inputs) carry their expected status and code,
 "by rule (SSOT 2.6)".
 
 Run from this folder:  py -3.11 -B make_fixtures.py
@@ -34,32 +34,33 @@ if _buf.buffer.getvalue().decode("utf-8").splitlines() != LINES:
 RAD, RPM, TWO_PI = R.RAD, R.RPM, 2.0 * math.pi
 RTOL = 1e-9
 ORDERS = (1, 2, 4, 6, 8)
+
+
+def heading(number):
+    return next(k for k, line in enumerate(LINES, 1) if line.startswith(f"{number}. "))
+
+
+SEC12, SEC13, SEC14 = heading(12), heading(13), heading(14)
 TOKEN = re.compile(r"(?<![A-Za-z0-9_.])-?\d+(?:\.\d+)?(?:e[+-]\d+)?(?![A-Za-z0-9_])")
 
 
 # ------------------------------------------------------------------------------------ sources
 class Source:
-    """Collects the output lines on which the values of one fixture are printed."""
+    """Collects the output lines on which the values of one fixture are printed in full."""
 
-    def __init__(self, *windows):
+    def __init__(self, fid, *windows):
         self.rows = [k for lo, hi in windows for k in range(lo, hi + 1)]
+        tag = "  " + fid.split("-")[-1] + " "  # "  F27 ": the fixture's own lines of section 12
+        self.full_rows = [k for k in range(SEC12, SEC13) if LINES[k - 1].startswith(tag)]
         self.used = set()
 
-    def find(self, v, factor=1.0):
-        x = v * factor
-        forms = {R.full(x), R.s6(x)} | {f"{x:.{n}g}" for n in (3, 4, 5, 6, 8)}
-        if x == 0:
-            forms |= {"0", "0.0", "0.0e+00"}
-        for k in self.rows:
-            if forms & set(TOKEN.findall(LINES[k - 1])):
+    def find(self, v, full_first=False):
+        rows = self.full_rows + self.rows if full_first else self.rows + self.full_rows
+        for k in rows:
+            if any(float(t) == v for t in TOKEN.findall(LINES[k - 1])):
                 self.used.add(k)
                 return
-        for k in self.rows:  # printed with fewer trailing digits, e.g. 0.666667 for 2/3
-            for t in TOKEN.findall(LINES[k - 1]):
-                if x != 0 and math.isclose(float(t), x, rel_tol=1e-9):
-                    self.used.add(k)
-                    return
-        raise SystemExit(f"value {v!r} (x {factor}) not printed on lines {self.rows[0]} to {self.rows[-1]}")
+        raise SystemExit(f"value {v!r} not printed in full on the lines of this fixture {rows}")
 
     def text(self, needle):
         for k in self.rows:
@@ -85,14 +86,14 @@ EXACT = "exact"
 class Fixture:
     def __init__(self, fid, purpose, inputs, *windows):
         self.d = {"id": fid, "purpose": purpose, "inputs": inputs, "expected": {}, "tolerance": {}}
-        self.src = Source(*windows)
+        self.src = Source(fid, *windows)
 
-    def put(self, key, value, tolerance, factor=1.0, printed=True):
-        """value: an SI number (printed times factor in the output), or a status, boolean or list."""
+    def put(self, key, value, tolerance, printed=True):
+        """value: an SI number (printed in full in the output), or a status, boolean or list."""
         self.d["expected"][key] = value
         self.d["tolerance"][key] = tolerance
         if printed and isinstance(value, float):
-            self.src.find(value, factor)
+            self.src.find(value, full_first=key.endswith("Rad"))
 
     def done(self, note=None):
         self.d["source"] = note if note else str(self.src)
@@ -118,20 +119,11 @@ def centred(n, pitch):
 
 
 # ------------------------------------------------------------------------------------ extremes
-def smallest_argmax(f, scale):
-    """Largest |f| over a turn and the smallest angle in [0, 2 pi) at which it is reached."""
-    n = 3600
-    h = TWO_PI / n
-    g = [abs(f(h * i)) for i in range(n)]
-    top = max(g)
-    found = []
-    for i in range(n):
-        if g[i] >= g[i - 1] and g[i] >= g[(i + 1) % n] and g[i] >= top - 1e-3 * max(top, scale):
-            t, v = R.golden_max(lambda x: abs(f(x)), (i - 1) * h, (i + 1) * h)
-            found.append((v, t % TWO_PI))
-    best = max(v for v, _ in found)
-    angles = [0.0 if t > TWO_PI - 1e-6 or t < 1e-6 else t for v, t in found if v >= best - 1e-9 * scale]
-    return best, min(angles)
+def largest_abs(f, P):
+    """Largest |f| over a turn and its angle (rad), by the reference script's tie rule: the smallest
+    angle whose value is within 1e-9 * P of the largest (SSOT 2.5)."""
+    t, v = R.turn_max(lambda x: abs(f(x)), P)
+    return v, R.snap(t)
 
 
 # ------------------------------------------------------------------------------------ runs
@@ -169,10 +161,10 @@ def states(fx, e):
 
 def largest(fx, e, m, r, l, w, alphas, zs):
     F = lambda t: math.fsum(R.force_exact(m, r, l, w, t + a * RAD) for a in alphas)
-    v, t = smallest_argmax(F, e["N"] * e["P"])
+    v, t = largest_abs(F, e["P"])
     fx.put("exactLargestForce", v, tol(e["P"]))
     # the angle follows the tie rule of SSOT 2.5 (the smallest), as the reference output does
-    fx.put("exactLargestForceAngleRad", t, EXTREME_ANGLE, factor=1 / RAD)
+    fx.put("exactLargestForceAngleRad", t, EXTREME_ANGLE)
 
 
 def motion(m, w):
@@ -222,10 +214,10 @@ fx.put("forceAtExtendedStop", c["F0"], tol(P))
 fx.put("forceAtFoldedStop", c["F180"], tol(P))
 for k in ORDERS:
     fx.put(f"exactHarmonic{k}", c["H"][k], tol(P))
-gap, gap_t = smallest_argmax(lambda t: R.force_exact(0.8, 0.04, 0.14, 100.0, t)
+gap, gap_t = largest_abs(lambda t: R.force_exact(0.8, 0.04, 0.14, 100.0, t)
                              - P * math.cos(t) - c["S"] * math.cos(2 * t), P)
 fx.put("shortFormLargestError", gap, tol(P))
-fx.put("shortFormLargestErrorAngleRad", gap_t, EXTREME_ANGLE, factor=1 / RAD)
+fx.put("shortFormLargestErrorAngleRad", gap_t, EXTREME_ANGLE)
 fx.put("shortFormLargestErrorPercentOfP", 100 * gap / P, tol(100.0))
 add(fx.done())
 
@@ -288,9 +280,10 @@ for fid, purpose, sets, window in (
         e = engine(0.8, 0.04, 0.14, 100.0, al, zs)
         inputs.append(inp(alphas=al, zs=None if len(al) == 1 else zs))
         F = lambda t: math.fsum(R.force_exact(0.8, 0.04, 0.14, 100.0, t + a * RAD) for a in al)
-        v, t = smallest_argmax(F, e["N"] * e["P"])
+        v, t = largest_abs(F, e["P"])
         probe = Fixture("probe", "", None, window)
         states(probe, e)
+        fx.src.find(t, full_first=True)
         row = dict(amplitude_set(e), **probe.d["expected"], exactLargestForce=v, exactLargestForceAngleRad=t)
         row_t = dict(amplitude_tol(e), **probe.d["tolerance"], exactLargestForce=tol(e["P"]),
                      exactLargestForceAngleRad=EXTREME_ANGLE)
@@ -372,7 +365,7 @@ fx = Fixture("D09-F16", "Property: with half a counterweight the primary left ha
 fx.put("primaryLeftSize", [160.0, 160.0], tol(320.0))
 fx.put("primaryLeftDirectionRad", [0.0, 270 * RAD], ANGLE)
 fx.src.find(160.0)
-fx.src.find(270.0)
+fx.src.find(270 * RAD, full_first=True)
 add(fx.done())
 
 # F17, F18 --------------------------------------------------------------------- short rod, upper
@@ -490,9 +483,9 @@ def with_counterweight(fid, purpose, m, r, l, rpm, share, rc, deg, window, extra
         elif key == "exactLeftLargest":
             def f(t):
                 return math.hypot(R.force_exact(m, r, l, w, t) - share * P * math.cos(t), share * P * math.sin(t))
-            v, t = smallest_argmax(f, P)
+            v, t = largest_abs(f, P)
             fx.put("exactLeftLargestAny", v, tol(P))
-            fx.put("exactLeftLargestAnyAngleRad", t, EXTREME_ANGLE, factor=1 / RAD)
+            fx.put("exactLeftLargestAnyAngleRad", t, EXTREME_ANGLE)
         elif key == "exactAlong":
             fx.put("exactForceLeftAlong", c["cw"][deg]["tot"], tol(P))
     add(fx.done())
@@ -551,7 +544,23 @@ fx.put("forceAtFoldedStop", c["F180"], tol(P))
 add(fx.done())
 
 with_counterweight("D09-F32", "Practice case P006", 2.0, 0.045, 0.180, 1200, 0.5, 0.060, 120, (337, 356), ("exactAlong",))
-engine_case("D09-F33", "Practice case P007", 1.2, 0.045, 0.160, 3000, [0, 180, 180, 0], 0.110, (358, 371))
+w, zs = 3000 * RPM, centred(4, 0.110)
+fx = Fixture("D09-F33", "Practice case P007: the arrangement asked for, and the one it is compared with", None,
+             (358, 371))
+inputs, rows, tols = [], [], []
+for al in ([0, 180, 180, 0], [0, 180, 0, 180]):
+    e = engine(1.2, 0.045, 0.160, w, al, zs)
+    inputs.append(inp(1.2, 0.045, 0.160, w, alphas=al, zs=zs))
+    probe = Fixture("probe", "", None, (358, 371))
+    states(probe, e)
+    rows.append(dict(amplitude_set(e), **probe.d["expected"]))
+    tols.append(dict(amplitude_tol(e), **probe.d["tolerance"]))
+    for v in amplitude_set(e).values():
+        fx.src.find(v)
+fx.d["inputs"] = {"cases": inputs}
+fx.d["expected"] = {"cases": rows}
+fx.d["tolerance"] = {"cases": tols}
+add(fx.done())
 engine_case("D09-F34", "Practice case P008", 1.0, 0.040, 0.150, 1800, [0, 90, 270, 180], 0.100, (373, 386), True)
 
 # F35, F36 ------------------------------------------------------------------------- assessment
@@ -644,20 +653,79 @@ def cases41():
     ]
 
 
+
+
+def more41():
+    """The practice problems and the slips that cases41 does not cover (section 14 of the output).
+    (label, answer, expected, atol, accepted, rtol, unit)"""
+    p5, p6, p7, p8, a1, a2, a3 = R.P005, R.P006, R.P007, R.P008, R.P101, R.P102, R.P103
+    a4, b, f6 = R.P104, R.P105b, R.P106
+    at5, at6 = p5["at"][45], p6["cw"][120]
+    before = engine(1.2, 0.045, 0.160, 3000 * RPM, [0, 180, 0, 180], centred(4, 0.110))
+    apart = 100 * abs(a2["at"][90]["exact"] - a2["at"][90]["short"]) / a2["P"]
+    T, F, rt = True, False, R.RT
+    return [
+        ("P005: primary 565 N", 565.0, at5["pri"], 0.05, T, rt, "N"),
+        ("P005: short form 565 N, rtol 0.001", 565.0, at5["short"], 0.05, T, 0.001, "N"),
+        ("P005: exact 568 N, rtol 0.001", 568.0, at5["exact"], 0.05, T, 0.001, "N"),
+        ("P005: exact offered for the short form, rtol 0.001", at5["exact"], at5["short"], 0.05, F, 0.001, "N"),
+        ("P005: short form offered for the exact, rtol 0.001", at5["short"], at5["exact"], 0.05, F, 0.001, "N"),
+        ("P005: outer end +977 N", 977.0, p5["F0"], 0.05, T, rt, "N"),
+        ("P005: inner end -622 N", -622.0, p5["F180"], 0.05, T, rt, "N"),
+        ("P005: slip inner end +622 N", 622.0, p5["F180"], 0.05, F, rt, "N"),
+        ("P005: slip r left in mm", p5["P"] * 1000, p5["P"], 0.05, F, rt, "N"),
+        ("P005: slip speed left in rev/min", p5["P"] * 900.0 ** 2 / (p5["P"] / (1.8 * 0.050)), p5["P"], 0.05, F, rt, "N"),
+        ("P006: counterweight mass 0.750 kg", 0.75, p6["mcrc"] / 0.060, 0.0005, T, rt, "kg"),
+        ("P006: along -355 N", -355.0, at6["al"], 0.05, T, rt, "N"),
+        ("P006: across -615 N", -615.0, at6["ac"], 0.05, T, rt, "N"),
+        ("P006: largest 711 N", 711.0, p6["pany"], 0.05, T, rt, "N"),
+        ("P006: slip across +615 N", 615.0, at6["ac"], 0.05, F, rt, "N"),
+        ("P006: slip along +355 N", 355.0, at6["al"], 0.05, F, rt, "N"),
+        ("P007: twice-a-turn force 5996 N", 5996.0, p7["A2"], 0.05, T, rt, "N"),
+        ("P007: couple before 1173 N m", 1173.0, before["C1"], 0.05, T, rt, "N m"),
+        ("P007: slip twice-a-turn force 0", 0.0, p7["A2"], 0.05, F, rt, "N"),
+        ("P007: slip couple before 0", 0.0, before["C1"], 0.05, F, rt, "N m"),
+        ("P007: slip couple after 1173 N m", 1173.0, p7["C1"], 0.05, F, rt, "N m"),
+        ("P008: once-a-turn couple 449 N m", 449.0, p8["C1"], 0.05, T, rt, "N m"),
+        ("P008: slip couple 0", 0.0, p8["C1"], 0.05, F, rt, "N m"),
+        ("P101: slip secondary +113 N", 113.1, a1["at"][60]["sec"], 0.05, F, rt, "N"),
+        ("P102: apart 2.02 % of P", 2.02, apart, 0.05, T, rt, "% of P"),
+        ("P103: slip across +461.6 N", 461.6, a3["cw"][60]["ac"], 0.05, F, rt, "N"),
+        ("P104: largest 789.6 N", 789.6, a4["pany"], 0.05, T, rt, "N"),
+        ("P105: slip twice-a-turn force 0", 0.0, b["A2"], 0.05, F, rt, "N"),
+        ("P105: slip couple after 512 N m", 512.0, b["C1"], 0.05, F, rt, "N m"),
+        ("P106: slip arms added without direction, 474 N m", f6["A1"] * 0.100, f6["C1"], 0.05, F, rt, "N m"),
+    ]
+
+
+def unit41(label):
+    if label.startswith("P104: share"):
+        return "share of m_R r"
+    if label.startswith("P104: counterweight mass"):
+        return "kg"
+    if label in ("P106: primary couple", "P106: slip full pitch"):
+        return "N m"
+    return "N"
+
+
+every = [(*case, R.RT, unit41(case[0])) for case in cases41()] + more41()
 rows, inputs = [], []
-src = Source((528, 547))
-for label, answer, expected, atol, want in cases41():
-    assert R.accept(answer, expected, atol) == want, label
-    src.text(label.replace("P101: S slip P n", "P101: S slip P n = 3600 N"))
-    src.text("accepted" if want else "rejected")
-    inputs.append({"case": label, "answer": answer, "expectedValue": expected, "atol": atol, "rtol": R.RT})
+start14 = SEC14 + 2  # the first line under the heading of section 14
+src = Source("D09-F41", (528, 547), (start14, start14 + len(every) - len(cases41()) - 1))
+printed = [LINES[k - 1] for k in src.rows]
+assert len(every) == len(printed)
+for (label, answer, expected, atol, want, rtol, unit), line, k in zip(every, printed, src.rows):
+    shown = "P101: S slip P n = 3620 N" if label == "P101: S slip P n" else label
+    assert line.strip().startswith(shown), (label, line)
+    assert line.strip().endswith("accepted" if want else "rejected"), (label, line)
+    assert R.accept(answer, expected, atol, rtol) == want, label
+    src.used.add(k)
+    inputs.append({"case": label, "answer": answer, "expectedValue": expected, "atol": atol, "rtol": rtol,
+                   "unit": unit})
     rows.append({"accepted": want})
-printed = [LINES[k - 1] for k in range(528, 548)]
-assert len(rows) == len(printed)
-for case, line in zip(inputs, printed):
-    assert line.strip().startswith(case["case"].split(" = ")[0]), (case["case"], line)
 add({"id": "D09-F41", "purpose": "Marking check of the answer rule of SSOT 3.6: printed answers accepted, listed slips rejected",
-     "inputs": {"cases": inputs}, "expected": {"cases": rows}, "tolerance": EXACT, "source": "d09:L528 to L547, L552"})
+     "inputs": {"cases": inputs}, "expected": {"cases": rows}, "tolerance": EXACT,
+     "source": f"d09:L528 to L547, L552; d09:L{start14} to L{start14 + len(every) - len(cases41())}"})
 
 # F42 --------------------------------------------------------------------------- query and seam
 al, zs = [0, 180, 180, 0], centred(4, 0.100)
@@ -684,20 +752,42 @@ add(fx.done())
 ids = [f["id"] for f in FIXTURES]
 FIXTURES.sort(key=lambda f: int(f["id"].split("-F")[1]))
 assert [f["id"] for f in FIXTURES] == [f"D09-F{i}" for i in range(43)], ids
+FORCE = ("primaryAmplitude secondaryAmplitude exactSecondHarmonic forceAtExtendedStop forceAtFoldedStop "
+         "shortFormLargestError exactForce primary secondary shortForm primaryLeftLargestAlong primaryLeftLargestAcross "
+         "primaryLeftLargestAny exactLeftLargestAlong exactLeftLargestAcross exactLeftLargestAny primaryLeftAlong "
+         "primaryLeftAcross firstAlong firstAcross second fourth sixth primaryForce secondaryForce exactLargestForce "
+         "exactFourthOrderForce exactForceLeftAlong primaryLeftSize engineExactForce enginePrimaryForce "
+         "engineSecondaryForce").split() + [f"exactHarmonic{k}" for k in ORDERS]
+UNITS = {k: "N" for k in FORCE}
+UNITS.update({k: "N m" for k in ("primaryCouple", "secondaryCouple", "engineExactCouple")})
+UNITS.update({k: "rad" for k in ("shortFormLargestErrorAngleRad", "exactLargestForceAngleRad",
+                                 "primaryLeftDirectionRad", "exactLeftLargestAnyAngleRad")})
+UNITS.update({k: "% of P" for k in ("shortFormLargestErrorPercentOfP", "apartPercentOfP")})
+UNITS.update({"counterweightMassKg": "kg", "rodToCrankRatio": "ratio, no unit"})
+UNITS.update({k: "none" for k in ("status", "code", "motionState", "accepted", "primaryForceBalanced",
+                                  "primaryCoupleBalanced", "secondaryForceBalanced", "secondaryCoupleBalanced",
+                                  "orderState", "balanceState", "diagnostics")})
+used = set()
+for f in FIXTURES:
+    for row in f["expected"].get("cases", [f["expected"]]):
+        used.update(row)
+assert used == set(UNITS), (sorted(used - set(UNITS)), sorted(set(UNITS) - used))
 doc = {
     "topic": "D09",
     "title": "Reciprocating mass balance",
-    "ssotRevision": "0.3",
+    "ssotRevision": "0.4",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d09-reciprocating-balance",
     "modelVersion": "0.1.0",
     "conventionId": "D-xy-ccw-v1",
     "units": "SI (kg, m, rad, rad/s, N, N m); angles in radians; a key ending in PercentOfP is in percent",
+    "expectedUnits": {k: UNITS[k] for k in sorted(UNITS)},
     "generator": "reference/make_fixtures.py, from reference/d09_reference.py; values computed, never typed",
     "sourceKey": "d09:Ln is line n of reference/d09_reference_output.txt",
     "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1); 'exact' for booleans, "
                     "states, statuses, codes and values that are zero by rule; a tolerance beside a list or under "
-                    "'cases' applies to every number in it",
+                    "'cases' applies to every number in it; angles (keys ending in Rad) are compared modulo 2 pi: "
+                    "the difference actual - expected is first brought into (-pi, pi], so 2 pi - e matches 0",
     "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; a size that is zero in "
                 "exact arithmetic is written 0.0",
     "fixtures": FIXTURES,
