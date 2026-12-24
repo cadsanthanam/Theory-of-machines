@@ -1,8 +1,8 @@
 # V04 Vibration isolation: lesson manuscript
 
-Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v04_reference.py` (output `../reference/v04_reference_output.txt`).
+<!-- Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v04_reference.py` (output `../reference/v04_reference_output.txt`).
 
-How to read this file. Each block starts with a marker line `<!-- block: ID kind: ... -->`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. Upward is positive for the machine and for a moving floor. Phase angles are given to whole degrees in sentences and to one decimal elsewhere.
+How to read this file. Each block starts with a marker comment of the form `block: ID kind: ...`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. Upward is positive for the machine and for a moving floor. Phase angles are given to whole degrees in sentences and to one decimal elsewhere. -->
 
 ---
 
@@ -28,7 +28,7 @@ A machine with a small out-of-balance stands on four mounts on a workshop floor.
 About 50 minutes.
 
 <!-- block: V04-SCOPE kind: scope -->
-The machine here moves only up and down, on ideal spring and damper mounts, on a floor that does not give way. The shaking force keeps the same size at every speed, which is a simplification: a real out-of-balance force grows fast with speed. Only steady running is computed, not the run-up. The numbers belong to this ideal model; they are not measurements. Draft content, faculty review pending.
+The machine here moves only up and down, on ideal spring and damper mounts, on a floor that does not give way. The shaking force keeps the same size at every speed, which is a simplification: a real out-of-balance force grows fast with speed. Only steady running is computed, not the run-up. The numbers belong to this ideal model; they are not measurements.
 
 <!-- block: V04-SYM kind: symbols -->
 | Symbol | Meaning | Unit |

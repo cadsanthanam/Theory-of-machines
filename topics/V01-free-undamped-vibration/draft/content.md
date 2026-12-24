@@ -1,8 +1,8 @@
 # V01 Free undamped vibration: lesson manuscript
 
-Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v01_reference.py` (output `../reference/v01_reference_output.txt`).
+<!-- Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v01_reference.py` (output `../reference/v01_reference_output.txt`).
 
-How to read this file. Each block starts with a marker line `<!-- block: ID kind: ... -->`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. The block kinds follow the implemented topics (G01): overview, scope, symbols, concept (with a quick check), worked, practice, item (assessment), activity, recap, figure. Right is positive; up is positive for the hanging rig; a twist counter-clockwise, seen from the free end of the shaft, is positive.
+How to read this file. Each block starts with a marker comment of the form `block: ID kind: ...`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. The block kinds follow the implemented topics (G01): overview, scope, symbols, concept (with a quick check), worked, practice, item (assessment), activity, recap, figure. Right is positive; up is positive for the hanging rig; a twist counter-clockwise, seen from the free end of the shaft, is positive. -->
 
 ---
 
@@ -30,7 +30,7 @@ About 45 minutes.
 **Before you start.** In Links, joints and constrained motion you saw that a block on a straight guide needs one number to say where it is. Here that number is x, how far the block is from its rest position.
 
 <!-- block: V01-SCOPE kind: scope -->
-This topic uses an ideal spring: it has no mass, and its force grows exactly with its stretch. There is no friction, no air and no damper, so once the block is let go it swings for ever. Real machines slow down; the next topic, Free damped vibration, adds that. The numbers here belong to this ideal model. They are not measurements. Draft content, faculty review pending.
+This topic uses an ideal spring: it has no mass, and its force grows exactly with its stretch. There is no friction, no air and no damper, so once the block is let go it swings for ever. Real machines slow down; the next topic, Free damped vibration, adds that. The numbers here belong to this ideal model. They are not measurements.
 
 <!-- block: V01-SYM kind: symbols -->
 | Symbol | Meaning | Unit |
@@ -474,7 +474,7 @@ Feedback on common slips:
 
 ## 5. Assessment
 
-Questions you have not seen before. Check your answer, ask for a hint if you need one, and try again as often as you like. Right is positive. Draft questions, faculty review pending.
+Questions you have not seen before. Check your answer, ask for a hint if you need one, and try again as often as you like. Right is positive.
 
 <!-- block: V01-P101 kind: item -->
 [LO1; answer rule SSOT 3.6: rtol 0.01, atol 0.001 Hz and 0.0001 s; source v01:L105 to L107]

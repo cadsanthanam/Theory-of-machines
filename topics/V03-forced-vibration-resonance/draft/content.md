@@ -1,8 +1,8 @@
 # V03 Forced vibration and resonance: lesson manuscript
 
-Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v03_reference.py` (output `../reference/v03_reference_output.txt`).
+<!-- Content version 0.3, draft. Phase B of `docs/PARALLEL_AUTHORING.md`, written on the owner's instruction of 24 December 2026 ("resume the task and finish fully"). Not reviewed by faculty; no source was opened (SSOT 1.4). The design, every number and every answer rule are in `../SSOT.md` revision 0.3; every number below is printed by `../reference/v03_reference.py` (output `../reference/v03_reference_output.txt`).
 
-How to read this file. Each block starts with a marker line `<!-- block: ID kind: ... -->`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. Right is positive in every problem. Phase angles are given to whole degrees in sentences and to one decimal in calculations and tables.
+How to read this file. Each block starts with a marker comment of the form `block: ID kind: ...`. The marker and the short lines in square brackets that follow it (`[fields]`, `[answer rule]`, `[source]`) are notes for the people who will move the text into `lesson.ts` and `content.ts`; they are not learner text. Everything else is learner text. Right is positive in every problem. Phase angles are given to whole degrees in sentences and to one decimal in calculations and tables. -->
 
 ---
 
@@ -28,7 +28,7 @@ Some machines shake their own frame badly at one speed, and run smoothly above a
 About 50 minutes.
 
 <!-- block: V03-SCOPE kind: scope -->
-The force here keeps the same size at every speed. The damper pushes back with a force that grows exactly with speed, and there is no dry friction. A real out-of-balance machine pushes harder when it turns faster; that is not this lesson. The numbers belong to this ideal model; they are not measurements. Draft content, faculty review pending.
+The force here keeps the same size at every speed. The damper pushes back with a force that grows exactly with speed, and there is no dry friction. A real out-of-balance machine pushes harder when it turns faster; that is not this lesson. The numbers belong to this ideal model; they are not measurements.
 
 <!-- block: V03-SYM kind: symbols -->
 | Symbol | Meaning | Unit |
