@@ -1,0 +1,68 @@
+{
+  "note": "Written by reference/make_content_reference.py. Do not edit by hand.",
+  "values": {
+    "pair_at_90": 649.352167814933,
+    "pair_at_630": -171.88733853924697,
+    "close_less_one": 247.88605314629717,
+    "bunched_over_even": 2.2154158320835204,
+    "ninety_over_half_turn": 9.83825528906087,
+    "half_turns_close": [
+      -80,
+      -250,
+      830,
+      1000
+    ],
+    "half_turns_bunched": [
+      970,
+      -300,
+      800,
+      780
+    ],
+    "mean_half_turn": [
+      375.0,
+      562.5
+    ],
+    "stored_ends_close": [
+      0,
+      -455,
+      -1080,
+      -625
+    ],
+    "stored_ends_bunched": [
+      0,
+      407.5,
+      -455,
+      -217.5
+    ],
+    "two_tall_triangle": 1260,
+    "two_shallow_triangle": -320,
+    "preset_tall_triangle": 1020,
+    "sin3_at_crossing": -0.3273618495495704,
+    "two_waves_energy_range_J": [
+      -50,
+      110
+    ],
+    "given_angles_deg": [
+      450,
+      630
+    ],
+    "parts_preset": [
+      -19.098593171027442,
+      -31.830988618379067
+    ],
+    "work_one": [
+      940,
+      810
+    ],
+    "swing_one_alone": [
+      1075.6201922839516,
+      906.8196022716057
+    ],
+    "one_over_four_swing": 4.644642857086417,
+    "surviving_energy_amplitudes": [
+      60.0,
+      12.5
+    ],
+    "surviving_energy_at_crossing": 64.42704068819155
+  }
+}
