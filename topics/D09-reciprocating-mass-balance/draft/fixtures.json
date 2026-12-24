@@ -1,0 +1,3275 @@
+{
+  "topic": "D09",
+  "title": "Reciprocating mass balance",
+  "ssotRevision": "0.3",
+  "status": "draft; T0 BLOCKED; not reviewed",
+  "modelId": "d09-reciprocating-balance",
+  "modelVersion": "0.1.0",
+  "conventionId": "D-xy-ccw-v1",
+  "units": "SI (kg, m, rad, rad/s, N, N m); angles in radians; a key ending in PercentOfP is in percent",
+  "generator": "reference/make_fixtures.py, from reference/d09_reference.py; values computed, never typed",
+  "sourceKey": "d09:Ln is line n of reference/d09_reference_output.txt",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1); 'exact' for booleans, states, statuses, codes and values that are zero by rule; a tolerance beside a list or under 'cases' applies to every number in it",
+  "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; a size that is zero in exact arithmetic is written 0.0",
+  "fixtures": [
+    {
+      "id": "D09-F0",
+      "purpose": "Starter hand-check kept: primary 10 N and secondary 2.5 N are the short form; the exact second harmonic is recorded beside it",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 2.0,
+        "crankSpeedRadS": 10.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 10.0,
+        "secondaryAmplitude": 2.5,
+        "exactSecondHarmonic": 2.5402504230697525,
+        "forceAtExtendedStop": 12.5,
+        "forceAtFoldedStop": -7.5
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 1e-08
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 1e-08
+        },
+        "exactSecondHarmonic": {
+          "rtol": 1e-09,
+          "atol": 1e-08
+        },
+        "forceAtExtendedStop": {
+          "rtol": 1e-09,
+          "atol": 1e-08
+        },
+        "forceAtFoldedStop": {
+          "rtol": 1e-09,
+          "atol": 1e-08
+        }
+      },
+      "source": "d09:L157, d09:L161, d09:L162, d09:L163, d09:L164"
+    },
+    {
+      "id": "D09-F1",
+      "purpose": "Ordinary nominal case: the preset cylinder",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "motionState": "running",
+        "rodToCrankRatio": 3.5000000000000004,
+        "primaryAmplitude": 320.0,
+        "secondaryAmplitude": 91.42857142857142,
+        "forceAtExtendedStop": 411.4285714285714,
+        "forceAtFoldedStop": -228.57142857142864,
+        "exactHarmonic1": 320.0,
+        "exactHarmonic2": 93.36945274371813,
+        "exactHarmonic4": -1.9873716468048648,
+        "exactHarmonic6": 0.04759027214211431,
+        "exactHarmonic8": -0.0011255561764732587,
+        "shortFormLargestError": 3.9769956114196248,
+        "shortFormLargestErrorAngleRad": 1.570796352983594,
+        "shortFormLargestErrorPercentOfP": 1.2428111285686327
+      },
+      "tolerance": {
+        "status": "exact",
+        "motionState": "exact",
+        "rodToCrankRatio": {
+          "rtol": 1e-09,
+          "atol": 3.5000000000000007e-09
+        },
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "forceAtExtendedStop": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "forceAtFoldedStop": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactHarmonic1": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactHarmonic2": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactHarmonic4": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactHarmonic6": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactHarmonic8": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "shortFormLargestError": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "shortFormLargestErrorAngleRad": {
+          "rtol": 0.0,
+          "atol": 1e-06
+        },
+        "shortFormLargestErrorPercentOfP": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000001e-07
+        }
+      },
+      "source": "d09:L8, d09:L10, d09:L11, d09:L12, d09:L13, d09:L14, d09:L17"
+    },
+    {
+      "id": "D09-F2",
+      "purpose": "Activity A001 cursor values of the preset",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {},
+        "query": {
+          "thetaRad": [
+            0.0,
+            0.5235987755982988,
+            1.0471975511965976,
+            1.5707963267948966,
+            2.0943951023931953,
+            2.6179938779914944,
+            3.141592653589793,
+            4.71238898038469
+          ]
+        }
+      },
+      "expected": {
+        "exactForce": [
+          411.4285714285714,
+          324.75952641916456,
+          114.35709879031018,
+          -95.405567039991,
+          -205.64290120968985,
+          -229.49673200287626,
+          -228.57142857142864,
+          -95.40556703999107
+        ],
+        "primary": [
+          320.0,
+          277.1281292110204,
+          160.00000000000003,
+          0.0,
+          -159.99999999999994,
+          -277.1281292110204,
+          -320.0,
+          0.0
+        ],
+        "secondary": [
+          91.42857142857143,
+          45.71428571428572,
+          -45.714285714285694,
+          -91.42857142857143,
+          -45.71428571428576,
+          45.71428571428572,
+          91.42857142857143,
+          -91.42857142857143
+        ]
+      },
+      "tolerance": {
+        "exactForce": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "primary": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "secondary": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        }
+      },
+      "source": "d09:L18, d09:L20, d09:L22, d09:L24, d09:L26, d09:L28, d09:L30"
+    },
+    {
+      "id": "D09-F3",
+      "purpose": "Activity A002: the largest force left for four counterweight shares",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.0
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.5
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.6666666666666666
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 1.0
+            },
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryLeftLargestAlong": 320.0,
+            "primaryLeftLargestAcross": 0.0,
+            "primaryLeftLargestAny": 320.0,
+            "exactLeftLargestAlong": 411.42857142857133,
+            "exactLeftLargestAcross": 0.0,
+            "exactLeftLargestAny": 411.42857142857133
+          },
+          {
+            "primaryLeftLargestAlong": 160.0,
+            "primaryLeftLargestAcross": 160.0,
+            "primaryLeftLargestAny": 160.0,
+            "exactLeftLargestAlong": 251.42857142857136,
+            "exactLeftLargestAcross": 159.99999999999997,
+            "exactLeftLargestAny": 251.42857142857136
+          },
+          {
+            "primaryLeftLargestAlong": 106.66666666666669,
+            "primaryLeftLargestAcross": 213.33333333333331,
+            "primaryLeftLargestAny": 213.33333333333331,
+            "exactLeftLargestAlong": 198.09523809523805,
+            "exactLeftLargestAcross": 213.3333333333333,
+            "exactLeftLargestAny": 236.5251172311056
+          },
+          {
+            "primaryLeftLargestAlong": 0.0,
+            "primaryLeftLargestAcross": 320.0,
+            "primaryLeftLargestAny": 320.0,
+            "exactLeftLargestAlong": 95.40556703999101,
+            "exactLeftLargestAcross": 319.99999999999994,
+            "exactLeftLargestAny": 333.9194846399685
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        }
+      },
+      "source": "d09:L51, d09:L52, d09:L53, d09:L54, d09:L55, d09:L56, d09:L58"
+    },
+    {
+      "id": "D09-F4",
+      "purpose": "The counterweight leaves the secondary and higher harmonics untouched",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.0
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.5
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.6666666666666666
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 1.0
+            },
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "firstAlong": 320.0,
+            "firstAcross": 0.0,
+            "second": 93.36945274371813,
+            "fourth": 1.9873716468048648,
+            "sixth": 0.04759027214211431
+          },
+          {
+            "firstAlong": 160.0,
+            "firstAcross": 160.0,
+            "second": 93.36945274371813,
+            "fourth": 1.9873716468048648,
+            "sixth": 0.04759027214211431
+          },
+          {
+            "firstAlong": 106.66666666666669,
+            "firstAcross": 213.33333333333331,
+            "second": 93.36945274371813,
+            "fourth": 1.9873716468048648,
+            "sixth": 0.04759027214211431
+          },
+          {
+            "firstAlong": 0.0,
+            "firstAcross": 320.0,
+            "second": 93.36945274371813,
+            "fourth": 1.9873716468048648,
+            "sixth": 0.04759027214211431
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        }
+      },
+      "source": "d09:L63, d09:L64, d09:L65"
+    },
+    {
+      "id": "D09-F5",
+      "purpose": "Activity A003: one and two cylinders",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.05
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryForce": 320.0,
+            "primaryCouple": 0.0,
+            "secondaryForce": 91.42857142857143,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": false,
+            "primaryCoupleBalanced": true,
+            "secondaryForceBalanced": false,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "couple-balanced-only",
+              "2": "couple-balanced-only"
+            },
+            "balanceState": "neither-balanced",
+            "exactLargestForce": 411.42857142857133,
+            "exactLargestForceAngleRad": 0.0
+          },
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 32.0,
+            "secondaryForce": 182.85714285714286,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": false,
+            "secondaryForceBalanced": false,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "force-balanced-only",
+              "2": "couple-balanced-only"
+            },
+            "balanceState": "neither-balanced",
+            "exactLargestForce": 190.8111340799822,
+            "exactLargestForceAngleRad": 1.570796338718662
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "primaryCouple": "exact",
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "secondaryCouple": "exact",
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact",
+            "exactLargestForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "exactLargestForceAngleRad": {
+              "rtol": 0.0,
+              "atol": 1e-06
+            }
+          },
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 6.4e-07
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 3.2e-08
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 6.4e-07
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 3.2e-08
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact",
+            "exactLargestForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "exactLargestForceAngleRad": {
+              "rtol": 0.0,
+              "atol": 1e-06
+            }
+          }
+        ]
+      },
+      "source": "d09:L70, d09:L71, d09:L80, d09:L90, d09:L91, d09:L95"
+    },
+    {
+      "id": "D09-F6",
+      "purpose": "Activity A003: three cylinders",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.1
+              },
+              {
+                "crankAngleRad": 2.0943951023931953,
+                "axialM": 0.0
+              },
+              {
+                "crankAngleRad": 4.1887902047863905,
+                "axialM": 0.1
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 55.425625842204084,
+            "secondaryForce": 0.0,
+            "secondaryCouple": 15.83589309777259,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": false,
+            "secondaryForceBalanced": true,
+            "secondaryCoupleBalanced": false,
+            "orderState": {
+              "1": "force-balanced-only",
+              "2": "force-balanced-only"
+            },
+            "balanceState": "neither-balanced",
+            "exactLargestForce": 0.14277262370305266,
+            "exactLargestForceAngleRad": 0.5235988102033935
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 9.600000000000001e-07
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 6.4e-08
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 9.600000000000001e-07
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 6.4e-08
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact",
+            "exactLargestForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "exactLargestForceAngleRad": {
+              "rtol": 0.0,
+              "atol": 1e-06
+            }
+          }
+        ]
+      },
+      "source": "d09:L100, d09:L105, d09:L107, d09:L110"
+    },
+    {
+      "id": "D09-F7",
+      "purpose": "Activity A003: four cylinders",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.15
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.05
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.15
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 0.0,
+            "secondaryForce": 365.7142857142857,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": true,
+            "secondaryForceBalanced": false,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "fully-balanced",
+              "2": "couple-balanced-only"
+            },
+            "balanceState": "primary-balanced-only",
+            "exactLargestForce": 381.6222681599644,
+            "exactLargestForceAngleRad": 1.570796338718662
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.28e-06
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.28e-07
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.28e-06
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.28e-07
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact",
+            "exactLargestForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "exactLargestForceAngleRad": {
+              "rtol": 0.0,
+              "atol": 1e-06
+            }
+          }
+        ]
+      },
+      "source": "d09:L115, d09:L121, d09:L125"
+    },
+    {
+      "id": "D09-F8",
+      "purpose": "Activity A003: six cylinders; both orders balanced, exact force left",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.25
+              },
+              {
+                "crankAngleRad": 4.1887902047863905,
+                "axialM": -0.15
+              },
+              {
+                "crankAngleRad": 2.0943951023931953,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 2.0943951023931953,
+                "axialM": 0.05
+              },
+              {
+                "crankAngleRad": 4.1887902047863905,
+                "axialM": 0.15
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.25
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 0.0,
+            "secondaryForce": 0.0,
+            "secondaryCouple": 0.0,
+            "primaryForceBalanced": true,
+            "primaryCoupleBalanced": true,
+            "secondaryForceBalanced": true,
+            "secondaryCoupleBalanced": true,
+            "orderState": {
+              "1": "fully-balanced",
+              "2": "fully-balanced"
+            },
+            "balanceState": "primary-and-secondary-balanced",
+            "exactLargestForce": 0.2855452474061053,
+            "exactLargestForceAngleRad": 0.5235988102033935
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.9200000000000003e-06
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.8800000000000004e-07
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.9200000000000003e-06
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 2.8800000000000004e-07
+            },
+            "primaryForceBalanced": "exact",
+            "primaryCoupleBalanced": "exact",
+            "secondaryForceBalanced": "exact",
+            "secondaryCoupleBalanced": "exact",
+            "orderState": "exact",
+            "balanceState": "exact",
+            "exactLargestForce": {
+              "rtol": 1e-09,
+              "atol": 3.2e-07
+            },
+            "exactLargestForceAngleRad": {
+              "rtol": 0.0,
+              "atol": 1e-06
+            }
+          }
+        ]
+      },
+      "source": "d09:L130, d09:L140"
+    },
+    {
+      "id": "D09-F9",
+      "purpose": "Property: forces scale with the speed squared and with the mass",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 200.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 1.6,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryAmplitude": 1280.0,
+            "secondaryAmplitude": 365.71428571428567,
+            "forceAtExtendedStop": 1645.7142857142856
+          },
+          {
+            "forceAtExtendedStop": 822.8571428571428
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        }
+      },
+      "source": "d09:L151, d09:L152"
+    },
+    {
+      "id": "D09-F10",
+      "purpose": "Zero reciprocating mass",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "motionState": "no-reciprocating-mass",
+        "primaryAmplitude": 0.0,
+        "secondaryAmplitude": 0.0,
+        "forceAtExtendedStop": 0.0,
+        "forceAtFoldedStop": 0.0
+      },
+      "tolerance": {
+        "status": "exact",
+        "motionState": "exact",
+        "primaryAmplitude": "exact",
+        "secondaryAmplitude": "exact",
+        "forceAtExtendedStop": "exact",
+        "forceAtFoldedStop": "exact"
+      },
+      "source": "d09:L182"
+    },
+    {
+      "id": "D09-F11",
+      "purpose": "Crank at rest",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 0.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "motionState": "at-rest",
+        "primaryAmplitude": 0.0,
+        "secondaryAmplitude": 0.0,
+        "forceAtExtendedStop": 0.0,
+        "forceAtFoldedStop": 0.0
+      },
+      "tolerance": {
+        "status": "exact",
+        "motionState": "exact",
+        "primaryAmplitude": "exact",
+        "secondaryAmplitude": "exact",
+        "forceAtExtendedStop": "exact",
+        "forceAtFoldedStop": "exact"
+      },
+      "source": "d09:L183"
+    },
+    {
+      "id": "D09-F12",
+      "purpose": "A single cylinder has no couple about itself",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "primaryCouple": 0.0,
+        "secondaryCouple": 0.0
+      },
+      "tolerance": {
+        "primaryCouple": "exact",
+        "secondaryCouple": "exact"
+      },
+      "source": "d09:L184"
+    },
+    {
+      "id": "D09-F13",
+      "purpose": "Property: turning every crank by the same angle changes no amplitude",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.6457718232379019,
+            "axialM": -0.15
+          },
+          {
+            "crankAngleRad": 3.7873644768276953,
+            "axialM": -0.05
+          },
+          {
+            "crankAngleRad": 3.7873644768276953,
+            "axialM": 0.05
+          },
+          {
+            "crankAngleRad": 0.6457718232379019,
+            "axialM": 0.15
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "primaryForce": 0.0,
+        "primaryCouple": 0.0,
+        "secondaryForce": 365.7142857142857,
+        "secondaryCouple": 0.0
+      },
+      "tolerance": {
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 1.28e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 1.28e-07
+        }
+      },
+      "source": "d09:L115, d09:L121, d09:L185"
+    },
+    {
+      "id": "D09-F14",
+      "purpose": "Property: the engine turned end for end keeps its amplitudes",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 4.1887902047863905,
+            "axialM": -0.1
+          },
+          {
+            "crankAngleRad": 2.0943951023931953,
+            "axialM": 0.0
+          },
+          {
+            "crankAngleRad": 0.0,
+            "axialM": 0.1
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "primaryForce": 0.0,
+        "primaryCouple": 55.425625842204084,
+        "secondaryForce": 0.0,
+        "secondaryCouple": 15.83589309777259
+      },
+      "tolerance": {
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 6.4e-08
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 6.4e-08
+        }
+      },
+      "source": "d09:L100, d09:L105, d09:L107, d09:L186"
+    },
+    {
+      "id": "D09-F15",
+      "purpose": "A couple depends on the plane only when the force of that order is not zero",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.06
+              },
+              {
+                "crankAngleRad": 1.5707963267948966,
+                "axialM": 0.06
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.0
+              },
+              {
+                "crankAngleRad": 1.5707963267948966,
+                "axialM": 0.12
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.12
+              },
+              {
+                "crankAngleRad": 1.5707963267948966,
+                "axialM": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.15
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.25
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.35
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.45
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryCouple": 27.15290039756342
+          },
+          {
+            "primaryCouple": 38.4
+          },
+          {
+            "primaryCouple": 38.4
+          },
+          {
+            "primaryCouple": 0.0
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 3.84e-08
+        }
+      },
+      "source": "d09:L187, d09:L188"
+    },
+    {
+      "id": "D09-F16",
+      "purpose": "Property: with half a counterweight the primary left has a constant size and turns the opposite way",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "counterweight": {
+          "share": 0.5
+        },
+        "solverConfig": {},
+        "query": {
+          "thetaRad": [
+            0.0,
+            1.5707963267948966
+          ]
+        }
+      },
+      "expected": {
+        "primaryLeftSize": [
+          160.0,
+          160.0
+        ],
+        "primaryLeftDirectionRad": [
+          0.0,
+          4.71238898038469
+        ]
+      },
+      "tolerance": {
+        "primaryLeftSize": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "primaryLeftDirectionRad": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": "d09:L59, d09:L60"
+    },
+    {
+      "id": "D09-F17",
+      "purpose": "Lower end of l/r: a short rod, the short form is poor",
+      "inputs": {
+        "crankRadiusM": 0.12,
+        "rodLengthM": 0.15,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 960.0,
+        "secondaryAmplitude": 768.0,
+        "exactSecondHarmonic": 952.4402294822064,
+        "shortFormLargestError": 512.0,
+        "shortFormLargestErrorPercentOfP": 53.333333333333336,
+        "diagnostics": [
+          "d09.short-form-poor"
+        ]
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "exactSecondHarmonic": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "shortFormLargestError": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-07
+        },
+        "shortFormLargestErrorPercentOfP": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000001e-07
+        },
+        "diagnostics": "exact"
+      },
+      "source": "d09:L195, d09:L196, d09:L199, d09:L202"
+    },
+    {
+      "id": "D09-F18",
+      "purpose": "Upper end of the domain",
+      "inputs": {
+        "crankRadiusM": 0.12,
+        "rodLengthM": 0.3,
+        "reciprocatingMassKg": 50.0,
+        "crankSpeedRadS": 1000.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 6000000.0,
+        "secondaryAmplitude": 2400000.0,
+        "forceAtExtendedStop": 8400000.0,
+        "shortFormLargestErrorPercentOfP": 3.6435780471984764
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 0.006
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 0.006
+        },
+        "forceAtExtendedStop": {
+          "rtol": 1e-09,
+          "atol": 0.006
+        },
+        "shortFormLargestErrorPercentOfP": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000001e-07
+        }
+      },
+      "source": "d09:L209, d09:L210, d09:L211, d09:L216"
+    },
+    {
+      "id": "D09-F19",
+      "purpose": "Most cylinders; both orders balanced, an exact fourth-order force left",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.35
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": -0.25
+          },
+          {
+            "crankAngleRad": 1.5707963267948966,
+            "axialM": -0.15
+          },
+          {
+            "crankAngleRad": 4.71238898038469,
+            "axialM": -0.05
+          },
+          {
+            "crankAngleRad": 4.71238898038469,
+            "axialM": 0.05
+          },
+          {
+            "crankAngleRad": 1.5707963267948966,
+            "axialM": 0.15
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": 0.25
+          },
+          {
+            "crankAngleRad": 0.0,
+            "axialM": 0.35
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 0.0,
+        "primaryCouple": 0.0,
+        "secondaryForce": 0.0,
+        "secondaryCouple": 0.0,
+        "primaryForceBalanced": true,
+        "primaryCoupleBalanced": true,
+        "secondaryForceBalanced": true,
+        "secondaryCoupleBalanced": true,
+        "orderState": {
+          "1": "fully-balanced",
+          "2": "fully-balanced"
+        },
+        "balanceState": "primary-and-secondary-balanced",
+        "exactFourthOrderForce": 15.898973174438918,
+        "exactLargestForce": 15.907982445678812,
+        "exactLargestForceAngleRad": 0.0
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.56e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.12e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.56e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.12e-07
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact",
+        "exactFourthOrderForce": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactLargestForce": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        },
+        "exactLargestForceAngleRad": {
+          "rtol": 0.0,
+          "atol": 1e-06
+        }
+      },
+      "source": "d09:L220, d09:L229, d09:L231"
+    },
+    {
+      "id": "D09-F20",
+      "purpose": "Grid convergence of the exact harmonics (trapezoid rule against the series route)",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.12,
+            "rodLengthM": 0.15,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          }
+        ],
+        "gridPoints": [
+          360,
+          720,
+          4096
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "exactHarmonic1": 320.0,
+            "exactHarmonic2": 93.36945274371813,
+            "exactHarmonic4": -1.9873716468048648,
+            "exactHarmonic6": 0.04759027214211431,
+            "exactHarmonic8": -0.0011255561764732587
+          },
+          {
+            "exactHarmonic1": 960.0,
+            "exactHarmonic2": 952.4402294822064,
+            "exactHarmonic4": -236.2125535116969,
+            "exactHarmonic6": 66.16687235464956,
+            "exactHarmonic8": -18.334915326342472
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 3.2e-07
+        }
+      },
+      "source": "d09:L14, d09:L199, d09:L236"
+    },
+    {
+      "id": "D09-F21",
+      "purpose": "The short form against the rod-to-crank ratio",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.1,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.2,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "shortFormLargestErrorPercentOfP": 3.6435780471984813
+          },
+          {
+            "shortFormLargestErrorPercentOfP": 1.2428111285686327
+          },
+          {
+            "shortFormLargestErrorPercentOfP": 0.41241452319314753
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000001e-07
+        }
+      },
+      "source": "d09:L241, d09:L242, d09:L243"
+    },
+    {
+      "id": "D09-F22",
+      "purpose": "Cross-field: the rod is not longer than the crank",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.04,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.05,
+            "rodLengthM": 0.045,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d09.rod-not-longer-than-crank"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.rod-not-longer-than-crank"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D09-F23",
+      "purpose": "Single-field domains",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.0199,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.1201,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.3001,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": -0.1,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 50.1,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": -1.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 1000.1,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.speed-negative"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D09-F24",
+      "purpose": "Counterweight inputs",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": -0.1
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 1.1
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.05
+              }
+            ],
+            "counterweight": {
+              "share": 0.5
+            },
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.5,
+              "radiusM": 0.0
+            },
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.counterweight-one-cylinder-only"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D09-F25",
+      "purpose": "Engine inputs",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.4
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.3
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.2
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.1
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.0
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.1
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.2
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.3
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.4
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 6.283185307179586,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.05
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 3.001
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.05
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.05
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d09.cylinder-count"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.cylinder-count"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.cylinder-order"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D09-F26",
+      "purpose": "Non-finite value, unknown key, and a query outside one turn",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": "NaN",
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {},
+            "gasLoad": 0.0
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {},
+            "query": {
+              "thetaRad": -0.01
+            }
+          },
+          {
+            "crankRadiusM": 0.04,
+            "rodLengthM": 0.14,
+            "reciprocatingMassKg": 0.8,
+            "crankSpeedRadS": 100.0,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "solverConfig": {},
+            "query": {
+              "thetaRad": 6.293185307179586
+            }
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d09.not-valid"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d09.not-valid"
+          },
+          {
+            "status": "unsupported",
+            "code": "d09.crank-angle-out-of-range"
+          },
+          {
+            "status": "unsupported",
+            "code": "d09.crank-angle-out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D09-F27",
+      "purpose": "Worked case P001",
+      "inputs": {
+        "crankRadiusM": 0.06,
+        "rodLengthM": 0.24,
+        "reciprocatingMassKg": 2.4,
+        "crankSpeedRadS": 62.83185307179586,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "counterweight": {
+          "share": 0.6666666666666666,
+          "radiusM": 0.08
+        },
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 0.5235987755982988
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 568.4892135027469,
+        "secondaryAmplitude": 142.12230337568673,
+        "counterweightMassKg": 1.1999999999999997,
+        "primaryLeftAlong": 164.1087002236048,
+        "primaryLeftAcross": -189.4964045009156,
+        "primaryLeftLargestAny": 378.99280900183123,
+        "exactForce": 565.6543166842972,
+        "shortForm": 563.3872523586577,
+        "exactLeftLargestAny": 410.89690968957285,
+        "exactLeftLargestAnyAngleRad": 1.6991490208489886
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "counterweightMassKg": {
+          "rtol": 1e-09,
+          "atol": 1.8e-09
+        },
+        "primaryLeftAlong": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "primaryLeftAcross": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "primaryLeftLargestAny": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "exactForce": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "shortForm": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "exactLeftLargestAny": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-07
+        },
+        "exactLeftLargestAnyAngleRad": {
+          "rtol": 0.0,
+          "atol": 1e-06
+        }
+      },
+      "source": "d09:L251, d09:L252, d09:L259, d09:L262, d09:L263, d09:L264, d09:L266"
+    },
+    {
+      "id": "D09-F28",
+      "purpose": "Worked case P002",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.05,
+            "rodLengthM": 0.2,
+            "reciprocatingMassKg": 1.6,
+            "crankSpeedRadS": 157.07963267948966,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.6,
+              "radiusM": 0.08
+            },
+            "solverConfig": {},
+            "query": {
+              "thetaRad": 0.7853981633974483
+            }
+          },
+          {
+            "crankRadiusM": 0.05,
+            "rodLengthM": 0.2,
+            "reciprocatingMassKg": 1.6,
+            "crankSpeedRadS": 157.07963267948966,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0
+              }
+            ],
+            "counterweight": {
+              "share": 0.5
+            },
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryAmplitude": 1973.9208802178723,
+            "counterweightMassKg": 0.6,
+            "primaryLeftAlong": 558.3091359711105,
+            "primaryLeftAcross": -837.4637039566659,
+            "primaryLeftLargestAny": 1184.3525281307234
+          },
+          {
+            "primaryLeftLargestAny": 986.9604401089362
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": {
+          "rtol": 1e-09,
+          "atol": 1.9739208802178723e-06
+        }
+      },
+      "source": "d09:L269, d09:L272, d09:L284, d09:L287, d09:L291"
+    },
+    {
+      "id": "D09-F29",
+      "purpose": "Worked case P003",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 1.5,
+        "crankSpeedRadS": 125.66370614359172,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.06
+          },
+          {
+            "crankAngleRad": 1.5707963267948966,
+            "axialM": 0.06
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 1674.9274079133313,
+        "primaryCouple": 100.49564447479986,
+        "secondaryForce": 0.0,
+        "secondaryCouple": 35.530575843921696,
+        "primaryForceBalanced": false,
+        "primaryCoupleBalanced": false,
+        "secondaryForceBalanced": true,
+        "secondaryCoupleBalanced": false,
+        "orderState": {
+          "1": "unbalanced",
+          "2": "force-balanced-only"
+        },
+        "balanceState": "neither-balanced"
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.3687050562614465e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 1.421223033756868e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.3687050562614465e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 1.421223033756868e-07
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact"
+      },
+      "source": "d09:L293, d09:L298, d09:L299, d09:L301"
+    },
+    {
+      "id": "D09-F30",
+      "purpose": "Worked case P004",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.16,
+        "reciprocatingMassKg": 1.0,
+        "crankSpeedRadS": 209.43951023931953,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.15
+          },
+          {
+            "crankAngleRad": 2.0943951023931953,
+            "axialM": 0.0
+          },
+          {
+            "crankAngleRad": 4.1887902047863905,
+            "axialM": 0.15
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 0.0,
+        "primaryCouple": 455.8575006211245,
+        "secondaryForce": 0.0,
+        "secondaryCouple": 113.96437515528106,
+        "primaryForceBalanced": true,
+        "primaryCoupleBalanced": false,
+        "secondaryForceBalanced": true,
+        "secondaryCoupleBalanced": false,
+        "orderState": {
+          "1": "force-balanced-only",
+          "2": "force-balanced-only"
+        },
+        "balanceState": "neither-balanced",
+        "exactLargestForce": 0.39151769346068477,
+        "exactLargestForceAngleRad": 0.0
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 5.263789013914324e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.263789013914324e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 5.263789013914324e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.263789013914324e-07
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact",
+        "exactLargestForce": {
+          "rtol": 1e-09,
+          "atol": 1.7545963379714414e-06
+        },
+        "exactLargestForceAngleRad": {
+          "rtol": 0.0,
+          "atol": 1e-06
+        }
+      },
+      "source": "d09:L308, d09:L314, d09:L316, d09:L319"
+    },
+    {
+      "id": "D09-F31",
+      "purpose": "Practice case P005",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.225,
+        "reciprocatingMassKg": 1.8,
+        "crankSpeedRadS": 94.24777960769379,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 0.7853981633974483
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 799.4379564882379,
+        "secondaryAmplitude": 177.65287921960842,
+        "primary": 565.2880001707491,
+        "secondary": 0.0,
+        "exactForce": 567.5650583286882,
+        "forceAtExtendedStop": 977.0908357078463,
+        "forceAtFoldedStop": -621.7850772686295
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "primary": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "secondary": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "exactForce": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "forceAtExtendedStop": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        },
+        "forceAtFoldedStop": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882379e-07
+        }
+      },
+      "source": "d09:L326, d09:L327, d09:L328, d09:L329, d09:L334"
+    },
+    {
+      "id": "D09-F32",
+      "purpose": "Practice case P006",
+      "inputs": {
+        "crankRadiusM": 0.045,
+        "rodLengthM": 0.18,
+        "reciprocatingMassKg": 2.0,
+        "crankSpeedRadS": 125.66370614359172,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "counterweight": {
+          "share": 0.5,
+          "radiusM": 0.06
+        },
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 2.0943951023931953
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "primaryAmplitude": 1421.2230337568676,
+        "secondaryAmplitude": 355.3057584392169,
+        "counterweightMassKg": 0.75,
+        "primaryLeftAlong": -355.30575843921673,
+        "primaryLeftAcross": -615.4076258385181,
+        "primaryLeftLargestAny": 710.6115168784338,
+        "exactForceLeftAlong": -532.8000747407605
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        },
+        "counterweightMassKg": {
+          "rtol": 1e-09,
+          "atol": 1.5000000000000002e-09
+        },
+        "primaryLeftAlong": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        },
+        "primaryLeftAcross": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        },
+        "primaryLeftLargestAny": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        },
+        "exactForceLeftAlong": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568676e-06
+        }
+      },
+      "source": "d09:L340, d09:L341, d09:L351, d09:L352, d09:L355, d09:L356"
+    },
+    {
+      "id": "D09-F33",
+      "purpose": "Practice case P007",
+      "inputs": {
+        "crankRadiusM": 0.045,
+        "rodLengthM": 0.16,
+        "reciprocatingMassKg": 1.2,
+        "crankSpeedRadS": 314.1592653589793,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.165
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": -0.055
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": 0.055
+          },
+          {
+            "crankAngleRad": 0.0,
+            "axialM": 0.165
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 0.0,
+        "primaryCouple": 0.0,
+        "secondaryForce": 5995.784673661785,
+        "secondaryCouple": 0.0,
+        "primaryForceBalanced": true,
+        "primaryCoupleBalanced": true,
+        "secondaryForceBalanced": false,
+        "secondaryCoupleBalanced": true,
+        "orderState": {
+          "1": "fully-balanced",
+          "2": "couple-balanced-only"
+        },
+        "balanceState": "primary-balanced-only"
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.1318345506353015e-05
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 2.345018005698832e-06
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 2.1318345506353015e-05
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 2.345018005698832e-06
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact"
+      },
+      "source": "d09:L358, d09:L365"
+    },
+    {
+      "id": "D09-F34",
+      "purpose": "Practice case P008",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.15,
+        "reciprocatingMassKg": 1.0,
+        "crankSpeedRadS": 188.49555921538757,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.15
+          },
+          {
+            "crankAngleRad": 1.5707963267948966,
+            "axialM": -0.05
+          },
+          {
+            "crankAngleRad": 4.71238898038469,
+            "axialM": 0.05
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": 0.15
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 0.0,
+        "primaryCouple": 449.4301849766072,
+        "secondaryForce": 0.0,
+        "secondaryCouple": 0.0,
+        "primaryForceBalanced": true,
+        "primaryCoupleBalanced": false,
+        "secondaryForceBalanced": true,
+        "secondaryCoupleBalanced": true,
+        "orderState": {
+          "1": "force-balanced-only",
+          "2": "fully-balanced"
+        },
+        "balanceState": "secondary-balanced-only",
+        "exactLargestForce": 28.4788050597366,
+        "exactLargestForceAngleRad": 0.0
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.684892135027471e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 5.68489213502747e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 5.684892135027471e-07
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact",
+        "exactLargestForce": {
+          "rtol": 1e-09,
+          "atol": 1.4212230337568674e-06
+        },
+        "exactLargestForceAngleRad": {
+          "rtol": 0.0,
+          "atol": 1e-06
+        }
+      },
+      "source": "d09:L373, d09:L379, d09:L384"
+    },
+    {
+      "id": "D09-F35",
+      "purpose": "Assessment item P101",
+      "inputs": {
+        "crankRadiusM": 0.055,
+        "rodLengthM": 0.22,
+        "reciprocatingMassKg": 1.5,
+        "crankSpeedRadS": 104.71975511965977,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 1.0471975511965976
+        }
+      },
+      "expected": {
+        "primaryAmplitude": 904.7137367665246,
+        "secondaryAmplitude": 226.17843419163114,
+        "primary": 452.3568683832624,
+        "secondary": -113.08921709581551,
+        "shortForm": 339.2676512874469
+      },
+      "tolerance": {
+        "primaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 9.047137367665246e-07
+        },
+        "secondaryAmplitude": {
+          "rtol": 1e-09,
+          "atol": 9.047137367665246e-07
+        },
+        "primary": {
+          "rtol": 1e-09,
+          "atol": 9.047137367665246e-07
+        },
+        "secondary": {
+          "rtol": 1e-09,
+          "atol": 9.047137367665246e-07
+        },
+        "shortForm": {
+          "rtol": 1e-09,
+          "atol": 9.047137367665246e-07
+        }
+      },
+      "source": "d09:L412, d09:L413, d09:L420"
+    },
+    {
+      "id": "D09-F36",
+      "purpose": "Assessment item P102",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.12,
+        "reciprocatingMassKg": 1.0,
+        "crankSpeedRadS": 157.07963267948966,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "exactForce": -348.9432099819439,
+        "shortForm": -328.98681336964523,
+        "apartPercentOfP": 2.0220057259940387
+      },
+      "tolerance": {
+        "exactForce": {
+          "rtol": 1e-09,
+          "atol": 9.86960440108936e-07
+        },
+        "shortForm": {
+          "rtol": 1e-09,
+          "atol": 9.86960440108936e-07
+        },
+        "apartPercentOfP": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000001e-07
+        }
+      },
+      "source": "d09:L433, d09:L434"
+    },
+    {
+      "id": "D09-F37",
+      "purpose": "Assessment item P103",
+      "inputs": {
+        "crankRadiusM": 0.06,
+        "rodLengthM": 0.3,
+        "reciprocatingMassKg": 3.0,
+        "crankSpeedRadS": 62.83185307179586,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "counterweight": {
+          "share": 0.75
+        },
+        "solverConfig": {},
+        "query": {
+          "thetaRad": 1.0471975511965976
+        }
+      },
+      "expected": {
+        "primaryLeftAlong": 88.82643960980424,
+        "primaryLeftAcross": -461.55571937888857,
+        "primaryLeftLargestAny": 532.9586376588254
+      },
+      "tolerance": {
+        "primaryLeftAlong": {
+          "rtol": 1e-09,
+          "atol": 7.106115168784338e-07
+        },
+        "primaryLeftAcross": {
+          "rtol": 1e-09,
+          "atol": 7.106115168784338e-07
+        },
+        "primaryLeftLargestAny": {
+          "rtol": 1e-09,
+          "atol": 7.106115168784338e-07
+        }
+      },
+      "source": "d09:L452, d09:L455"
+    },
+    {
+      "id": "D09-F38",
+      "purpose": "Assessment item P104",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 2.0,
+        "crankSpeedRadS": 125.66370614359172,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0
+          }
+        ],
+        "counterweight": {
+          "share": 0.5,
+          "radiusM": 0.075
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "primaryLeftLargestAny": 789.5683520871486,
+        "counterweightMassKg": 0.6666666666666667
+      },
+      "tolerance": {
+        "primaryLeftLargestAny": {
+          "rtol": 1e-09,
+          "atol": 1.5791367041742974e-06
+        },
+        "counterweightMassKg": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        }
+      },
+      "source": "d09:L471, d09:L472"
+    },
+    {
+      "id": "D09-F39",
+      "purpose": "Assessment item P105: before and after rearranging the cranks",
+      "inputs": {
+        "cases": [
+          {
+            "crankRadiusM": 0.045,
+            "rodLengthM": 0.15,
+            "reciprocatingMassKg": 1.0,
+            "crankSpeedRadS": 251.32741228718345,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.135
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.045
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.045
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.135
+              }
+            ],
+            "solverConfig": {}
+          },
+          {
+            "crankRadiusM": 0.045,
+            "rodLengthM": 0.15,
+            "reciprocatingMassKg": 1.0,
+            "crankSpeedRadS": 251.32741228718345,
+            "cylinders": [
+              {
+                "crankAngleRad": 0.0,
+                "axialM": -0.135
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": -0.045
+              },
+              {
+                "crankAngleRad": 3.141592653589793,
+                "axialM": 0.045
+              },
+              {
+                "crankAngleRad": 0.0,
+                "axialM": 0.135
+              }
+            ],
+            "solverConfig": {}
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 511.6402921524724,
+            "secondaryForce": 3410.9352810164823,
+            "secondaryCouple": 0.0
+          },
+          {
+            "primaryForce": 0.0,
+            "primaryCouple": 0.0,
+            "secondaryForce": 3410.9352810164823,
+            "secondaryCouple": 0.0
+          }
+        ]
+      },
+      "tolerance": {
+        "cases": [
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.1369784270054941e-05
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.0232805843049447e-06
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.1369784270054941e-05
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.0232805843049447e-06
+            }
+          },
+          {
+            "primaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.1369784270054941e-05
+            },
+            "primaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.0232805843049447e-06
+            },
+            "secondaryForce": {
+              "rtol": 1e-09,
+              "atol": 1.1369784270054941e-05
+            },
+            "secondaryCouple": {
+              "rtol": 1e-09,
+              "atol": 1.0232805843049447e-06
+            }
+          }
+        ]
+      },
+      "source": "d09:L477, d09:L483, d09:L484"
+    },
+    {
+      "id": "D09-F40",
+      "purpose": "Assessment item P106",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 1.2,
+        "crankSpeedRadS": 314.1592653589793,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.05
+          },
+          {
+            "crankAngleRad": 2.0943951023931953,
+            "axialM": 0.05
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "primaryForce": 4737.4101125228935,
+        "primaryCouple": 410.2717505590121,
+        "secondaryForce": 1353.5457464351114,
+        "secondaryCouple": 117.22050015971776,
+        "primaryForceBalanced": false,
+        "primaryCoupleBalanced": false,
+        "secondaryForceBalanced": false,
+        "secondaryCoupleBalanced": false,
+        "orderState": {
+          "1": "unbalanced",
+          "2": "unbalanced"
+        },
+        "balanceState": "neither-balanced"
+      },
+      "tolerance": {
+        "status": "exact",
+        "primaryForce": {
+          "rtol": 1e-09,
+          "atol": 9.474820225045786e-06
+        },
+        "primaryCouple": {
+          "rtol": 1e-09,
+          "atol": 4.737410112522893e-07
+        },
+        "secondaryForce": {
+          "rtol": 1e-09,
+          "atol": 9.474820225045786e-06
+        },
+        "secondaryCouple": {
+          "rtol": 1e-09,
+          "atol": 4.737410112522893e-07
+        },
+        "primaryForceBalanced": "exact",
+        "primaryCoupleBalanced": "exact",
+        "secondaryForceBalanced": "exact",
+        "secondaryCoupleBalanced": "exact",
+        "orderState": "exact",
+        "balanceState": "exact"
+      },
+      "source": "d09:L509, d09:L513, d09:L515"
+    },
+    {
+      "id": "D09-F41",
+      "purpose": "Marking check of the answer rule of SSOT 3.6: printed answers accepted, listed slips rejected",
+      "inputs": {
+        "cases": [
+          {
+            "case": "P001: P 568 N",
+            "answer": 568.0,
+            "expectedValue": 568.4892135027469,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P001: exact at 30 deg 566 N",
+            "answer": 566.0,
+            "expectedValue": 565.6543166842972,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P001: short form 563.4 N offered for the exact force",
+            "answer": 563.4,
+            "expectedValue": 565.6543166842972,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P002: across at 45 deg -837 N",
+            "answer": -837.0,
+            "expectedValue": -837.4637039566659,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P101: S 225 N",
+            "answer": 225.0,
+            "expectedValue": 226.17843419163114,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P101: S slip P n",
+            "answer": 3618.8549470660982,
+            "expectedValue": 226.17843419163114,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P102: exact at 90 deg",
+            "answer": -349.0,
+            "expectedValue": -348.9432099819439,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P102: short form offered for the exact at 90 deg",
+            "answer": -328.98681336964523,
+            "expectedValue": -348.9432099819439,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P102: slip S = P n",
+            "answer": -2960.8813203268073,
+            "expectedValue": -348.9432099819439,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P103: across at 60 deg",
+            "answer": -462.0,
+            "expectedValue": -461.55571937888857,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P103: across slip (1 - c) P sin",
+            "answer": -153.8519064596295,
+            "expectedValue": -461.55571937888857,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P104: share 0.5",
+            "answer": 0.5,
+            "expectedValue": 0.5,
+            "atol": 0.005,
+            "rtol": 0.005
+          },
+          {
+            "case": "P104: share 1 offered",
+            "answer": 1.0,
+            "expectedValue": 0.5,
+            "atol": 0.005,
+            "rtol": 0.005
+          },
+          {
+            "case": "P104: counterweight mass",
+            "answer": 0.667,
+            "expectedValue": 0.6666666666666667,
+            "atol": 0.0005,
+            "rtol": 0.005
+          },
+          {
+            "case": "P105: after, secondary force",
+            "answer": 3410.0,
+            "expectedValue": 3410.9352810164823,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P106: primary force P",
+            "answer": 4737.0,
+            "expectedValue": 4737.4101125228935,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P106: slip 2 P",
+            "answer": 9474.820225045785,
+            "expectedValue": 4737.4101125228935,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P106: primary couple",
+            "answer": 410.3,
+            "expectedValue": 410.2717505590121,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P106: slip full pitch",
+            "answer": 820.5435011180242,
+            "expectedValue": 410.2717505590121,
+            "atol": 0.05,
+            "rtol": 0.005
+          },
+          {
+            "case": "P005: secondary at 45 deg is 0",
+            "answer": 0.0,
+            "expectedValue": 1.087810149478024e-14,
+            "atol": 0.05,
+            "rtol": 0.005
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "d09:L528 to L547, L552"
+    },
+    {
+      "id": "D09-F42",
+      "purpose": "Query of the four-cylinder engine and the seam at one turn",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "cylinders": [
+          {
+            "crankAngleRad": 0.0,
+            "axialM": -0.15
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": -0.05
+          },
+          {
+            "crankAngleRad": 3.141592653589793,
+            "axialM": 0.05
+          },
+          {
+            "crankAngleRad": 0.0,
+            "axialM": 0.15
+          }
+        ],
+        "solverConfig": {},
+        "query": {
+          "thetaRad": [
+            0.0,
+            0.7853981633974483,
+            1.5707963267948966,
+            6.283185307179586
+          ]
+        }
+      },
+      "expected": {
+        "engineExactForce": [
+          365.7142857142855,
+          7.9449867709491855,
+          -381.62226815996416,
+          365.7142857142855
+        ],
+        "enginePrimaryForce": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "engineSecondaryForce": [
+          365.7142857142857,
+          0.0,
+          -365.7142857142857,
+          365.7142857142857
+        ],
+        "engineExactCouple": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "tolerance": {
+        "engineExactForce": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        },
+        "enginePrimaryForce": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        },
+        "engineSecondaryForce": {
+          "rtol": 1e-09,
+          "atol": 1.28e-06
+        },
+        "engineExactCouple": {
+          "rtol": 1e-09,
+          "atol": 1.28e-07
+        }
+      },
+      "source": "d09:L658, d09:L659, d09:L660"
+    }
+  ]
+}
