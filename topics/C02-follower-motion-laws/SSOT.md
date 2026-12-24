@@ -609,6 +609,7 @@ One wording error was found on re-reading and corrected: activity 2's sentence f
 | C02-T2 | C02-F7, C02-F12 and C02-F34 give a jerk at angles that are acceleration-step joins, where 2.7 makes the query's jerk `singular` | The fixture value is the after-side one. The test reads it from `atJoin.after` and checks that the jerk itself is `singular` |
 | C02-T3 | 2.9 did not say which 50 points inside a degree C02-F11 samples | The 49 points at k/50, k = 1 to 49 (matches the fixture within the model tolerance) |
 | C02-T4 | 2.1 gave the model version as `0.1.0-draft` and 2.10 as `0.1.0` | `0.1.0-draft` |
+| C02-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number; 1.1 gives no duration and master U2 forbids inventing one. Shared reading screens display the field | `topic.ts` carries `estimatedMinutes` 1 as a marked placeholder that is not an estimate and must not be shown, as other wave 1 topics do. The draft manifest and an empty `Lab.tsx` put the topic in no build. A duration stays for the owner |
 
 ## 6. Findings
 
