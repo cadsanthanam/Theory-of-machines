@@ -154,7 +154,7 @@ F[-1].pop("note")
 F.append(case("V02-F13", "Property: critical is not the shortest band time", {"massKg": 2.5, "stiffnessNPerM": 1000.0, "x0M": 0.02, "v0MPerS": 0.0, "bandM": 0.001,
                                                                               "dampingValuesNsPerM": [10, 30, 50, 60, 65, 69, 70, 75, 80, 90, 100, 150, 200]},
               [E("bandTimeS(c=%d)" % c, "s", 126 + i, "band time", "Tn") for i, c in enumerate([10, 30, 50, 60, 65, 69, 70, 75, 80, 90, 100, 150, 200])]
-              + [E("zetaAtOneMmFirstSwing", "", 139, "z =", "one"), E("shortestBandTimeS", "s", 140, "band time", "Tn")]))
+              + [E("zetaAtOneMmFirstSwing", "", 139, "z =", "one"), E("bandTimeS(z=zOneMm+1e-6)", "s", 140, "band time", "Tn")]))
 F.append(case("V02-F14", "Worked case P001", rig(40.0, 0.01, 0.0, 4.0, 2500.0),
               [E("naturalFrequencyRadPerS", "rad/s", 144, "wn=", 25.0), E("criticalDampingNsPerM", "N.s/m", 144, "cc=", 200.0), E("dampingRatio", "", 144, "z=", "one"),
                E("dampedFrequencyRadPerS", "rad/s", 144, "wd=", 25.0), E("dampedPeriodS", "s", 144, "Td=", 2 * math.pi / 25),
