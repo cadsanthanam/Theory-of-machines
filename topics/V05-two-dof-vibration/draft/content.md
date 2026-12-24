@@ -1,7 +1,7 @@
 # V05 Two-DOF vibration: lesson manuscript
 
-<!-- manuscript: V05 | SSOT: topics/V05-two-dof-vibration/SSOT.md revision 0.3 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
-<!-- Reader's note (not learner text). Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/v05_reference.py or the chapter vibration reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). The comparisons with one mass on its spring rest on candidate edges to V01 and V03 that are not approved (SSOT 2.6). -->
+<!-- manuscript: V05 | SSOT: topics/V05-two-dof-vibration/SSOT.md revision 0.4 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
+<!-- Reader's note (not learner text). In answer tables the first column is the internal field key and is never rendered. Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/v05_reference.py or the chapter vibration reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). The comparisons with one mass on its spring rest on candidate edges to V01 and V03 that are not approved (SSOT 2.6). -->
 
 ## Overview
 
@@ -18,13 +18,13 @@
 
 **What you will be able to do.**
 1. Write the two equations of motion and find the two natural frequencies.
-2. Find the shape that goes with each frequency, and the point that stays still.
+2. Find the shape that goes with each frequency, say which is in step and which opposite, and find the point that stays still.
 3. Write a free motion as a mix of the two ways of swinging.
-4. Explain how a tuned absorber holds a machine still at one speed, and find its spring and mass.
+4. Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the two new resonances it brings.
 
 **Time.** About 50 minutes.
 
-**What this lesson leaves out.** Damping, more than two masses, and whirling of shafts. The springs have no mass. Draft content, faculty review pending.
+**What this lesson leaves out.** Damping, more than two masses, and whirling of shafts. The springs have no mass.
 
 **Symbols.**
 
@@ -37,6 +37,13 @@
 | X1, X2 | Size of the swing of each mass, with its sign | mm |
 | J1, J2, kt | Moments of inertia of two rotors, stiffness of the shaft between them | kg·m², N·m/rad |
 | F0 | Size of the shaking force | N |
+| k1, k2 | In a chain (nothing to the right of mass 2): k1 = kA, the wall spring, and k2 = kc, the spring between the masses. For an absorber, k2 is the spring under the small mass | N/m |
+| k11, k22 | k11 = kA + kc and k22 = kc + kB | N/m |
+| r1, r2 | Shape X2/X1 at the lower and at the higher frequency | — |
+| A1, A2 | Share of each way of swinging in a free motion, at mass 1 | mm |
+| Δ | The determinant, (k11 − m1ω²)(k22 − m2ω²) − kc² | (N/m)² |
+| μ | Absorber mass ÷ machine mass | — |
+| β | A new natural frequency ÷ the tuned frequency | — |
 
 ## Concepts
 
@@ -48,7 +55,7 @@
 
 Now there are two masses, so we need two positions, x1 and x2. Both are measured from where each mass rests, and both are positive to the right. Each mass is pulled by the springs that touch it.
 
-Mass 1 is pulled back by the left spring (stretched by x1) and by the middle spring (stretched by x2 − x1). Mass 2 is pulled by the middle spring and by the right spring.
+Mass 1 is pulled back by the left spring (stretched by x1) and pulled forward by the middle spring (stretched by x2 − x1). Mass 2 is pulled by the middle spring and by the right spring.
 
 **Equations.** m1 x1″ + (kA + kc) x1 − kc x2 = 0 and m2 x2″ − kc x1 + (kc + kB) x2 = 0.
 
@@ -63,11 +70,13 @@ Mass 1 is pulled back by the left spring (stretched by x1) and by the middle spr
 
 **In one line.** There are two special ways to swing, and each has its own rate.
 
+Take two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m. We call this the **preset pair**.
+
 Start both masses the same way. They swing together at 3.18 times a second (20.0 rad/s). The middle spring is never stretched.
 
 Start them opposite ways. They swing at 4.77 times a second (30.0 rad/s). Now the middle spring works too, so they swing faster.
 
-These are the two natural frequencies of the preset pair. In the two special ways, both masses move at one rate and pass their rest places together.
+These are the two natural frequencies of the preset pair. Each of these two special ways of swinging is called a **mode**: both masses move at one rate and pass their rest places together.
 
 **Check yourself.** Why is the opposite way faster?
 - Because the masses move further. *Reply:* The size of the swing does not change the rate.
@@ -103,7 +112,7 @@ The shape is the ratio X2/X1. A plus sign means the masses move in step. A minus
 
 In the opposite way one point of the middle spring does not move at all. It is called the **node**. It is 1/(1 − X2/X1) of the way from mass 1.
 
-Two rotors on a shaft that can turn freely have one frequency of zero: both just turn together. That is not a vibration. The other is a real vibration, and its node is nearer the heavier rotor, at J2/(J1 + J2) of the shaft from rotor 1.
+Call the rotors on a shaft rotor 1, with moment of inertia J1, and rotor 2, with J2. Two rotors on a shaft that can turn freely have one frequency of zero: both just turn together. That is not a vibration. The other is a real vibration, and its node is nearer the heavier rotor, at J2/(J1 + J2) of the shaft from rotor 1.
 
 **Equations.** X2/X1 = (k11 − m1ω²)/kc. Two rotors: ω² = kt (J1 + J2)/(J1 J2), θ2/θ1 = −J1/J2.
 
@@ -135,7 +144,7 @@ Start in one pure shape and that shape is kept for ever. Start any other way and
 
 **In one line.** With equal sides, a pull on one mass passes wholly to the other and back.
 
-Take two equal masses on equal end springs, and pull mass 1 alone. After 0.314 s mass 1 is still and mass 2 is at the full pull. After twice that time the swing is back.
+Take the preset pair (two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m), and pull mass 1 alone. After 0.314 s mass 1 is still and mass 2 is at the full pull. After twice that time the swing is back.
 
 With a weak middle spring of 41 N/m the two frequencies are close, 20.0 and 21.0 rad/s. The hand-over takes ten times as long, 3.14 s.
 
@@ -158,9 +167,9 @@ Push mass 1 with F0 sin ωt. The pair now swings at the speed of the force. At e
 
 Between the two resonances there is one speed at which mass 1 stands still. There the spring on mass 2 pushes on mass 1 exactly as hard as the force, the other way.
 
-**Equations.** X1 = F0 (k22 − m2ω²)/Δ and X2 = F0 kc/Δ, where Δ is the determinant of C3. Mass 1 is still when k22 − m2ω² = 0.
+**Equations.** X1 = F0 (k22 − m2ω²)/Δ and X2 = F0 kc/Δ, where Δ = (k11 − m1ω²)(k22 − m2ω²) − kc². Mass 1 is still when k22 − m2ω² = 0.
 
-**Check yourself.** At what moment is mass 1 still while the force keeps pushing?
+**Check yourself.** When is mass 1 still while the force keeps pushing?
 - When the force is zero. *Reply:* The force goes on. Something must push back.
 - When the middle spring pushes back with the same force. *Reply:* Right.
 - When the force is at a natural frequency. *Reply:* There the swing grows; it does not stop.
@@ -173,11 +182,11 @@ Between the two resonances there is one speed at which mass 1 stands still. Ther
 
 Fix a small mass on a spring to the machine. Choose them so that k2/m2 = ω² of the running speed. Now the small mass swings, F0/k2, and the machine stands still.
 
-Nothing is soaked up. The energy passes back and forth between the force on the machine and the small mass. There is a cost: the pair now has two resonances, one below and one above the running speed. For the preset the machine runs at 191 rev/min and the new resonances are at 153 and 238 rev/min. Away from the tuned speed the machine moves again.
+Nothing is soaked up. At the tuned speed the machine does not move, so the force does no work on it. The small mass's energy passes back and forth between its own spring and mass, and its spring pushes on the machine as hard as the force, the other way. There is a cost: the pair now has two resonances, one below and one above the running speed. For example, take a 20 kg machine on 8000 N/m, shaken at 20 rad/s, with a 4 kg absorber on a 1600 N/m spring. The machine runs at 191 rev/min and the new resonances are at 153 and 238 rev/min. Away from the tuned speed the machine moves again.
 
 "Stands still" means in the steady motion. Start from rest with no damping and the machine is not still.
 
-**Equations.** k2 = m2 ω², X2 = −F0/k2. If the absorber is tuned to the machine's own frequency, with μ = m2/m1: r² = 1 + μ/2 ∓ √(μ + μ²/4).
+**Equations.** For an absorber, mass 1 is the machine, kA is its mounts, kc = k2 is the absorber spring and kB = 0. Then k2 = m2 ω² and X2 = −F0/k2. If the absorber is tuned to the machine's own frequency, with μ = m2/m1: β² = 1 + μ/2 ∓ √(μ + μ²/4), where β is a new natural frequency divided by the tuned frequency.
 
 **Check yourself.** The machine speeds up a little. Will it stay still?
 - Yes, the absorber works at any speed. *Reply:* It was tuned to one speed only.
@@ -190,7 +199,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 ### Activity 1: Find the two ways it swings
 
-**Start.** The preset pair at rest, paused, with **Together** chosen: both masses will be pulled 10 mm to the right.
+**Start.** The preset pair (two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m) at rest, paused, with **Together** chosen: both masses will be pulled 10 mm to the right.
 
 **Do this.** Play **Together** to the end of the time axis. Then choose **Opposite** (mass 1 right, mass 2 left, 10 mm each) and play it.
 
@@ -209,7 +218,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 ### Activity 2: Pull one mass only
 
-**Start.** The preset pair at rest, the left mass not yet pulled. If you press Play now you read: "Pull the left mass first."
+**Start.** The preset pair (two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m) at rest, the left mass not yet pulled. If you press Play now you read: "Pull the left mass first."
 
 **Do this.** Pull the left mass (1 to 10 mm), hold the right one, and let both go.
 
@@ -242,7 +251,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 | Absorber spring (N/m) | 1000 | 1200 | 1400 | 1500 | 1600 | 1700 | 1800 | 2000 | 2200 |
 |---|---|---|---|---|---|---|---|---|---|
-| Machine swing (mm) | 15.0 in step | 8.33 in step | 3.57 in step | 1.67 in step | 0 | 1.47 opposite | 2.78 opposite | 5.00 opposite | 6.82 opposite |
+| Machine swing (mm), in step with the force or opposite to it | 15.0 in step | 8.33 in step | 3.57 in step | 1.67 in step | 0 | 1.47 opposite | 2.78 opposite | 5.00 opposite | 6.82 opposite |
 
 - The small mass swings 25.0 mm at every setting here, because the machine is at its own resonance.
 - The two new resonances are at 153 and 238 rev/min (16.0 and 25.0 rad/s).
@@ -256,7 +265,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 ### Two natural frequencies of a chain
 
-**Problem.** A wall, a spring 2400 N/m, a mass 3 kg, a spring 1200 N/m, a mass 1.5 kg. Find the two natural frequencies, the two shapes and the node of the opposite mode.
+**Problem.** A chain: a wall, a spring k1 = 2400 N/m, a mass m1 = 3 kg, a spring k2 = 1200 N/m, a mass m2 = 1.5 kg. Find the two natural frequencies, the two shapes and the node of the opposite mode.
 
 **Solution.**
 1. Equations: 3 x1″ + 3600 x1 − 1200 x2 = 0 and 1.5 x2″ − 1200 x1 + 1200 x2 = 0.
@@ -266,7 +275,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 5. Shapes X2/X1 = (3600 − 3ω²)/1200: +2.00 (in step) and −1.00 (opposite).
 6. Node of the second mode: 1/(1 − (−1)) = 0.500, the middle of the second spring.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w1 | Lower natural frequency | rad/s | 20.0 | 1 % + 0.01 rad/s |
 | w2 | Higher natural frequency | rad/s | 40.0 | 1 % + 0.01 rad/s |
@@ -278,7 +287,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 ### One mass pulled, then released
 
-**Problem.** In the chain of the first solved problem, mass 1 is pulled 6 mm to the right while mass 2 is held at rest, and both are released. Find both displacements at 0.05 s.
+**Problem.** A wall, a spring of 2400 N/m, a mass of 3 kg, a spring of 1200 N/m and a mass of 1.5 kg form a chain. Its natural frequencies are 20 and 40 rad/s, with shapes +2 and −1. Mass 1 is pulled 6 mm to the right while mass 2 is held at rest, and both are released. Find both displacements at 0.05 s.
 
 **Solution.**
 1. The motion is a mix: x1 = A1 cos 20t + A2 cos 40t and x2 = 2 A1 cos 20t − A2 cos 40t.
@@ -287,7 +296,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 4. At 0.05 s (cos 1 = 0.5403, cos 2 = −0.4161): x1 = −0.584 mm and x2 = +3.83 mm.
 5. At 0.10 s: x1 = −3.45 mm and x2 = +0.950 mm.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | A1 | Share of the lower mode at mass 1 | mm | 2.00 | 1 % + 0.05 mm |
 | A2 | Share of the higher mode at mass 1 | mm | 4.00 | 1 % + 0.05 mm |
@@ -300,7 +309,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 ### Two rotors on a shaft
 
-**Problem.** Rotors of 2 kg·m² and 6 kg·m² are on a solid steel shaft 50 mm across and 1.2 m long (G = 80 GPa). The shaft can turn freely in its bearings. Find the natural frequency of torsional vibration and the node.
+**Problem.** Rotor 1 (2 kg·m²) and rotor 2 (6 kg·m²) are on a solid steel shaft 50 mm across and 1.2 m long (G = 80 GPa). The shaft can turn freely in its bearings. Find the natural frequency of torsional vibration and the node.
 
 **Solution.**
 1. From *Free undamped vibration*, a solid shaft has Jp = π d⁴/32 = 6.136 × 10⁻⁷ m⁴ and stiffness kt = G Jp/L = 40 906 N·m/rad.
@@ -309,7 +318,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 4. θ2/θ1 = −J1/J2 = −0.333. The rotors twist opposite ways, the light one three times as far.
 5. The node is J2/(J1 + J2) = 0.750 of the length from rotor 1: 0.900 m from rotor 1.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w | Natural frequency | rad/s | 165 | 1 % + 0.01 rad/s |
 | r | Ratio of the twists | — | -0.333 | 1 % + 0.005 |
@@ -327,11 +336,11 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 1. The machine's own frequency is √(540 000/150) = 60.0 rad/s (573 rev/min). It runs at its own resonance.
 2. The machine is still when k2/m2 = ω². Then the absorber swings F0/k2, so k2 = 180/0.004 = 45 000 N/m.
 3. m2 = k2/ω² = 45 000/3600 = 12.5 kg. The mass ratio is μ = 12.5/150 = 0.0833.
-4. The absorber is tuned to the machine's own frequency, so r² = 1 + μ/2 ∓ √(μ + μ²/4) = 0.750 or 1.333.
+4. The absorber is tuned to the machine's own frequency, so β² = 1 + μ/2 ∓ √(μ + μ²/4) = 0.750 or 1.333.
 5. The new natural frequencies are 52.0 and 69.3 rad/s (496 and 662 rev/min).
 6. Nothing is soaked up: the 12.5 kg mass swings 4 mm opposite to the force, and its spring pushes on the machine with 180 N against the shaking force.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | k2 | Absorber spring | N/m | 45000 | 1 % + 1 N/m |
 | m2 | Absorber mass | kg | 12.5 | 1 % + 0.01 kg |
@@ -342,9 +351,11 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 <!-- block: V05-P005 | kind: practice | objective: LO1, LO2, LO3 | method: M1, M3 | fixture: V05-F15 -->
 
-**Problem.** A wall, 4000 N/m, 5 kg, 1500 N/m, 2 kg. Find the two frequencies, the two shapes and the node. Then mass 2 is pulled 10 mm while mass 1 is held at rest, and both are released. Find both displacements at 0.05 s.
+### A chain, then a released start
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Problem.** A chain: a wall, a spring k1 = 4000 N/m, a mass m1 = 5 kg, a spring k2 = 1500 N/m, a mass m2 = 2 kg. Find the two frequencies, the two shapes and the node. Then mass 2 is pulled 10 mm to the right while mass 1 is held at rest, and both are released. Find both displacements at 0.05 s.
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w1 | Lower natural frequency | rad/s | 20.5 | 1 % + 0.01 rad/s |
 | w2 | Higher natural frequency | rad/s | 37.8 | 1 % + 0.01 rad/s |
@@ -365,9 +376,11 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 <!-- block: V05-P006 | kind: practice | objective: LO1, LO2 | method: M2 | fixture: V05-F16 -->
 
-**Problem.** Rotors of 0.4 and 0.6 kg·m² are joined by a shaft of stiffness 2160 N·m/rad and can turn freely. Find the natural frequency of torsional vibration and the node.
+### Two rotors joined by a shaft
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Problem.** Rotor 1 (0.4 kg·m²) and rotor 2 (0.6 kg·m²) are joined by a shaft of stiffness 2160 N·m/rad and can turn freely. Find the natural frequency of torsional vibration and the node.
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w | Natural frequency | rad/s | 94.9 | 1 % + 0.01 rad/s |
 | f | Frequency | Hz | 15.1 | 1 % + 0.001 Hz |
@@ -384,9 +397,11 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 <!-- block: V05-P007 | kind: practice | objective: LO4 | method: M4 | fixture: V05-F26 -->
 
-**Problem.** A 60 kg machine on 96 kN/m is shaken by 120 N at 40 rad/s. An absorber mass of 6 kg is fitted. Find its spring, its swing and the two new natural frequencies. Then find the machine's swing if the speed rises to 42 rad/s.
+### An absorber and a change of speed
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Problem.** A 60 kg machine on 96 kN/m is shaken by 120 N at 40 rad/s. An absorber mass of 6 kg is fitted, tuned to 40 rad/s. Find its spring, its swing and the two new natural frequencies. Then the speed rises to 42 rad/s. The force stays 120 N and the absorber is not changed. Find the machine's swing.
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | k2 | Absorber spring | N/m | 9600 | 1 % + 1 N/m |
 | X2 | Absorber swing (size) | mm | 12.5 | 1 % + 0.05 mm |
@@ -398,7 +413,7 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 | Slip | Feedback |
 |---|---|
-| Spring from the machine's own frequency at 42 rad/s | The absorber is tuned to 40 rad/s, the running speed, and stays as built. |
+| The spring worked out again for 42 rad/s (10 584 N/m) | The absorber is tuned for 40 rad/s and is not changed. |
 | Machine said to stay still at 42 rad/s | It is still only at the tuned speed. |
 
 **Solution.** k2 = 6 × 40² = 9600 N/m and X2 = 120/9600 = 12.5 mm. The new natural frequencies are 34.2 and 46.8 rad/s (326 and 447 rev/min). At 42 rad/s the machine swings 1.28 mm, against 12.2 mm without the absorber.
@@ -407,9 +422,9 @@ Nothing is soaked up. The energy passes back and forth between the force on the 
 
 <!-- block: V05-P101 | kind: item | objective: LO1 | fixture: V05-F27 -->
 
-**Question.** A wall, k1 = 9000 N/m, m1 = 6 kg, k2 = 3000 N/m, m2 = 2 kg. Find the two natural frequencies.
+**Question.** A chain: a wall, k1 = 9000 N/m, m1 = 6 kg, k2 = 3000 N/m, m2 = 2 kg. Find the two natural frequencies.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w1 | Lower natural frequency | rad/s | 29.1 | 1 % + 0.01 rad/s |
 | w2 | Higher natural frequency | rad/s | 51.5 | 1 % + 0.01 rad/s |
@@ -432,7 +447,7 @@ B. m1x1″ + kA x1 = 0 and m2x2″ + kB x2 = 0
 C. m1x1″ + (kA + kc)x1 + kc x2 = 0 and m2x2″ + kc x1 + (kc + kB)x2 = 0
 D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | pick | The right pair | choice | A | exact |
 
@@ -450,7 +465,7 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 **Question.** Two masses between walls: m1 = 3 kg, m2 = 1 kg, kA = 900 N/m, kc = 300 N/m, kB = 600 N/m. Find the shape of each mode, and where the node of the opposite mode is, as a fraction of the middle spring from mass 1.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | r1 | Shape of the lower mode | — | 0.541 | 1 % + 0.005 |
 | r2 | Shape of the higher mode | — | -5.54 | 1 % + 0.005 |
@@ -467,9 +482,9 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 <!-- block: V05-P104 | kind: item | objective: LO2 | fixture: V05-F29 -->
 
-**Question.** Rotors of 1.5 and 4.5 kg·m² are on a solid steel shaft 40 mm across and 0.9 m long (G = 80 GPa), free to turn. Find the natural frequency of torsional vibration and the distance of the node from rotor 1.
+**Question.** Rotor 1 (1.5 kg·m²) and rotor 2 (4.5 kg·m²) are on a solid steel shaft 40 mm across and 0.9 m long (G = 80 GPa), free to turn. Find the natural frequency of torsional vibration and the distance of the node from rotor 1.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | w | Natural frequency | rad/s | 141 | 1 % + 0.01 rad/s |
 | pos | Node from rotor 1 | mm | 675 | 1 % + 1 mm |
@@ -485,15 +500,15 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 <!-- block: V05-P105 | kind: item | objective: LO3 | fixture: V05-F30 -->
 
-**Question.** A wall, 4000 N/m, 4 kg, 2000 N/m, 2 kg. The modes are 22.4 rad/s with X2/X1 = +2 and 44.7 rad/s with X2/X1 = −1. Mass 1 is pulled 9 mm and mass 2 3 mm, both to the right, and released together. Find the share of each mode at mass 1, and x1 after 0.05 s.
+**Question.** A chain: a wall, a spring of 4000 N/m, a mass of 4 kg, a spring of 2000 N/m, a mass of 2 kg. The modes are 22.4 rad/s with X2/X1 = +2 and 44.7 rad/s with X2/X1 = −1. Mass 1 is pulled 9 mm and mass 2 3 mm, both to the right, and released together. Find the share of each mode at mass 1, and x1 after 0.05 s.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | A1 | Share of the lower mode | mm | 4.00 | 1 % + 0.05 mm |
 | A2 | Share of the higher mode | mm | 5.00 | 1 % + 0.05 mm |
 | x1 | Mass 1 at 0.05 s | mm | -1.34 | 1 % + 0.05 mm |
 
-**Hints.** (1) A1 + A2 = 9 and 2A1 − A2 = 3. (2) x1 = A1 cos ω1t + A2 cos ω2t.
+**Hints.** (1) The start is a mix of both modes. At t = 0 each cosine is 1, so each starting displacement is a sum of two parts. (2) A1 + A2 = 9 and 2A1 − A2 = 3; then x1 = A1 cos ω1t + A2 cos ω2t.
 
 | Slip | Feedback |
 |---|---|
@@ -503,12 +518,18 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 <!-- block: V05-P106 | kind: item | objective: LO3 | fixture: V05-F31 -->
 
-**Question.** In the chain of the first question (9000 N/m, 6 kg, 3000 N/m, 2 kg) mass 1 is pulled 5 mm to the right. How far must mass 2 be pulled, and which way, so that the pair swings only at the lower frequency? Only at the higher?
+**Question.** A chain: a wall, a spring of 9000 N/m, a mass of 6 kg, a spring of 3000 N/m, a mass of 2 kg. Mass 1 is pulled 5 mm to the right. How far must mass 2 be pulled, and which way, so that the pair swings only at the lower frequency? Only at the higher?
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Choices for which way.**
+- right
+- left
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| low | For the lower mode, to the right | mm | 11.5 | 1 % + 0.05 mm |
-| high | For the higher mode, to the left | mm | 6.51 | 1 % + 0.05 mm |
+| lowway | For the lower mode: which way | choice | right | exact |
+| low | For the lower mode: how far | mm | 11.5 | 1 % + 0.05 mm |
+| highway | For the higher mode: which way | choice | left | exact |
+| high | For the higher mode: how far | mm | 6.51 | 1 % + 0.05 mm |
 
 **Hints.** (1) A pure mode starts in its own shape. (2) x2 at the start is (X2/X1) × 5 mm.
 
@@ -523,7 +544,7 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 **Question.** An 80 kg machine on 320 kN/m runs at 50 rad/s, where a force of 160 N shakes it. Design an absorber whose mass may swing 5 mm: find its spring and its mass.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | k2 | Absorber spring | N/m | 32000 | 1 % + 1 N/m |
 | m2 | Absorber mass | kg | 12.8 | 1 % + 0.01 kg |
@@ -540,7 +561,13 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 
 **Question.** A 200 kg machine on 800 kN/m is shaken by 200 N. An absorber of 10 kg on 40 kN/m is fitted, tuned to the machine's own frequency, 63.2 rad/s. Say what the machine does (a) at 63.2 rad/s, (b) at 66 rad/s, (c) at the lower of the pair's two new natural frequencies. Give its swing in (b).
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Choices for (a) and (c).**
+- stands still
+- swings in step with the force
+- swings opposite to the force
+- has no steady swing
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | a | At 63.2 rad/s | choice | stands still | exact |
 | b | At 66 rad/s | mm | 0.478 | 1 % + 0.05 mm |
@@ -580,6 +607,8 @@ Two masses joined by springs have two natural frequencies, each with its own sha
 - An absorber works at every speed. (Only at the tuned one.)
 
 **Print sheet.** The formula table and the first paragraph above.
+
+**Back to the chapter page.** Dynamics and vibrations (not yet available).
 
 ## Figure briefs
 

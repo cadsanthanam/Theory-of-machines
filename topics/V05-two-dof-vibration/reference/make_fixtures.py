@@ -345,7 +345,7 @@ FX.append(fx("V05-F36", "Query time range", FREE, walls(*A, x10M=0.01, x20M=0.0,
              {"statuses": w(["unsupported", "valid", "unsupported"], rule="by rule (SSOT 2.7)"),
               "codes": w(["v05.time-out-of-range"], rule="by rule (SSOT 2.7)")}, "by rule (SSOT 2.7)"))
 
-doc = {"topic": "V05", "ssot": "topics/V05-two-dof-vibration/SSOT.md revision 0.3",
+doc = {"topic": "V05", "ssot": "topics/V05-two-dof-vibration/SSOT.md revision 0.4",
        "generator": "topics/V05-two-dof-vibration/reference/make_fixtures.py",
        "referenceOutput": "topics/V05-two-dof-vibration/reference/v05_reference_output.txt "
                           "(%d lines)" % len(LINES),

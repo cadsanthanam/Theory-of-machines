@@ -714,3 +714,6 @@ P("11. LARGEST RELATIVE DISAGREEMENT BETWEEN ROUTES, per quantity")
 for k in sorted(WORST):
     P("  %-100s %.2e" % (k, WORST[k]))
 P("=" * 100)
+P("12. FURTHER VALUE CITED BY THE SSOT (appended so earlier line numbers stay)")
+P("  P007 slip: absorber spring worked out again for 42 rad/s, k2 = m2 w^2 = %.0f N/m" % (6.0 * 42.0 ** 2))
+P("=" * 100)

@@ -342,3 +342,6 @@ Ideal undamped linear model. Not measurements. Units SI unless printed; displace
   w^2: frequency equation / Jacobi rotation                                                            3.79e-16
   w^2: frequency equation / determinant bisection                                                      1.88e-16
 ====================================================================================================
+12. FURTHER VALUE CITED BY THE SSOT (appended so earlier line numbers stay)
+  P007 slip: absorber spring worked out again for 42 rad/s, k2 = m2 w^2 = 10584 N/m
+====================================================================================================

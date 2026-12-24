@@ -1,8 +1,8 @@
 {
  "topic": "V05",
- "ssot": "topics/V05-two-dof-vibration/SSOT.md revision 0.3",
+ "ssot": "topics/V05-two-dof-vibration/SSOT.md revision 0.4",
  "generator": "topics/V05-two-dof-vibration/reference/make_fixtures.py",
- "referenceOutput": "topics/V05-two-dof-vibration/reference/v05_reference_output.txt (344 lines)",
+ "referenceOutput": "topics/V05-two-dof-vibration/reference/v05_reference_output.txt (347 lines)",
  "units": "SI; angles in radians; displacements in m",
  "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the case's natural scale; rtol 1e-9; words, states, statuses and codes exact",
  "status": "Phase B draft, 24 December 2026; not reviewed; T0 and all gates BLOCKED",
