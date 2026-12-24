@@ -512,9 +512,9 @@ Meta: objective O3; fixture D01-F4; SSOT 3.4; the double-acting gas load is show
 8. Crank-pin effort F_T = 6886 × sin 76.779° / cos 16.779° = 7002 N; torque T = 7002 × 0.100 = 700.2 N·m.
 9. Route 2: the torque arm is 0.100 × sin 76.779° / cos 16.779° = 0.10168 m.
 10. T = 6886 × 0.10168 = 700.2 N·m: the same as route 1.
-11. Short form (approximate): the short-form acceleration gives F_I ≈ +252.7 N, so F_P ≈ 7139 − 252.7 = 6886 N.
+11. Short form (approximate): the short-form acceleration gives F_I ≈ +252.7 N, so F_P ≈ 7139.3 − 252.7 = 6886.6 N.
 12. The short arm is 0.100 × (sin 60° + sin 120° / 6) = 0.10104 m.
-13. T ≈ 6886 × 0.10104 = 695.8 N·m, which is 0.626 % low.
+13. T ≈ 6886.6 × 0.10104 = 695.8 N·m, which is 0.626 % low.
 
 **Check.** The torque is positive, so the gas drives the crank: on the first half turn the piston moves toward the shaft.
 

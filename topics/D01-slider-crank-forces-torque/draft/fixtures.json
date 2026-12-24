@@ -7361,5 +7361,237 @@
       "diagnostics": [],
       "statusLine": "d01:L1506"
     }
-  ]
+  ],
+  "written": {
+    "radialForceAtRest90N": {
+      "value": -357.7708763999661,
+      "unit": "N",
+      "line": "d01:L1696"
+    },
+    "rigEffortAtExtendedStop50N": {
+      "value": 1097.142857142857,
+      "unit": "N",
+      "line": "d01:L1697"
+    },
+    "rigEffortAtExtendedStop150N": {
+      "value": 274.2857142857142,
+      "unit": "N",
+      "line": "d01:L1698"
+    },
+    "rigEffortAtExtendedStop200N": {
+      "value": -445.71428571428555,
+      "unit": "N",
+      "line": "d01:L1699"
+    },
+    "rigReversal09RadS": {
+      "value": 153.70426148939396,
+      "unit": "rad/s",
+      "line": "d01:L1700"
+    },
+    "rigReversal11RadS": {
+      "value": 187.86076404259262,
+      "unit": "rad/s",
+      "line": "d01:L1701"
+    },
+    "rig000MassTimesD2xKgM": {
+      "value": -0.04114285714285715,
+      "unit": "kg m",
+      "line": "d01:L1702"
+    },
+    "rig060MassTimesD2xKgM": {
+      "value": -0.011435709879031017,
+      "unit": "kg m",
+      "line": "d01:L1703"
+    },
+    "rig120MassTimesD2xKgM": {
+      "value": 0.020564290120968987,
+      "unit": "kg m",
+      "line": "d01:L1704"
+    },
+    "p002SlipInertiaTakenAwayN": {
+      "value": 1151.988509246415,
+      "unit": "N",
+      "line": "d01:L1705"
+    },
+    "p003SinSlant": {
+      "value": 0.1606969024216348,
+      "unit": "",
+      "line": "d01:L1706"
+    },
+    "p003CosSlant": {
+      "value": 0.9870038021973834,
+      "unit": "",
+      "line": "d01:L1707"
+    },
+    "p003ThetaPlusSlantDeg": {
+      "value": 49.247349232629624,
+      "unit": "deg",
+      "line": "d01:L1708"
+    },
+    "p004SinSlant": {
+      "value": 0.1767766952966369,
+      "unit": "",
+      "line": "d01:L1709"
+    },
+    "p004CosSlant": {
+      "value": 0.9842509842514764,
+      "unit": "",
+      "line": "d01:L1710"
+    },
+    "p004ThetaPlusSlantDeg": {
+      "value": 145.1820674031589,
+      "unit": "deg",
+      "line": "d01:L1711"
+    },
+    "p004SlipSideThrustWithCrankAngleN": {
+      "value": -2869.2500873485205,
+      "unit": "N",
+      "line": "d01:L1712"
+    },
+    "p005ShortInertiaForceN": {
+      "value": 252.6618726678876,
+      "unit": "N",
+      "line": "d01:L1713"
+    },
+    "p005ShortPistonEffortN": {
+      "value": 6886.6074326149155,
+      "unit": "N",
+      "line": "d01:L1714"
+    },
+    "p005ShortTorqueArmM": {
+      "value": 0.10103629710818451,
+      "unit": "m",
+      "line": "d01:L1715"
+    },
+    "p005ShortLowPercent": {
+      "value": 0.6257312428188112,
+      "unit": "%",
+      "line": "d01:L1716"
+    },
+    "p005ThetaPlusSlantDeg": {
+      "value": 76.77865488096036,
+      "unit": "deg",
+      "line": "d01:L1717"
+    },
+    "p006ShortMassTimesAccelerationN": {
+      "value": 738.1999406012613,
+      "unit": "N",
+      "line": "d01:L1718"
+    },
+    "p006ShortTorqueArmM": {
+      "value": -0.029739582440042756,
+      "unit": "m",
+      "line": "d01:L1719"
+    },
+    "p006ThetaPlusSlantDeg": {
+      "value": 234.74508749170545,
+      "unit": "deg",
+      "line": "d01:L1720"
+    },
+    "p006SlipWithoutWeightNm": {
+      "value": -30.964813376863678,
+      "unit": "N m",
+      "line": "d01:L1721"
+    },
+    "p008MassTimesD2xKgM": {
+      "value": -0.0680123702872393,
+      "unit": "kg m",
+      "line": "d01:L1722"
+    },
+    "p008CosSlant": {
+      "value": 0.9963377383435138,
+      "unit": "",
+      "line": "d01:L1723"
+    },
+    "p008SlipReversalCrankOnlyRadS": {
+      "value": 126.34344694972779,
+      "unit": "rad/s",
+      "line": "d01:L1724"
+    },
+    "p101SlipInertiaForceN": {
+      "value": 1480.4406601634037,
+      "unit": "N",
+      "line": "d01:L1725"
+    },
+    "p101SlipPistonEffortN": {
+      "value": -680.4406601634037,
+      "unit": "N",
+      "line": "d01:L1726"
+    },
+    "p103SlipSideThrustN": {
+      "value": 2860.208622226104,
+      "unit": "N",
+      "line": "d01:L1727"
+    },
+    "p104ThetaPlusSlantDeg": {
+      "value": 149.24734923262963,
+      "unit": "deg",
+      "line": "d01:L1728"
+    },
+    "p105SlipTorqueNm": {
+      "value": 210.00000000000003,
+      "unit": "N m",
+      "line": "d01:L1729"
+    },
+    "p105ThetaPlusSlantDeg": {
+      "value": 43.24429664531801,
+      "unit": "deg",
+      "line": "d01:L1730"
+    },
+    "p106SlipWithoutInertiaNm": {
+      "value": 50.25148797223468,
+      "unit": "N m",
+      "line": "d01:L1731"
+    },
+    "p106SlipInertiaAddedNm": {
+      "value": 166.05692575161967,
+      "unit": "N m",
+      "line": "d01:L1732"
+    },
+    "p106ThetaPlusSlantDeg": {
+      "value": 37.18075578145828,
+      "unit": "deg",
+      "line": "d01:L1733"
+    },
+    "p107MassTimesD2xKgM": {
+      "value": -0.10799999999999998,
+      "unit": "kg m",
+      "line": "d01:L1734"
+    },
+    "p107SlipRadS": {
+      "value": 133.6306209562122,
+      "unit": "rad/s",
+      "line": "d01:L1735"
+    },
+    "p108SlipExtendedStopRadS": {
+      "value": 133.33333333333334,
+      "unit": "rad/s",
+      "line": "d01:L1736"
+    },
+    "p002BoreAreaM2": {
+      "value": 0.005026548245743669,
+      "unit": "m2",
+      "line": "d01:L1737"
+    },
+    "p103SinSlant": {
+      "value": 0.21886984089113662,
+      "unit": "",
+      "line": "d01:L1738"
+    },
+    "p103CosSlant": {
+      "value": 0.9757540636596337,
+      "unit": "",
+      "line": "d01:L1739"
+    },
+    "rig030ThetaPlusSlantDeg": {
+      "value": 38.21321070173819,
+      "unit": "deg",
+      "line": "d01:L1740"
+    },
+    "rigMostNegativeInertiaForceN": {
+      "value": -229.6970083020242,
+      "unit": "N",
+      "line": "d01:L1741"
+    }
+  }
 }
