@@ -212,7 +212,7 @@ F.append(case("V02-F27", "Assessment P106, cycles to 5 percent", {"topFractionPe
 F.append(case("V02-F28", "Assessment P107: which trace is critical", {"massKg": 2.5, "stiffnessNPerM": 1000.0, "x0M": 0.02, "v0MPerS": 0.0, "dampingNsPerM": [250.0, 50.0, 100.0]},
               [E("displacement@t=%s(c=%d)" % (t, c), "m", ln, "over-damped:" if c == 250 else "under-damped:" if c == 50 else "critically damped:", "swing", i, mm=True)
                for c, ln in ((250, 212), (50, 213), (100, 214)) for i, t in enumerate([0.1, 0.2, 0.3, 0.4])]
-              + [E("lowestDisplacement(c=50)", "m", 213, "lowest", "swing", mm=True)], queries=[0.1, 0.2, 0.3, 0.4], state={"criticalTrace": "C (c = 100)"}))
+              + [E("lowestDisplacement(c=50)", "m", 407, "lowest", "swing", mm=True)], queries=[0.1, 0.2, 0.3, 0.4], state={"criticalTrace": "C (c = 100)"}))
 F.append(case("V02-F29", "Assessment P108 and property", {"massKg": 4.0, "stiffnessNPerM": 400.0, "x0M": 0.04, "v0MPerS": 0.0, "bandM": 0.002, "dampingNsPerM": [40.0, 160.0, 80.0]},
               [E("bandTimeS(c=40)", "s", 216, "from rest", 2 * math.pi / 10), E("bandTimeS(c=160)", "s", 217, "from rest", 2 * math.pi / 10),
                E("bandTimeS(c=80)", "s", 218, "from rest", 2 * math.pi / 10), E("firstSwingPastCentre(c=40)", "m", 216, "past the centre", 0.04, mm=True)]))

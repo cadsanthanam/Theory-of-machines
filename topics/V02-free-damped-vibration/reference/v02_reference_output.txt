@@ -402,3 +402,13 @@ Ideal linear model m x'' + c x' + k x = 0. Not measurements. SI unless a unit is
     V02-P005: ln 10=2.30258509299405;  V02-P006: ln 4.5=1.50407739677627 (the slip with the log not divided by 3)
     V02-P106: ln 1.25=0.22314355131421; ln 20=2.99573227355399
     concept check C3: cc with four times the mass = 200 N.s/m
+====================================================================================================
+15. ADDED AFTER THE MANUSCRIPT AUDIT: exact trough of P107 trace B, and the methods taught for band times
+    [V02-P107] trace B first trough, closed form -x0 exp(-pi z/sqrt(1-z^2)): lowest -3.26067069643161 mm at t=pi/wd=0.181379936423422 s (route B -3.26067069643175 mm)
+    [V02-P108] P (c=40): first swing past the centre 6.52134139286322 mm at 0.362759872846844 s; next top 1.06319733905678 mm at 0.725519745693687 s; band 2 mm
+    [V02-P108] Q (c=160): s1=-2.67949192431123 1/s s2=-37.3205080756888 1/s C1=43.094010767585 mm; C1/band=21.5470053837925; ln(C1/band)/|s1|=1.14582798989925 s
+    [V02-P004] (a) solve (1+wn t) exp(-wn t) = band/x0 = 0.05 by trial: t=0.4 gives 0.0915781944436709; t=0.5 gives 0.0404276819945128; t=0.47 gives 0.0518430794796661; t=0.474 gives 0.0501598291046167
+    [V02-P004] (b) C1=31.3663417676994 mm; C1/band=20.9108945117996; ln of it=3.04027029166469; t=ln(C1/band)/|s1|=1.45668101015012 s
+    [V02-P007] c=8: swings at each half period, mm: 12.6913360990054 at 0.685551720847258 s, 3.22140023955837 at 1.37110344169452 s, 0.817677462993038 at 2.05665516254177 s; band 2.5 mm
+    [V02-P007] c=20: (1+wn t) exp(-wn t)=0.05 at wn t=4.744 gives 0.0499944055779946, so t=4.744/5=0.9488 s
+    [V02-P007] c=52: C1=52.0833333333333 mm; C1/band=20.8333333333333; t=ln(C1/band)/|s1|=3.03655426807424 s

@@ -100,7 +100,9 @@ The damping ratio says how big your damper is compared with the critical one:
 
 For the rig, cc = 2√(1000 × 2.5) = 100 N·s/m, so the 10 N·s/m damper has ζ = 0.1.
 
-**Equations.** cc = 2√(k m); ζ = c/cc
+Because ωn = √(k/m), the same critical damper can also be written cc = 2 m ωn.
+
+**Equations.** cc = 2√(k m) = 2 m ωn; ζ = c/cc
 
 **Quick check.** You keep the spring and use a mass four times as heavy. What happens to the critical damper?
 - (a) It stays the same. Reply: Not quite. cc depends on the mass as well as the spring.
@@ -115,6 +117,12 @@ For the rig, cc = 2√(1000 × 2.5) = 100 N·s/m, so the 10 N·s/m damper has ζ
 - **Under-damped** (ζ < 1): the mass swings past the centre again and again, each swing smaller.
 - **Critically damped** (ζ = 1): it comes back without a swing past the centre.
 - **Over-damped** (ζ > 1): it also comes back without a swing, but the heavy damper slows it all the way in.
+
+**Where the mass is.** Each formula gives the position x at time t for a mass that starts at x0 with velocity v0. It is the one motion that obeys m x″ + c x′ + k x = 0 from that start.
+
+- Under-damped: x = e^(−ζωn t) [x0 cos ωd t + ((v0 + ζωn x0)/ωd) sin ωd t], where ωd = ωn √(1 − ζ²) is the damped angular frequency. The cosine and sine swing the mass and the exponential shrinks the swing.
+- Critically damped: x = [x0 + (v0 + ωn x0) t] e^(−ωn t).
+- Over-damped: x = C1 e^(s1 t) + C2 e^(s2 t), where s1 = −ωn (ζ − √(ζ² − 1)), s2 = −ωn (ζ + √(ζ² − 1)), C1 = (v0 − s2 x0)/(s1 − s2) and C2 = (s1 x0 − v0)/(s1 − s2). Two dying parts add up; the one with s1 dies more slowly.
 
 Time the three dampers on the rig, released from 20 mm. Measure how long until the mass stays within 1 mm of rest for good. The light damper (10 N·s/m) takes 1.45 s, the critical damper (100 N·s/m) takes 0.237 s, and the heavy damper (200 N·s/m) takes 0.573 s.
 
@@ -261,11 +269,13 @@ Right is positive. Every mass is released from rest unless stated.
 
 **A block with a damper.** A block of 4 kg on a spring of 2500 N/m with a damper of 40 N·s/m is pulled 10 mm to the right and let go. Find cc, ζ, the kind of motion, ωd, Td, δ, the position after one and after two damped periods, and the position at 0.10 s.
 
+Given: m = 4 kg; k = 2500 N/m; c = 40 N·s/m; x0 = 10 mm to the right, let go at rest.
+
 1. **Natural frequency** (as in Free undamped vibration): ωn = √(k/m) = √(2500/4) = 25.0 rad/s.
 2. **Critical damper and damping ratio:** cc = 2√(k m) = 2√(2500 × 4) = 200 N·s/m. ζ = c/cc = 40/200 = 0.200. Since ζ < 1 it is under-damped: it swings.
 3. **Damped frequency and period:** ωd = ωn √(1 − ζ²) = 25 × √0.96 = 24.5 rad/s. Td = 2π/ωd = 0.257 s.
 4. **Decrement:** δ = 2πζ/√(1 − ζ²) = 1.257/0.9798 = 1.283. Each top is e^(−δ) = 0.277 of the last, so the top ratio is 3.61.
-5. **Tops:** the mass is let go at rest, so the tops are at t = n Td with heights x0 e^(−nδ). After one period x = 10 × 0.2773 = 2.77 mm. After two, x = 0.769 mm.
+5. **Tops:** the mass is let go at rest, so the top n whole cycles after release is at t = n Td, with height x0 e^(−nδ). After one period x = 10 × 0.2773 = 2.77 mm. After two, x = 0.769 mm.
 6. **At 0.10 s:** ζωn t = 0.5 and e^(−0.5) = 0.6065. ωd t = 2.449 rad, cos = −0.7699, sin = 0.6382. (v0 + ζωn x0)/ωd = (0 + 5 × 10 mm)/24.49 = 2.041 mm.
    x = 0.6065 × (10 × (−0.7699) + 2.041 × 0.6382) = −3.88 mm, that is 3.88 mm left of rest.
 
@@ -280,6 +290,8 @@ What it means: after two swings less than a tenth of the pull is left.
 
 **Damping from a recorded trace.** On a trace, a top of 12.0 mm is followed four whole cycles later by a top of 3.0 mm on the same side. The damped period is 0.25 s and the mass is 3 kg. Find δ, ζ, the stiffness and the damping coefficient.
 
+Given: a top of 12.0 mm and, four whole cycles later, a top of 3.0 mm; Td = 0.25 s; m = 3 kg.
+
 1. **Decrement:** δ = (1/n) ln(x_i/x_(i+n)) = ¼ ln(12/3) = ¼ ln 4 = 0.347.
 2. **Damping ratio:** ζ = δ/√(4π² + δ²) = 0.3466/6.2927 = 0.0551. The short form δ/2π = 0.0552 is close, because the damping is light.
 3. **Frequencies:** ωd = 2π/Td = 25.1 rad/s; ωn = ωd/√(1 − ζ²) = 25.2 rad/s.
@@ -287,19 +299,25 @@ What it means: after two swings less than a tenth of the pull is left.
 
 Answers: δ = 0.347; ζ = 0.0551 (0.0552 also accepted); k = 1901 N/m; c = 8.32 N·s/m. A run with these values gives a fourth-cycle top of 3.000 mm and a period of 0.2500 s.
 
+What it means: two tops and the period are enough to find the spring and the damper of a rig you cannot take apart.
+
 [fields: δ; ζ; k N/m; c N·s/m]
 
 <!-- block: V02-P003 kind: worked -->
 [method M3; no lab link; source v02:L156 to L163]
 
-**How many swings?** A block of 0.5 kg on 1250 N/m with a damper of 2.5 N·s/m is pulled 25 mm and let go. Find ζ, δ, the height of the fourth top after release and when it occurs, and the number of whole cycles before the tops are below 5 mm.
+**How many swings?** A block of 0.5 kg on 1250 N/m with a damper of 2.5 N·s/m is pulled 25 mm and let go. Find ζ, δ, the height of the top four whole cycles after release and when it occurs, and the number of whole cycles before the tops are below 5 mm.
+
+Given: m = 0.5 kg; k = 1250 N/m; c = 2.5 N·s/m; x0 = 25 mm, let go at rest.
 
 1. ωn = √(1250/0.5) = 50.0 rad/s; cc = 2√(1250 × 0.5) = 50.0 N·s/m; ζ = 0.0500.
 2. δ = 2π × 0.05/√(1 − 0.0025) = 0.315 (the short form gives 0.314). Each top is 0.730 of the last.
-3. Td = 2π/ωd = 0.126 s. The fourth top is at 4Td = 0.503 s, with height 25 e^(−4 × 0.3146) = 7.10 mm.
+3. Td = 2π/ωd = 0.126 s. Four whole cycles after release is t = 4Td = 0.503 s, and the height there is 25 e^(−4 × 0.3146) = 7.10 mm.
 4. 5 mm is one fifth of 25 mm. We need e^(−nδ) < 1/5, so n > ln 5/δ = 5.12. So 6 whole cycles: after 5 the top is still 5.19 mm, after 6 it is 3.79 mm.
 
 Answers: ζ = 0.0500; δ = 0.315; 7.10 mm at 0.503 s; 6 cycles.
+
+What it means: a lightly damped mass keeps swinging for many cycles. It takes six before the tops are below one fifth of the pull.
 
 A wrong way: "the first fall is 6.75 mm, so losing 20 mm takes 3 cycles." That assumes a fixed fall in millimetres, which is not how damping works.
 
@@ -310,11 +328,15 @@ A wrong way: "the first fall is 6.75 mm, so losing 20 mm takes 3 cycles." That a
 
 **Critical, heavy, and thrown.** A block of 8 kg on 800 N/m is pulled 30 mm and let go. (a) With a damper of 160 N·s/m, find the kind of motion, the position at 0.2 s and at 0.5 s, and when it stays within 1.5 mm of rest. (b) The same with 400 N·s/m. (c) With 160 N·s/m the block is now thrown from 30 mm toward the centre at 0.9 m/s. Does it cross the centre, and how far past does it go?
 
+Given: m = 8 kg; k = 800 N/m; x0 = 30 mm, let go at rest; (a) c = 160 N·s/m; (b) c = 400 N·s/m; (c) c = 160 N·s/m and v0 = 0.9 m/s toward the centre.
+
 1. ωn = √(800/8) = 10.0 rad/s; cc = 2 × 8 × 10 = 160 N·s/m.
 2. **(a)** c = cc: critically damped, x = x0 (1 + ωn t) e^(−ωn t).
-   x(0.2 s) = 30 × 3 × e^(−2) = 12.2 mm. x(0.5 s) = 30 × 6 × e^(−5) = 1.21 mm. It stays within 1.5 mm from 0.474 s.
-3. **(b)** ζ = 400/160 = 2.50, over-damped. √(ζ² − 1) = 2.291, so the roots are s1 = −10 × (2.5 − 2.291) = −2.09 per second and s2 = −47.9 per second. The constants are C1 = +31.4 mm and C2 = −1.37 mm, so x = C1 e^(s1 t) + C2 e^(s2 t).
-   x(0.2 s) = 20.7 mm; x(0.5 s) = 11.0 mm. It stays within 1.5 mm only from 1.46 s, about three times as long as in (a).
+   x(0.2 s) = 30 × 3 × e^(−2) = 12.2 mm. x(0.5 s) = 30 × 6 × e^(−5) = 1.21 mm.
+   To find when it stays within 1.5 mm, solve (1 + ωn t) e^(−ωn t) = band/x0 = 1.5/30 = 0.05 by trial. The left side is 0.0916 at 0.4 s (too big), 0.0404 at 0.5 s (too small), 0.0518 at 0.47 s and 0.0502 at 0.474 s. So it stays within 1.5 mm from 0.474 s.
+3. **(b)** ζ = 400/160 = 2.50, over-damped. √(ζ² − 1) = 2.291, so the roots are s1 = −10 × (2.5 − 2.291) = −2.09 per second and s2 = −47.9 per second. With v0 = 0, C1 = −s2 x0/(s1 − s2) = +31.4 mm and C2 = s1 x0/(s1 − s2) = −1.37 mm, and x = C1 e^(s1 t) + C2 e^(s2 t).
+   x(0.2 s) = 20.7 mm; x(0.5 s) = 11.0 mm. 
+   For the band time the fast part has long died away, so solve C1 e^(s1 t) = 1.5 mm: t ≈ ln(C1/band)/|s1| = ln 20.9/2.09 = 1.46 s. It stays within 1.5 mm only from then, about three times as long as in (a).
 4. **(c)** v0 = −0.9 m/s. B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = 0.0500 s: it crosses the centre once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = 0.150 s: x = (0.030 − 0.6 × 0.150) × e^(−1.5) = −13.4 mm. Then it comes back without crossing again.
 
 Answers: (a) 12.2 mm, 1.21 mm, 0.474 s; (b) 20.7 mm, 11.0 mm, 1.46 s; (c) yes, at 0.0500 s, and 13.4 mm past the centre.
@@ -371,13 +393,13 @@ Feedback on common slips:
 
 Hints:
 1. cc = 2√(k m) = 20 N·s/m: compare each damper with it.
-2. Use the formula for each kind of motion. For 52 N·s/m, find the two roots first.
+2. Use the formula for each kind of motion. For 52 N·s/m, find the two roots first. For the band times, use the trial and logarithm methods of the worked problem with the 8 kg block.
 
 Solution:
 1. ωn = 5.00 rad/s; cc = 20.0 N·s/m.
-2. c = 8: ζ = 0.400, under-damped; ωd = 4.58 rad/s; x(0.5 s) = −6.10 mm; within 2.5 mm from 1.52 s.
-3. c = 20: critically damped; x(0.5 s) = +14.4 mm; within 2.5 mm from 0.949 s.
-4. c = 52: ζ = 2.60, over-damped; roots −1.00 and −25.0 per second; x(0.5 s) = +31.6 mm; within 2.5 mm from 3.04 s.
+2. c = 8: ζ = 0.400, under-damped; ωd = 4.58 rad/s; x(0.5 s) = −6.10 mm. Its swings past the middle are 12.7 mm at 0.686 s, 3.22 mm at 1.37 s and 0.818 mm at 2.06 s, so it settles between 1.37 s and 2.06 s (the model gives 1.52 s).
+3. c = 20: critically damped; x(0.5 s) = +14.4 mm. Trial gives (1 + 5t) e^(−5t) = 0.05 at 5t = 4.744, so it is within 2.5 mm from 0.949 s.
+4. c = 52: ζ = 2.60, over-damped; roots −1.00 and −25.0 per second; x(0.5 s) = +31.6 mm. C1 = 52.1 mm, and t ≈ ln(52.1/2.5)/1.00 = 3.04 s.
 5. The critical damper is soonest of the three.
 
 Answers: under-damped, −6.10 mm; critically damped, +14.4 mm; over-damped, +31.6 mm; the 20 N·s/m damper.
@@ -472,21 +494,21 @@ After a correct answer: δ = 1.20, ζ = δ/√(4π² + δ²) = 0.188, c = 0.188 
 <!-- block: V02-P105 kind: item -->
 [LO3; answer rule SSOT 3.6; source v02:L206 to L208]
 
-A block of 5 kg on 8000 N/m with a damper of 24 N·s/m is pulled 18 mm and let go. How high is the third top after release, and when is it reached?
+A block of 5 kg on 8000 N/m with a damper of 24 N·s/m is pulled 18 mm and let go. How high is the top three whole cycles after release, and when is it reached?
 
 Answer boxes: height (mm); time (s).
 Answer: 5.80 mm at 0.472 s. (ζ = 0.0600, δ = 0.378, Td = 0.157 s.)
 
 Hints:
-1. Let go at rest, the n-th top is x0 e^(−nδ) at time n Td.
+1. Let go at rest, the top n whole cycles after release is x0 e^(−nδ), at time n Td.
 2. δ = 2πζ/√(1 − ζ²).
 
 Feedback:
 - 15.0 mm: "Each cycle multiplies the top by e^(−δ), not e^(−ζ). Here δ = 0.378."
 - 1.01 mm: "The tops fall by a fixed fraction, not a fixed number of millimetres."
-- Otherwise: "Find ζ, then δ and Td, then the third top."
+- Otherwise: "Find ζ, then δ and Td, then the top three cycles later."
 
-After a correct answer: the third top is 18 × e^(−3 × 0.378) = 5.80 mm, at 3 × 0.157 = 0.472 s.
+After a correct answer: the top three cycles after release is 18 × e^(−3 × 0.378) = 5.80 mm, at 3 × 0.157 = 0.472 s.
 
 <!-- block: V02-P106 kind: item -->
 [LO3; cycles exact; ζ by SSOT 3.6; source v02:L209, L210]
@@ -532,28 +554,29 @@ Feedback:
 After a correct answer: C has 100 N·s/m, the critical damper. A has 250 N·s/m and B has 50 N·s/m.
 
 <!-- block: V02-P108 kind: item -->
-[LO4; choose P or Q and give the time by SSOT 3.6; source v02:L215 to L218]
+[LO4; choose P or Q; source v02:L215 to L218, L408, L409]
 
-A block of 4 kg on 400 N/m is pulled 40 mm and let go. Damper P is 40 N·s/m and damper Q is 160 N·s/m. Which brings the block within 2 mm of rest for good sooner, and after how long? Why is the other slower?
+A block of 4 kg on 400 N/m is pulled 40 mm and let go. Damper P is 40 N·s/m and damper Q is 160 N·s/m. Which damper brings the block within 2 mm of rest for good sooner?
 
-Answer boxes: damper (P or Q); time (s).
-Answer: P, after 0.529 s. (Q takes 1.15 s.)
+Answer box: damper (P or Q).
+Answer: P. (P settles between 0.36 s and 0.73 s; Q takes 1.15 s.)
 
 Hints:
 1. cc = 2√(k m) = 80 N·s/m, so P has ζ = 0.5 and Q has ζ = 2.
-2. Above critical, more damping means a slower return.
+2. For P, look at how big its swings are each half period. For Q, find when C1 e^(s1 t) falls to 2 mm.
 
 Feedback:
 - Q: "More damping is not always sooner. Above critical, the damper holds the block back all the way in."
 - Otherwise: "Work out the damping ratio of each damper first."
 
-After a correct answer: P swings 6.52 mm past the centre, but its swing dies quickly. Q never swings, but it is slow all the way. The critical damper would take 0.474 s.
+After a correct answer: P's first swing past the centre is 6.52 mm at 0.36 s, still outside the band, and its next top, 1.06 mm at 0.73 s, is inside it, so P settles between those times. Q takes t ≈ ln(43.1/2)/2.68 = 1.15 s: above critical, the damper holds the block back all the way in. The critical damper would take 0.474 s.
 
 ---
 
 ## 6. Recap
 
 <!-- block: V02-RC1 kind: recap -->
+[the four recall questions are for objectives LO1, LO2, LO3, LO4, in that order]
 [route summary]
 
 **Take-away.** With light damping each swing is a fixed fraction of the one before. Critical damping returns the mass to rest soonest without a swing; more damping than that is slower.
@@ -574,10 +597,12 @@ After a correct answer: P swings 6.52 mm past the centre, but its swing dies qui
 | Critical damping, damping ratio | cc = 2√(k m) = 2 m ωn; ζ = c/cc | viscous damper |
 | Kinds of motion | ζ < 1 under-damped; ζ = 1 critical; ζ > 1 over-damped | — |
 | Damped frequency and period | ωd = ωn √(1 − ζ²); Td = 2π/ωd | ζ < 1 |
-| Logarithmic decrement | δ = (1/n) ln(x_i/x_(i+n)) = 2πζ/√(1 − ζ²); ζ = δ/√(4π² + δ²) | two tops on the same side, n cycles apart |
+| Logarithmic decrement | δ = (1/n) ln(x_i/x_(i+n)) = 2πζ/√(1 − ζ²); ζ = δ/√(4π² + δ²) | two tops on the same side, n cycles apart; ζ < 1 |
 | Short form | δ ≈ 2πζ | within 1 % up to ζ = 0.14 |
-| Tops after release at rest | x0 e^(−nδ) at t = n Td | ζ < 1 |
+| Tops after release at rest | x0 e^(−nδ) at t = n Td, for the top n whole cycles after release | ζ < 1 |
+| Under-damped motion | x = e^(−ζωn t) [x0 cos ωd t + ((v0 + ζωn x0)/ωd) sin ωd t] | ζ < 1 |
 | Critically damped | x = [x0 + (v0 + ωn x0) t] e^(−ωn t) | ζ = 1 |
+| Over-damped motion | x = C1 e^(s1 t) + C2 e^(s2 t); s1, s2 = −ωn (ζ ∓ √(ζ² − 1)); C1 = (v0 − s2 x0)/(s1 − s2); C2 = (s1 x0 − v0)/(s1 − s2) | ζ > 1 |
 
 **Mistakes to avoid.**
 - Wrong: more damping always brings the mass to rest sooner. Right: above critical, more damping is slower.
@@ -589,10 +614,10 @@ After a correct answer: P swings 6.52 mm past the centre, but its swing dies qui
 **Limits.** The damper force here grows exactly with speed. Real damping can be dry friction or can change with the size of the swing. Nothing here says anything about comfort, wear or safety.
 
 **Recall.**
-- LO1. A 2.5 kg mass on 1000 N/m: what damper makes it critically damped? Answer: cc = 2√(k m) = 100 N·s/m.
-- LO2. Two successive tops are in the ratio 2 to 1. What is δ? Answer: ln 2.
-- LO3. Each top is 0.532 of the last. Do the millimetres lost stay the same? Answer: no, only the fraction.
-- LO4. Which is slower to return: critical damping or twice critical? Answer: twice critical.
+- A 2.5 kg mass on 1000 N/m: what damper makes it critically damped? Answer: cc = 2√(k m) = 100 N·s/m.
+- Two successive tops are in the ratio 2 to 1. What is δ? Answer: ln 2.
+- Each top is 0.532 of the last. Do the millimetres lost stay the same? Answer: no, only the fraction.
+- Which is slower to return: critical damping or twice critical? Answer: twice critical.
 
 **Next topic.** Forced vibration and resonance: the same damped rig, now pushed by a force.
 
