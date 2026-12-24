@@ -210,9 +210,13 @@ D03 owns exactly the equation sets E11 to E14 of plan 4.2 and nothing else. The 
 
 ### 3.1 Overview (route `intro`)
 
+Content blocks (`draft/content.md`): `D03-overview`, `D03-scope`, `D03-symbols`.
+
 Application and driving question of 1.3; the three-line refresher (½ I ω²; rev/min × 2π/60 = rad/s; the fluctuation of energy from the previous topic); the one idea; the four objectives in plain words; the preset, paused, with the speed curve hidden until the first prediction.
 
 ### 3.2 Concepts (route `concepts`), in dependency order
+
+Content blocks: `D03-C1` to `D03-C7`, one per row below (`D03-C7` optional, FD-8); the figure briefs are in the blocks that first use them.
 
 | Block | Idea `[Memory]` | Figure | Numbers |
 |---|---|---|---|
@@ -226,6 +230,8 @@ Application and driving question of 1.3; the three-line refresher (½ I ω²; re
 
 ### 3.3 Experiment (route `experiment`)
 
+Content blocks: `D03-A001`, `D03-A002`, `D03-A003`.
+
 Plot-first (plan 6.3 heading 6, master U2): the stored-energy curve of the previous topic above; the speed against crank angle below, on the same angle axis, with a band from the lowest to the highest speed; a flywheel drawn turning (display only, master U4). Four readouts: fluctuation of energy, coefficient of fluctuation of speed, highest speed, lowest speed. Initial state: paused, I = 20 kg·m² at 300 rev/min: coefficient 0.021506, speed 296.7741 to 303.2259 rev/min (d03:L40; ch:L246; plan 6.3 heading 6). Three activities (DR7), each with an unmarked prediction first (master L1; no grade on a prediction). Start of each activity (revision 0.3 states them): A001 I = 20 kg·m² at a midpoint of 300 rev/min; A002 the sized flywheel, 21.506 kg·m², at 300 rev/min, with a button for the light one, 1.075299 kg·m²; A003 the speed stated as 90 rev/min at 81.116°, I = 12 kg·m² (WD-4).
 
 | ID | Activity | Mode | Instruction | Prediction (unmarked) | Handle and action | Observation sentence | More |
@@ -237,6 +243,8 @@ Plot-first (plan 6.3 heading 6, master U2): the stored-energy curve of the previ
 Task contract (each activity): starts from its own valid paused preset; one handle changes one thing; the observation sentence appears after the first action and reads its numbers from the model (no number is typed into the text); Reset this restores the activity's start; the learner may save a written observation with the run (E1). Explore exposes every control of 2.2's control table.
 
 ### 3.4 Solved problems (route `solve`)
+
+Content blocks: `D03-P001` to `D03-P012` (kinds `worked` and `practice`, as in the table; `D03-P011` and `D03-P012` optional).
 
 One worked and one practice case per objective and per method (master L1; O3 has two methods). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). Every speed in rad/s inside a formula.
 
@@ -309,6 +317,8 @@ Practice problems also name their common mistakes; those wrong values are printe
 
 ### 3.5 Assessment (route `assessment`)
 
+Content blocks: `D03-P101` to `D03-P108` (kind `item`). The manuscript writes hints for each item; they are not shown during the assessment, only in the review after submit.
+
 Eight items, two per objective (plan 6.3 heading 7 kinds: numeric with unit 4, a choice on doubling the inertia 1, "in total" against "above and below" 1, mark the fastest point 1, "will this machine complete the cycle?" 1). Numbers are new; wording `[New]`.
 
 | ID | Objective | Kind | Wording | Answer | Slip feedback |
@@ -324,9 +334,13 @@ Eight items, two per objective (plan 6.3 heading 7 kinds: numeric with unit 4, a
 
 ### 3.6 Answer rule and tolerances (Solved problems and Assessment)
 
+Content blocks (`draft/content.md`): see the line at the head of each of 3.1 to 3.5 and 3.7. The exact answer rule of each field is written there with its expected value and its reference line.
+
 A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.005 kg·m² for inertias, 0.005 rad/s or 0.05 rev/min for speeds, 0.05° for angles, 0.0005 for the coefficient, 0.5 J for energies, 0.0005 s for times, 0.005 for a percentage (in percentage points), 0.005 kg for a mass, 0.5 mm² for a section, 0.05 mm for a length, 0.005 m/s for a rim speed and 0.005 MPa for a stress `[New]`. A speed may be given in rad/s or rev/min; the item says which is wanted. **Tighter rule (revision 0.3, 5.5-F19):** where the likely mistake is closer than 1 % to the answer (a time-average speed against the midpoint, P008; an exact speed against its straight-line estimate, P105) a speed in rad/s uses atol 0.005 and rtol 0.0005. Every other slip of 3.4 and 3.5 lies outside the general rule.
 
 ### 3.7 Recap (route `summary`)
+
+Content blocks: `D03-recap`.
 
 Take-away (draft `[New]`): "The flywheel takes in and gives back the swing of energy of the previous topic. The heavier it is, the smaller the change of speed for the same swing. With the midpoint speed, I = ΔE / (ω² C_s) is exact."
 
@@ -480,8 +494,9 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `top
 | Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
 | Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8 and on the D02 draft |
+| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; answers and slip values 88 of 88 found in the reference output; solution-step numbers 174 of 174 found; 34 fixtures with 185 values, each matching its cited line at the precision printed there; 315 line citations of this file in range |
 
-Record of this revision: baseline `8a9f556`, branch `claude/content-d03` cut from the D02 draft head `f9bfdb7`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D03.
+Record of this revision: baseline `8a9f556`, branch `claude/content-d03` cut from the D02 draft head `f9bfdb7`, master revision 0.11. Revision 0.3 and the Phase B draft files were made on branch `claude/phase-b-engine` over `cfc400d`. No reviewer, lock, CI run, artifact or URL exists for D03.
 
 ## 7. Working decisions awaiting the owner
 
