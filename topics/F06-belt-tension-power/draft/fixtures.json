@@ -5055,5 +5055,619 @@
       },
       "label": "P106 at the best speed"
     }
+  ],
+  "lesson": [
+    {
+      "key": "c1.slackEndTension",
+      "value": 614.3184363916952,
+      "unit": "N",
+      "source": "f06:L304"
+    },
+    {
+      "key": "c1.tightEndTension",
+      "value": 617.3802260017446,
+      "unit": "N",
+      "source": "f06:L305"
+    },
+    {
+      "key": "c1.difference",
+      "value": 3.061789610049459,
+      "unit": "N",
+      "source": "f06:L306"
+    },
+    {
+      "key": "c1.rimPush",
+      "value": 10.205859145761657,
+      "unit": "N",
+      "source": "f06:L307"
+    },
+    {
+      "key": "c1.frictionLimit",
+      "value": 3.061757743728497,
+      "unit": "N",
+      "source": "f06:L308"
+    },
+    {
+      "key": "c1.inwardPull",
+      "value": 10.748462100676045,
+      "unit": "N",
+      "source": "f06:L309"
+    },
+    {
+      "key": "c1.alongPull",
+      "value": 3.061673026482956,
+      "unit": "N",
+      "source": "f06:L310"
+    },
+    {
+      "key": "c1.remainder",
+      "value": 0.542602954914388,
+      "unit": "N",
+      "source": "f06:L311"
+    },
+    {
+      "key": "c1.flankPush",
+      "value": 14.919967938911311,
+      "unit": "N",
+      "source": "f06:L312"
+    },
+    {
+      "key": "c2.halfWrapRatio",
+      "value": 1.5428641838764139,
+      "unit": "1",
+      "source": "f06:L313"
+    },
+    {
+      "key": "c2.doubleWrapRatio",
+      "value": 5.666446460675207,
+      "unit": "1",
+      "source": "f06:L314"
+    },
+    {
+      "key": "c2.wholeRatio",
+      "value": 2.2720854081180524,
+      "unit": "1",
+      "source": "f06:L315"
+    },
+    {
+      "key": "c2.pairHolds",
+      "value": 1.8530408042376179,
+      "unit": "1",
+      "source": "f06:L316"
+    },
+    {
+      "key": "c2.pairImpossible",
+      "value": 3.2312235885704803,
+      "unit": "1",
+      "source": "f06:L317"
+    },
+    {
+      "key": "c3.drivenRatio",
+      "value": 2.7667531779324275,
+      "unit": "1",
+      "source": "f06:L318"
+    },
+    {
+      "key": "c4.halfRimPull",
+      "value": 159.15494309189535,
+      "unit": "N",
+      "source": "f06:L319"
+    },
+    {
+      "key": "c4.ratioLessOne",
+      "value": 1.3804298898886325,
+      "unit": "1",
+      "source": "f06:L320"
+    },
+    {
+      "key": "c4.ratioPlusOne",
+      "value": 3.3804298898886325,
+      "unit": "1",
+      "source": "f06:L321"
+    },
+    {
+      "key": "c4.grippingTight",
+      "value": 868.9107461365685,
+      "unit": "N",
+      "source": "f06:L322"
+    },
+    {
+      "key": "c4.grippingSlack",
+      "value": 365.0226162204761,
+      "unit": "N",
+      "source": "f06:L323"
+    },
+    {
+      "key": "c4.massIgnoredSlack",
+      "value": 378.0829688884919,
+      "unit": "N",
+      "source": "f06:L324"
+    },
+    {
+      "key": "c5.initialAtBest",
+      "value": 726.027656296164,
+      "unit": "N",
+      "source": "f06:L325"
+    },
+    {
+      "key": "c5.tensionAtBest",
+      "value": 300.00000000000006,
+      "unit": "N",
+      "source": "f06:L326"
+    },
+    {
+      "key": "c6.leastInitial",
+      "value": 217.62327464464755,
+      "unit": "N",
+      "source": "f06:L327"
+    },
+    {
+      "key": "a001.gripping.0",
+      "value": 365.0226162204761,
+      "unit": "N",
+      "source": "f06:L328"
+    },
+    {
+      "key": "a001.times.0",
+      "value": 1.0,
+      "unit": "1",
+      "source": "f06:L329"
+    },
+    {
+      "key": "a001.gripping.30",
+      "value": 427.1088704221886,
+      "unit": "N",
+      "source": "f06:L330"
+    },
+    {
+      "key": "a001.times.30",
+      "value": 1.1700887874964219,
+      "unit": "1",
+      "source": "f06:L331"
+    },
+    {
+      "key": "a001.gripping.60",
+      "value": 499.7553003212651,
+      "unit": "N",
+      "source": "f06:L332"
+    },
+    {
+      "key": "a001.times.60",
+      "value": 1.369107770624847,
+      "unit": "1",
+      "source": "f06:L333"
+    },
+    {
+      "key": "a001.gripping.90",
+      "value": 584.7580733978193,
+      "unit": "N",
+      "source": "f06:L334"
+    },
+    {
+      "key": "a001.times.90",
+      "value": 1.6019776512823565,
+      "unit": "1",
+      "source": "f06:L335"
+    },
+    {
+      "key": "a001.gripping.120",
+      "value": 684.218865080798,
+      "unit": "N",
+      "source": "f06:L336"
+    },
+    {
+      "key": "a001.times.120",
+      "value": 1.874456087585338,
+      "unit": "1",
+      "source": "f06:L337"
+    },
+    {
+      "key": "a001.gripping.150",
+      "value": 800.5968222245689,
+      "unit": "N",
+      "source": "f06:L338"
+    },
+    {
+      "key": "a001.times.150",
+      "value": 2.1932800507380152,
+      "unit": "1",
+      "source": "f06:L339"
+    },
+    {
+      "key": "a001.gripping.end",
+      "value": 868.9107461365685,
+      "unit": "N",
+      "source": "f06:L340"
+    },
+    {
+      "key": "a001.times.end",
+      "value": 2.3804298898886325,
+      "unit": "1",
+      "source": "f06:L341"
+    },
+    {
+      "key": "p002.powerRatio",
+      "value": 1.5878360318962954,
+      "unit": "1",
+      "source": "f06:L342"
+    },
+    {
+      "key": "p003.rimPull",
+      "value": 500.0,
+      "unit": "N",
+      "source": "f06:L343"
+    },
+    {
+      "key": "p003.ratioLessOne",
+      "value": 1.009993927249936,
+      "unit": "1",
+      "source": "f06:L344"
+    },
+    {
+      "key": "p003.degreesRatio",
+      "value": 2.3538526683702e+17,
+      "unit": "1",
+      "source": "f06:L345"
+    },
+    {
+      "key": "p003.degreesMantissa",
+      "value": 2.3538526683702,
+      "unit": "1",
+      "source": "f06:L346"
+    },
+    {
+      "key": "p003.tensionAsMassTimesSpeed",
+      "value": 7.5,
+      "unit": "N",
+      "source": "f06:L347"
+    },
+    {
+      "key": "p003.slackNoMass",
+      "value": 495.05248151484034,
+      "unit": "N",
+      "source": "f06:L348"
+    },
+    {
+      "key": "p003.tightNoMass",
+      "value": 995.0524815148403,
+      "unit": "N",
+      "source": "f06:L349"
+    },
+    {
+      "key": "p003.initialNoMass",
+      "value": 745.0524815148403,
+      "unit": "N",
+      "source": "f06:L350"
+    },
+    {
+      "key": "p004.coefficientWholeGroove",
+      "value": 0.45479538873516834,
+      "unit": "1",
+      "source": "f06:L351"
+    },
+    {
+      "key": "p004.ratioWholeGroove",
+      "value": 3.289223581454073,
+      "unit": "1",
+      "source": "f06:L352"
+    },
+    {
+      "key": "p004.coefficientCosine",
+      "value": 0.2961337907322678,
+      "unit": "1",
+      "source": "f06:L353"
+    },
+    {
+      "key": "p004.flatRatio",
+      "value": 2.081394883125825,
+      "unit": "1",
+      "source": "f06:L354"
+    },
+    {
+      "key": "p004.flatPower",
+      "value": 10806.701674617987,
+      "unit": "W",
+      "source": "f06:L355"
+    },
+    {
+      "key": "p004.slackNoMass",
+      "value": 126.28112001956623,
+      "unit": "N",
+      "source": "f06:L356"
+    },
+    {
+      "key": "p004.speedHalfLimit",
+      "value": 38.72983346207417,
+      "unit": "m/s",
+      "source": "f06:L357"
+    },
+    {
+      "key": "p005.rimPull",
+      "value": 318.3098861837907,
+      "unit": "N",
+      "source": "f06:L358"
+    },
+    {
+      "key": "p005.leastSlack",
+      "value": 261.6767603462639,
+      "unit": "N",
+      "source": "f06:L359"
+    },
+    {
+      "key": "p005.leastTight",
+      "value": 579.9866465300546,
+      "unit": "N",
+      "source": "f06:L360"
+    },
+    {
+      "key": "p006.rimPull",
+      "value": 208.33333333333334,
+      "unit": "N",
+      "source": "f06:L361"
+    },
+    {
+      "key": "p006.halfRimPull",
+      "value": 104.16666666666667,
+      "unit": "N",
+      "source": "f06:L362"
+    },
+    {
+      "key": "p006.centrifugal",
+      "value": 36.0,
+      "unit": "N",
+      "source": "f06:L363"
+    },
+    {
+      "key": "p006.ratioLessOne",
+      "value": 1.8248941784375088,
+      "unit": "1",
+      "source": "f06:L364"
+    },
+    {
+      "key": "p006.ratioPlusOne",
+      "value": 3.824894178437509,
+      "unit": "1",
+      "source": "f06:L365"
+    },
+    {
+      "key": "p006.wholePullTight",
+      "value": 708.3333333333334,
+      "unit": "N",
+      "source": "f06:L366"
+    },
+    {
+      "key": "p006.wholePullSlack",
+      "value": 291.66666666666663,
+      "unit": "N",
+      "source": "f06:L367"
+    },
+    {
+      "key": "p006.slipPowerNoMass",
+      "value": 5725.316602143452,
+      "unit": "W",
+      "source": "f06:L368"
+    },
+    {
+      "key": "p006.speedHalfLimit",
+      "value": 40.0,
+      "unit": "m/s",
+      "source": "f06:L369"
+    },
+    {
+      "key": "p006.powerHalfLimit",
+      "value": 10336.071020950656,
+      "unit": "W",
+      "source": "f06:L370"
+    },
+    {
+      "key": "p006.powerNoMass",
+      "value": 16878.733297664723,
+      "unit": "W",
+      "source": "f06:L371"
+    },
+    {
+      "key": "p006.leastNoMass",
+      "value": 218.32853741783003,
+      "unit": "N",
+      "source": "f06:L372"
+    },
+    {
+      "key": "p006.mostWholePull",
+      "value": 591.6666666666666,
+      "unit": "N",
+      "source": "f06:L373"
+    },
+    {
+      "key": "p101.grippingTightA",
+      "value": 580.0,
+      "unit": "N",
+      "source": "f06:L374"
+    },
+    {
+      "key": "p101.grippingSlackA",
+      "value": 280.0,
+      "unit": "N",
+      "source": "f06:L375"
+    },
+    {
+      "key": "p101.grippingTightB",
+      "value": 630.0,
+      "unit": "N",
+      "source": "f06:L376"
+    },
+    {
+      "key": "p101.grippingSlackB",
+      "value": 270.0,
+      "unit": "N",
+      "source": "f06:L377"
+    },
+    {
+      "key": "p101.wholeRatioB",
+      "value": 2.2413793103448274,
+      "unit": "1",
+      "source": "f06:L378"
+    },
+    {
+      "key": "p102.degreesRatio",
+      "value": 1.4276838118129198e+17,
+      "unit": "1",
+      "source": "f06:L379"
+    },
+    {
+      "key": "p102.degreesMantissa",
+      "value": 1.4276838118129198,
+      "unit": "1",
+      "source": "f06:L380"
+    },
+    {
+      "key": "p103.powerNoRatio",
+      "value": 13650.0,
+      "unit": "W",
+      "source": "f06:L381"
+    },
+    {
+      "key": "p104.powerNoMass",
+      "value": 10413.018802057084,
+      "unit": "W",
+      "source": "f06:L382"
+    },
+    {
+      "key": "p105.halfRimPull",
+      "value": 150.0,
+      "unit": "N",
+      "source": "f06:L383"
+    },
+    {
+      "key": "p105.grippingTight",
+      "value": 570.0,
+      "unit": "N",
+      "source": "f06:L384"
+    },
+    {
+      "key": "p105.grippingSlack",
+      "value": 270.0,
+      "unit": "N",
+      "source": "f06:L385"
+    },
+    {
+      "key": "p105.ratioLessOne",
+      "value": 1.3111795940138995,
+      "unit": "1",
+      "source": "f06:L386"
+    },
+    {
+      "key": "p105.ratioPlusOne",
+      "value": 3.3111795940138995,
+      "unit": "1",
+      "source": "f06:L387"
+    },
+    {
+      "key": "p105.slipPowerNoMass",
+      "value": 3563.8708233944135,
+      "unit": "W",
+      "source": "f06:L388"
+    },
+    {
+      "key": "p105.slipPowerHalf",
+      "value": 1663.1397175840596,
+      "unit": "W",
+      "source": "f06:L389"
+    },
+    {
+      "key": "p105.limitingRatio",
+      "value": 2.3111795940138995,
+      "unit": "1",
+      "source": "f06:L390"
+    },
+    {
+      "key": "p105.leastNoMass",
+      "value": 378.80160839112307,
+      "unit": "N",
+      "source": "f06:L391"
+    },
+    {
+      "key": "p105.mostWholePull",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f06:L392"
+    },
+    {
+      "key": "p106.speedHalfLimit",
+      "value": 34.64101615137755,
+      "unit": "m/s",
+      "source": "f06:L393"
+    },
+    {
+      "key": "p106.powerHalfLimit",
+      "value": 12250.296565460934,
+      "unit": "W",
+      "source": "f06:L394"
+    },
+    {
+      "key": "p106.powerNoMass",
+      "value": 20004.650522099037,
+      "unit": "W",
+      "source": "f06:L395"
+    },
+    {
+      "key": "p107.times",
+      "value": 3.5223452625427973,
+      "unit": "1",
+      "source": "f06:L396"
+    },
+    {
+      "key": "p107.coefficientWholeGroove",
+      "value": 0.38893095671510314,
+      "unit": "1",
+      "source": "f06:L397"
+    },
+    {
+      "key": "p107.coefficientCosine",
+      "value": 0.266044443118978,
+      "unit": "1",
+      "source": "f06:L398"
+    },
+    {
+      "key": "p107.ratioWholeGroove",
+      "value": 2.768259722236846,
+      "unit": "1",
+      "source": "f06:L399"
+    },
+    {
+      "key": "p107.ratioCosine",
+      "value": 2.006722357870539,
+      "unit": "1",
+      "source": "f06:L400"
+    },
+    {
+      "key": "p107.timesInverted",
+      "value": 0.2839017545026507,
+      "unit": "1",
+      "source": "f06:L401"
+    },
+    {
+      "key": "p107.timesCoefficients",
+      "value": 2.9238044001630876,
+      "unit": "1",
+      "source": "f06:L402"
+    },
+    {
+      "key": "p108.coefficientWholeGroove",
+      "value": 0.510390485011224,
+      "unit": "1",
+      "source": "f06:L403"
+    },
+    {
+      "key": "p108.powerWholeGroove",
+      "value": 8463.00254089985,
+      "unit": "W",
+      "source": "f06:L404"
+    },
+    {
+      "key": "p108.powerFlat",
+      "value": 6321.085161162517,
+      "unit": "W",
+      "source": "f06:L405"
+    }
   ]
 }

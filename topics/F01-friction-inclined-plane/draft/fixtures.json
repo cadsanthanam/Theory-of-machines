@@ -6955,5 +6955,313 @@
         }
       ]
     }
+  ],
+  "lesson": [
+    {
+      "key": "c1.normalRope240At30",
+      "value": 248.7353843963905,
+      "unit": "N",
+      "source": "f01:L427"
+    },
+    {
+      "key": "figure2.normalRope100At25",
+      "value": 326.47355822232055,
+      "unit": "N",
+      "source": "f01:L428"
+    },
+    {
+      "key": "figure2.frictionRope100At25",
+      "value": 43.57792553732742,
+      "unit": "N",
+      "source": "f01:L429"
+    },
+    {
+      "key": "figure5.normalPull400",
+      "value": -31.264615603609514,
+      "unit": "N",
+      "source": "f01:L430"
+    },
+    {
+      "key": "c7.netForceDownSlope",
+      "value": 42.02485814189478,
+      "unit": "N",
+      "source": "f01:L431"
+    },
+    {
+      "key": "p001.alphaPlusPhi",
+      "value": 36.69924423399362,
+      "unit": "deg",
+      "source": "f01:L432"
+    },
+    {
+      "key": "a003.frictionLimitRope0",
+      "value": 110.62061531891715,
+      "unit": "N",
+      "source": "f01:L433"
+    },
+    {
+      "key": "a003.frictionLimitRope30",
+      "value": 74.47545812383393,
+      "unit": "N",
+      "source": "f01:L434"
+    },
+    {
+      "key": "a003.startUpRope15",
+      "value": 234.60712583459298,
+      "unit": "N",
+      "source": "f01:L435"
+    },
+    {
+      "key": "p002.sinAlphaPlusPhi",
+      "value": 0.43893960726114734,
+      "unit": "1",
+      "source": "f01:L436"
+    },
+    {
+      "key": "p002.cosThetaMinusPhi",
+      "value": 0.9817476866799677,
+      "unit": "1",
+      "source": "f01:L437"
+    },
+    {
+      "key": "p002.weightAcross",
+      "value": 575.737677791918,
+      "unit": "N",
+      "source": "f01:L438"
+    },
+    {
+      "key": "p002.ropeAcross",
+      "value": 111.21756983965649,
+      "unit": "N",
+      "source": "f01:L439"
+    },
+    {
+      "key": "p002.alphaPlusPhi",
+      "value": 26.036243467926482,
+      "unit": "deg",
+      "source": "f01:L440"
+    },
+    {
+      "key": "p002.ropeMinusLeast",
+      "value": 4.803336995057464,
+      "unit": "N",
+      "source": "f01:L441"
+    },
+    {
+      "key": "p002.horizontalMinusLeast",
+      "value": 29.18059140730992,
+      "unit": "N",
+      "source": "f01:L442"
+    },
+    {
+      "key": "p004.frictionLimit",
+      "value": 80.3588155447501,
+      "unit": "N",
+      "source": "f01:L443"
+    },
+    {
+      "key": "p004.weightAlong",
+      "value": 140.66962101509404,
+      "unit": "N",
+      "source": "f01:L444"
+    },
+    {
+      "key": "p004.alphaMinusPhi",
+      "value": 13.198590513648185,
+      "unit": "deg",
+      "source": "f01:L445"
+    },
+    {
+      "key": "p004.alphaPlusPhi",
+      "value": 56.80140948635181,
+      "unit": "deg",
+      "source": "f01:L446"
+    },
+    {
+      "key": "p004.slipTanMinusMu",
+      "value": 73.6258987459313,
+      "unit": "N",
+      "source": "f01:L447"
+    },
+    {
+      "key": "p004.slipTanPlusMu",
+      "value": 269.82589874593134,
+      "unit": "N",
+      "source": "f01:L448"
+    },
+    {
+      "key": "p005.need90",
+      "value": -64.4476706563112,
+      "unit": "N",
+      "source": "f01:L449"
+    },
+    {
+      "key": "p005.netForce90",
+      "value": 20.973332399587278,
+      "unit": "N",
+      "source": "f01:L450"
+    },
+    {
+      "key": "p005.slipNeedPlus20",
+      "value": 45.5523293436888,
+      "unit": "N",
+      "source": "f01:L451"
+    },
+    {
+      "key": "p005.slipAccelerationMuStatic",
+      "value": 0.9151739571199973,
+      "unit": "m/s2",
+      "source": "f01:L452"
+    },
+    {
+      "key": "p005.slipAccelerationNoFriction",
+      "value": 4.2965113770874135,
+      "unit": "m/s2",
+      "source": "f01:L453"
+    },
+    {
+      "key": "p005.slipAccelerationFrictionAdded",
+      "value": 7.194800594202342,
+      "unit": "m/s2",
+      "source": "f01:L454"
+    },
+    {
+      "key": "p006.weightAlong",
+      "value": 59.62210180194053,
+      "unit": "N",
+      "source": "f01:L455"
+    },
+    {
+      "key": "p006.weightAcross",
+      "value": 338.13374199674166,
+      "unit": "N",
+      "source": "f01:L456"
+    },
+    {
+      "key": "p006.ropeAcross",
+      "value": 58.62868454863092,
+      "unit": "N",
+      "source": "f01:L457"
+    },
+    {
+      "key": "p006.alphaPlusPhi",
+      "value": 18.530765609948133,
+      "unit": "deg",
+      "source": "f01:L458"
+    },
+    {
+      "key": "p006.thetaMinusPhi",
+      "value": 21.469234390051867,
+      "unit": "deg",
+      "source": "f01:L459"
+    },
+    {
+      "key": "p006.slipNormalWCos",
+      "value": 127.41215513917754,
+      "unit": "N",
+      "source": "f01:L460"
+    },
+    {
+      "key": "p007.slipRadians",
+      "value": 35.52338329811104,
+      "unit": "deg",
+      "source": "f01:L461"
+    },
+    {
+      "key": "p007.slipMuWeight",
+      "value": 15.2055,
+      "unit": "N",
+      "source": "f01:L462"
+    },
+    {
+      "key": "p101.slipNeedPlus50",
+      "value": 174.37655443028785,
+      "unit": "N",
+      "source": "f01:L463"
+    },
+    {
+      "key": "p102.weightAcross",
+      "value": 116.57435705225767,
+      "unit": "N",
+      "source": "f01:L464"
+    },
+    {
+      "key": "p102.weightAlong",
+      "value": 16.3834574450189,
+      "unit": "N",
+      "source": "f01:L465"
+    },
+    {
+      "key": "p102.ropeAlong",
+      "value": 69.2820323027551,
+      "unit": "N",
+      "source": "f01:L466"
+    },
+    {
+      "key": "p102.ropeAcross",
+      "value": 39.99999999999999,
+      "unit": "N",
+      "source": "f01:L467"
+    },
+    {
+      "key": "p103.weightAlong",
+      "value": 245.24999999999997,
+      "unit": "N",
+      "source": "f01:L468"
+    },
+    {
+      "key": "p103.frictionLimit",
+      "value": 84.95709211125344,
+      "unit": "N",
+      "source": "f01:L469"
+    },
+    {
+      "key": "p103.slipSwappedHold",
+      "value": 375.7354605562672,
+      "unit": "N",
+      "source": "f01:L470"
+    },
+    {
+      "key": "p103.slipSwappedStart",
+      "value": 473.83546055626715,
+      "unit": "N",
+      "source": "f01:L471"
+    },
+    {
+      "key": "p104.alphaPlusPhi",
+      "value": 41.699244233993625,
+      "unit": "deg",
+      "source": "f01:L472"
+    },
+    {
+      "key": "p104.alphaMinusPhi",
+      "value": 8.300755766006377,
+      "unit": "deg",
+      "source": "f01:L473"
+    },
+    {
+      "key": "p105.alphaPlusPhi",
+      "value": 34.79887635452493,
+      "unit": "deg",
+      "source": "f01:L474"
+    },
+    {
+      "key": "p105.thetaMinusPhi",
+      "value": 15.201123645475068,
+      "unit": "deg",
+      "source": "f01:L475"
+    },
+    {
+      "key": "p105.slipNormalWCos35",
+      "value": 326.8776944314798,
+      "unit": "N",
+      "source": "f01:L476"
+    },
+    {
+      "key": "p106.slipRadians",
+      "value": 25.783100780887047,
+      "unit": "deg",
+      "source": "f01:L477"
+    }
   ]
 }

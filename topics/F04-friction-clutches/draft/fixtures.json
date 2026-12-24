@@ -4921,5 +4921,505 @@
       },
       "label": "P109"
     }
+  ],
+  "lesson": [
+    {
+      "key": "power.n2000",
+      "value": 40212.385965949354,
+      "unit": "W",
+      "source": "f04:L320"
+    },
+    {
+      "key": "power.n4000",
+      "value": 80424.77193189871,
+      "unit": "W",
+      "source": "f04:L321"
+    },
+    {
+      "key": "size240.ri",
+      "value": 100.61591983208719,
+      "unit": "mm",
+      "source": "f04:L322"
+    },
+    {
+      "key": "size240.ro",
+      "value": 150.9238797481308,
+      "unit": "mm",
+      "source": "f04:L323"
+    },
+    {
+      "key": "size.doubleRatio",
+      "value": 1.2599210498948732,
+      "unit": "1",
+      "source": "f04:L324"
+    },
+    {
+      "key": "a003.t60",
+      "value": 0.9375,
+      "unit": "s",
+      "source": "f04:L325"
+    },
+    {
+      "key": "p001.cubes",
+      "value": 1216000.0,
+      "unit": "mm3",
+      "source": "f04:L326"
+    },
+    {
+      "key": "p001.squares",
+      "value": 8000.0,
+      "unit": "mm2",
+      "source": "f04:L327"
+    },
+    {
+      "key": "p001.omega",
+      "value": 251.32741228718345,
+      "unit": "rad/s",
+      "source": "f04:L328"
+    },
+    {
+      "key": "p002.kSquaredLessOne",
+      "value": 1.25,
+      "unit": "1",
+      "source": "f04:L329"
+    },
+    {
+      "key": "p002.denominator",
+      "value": 235619.44901923448,
+      "unit": "1",
+      "source": "f04:L330"
+    },
+    {
+      "key": "p002.riCubed",
+      "value": 0.0005092958178940651,
+      "unit": "m3",
+      "source": "f04:L331"
+    },
+    {
+      "key": "p002.width",
+      "value": 0.03992945424655081,
+      "unit": "m",
+      "source": "f04:L332"
+    },
+    {
+      "key": "p003.momentum",
+      "value": 75.0,
+      "unit": "kg.m2/s",
+      "source": "f04:L333"
+    },
+    {
+      "key": "p003.accelEngine",
+      "value": 240.0,
+      "unit": "rad/s2",
+      "source": "f04:L334"
+    },
+    {
+      "key": "p003.accelGearbox",
+      "value": 80.0,
+      "unit": "rad/s2",
+      "source": "f04:L335"
+    },
+    {
+      "key": "p007.sin",
+      "value": 0.25881904510252074,
+      "unit": "1",
+      "source": "f04:L336"
+    },
+    {
+      "key": "p007.omega",
+      "value": 157.07963267948966,
+      "unit": "rad/s",
+      "source": "f04:L337"
+    },
+    {
+      "key": "p004.omega",
+      "value": 314.1592653589793,
+      "unit": "rad/s",
+      "source": "f04:L338"
+    },
+    {
+      "key": "p004.slipSharedTorque",
+      "value": 11.25,
+      "unit": "N.m",
+      "source": "f04:L339"
+    },
+    {
+      "key": "p004.slipFivePairs",
+      "value": 56.25,
+      "unit": "N.m",
+      "source": "f04:L340"
+    },
+    {
+      "key": "p004.slipOnePairForce",
+      "value": 8000.0,
+      "unit": "N",
+      "source": "f04:L341"
+    },
+    {
+      "key": "p004.slipRevPerMin",
+      "value": 120000.0,
+      "unit": "W",
+      "source": "f04:L342"
+    },
+    {
+      "key": "p005.sin",
+      "value": 0.21643961393810288,
+      "unit": "1",
+      "source": "f04:L343"
+    },
+    {
+      "key": "p005.halfRise",
+      "value": 5.410990348452572,
+      "unit": "mm",
+      "source": "f04:L344"
+    },
+    {
+      "key": "p005.flatUw",
+      "value": 15.0,
+      "unit": "N.m",
+      "source": "f04:L345"
+    },
+    {
+      "key": "p005.slipFlatUp",
+      "value": 15.01463940827552,
+      "unit": "N.m",
+      "source": "f04:L346"
+    },
+    {
+      "key": "p005.slipNoSineInner",
+      "value": 75.0,
+      "unit": "mm",
+      "source": "f04:L347"
+    },
+    {
+      "key": "p005.slipNoSineOuter",
+      "value": 125.0,
+      "unit": "mm",
+      "source": "f04:L348"
+    },
+    {
+      "key": "p005.slipTimesSinForce",
+      "value": 129.86376836286172,
+      "unit": "N",
+      "source": "f04:L349"
+    },
+    {
+      "key": "p005.slipTimesSinTorque",
+      "value": 3.246594209071543,
+      "unit": "N.m",
+      "source": "f04:L350"
+    },
+    {
+      "key": "p005.slipCosine",
+      "value": 15.364192714717639,
+      "unit": "N.m",
+      "source": "f04:L351"
+    },
+    {
+      "key": "p006.momentum",
+      "value": 168.0,
+      "unit": "kg.m2/s",
+      "source": "f04:L352"
+    },
+    {
+      "key": "p006.inertiaSum",
+      "value": 3.2,
+      "unit": "kg.m2",
+      "source": "f04:L353"
+    },
+    {
+      "key": "p006.accel",
+      "value": 37.5,
+      "unit": "rad/s2",
+      "source": "f04:L354"
+    },
+    {
+      "key": "p006.slipMeanSpeed",
+      "value": 75.0,
+      "unit": "rad/s",
+      "source": "f04:L355"
+    },
+    {
+      "key": "p006.slipMeanTimeFirst",
+      "value": 0.4,
+      "unit": "s",
+      "source": "f04:L356"
+    },
+    {
+      "key": "p006.slipMeanTimeSecond",
+      "value": 1.2,
+      "unit": "s",
+      "source": "f04:L357"
+    },
+    {
+      "key": "p006.slipRestTime",
+      "value": 3.2,
+      "unit": "s",
+      "source": "f04:L358"
+    },
+    {
+      "key": "p006.slipRestGain",
+      "value": 17280.0,
+      "unit": "J",
+      "source": "f04:L359"
+    },
+    {
+      "key": "p006.slipRestWork",
+      "value": 34560.0,
+      "unit": "J",
+      "source": "f04:L360"
+    },
+    {
+      "key": "p006.slipRestHeat",
+      "value": 17280.0,
+      "unit": "J",
+      "source": "f04:L361"
+    },
+    {
+      "key": "p008.kSquaredLessOne",
+      "value": 0.9599999999999997,
+      "unit": "1",
+      "source": "f04:L362"
+    },
+    {
+      "key": "p008.denominator",
+      "value": 316672.5394818511,
+      "unit": "1",
+      "source": "f04:L363"
+    },
+    {
+      "key": "p008.riCubed",
+      "value": 0.0009473508517374725,
+      "unit": "m3",
+      "source": "f04:L364"
+    },
+    {
+      "key": "p008.width",
+      "value": 0.03928531815253676,
+      "unit": "m",
+      "source": "f04:L365"
+    },
+    {
+      "key": "p008.slipOnePairInner",
+      "value": 123.74099823049563,
+      "unit": "mm",
+      "source": "f04:L366"
+    },
+    {
+      "key": "p008.slipOnePairOuter",
+      "value": 173.23739752269387,
+      "unit": "mm",
+      "source": "f04:L367"
+    },
+    {
+      "key": "p008.slipOnePairForce",
+      "value": 5772.425667321637,
+      "unit": "N",
+      "source": "f04:L368"
+    },
+    {
+      "key": "p008.slipEvenForce",
+      "value": 4363.680364327193,
+      "unit": "N",
+      "source": "f04:L369"
+    },
+    {
+      "key": "p006.slipHeatRestGain",
+      "value": 8640.0,
+      "unit": "J",
+      "source": "f04:L370"
+    },
+    {
+      "key": "p101.slipShared",
+      "value": 250.0,
+      "unit": "N",
+      "source": "f04:L371"
+    },
+    {
+      "key": "p102.slipFourPairs",
+      "value": 90.0,
+      "unit": "N.m",
+      "source": "f04:L372"
+    },
+    {
+      "key": "p102.slipOnePair",
+      "value": 22.5,
+      "unit": "N.m",
+      "source": "f04:L373"
+    },
+    {
+      "key": "p103.slipRevPerMin",
+      "value": 750000.0,
+      "unit": "W",
+      "source": "f04:L374"
+    },
+    {
+      "key": "p103.slipOnePair",
+      "value": 140.0,
+      "unit": "N.m",
+      "source": "f04:L375"
+    },
+    {
+      "key": "p104.runIn",
+      "value": 295.3473945409429,
+      "unit": "N.m",
+      "source": "f04:L376"
+    },
+    {
+      "key": "p104.slipOnePair",
+      "value": 8025.744416873448,
+      "unit": "N",
+      "source": "f04:L377"
+    },
+    {
+      "key": "p105.sin",
+      "value": 0.3420201433256687,
+      "unit": "1",
+      "source": "f04:L378"
+    },
+    {
+      "key": "p105.slipTimesSinForce",
+      "value": 171.01007166283435,
+      "unit": "N",
+      "source": "f04:L379"
+    },
+    {
+      "key": "p105.slipCosineForce",
+      "value": 532.088886237956,
+      "unit": "N",
+      "source": "f04:L380"
+    },
+    {
+      "key": "p105.slipFlat",
+      "value": 18.041666666666668,
+      "unit": "N.m",
+      "source": "f04:L381"
+    },
+    {
+      "key": "p105.slipTimesSin",
+      "value": 6.170613419167274,
+      "unit": "N.m",
+      "source": "f04:L382"
+    },
+    {
+      "key": "p105.slipCosine",
+      "value": 19.19954064508625,
+      "unit": "N.m",
+      "source": "f04:L383"
+    },
+    {
+      "key": "p106.slipTimesSin",
+      "value": 92.70509831248422,
+      "unit": "N",
+      "source": "f04:L384"
+    },
+    {
+      "key": "p107.momentum",
+      "value": 128.0,
+      "unit": "kg.m2/s",
+      "source": "f04:L385"
+    },
+    {
+      "key": "p107.inertiaSum",
+      "value": 1.6,
+      "unit": "kg.m2",
+      "source": "f04:L386"
+    },
+    {
+      "key": "p107.slipMeanSpeed",
+      "value": 120.0,
+      "unit": "rad/s",
+      "source": "f04:L387"
+    },
+    {
+      "key": "p107.slipMeanTimeFirst",
+      "value": 0.32,
+      "unit": "s",
+      "source": "f04:L388"
+    },
+    {
+      "key": "p107.slipMeanTimeSecond",
+      "value": 0.96,
+      "unit": "s",
+      "source": "f04:L389"
+    },
+    {
+      "key": "p107.slipDriverOnly",
+      "value": 6720.0,
+      "unit": "J",
+      "source": "f04:L390"
+    },
+    {
+      "key": "p108.accel",
+      "value": 75.0,
+      "unit": "rad/s2",
+      "source": "f04:L391"
+    },
+    {
+      "key": "p109.kSquaredLessOne",
+      "value": 1.5600000000000005,
+      "unit": "1",
+      "source": "f04:L392"
+    },
+    {
+      "key": "p109.denominator",
+      "value": 352863.6868512057,
+      "unit": "1",
+      "source": "f04:L393"
+    },
+    {
+      "key": "p109.riCubed",
+      "value": 0.00056679110787712,
+      "unit": "m3",
+      "source": "f04:L394"
+    },
+    {
+      "key": "p109.width",
+      "value": 0.049654535827584945,
+      "unit": "m",
+      "source": "f04:L395"
+    },
+    {
+      "key": "p109.slipOnePairInner",
+      "value": 104.26799151988902,
+      "unit": "mm",
+      "source": "f04:L396"
+    },
+    {
+      "key": "p109.slipOnePairOuter",
+      "value": 166.82878643182244,
+      "unit": "mm",
+      "source": "f04:L397"
+    },
+    {
+      "key": "p109.slipOnePairForce",
+      "value": 4918.292808226702,
+      "unit": "N",
+      "source": "f04:L398"
+    },
+    {
+      "key": "p109.slipNotSquaredInner",
+      "value": 113.79734387588263,
+      "unit": "mm",
+      "source": "f04:L399"
+    },
+    {
+      "key": "p109.slipNotSquaredOuter",
+      "value": 182.0757502014122,
+      "unit": "mm",
+      "source": "f04:L400"
+    },
+    {
+      "key": "p109.slipEvenForce",
+      "value": 4027.8294151104033,
+      "unit": "N",
+      "source": "f04:L401"
+    },
+    {
+      "key": "recall.pairs",
+      "value": 9.0,
+      "unit": "1",
+      "source": "f04:L402"
+    }
   ]
 }

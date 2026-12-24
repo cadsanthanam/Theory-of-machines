@@ -1,5 +1,5 @@
 // F01 manifest. Preview-only draft from the topic specification (revision 0.3); not reviewed, not faculty-approved.
-// estimatedMinutes is a placeholder that the manifest shape requires. It is not an estimate and must not be shown (SSOT 1.1, 5.5-F30).
+// estimatedMinutes is an unmeasured planning figure [New], to be replaced by a measured one (SSOT 1.1, 5.5-F31).
 export const metadata = {
   id:"F01",title:"Friction and inclined plane",family:"Friction and drives",slug:"friction-inclined-plane",
   prerequisites:["M01"],

@@ -253,6 +253,149 @@ def bisect_edge(mu):
     return (lo + hi) / 2.0
 
 
+# ---------------------------------------------------------------------------------------------
+# Added for the lesson screens (runtime wave 2). Numbers that the lesson shows a learner and that no
+# fixture entry holds: intermediate steps and the values of wrong methods. Each comes from the
+# equations of SSOT 2.4 through route A. Section 12 prints them; make_fixtures.py writes them to the
+# "lesson" block of the fixture file.
+def lesson_values():
+    """Ordered (key, value, unit)."""
+    out = []
+
+    def add(key, value, unit):
+        out.append((key, value, unit))
+
+    def half_arm(W, do, p, n):
+        return W * geometry(do, p, n)[0] / 2.0
+
+    def angles(do, p, n, mu):
+        return geometry(do, p, n)[3], math.atan(mu)
+
+    lam, phi = angles(0.030, 0.006, 1, 0.15)
+    add("p001.loadArm", half_arm(8000.0, 0.030, 0.006, 1), "N.m")
+    add("p001.tanLead", math.tan(lam), "1")
+    add("p001.tanSum", math.tan(lam + phi), "1")
+    add("p001.sum", (lam + phi) / DEG, "deg")
+    add("p001.difference", (phi - lam) / DEG, "deg")
+
+    c2 = a_jack(8000.0, 0.030, 0.006, 1, 0.15, 0.12, 0.020)
+    c3 = a_jack(8000.0, 0.030, 0.006, 3, 0.15, 0.12, 0.020)
+    add("p002.workInRaise", TWO_PI * c2["totalTorqueRaiseNm"], "J")
+    add("p002.workInRaiseThreeStarts", TWO_PI * c3["totalTorqueRaiseNm"], "J")
+    add("p002.sumThreeStarts", (c3["leadAngleRad"] + c3["frictionAngleRad"]) / DEG, "deg")
+
+    add("p003.halfPhi", phi / 2.0 / DEG, "deg")
+    add("p003.sinPhi", math.sin(phi), "1")
+
+    a4 = a_jack(25000.0, 0.050, 0.008, 2, 0.12, 0.10, 0.030, 0.600)
+    lam4, phi4 = angles(0.050, 0.008, 2, 0.12)
+    r4 = half_arm(25000.0, 0.050, 0.008, 2)
+    pitch4 = a_jack(25000.0, 0.050, 0.008, 1, 0.12)
+    mean4 = a_jack(25000.0, 0.054, 0.008, 2, 0.12)  # mean diameter 50 mm
+    thread4 = a_jack(25000.0, 0.050, 0.008, 2, 0.12, handle=0.600)
+    add("p004.loadArm", r4, "N.m")
+    add("p004.tanLead", math.tan(lam4), "1")
+    add("p004.sum", (lam4 + phi4) / DEG, "deg")
+    add("p004.difference", (phi4 - lam4) / DEG, "deg")
+    add("p004.workInRaise", TWO_PI * a4["totalTorqueRaiseNm"], "J")
+    add("p004.slipPitchLeadAngle", pitch4["leadAngleRad"] / DEG, "deg")
+    add("p004.slipOutsideAsMeanAngle", mean4["leadAngleRad"] / DEG, "deg")
+    add("p004.slipPitchRaise", pitch4["threadTorqueRaiseNm"], "N.m")
+    add("p004.slipOutsideRaise", mean4["threadTorqueRaiseNm"], "N.m")
+    add("p004.slipTanSumRaise", r4 * (math.tan(lam4) + 0.12), "N.m")
+    add("p004.slipPitchLower", abs(pitch4["threadTorqueLowerNm"]), "N.m")
+    add("p004.slipTanDifferenceLower", r4 * (0.12 - math.tan(lam4)), "N.m")
+    add("p004.slipTanRatioPercent", 100.0 * math.tan(lam4) / 0.12, "percent")
+    add("p004.slipPitchPercent", 100.0 * pitch4["threadEfficiency"], "percent")
+    add("p004.slipTanSumTotal", r4 * (math.tan(lam4) + 0.12) + a4["collarTorqueNm"], "N.m")
+    add("p004.slipCollarSubtracted", abs(a4["threadTorqueLowerNm"] - a4["collarTorqueNm"]), "N.m")
+    add("p004.slipNoCollarRaise", thread4["handleForceRaiseN"], "N")
+    add("p004.slipTanSumPush", (r4 * (math.tan(lam4) + 0.12) + a4["collarTorqueNm"]) / 0.600, "N")
+    add("p004.slipNoCollarLower", abs(thread4["handleForceLowerN"]), "N")
+    add("p004.slipSubtractedPush", abs(a4["threadTorqueLowerNm"] - a4["collarTorqueNm"]) / 0.600, "N")
+
+    a5 = a_jack(5000.0, 0.050, 0.020, 1, 0.10)
+    lam5, phi5 = angles(0.050, 0.020, 1, 0.10)
+    r5 = half_arm(5000.0, 0.050, 0.020, 1)
+    add("p005.loadArm", r5, "N.m")
+    add("p005.sum", (lam5 + phi5) / DEG, "deg")
+    add("p005.difference", (phi5 - lam5) / DEG, "deg")
+    add("p005.slipTanSumRaise", r5 * (math.tan(lam5) + 0.10), "N.m")
+    add("p005.slipWholeDiameterRaise", 2.0 * a5["threadTorqueRaiseNm"], "N.m")
+    add("p005.slipWholeDiameterLower", abs(2.0 * a5["threadTorqueLowerNm"]), "N.m")
+    add("p005.slipTanRatioPercent", 100.0 * math.tan(lam5) / 0.10, "percent")
+
+    phi6 = math.atan(0.10)
+    add("p006.halfPhi", phi6 / 2.0 / DEG, "deg")
+    add("p006.slipWholePhi", 45.0 - phi6 / DEG, "deg")
+    add("p006.slipAdded", 45.0 + phi6 / 2.0 / DEG, "deg")
+
+    a7 = a_jack(4000.0, 0.024, 0.005, 3, 0.12, 0.15, 0.012, 0.250)
+    pitch7 = a_jack(4000.0, 0.024, 0.005, 1, 0.12, 0.15, 0.012, 0.250)
+    lam7, phi7 = angles(0.024, 0.005, 3, 0.12)
+    add("p007.loadArm", half_arm(4000.0, 0.024, 0.005, 3), "N.m")
+    add("p007.sum", (lam7 + phi7) / DEG, "deg")
+    add("p007.workInRaise", TWO_PI * a7["totalTorqueRaiseNm"], "J")
+    add("p007.slipSignDropped", abs(a7["threadTorqueLowerNm"]) + a7["collarTorqueNm"], "N.m")
+    add("p007.slipPitchLowerTotal", abs(pitch7["totalTorqueLowerNm"]), "N.m")
+    add("p007.slipPitchLowerPush", abs(pitch7["handleForceLowerN"]), "N")
+    add("p007.slipPitchRaiseTotal", pitch7["totalTorqueRaiseNm"], "N.m")
+    add("p007.slipPitchRaisePush", pitch7["handleForceRaiseN"], "N")
+
+    pitch101 = a_jack(1000.0, 0.040, 0.004, 1, 0.10)
+    outer101 = a_jack(1000.0, 0.042, 0.004, 3, 0.10)   # mean diameter 40 mm
+    core101 = a_jack(1000.0, 0.038, 0.004, 3, 0.10)    # mean diameter 36 mm
+    add("p101.slipPitchAngle", pitch101["leadAngleRad"] / DEG, "deg")
+    add("p101.slipOutsideAngle", outer101["leadAngleRad"] / DEG, "deg")
+    add("p101.slipCoreAngle", core101["leadAngleRad"] / DEG, "deg")
+    pitch102 = a_jack(1000.0, 0.03125, 0.0025, 1, 0.10)
+    add("p102.slipPitchAngle", pitch102["leadAngleRad"] / DEG, "deg")
+
+    a103 = a_jack(12000.0, 0.039, 0.006, 1, 0.13)
+    outer103 = a_jack(12000.0, 0.042, 0.006, 1, 0.13)  # mean diameter 39 mm
+    lam13, phi13 = angles(0.039, 0.006, 1, 0.13)
+    r13 = half_arm(12000.0, 0.039, 0.006, 1)
+    r13out = 12000.0 * 0.039 / 2.0
+    add("p103.loadArm", r13, "N.m")
+    add("p103.sum", (lam13 + phi13) / DEG, "deg")
+    add("p103.difference", (phi13 - lam13) / DEG, "deg")
+    add("p103.slipTanSumRaise", r13 * (math.tan(lam13) + 0.13), "N.m")
+    add("p103.slipRadiusRaise", r13out * math.tan(lam13 + phi13), "N.m")
+    add("p103.slipOutsideRaise", outer103["threadTorqueRaiseNm"], "N.m")
+    add("p103.slipTanDifferenceLower", r13 * (0.13 - math.tan(lam13)), "N.m")
+    add("p103.slipOutsideLower", outer103["threadTorqueLowerNm"], "N.m")
+    add("p103.slipRadiusLower", r13out * math.tan(phi13 - lam13), "N.m")
+    add("p103.raise", a103["threadTorqueRaiseNm"], "N.m")
+
+    a104 = a_jack(20000.0, 0.044, 0.008, 1, 0.11, 0.14, 0.025, 0.500)
+    bare104 = a_jack(20000.0, 0.044, 0.008, 1, 0.11, handle=0.500)
+    lam14, phi14 = angles(0.044, 0.008, 1, 0.11)
+    r14 = half_arm(20000.0, 0.044, 0.008, 1)
+    add("p104.loadArm", r14, "N.m")
+    add("p104.sum", (lam14 + phi14) / DEG, "deg")
+    add("p104.difference", (phi14 - lam14) / DEG, "deg")
+    add("p104.slipTanSumPush", (r14 * (math.tan(lam14) + 0.11) + a104["collarTorqueNm"]) / 0.500, "N")
+    add("p104.slipNoCollarRaise", bare104["handleForceRaiseN"], "N")
+    add("p104.slipNoCollarLower", abs(bare104["handleForceLowerN"]), "N")
+    add("p104.slipSubtractedPush", abs(a104["threadTorqueLowerNm"] - a104["collarTorqueNm"]) / 0.500, "N")
+
+    a105 = a_jack(6000.0, 0.0355, 0.007, 2, 0.12, 0.10, 0.020)
+    pitch105 = a_jack(6000.0, 0.0355, 0.007, 1, 0.12, 0.10, 0.020)
+    lam15, phi15 = angles(0.0355, 0.007, 2, 0.12)
+    r15 = half_arm(6000.0, 0.0355, 0.007, 2)
+    add("p105.loadArm", r15, "N.m")
+    add("p105.sum", (lam15 + phi15) / DEG, "deg")
+    add("p105.slipTanDifference", abs(r15 * (0.12 - math.tan(lam15))), "N.m")
+    add("p105.slipPitchLower", abs(pitch105["threadTorqueLowerNm"]), "N.m")
+    add("p105.slipTanRatioPercent", 100.0 * math.tan(lam15) / 0.12, "percent")
+    add("p105.slipPitchPercent", 100.0 * pitch105["threadEfficiency"], "percent")
+    add("p105.slipSignDropped", abs(a105["threadTorqueLowerNm"]) + a105["collarTorqueNm"], "N.m")
+    add("p105.slipPitchTotal", abs(pitch105["totalTorqueLowerNm"]), "N.m")
+
+    add("p106.slipWholePhi", 45.0 - math.atan(0.08) / DEG, "deg")
+    return out
+
+
 # -------------------------------------------------------------------------------------- printing
 def jack(tag, W, do, p, n, mu, muc=None, Rc=None, handle=None, quiet=False):
     """Print one jack: geometry, thread state, thread torques by three routes, collar, totals."""
@@ -703,4 +846,9 @@ if __name__ == "__main__":
       " (7.9 and 6.8) -> %s N.m" % (F(abs(96.0 * (0.12 - math.tan(lam15)))), F(96.0 * math.tan(1.1 * DEG))))
     P("  sweep grid of section 5: mu = 0.01 x k for k = 1 to 100; lead angle = 89 deg x j / 400 for j = 1 to 399,"
       " stopped where lead angle + friction angle reaches 90 deg")
+    # -----------------------------------------------------------------------------------------
+    # Added for the lesson screens (runtime wave 2). Sections 1 to 11 are unchanged.
+    head("12. VALUES THE LESSON SCREENS SHOW THAT NO FIXTURE ENTRY HOLDS (runtime wave 2)")
+    for key, value, unit in lesson_values():
+        P("    %s = %s %s" % (key, F(value), unit))
     P("end of output")
