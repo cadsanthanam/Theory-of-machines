@@ -286,3 +286,65 @@ describe('states, queries and input rules', () => {
     expect(model.d06Query(r, 0).status).toBe('unsupported');
   });
 });
+
+describe('the entries for the screen', () => {
+  const own = (key: string): number => (file as unknown as { written: Record<string, { value: number }> }).written[key]!.value;
+  const punchTime = 0.12, mid = (270 * Math.PI) / 30;
+
+  it('states the results a page prints, as the reference does', () => {
+    const balanced = model.d06During(call(press));
+    expect(value(balanced.operationPowerW) / 1000).toBeCloseTo(own('sharedPunchPowerKW'), 9);
+    expect(balanced.stallShare.status).not.toBe('valid');
+    const stalled = model.d06During(call({ ...press, inertiaKgM2: fixture('D06-F3').inputs.inertiaKgM2 as number, speed: { kind: 'before-operation', speedRadS: mid } }, 'event-limited'));
+    expect(value(stalled.netTorqueNm)).toBeCloseTo(own('p011Net'), 9);
+    expect(100 * value(stalled.stallShare)).toBeCloseTo(own('p011Percent'), 9);
+    const weak = model.d06Run({ ...press, motor: { kind: 'steady-torque', powerW: 500 } });
+    expect(model.d06During((weak as { data: D06Run }).data).motorEnergyPerCycleJ).toBeCloseTo(own('p011MotorPerCycle'), 9);
+  });
+  it('finds how much more a pulse that rises and falls in straight lines asks of the flywheel', () => {
+    const share = model.d06FallingForceExtraShare(press);
+    expect((share as unknown as { data: { extraShare: number } }).data.extraShare).toBeCloseTo(own('fallingForceExtraShare'), 9);
+  });
+  it('finds the flywheel at a time of the cycle', () => {
+    const run = call(press);
+    const at = (t: number) => {
+      const r = model.d06AtTime(run, t);
+      expect(r.status).toBe('valid');
+      return (r as { data: { angleRad: number; speedRadS: unknown } }).data;
+    };
+    const before = value(run.speedBeforeRadS), after = value(run.speedAfterRadS);
+    expect(at(0).angleRad).toBeCloseTo(0, 9);
+    // With a flat pulse the speed changes evenly in time, so half way through each part it is the middle speed.
+    expect(value(at(punchTime / 2).speedRadS)).toBeCloseTo((before + after) / 2, 9);
+    expect(value(at(punchTime / 2).speedRadS)).toBeCloseTo(mid, 9);
+    expect(value(at(punchTime).speedRadS)).toBeCloseTo(after, 9);
+    expect(at(punchTime).angleRad).toBeCloseTo(value(run.operationAngleRad), 9);
+    expect(value(at(punchTime + (2 - punchTime) / 2).speedRadS)).toBeCloseTo((before + after) / 2, 9);
+    expect(at(value(run.cycleTimeS)).angleRad).toBeCloseTo(value(run.cycleAngleRad), 9);
+  });
+  it('refuses a time outside the cycle, and a time after the stop', () => {
+    const run = call(press);
+    expect(model.d06AtTime(run, -1).status).toBe('invalid-input');
+    expect(model.d06AtTime(run, 2.1).status).toBe('invalid-input');
+    const stalled = call({ ...press, inertiaKgM2: 2, speed: { kind: 'before-operation', speedRadS: mid } }, 'event-limited');
+    expect(model.d06AtTime(stalled, value(stalled.stallTimeS)).status).toBe('valid');
+    expect(model.d06AtTime(stalled, value(stalled.stallTimeS) + 0.01)).toMatchObject({ status: 'event-limited', diagnostics: [{ code: 'D06.stall' }] });
+    expect(model.d06AtTime(call({ ...press, inertiaKgM2: undefined } as unknown as D06Params), 0).status).toBe('unsupported');
+  });
+  it('counts the holes a motor too small punches, as the reference does', () => {
+    const r = model.d06Slowdown(params(fixture('D06-F4').inputs));
+    expect(r.status).toBe('valid');
+    const data = (r as unknown as { data: { holes: number; startSpeedsRadS: number[] } }).data;
+    expect(data.holes).toBe((fixture('D06-F4').expected!.holesBeforeStoppingFromSizedSpeed as { value: number }).value);
+    expect(data.startSpeedsRadS).toHaveLength(data.holes + 1);
+    expect(data.startSpeedsRadS[1]).toBeCloseTo(own('slowdownSecondSpeed'), 9);
+    expect(data.startSpeedsRadS[data.holes]).toBeCloseTo(own('slowdownStoppingSpeed'), 9);
+    const triangle = model.d06Slowdown({ ...params(fixture('D06-F4').inputs), pulseShape: 'triangle' });
+    expect((triangle as unknown as { data: { holes: number } }).data.holes).toBe(own('slowdownTriangleHoles'));
+  });
+  it('counts no holes where the motor is big enough, and passes a refusal on', () => {
+    expect(model.d06Slowdown(press)).toMatchObject({ status: 'valid', data: { holes: null, startSpeedsRadS: [] } });
+    expect(model.d06Slowdown({ ...press, cycleTimeS: 0 }).status).toBe('invalid-input');
+    expect(model.d06Slowdown({ ...press, inertiaKgM2: undefined, motor: { kind: 'steady-torque', powerW: 500 } } as unknown as D06Params).status).toBe('unsupported');
+  });
+});

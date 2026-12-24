@@ -232,6 +232,16 @@ describe('properties (SSOT 5.2)', () => {
   });
 });
 
+describe('the worst two-term torque error over a turn', () => {
+  it('is that of the reference for the rig (D01-F2), found again with mirror angles', () => {
+    const want = fixtures.find((c) => c.id === 'D01-F2')!.expected!;
+    const out = data<{ largestTorqueErrorNm: number; angleRad: number }>(model.d01ShortFormError(RIG));
+    expect(out.largestTorqueErrorNm).toBeCloseTo(want['rig.largestTorqueErrorNm']!.value as number, 7);
+    expect(out.angleRad).toBeCloseTo(want['rig.largestTorqueErrorAngleRad']!.value as number, 4);
+  });
+  it('refuses what the model refuses', () => { expect(model.d01ShortFormError({ ...RIG, crankRadiusM: 0.5 }).status).toBe('invalid-input'); });
+});
+
 describe('input rules no fixture covers', () => {
   const refused = (p: unknown) => {
     const r = model.validateD01Params(p);

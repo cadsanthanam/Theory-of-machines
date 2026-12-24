@@ -46,6 +46,12 @@ export interface D10Query {
   readonly alpha3: number; readonly alpha4: number;
   readonly vB: Vec; readonly vG3: Vec; readonly vG4: Vec;
   readonly aB: Vec; readonly aG3: Vec; readonly aG4: Vec;
+  /** Pin A, from which a_G3 = (a_A + a_B) / 2. */
+  readonly aA: Vec;
+  /** The weight of each moving link, m g; zero when the linkage lies flat. */
+  readonly weights: { readonly crank: Vec; readonly coupler: Vec; readonly rocker: Vec };
+  /** The four parts of the rate of kinetic energy: m a_G · v_G and I α ω of the coupler and of the rocker. */
+  readonly powerTermsW: { readonly couplerMoving: number; readonly couplerTurning: number; readonly rockerMoving: number; readonly rockerTurning: number };
   readonly inertiaForce3: Force; readonly inertiaForce4: Force;
   readonly inertiaCouple3Nm: number; readonly inertiaCouple4Nm: number;
   readonly F12: Force; readonly F32: Force; readonly F23: Force; readonly F43: Force; readonly F34: Force; readonly F14: Force;
@@ -60,12 +66,18 @@ export interface D10Query {
 }
 
 export interface Extreme { readonly angleRad: number; readonly torqueNm: number }
+export type PinName = 'F12' | 'F32' | 'F43' | 'F14';
+const PINS: readonly PinName[] = ['F12', 'F32', 'F43', 'F14'];
 export interface D10Turn {
   readonly curve: readonly Extreme[];
   readonly greatest: Extreme | null;
   readonly least: Extreme | null;
   readonly meanTorqueNm: Numeric;
   readonly rockerStopsRad: readonly number[];
+  /** The angle the rocker swings through between its two stops; null without two stops. */
+  readonly rockerSwingRad: number | null;
+  /** The greatest size of each pin force over the angles of the 0.1° grid that were solved, and where; null if none was. */
+  readonly peakPins: Readonly<Record<PinName, { readonly angleRad: number; readonly sizeN: number } | null>>;
   /** 2π for a whole turn; less where the turn meets an angle without forces. */
   readonly lastGoodAngleRad: number | null;
 }
@@ -174,7 +186,7 @@ function solveAt(p: D10Params, angle: number): Outcome<D10Query> {
   const omega3 = speeds.omega3! * speed + 0, omega4 = speeds.omega4! * speed + 0;
   const alpha3 = rates.alpha3! * rate + 0, alpha4 = rates.alpha4! * rate + 0;
   const vB = scale(speed, speeds.vB!), vG3 = scale(speed, speeds.vP!), vG4 = scale(0.5, vB);
-  const aB = scale(rate, rates.aB!), aG3 = scale(rate / 2, add(rates.aA!, rates.aB!)), aG4 = scale(0.5, aB);
+  const aA = scale(rate, rates.aA!), aB = scale(rate, rates.aB!), aG3 = scale(rate / 2, add(rates.aA!, rates.aB!)), aG4 = scale(0.5, aB);
 
   const { couplerMassKg: m3, rockerMassKg: m4, crankMassKg: m2, couplerInertiaKgM2: I3, rockerInertiaKgM2: I4, rockerLoadCoupleNm: M4 } = p;
   const g: Vec = [0, p.plane === 'vertical' ? -STANDARD_GRAVITY_M_S2 : 0];
@@ -211,7 +223,9 @@ function solveAt(p: D10Params, angle: number): Outcome<D10Query> {
   const data: D10Query = {
     crankAngleRad: angle, A, B, G3, G4, omega3, omega4,
     omega3OverOmega2: speeds.omega3! / reference, omega4OverOmega2: speeds.omega4! / reference,
-    alpha3, alpha4, vB, vG3, vG4, aB, aG3, aG4,
+    alpha3, alpha4, vB, vG3, vG4, aB, aG3, aG4, aA,
+    weights: { crank: scale(m2, g), coupler: scale(m3, g), rocker: scale(m4, g) },
+    powerTermsW: { couplerMoving: m3 * dot(aG3, vG3) + 0, couplerTurning: I3 * alpha3 * omega3 + 0, rockerMoving: m4 * dot(aG4, vG4) + 0, rockerTurning: I4 * alpha4 * omega4 + 0 },
     inertiaForce3: force(inertiaForce3), inertiaForce4: force(inertiaForce4), inertiaCouple3Nm: couple3, inertiaCouple4Nm: couple4,
     F12: force(F12), F32: force(F32), F23: force(scale(-1, F32)), F43: force(F43), F34: force(scale(-1, F43)), F14: force(F14),
     torqueNm: torque, kineticEnergyRateW: kinetic, weightPowerW: weight, loadPowerW: load, torquePowerW: torque * omega2 + 0, torqueByPowerNm: byPower,
@@ -222,7 +236,7 @@ function solveAt(p: D10Params, angle: number): Outcome<D10Query> {
 }
 
 /** The forces at one crank angle of a run, 0 to 2π. */
-export function d10Query(run: D10Run, crankAngleRad: number): Outcome<D10Query> {
+export function d10Query(run: Pick<D10Run, 'params'>, crankAngleRad: number): Outcome<D10Query> {
   if (!Number.isFinite(crankAngleRad)) return { status: 'invalid-input', diagnostics: [note('d10.not-valid', 'Enter a number for the crank angle.', ['crankAngleRad'])] };
   if (crankAngleRad < 0 || crankAngleRad > 2 * Math.PI) return { status: 'unsupported', diagnostics: [note('d10.angle-out-of-range', SENTENCES.angle, ['crankAngleRad'])] };
   const checked = validateD10Params(run.params);
@@ -230,6 +244,15 @@ export function d10Query(run: D10Run, crankAngleRad: number): Outcome<D10Query> 
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------------------ Run
+/** The angle between the rocker's two stopped positions, from K01's stop angles and M03's poses. */
+function swingBetween(lengths: ReturnType<typeof lengthsMm>, stops: readonly number[]): number | null {
+  if (stops.length !== 2) return null;
+  const [a, b] = stops.map((angle) => {
+    const B = queryAt(rigInput(lengths), angle).B!;
+    return Math.atan2(B[1], B[0] - lengths[3]);
+  });
+  return Math.abs(Math.atan2(Math.sin(b! - a!), Math.cos(b! - a!)));
+}
 /** One turn of the crank: the torque curve on 1° steps, its extremes and mean on 0.1° steps, and the rocker stops. */
 export function d10Run(params: D10Params): Outcome<D10Run> {
   const checked = validateD10Params(params);
@@ -237,6 +260,7 @@ export function d10Run(params: D10Params): Outcome<D10Run> {
   const p = checked.value, curve: Extreme[] = [];
   let greatest: Extreme | null = null, least: Extreme | null = null, sum = 0, last: number | null = null;
   let stopped: { status: Failure; diagnostics: Diagnostic[] } | null = null;
+  const peakPins: Record<PinName, { angleRad: number; sizeN: number } | null> = { F12: null, F32: null, F43: null, F14: null };
   const perSample = EXTREME_INTERVALS / CURVE_INTERVALS;
   for (let i = 0; i <= EXTREME_INTERVALS; i++) {
     const angleRad = i === EXTREME_INTERVALS ? 2 * Math.PI : (i * 2 * Math.PI) / EXTREME_INTERVALS;
@@ -246,15 +270,19 @@ export function d10Run(params: D10Params): Outcome<D10Run> {
     last = angleRad;
     if (i % perSample === 0) curve.push(sample);
     if (i === EXTREME_INTERVALS) continue;
+    for (const pin of PINS) {
+      const sizeN = (outcome.data as D10Query)[pin].sizeN, held = peakPins[pin];
+      if (!held || sizeN > held.sizeN) peakPins[pin] = { angleRad, sizeN };
+    }
     sum += sample.torqueNm;
     if (!greatest || sample.torqueNm > greatest.torqueNm) greatest = sample;
     if (!least || sample.torqueNm < least.torqueNm) least = sample;
   }
-  const lengths = lengthsMm(p);
+  const lengths = lengthsMm(p), stops = rockerStopAngles(lengths);
   const turn: D10Turn = {
     curve, greatest, least, lastGoodAngleRad: last,
     meanTorqueNm: stopped ? failed('event-limited' as Failure, 'N m', 'Not defined: the turn does not go all the way round.') : valid(sum / EXTREME_INTERVALS, 'N m'),
-    rockerStopsRad: rockerStopAngles(lengths),
+    rockerStopsRad: stops, rockerSwingRad: swingBetween(lengths, stops), peakPins,
   };
   const data: D10Run = { params: p, turn };
   if (!stopped) return { status: 'valid', data, diagnostics: [] };

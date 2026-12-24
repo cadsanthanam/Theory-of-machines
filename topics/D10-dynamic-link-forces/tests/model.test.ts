@@ -270,3 +270,30 @@ describe('states and input rules', () => {
     expect(run.turn.lastGoodAngleRad).toBeLessThan(deg(90));
   });
 });
+
+// The outputs the screens draw, against the numbers the reference prints for the written sections.
+describe('what the screens draw', () => {
+  const written = (file as unknown as { written: Record<string, { value: number | number[] }> }).written;
+  const n = (key: string) => written[key]!.value as number, v = (key: string) => written[key]!.value as number[];
+  const close = (got: readonly number[], want: readonly number[], what: string) => want.forEach((w, i) => expect(Math.abs(got[i]! - w), what).toBeLessThanOrEqual(1e-9 + 1e-9 * Math.abs(w)));
+  const q = at(PRESET, deg(90));
+  it('the acceleration of pin A and the four parts of the rate of kinetic energy', () => {
+    close(q.aA, v('p001.aA'), 'aA');
+    const t = q.powerTermsW;
+    close([t.couplerMoving, t.couplerTurning, t.rockerMoving, t.rockerTurning], [n('p001.mG3v'), n('p001.Ial3'), n('p001.mG4v'), n('p001.Ial4')], 'terms');
+    expect(t.couplerMoving + t.couplerTurning + t.rockerMoving + t.rockerTurning).toBeCloseTo(q.kineticEnergyRateW, 9);
+  });
+  it('the weights, upright, and none lying flat', () => {
+    const up = at({ ...PRESET, plane: 'vertical' }, deg(90)).weights;
+    close(up.crank, [0, -n('p002.weight2')], 'crank'); close(up.coupler, [0, -n('p002.weight3')], 'coupler'); close(up.rocker, [0, -n('p002.weight4')], 'rocker');
+    for (const w of Object.values(q.weights)) expect(Math.hypot(...w)).toBe(0);
+  });
+  it('the greatest pin forces over a turn and the swing of the rocker', () => {
+    const turn = runOf(PRESET).turn;
+    for (const pin of ['F12', 'F32', 'F43', 'F14'] as const) {
+      expect(turn.peakPins[pin]!.sizeN).toBeCloseTo(n('shared.peak' + pin), 8);
+      expect((turn.peakPins[pin]!.angleRad * 180) / Math.PI).toBeCloseTo(n(`shared.peak${pin}Deg`), 8);
+    }
+    expect((turn.rockerSwingRad! * 180) / Math.PI).toBeCloseTo(n('shared.swingDeg'), 9);
+  });
+});

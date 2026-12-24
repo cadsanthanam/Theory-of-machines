@@ -403,3 +403,46 @@ export function d03Rim(params: RimParams): Outcome<D03Rim> {
   const rimSpeedMS = params.meanRadiusM * params.speedRadS;
   return { status: 'valid', data: { massKg, sectionM2, thicknessM, widthM: params.widthToThicknessRatio * thicknessM, rimSpeedMS, hoopStressPa: params.densityKgM3 * rimSpeedMS * rimSpeedMS }, diagnostics: [] };
 }
+
+// ------------------------------------------------------------------------------------------------------------------- Further readings of a run
+/**
+ * The largest net torque T − T_L of a cycle and its first angle: where the stored energy is rising fastest, which is not where it is highest.
+ * Read from D02's curve: 3600 samples and its breakpoints, then golden section about the best of them.
+ */
+export function largestNetTorque(run: D02Run): Outcome<{ angleRad: number; netTorqueNm: number }> {
+  if (run.kind !== 'curve') return { status: 'unsupported', diagnostics: [note('D03.no-speed-curve', SENTENCES.noCurve)] };
+  const span = run.cycleSpanRad, step = span / 3600, at = (angle: number) => netTorque(run, mod(angle, span)).net;
+  const angles = [...Array.from({ length: 3600 }, (_, i) => i * step), ...run.breakpointsRad].sort((a, b) => a - b);
+  let best = 0, value = at(0);
+  for (const angle of angles) { const here = at(angle); if (here > value + 1e-9 * Math.max(Math.abs(value), 1)) { best = angle; value = here; } }
+  let low = Math.max(best - step, 0), high = Math.min(best + step, span);
+  const ratio = (Math.sqrt(5) - 1) / 2;
+  for (let i = 0; i < 80 && high - low > 1e-10; i++) {
+    const a = high - ratio * (high - low), b = low + ratio * (high - low);
+    if (at(a) < at(b)) low = a; else high = b;
+  }
+  let refined = (low + high) / 2;
+  // The values are too flat at a smooth peak to place it closely: the vertex of the parabola through three nearby points does.
+  const h = 1e-5, before = at(refined - h), here = at(refined), after = at(refined + h), bend = before - 2 * here + after;
+  if (bend < 0 && Math.abs((h * (before - after)) / (2 * bend)) < h) refined += (h * (before - after)) / (2 * bend);
+  // A corner or a step keeps the sampled angle: the search must not move off a higher value.
+  const angleRad = at(refined) > value ? refined : best;
+  return { status: 'valid', data: { angleRad, netTorqueNm: at(angleRad) }, diagnostics: [] };
+}
+
+/**
+ * The largest gap between the exact speed and the straight-line estimate built about the middle speed, ω_mid C_s² / 8. It occurs where the
+ * exact speed equals the middle speed. Only for a run whose middle speed is stated and whose turn completes.
+ */
+export function largestEstimateGapRadS(run: D03Run): Numeric {
+  const mid = run.speedMidRadS, ratio = run.coefficientOfFluctuationOfSpeed;
+  if (run.params.speed.kind !== 'midpoint' || mid.status !== 'valid' || ratio.status !== 'valid') return failed('unsupported', 'rad/s', SENTENCES.noCurve);
+  return valid((mid.valueSI * ratio.valueSI * ratio.valueSI) / 8, 'rad/s');
+}
+
+/** The rim speed at which the hoop stress σ = ρ v² reaches a limit. */
+export function rimSpeedAtStress(hoopStressPa: number, densityKgM3: number): Numeric {
+  const stressFine = Number.isFinite(hoopStressPa) && hoopStressPa > 0, densityFine = Number.isFinite(densityKgM3) && densityKgM3 >= DENSITY_MIN_KG_M3 && densityKgM3 <= DENSITY_MAX_KG_M3;
+  if (!stressFine || !densityFine) return failed('invalid-input', 'm/s', SENTENCES.notFinite);
+  return valid(Math.sqrt(hoopStressPa / densityKgM3), 'm/s');
+}

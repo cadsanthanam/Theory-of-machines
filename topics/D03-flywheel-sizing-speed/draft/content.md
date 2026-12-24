@@ -341,9 +341,9 @@ Meta: objective O1; fixture D03-F8; SSOT 3.4
 **Hints.** 1. Turn 240 rev/min into rad/s. 2. "3 % in total" is the whole band, so C_s = 0.03. 3. The band is 1.5 % below and 1.5 % above the middle speed.
 
 **Feedback.** - Flywheel inertia, otherwise: "Use I = ΔE / (ω² C_s), with ω in rad/s and C_s = 0.03." <!-- field: inertia -->
-- slip 0.6279 kg·m² (flywheel inertia): "The speed went in as rev/min. Turn it into rad/s." <!-- field: inertia -->
+- slip 0.6279 kg·m² (flywheel inertia): "That is far too small. Check that the speed is in rad/s, not rev/min, and that 3 % went in as 0.03." <!-- field: inertia -->
 - slip 114.5 kg·m² (flywheel inertia): "That uses 1.5 % as the whole spread. The spread is 3 %." <!-- field: inertia -->
-- slip 0.5726 kg·m² (flywheel inertia): "3 % is 0.03, not 3." <!-- field: inertia -->
+- slip 0.5726 kg·m² (flywheel inertia): "That is far too small. Check that the speed is in rad/s, not rev/min, and that 3 % went in as 0.03." <!-- field: inertia -->
 - Lowest speed, otherwise: "The lowest speed is the middle speed less half the spread." <!-- field: lowest -->
 - slip 232.8 rev/min (lowest speed): "3 % in total is 1.5 % on each side, not 3 %." <!-- field: lowest -->
 - Highest speed, otherwise: "The highest speed is the middle speed plus half the spread." <!-- field: highest -->
@@ -419,9 +419,9 @@ Meta: objective O2; fixture D03-F9; SSOT 3.4
 **Full solution.**
 1. The middle speed is 41.888 rad/s, and I ω² is 10528 J.
 2. The coefficient is 496.95 / 10528 = 0.04720.
-3. Half of the spread is 41.888 × 0.04720 / 2 = 0.9886 rad/s.
-4. The highest speed is 41.888 + 0.9886 = 42.877 rad/s, at 53.73° and 306.3°.
-5. The lowest speed is 41.888 − 0.9886 = 40.899 rad/s, at 126.3° and 233.7°.
+3. Half of the spread is 41.888 × 0.04720 / 2 = 0.9887 rad/s.
+4. The highest speed is 41.888 + 0.9887 = 42.877 rad/s, at 53.73° and 306.3°.
+5. The lowest speed is 41.888 − 0.9887 = 40.899 rad/s, at 126.3° and 233.7°.
 
 **After a right answer.** A heavy flywheel at a high speed makes the change of speed small.
 <!-- /block -->
@@ -444,8 +444,8 @@ Meta: objective O3; fixture D03-F3; SSOT 3.4
 
 **Solution.**
 1. The square of the speed at 0° is 986.96 rad²/s².
-2. Twice the highest energy divided by I adds 2 × 412.26 / 1.0753 = 766.78 rad²/s².
-3. The exact speed is √(986.96 + 766.78) = √1753.74 = 41.878 rad/s.
+2. Twice the highest energy divided by I adds 2 × 412.26 / 1.0753 = 766.77 rad²/s².
+3. The exact speed is √(986.96 + 766.77) = √1753.73 = 41.878 rad/s.
 4. The straight-line term is 412.26 / (1.0753 × 31.416) = 12.204 rad/s.
 5. The estimate is 31.416 + 12.204 = 43.620 rad/s.
 6. The estimate is (43.620 − 41.878) / 41.878 = 4.160 % above the exact value.

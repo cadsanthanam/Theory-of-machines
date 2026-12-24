@@ -295,6 +295,15 @@ function runDiagnostics(p: D01MechanismParams, reversal?: Numeric): Diagnostic[]
 }
 const badAngle = (field: string): Diagnostic => note('D01.value-missing', 'Enter a number.', field);
 
+/** The two-term torque under the gas load `loadN`, with the acceleration and the piston effort it rests on. */
+function shortFormsAt(p: D01Params, loadN: number, angleRad: number): D01ShortForms {
+  const rMm = p.crankRadiusM * 1000, lMm = p.rodLengthM * 1000, q = mod(angleRad, TWO_PI);
+  const pistonAccelerationMS2 = shortFormulaAccel(rMm, lMm, q, p.crankSpeedRadS) + 0;
+  const pistonEffortTowardShaftN = loadN + weightOf(p).along + p.reciprocatingMassKg * pistonAccelerationMS2;
+  // shortFormulaSpeed at 1 rad/s is the two-term dx/dθ.
+  return { pistonAccelerationMS2, pistonEffortTowardShaftN, crankTorqueNm: -pistonEffortTowardShaftN * shortFormulaSpeed(rMm, lMm, q, 1) + 0 };
+}
+
 /** Every force, the torque and the reversal speed at one crank angle (any finite value, reduced into the cycle). */
 export function d01ForcesAt(params: D01Params, crankAngleRad: number): Outcome<D01Forces> {
   const checked = validateD01Params(params);
@@ -302,9 +311,7 @@ export function d01ForcesAt(params: D01Params, crankAngleRad: number): Outcome<D
   if (!Number.isFinite(crankAngleRad)) return { status: 'invalid-input', diagnostics: [badAngle('crankAngleRad')] };
   const p = checked.value, loads = halfTurnLoads(p.gasLoad), span = loads.length * Math.PI;
   const angle = mod(crankAngleRad, span), half = mod(halfTurnOf(angle), loads.length), load = loads[half]!;
-  const f = forcesAt(p, load, angle), rMm = p.crankRadiusM * 1000, lMm = p.rodLengthM * 1000, q = mod(angle, TWO_PI);
-  const shortAcceleration = shortFormulaAccel(rMm, lMm, q, p.crankSpeedRadS) + 0;
-  const shortEffort = load + f.weight.along + p.reciprocatingMassKg * shortAcceleration;
+  const f = forcesAt(p, load, angle);
   const reversal = reversalAt(p, load, f.kin.d2x);
   const data: D01Forces = {
     crankAngleRad: angle, cycleSpanRad: span, halfTurn: half + 1,
@@ -314,12 +321,7 @@ export function d01ForcesAt(params: D01Params, crankAngleRad: number): Outcome<D
     inertiaForceAwayFromShaftN: f.inertia, pistonEffortTowardShaftN: f.effort,
     rodForceCompressionN: f.rod, wallForceOnPistonYN: f.side, guideForceOnPistonYN: f.side + f.weight.across,
     crankPinEffortN: f.pin, crankRadialForceTowardShaftN: f.radial, crankTorqueNm: f.torque,
-    approxTwoHarmonic: {
-      pistonAccelerationMS2: shortAcceleration,
-      pistonEffortTowardShaftN: shortEffort,
-      // shortFormulaSpeed at 1 rad/s is the two-term dx/dθ.
-      crankTorqueNm: -shortEffort * shortFormulaSpeed(rMm, lMm, q, 1) + 0,
-    },
+    approxTwoHarmonic: shortFormsAt(p, load, angle),
     reversalSpeedRadS: reversal,
   };
   return { status: 'valid', data, diagnostics: runDiagnostics(p, reversal) };
@@ -418,6 +420,21 @@ function extremesOf(p: D01Params, loads: readonly number[]) {
   };
 }
 
+/** How far the two-term torque is from the exact one, at its worst over the cycle (the first of equals in angle order). */
+export function d01ShortFormError(params: D01Params): Outcome<{ readonly largestTorqueErrorNm: number; readonly angleRad: number }> {
+  const checked = validateD01Params(params);
+  if (!checked.ok) return { status: 'invalid-input', diagnostics: checked.diagnostics };
+  const p = checked.value, loads = halfTurnLoads(p.gasLoad);
+  let best: Best | null = null;
+  loads.forEach((load, half) => {
+    const from = half * Math.PI, gap = (angle: number) => Math.abs(forcesAt(p, load, angle).torque - shortFormsAt(p, load, angle).crankTorqueNm);
+    const next = largest(gap, from, from + Math.PI, Array.from({ length: GRID + 1 }, (_, i) => gap(from + (i * Math.PI) / GRID)));
+    best = better(best, next);
+  });
+  const found = best as unknown as Best;
+  return { status: 'valid', data: { largestTorqueErrorNm: found.value, angleRad: found.angle }, diagnostics: runDiagnostics(p) };
+}
+
 /** Where no speed reverses the piston effort, and the lowest speed that does where one exists. */
 function reversalOverCycle(p: D01Params, loads: readonly number[]) {
   const zero = zeroAcceleration(p.crankRadiusM * 1000, p.rodLengthM * 1000, 1)!, along = weightOf(p).along;
@@ -452,7 +469,8 @@ export function d01Run(params: D01Params): Outcome<D01RunData> {
   const angleRad = Array.from({ length: degrees + 1 }, (_, i) => (i * span) / degrees);
   const torqueNm = angleRad.map((angle) => {
     const turned = mod(angle, span);
-    return forcesAt(p, loads[mod(halfTurnOf(turned), loads.length)]!, turned).torque;
+    // Adding zero turns a negative zero at a stop into zero, so that a saved run reads back bit for bit.
+    return forcesAt(p, loads[mod(halfTurnOf(turned), loads.length)]!, turned).torque + 0;
   });
   const extremes = extremesOf(p, loads), reversal = reversalOverCycle(p, loads);
   const halfTurnWorkJ = loads.map((_, i) => workJ(p, loads, i * Math.PI, (i + 1) * Math.PI));

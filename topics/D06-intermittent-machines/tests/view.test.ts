@@ -1,0 +1,170 @@
+// D06 view: the readouts, plots, drawing and words come from the model and agree with the independent fixtures.
+import { describe, expect, it } from 'vitest';
+import file from '../draft/fixtures.json';
+import { D06_PRESET } from '../model';
+import type { D06Params } from '../model';
+import {
+  CONTROLS, EXPLORE_KEYS, HANDLES, INERTIA_STEPS_KGM2, PRESETS, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, cursorMaxS, cursorRows, decimalsFor, energyBars, fig, moreObservation, moreReadouts, observation, paramsOf, pressPose,
+  read, reading, readouts, sig, slowdownRows, speedPlot, stallInertia, stallParams, stateSentence, tableRows, textsOf,
+} from '../view';
+
+type Fixture = { id: string; expected: Record<string, unknown> };
+function value(id: string, path: string): number {
+  let node: unknown = (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D06-' + id)!.expected;
+  for (const step of path.split('.')) node = (node as Record<string, unknown>)[step];
+  if (node && typeof node === 'object') node = (node as { value: unknown }).value;
+  if (typeof node !== 'number') throw new Error(`${id} has no ${path}`);
+  return node;
+}
+const RPM = Math.PI / 30, DEG = Math.PI / 180;
+const shown = (p: D06Params) => Object.fromEntries(readouts(p).map((r) => [r.id, r.value]));
+const P = paramsOf(PRESETS[1]);
+const WEAK = paramsOf({ ...PRESETS[1], motorW: 500 }), STRONG = paramsOf({ ...PRESETS[1], motorW: 1000 });
+
+describe('rounding', () => {
+  it('writes four figures and a true minus sign', () => {
+    expect([sig(1357.168), sig(-1275.738), sig(0.0997371), fig(-0.0001, 2)]).toEqual(['1357', '−1276', '0.09974', '0.00']);
+    expect([decimalsFor(1357.168), decimalsFor(0.06), decimalsFor(312), decimalsFor(2.25), decimalsFor(15.957936)]).toEqual([0, 2, 0, 2, 2]);
+  });
+});
+
+describe('the Experiment', () => {
+  it('reads the preset as the reference does', () => {
+    expect(PRESETS[1]).toEqual(PRESETS[2]);
+    expect(P).toMatchObject({ inertiaKgM2: 16, cycleTimeS: 2, operation: D06_PRESET.operation });
+    const s = shown(P);
+    expect(s.energy).toBe(sig(value('F1', 'energyPerOperationJ')));
+    expect(s.power).toBe(sig(value('F1', 'motorPowerW')));
+    expect(s.share).toBe(sig(value('F1', 'flywheelEnergyJ')));
+    expect(s.before).toBe(sig(value('F1', 'experimentInitialState.speedBeforeRadS') / RPM));
+    expect(s.after).toBe(sig(value('F1', 'experimentInitialState.speedAfterRadS') / RPM));
+    expect(stateSentence(P)).toBe('');
+  });
+  it('draws the three bars on one scale', () => {
+    const b = energyBars(P)!;
+    expect(b.maxJ).toBeCloseTo(value('F1', 'energyPerOperationJ'), 6);
+    expect(b.bars.map((x) => sig(x.valueJ))).toEqual(['1357', sig(value('F1', 'motorEnergyDuringOperationJ')), sig(value('F1', 'flywheelEnergyJ'))]);
+  });
+  it('draws the torques and the stored energy against the flywheel angle', () => {
+    const p = anglePlot(P)!;
+    expect(p.spanDeg).toBeCloseTo(3240, 6);
+    expect(p.ticksDeg).toHaveLength(10);
+    expect(p.punchDeg[1]).toBeCloseTo(value('F1', 'punchAngleRad') / DEG, 6);
+    expect(Math.max(...p.punch.map((x) => x.value))).toBeCloseTo(value('F1', 'pulseTorqueNm'), 6);
+    expect(p.motor.map((x) => x.value)).toEqual([p.motor[0]!.value, p.motor[0]!.value]);
+    expect(Math.min(...p.energy.map((x) => x.value))).toBeCloseTo(value('F1', 'lowestStoredEnergyJ'), 6);
+    expect(p.energy[0]!.value).toBeCloseTo(0, 6);
+    expect(p.energy.at(-1)!.value).toBeCloseTo(0, 6);
+    expect(p.torqueRange.max).toBeGreaterThan(400);
+    expect(anglePlot(WEAK)).toBeNull();
+  });
+  it('draws the speed against time over one cycle', () => {
+    const p = speedPlot(P)!;
+    expect(p.endS).toBeCloseTo(2, 9);
+    expect(p.punchS[1]).toBeCloseTo(value('F1', 'punchTimeS'), 9);
+    expect(p.points[0]!.s).toBe(0);
+    expect(p.points.at(-1)!.s).toBeCloseTo(2, 9);
+    for (let i = 1; i < p.points.length; i++) expect(p.points[i]!.s).toBeGreaterThanOrEqual(p.points[i - 1]!.s - 1e-9);
+    expect(p.bandRevMin.min).toBeCloseTo(value('F1', 'experimentInitialState.speedAfterRadS') / RPM, 4);
+    expect(p.bandRevMin.max).toBeCloseTo(value('F1', 'experimentInitialState.speedBeforeRadS') / RPM, 4);
+    expect(p.stop).toBeNull();
+    expect(speedPlot(STRONG)!.endS).toBeCloseTo(value('F25', 'cycleTimeS'), 2);
+    expect(speedPlot(WEAK)).toBeNull();
+  });
+  it('ends the speed curve where the flywheel stops', () => {
+    const p = speedPlot(stallParams())!;
+    expect(stallInertia()).toBeCloseTo(value('F1', 'inertiaKgM2') * 0.15, 9);
+    expect(p.stop!.label).toBe('stops here');
+    expect(p.stop!.s).toBeCloseTo(value('F3', 'stallTimeS'), 6);
+    expect(p.points.at(-1)!.revMin).toBeCloseTo(0, 6);
+    expect(cursorMaxS(stallParams())).toBeCloseTo(value('F3', 'stallTimeS'), 6);
+    expect(shown(stallParams()).after).toBe('—');
+    expect(stateSentence(stallParams())).toContain('stops before the hole is through');
+  });
+  it('reads the flywheel at a time', () => {
+    const half = reading(P, value('F1', 'punchTimeS') / 2)!;
+    const before = value('F1', 'experimentInitialState.speedBeforeRadS'), after = value('F1', 'experimentInitialState.speedAfterRadS');
+    expect(half.speedRevMin).toBeCloseTo((before + after) / 2 / RPM, 6);
+    expect(half.pose.punching).toBe(true);
+    expect(reading(P, 1)!.pose.punching).toBe(false);
+    expect(cursorRows(P, 0)[2]!.value).toBe(sig(before / RPM));
+    expect(cursorMaxS(P)).toBeCloseTo(2, 9);
+    expect(reading(WEAK, 0)).toBeNull();
+  });
+  it('draws the ram once down and up for each turn of the crank, through the plate during the punch', () => {
+    const turns = 9, punch = value('F1', 'punchAngleRad');
+    expect(pressPose(P, 0).ramBelowPlateMm).toBeCloseTo(0, 9);
+    expect(pressPose(P, punch).ramBelowPlateMm).toBeCloseTo(12, 9);
+    expect(pressPose(P, 2 * Math.PI * turns - 1e-9).ramBelowPlateMm).toBeCloseTo(0, 6);
+    const travel = Array.from({ length: 361 }, (_, i) => pressPose(P, (i / 360) * 2 * Math.PI * turns).ramBelowPlateMm);
+    expect(Math.max(...travel) - Math.min(...travel)).toBeCloseTo(100, 0);
+  });
+  it('lists the table at each turn and at the end of the punch', () => {
+    const rows = tableRows(P);
+    expect(TABLE_HEAD).toHaveLength(rows[0]!.length);
+    expect(rows).toHaveLength(11);
+    expect(rows[1]).toEqual([fig(value('F1', 'punchTimeS'), 3), fig(value('F1', 'punchAngleRad') / DEG, 1), rows[1]![2], sig(value('F1', 'lowestStoredEnergyJ')), sig(value('F1', 'experimentInitialState.speedAfterRadS') / RPM)]);
+    expect(rows.at(-1)![0]).toBe('2.000');
+    expect(tableRows(stallParams()).length).toBeGreaterThan(1);
+    expect(tableRows(WEAK)).toEqual([]);
+  });
+  it('lists the speed at the start of each hole for a motor too small', () => {
+    const s = slowdownRows(WEAK)!;
+    expect(s.holes).toBe(value('F4', 'holesBeforeStoppingFromSizedSpeed'));
+    expect(s.rows).toHaveLength(s.holes + 1);
+    expect(s.rows[0]![0]).toBe('1');
+    expect(slowdownRows(P)).toBeNull();
+    expect(stateSentence(WEAK)).toContain('motor gives less energy');
+    expect(shown(WEAK).before).toBe('—');
+    expect(Object.fromEntries(moreReadouts(WEAK).map((r) => [r.id, r.value])).most).toBe(sig(60 * value('F4', 'fastestSteadyRatePerS')));
+  });
+  it('gives the sentence of the model for a plate thicker than the hole', () => {
+    const p = paramsOf({ ...PRESETS[1], holeMm: 10, thicknessMm: 20 });
+    expect(stateSentence(p)).toContain('at least as wide as the plate is thick');
+    expect(energyBars(p)).toBeNull();
+  });
+});
+
+describe('the controls', () => {
+  it('hands over one control to each activity and the rest to Explore', () => {
+    expect([HANDLES[1], HANDLES[2], HANDLES[3]]).toEqual(['timeS', 'thicknessMm', 'inertiaKgM2']);
+    expect(EXPLORE_KEYS).toEqual(['holeMm', 'strengthMPa', 'holesPerMinute', 'motorW']);
+    for (const s of THICKNESS_STEPS_MM) expect(s).toBeLessThanOrEqual(CONTROLS.thicknessMm.max);
+    for (const i of INERTIA_STEPS_KGM2) expect(i).toBeGreaterThanOrEqual(CONTROLS.inertiaKgM2.min);
+  });
+  it('reads back what it writes, and an empty motor box is the motor just big enough', () => {
+    for (const s of [PRESETS[1], { ...PRESETS[1], motorW: 500 }]) expect(read(textsOf(s), s).settings).toEqual(s);
+    expect(read({ ...textsOf(PRESETS[1]), motorW: '' }, { ...PRESETS[1], motorW: 500 }).settings!.motorW).toBeNull();
+  });
+  it('refuses a value out of range or not a number', () => {
+    const bad = read({ ...textsOf(PRESETS[1]), inertiaKgM2: '50', holeMm: 'wide' }, PRESETS[1]);
+    expect(bad.settings).toBeNull();
+    expect(bad.errors).toEqual({ inertiaKgM2: 'Use from 1 to 40.', holeMm: 'Enter a number.' });
+  });
+});
+
+describe('the words of the activities', () => {
+  it('quotes the reference in the first activity', () => {
+    const text = observation(1);
+    for (const part of [`${sig(value('F1', 'energyPerOperationJ'))} J`, `${sig(value('F1', 'motorEnergyDuringOperationJ'))} J`, `${sig(value('F1', 'flywheelEnergyJ'))} J`, '0.12 s', '1.88 s']) expect(text).toContain(part);
+    const more = moreObservation(1);
+    for (const part of [`${sig(value('F1', 'motorPowerW'))} W`, '11.31 kW', `${value('F4', 'holesBeforeStoppingFromSizedSpeed')} holes`, `${fig(value('F25', 'motorStopsAtAngleRad') / DEG, 0)}°`, `${fig(value('F25', 'idleTimeS'), 3)} s`, `${fig(value('F25', 'cycleTimeS'), 3)} s`]) expect(more).toContain(part);
+  });
+  it('quotes the reference in the second activity', () => {
+    const text = observation(2);
+    expect(text).toContain('603.2, 1357, 2413 and 3770 J');
+    expect(text).toContain('0.04527, 0.09974, 0.1735 and 0.2653');
+    expect(text).toContain('305.8 down to 234.2 rev/min');
+    expect(moreObservation(2)).toContain('150.8 kN at 8 mm to 377.0 kN');
+    expect(moreObservation(2)).toContain('301.6 W to 1885 W');
+  });
+  it('quotes the reference in the third activity', () => {
+    const text = observation(3);
+    expect(text).toContain('0.09974, 0.1995, 0.3989, 0.7979 and 1.596');
+    expect(text).toContain('485.4 down to 54.57 rev/min');
+    expect(text).toContain(`${sig(value('F1', 'smallestInertiaAtThisSpeedKgM2'))} kg·m²`);
+    expect(moreObservation(3)).toContain(`${sig(value('F3', 'smallestInertiaKgM2') * 0.75)} kg·m²`);
+    expect(moreObservation(3)).toContain(`${fig(value('F3', 'stallAngleRad') / DEG, 1)}°`);
+    expect(moreObservation(3)).toContain('75 % of the way');
+  });
+});

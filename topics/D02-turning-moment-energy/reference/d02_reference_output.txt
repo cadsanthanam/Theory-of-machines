@@ -1058,4 +1058,90 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   breakpoints                                                0.000, 35.182, 180.000, 324.818, 360.000, 540.000, 720.000 deg
   status                                                     valid
   P102 torques at the corners 180 and 540 deg                2200 N m and -480 N m
+
+================================================================================================
+16. Runtime wave 2: numbers of the written sections that no fixture holds
+================================================================================================
+    f1TorqueMax                                              +1550 N m
+    f1TorqueMaxDeg                                           +45 deg
+    f1TorqueMin                                              +716.666666666667 N m
+    f1TorqueMinDeg                                           +110.905157473239 deg
+    f1AboveMean                                              +550 N m
+    f1BelowMean                                              +283.333333333333 N m
+    rad30                                                    +0.523598775598299 rad
+    rad60                                                    +1.0471975511966 rad
+    rad90                                                    +1.5707963267949 rad
+    c1Triangle                                               +471.238898038469 J
+    c1QuickWork                                              +628.318530717959 J
+    c1QuickDegrees                                           +36000
+    c2SecondWork                                             +2513.27412287183 J
+    c2SecondMean                                             +200 N m
+    c2SecondOneTurn                                          +400 N m
+    fourPi                                                   +12.5663706143592 rad
+    c2QuickWork                                              +2010.61929829747 J
+    c2QuickMean                                              +160 N m
+    c2QuickOneTurn                                           +320 N m
+    c2QuickFourTurns                                         +80 N m
+    c4Crossing                                               +20 deg
+    c4TouchEnergy                                            +314.159265358979 J
+    c5QuickSigns                                             +300 J
+    c5QuickSwing                                             +400 J
+    c6Degrees                                                +980000
+    degreesPerRadian                                         +57.2957795130823
+    c6Quick                                                  +10.471975511966 J
+    c6QuickDegrees                                           +600
+    c7NoLoadSwing                                            +140.000000000007 J
+    a001TorqueAt0                                            +850 N m
+    a001EnergyAt45                                           +200 J
+    p001Piece1                                               +471.238898038469 J
+    p001Piece2                                               +1021.01761241668 J
+    p001Piece3                                               +104.71975511966 J
+    p001Piece4                                               -157.07963267949 J
+    p001Piece5                                               -314.159265358979 J
+    p001Piece6                                               -26.1799387799149 J
+    p001Degrees                                              +63000
+    p002PieceUp                                              +1021.01761241668 J
+    p002PieceDown                                            -78.5398163397448 J
+    p002SlipDegrees                                          +108000
+    p002SlipAreasAdded                                       +2199.11485751286 J
+    p002SlipAverage                                          +280 N m
+    p002SlipZeroDown                                         +216 deg
+    p002SlipZeroUp                                           +324 deg
+    p011PieceUp                                              +2199.11485751286 J
+    p011PieceDown                                            -628.318530717959 J
+    p011SlipOneTurn                                          +500 N m
+    p011SlipAverage                                          +220 N m
+    p004SlipSine                                             +19.4712206344907 deg
+    p005Sine                                                 +0.305158649140883
+    p005TwoThetaA                                            +17.7677088703745 deg
+    p005TwoThetaB                                            +162.232291129626 deg
+    p006Sine                                                 +0.318729304408844
+    p006SlipSineAlone                                        +500 J
+    p006SlipOverMean                                         +0.890573562604811
+    p008SlipDegrees                                          +410000
+    p008SlipHighestOnly                                      +5759.58653158129 J
+    p008SlipPositiveAreas                                    +11868.2389135614 J
+    p009LoadWork                                             +10053.0964914873 J
+    p009Excess                                               +600 N m
+    p101SlipHalfTurn                                         +1773.71669411541 J
+    p101SlipDegrees                                          +162000
+    p101SlipOverPi                                           +900 N m
+    p102TriangleUp                                           +6911.50383789755 J
+    p102TriangleDown                                         -1507.9644737231 J
+    p102SlipOneTurn                                          +860 N m
+    p102SlipAverage                                          +344 N m
+    p103TorqueMaxDeg                                         +45 deg
+    p104PieceUp                                              +942.477796076938 J
+    p104PieceDown                                            +235.619449019234 J
+    p104NetAtStart                                           -75.0000000000001 N m
+    p104NetAtPeak                                            +525 N m
+    p104NetAtBottom                                          -375 N m
+    p104TriangleWidth                                        +1.37444678594553 rad
+    p104Triangle                                             +360.792281310703 J
+    p105SlipDegrees                                          +68754.9354156988
+    p105SlipHalfTurn                                         +600
+    p105SlipOverMean                                         +0.666666666666667
+    p106SlipDegrees                                          +1140000
+    p106SlipOneArea                                          +16231.5620435473 J
+    p107MaxTorque                                            +1000 N m
 END

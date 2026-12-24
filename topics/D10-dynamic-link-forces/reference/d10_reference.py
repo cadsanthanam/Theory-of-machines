@@ -1225,6 +1225,217 @@ def section_givens():
         keep(f"F6.{name}", value)
 
 
+# ----------------------------------------------------------------------------- numbers printed by the app's written sections
+
+WRITTEN = []
+
+
+def written(key, value):
+    """One number (or pair) a learner reads in the app, in the unit of the page; kept for --fixtures."""
+    text = vec(value) if isinstance(value, (list, tuple)) else full(value)
+    ln = line(f"written {key}", text)
+    WRITTEN.append(key)
+    keep(f"written.{key}", value)
+    return ln
+
+
+def written_case(p, case, quasi=False):
+    """Every intermediate number of one case, solved in the taught order."""
+    a, b, c, g = case["geo"]
+    K = kin_quasistatic(case["geo"], case["th2"]) if quasi else kin_angle(case["geo"], case["th2"], case["w2"])
+    H = forces_hand(case, K)
+    mm = lambda q: (q[0] * 1000, q[1] * 1000)
+    sub = lambda q, r: (q[0] - r[0], q[1] - r[1])
+    A, B, G3, G4, O4 = K["A"], K["B"], K["G3"], K["G4"], (g, 0.0)
+    for name, pt in (("A", A), ("B", B), ("G3", G3), ("G4", G4), ("O4", O4)):
+        written(f"{p}.{name}Mm", mm(pt))
+    written(f"{p}.G3minusAMm", mm(sub(G3, A)))
+    written(f"{p}.G4minusO4Mm", mm(sub(G4, O4)))
+    u, w = sub(B, O4), sub(B, A)
+    written(f"{p}.uMm", mm(u))
+    written(f"{p}.wMm", mm(w))
+    for name in ("w3", "w4"):
+        written(f"{p}.{name}", K[name])
+    for name in ("al3", "al4"):
+        written(f"{p}.{name}", K[name])
+    for name in ("aA", "aB", "aG3", "aG4", "vG3", "vG4"):
+        if name in K:
+            written(f"{p}.{name}", K[name])
+            written(f"{p}.{name}Size", math.hypot(*K[name]))
+    if not quasi:
+        written(f"{p}.mG3v", case["m3"] * (K["aG3"][0] * K["vG3"][0] + K["aG3"][1] * K["vG3"][1]))
+        written(f"{p}.Ial3", case["I3"] * K["al3"] * K["w3"])
+        written(f"{p}.mG4v", case["m4"] * (K["aG4"][0] * K["vG4"][0] + K["aG4"][1] * K["vG4"][1]))
+        written(f"{p}.Ial4", case["I4"] * K["al4"] * K["w4"])
+        written(f"{p}.kinetic", torque_power(case, K, case["w2"])[1])
+        written(f"{p}.weightPower", torque_power(case, K, case["w2"])[2])
+        written(f"{p}.loadPower", torque_power(case, K, case["w2"])[3])
+    for name, m in (("weight2", case["m2"]), ("weight3", case["m3"]), ("weight4", case["m4"])):
+        written(f"{p}.{name}", m * G0)
+    written(f"{p}.I3", case["I3"])
+    written(f"{p}.I4", case["I4"])
+    for name in ("P3", "P4", "F43", "F14", "F32", "F12"):
+        written(f"{p}.{name}", H[name])
+        written(f"{p}.{name}Size", math.hypot(*H[name]))
+    for name in ("C3", "C4", "k1", "k2", "T"):
+        written(f"{p}.{name}", H[name])
+    written(f"{p}.inertiaCouple4", -case["I4"] * K["al4"])
+    written(f"{p}.crossG4", cross(sub(G4, O4), H["P4"]))
+    written(f"{p}.crossG3", cross(sub(G3, A), H["P3"]))
+    D = cross(u, w)
+    written(f"{p}.D", D)
+    written(f"{p}.numeratorX", H["k1"] * w[0] - u[0] * H["k2"])
+    written(f"{p}.numeratorY", H["k1"] * w[1] - u[1] * H["k2"])
+
+
+def written_slip(key, case, what, quasi=False):
+    K = kin_quasistatic(case["geo"], case["th2"]) if quasi else kin_angle(case["geo"], case["th2"], case["w2"])
+    H = forces_hand(case, K)
+    for name in what:
+        written(f"{key}.{name}", H["T"] if name == "T" else math.hypot(*H[name]))
+
+
+def section_written():
+    header("21. NUMBERS PRINTED BY THE APP'S WRITTEN SECTIONS (every value above is unchanged)")
+    pre = mk(PRE, 90.0, 100.0, **PROP)
+    K0 = kin_angle(pre["geo"], pre["th2"], 100.0)
+    S0 = forces_solve(pre, K0)
+    q = kin_quasistatic(pre["geo"], pre["th2"])
+    loaded = mk(PRE, 90.0, 0.0, M4=-1.5, **PROP)
+    Sq = forces_solve(loaded, q)
+
+    # P001 and the concept examples
+    written_case("p001", pre)
+    f21 = (-S0["F12"][0], -S0["F12"][1])
+    f41 = (-S0["F14"][0], -S0["F14"][1])
+    written("shared.frameO2", f21)
+    written("shared.frameO4", f41)
+    written("shared.frameSum", (f21[0] + f41[0], f21[1] + f41[1]))
+    written("shared.wrongProduct", torque_power(pre, K0, 100.0)[1] * 100.0)
+
+    # P002: weights (slow-turning, vertical), the inertia part at 100 rad/s times 0.01, and the whole at 10 rad/s
+    weights = mk(PRE, 90.0, 0.0, vertical=True, **PROP)
+    written_case("p002", weights, quasi=True)
+    for name in ("F12", "F32", "F43", "F14"):
+        written(f"p002.inertia{name}", (S0[name][0] * 0.01, S0[name][1] * 0.01))
+    written("p002.inertiaT", S0["T"] * 0.01)
+    ten = mk(PRE, 90.0, 10.0, vertical=True, **PROP)
+    K10 = kin_angle(ten["geo"], ten["th2"], 10.0)
+    V = forces_solve(ten, K10)
+    for name in ("F12", "F32", "F43", "F14"):
+        written(f"p002.total{name}", V[name])
+        written(f"p002.total{name}Size", math.hypot(*V[name]))
+    dKE, Pg = torque_power(ten, K10, 10.0)[1:3]
+    Tw = forces_solve(weights, q)["T"]
+    written("p002.kinetic10", dKE)
+    written("p002.gravityPower", Pg)
+    written("p002.netPower", V["T"] * 10.0)
+    written("p002.totalT", V["T"])
+    written("p002.ratio", abs(Tw / (S0["T"] * 0.01)))
+
+    written_case("p003", mk(PRE, 180.0, 100.0, **PROP))
+    c3 = mk(PRE, 180.0, 100.0, **PROP)
+    written_slip("p003.slipNoCouples", dict(c3, I3=0.0, I4=0.0), ("F12", "F43", "F14", "T"))
+    written("p003.slipSign", -forces_hand(c3, kin_angle(c3["geo"], c3["th2"], 100.0))["T"])
+
+    c4 = mk((50.0, 120.0, 100.0, 150.0), 45.0, 40.0, m3=0.40, I3=bar(0.40, 0.12),
+            m4=0.30, I4=bar(0.30, 0.10), M4=-3.0)
+    written_case("p004", c4)
+    written_slip("p004.slipNoLoad", dict(c4, M4=0.0), ("F12", "F43", "F14", "T"))
+    written_slip("p004.slipLoadSign", dict(c4, M4=3.0), ("F12", "F43", "F14", "T"))
+    written_slip("p004.slipNoCouples", dict(c4, I3=0.0, I4=0.0), ("F12", "F43", "F14", "T"))
+
+    # P005
+    written_case("p005", loaded, quasi=True)
+    u = (q["B"][0] - pre["geo"][3], q["B"][1])
+    w = (q["B"][0] - q["A"][0], q["B"][1] - q["A"][1])
+    written("p005.sine", abs(cross(u, w)) / (math.hypot(*u) * math.hypot(*w)))
+
+    # P006
+    S50 = forces_solve(mk(PRE, 90.0, 50.0, **PROP), kin_angle(pre["geo"], pre["th2"], 50.0))
+    part = (0.25 * S0["F43"][0], 0.25 * S0["F43"][1])
+    written("p006.inertiaT", 0.25 * S0["T"])
+    written("p006.inertiaF43", part)
+    written("p006.T100", S0["T"])
+    written("p006.F43at100", S0["F43"])
+    written("p006.slowT", Sq["T"])
+    written("p006.slowF43", Sq["F43"])
+    c6 = mk(PRE, 90.0, 50.0, M4=-1.5, **PROP)
+    S6 = forces_solve(c6, kin_angle(c6["geo"], c6["th2"], 50.0))
+    written("p006.F43", S6["F43"])
+    written("p006.slipHalvedT", Sq["T"] + 0.5 * S0["T"])
+    half = (Sq["F43"][0] + 0.5 * S0["F43"][0], Sq["F43"][1] + 0.5 * S0["F43"][1])
+    written("p006.slipHalvedF43", math.hypot(*half))
+    written("p006.slipSizes", math.hypot(*S50["F43"]) + math.hypot(*Sq["F43"]))
+
+    # Items
+    written("p101.slipEndInertia", 0.30 * 0.090 ** 2 / 3)
+    written("p101.slipEndCouple", 0.30 * 0.090 ** 2 / 3 * 1500)
+    written("p102.L2", 0.100 ** 2)
+    c19 = mk((40.0, 100.0, 90.0, 110.0), 60.0, 60.0, m3=0.30, I3=bar(0.30, 0.10), m4=0.25, I4=bar(0.25, 0.09))
+    written_case("p103", c19)
+    written_slip("p103.slipNoCouples", dict(c19, I3=0.0, I4=0.0), ("F43", "T"))
+    written("p103.slipSign", -forces_hand(c19, kin_angle(c19["geo"], c19["th2"], 60.0))["T"])
+    c20 = mk((45.0, 110.0, 85.0, 120.0), 200.0, 6.0, m2=0.20, m3=0.35, I3=bar(0.35, 0.11), m4=0.28,
+             I4=bar(0.28, 0.085), vertical=True)
+    written_case("p104", c20)
+    H20 = forces_hand(c20, kin_angle(c20["geo"], c20["th2"], 6.0))
+    written("p104.slipNoCrankWeight", math.hypot(*H20["F32"]))
+    flat = dict(c20, vertical=False)
+    written("p104.slipNoWeights", forces_hand(flat, kin_angle(flat["geo"], flat["th2"], 6.0))["T"])
+    c21 = dict(PRESET_INPUT)
+    pc = mk(PRE, 300.0, 100.0, M4=1.0, **PROP)
+    written_case("p105", pc)
+    K21 = kin_angle(pc["geo"], pc["th2"], 100.0)
+    _, dKE21, _, PM21 = torque_power(pc, K21, 100.0)
+    written("p105.slipLoadSign", (dKE21 + PM21) / 100.0)
+    written("p105.slipNoLoad", dKE21 / 100.0)
+    written("p106.omega4At8", 8 * kin_angle((0.050, 0.120, 0.100, 0.150), 45.0 * DEG, 1.0)["w4"])
+    written("p106.ratioRounded", 0.9813 / 8)
+    written("p106.torqueRounded", 4 * (0.9813 / 8))
+    written("p106.slipDivided", 4 / (0.122664887883162))
+    written("p107.slipT", 1.5 * S0["T"])
+    written("p107.slipF43", 1.5 * math.hypot(*S0["F43"]))
+    written("p107.T", 2.25 * S0["T"])
+    written("p107.F43", 2.25 * math.hypot(*S0["F43"]))
+
+    # The activities and concepts
+    upright = mk(PRE, 90.0, 0.0, vertical=True, M4=-1.5, **PROP)
+    written("shared.uprightLoadT", forces_solve(upright, q)["T"])
+    written("shared.ratio3606", q["w4"])
+    for tag, key in (("48", "F7b"), ("240", "F7c")):
+        case, quasi = CASES[key]
+        stop = mk(PRE, case["th2_deg"], 0.0, M4=-1.5, **PROP)
+        St = forces_solve(stop, kin_quasistatic(stop["geo"], stop["th2"]))
+        written(f"shared.stopPin{tag}", math.hypot(*St["F12"]))
+    slow = [forces_solve(loaded, kin_quasistatic(pre["geo"], TAU * i / 3600))["T"] for i in range(3600)]
+    written("shared.slowLeast", min(slow))
+    written("shared.slowGreatest", max(slow))
+    t4 = [kin_angle(pre["geo"], CASES[k][0]["th2"], 1.0)["t4"] for k in ("F7b", "F7c")]
+    swing = abs(math.atan2(math.sin(t4[1] - t4[0]), math.cos(t4[1] - t4[0])))
+    written("shared.swingDeg", swing / DEG)
+    written("shared.loadWork", 1.5 * swing)
+    best = {}
+    for i in range(3600):
+        case = mk(PRE, i / 10.0, 100.0, **PROP)
+        S = forces_solve(case, kin_angle(case["geo"], case["th2"], 100.0))
+        for name in ("F12", "F32", "F43", "F14"):
+            size = math.hypot(*S[name])
+            if name not in best or size > best[name][0]:
+                best[name] = (size, i / 10.0)
+    for name, (size, deg) in best.items():
+        written(f"shared.peak{name}", size)
+        written(f"shared.peak{name}Deg", deg)
+    for w2 in (10.0, 50.0, 100.0):
+        written(f"shared.turnSeconds{int(w2)}", TAU / w2)
+    up10 = mk(PRE, 90.0, 10.0, vertical=True, **PROP)
+    written("shared.upright10T", forces_solve(up10, kin_angle(up10["geo"], up10["th2"], 10.0))["T"])
+    Tw = forces_solve(weights, q)["T"]
+    written("shared.weightT", Tw)
+    written("shared.weightsOverInertia10", abs(Tw / (S0["T"] * 0.01)))
+    written("shared.weightsOverInertia100", abs(Tw / S0["T"]))
+
+
 def main():
     emit("D10 Dynamic link forces: topic-local reference (revision 0.3 of the topic specification)")
     emit("Python standard library only; g = 9.80665 m/s^2; SI units unless a label says otherwise")
@@ -1248,6 +1459,7 @@ def main():
     section_phase_b()
     section_invalid()
     section_givens()
+    section_written()
 
 
 # ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
@@ -1472,7 +1684,8 @@ def fixtures():
                           "SI; angles in rad; open assembly",
             "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * |expected|, element "
                              "by element for a list. Statuses and codes are exact",
-            "fixtures": out}
+            "fixtures": out,
+            "written": {k: {"value": clean(KEPT[f"written.{k}"][0]), "line": f"d10:L{KEPT[f'written.{k}'][1]}"} for k in WRITTEN}}
 
 
 if __name__ == "__main__":

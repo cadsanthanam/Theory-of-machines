@@ -6500,5 +6500,417 @@
         }
       }
     }
-  ]
+  ],
+  "written": {
+    "f1TorqueMax": {
+      "value": 1550.0,
+      "unit": "N m",
+      "line": "d02:L1065"
+    },
+    "f1TorqueMaxDeg": {
+      "value": 45.0,
+      "unit": "deg",
+      "line": "d02:L1066"
+    },
+    "f1TorqueMin": {
+      "value": 716.6666666666665,
+      "unit": "N m",
+      "line": "d02:L1067"
+    },
+    "f1TorqueMinDeg": {
+      "value": 110.90515747323862,
+      "unit": "deg",
+      "line": "d02:L1068"
+    },
+    "f1AboveMean": {
+      "value": 550.0,
+      "unit": "N m",
+      "line": "d02:L1069"
+    },
+    "f1BelowMean": {
+      "value": 283.3333333333335,
+      "unit": "N m",
+      "line": "d02:L1070"
+    },
+    "rad30": {
+      "value": 0.5235987755982988,
+      "unit": "rad",
+      "line": "d02:L1071"
+    },
+    "rad60": {
+      "value": 1.0471975511965976,
+      "unit": "rad",
+      "line": "d02:L1072"
+    },
+    "rad90": {
+      "value": 1.5707963267948966,
+      "unit": "rad",
+      "line": "d02:L1073"
+    },
+    "c1Triangle": {
+      "value": 471.23889803846896,
+      "unit": "J",
+      "line": "d02:L1074"
+    },
+    "c1QuickWork": {
+      "value": 628.3185307179587,
+      "unit": "J",
+      "line": "d02:L1075"
+    },
+    "c1QuickDegrees": {
+      "value": 36000.0,
+      "unit": "",
+      "line": "d02:L1076"
+    },
+    "c2SecondWork": {
+      "value": 2513.2741228718346,
+      "unit": "J",
+      "line": "d02:L1077"
+    },
+    "c2SecondMean": {
+      "value": 200.0,
+      "unit": "N m",
+      "line": "d02:L1078"
+    },
+    "c2SecondOneTurn": {
+      "value": 400.0,
+      "unit": "N m",
+      "line": "d02:L1079"
+    },
+    "fourPi": {
+      "value": 12.566370614359172,
+      "unit": "rad",
+      "line": "d02:L1080"
+    },
+    "c2QuickWork": {
+      "value": 2010.6192982974676,
+      "unit": "J",
+      "line": "d02:L1081"
+    },
+    "c2QuickMean": {
+      "value": 160.0,
+      "unit": "N m",
+      "line": "d02:L1082"
+    },
+    "c2QuickOneTurn": {
+      "value": 320.0,
+      "unit": "N m",
+      "line": "d02:L1083"
+    },
+    "c2QuickFourTurns": {
+      "value": 80.0,
+      "unit": "N m",
+      "line": "d02:L1084"
+    },
+    "c4Crossing": {
+      "value": 20.0,
+      "unit": "deg",
+      "line": "d02:L1085"
+    },
+    "c4TouchEnergy": {
+      "value": 314.1592653589793,
+      "unit": "J",
+      "line": "d02:L1086"
+    },
+    "c5QuickSigns": {
+      "value": 300.0,
+      "unit": "J",
+      "line": "d02:L1087"
+    },
+    "c5QuickSwing": {
+      "value": 400.0,
+      "unit": "J",
+      "line": "d02:L1088"
+    },
+    "c6Degrees": {
+      "value": 980000.0,
+      "unit": "",
+      "line": "d02:L1089"
+    },
+    "degreesPerRadian": {
+      "value": 57.29577951308232,
+      "unit": "",
+      "line": "d02:L1090"
+    },
+    "c6Quick": {
+      "value": 10.471975511965978,
+      "unit": "J",
+      "line": "d02:L1091"
+    },
+    "c6QuickDegrees": {
+      "value": 600.0,
+      "unit": "",
+      "line": "d02:L1092"
+    },
+    "c7NoLoadSwing": {
+      "value": 140.00000000000742,
+      "unit": "J",
+      "line": "d02:L1093"
+    },
+    "a001TorqueAt0": {
+      "value": 850.0,
+      "unit": "N m",
+      "line": "d02:L1094"
+    },
+    "a001EnergyAt45": {
+      "value": 199.9999999999999,
+      "unit": "J",
+      "line": "d02:L1095"
+    },
+    "p001Piece1": {
+      "value": 471.23889803846896,
+      "unit": "J",
+      "line": "d02:L1096"
+    },
+    "p001Piece2": {
+      "value": 1021.0176124166828,
+      "unit": "J",
+      "line": "d02:L1097"
+    },
+    "p001Piece3": {
+      "value": 104.71975511965977,
+      "unit": "J",
+      "line": "d02:L1098"
+    },
+    "p001Piece4": {
+      "value": -157.07963267948966,
+      "unit": "J",
+      "line": "d02:L1099"
+    },
+    "p001Piece5": {
+      "value": -314.1592653589793,
+      "unit": "J",
+      "line": "d02:L1100"
+    },
+    "p001Piece6": {
+      "value": -26.17993877991494,
+      "unit": "J",
+      "line": "d02:L1101"
+    },
+    "p001Degrees": {
+      "value": 63000.0,
+      "unit": "",
+      "line": "d02:L1102"
+    },
+    "p002PieceUp": {
+      "value": 1021.0176124166828,
+      "unit": "J",
+      "line": "d02:L1103"
+    },
+    "p002PieceDown": {
+      "value": -78.53981633974483,
+      "unit": "J",
+      "line": "d02:L1104"
+    },
+    "p002SlipDegrees": {
+      "value": 108000.0,
+      "unit": "",
+      "line": "d02:L1105"
+    },
+    "p002SlipAreasAdded": {
+      "value": 2199.1148575128555,
+      "unit": "J",
+      "line": "d02:L1106"
+    },
+    "p002SlipAverage": {
+      "value": 280.0,
+      "unit": "N m",
+      "line": "d02:L1107"
+    },
+    "p002SlipZeroDown": {
+      "value": 216.0,
+      "unit": "deg",
+      "line": "d02:L1108"
+    },
+    "p002SlipZeroUp": {
+      "value": 324.0,
+      "unit": "deg",
+      "line": "d02:L1109"
+    },
+    "p011PieceUp": {
+      "value": 2199.1148575128555,
+      "unit": "J",
+      "line": "d02:L1110"
+    },
+    "p011PieceDown": {
+      "value": -628.3185307179587,
+      "unit": "J",
+      "line": "d02:L1111"
+    },
+    "p011SlipOneTurn": {
+      "value": 500.00000000000006,
+      "unit": "N m",
+      "line": "d02:L1112"
+    },
+    "p011SlipAverage": {
+      "value": 220.0,
+      "unit": "N m",
+      "line": "d02:L1113"
+    },
+    "p004SlipSine": {
+      "value": 19.47122063449069,
+      "unit": "deg",
+      "line": "d02:L1114"
+    },
+    "p005Sine": {
+      "value": 0.30515864914088336,
+      "unit": "",
+      "line": "d02:L1115"
+    },
+    "p005TwoThetaA": {
+      "value": 17.76770887037449,
+      "unit": "deg",
+      "line": "d02:L1116"
+    },
+    "p005TwoThetaB": {
+      "value": 162.2322911296255,
+      "unit": "deg",
+      "line": "d02:L1117"
+    },
+    "p006Sine": {
+      "value": 0.3187293044088437,
+      "unit": "",
+      "line": "d02:L1118"
+    },
+    "p006SlipSineAlone": {
+      "value": 500.0000000000004,
+      "unit": "J",
+      "line": "d02:L1119"
+    },
+    "p006SlipOverMean": {
+      "value": 0.8905735626048115,
+      "unit": "",
+      "line": "d02:L1120"
+    },
+    "p008SlipDegrees": {
+      "value": 410000.0,
+      "unit": "",
+      "line": "d02:L1121"
+    },
+    "p008SlipHighestOnly": {
+      "value": 5759.586531581288,
+      "unit": "J",
+      "line": "d02:L1122"
+    },
+    "p008SlipPositiveAreas": {
+      "value": 11868.238913561441,
+      "unit": "J",
+      "line": "d02:L1123"
+    },
+    "p009LoadWork": {
+      "value": 10053.096491487338,
+      "unit": "J",
+      "line": "d02:L1124"
+    },
+    "p009Excess": {
+      "value": 600.0,
+      "unit": "N m",
+      "line": "d02:L1125"
+    },
+    "p101SlipHalfTurn": {
+      "value": 1773.7166941154092,
+      "unit": "J",
+      "line": "d02:L1126"
+    },
+    "p101SlipDegrees": {
+      "value": 162000.0,
+      "unit": "",
+      "line": "d02:L1127"
+    },
+    "p101SlipOverPi": {
+      "value": 900.0,
+      "unit": "N m",
+      "line": "d02:L1128"
+    },
+    "p102TriangleUp": {
+      "value": 6911.503837897545,
+      "unit": "J",
+      "line": "d02:L1129"
+    },
+    "p102TriangleDown": {
+      "value": -1507.9644737231006,
+      "unit": "J",
+      "line": "d02:L1130"
+    },
+    "p102SlipOneTurn": {
+      "value": 860.0,
+      "unit": "N m",
+      "line": "d02:L1131"
+    },
+    "p102SlipAverage": {
+      "value": 344.0,
+      "unit": "N m",
+      "line": "d02:L1132"
+    },
+    "p103TorqueMaxDeg": {
+      "value": 45.0,
+      "unit": "deg",
+      "line": "d02:L1133"
+    },
+    "p104PieceUp": {
+      "value": 942.4777960769379,
+      "unit": "J",
+      "line": "d02:L1134"
+    },
+    "p104PieceDown": {
+      "value": 235.61944901923448,
+      "unit": "J",
+      "line": "d02:L1135"
+    },
+    "p104NetAtStart": {
+      "value": -75.00000000000006,
+      "unit": "N m",
+      "line": "d02:L1136"
+    },
+    "p104NetAtPeak": {
+      "value": 525.0,
+      "unit": "N m",
+      "line": "d02:L1137"
+    },
+    "p104NetAtBottom": {
+      "value": -375.00000000000006,
+      "unit": "N m",
+      "line": "d02:L1138"
+    },
+    "p104TriangleWidth": {
+      "value": 1.3744467859455345,
+      "unit": "rad",
+      "line": "d02:L1139"
+    },
+    "p104Triangle": {
+      "value": 360.79228131070283,
+      "unit": "J",
+      "line": "d02:L1140"
+    },
+    "p105SlipDegrees": {
+      "value": 68754.93541569878,
+      "unit": "",
+      "line": "d02:L1141"
+    },
+    "p105SlipHalfTurn": {
+      "value": 600.0,
+      "unit": "",
+      "line": "d02:L1142"
+    },
+    "p105SlipOverMean": {
+      "value": 0.6666666666666666,
+      "unit": "",
+      "line": "d02:L1143"
+    },
+    "p106SlipDegrees": {
+      "value": 1140000.0,
+      "unit": "",
+      "line": "d02:L1144"
+    },
+    "p106SlipOneArea": {
+      "value": 16231.562043547265,
+      "unit": "J",
+      "line": "d02:L1145"
+    },
+    "p107MaxTorque": {
+      "value": 1000.0,
+      "unit": "N m",
+      "line": "d02:L1146"
+    }
+  }
 }
