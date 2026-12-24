@@ -2,7 +2,7 @@
 """D06 Intermittent machines: independent reference numbers.
 
 DRAFT. Written for the topic specification topics/D06-intermittent-machines/SSOT.md
-(revision 0.2). Python 3.11, standard library only. It imports nothing from the
+(revision 0.3). Python 3.11, standard library only. It imports nothing from the
 application, from the chapter scripts or from any other topic's script (D01, D02 and D03
 included); it reads one chapter output file only to check that the values the
 specification cites from it print the same digits here.
@@ -262,6 +262,139 @@ def cite(ln, printed, value, fmt):
 
 def rpm(w):
     return w / RPM
+
+
+# ---------------------------------------------------------------- revision 0.3: appended sections
+
+def revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12):
+    before = len(FAILS)
+    span, thp, Tp = pr["span"], pr["thp"], pr["Tp"]
+
+    # ------------------------------------------------------------ F25
+    header("14. D06-F25, the F1 press with a 1000 W steady-torque motor: power to spare")
+    P25 = 1000.0
+    T = P25 * tc / span
+    Em = T * thp
+    dE = Eh - Em
+    th_off = Eh / T
+    C, a, b = band(dE, I1, wm)
+    net = Net([(0.0, T - Tp), (thp, T - Tp), (thp, T), (th_off, T), (th_off, 0.0), (span, 0.0)])
+    (_, hi), (_, lo) = net.extremes()
+    agree("flywheel's share, F25", "E - T theta_p / segment integral and search", dE, hi - lo, Eh, 1e-12)
+    agree("cycle balance, F25", "net work over the cycle / zero", net.E(span), 0.0, Eh, 1e-12)
+    t_p = 2 * thp / (a + b)
+    t_r = 2 * (th_off - thp) / (a + b)
+    t_i = (span - th_off) / a
+    sA, wA, _, _ = rk4_time(lambda th, w: T - Tp, I1, a, thp, 1e-4)
+    sB, wB, _, _ = rk4_time(lambda th, w: T, I1, wA, th_off - thp, 1e-4)
+    sC, _, _, _ = rk4_time(lambda th, w: 0.0, I1, wB, span - th_off, 1e-4)
+    agree("cycle time, F25", "constant net torque on each part / time stepping", t_p + t_r + t_i, sA + sB + sC, tc, 1e-10)
+    line("motor torque P t_c / cycle angle", T, "N m")
+    line("motor energy during the punch, T theta_p", Em, "J")
+    line("flywheel's share E - T theta_p", dE, "J")
+    line("angle at which the flywheel is full again", f"{th_off / DEG:.4f} deg of {span / DEG:.0f} deg")
+    line("speed before / after the punch", f"{a:.6f} / {b:.6f} rad/s = {rpm(a):.4f} / {rpm(b):.4f} rev/min")
+    line("coefficient with F1's flywheel", C)
+    line("punch time / recharge time / idle time", f"{t_p:.6f} / {t_r:.6f} / {t_i:.6f} s")
+    line("cycle time (shorter than the 2 s asked)", t_p + t_r + t_i, "s")
+
+    # ------------------------------------------------------------ F26
+    header("15. D06-F26, the F5 riveter with a rivet every 5 s: power to spare, and a motor that needs no flywheel")
+    P5, E5, to5, I5, w5, t5 = 2200.0, 8000.0, 0.8, 30.0, 320 * RPM, 5.0
+    dE5 = E5 - P5 * to5
+    tr5 = dE5 / P5
+    ti5 = t5 - to5 - tr5
+    agree("cycle balance, F26", "motor energy over the working time / energy of the rivet", P5 * (to5 + tr5), E5, E5, 1e-12)
+    line("recharge time / idle time, 2.2 kW", f"{tr5:.6f} / {ti5:.6f} s")
+    line("just enough motor for a rivet every 5 s: power", E5 / t5, "W")
+    line("  flywheel's share with it", E5 - E5 / t5 * to5, "J")
+    line("  speed after the rivet with it", f"{math.sqrt(w5 ** 2 - 2 * (E5 - E5 / t5 * to5) / I5):.6f} rad/s")
+    Pbig = 12000.0
+    line("12 kW motor: motor energy in 0.8 s if it gave full power", Pbig * to5, "J")
+    line("  flywheel's share max(0, E - P t_op)", max(0.0, E5 - Pbig * to5), "J")
+    line("  idle time t_c - t_op", t5 - to5, "s")
+    line("  fastest steady rate min(P / E, 1 / t_op)", 3600 * min(Pbig / E5, 1.0 / to5), "rivets an hour")
+
+    # ------------------------------------------------------------ F27
+    header("16. D06-F27, the F5 riveter with a flywheel too light: 10 kg m2")
+    I27 = 10.0
+    k27 = 0.5 * I27 * w5 ** 2
+    drain = E5 / to5 - P5
+    ts = k27 / drain
+    led = lambda t_: k27 - simpson(lambda x: drain, 0.0, t_, 200)
+    agree("stall time, F27", "energy held / net power / bisection on the energy ledger", ts, bisect(led, 0.0, to5), to5, 1e-12)
+    Imin = 2 * dE5 / w5 ** 2
+    agree("smallest inertia, F27", "2 dE / w^2 / bisection", Imin, bisect(lambda I: 0.5 * I * w5 ** 2 - dE5, 1.0, 100.0), Imin, 1e-12)
+    line("energy held before the rivet", k27, "J")
+    line("energy the rivet takes from the flywheel", dE5, "J")
+    line("net power out of the flywheel E / t_op - P", drain, "W")
+    line("stall time from the start of the rivet", ts, "s")
+    line("smallest inertia that gets through", Imin, "kg m2")
+
+    # ------------------------------------------------------------ F28, F29
+    header("17. D06-F28, the triangular pulse entered at 270 rev/min: smallest flywheel; D06-F29, plate thicker than the stroke")
+    Tm = pr["Tm"]
+    pk = 2.0 * Eh / thp
+    tri = Net([(0.0, Tm), (0.5 * thp, Tm - pk), (thp, Tm), (span, Tm)])
+    (_, hi), (_, lo) = tri.extremes()
+    elow = -(Eh - Tm * thp) - 0.25 * thp * Tm * Tm / pk
+    agree("lowest stored energy, F28", "end of pulse less the last triangle / segment search", elow, lo, Eh, 1e-12)
+    line("stored energy highest / lowest, from 0 at the start of the pulse", f"{hi:+.6f} / {lo:+.6f} J")
+    line("fall of stored energy from the start E(0) - E_min", -lo, "J")
+    line("smallest inertia from 270 rev/min at the start: 2 (E(0) - E_min) / w^2", -2 * lo / wm ** 2, "kg m2")
+    line("2 dE / w^2 (too large for a triangle)", 2 * (hi - lo) / wm ** 2, "kg m2")
+    line("F29: plate 30 mm, stroke 10 mm, hole 40 mm", "invalid-input: D06.plate-too-thick" if 0.030 > 0.010 else "valid")
+
+    # ------------------------------------------------------------ Experiment at I = 16
+    header("18. Experiment D06-A002 with the flywheel its control holds: I = 16 kg m2, 270 rev/min at the midpoint")
+    for tt in (0.008, 0.012, 0.016, 0.020):
+        _, E_, f_ = punch(0.020, tt, 300e6, 0.100)
+        d_ = E_ * (1 - f_)
+        C_, a_, b_ = band(d_, 16.0, wm)
+        line(f"plate {tt * 1000:.0f} mm: coefficient, speeds", f"{C_:.6f}, {rpm(a_):.3f} to {rpm(b_):.3f} rev/min")
+
+    # ------------------------------------------------------------ slips
+    header("19. Slip values for the practice problems and assessment items")
+    d, t, tau, st = 0.025, 0.010, 350e6, 0.080
+    line("P002 slip: radius in the sheared area, tau pi (d/2) t", tau * math.pi * d / 2 * t / 1000, "kN")
+    line("P002 slip: face of the hole, tau pi d^2 / 4", tau * math.pi * d * d / 4 / 1000, "kN")
+    line("P002 slip: energy with no half", tau * math.pi * d * t * t, "J")
+    line("P004 slip: E / 20 (holes, not seconds)", E9 / 20.0, "W")
+    f6 = t / (2 * st)
+    d6 = E9 * (1 - f6)
+    w6 = 300 * RPM
+    line("P006 slip: share t / s", t / st)
+    line("P006 slip: motor / flywheel with share t / s", f"{E9 * t / st:.4f} / {E9 * (1 - t / st):.4f} J")
+    line("P006 slip: inertia with the whole energy of the hole", E9 / (0.08 * w6 ** 2), "kg m2")
+    line("P006 slip: inertia with C_s = 0.04 (8 % halved)", d6 / (0.04 * w6 ** 2), "kg m2")
+    line("P006 slip: inertia with rev/min", d6 / (0.08 * 300.0 ** 2), "kg m2")
+    line("P006 slip: speeds with 8 % each side", f"{300 * 1.08:.0f} / {300 * 0.92:.0f} rev/min")
+    wa, wb = 300 * RPM, 285 * RPM
+    line("P008 slip: motor P t_c over the cut as P t_c", 1500.0 * 2.0, "J")
+    line("P008 slip: inertia with the whole 3000 J", 2 * 3000.0 / (wa ** 2 - wb ** 2), "kg m2")
+    line("P008 slip: inertia with rev/min", 2 * 2400.0 / (300.0 ** 2 - 285.0 ** 2), "kg m2")
+    w10 = 300 * RPM
+    w10s = math.sqrt(w10 ** 2 - 2 * 5000.0 / 20.0)
+    line("P010 slip: whole 5 kJ from the flywheel: speed after", f"{w10s:.6f} rad/s = {rpm(w10s):.4f} rev/min")
+    line("P010 slip: recharge of the whole 5 kJ", 5000.0 / 1500.0, "s")
+    line("P010 slip: rate from the recharge alone, 3600 / t_r", 3600.0 / (4250.0 / 1500.0), "rivets an hour")
+    k = 0.5 * (0.1 * I12) * w12 ** 2
+    line("P012 slip: energy held without the half", 2 * k, "J")
+    line("P012 slip: stall angle from the punch torque alone", k / p12["Tp"] / DEG, "deg")
+    line("P012 slip: smallest inertia from the whole energy", 2 * E9 / w12 ** 2, "kg m2")
+    line("P101 slip: radius in the sheared area", 400e6 * math.pi * 0.008 * 0.008 * 0.008 * 0.5, "J")
+    line("P102 slip: 1200 J / 45", 1200.0 / 45.0, "W")
+    line("P103 slip: motor / flywheel with no motor during the hole", "0 / 1800 J")
+    line("P104 slip: inertia with C_s = 0.025 (5 % halved)", 1800.0 * 0.92 / (0.025 * (250 * RPM) ** 2), "kg m2")
+    line("P105 slip: energy grows like the thickness", 15.0 / 10.0)
+    line("P105 slip: energy grows like its cube", (15.0 / 10.0) ** 3)
+    line("P106 slip: speed after with P t_op left out, rad/s", math.sqrt((280 * RPM) ** 2 - 2 * 6000.0 / 25.0), "rad/s")
+    k7 = 0.5 * 3.0 * wm ** 2
+    line("P107 slip: stall angle from the punch torque alone", k7 / Tp / DEG, "deg")
+    line("P107 slip: smallest inertia from the whole energy", 2 * Eh / wm ** 2, "kg m2")
+
+    emit("")
+    emit(f"  route pairs that differ beyond tolerance in sections 14 to 19: {len(FAILS) - before}")
 
 
 def main():
@@ -539,9 +672,9 @@ def main():
     line("slip: energy x holes a minute (no / 60)", E9 * 20.0, "W")
 
     emit("")
-    emit("  D06-F12, P006 practice O3: P002's press, stroke 80 mm, 20 holes a minute, flywheel 8 turns a hole, 300 rev/min, 8 % in total")
+    emit("  D06-F12, P006 practice O3: P002's press, stroke 80 mm, 20 holes a minute, flywheel 15 turns a hole, 300 rev/min, 8 % in total")
     f12 = 0.010 / (2 * 0.080)
-    p12 = press(E9, f12, 3.0, 8.0)
+    p12 = press(E9, f12, 3.0, 15.0)
     w12 = 300 * RPM
     I12 = p12["dE"] / (0.08 * w12 * w12)
     C12, a12, b12 = band(p12["dE"], I12, w12)
@@ -662,15 +795,16 @@ def main():
     line("270 rev/min in rad/s", 270 * RPM, "rad/s")
     line("w_mid^2 at 270 rev/min", (270 * RPM) ** 2, "rad2/s2")
     line("press cycle angle in multiples of pi", pr["span"] / math.pi)
-    line("D02 harmonic limit 8 pi in degrees", 8 * 180.0, "deg")
+    line("D02 cycle-angle bound 100 pi in degrees", 100 * 180.0, "deg")
     line("plot samples at 1 deg over the press cycle", pr["span"] / DEG + 1)
-    line("D03 stall-scan cell over the press cycle (36000 cells)", pr["span"] / DEG / 36000, "deg")
+    line("D02 cycle-angle bound as flywheel turns (100 pi / 2 pi)", 100 * math.pi / TWO_PI)
     line("F1: net torque during the punch", pr["Tm"] - pr["Tp"], "N m")
     line("F1: punch angle in rad", pr["thp"], "rad")
     line("F1: power during the punch, E / punch time", Eh / (f * tc), "W")
     line("P007: 240 / 216 rev/min in rad/s", f"{240 * RPM:.6f} / {216 * RPM:.6f} rad/s")
     line("P003: cycle time 60 / 24", 60.0 / 24.0, "s")
     line("P009: motor energy during the rivet, 2200 x 0.8", 2200.0 * 0.8, "J")
+    revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12)
     emit("END")
 
 
