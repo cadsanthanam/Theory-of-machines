@@ -1203,6 +1203,66 @@ def block_chapter():
              g(1 / tp.A(224.9 * DEG)["kappa"] / MM)))
 
 
+def block_lesson():
+    """SSOT revision 0.3: the flat-face practice problem C05-P010 (finding C05-R11)."""
+    rule("12. C05-P010 flat-face practice problem (revision 0.3)")
+    m = Program(12 * MM, 90, 30, 60, 180, "SHM", "SHM")
+    t = Tr(m, 30 * MM, 0.0)
+    th, _, v = t.scan_A("flat", -1.0)
+    lim = -(v - 30 * MM)
+    right, left = t.scan_A("s1", 1.0)[2], t.scan_A("s1", -1.0)[2]
+    end = t.A(90 * DEG, -1)
+    start = t.A(120 * DEG, 1)
+    neg = [i / 100 for i in range(36000) if t.A(i / 100 * DEG)["flat"] < 0]
+    print("  base 30, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180; flat face")
+    print("    end of the rise: s %s mm, s'' %s mm, s + s'' %s mm" % (g(end["s"] / MM), g(end["s2"] / MM),
+                                                                     g((end["s"] + end["s2"]) / MM)))
+    print("    start of the return: s %s mm, s'' %s mm, s + s'' %s mm" % (g(start["s"] / MM), g(start["s2"] / MM),
+                                                                         g((start["s"] + start["s2"]) / MM)))
+    print("    least Rb + s + s'' %s mm at %s deg; base must exceed %s mm; negative from %s to %s deg"
+          % (g(v / MM), g(th / DEG), g(lim / MM), g(neg[0]), g(neg[-1])))
+    print("    touching point %s mm right and %s mm left; face at least %s mm" % (
+        g(right / MM), g(-left / MM), g((right - left) / MM)))
+    # second method: the hand formula h - h pi^2 / (2 beta^2) on each stroke end
+    hand = [12 * (1 - math.pi ** 2 / (2 * (b * DEG) ** 2)) for b in (90, 60)]
+    assert abs(min(hand) - (v / MM - 30)) < 1e-9
+    print("    hand formula h (1 - pi^2 / (2 beta^2)): rise %s mm, return %s mm" % tuple(g(x) for x in hand))
+    band = lambda e: 0.02 + 0.01 * abs(e)
+    slips = [("s'' alone", -start["s2"] / MM), ("the end of the rise", -(end["s"] + end["s2"]) / MM)]
+    assert all(abs(x - lim / MM) > band(lim / MM) for _, x in slips)
+    print("    least base %s mm; slips %s; slips rejected: all" % (
+        g(lim / MM), ", ".join("%s %s" % (n, g(x)) for n, x in slips)))
+
+
+def rise_min_rho(t):
+    """Tightest convex pitch radius (m) on the rise alone, and the cam angle where it is (method A)."""
+    best = None
+    for p in [q for q in t.m.pcs if q[2] == 0]:
+        a, b, n = p[0], p[1], 2000
+        xs = [a + (b - a) * (i + 0.5) / n for i in range(n)]
+        vs = [t.A(x)["kappa"] for x in xs]
+        i = max(range(n), key=lambda j: vs[j])
+        x, v = golden_max(lambda u: t.A(u)["kappa"], xs[max(i - 1, 0)], xs[min(i + 1, n - 1)])
+        for th, kap in ((a, t.A(a, 1)["kappa"]), (b, t.A(b, -1)["kappa"]), (x, v)):
+            if best is None or kap > best[2]:
+                best = (th, p, kap)
+    return 1.0 / best[2], best[0], best[1]
+
+
+def block_audit_repairs():
+    """SSOT revision 0.3, after the manuscript audit (C05-P009): the tightest convex pitch radius on the rise
+    alone. Section 4 prints the smallest over the whole chapter program (the law on both strokes, return 90 deg),
+    which is on the return."""
+    rule("13. C05-P009: tightest convex pitch radius on the 20 mm rise alone (base 30, roller 10, rise 120 deg)")
+    for law in ("SHM", "PAR", "CYC", "P345"):
+        t = Tr(Program(20 * MM, 120, 60, 90, 90, law, law), 30 * MM, 10 * MM)
+        r, th, piece = rise_min_rho(t)
+        rho, rhoB = r / MM, 1.0 / t.kappaB(th, piece) / MM
+        assert abs(rho - rhoB) < 1e-4
+        print("    %-5s rise only %s mm at %s deg (B1 %s); over the whole program %s mm at %s deg" % (
+            law, g(rho), g(th / DEG), g(rhoB), g(t.min_rho_A()[1] / MM), g(t.min_rho_A()[0] / DEG)))
+
+
 def main():
     sys.stdout.reconfigure(newline="\n")
     print("C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angles in degrees, unless "
@@ -1218,6 +1278,8 @@ def main():
     block_properties()
     block_worst()
     block_chapter()
+    block_lesson()
+    block_audit_repairs()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2552 @@
+{
+ "topic": "C02",
+ "model": "c02-motion-program",
+ "conventionId": "C-xy-ccw-v1",
+ "units": "SI (m, rad, s)",
+ "reference": "reference/c02_reference_output.txt",
+ "fixtures": [
+  {
+   "id": "C02-F0",
+   "title": "Starter hand-check: simple harmonic, u = 0.5",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 3.141592653589793,
+    "topDwell": 0.0,
+    "returnAngle": 3.141592653589793,
+    "bottomDwell": 0.0,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 10.0,
+    "theta": 1.5707963267948966
+   },
+   "expected": {
+    "s": 0.009999999999999998,
+    "v": 0.1,
+    "a": 0.0,
+    "j": -10.0
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L257-L259"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F1",
+   "title": "The five unit laws at u = 0, 1/4, 1/2, 3/4, 1",
+   "inputs": {
+    "u": [
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ]
+   },
+   "expected": {
+    "uniform-velocity": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.75,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "simple-harmonic": [
+     [
+      0.0,
+      0.0,
+      4.934802200544679,
+      0.0
+     ],
+     [
+      0.1464466094067262,
+      1.1107207345395915,
+      3.4894320998194397,
+      -10.962374249993157
+     ],
+     [
+      0.49999999999999994,
+      1.5707963267948966,
+      0.0,
+      -15.503138340149908
+     ],
+     [
+      0.8535533905932737,
+      1.1107207345395915,
+      -3.4894320998194392,
+      -10.962374249993157
+     ],
+     [
+      1.0,
+      0.0,
+      -4.934802200544679,
+      0.0
+     ]
+    ],
+    "uniform-acceleration": [
+     [
+      0.0,
+      0.0,
+      4.0,
+      0.0
+     ],
+     [
+      0.125,
+      1.0,
+      4.0,
+      0.0
+     ],
+     [
+      0.5,
+      2.0,
+      -4.0,
+      0.0
+     ],
+     [
+      0.875,
+      1.0,
+      -4.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      -4.0,
+      0.0
+     ]
+    ],
+    "cycloidal": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      39.47841760435743
+     ],
+     [
+      0.09084505690810465,
+      0.9999999999999999,
+      6.283185307179586,
+      0.0
+     ],
+     [
+      0.5,
+      2.0,
+      0.0,
+      -39.47841760435743
+     ],
+     [
+      0.9091549430918954,
+      1.0000000000000002,
+      -6.283185307179586,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      39.47841760435743
+     ]
+    ],
+    "polynomial-345": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      60.0
+     ],
+     [
+      0.103515625,
+      1.0546875,
+      5.625,
+      -7.5
+     ],
+     [
+      0.5,
+      1.875,
+      0.0,
+      -30.0
+     ],
+     [
+      0.896484375,
+      1.0546875,
+      -5.625,
+      -7.5
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      60.0
+     ]
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L4-L29"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F2",
+   "title": "Uniform acceleration at u = 1/2, before and after",
+   "inputs": {
+    "u": 0.5,
+    "law": "uniform-acceleration"
+   },
+   "expected": {
+    "before": [
+     0.5,
+     2.0,
+     4.0,
+     0.0
+    ],
+    "after": [
+     0.5,
+     2.0,
+     -4.0,
+     0.0
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L30"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F3",
+   "title": "End values of the five laws",
+   "inputs": {},
+   "expected": {
+    "uniform-velocity": {
+     "u0": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "u1": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "simple-harmonic": {
+     "u0": [
+      0.0,
+      4.934802200544679,
+      0.0
+     ],
+     "u1": [
+      0.0,
+      -4.934802200544679,
+      0.0
+     ]
+    },
+    "uniform-acceleration": {
+     "u0": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "u1": [
+      0.0,
+      -4.0,
+      0.0
+     ]
+    },
+    "cycloidal": {
+     "u0": [
+      0.0,
+      0.0,
+      39.47841760435743
+     ],
+     "u1": [
+      0.0,
+      0.0,
+      39.47841760435743
+     ]
+    },
+    "polynomial-345": {
+     "u0": [
+      0.0,
+      0.0,
+      60.0
+     ],
+     "u1": [
+      0.0,
+      0.0,
+      60.0
+     ]
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L31-L36"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F4",
+   "title": "Shape factors (largest |f'|, |f''|, finite |f'''|)",
+   "inputs": {},
+   "expected": {
+    "uniform-velocity": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "simple-harmonic": [
+     1.5707963267948966,
+     4.934802200544679,
+     15.503138340149908
+    ],
+    "uniform-acceleration": [
+     2.0,
+     4.0,
+     0.0
+    ],
+    "cycloidal": [
+     2.0,
+     6.283185307179586,
+     39.47841760435743
+    ],
+    "polynomial-345": [
+     1.875,
+     5.773502691896258,
+     60.0
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L37-L43"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F5",
+   "title": "Symmetry f(u) + f(1 - u) = 1, f' even, f'' odd about 1/2",
+   "inputs": {
+    "points": 101
+   },
+   "expected": {
+    "largestDepartureBelow": 1e-12
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L44-L49"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F6",
+   "title": "Preset times and stroke scales",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "camSpeed": 20.94395102393195,
+    "turnTime": 0.30000000000000004,
+    "riseTime": 0.1,
+    "topDwellTime": 0.05,
+    "returnTime": 0.07500000000000001,
+    "bottomDwellTime": 0.07500000000000001,
+    "riseScales": [
+     0.19999999999999998,
+     1.9999999999999996,
+     19.999999999999996
+    ],
+    "returnScales": [
+     0.2666666666666666,
+     3.5555555555555545,
+     47.40740740740738
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L52-L58"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F7",
+   "title": "Preset values every 30 degrees and at 52.5 and 225",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "theta": [
+     0.0,
+     0.5235987755982988,
+     1.0471975511965976,
+     1.5707963267948966,
+     2.0943951023931953,
+     2.6179938779914944,
+     3.141592653589793,
+     3.6651914291880923,
+     4.1887902047863905,
+     4.71238898038469,
+     5.235987755982989,
+     5.759586531581287,
+     0.9162978572970231,
+     3.9269908169872414
+    ]
+   },
+   "expected": {
+    "0": {
+     "s": 0.0,
+     "v": 0.0,
+     "a": 9.869604401089358,
+     "j": 0.0
+    },
+    "30": {
+     "s": 0.0029289321881345244,
+     "v": 0.22214414690791828,
+     "a": 6.9788641996388785,
+     "j": -219.24748499986313
+    },
+    "60": {
+     "s": 0.009999999999999998,
+     "v": 0.3141592653589793,
+     "a": 0.0,
+     "j": -310.0627668029981
+    },
+    "90": {
+     "s": 0.017071067811865476,
+     "v": 0.22214414690791828,
+     "a": -6.9788641996388785,
+     "j": -219.24748499986313
+    },
+    "120": {
+     "s": 0.02,
+     "v": 0.0,
+     "a": 0.0,
+     "j": 0.0
+    },
+    "150": {
+     "s": 0.02,
+     "v": 0.0,
+     "a": 0.0,
+     "j": 0.0
+    },
+    "180": {
+     "s": 0.02,
+     "v": 0.0,
+     "a": -17.54596337971441,
+     "j": 0.0
+    },
+    "210": {
+     "s": 0.014999999999999996,
+     "v": -0.3627598728468436,
+     "a": -8.772981689857197,
+     "j": 636.4971444600575
+    },
+    "240": {
+     "s": 0.005000000000000007,
+     "v": -0.3627598728468437,
+     "a": 8.772981689857195,
+     "j": 636.4971444600576
+    },
+    "270": {
+     "s": 0.0,
+     "v": 0.0,
+     "a": 0.0,
+     "j": 0.0
+    },
+    "300": {
+     "s": 0.0,
+     "v": 0.0,
+     "a": 0.0,
+     "j": 0.0
+    },
+    "330": {
+     "s": 0.0,
+     "v": 0.0,
+     "a": 0.0,
+     "j": 0.0
+    },
+    "52.5": {
+     "s": 0.00804909677983872,
+     "v": 0.30812278316637937,
+     "a": 1.925464300780318,
+     "j": -304.10499768148
+    },
+    "225": {
+     "s": 0.01,
+     "v": -0.41887902047863906,
+     "a": 0.0,
+     "j": 734.9635953848842
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L59-L75"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F8",
+   "title": "Preset joins",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "joins": [
+     {
+      "angle": 0.0,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.869604401089358,
+      "dj": 0.0
+     },
+     {
+      "angle": 2.0943951023931953,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.869604401089358,
+      "dj": 0.0
+     },
+     {
+      "angle": 3.141592653589793,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -17.54596337971441,
+      "dj": 0.0
+     },
+     {
+      "angle": 4.71238898038469,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -17.54596337971441,
+      "dj": 0.0
+     }
+    ],
+    "runStatus": "event-limited"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L76-L84"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F9",
+   "title": "Preset stroke peaks",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "law": "simple-harmonic",
+      "duration": 0.1,
+      "velocity": 0.3141592653589793,
+      "acceleration": 9.869604401089356,
+      "jerk": 310.0627668029981
+     },
+     {
+      "stroke": "return",
+      "law": "simple-harmonic",
+      "duration": 0.07500000000000001,
+      "velocity": 0.41887902047863906,
+      "acceleration": 17.54596337971441,
+      "jerk": 734.9635953848841
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L85-L87",
+    "c02 L260"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F10",
+   "title": "Preset at 400 rev/min, 30 degrees: ratios to 200 rev/min",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 41.8879020478639,
+    "theta": 0.5235987755982988
+   },
+   "expected": {
+    "s": 0.0029289321881345244,
+    "velocityRatio": 2.0,
+    "accelerationRatio": 4.0,
+    "jerkRatio": 8.0
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L88-L89"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F11",
+   "title": "Preset: largest error of straight lines between 1-degree samples",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "step": 0.017453292519943295
+   },
+   "expected": {
+    "s": 1.52281646843333e-06,
+    "v": 6.378758706654386e-05,
+    "a": 0.002671928198918039,
+    "j": 0.11192146667531233
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L90-L94"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F12",
+   "title": "Preset with each law on the rise (return simple harmonic)",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "uniform-velocity": {
+     "peaks": [
+      {
+       "stroke": "rise",
+       "law": "uniform-velocity",
+       "duration": 0.1,
+       "velocity": 0.19999999999999998,
+       "acceleration": 0.0,
+       "jerk": 0.0
+      },
+      {
+       "stroke": "return",
+       "law": "simple-harmonic",
+       "duration": 0.07500000000000001,
+       "velocity": 0.41887902047863906,
+       "acceleration": 17.54596337971441,
+       "jerk": 734.9635953848841
+      }
+     ],
+     "at": {
+      "30": {
+       "s": 0.005,
+       "v": 0.19999999999999998,
+       "a": 0.0,
+       "j": 0.0
+      },
+      "60": {
+       "s": 0.01,
+       "v": 0.19999999999999998,
+       "a": 0.0,
+       "j": 0.0
+      },
+      "90": {
+       "s": 0.015,
+       "v": 0.19999999999999998,
+       "a": 0.0,
+       "j": 0.0
+      }
+     },
+     "joins": [
+      {
+       "angle": 0.0,
+       "class": "velocity-steps",
+       "dv": 0.19999999999999998,
+       "da": 0.0,
+       "dj": 0.0
+      },
+      {
+       "angle": 2.0943951023931953,
+       "class": "velocity-steps",
+       "dv": -0.19999999999999998,
+       "da": 0.0,
+       "dj": 0.0
+      },
+      {
+       "angle": 3.141592653589793,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      },
+      {
+       "angle": 4.71238898038469,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      }
+     ]
+    },
+    "simple-harmonic": {
+     "peaks": [
+      {
+       "stroke": "rise",
+       "law": "simple-harmonic",
+       "duration": 0.1,
+       "velocity": 0.3141592653589793,
+       "acceleration": 9.869604401089356,
+       "jerk": 310.0627668029981
+      },
+      {
+       "stroke": "return",
+       "law": "simple-harmonic",
+       "duration": 0.07500000000000001,
+       "velocity": 0.41887902047863906,
+       "acceleration": 17.54596337971441,
+       "jerk": 734.9635953848841
+      }
+     ],
+     "at": {
+      "30": {
+       "s": 0.0029289321881345244,
+       "v": 0.22214414690791828,
+       "a": 6.9788641996388785,
+       "j": -219.24748499986313
+      },
+      "60": {
+       "s": 0.009999999999999998,
+       "v": 0.3141592653589793,
+       "a": 0.0,
+       "j": -310.0627668029981
+      },
+      "90": {
+       "s": 0.017071067811865476,
+       "v": 0.22214414690791828,
+       "a": -6.9788641996388785,
+       "j": -219.24748499986313
+      }
+     },
+     "joins": [
+      {
+       "angle": 0.0,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": 9.869604401089358,
+       "dj": 0.0
+      },
+      {
+       "angle": 2.0943951023931953,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": 9.869604401089358,
+       "dj": 0.0
+      },
+      {
+       "angle": 3.141592653589793,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      },
+      {
+       "angle": 4.71238898038469,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      }
+     ]
+    },
+    "uniform-acceleration": {
+     "peaks": [
+      {
+       "stroke": "rise",
+       "law": "uniform-acceleration",
+       "duration": 0.1,
+       "velocity": 0.39999999999999997,
+       "acceleration": 7.999999999999998,
+       "jerk": 0.0
+      },
+      {
+       "stroke": "return",
+       "law": "simple-harmonic",
+       "duration": 0.07500000000000001,
+       "velocity": 0.41887902047863906,
+       "acceleration": 17.54596337971441,
+       "jerk": 734.9635953848841
+      }
+     ],
+     "at": {
+      "30": {
+       "s": 0.0025,
+       "v": 0.19999999999999998,
+       "a": 7.999999999999999,
+       "j": 0.0
+      },
+      "60": {
+       "s": 0.01,
+       "v": 0.39999999999999997,
+       "a": -7.999999999999999,
+       "j": 0.0
+      },
+      "90": {
+       "s": 0.0175,
+       "v": 0.19999999999999998,
+       "a": -7.999999999999999,
+       "j": 0.0
+      }
+     },
+     "joins": [
+      {
+       "angle": 0.0,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": 7.999999999999999,
+       "dj": 0.0
+      },
+      {
+       "angle": 1.0471975511965976,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -15.999999999999998,
+       "dj": 0.0
+      },
+      {
+       "angle": 2.0943951023931953,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": 7.999999999999999,
+       "dj": 0.0
+      },
+      {
+       "angle": 3.141592653589793,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      },
+      {
+       "angle": 4.71238898038469,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      }
+     ],
+     "before60": {
+      "s": 0.01,
+      "v": 0.39999999999999997,
+      "a": 7.999999999999999,
+      "j": 0.0
+     }
+    },
+    "cycloidal": {
+     "peaks": [
+      {
+       "stroke": "rise",
+       "law": "cycloidal",
+       "duration": 0.1,
+       "velocity": 0.39999999999999997,
+       "acceleration": 12.56637061435917,
+       "jerk": 789.5683520871485
+      },
+      {
+       "stroke": "return",
+       "law": "simple-harmonic",
+       "duration": 0.07500000000000001,
+       "velocity": 0.41887902047863906,
+       "acceleration": 17.54596337971441,
+       "jerk": 734.9635953848841
+      }
+     ],
+     "at": {
+      "30": {
+       "s": 0.0018169011381620932,
+       "v": 0.19999999999999996,
+       "a": 12.566370614359172,
+       "j": 0.0
+      },
+      "60": {
+       "s": 0.01,
+       "v": 0.39999999999999997,
+       "a": 0.0,
+       "j": -789.5683520871486
+      },
+      "90": {
+       "s": 0.01818309886183791,
+       "v": 0.20000000000000004,
+       "a": -12.566370614359172,
+       "j": 0.0
+      }
+     },
+     "joins": [
+      {
+       "angle": 0.0,
+       "class": "jerk-steps-by-a-finite-amount",
+       "dv": 0.0,
+       "da": 0.0,
+       "dj": 789.5683520871486
+      },
+      {
+       "angle": 2.0943951023931953,
+       "class": "jerk-steps-by-a-finite-amount",
+       "dv": 0.0,
+       "da": 0.0,
+       "dj": -789.5683520871486
+      },
+      {
+       "angle": 3.141592653589793,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      },
+      {
+       "angle": 4.71238898038469,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      }
+     ]
+    },
+    "polynomial-345": {
+     "peaks": [
+      {
+       "stroke": "rise",
+       "law": "polynomial-345",
+       "duration": 0.1,
+       "velocity": 0.37499999999999994,
+       "acceleration": 11.547005383792515,
+       "jerk": 1199.9999999999998
+      },
+      {
+       "stroke": "return",
+       "law": "simple-harmonic",
+       "duration": 0.07500000000000001,
+       "velocity": 0.41887902047863906,
+       "acceleration": 17.54596337971441,
+       "jerk": 734.9635953848841
+      }
+     ],
+     "at": {
+      "30": {
+       "s": 0.0020703125,
+       "v": 0.2109375,
+       "a": 11.25,
+       "j": -149.99999999999997
+      },
+      "60": {
+       "s": 0.01,
+       "v": 0.37499999999999994,
+       "a": 0.0,
+       "j": -599.9999999999999
+      },
+      "90": {
+       "s": 0.0179296875,
+       "v": 0.2109375,
+       "a": -11.25,
+       "j": -149.99999999999997
+      }
+     },
+     "joins": [
+      {
+       "angle": 0.0,
+       "class": "jerk-steps-by-a-finite-amount",
+       "dv": 0.0,
+       "da": 0.0,
+       "dj": 1199.9999999999998
+      },
+      {
+       "angle": 2.0943951023931953,
+       "class": "jerk-steps-by-a-finite-amount",
+       "dv": 0.0,
+       "da": 0.0,
+       "dj": -1199.9999999999998
+      },
+      {
+       "angle": 3.141592653589793,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      },
+      {
+       "angle": 4.71238898038469,
+       "class": "acceleration-steps",
+       "dv": 0.0,
+       "da": -17.54596337971441,
+       "dj": 0.0
+      }
+     ]
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L52-L58",
+    "c02 L96-L138"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F13",
+   "title": "Chapter program with each law on both strokes: return peaks",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "uniform-velocity": {
+     "stroke": "return",
+     "law": "uniform-velocity",
+     "duration": 0.07500000000000001,
+     "velocity": 0.2666666666666666,
+     "acceleration": 0.0,
+     "jerk": 0.0
+    },
+    "simple-harmonic": {
+     "stroke": "return",
+     "law": "simple-harmonic",
+     "duration": 0.07500000000000001,
+     "velocity": 0.41887902047863906,
+     "acceleration": 17.54596337971441,
+     "jerk": 734.9635953848841
+    },
+    "uniform-acceleration": {
+     "stroke": "return",
+     "law": "uniform-acceleration",
+     "duration": 0.07500000000000001,
+     "velocity": 0.5333333333333332,
+     "acceleration": 14.222222222222218,
+     "jerk": 0.0
+    },
+    "cycloidal": {
+     "stroke": "return",
+     "law": "cycloidal",
+     "duration": 0.07500000000000001,
+     "velocity": 0.5333333333333332,
+     "acceleration": 22.340214425527414,
+     "jerk": 1871.5694271695368
+    },
+    "polynomial-345": {
+     "stroke": "return",
+     "law": "polynomial-345",
+     "duration": 0.07500000000000001,
+     "velocity": 0.4999999999999999,
+     "acceleration": 20.52800957118669,
+     "jerk": 2844.444444444443
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L52-L58",
+    "c02 L139-L144"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F14",
+   "title": "C02-P001",
+   "inputs": {
+    "lift": 0.03,
+    "riseAngle": 2.6179938779914944,
+    "topDwell": 0.5235987755982988,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 25.132741228718345,
+    "theta": 0.8726646259971648
+   },
+   "expected": {
+    "camSpeed": 25.132741228718345,
+    "riseTime": 0.10416666666666667,
+    "at50": {
+     "s": 0.007499999999999998,
+     "v": 0.391780662674591,
+     "a": 6.821870562032965,
+     "j": -356.3569292631412
+    },
+    "peaks": {
+     "stroke": "rise",
+     "law": "simple-harmonic",
+     "duration": 0.10416666666666667,
+     "velocity": 0.45238934211693016,
+     "acceleration": 13.643741124065928
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L147-L149"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F15",
+   "title": "C02-P002",
+   "inputs": {
+    "lift": 0.036000000000000004,
+    "riseAngle": 1.5707963267948966,
+    "topDwell": 1.5707963267948966,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "uniform-acceleration",
+    "returnLaw": "uniform-acceleration",
+    "camSpeed": 15.0,
+    "theta": [
+     0.5235987755982988,
+     0.7853981633974483,
+     1.0471975511965976
+    ]
+   },
+   "expected": {
+    "riseTime": 0.10471975511965977,
+    "at30": {
+     "s": 0.008,
+     "v": 0.4583662361046586,
+     "a": 13.131225400046977,
+     "j": 0.0
+    },
+    "at60": {
+     "s": 0.028,
+     "v": 0.45836623610465865,
+     "a": -13.131225400046977,
+     "j": 0.0
+    },
+    "at45before": {
+     "s": 0.018000000000000002,
+     "v": 0.6875493541569879,
+     "a": 13.131225400046977,
+     "j": 0.0
+    },
+    "at45after": {
+     "s": 0.018000000000000002,
+     "v": 0.6875493541569879,
+     "a": -13.131225400046977,
+     "j": 0.0
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L150-L155"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F16",
+   "title": "C02-P003",
+   "inputs": {
+    "lift": 0.025,
+    "riseAngle": 1.7453292519943295,
+    "topDwell": 1.3962634015954636,
+    "returnAngle": 1.7453292519943295,
+    "bottomDwell": 1.3962634015954636,
+    "riseLaw": "cycloidal",
+    "returnLaw": "cycloidal",
+    "camSpeed": 31.41592653589793,
+    "theta": [
+     0.4363323129985824,
+     0.8726646259971648
+    ]
+   },
+   "expected": {
+    "camSpeed": 31.41592653589793,
+    "riseTime": 0.05555555555555556,
+    "at25": {
+     "s": 0.0022711264227026164,
+     "v": 0.44999999999999996,
+     "a": 50.893800988154645,
+     "j": 0.0
+    },
+    "at50": {
+     "s": 0.0125,
+     "v": 0.9,
+     "a": 0.0,
+     "j": -5755.953286715313
+    },
+    "peaks": {
+     "stroke": "rise",
+     "law": "cycloidal",
+     "duration": 0.05555555555555556,
+     "velocity": 0.9,
+     "acceleration": 50.893800988154645,
+     "jerk": 5755.953286715312
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L156-L159"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F17",
+   "title": "C02-P004",
+   "inputs": {
+    "lift": 0.016,
+    "riseAngle": 1.5707963267948966,
+    "topDwell": 0.7853981633974483,
+    "returnAngle": 2.356194490192345,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "uniform-acceleration",
+    "camSpeed": 12.0,
+    "theta": [
+     1.0471975511965976,
+     2.0943951023931953,
+     3.141592653589793,
+     4.1887902047863905
+    ]
+   },
+   "expected": {
+    "times": [
+     0.1308996938995747,
+     0.06544984694978735,
+     0.19634954084936207,
+     0.1308996938995747
+    ],
+    "at": {
+     "60": {
+      "s": 0.011999999999999999,
+      "v": 0.16627687752661224,
+      "a": -2.3039999999999994,
+      "j": -95.77548145532865
+     },
+     "120": {
+      "s": 0.016,
+      "v": 0.0,
+      "a": 0.0,
+      "j": 0.0
+     },
+     "180": {
+      "s": 0.012444444444444445,
+      "v": -0.10864977448406722,
+      "a": -1.660046272796062,
+      "j": 0.0
+     },
+     "240": {
+      "s": 0.0015802469135802486,
+      "v": -0.07243318298937818,
+      "a": 1.660046272796062,
+      "j": 0.0
+     }
+    },
+    "peaks": [
+     {
+      "stroke": "rise",
+      "law": "simple-harmonic",
+      "duration": 0.1308996938995747,
+      "velocity": 0.19200000000000003,
+      "acceleration": 4.6080000000000005
+     },
+     {
+      "stroke": "return",
+      "law": "uniform-acceleration",
+      "duration": 0.19634954084936207,
+      "velocity": 0.16297466172610084,
+      "acceleration": 1.660046272796062
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L160-L166"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F18",
+   "title": "C02-P005: preset joins, then cycloidal on both strokes",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "simpleHarmonic": [
+     {
+      "angle": 0.0,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.869604401089358,
+      "dj": 0.0
+     },
+     {
+      "angle": 2.0943951023931953,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.869604401089358,
+      "dj": 0.0
+     },
+     {
+      "angle": 3.141592653589793,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -17.54596337971441,
+      "dj": 0.0
+     },
+     {
+      "angle": 4.71238898038469,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -17.54596337971441,
+      "dj": 0.0
+     }
+    ],
+    "cycloidal": [
+     {
+      "angle": 0.0,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": 789.5683520871486
+     },
+     {
+      "angle": 2.0943951023931953,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": -789.5683520871486
+     },
+     {
+      "angle": 3.141592653589793,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": -1871.569427169537
+     },
+     {
+      "angle": 4.71238898038469,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": 1871.569427169537
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L167-L175"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F19",
+   "title": "C02-P006: a stroke meeting a stroke",
+   "inputs": {
+    "lift": 0.012,
+    "riseAngle": 1.3962634015954636,
+    "topDwell": 0.0,
+    "returnAngle": 2.0943951023931953,
+    "bottomDwell": 2.792526803190927,
+    "riseLaw": "uniform-acceleration",
+    "returnLaw": "cycloidal",
+    "camSpeed": 20.0
+   },
+   "expected": {
+    "joins": [
+     {
+      "angle": 0.0,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.848419050035233,
+      "dj": 0.0
+     },
+     {
+      "angle": 0.6981317007977318,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -19.696838100070465,
+      "dj": 0.0
+     },
+     {
+      "angle": 1.3962634015954636,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": 9.848419050035233,
+      "dj": -412.5296124941931
+     },
+     {
+      "angle": 3.4906585039886586,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": 412.5296124941931
+     }
+    ],
+    "velocityAt40": 0.3437746770784939
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L176-L184"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F20",
+   "title": "C02-P007: four laws, 20 mm in 120 degrees at 200 rev/min",
+   "inputs": {
+    "lift": 0.02,
+    "strokeAngle": 2.0943951023931953,
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "uniform-velocity": {
+     "stroke": "rise",
+     "law": "uniform-velocity",
+     "duration": 0.1,
+     "velocity": 0.19999999999999998,
+     "acceleration": 0.0,
+     "jerk": 0.0
+    },
+    "simple-harmonic": {
+     "stroke": "rise",
+     "law": "simple-harmonic",
+     "duration": 0.1,
+     "velocity": 0.3141592653589793,
+     "acceleration": 9.869604401089356,
+     "jerk": 310.0627668029981
+    },
+    "uniform-acceleration": {
+     "stroke": "rise",
+     "law": "uniform-acceleration",
+     "duration": 0.1,
+     "velocity": 0.39999999999999997,
+     "acceleration": 7.999999999999998,
+     "jerk": 0.0
+    },
+    "cycloidal": {
+     "stroke": "rise",
+     "law": "cycloidal",
+     "duration": 0.1,
+     "velocity": 0.39999999999999997,
+     "acceleration": 12.56637061435917,
+     "jerk": 789.5683520871485
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L185-L189"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F21",
+   "title": "C02-P008: four laws, 12 mm in 60 degrees at 500 rev/min",
+   "inputs": {
+    "lift": 0.012,
+    "strokeAngle": 1.0471975511965976,
+    "camSpeed": 52.35987755982988
+   },
+   "expected": {
+    "uniform-velocity": {
+     "stroke": "rise",
+     "law": "uniform-velocity",
+     "duration": 0.02,
+     "velocity": 0.6,
+     "acceleration": 0.0,
+     "jerk": 0.0
+    },
+    "simple-harmonic": {
+     "stroke": "rise",
+     "law": "simple-harmonic",
+     "duration": 0.02,
+     "velocity": 0.9424777960769379,
+     "acceleration": 148.04406601634037,
+     "jerk": 23254.707510224856
+    },
+    "uniform-acceleration": {
+     "stroke": "rise",
+     "law": "uniform-acceleration",
+     "duration": 0.02,
+     "velocity": 1.2,
+     "acceleration": 120.0,
+     "jerk": 0.0
+    },
+    "cycloidal": {
+     "stroke": "rise",
+     "law": "cycloidal",
+     "duration": 0.02,
+     "velocity": 1.2,
+     "acceleration": 188.49555921538757,
+     "jerk": 59217.62640653614
+    },
+    "cycloidalAt250": 47.12388980384689
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L190-L195"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F22",
+   "title": "C02-P101",
+   "inputs": {
+    "lift": 0.024,
+    "riseAngle": 2.6179938779914944,
+    "topDwell": 0.5235987755982988,
+    "returnAngle": 2.0943951023931953,
+    "bottomDwell": 1.0471975511965976,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 18.84955592153876
+   },
+   "expected": {
+    "riseTime": 0.1388888888888889,
+    "returnTime": 0.1111111111111111,
+    "lowestAgainAt": 5.235987755982989
+   },
+   "tolerance": {
+    "time_atol_s": 0.0002,
+    "angle_atol_deg": 0.5,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L198-L201"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F23",
+   "title": "C02-P102",
+   "inputs": {
+    "riseAngle": 1.5707963267948966,
+    "riseTime": 0.05
+   },
+   "expected": {
+    "camSpeed": 31.41592653589793,
+    "dwell45Time": 0.025
+   },
+   "tolerance": {
+    "speed_atol_rpm": 0.5,
+    "time_atol_s": 0.0002,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L202-L204"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F24",
+   "title": "C02-P103",
+   "inputs": {
+    "lift": 0.022,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.3962634015954636,
+    "returnAngle": 1.7453292519943295,
+    "bottomDwell": 1.0471975511965976,
+    "riseLaw": "cycloidal",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 15.707963267948966,
+    "theta": 4.1887902047863905
+   },
+   "expected": {
+    "at240": {
+     "s": 0.014399186938124418,
+     "v": -0.2957953843094141,
+     "a": -2.7174390595356974
+    },
+    "returnPeaks": [
+     0.3110176727053895,
+     8.793817521370618
+    ]
+   },
+   "tolerance": {
+    "s_atol_mm": 0.02,
+    "v_atol": 0.002,
+    "a_atol": 0.02,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L205-L209"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F25",
+   "title": "C02-P104",
+   "inputs": {
+    "lift": 0.028,
+    "riseAngle": 2.443460952792061,
+    "topDwell": 0.6981317007977318,
+    "returnAngle": 2.443460952792061,
+    "bottomDwell": 0.6981317007977318,
+    "riseLaw": "uniform-acceleration",
+    "returnLaw": "uniform-acceleration",
+    "camSpeed": 26.17993877991494,
+    "theta": 1.8325957145940461
+   },
+   "expected": {
+    "duration": 0.09333333333333334,
+    "largestVelocity": 0.6,
+    "atAngle": 1.2217304763960306,
+    "largestAcceleration": 12.857142857142856,
+    "sAt105": 0.024500000000000004
+   },
+   "tolerance": {
+    "s_atol_mm": 0.02,
+    "v_atol": 0.002,
+    "a_atol": 0.02,
+    "angle_atol_deg": 0.5,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L210-L215"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F26",
+   "title": "C02-P105",
+   "inputs": {
+    "lift": 0.018000000000000002,
+    "riseAngle": 1.7453292519943295,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 2.0943951023931953,
+    "bottomDwell": 1.3962634015954636,
+    "riseLaw": "cycloidal",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 25.132741228718345
+   },
+   "expected": {
+    "joins": [
+     {
+      "angle": 0.0,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": 2121.874619614733
+     },
+     {
+      "angle": 1.7453292519943295,
+      "class": "jerk-steps-by-a-finite-amount",
+      "dv": 0.0,
+      "da": 0.0,
+      "dj": -2121.874619614733
+     },
+     {
+      "angle": 2.792526803190927,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -12.79100730381181,
+      "dj": 0.0
+     },
+     {
+      "angle": 4.886921905584122,
+      "class": "acceleration-steps",
+      "dv": 0.0,
+      "da": -12.79100730381181,
+      "dj": 0.0
+     }
+    ],
+    "insideStrokes": [
+     0.8726646259971648,
+     3.839724354387525
+    ]
+   },
+   "tolerance": {
+    "a_atol": 0.02,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L216-L223"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F27",
+   "title": "C02-P106",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 1.0471975511965976,
+    "topDwell": 2.0943951023931953,
+    "returnAngle": 2.0943951023931953,
+    "bottomDwell": 1.0471975511965976,
+    "riseLaw": "uniform-velocity",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 15.707963267948966
+   },
+   "expected": {
+    "joinsUVStroke": [
+     {
+      "angle": 0.0,
+      "class": "velocity-steps",
+      "dv": 0.30000000000000004,
+      "da": 0.0,
+      "dj": 0.0
+     },
+     {
+      "angle": 1.0471975511965976,
+      "class": "velocity-steps",
+      "dv": -0.30000000000000004,
+      "da": 0.0,
+      "dj": 0.0
+     }
+    ]
+   },
+   "tolerance": {
+    "v_atol": 0.002,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L224-L227"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F28",
+   "title": "C02-P107",
+   "inputs": {
+    "lift": 0.015,
+    "strokeAngle": 1.3089969389957472,
+    "camSpeed": 41.8879020478639
+   },
+   "expected": {
+    "duration": 0.03125000000000001,
+    "largestAcceleration": {
+     "uniform-acceleration": 61.43999999999997,
+     "simple-harmonic": 75.79856180036624,
+     "cycloidal": 96.5097263182784
+    }
+   },
+   "tolerance": {
+    "a_atol": 0.02,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L228-L233"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F29",
+   "title": "C02-P108",
+   "inputs": {
+    "lift": 0.02,
+    "camSpeed": 31.41592653589793,
+    "designA": {
+     "law": "simple-harmonic",
+     "angle": 1.5707963267948966
+    },
+    "designB": {
+     "law": "cycloidal",
+     "angle": 2.0943951023931953
+    }
+   },
+   "expected": {
+    "a": 39.478417604357425,
+    "b": 28.27433388230814,
+    "bAt450": 63.61725123519332
+   },
+   "tolerance": {
+    "a_atol": 0.02,
+    "rtol": 0.01
+   },
+   "source": [
+    "c02 L234-L237"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F30",
+   "title": "A return is the rise turned over",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 1.5707963267948966,
+    "topDwell": 1.5707963267948966,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "cycloidal",
+    "returnLaw": "cycloidal",
+    "camSpeed": 20.0,
+    "angles": 91
+   },
+   "expected": {
+    "relation": "s_r = h - s, v_r = -v, a_r = -a",
+    "largestDepartureBelow": 1e-09
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L241"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F31",
+   "title": "Simple harmonic half turns equal C01's flat face on R 40, q 10 mm",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 3.141592653589793,
+    "topDwell": 0.0,
+    "returnAngle": 3.141592653589793,
+    "bottomDwell": 0.0,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 10.0
+   },
+   "expected": {
+    "largestDifferenceBelow_m": 1e-12,
+    "joinClass": "smooth"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L242-L244"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F32",
+   "title": "A stroke meeting a stroke",
+   "inputs": {
+    "lift": 0.02,
+    "camSpeed": 20.94395102393195
+   },
+   "expected": {
+    "cases": [
+     {
+      "rise": 2.0943951023931953,
+      "return": 2.0943951023931953,
+      "law": "simple-harmonic",
+      "class": "smooth-to-third-order",
+      "da": 0.0,
+      "dv": 0.0
+     },
+     {
+      "rise": 2.0943951023931953,
+      "return": 1.5707963267948966,
+      "law": "simple-harmonic",
+      "class": "acceleration-steps",
+      "da": -7.6763589786250535,
+      "dv": 0.0
+     },
+     {
+      "rise": 2.0943951023931953,
+      "return": 1.5707963267948966,
+      "law": "uniform-velocity",
+      "class": "velocity-steps",
+      "da": 0.0,
+      "dv": -0.4666666666666667
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L245-L247"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F33",
+   "title": "The seam as a join",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 3.141592653589793,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 2.0943951023931953,
+    "bottomDwell": 0.0,
+    "riseLaw": "cycloidal",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "theta": 0.0
+   },
+   "expected": {
+    "aBefore": 9.869604401089354,
+    "aAfter": 0.0,
+    "class": "acceleration-steps"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L248"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F34",
+   "title": "Preset at 0 and at 2 pi",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "theta": [
+     0.0,
+     6.283185307179586
+    ]
+   },
+   "expected": {
+    "both": {
+     "s": 0.0,
+     "v": 0.0,
+     "a": 9.869604401089358,
+     "j": 0.0
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L249"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F35",
+   "title": "Preset 1e-9 rad either side of each join",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "offset": 1e-09
+   },
+   "expected": {
+    "0": {
+     "minus": [
+      0.0,
+      0.0
+     ],
+     "plus": [
+      4.71238898038469e-10,
+      9.869604401089358
+     ],
+     "atJoin": false
+    },
+    "120": {
+     "minus": [
+      4.712389755023642e-10,
+      -9.869604401089358
+     ],
+     "plus": [
+      0.0,
+      0.0
+     ],
+     "atJoin": false
+    },
+    "180": {
+     "minus": [
+      0.0,
+      0.0
+     ],
+     "plus": [
+      -8.377581102736892e-10,
+      -17.54596337971441
+     ],
+     "atJoin": false
+    },
+    "270": {
+     "minus": [
+      -8.377581615715744e-10,
+      17.54596337971441
+     ],
+     "plus": [
+      0.0,
+      0.0
+     ],
+     "atJoin": false
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L250-L254"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F36",
+   "title": "Invalid and boundary inputs",
+   "inputs": {
+    "cases": 21
+   },
+   "expected": {
+    "cases": [
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.3962634015954636,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "angles-sum"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963287948965,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "angles-sum"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963272948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 0.15707963267948966,
+       "topDwell": 2.9845130209103035,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "rise-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 0.17453292519943295,
+       "topDwell": 2.9670597283903604,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 0.33161255787892263,
+       "topDwell": 0.0,
+       "returnAngle": 5.951572749300664,
+       "bottomDwell": 0.0,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "return-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": -0.17453292519943295,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 2.792526803190927,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "dwell-negative"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 3.141592653589793,
+       "topDwell": 0.0,
+       "returnAngle": 3.141592653589793,
+       "bottomDwell": 0.0,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.0,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "lift-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.001,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.1001,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "lift-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 0.0
+      },
+      "code": "speed-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": -20.9
+      },
+      "code": "speed-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 200.0
+      },
+      "code": "valid"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 200.5
+      },
+      "code": "speed-range"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "parabolic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "unknown-law"
+     },
+     {
+      "inputs": {
+       "lift": "NaN",
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195
+      },
+      "code": "not-a-number"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": "Infinity"
+      },
+      "code": "not-a-number"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic",
+       "camSpeed": 20.94395102393195,
+       "offset": 0.0
+      },
+      "code": "unknown-key"
+     },
+     {
+      "inputs": {
+       "lift": 0.02,
+       "riseAngle": 2.0943951023931953,
+       "topDwell": 1.0471975511965976,
+       "returnAngle": 1.5707963267948966,
+       "bottomDwell": 1.5707963267948966,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "simple-harmonic"
+      },
+      "code": "missing-key"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L262-L283"
+   ],
+   "checkedOnCitedLines": false
+  },
+  {
+   "id": "C02-F37",
+   "title": "Query domain",
+   "inputs": {},
+   "expected": {
+    "queries": [
+     {
+      "theta": "-0.1",
+      "status": "unsupported",
+      "reason": "angle-out-of-range"
+     },
+     {
+      "theta": "0",
+      "status": "valid",
+      "reason": null
+     },
+     {
+      "theta": "2pi",
+      "status": "valid",
+      "reason": null
+     },
+     {
+      "theta": "2pi+1e-9",
+      "status": "unsupported",
+      "reason": "angle-out-of-range"
+     },
+     {
+      "theta": "7",
+      "status": "unsupported",
+      "reason": "angle-out-of-range"
+     },
+     {
+      "theta": "NaN",
+      "status": "unsupported",
+      "reason": "angle-out-of-range"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L284-L289"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F38",
+   "title": "Domain extremes",
+   "inputs": {
+    "slow": {
+     "lift": 0.02,
+     "riseAngle": 0.17453292519943295,
+     "topDwell": 0.0,
+     "returnAngle": 5.934119456780721,
+     "bottomDwell": 0.17453292519943295,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "uniform-velocity",
+     "camSpeed": 0.1
+    },
+    "fast": {
+     "lift": 0.1,
+     "riseAngle": 5.934119456780721,
+     "topDwell": 0.17453292519943295,
+     "returnAngle": 0.17453292519943295,
+     "bottomDwell": 0.0,
+     "riseLaw": "cycloidal",
+     "returnLaw": "polynomial-345",
+     "camSpeed": 200.0
+    }
+   },
+   "expected": {
+    "slowRiseAcceleration": 0.03240000000000001,
+    "slowReturnVelocity": 0.00033703399713577834,
+    "fastReturnAcceleration": 758131.651950679,
+    "fastReturnJerk": 9028365543.092163
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L290-L291"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C02-F39",
+   "title": "Preset output shape: s/h, s'/h, s''/h, s'''/h",
+   "inputs": {
+    "lift": 0.02,
+    "riseAngle": 2.0943951023931953,
+    "topDwell": 1.0471975511965976,
+    "returnAngle": 1.5707963267948966,
+    "bottomDwell": 1.5707963267948966,
+    "riseLaw": "simple-harmonic",
+    "returnLaw": "simple-harmonic",
+    "camSpeed": 20.94395102393195,
+    "theta": [
+     0.5235987755982988,
+     1.0471975511965976,
+     3.490658503988659,
+     3.9269908169872414
+    ]
+   },
+   "expected": {
+    "30": [
+     0.1464466094067262,
+     0.5303300858899107,
+     0.7954951288348661,
+     -1.1932426932522995
+    ],
+    "60": [
+     0.4999999999999999,
+     0.7500000000000001,
+     0.0,
+     -1.6875000000000004
+    ],
+    "200": [
+     0.883022221559489,
+     -0.6427876096865394,
+     -1.532088886237956,
+     2.5711504387461575
+    ],
+    "225": [
+     0.5,
+     -1.0,
+     0.0,
+     4.0
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+   },
+   "source": [
+    "c02 L317-L321"
+   ],
+   "checkedOnCitedLines": true
+  }
+ ]
+}

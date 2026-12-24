@@ -690,7 +690,7 @@ def block_preset():
 
 def block_rates():
     print(SEP)
-    print("3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's v and a scaled by swing / lift)")
+    print("3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's shape times the swing and the cam speed)")
     cam = preset()
     w = 200 * TAU / 60
     print("  cam speed %s rad/s; rise takes %s s, return %s s" % (g(w), g(120 * DEG / w), g(90 * DEG / w)))
@@ -1154,6 +1154,29 @@ def block_chapter():
         print("  MISMATCH line %d: ours %s, chapter tokens %s" % b)
 
 
+def block_audit_repairs():
+    """Revision 0.3, after the manuscript audit: the working for the touching point at 30 deg (C04-P001 step 9
+    and C04-P104), from the cosine rule, and the two wrong values the tighter item rule must reject."""
+    print(SEP)
+    print("12. Audit repairs (revision 0.3): the roller's touching point on the preset at 30 deg")
+    cam = preset()
+    a = cam.A(30 * DEG)
+    r, phi = mm(a["r"]), abs(dg(a["phi"]))
+    c, L, Rr = 85.0, 75.0, 10.0
+    gamma = math.degrees(math.acos((L * L + r * r - c * c) / (2.0 * L * r)))
+    off = 90.0 - gamma
+    dist = lambda beta: math.sqrt(r * r + Rr * Rr - 2.0 * r * Rr * math.cos(math.radians(beta)))
+    right, wrong = dist(off + phi), dist(phi - off)
+    print("  angle at the roller's centre between the arm and the line to the cam centre %s deg" % g(gamma))
+    print("  the way the centre can move is %s deg off the outward line, on the pivot side; the push leans a "
+          "further %s deg: %s deg in all" % (g(off), g(phi), g(off + phi)))
+    print("  touching point from the cam centre %s mm" % g(right))
+    print("  leaning the push the wrong way %s mm; straight in along the radius %s mm" % (g(wrong), g(r - Rr)))
+    print("  judged within 0.1 mm: both rejected: %s" %
+          ("yes" if abs(wrong - right) > 0.1 and abs(r - Rr - right) > 0.1 else "NO"))
+    assert abs(right - mm(norm(a["profile_c"]))) < 1e-9
+
+
 def main():
     sys.stdout.reconfigure(newline="\n")
     print("C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angles in degrees, unless "
@@ -1169,6 +1192,7 @@ def main():
     block_invalid()
     block_worst()
     block_chapter()
+    block_audit_repairs()
 
 
 if __name__ == "__main__":

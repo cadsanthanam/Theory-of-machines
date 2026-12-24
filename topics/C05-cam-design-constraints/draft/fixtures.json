@@ -1,0 +1,1766 @@
+{
+ "topic": "C05",
+ "model": "c05-cam-design",
+ "conventionId": "C-xy-ccw-v1",
+ "units": "SI (m, rad)",
+ "reference": "reference/c05_reference_output.txt",
+ "fixtures": [
+  {
+   "id": "C05-F0",
+   "title": "Starter hand-check: pitch circle 40 mm, roller 5 mm",
+   "inputs": {
+    "pitchCircleRadius_m": 0.04,
+    "rollerRadius_m": 0.005
+   },
+   "expected": {
+    "pitchCurvature_per_m": 25.0,
+    "camRadius_m": 0.035,
+    "camCurvature_per_m": 28.571428571428573
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L4-L7"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "the starter's 25 per m is the pitch circle's curvature (SSOT C05-R1)"
+  },
+  {
+   "id": "C05-F1",
+   "title": "Brief, stations 0° to 330°",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "stations": [
+     {
+      "camAngle_rad": 0.0,
+      "displacement_m": 0.0,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.04,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.09142857142857147
+     },
+     {
+      "camAngle_rad": 0.5235987755982988,
+      "displacement_m": 0.0029289321881345244,
+      "slope_m_per_rad": 0.010606601717798213,
+      "radius_m": 0.042928932188134525,
+      "pressureAngle_rad": 0.24222242343254385,
+      "pitchCurveRadius_m": 0.062435751126776226
+     },
+     {
+      "camAngle_rad": 1.0471975511965976,
+      "displacement_m": 0.009999999999999998,
+      "slope_m_per_rad": 0.015000000000000003,
+      "radius_m": 0.05,
+      "pressureAngle_rad": 0.29145679447786715,
+      "pitchCurveRadius_m": 0.04822005972335804
+     },
+     {
+      "camAngle_rad": 1.5707963267948966,
+      "displacement_m": 0.017071067811865476,
+      "slope_m_per_rad": 0.010606601717798213,
+      "radius_m": 0.05707106781186548,
+      "pressureAngle_rad": 0.18375256010279264,
+      "pitchCurveRadius_m": 0.04455477279702166
+     },
+     {
+      "camAngle_rad": 2.0943951023931953,
+      "displacement_m": 0.02,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.06,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.06
+     },
+     {
+      "camAngle_rad": 2.6179938779914944,
+      "displacement_m": 0.02,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.06,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.06
+     },
+     {
+      "camAngle_rad": 3.141592653589793,
+      "displacement_m": 0.02,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.06,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.023999999999999994
+     },
+     {
+      "camAngle_rad": 3.6651914291880923,
+      "displacement_m": 0.009999999999999986,
+      "slope_m_per_rad": -0.030000000000000013,
+      "radius_m": 0.04999999999999999,
+      "pressureAngle_rad": -0.5404195002705845,
+      "pitchCurveRadius_m": 0.0461052010290094
+     },
+     {
+      "camAngle_rad": 4.1887902047863905,
+      "displacement_m": 0.0,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.04,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000001
+     },
+     {
+      "camAngle_rad": 4.71238898038469,
+      "displacement_m": 0.0,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.04,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000001
+     },
+     {
+      "camAngle_rad": 5.235987755982989,
+      "displacement_m": 0.0,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.04,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000001
+     },
+     {
+      "camAngle_rad": 5.759586531581287,
+      "displacement_m": 0.0,
+      "slope_m_per_rad": 0.0,
+      "radius_m": 0.04,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000001
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L12-L23"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F2",
+   "title": "Brief, largest pressure angles",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "peaks": {
+     "rise": {
+      "pressureAngle_rad": 0.29712251634710224,
+      "camAngle_rad": 0.9129589373363771
+     },
+     "return": {
+      "pressureAngle_rad": 0.5494672447576275,
+      "camAngle_rad": 3.732310736118202
+     }
+    },
+    "riseMeetsLimit": true,
+    "returnMeetsLimit": false
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L24-L26"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F3",
+   "title": "Brief, curvature",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "leastPitchCurveRadius_m": 0.023999999999999994,
+    "camAngle_rad": 3.141592653589793,
+    "camRadiusThere_m": 0.013999999999999993,
+    "leastCurvature_per_m": -31.25000000000003,
+    "leastTravelRate_m": 0.03,
+    "verdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L27-L29"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F4",
+   "title": "Base sweep 20, 30, 40, 50, 60 mm",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "sweep": [
+     {
+      "baseRadius_m": 0.02,
+      "rise_rad": 0.3695089395069589,
+      "return_rad": 0.6590580358264092
+     },
+     {
+      "baseRadius_m": 0.03,
+      "rise_rad": 0.29712251634710224,
+      "return_rad": 0.5494672447576275
+     },
+     {
+      "baseRadius_m": 0.04,
+      "rise_rad": 0.24831353999577854,
+      "return_rad": 0.4693055390570758
+     },
+     {
+      "baseRadius_m": 0.05,
+      "rise_rad": 0.2132155098254299,
+      "return_rad": 0.40863785509759254
+     },
+     {
+      "baseRadius_m": 0.06,
+      "rise_rad": 0.18677946108159363,
+      "return_rad": 0.3613671239067079
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L32-L36"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F5",
+   "title": "Least base radius for 30°",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988,
+    "change": "base-radius",
+    "searchFrom_m": 0.005,
+    "searchTo_m": 0.2
+   },
+   "expected": {
+    "state": "found",
+    "value_m": 0.03291502622129201,
+    "leastWholeMillimetre": 33,
+    "gridPoints": 196,
+    "crossings": 1
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L37"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F6",
+   "title": "Offset",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988,
+    "change": "offset"
+   },
+   "expected": {
+    "offset_m": -0.0017039546155424433,
+    "riseThen_rad": 0.32955479707488544,
+    "equalStrokes": {
+     "offset_m": -0.007325551258856193,
+     "pressureAngle_rad": 0.4369298513698341
+    },
+    "sweep": [
+     {
+      "offset_m": -0.015,
+      "rise_rad": 0.5884439927029418,
+      "return_rad": 0.384396774495639
+     },
+     {
+      "offset_m": -0.01,
+      "rise_rad": 0.4887676532368803,
+      "return_rad": 0.3945008958209387
+     },
+     {
+      "offset_m": -0.005,
+      "rise_rad": 0.3923483034230485,
+      "return_rad": 0.47310903736260435
+     },
+     {
+      "offset_m": 0.005,
+      "rise_rad": 0.20128015625735762,
+      "return_rad": 0.6251041879091576
+     },
+     {
+      "offset_m": 0.01,
+      "rise_rad": 0.25268025514207865,
+      "return_rad": 0.7014652221877129
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L38-L44"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F7",
+   "title": "Return angle",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988,
+    "change": "stroke-angle"
+   },
+   "expected": {
+    "returnAngle_rad": 1.110720734539592,
+    "bottomDwell_rad": 2.030871919050201
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L45"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F8",
+   "title": "Laws on the 60° return",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "change": "law"
+   },
+   "expected": {
+    "byLaw": [
+     {
+      "returnLaw": "SHM",
+      "largestReturn_rad": 0.5494672447576275,
+      "leastPitchCurveRadius_m": 0.023999999999999994
+     },
+     {
+      "returnLaw": "P345",
+      "largestReturn_rad": 0.6300220554843916,
+      "leastPitchCurveRadius_m": 0.022137176973452737
+     },
+     {
+      "returnLaw": "CYC",
+      "largestReturn_rad": 0.6603548811446511,
+      "leastPitchCurveRadius_m": 0.021210367517607086
+     },
+     {
+      "returnLaw": "PAR",
+      "largestReturn_rad": 0.6523655307498469,
+      "leastPitchCurveRadius_m": 0.027024245507520882
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L47-L51"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "PAR is uniform acceleration; uniform velocity is not offered with a roller"
+  },
+  {
+   "id": "C05-F9",
+   "title": "Roller sweep, base 30 (C05-P008)",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988,
+    "change": "roller-radius"
+   },
+   "expected": {
+    "sweep": [
+     {
+      "rollerRadius_m": 0.005,
+      "largestReturn_rad": 0.5997456378991259,
+      "leastPitchCurveRadius_m": 0.020862068965517233,
+      "camRadiusThere_m": 0.015862068965517232
+     },
+     {
+      "rollerRadius_m": 0.01,
+      "largestReturn_rad": 0.5494672447576275,
+      "leastPitchCurveRadius_m": 0.023999999999999994,
+      "camRadiusThere_m": 0.013999999999999993
+     },
+     {
+      "rollerRadius_m": 0.012,
+      "largestReturn_rad": 0.5314722189358972,
+      "leastPitchCurveRadius_m": 0.025289473684210514,
+      "camRadiusThere_m": 0.013289473684210514
+     },
+     {
+      "rollerRadius_m": 0.013000000000000001,
+      "largestReturn_rad": 0.5228785877785772,
+      "leastPitchCurveRadius_m": 0.025941176470588228,
+      "camRadiusThere_m": 0.012941176470588227
+     },
+     {
+      "rollerRadius_m": 0.015,
+      "largestReturn_rad": 0.5064446434135006,
+      "leastPitchCurveRadius_m": 0.02725806451612902,
+      "camRadiusThere_m": 0.01225806451612902
+     },
+     {
+      "rollerRadius_m": 0.02,
+      "largestReturn_rad": 0.4693055390570758,
+      "leastPitchCurveRadius_m": 0.030624999999999993,
+      "camRadiusThere_m": 0.010624999999999992
+     },
+     {
+      "rollerRadius_m": 0.03,
+      "largestReturn_rad": 0.40863785509759254,
+      "leastPitchCurveRadius_m": 0.03764705882352941,
+      "camRadiusThere_m": 0.00764705882352941
+     }
+    ],
+    "state": "found",
+    "leastRollerRadius_m": 0.012915026221292012,
+    "camRadiusThere_m": 0.01297059550104664
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L54-L61"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F10",
+   "title": "Return 90, 60, 45, 40, 35, 30°",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0
+   },
+   "expected": {
+    "sweep": [
+     {
+      "returnAngle_rad": 1.5707963267948966,
+      "leastPitchCurveRadius_m": 0.036,
+      "camRadiusThere_m": 0.025999999999999995,
+      "verdict": "follows"
+     },
+     {
+      "returnAngle_rad": 1.0471975511965976,
+      "leastPitchCurveRadius_m": 0.023999999999999994,
+      "camRadiusThere_m": 0.013999999999999993,
+      "verdict": "follows"
+     },
+     {
+      "returnAngle_rad": 0.7853981633974483,
+      "leastPitchCurveRadius_m": 0.01636363636363636,
+      "camRadiusThere_m": 0.006363636363636361,
+      "verdict": "follows"
+     },
+     {
+      "returnAngle_rad": 0.6981317007977318,
+      "leastPitchCurveRadius_m": 0.013714285714285715,
+      "camRadiusThere_m": 0.003714285714285715,
+      "verdict": "follows"
+     },
+     {
+      "returnAngle_rad": 0.6108652381980153,
+      "leastPitchCurveRadius_m": 0.011094339622641515,
+      "camRadiusThere_m": 0.0010943396226415145,
+      "verdict": "follows"
+     },
+     {
+      "returnAngle_rad": 0.5235987755982988,
+      "leastPitchCurveRadius_m": 0.008571428571428579,
+      "camRadiusThere_m": -0.0014285714285714214,
+      "verdict": "turns-back"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L65-L70"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F11",
+   "title": "Pointed boundary",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0
+   },
+   "expected": {
+    "pointedReturnAngle_rad": 0.5735737209545475,
+    "verdict": "sharp-point"
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L71"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F12",
+   "title": "Nose formula, r = 60 mm",
+   "inputs": {
+    "primeRadiusPlusLift_m": 0.06,
+    "lift_m": 0.02
+   },
+   "expected": {
+    "rows": [
+     {
+      "returnAngle_rad": 1.5707963267948966,
+      "secondDerivative_m_per_rad2": -0.04,
+      "noseRadius_m": 0.036
+     },
+     {
+      "returnAngle_rad": 1.0471975511965976,
+      "secondDerivative_m_per_rad2": -0.09,
+      "noseRadius_m": 0.024
+     },
+     {
+      "returnAngle_rad": 0.7853981633974483,
+      "secondDerivative_m_per_rad2": -0.16,
+      "noseRadius_m": 0.01636363636363636
+     },
+     {
+      "returnAngle_rad": 0.5235987755982988,
+      "secondDerivative_m_per_rad2": -0.36,
+      "noseRadius_m": 0.008571428571428572
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L73-L76"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F13",
+   "title": "Roller 5, 10, 15, 20, 30 mm on base 30",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0
+   },
+   "expected": {
+    "rows": [
+     {
+      "rollerRadius_m": 0.005,
+      "leastPitchCurveRadius_m": 0.020862068965517233,
+      "camRadiusThere_m": 0.015862068965517232
+     },
+     {
+      "rollerRadius_m": 0.01,
+      "leastPitchCurveRadius_m": 0.023999999999999994,
+      "camRadiusThere_m": 0.013999999999999993
+     },
+     {
+      "rollerRadius_m": 0.015,
+      "leastPitchCurveRadius_m": 0.02725806451612902,
+      "camRadiusThere_m": 0.01225806451612902
+     },
+     {
+      "rollerRadius_m": 0.02,
+      "leastPitchCurveRadius_m": 0.030624999999999993,
+      "camRadiusThere_m": 0.010624999999999992
+     },
+     {
+      "rollerRadius_m": 0.03,
+      "leastPitchCurveRadius_m": 0.03764705882352941,
+      "camRadiusThere_m": 0.00764705882352941
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L78-L82"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F14",
+   "title": "Flat face, base 30",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.0,
+    "offset_m": 0.0,
+    "follower": "flat-face"
+   },
+   "expected": {
+    "faceRight_m": 0.015000000000000003,
+    "faceLeft_m": 0.030000000000000013,
+    "faceWidthAtLeast_m": 0.04500000000000001,
+    "leastRbPlusSPlusS2_m": -0.04000000000000005,
+    "camAngle_rad": 3.141592653589793,
+    "baseRadiusMustExceed_m": 0.07000000000000005,
+    "negativeFrom_rad": 3.141592653589793,
+    "negativeTo_rad": 3.490658503988659
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L83-L84"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F15",
+   "title": "Flat face, chapter cam",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.5707963267948966,
+    "bottomDwell_rad": 1.5707963267948966,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.0,
+    "offset_m": 0.0,
+    "follower": "flat-face"
+   },
+   "expected": {
+    "leastRbPlusSPlusS2_m": 0.010000000000000002,
+    "baseRadiusMustExceed_m": 0.019999999999999997,
+    "faceWidthAtLeast_m": 0.035
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L85"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F16",
+   "title": "Laws on the chapter rise",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.5707963267948966,
+    "bottomDwell_rad": 1.5707963267948966,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "strokeTime_s": 0.1
+   },
+   "expected": {
+    "byLaw": [
+     {
+      "law": "SHM",
+      "peakVelocity_m_per_s": 0.3141592653589793,
+      "peakAcceleration_m_per_s2": 9.869604401089356,
+      "peakFiniteJerk_m_per_s3": 310.0627668029981,
+      "stepInAcceleration_m_per_s2": 9.869604401089356,
+      "largestRise_rad": 0.29712251634710224,
+      "leastPitchCurveRadius_m": 0.036,
+      "leastPitchCurveRadiusOnRise_m": 0.04363636363636363
+     },
+     {
+      "law": "PAR",
+      "peakVelocity_m_per_s": 0.39999999999999997,
+      "peakAcceleration_m_per_s2": 7.999999999999998,
+      "peakFiniteJerk_m_per_s3": 0.0,
+      "stepInAcceleration_m_per_s2": 7.999999999999998,
+      "largestRise_rad": 0.3648689351638972,
+      "leastPitchCurveRadius_m": 0.032606436565508025,
+      "leastPitchCurveRadiusOnRise_m": 0.03702405682241943
+     },
+     {
+      "law": "CYC",
+      "peakVelocity_m_per_s": 0.39999999999999997,
+      "peakAcceleration_m_per_s2": 12.56637061435917,
+      "peakFiniteJerk_m_per_s3": 789.5683520871485,
+      "stepInAcceleration_m_per_s2": 0.0,
+      "largestRise_rad": 0.37041168444777284,
+      "leastPitchCurveRadius_m": 0.0316108204017442,
+      "leastPitchCurveRadiusOnRise_m": 0.038856750675831955
+     },
+     {
+      "law": "P345",
+      "peakVelocity_m_per_s": 0.37499999999999994,
+      "peakAcceleration_m_per_s2": 11.547005383792515,
+      "peakFiniteJerk_m_per_s3": 1199.9999999999998,
+      "stepInAcceleration_m_per_s2": 0.0,
+      "largestRise_rad": 0.349599110622363,
+      "leastPitchCurveRadius_m": 0.032978349691543514,
+      "leastPitchCurveRadiusOnRise_m": 0.04000000000000001
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L90-L93",
+    "c05 L234-L235",
+    "c05 L247-L250"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "leastPitchCurveRadius_m is over the whole program (law on both strokes, 90 deg return), where it is on the return; leastPitchCurveRadiusOnRise_m is on the rise alone"
+  },
+  {
+   "id": "C05-F17",
+   "title": "C05-P004",
+   "inputs": {
+    "lift_m": 0.018000000000000002,
+    "strokeAngle_rad": 1.3962634015954636,
+    "camSpeed_rad_per_s": 25.0
+   },
+   "expected": {
+    "strokeTime_s": 0.05585053606381854,
+    "byLaw": [
+     {
+      "law": "SHM",
+      "peakVelocity_m_per_s": 0.5062500000000001,
+      "peakAcceleration_m_per_s2": 28.476562500000007,
+      "peakFiniteJerk_m_per_s3": 1601.8066406250007,
+      "stepInAcceleration_m_per_s2": 28.476562500000007
+     },
+     {
+      "law": "CYC",
+      "peakVelocity_m_per_s": 0.6445775195221762,
+      "peakAcceleration_m_per_s2": 36.25748547312242,
+      "peakFiniteJerk_m_per_s3": 4078.9671157262724,
+      "stepInAcceleration_m_per_s2": 0.0
+     },
+     {
+      "law": "P345",
+      "peakVelocity_m_per_s": 0.6042914245520402,
+      "peakAcceleration_m_per_s2": 33.316332361113766,
+      "peakFiniteJerk_m_per_s3": 6199.286643053378,
+      "stepInAcceleration_m_per_s2": 0.0
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L94-L97"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F18",
+   "title": "C05-P003",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.025,
+    "rise_rad": 1.7453292519943295,
+    "topDwell_rad": 0.6981317007977317,
+    "return_rad": 2.0943951023931957,
+    "bottomDwell_rad": 1.7453292519943293,
+    "riseLaw": "CYC",
+    "returnLaw": "CYC",
+    "baseRadius_m": 0.028,
+    "rollerRadius_m": 0.009000000000000001,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "rise_rad": 0.5362774439210877,
+    "riseCamAngle_rad": 0.7817593070088305,
+    "return_rad": 0.4598944208147387,
+    "leastBaseRadius_m": 0.029385049126653486,
+    "leastWholeMillimetre": 30,
+    "returnAtThatBase_rad": 0.44843409275253976,
+    "leastPitchCurveRadius_m": 0.032745660163447966,
+    "camAngle_rad": 1.2764890847062258,
+    "verdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L100-L105"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F19",
+   "title": "C05-P005",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 0.5235987755982991,
+    "bottomDwell_rad": 2.617993877991494,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "atBase30": {
+     "leastPitchCurveRadius_m": 0.008571428571428579,
+     "largestReturn_rad": 0.8860771237926134,
+     "verdict": "turns-back"
+    },
+    "noseQuadraticBase_m": 0.03520797289396145,
+    "leastBaseNoUndercut_m": 0.03520797289396116,
+    "leastBaseForLimit_m": 0.0844030650891059,
+    "leastWholeMillimetre": 85,
+    "sweep": [
+     {
+      "baseRadius_m": 0.035,
+      "verdict": "turns-back"
+     },
+     {
+      "baseRadius_m": 0.036000000000000004,
+      "verdict": "follows"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L106-L116"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F20",
+   "title": "C05-P005 drop test (B2)",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 0.5235987755982991,
+    "bottomDwell_rad": 2.617993877991494,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0
+   },
+   "expected": {
+    "atBase30": [
+     {
+      "camAngle_rad": 3.13635666583381,
+      "heldAbove_m": 5.169459708989632e-05
+     },
+     {
+      "camAngle_rad": 3.1468286413457762,
+      "heldAbove_m": 3.4156846087887716e-05
+     },
+     {
+      "camAngle_rad": 3.1590459461097367,
+      "heldAbove_m": 1.5890907741858418e-05
+     },
+     {
+      "camAngle_rad": 3.1764992386296798,
+      "heldAbove_m": 3.4300040637938456e-05
+     },
+     {
+      "camAngle_rad": 3.2288591161895095,
+      "heldAbove_m": 0.00014910056010489225
+     }
+    ],
+    "largestAtLeastBase_m": 1.0634681406329616e-08
+   },
+   "tolerance": {
+    "rtol": 1e-06,
+    "atolDropTest_m": 1e-09
+   },
+   "source": [
+    "c05 L117-L118"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "drop test on a polygon of the finished cam"
+  },
+  {
+   "id": "C05-F21",
+   "title": "C05-P006",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.025,
+    "rise_rad": 1.7453292519943295,
+    "topDwell_rad": 0.6981317007977317,
+    "return_rad": 0.8726646259971651,
+    "bottomDwell_rad": 2.96705972839036,
+    "riseLaw": "CYC",
+    "returnLaw": "CYC",
+    "baseRadius_m": 0.028,
+    "rollerRadius_m": 0.009000000000000001,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "atBase28": {
+     "return_rad": 0.8714265306923343,
+     "returnCamAngle_rad": 2.925245925284811,
+     "leastPitchCurveRadius_m": 0.015915060260858333,
+     "camAngle_rad": 2.6229947264503783,
+     "verdict": "follows"
+    },
+    "leastBaseNoUndercut_m": 0.008754344314665558,
+    "leastBaseForLimit_m": 0.07837595088010176,
+    "leastWholeMillimetre": 79,
+    "atWhole": {
+     "rise_rad": 0.2793583423435681,
+     "return_rad": 0.5208714011705553
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L119-L126"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F22",
+   "title": "C05-P007 swinging",
+   "inputs": {
+    "camModel": "c04-swinging-roller-cam",
+    "swing_rad": 0.2617993877991494,
+    "armLength_m": 0.075,
+    "rollerRadius_m": 0.01,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965976,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "cases": [
+     {
+      "returnAngle_rad": 1.0471975511965976,
+      "baseRadius_m": 0.03,
+      "pivotDistance_m": 0.085,
+      "largestRise_rad": 0.21915056708186273,
+      "largestReturn_rad": 0.6201911657122099,
+      "returnCamAngle_rad": 3.6650817254982786,
+      "leastPitchCurveRadius_m": 0.02426794071074082
+     },
+     {
+      "returnAngle_rad": 1.0471975511965976,
+      "baseRadius_m": 0.035,
+      "pivotDistance_m": 0.09,
+      "largestRise_rad": 0.24835013421254246,
+      "largestReturn_rad": 0.5431510234410958,
+      "returnCamAngle_rad": 3.6469968640577504,
+      "leastPitchCurveRadius_m": 0.027494815462803784
+     },
+     {
+      "returnAngle_rad": 1.3089969389957472,
+      "baseRadius_m": 0.03,
+      "pivotDistance_m": 0.085,
+      "largestRise_rad": 0.21915056708186273,
+      "largestReturn_rad": 0.5371868842881161,
+      "returnCamAngle_rad": 3.775492681908241,
+      "leastPitchCurveRadius_m": 0.03083936991835923
+     },
+     {
+      "returnAngle_rad": 1.3962634015954636,
+      "baseRadius_m": 0.03,
+      "pivotDistance_m": 0.085,
+      "largestRise_rad": 0.21915056708186273,
+      "largestReturn_rad": 0.5151870710419553,
+      "returnCamAngle_rad": 3.8104279511108228,
+      "leastPitchCurveRadius_m": 0.03274841598596578
+     },
+     {
+      "returnAngle_rad": 1.5707963267948966,
+      "baseRadius_m": 0.03,
+      "pivotDistance_m": 0.085,
+      "largestRise_rad": 0.21915056708186273,
+      "largestReturn_rad": 0.4775071741880408,
+      "returnCamAngle_rad": 3.8774978606842385,
+      "leastPitchCurveRadius_m": 0.03615798823934085
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L127-L132"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "the cases list their own return angle, base radius and pivot distance"
+  },
+  {
+   "id": "C05-F23",
+   "title": "Swinging, base 20 to 45 mm",
+   "inputs": {
+    "camModel": "c04-swinging-roller-cam",
+    "swing_rad": 0.2617993877991494,
+    "armLength_m": 0.075,
+    "rollerRadius_m": 0.01,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965976,
+    "limit_rad": 0.5235987755982988,
+    "return_rad": 1.0471975511965976,
+    "pivotDistance_m": 0.085
+   },
+   "expected": {
+    "sweep": [
+     {
+      "baseRadius_m": 0.02,
+      "largestReturn_rad": 0.6366665452500027
+     },
+     {
+      "baseRadius_m": 0.025,
+      "largestReturn_rad": 0.6237977090762729
+     },
+     {
+      "baseRadius_m": 0.03,
+      "largestReturn_rad": 0.6201911607099518
+     },
+     {
+      "baseRadius_m": 0.035,
+      "largestReturn_rad": 0.6232654534675846
+     },
+     {
+      "baseRadius_m": 0.04,
+      "largestReturn_rad": 0.6313929631019317
+     },
+     {
+      "baseRadius_m": 0.045,
+      "largestReturn_rad": 0.6434933482593009
+     }
+    ],
+    "leastAtBaseRadius_m": 0.03,
+    "changesOfDirection": 1
+   },
+   "tolerance": {
+    "atol": 1e-08
+   },
+   "source": [
+    "c05 L133-L134",
+    "c05 L143"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "returns rounded to 6 decimals of a degree, as printed"
+  },
+  {
+   "id": "C05-F24",
+   "title": "Monotonicity of the searched quantities",
+   "inputs": {
+    "sweeps": "six sweeps of the reference block 6"
+   },
+   "expected": {
+    "stepsAgainstExpectedDirection": 0
+   },
+   "tolerance": {
+    "atol": 0
+   },
+   "source": [
+    "c05 L137-L142"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F25",
+   "title": "C05-P101",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.016,
+    "rise_rad": 1.5707963267948966,
+    "topDwell_rad": 0.5235987755982987,
+    "return_rad": 2.0943951023931953,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.012,
+    "rollerRadius_m": 0.008,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "asGiven": {
+     "rise_rad": 0.5376832530932062,
+     "return_rad": 0.4205343352839651
+    },
+    "changes": [
+     {
+      "change": "line 4 mm right",
+      "rise_rad": 0.42226926121608854,
+      "return_rad": 0.5513154462931639
+     },
+     {
+      "change": "rise over 100 deg",
+      "rise_rad": 0.49254085193064084,
+      "return_rad": 0.4205343352839651
+     },
+     {
+      "change": "cycloidal rise",
+      "rise_rad": 0.6454530252530712,
+      "return_rad": 0.4205343352839651
+     }
+    ],
+    "answer": "rise over 100 deg"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L146-L152"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F26",
+   "title": "C05-P102",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "offset3Left": {
+     "rise_rad": 0.35421839699480495,
+     "return_rad": 0.5038320608855121
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L153-L155"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F27",
+   "title": "C05-P103",
+   "inputs": {
+    "baseRadius_m": 0.025,
+    "rollerRadius_m": 0.012,
+    "lift_m": 0.018,
+    "returnAngle_rad": 0.8726646259971648
+   },
+   "expected": {
+    "secondDerivativeAtTip_m_per_rad2": -0.11664000000000002,
+    "noseRadius_m": 0.017624096947098575,
+    "camRadiusThere_m": 0.005624096947098575
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L157-L159"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F28",
+   "title": "C05-P104",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.015,
+    "rise_rad": 1.7453292519943295,
+    "topDwell_rad": 0.34906585039886573,
+    "return_rad": 1.221730476396031,
+    "bottomDwell_rad": 2.96705972839036,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.025,
+    "rollerRadius_m": 0.0,
+    "offset_m": 0.0,
+    "follower": "flat-face"
+   },
+   "expected": {
+    "leastSPlusS2_m": -0.03459183673469385,
+    "baseRadiusMustExceed_m": 0.03459183673469385
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L160-L168"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F29",
+   "title": "C05-P105",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.016,
+    "rise_rad": 1.5707963267948966,
+    "topDwell_rad": 0.5235987755982987,
+    "return_rad": 2.0943951023931953,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.012,
+    "rollerRadius_m": 0.008,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "leastBaseRadius_m": 0.012844410203711507,
+    "leastWholeMillimetre": 13
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L169-L171"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F30",
+   "title": "C05-P106",
+   "inputs": {
+    "rollerRadius_m": 0.012,
+    "lift_m": 0.02,
+    "returnAngle_rad": 0.6981317007977318
+   },
+   "expected": {
+    "radiusToTip_m": 0.05565883607174055,
+    "leastBaseRadius_m": 0.023658836071740543
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L172-L174"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F31",
+   "title": "C05-P107",
+   "inputs": {
+    "laws": [
+     "UV",
+     "SHM",
+     "PAR",
+     "CYC",
+     "P345"
+    ],
+    "u": 0
+   },
+   "expected": {
+    "accelerationCoefficients": [
+     0.0,
+     4.934802200544679,
+     4.0,
+     0.0,
+     0.0
+    ],
+    "noStep": [
+     "CYC",
+     "P345"
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L175-L181"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "UV's velocity jumps, so its acceleration is not finite there"
+  },
+  {
+   "id": "C05-F32",
+   "title": "C05-P108",
+   "inputs": {
+    "lift_m": 0.015,
+    "strokeAngle_rad": 1.5707963267948966,
+    "camSpeed_rad_per_s": 30.0
+   },
+   "expected": {
+    "simpleHarmonic_m_per_s2": 27.000000000000004,
+    "cycloidal_m_per_s2": 34.37746770784939
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L182-L184"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F33",
+   "title": "Invalid inputs (11 cases)",
+   "inputs": {
+    "base": "preset search: translating cam, 30 deg, base radius 5 to 200 mm"
+   },
+   "expected": {
+    "cases": [
+     {
+      "case": "preset search",
+      "status": "valid"
+     },
+     {
+      "case": "limit 9 deg",
+      "status": "limit-range"
+     },
+     {
+      "case": "limit 61 deg",
+      "status": "limit-range"
+     },
+     {
+      "case": "limit not a number",
+      "status": "not-a-number"
+     },
+     {
+      "case": "unknown change",
+      "status": "unknown-change"
+     },
+     {
+      "case": "range out of order",
+      "status": "range-order"
+     },
+     {
+      "case": "swinging follower, base-radius search",
+      "status": "search-needs-translating"
+     },
+     {
+      "case": "swinging follower, law comparison",
+      "status": "valid"
+     },
+     {
+      "case": "unknown cam model",
+      "status": "unknown-cam-model"
+     },
+     {
+      "case": "extra key",
+      "status": "unknown-key"
+     },
+     {
+      "case": "no limit",
+      "status": "missing-key"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L188-L198"
+   ],
+   "checkedOnCitedLines": false,
+   "note": "each status was checked against the printed lines"
+  },
+  {
+   "id": "C05-F34",
+   "title": "Search states",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "cam": "design brief unless named"
+   },
+   "expected": {
+    "searches": [
+     {
+      "case": "30 deg, base 5 to 200 mm",
+      "state": "found",
+      "value_m": 0.03291502622129201
+     },
+     {
+      "case": "12 deg, base 5 to 200 mm",
+      "state": "found",
+      "value_m": 0.12149272073258771
+     },
+     {
+      "case": "30 deg, base 40 to 200 mm",
+      "state": "already-meets",
+      "value_m": 0.04
+     },
+     {
+      "case": "5 deg, base 5 to 200 mm",
+      "state": "not-in-range",
+      "value_m": null
+     },
+     {
+      "case": "chapter cam, no undercutting",
+      "state": "already-meets",
+      "value_m": 0.005
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-07,
+    "atolAngle_rad": 1e-09,
+    "wholeUnit": "exact"
+   },
+   "source": [
+    "c05 L200-L204"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F35",
+   "title": "Curvature identities",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "largestDifferenceOfCurvatureForms_relative": 5.684341886080802e-16,
+    "largestDifferenceTravelRate_relative": 3.191891195797325e-14
+   },
+   "tolerance": {
+    "atol": 1e-12
+   },
+   "source": [
+    "c05 L207-L208"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F36",
+   "title": "Prime circle kept at 40 mm",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "primeRadius_m": 0.04
+   },
+   "expected": {
+    "leastPitchCurveRadius_m": 0.023999999999999994,
+    "camRadius5_m": 0.018999999999999993,
+    "camRadius15_m": 0.008999999999999994
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L209-L210"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F37",
+   "title": "Dwell curvature and the join",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.02,
+    "rise_rad": 2.0943951023931953,
+    "topDwell_rad": 1.0471975511965979,
+    "return_rad": 1.0471975511965974,
+    "bottomDwell_rad": 2.0943951023931957,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "offset_m": 0.0,
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "lowDwellCurvature_per_m": 24.999999999999996,
+    "topDwellCurvature_per_m": 16.666666666666668,
+    "beforeJoin180_per_m": 16.666666666666668,
+    "afterJoin180_per_m": 41.66666666666668
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L211-L212"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C05-F38",
+   "title": "Two-method agreement and chapter digits",
+   "inputs": {
+    "run": "c05_reference.py"
+   },
+   "expected": {
+    "chapterValuesAgreeing": 257,
+    "chapterValuesChecked": 258
+   },
+   "tolerance": {
+    "atol": 0
+   },
+   "source": [
+    "c05 L233-L234"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "evidence of the chapter agreement; not a model output"
+  },
+  {
+   "id": "C05-F39",
+   "title": "C05-P010: base 30, flat face, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180",
+   "inputs": {
+    "camModel": "c03-translating-cam",
+    "lift_m": 0.012,
+    "rise_rad": 1.5707963267948966,
+    "topDwell_rad": 0.5235987755982987,
+    "return_rad": 1.0471975511965979,
+    "bottomDwell_rad": 3.141592653589793,
+    "riseLaw": "SHM",
+    "returnLaw": "SHM",
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.0,
+    "offset_m": 0.0,
+    "follower": "flat-face"
+   },
+   "expected": {
+    "sPlusS2AtRiseEnd_m": -0.012,
+    "sPlusS2AtReturnStart_m": -0.04199999999999998,
+    "leastRbPlusSPlusS2_m": -0.01199999999999999,
+    "camAngle_rad": 2.0943951023931953,
+    "baseRadiusMustExceed_m": 0.04199999999999999,
+    "negativeFrom_rad": 2.0943951023931953,
+    "negativeTo_rad": 2.3352505391684133,
+    "faceRight_m": 0.012,
+    "faceLeft_m": 0.018
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 7.000000000000002e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c05 L236-L244"
+   ],
+   "checkedOnCitedLines": true
+  }
+ ]
+}

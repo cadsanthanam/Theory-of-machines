@@ -311,3 +311,39 @@ C02 follower motion laws reference run (c02_reference.py). SI unless stated; ful
 ====================================================================================================
 10. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
   120 of 120 cited values print the same digits
+====================================================================================================
+11. Program shape s/h, s'/h, s''/h, s'''/h (revision 0.3): independent of the lift, equal to the unit laws
+  chapter angles, three law pairs, lifts 20 and 50 mm, 72 angles: largest difference of the shape 1.78e-15
+  preset at  30 deg: shape 0.1464466094067262, 0.5303300858899107, 0.7954951288348661, -1.1932426932522995 (per rad^n); unit law directly: difference 2.2e-16
+  preset at  60 deg: shape 0.4999999999999999, 0.7500000000000001, 6.888638245203862e-17, -1.6875000000000004 (per rad^n); unit law directly: difference 1.1e-16
+  preset at 200 deg: shape 0.883022221559489, -0.6427876096865394, -1.532088886237956, 2.5711504387461575 (per rad^n); unit law directly: difference 4.4e-16
+  preset at 225 deg: shape 0.5, -1.0, -1.224646799147353e-16, 4.0 (per rad^n); unit law directly: difference 2.5e-32
+  a consumer with another amplitude (C04: a swing in rad) multiplies the shape by it; no lift enters
+====================================================================================================
+12. Lesson feedback numbers (draft/content.md): every slip named, with its answer and the rule of 3.6
+  C02-P101 rise time: the 30 deg dwell                    slip 0.027777777777777776   answer 0.1388888888888889     rejected: yes
+  C02-P101 return time: one turn                          slip 0.3333333333333333     answer 0.1111111111111111     rejected: yes
+  C02-P101 lowest again: start of the return              slip 180.0                  answer 300.0                  rejected: yes
+  C02-P102 speed given in rad/s                           slip 31.41592653589793      answer 300.0                  rejected: yes
+  C02-P102 speed four times too large                     slip 1200.0                 answer 300.0                  rejected: yes
+  C02-P102 dwell given the rise time                      slip 0.05                   answer 0.025                  rejected: yes
+  C02-P103 s by the rise formula h f(u)                   slip 7.600813061875578      answer 14.399186938124418     rejected: yes
+  C02-P103 v with its sign lost                           slip 0.2957953843094141     answer -0.2957953843094141    rejected: yes
+  C02-P103 a with its sign lost                           slip 2.7174390595356974     answer -2.7174390595356974    rejected: yes
+  C02-P103 v with the angle left in degrees               slip -0.00516260336840125   answer -0.2957953843094141    rejected: yes
+  C02-P104 largest v given as h/T                         slip 0.3                    answer 0.6                    rejected: yes
+  C02-P104 a given as 2h/T^2                              slip 6.428571428571428      answer 12.857142857142856     rejected: yes
+  C02-P104 s(105) by the first-half formula               slip 31.5                   answer 24.500000000000004     rejected: yes
+  C02-P104 angle of largest v: end of rise                slip 140.0                  answer 70.0                   rejected: yes
+  C02-P105 jump given the cycloidal largest a             slip 23.451863495341655     answer 12.79100730381181      rejected: yes
+  C02-P106 jump with the angle left in degrees            slip 0.005235987755982988   answer 0.30000000000000004    rejected: yes
+  C02-P107 cycloidal given the SHM value                  slip 75.79856180036624      answer 96.5097263182784       rejected: yes
+  C02-P107 cycloidal given the UAR value                  slip 61.43999999999997      answer 96.5097263182784       rejected: yes
+  C02-P108 B at 450 rev/min scaled by 1.5                 slip 42.41150082346221      answer 63.61725123519332      rejected: yes
+  C02-P108 B taken over 90 deg                            slip 50.26548245743668      answer 28.27433388230814      rejected: yes
+  C02-P003 v at 25 deg given the value at 50 deg          slip 0.9                    answer 0.44999999999999996    rejected: yes
+  C02-P003 a at 25 deg given the value at 50 deg          slip 0.0                    answer 50.893800988154645     rejected: yes
+  C02-P004 v at 180 deg with its sign lost                slip 0.10864977448406722    answer -0.10864977448406722   rejected: yes
+  C02-P004 a at 180 deg with its sign lost                slip 1.660046272796062      answer -1.660046272796062     rejected: yes
+  C02-P008 cycloidal at 250 rev/min halved, not quartered slip 94.24777960769379      answer 47.12388980384689      rejected: yes
+  every slip named in the lesson is rejected by the answer rule: yes (25 slips)

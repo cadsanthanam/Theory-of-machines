@@ -1,0 +1,4713 @@
+{
+ "topic": "C03",
+ "model": "c03-translating-cam",
+ "conventionId": "C-xy-ccw-v1",
+ "units": "SI (m, rad)",
+ "reference": "reference/c03_reference_output.txt",
+ "fixtures": [
+  {
+   "id": "C03-F0",
+   "title": "Starter hand-check: knife edge, base 30 mm, on each dwell",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "knife-edge",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "lowDwellRadius": 0.03,
+    "highDwellRadius": 0.05
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L4-L5"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F1",
+   "title": "Preset station table",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01,
+    "theta": [
+     0.0,
+     0.5235987755982988,
+     1.0471975511965976,
+     1.5707963267948966,
+     2.0943951023931953,
+     2.6179938779914944,
+     3.141592653589793,
+     3.6651914291880923,
+     4.1887902047863905,
+     4.71238898038469,
+     5.235987755982989,
+     5.759586531581287,
+     0.9162978572970231,
+     3.9269908169872414
+    ]
+   },
+   "expected": {
+    "0": {
+     "s": 0.0,
+     "slope": 0.0,
+     "traceRadius": 0.04,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      0.0,
+      0.03
+     ],
+     "profileRadius": 0.03
+    },
+    "30": {
+     "s": 0.0029289321881345244,
+     "slope": 0.010606601717798213,
+     "traceRadius": 0.042928932188134525,
+     "pressureAngle": 0.24222242343254385,
+     "profilePoint": [
+      0.018687684722827752,
+      0.02757080417776233
+     ],
+     "profileRadius": 0.03330733858038385
+    },
+    "60": {
+     "s": 0.009999999999999998,
+     "slope": 0.015000000000000003,
+     "traceRadius": 0.05,
+     "pressureAngle": 0.29145679447786715,
+     "profilePoint": [
+      0.0364429906629137,
+      0.01772236288765226
+     ],
+     "profileRadius": 0.04052374260577186
+    },
+    "90": {
+     "s": 0.017071067811865476,
+     "slope": 0.010606601717798213,
+     "traceRadius": 0.05707106781186548,
+     "pressureAngle": 0.18375256010279264,
+     "profilePoint": [
+      0.04723941833147498,
+      -0.0018272023683043664
+     ],
+     "profileRadius": 0.0472747428632968
+    },
+    "120": {
+     "s": 0.02,
+     "slope": 0.0,
+     "traceRadius": 0.06,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      0.04330127018922193,
+      -0.024999999999999988
+     ],
+     "profileRadius": 0.049999999999999996
+    },
+    "150": {
+     "s": 0.02,
+     "slope": 0.0,
+     "traceRadius": 0.06,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      0.024999999999999994,
+      -0.04330127018922193
+     ],
+     "profileRadius": 0.049999999999999996
+    },
+    "180": {
+     "s": 0.02,
+     "slope": 0.0,
+     "traceRadius": 0.06,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      0.0,
+      -0.049999999999999996
+     ],
+     "profileRadius": 0.049999999999999996
+    },
+    "210": {
+     "s": 0.014999999999999996,
+     "slope": -0.017320508075688777,
+     "traceRadius": 0.05499999999999999,
+     "pressureAngle": -0.30508652384717333,
+     "profilePoint": [
+      -0.020129565259044982,
+      -0.04087294385480038
+     ],
+     "profileRadius": 0.04556091457461993
+    },
+    "240": {
+     "s": 0.005000000000000007,
+     "slope": -0.01732050807568878,
+     "traceRadius": 0.045000000000000005,
+     "pressureAngle": -0.36742190461980173,
+     "profilePoint": [
+      -0.029092851558827112,
+      -0.02094457245790438
+     ],
+     "profileRadius": 0.03584786084647668
+    },
+    "270": {
+     "s": 0.0,
+     "slope": 0.0,
+     "traceRadius": 0.04,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      -0.03,
+      0.0
+     ],
+     "profileRadius": 0.03
+    },
+    "300": {
+     "s": 0.0,
+     "slope": 0.0,
+     "traceRadius": 0.04,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      -0.025980762113533156,
+      0.015000000000000003
+     ],
+     "profileRadius": 0.03
+    },
+    "330": {
+     "s": 0.0,
+     "slope": 0.0,
+     "traceRadius": 0.04,
+     "pressureAngle": 0.0,
+     "profilePoint": [
+      -0.015000000000000013,
+      0.02598076211353315
+     ],
+     "profileRadius": 0.03
+    },
+    "52.5": {
+     "s": 0.00804909677983872,
+     "slope": 0.014711779206048457,
+     "traceRadius": 0.04804909677983872,
+     "pressureAngle": 0.2971188627852373,
+     "profilePoint": [
+      0.03231624376716843,
+      0.0211068846646008
+     ],
+     "profileRadius": 0.038598448044757094
+    },
+    "225": {
+     "s": 0.01,
+     "slope": -0.02,
+     "traceRadius": 0.05,
+     "pressureAngle": -0.3805063771123649,
+     "profilePoint": [
+      -0.026163888759146797,
+      -0.03141614607353571
+     ],
+     "profileRadius": 0.040884267256669056
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L10-L25"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F2",
+   "title": "Preset largest pressure angle on each stroke",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.29712251634710224,
+      "camAngle": 0.9129589373363771,
+      "signed": 0.29712251634710224
+     },
+     {
+      "stroke": "return",
+      "size": 0.3875966866551806,
+      "camAngle": 4.027669777382407,
+      "signed": -0.3875966866551806
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L26-L27"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F3",
+   "title": "Preset at 30 degrees: the cam is not the pitch curve moved along the radius",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01,
+    "theta": 0.5235987755982988
+   },
+   "expected": {
+    "insideTracePoint": 0.009621593607750674,
+    "radialSlip": 0.03292893218813452,
+    "camRadius": 0.03330733858038385
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L28"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F4",
+   "title": "Knife edge in line, base 30 mm",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "knife-edge",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.36950893950695884,
+      "camAngle": 0.8787440477685451,
+      "signed": 0.36950893950695884
+     },
+     {
+      "stroke": "return",
+      "size": 0.4766796115897702,
+      "camAngle": 4.053330944558281,
+      "signed": -0.4766796115897702
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L32-L33"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F5",
+   "title": "Knife edge base 40 and roller 30 + 10 share one pitch curve",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "knife-edge",
+    "baseRadius": 0.04,
+    "offset": 0.0
+   },
+   "expected": {
+    "largestDifferenceBelow_m": 1e-12
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L34"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F6",
+   "title": "Flat face base 30, station table",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "0": {
+     "s": 0.0,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.052500000000000005,
+     "profilePoint": [
+      0.0,
+      0.03
+     ]
+    },
+    "30": {
+     "s": 0.0029289321881345244,
+     "slope": 0.010606601717798213,
+     "contactOffset": 0.010606601717798213,
+     "flatRadius": 0.04883883476483185,
+     "profilePoint": [
+      0.025650052629504178,
+      0.023213990935520495
+     ]
+    },
+    "60": {
+     "s": 0.009999999999999998,
+     "slope": 0.015000000000000003,
+     "contactOffset": 0.015000000000000003,
+     "flatRadius": 0.039999999999999994,
+     "profilePoint": [
+      0.04214101615137754,
+      0.007009618943233419
+     ]
+    },
+    "90": {
+     "s": 0.017071067811865476,
+     "slope": 0.010606601717798213,
+     "contactOffset": 0.010606601717798213,
+     "flatRadius": 0.03116116523516815,
+     "profilePoint": [
+      0.04707106781186547,
+      -0.01060660171779821
+     ]
+    },
+    "120": {
+     "s": 0.02,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.05,
+     "profilePoint": [
+      0.04330127018922194,
+      -0.02499999999999999
+     ]
+    },
+    "150": {
+     "s": 0.02,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.05,
+     "profilePoint": [
+      0.024999999999999998,
+      -0.04330127018922194
+     ]
+    },
+    "180": {
+     "s": 0.02,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.010000000000000002,
+     "profilePoint": [
+      0.0,
+      -0.05
+     ]
+    },
+    "210": {
+     "s": 0.014999999999999996,
+     "slope": -0.017320508075688777,
+     "contactOffset": -0.017320508075688777,
+     "flatRadius": 0.02500000000000002,
+     "profilePoint": [
+      -0.0075,
+      -0.04763139720814412
+     ]
+    },
+    "240": {
+     "s": 0.005000000000000007,
+     "slope": -0.01732050807568878,
+     "contactOffset": -0.01732050807568878,
+     "flatRadius": 0.05499999999999998,
+     "profilePoint": [
+      -0.021650635094610952,
+      -0.032500000000000015
+     ]
+    },
+    "270": {
+     "s": 0.0,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.03,
+     "profilePoint": [
+      -0.03,
+      0.0
+     ]
+    },
+    "300": {
+     "s": 0.0,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.03,
+     "profilePoint": [
+      -0.025980762113533156,
+      0.015000000000000003
+     ]
+    },
+    "330": {
+     "s": 0.0,
+     "slope": 0.0,
+     "contactOffset": 0.0,
+     "flatRadius": 0.03,
+     "profilePoint": [
+      -0.015000000000000013,
+      0.02598076211353315
+     ]
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L36-L48"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F7",
+   "title": "Flat face base 30, extremes and verdict",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "right": 0.015000000000000003,
+    "rightAt": 1.0471975511966187,
+    "left": -0.02,
+    "leftAt": 3.9269908169872574,
+    "width": 0.035,
+    "leastSPlusS2": -0.02,
+    "leastRadius": 0.009999999999999998,
+    "verdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L49-L52"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F8",
+   "title": "Flat face with the line 7 mm to the right",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.03,
+    "offset": 0.007
+   },
+   "expected": {
+    "rightOfStem": 0.008000000000000004,
+    "leftOfStem": -0.027,
+    "width": 0.035
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L53-L54"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F9",
+   "title": "The follower line moved 10 mm left to 10 mm right",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "-10": {
+     "startHeight": 0.03872983346207417,
+     "peaks": [
+      {
+       "stroke": "rise",
+       "size": 0.4887676532368803,
+       "camAngle": 0.8200566229211781,
+       "signed": 0.4887676532368803
+      },
+      {
+       "stroke": "return",
+       "size": 0.2526802551420786,
+       "camAngle": 4.71238898038469,
+       "signed": 0.2526802551420786
+      }
+     ],
+     "lowDwellAngle": 0.25268025514207865,
+     "highDwellAngle": 0.1686537407148834
+    },
+    "-5": {
+     "startHeight": 0.03968626966596886,
+     "peaks": [
+      {
+       "stroke": "rise",
+       "size": 0.3923483034230485,
+       "camAngle": 0.8677486091266078,
+       "signed": 0.3923483034230485
+      },
+      {
+       "stroke": "return",
+       "size": 0.29749763540180063,
+       "camAngle": 4.003047853967603,
+       "signed": -0.29749763540180063
+      }
+     ],
+     "lowDwellAngle": 0.1253278311680654,
+     "highDwellAngle": 0.08357622216427285
+    },
+    "0": {
+     "startHeight": 0.04,
+     "peaks": [
+      {
+       "stroke": "rise",
+       "size": 0.29712251634710224,
+       "camAngle": 0.9129589373363771,
+       "signed": 0.29712251634710224
+      },
+      {
+       "stroke": "return",
+       "size": 0.3875966866551806,
+       "camAngle": 4.027669777382407,
+       "signed": -0.3875966866551806
+      }
+     ],
+     "lowDwellAngle": 0.0,
+     "highDwellAngle": 0.0
+    },
+    "5": {
+     "startHeight": 0.03968626966596886,
+     "peaks": [
+      {
+       "stroke": "rise",
+       "size": 0.20128015625735765,
+       "camAngle": 0.9570649262424717,
+       "signed": 0.20128015625735765
+      },
+      {
+       "stroke": "return",
+       "size": 0.4766466820183218,
+       "camAngle": 4.053321168708639,
+       "signed": -0.4766466820183218
+      }
+     ],
+     "lowDwellAngle": -0.1253278311680654,
+     "highDwellAngle": -0.08357622216427285
+    },
+    "10": {
+     "startHeight": 0.03872983346207417,
+     "peaks": [
+      {
+       "stroke": "rise",
+       "size": 0.25268025514207865,
+       "camAngle": 0.0,
+       "signed": -0.25268025514207865
+      },
+      {
+       "stroke": "return",
+       "size": 0.5663880390278658,
+       "camAngle": 4.0809084049276105,
+       "signed": -0.5663880390278658
+      }
+     ],
+     "lowDwellAngle": -0.25268025514207865,
+     "highDwellAngle": -0.1686537407148834
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L58-L62"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F10",
+   "title": "C03-P005: line 5 mm right",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.005,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "tangentPoint": [
+     0.0025000000000000005,
+     -0.004330127018922193
+    ],
+    "startHeight": 0.03968626966596886,
+    "stations": {
+     "0": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.04,
+      "pressureAngle": -0.1253278311680654,
+      "profilePoint": [
+       0.00375,
+       0.029764702249476645
+      ],
+      "profileRadius": 0.03
+     },
+     "30": {
+      "s": 0.0029289321881345244,
+      "slope": 0.010606601717798213,
+      "traceRadius": 0.04290752182387112,
+      "pressureAngle": 0.13081213333811462,
+      "profilePoint": [
+       0.02181008468288802,
+       0.025167387183120178
+      ],
+      "profileRadius": 0.03330281026429795
+     },
+     "60": {
+      "s": 0.009999999999999998,
+      "slope": 0.015000000000000003,
+      "traceRadius": 0.049937214513020016,
+      "pressureAngle": 0.19860953865678332,
+      "profilePoint": [
+       0.0380260940639427,
+       0.013902574952695111
+      ],
+      "profileRadius": 0.040487842867645146
+     },
+     "90": {
+      "s": 0.017071067811865476,
+      "slope": 0.010606601717798213,
+      "traceRadius": 0.0569771476784577,
+      "pressureAngle": 0.09846253924056508,
+      "profilePoint": [
+       0.04680577268593323,
+       -0.005983035193975447
+      ],
+      "profileRadius": 0.0471866195744048
+     },
+     "120": {
+      "s": 0.02,
+      "slope": 0.0,
+      "traceRadius": 0.05989533192694365,
+      "pressureAngle": -0.08357622216427285,
+      "profilePoint": [
+       0.04097719481891061,
+       -0.028467765154169152
+      ],
+      "profileRadius": 0.04989533192694364
+     },
+     "150": {
+      "s": 0.02,
+      "slope": 0.0,
+      "traceRadius": 0.05989533192694365,
+      "pressureAngle": -0.08357622216427285,
+      "profilePoint": [
+       0.021253409111916078,
+       -0.045142405221935224
+      ],
+      "profileRadius": 0.04989533192694365
+     },
+     "180": {
+      "s": 0.02,
+      "slope": 0.0,
+      "traceRadius": 0.05989533192694365,
+      "pressureAngle": -0.08357622216427285,
+      "profilePoint": [
+       -0.004165210403024612,
+       -0.049721174266085244
+      ],
+      "profileRadius": 0.04989533192694365
+     },
+     "210": {
+      "s": 0.014999999999999996,
+      "slope": -0.017320508075688777,
+      "traceRadius": 0.054914370523379996,
+      "pressureAngle": -0.3875172487215598,
+      "profilePoint": [
+       -0.02377137982127721,
+       -0.03873105614809216
+      ],
+      "profileRadius": 0.045444176843178634
+     },
+     "240": {
+      "s": 0.005000000000000007,
+      "slope": -0.01732050807568878,
+      "traceRadius": 0.04496512756191946,
+      "pressureAngle": -0.4632424493855441,
+      "profilePoint": [
+       -0.031217653632907204,
+       -0.01740981093723109
+      ],
+      "profileRadius": 0.03574413819375557
+     },
+     "270": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.04,
+      "pressureAngle": -0.1253278311680654,
+      "profilePoint": [
+       -0.029764702249476645,
+       0.0037499999999999942
+      ],
+      "profileRadius": 0.03
+     },
+     "300": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.04,
+      "pressureAngle": -0.1253278311680654,
+      "profilePoint": [
+       -0.023901988284126596,
+       0.01812994638892997
+      ],
+      "profileRadius": 0.03
+     },
+     "330": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.04,
+      "pressureAngle": -0.1253278311680654,
+      "profilePoint": [
+       -0.011634755860546693,
+       0.027651988284126593
+      ],
+      "profileRadius": 0.03
+     }
+    },
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.20128015625735765,
+      "camAngle": 0.9570649262424717,
+      "signed": 0.20128015625735765
+     },
+     {
+      "stroke": "return",
+      "size": 0.4766466820183218,
+      "camAngle": 4.053321168708639,
+      "signed": -0.4766466820183218
+     }
+    ],
+    "lowDwellAngle": -0.1253278311680654
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L61-L81"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F11",
+   "title": "C03-P003",
+   "inputs": {
+    "program": {
+     "lift": 0.03,
+     "laws": [
+      "uniform-acceleration",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.6179938779914944
+      ],
+      [
+       "top",
+       2.6179938779914944,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       5.235987755982989
+      ],
+      [
+       "bottom",
+       5.235987755982989,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.025,
+    "offset": 0.008,
+    "rollerRadius": 0.008
+   },
+   "expected": {
+    "primeRadius": 0.033,
+    "startHeight": 0.032015621187164243,
+    "stations": {
+     "0": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.033,
+      "pressureAngle": -0.24486385420562135,
+      "profilePoint": [
+       0.006060606060606061,
+       0.024254258475124427
+      ],
+      "profileRadius": 0.025
+     },
+     "30": {
+      "s": 0.0023999999999999994,
+      "slope": 0.00916732472209317,
+      "traceRadius": 0.03533319942629578,
+      "pressureAngle": 0.033905457361810165,
+      "profilePoint": [
+       0.02037317165868752,
+       0.018744985039171307
+      ],
+      "profileRadius": 0.027684663399671388
+     },
+     "60": {
+      "s": 0.009599999999999997,
+      "slope": 0.01833464944418634,
+      "traceRadius": 0.042377587552780226,
+      "pressureAngle": 0.24341176451750446,
+      "profilePoint": [
+       0.034280276926784765,
+       0.008327719634955448
+      ],
+      "profileRadius": 0.03527730574314703
+     },
+     "90": {
+      "s": 0.020399999999999998,
+      "slope": 0.018334649444186342,
+      "traceRadius": 0.05302261163349369,
+      "pressureAngle": 0.19467038595913808,
+      "profilePoint": [
+       0.04456672931175761,
+       -0.009547545258845725
+      ],
+      "profileRadius": 0.04557794403016861
+     },
+     "120": {
+      "s": 0.027599999999999996,
+      "slope": 0.009167324722093174,
+      "traceRadius": 0.06014999825046934,
+      "pressureAngle": 0.019578351197973343,
+      "profilePoint": [
+       0.04062345856712159,
+       -0.032872414553639026
+      ],
+      "profileRadius": 0.05225764082448559
+     },
+     "150": {
+      "s": 0.03,
+      "slope": 0.0,
+      "traceRadius": 0.06252949121198616,
+      "pressureAngle": -0.12829125774363834,
+      "profilePoint": [
+       0.020998871295050757,
+       -0.050324077896887184
+      ],
+      "profileRadius": 0.05452949121198616
+     },
+     "180": {
+      "s": 0.03,
+      "slope": 0.0,
+      "traceRadius": 0.06252949121198616,
+      "pressureAngle": -0.12829125774363834,
+      "profilePoint": [
+       -0.006976482956129789,
+       -0.054081365528256646
+      ],
+      "profileRadius": 0.05452949121198616
+     },
+     "210": {
+      "s": 0.02560660171779821,
+      "slope": -0.01590990257669732,
+      "traceRadius": 0.05817491360121801,
+      "pressureAngle": -0.3933210100231196,
+      "profilePoint": [
+       -0.029389460340277992,
+       -0.04103616563907454
+      ],
+      "profileRadius": 0.050474818171543076
+     },
+     "240": {
+      "s": 0.015,
+      "slope": -0.022499999999999996,
+      "traceRadius": 0.04769138953327872,
+      "pressureAngle": -0.5754752625365104,
+      "profilePoint": [
+       -0.03672748458846307,
+       -0.016994433139271372
+      ],
+      "profileRadius": 0.04046873956427303
+     },
+     "270": {
+      "s": 0.004393398282201795,
+      "slope": -0.015909902576697325,
+      "traceRadius": 0.03727756293966487,
+      "pressureAngle": -0.5810727371227132,
+      "profilePoint": [
+       -0.029722025204398754,
+       0.0036086325933378477
+      ],
+      "profileRadius": 0.029940290770876208
+     },
+     "300": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.033,
+      "pressureAngle": -0.24486385420562135,
+      "profilePoint": [
+       -0.01797450095910874,
+       0.017375768048376997
+      ],
+      "profileRadius": 0.025
+     },
+     "330": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.033,
+      "pressureAngle": -0.24486385420562135,
+      "profilePoint": [
+       -0.006878490426747446,
+       0.0240351070197148
+      ],
+      "profileRadius": 0.024999999999999998
+     }
+    },
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.30725675818166737,
+      "camAngle": 1.3089969389957472,
+      "signed": 0.30725675818166737
+     },
+     {
+      "stroke": "return",
+      "size": 0.6093798225767363,
+      "camAngle": 4.479143266374239,
+      "signed": -0.6093798225767363
+     }
+    ],
+    "lowDwellAngle": -0.24486385420562135,
+    "highDwellAngle": -0.12829125774363834
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L84-L101"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F12",
+   "title": "C03-P004: knife edge with a uniform-velocity rise",
+   "inputs": {
+    "program": {
+     "lift": 0.025,
+     "laws": [
+      "uniform-velocity",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.5707963267948966
+      ],
+      [
+       "top",
+       1.5707963267948966,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       5.235987755982989
+      ],
+      [
+       "bottom",
+       5.235987755982989,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "knife-edge",
+    "baseRadius": 0.02,
+    "offset": 0.0
+   },
+   "expected": {
+    "stations": {
+     "0": {
+      "s": 0.0,
+      "slope": 0.015915494309189534,
+      "traceRadius": 0.02,
+      "pressureAngle": 0.6721592337385544,
+      "profilePoint": [
+       0.0,
+       0.02
+      ],
+      "profileRadius": 0.02
+     },
+     "30": {
+      "s": 0.008333333333333333,
+      "slope": 0.015915494309189534,
+      "traceRadius": 0.028333333333333335,
+      "pressureAngle": 0.5117992707770516,
+      "profilePoint": [
+       0.014166666666666666,
+       0.024537386440559097
+      ],
+      "profileRadius": 0.028333333333333335
+     },
+     "60": {
+      "s": 0.016666666666666666,
+      "slope": 0.015915494309189534,
+      "traceRadius": 0.03666666666666667,
+      "pressureAngle": 0.4095185578811209,
+      "profilePoint": [
+       0.031754264805429415,
+       0.018333333333333337
+      ],
+      "profileRadius": 0.03666666666666667
+     },
+     "90": {
+      "s": 0.025,
+      "slope": 0.0,
+      "traceRadius": 0.045,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       0.045,
+       0.0
+      ],
+      "profileRadius": 0.045
+     },
+     "120": {
+      "s": 0.025,
+      "slope": 0.0,
+      "traceRadius": 0.045,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       0.03897114317029974,
+       -0.02249999999999999
+      ],
+      "profileRadius": 0.04499999999999999
+     },
+     "150": {
+      "s": 0.025,
+      "slope": 0.0,
+      "traceRadius": 0.045,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       0.022499999999999996,
+       -0.03897114317029974
+      ],
+      "profileRadius": 0.045
+     },
+     "180": {
+      "s": 0.025,
+      "slope": 0.0,
+      "traceRadius": 0.045,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       0.0,
+       -0.045
+      ],
+      "profileRadius": 0.045
+     },
+     "210": {
+      "s": 0.021338834764831845,
+      "slope": -0.013258252147247768,
+      "traceRadius": 0.04133883476483184,
+      "pressureAngle": -0.31035726777244027,
+      "profilePoint": [
+       -0.020669417382415924,
+       -0.03580048106919168
+      ],
+      "profileRadius": 0.04133883476483184
+     },
+     "240": {
+      "s": 0.0125,
+      "slope": -0.018749999999999996,
+      "traceRadius": 0.0325,
+      "pressureAngle": -0.5232783221319754,
+      "profilePoint": [
+       -0.028145825622994253,
+       -0.016250000000000014
+      ],
+      "profileRadius": 0.0325
+     },
+     "270": {
+      "s": 0.0036611652351681624,
+      "slope": -0.013258252147247773,
+      "traceRadius": 0.023661165235168164,
+      "pressureAngle": -0.5107456618876677,
+      "profilePoint": [
+       -0.023661165235168164,
+       0.0
+      ],
+      "profileRadius": 0.023661165235168164
+     },
+     "300": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.02,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       -0.017320508075688773,
+       0.010000000000000002
+      ],
+      "profileRadius": 0.02
+     },
+     "330": {
+      "s": 0.0,
+      "slope": 0.0,
+      "traceRadius": 0.02,
+      "pressureAngle": 0.0,
+      "profilePoint": [
+       -0.010000000000000009,
+       0.01732050807568877
+      ],
+      "profileRadius": 0.02
+     }
+    },
+    "angleAt0Before": 0.0,
+    "angleAt0After": 0.6721592337385544,
+    "angleAt90Before": 0.33994735911561624,
+    "angleAt90After": 0.0,
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.6721592337385544,
+      "camAngle": 0.0,
+      "signed": 0.6721592337385544
+     },
+     {
+      "stroke": "return",
+      "size": 0.5585993153435624,
+      "camAngle": 4.451984284586231,
+      "signed": -0.5585993153435624
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L102-L119"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F13",
+   "title": "C03-P006: flat face base 35",
+   "inputs": {
+    "program": {
+     "lift": 0.016,
+     "laws": [
+      "cycloidal",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.7453292519943295
+      ],
+      [
+       "top",
+       1.7453292519943295,
+       2.6179938779914944
+      ],
+      [
+       "return",
+       2.6179938779914944,
+       4.537856055185257
+      ],
+      [
+       "bottom",
+       4.537856055185257,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.035,
+    "offset": 0.0
+   },
+   "expected": {
+    "right": 0.018334649444186342,
+    "rightAt": 0.8726646259971822,
+    "left": -0.01309090909090909,
+    "leftAt": 3.5779249665883945,
+    "width": 0.03142555853509543,
+    "leastSPlusS2": -0.01856239141186472,
+    "leastRadius": 0.016437608588135283,
+    "verdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L120-L137"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F14",
+   "title": "C03-P007: flat face base 20, then 26",
+   "inputs": {
+    "program": {
+     "lift": 0.025,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.5707963267948966
+      ],
+      [
+       "top",
+       1.5707963267948966,
+       2.0943951023931953
+      ],
+      [
+       "return",
+       2.0943951023931953,
+       3.6651914291880923
+      ],
+      [
+       "bottom",
+       3.6651914291880923,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.02,
+    "offset": 0.0
+   },
+   "expected": {
+    "leastSPlusS2": -0.025,
+    "base20": {
+     "intervals": [
+      [
+       1.3096389158918722,
+       1.5707963267948966
+      ],
+      [
+       2.0943951023931953,
+       2.355552513296219
+      ]
+     ],
+     "leastTravelRate": -0.0050000000000000044
+    },
+    "base26": {
+     "intervals": [],
+     "leastTravelRate": 0.0010000000000000009
+    },
+    "heldOff": {
+     "80": 7.019112572550362e-05,
+     "85": 2.7615131715993946e-05,
+     "90": 8.428300593504162e-05,
+     "105": 0.0,
+     "120": 8.428300593504162e-05,
+     "125": 2.7615131715993946e-05,
+     "130": 7.019112572550362e-05
+    },
+    "heldOffFrom": 0.9272952180016123,
+    "heldOffTo": 1.6539463462531192,
+    "mirroredFrom": 2.0112450829349733,
+    "mirroredTo": 2.73789621118648,
+    "largestHeldOff": 0.00025,
+    "largestAt": 1.1197695149986342
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L138-L163",
+    "c03 L427-L437"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F15",
+   "title": "C03-P008: flat face base 25",
+   "inputs": {
+    "program": {
+     "lift": 0.012,
+     "laws": [
+      "uniform-acceleration",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.0471975511965976
+      ],
+      [
+       "top",
+       1.0471975511965976,
+       2.0943951023931953
+      ],
+      [
+       "return",
+       2.0943951023931953,
+       4.1887902047863905
+      ],
+      [
+       "bottom",
+       4.1887902047863905,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.025,
+    "offset": 0.0
+   },
+   "expected": {
+    "radiusAt30Before": 0.07477075133348993,
+    "radiusAt30After": -0.012770751333489927,
+    "radiusAt60Before": -0.006770751333489922,
+    "radiusAt60After": 0.037000000000000005,
+    "turnBack": {
+     "intervals": [
+      [
+       0.5235987755982988,
+       1.0471975511965976
+      ]
+     ],
+     "leastTravelRate": -0.012770751333489927
+    },
+    "baseMustExceed": 0.03777075133348993,
+    "heldOff": {
+     "35": 0.0007000547870227164,
+     "45": 0.0003753961917533355,
+     "55": 0.0009479051619617068
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L164-L195"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F16",
+   "title": "Flat face base 30 follows, base 20 comes to a point",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.02,
+    "offset": 0.0
+   },
+   "expected": {
+    "base30LeastRadius": 0.009999999999999998,
+    "base20LeastRadius": 0.0,
+    "base30Verdict": "follows",
+    "base20Verdict": "sharp-point"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L198-L203"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F17",
+   "title": "Flat face base 15 turns back",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.015,
+    "offset": 0.0
+   },
+   "expected": {
+    "leastRadius": -0.005000000000000001,
+    "turnBack": [
+     [
+      3.141592653589793,
+      3.4344354253183687
+     ]
+    ],
+    "heldOff": {
+     "180": 0.00010566059825692364,
+     "185": 4.0129783938969155e-05,
+     "190": 7.134514756820115e-05,
+     "195": 0.0001471498822730108,
+     "200": 0.00022879729631702234
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L204-L207"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F18",
+   "title": "Flat face base 19.999 and 20.001 mm",
+   "inputs": {
+    "program": "chapter",
+    "baseRadius": [
+     0.019999,
+     0.020001
+    ]
+   },
+   "expected": {
+    "19.999": {
+     "leastTravelRate": -1.000000000001e-06,
+     "turnsBack": true
+    },
+    "20.001": {
+     "leastTravelRate": 1.000000000001e-06,
+     "turnsBack": false
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L208-L209"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F19",
+   "title": "Roller with the return in 30 degrees, rollers of 10 and 8 mm",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       3.6651914291880923
+      ],
+      [
+       "bottom",
+       3.6651914291880923,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "roller10": {
+     "intervals": [
+      [
+       3.141592653589793,
+       3.1970624412969286
+      ]
+     ],
+     "leastTravelRate": -0.00999999999999994
+    },
+    "roller8": {
+     "intervals": [],
+     "leastTravelRate": 0.0003448275862069361
+    },
+    "heldOff10": {
+     "180": 4.4585951650216726e-05,
+     "182": 3.4641541706105505e-05,
+     "185": 0.0001500192542650547,
+     "190": 0.0
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L210-L216"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F20",
+   "title": "Flat face on the design-brief cam",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.1887902047863905
+      ],
+      [
+       "bottom",
+       4.1887902047863905,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "heldOffAt216": 0.0035410196624968485,
+    "turnBack": {
+     "intervals": [
+      [
+       3.141592653589793,
+       3.4906585039886595
+      ]
+     ],
+     "leastTravelRate": -0.04000000000000005
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L217-L219"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F21",
+   "title": "C03-P101",
+   "inputs": {
+    "program": {
+     "lift": 0.024,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       5.235987755982989
+      ],
+      [
+       "bottom",
+       5.235987755982989,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.025,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "radius": {
+     "60": 0.047,
+     "210": 0.05548528137423857,
+     "270": 0.03851471862576144
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L222-L225"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F22",
+   "title": "C03-P102",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.008,
+    "rollerRadius": 0.01,
+    "theta": 1.0471975511965976
+   },
+   "expected": {
+    "height": 0.049191835884530855,
+    "distance": 0.04983810507724604
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L226-L228"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F23",
+   "title": "C03-P103",
+   "inputs": {
+    "program": {
+     "lift": 0.018000000000000002,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.5707963267948966
+      ],
+      [
+       "top",
+       1.5707963267948966,
+       2.6179938779914944
+      ],
+      [
+       "return",
+       2.6179938779914944,
+       4.1887902047863905
+      ],
+      [
+       "bottom",
+       4.1887902047863905,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.025,
+    "offset": 0.0,
+    "rollerRadius": 0.012,
+    "theta": 0.7853981633974483
+   },
+   "expected": {
+    "A": 0.046000000000000006,
+    "B": 0.035098546568267594,
+    "C": 0.034,
+    "D": 0.025,
+    "answerRoller": "B",
+    "answerKnife": "A"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L229-L231"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F24",
+   "title": "C03-P104",
+   "inputs": {
+    "program": {
+     "lift": 0.018000000000000002,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.5707963267948966
+      ],
+      [
+       "top",
+       1.5707963267948966,
+       2.6179938779914944
+      ],
+      [
+       "return",
+       2.6179938779914944,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.028,
+    "offset": 0.0,
+    "rollerRadius": 0.012,
+    "theta": 0.7853981633974483
+   },
+   "expected": {
+    "distance": 0.037962143812070574,
+    "offStationLine": 0.10921530109800984,
+    "onStationLine": "no"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L232-L234"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F25",
+   "title": "C03-P105",
+   "inputs": {
+    "program": {
+     "lift": 0.015,
+     "laws": [
+      "cycloidal",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.7453292519943295
+      ],
+      [
+       "top",
+       1.7453292519943295,
+       2.443460952792061
+      ],
+      [
+       "return",
+       2.443460952792061,
+       4.537856055185257
+      ],
+      [
+       "bottom",
+       4.537856055185257,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.022,
+    "offset": 0.0,
+    "rollerRadius": 0.008
+   },
+   "expected": {
+    "at50": 0.4297894695702799,
+    "at25": 0.2674657539754958,
+    "peaks": [
+     {
+      "stroke": "rise",
+      "size": 0.4360830464300873,
+      "camAngle": 0.8011480720878448,
+      "signed": 0.4360830464300873
+     },
+     {
+      "stroke": "return",
+      "size": 0.2971225163471022,
+      "camAngle": 3.62489711784888,
+      "signed": -0.2971225163471022
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L235-L239"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F26",
+   "title": "C03-P106",
+   "inputs": {
+    "program": {
+     "lift": 0.015,
+     "laws": [
+      "cycloidal",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.7453292519943295
+      ],
+      [
+       "top",
+       1.7453292519943295,
+       2.443460952792061
+      ],
+      [
+       "return",
+       2.443460952792061,
+       4.537856055185257
+      ],
+      [
+       "bottom",
+       4.537856055185257,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.022,
+    "offset": 0.006,
+    "rollerRadius": 0.008,
+    "theta": 3.490658503988659
+   },
+   "expected": {
+    "sizeAt200": 0.43735823681038566,
+    "lowDwell": 0.2013579207903308,
+    "inLineAt200": 0.29145679447786704,
+    "effect": "larger"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L240-L247"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F27",
+   "title": "C03-P107",
+   "inputs": {
+    "program": {
+     "lift": 0.022,
+     "laws": [
+      "simple-harmonic",
+      "cycloidal"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       1.9198621771937625
+      ],
+      [
+       "top",
+       1.9198621771937625,
+       2.792526803190927
+      ],
+      [
+       "return",
+       2.792526803190927,
+       4.1887902047863905
+      ],
+      [
+       "bottom",
+       4.1887902047863905,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.055,
+    "offset": 0.0
+   },
+   "expected": {
+    "right": 0.017999999999999995,
+    "left": 0.03151267873219528,
+    "width": 0.049512678732195274,
+    "leastRadius": 0.004006984813581242,
+    "leastAt": 3.1534608925033543,
+    "base40": {
+     "intervals": [
+      [
+       3.025006907008386,
+       3.2826241404410146
+      ]
+     ],
+     "leastTravelRate": -0.010993015186418757
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L248-L258"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F28",
+   "title": "C03-P108",
+   "inputs": {
+    "program": {
+     "lift": 0.018000000000000002,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       2.6179938779914944
+      ],
+      [
+       "return",
+       2.6179938779914944,
+       3.6651914291880923
+      ],
+      [
+       "bottom",
+       3.6651914291880923,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.025,
+    "offset": 0.0,
+    "theta": 2.6179938779914944
+   },
+   "expected": {
+    "radiusAfter150": -0.037999999999999985,
+    "turnBack": [
+     [
+      2.6179938779914944,
+      2.9776559554013113
+     ]
+    ],
+    "baseMustExceed": 0.06299999999999999,
+    "verdict": "turns-back"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L259-L263"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F29",
+   "title": "Roller cam is one roller radius from the pitch curve at every degree",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "largestErrorBelow_m": 1e-12
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L267"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F30",
+   "title": "Seam: the profile at 0 and 360 degrees",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01,
+    "theta": [
+     0.0,
+     6.283185307179586
+    ]
+   },
+   "expected": {
+    "profileAt0": [
+     0.0,
+     0.03
+    ],
+    "profileAt360": [
+     0.0,
+     0.03
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L268"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F31",
+   "title": "Dwell pressure angle with the line 5 mm either side",
+   "inputs": {
+    "program": "chapter",
+    "offset": [
+     0.005,
+     -0.005
+    ]
+   },
+   "expected": {
+    "lowDwell": [
+     -0.1253278311680654,
+     0.1253278311680654
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L269-L270"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F32",
+   "title": "Preset joins: travel rate on each side",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "0": {
+     "travelRateBefore": 0.03,
+     "travelRateAfter": 0.035625000000000004
+    },
+    "120": {
+     "travelRateBefore": 0.04625,
+     "travelRateAfter": 0.049999999999999996
+    },
+    "180": {
+     "travelRateBefore": 0.049999999999999996,
+     "travelRateAfter": 0.043333333333333335
+    },
+    "270": {
+     "travelRateBefore": 0.04,
+     "travelRateAfter": 0.03
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L271-L274"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F33",
+   "title": "Flat face base 30 joins: cam radius on each side",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "flat-face",
+    "baseRadius": 0.03,
+    "offset": 0.0
+   },
+   "expected": {
+    "0": {
+     "radiusBefore": 0.03,
+     "radiusAfter": 0.052500000000000005
+    },
+    "120": {
+     "radiusBefore": 0.027499999999999997,
+     "radiusAfter": 0.05
+    },
+    "180": {
+     "radiusBefore": 0.05,
+     "radiusAfter": 0.010000000000000002
+    },
+    "270": {
+     "radiusBefore": 0.07,
+     "radiusAfter": 0.03
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L275-L278"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F34",
+   "title": "Invalid and boundary inputs",
+   "inputs": {
+    "cases": 17
+   },
+   "expected": {
+    "cases": [
+     {
+      "label": "preset",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "valid"
+     },
+     {
+      "label": "knife edge with a roller radius",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "knife-edge",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "unknown-key"
+     },
+     {
+      "label": "follower 'mushroom'",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "mushroom",
+       "baseRadius": 0.03,
+       "offset": 0.0
+      },
+      "code": "unknown-follower"
+     },
+     {
+      "label": "base 4 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.004,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "base-range"
+     },
+     {
+      "label": "base 5 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.005,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "valid"
+     },
+     {
+      "label": "base 201 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.201,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "base-range"
+     },
+     {
+      "label": "roller 0.5 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.0005,
+       "offset": 0.0
+      },
+      "code": "roller-range"
+     },
+     {
+      "label": "roller 1 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.001,
+       "offset": 0.0
+      },
+      "code": "valid"
+     },
+     {
+      "label": "offset 39.999 mm (prime 40)",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": 0.039999
+      },
+      "code": "valid"
+     },
+     {
+      "label": "offset 40 mm (prime 40)",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": 0.04
+      },
+      "code": "offset-too-large"
+     },
+     {
+      "label": "offset -40 mm",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": -0.04
+      },
+      "code": "offset-too-large"
+     },
+     {
+      "label": "offset NaN",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": "NaN"
+      },
+      "code": "not-a-number"
+     },
+     {
+      "label": "roller with a uniform-velocity rise",
+      "inputs": {
+       "program": [
+        "uniform-velocity",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "rollerRadius": 0.01,
+       "offset": 0.0
+      },
+      "code": "unsupported velocity-step-needs-knife-edge"
+     },
+     {
+      "label": "knife edge with a uniform-velocity rise",
+      "inputs": {
+       "program": [
+        "uniform-velocity",
+        "simple-harmonic"
+       ],
+       "follower": "knife-edge",
+       "baseRadius": 0.02,
+       "offset": 0.0
+      },
+      "code": "valid"
+     },
+     {
+      "label": "flat face, offset 50 mm (larger than base)",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "flat-face",
+       "baseRadius": 0.03,
+       "offset": 0.05
+      },
+      "code": "valid"
+     },
+     {
+      "label": "flat face with a uniform-velocity rise",
+      "inputs": {
+       "program": [
+        "uniform-velocity",
+        "simple-harmonic"
+       ],
+       "follower": "flat-face",
+       "baseRadius": 0.03,
+       "offset": 0.05
+      },
+      "code": "unsupported velocity-step-needs-knife-edge"
+     },
+     {
+      "label": "roller without a roller radius",
+      "inputs": {
+       "program": [
+        "simple-harmonic",
+        "simple-harmonic"
+       ],
+       "follower": "roller",
+       "baseRadius": 0.03,
+       "offset": 0.0
+      },
+      "code": "missing-key"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L281-L297"
+   ],
+   "checkedOnCitedLines": false
+  },
+  {
+   "id": "C03-F35",
+   "title": "Domain extremes",
+   "inputs": {
+    "slow": "lift 100, rise 10 SHM, return 340 CYC, knife base 5, line 4.9 right",
+    "fast": "lift 1, rise 340 CYC, return 10 P345, roller base 200, roller 100"
+   },
+   "expected": {
+    "knifeRisePeak": 1.559345663047894,
+    "knifeReturnPeak": 1.386211692241068,
+    "rollerLeastTravelRate": 0.1379797373367117
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L298-L300"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F36",
+   "title": "Drawing chord error of the preset roller cam at 1 degree",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "largestError": 2.749850200467711e-06
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L55"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F37",
+   "title": "Frame: inversion and start height",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.005,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "startHeight": 0.03968626966596886
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L6-L7"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F38",
+   "title": "Two-method agreement and chapter digits",
+   "inputs": {},
+   "expected": {
+    "chapterValuesMatched": 249,
+    "chapterValuesChecked": 249
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L302-L317"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F39",
+   "title": "Smallest convex radius of the pitch curve",
+   "inputs": {
+    "cases": "see c03 L318 to L355"
+   },
+   "expected": {
+    "preset": {
+     "radius": 0.036000000000000004,
+     "camAngle": 3.141592653589793,
+     "camRadiusThere": 0.026000000000000002
+    },
+    "brief": {
+     "radius": 0.02399999999999999,
+     "camAngle": 3.141592653589793,
+     "camRadiusThere": 0.01399999999999999
+    },
+    "P003": {
+     "radius": 0.033,
+     "camAngle": 5.235987755982989,
+     "camRadiusThere": 0.025
+    },
+    "cycloidalKnife": {
+     "radius": 0.031610820401744205,
+     "camAngle": 3.556945905799118,
+     "camRadiusThere": 0.031610820401744205
+    }
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L318-L355"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F40",
+   "title": "Preset roller cam at every whole degree, cam frame",
+   "inputs": {
+    "program": {
+     "lift": 0.02,
+     "laws": [
+      "simple-harmonic",
+      "simple-harmonic"
+     ],
+     "segments": [
+      [
+       "rise",
+       0.0,
+       2.0943951023931953
+      ],
+      [
+       "top",
+       2.0943951023931953,
+       3.141592653589793
+      ],
+      [
+       "return",
+       3.141592653589793,
+       4.71238898038469
+      ],
+      [
+       "bottom",
+       4.71238898038469,
+       6.283185307179586
+      ]
+     ]
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "offset": 0.0,
+    "rollerRadius": 0.01
+   },
+   "expected": {
+    "points": [
+     [
+      0.0,
+      0.03
+     ],
+     [
+      0.0006217758752876586,
+      0.029997625735494044
+     ],
+     [
+      0.0012435657109261505,
+      0.029990498257978268
+     ],
+     [
+      0.0018653833902248262,
+      0.02997860352801953
+     ],
+     [
+      0.0024872426384408867,
+      0.029961918188355894
+     ],
+     [
+      0.003109156933929334,
+      0.029940409626325888
+     ],
+     [
+      0.003731139407778091,
+      0.029914036060756818
+     ],
+     [
+      0.004353202728537101,
+      0.029882746652819692
+     ],
+     [
+      0.004975358969014944,
+      0.02984648164024504
+     ],
+     [
+      0.005597619452550267,
+      0.029805172494199415
+     ],
+     [
+      0.006219994576654932,
+      0.029758742098048897
+     ],
+     [
+      0.006842493612456695,
+      0.029707104947183764
+     ],
+     [
+      0.007465124478926183,
+      0.02965016736904913
+     ],
+     [
+      0.008087893491440923,
+      0.02958782776251753
+     ],
+     [
+      0.008710805084803,
+      0.029519976855749877
+     ],
+     [
+      0.009333861511373484,
+      0.029446497981719142
+     ],
+     [
+      0.009957062515503087,
+      0.029367267370611547
+     ],
+     [
+      0.010580404985914643,
+      0.02928215445837192
+     ],
+     [
+      0.011203882588119943,
+      0.029191022210717035
+     ],
+     [
+      0.011827485379325233,
+      0.029093727462001513
+     ],
+     [
+      0.012451199408591195,
+      0.028990121268380242
+     ],
+     [
+      0.013075006305263443,
+      0.028880049274767037
+     ],
+     [
+      0.01369888285887653,
+      0.02876335209513803
+     ],
+     [
+      0.014322800593860851,
+      0.028639865705767736
+     ],
+     [
+      0.01494672534244969,
+      0.028509421851014998
+     ],
+     [
+      0.01557061681919691,
+      0.02837184846129259
+     ],
+     [
+      0.01619442820047968,
+      0.028226970082858925
+     ],
+     [
+      0.016818105712280103,
+      0.028074608319061944
+     ],
+     [
+      0.017441588229421004,
+      0.027914582282645255
+     ],
+     [
+      0.01806480688927988,
+      0.02774670905869472
+     ],
+     [
+      0.018687684722827752,
+      0.02757080417776233
+     ],
+     [
+      0.019310136305641122,
+      0.027386682098653588
+     ],
+     [
+      0.019932067431321886,
+      0.02719415670030726
+     ],
+     [
+      0.020553374809536056,
+      0.026993041782133353
+     ],
+     [
+      0.02117394579065186,
+      0.02678315157210843
+     ],
+     [
+      0.02179365811872605,
+      0.026564301241858854
+     ],
+     [
+      0.02241237971435605,
+      0.02633630742789303
+     ],
+     [
+      0.023029968488688605,
+      0.02609898875807576
+     ],
+     [
+      0.02364627218965526,
+      0.025852166382371988
+     ],
+     [
+      0.024261128281292017,
+      0.02559566450682487
+     ],
+     [
+      0.024874363856797557,
+      0.025329310929675383
+     ],
+     [
+      0.025485795585791463,
+      0.02505293757847856
+     ],
+     [
+      0.02609522969605214,
+      0.024766381047025065
+     ],
+     [
+      0.026702461989843548,
+      0.02446948313083717
+     ],
+     [
+      0.02730727789478074,
+      0.02416209135997569
+     ],
+     [
+      0.027909452549036432,
+      0.02384405952786851
+     ],
+     [
+      0.028508750920554153,
+      0.023515248214853596
+     ],
+     [
+      0.029104927959807375,
+      0.02317552530511767
+     ],
+     [
+      0.02969772878552828,
+      0.022824766495708373
+     ],
+     [
+      0.030286888902723574,
+      0.0224628557963003
+     ],
+     [
+      0.03087213445219832,
+      0.022089686018405604
+     ],
+     [
+      0.03145318249071965,
+      0.021705159252735036
+     ],
+     [
+      0.03202974130087306,
+      0.02130918733343882
+     ],
+     [
+      0.03260151072959046,
+      0.020901692287983404
+     ],
+     [
+      0.03316818255426411,
+      0.02048260677145436
+     ],
+     [
+      0.033729440875301414,
+      0.02005187448411344
+     ],
+     [
+      0.03428496253392249,
+      0.019609450571080735
+     ],
+     [
+      0.03483441755395561,
+      0.01915530200305987
+     ],
+     [
+      0.03537746960634326,
+      0.018689407937074867
+     ],
+     [
+      0.0359137764950354,
+      0.018211760056241394
+     ],
+     [
+      0.0364429906629137,
+      0.01772236288765226
+     ],
+     [
+      0.03696475971636356,
+      0.01722123409751691
+     ],
+     [
+      0.0374787269670868,
+      0.01670840476275665
+     ],
+     [
+      0.03798453198972883,
+      0.016183919618321458
+     ],
+     [
+      0.03848181119387833,
+      0.01564783727955999
+     ],
+     [
+      0.03897019840898591,
+      0.015100230439041391
+     ],
+     [
+      0.039449325480739705,
+      0.01454118603729577
+     ],
+     [
+      0.03991882287743088,
+      0.01397080540700889
+     ],
+     [
+      0.040378320304840884,
+      0.013389204390276188
+     ],
+     [
+      0.04082744732818363,
+      0.012796513428590756
+     ],
+     [
+      0.04126583399964064,
+      0.012192877625309448
+     ],
+     [
+      0.041693111490035274,
+      0.011578456780410903
+     ],
+     [
+      0.04210891272320272,
+      0.010953425397427835
+     ],
+     [
+      0.04251287301162645,
+      0.010317972662504362
+     ],
+     [
+      0.042904630691928104,
+      0.009672302395596414
+     ],
+     [
+      0.04328382775881724,
+      0.009016632973899513
+     ],
+     [
+      0.04365011049612928,
+      0.008351197227653134
+     ],
+     [
+      0.0440031301036042,
+      0.0076762423085344495
+     ],
+     [
+      0.04434254331808581,
+      0.006992029530916218
+     ],
+     [
+      0.044668013027850374,
+      0.00629883418632359
+     ],
+     [
+      0.04497920887880502,
+      0.005596945331483182
+     ],
+     [
+      0.04527580787133,
+      0.004886665550413617
+     ],
+     [
+      0.04555749494657458,
+      0.004168310691061139
+     ],
+     [
+      0.045823963561053546,
+      0.0034422095770355785
+     ],
+     [
+      0.04607491624843112,
+      0.0027087036950513587
+     ],
+     [
+      0.0463100651674196,
+      0.001968146858725354
+     ],
+     [
+      0.04652913263476266,
+      0.0012209048494277214
+     ],
+     [
+      0.04673185164231666,
+      0.00046735503492384596
+     ],
+     [
+      0.046917966357288704,
+      -0.0002921140334154245
+     ],
+     [
+      0.047087232604735595,
+      -0.0010571030440212265
+     ],
+     [
+      0.04723941833147498,
+      -0.0018272023683043664
+     ],
+     [
+      0.0473743040506073,
+      -0.00260199252272427
+     ],
+     [
+      0.047491683265895535,
+      -0.003381044648842085
+     ],
+     [
+      0.04759136287529739,
+      -0.0041639210104249934
+     ],
+     [
+      0.047673163552994814,
+      -0.004950175506645808
+     ],
+     [
+      0.04773692010931271,
+      -0.005739354200401525
+     ],
+     [
+      0.04778248182796902,
+      -0.006530995860756685
+     ],
+     [
+      0.04780971278014629,
+      -0.007324632518502103
+     ],
+     [
+      0.04781849211492308,
+      -0.008119790033806761
+     ],
+     [
+      0.04780871432565175,
+      -0.008915988674929974
+     ],
+     [
+      0.04778028949191636,
+      -0.009712743706953055
+     ],
+     [
+      0.04773314349675107,
+      -0.010509565989483423
+     ],
+     [
+      0.04766721821884533,
+      -0.011305962582280216
+     ],
+     [
+      0.047582471699507446,
+      -0.012101437357748528
+     ],
+     [
+      0.04747887828420199,
+      -0.012895491619249104
+     ],
+     [
+      0.047356428738520175,
+      -0.013687624724172015
+     ],
+     [
+      0.047215130338484027,
+      -0.014477334710725848
+     ],
+     [
+      0.04705500693512703,
+      -0.01526411892739869
+     ],
+     [
+      0.0468760989933333,
+      -0.0160474746640529
+     ],
+     [
+      0.046678463604957136,
+      -0.016826899783623277
+     ],
+     [
+      0.04646217447628214,
+      -0.017601893353396087
+     ],
+     [
+      0.046227321889916434,
+      -0.01837195627485595
+     ],
+     [
+      0.04597401264125621,
+      -0.019136591911097785
+     ],
+     [
+      0.04570236994968483,
+      -0.019895306710811873
+     ],
+     [
+      0.04541253334470844,
+      -0.020647610827861932
+     ],
+     [
+      0.04510465852726231,
+      -0.021393018735488302
+     ],
+     [
+      0.04477891720645409,
+      -0.022131049834181273
+     ],
+     [
+      0.044435496912041954,
+      -0.022861229052282866
+     ],
+     [
+      0.04407460078297558,
+      -0.02358308743838945
+     ],
+     [
+      0.04369644733235886,
+      -0.02429616274464122
+     ],
+     [
+      0.04330127018922193,
+      -0.024999999999999988
+     ],
+     [
+      0.042858365035105615,
+      -0.02575190374550271
+     ],
+     [
+      0.0424024048078213,
+      -0.02649596321166024
+     ],
+     [
+      0.0419335283972712,
+      -0.02723195175075135
+     ],
+     [
+      0.041451878627752084,
+      -0.027959645173537332
+     ],
+     [
+      0.04095760221444958,
+      -0.028678821817552307
+     ],
+     [
+      0.04045084971874737,
+      -0.02938926261462365
+     ],
+     [
+      0.03993177550236463,
+      -0.030090751157602416
+     ],
+     [
+      0.0394005376803361,
+      -0.030783073766282913
+     ],
+     [
+      0.038857298072848545,
+      -0.03146601955249186
+     ],
+     [
+      0.038302222155948897,
+      -0.03213938048432696
+     ],
+     [
+      0.037735479011138606,
+      -0.03280295144952536
+     ],
+     [
+      0.03715724127386971,
+      -0.033456530317942906
+     ],
+     [
+      0.03656768508095853,
+      -0.03409991800312492
+     ],
+     [
+      0.03596699001693255,
+      -0.034732918522949865
+     ],
+     [
+      0.035355339059327376,
+      -0.03535533905932737
+     ],
+     [
+      0.03473291852294985,
+      -0.035966990016932564
+     ],
+     [
+      0.034099918003124924,
+      -0.03656768508095852
+     ],
+     [
+      0.03345653031794291,
+      -0.037157241273869705
+     ],
+     [
+      0.03280295144952536,
+      -0.0377354790111386
+     ],
+     [
+      0.03213938048432697,
+      -0.03830222215594889
+     ],
+     [
+      0.03146601955249187,
+      -0.038857298072848545
+     ],
+     [
+      0.030783073766282917,
+      -0.03940053768033609
+     ],
+     [
+      0.030090751157602406,
+      -0.039931775502364646
+     ],
+     [
+      0.02938926261462366,
+      -0.040450849718747364
+     ],
+     [
+      0.028678821817552293,
+      -0.04095760221444959
+     ],
+     [
+      0.027959645173537342,
+      -0.04145187862775208
+     ],
+     [
+      0.027231951750751365,
+      -0.04193352839727119
+     ],
+     [
+      0.026495963211660242,
+      -0.042402404807821294
+     ],
+     [
+      0.025751903745502718,
+      -0.04285836503510561
+     ],
+     [
+      0.024999999999999994,
+      -0.04330127018922193
+     ],
+     [
+      0.024240481012316857,
+      -0.04373098535696978
+     ],
+     [
+      0.023473578139294533,
+      -0.04414737964294634
+     ],
+     [
+      0.022699524986977342,
+      -0.04455032620941839
+     ],
+     [
+      0.021918557339453863,
+      -0.04493970231495835
+     ],
+     [
+      0.021130913087034974,
+      -0.04531538935183249
+     ],
+     [
+      0.02033683215379002,
+      -0.045677272882130034
+     ],
+     [
+      0.019536556424463686,
+      -0.046025242672622015
+     ],
+     [
+      0.01873032967079561,
+      -0.04635919272833936
+     ],
+     [
+      0.017918397477265008,
+      -0.046679021324860084
+     ],
+     [
+      0.017101007166283443,
+      -0.04698463103929541
+     ],
+     [
+      0.016278407722857827,
+      -0.04727592877996584
+     ],
+     [
+      0.015450849718747373,
+      -0.04755282581475767
+     ],
+     [
+      0.014618585236136829,
+      -0.04781523779815177
+     ],
+     [
+      0.01378186779084996,
+      -0.04806308479691594
+     ],
+     [
+      0.012940952255126049,
+      -0.048296291314453406
+     ],
+     [
+      0.012096094779983385,
+      -0.04851478631379982
+     ],
+     [
+      0.011247552717193259,
+      -0.04871850323926175
+     ],
+     [
+      0.010395584540887966,
+      -0.04890738003669028
+     ],
+     [
+      0.009540449768827248,
+      -0.049081359172383196
+     ],
+     [
+      0.008682408883346513,
+      -0.049240387650610395
+     ],
+     [
+      0.007821723252011548,
+      -0.04938441702975688
+     ],
+     [
+      0.006958655048003266,
+      -0.04951340343707852
+     ],
+     [
+      0.006093467170257377,
+      -0.04962730758206609
+     ],
+     [
+      0.005226423163382686,
+      -0.04972609476841366
+     ],
+     [
+      0.004357787137382909,
+      -0.049809734904587274
+     ],
+     [
+      0.003487823687206276,
+      -0.04987820251299121
+     ],
+     [
+      0.00261679781214719,
+      -0.049931476737728686
+     ],
+     [
+      0.001744974835125057,
+      -0.049969541350954785
+     ],
+     [
+      0.0008726203218641719,
+      -0.04999238475781956
+     ],
+     [
+      0.0,
+      -0.049999999999999996
+     ],
+     [
+      -0.0007562079407321586,
+      -0.04998900091025106
+     ],
+     [
+      -0.0015118076383347227,
+      -0.04995601544490054
+     ],
+     [
+      -0.0022661916886389196,
+      -0.04990107900790615
+     ],
+     [
+      -0.0030187543683947494,
+      -0.04982425057977414
+     ],
+     [
+      -0.00376889248312324,
+      -0.04972561267731506
+     ],
+     [
+      -0.004516006223562881,
+      -0.04960527129511036
+     ],
+     [
+      -0.00525950003311916,
+      -0.04946335582656169
+     ],
+     [
+      -0.005998783488351373,
+      -0.04930001896187512
+     ],
+     [
+      -0.006733272194077397,
+      -0.04911543655987585
+     ],
+     [
+      -0.007462388694160288,
+      -0.04890980749016535
+     ],
+     [
+      -0.008185563398467986,
+      -0.048683353441832375
+     ],
+     [
+      -0.008902235525887009,
+      -0.04843631869471547
+     ],
+     [
+      -0.009611854062632014,
+      -0.048168969849095286
+     ],
+     [
+      -0.01031387873444444,
+      -0.0478815955096685
+     ],
+     [
+      -0.011007780990624607,
+      -0.04757450591972504
+     ],
+     [
+      -0.011693044997210182,
+      -0.047248032541610266
+     ],
+     [
+      -0.012369168636010439,
+      -0.04690252757980365
+     ],
+     [
+      -0.013035664505641593,
+      -0.04653836344327588
+     ],
+     [
+      -0.013692060920197237,
+      -0.04615593214419185
+     ],
+     [
+      -0.014337902900733758,
+      -0.04575564463049879
+     ],
+     [
+      -0.01497275315436613,
+      -0.045337930050465894
+     ],
+     [
+      -0.015596193035455569,
+      -0.04490323494781659
+     ],
+     [
+      -0.016207823483135517,
+      -0.04445202238670335
+     ],
+     [
+      -0.01680726592926494,
+      -0.043984771006410975
+     ],
+     [
+      -0.017394163170821788,
+      -0.04350197400632322
+     ],
+     [
+      -0.01796818020075229,
+      -0.043004138062343
+     ],
+     [
+      -0.01852900499137178,
+      -0.04249178217660736
+     ],
+     [
+      -0.019076349224568256,
+      -0.0419654364629761
+     ],
+     [
+      -0.019609948963284354,
+      -0.041425640871391875
+     ],
+     [
+      -0.020129565259044982,
+      -0.04087294385480038
+     ],
+     [
+      -0.02063498469064805,
+      -0.04030790098288013
+     ],
+     [
+      -0.021126019829541452,
+      -0.03973107350735396
+     ],
+     [
+      -0.021602509627862174,
+      -0.03914302688413962
+     ],
+     [
+      -0.022064319725608534,
+      -0.038544329258039224
+     ],
+     [
+      -0.022511342673947214,
+      -0.03793554991606825
+     ],
+     [
+      -0.02294349807221579,
+      -0.037317257715882485
+     ],
+     [
+      -0.02336073261676556,
+      -0.03669001949607782
+     ],
+     [
+      -0.023763020060389176,
+      -0.036054398475414036
+     ],
+     [
+      -0.02415036108169113,
+      -0.03541095264825182
+     ],
+     [
+      -0.024522783064378603,
+      -0.03476023318369659
+     ],
+     [
+      -0.024880339787072433,
+      -0.034102782836113954
+     ],
+     [
+      -0.025223111024857157,
+      -0.033439134374827525
+     ],
+     [
+      -0.025551202064402066,
+      -0.0327698090409301
+     ],
+     [
+      -0.025864743135086302,
+      -0.03209531503924173
+     ],
+     [
+      -0.026163888759146797,
+      -0.03141614607353571
+     ],
+     [
+      -0.02644881702443392,
+      -0.030732779933228843
+     ],
+     [
+      -0.026719728783900592,
+      -0.030045677139802874
+     ],
+     [
+      -0.02697684678646222,
+      -0.029355279661288085
+     ],
+     [
+      -0.02722041474434072,
+      -0.02866200970320547
+     ],
+     [
+      -0.027450696342440316,
+      -0.02796626858442696
+     ],
+     [
+      -0.027667974195687978,
+      -0.027268435706478796
+     ],
+     [
+      -0.02787254876059951,
+      -0.02656886762487563
+     ],
+     [
+      -0.028064737207593136,
+      -0.025867897231131927
+     ],
+     [
+      -0.028244872260756518,
+      -0.025165833054143
+     ],
+     [
+      -0.02841330101186619,
+      -0.024462958689655735
+     ],
+     [
+      -0.02857038371544979,
+      -0.023759532366539264
+     ],
+     [
+      -0.028716492571554154,
+      -0.023055786658507646
+     ],
+     [
+      -0.028852010502622618,
+      -0.022351928349810854
+     ],
+     [
+      -0.028977329930476862,
+      -0.021648138463175804
+     ],
+     [
+      -0.029092851558827112,
+      -0.02094457245790438
+     ],
+     [
+      -0.029198983165986264,
+      -0.02024136060548595
+     ],
+     [
+      -0.029296138411528446,
+      -0.01953860854930816
+     ],
+     [
+      -0.029384735659504516,
+      -0.018836398053998678
+     ],
+     [
+      -0.029465196819507697,
+      -0.018134787948548503
+     ],
+     [
+      -0.029537946205382214,
+      -0.01743381526558959
+     ],
+     [
+      -0.029603409409710246,
+      -0.016733496576971468
+     ],
+     [
+      -0.029662012190433143,
+      -0.016033829523042793
+     ],
+     [
+      -0.029714179364119832,
+      -0.015334794529754205
+     ],
+     [
+      -0.029760333698560903,
+      -0.014636356703823067
+     ],
+     [
+      -0.029800894795639524,
+      -0.01393846789173962
+     ],
+     [
+      -0.029836277953926234,
+      -0.01324106888337381
+     ],
+     [
+      -0.029866892999300478,
+      -0.012544091735435525
+     ],
+     [
+      -0.029893143071269366,
+      -0.01184746218417718
+     ],
+     [
+      -0.029915423352689225,
+      -0.011151102110688958
+     ],
+     [
+      -0.02993411973145377,
+      -0.010454932016183133
+     ],
+     [
+      -0.02994960738452546,
+      -0.009758873459110796
+     ],
+     [
+      -0.029962249277552897,
+      -0.00906285140119055
+     ],
+     [
+      -0.029972394577278436,
+      -0.008366796405879643
+     ],
+     [
+      -0.02998037697896151,
+      -0.007670646630944219
+     ],
+     [
+      -0.02998651295700162,
+      -0.006974349557032477
+     ],
+     [
+      -0.029991099953610083,
+      -0.006277863396920862
+     ],
+     [
+      -0.02999441452742002,
+      -0.005581158135693923
+     ],
+     [
+      -0.02999671049090923,
+      -0.004884216160683842
+     ],
+     [
+      -0.029998217071937536,
+      -0.004187032451504214
+     ],
+     [
+      -0.02999913714002763,
+      -0.0034896143146961457
+     ],
+     [
+      -0.029999645541716167,
+      -0.0027919806638601954
+     ],
+     [
+      -0.029999887590903614,
+      -0.002094160863925146
+     ],
+     [
+      -0.029999977759295294,
+      -0.0013961931764620932
+     ],
+     [
+      -0.029999998608582434,
+      -0.0006981228606002734
+     ],
+     [
+      -0.03,
+      0.0
+     ],
+     [
+      -0.029995430854691738,
+      0.0005235721931184939
+     ],
+     [
+      -0.02998172481057287,
+      0.0010469849010750383
+     ],
+     [
+      -0.029958886042637214,
+      0.0015700786872883184
+     ],
+     [
+      -0.02992692150779473,
+      0.0020926942123237566
+     ],
+     [
+      -0.029885840942752366,
+      0.0026146722824297365
+     ],
+     [
+      -0.0298356568610482,
+      0.0031358538980295896
+     ],
+     [
+      -0.029776384549239657,
+      0.0036560803021544303
+     ],
+     [
+      -0.02970804206224711,
+      0.004175193028801964
+     ],
+     [
+      -0.029630650217854132,
+      0.00469303395120692
+     ],
+     [
+      -0.029544232590366242,
+      0.005209445330007899
+     ],
+     [
+      -0.029448815503429916,
+      0.005724269861296353
+     ],
+     [
+      -0.029344428022014167,
+      0.006237350724532783
+     ],
+     [
+      -0.029231101943557058,
+      0.006748531630315947
+     ],
+     [
+      -0.029108871788279898,
+      0.007257656867990022
+     ],
+     [
+      -0.028977774788672053,
+      0.007764571353075608
+     ],
+     [
+      -0.02883785087814956,
+      0.00826912067450998
+     ],
+     [
+      -0.028689142678891062,
+      0.008771151141682101
+     ],
+     [
+      -0.02853169548885461,
+      0.009270509831248417
+     ],
+     [
+      -0.028365557267979506,
+      0.009767044633714689
+     ],
+     [
+      -0.02819077862357725,
+      0.01026060429977007
+     ],
+     [
+      -0.028007412794916052,
+      0.010751038486359011
+     ],
+     [
+      -0.027815515637003622,
+      0.011238197802477359
+     ],
+     [
+      -0.027615145603573213,
+      0.011721933854678204
+     ],
+     [
+      -0.027406363729278033,
+      0.012202099292273992
+     ],
+     [
+      -0.027189233611099494,
+      0.012678547852220988
+     ],
+     [
+      -0.02696382138897501,
+      0.013151134403672321
+     ],
+     [
+      -0.02673019572565104,
+      0.013619714992186399
+     ],
+     [
+      -0.02648842778576781,
+      0.014084146883576712
+     ],
+     [
+      -0.02623859121418187,
+      0.014544288607390118
+     ],
+     [
+      -0.025980762113533156,
+      0.015000000000000003
+     ],
+     [
+      -0.02571501902106337,
+      0.015451142247301625
+     ],
+     [
+      -0.025441442884692782,
+      0.01589757792699614
+     ],
+     [
+      -0.02516011703836273,
+      0.0163391710504508
+     ],
+     [
+      -0.02487112717665125,
+      0.01677578710412241
+     ],
+     [
+      -0.024574561328669753,
+      0.01720729309053138
+     ],
+     [
+      -0.024270509831248427,
+      0.017633557568774185
+     ],
+     [
+      -0.02395906530141879,
+      0.018054450694561436
+     ],
+     [
+      -0.023640322608201654,
+      0.018469844259769753
+     ],
+     [
+      -0.023314378843709124,
+      0.018879611731495126
+     ],
+     [
+      -0.022981333293569342,
+      0.019283628290596176
+     ],
+     [
+      -0.022641287406683166,
+      0.01968177086971521
+     ],
+     [
+      -0.022294344764321836,
+      0.020073918190765733
+     ],
+     [
+      -0.021940611048575108,
+      0.020459950801874956
+     ],
+     [
+      -0.02158019401015953,
+      0.020839751113769917
+     ],
+     [
+      -0.02121320343559643,
+      0.02121320343559642
+     ],
+     [
+      -0.020839751113769928,
+      0.021580194010159526
+     ],
+     [
+      -0.020459950801874946,
+      0.02194061104857512
+     ],
+     [
+      -0.020073918190765743,
+      0.022294344764321825
+     ],
+     [
+      -0.01968177086971522,
+      0.022641287406683155
+     ],
+     [
+      -0.019283628290596187,
+      0.02298133329356933
+     ],
+     [
+      -0.018879611731495133,
+      0.023314378843709117
+     ],
+     [
+      -0.018469844259769743,
+      0.02364032260820166
+     ],
+     [
+      -0.018054450694561446,
+      0.023959065301418784
+     ],
+     [
+      -0.0176335575687742,
+      0.02427050983124842
+     ],
+     [
+      -0.017207293090531393,
+      0.024574561328669746
+     ],
+     [
+      -0.016775787104122395,
+      0.024871127176651256
+     ],
+     [
+      -0.01633917105045081,
+      0.025160117038362722
+     ],
+     [
+      -0.01589757792699615,
+      0.025441442884692776
+     ],
+     [
+      -0.015451142247301633,
+      0.02571501902106336
+     ],
+     [
+      -0.015000000000000013,
+      0.02598076211353315
+     ],
+     [
+      -0.014544288607390106,
+      0.026238591214181876
+     ],
+     [
+      -0.014084146883576724,
+      0.02648842778576781
+     ],
+     [
+      -0.01361971499218641,
+      0.026730195725651034
+     ],
+     [
+      -0.013151134403672333,
+      0.026963821388975004
+     ],
+     [
+      -0.012678547852220976,
+      0.0271892336110995
+     ],
+     [
+      -0.012202099292274005,
+      0.02740636372927803
+     ],
+     [
+      -0.011721933854678216,
+      0.027615145603573206
+     ],
+     [
+      -0.01123819780247737,
+      0.02781551563700362
+     ],
+     [
+      -0.010751038486359023,
+      0.028007412794916045
+     ],
+     [
+      -0.010260604299770057,
+      0.028190778623577252
+     ],
+     [
+      -0.009767044633714701,
+      0.028365557267979503
+     ],
+     [
+      -0.00927050983124843,
+      0.028531695488854605
+     ],
+     [
+      -0.008771151141682114,
+      0.02868914267889106
+     ],
+     [
+      -0.008269120674509968,
+      0.028837850878149565
+     ],
+     [
+      -0.0077645713530756204,
+      0.02897777478867205
+     ],
+     [
+      -0.007257656867990036,
+      0.029108871788279894
+     ],
+     [
+      -0.0067485316303159595,
+      0.029231101943557054
+     ],
+     [
+      -0.006237350724532796,
+      0.029344428022014167
+     ],
+     [
+      -0.0057242698612963395,
+      0.02944881550342992
+     ],
+     [
+      -0.005209445330007912,
+      0.02954423259036624
+     ],
+     [
+      -0.004693033951206933,
+      0.02963065021785413
+     ],
+     [
+      -0.004175193028801976,
+      0.029708042062247107
+     ],
+     [
+      -0.003656080302154417,
+      0.02977638454923966
+     ],
+     [
+      -0.003135853898029602,
+      0.029835656861048197
+     ],
+     [
+      -0.0026146722824297495,
+      0.029885840942752366
+     ],
+     [
+      -0.002092694212323769,
+      0.029926921507794725
+     ],
+     [
+      -0.001570078687288331,
+      0.029958886042637214
+     ],
+     [
+      -0.0010469849010750246,
+      0.02998172481057287
+     ],
+     [
+      -0.0005235721931185068,
+      0.029995430854691738
+     ]
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L357-L416"
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F41",
+   "title": "C03-P009: a roller's touching point in fixed and in cam axes",
+   "inputs": {
+    "baseRadius": 0.035,
+    "rollerRadius": 0.01,
+    "offset": 0.0,
+    "camAngle": 0.6981317007977318,
+    "s": 0.008,
+    "slopePerRad": 0.02
+   },
+   "expected": {
+    "traceHeight": 0.053,
+    "touchingPointFixed": [
+     0.0035305725243424237,
+     0.043643982810492574
+    ],
+    "touchingPointCam": [
+     0.030758386851257986,
+     0.031163822233810996
+    ],
+    "distanceFromCentre": 0.04378655247804071
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L442-L445"
+   ],
+   "checkedOnCitedLines": true
+  }
+ ]
+}

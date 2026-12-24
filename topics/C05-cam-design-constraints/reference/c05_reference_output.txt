@@ -233,3 +233,18 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
 11. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
   257 of 258 cited values print the same digits; known difference: L349 prints 32.636 where this script gives 32.606
     (uniform acceleration on the chapter cam: the smallest convex pitch radius is 32.60643656550803 mm just before the inner join of the return at 225.0 deg, B1 32.60643549923833 mm; 32.6299723931845 mm at 224.9 deg; the chapter's grid stops short of the join)
+====================================================================================================
+12. C05-P010 flat-face practice problem (revision 0.3)
+  base 30, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180; flat face
+    end of the rise: s 12.0 mm, s'' -24.0 mm, s + s'' -12.0 mm
+    start of the return: s 12.0 mm, s'' -53.999999999999986 mm, s + s'' -41.99999999999998 mm
+    least Rb + s + s'' -11.99999999999999 mm at 119.99999999999999 deg; base must exceed 41.999999999999986 mm; negative from 120.0 to 133.8 deg
+    touching point 12.0 mm right and 18.0 mm left; face at least 30.0 mm
+    hand formula h (1 - pi^2 / (2 beta^2)): rise -12.0 mm, return -42.000000000000014 mm
+    least base 41.999999999999986 mm; slips s'' alone 53.999999999999986, the end of the rise 12.0; slips rejected: all
+====================================================================================================
+13. C05-P009: tightest convex pitch radius on the 20 mm rise alone (base 30, roller 10, rise 120 deg)
+    SHM   rise only 43.63636363636363 mm at 119.99999999999999 deg (B1 43.63635891456152); over the whole program 36.0 mm at 180.0 deg
+    PAR   rise only 37.02405682241943 mm at 59.99999999999999 deg (B1 37.02406135470523); over the whole program 32.60643656550803 mm at 225.0 deg
+    CYC   rise only 38.856750675831954 mm at 85.23463764498935 deg (B1 38.85675073635432); over the whole program 31.6108204017442 mm at 203.79798789404663 deg
+    P345  rise only 40.00000000000001 mm at 0.0 deg (B1 40.00000166585608); over the whole program 32.978349691543514 mm at 200.5450074922824 deg

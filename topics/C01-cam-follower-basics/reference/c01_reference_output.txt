@@ -119,3 +119,21 @@ Largest disagreement between method A and method B, per quantity (relative to it
   1.75e-09  item numbers (P105 heights)
   2.53e-10  item numbers (P106 lift)
   overall largest for lengths: 5.70e-07; for cam angles: 1.28e-04 deg
+====================================================================================================
+Slips named in the lesson feedback (draft/content.md): each wrong answer, the right answer, and the rule
+  C01-P003 prime radius taken as disc radius less roller     slip    48.0000  answer    57.0000 mm   rejected: yes
+  C01-P003 lift taken as the largest radius R + q            slip    75.0000  answer    30.0000 mm   rejected: yes
+  C01-P003 lift taken as the base radius R - q               slip    45.0000  answer    30.0000 mm   rejected: yes
+  C01-P004 rise taken as half a turn                         slip   180.0000  answer   189.2488 deg  rejected: yes
+  C01-P004 knife-edge lift taken as 2q                       slip    24.0000  answer    25.2439 mm   rejected: yes
+  C01-P103 base radius taken about the disc centre           slip    45.0000  answer    33.0000 mm   rejected: yes
+  C01-P103 prime radius taken as the base radius             slip    33.0000  answer    41.0000 mm   rejected: yes
+  C01-P103 lift taken as the largest radius R + q            slip    57.0000  answer    24.0000 mm   rejected: yes
+  C01-P104 disc radius with the roller added                 slip    76.0000  answer    48.0000 mm   rejected: yes
+  C01-P105 knife edge given the flat-face value              slip     4.0000  answer     3.3074 mm   rejected: yes
+  C01-P105 knife edge given as height above O                slip    30.3074  answer     3.3074 mm   rejected: yes
+  C01-P105 roller given the knife-edge value                 slip     3.3074  answer     3.4104 mm   rejected: yes
+  C01-P106 roller lift taken as 2q                           slip    20.0000  answer    20.3833 mm   rejected: yes
+  C01-P106 rise taken as half a turn                         slip   180.0000  answer   183.6247 deg  rejected: yes
+  C01-P106 roller lift given the knife-edge value            slip    20.5122  answer    20.3833 mm   rejected: yes
+  every slip rejected by the answer rule: yes (15 slips)
