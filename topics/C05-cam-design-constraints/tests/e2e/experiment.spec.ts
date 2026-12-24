@@ -1,0 +1,126 @@
+import { test, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+// C05 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
+const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode;
+const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/C05/experiment'); await expect(page.getByTestId('c05-cam')).toBeVisible(); };
+const says = (page: Page) => page.getByTestId('c05-says');
+const theta = async (page: Page) => Number(await page.getByTestId('c05-experiment').getAttribute('data-theta'));
+const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
+const more = (page: Page) => page.locator('.vel-more > summary').click();
+
+test('C05 is not offered as a lesson in production', async ({ page }) => {
+  await page.goto('/Theory-of-machines/#/lab/C05/experiment');
+  await expect(page.getByTestId(mode === 'preview' ? 'c05-experiment' : 'topic-placeholder')).toBeVisible();
+  await expect(page.getByTestId(mode === 'preview' ? 'topic-placeholder' : 'c05-experiment')).toHaveCount(0);
+});
+
+test('C05 entry: paused at 0 degrees, over the line, with the cam and the pressure plot', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  expect(await theta(page)).toBe(0);
+  await expect(page.getByTestId('c05-play')).toHaveText('Play');
+  await expect(page.getByTestId('c05-pressure').locator('[data-series]')).toHaveCount(2);
+  await expect(page.getByTestId('c05-verdict')).toContainText('over the 30');
+  await page.screenshot({ path: 'w1-evidence/c05-experiment.png', fullPage: true });
+  expect(errors).toEqual([]);
+});
+
+test('C05 activity 1: Play turns the cam, and Find the least brings the return to the line', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await page.getByTestId('c05-play').click();
+  await expect.poll(() => theta(page)).toBeGreaterThan(20);
+  await page.getByTestId('c05-play').click();
+  const held = await theta(page);
+  await page.waitForTimeout(300);
+  expect(await theta(page)).toBe(held);
+  await page.getByTestId('c05-find').click();
+  await expect(says(page)).toHaveText('A base circle of 32.9 mm brings the return to 30°; the cam is 2.9 mm larger in radius.');
+  await expect(page.getByTestId('c05-pressure').locator('[data-series]')).toHaveCount(1);
+  await page.getByRole('group', { name: 'Which change?' }).getByText('Follower line').click();
+  await page.getByTestId('c05-find').click();
+  await expect(says(page)).toContainText('1.70 mm to the left');
+  await more(page);
+  await expect(page.getByTestId('c05-sweep').locator('tbody tr').first()).toBeVisible();
+  await page.screenshot({ path: 'w1-evidence/c05-found.png', fullPage: true });
+});
+
+test('C05 activity 2: a short return undercuts the cam, and a flat face fails sooner', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  await page.getByTestId('c05-slider').fill('30');
+  await expect(says(page)).toContainText('32.9°');
+  await expect(page.locator('[data-back]').first()).toBeAttached();
+  await expect(page.locator('[data-back]').first()).not.toHaveCSS('stroke', 'none');
+  await expect(page.locator('[data-turnback]').first()).not.toHaveCSS('stroke', 'none');
+  await page.screenshot({ path: 'w1-evidence/c05-undercut.png', fullPage: true });
+  await page.getByTestId('c05-slider').fill('60');
+  await page.getByRole('group', { name: 'The follower’s end' }).getByText('Flat face').click();
+  await expect(says(page)).toContainText('larger than 70 mm');
+});
+
+test('C05 activity 3: a smoother law and what it costs', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 3);
+  await page.getByRole('group', { name: 'Law of the rise' }).getByText('Cycloidal').click();
+  await expect(says(page)).toContainText('Cycloidal removes the step');
+  await expect(page.getByTestId('c05-acceleration').locator('[data-series]')).toHaveCount(1);
+  await more(page);
+  await page.getByTestId('c05-bend').click();
+  await expect(page.locator('[data-bend]')).toBeAttached();
+  await page.screenshot({ path: 'w1-evidence/c05-laws.png', fullPage: true });
+});
+
+test('C05 by keyboard: arrows step five degrees and Page Up thirty', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const slider = page.getByRole('slider', { name: /^Cam angle/ });
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  expect(await theta(page)).toBe(5);
+  await page.keyboard.press('PageUp');
+  expect(await theta(page)).toBe(35);
+});
+
+test('C05 changing the cam: a refused value keeps the previous cam', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await more(page);
+  await page.getByTestId('c05-field-base').fill('5');
+  await page.getByTestId('c05-field-base').press('Enter');
+  await expect(page.getByTestId('c05-error')).toContainText('previous cam');
+  await page.getByTestId('c05-field-base').fill('40');
+  await page.getByTestId('c05-field-base').press('Enter');
+  await expect(page.getByTestId('c05-error')).toHaveCount(0);
+});
+
+test('C05 at 320 and 390 px: no sideways scroll, labels inside their drawings, targets of 44 px', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const [width, n] of [[320, 3], [320, 2], [390, 1]] as const) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank'); // a fresh page for each width
+    await open(page);
+    await activity(page, n);
+    if (n === 2) await page.getByTestId('c05-slider').fill('30');
+    await more(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(n)).toBeLessThanOrEqual(0);
+    await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
+    const small = await page.getByTestId('c05-experiment').locator('button:visible, input:visible:not([type=radio]), .gear-option:visible, select:visible, summary:visible, a:visible').evaluateAll((all) => all.filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => e.outerHTML.slice(0, 80)));
+    expect(small).toEqual([]);
+    await page.screenshot({ path: `w1-evidence/c05-experiment-${width}-${n}.png`, fullPage: true });
+  }
+});
+
+test('C05 with reduced motion: nothing starts by itself, and Play still turns the cam', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await page.waitForTimeout(300);
+  expect(await theta(page)).toBe(0);
+  await page.getByTestId('c05-play').click();
+  await expect.poll(() => theta(page)).toBeGreaterThan(5);
+});

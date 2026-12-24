@@ -1,0 +1,28 @@
+/* C03 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.c03-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.c03-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.c03-stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.c03-stage>div{min-width:0}
+.c03-cam-side{max-width:460px;width:100%;margin:0 auto}
+.c03-try .c03-cam{cursor:grab;touch-action:none}.c03-try .c03-cam:active{cursor:grabbing}
+.c03-try .c03-construct .c03-cam{cursor:default;touch-action:auto}
+.c03-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;padding:0;list-style:none;font-size:13px}
+.c03-key li{display:flex;align-items:center;gap:5px}.c03-key svg{color:var(--ground)}.c03-key li:nth-last-child(-n+2) svg{color:var(--moving)}
+.c03-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0;padding:0}
+.c03-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.c03-tiles dt{font-size:12px;color:var(--muted)}.c03-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.c03-figure{max-width:560px}
+.c03-figure .vel-stage{max-width:380px;margin:0 auto}
+.c03-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:600px){.c03-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c03-three{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.c03-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c03-three p{margin:4px 0 0;font-size:13px;text-align:center}
+.c03-letters{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
+.c03-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c03-field input,.c03-field select{min-height:44px;max-width:280px;font-weight:400}
+.c03-form{display:grid;gap:8px;margin:0;align-content:start}.c03-form h2{margin:0;font-size:15px}.c03-form>button{justify-self:start}
+.c03-construct h2{margin:0;font-size:15px}
+.c03-construct-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.c03-construct-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.c03-construct-grid>.vel-stage{max-width:460px;width:100%;margin:0 auto}
+.c03-marks{margin:4px 0;padding-left:18px;font-size:13px;font-variant-numeric:tabular-nums}
+.c03-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.c03-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.c03-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

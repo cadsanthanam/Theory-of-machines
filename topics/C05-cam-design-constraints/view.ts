@@ -251,3 +251,88 @@ export function read(texts: Texts, from: Settings): Read {
 }
 /** The speed of the cam in radians per second. */
 export const omegaOf = (s: Settings): number => s.rpm * RPM;
+
+// The screens' own views of the same results.
+export type Point = readonly [number, number];
+/** The cam-angle axis of every plot over one turn. */
+export const DEG_AXIS = { name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 } as const;
+
+/** The circle that fits the pitch curve where it bends most tightly, in millimetres and the cam's own axes. Null where the model gives none. */
+export function fittedCircle(s: Settings): { readonly at: Point; readonly centre: Point; readonly radius: number; readonly thetaDeg: number } | null {
+  const least = solutionOf(s, 'law').data.curvature.leastPitchCurveRadius;
+  if (!least) return null;
+  const cam = camOf(s), t = least.camAngle, h = 1e-5, wrap = (a: number) => (a + 2 * Math.PI) % (2 * Math.PI);
+  const p = cam.at(t).pitchPoint, a = cam.at(wrap(t - h)).pitchPoint, b = cam.at(wrap(t + h)).pitchPoint;
+  let n: Point = [-(b[1] - a[1]), b[0] - a[0]];
+  const size = Math.hypot(n[0], n[1]);
+  n = [n[0] / size, n[1] / size];
+  if (n[0] * p[0] + n[1] * p[1] > 0) n = [-n[0], -n[1]]; // where the curve bulges outward, its circle lies toward the cam centre
+  const radius = mm(least.radius);
+  return { at: [mm(p[0]), mm(p[1])], centre: [mm(p[0]) + n[0] * radius, mm(p[1]) + n[1] * radius], radius, thetaDeg: t / DEG };
+}
+
+/** The acceleration over one turn with the line broken where two pieces of the motion meet, so that a step is not drawn as a slope. */
+export function accelerationPieces(s: Settings): (Point | null)[] {
+  const cam = camOf(s), w2 = omegaOf(s) ** 2;
+  const edges = [...new Set([0, ...cam.joins.map((j) => j / DEG), 360].map((d) => Math.round(d * 1e9) / 1e9))].sort((a, b) => a - b);
+  return edges.slice(0, -1).flatMap((from, i) => {
+    const to = edges[i + 1]!, count = Math.max(2, Math.ceil(to - from));
+    const piece = Array.from({ length: count + 1 }, (_, k): Point => {
+      const d = from + ((to - from) * k) / count;
+      return [d, cam.at((d % 360) * DEG, k === count ? 'before' : 'after').slope2 * w2];
+    });
+    return i ? [null, ...piece] : piece;
+  });
+}
+
+/** The displacement over one turn, millimetres against degrees. */
+export function displacementCurve(s: Settings): Point[] {
+  const cam = camOf(s);
+  return Array.from({ length: 361 }, (_, d): Point => [d, mm(cam.at((d % 360) * DEG).s)]);
+}
+
+/** What a search did, in one sentence: how many values it tried and how often the rule changed. */
+export function searchTrail(s: Settings, change: ChangeKey): string {
+  const found = solutionOf(s, change).data.search?.forLimit;
+  if (!found || found.state !== 'found') return '';
+  const show = (x: number) => (change === 'stroke-angle' ? `${plain(x / DEG, 1)}°` : `${change === 'offset' && x < 0 ? '−' : ''}${plain(Math.abs(mm(x)), 1)} mm`);
+  return `The lab tried ${found.gridPoints} values from ${show(found.from)} to ${show(found.to)}, found where the cam goes from over the limit to within it, and then narrowed that step down.`;
+}
+
+export const SWEEP_HEADS = ['Largest on the rise (°)', 'Largest on the return (°)', 'Radius left for the cam (mm)'] as const;
+/** The fixed table of one change: the value tried and what the cam does with it. */
+export function sweepRows(s: Settings, change: ChangeKey): readonly (readonly string[])[] {
+  return (solutionOf(s, change).data.sweep ?? []).map((row) => {
+    const value = change === 'stroke-angle' ? `${plain(row.value / DEG, 1)}°` : `${row.value < 0 ? '−' : ''}${plain(Math.abs(mm(row.value)), 1)} mm`;
+    if (row.refused || row.rise === undefined || row.return === undefined) return [value, 'cannot be drawn', 'cannot be drawn', 'cannot be drawn'];
+    const left = row.camRadiusThere === undefined ? '' : mm(row.camRadiusThere);
+    return [value, fig(row.rise / DEG, 1), fig(row.return / DEG, 1), left === '' ? 'no figure' : left < 0 ? 'none: cannot be cut' : fig(left, 2)];
+  });
+}
+
+/** Sizes of the drawing in millimetres: the furthest point of the pitch curve and the reach of a flat face either side of the cam centre. */
+export function extents(s: Settings) {
+  const cam = camOf(s), face = solutionOf(s, 'law').data.curvature.flatFace;
+  return {
+    reach: Math.max(mm(cam.primeRadius) + s.liftMm, ...curves(s).pitch.map(([x, y]) => Math.hypot(x, y))),
+    start: mm(cam.startHeight), faceLeft: face ? mm(face.faceLeft) : 0, faceRight: face ? mm(face.faceRight) : 0,
+  };
+}
+
+export function drawingText(s: Settings, thetaDeg: number): string {
+  const tip = s.tip === 'roller' ? `a roller of ${plain(s.rollerMm)} mm, its line ${lineText(s.offsetMm)}` : 'a flat face';
+  const bad = curves(s).cam.some((p) => p.cannotBeCut);
+  return `Cam on a base circle of ${plain(s.baseMm)} mm with ${tip}, at ${plain(thetaDeg, 0)}°: lift ${plain(s.liftMm)} mm, rise ${plain(s.riseDeg)}°, return ${plain(s.returnDeg)}°.${bad ? ' The ringed part of the cam cannot be cut.' : ''}`;
+}
+
+export function tiles(s: Settings): readonly (readonly [string, string])[] {
+  const { curvature } = solutionOf(s, 'law').data;
+  if (s.tip === 'flat-face') return [['Least Rb + s + s″', `${fig(mm(curvature.flatFace!.leastRadius), 2)} mm`], ['Least length of the face', `${fig(mm(curvature.flatFace!.faceWidth), 2)} mm`]];
+  const p = peaksOf(s), least = curvature.leastPitchCurveRadius;
+  return [
+    ['Largest on the rise', `${fig(p.rise, 1)}° at ${fig(p.riseAt, 1)}°`], ['Largest on the return', `${fig(p.fall, 1)}° at ${fig(p.fallAt, 1)}°`],
+    ['Tightest bend of the pitch curve', least ? `${fig(mm(least.radius), 2)} mm` : 'no figure'],
+    ['Radius left for the cam there', least ? (least.camRadiusThere < 0 ? 'none' : `${fig(mm(least.camRadiusThere), 2)} mm`) : 'no figure'],
+  ];
+}
+

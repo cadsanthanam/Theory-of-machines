@@ -231,3 +231,29 @@ export function tableRows(s: Settings): readonly TableRow[] {
 // The follower beside the diagram. The cam that gives the motion belongs to the next topic, so only the follower is drawn here.
 export const CAM_NOTE = 'cam shape: see Translating cam profiles';
 export const followerHeightMm = (s: Settings, thetaDeg: number): number => 1000 * positionAt(s, thetaDeg).displacement.valueSI!;
+
+/** One quantity as a single list for the plot, with null where the line must break. */
+export const plotPoints = (s: Settings, q: Quantity, stepDeg = 1): readonly (readonly [number, number] | null)[] => curve(s, q, stepDeg).flatMap((piece) => [...piece, null]);
+/** The finite jumps as upright pieces joining the two values, for the plot. A jump at 0° is drawn at the left edge. */
+export const jumpLines = (s: Settings, q: Quantity): readonly (readonly [number, number] | null)[] =>
+  jumps(s, q).filter((j) => !j.notFinite).flatMap((j) => [[j.deg, j.from] as const, [j.deg, j.to] as const, null]);
+/** Points to mark: at each finite jump the value on the side that starts there, and where a stroke reaches its largest value. */
+export function marks(s: Settings, q: Quantity): readonly (readonly [number, number])[] {
+  const ends = jumps(s, q).filter((j) => !j.notFinite).map((j) => [j.deg, j.to] as const);
+  const tops = q === 's' ? [] : peaks(s, q).flatMap((p) => { const v = tile(s, p.deg, q).value; return v === null ? [] : [[p.deg, v] as const]; });
+  return [...ends, ...tops];
+}
+const CLASS_WORDS: Record<Join['class'], string> = { 'velocity-step': 'the velocity jumps', 'acceleration-step': 'the acceleration jumps', 'jerk-step': 'only the jerk jumps', smooth: 'smooth' };
+export const joinRows = (s: Settings): readonly (readonly [string, string])[] => motionOf(s).joins.map((j) => [plain(joinDeg(j), 1) + '°', CLASS_WORDS[j.class]] as const);
+/** The largest values on the rise for each of the four laws of the experiment, as text. A rate that is not finite at the ends says so. */
+export function lawRows(s: Settings): readonly (readonly string[])[] {
+  return EXPERIMENT_LAWS.map((riseLaw) => {
+    const d = motionOf({ ...s, riseLaw }), p = d.strokePeaks.find((x) => x.stroke === 'rise')!, start = d.joins.find((j) => joinDeg(j) === 0)!.class;
+    const a = start === 'velocity-step' ? `${sig3(p.acceleration)}, not finite at the ends` : sig3(p.acceleration);
+    const j = start === 'velocity-step' || start === 'acceleration-step' ? `${sig3(p.jerk)}, not finite at the ends` : sig3(p.jerk);
+    return [LAW_NAME[riseLaw], sig3(p.velocity), a, j];
+  });
+}
+/** The dial and follower beside the diagram, said in words. */
+export const followerText = (s: Settings, thetaDeg: number): string => `Cam turned ${plain(thetaDeg, 1)}°. The follower is ${fig(followerHeightMm(s, thetaDeg), 2)} mm above its lowest position, out of a lift of ${s.liftMm} mm. The cam’s shape is not drawn here.`;
+
