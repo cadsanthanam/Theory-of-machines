@@ -514,6 +514,7 @@ Searched on 24 December 2026: `grep -rn "C01" topics/*/SSOT.md` and `chapters/CH
 | C01-T2 | Fixture C01-F23 names the state `no-lift`; 2.6 gave that state no code | The valid result carries the diagnostic `no-lift` |
 | C01-T3 | 2.6 had no code for an unknown tip or for a missing R, q or e | `tip-unknown`; a missing value is `not-a-number` |
 | C01-T4 | Fixture C01-F26 names `line-given-for-swinging`; 2.8 gave no codes | The four codes of 2.8 |
+| C01-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number; 1.1 gives no duration and master U2 forbids inventing one. Shared reading screens display the field | `topic.ts` carries `estimatedMinutes` 1 as a marked placeholder that is not an estimate and must not be shown, as other wave 1 topics do. The draft manifest and an empty `Lab.tsx` put the topic in no build. A duration stays for the owner |
 
 C01-F13 lies outside the input range, so its test calls the exported height equations; the solver refuses those rollers. C01-F0 is tested as a disc turned about its own centre (q = 0), and C01-F20 by giving the solver the disc one roller radius smaller than the pitch circle: the model has no inverse problem.
 
