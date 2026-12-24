@@ -1372,4 +1372,70 @@ Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural sc
   P001 (F3): short-form torque error, share of exact         -0.1169 %
   rig at 200 rad/s: largest |T| over a turn                  66.5375 N m at 258.3076 deg
   rig at 300 rad/s: largest |T| over a turn                  95.9020 N m at 107.4337 deg
+
+================================================================================================
+17. Revision 0.3: gas load per half turn, work between two angles, inertia force alone
+================================================================================================
+  D01-F26: the engine rig (0.8 kg, 100 rad/s, horizontal), gas load per half turn [+1200, -1200] N
+  cycle span                                                 360 deg = +6.28318530717959 rad
+  check crank torque, half-turn load (angle form / moment of the vector force): A +43.152736933793  B +43.152736933793  rel 4.4e-18  tol 1e-12  same
+    60 deg: gas load F_L, piston effort F_P                  +1200.0000 N, +1085.642901 N
+    60 deg: crank torque T                                   +43.152737 N m
+  check crank torque, half-turn load (angle form / moment of the vector force): A -4.75862756240114e-15  B -3.39901968742939e-15  rel 8.4e-19  tol 1e-12  same
+    180 deg: gas load F_L, piston effort F_P                 -1200.0000 N, -971.428571 N
+    180 deg: crank torque T                                  +0.000000 N m
+  check crank torque, half-turn load (angle form / moment of the vector force): A +29.3668224739226  B +29.3668224739226  rel 4.4e-18  tol 1e-12  same
+    240 deg: gas load F_L, piston effort F_P                 -1200.0000 N, -994.357099 N
+    240 deg: crank torque T                                  +29.366822 N m
+  check crank torque, half-turn load (angle form / moment of the vector force): A -7.72577180719245e-15  B -9.933135180676e-15  rel 1.4e-18  tol 1e-12  same
+    360 deg: gas load F_L, piston effort F_P                 +1200.0000 N, +788.571429 N
+    360 deg: crank torque T                                  +0.000000 N m
+  check work 0 to 180 deg, half-turn load (closed form / Simpson piecewise): A +96  B +95.9999999999985  rel 1.6e-14  tol 1e-10  same
+    work of the crank torque, 0 to 180 deg                   +96 J
+  check work 180 to 360 deg, half-turn load (closed form / Simpson piecewise): A +96  B +96.000000000008  rel 8.3e-14  tol 1e-10  same
+    work of the crank torque, 180 to 360 deg                 +96 J
+  check work 0 to 360 deg, half-turn load (closed form / Simpson piecewise): A +192  B +192.000000000006  rel 6.7e-14  tol 1e-10  same
+    work of the crank torque, 0 to 360 deg                   +192 J
+  check work 30 to 250 deg, half-turn load (closed form / Simpson piecewise): A +111.197981306325  B +111.197981306325  rel 4.3e-15  tol 1e-10  same
+    work of the crank torque, 30 to 250 deg                  +111.197981306325 J
+    mean torque over the cycle = work / cycle span           +30.5577490736439 N m
+    4 r F (both strokes driving; inertia part returns to 0)  +192 J
+  D01-F27: rig geometry, no reciprocating mass, at rest, gas load per half turn [-375, +2750, +13125, +625] N over 720 deg
+  cycle span                                                 720 deg = +12.5663706143592 rad
+  check work of half turn 1 (closed form / Simpson): A -30  B -30.0000000000011  rel 1.0e-15  tol 1e-10  same
+    work of half turn 1 (0 to 180 deg)                       -30 J
+  check work of half turn 2 (closed form / Simpson): A -220  B -220.000000000007  rel 7.1e-15  tol 1e-10  same
+    work of half turn 2 (180 to 360 deg)                     -220 J
+  check work of half turn 3 (closed form / Simpson): A +1050  B +1050.00000000003  rel 3.2e-14  tol 1e-10  same
+    work of half turn 3 (360 to 540 deg)                     +1050 J
+  check work of half turn 4 (closed form / Simpson): A -50  B -50.0000000000017  rel 1.6e-15  tol 1e-10  same
+    work of half turn 4 (540 to 720 deg)                     -50 J
+    net work over the cycle                                  +750 J
+    mean torque over the cycle                               +59.6831036594608 N m
+    greatest torque over the cycle                           546.128144 N m at 435.1356 deg
+    60 deg: half turn, F_L, T                                1, -375.0 N, -14.905708 N m
+    780 deg: half turn, F_L, T                               1, -375.0 N, -14.905708 N m
+    0 deg: half turn, F_L, T                                 1, -375.0 N, +0.000000 N m
+    720 deg: half turn, F_L, T                               1, -375.0 N, +0.000000 N m
+    540 deg: half turn, F_L, T                               4, +625.0 N, +0.000000 N m
+  D01-F28: work between two angles, the engine rig with its constant load of 1200 N
+  check work 0 to 60 deg, constant load (closed form / Simpson piecewise): A +22.9042897998196  B +22.9042897998195  rel 9.6e-16  tol 1e-10  same
+    work of the crank torque, 0 to 60 deg                    +22.9042897998196 J
+  check work 60 to 240 deg, constant load (closed form / Simpson piecewise): A +50.8308855581741  B +50.8308855581749  rel 8.6e-15  tol 1e-10  same
+    work of the crank torque, 60 to 240 deg                  +50.8308855581741 J
+  check work 240 to 60 deg, constant load (closed form / Simpson piecewise): A -50.8308855581741  B -50.8308855581749  rel 8.6e-15  tol 1e-10  same
+    work of the crank torque, 240 to 60 deg                  -50.8308855581741 J
+  check work 0 to 720 deg, constant load (closed form / Simpson piecewise): A -2.53869541659398e-30  B -2.8421709430404e-13  rel 3.0e-15  tol 1e-10  same
+    work of the crank torque, 0 to 720 deg                   +0 J
+  The inertia force alone (no gas load, no stroke direction): the rig at 30 deg
+  check inertia force alone (-m w^2 d2x/dtheta2 / vector equilibrium with no load): A +324.759526419165  B +324.759526419165  rel 0.0e+00  tol 1e-12  same
+    F_I alone; F_I of the full query                         +324.759526 N; +324.759526 N
+  More inputs the model refuses (revision 0.3)
+  gas load 2 000 000 N                                       invalid-input: D01.gas-load-out-of-range
+  gas load per half turn with three values                   invalid-input: D01.half-turn-load-count
+  gas load per half turn [+1200, -2 000 000] N               invalid-input: D01.gas-load-out-of-range
+  bore 0.6 m                                                 invalid-input: D01.bore-out-of-range
+  pressure 60 MPa on a 90 mm bore                            invalid-input: D01.pressure-out-of-range
+  D01-F26 and D01-F27 loads                                  valid
+  route pairs in this section that differ beyond tolerance: 0
 END

@@ -2,7 +2,7 @@
 """D01 Slider-crank forces and torque: independent reference numbers.
 
 DRAFT. Written for the topic specification topics/D01-slider-crank-forces-torque/SSOT.md
-(revision 0.2). Python 3.11, standard library only. It imports nothing from the
+(revision 0.3). Python 3.11, standard library only. It imports nothing from the
 application, from the chapter scripts (chapters/CH06-dynamics/reference/) or from any
 other topic's script; it reads one chapter output file only to check that the values
 the specification cites from it print the same digits here.
@@ -247,13 +247,80 @@ def validate(c):
 
 def validate_cylinder(bore, rod=0.0, pressures=()):
     codes = []
-    if not (0.0 < bore):
-        codes.append("D01.bore-invalid")
+    if not (0.01 <= bore <= 0.5):
+        codes.append("D01.bore-out-of-range")
     if rod < 0.0 or rod >= bore:
         codes.append("D01.piston-rod-not-smaller-than-bore")
-    if any(not math.isfinite(p) for p in pressures):
-        codes.append("D01.pressure-invalid")
+    if any(not (math.isfinite(p) and abs(p) <= 50.0e6) for p in pressures):
+        codes.append("D01.pressure-out-of-range")
     return codes
+
+
+def validate_half_turns(loads):
+    """The per-half-turn gas load (revision 0.3): two values over 360 deg or four over 720 deg."""
+    codes = []
+    if len(loads) not in (2, 4):
+        codes.append("D01.half-turn-load-count")
+    if any(not (math.isfinite(f) and abs(f) <= LIMITS["FL"][1]) for f in loads):
+        codes.append("D01.gas-load-out-of-range")
+    return codes
+
+
+def cycle_span(c):
+    return math.pi * len(c["FLlist"]) if "FLlist" in c else 2.0 * math.pi
+
+
+def half_turn(c, th):
+    """Index of the half turn that holds theta: half turn j covers [j pi, (j + 1) pi), theta reduced
+    modulo the cycle span; at a stop the half turn that begins there applies."""
+    span = cycle_span(c)
+    t = math.fmod(th, span)
+    if t < 0.0:
+        t += span
+    j = int(t // math.pi)
+    return min(j, len(c["FLlist"]) - 1) if "FLlist" in c else j % 2
+
+
+def load_at(c, th):
+    return c["FLlist"][half_turn(c, th)] if "FLlist" in c else c["FL"]
+
+
+def forces_at(c, th, route=None):
+    """Forces with the gas load that applies at theta (constant, or the half turn's value)."""
+    return (route or forces_A)(dict(c, FL=load_at(c, th)), th)
+
+
+def work_closed(c, a, b):
+    """Work of the crank torque from a to b: the sum over the pieces between stops of
+    (F_L,k + W)(x(lo) - x(hi)), less the change of (1/2) m v^2 (2.4.10)."""
+    if b < a:
+        return -work_closed(c, b, a)
+    r, l = c["r"], c["l"]
+    total, lo = 0.0, a
+    k = math.floor(a / math.pi)
+    while lo < b:
+        hi = min(b, (k + 1) * math.pi)
+        if hi > lo:
+            F = load_at(c, 0.5 * (lo + hi)) + weight_toward(c)
+            total += F * (kin_A(r, l, lo)[0] - kin_A(r, l, hi)[0])
+        lo, k = hi, k + 1
+    va, vb = c["w"] * kin_A(r, l, a)[1], c["w"] * kin_A(r, l, b)[1]
+    return total - 0.5 * c["m"] * (vb * vb - va * va)
+
+
+def work_simpson(c, a, b, n=2000):
+    """Simpson's rule on the vector-route torque, piece by piece between stops."""
+    if b < a:
+        return -work_simpson(c, b, a, n)
+    total, lo = 0.0, a
+    k = math.floor(a / math.pi)
+    while lo < b:
+        hi = min(b, (k + 1) * math.pi)
+        if hi > lo:
+            Fk = load_at(c, 0.5 * (lo + hi))
+            total += simpson(lambda t: forces_B(dict(c, FL=Fk), t)["T"], lo, hi, n)
+        lo, k = hi, k + 1
+    return total
 
 
 def weight_toward(c):
@@ -828,7 +895,85 @@ def main():
     for w in (200.0, 300.0):
         tq, vq = grid_then_golden_max(lambda t: abs(forces_A(preset(w=w), t)["T"]), 0.0, 2 * math.pi, 3600)
         line(f"rig at {w:g} rad/s: largest |T| over a turn", f"{vq:.4f} N m at {math.degrees(tq):.4f} deg")
+
+    section_17(T_of)
     emit("END")
+
+
+def zero(v):
+    """A value that is zero to rounding (a stop) is printed as +0."""
+    return 0.0 if abs(v) < 1e-9 else v
+
+
+def section_17(T_of):
+    """Revision 0.3: loads per half turn, work between two angles, the inertia force alone,
+    more refused inputs. Appended so that every earlier line keeps its number."""
+    header("17. Revision 0.3: gas load per half turn, work between two angles, inertia force alone")
+    deg = math.radians
+    fails_before = len(FAILS)
+    # ---- F26: D02-F5's load, driving on both strokes, through the rig (two values over 360 deg)
+    c26 = preset(FLlist=[1200.0, -1200.0])
+    emit("  D01-F26: the engine rig (0.8 kg, 100 rad/s, horizontal), gas load per half turn [+1200, -1200] N")
+    line("cycle span", f"{math.degrees(cycle_span(c26)):.0f} deg = {full(cycle_span(c26))} rad")
+    for d in (60.0, 180.0, 240.0, 360.0):
+        A = forces_at(c26, deg(d))
+        B = forces_at(c26, deg(d), forces_B)
+        agree("crank torque, half-turn load", "angle form / moment of the vector force", A["T"], B["T"],
+              1200.0 + 0.8 * 0.04 * 1e4 * (1 + 0.04 / 0.14), 1e-12)
+        line(f"  {d:g} deg: gas load F_L, piston effort F_P", f"{load_at(c26, deg(d)):+.4f} N, {A['FP']:+.6f} N")
+        line(f"  {d:g} deg: crank torque T", f"{zero(A['T']):+.6f} N m")
+    for a_d, b_d in ((0, 180), (180, 360), (0, 360), (30, 250)):
+        wc, ws = work_closed(c26, deg(a_d), deg(b_d)), work_simpson(c26, deg(a_d), deg(b_d))
+        agree(f"work {a_d} to {b_d} deg, half-turn load", "closed form / Simpson piecewise", wc, ws, 96.0, 1e-10)
+        line(f"  work of the crank torque, {a_d} to {b_d} deg", wc, "J")
+    W26 = work_closed(c26, 0.0, 2 * math.pi)
+    line("  mean torque over the cycle = work / cycle span", W26 / cycle_span(c26), "N m")
+    line("  4 r F (both strokes driving; inertia part returns to 0)", 4 * 0.04 * 1200.0, "J")
+    # ---- F27: D05-F2's four steady loads through the rig, no reciprocating mass, 720 deg
+    loads = [-375.0, 2750.0, 13125.0, 625.0]
+    c27 = dict(r=0.040, l=0.140, m=0.0, w=0.0, FL=0.0, beta=0, FLlist=loads)
+    emit("  D01-F27: rig geometry, no reciprocating mass, at rest, gas load per half turn "
+         "[-375, +2750, +13125, +625] N over 720 deg")
+    line("cycle span", f"{math.degrees(cycle_span(c27)):.0f} deg = {full(cycle_span(c27))} rad")
+    for k in range(4):
+        a, b = k * math.pi, (k + 1) * math.pi
+        wc, ws = work_closed(c27, a, b), work_simpson(c27, a, b)
+        agree(f"work of half turn {k + 1}", "closed form / Simpson", wc, ws, 1050.0, 1e-10)
+        line(f"  work of half turn {k + 1} ({180 * k} to {180 * (k + 1)} deg)", wc, "J")
+    Wn = work_closed(c27, 0.0, 4 * math.pi)
+    line("  net work over the cycle", Wn, "J")
+    line("  mean torque over the cycle", Wn / cycle_span(c27), "N m")
+    tp, vp = grid_then_golden_max(lambda t: forces_at(c27, t)["T"], 0.0, 4 * math.pi, 7200)
+    line("  greatest torque over the cycle", f"{vp:.6f} N m at {math.degrees(tp):.4f} deg")
+    for d in (60.0, 780.0, 0.0, 720.0, 540.0):
+        A = forces_at(c27, deg(d))
+        line(f"  {d:g} deg: half turn, F_L, T", f"{half_turn(c27, deg(d)) + 1}, {load_at(c27, deg(d)):+.1f} N, "
+             f"{zero(A['T']):+.6f} N m")
+    # ---- F28: work between two angles with the constant load of the rig
+    c1 = preset()
+    emit("  D01-F28: work between two angles, the engine rig with its constant load of 1200 N")
+    for a_d, b_d in ((0, 60), (60, 240), (240, 60), (0, 720)):
+        wc = work_closed(c1, deg(a_d), deg(b_d))
+        ws = work_simpson(c1, deg(a_d), deg(b_d))
+        agree(f"work {a_d} to {b_d} deg, constant load", "closed form / Simpson piecewise", wc, ws, 96.0, 1e-10)
+        line(f"  work of the crank torque, {a_d} to {b_d} deg", wc if abs(wc) > 1e-12 else 0.0, "J")
+    # ---- the inertia force alone (D09): no gas load and no stroke direction needed
+    emit("  The inertia force alone (no gas load, no stroke direction): the rig at 30 deg")
+    FI_alone = -c1["m"] * c1["w"] ** 2 * kin_A(c1["r"], c1["l"], deg(30.0))[2]
+    FI_full = forces_A(c1, deg(30.0))["FI"]
+    FI_vec = -forces_B(dict(c1, FL=0.0), deg(30.0))["FP"]
+    agree("inertia force alone", "-m w^2 d2x/dtheta2 / vector equilibrium with no load", FI_alone, FI_vec, 320.0, 1e-12)
+    line("  F_I alone; F_I of the full query", f"{FI_alone:+.6f} N; {FI_full:+.6f} N")
+    # ---- more refused inputs
+    emit("  More inputs the model refuses (revision 0.3)")
+    line("gas load 2 000 000 N", "invalid-input: " + ", ".join(validate(preset(FL=2.0e6))))
+    line("gas load per half turn with three values", "invalid-input: " + ", ".join(validate_half_turns([1.0, 2.0, 3.0])))
+    line("gas load per half turn [+1200, -2 000 000] N", "invalid-input: " + ", ".join(validate_half_turns([1200.0, -2.0e6])))
+    line("bore 0.6 m", "invalid-input: " + ", ".join(validate_cylinder(0.6, 0.0, (0.7e6,))))
+    line("pressure 60 MPa on a 90 mm bore", "invalid-input: " + ", ".join(validate_cylinder(0.09, 0.0, (60.0e6,))))
+    line("D01-F26 and D01-F27 loads", "valid" if not (validate_half_turns(c26["FLlist"]) or validate_half_turns(loads))
+         else "INVALID")
+    emit(f"  route pairs in this section that differ beyond tolerance: {len(FAILS) - fails_before}")
 
 
 if __name__ == "__main__":
