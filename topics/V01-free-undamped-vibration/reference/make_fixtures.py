@@ -66,6 +66,8 @@ def case(fid, purpose, inputs, values, scales=None, queries=None, state=None, no
             s = scale
         else:
             s = abs(got[scale])
+        if scale != "self" and abs(x) < 1e-9 * s:
+            x = 0.0  # floating-point noise around zero, far inside the tolerance
         expected.append({"quantity": name, "unit": unit, "value": x, "rtol": RTOL, "atol": 1e-9 * s if s else 1e-15,
                          "atolScale": name if scale == "self" else scale, "source": "v01:L%d" % line})
     rec = {"id": fid, "purpose": purpose, "model": inputs.pop("model", "v01-free-undamped"), "inputsSI": inputs}

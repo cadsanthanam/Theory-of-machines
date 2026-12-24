@@ -81,7 +81,7 @@ Let the block go and it moves to the other side, stops for an instant, and comes
 
 The formulas of vibration use a third way of saying the same thing: the angular frequency ωn, in radians per second. One swing is one full turn of 2π radians, so ωn = 2π fn. For the rig of this topic ωn is 20.0 rad/s, which is 3.18 Hz.
 
-**Watch out.** A frequency in Hz must be turned into rad/s, by multiplying by 2π, before it goes into a formula such as ωn = √(k/m). Putting 3.18 where 20.0 belongs gives an answer more than six times too small.
+**Watch out.** √(k/m) gives ωn, in rad/s, not the frequency in hertz: fn = ωn/2π. A formula that needs ωn, such as the x = x0 cos ωn t of Concept 4, must not be given a value in Hz. Putting 3.18 where 20.0 belongs gives an answer more than six times too small.
 
 **Equations.** fn = 1/Tn; ωn = 2π fn; Tn = 2π/ωn
 
@@ -142,11 +142,17 @@ The sine part starts at zero, so the block still starts at x0, but now it is alr
 
 X = √(x0² + (v0/ωn)²).
 
+The velocity of the block at any time follows from the same motion:
+
+v = −x0 ωn sin ωn t + v0 cos ωn t.
+
+At t = 0 this gives v = v0, as it must.
+
 **Signs.** Right is positive. A block left of rest has a negative x0. A push toward the left is a negative v0. Write the signs down before you put numbers in.
 
 **Example.** On the rig, pull 12 mm and push outward at 0.32 m/s. v0/ωn = 0.32/20 = 0.016 m = 16 mm, so X = √(12² + 16²) = 20.0 mm. The block first reaches +20 mm at 0.0464 s, then swings with the same 0.314 s period.
 
-**Equations.** x = x0 cos ωn t + (v0/ωn) sin ωn t; X = √(x0² + (v0/ωn)²)
+**Equations.** x = x0 cos ωn t + (v0/ωn) sin ωn t; v = −x0 ωn sin ωn t + v0 cos ωn t; X = √(x0² + (v0/ωn)²)
 
 **Quick check.** The block is pulled 12 mm and pushed outward. Will the swing be more or less than 12 mm?
 - (a) More than 12 mm. Reply: Right. The push carries it past 12 mm before the spring turns it round.
@@ -188,7 +194,7 @@ Since k/m = g/δst, the natural frequency can be found from the sinking alone:
 
 ωn = √(g/δst).
 
-You do not even need the mass. Measure how far a machine sinks when it is lowered onto its mounts, and you know how fast it will bounce on them.
+You do not even need the mass. If the mounts behave like ideal springs, stretching in proportion to the load both at rest and while bouncing (steel coil springs nearly do, rubber mounts do not), then measure how far a machine sinks when it is lowered onto them, and you know how fast it will bounce.
 
 **Watch out.** δst must be in metres. Putting 24.5 (millimetres) into √(g/δst) gives a frequency about 32 times too small.
 
@@ -305,7 +311,7 @@ Given: m = 5 kg; k = 4500 N/m; x0 = 8 mm right of rest; v0 = 0.45 m/s to the lef
 
 1. **Signs.** Right is positive, so x0 = +0.008 m and v0 = −0.45 m/s.
 2. **Natural frequency.** ωn = √(k/m) = √(4500/5) = √900 = 30.0 rad/s. fn = 30/2π = 4.77 Hz. Tn = 1/fn = 0.209 s.
-3. **Amplitude.** v0/ωn = −0.45/30 = −0.015 m = −15.0 mm. X = √(8² + 15²) = √289 = 17.0 mm. The phase is ψ = atan2(−15, 8) = −61.9°: the block heads left first.
+3. **Amplitude.** v0/ωn = −0.45/30 = −0.015 m = −15.0 mm. X = √(8² + 15²) = √289 = 17.0 mm.
 4. **Position at 0.05 s.** ωn t = 30 × 0.05 = 1.5 rad. cos 1.5 = 0.0707 and sin 1.5 = 0.9975. x = 8 × 0.0707 + (−15) × 0.9975 = 0.566 − 14.96 = −14.4 mm. The block is 14.4 mm left of rest.
 5. **Velocity at 0.05 s.** v = −x0 ωn sin ωn t + v0 cos ωn t = −0.008 × 30 × 0.9975 + (−0.45) × 0.0707 = −0.239 − 0.032 = −0.271 m/s. It is still moving left.
 6. **Greatest speed and energy.** Greatest speed ωn X = 30 × 0.017 = 0.510 m/s. E = ½ k X² = ½ × 4500 × 0.017² = 0.650 J. Check with the start: ½ k x0² + ½ m v0² = 0.144 + 0.506 = 0.650 J.
@@ -331,6 +337,8 @@ Given: m = 120 kg; δst = 6.0 mm.
 
 Answers: ωn = 40.4 rad/s, fn = 6.43 Hz, Tn = 0.155 s; k = 196 kN/m. With g = 9.81 m/s² you get 40.44 instead of 40.43 rad/s; both are accepted.
 
+What it means: a sinking of only 6 mm already means the machine bounces more than six times a second. Softer mounts would let it sink further and bounce more slowly.
+
 [fields: ωn rad/s; fn Hz; Tn s; k kN/m]
 
 <!-- block: V01-P003 kind: worked -->
@@ -349,6 +357,8 @@ Given: J = 0.06 kg·m²; d = 0.012 m; L = 0.6 m; G = 80 × 10⁹ Pa; θ0 = 3°, 
 
 Answers: kt = 271 N·m/rad; ωn = 67.3 rad/s, fn = 10.7 Hz, Tn = 0.0934 s; 3.52 rad/s; 2.83° and 2.35°.
 
+What it means: the shaft works as a torsion spring and the disc swings about ten times every second, far too fast to follow by eye.
+
 [fields: kt N·m/rad; ωn rad/s; fn Hz; Tn s; greatest angular speed rad/s; θ(0.005) deg; θ(0.010) deg]
 
 <!-- block: V01-P004 kind: worked -->
@@ -356,12 +366,16 @@ Answers: kt = 271 N·m/rad; ωn = 67.3 rad/s, fn = 10.7 Hz, Tn = 0.0934 s; 3.52 
 
 **A test rig that swings once every 0.40 s.** (a) The pull is doubled. How long is one swing? (b) The block is replaced by one 1.5 times as heavy, on the same spring. How long is one swing? (c) With the heavier block, how many times stiffer must the spring be to bring the swing back to 0.40 s?
 
+Given: Tn = 0.40 s with the first block; then the pull doubled; then a block 1.5 times as heavy. The mass and the stiffness themselves are not given.
+
 1. **The rule.** Tn = 2π √(m/k). The pull is not in it, and Tn changes with the square root of m/k.
 2. **(a)** The pull does not change the period: Tn = 0.400 s.
 3. **(b)** Tn = 0.40 × √1.5 = 0.490 s. Not 0.60 s: the period grows with the square root of the mass.
 4. **(c)** For 0.40 s again, m/k must return to its old value. The mass is 1.5 times as large, so the stiffness must also be 1.5 times as large.
 
 Answers: (a) 0.400 s; (b) 0.490 s; (c) 1.5 times as stiff.
+
+What it means: only the ratio of mass to stiffness sets the time of a swing. The size of the pull never enters.
 
 [fields: Tn(a) s; Tn(b) s; factor (c), atol 0.01]
 
@@ -377,7 +391,7 @@ Hints:
 Solution:
 1. x0 = −0.007 m, v0 = +0.6 m/s.
 2. ωn = √(500/0.8) = √625 = 25.0 rad/s; fn = 3.98 Hz; Tn = 0.251 s.
-3. v0/ωn = 0.6/25 = 0.024 m = 24.0 mm. X = √(7² + 24²) = √625 = 25.0 mm. ψ = atan2(24, −7) = 106.3°.
+3. v0/ωn = 0.6/25 = 0.024 m = 24.0 mm. X = √(7² + 24²) = √625 = 25.0 mm.
 4. At 0.10 s, ωn t = 2.5 rad, cos 2.5 = −0.8011, sin 2.5 = 0.5985. x = −7 × (−0.8011) + 24 × 0.5985 = 5.61 + 14.36 = +20.0 mm, right of rest.
 5. v = −x0 ωn sin ωn t + v0 cos ωn t = 0.007 × 25 × 0.5985 + 0.6 × (−0.8011) = 0.105 − 0.481 = −0.376 m/s, moving left.
 6. Greatest speed ωn X = 25 × 0.025 = 0.625 m/s. E = ½ × 500 × 0.025² = 0.156 J.
@@ -630,6 +644,7 @@ After a correct answer: E = ½ × 1800 × 0.030² = 0.810 J; each share 0.405 J 
 ## 6. Recap
 
 <!-- block: V01-RC1 kind: recap -->
+[the four recall questions are for objectives LO1, LO2, LO3, LO4, in that order]
 [route summary]
 
 **Take-away.** A mass on a spring swings at a rate set by the mass and the spring alone. A bigger pull gives a bigger swing in the same time.
@@ -651,7 +666,7 @@ After a correct answer: E = ½ × 1800 × 0.030² = 0.810 J; each share 0.405 J 
 | In cycles and time | fn = ωn/2π; Tn = 1/fn = 2π/ωn | ωn in rad/s |
 | From the static deflection | ωn = √(g/δst) | δst in metres |
 | Solid round shaft | kt = G π d⁴/(32 L) | elastic shaft |
-| Motion | x = x0 cos ωn t + (v0/ωn) sin ωn t; X = √(x0² + (v0/ωn)²) | ωn t in radians |
+| Motion | x = x0 cos ωn t + (v0/ωn) sin ωn t; v = −x0 ωn sin ωn t + v0 cos ωn t; X = √(x0² + (v0/ωn)²) | ωn t in radians |
 | Energy | ½ m v² + ½ k x² = ½ k X²; greatest speed ωn X | no losses |
 
 **Mistakes to avoid.**
@@ -659,15 +674,15 @@ After a correct answer: E = ½ × 1800 × 0.030² = 0.810 J; each share 0.405 J 
 - Wrong: a heavier mass swings faster. Right: it swings slower; four times the mass doubles the period.
 - Wrong: gravity changes the frequency of a hanging mass. Right: it only moves the rest position down.
 - Wrong: the mass is fastest at the ends. Right: it stops at the ends and is fastest at the centre.
-- Wrong: a frequency in Hz goes straight into √(k/m). Right: formulas use rad/s; multiply Hz by 2π.
+- Wrong: √(k/m) is the frequency in Hz. Right: it is ωn in rad/s; fn = ωn/2π.
 
 **Limits.** The model has no damping, so it swings for ever; a real machine slows down. The spring has no mass and its force follows its stretch exactly. Nothing here says whether a part is strong enough or a ride is comfortable.
 
 **Recall.**
-- LO1. How do you find the natural frequency of a machine from how far it sinks on its mounts? Answer: ωn = √(g/δst), with δst in metres; the mass is not needed.
-- LO2. Why is the swing of a block that is pulled and pushed larger than the pull? Answer: the push gives it extra energy, so it travels further before the spring turns it round: X = √(x0² + (v0/ωn)²).
-- LO3. What happens to the period when the mass is made four times as large? Answer: it doubles, because Tn grows with √m.
-- LO4. Where on its swing does a block have equal energy in the spring and in its motion? Answer: at X/√2 from the centre, about 0.71 of the way out.
+- How do you find the natural frequency of a machine from how far it sinks on its mounts? Answer: ωn = √(g/δst), with δst in metres; the mass is not needed.
+- Why is the swing of a block that is pulled and pushed larger than the pull? Answer: the push gives it extra energy, so it travels further before the spring turns it round: X = √(x0² + (v0/ωn)²).
+- What happens to the period when the mass is made four times as large? Answer: it doubles, because Tn grows with √m.
+- Where on its swing does a block have equal energy in the spring and in its motion? Answer: at X/√2 from the centre, about 0.71 of the way out.
 
 **Next topic.** Free damped vibration: the same rig with a damper added, so the swing dies away.
 

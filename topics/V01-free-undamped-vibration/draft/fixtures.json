@@ -180,7 +180,7 @@
     {
      "quantity": "displacement@t=Tn/4",
      "unit": "m",
-     "value": 1.22464679914735e-18,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": "amplitude",
@@ -207,7 +207,7 @@
     {
      "quantity": "velocity@t=Tn/2",
      "unit": "m/s",
-     "value": -4.89858719658941e-17,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": "greatestSpeed",
@@ -225,7 +225,7 @@
     {
      "quantity": "velocity@t=Tn",
      "unit": "m/s",
-     "value": 9.79717439317883e-17,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": "greatestSpeed",
@@ -243,7 +243,7 @@
     {
      "quantity": "velocity@t=5Tn",
      "unit": "m/s",
-     "value": 4.89858719658941e-16,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": "greatestSpeed",
