@@ -345,7 +345,7 @@ FX.append(fx("D04-F17", "P108: four cylinders at 90 deg and at 180 deg spacing",
              {"at90Deg": block(381, 4), "at180Deg": block(397, 4),
               "fluctuationRatio90To180": q(take(408, "180 deg spacing"), "-")}, "d04:L377 to L408"))
 
-doc = {"topic": "D04", "ssot": "topics/D04-multi-cylinder-torque/SSOT.md revision 0.3",
+doc = {"topic": "D04", "ssot": "topics/D04-multi-cylinder-torque/SSOT.md revision 0.4",
        "generator": "topics/D04-multi-cylinder-torque/reference/make_fixtures.py",
        "referenceOutput": "topics/D04-multi-cylinder-torque/reference/d04_reference_output.txt "
                           f"({len(LINES)} lines)",

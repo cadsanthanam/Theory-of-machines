@@ -1,6 +1,6 @@
 {
  "topic": "D04",
- "ssot": "topics/D04-multi-cylinder-torque/SSOT.md revision 0.3",
+ "ssot": "topics/D04-multi-cylinder-torque/SSOT.md revision 0.4",
  "generator": "topics/D04-multi-cylinder-torque/reference/make_fixtures.py",
  "referenceOutput": "topics/D04-multi-cylinder-torque/reference/d04_reference_output.txt (520 lines)",
  "units": "SI; angles in radians; g is not used",
