@@ -354,3 +354,17 @@ Ideal linear model m x'' + c x' + k x = F0 sin(w t), switched on at t = 0. Not m
     P107: start part within 5 % of X=12.5 mm for good after 0.724196348388023 s (time run 0.724196348384286 s); short form ln(20)/(z wn)=0.748933068388498 s (3.4157476843864 %); |x| first reaches 95 % of X at 0.781978766349711 s
     the V02 preset (m=2.5, k=1000, c=10) released at rest from 20 mm reaches its 1 mm band (5 %) at the same time by linearity: compare V02 fixture F1
     largest disagreement, start died away (band 5 % of X): closed form + bisection / Runge-Kutta: 1.00e-10 of Tn (preset r=2)
+====================================================================================================
+13. VALUES USED ONLY IN THE LESSON MANUSCRIPT AND THE FIXTURE DATA (revision 0.3)
+    preset w=5 rad/s: lag to the whole degree 3 deg
+    preset w=10 rad/s: lag to the whole degree 8 deg
+    preset w=40 rad/s: lag to the whole degree 172 deg
+    preset w=60 rad/s: lag to the whole degree 176 deg
+    heavier damper c=20 (z=0.2): peak forcing speed 19.1833260932509 rad/s
+    P004: estimate accepted from 0.96953246888851 s to 1.00866319876318 s (exact and short form, each widened by 0.0001 s + 1 %)
+    P009: estimate accepted from 1.43380876980829 s to 1.51294479814477 s (exact and short form, each widened by 0.0001 s + 1 %)
+    P107: estimate accepted from 0.716854384904143 s to 0.756522399072383 s (exact and short form, each widened by 0.0001 s + 1 %)
+    P108: after 2 s the two motions differ by 0.00283293521115453 mm
+    slips: P008 z = 1/MF = 0.125, c = 25 N.s/m; P009 ln(20)/wn = 0.1497866136777 s; P010 growth without the half 300 mm/s
+    c=0, r=1-1e-09: MF=500000069.652127 against 1/(2 x 1e-9)=500000000: relative difference 1.4e-07 (ill-conditioned: rounding of r alone moves MF by about 1e-7)
+    c=0, r=1+1e-09: MF=499999958.629818 against 1/(2 x 1e-9)=500000000: relative difference 8.3e-08 (ill-conditioned: rounding of r alone moves MF by about 1e-7)
