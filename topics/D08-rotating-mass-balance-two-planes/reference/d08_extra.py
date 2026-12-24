@@ -306,3 +306,159 @@ R.out("P007 couple about L: size kg mm^2; angle deg (more figures)",
 for name, ms, zM in (("P002", R.P002, 0.6), ("P006", R.P006, 0.7)):
     em, el = careful(ms, 0.0, zM, half_unit=True)
     R.out(f"{name}: within 1 deg and 1 percent or half a unit: worst C_M, C_L error kg mm", f"{em:.2f}, {el:.2f}")
+
+
+# ----------------------------------------------------------------------------------------
+# Section added for the written lesson pages. Everything above keeps its line numbers.
+# make_fixtures.py copies WRITTEN into the "written" block of the fixtures.
+# ----------------------------------------------------------------------------------------
+
+R.head("E11. NUMBERS OF THE WRITTEN LESSON PAGES THAT NO FIXTURE HOLDS")
+WRITTEN = {}
+
+
+def wr(key, value, unit):
+    """One number (or list) for the written pages, printed in full."""
+    WRITTEN[key] = (value, unit)
+    values = value if isinstance(value, list) else [value]
+    print(f"  E11 {key} ({unit})".ljust(62) + " " + ", ".join(R.full(float(v)) for v in values))
+
+
+def turned_round(ms, k):
+    """The list with mass k (from 1) on the other side of the z = 0 plane, so its couple arrow is turned."""
+    return [(m, r, t, -z) if i == k else (m, r, t, z) for i, (m, r, t, z) in enumerate(ms, 1)]
+
+
+def away_from(ms, z0):
+    """Every mass moved to the far side of z0 by its distance from it: all arms positive about z0."""
+    return [(m, r, t, z0 + abs(z - z0)) for m, r, t, z in ms]
+
+
+# Practice 1 and 3: the slips
+wr("p005SlipCouple500MassL", slip_mL, "kg")
+wr("p005SlipCouple500MassM", slip_mM, "kg")
+wr("p005SlipNoMMassL", slip_noM, "kg")
+wr("p005SlipNoMAngleDeg", R.wrap_deg(q5["Uang"] + 180.0), "deg")
+wr("p007SlipZAsArmMassL", slip_7, "kg")
+wr("p007SlipAlongClosingDeg", R.wrap_deg(q7["Lang"] + 180.0), "deg")
+# Question 2: the third couple arrow turned the wrong way
+s102 = R.comp_couple(turned_round(R.P102, 3), 0.0)
+wr("p102SlipCouple", mag(*s102), "kg m^2")
+wr("p102SlipCoupleAngleDeg", R.ang_deg(*s102), "deg")
+# Question 3: M balance left out of the force sum; arms from z = 0; the angle 180 degrees out
+q103 = quiet(R.P103, 0.05, 0.65, 0.12, 0.12)
+from_zero = quiet(R.P103, 0.0, 0.6, 0.12, 0.12, zref=0.0)
+wr("p103SlipNoMMassL", q103["U"] / 0.12, "kg")
+wr("p103SlipOutwardAngleLDeg", R.wrap_deg(q103["Lang"] + 180.0), "deg")
+wr("p103SlipFromZeroMassM", from_zero["mM"], "kg")
+wr("p103SlipOutwardAngleMDeg", R.wrap_deg(q103["Mang"] + 180.0), "deg")
+# Question 4: every arm taken as positive about plane M
+all_pos = quiet(away_from(R.P104, 0.6), 0.0, 0.6, 0.1, 0.1, zref=0.6)
+wr("p104SlipAllPositiveMassL", all_pos["mL"], "kg")
+wr("p104SlipAllPositiveAngleLDeg", all_pos["Lang"], "deg")
+# Question 5: each bearing given half of the total force
+ux, uy = R.comp_force(R.P105)
+wr("p105SlipEqualShareN", (1500 * RPMS) ** 2 * mag(ux, uy) / 2, "N")
+# Question 6: rev/min used as rad/s; the bearing span used as the arm of the couple
+fa106, _ = loads(R.P106, 0.0, 0.6, 1800 * RPMS)
+fa106_rpm, _ = loads(R.P106, 0.0, 0.6, 1800.0)
+at_bearings = [(m, r, t, zb) for (m, r, t, z), zb in zip(R.P106, (0.0, 0.6))]
+fa106_span, _ = loads(at_bearings, 0.0, 0.6, 1800 * RPMS)
+wr("p106SlipRevPerMinN", abs(fa106_rpm), "N")
+wr("p106SlipBearingSpanN", abs(fa106_span), "N")
+
+
+def table(key, ms, zref):
+    """The columns of a printed mass table: m r, the arm, m r x arm, and the size of their sum."""
+    wr(f"{key}MassRadius", [m * r for m, r, t, z in ms], "kg m")
+    wr(f"{key}Arm", [z - zref for m, r, t, z in ms], "m")
+    wr(f"{key}MassRadiusArm", [m * r * (z - zref) for m, r, t, z in ms], "kg m^2")
+    wr(f"{key}Couple", mag(*R.comp_couple(ms, zref)), "kg m^2")
+
+
+# Mass tables of the problems, about the plane each text uses, and of the concepts
+for key, ms, zref in (("p001", R.P001, 0.0), ("p002", R.P002, 0.0), ("p003", R.P003, 0.0), ("p003m", R.P003, 0.5),
+                      ("p004", R.P004, 0.0), ("p005", R.P005, 0.0), ("p006", R.P006, 0.0), ("p007", R.P007, 0.55),
+                      ("p008", R.P008, 0.0), ("p101p", R.SA, 0.0), ("p101q", R.SB, 0.0), ("p101r", R.SC, 0.0),
+                      ("p102", R.P102, 0.0), ("p103", R.P103, 0.05), ("p104", R.P104, 0.6), ("p105", R.P105, 0.0),
+                      ("p106", R.P106, 0.1), ("p107", R.P107, 0.1), ("p108", R.P108, 0.25),
+                      ("c1", R.PAIR, 0.1), ("c2", P, 0.1), ("c5", P, 0.7)):
+    table(key, ms, zref)
+
+
+def heads(arrows):
+    """Heads of arrows given as (length in drawing units, angle in degrees), head to tail: x, y, x, y, ..."""
+    at, flat = 0j, []
+    for length, deg in arrows:
+        at += cmath.rect(length, deg * RAD)
+        flat += [at.real, at.imag]
+    return flat
+
+
+# Drawings: arrow lengths, heads and closing sides in drawing units (worked 2, practice 2, question 2)
+for key, ms, zM, s_f, s_c in (("p002", R.P002, 0.6, 0.002, 0.001), ("p006", R.P006, 0.7, 0.002, 0.001),
+                              ("p102", R.P102, 0.6, 0.0015, 0.0005)):
+    couple = [(m * r * abs(z) / s_c, t if z > 0 else t + 180.0) for m, r, t, z in ms if z != 0]
+    force = [(m * r / s_f, t) for m, r, t, z in ms]
+    q = quiet(ms, 0.0, zM, 0.1, 0.1)
+    if key != "p102":
+        force.append((q["CM"] / s_f, q["Mang"]))
+    wr(f"{key}CoupleArrowUnits", [a for a, _ in couple], "drawing unit")
+    wr(f"{key}CoupleHeads", heads(couple), "drawing unit")
+    wr(f"{key}CoupleClosingUnits", q["Uz"] / s_c, "drawing unit")
+    wr(f"{key}ForceArrowUnits", [a for a, _ in force], "drawing unit")
+    wr(f"{key}ForceHeads", heads(force), "drawing unit")
+    wr(f"{key}ForceClosingUnits", q["CL"] / s_f, "drawing unit")
+# Question 5: share of each pull on bearing B, and the m r each bearing carries
+wr("p105ShareB", [z / 0.6 for m, r, t, z in R.P105], "1")
+wr("p105Carried", [abs(v) for v in loads(R.P105, 0.0, 0.6, 1.0)], "kg m")
+# Concepts 1 and 7
+wr("c1PullN", 1.0 * 0.100 * W900 ** 2, "N")
+g300 = quiet(P, 0.25, 0.55, 0.125, 0.125)
+wr("c7Gap300", [g300["mL"], g300["mM"]], "kg")
+
+
+def parts_of(key, ms, zref):
+    """The x and y parts printed in the working: of each m r and of each m r x arm, and their sums."""
+    for name, values, unit in (("MassRadius", [m * r for m, r, t, z in ms], "kg m"),
+                               ("MassRadiusArm", [m * r * (z - zref) for m, r, t, z in ms], "kg m^2")):
+        xs = [v * math.cos(x[2] * RAD) for v, x in zip(values, ms)]
+        ys = [v * math.sin(x[2] * RAD) + 0.0 for v, x in zip(values, ms)]
+        wr(f"{key}{name}X", xs, unit)
+        wr(f"{key}{name}Y", ys, unit)
+        wr(f"{key}{name}Sum", [sum(xs), sum(ys)], unit)
+
+
+for key, ms, zref in (("p001", R.P001, 0.0), ("p003", R.P003, 0.0), ("p003m", R.P003, 0.5), ("p005", R.P005, 0.0),
+                      ("p007", R.P007, 0.55)):
+    parts_of(key, ms, zref)
+# Worked 2: how close a careful drawing comes; worked 4: turns a second
+wr("p002CarefulErrors", list(careful(R.P002, 0.0, 0.6, half_unit=True)), "kg mm")
+wr("p004TurnsPerSecond", 1500 / 60, "1/s")
+# Concept 5: the couple polygon about plane M
+wr("c5TurnedDeg", [R.wrap_deg(t + 180.0) for m, r, t, z in P], "deg")
+wr("c5CoupleThreeFigures", float(R.sf(mag(*R.comp_couple(P, 0.7)) * 1e6, 3)), "kg mm^2")
+wr("c5ClosingDeg", R.wrap_deg(R.ang_deg(*R.comp_couple(P, 0.7)) + 180.0), "deg")
+
+
+# The steps of "L = -U - M": each term and the result, in x and y
+for key, ms, zL, zM, zref in (("p001", R.P001, 0.0, 0.75, 0.0), ("p003", R.P003, 0.0, 0.5, 0.0), ("p005", R.P005, 0.0, 0.6, 0.0),
+                              ("p007", R.P007, 0.05, 0.55, 0.55)):
+    ux, uy = R.comp_force(ms)
+    (lx, ly), (mx, my) = R.comp_corrections(ms, zL, zM, zref)
+    wr(f"{key}MinusU", [-ux, -uy], "kg m")
+    wr(f"{key}MinusM", [-mx, -my], "kg m")
+    wr(f"{key}L", [lx, ly], "kg m")
+# Practice 3: the couple about plane L, for comparison
+wr("p007AboutL", mag(*R.comp_couple(R.P007, 0.05)), "kg m^2")
+wr("p007AboutLDeg", R.ang_deg(*R.comp_couple(R.P007, 0.05)), "deg")
+# Concept 6: the share of each pull on bearing B
+wr("c6ShareB", [z / 0.8 for m, r, t, z in P], "1")
+# Worked 3 about M: the direction each turned couple arrow is drawn at
+wr("p003mTurnedDeg", [R.wrap_deg(t + 180.0) if z - 0.5 < 0 else t for m, r, t, z in R.P003], "deg")
+# Concept 6: the parts of the shares on each bearing and their sums
+for name, sh in (("A", shares_a), ("B", shares_b)):
+    wr(f"c6{name}X", [v.real for v in sh] + [sum(sh, 0j).real], "kg mm")
+    wr(f"c6{name}Y", [v.imag + 0.0 for v in sh] + [sum(sh, 0j).imag], "kg mm")
+    wr(f"c6{name}Sum", [abs(sum(sh, 0j)), R.ang_deg(sum(sh, 0j).real, sum(sh, 0j).imag)], "kg mm and deg")
+wr("c6CarriedKgM", [abs(sum(shares_a, 0j)) / 1000, abs(sum(shares_b, 0j)) / 1000], "kg m")

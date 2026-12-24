@@ -784,3 +784,28 @@ describe('states of SSOT 2.6', () => {
     expect(() => canonicalJson(r)).not.toThrow();
   });
 });
+
+describe('the force and speed relation on its own (SSOT 2.5, revision 0.6)', () => {
+  const numbers = (id: string) => ({ inputs: byId(id).inputs as unknown as Record<string, number> & { newSpeedsRadPerS: number[] }, want: (key: string) => (byId(id).expected as Record<string, number>)[key]! });
+  const close = (actual: unknown, want: number) => { expect(typeof actual).toBe('number'); expect(Math.abs((actual as number) - want)).toBeLessThanOrEqual(1e-9 * Math.abs(want)); };
+  it('P004: the unbalance from a known force, the force at new speeds and the speed for a force', () => {
+    const { inputs, want } = numbers('D07-F27'), u = model.unbalanceFromForce(inputs.knownForceN!, inputs.knownSpeedRadPerS!) as number;
+    close(u, want('unbalance'));
+    close(model.forceAtSpeed(u, inputs.newSpeedsRadPerS[0]!), want('force1800'));
+    close(model.forceAtSpeed(u, inputs.newSpeedsRadPerS[1]!), want('force600'));
+    close(model.speedForForce(u, inputs.targetForceN!), want('speedForTargetForceRadPerS'));
+  });
+  it('P105 and P106', () => {
+    const five = numbers('D07-F36'), u = model.unbalanceFromForce(five.inputs.knownForceN!, five.inputs.knownSpeedRadPerS!) as number;
+    close(model.forceAtSpeed(u, five.inputs.newSpeedsRadPerS[0]!), five.want('force2250'));
+    close(model.forceAtSpeed(u, five.inputs.newSpeedsRadPerS[1]!), five.want('force750'));
+    const six = numbers('D07-F37');
+    close(model.speedForForce(six.inputs.unbalanceKgM!, six.inputs.forceLimitN!), six.want('speedLimitRadPerS'));
+  });
+  it('is the force of the solved run, and withholds what has no value', () => {
+    const d = solved(preset());
+    expect(model.forceAtSpeed(d.unbalance, preset().speedRadPerS)).toBe(d.rotatingForce);
+    for (const none of [model.unbalanceFromForce(1, 0), model.unbalanceFromForce(-1, 10), model.speedForForce(0, 10), model.speedForForce(0.01, -1), model.speedForForce(Number.NaN, 1)])
+      expect(none).toMatchObject({ valueSI: null, status: 'underdetermined' });
+  });
+});
