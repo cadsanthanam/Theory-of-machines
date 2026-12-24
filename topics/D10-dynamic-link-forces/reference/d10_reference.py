@@ -1286,9 +1286,7 @@ def scales(key):
 def fx(name, unit, atol, rtol=1e-9):
     """One expected value, as the run kept it, with the output line that printed it."""
     value, ln = KEPT[name]
-    out = {"value": clean(value)}
-    if unit:
-        out["unit"] = unit
+    out = {"value": clean(value), "unit": unit}      # "1" marks a dimensionless value
     out["line"] = f"d10:L{ln}"
     out["tolerance"] = {"rtol": rtol, "atol": atol}
     return out
@@ -1329,7 +1327,7 @@ def fixtures():
         res = {}
         for n in names:
             unit, atol = kind[n]
-            res[n] = fx(f"{key}.{n}", None if unit == "1" else unit, atol)
+            res[n] = fx(f"{key}.{n}", unit, atol)
         return res
 
     pins = ["F12", "F32", "F43", "F14"]
@@ -1390,8 +1388,8 @@ def fixtures():
         solved("F8a", ["F12", "F12size", "F32size", "F43size", "F14size", "T", "frameForce"]))
     add("D10-F8-2", "Vertical plane at 100 rad/s", inputs_of("F8b"), solved("F8b", ["T", "F12size"]))
     slow = solved("F8c", ["F12", "T", "frameForce"])
-    slow["weightOverInertiaTorqueAt10"] = fx("F8.ratio10", None, 1e-9)
-    slow["weightOverInertiaTorqueAt100"] = fx("F8.ratio100", None, 1e-11)
+    slow["weightOverInertiaTorqueAt10"] = fx("F8.ratio10", "1", 1e-9)
+    slow["weightOverInertiaTorqueAt100"] = fx("F8.ratio100", "1", 1e-11)
     slow["speedOfEqualTorques"] = fx("F8.equalSpeed", "rad/s", 1e-8)
     add("D10-F8-3", "Vertical plane, slow-turning limit: weights alone", inputs_of("F8c"), slow)
 
@@ -1417,7 +1415,7 @@ def fixtures():
     anyq = inputs_of("F2", query=False)
     add("D10-F14", "Rank is lost only at K01's singular pose",
         {**anyq, "crankAnglesDeg": [0, 37, 90, 150, 210, 300]},
-        {"determinantOverCross": fx("F14.ratio", None, 1e-9), "leastAbsSinOverTurn": fx("F14.leastSin", None, 1e-9)})
+        {"determinantOverCross": fx("F14.ratio", "1", 1e-9), "leastAbsSinOverTurn": fx("F14.leastSin", "1", 1e-9)})
     add("D10-F15", "No masses and no load", inputs_of("F15"),
         {"T": fx("F15.T", "N m", 1e-14, 0.0), "F12size": fx("F15.F12size", "N", 1e-12, 0.0)},
         note="every force direction is Not defined")
@@ -1439,7 +1437,7 @@ def fixtures():
     add("D10-F20", "P104, vertical plane", inputs_of("F20"), p104)
     add("D10-F21", "P105, power balance", inputs_of("F21"), solved("F21", ["T", "Tcheck", "dKE", "loadPower"]))
     p106 = solved("F22", ["T", "Tcheck", "F12size", "F32size", "F43size", "F14size"])
-    p106["omega4OverOmega2"] = fx("F22.ratio", None, 1e-9)
+    p106["omega4OverOmega2"] = fx("F22.ratio", "1", 1e-9)
     add("D10-F22", "P106, slow turning with light links", inputs_of("F22"), p106)
     force, torque, w2 = scales("F23")
     add("D10-F23", "P107, the preset at 150 rad/s", inputs_of("F23"),
