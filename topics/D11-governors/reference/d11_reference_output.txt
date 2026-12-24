@@ -261,3 +261,6 @@ g = 9.80665 m/s^2 unless a case states 9.81; 1 rev/min = pi/30 rad/s = 0.1047197
   Porter preset, no friction, 190 rev/min from r 0.175 m: at-lower-stop, r 0.15 m
   Porter preset, no friction, 240 rev/min from r 0.175 m: at-upper-stop, r 0.2 m
   A003 isochronous speed 450.158158078553 rev/min; P106 isochronous speed 523.036514819293 rev/min
+====================================================================================================
+18. WATT HEIGHT AT HIGH SPEED (added for the D11-P004 interpretation)
+  Watt height at 300 rev/min 9.93621385566132 mm, at 320 rev/min 8.73300045907733 mm: change 1.20321339658399 mm
