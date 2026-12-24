@@ -530,7 +530,7 @@ Topic-level findings (not about the plan):
 
 | ID | Finding | Disposition |
 |---|---|---|
-| 5.5-F16 | The helper's m-and-Td route computes k = m ωn², which is V01's relation used backward. V01 revision 0.3 now offers `staticDeflectionForFrequency` (k = m ωn², δst = g/ωn²), with ωn from 0.1 to 1 × 10⁴ rad/s | **Not adopted**: V02's helper domain (Td from 1 × 10⁻⁵ to 100 s, and ζ close to 1) reaches natural frequencies far outside that range, and the line is one algebraic step on V02's own result. An owner who wants one place for the relation can widen V01's range and let this helper call it |
+| 5.5-F16 | The helper's m-and-Td route computes k = m ωn², which is V01's relation used backward. V01 revision 0.3 now offers `staticDeflectionForFrequency` (k = m ωn², δst = g/ωn²), with ωn from 1 × 10⁻⁵ to 1 × 10⁵ rad/s | **Not adopted**: V02's helper domain (Td from 1 × 10⁻⁵ to 100 s, and ζ close to 1) reaches natural frequencies above that range, and the line is one algebraic step on V02's own result. An owner who wants one place for the relation can widen V01's range and let this helper call it |
 | 5.5-F17 | No assessment item asks for a displacement at a time (M5); M5 is taught in P001 and practised in P007 | Accepted; LO-level coverage is complete without it |
 | 5.5-F18 | The effort of 45 minutes and the slow-motion factor 4 are unmeasured proposals | Kept as `[New]`; VD-11 |
 
