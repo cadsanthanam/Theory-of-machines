@@ -1,0 +1,2828 @@
+{
+  "topic": "D10",
+  "title": "Dynamic link forces",
+  "ssotRevision": "0.3",
+  "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, source check or faculty approval",
+  "generatedBy": "reference/d10_reference.py --fixtures (pure data; do not edit by hand)",
+  "lineSource": "reference/d10_reference_output.txt; 'd10:Ln' is line n, the line that prints the value",
+  "convention": "K-xy-ccw-v1 with the force rules D10-forces-v1 (F_ij is the force of link i on link j); SI; angles in rad; open assembly",
+  "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * |expected|, element by element for a list. Statuses and codes are exact",
+  "fixtures": [
+    {
+      "id": "D10-F0",
+      "purpose": "Starter hand-check: one body",
+      "inputs": {
+        "massKg": 2.0,
+        "accelerationMS2": [
+          3.0,
+          0.0
+        ],
+        "inertiaKgM2": 0.1,
+        "angularAccelerationRadS2": 4.0
+      },
+      "status": "valid",
+      "expected": {
+        "netForce": {
+          "value": [
+            6.0,
+            0.0
+          ],
+          "unit": "N",
+          "line": "d10:L389",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6e-09
+          }
+        },
+        "netMoment": {
+          "value": 0.4,
+          "unit": "N m",
+          "line": "d10:L389",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-10
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F1",
+      "purpose": "Consumed kinematics reproduce K01-F4 and K05-F4; the mass-centre rule",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 10.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "omega3": {
+          "value": -2.1679536404320423,
+          "unit": "rad/s",
+          "line": "d10:L8",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        },
+        "omega4": {
+          "value": 3.605549051464215,
+          "unit": "rad/s",
+          "line": "d10:L8",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        },
+        "alpha3": {
+          "value": 30.984396545368426,
+          "unit": "rad/s2",
+          "line": "d10:L9",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-07
+          }
+        },
+        "alpha4": {
+          "value": 26.173144302121543,
+          "unit": "rad/s2",
+          "line": "d10:L9",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-07
+          }
+        },
+        "speedB": {
+          "value": 0.2523884336024951,
+          "unit": "m/s",
+          "line": "d10:L10",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-10
+          }
+        },
+        "accelerationB": {
+          "value": 2.045669089041047,
+          "unit": "m/s2",
+          "line": "d10:L10",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-09
+          }
+        },
+        "aG3": {
+          "value": [
+            -0.6321586374641321,
+            -2.304093254880302
+          ],
+          "unit": "m/s2",
+          "line": "d10:L12",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-09
+          }
+        },
+        "aG4": {
+          "value": [
+            -0.6321586374641321,
+            -0.8040932548803024
+          ],
+          "unit": "m/s2",
+          "line": "d10:L13",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F2",
+      "purpose": "Preset at 90 deg and 100 rad/s, horizontal, no load (P001)",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "B": {
+          "value": [
+            0.04995995317054236,
+            0.06322654178811295
+          ],
+          "unit": "m",
+          "line": "d10:L23",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-11
+          }
+        },
+        "inertiaForce3": {
+          "value": [
+            12.643172749282641,
+            46.08186509760605
+          ],
+          "unit": "N",
+          "line": "d10:L30",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "inertiaCouple3": {
+          "value": -0.1859063792722105,
+          "unit": "N m",
+          "line": "d10:L31",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "inertiaForce4": {
+          "value": [
+            15.171807299139163,
+            19.298238117127255
+          ],
+          "unit": "N",
+          "line": "d10:L32",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "inertiaCouple4": {
+          "value": -0.25649681416079106,
+          "unit": "N m",
+          "line": "d10:L33",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "F12": {
+          "value": [
+            -30.43126476151586,
+            -42.796507825715295
+          ],
+          "unit": "N",
+          "line": "d10:L36",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F32": {
+          "value": [
+            30.43126476151586,
+            42.796507825715295
+          ],
+          "unit": "N",
+          "line": "d10:L37",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F43": {
+          "value": [
+            17.788092012233218,
+            -3.2853572718907564
+          ],
+          "unit": "N",
+          "line": "d10:L38",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F14": {
+          "value": [
+            2.616284713094056,
+            -22.58359538901801
+          ],
+          "unit": "N",
+          "line": "d10:L39",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F12size": {
+          "value": 52.51288372449172,
+          "unit": "N",
+          "line": "d10:L36",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F32size": {
+          "value": 52.51288372449172,
+          "unit": "N",
+          "line": "d10:L37",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F43size": {
+          "value": 18.088941092270733,
+          "unit": "N",
+          "line": "d10:L38",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F14size": {
+          "value": 22.734637151158697,
+          "unit": "N",
+          "line": "d10:L39",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "T": {
+          "value": 0.9129379428454758,
+          "unit": "N m",
+          "line": "d10:L40",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "Tcheck": {
+          "value": 0.912937942845476,
+          "unit": "N m",
+          "line": "d10:L41",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "dKE": {
+          "value": 91.2937942845476,
+          "unit": "W",
+          "line": "d10:L42",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-07
+          }
+        },
+        "frameForce": {
+          "value": [
+            27.814980048421802,
+            65.38010321473331
+          ],
+          "unit": "N",
+          "line": "d10:L43",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "determinant": {
+          "value": -0.004156921938165307,
+          "unit": "m2",
+          "line": "d10:L44",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4.200000000000001e-12
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F3",
+      "purpose": "Slow-turning limit with M4 = -1.5 N m (A001, P005); w3, w4 are ratios to the crank speed",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "w3": {
+          "value": -0.21679536404320424,
+          "unit": "1",
+          "line": "d10:L59",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        },
+        "w4": {
+          "value": 0.3605549051464215,
+          "unit": "1",
+          "line": "d10:L59",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        },
+        "F12": {
+          "value": [
+            -18.027745257321076,
+            -11.989595528504596
+          ],
+          "unit": "N",
+          "line": "d10:L67",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F32": {
+          "value": [
+            18.027745257321076,
+            11.989595528504596
+          ],
+          "unit": "N",
+          "line": "d10:L68",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F43": {
+          "value": [
+            18.027745257321076,
+            11.989595528504596
+          ],
+          "unit": "N",
+          "line": "d10:L69",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F14": {
+          "value": [
+            18.027745257321076,
+            11.989595528504596
+          ],
+          "unit": "N",
+          "line": "d10:L70",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F12size": {
+          "value": 21.650635094610966,
+          "unit": "N",
+          "line": "d10:L67",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "T": {
+          "value": 0.5408323577196322,
+          "unit": "N m",
+          "line": "d10:L71",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.500000000000001e-10
+          }
+        },
+        "Tcheck": {
+          "value": 0.5408323577196323,
+          "unit": "N m",
+          "line": "d10:L72",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.500000000000001e-10
+          }
+        },
+        "frameForce": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "unit": "N",
+          "line": "d10:L73",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F4",
+      "purpose": "Inertia and load together",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            -48.459010018836935,
+            -54.78610335421989
+          ],
+          "unit": "N",
+          "line": "d10:L100",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "F12size": {
+          "value": 73.14227760156913,
+          "unit": "N",
+          "line": "d10:L100",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "F43": {
+          "value": [
+            35.815837269554294,
+            8.70423825661384
+          ],
+          "unit": "N",
+          "line": "d10:L102",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "F43size": {
+          "value": 36.85834997591583,
+          "unit": "N",
+          "line": "d10:L102",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "F14": {
+          "value": [
+            20.644029970415133,
+            -10.593999860513415
+          ],
+          "unit": "N",
+          "line": "d10:L103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "F14size": {
+          "value": 23.203637785139563,
+          "unit": "N",
+          "line": "d10:L103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.02e-07
+          }
+        },
+        "T": {
+          "value": 1.453770300565108,
+          "unit": "N m",
+          "line": "d10:L104",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.06e-09
+          }
+        },
+        "loadPower": {
+          "value": -54.08323577196323,
+          "unit": "W",
+          "line": "d10:L106",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.06e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F5-10",
+      "purpose": "Speed squared: the preset at 10 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 10.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.009129379428454758,
+          "unit": "N m",
+          "line": "d10:L113",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-11
+          }
+        },
+        "F32size": {
+          "value": 0.5251288372449172,
+          "unit": "N",
+          "line": "d10:L113",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F5-50",
+      "purpose": "Speed squared: the preset at 50 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 50.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.22823448571136895,
+          "unit": "N m",
+          "line": "d10:L114",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.3275e-09
+          }
+        },
+        "F32size": {
+          "value": 13.12822093112293,
+          "unit": "N",
+          "line": "d10:L114",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4.425e-08
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F5-100",
+      "purpose": "Speed squared: the preset at 100 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.9129379428454758,
+          "unit": "N m",
+          "line": "d10:L115",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "F32size": {
+          "value": 52.51288372449172,
+          "unit": "N",
+          "line": "d10:L115",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "power": {
+          "value": 91.29379428454757,
+          "unit": "W",
+          "line": "d10:L118",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F5-150",
+      "purpose": "Speed squared: the preset at 150 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 150.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 2.05411037140232,
+          "unit": "N m",
+          "line": "d10:L116",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.19475e-08
+          }
+        },
+        "F32size": {
+          "value": 118.15398838010637,
+          "unit": "N",
+          "line": "d10:L116",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.9825e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F5-reversed",
+      "purpose": "Speed squared: the preset at -100 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": -100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.9129379428454758,
+          "unit": "N m",
+          "line": "d10:L117",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "F32size": {
+          "value": 52.51288372449172,
+          "unit": "N",
+          "line": "d10:L117",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "power": {
+          "value": -91.29379428454757,
+          "unit": "W",
+          "line": "d10:L118",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F6",
+      "purpose": "One turn at 100 rad/s, no load; meanTWithLoad is with M4 = -1.5 N m",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0
+      },
+      "status": "valid",
+      "note": "swept run over 0 to 2 pi; a mean of zero passes within 1e-12 N m",
+      "expected": {
+        "meanT": {
+          "value": 4.75668886994956e-16,
+          "unit": "N m",
+          "line": "d10:L123",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "meanT1440": {
+          "value": 1.2351231148954867e-16,
+          "unit": "N m",
+          "line": "d10:L124",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "meanTWithLoad": {
+          "value": 5.353742140970199e-17,
+          "unit": "N m",
+          "line": "d10:L132",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "greatestT": {
+          "value": 1.8080225494393702,
+          "unit": "N m",
+          "line": "d10:L125",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "greatestAt": {
+          "value": 5.744310930997768,
+          "unit": "rad",
+          "line": "d10:L823",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06
+          }
+        },
+        "leastT": {
+          "value": -2.953555548244882,
+          "unit": "N m",
+          "line": "d10:L127",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "leastAt": {
+          "value": 0.26416982571148584,
+          "unit": "rad",
+          "line": "d10:L824",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06
+          }
+        },
+        "grid360greatest": {
+          "value": 1.807985243483638,
+          "unit": "N m",
+          "line": "d10:L130",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "grid360greatestAt": {
+          "value": 5.742133239061344,
+          "unit": "rad",
+          "line": "d10:L825",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "grid360least": {
+          "value": -2.9534301410676145,
+          "unit": "N m",
+          "line": "d10:L130",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "grid360leastAt": {
+          "value": 0.2617993877991494,
+          "unit": "rad",
+          "line": "d10:L826",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "grid3600greatest": {
+          "value": 1.8080210746860956,
+          "unit": "N m",
+          "line": "d10:L131",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "grid3600greatestAt": {
+          "value": 5.743878568313338,
+          "unit": "rad",
+          "line": "d10:L827",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "grid3600least": {
+          "value": -2.953546834068053,
+          "unit": "N m",
+          "line": "d10:L131",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "grid3600leastAt": {
+          "value": 0.26354471705114374,
+          "unit": "rad",
+          "line": "d10:L828",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "every30degT": {
+          "value": [
+            -1.4838029065883402,
+            -1.7998970043799287,
+            0.9520836035834547,
+            0.9129379428454758,
+            0.12358713690597804,
+            -0.610475157977571,
+            -0.7935582544834863,
+            -0.4096239468254315,
+            -0.021650635094611247,
+            0.33808834329926885,
+            0.9910414128672255,
+            1.8061345236106299
+          ],
+          "unit": "N m",
+          "line": "d10:L138",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F7-1",
+      "purpose": "Extended rocker stop at speed",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 0.8410686705679302
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "w3": {
+          "value": -50.00000000000001,
+          "unit": "rad/s",
+          "line": "d10:L148",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.0000000000000001e-07
+          }
+        },
+        "w4": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d10:L148",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.0000000000000001e-07
+          }
+        },
+        "F43": {
+          "value": [
+            26.88750000000001,
+            57.73248009407271
+          ],
+          "unit": "N",
+          "line": "d10:L161",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F14": {
+          "value": [
+            -33.862500000000004,
+            39.62032947632442
+          ],
+          "unit": "N",
+          "line": "d10:L162",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F12size": {
+          "value": 136.26877866577698,
+          "unit": "N",
+          "line": "d10:L159",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "T": {
+          "value": 0.27671341221559986,
+          "unit": "N m",
+          "line": "d10:L163",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F7-2",
+      "purpose": "Extended rocker stop, slow with load: no torque",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5,
+        "query": {
+          "crankAngleRad": 0.8410686705679302
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            -16.770509831248425,
+            -18.75
+          ],
+          "unit": "N",
+          "line": "d10:L183",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F32": {
+          "value": [
+            16.770509831248425,
+            18.75
+          ],
+          "unit": "N",
+          "line": "d10:L184",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F43": {
+          "value": [
+            16.770509831248425,
+            18.75
+          ],
+          "unit": "N",
+          "line": "d10:L185",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F14": {
+          "value": [
+            16.770509831248425,
+            18.75
+          ],
+          "unit": "N",
+          "line": "d10:L186",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "T": {
+          "value": 5.551115123125783e-17,
+          "unit": "N m",
+          "line": "d10:L187",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F7-3",
+      "purpose": "Folded rocker stop, slow with load: no torque",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5,
+        "query": {
+          "crankAngleRad": 4.1887902047863905
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            -10.825317547305486,
+            -18.749999999999996
+          ],
+          "unit": "N",
+          "line": "d10:L205",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F32": {
+          "value": [
+            10.825317547305486,
+            18.749999999999996
+          ],
+          "unit": "N",
+          "line": "d10:L206",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F43": {
+          "value": [
+            10.825317547305486,
+            18.749999999999996
+          ],
+          "unit": "N",
+          "line": "d10:L207",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "F14": {
+          "value": [
+            10.825317547305486,
+            18.749999999999996
+          ],
+          "unit": "N",
+          "line": "d10:L208",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.5000000000000002e-08
+          }
+        },
+        "T": {
+          "value": 1.6263032587282562e-16,
+          "unit": "N m",
+          "line": "d10:L209",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F8-1",
+      "purpose": "Vertical plane at 10 rad/s (P002)",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 10.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "vertical",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            0.4746096124591714,
+            2.5417301936252503
+          ],
+          "unit": "N",
+          "line": "d10:L233",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "F12size": {
+          "value": 2.5856617453613104,
+          "unit": "N",
+          "line": "d10:L233",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "F32size": {
+          "value": 1.171205697320769,
+          "unit": "N",
+          "line": "d10:L234",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "F43size": {
+          "value": 0.7388913214861833,
+          "unit": "N",
+          "line": "d10:L235",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "F14size": {
+          "value": 2.697550531158214,
+          "unit": "N",
+          "line": "d10:L236",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "T": {
+          "value": -0.014238288373775141,
+          "unit": "N m",
+          "line": "d10:L237",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.7357770499999997e-10
+          }
+        },
+        "frameForce": {
+          "value": [
+            0.27814980048421817,
+            -5.132122467852667
+          ],
+          "unit": "N",
+          "line": "d10:L240",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F8-2",
+      "purpose": "Vertical plane at 100 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "vertical",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.8895702750432459,
+          "unit": "N m",
+          "line": "d10:L263",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        },
+        "F12size": {
+          "value": 49.653161168458716,
+          "unit": "N",
+          "line": "d10:L259",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F8-3",
+      "purpose": "Vertical plane, slow-turning limit: weights alone",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "vertical",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            0.7789222600743299,
+            2.9696952718824035
+          ],
+          "unit": "N",
+          "line": "d10:L282",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "T": {
+          "value": -0.0233676678022299,
+          "unit": "N m",
+          "line": "d10:L286",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.7357770499999997e-10
+          }
+        },
+        "frameForce": {
+          "value": [
+            0.0,
+            -5.785923499999999
+          ],
+          "unit": "N",
+          "line": "d10:L288",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.785923499999999e-09
+          }
+        },
+        "weightOverInertiaTorqueAt10": {
+          "value": 2.559611853725431,
+          "unit": "1",
+          "line": "d10:L291",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        },
+        "weightOverInertiaTorqueAt100": {
+          "value": 0.02559611853725431,
+          "unit": "1",
+          "line": "d10:L291",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-11
+          }
+        },
+        "speedOfEqualTorques": {
+          "value": 15.998786996911456,
+          "unit": "rad/s",
+          "line": "d10:L292",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F9",
+      "purpose": "Preset at 180 deg (P003)",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 3.141592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "B": {
+          "value": [
+            0.01909090909090909,
+            0.03449757447456415
+          ],
+          "unit": "m",
+          "line": "d10:L300",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3e-11
+          }
+        },
+        "w3": {
+          "value": 27.27272727272727,
+          "unit": "rad/s",
+          "line": "d10:L302",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.0000000000000001e-07
+          }
+        },
+        "w4": {
+          "value": 27.272727272727273,
+          "unit": "rad/s",
+          "line": "d10:L302",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.0000000000000001e-07
+          }
+        },
+        "al3": {
+          "value": 3502.0264996906026,
+          "unit": "rad/s2",
+          "line": "d10:L304",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-05
+          }
+        },
+        "al4": {
+          "value": -2822.5288206461573,
+          "unit": "rad/s2",
+          "line": "d10:L304",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-05
+          }
+        },
+        "F12size": {
+          "value": 61.445193674484955,
+          "unit": "N",
+          "line": "d10:L313",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F43": {
+          "value": [
+            -11.192486851990985,
+            -11.826110654586124
+          ],
+          "unit": "N",
+          "line": "d10:L315",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F43size": {
+          "value": 16.28277172801076,
+          "unit": "N",
+          "line": "d10:L315",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "F14size": {
+          "value": 8.24142839552085,
+          "unit": "N",
+          "line": "d10:L316",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.77e-07
+          }
+        },
+        "T": {
+          "value": -0.7935582544834863,
+          "unit": "N m",
+          "line": "d10:L317",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.31e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F10",
+      "purpose": "Another linkage with a load (P004)",
+      "inputs": {
+        "crankM": 0.05,
+        "couplerM": 0.12,
+        "rockerM": 0.1,
+        "frameM": 0.15,
+        "branch": 1,
+        "crankSpeedRadPerS": 40.0,
+        "crankMassKg": 0.0,
+        "couplerMassKg": 0.4,
+        "couplerInertiaKgM2": 0.00047999999999999996,
+        "rockerMassKg": 0.3,
+        "rockerInertiaKgM2": 0.00025,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -3.0,
+        "query": {
+          "crankAngleRad": 0.7853981633974483
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "B": {
+          "value": [
+            0.13699284409668455,
+            0.09915046089306316
+          ],
+          "unit": "m",
+          "line": "d10:L329",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.000000000000001e-11
+          }
+        },
+        "w3": {
+          "value": -14.542214654444722,
+          "unit": "rad/s",
+          "line": "d10:L331",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "w4": {
+          "value": 4.906595515326467,
+          "unit": "rad/s",
+          "line": "d10:L331",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "al3": {
+          "value": 521.7043100285096,
+          "unit": "rad/s2",
+          "line": "d10:L333",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.6e-06
+          }
+        },
+        "al4": {
+          "value": 1126.1447334821316,
+          "unit": "rad/s2",
+          "line": "d10:L333",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.6e-06
+          }
+        },
+        "F12size": {
+          "value": 83.85976429628614,
+          "unit": "N",
+          "line": "d10:L342",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.6e-08
+          }
+        },
+        "F43": {
+          "value": [
+            37.76505946798247,
+            29.347052070040334
+          ],
+          "unit": "N",
+          "line": "d10:L344",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.6e-08
+          }
+        },
+        "F43size": {
+          "value": 47.82728490957762,
+          "unit": "N",
+          "line": "d10:L344",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.6e-08
+          }
+        },
+        "F14size": {
+          "value": 34.08029315870153,
+          "unit": "N",
+          "line": "d10:L345",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.6e-08
+          }
+        },
+        "T": {
+          "value": 0.9644915815698869,
+          "unit": "N m",
+          "line": "d10:L346",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4.3000000000000005e-09
+          }
+        },
+        "dKE": {
+          "value": 23.859876716816064,
+          "unit": "W",
+          "line": "d10:L348",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.72e-07
+          }
+        },
+        "loadPower": {
+          "value": -14.719786545979401,
+          "unit": "W",
+          "line": "d10:L348",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.72e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F11",
+      "purpose": "Preset at 50 rad/s with M4 = -1.5 N m (P006)",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 50.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            -25.635561447700038,
+            -22.688722484933418
+          ],
+          "unit": "N",
+          "line": "d10:L371",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.925e-08
+          }
+        },
+        "F12size": {
+          "value": 34.23390335233667,
+          "unit": "N",
+          "line": "d10:L371",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.925e-08
+          }
+        },
+        "F43": {
+          "value": [
+            22.474768260379378,
+            11.168256210531906
+          ],
+          "unit": "N",
+          "line": "d10:L373",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.925e-08
+          }
+        },
+        "F43size": {
+          "value": 25.096716023054505,
+          "unit": "N",
+          "line": "d10:L373",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.925e-08
+          }
+        },
+        "F14size": {
+          "value": 19.729489423625626,
+          "unit": "N",
+          "line": "d10:L374",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.925e-08
+          }
+        },
+        "T": {
+          "value": 0.7690668434310011,
+          "unit": "N m",
+          "line": "d10:L375",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2.0775000000000003e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F12",
+      "purpose": "Coupler and rocker in one line (K01-F18)",
+      "inputs": {
+        "crankM": 0.04,
+        "couplerM": 0.03,
+        "rockerM": 0.05,
+        "frameM": 0.06,
+        "branch": 1,
+        "crankSpeedRadPerS": 10.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.8234765819369754
+        }
+      },
+      "status": "singular",
+      "note": "K01's status and sentence are passed on; no pin force or torque is reported",
+      "line": "d10:L400",
+      "expected": {}
+    },
+    {
+      "id": "D10-F13",
+      "purpose": "No assembly (K01-F19)",
+      "inputs": {
+        "crankM": 0.05,
+        "couplerM": 0.04,
+        "rockerM": 0.03,
+        "frameM": 0.1,
+        "branch": 1,
+        "crankSpeedRadPerS": 10.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "infeasible",
+      "note": "K01's status and sentence are passed on",
+      "line": "d10:L402",
+      "expected": {}
+    },
+    {
+      "id": "D10-F14",
+      "purpose": "Rank is lost only at K01's singular pose",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "crankAnglesDeg": [
+          0,
+          37,
+          90,
+          150,
+          210,
+          300
+        ]
+      },
+      "status": "valid",
+      "expected": {
+        "determinantOverCross": {
+          "value": [
+            -1.0000000000000002,
+            -1.0000000000000002,
+            -1.0,
+            -1.0,
+            -0.9999999999999998,
+            -1.0
+          ],
+          "unit": "1",
+          "line": "d10:L396",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        },
+        "leastAbsSinOverTurn": {
+          "value": 0.699854212223765,
+          "unit": "1",
+          "line": "d10:L397",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F15",
+      "purpose": "No masses and no load",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.0,
+        "couplerMassKg": 0.0,
+        "couplerInertiaKgM2": 0.0,
+        "rockerMassKg": 0.0,
+        "rockerInertiaKgM2": 0.0,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "note": "every force direction is Not defined",
+      "expected": {
+        "T": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d10:L407",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-14
+          }
+        },
+        "F12size": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d10:L407",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F16",
+      "purpose": "Slow-turning limit without load",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d10:L408",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-14
+          }
+        },
+        "F12size": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d10:L408",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F17",
+      "purpose": "Inertia load of one link (P101)",
+      "inputs": {
+        "massKg": 0.3,
+        "lengthM": 0.09,
+        "accelerationMS2": [
+          -40.0,
+          25.0
+        ],
+        "angularAccelerationRadS2": -1500.0
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaKgM2": {
+          "value": 0.0002025,
+          "unit": "kg m2",
+          "line": "d10:L413",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-13
+          }
+        },
+        "inertiaForce": {
+          "value": [
+            12.0,
+            -7.5
+          ],
+          "unit": "N",
+          "line": "d10:L413",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        },
+        "inertiaForceSize": {
+          "value": 14.150971698084906,
+          "unit": "N",
+          "line": "d10:L413",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        },
+        "inertiaCouple": {
+          "value": 0.30374999999999996,
+          "unit": "N m",
+          "line": "d10:L413",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F18",
+      "purpose": "Inertia load of one link (P102)",
+      "inputs": {
+        "massKg": 0.25,
+        "lengthM": 0.1,
+        "accelerationMS2": [
+          5.0,
+          -120.0
+        ],
+        "angularAccelerationRadS2": 800.0
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaKgM2": {
+          "value": 0.00020833333333333337,
+          "unit": "kg m2",
+          "line": "d10:L414",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-13
+          }
+        },
+        "inertiaCouple": {
+          "value": -0.16666666666666669,
+          "unit": "N m",
+          "line": "d10:L414",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        },
+        "inertiaForce": {
+          "value": [
+            -1.25,
+            30.0
+          ],
+          "unit": "N",
+          "line": "d10:L414",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        },
+        "inertiaForceSize": {
+          "value": 30.026030373660785,
+          "unit": "N",
+          "line": "d10:L414",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-08
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F19",
+      "purpose": "P103",
+      "inputs": {
+        "crankM": 0.04,
+        "couplerM": 0.1,
+        "rockerM": 0.09,
+        "frameM": 0.11,
+        "branch": 1,
+        "crankSpeedRadPerS": 60.0,
+        "crankMassKg": 0.0,
+        "couplerMassKg": 0.3,
+        "couplerInertiaKgM2": 0.00025,
+        "rockerMassKg": 0.25,
+        "rockerInertiaKgM2": 0.00016874999999999998,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.0471975511965976
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "B": {
+          "value": [
+            0.10343769748870464,
+            0.08976043775378018
+          ],
+          "unit": "m",
+          "line": "d10:L419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4.0000000000000004e-11
+          }
+        },
+        "F43": {
+          "value": [
+            12.916645644254311,
+            12.623721419659562
+          ],
+          "unit": "N",
+          "line": "d10:L434",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.920000000000001e-08
+          }
+        },
+        "F43size": {
+          "value": 18.06095449250691,
+          "unit": "N",
+          "line": "d10:L434",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.920000000000001e-08
+          }
+        },
+        "F12size": {
+          "value": 60.044243793150905,
+          "unit": "N",
+          "line": "d10:L432",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.920000000000001e-08
+          }
+        },
+        "F14size": {
+          "value": 11.78091437111931,
+          "unit": "N",
+          "line": "d10:L435",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 7.920000000000001e-08
+          }
+        },
+        "T": {
+          "value": 0.9604579147497926,
+          "unit": "N m",
+          "line": "d10:L436",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.1680000000000002e-09
+          }
+        },
+        "Tcheck": {
+          "value": 0.9604579147497928,
+          "unit": "N m",
+          "line": "d10:L437",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.1680000000000002e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F20",
+      "purpose": "P104, vertical plane",
+      "inputs": {
+        "crankM": 0.045,
+        "couplerM": 0.11,
+        "rockerM": 0.085,
+        "frameM": 0.12,
+        "branch": 1,
+        "crankSpeedRadPerS": 6.0,
+        "crankMassKg": 0.2,
+        "couplerMassKg": 0.35,
+        "couplerInertiaKgM2": 0.0003529166666666667,
+        "rockerMassKg": 0.28,
+        "rockerInertiaKgM2": 0.00016858333333333338,
+        "plane": "vertical",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 3.490658503988659
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "F12": {
+          "value": [
+            2.82394394211203,
+            5.564135531390503
+          ],
+          "unit": "N",
+          "line": "d10:L460",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.139519500000001e-09
+          }
+        },
+        "F12size": {
+          "value": 6.239732654519223,
+          "unit": "N",
+          "line": "d10:L460",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.139519500000001e-09
+          }
+        },
+        "F32size": {
+          "value": 4.577648641519928,
+          "unit": "N",
+          "line": "d10:L461",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 8.139519500000001e-09
+          }
+        },
+        "T": {
+          "value": -0.10888578270672741,
+          "unit": "N m",
+          "line": "d10:L464",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.6627837750000006e-10
+          }
+        },
+        "Tcheck": {
+          "value": -0.10888578270672743,
+          "unit": "N m",
+          "line": "d10:L465",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.6627837750000006e-10
+          }
+        },
+        "weightAloneT": {
+          "value": -0.10346241485463538,
+          "unit": "N m",
+          "line": "d10:L471",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.6627837750000006e-10
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F21",
+      "purpose": "P105, power balance",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 1.0,
+        "query": {
+          "crankAngleRad": 5.235987755982989
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 1.25347010746096,
+          "unit": "N m",
+          "line": "d10:L493",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.8099999999999996e-09
+          }
+        },
+        "Tcheck": {
+          "value": 1.2534701074609598,
+          "unit": "N m",
+          "line": "d10:L494",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.8099999999999996e-09
+          }
+        },
+        "dKE": {
+          "value": 99.10414128672252,
+          "unit": "W",
+          "line": "d10:L495",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.809999999999999e-07
+          }
+        },
+        "loadPower": {
+          "value": -26.24286945937345,
+          "unit": "W",
+          "line": "d10:L495",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 5.809999999999999e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F22",
+      "purpose": "P106, slow turning with light links",
+      "inputs": {
+        "crankM": 0.05,
+        "couplerM": 0.12,
+        "rockerM": 0.1,
+        "frameM": 0.15,
+        "branch": 1,
+        "crankSpeedRadPerS": 0.0,
+        "crankMassKg": 0.0,
+        "couplerMassKg": 0.0,
+        "couplerInertiaKgM2": 0.0,
+        "rockerMassKg": 0.0,
+        "rockerInertiaKgM2": 0.0,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -4.0,
+        "query": {
+          "crankAngleRad": 0.7853981633974483
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 0.49065955153264673,
+          "unit": "N m",
+          "line": "d10:L518",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-09
+          }
+        },
+        "Tcheck": {
+          "value": 0.49065955153264673,
+          "unit": "N m",
+          "line": "d10:L519",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-09
+          }
+        },
+        "F12size": {
+          "value": 44.007633782576306,
+          "unit": "N",
+          "line": "d10:L514",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "F32size": {
+          "value": 44.007633782576306,
+          "unit": "N",
+          "line": "d10:L515",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "F43size": {
+          "value": 44.007633782576306,
+          "unit": "N",
+          "line": "d10:L516",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "F14size": {
+          "value": 44.007633782576306,
+          "unit": "N",
+          "line": "d10:L517",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 4e-08
+          }
+        },
+        "omega4OverOmega2": {
+          "value": 0.12266488788316168,
+          "unit": "1",
+          "line": "d10:L522",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F23",
+      "purpose": "P107, the preset at 150 rad/s",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 150.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "T": {
+          "value": 2.05411037140232,
+          "unit": "N m",
+          "line": "d10:L524",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1.19475e-08
+          }
+        },
+        "F43size": {
+          "value": 40.70011745760916,
+          "unit": "N",
+          "line": "d10:L524",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 3.9825e-07
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F24",
+      "purpose": "P108: mean with the load; T at 15 and 330 deg without it",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": -1.5
+      },
+      "status": "valid",
+      "note": "T15NoLoad and T330NoLoad have rockerLoadCoupleNm 0",
+      "expected": {
+        "meanTWithLoad": {
+          "value": 5.353742140970199e-17,
+          "unit": "N m",
+          "line": "d10:L132",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-12
+          }
+        },
+        "T15NoLoad": {
+          "value": -2.9534301410676145,
+          "unit": "N m",
+          "line": "d10:L129",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.06e-09
+          }
+        },
+        "T330NoLoad": {
+          "value": 1.8061345236106299,
+          "unit": "N m",
+          "line": "d10:L129",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 6.06e-09
+          }
+        }
+      }
+    },
+    {
+      "id": "D10-F25",
+      "purpose": "Negative mass",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": -0.1,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.mass-negative"
+      ],
+      "line": "d10:L806",
+      "expected": {}
+    },
+    {
+      "id": "D10-F26",
+      "purpose": "Inertia without mass",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.0,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.inertia-without-mass"
+      ],
+      "line": "d10:L807",
+      "expected": {}
+    },
+    {
+      "id": "D10-F27",
+      "purpose": "Inertia too large",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 0.0002,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.inertia-too-large"
+      ],
+      "line": "d10:L808",
+      "expected": {}
+    },
+    {
+      "id": "D10-F28",
+      "purpose": "Speed out of range",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 1200.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.out-of-range"
+      ],
+      "line": "d10:L809",
+      "expected": {}
+    },
+    {
+      "id": "D10-F29-1",
+      "purpose": "Unknown plane",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "sideways",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.not-valid"
+      ],
+      "line": "d10:L810",
+      "expected": {}
+    },
+    {
+      "id": "D10-F29-2",
+      "purpose": "A key missing",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.not-valid"
+      ],
+      "line": "d10:L811",
+      "expected": {}
+    },
+    {
+      "id": "D10-F29-3",
+      "purpose": "An extra key",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "extraKey": 1.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "d10.not-valid"
+      ],
+      "line": "d10:L812",
+      "expected": {}
+    },
+    {
+      "id": "D10-F30",
+      "purpose": "Geometry refused by K01 (K01-F20)",
+      "inputs": {
+        "crankM": 0.008,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 1.5707963267948966
+        }
+      },
+      "status": "invalid-input",
+      "note": "K01's status and message are passed on; K01 has no code",
+      "line": "d10:L813",
+      "expected": {}
+    },
+    {
+      "id": "D10-F31-1",
+      "purpose": "Query outside one turn",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": -0.1
+        }
+      },
+      "status": "unsupported",
+      "codes": [
+        "d10.angle-out-of-range"
+      ],
+      "line": "d10:L814",
+      "expected": {}
+    },
+    {
+      "id": "D10-F31-2",
+      "purpose": "Query outside one turn",
+      "inputs": {
+        "crankM": 0.03,
+        "couplerM": 0.06,
+        "rockerM": 0.07,
+        "frameM": 0.08,
+        "branch": 1,
+        "crankSpeedRadPerS": 100.0,
+        "crankMassKg": 0.15,
+        "couplerMassKg": 0.2,
+        "couplerInertiaKgM2": 6e-05,
+        "rockerMassKg": 0.24,
+        "rockerInertiaKgM2": 9.8e-05,
+        "plane": "horizontal",
+        "rockerLoadCoupleNm": 0.0,
+        "query": {
+          "crankAngleRad": 7.0
+        }
+      },
+      "status": "unsupported",
+      "codes": [
+        "d10.angle-out-of-range"
+      ],
+      "line": "d10:L815",
+      "expected": {}
+    }
+  ]
+}

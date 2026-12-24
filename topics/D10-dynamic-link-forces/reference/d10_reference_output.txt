@@ -1,4 +1,4 @@
-D10 Dynamic link forces: topic-local reference (revision 0.2 of the topic specification)
+D10 Dynamic link forces: topic-local reference (revision 0.3 of the topic specification)
 Python standard library only; g = 9.80665 m/s^2; SI units unless a label says otherwise
 
 ==============================================================================
@@ -654,3 +654,175 @@ P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
   D10 superposition of weight and inertia                        solve, sum         8.9e-17
 
   19 quantities compared; largest overall 9.3e-16
+
+==============================================================================
+18. PHASE B VALUES FOR THE LESSON MANUSCRIPT (revision 0.3; every value above is unchanged)
+==============================================================================
+  g (m/s^2); weights 0.15, 0.2, 0.24, 0.35, 0.28 kg (N)      9.80665; 1.4709975, 1.96133, 2.353596, 3.4323275, 2.745862
+  preset at 100 rad/s: |aA|; |aB| (m/s^2)                    300; 204.566908904105
+  preset lengths a, b, c, g (mm); (m)                        30, 60, 70, 80; 0.030, 0.060, 0.070, 0.080
+  speed ratio 10/100, squared; 50/100, squared; 150/100, squared 0.1, 0.01; 0.5, 0.25; 1.5, 2.25
+  5 times the speed, 25 times the torque; 2 times, 4 times   5, 25; 2, 4
+  91.29 W times 100 rad/s (the wrong product in a quick check) 9129
+  real time of one turn at 10, 50, 100 rad/s (s)             0.628318530717959; 0.125663706143592; 0.0628318530717959
+  time of one turn on screen (s); degrees per second on screen 8; 45
+  P001 (preset, crank 90 deg, 100 rad/s)
+  P001 (preset, crank 90 deg, 100 rad/s) A; B (mm)           (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P001 (preset, crank 90 deg, 100 rad/s) G3; G4; O4 (mm)     (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P001 (preset, crank 90 deg, 100 rad/s) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P001 (preset, crank 90 deg, 100 rad/s) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P001 (preset, crank 90 deg, 100 rad/s) P3 = weight + inertia force at G3 (N); size (12.6431727492826, 46.081865097606); 47.7848104322092
+  P001 (preset, crank 90 deg, 100 rad/s) P4 = weight + inertia force at G4 (N); size (15.1718072991392, 19.2982381171273); 24.5480290684926
+  P001 (preset, crank 90 deg, 100 rad/s) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.769490442482373; -0.256496814160791; -1.02598725664316
+  P001 (preset, crank 90 deg, 100 rad/s) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.941079457299639; -0.18590637927221; -0.755173078027428
+  P001 (preset, crank 90 deg, 100 rad/s) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; -0.0739437099237553; 0.0136569737182336
+  P001 (preset, crank 90 deg, 100 rad/s) F43 (N); size       (17.7880920122332, -3.28535727189076); 18.0889410922707
+  P001 (preset, crank 90 deg, 100 rad/s) F14 (N); size       (2.61628471309406, -22.583595389018); 22.7346371511587
+  P001 (preset, crank 90 deg, 100 rad/s) F32 (N); size       (30.4312647615159, 42.7965078257153); 52.5128837244917
+  P001 (preset, crank 90 deg, 100 rad/s) F12 (N); size       (-30.4312647615159, -42.7965078257153); 52.5128837244917
+  P001 (preset, crank 90 deg, 100 rad/s) A x F32 (N m); T (N m) -0.912937942845476; 0.912937942845476
+  C8 force of the crank on the frame at O2, -F12 (N); size   (30.4312647615159, 42.7965078257153); 52.5128837244917
+  C8 force of the rocker on the frame at O4, -F14 (N); size  (-2.61628471309406, 22.583595389018); 22.7346371511587
+  C8 their sum (N); size                                     (27.8149800484218, 65.3801032147333); 71.0509043676664
+  P002 inertia part, 10 rad/s, horizontal: F12 (N); size     (-0.304312647615159, -0.427965078257153); 0.525128837244917
+  P002 inertia part, 10 rad/s, horizontal: F32 (N); size     (0.304312647615159, 0.427965078257153); 0.525128837244917
+  P002 inertia part, 10 rad/s, horizontal: F43 (N); size     (0.177880920122332, -0.0328535727189075); 0.180889410922707
+  P002 inertia part, 10 rad/s, horizontal: F14 (N); size     (0.0261628471309405, -0.22583595389018); 0.227346371511587
+  P002 weight part (slow-turning limit, vertical: speed set to zero below)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) A; B (mm) (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) G3; G4; O4 (mm) (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) P3 = weight + inertia force at G3 (N); size (0, -1.96133); 1.96133
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) P4 = weight + inertia force at G4 (N); size (0, -2.353596); 2.353596
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.0353510670288121; 0; 0.0353510670288121
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.0489939774759899; 0; 0.0489939774759899
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; 0.00323791903102828; -0.00192312605836433
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F43 (N); size (-0.77892226007433, 0.462632228117597); 0.905951690617306
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F14 (N); size (-0.77892226007433, 2.8162282281176); 2.92196189572788
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F32 (N); size (-0.77892226007433, -1.4986977718824); 1.68902779689518
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F12 (N); size (0.77892226007433, 2.9696952718824); 3.07014818780462
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) A x F32 (N m); T (N m) 0.0233676678022299; -0.0233676678022299
+  P002 power: T w2 (W)                                       -0.142382883737751
+  A001 slow, vertical plane, with the load: T (N m)          0.517464689917402
+  P003 (preset, crank 180 deg)
+  P003 (preset, crank 180 deg) A; B (mm)                     (-30, 3.67394039744206e-15); (19.0909090909091, 34.4975744745641)
+  P003 (preset, crank 180 deg) G3; G4; O4 (mm)               (-5.45454545454546, 17.2487872372821); (49.5454545454545, 17.2487872372821); (80, 0)
+  P003 (preset, crank 180 deg) G3 - A; G4 - O4 (mm)          (24.5454545454545, 17.2487872372821); (-30.4545454545455, 17.2487872372821)
+  P003 (preset, crank 180 deg) u = B - O4; w = B - A (mm)    (-60.9090909090909, 34.4975744745641); (49.0909090909091, 34.4975744745641)
+  P003 (preset, crank 180 deg) P3 = weight + inertia force at G3 (N); size (-44.267468069121, -14.6258311615301); 46.6210646212228
+  P003 (preset, crank 180 deg) P4 = weight + inertia force at G4 (N); size (-17.1209616829452, -17.5509973938361); 24.5186630644356
+  P003 (preset, crank 180 deg) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.82982347326997; 0.276607824423323; 1.10643129769329
+  P003 (preset, crank 180 deg) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.404562464292616; -0.210121589981436; -0.19444087431118
+  P003 (preset, crank 180 deg) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00379473319220206; 0.0424725013605353; 0.0448769346356123
+  P003 (preset, crank 180 deg) F43 (N); size                 (-11.192486851991, -11.8261106545861); 16.2827717280108
+  P003 (preset, crank 180 deg) F14 (N); size                 (5.92847483095418, 5.72488673924998); 8.24142839552085
+  P003 (preset, crank 180 deg) F32 (N); size                 (-55.4599549211119, -26.4519418161162); 61.445193674485
+  P003 (preset, crank 180 deg) F12 (N); size                 (55.4599549211119, 26.4519418161162); 61.445193674485
+  P003 (preset, crank 180 deg) A x F32 (N m); T (N m)        0.793558254483486; -0.793558254483486
+  slip P003a: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) -0.775425645090244; 54.9655500332554; 11.9965171504711; 14.3506573853931
+  P004 (50/120/100/150 mm)
+  P004 (50/120/100/150 mm) A; B (mm)                         (35.3553390593274, 35.3553390593274); (136.992844096685, 99.1504608930632)
+  P004 (50/120/100/150 mm) G3; G4; O4 (mm)                   (86.174091578006, 67.2528999761953); (143.496422048342, 49.5752304465316); (150, 0)
+  P004 (50/120/100/150 mm) G3 - A; G4 - O4 (mm)              (50.8187525186786, 31.8975609168679); (-6.50357795165771, 49.5752304465316)
+  P004 (50/120/100/150 mm) u = B - O4; w = B - A (mm)        (-13.0071559033154, 99.1504608930632); (101.637505037357, 63.7951218337358)
+  P004 (50/120/100/150 mm) P3 = weight + inertia force at G3 (N); size (33.5826337483461, 14.720699637272); 36.6673190632522
+  P004 (50/120/100/150 mm) P4 = weight + inertia force at G4 (N); size (16.701693937021, 2.55524335371545); 16.896030568232
+  P004 (50/120/100/150 mm) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.844608550111599; -3.28153618337053; -4.12614473348213
+  P004 (50/120/100/150 mm) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.323116513968404; -0.250418068813685; 0.573534582782088
+  P004 (50/120/100/150 mm) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.0109071985640374; -0.411911002399965; -0.320094124197075
+  P004 (50/120/100/150 mm) F43 (N); size                     (37.7650594679825, 29.3470520700403); 47.8272849095776
+  P004 (50/120/100/150 mm) F14 (N); size                     (21.0633655309615, 26.7918087163249); 34.0802931587015
+  P004 (50/120/100/150 mm) F32 (N); size                     (71.3476932163286, 44.0677517073124); 83.8597642962861
+  P004 (50/120/100/150 mm) F12 (N); size                     (-71.3476932163286, -44.0677517073124); 83.8597642962861
+  P004 (50/120/100/150 mm) A x F32 (N m); T (N m)            -0.964491581569887; 0.964491581569887
+  slip P004a: load couple forgotten: T (N m); |F12|; |F43|; |F14| (N) 0.596496917920402; 50.855459218359; 15.3454332713193; 11.5312127642701
+  slip P004b: load couple taken counter-clockwise, +3 N m: T (N m); |F12|; |F43|; |F14| (N) 0.228502254270917; 17.8564052044556; 19.0334251458096; 35.8221602347026
+  slip P004c: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) 1.02099780995269; 79.8482986534856; 43.6163795718366; 29.5653824778579
+  P006 (preset, 50 rad/s with the load)
+  P006 (preset, 50 rad/s with the load) A; B (mm)            (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P006 (preset, 50 rad/s with the load) G3; G4; O4 (mm)      (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P006 (preset, 50 rad/s with the load) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P006 (preset, 50 rad/s with the load) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P006 (preset, 50 rad/s with the load) P3 = weight + inertia force at G3 (N); size (3.16079318732066, 11.5204662744015); 11.9462026080523
+  P006 (preset, 50 rad/s with the load) P4 = weight + inertia force at G4 (N); size (3.79295182478479, 4.82455952928181); 6.13700726712314
+  P006 (preset, 50 rad/s with the load) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.192372610620593; -1.5641242035402; -1.75649681416079
+  P006 (preset, 50 rad/s with the load) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.23526986432491; -0.0464765948180526; -0.188793269506857
+  P006 (preset, 50 rad/s with the load) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; -0.0934258572367524; -0.046425569252611
+  P006 (preset, 50 rad/s with the load) F43 (N); size        (22.4747682603794, 11.1682562105319); 25.0967160230545
+  P006 (preset, 50 rad/s with the load) F14 (N); size        (18.6818164355946, 6.34369668125009); 19.7294894236256
+  P006 (preset, 50 rad/s with the load) F32 (N); size        (25.6355614477, 22.6887224849334); 34.2339033523367
+  P006 (preset, 50 rad/s with the load) F12 (N); size        (-25.6355614477, -22.6887224849334); 34.2339033523367
+  P006 (preset, 50 rad/s with the load) A x F32 (N m); T (N m) -0.769066843431001; 0.769066843431001
+  P006 inertia part at 50 rad/s: F43 (N); size               (4.4470230030583, -0.821339317972689); 4.52223527306768
+  P006 load part: F43 (N); size                              (18.0277452573211, 11.9895955285046); 21.650635094611
+  slip P006a: sizes of F43 added (N)                         26.1728703676786
+  slip P006b: inertia part halved, not quartered: T (N m); |F43| (N) 0.99730132914237; 28.8416631630986
+  slip P101: inertia about one end, m L^2/3 (kg m^2); L^2 (m^2); couple with it (N m) 0.00081; 0.0081; 1.215
+  P102 L^2 (m^2); I_G (kg m^2)                               0.01; 0.000208333333333333
+  P103 I3; I4 (kg m^2)                                       0.00025; 0.00016875
+  P103 (40/100/90/110 mm)
+  P103 (40/100/90/110 mm) A; B (mm)                          (20, 34.6410161513775); (103.437697488705, 89.7604377537802)
+  P103 (40/100/90/110 mm) G3; G4; O4 (mm)                    (61.7188487443523, 62.2007269525789); (106.718848744352, 44.8802188768901); (110, 0)
+  P103 (40/100/90/110 mm) G3 - A; G4 - O4 (mm)               (41.7188487443523, 27.5597108012013); (-3.28115125564768, 44.8802188768901)
+  P103 (40/100/90/110 mm) u = B - O4; w = B - A (mm)         (-6.56230251129536, 89.7604377537802); (83.4376974887046, 55.1194216024026)
+  P103 (40/100/90/110 mm) P3 = weight + inertia force at G3 (N); size (35.3949709884657, 23.0315574465116); 42.2286231090512
+  P103 (40/100/90/110 mm) P4 = weight + inertia force at G4 (N); size (20.4958091570548, 3.60450727063973); 20.8103499650175
+  P103 (40/100/90/110 mm) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.931683334584638; -0.310561111528212; -1.24224444611285
+  P103 (40/100/90/110 mm) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.0146251028011493; -0.326711109239595; 0.341336212040744
+  P103 (40/100/90/110 mm) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00785111457055621; -0.101410064820316; -0.0991102831725317
+  P103 (40/100/90/110 mm) F43 (N); size                      (12.9166456442543, 12.6237214196596); 18.0609544925069
+  P103 (40/100/90/110 mm) F14 (N); size                      (-7.57916351280047, 9.01921414901983); 11.7809143711193
+  P103 (40/100/90/110 mm) F32 (N); size                      (48.3116166327201, 35.6552788661711); 60.0442437931509
+  P103 (40/100/90/110 mm) F12 (N); size                      (-48.3116166327201, -35.6552788661711); 60.0442437931509
+  P103 (40/100/90/110 mm) A x F32 (N m); T (N m)             -0.960457914749793; 0.960457914749793
+  slip P103a: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) 0.973896477365503; 54.1766635429223; 11.9497510732009; 11.0513381134834
+  P104 I3; I4 (kg m^2)                                       0.000352916666666667; 0.000168583333333333
+  P104 (45/110/85/120 mm, vertical)
+  P104 (45/110/85/120 mm, vertical) A; B (mm)                (-42.2861679353659, -15.3909064496551); (48.7508696485239, 46.35257731948)
+  P104 (45/110/85/120 mm, vertical) G3; G4; O4 (mm)          (3.23235085657901, 15.4808354349124); (84.3754348242619, 23.17628865974); (120, 0)
+  P104 (45/110/85/120 mm, vertical) G3 - A; G4 - O4 (mm)     (45.5185187919449, 30.8717418845675); (-35.624565175738, 23.17628865974)
+  P104 (45/110/85/120 mm, vertical) u = B - O4; w = B - A (mm) (-71.2491303514761, 46.35257731948); (91.0370375838898, 61.7434837691351)
+  P104 (45/110/85/120 mm, vertical) P3 = weight + inertia force at G3 (N); size (-0.383891214312067, -3.69053723095561); 3.71044977293798
+  P104 (45/110/85/120 mm, vertical) P4 = weight + inertia force at G4 (N); size (-0.0939906850554096, -2.87485961625823); 2.87639567202942
+  P104 (45/110/85/120 mm, vertical) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.104593979018659; 0.00225794641202564; 0.106851925430685
+  P104 (45/110/85/120 mm, vertical) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.15613639781963; -0.00250779220572802; 0.158644190025358
+  P104 (45/110/85/120 mm, vertical) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00861897084696501; 0.0210307433259653; -0.000756156960906345
+  P104 (45/110/85/120 mm, vertical) F43 (N); size            (-2.44005272779996, 0.0877316995651064); 2.44162940790625
+  P104 (45/110/85/120 mm, vertical) F14 (N); size            (-2.34606204274455, 2.96259131582333); 3.77901500565935
+  P104 (45/110/85/120 mm, vertical) F32 (N); size            (-2.82394394211203, -3.6028055313905); 4.57764864151993
+  P104 (45/110/85/120 mm, vertical) F12 (N); size            (2.82394394211203, 5.5641355313905); 6.23973265451922
+  P104 (45/110/85/120 mm, vertical) A x F32 (N m); T (N m)   0.108885782706727; -0.108885782706727
+  slip P104a: weights left out: T (N m); |F12|; |F32| (N)    -0.00542336785209211; 0.58760442567733; 0.58760442567733
+  slip P104b: inertia left out (weights only): T (N m); |F12|; |F32| (N) -0.103462414854635; 5.74550682042284; 4.03079206617205
+  slip P105a: load term with the wrong sign (N m)            0.728612718273491
+  slip P105b: load left out (N m)                            0.991041412867225
+  slip P106: divided by the speed ratio (N m)                32.6091685161771
+  slip P107: 1.5 times, not 2.25 times: T (N m); |F43| (N)   1.36940691426821; 27.1334116384061
+
+==============================================================================
+19. INVALID INPUTS AND QUERIES (D10-F25 to D10-F31): the rules of 2.2 and 2.6
+==============================================================================
+  F25 couplerMassKg = -0.1                                   invalid-input; d10.mass-negative
+  F26 couplerMassKg = 0.0                                    invalid-input; d10.inertia-without-mass
+  F27 couplerInertiaKgM2 = 0.0002                            invalid-input; d10.inertia-too-large
+  F28 crankSpeedRadPerS = 1200.0                             invalid-input; d10.out-of-range
+  F29-1 plane = sideways                                     invalid-input; d10.not-valid
+  F29-2 rockerMassKg missing                                 invalid-input; d10.not-valid
+  F29-3 extraKey = 1.0                                       invalid-input; d10.not-valid
+  F30 crankM = 0.008                                         invalid-input; K01
+  F31-1 query crank angle -0.1 rad                           unsupported; d10.angle-out-of-range
+  F31-2 query crank angle 7.0 rad                            unsupported; d10.angle-out-of-range
+
+==============================================================================
+20. GIVEN VALUES OF THE MANUSCRIPT (kept here so that every number a learner reads is printed)
+==============================================================================
+  P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.30; 90; (-40, 25); -1500
+  P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.25; 100; (5, -120); 800
+  quick-check choices for the torque at ten times the speed  10, 100, 1000
+  F6 greatestAt in rad                                       5.74431093099777
+  F6 leastAt in rad                                          0.264169825711486
+  F6 grid360greatestAt in rad                                5.74213323906134
+  F6 grid360leastAt in rad                                   0.261799387799149
+  F6 grid3600greatestAt in rad                               5.74387856831334
+  F6 grid3600leastAt in rad                                  0.263544717051144

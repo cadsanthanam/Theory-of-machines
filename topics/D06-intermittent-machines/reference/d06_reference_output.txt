@@ -157,7 +157,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   motor power                                                +458.148928648512 W
   slip: energy x holes a minute (no / 60)                    +27488.9357189107 W
 
-  D06-F12, P006 practice O3: P002's press, stroke 80 mm, 20 holes a minute, flywheel 8 turns a hole, 300 rev/min, 8 % in total
+  D06-F12, P006 practice O3: P002's press, stroke 80 mm, 20 holes a minute, flywheel 15 turns a hole, 300 rev/min, 8 % in total
   check speed before, P006 (midpoint identity / bisection on the midpoint): A +32.6725635973338  B +32.6725635973338  rel 0.0e+00  tol 1e-12  same
   share of the cycle                                         +0.0625
   motor energy during the punch / flywheel's share           85.9029 / 1288.5439 J
@@ -168,7 +168,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   check inertia for an allowed drop, P007 (2 dE / (w1^2 - w2^2) / bisection on the speed after): A +31.6628698882305  B +31.6628698882305  rel 2.2e-16  tol 1e-12  same
   motor energy during the cut / flywheel's share             600.0000 / 1900.0000 J
   inertia                                                    +31.6628698882305 kg m2
-  the same by the midpoint form (228 rev/min, C_s 0.10)      +31.6628698882306 kg m2
+  the same by the midpoint form (228 rev/min, C_s 24/228)    +31.6628698882306 kg m2
   slip: rev/min used in place of rad/s                       +0.347222222222222 kg m2
   slip: whole 2500 J from the flywheel                       +41.6616709055665 kg m2
 
@@ -185,11 +185,11 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   fastest steady rate                                        +1080 rivets an hour
 
   D06-F16, P012 practice O4: P006's press with 0.1 of its flywheel, entering the punch at 300 rev/min
-  check stall angle, P012 (energy balance / time stepping): A +1.96349540849362  B +1.96349540849371  rel 2.7e-14  tol 1e-09  same
+  check stall angle, P012 (energy balance / time stepping): A +3.68155389092554  B +3.68155389092539  rel 2.5e-14  tol 1e-09  same
   inertia                                                    +1.63195986568838 kg m2
   energy held / energy needed                                805.3399 / 1288.5439 J
-  punch angle on the flywheel shaft                          +180 deg
-  stall angle                                                112.5000 deg = 62.50 % of the punch
+  punch angle on the flywheel shaft                          +337.5 deg
+  stall angle                                                210.9375 deg = 62.50 % of the punch
   smallest inertia that gets through                         +2.61113578510141 kg m2
 
   Assessment items
@@ -198,15 +198,15 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   P102: 1.2 kJ a hole, 45 holes a minute: motor power        +900 W
   P102 slip: 1200 x 45                                       +54000 W
   P103: 1800 J a hole, 8 % of the cycle: motor / flywheel during the hole144.0000 / 1656.0000 J
-  P104: that flywheel's share, 250 rev/min mean, 5 % in total: inertia+48.3229094721729 kg m2
-  P104 slip: whole 1800 J                                    +52.5249016001879 kg m2
+  P104 old data (see 25): 250 rev/min, 5 %: inertia          +48.3229094721729 kg m2
+  P104 old data (see 25): slip, whole 1800 J                 +52.5249016001879 kg m2
   P105: 10 mm to 15 mm plate: energy ratio                   +2.25
   P106: 1.8 kW, 6 kJ in 0.6 s, 25 kg m2 at 280 rev/min: flywheel's share+4920 J
   P106: speed after                                          21.590558 rad/s = 206.1746 rev/min
   P106 slip: whole 6 kJ from the flywheel                    186.0894 rev/min
-  P107: F1's press, 3 kg m2 entering at 270 rev/min: energy held+1199.15693473236 J
-  P107: stall angle                                          +182.730402484066 deg
-  P107: smallest inertia that gets through                   +3.19158712546947 kg m2
+  P107 old data (see 25): F1 press, 3 kg m2: energy held     +1199.15693473236 J
+  P107 old data (see 25): stall angle                        +182.730402484066 deg
+  P107 old data (see 25): smallest inertia                   +3.19158712546947 kg m2
   P108: 2 kJ a hole every 2.5 s, 0.25 s punching: motor power+800 W
   P108: motor energy in the punch, time share 0.1            +200 J
   P108: the punch on the crank (36 deg of 360) and on the flywheel (324 deg of 3240)0.1000 / 0.1000
@@ -334,7 +334,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   speed before the punch, F1                                   0.0e+00  (tolerance 1e-12)
   speed before, P006                                           0.0e+00  (tolerance 1e-12)
   stall angle, F3                                              3.5e-14  (tolerance 1e-09)
-  stall angle, P012                                            2.7e-14  (tolerance 1e-09)
+  stall angle, P012                                            2.5e-14  (tolerance 1e-09)
   stall time, F3                                               5.4e-14  (tolerance 1e-09)
 
   route pairs that differ beyond tolerance: 0
@@ -345,13 +345,245 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   270 rev/min in rad/s                                       +28.2743338823081 rad/s
   w_mid^2 at 270 rev/min                                     +799.437956488238 rad2/s2
   press cycle angle in multiples of pi                       +18
-  D02 harmonic limit 8 pi in degrees                         +1440 deg
+  D02 cycle-angle bound 100 pi in degrees                    +18000 deg
   plot samples at 1 deg over the press cycle                 +3241
-  D03 stall-scan cell over the press cycle (36000 cells)     +0.09 deg
+  D02 cycle-angle bound as flywheel turns (100 pi / 2 pi)    +50
   F1: net torque during the punch                            -376 N m
   F1: punch angle in rad                                     +3.39292006587698 rad
   F1: power during the punch, E / punch time                 +11309.7335529233 W
   P007: 240 / 216 rev/min in rad/s                           25.132741 / 22.619467 rad/s
   P003: cycle time 60 / 24                                   +2.5 s
   P009: motor energy during the rivet, 2200 x 0.8            +1760 J
+
+================================================================================================
+14. D06-F25, the F1 press with a 1000 W steady-torque motor: power to spare
+================================================================================================
+  check flywheel's share, F25 (E - T theta_p / segment integral and search): A +1237.16802635079  B +1237.16802635079  rel 0.0e+00  tol 1e-12  same
+  check cycle balance, F25 (net work over the cycle / zero): A -2.27373675443232e-13  B +0  rel 1.7e-16  tol 1e-12  same
+  check cycle time, F25 (constant net torque on each part / time stepping): A +1.97027163065894  B +1.97027163065945  rel 2.6e-13  tol 1e-10  same
+  motor torque P t_c / cycle angle                           +35.3677651315323 N m
+  motor energy during the punch, T theta_p                   +120 J
+  flywheel's share E - T theta_p                             +1237.16802635079 J
+  angle at which the flywheel is full again                  2198.6122 deg of 3240 deg
+  speed before / after the punch                             29.645309 / 26.903359 rad/s = 283.0918 / 256.9082 rev/min
+  coefficient with F1's flywheel                             +0.0969766582096989
+  punch time / recharge time / idle time                     0.120000 / 1.237168 / 0.613104 s
+  cycle time (shorter than the 2 s asked)                    +1.97027163065894 s
+
+================================================================================================
+15. D06-F26, the F5 riveter with a rivet every 5 s: power to spare, and a motor that needs no flywheel
+================================================================================================
+  check cycle balance, F26 (motor energy over the working time / energy of the rivet): A +8000  B +8000  rel 1.1e-16  tol 1e-12  same
+  recharge time / idle time, 2.2 kW                          2.836364 / 1.363636 s
+  just enough motor for a rivet every 5 s: power             +1600 W
+    flywheel's share with it                                 +6720 J
+    speed after the rivet with it                            25.979639 rad/s
+  12 kW motor: motor energy in 0.8 s if it gave full power   +9600 J
+    flywheel's share max(0, E - P t_op)                      +0 J
+    idle time t_c - t_op                                     +4.2 s
+    fastest steady rate min(P / E, 1 / t_op)                 +4500 rivets an hour
+
+================================================================================================
+16. D06-F27, the F5 riveter with a flywheel too light: 10 kg m2
+================================================================================================
+  check stall time, F27 (energy held / net power / bisection on the energy ledger): A +0.719834395065207  B +0.719834395065207  rel 0.0e+00  tol 1e-12  same
+  check smallest inertia, F27 (2 dE / w^2 / bisection): A +11.1136673307689  B +11.1136673307689  rel 0.0e+00  tol 1e-12  same
+  energy held before the rivet                               +5614.70828150861 J
+  energy the rivet takes from the flywheel                   +6240 J
+  net power out of the flywheel E / t_op - P                 +7800 W
+  stall time from the start of the rivet                     +0.719834395065207 s
+  smallest inertia that gets through                         +11.1136673307689 kg m2
+
+================================================================================================
+17. D06-F28, the triangular pulse entered at 270 rev/min: smallest flywheel; D06-F29, plate thicker than the stroke
+================================================================================================
+  check lowest stored energy, F28 (end of pulse less the last triangle / segment search): A -1276.3486703816  B -1276.3486703816  rel 1.7e-16  tol 1e-12  same
+  stored energy highest / lowest, from 0 at the start of the pulse+0.610726 / -1276.348670 J
+  fall of stored energy from the start E(0) - E_min          +1276.3486703816 J
+  smallest inertia from 270 rev/min at the start: 2 (E(0) - E_min) / w^2+3.19311501292316 kg m2
+  2 dE / w^2 (too large for a triangle)                      +3.19464290037684 kg m2
+  F29: plate 30 mm, stroke 10 mm, hole 40 mm                 invalid-input: D06.plate-too-thick
+
+================================================================================================
+18. Experiment D06-A002 with the flywheel its control holds: I = 16 kg m2, 270 rev/min at the midpoint
+================================================================================================
+  plate 8 mm: coefficient, speeds                            0.045271, 276.112 to 263.888 rev/min
+  plate 12 mm: coefficient, speeds                           0.099737, 283.465 to 256.535 rev/min
+  plate 16 mm: coefficient, speeds                           0.173538, 293.428 to 246.572 rev/min
+  plate 20 mm: coefficient, speeds                           0.265258, 305.810 to 234.190 rev/min
+
+================================================================================================
+19. Slip values for the practice problems and assessment items
+================================================================================================
+  P002 slip: radius in the sheared area, tau pi (d/2) t      +137.444678594553 kN
+  P002 slip: face of the hole, tau pi d^2 / 4                +171.805848243192 kN
+  P002 slip: energy with no half                             +2748.89357189107 J
+  P004 slip: E / 20 (holes, not seconds)                     +68.7223392972767 W
+  P006 slip: share t / s                                     +0.125
+  P006 slip: motor / flywheel with share t / s               171.8058 / 1202.6409 J
+  P006 slip: inertia with the whole energy of the hole       +17.4075719006761 kg m2
+  P006 slip: inertia with C_s = 0.04 (8 % halved)            +32.6391973137676 kg m2
+  P006 slip: inertia with rev/min                            +0.178964425253325 kg m2
+  P006 slip: speeds with 8 % each side                       324 / 276 rev/min
+  P008 slip: motor P t_c over the cut as P t_c               +3000 J
+  P008 slip: inertia with the whole 3000 J                   +62.3514976260539 kg m2
+  P008 slip: inertia with rev/min                            +0.547008547008547 kg m2
+  P010 slip: whole 5 kJ from the flywheel: speed after       22.067180 rad/s = 210.7260 rev/min
+  P010 slip: recharge of the whole 5 kJ                      +3.33333333333333 s
+  P010 slip: rate from the recharge alone, 3600 / t_r        +1270.58823529412 rivets an hour
+  P012 slip: energy held without the half                    +1610.67982727992 J
+  P012 slip: stall angle from the punch torque alone         +197.75390625 deg
+  P012 slip: smallest inertia from the whole energy          +2.78521150410817 kg m2
+  P101 slip: radius in the sheared area                      +321.699087727595 J
+  P102 slip: 1200 J / 45                                     +26.6666666666667 W
+  P103 slip: motor / flywheel with no motor during the hole  0 / 1800 J
+  P104 old data (see 25): slip, C_s = 0.025                  +96.6458189443457 kg m2
+  P105 slip: energy grows like the thickness                 +1.5
+  P105 slip: energy grows like its cube                      +3.375
+  P106 slip: speed after with P t_op left out, rad/s         +19.4872318610419 rad/s
+  P107 old data (see 25): slip, punch torque alone           +171.766578335022 deg
+  P107 old data (see 25): slip, whole energy                 +3.3953054526271 kg m2
+
+  route pairs that differ beyond tolerance in sections 14 to 19: 0
+
+================================================================================================
+20. Lesson manuscript: inputs in SI and intermediate values
+================================================================================================
+  P001: d, t in m; tau in Pa                                 0.020, 0.012; 300000000
+  P001: sheared area pi d t                                  0.000753982 m2 = 753.982 mm2
+  P001: largest force                                        226.195 kN = 226194.671 N
+  P002: d, t in m; tau in Pa                                 0.025, 0.010; 350000000
+  P002: sheared area pi d t                                  0.000785398 m2 = 785.398 mm2
+  P002: largest force                                        274.889 kN = 274889.357 N
+  P101: d, t in m; tau in Pa                                 0.016, 0.008; 400000000
+  P101: sheared area pi d t                                  0.000402124 m2 = 402.124 mm2
+  P101: largest force                                        160.850 kN = 160849.544 N
+  power during the punch, E / punch time                     11309.734 W
+  C3 and C4 quick checks: 600 J / 2 s; 1000 J less 10 %      300 W; 1200; 100 J; 900 J
+  C5 quick check: 27 deg / 360 deg                           0.075
+  P006: twice the stroke 80 mm                               160 mm
+  P006: w and w^2 at 300 rev/min                             31.415927 rad/s; 986.960440
+  P006: C_s for 8 % in total                                 +0.08
+  P007: w^2 at 240 and 216 rev/min, difference               631.654682, 511.640292, 120.014390
+  P008: w at 285 rev/min; w^2 at 300 and 285; difference     29.845130; 986.960440, 890.731797, 96.228643
+  P008 slip: 3000 J x 30                                     90000 W
+  P009: w^2 before and after the rivet                       1122.941656, 706.941656
+  P010: motor during the rivet; w^2 before and after; E      750 J; 986.960440, 561.960440; 5000 J
+  P012: punch torque, motor torque, net                      233.333, 14.583, 218.750 N m
+  P102: cycle time 60 / 45                                   1.333333 s
+  P103: motor / flywheel                                     144 J / 1656 J; share 0.08
+  P104 old data (see 25): w, w^2, w^2 x 0.05                 26.179939, 685.389195, 34.269460
+  P106: E; w, w^2 before; w^2 after                          6000 J; 29.321531, 859.752206, 466.152206
+  P108: energy per hole                                      2000 J
+  answer rule, absolute parts: kN, J, W, kg m2, rev/min, deg, s, share, count0.05, 0.5, 0.5, 0.005, 0.05, 0.05, 0.005, 0.0005, 0.5
+  the two motor choices with the Experiment's flywheel, I = 16 kg m2
+  holes a 500 W motor punches from the starting speed        +17
+  1000 W motor: full again at; idle time; cycle time         2198.612 deg; 0.613 s; 1.970 s
+
+================================================================================================
+21. Audit repair: the press's punch on the crank, and P007's change of speed
+================================================================================================
+  F1: punch angle on the crank, flywheel angle / 9 turns     +21.6 deg
+  F1: share on the crank and on the flywheel                 0.0600 / 0.0600
+  F1 slip: the crank's degrees divided by the flywheel's 3240+9.0477868423386 J
+  check inertia at C_s 24/228, P007 (dE / (w_mid^2 C_s) / 2 dE / (w1^2 - w2^2)): A +31.6628698882306  B +31.6628698882305  rel 3.4e-16  tol 1e-12  same
+  P007: change of speed as a share of 228 rev/min, 24 / 228  10.53 %
+  P007 slip: C_s taken as 0.10                               +33.3293367244532 kg m2
+
+================================================================================================
+22. The punch force falling from its largest value (as in assumption a) against the flat pulse, F3's flywheel
+================================================================================================
+  check stall angle, falling pulse (root of the quadratic / bisection on the segment integral): A +1.64320687071623  B +1.64320687071623  rel 6.5e-17  tol 1e-12  same
+  check stall angle, falling pulse (stepped) (root of the quadratic / time stepping): A +1.64320687071623  B +1.64320687071624  rel 2.4e-15  tol 1e-08  same
+  check flywheel's share, falling pulse (E (1 - T_m / T_peak)^2 / segment search): A +1276.95939599346  B +1276.95939599346  rel 0.0e+00  tol 1e-12  same
+  peak torque 2 E / punch angle                              +800 N m
+  flywheel's share with the falling pulse                    +1276.95939599346 J
+  against the flat pulse                                     +0.0957 %
+  status with the F3 flywheel                                stalls
+  stall angle with the falling pulse                         94.1488 deg
+  stall angle with the flat pulse                            145.8000 deg
+  smallest inertia that gets through, falling pulse          +3.19464290037684 kg m2
+  power during the punch on average, E / punch time          11.31 kW
+
+================================================================================================
+23. Assessment fields added for O4: P106's refill time, P107's second press (D06-F30)
+================================================================================================
+  check speed after the refill time, P106 (speed before / time stepping at steady power): A +29.3215314335047  B +29.3215314335045  rel 6.5e-15  tol 1e-10  same
+  P106: time to refill the flywheel, share / P               +2.73333333333333 s
+  P106 slip: the whole 6 kJ refilled                         +3.33333333333333 s
+  check shortfall per cycle, P107 (E - P t_c / segment integral of the net torque over the cycle): A +200  B +200  rel 0.0e+00  tol 1e-12  same
+  P107(b): motor energy in one 3 s cycle, 400 W              +1200 J
+  P107(b): energy short in each cycle, 1400 J a hole         +200 J
+  P107(b): most holes a minute with this motor               +17.1428571428571 holes a minute
+  P107(b) slip: 1400 J less 400 W, the 3 s left out          +1000 J
+
+================================================================================================
+24. Lesson manuscript: the values shown at four significant figures, and the data restated
+================================================================================================
+  P001: sheared area                                         0.0007540 m2
+  P002: sheared area                                         0.0007854 m2
+  P101: sheared area                                         0.0004021 m2
+  C1: sheared area in mm2                                    754.0 mm2
+  P001, P002, P101: largest force                            226.2, 274.9, 160.8 kN
+  P001, P002, P101: energy per hole                          1357, 1374, 643.4 J
+  C2 and A002: energy for 8, 12, 16, 20 mm                   603.2, 1357, 2413, 3770 J
+  A002: motor power at 8 and 20 mm                           301.6, 1885 W
+  A002: largest force at 8 and 20 mm                         150.8, 377.0 kN
+  press: E, motor, motor in the punch, flywheel              1357 J, 678.6 W, 81.43 J, 1276 J
+  P002 slips                                                 137.4 kN, 171.8 kN, 2749 J
+  P004 answer and slips                                      458.1 W, 27490 W, 68.72 W
+  P006: share, motor, flywheel, inertia                      0.06250, 85.90 J, 1289 J, 16.32 kg m2
+  P006 slips: motor, flywheel, inertias                      171.8 J, 1203 J, 17.41, 32.64, 0.1790 kg m2
+  P007: inertia                                              31.66 kg m2
+  P008: inertia and slips                                    49.88, 62.35, 0.5470 kg m2
+  P009: speed after, time to refill, rivets an hour          253.9 rev/min, 2.836 s, 990.0
+  P010: speed after, time to refill, rivets an hour          226.4 rev/min, 2.833 s, 1080
+  P010 slips: speed, time, rate                              210.7 rev/min, 3.333 s, 1271
+  P011: held, stall angle, smallest inertia                  956.8 J, 145.8 deg, 3.192 kg m2
+  P011: short in each cycle, holes a minute                  357.2 J, 22.10
+  P012: inertia as given                                     1.63196 kg m2
+  P012: held, stall angle, smallest inertia                  805.3 J, 210.9 deg, 2.611 kg m2
+  P012: punch torque, motor torque as given                  233.33, 14.58 N m
+  P012 slips: held, stall angle, smallest inertia            1611 J, 197.8 deg, 2.785 kg m2
+  P101 slips                                                 1287 J, 321.7 J
+  P102 slip                                                  26.67 W
+  P104 old data (see 25): answer and slips                   48.32, 52.52, 96.65 kg m2
+  P106: speed after, slip, time to refill, slip              206.2 rev/min, 186.1 rev/min, 2.733 s, 3.333 s
+  P107 old data (see 25): held, angle, inertia               1199 J, 182.7 deg, 3.192 kg m2
+  P107 old data (see 25): slips                              171.8 deg, 3.395 kg m2
+  P108 slip                                                  22.22 J
+  P005: 1 + C_s / 2 and 1 - C_s / 2 for C_s = 0.10           1.05, 0.95
+  speeds with F1's flywheel, before and after                283.5 and 256.5 rev/min
+
+  route pairs that differ beyond tolerance in sections 21 to 23: 0
+
+================================================================================================
+25. P104 (D06-F20) and P107 part 1 (D06-F23) with data of their own; these replace the lines marked old data
+================================================================================================
+  check inertia, P104 (dE / (C_s w^2) / bisection on the spread of the two speeds): A +67.8265774795815  B +67.8265774795814  rel 1.5e-15  tol 1e-10  same
+  P104: a hole takes, the motor gives in the punch           2350 J, 190 J
+  P104: flywheel's share                                     +2160 J
+  P104: w, w^2, w^2 x 0.06                                   23.038346 rad/s, 530.765392, 31.845924
+  P104: inertia for 6 % in total about 220 rev/min           +67.8265774795815 kg m2
+  P104 slip: whole 2350 J                                    +73.7928042023225 kg m2
+  P104 slip: C_s = 0.03 (6 % halved)                         +135.653154959163 kg m2
+  P104 shown: answer and slips                               67.83, 73.79, 135.7 kg m2
+  check stall angle, P107 new (energy held / net torque / time stepping): A +2.11499682275659  B +2.11499682275747  rel 2.9e-13  tol 1e-09  same
+  check smallest inertia, P107 new (2 dE / w^2 / bisection on the lowest stored energy): A +4.9909064649581  B +4.9909064649581  rel 0.0e+00  tol 1e-10  same
+  P107: punch torque, motor torque, punch angle              500 N m, 20 N m, 172.8 deg
+  P107: punch energy T_p x angle; share of 12 turns          1507.9645 J; 0.0400
+  P107: energy the punch takes from the flywheel             +1447.64589477418 J
+  P107: flywheel, speed at the start of the punch            3.5 kg m2, 24.085544 rad/s = 230 rev/min
+  P107: w^2                                                  +580.113414241808
+  P107: status                                               stalls inside the punch
+  P107: energy held                                          +1015.19847492316 J
+  P107: stall angle                                          2.114997 rad = 121.1804 deg = 70.13 % of the punch
+  P107: net braking torque                                   +480 N m
+  P107: smallest inertia that gets through                   +4.9909064649581 kg m2
+  P107 slip: stall angle from the punch torque alone         +116.33317596243 deg
+  P107 slip: smallest inertia from the whole energy          +5.19886090099802 kg m2
+  P107 shown: held, angle, inertia; energy taken as given    1015 J, 121.2 deg, 4.991 kg m2; 1447.6 J
+  P107 shown: slips                                          116.3 deg, 5.199 kg m2
+
+  route pairs that differ beyond tolerance in section 25: 0
 END

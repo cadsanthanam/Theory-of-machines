@@ -1,0 +1,2625 @@
+{
+  "topic": "D06",
+  "title": "Intermittent machines",
+  "ssotRevision": "0.3",
+  "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, source check or faculty approval",
+  "generatedBy": "reference/d06_reference.py --fixtures (pure data; do not edit by hand)",
+  "lineSource": "reference/d06_reference_output.txt; 'd06:Ln' is line n, the line that prints the value",
+  "convention": "D-xy-ccw-v1 on the flywheel shaft; SI; angles in rad; shares and coefficients as fractions; rates per second",
+  "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale. Statuses and codes are exact. A line may print degrees, rev/min or per-minute and per-hour rates where the data is in rad, rad/s or per second",
+  "fixtures": [
+    {
+      "id": "D06-F0",
+      "purpose": "Starter hand-check: 120 J every 3 s, taking 1 s",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 120.0,
+          "operationTimeS": 1.0
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "cycleTimeS": 3.0
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 40.0,
+          "unit": "W",
+          "line": "d06:L10",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 40.0
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 40.0,
+          "unit": "J",
+          "line": "d06:L11",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 40.0
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 80.0,
+          "unit": "J",
+          "line": "d06:L12",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 80.0
+          }
+        },
+        "energyReturnedBetweenOperationsJ": {
+          "value": 80.0,
+          "unit": "J",
+          "line": "d06:L13",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 80.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F1",
+      "purpose": "The press preset: bookkeeping, sizing for 10 % in total, what-if tables",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "allowedCoefficient": 0.1
+      },
+      "status": "valid",
+      "expected": {
+        "largestForceN": {
+          "value": 226194.67105846512,
+          "unit": "N",
+          "line": "d06:L23",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 226194.67105846512
+          }
+        },
+        "energyPerOperationJ": {
+          "value": 1357.1680263507908,
+          "unit": "J",
+          "line": "d06:L24",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1357.1680263507908
+          }
+        },
+        "dutyFraction": {
+          "value": 0.06,
+          "unit": "1",
+          "line": "d06:L25",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "cycleTimeS": {
+          "value": 2.0,
+          "unit": "s",
+          "line": "d06:L26",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.0
+          }
+        },
+        "punchTimeS": {
+          "value": 0.12,
+          "unit": "s",
+          "line": "d06:L27",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.12
+          }
+        },
+        "rechargeTimeS": {
+          "value": 1.88,
+          "unit": "s",
+          "line": "d06:L55",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.88
+          }
+        },
+        "motorPowerW": {
+          "value": 678.5840131753954,
+          "unit": "W",
+          "line": "d06:L28",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 678.5840131753954
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 81.43008158104745,
+          "unit": "J",
+          "line": "d06:L29",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 81.43008158104745
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1275.7379447697433,
+          "unit": "J",
+          "line": "d06:L30",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1275.7379447697433
+          }
+        },
+        "cycleAngleRad": {
+          "value": 56.548667764616276,
+          "unit": "rad",
+          "line": "d06:L31",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "punchAngleRad": {
+          "value": 3.3929200658769765,
+          "unit": "rad",
+          "line": "d06:L32",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "motorTorqueNm": {
+          "value": 24.000000000000004,
+          "unit": "N m",
+          "line": "d06:L33",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 24.000000000000004
+          }
+        },
+        "pulseTorqueNm": {
+          "value": 400.00000000000006,
+          "unit": "N m",
+          "line": "d06:L34",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 400.00000000000006
+          }
+        },
+        "lowestStoredEnergyJ": {
+          "value": -1275.7379447697433,
+          "unit": "J",
+          "line": "d06:L35",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1275.7379447697433
+          }
+        },
+        "inertiaKgM2": {
+          "value": 15.957935627347375,
+          "unit": "kg m2",
+          "line": "d06:L36",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 15.957935627347375
+          }
+        },
+        "speedBeforeRadS": {
+          "value": 29.688050576423546,
+          "unit": "rad/s",
+          "line": "d06:L37",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 29.688050576423546
+          }
+        },
+        "speedAfterRadS": {
+          "value": 26.86061718819273,
+          "unit": "rad/s",
+          "line": "d06:L37",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 26.86061718819273
+          }
+        },
+        "smallestInertiaAtThisSpeedKgM2": {
+          "value": 0.7978967813673687,
+          "unit": "kg m2",
+          "line": "d06:L50",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.7978967813673687
+          }
+        },
+        "experimentInitialState": {
+          "inertiaKgM2": 16.0,
+          "coefficient": {
+            "value": 0.0997370976709211,
+            "unit": "1",
+            "line": "d06:L58",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "speedBeforeRadS": {
+            "value": 29.68433388230814,
+            "unit": "rad/s",
+            "line": "d06:L58",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 29.68433388230814
+            }
+          },
+          "speedAfterRadS": {
+            "value": 26.864333882308138,
+            "unit": "rad/s",
+            "line": "d06:L58",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 26.864333882308138
+            }
+          }
+        },
+        "plateTableSizedFlywheel": [
+          {
+            "plateThicknessM": 0.008,
+            "energyPerOperationJ": {
+              "value": 603.1857894892403,
+              "unit": "J",
+              "line": "d06:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 603.1857894892403
+              }
+            },
+            "flywheelEnergyJ": {
+              "value": 579.0583579096707,
+              "unit": "J",
+              "line": "d06:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 579.0583579096707
+              }
+            },
+            "coefficient": {
+              "value": 0.04539007092198581,
+              "unit": "1",
+              "line": "d06:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 28.916020892403075,
+              "unit": "rad/s",
+              "line": "d06:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 28.916020892403075
+              }
+            },
+            "speedAfterRadS": {
+              "value": 27.6326468722132,
+              "unit": "rad/s",
+              "line": "d06:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 27.6326468722132
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.012,
+            "energyPerOperationJ": {
+              "value": 1357.1680263507908,
+              "unit": "J",
+              "line": "d06:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 1357.1680263507908
+              }
+            },
+            "flywheelEnergyJ": {
+              "value": 1275.7379447697433,
+              "unit": "J",
+              "line": "d06:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 1275.7379447697433
+              }
+            },
+            "coefficient": {
+              "value": 0.1,
+              "unit": "1",
+              "line": "d06:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 29.688050576423546,
+              "unit": "rad/s",
+              "line": "d06:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 29.688050576423546
+              }
+            },
+            "speedAfterRadS": {
+              "value": 26.86061718819273,
+              "unit": "rad/s",
+              "line": "d06:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 26.86061718819273
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.016,
+            "energyPerOperationJ": {
+              "value": 2412.743157956961,
+              "unit": "J",
+              "line": "d06:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 2412.743157956961
+              }
+            },
+            "flywheelEnergyJ": {
+              "value": 2219.7237053204044,
+              "unit": "J",
+              "line": "d06:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 2219.7237053204044
+              }
+            },
+            "coefficient": {
+              "value": 0.1739952718676123,
+              "unit": "1",
+              "line": "d06:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 30.734134087672057,
+              "unit": "rad/s",
+              "line": "d06:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 30.734134087672057
+              }
+            },
+            "speedAfterRadS": {
+              "value": 25.814533676944215,
+              "unit": "rad/s",
+              "line": "d06:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 25.814533676944215
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.02,
+            "energyPerOperationJ": {
+              "value": 3769.9111843077517,
+              "unit": "J",
+              "line": "d06:L42",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 3769.9111843077517
+              }
+            },
+            "flywheelEnergyJ": {
+              "value": 3392.9200658769764,
+              "unit": "J",
+              "line": "d06:L42",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 3392.9200658769764
+              }
+            },
+            "coefficient": {
+              "value": 0.26595744680851063,
+              "unit": "1",
+              "line": "d06:L42",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 32.034218707083156,
+              "unit": "rad/s",
+              "line": "d06:L42",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 32.034218707083156
+              }
+            },
+            "speedAfterRadS": {
+              "value": 24.51444905753312,
+              "unit": "rad/s",
+              "line": "d06:L42",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 24.51444905753312
+              }
+            }
+          }
+        ],
+        "flywheelTable": [
+          {
+            "inertiaKgM2": 16.0,
+            "coefficient": {
+              "value": 0.0997370976709211,
+              "unit": "1",
+              "line": "d06:L44",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 29.68433388230814,
+              "unit": "rad/s",
+              "line": "d06:L44",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 29.68433388230814
+              }
+            },
+            "speedAfterRadS": {
+              "value": 26.864333882308138,
+              "unit": "rad/s",
+              "line": "d06:L44",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 26.864333882308138
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 8.0,
+            "coefficient": {
+              "value": 0.1994741953418422,
+              "unit": "1",
+              "line": "d06:L45",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 31.09433388230814,
+              "unit": "rad/s",
+              "line": "d06:L45",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.09433388230814
+              }
+            },
+            "speedAfterRadS": {
+              "value": 25.454333882308138,
+              "unit": "rad/s",
+              "line": "d06:L45",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 25.454333882308138
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 4.0,
+            "coefficient": {
+              "value": 0.3989483906836844,
+              "unit": "1",
+              "line": "d06:L46",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 33.91433388230814,
+              "unit": "rad/s",
+              "line": "d06:L46",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 33.91433388230814
+              }
+            },
+            "speedAfterRadS": {
+              "value": 22.634333882308137,
+              "unit": "rad/s",
+              "line": "d06:L46",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 22.634333882308137
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 2.0,
+            "coefficient": {
+              "value": 0.7978967813673687,
+              "unit": "1",
+              "line": "d06:L47",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 39.55433388230814,
+              "unit": "rad/s",
+              "line": "d06:L47",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 39.55433388230814
+              }
+            },
+            "speedAfterRadS": {
+              "value": 16.994333882308137,
+              "unit": "rad/s",
+              "line": "d06:L47",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 16.994333882308137
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 1.0,
+            "coefficient": {
+              "value": 1.5957935627347375,
+              "unit": "1",
+              "line": "d06:L48",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 50.834333882308144,
+              "unit": "rad/s",
+              "line": "d06:L48",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 50.834333882308144
+              }
+            },
+            "speedAfterRadS": {
+              "value": 5.714333882308135,
+              "unit": "rad/s",
+              "line": "d06:L48",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 5.714333882308135
+              }
+            }
+          }
+        ],
+        "plateTableAt16KgM2": [
+          {
+            "plateThicknessM": 0.008,
+            "coefficient": {
+              "value": 0.045270739368361346,
+              "unit": "1",
+              "line": "d06:L410",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 28.914333882308142,
+              "unit": "rad/s",
+              "line": "d06:L410",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 28.914333882308142
+              }
+            },
+            "speedAfterRadS": {
+              "value": 27.634333882308137,
+              "unit": "rad/s",
+              "line": "d06:L410",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 27.634333882308137
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.012,
+            "coefficient": {
+              "value": 0.0997370976709211,
+              "unit": "1",
+              "line": "d06:L411",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 29.68433388230814,
+              "unit": "rad/s",
+              "line": "d06:L411",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 29.68433388230814
+              }
+            },
+            "speedAfterRadS": {
+              "value": 26.864333882308138,
+              "unit": "rad/s",
+              "line": "d06:L411",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 26.864333882308138
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.016,
+            "coefficient": {
+              "value": 0.17353783424538516,
+              "unit": "1",
+              "line": "d06:L412",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 30.727667215641475,
+              "unit": "rad/s",
+              "line": "d06:L412",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 30.727667215641475
+              }
+            },
+            "speedAfterRadS": {
+              "value": 25.8210005489748,
+              "unit": "rad/s",
+              "line": "d06:L412",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 25.8210005489748
+              }
+            }
+          },
+          {
+            "plateThicknessM": 0.02,
+            "coefficient": {
+              "value": 0.2652582384864922,
+              "unit": "1",
+              "line": "d06:L413",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 1e-09,
+                "scale": 1.0
+              }
+            },
+            "speedBeforeRadS": {
+              "value": 32.024333882308134,
+              "unit": "rad/s",
+              "line": "d06:L413",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 32.024333882308134
+              }
+            },
+            "speedAfterRadS": {
+              "value": 24.52433388230814,
+              "unit": "rad/s",
+              "line": "d06:L413",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 24.52433388230814
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06-F2",
+      "purpose": "Triangular pulse of the same energy and angle",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "triangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "valid",
+      "expected": {
+        "peakPulseTorqueNm": {
+          "value": 800.0000000000001,
+          "unit": "N m",
+          "line": "d06:L65",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 800.0000000000001
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1276.959395993459,
+          "unit": "J",
+          "line": "d06:L66",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1276.959395993459
+          }
+        },
+        "speedMaxRadS": {
+          "value": 29.689404134960466,
+          "unit": "rad/s",
+          "line": "d06:L68",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 29.689404134960466
+          }
+        },
+        "speedMinRadS": {
+          "value": 26.859263629655814,
+          "unit": "rad/s",
+          "line": "d06:L68",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 26.859263629655814
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F3",
+      "purpose": "Flywheel too light: stall inside the punch",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 28.274333882308138
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 2.3936903441021062
+      },
+      "status": "event-limited",
+      "codes": [
+        "D06.stall",
+        "D03.stall"
+      ],
+      "expected": {
+        "energyHeldJ": {
+          "value": 956.8034585773075,
+          "unit": "J",
+          "line": "d06:L77",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 956.8034585773075
+          }
+        },
+        "energyNeededJ": {
+          "value": 1275.7379447697433,
+          "unit": "J",
+          "line": "d06:L78",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1275.7379447697433
+          }
+        },
+        "stallAngleRad": {
+          "value": 2.5446900494077322,
+          "unit": "rad",
+          "line": "d06:L79",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "stallTimeS": {
+          "value": 0.18,
+          "unit": "s",
+          "line": "d06:L80",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.18
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 3.191587125469475,
+          "unit": "kg m2",
+          "line": "d06:L82",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 3.191587125469475
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F4",
+      "purpose": "Motor too small",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "steady-torque",
+          "powerW": 500.0
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "infeasible",
+      "codes": [
+        "D06.motor-too-small"
+      ],
+      "expected": {
+        "energyInPerCycleJ": {
+          "value": 1000.0,
+          "unit": "J",
+          "line": "d06:L87",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1000.0
+          }
+        },
+        "energyOutPerCycleJ": {
+          "value": 1357.1680263507908,
+          "unit": "J",
+          "line": "d06:L88",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1357.1680263507908
+          }
+        },
+        "shortfallJ": {
+          "value": 357.1680263507908,
+          "unit": "J",
+          "line": "d06:L89",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 357.1680263507908
+          }
+        },
+        "fastestSteadyRatePerS": {
+          "value": 0.36841422012012803,
+          "unit": "1/s",
+          "line": "d06:L90",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.36841422012012803
+          }
+        },
+        "holesBeforeStoppingFromSizedSpeed": {
+          "value": 17.0,
+          "unit": "1",
+          "line": "d06:L95",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 0.0,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F5",
+      "purpose": "Riveter, steady power, as fast as the motor allows",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 8000.0,
+          "operationTimeS": 0.8
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 2200.0
+        },
+        "inertiaKgM2": 30.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 33.510321638291124
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "flywheelEnergyJ": {
+          "value": 6240.0,
+          "unit": "J",
+          "line": "d06:L102",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 6240.0
+          }
+        },
+        "speedBeforeRadS": {
+          "value": 33.510321638291124,
+          "unit": "rad/s",
+          "line": "d06:L103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 33.510321638291124
+          }
+        },
+        "speedAfterRadS": {
+          "value": 26.58837445767835,
+          "unit": "rad/s",
+          "line": "d06:L103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 26.58837445767835
+          }
+        },
+        "rechargeTimeS": {
+          "value": 2.8363636363636364,
+          "unit": "s",
+          "line": "d06:L104",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.8363636363636364
+          }
+        },
+        "cycleTimeS": {
+          "value": 3.6363636363636367,
+          "unit": "s",
+          "line": "d06:L105",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 3.6363636363636367
+          }
+        },
+        "fastestSteadyRatePerS": {
+          "value": 0.275,
+          "unit": "1/s",
+          "line": "d06:L106",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.275
+          }
+        },
+        "shareOfTime": {
+          "value": 0.22,
+          "unit": "1",
+          "line": "d06:L107",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "shareOfAngle": {
+          "value": 0.21999999999999997,
+          "unit": "1",
+          "line": "d06:L108",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F6a",
+      "purpose": "Invalid share 0",
+      "inputs": {
+        "operation": {
+          "kind": "energy",
+          "energyPerOperationJ": 1000.0,
+          "share": 0.0
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D06.duty-fraction-out-of-range"
+      ],
+      "expected": {
+        "line": "d06:L114"
+      }
+    },
+    {
+      "id": "D06-F6b",
+      "purpose": "Invalid share 1.2",
+      "inputs": {
+        "operation": {
+          "kind": "energy",
+          "energyPerOperationJ": 1000.0,
+          "share": 1.2
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D06.duty-fraction-out-of-range"
+      ],
+      "expected": {
+        "line": "d06:L115"
+      }
+    },
+    {
+      "id": "D06-F6c",
+      "purpose": "Invalid share 1",
+      "inputs": {
+        "operation": {
+          "kind": "energy",
+          "energyPerOperationJ": 1000.0,
+          "share": 1.0
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D06.duty-fraction-out-of-range"
+      ],
+      "expected": {
+        "line": "d06:L116"
+      }
+    },
+    {
+      "id": "D06-F7",
+      "purpose": "Steady-power motor over an angle pulse: size of the mixed schedule",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 678.5840131753954
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "unsupported",
+      "codes": [
+        "D06.mixed-schedule"
+      ],
+      "referenceOnly": true,
+      "expected": {
+        "punchTimeS": {
+          "value": 0.12000637235664767,
+          "unit": "s",
+          "line": "d06:L123",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.12000637235664767
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 81.43440576039481,
+          "unit": "J",
+          "line": "d06:L124",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 81.43440576039481
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1275.733620590396,
+          "unit": "J",
+          "line": "d06:L126",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 1275.733620590396
+          }
+        },
+        "speedAfterRadS": {
+          "value": 26.860627276328444,
+          "unit": "rad/s",
+          "line": "d06:L127",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 26.860627276328444
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F8",
+      "purpose": "Size of assumption (b): punch share of a crank angle, crank radius s / 2, very long rod",
+      "inputs": {
+        "holePunch": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "crankRadiusM": 0.05
+      },
+      "status": "valid",
+      "referenceOnly": true,
+      "expected": {
+        "uniformSpeed": {
+          "share": {
+            "value": 0.06,
+            "unit": "1",
+            "line": "d06:L136",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "motorEnergyDuringOperationJ": {
+            "value": 81.43008158104745,
+            "unit": "J",
+            "line": "d06:L137",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 81.43008158104745
+            }
+          },
+          "flywheelEnergyJ": {
+            "value": 1275.7379447697433,
+            "unit": "J",
+            "line": "d06:L137",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 1275.7379447697433
+            }
+          }
+        },
+        "endingAtDeadCentre": {
+          "share": {
+            "value": 0.11259945030921266,
+            "unit": "1",
+            "line": "d06:L139",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "motorEnergyDuringOperationJ": {
+            "value": 152.81637374433808,
+            "unit": "J",
+            "line": "d06:L140",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 152.81637374433808
+            }
+          },
+          "flywheelEnergyJ": {
+            "value": 1204.3516526064527,
+            "unit": "J",
+            "line": "d06:L140",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 1204.3516526064527
+            }
+          }
+        },
+        "centredOnMidStroke": {
+          "share": {
+            "value": 0.03828945877414656,
+            "unit": "1",
+            "line": "d06:L142",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "motorEnergyDuringOperationJ": {
+            "value": 51.965229194548456,
+            "unit": "J",
+            "line": "d06:L143",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 51.965229194548456
+            }
+          },
+          "flywheelEnergyJ": {
+            "value": 1305.2027971562422,
+            "unit": "J",
+            "line": "d06:L143",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 1305.2027971562422
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F9",
+      "purpose": "P002: new punch",
+      "inputs": {
+        "kind": "punch",
+        "holeDiameterM": 0.025,
+        "plateThicknessM": 0.01,
+        "shearStrengthPa": 350000000.0,
+        "strokeM": 0.08
+      },
+      "status": "valid",
+      "expected": {
+        "largestForceN": {
+          "value": 274889.35718910693,
+          "unit": "N",
+          "line": "d06:L150",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 274889.35718910693
+          }
+        },
+        "energyPerOperationJ": {
+          "value": 1374.4467859455347,
+          "unit": "J",
+          "line": "d06:L151",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1374.4467859455347
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F10",
+      "purpose": "P003: shearing machine",
+      "inputs": {
+        "energyPerOperationJ": 2500.0,
+        "cycleTimeS": 2.5
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 1000.0,
+          "unit": "W",
+          "line": "d06:L155",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1000.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F11",
+      "purpose": "P004: F9's press at 20 holes a minute",
+      "inputs": {
+        "energyPerOperationJ": 1374.4467859455347,
+        "cycleTimeS": 3.0
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 458.14892864851157,
+          "unit": "W",
+          "line": "d06:L157",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 458.14892864851157
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F12",
+      "purpose": "P006: size the flywheel of F9's press",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.025,
+          "plateThicknessM": 0.01,
+          "shearStrengthPa": 350000000.0,
+          "strokeM": 0.08
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 3.0,
+        "flywheelTurnsPerCycle": 15,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "allowedCoefficient": 0.08
+      },
+      "status": "valid",
+      "expected": {
+        "dutyFraction": {
+          "value": 0.0625,
+          "unit": "1",
+          "line": "d06:L162",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 85.90292412159592,
+          "unit": "J",
+          "line": "d06:L163",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 85.90292412159592
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1288.5438618239386,
+          "unit": "J",
+          "line": "d06:L163",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1288.5438618239386
+          }
+        },
+        "inertiaKgM2": {
+          "value": 16.3195986568838,
+          "unit": "kg m2",
+          "line": "d06:L164",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 16.3195986568838
+          }
+        },
+        "speedBeforeRadS": {
+          "value": 32.67256359733385,
+          "unit": "rad/s",
+          "line": "d06:L165",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 32.67256359733385
+          }
+        },
+        "speedAfterRadS": {
+          "value": 30.159289474462014,
+          "unit": "rad/s",
+          "line": "d06:L165",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 30.159289474462014
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F13",
+      "purpose": "P007: inertia for an allowed drop",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 2500.0,
+          "operationTimeS": 0.6
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 1000.0
+        },
+        "cycleTimeS": 2.5,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 25.132741228718345
+        },
+        "lowestSpeedRadS": 22.61946710584651
+      },
+      "status": "valid",
+      "expected": {
+        "motorEnergyDuringOperationJ": {
+          "value": 600.0,
+          "unit": "J",
+          "line": "d06:L169",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 600.0
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1900.0,
+          "unit": "J",
+          "line": "d06:L169",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1900.0
+          }
+        },
+        "inertiaKgM2": {
+          "value": 31.662869888230546,
+          "unit": "kg m2",
+          "line": "d06:L170",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.662869888230546
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F14",
+      "purpose": "P008: allowed drop, new numbers",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 3000.0,
+          "operationTimeS": 0.4
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "cycleTimeS": 2.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 31.41592653589793
+        },
+        "lowestSpeedRadS": 29.845130209103033
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 1500.0,
+          "unit": "W",
+          "line": "d06:L176",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1500.0
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 2400.0,
+          "unit": "J",
+          "line": "d06:L177",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2400.0
+          }
+        },
+        "inertiaKgM2": {
+          "value": 49.88119810084314,
+          "unit": "kg m2",
+          "line": "d06:L178",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 49.88119810084314
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F15",
+      "purpose": "P010: riveter",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 5000.0,
+          "operationTimeS": 0.5
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 1500.0
+        },
+        "inertiaKgM2": 20.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "flywheelEnergyJ": {
+          "value": 4250.0,
+          "unit": "J",
+          "line": "d06:L182",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 4250.0
+          }
+        },
+        "speedAfterRadS": {
+          "value": 23.705704800932114,
+          "unit": "rad/s",
+          "line": "d06:L183",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 23.705704800932114
+          }
+        },
+        "rechargeTimeS": {
+          "value": 2.8333333333333335,
+          "unit": "s",
+          "line": "d06:L184",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.8333333333333335
+          }
+        },
+        "fastestSteadyRatePerS": {
+          "value": 0.3,
+          "unit": "1/s",
+          "line": "d06:L185",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.3
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F16",
+      "purpose": "P012: F12's press with a tenth of its flywheel",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.025,
+          "plateThicknessM": 0.01,
+          "shearStrengthPa": 350000000.0,
+          "strokeM": 0.08
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 3.0,
+        "flywheelTurnsPerCycle": 15,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 31.41592653589793
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 1.6319598656883803
+      },
+      "status": "event-limited",
+      "codes": [
+        "D06.stall",
+        "D03.stall"
+      ],
+      "expected": {
+        "energyHeldJ": {
+          "value": 805.3399136399618,
+          "unit": "J",
+          "line": "d06:L190",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 805.3399136399618
+          }
+        },
+        "energyNeededJ": {
+          "value": 1288.5438618239386,
+          "unit": "J",
+          "line": "d06:L190",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1288.5438618239386
+          }
+        },
+        "punchAngleRad": {
+          "value": 5.890486225480862,
+          "unit": "rad",
+          "line": "d06:L191",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "stallAngleRad": {
+          "value": 3.681553890925539,
+          "unit": "rad",
+          "line": "d06:L192",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 2.611135785101408,
+          "unit": "kg m2",
+          "line": "d06:L193",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.611135785101408
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F17",
+      "purpose": "P101",
+      "inputs": {
+        "kind": "punch",
+        "holeDiameterM": 0.016,
+        "plateThicknessM": 0.008,
+        "shearStrengthPa": 400000000.0,
+        "strokeM": 0.06
+      },
+      "status": "valid",
+      "expected": {
+        "energyPerOperationJ": {
+          "value": 643.3981754551895,
+          "unit": "J",
+          "line": "d06:L196",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 643.3981754551895
+          }
+        },
+        "slipWithoutHalfJ": {
+          "value": 1286.796350910379,
+          "unit": "J",
+          "line": "d06:L197",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1286.796350910379
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F18",
+      "purpose": "P102",
+      "inputs": {
+        "energyPerOperationJ": 1200.0,
+        "cycleTimeS": 1.3333333333333333
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 900.0,
+          "unit": "W",
+          "line": "d06:L198",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 900.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F19",
+      "purpose": "P103",
+      "inputs": {
+        "energyPerOperationJ": 1800.0,
+        "share": 0.08
+      },
+      "status": "valid",
+      "expected": {
+        "motorEnergyDuringOperationJ": {
+          "value": 144.0,
+          "unit": "J",
+          "line": "d06:L200",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 144.0
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1656.0,
+          "unit": "J",
+          "line": "d06:L200",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1656.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F20",
+      "purpose": "P104",
+      "inputs": {
+        "energyPerOperationJ": 2350.0,
+        "motorEnergyDuringOperationJ": 190.0,
+        "speedMidRadS": 23.03834612632515,
+        "allowedCoefficient": 0.06
+      },
+      "status": "valid",
+      "expected": {
+        "flywheelEnergyJ": {
+          "value": 2160.0,
+          "unit": "J",
+          "line": "d06:L565",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2160.0
+          }
+        },
+        "inertiaKgM2": {
+          "value": 67.8265774795815,
+          "unit": "kg m2",
+          "line": "d06:L567",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 67.8265774795815
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F21",
+      "purpose": "P105",
+      "inputs": {
+        "plateThicknessFromM": 0.01,
+        "plateThicknessToM": 0.015,
+        "holeDiameterM": 0.02
+      },
+      "status": "valid",
+      "expected": {
+        "energyRatio": {
+          "value": 2.2500000000000004,
+          "unit": "1",
+          "line": "d06:L203",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F22",
+      "purpose": "P106",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 6000.0,
+          "operationTimeS": 0.6
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 1800.0
+        },
+        "inertiaKgM2": 25.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 29.321531433504735
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "flywheelEnergyJ": {
+          "value": 4920.0,
+          "unit": "J",
+          "line": "d06:L204",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 4920.0
+          }
+        },
+        "speedAfterRadS": {
+          "value": 21.59055825137475,
+          "unit": "rad/s",
+          "line": "d06:L205",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 21.59055825137475
+          }
+        },
+        "rechargeTimeS": {
+          "value": 2.7333333333333334,
+          "unit": "s",
+          "line": "d06:L512",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.7333333333333334
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F23",
+      "purpose": "P107, first part: does a press of its own get through with 3.5 kg m2",
+      "inputs": {
+        "operation": {
+          "kind": "energy",
+          "energyPerOperationJ": 1507.9644737231008,
+          "share": 0.04
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 3.130434782608696,
+        "flywheelTurnsPerCycle": 12,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 24.085543677521745
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 3.5
+      },
+      "status": "event-limited",
+      "codes": [
+        "D06.stall",
+        "D03.stall"
+      ],
+      "expected": {
+        "energyHeldJ": {
+          "value": 1015.1984749231635,
+          "unit": "J",
+          "line": "d06:L579",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1015.1984749231635
+          }
+        },
+        "energyNeededJ": {
+          "value": 1447.645894774177,
+          "unit": "J",
+          "line": "d06:L575",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1447.645894774177
+          }
+        },
+        "stallAngleRad": {
+          "value": 2.1149968227565905,
+          "unit": "rad",
+          "line": "d06:L580",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 4.9909064649580985,
+          "unit": "kg m2",
+          "line": "d06:L582",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 4.9909064649580985
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F24",
+      "purpose": "P108",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 2000.0,
+          "operationTimeS": 0.25
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "cycleTimeS": 2.5,
+        "flywheelTurnsPerCycle": 9
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 800.0,
+          "unit": "W",
+          "line": "d06:L210",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 800.0
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 200.0,
+          "unit": "J",
+          "line": "d06:L211",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 200.0
+          }
+        },
+        "dutyFraction": {
+          "value": 0.1,
+          "unit": "1",
+          "line": "d06:L212",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F25",
+      "purpose": "Press with a 1000 W steady-torque motor: power to spare",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "rectangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "from-rate"
+        },
+        "motor": {
+          "kind": "steady-torque",
+          "powerW": 1000.0
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "valid",
+      "codes": [
+        "D06.motor-idles"
+      ],
+      "expected": {
+        "motorTorqueNm": {
+          "value": 35.367765131532295,
+          "unit": "N m",
+          "line": "d06:L364",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 35.367765131532295
+          }
+        },
+        "motorEnergyDuringOperationJ": {
+          "value": 119.99999999999999,
+          "unit": "J",
+          "line": "d06:L365",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 119.99999999999999
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 1237.1680263507908,
+          "unit": "J",
+          "line": "d06:L366",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1237.1680263507908
+          }
+        },
+        "motorStopsAtAngleRad": {
+          "value": 38.37302191143543,
+          "unit": "rad",
+          "line": "d06:L367",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedBeforeRadS": {
+          "value": 29.645309088813892,
+          "unit": "rad/s",
+          "line": "d06:L368",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 29.645309088813892
+          }
+        },
+        "speedAfterRadS": {
+          "value": 26.903358675802384,
+          "unit": "rad/s",
+          "line": "d06:L368",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 26.903358675802384
+          }
+        },
+        "coefficient": {
+          "value": 0.09697665820969886,
+          "unit": "1",
+          "line": "d06:L369",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "rechargeTimeS": {
+          "value": 1.2371680263507907,
+          "unit": "s",
+          "line": "d06:L370",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.2371680263507907
+          }
+        },
+        "idleTimeS": {
+          "value": 0.6131036043081464,
+          "unit": "s",
+          "line": "d06:L370",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.6131036043081464
+          }
+        },
+        "cycleTimeS": {
+          "value": 1.970271630658937,
+          "unit": "s",
+          "line": "d06:L371",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.970271630658937
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F26-1",
+      "purpose": "Riveter every 5 s, 2.2 kW: power to spare",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 8000.0,
+          "operationTimeS": 0.8
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 2200.0
+        },
+        "cycleTimeS": 5.0,
+        "inertiaKgM2": 30.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 33.510321638291124
+        }
+      },
+      "status": "valid",
+      "codes": [
+        "D06.motor-idles"
+      ],
+      "expected": {
+        "rechargeTimeS": {
+          "value": 2.8363636363636364,
+          "unit": "s",
+          "line": "d06:L377",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.8363636363636364
+          }
+        },
+        "idleTimeS": {
+          "value": 1.3636363636363638,
+          "unit": "s",
+          "line": "d06:L377",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.3636363636363638
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F26-2",
+      "purpose": "Riveter every 5 s, just enough motor",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 8000.0,
+          "operationTimeS": 0.8
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "cycleTimeS": 5.0,
+        "inertiaKgM2": 30.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 33.510321638291124
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "motorPowerW": {
+          "value": 1600.0,
+          "unit": "W",
+          "line": "d06:L378",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1600.0
+          }
+        },
+        "flywheelEnergyJ": {
+          "value": 6720.0,
+          "unit": "J",
+          "line": "d06:L379",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 6720.0
+          }
+        },
+        "speedAfterRadS": {
+          "value": 25.979639264272365,
+          "unit": "rad/s",
+          "line": "d06:L380",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.979639264272365
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F26-3",
+      "purpose": "Riveter every 5 s, 12 kW: the flywheel gives nothing",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 8000.0,
+          "operationTimeS": 0.8
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 12000.0
+        },
+        "cycleTimeS": 5.0,
+        "inertiaKgM2": 30.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 33.510321638291124
+        }
+      },
+      "status": "valid",
+      "codes": [
+        "D06.motor-idles"
+      ],
+      "expected": {
+        "flywheelEnergyJ": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d06:L382",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 8000.0
+          }
+        },
+        "idleTimeS": {
+          "value": 4.2,
+          "unit": "s",
+          "line": "d06:L383",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 4.2
+          }
+        },
+        "fastestSteadyRatePerS": {
+          "value": 1.25,
+          "unit": "1/s",
+          "line": "d06:L384",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.25
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F27",
+      "purpose": "Riveter with a flywheel too light: timed stall",
+      "inputs": {
+        "operation": {
+          "kind": "timed",
+          "energyPerOperationJ": 8000.0,
+          "operationTimeS": 0.8
+        },
+        "motor": {
+          "kind": "steady-power",
+          "powerW": 2200.0
+        },
+        "inertiaKgM2": 10.0,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 33.510321638291124
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D06.stall",
+        "D03.stall"
+      ],
+      "expected": {
+        "energyHeldJ": {
+          "value": 5614.708281508611,
+          "unit": "J",
+          "line": "d06:L391",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 5614.708281508611
+          }
+        },
+        "energyNeededJ": {
+          "value": 6240.0,
+          "unit": "J",
+          "line": "d06:L392",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 6240.0
+          }
+        },
+        "stallTimeS": {
+          "value": 0.7198343950652066,
+          "unit": "s",
+          "line": "d06:L394",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.7198343950652066
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 11.113667330768926,
+          "unit": "kg m2",
+          "line": "d06:L395",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 11.113667330768926
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F28",
+      "purpose": "Triangular pulse, speed stated before it: smallest flywheel",
+      "inputs": {
+        "operation": {
+          "kind": "punch",
+          "holeDiameterM": 0.02,
+          "plateThicknessM": 0.012,
+          "shearStrengthPa": 300000000.0,
+          "strokeM": 0.1
+        },
+        "pulseShape": "triangle",
+        "cycleTimeS": 2.0,
+        "flywheelTurnsPerCycle": 9,
+        "speed": {
+          "kind": "before-operation",
+          "speedRadS": 28.274333882308138
+        },
+        "motor": {
+          "kind": "balanced"
+        },
+        "inertiaKgM2": 15.957935627347375
+      },
+      "status": "valid",
+      "expected": {
+        "highestStoredEnergyJ": {
+          "value": 0.6107256118578558,
+          "unit": "J",
+          "line": "d06:L401",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 0.6107256118578558
+          }
+        },
+        "lowestStoredEnergyJ": {
+          "value": -1276.3486703816009,
+          "unit": "J",
+          "line": "d06:L401",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1276.3486703816009
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 3.1931150129231565,
+          "unit": "kg m2",
+          "line": "d06:L403",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 3.1931150129231565
+          }
+        }
+      }
+    },
+    {
+      "id": "D06-F29",
+      "purpose": "Plate thicker than the stroke",
+      "inputs": {
+        "kind": "punch",
+        "holeDiameterM": 0.04,
+        "plateThicknessM": 0.03,
+        "shearStrengthPa": 300000000.0,
+        "strokeM": 0.01
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D06.plate-too-thick"
+      ],
+      "expected": {
+        "line": "d06:L405"
+      }
+    },
+    {
+      "id": "D06-F30",
+      "purpose": "P107, second part: a 400 W motor, 1400 J a hole every 3 s",
+      "inputs": {
+        "energyPerOperationJ": 1400.0,
+        "cycleTimeS": 3.0,
+        "motor": {
+          "kind": "steady-torque",
+          "powerW": 400.0
+        }
+      },
+      "status": "infeasible",
+      "codes": [
+        "D06.motor-too-small"
+      ],
+      "expected": {
+        "energyInPerCycleJ": {
+          "value": 1200.0,
+          "unit": "J",
+          "line": "d06:L515",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1200.0
+          }
+        },
+        "shortfallJ": {
+          "value": 200.0,
+          "unit": "J",
+          "line": "d06:L516",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 200.0
+          }
+        },
+        "fastestSteadyRatePerS": {
+          "value": 0.2857142857142857,
+          "unit": "1/s",
+          "line": "d06:L517",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.2857142857142857
+          }
+        }
+      }
+    }
+  ]
+}

@@ -39,8 +39,8 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
     I =  10.0 kg m2: coefficient 0.043012, speed 293.5482 to 306.4518 rev/min
     I =  20.0 kg m2: coefficient 0.021506, speed 296.7741 to 303.2259 rev/min
     I =  40.0 kg m2: coefficient 0.010753, speed 298.3871 to 301.6129 rev/min
-    I =   0.2 kg m2: coefficient would be 2.150598 (2 or more): no running speed
-    I =   0.1 kg m2: coefficient would be 4.301196 (2 or more): no running speed
+    I =   0.2 kg m2: coefficient would be 2.150598 (2 or more): no running speed (D03.no-running-speed)
+    I =   0.1 kg m2: coefficient would be 4.301196 (2 or more): no running speed (D03.no-running-speed)
   check no-running-speed limit, 300 rev/min (dE / (2 w_mid^2) / bisection on C_s = 2): A +0.215059819423885  B +0.215059819423885  rel 0.0e+00  tol 1e-12  same
   smallest inertia with a running speed at 300 rev/min       +0.215059819423885 kg m2
 
@@ -225,7 +225,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
   slowest point (energy low)                                 199.4712 deg (-33.333333 J)
   largest net torque (slip)                                  38.9518 deg
 
-  D03-F18, P105 O3: D02-F2 curve, 30 rad/s at 0 deg, I = 2 kg m2
+  D03-F18, first data (30 rad/s at 0 deg, I = 2 kg m2); section 29 has the data P105 now uses
   exact highest speed                                        +33.4436145009804 rad/s
   linearised highest speed                                   +33.6412558481697 rad/s
   linearised error at the top                                +0.5910 %
@@ -235,7 +235,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
   check stall angle, P107 (energy balance / time stepping): A +5.24061457086992  B +5.24061460533881  rel 3.4e-08  tol 1e-06  same
   smallest inertia that completes the cycle                  +13.7424260576997 kg m2
   energy of the flywheel at the stated point                 +789.568352087149 J
-  stall angle (beyond 360 deg means the next turn)           +300.265096965609 deg
+  stall angle (forward from the reference, same turn)        +300.265096965609 deg
 
   D03-F20, P108 O4: D02 preset, midpoint 150 rev/min: the lightest flywheel with a running speed
   limit dE / (2 w_mid^2)                                     +0.860239277695541 kg m2
@@ -386,4 +386,372 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
   F2b: w_max - w_min = dE / (I w_mid)                        +12.5663706143592 rad/s
   F3: 2 dE_high / I                                          +766.773700699127 rad2/s2
   F4: 60 rev/min in rad/s, squared                           +39.4784176043574 rad2/s2
+
+================================================================================================
+15. D03-F21, cycle time on a straight-line curve: D02-F3 at 240 rev/min, nodes at D02's breakpoints
+================================================================================================
+  breakpoints of D02-F3, deg                                 0.0000, 11.6667, 60.0000, 150.0000, 166.8750, 180.0000, 240.0000, 330.0000, 360.0000
+  check cycle time on straight lines, sized (pieces between breakpoints / time stepping 2e-5 s): A +0.249958897357514  B +0.249958897360244  rel 1.1e-11  tol 1e-08  same
+  sized (3 % in total)
+  inertia                                                    +57.2601085737488 kg m2
+  speed band                                                 24.755750 to 25.509732 rad/s
+  cycle time, pieces between breakpoints                     +0.249958897357514 s
+  time-mean speed                                            +25.1368739964988 rad/s
+  uniform Simpson ignoring corners, 1000 cells, rel. error   3.1e-11
+  uniform Simpson ignoring corners, 20000 cells, rel. error  5.6e-15
+  check cycle time on straight lines, light (pieces between breakpoints / time stepping 2e-5 s): A +0.251379987635619  B +0.251379986653962  rel 3.9e-09  tol 1e-08  same
+  light (coefficient 0.4)
+  inertia                                                    +4.29450814303116 kg m2
+  speed band                                                 20.106193 to 30.159289 rad/s
+  cycle time, pieces between breakpoints                     +0.251379987635619 s
+  time-mean speed                                            +24.9947713271719 rad/s
+  uniform Simpson ignoring corners, 1000 cells, rel. error   4.7e-10
+  uniform Simpson ignoring corners, 20000 cells, rel. error  5.7e-14
+
+================================================================================================
+16. D03-F22, a press stroke as a straight-line curve with jumps: motor 24 N m, load 400 N m on 6 % of 3240 deg
+================================================================================================
+  check cycle time of the press stroke (pieces between breakpoints / constant-acceleration closed form): A +2  B +2  rel 5.6e-16  tol 1e-09  same
+  check punch time of the press stroke (pieces between breakpoints / constant-acceleration closed form): A +0.12  B +0.12  rel 3.5e-16  tol 1e-09  same
+  breakpoints, deg                                           0.0000, 194.4000, 3240.0000
+  fluctuation of energy                                      +1275.73794476974 J
+  inertia for 10 % in total at 270 rev/min                   +15.9579356273474 kg m2
+  speed band                                                 26.860617 to 29.688051 rad/s
+  cycle time                                                 +2 s
+  time from the start to the end of the punch                +0.12 s
+  uniform Simpson ignoring corners, 1002 cells, rel. error   6.8e-08
+  uniform Simpson ignoring corners, 20002 cells, rel. error  1.7e-10
+  check stall angle of the press stroke (breakpoint walk / w^2 linear in theta): A +2.54469004940773  B +2.54469004940773  rel 0.0e+00  tol 1e-09  same
+  check stall time of the press stroke (substitution at the stall / I w / net torque): A +0.17999999999993  B +0.18  rel 3.9e-13  tol 1e-08  same
+  flywheel of 0.15 of it, 270 rev/min at 0 deg: inertia      +2.39369034410211 kg m2
+    smallest inertia that gets through                       +3.19158712546947 kg m2
+    stall angle                                              +145.8 deg
+    time from 0 deg to the stall                             +0.17999999999993 s
+
+================================================================================================
+17. D03-F23, timeFromRefS: the time from the reference angle to a queried angle
+================================================================================================
+  F2a: midpoint statement, reference angle 0 deg; speed at 0 deg 31.120085 rad/s
+  check time from the reference, F2a (pieces between breakpoints / time stepping 2e-5 s): A +0.050002006447143  B +0.0500020064471414  rel 3.3e-14  tol 1e-08  same
+    time to 90 deg                                           +0.050002006447143 s
+  check time from the reference, F2a (pieces between breakpoints / time stepping 2e-5 s): A +0.100001893141843  B +0.100001893141852  rel 9.5e-14  tol 1e-08  same
+    time to 180 deg                                          +0.100001893141843 s
+  check time from the reference, F2a (pieces between breakpoints / time stepping 2e-5 s): A +0.200003786283685  B +0.200003786283674  rel 5.4e-14  tol 1e-08  same
+    time to 360 deg                                          +0.200003786283685 s
+  F2b: midpoint statement, reference angle 0 deg; speed at 0 deg 25.582207 rad/s
+  check time from the reference, F2b (pieces between breakpoints / time stepping 2e-5 s): A +0.0508259256591016  B +0.0508259256591  rel 3.3e-14  tol 1e-08  same
+    time to 90 deg                                           +0.0508259256591016 s
+  check time from the reference, F2b (pieces between breakpoints / time stepping 2e-5 s): A +0.100778315408261  B +0.100778315408271  rel 9.5e-14  tol 1e-08  same
+    time to 180 deg                                          +0.100778315408261 s
+  check time from the reference, F2b (pieces between breakpoints / time stepping 2e-5 s): A +0.201556630816522  B +0.201556630816509  rel 6.7e-14  tol 1e-08  same
+    time to 360 deg                                          +0.201556630816522 s
+  check time from the reference, F3 (pieces between breakpoints / time stepping 2e-5 s): A +0.0865201575350672  B +0.0865201575350723  rel 5.9e-14  tol 1e-08  same
+  F3 (31.415927 rad/s at 0 deg), time to 180 deg             +0.0865201575350672 s
+  check time to the stall, F4 (substitution at the stall / time stepping 2e-5 s): A +0.422802164985546  B +0.422802164985622  rel 1.8e-13  tol 1e-07  same
+  F4, time from the fastest point to the stall angle         +0.422802164985546 s
+  check time from the reference, F4 (pieces between breakpoints / time stepping 2e-5 s): A +0.119831535080297  B +0.119831535080314  rel 1.4e-13  tol 1e-08  same
+  F4, time from the fastest point to 120 deg                 +0.119831535080297 s
+  check time from the reference, wrapped (pieces between breakpoints / time stepping 2e-5 s): A +0.7185287553624  B +0.718528755362848  rel 6.2e-13  tol 1e-08  same
+  90 rev/min at 81.116 deg, I 12: on to 0 deg, next turn     +0.7185287553624 s
+
+================================================================================================
+18. D03-F25, the stall angle by walking the breakpoints, and a flywheel exactly at the limit
+================================================================================================
+  check stall angle, breakpoint walk, F4 (breakpoint walk / 36000-cell scan): A +2.83175104849124  B +2.83175104849124  rel 0.0e+00  tol 1e-09  same
+  F4: stall angle                                            +162.247383710294 deg
+  check stall angle, breakpoint walk, F4b (breakpoint walk / 36000-cell scan): A +2.88825691377192  B +2.88825691377192  rel 0.0e+00  tol 1e-09  same
+  F4b: stall angle                                           +165.484931308612 deg
+  check stall angle, breakpoint walk, F12 (breakpoint walk / 36000-cell scan): A +1.70104699748657  B +1.70104699748657  rel 0.0e+00  tol 1e-09  same
+  F12: stall angle                                           +97.462813709381 deg
+  check stall angle, breakpoint walk, F19 (breakpoint walk / 36000-cell scan): A +5.24061457086992  B +5.24061457086992  rel 0.0e+00  tol 1e-09  same
+  F19: stall angle                                           +300.265096965609 deg
+  exactly at the limit (60 rev/min at 81.116 deg): inertia   +21.5059819423885 kg m2
+    stall angle by the breakpoint walk (the lowest point)    +188.883854435187 deg
+    stall angle by the 36000-cell scan                       none found
+    net torque there (zero, so no finite time)               -1.1e-06 N m
+    time to the stall                                        no finite value (singular)
+
+================================================================================================
+19. Close to the limit: fixed 20000-cell Simpson against graded pieces and time stepping
+================================================================================================
+  check cycle time close to the limit, speed (graded pieces / time stepping 2e-6 s): A +2.89443440177442  B +2.89443440172212  rel 1.8e-11  tol 1e-06  same
+  speed at an angle, I = 1.001 of the smallest
+  lowest speed                                               +0.198592493880622 rad/s
+  cycle time, graded pieces                                  +2.89443440177442 s
+  fixed 20000 cells, rel. error                              1.5e-16
+  check cycle time close to the limit, midpoint (graded pieces / time stepping 2e-6 s): A +0.558960242564564  B +0.558960231365754  rel 2.0e-08  tol 1e-06  same
+  midpoint 300 rev/min, coefficient 1.999
+  lowest speed                                               +0.0157079632679472 rad/s
+  cycle time, graded pieces                                  +0.558960242564564 s
+  fixed 20000 cells, rel. error                              4.6e-03
+
+================================================================================================
+20. D03-F26, the time-mean speed can lie above the midpoint: T - T_L = -400 sin t + 200 sin 2t N m
+================================================================================================
+  check fluctuation of energy, counterexample (crossings / direct search): A +800  B +800  rel 0.0e+00  tol 1e-12  same
+  check cycle time, counterexample (pieces between breakpoints / time stepping 2e-5 s): A +0.192898609539801  B +0.192898609539791  rel 5.2e-14  tol 1e-08  same
+  fluctuation of energy                                      +800 J
+  inertia for coefficient 0.4 at 300 rev/min                 +2.02642367284676 kg m2
+  speed band                                                 25.132741 to 37.699112 rad/s
+  cycle time                                                 +0.192898609539801 s
+  time-mean speed                                            +32.5724758834157 rad/s
+  time-mean less midpoint, share of midpoint                 +3.6814 %
+
+================================================================================================
+21. D03-F24, speedAfter: a flywheel of 30 kg m2 at 320 rev/min that gives or takes energy
+================================================================================================
+  speed before                                               +33.5103216382911 rad/s
+  energy held                                                +16844.1248445258 J
+  check speedAfter (square root / bisection on the energy): A +26.5883744576783  B +26.5883744576783  rel 0.0e+00  tol 1e-12  same
+  after giving 6240 J                                        +26.5883744576783 rad/s
+  check speedAfter, energy taken back (square root / the speed before): A +33.5103216382911  B +33.5103216382911  rel 0.0e+00  tol 1e-12  same
+  after taking the 6240 J back                               +33.5103216382911 rad/s
+  after giving 17000 J (more than held)                      no running speed: event-limited, D03.stall
+  after giving exactly what it holds                         no running speed: event-limited, D03.stall
+
+================================================================================================
+22. Values the lesson text quotes (draft/content.md)
+================================================================================================
+  60 rev/min in rad/s, and its square                        6.283185 rad/s, 39.478418 rad2/s2
+  90 rev/min in rad/s, and its square                        9.424778 rad/s, 88.826440 rad2/s2
+  100 rev/min in rad/s, and its square                       10.471976 rad/s, 109.662271 rad2/s2
+  120 rev/min in rad/s, and its square                       12.566371 rad/s, 157.913670 rad2/s2
+  150 rev/min in rad/s, and its square                       15.707963 rad/s, 246.740110 rad2/s2
+  200 rev/min in rad/s, and its square                       20.943951 rad/s, 438.649084 rad2/s2
+  240 rev/min in rad/s, and its square                       25.132741 rad/s, 631.654682 rad2/s2
+  250 rev/min in rad/s, and its square                       26.179939 rad/s, 685.389195 rad2/s2
+  300 rev/min in rad/s, and its square                       31.415927 rad/s, 986.960440 rad2/s2
+  360 rev/min in rad/s, and its square                       37.699112 rad/s, 1421.223034 rad2/s2
+  400 rev/min in rad/s, and its square                       41.887902 rad/s, 1754.596338 rad2/s2
+  450 rev/min in rad/s, and its square                       47.123890 rad/s, 2220.660990 rad2/s2
+  500 rev/min in rad/s, and its square                       52.359878 rad/s, 2741.556778 rad2/s2
+  preset: the second high and low, half a turn later         261.1161 deg and 188.8839 deg
+  preset: stored energy at 160, 165, 170 deg                 +83.721, +59.271, +36.166 J
+  preset: stored energy at the F4 and F4b stall angles       +72.647 and +56.950 J
+  concept 1: energy of 2 kg m2 at 10 rad/s                   +100 J
+  concept 2: 2 kg m2, 29 to 31 rad/s: energy, coefficient    120.000 J, 0.066667
+  concept 7: rim mass for 21.506 kg m2 at a radius of 0.9 m  +26.5505949906031 kg
+  P001: w_mid^2 C_s                                          +19.7392088021787 rad2/s2
+  P002: w_mid^2 C_s at 240 rev/min, 3 %                      +18.9496404500916 rad2/s2
+  P005: w_ref^2 + 2 E_high / I                               +1753.73414080806 rad2/s2
+  P005: the straight-line term E_high / (I w_ref)            +12.2035824699132 rad/s
+  P006: 2 E_high / I and 2 E_low / I                         344.781379 and -11.448046 rad2/s2
+  P006: w_ref^2 + 2 E_high / I and w_ref^2 + 2 E_low / I     783.430464 and 427.201039 rad2/s2
+  P006: E_high / (I w_ref) and E_low / (I w_ref)             8.231049 and -0.273302 rad/s
+  P007: 2 pi / 0.201556631                                   +31.1732999108305 rad/s
+  P008: w_mid C_s / 2 at I = 2                               +3.37815174392213 rad/s
+  P003: half the spread w_mid C_s / 2                        +6.28318530717959 rad/s
+  P004: I w_mid^2                                            +10527.5780278286 J
+  P004: half the spread w_mid C_s / 2                        +0.988652008266649 rad/s
+  P010: stored energy at the stall angle                     -110.511462479461 J
+  P010: stored energy at 90, 97 and 100 deg                  -30.000, -105.692, -136.257 J
+  P009: 2 dE, and 2 x 339.608854                             849.022136 J
+  P011: rim circumference 2 pi R at 0.45 m                   +2.82743338823081 m
+  P012: rim circumference 2 pi R at 0.3 m                    +1.88495559215388 m
+  P101: I w_mid^2                                            +17765.2879219608 J
+  P102: w_mid^2 C_s                                          +42.636691012706 rad2/s2
+  P103: I w_mid^2 and half the spread                        2741.556778 J, 2.551305 rad/s
+  P105 first data: w_ref^2 + 2E/I and E/(I w_ref)            1118.475351 rad2/s2, 3.641256 rad/s
+  A003 (90 rev/min): lowest speed, I 12 and I 10             4.251423 and 1.980966 rad/s
+  A003: the same in rev/min                                  40.5981 and 18.9168 rev/min
+  A003: energy held with I = 12, 10, 9                       532.959, 444.132, 399.719 J
+  A003: stall angle with I = 9                               +175.927393194642 deg
+  A001: fluctuation as a share of the energy held, I 20      4.3012 %
+
+================================================================================================
+23. Wrong values the feedback names (each is a mistake, not a result)
+================================================================================================
+  P002: rev/min used as rad/s                                +0.627927355095918 kg m2
+  P002: C_s taken as 0.015                                   +114.520217147498 kg m2
+  P002: C_s taken as 3 (percent not divided by 100)          +0.572601085737488 kg m2
+  P002: 3 % put on each side, rev/min                        232.800 and 247.200 rev/min
+  P004: rev/min used as rad/s in C_s                         +0.000517656981021216
+  P004: whole spread added each side                         43.865206 and 39.910598 rad/s
+  P006: square root forgotten                                +783.430463680489 rad2/s2
+  P006: the 2 left out                                       +24.7192187191803 rad/s
+  P006: error divided by the estimate                        4.0623 %
+  P008: rev/min used as rad/s in C_s                         +0.00235839482253718
+  P008: whole spread added each side                         24.659623 and 38.172230 rad/s
+  P008: degrees per turn divided by the time                 +1796.03768941188
+  P010: the 2 left out                                       +4.53164699846496 kg m2
+  P010: rev/min used as rad/s                                +0.0993901403560735 kg m2
+  P012: m = I / R                                            +33.3333333333333 kg
+  P012: rev/min used as rad/s: rim speed, stress             150.000 m/s, 176.625 MPa
+  P102: 1.5 % on each side, rad/s                            37.699112 rad/s
+  P103: whole spread added each side                         31.282549 and 21.077328 rad/s
+  P107: the 2 left out                                       +6.87121302884986 kg m2
+  P108: the smallest inertia as dE / (4 w^2)                 +0.43011963884777 kg m2
+
+================================================================================================
+24. D03-F27, inputs that are refused
+================================================================================================
+  F27-1: inertia 0                                           invalid-input D03.inertia-out-of-range
+  F27-2: speed 0                                             invalid-input D03.speed-out-of-range
+  F27-3: allowed fluctuation 2                               invalid-input D03.fluctuation-out-of-range
+  F27-4: reference angle equal to the cycle angle            invalid-input D03.angle-out-of-range
+
+================================================================================================
+25. LARGEST DISAGREEMENT, SECTIONS 15 TO 24
+================================================================================================
+  cycle time close to the limit, midpoint                      2.0e-08  (tolerance 1e-06)
+  cycle time close to the limit, speed                         1.8e-11  (tolerance 1e-06)
+  cycle time of the press stroke                               5.6e-16  (tolerance 1e-09)
+  cycle time on straight lines, light                          3.9e-09  (tolerance 1e-08)
+  cycle time on straight lines, sized                          1.1e-11  (tolerance 1e-08)
+  cycle time, counterexample                                   5.2e-14  (tolerance 1e-08)
+  fluctuation of energy, counterexample                        0.0e+00  (tolerance 1e-12)
+  punch time of the press stroke                               3.5e-16  (tolerance 1e-09)
+  speedAfter                                                   0.0e+00  (tolerance 1e-12)
+  speedAfter, energy taken back                                0.0e+00  (tolerance 1e-12)
+  stall angle of the press stroke                              0.0e+00  (tolerance 1e-09)
+  stall angle, breakpoint walk, F12                            0.0e+00  (tolerance 1e-09)
+  stall angle, breakpoint walk, F19                            0.0e+00  (tolerance 1e-09)
+  stall angle, breakpoint walk, F4                             0.0e+00  (tolerance 1e-09)
+  stall angle, breakpoint walk, F4b                            0.0e+00  (tolerance 1e-09)
+  stall time of the press stroke                               3.9e-13  (tolerance 1e-08)
+  time from the reference, F2a                                 9.5e-14  (tolerance 1e-08)
+  time from the reference, F2b                                 9.5e-14  (tolerance 1e-08)
+  time from the reference, F3                                  5.9e-14  (tolerance 1e-08)
+  time from the reference, F4                                  1.4e-13  (tolerance 1e-08)
+  time from the reference, wrapped                             6.2e-13  (tolerance 1e-08)
+  time to the stall, F4                                        1.8e-13  (tolerance 1e-07)
+
+  route pairs that differ beyond tolerance, all sections: 0
+
+================================================================================================
+26. FURTHER VALUES QUOTED IN THE LESSON
+================================================================================================
+  torque of the preset at 45 deg                             +1550 N m
+  stored energy of the preset at 45 deg                      +200 J
+  steady part of the P006 curve                              +600 N m
+  P105 first data: the square of 30 rad/s                    +900 rad2/s2
+
+================================================================================================
+27. The straight-line estimate: with the middle speed, and with the speed at the starting point
+================================================================================================
+  check largest gap, middle-speed form, sized (search round the turn / w_mid C_s^2 / 8): A +0.00157079632679569  B +0.0015707963267949  rel 2.5e-17  tol 1e-09  same
+  check gap at the top, slowest-speed form, sized (estimate less exact / w_mid C_s^2 / (2 - C_s)): A +0.00634665182543159  B +0.00634665182543393  rel 7.4e-17  tol 1e-12  same
+  sized: coefficient 0.02
+    middle-speed form: largest gap, share of w_mid           0.0050 %
+    middle-speed form: smallest exact less estimate          6.5e-10 rad/s
+    slowest-speed form: gap at the top, share of w_mid       0.0202 %
+    form from 0 deg: gap at the top, share of w_mid          0.0190 %
+    middle-speed form: largest gap                           +0.00157079632679569 rad/s
+  check largest gap, middle-speed form, light (search round the turn / w_mid C_s^2 / 8): A +0.628318530717959  B +0.628318530717959  rel 0.0e+00  tol 1e-09  same
+  check gap at the top, slowest-speed form, light (estimate less exact / w_mid C_s^2 / (2 - C_s)): A +3.1415926535898  B +3.14159265358979  rel 1.1e-16  tol 1e-12  same
+  light: coefficient 0.4
+    middle-speed form: largest gap, share of w_mid           2.0000 %
+    middle-speed form: smallest exact less estimate          2.2e-07 rad/s
+    slowest-speed form: gap at the top, share of w_mid       10.0000 %
+    form from 0 deg: gap at the top, share of w_mid          9.1341 %
+    middle-speed form: largest gap                           +0.628318530717959 rad/s
+
+================================================================================================
+28. Extremes and lows that occur twice
+================================================================================================
+  check second lowest point, D02-F12 (sign change of the net torque / 360 deg + asin(-1/3)): A +5.94334839772547  B +5.94334839772546  rel 8.9e-16  tol 1e-12  same
+  check stored energy at both lows, D02-F12 (E at the second low / E at the first): A -33.3333333333333  B -33.3333333333333  rel 6.4e-16  tol 1e-12  same
+  D02-F12: the second lowest point                           +340.528779365509 deg
+  check highest point, D02-F2 (crossing / asin(sqrt 0.65)): A +0.937744490405147  B +0.937744490405147  rel 1.1e-16  tol 1e-09  same
+  check energy at the second high, D02-F2 (E at 360 deg - asin(sqrt 0.65) / E at the first): A +218.475350890184  B +218.475350890184  rel 3.9e-16  tol 1e-12  same
+  check energy at the second low, D02-F2 (E at 180 deg + asin(sqrt 0.65) / E at the first): A -278.475350890184  B -278.475350890184  rel 0.0e+00  tol 1e-12  same
+  D02-F2: the second highest point                           +306.271198438139 deg
+  D02-F2: the second lowest point                            +233.728801561861 deg
+
+================================================================================================
+29. D03-F18, P105 O3 (data of the audit repair): D02-F2 curve, 20 rad/s at 0 deg, I = 2 kg m2
+================================================================================================
+  check highest speed, P105 (energy balance / time stepping 2e-5 s): A +24.8691646600802  B +24.8691646600802  rel 2.1e-15  tol 1e-08  same
+  check estimate, P105 (closed-form energy / Simpson of the net torque): A +25.4618837722546  B +25.4618837722546  rel 8.9e-16  tol 1e-10  same
+  speed at 0 deg, its square                                 +400 rad2/s2
+  w_ref^2 + 2 E_high / I                                     +618.475350890184 rad2/s2
+  exact highest speed                                        +24.8691646600802 rad/s
+  straight-line term E_high / (I w_ref)                      +5.4618837722546 rad/s
+  linearised highest speed                                   +25.4618837722546 rad/s
+  linearised less exact                                      +0.592719112174354 rad/s
+  linearised error at the top                                +2.3833 %
+  slip: divided by the estimate                              2.3279 %
+  exact lowest speed                                         +11.0238218921487 rad/s
+
+================================================================================================
+30. D03-F28, P106 O1: the flywheel three times as heavy at half the middle speed
+================================================================================================
+  check coefficient ratio, P106 (midpoint identity / bisection of both bands): A +1.33333333333333  B +1.33333333333334  rel 1.8e-15  tol 1e-09  same
+  coefficient before (21.506 kg m2, 300 rev/min)             +0.02
+  coefficient after (64.518 kg m2, 150 rev/min)              +0.0266666666666667
+  after divided by before                                    +1.33333333333333
+  flywheel three times as heavy                              +64.5179458271656 kg m2
+
+================================================================================================
+31. D03-F29, P109 O3: D02-F3 curve, I = 4 kg m2, middle speed 200 rev/min
+================================================================================================
+  check cycle time, P109 (pieces between breakpoints / time stepping 2e-5 s): A +0.304834984606243  B +0.304834984617597  rel 3.7e-11  tol 1e-08  same
+  coefficient                                                +0.618409172596488
+  speed band                                                 14.467985 to 27.419917 rad/s
+  cycle time                                                 +0.304834984606243 s
+  time-mean speed                                            +20.6117592286712 rad/s
+  time-mean less midpoint, share of midpoint                 -1.5861 %
+  from the given time 0.30483 s: time-mean speed             +20.6120962739218 rad/s
+    middle speed less it                                     +0.331854750010137 rad/s
+    as a share of the middle speed                           1.5845 %
+  slip: the gap divided by the time average                  1.6117 %
+  slip: degrees per turn divided by the given time           +1180.98612341305
+  slip: rev/min used as rad/s in C_s                         +0.00678161543503591
+  I w_mid^2                                                  +1754.59633797144 J
+
+================================================================================================
+32. Values the repaired lesson text quotes
+================================================================================================
+  check work per turn of the preset (mean torque x 2 pi / Simpson of the torque): A +6283.18530717959  B +6283.18530717958  rel 7.2e-16  tol 1e-12  same
+  C3: work per turn of the preset                            +6283.18530717959 J
+  C3: coefficient of fluctuation of energy dE / W            +0.0675630348784425
+  check inertia for coefficient 0.01 (dE / (w^2 C_s) / bisection on C_s): A +43.011963884777  B +43.0119638847771  rel 1.7e-16  tol 1e-12  same
+  A001: flywheel for 1 % in total                            +43.011963884777 kg m2
+  check inertia for coefficient 0.04 (dE / (w^2 C_s) / bisection on C_s): A +10.7529909711943  B +10.7529909711943  rel 1.7e-16  tol 1e-12  same
+  A001: flywheel for 4 % in total                            +10.7529909711943 kg m2
+  figure 2: band of the twice heavier flywheel               298.5 to 301.5 rev/min
+  figure 2: C_s x middle speed, sized flywheel               +6 rev/min
+  C6: the speed at the fastest point, 60 rev/min             +6.28318530717959 rad/s
+  P001 check: highest and lowest speeds                      31.7301 and 31.1018 rad/s
+  P007: middle speed less time average                       +0.242621830521941 rad/s
+  P007: 2 pi / 0.2015566                                     +31.173304705376 rad/s
+  P008: 2 pi / 0.200441                                      +31.3468068268447 rad/s
+  P008: middle speed less it                                 +0.0691197090531936 rad/s
+  P008: as a share of the middle speed                       0.2200 %
+  P009: stored energy at the stall, E(81.116) - energy held  +72.6466795829924 J
+  P009: straight line between 160 and 165 deg                +162.264720320456 deg
+  P009: stored energy at 162.2 and 162.3 deg                 +72.879, +72.389 J
+  P010: straight line between 97 and 100 deg                 +97.4730693857539 deg
+  P010: stored energy at 97.46 deg                           -110.482 J
+  P005: exact and estimate as printed                        41.87761, 43.61951 rad/s
+  P005: estimate less exact                                  +1.74189994311431 rad/s
+  P006: estimate less exact                                  1.18517 rad/s
+  P006: linearised highest speed                             29.17500 rad/s
+  P011: section from the rounded mass and length             +5216.80696045837 mm2
+  A002: estimate, light flywheel: top and bottom             37.699112 and 25.132741 rad/s
+  P004: half the spread from the printed figures 41.888 x 0.04720 / 2+0.9885568 rad/s
+  P005: 2 x 412.26 / 1.0753 from the printed figures         +766.781363340463 rad2/s2
+  P005: 986.96 + 766.78                                      +1753.74 rad2/s2
+
+================================================================================================
+33. LARGEST DISAGREEMENT, SECTIONS 27 TO 32
+================================================================================================
+  coefficient ratio, P106                                      1.8e-15  (tolerance 1e-09)
+  cycle time, P109                                             3.7e-11  (tolerance 1e-08)
+  energy at the second high, D02-F2                            3.9e-16  (tolerance 1e-12)
+  energy at the second low, D02-F2                             0.0e+00  (tolerance 1e-12)
+  estimate, P105                                               8.9e-16  (tolerance 1e-10)
+  gap at the top, slowest-speed form, light                    1.1e-16  (tolerance 1e-12)
+  gap at the top, slowest-speed form, sized                    7.4e-17  (tolerance 1e-12)
+  highest point, D02-F2                                        1.1e-16  (tolerance 1e-09)
+  highest speed, P105                                          2.1e-15  (tolerance 1e-08)
+  inertia for coefficient 0.01                                 1.7e-16  (tolerance 1e-12)
+  inertia for coefficient 0.04                                 1.7e-16  (tolerance 1e-12)
+  largest gap, middle-speed form, light                        0.0e+00  (tolerance 1e-09)
+  largest gap, middle-speed form, sized                        2.5e-17  (tolerance 1e-09)
+  second lowest point, D02-F12                                 8.9e-16  (tolerance 1e-12)
+  stored energy at both lows, D02-F12                          6.4e-16  (tolerance 1e-12)
+  work per turn of the preset                                  7.2e-16  (tolerance 1e-12)
+
+  route pairs that differ beyond tolerance, all sections: 0
 END

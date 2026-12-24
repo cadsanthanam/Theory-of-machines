@@ -1,0 +1,3403 @@
+{
+  "topic": "D03",
+  "title": "Flywheel sizing and speed",
+  "ssotRevision": "0.3",
+  "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, source check or faculty approval",
+  "generatedBy": "reference/d03_reference.py --fixtures (pure data; do not edit by hand)",
+  "lineSource": "reference/d03_reference_output.txt; 'd03:Ln' is line n, the line that prints the value",
+  "convention": "D-xy-ccw-v1; SI; angles in rad; shares and coefficients as fractions",
+  "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale (lists value by value). Statuses and codes are exact. A line may print degrees or rev/min where the data is in rad or rad/s",
+  "fixtures": [
+    {
+      "id": "D03-F0",
+      "purpose": "Starter hand-check: two speeds of one flywheel",
+      "inputs": {
+        "inertiaKgM2": 2.0,
+        "speedMinRadS": 9.0,
+        "speedMaxRadS": 11.0
+      },
+      "status": "valid",
+      "expected": {
+        "fluctuationOfEnergyJ": {
+          "value": 40.0,
+          "unit": "J",
+          "line": "d03:L9",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 40.0
+          }
+        },
+        "speedMidRadS": {
+          "value": 10.0,
+          "unit": "rad/s",
+          "line": "d03:L10",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 10.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.2,
+          "unit": "1",
+          "line": "d03:L11",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F1",
+      "purpose": "Size the flywheel of the preset; what-if table",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        },
+        "allowedCoefficient": 0.02
+      },
+      "status": "valid",
+      "expected": {
+        "fluctuationOfEnergyJ": {
+          "value": 424.51106805669207,
+          "unit": "J",
+          "line": "d03:L19",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 424.51106805669207
+          }
+        },
+        "speedMidRadS": {
+          "value": 31.41592653589793,
+          "unit": "rad/s",
+          "line": "d03:L27",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.41592653589793
+          }
+        },
+        "inertiaKgM2": {
+          "value": 21.505981942388523,
+          "unit": "kg m2",
+          "line": "d03:L28",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 21.505981942388523
+          }
+        },
+        "speedMaxRadS": {
+          "value": 31.730085801256912,
+          "unit": "rad/s",
+          "line": "d03:L29",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.730085801256912
+          }
+        },
+        "speedMinRadS": {
+          "value": 31.10176727053895,
+          "unit": "rad/s",
+          "line": "d03:L30",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.10176727053895
+          }
+        },
+        "flywheelEnergyAtMidJ": {
+          "value": 10612.7767014173,
+          "unit": "J",
+          "line": "d03:L31",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 10612.7767014173
+          }
+        },
+        "inertiaAtCoefficient004KgM2": {
+          "value": 10.752990971194262,
+          "unit": "kg m2",
+          "line": "d03:L33",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 10.752990971194262
+          }
+        },
+        "coefficientAtHalfInertia": {
+          "value": 0.04000000000000001,
+          "unit": "1",
+          "line": "d03:L34",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.04000000000000001
+          }
+        },
+        "coefficientAtDoubleInertia": {
+          "value": 0.010000000000000002,
+          "unit": "1",
+          "line": "d03:L35",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.010000000000000002
+          }
+        },
+        "smallestInertiaKgM2": {
+          "value": 0.21505981942388525,
+          "unit": "kg m2",
+          "line": "d03:L45",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.21505981942388525
+          }
+        },
+        "whatIf": [
+          {
+            "inertiaKgM2": 2.0,
+            "status": "valid",
+            "coefficientOfFluctuationOfSpeed": {
+              "value": 0.21505981942388525,
+              "unit": "1",
+              "line": "d03:L37",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 0.21505981942388525
+              }
+            },
+            "speedMinRadS": {
+              "value": 28.037774791975803,
+              "unit": "rad/s",
+              "line": "d03:L37",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 28.037774791975803
+              }
+            },
+            "speedMaxRadS": {
+              "value": 34.794078279820056,
+              "unit": "rad/s",
+              "line": "d03:L37",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 34.794078279820056
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 5.0,
+            "status": "valid",
+            "coefficientOfFluctuationOfSpeed": {
+              "value": 0.08602392776955409,
+              "unit": "1",
+              "line": "d03:L38",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 0.08602392776955409
+              }
+            },
+            "speedMinRadS": {
+              "value": 30.06466583832908,
+              "unit": "rad/s",
+              "line": "d03:L38",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 30.06466583832908
+              }
+            },
+            "speedMaxRadS": {
+              "value": 32.76718723346678,
+              "unit": "rad/s",
+              "line": "d03:L38",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 32.76718723346678
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 10.0,
+            "status": "valid",
+            "coefficientOfFluctuationOfSpeed": {
+              "value": 0.043011963884777044,
+              "unit": "1",
+              "line": "d03:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 0.043011963884777044
+              }
+            },
+            "speedMinRadS": {
+              "value": 30.740296187113508,
+              "unit": "rad/s",
+              "line": "d03:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 30.740296187113508
+              }
+            },
+            "speedMaxRadS": {
+              "value": 32.09155688468236,
+              "unit": "rad/s",
+              "line": "d03:L39",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 32.09155688468236
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 20.0,
+            "status": "valid",
+            "coefficientOfFluctuationOfSpeed": {
+              "value": 0.021505981942388522,
+              "unit": "1",
+              "line": "d03:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 0.021505981942388522
+              }
+            },
+            "speedMinRadS": {
+              "value": 31.078111361505716,
+              "unit": "rad/s",
+              "line": "d03:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.078111361505716
+              }
+            },
+            "speedMaxRadS": {
+              "value": 31.753741710290146,
+              "unit": "rad/s",
+              "line": "d03:L40",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.753741710290146
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 40.0,
+            "status": "valid",
+            "coefficientOfFluctuationOfSpeed": {
+              "value": 0.010752990971194261,
+              "unit": "1",
+              "line": "d03:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 0.010752990971194261
+              }
+            },
+            "speedMinRadS": {
+              "value": 31.247018948701825,
+              "unit": "rad/s",
+              "line": "d03:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.247018948701825
+              }
+            },
+            "speedMaxRadS": {
+              "value": 31.584834123094033,
+              "unit": "rad/s",
+              "line": "d03:L41",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.584834123094033
+              }
+            }
+          },
+          {
+            "inertiaKgM2": 0.2,
+            "status": "infeasible",
+            "codes": [
+              "D03.no-running-speed"
+            ],
+            "line": "d03:L42"
+          },
+          {
+            "inertiaKgM2": 0.1,
+            "status": "infeasible",
+            "codes": [
+              "D03.no-running-speed"
+            ],
+            "line": "d03:L43"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D03-F2a",
+      "purpose": "The speed curve, midpoint stated",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 21.505981942388523,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 31.730085801256912,
+          "unit": "rad/s",
+          "line": "d03:L57",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.730085801256912
+          }
+        },
+        "speedMinRadS": {
+          "value": 31.10176727053895,
+          "unit": "rad/s",
+          "line": "d03:L58",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.10176727053895
+          }
+        },
+        "speedMaxAngleRad": {
+          "value": 1.415743816632978,
+          "unit": "rad",
+          "line": "d03:L57",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedMinAngleRad": {
+          "value": 0.15505251016191868,
+          "unit": "rad",
+          "line": "d03:L58",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.020000000000000004,
+          "unit": "1",
+          "line": "d03:L56",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.020000000000000004
+          }
+        },
+        "largestLinearisedDifferenceRadS": {
+          "value": 0.001570796326795687,
+          "unit": "rad/s",
+          "line": "d03:L59",
+          "tolerance": {
+            "rtol": 1e-06,
+            "atol": 0.0,
+            "scale": 0.001570796326795687
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.20000378628368468,
+          "unit": "s",
+          "line": "d03:L61",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.20000378628368468
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 31.415331799106735,
+          "unit": "rad/s",
+          "line": "d03:L64",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 31.415331799106735
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": -1.89310600315065e-05,
+          "unit": "1",
+          "line": "d03:L66",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F2b",
+      "purpose": "The speed curve, midpoint stated",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 1.075299097119426,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 37.69911184307752,
+          "unit": "rad/s",
+          "line": "d03:L74",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 37.69911184307752
+          }
+        },
+        "speedMinRadS": {
+          "value": 25.13274122871834,
+          "unit": "rad/s",
+          "line": "d03:L75",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.13274122871834
+          }
+        },
+        "speedMaxAngleRad": {
+          "value": 1.415743816632978,
+          "unit": "rad",
+          "line": "d03:L74",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedMinAngleRad": {
+          "value": 0.15505251016191868,
+          "unit": "rad",
+          "line": "d03:L75",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.4000000000000001,
+          "unit": "1",
+          "line": "d03:L73",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.4000000000000001
+          }
+        },
+        "largestLinearisedDifferenceRadS": {
+          "value": 0.6283185307179586,
+          "unit": "rad/s",
+          "line": "d03:L76",
+          "tolerance": {
+            "rtol": 1e-06,
+            "atol": 0.0,
+            "scale": 0.6283185307179586
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.20155663081652161,
+          "unit": "s",
+          "line": "d03:L78",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.20155663081652161
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 31.17329993920772,
+          "unit": "rad/s",
+          "line": "d03:L81",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 31.17329993920772
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": -0.0077230444377621695,
+          "unit": "1",
+          "line": "d03:L83",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F3",
+      "purpose": "Speed stated at an angle",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 1.075299097119426,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 0.0,
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 41.87760906269677,
+          "unit": "rad/s",
+          "line": "d03:L91",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 41.87760906269677
+          }
+        },
+        "speedMinRadS": {
+          "value": 31.0510191253188,
+          "unit": "rad/s",
+          "line": "d03:L91",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.0510191253188
+          }
+        },
+        "speedLinearisedAtMaxRadS": {
+          "value": 43.61950900581108,
+          "unit": "rad/s",
+          "line": "d03:L92",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 43.61950900581108
+          }
+        },
+        "speedLinearisedAtMinRadS": {
+          "value": 31.05313839145191,
+          "unit": "rad/s",
+          "line": "d03:L92",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 31.05313839145191
+          }
+        },
+        "linearisedErrorAtMaxShare": {
+          "value": 0.04159501896362896,
+          "unit": "1",
+          "line": "d03:L93",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "linearisedErrorAtMinShare": {
+          "value": 6.825109747791197e-05,
+          "unit": "1",
+          "line": "d03:L93",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.29690918933690064,
+          "unit": "1",
+          "line": "d03:L94",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.29690918933690064
+          }
+        },
+        "speedMidRadS": {
+          "value": 36.46431409400778,
+          "unit": "rad/s",
+          "line": "d03:L95",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 36.46431409400778
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F4",
+      "purpose": "Stall from the fastest point",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 17.20478555391082,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 1.415743816632978,
+          "speedRadS": 6.283185307179586
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D03.stall"
+      ],
+      "expected": {
+        "smallestInertiaKgM2": {
+          "value": 21.505981942388523,
+          "unit": "kg m2",
+          "line": "d03:L103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 21.505981942388523
+          }
+        },
+        "flywheelEnergyAtReferenceJ": {
+          "value": 339.60885444535364,
+          "unit": "J",
+          "line": "d03:L105",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 339.60885444535364
+          }
+        },
+        "stallAngleRad": {
+          "value": 2.831751048491236,
+          "unit": "rad",
+          "line": "d03:L106",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        },
+        "timeToStallS": {
+          "value": 0.4228021649855457,
+          "unit": "s",
+          "line": "d03:L451",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 0.0,
+            "scale": 0.4228021649855457
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F4b",
+      "purpose": "Stall, a preset that breaks the equal inertias",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 8.0,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 1.415743816632978,
+          "speedRadS": 9.42477796076938
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D03.stall"
+      ],
+      "expected": {
+        "smallestInertiaKgM2": {
+          "value": 9.558214196617122,
+          "unit": "kg m2",
+          "line": "d03:L110",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 9.558214196617122
+          }
+        },
+        "flywheelEnergyAtReferenceJ": {
+          "value": 355.3057584392169,
+          "unit": "J",
+          "line": "d03:L111",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 355.3057584392169
+          }
+        },
+        "stallAngleRad": {
+          "value": 2.8882569137719205,
+          "unit": "rad",
+          "line": "d03:L112",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        },
+        "stallAngleAtFourFifthsOfSmallestRad": {
+          "value": 2.831751048491236,
+          "unit": "rad",
+          "line": "d03:L113",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F5",
+      "purpose": "No running speed",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 4.8388459370374175,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 6.283185307179586
+        }
+      },
+      "status": "infeasible",
+      "codes": [
+        "D03.no-running-speed"
+      ],
+      "expected": {
+        "mostEnergyBetweenTheBandEndsJ": {
+          "value": 382.05996125102286,
+          "unit": "J",
+          "line": "d03:L119",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 382.05996125102286
+          }
+        },
+        "formulaCoefficient": {
+          "value": 2.2222222222222223,
+          "unit": "1",
+          "line": "d03:L120",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.2222222222222223
+          }
+        },
+        "formulaLowestSpeedRadS": {
+          "value": -0.6981317007977321,
+          "unit": "rad/s",
+          "line": "d03:L121",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.6981317007977321
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F6",
+      "purpose": "Cast-iron rim (optional)",
+      "inputs": {
+        "inertiaKgM2": 21.505981942388523,
+        "meanRadiusM": 0.45,
+        "densityKgM3": 7200.0,
+        "widthToThicknessRatio": 2.0,
+        "speedRadS": 31.730085801256912
+      },
+      "status": "valid",
+      "expected": {
+        "massKg": {
+          "value": 106.20237996241245,
+          "unit": "kg",
+          "line": "d03:L130",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 106.20237996241245
+          }
+        },
+        "sectionM2": {
+          "value": 0.00521686226516716,
+          "unit": "m2",
+          "line": "d03:L131",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.00521686226516716
+          }
+        },
+        "thicknessM": {
+          "value": 0.05107280227854724,
+          "unit": "m",
+          "line": "d03:L132",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.05107280227854724
+          }
+        },
+        "widthM": {
+          "value": 0.10214560455709448,
+          "unit": "m",
+          "line": "d03:L132",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.10214560455709448
+          }
+        },
+        "rimSpeedMS": {
+          "value": 14.278538610565612,
+          "unit": "m/s",
+          "line": "d03:L133",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 14.278538610565612
+          }
+        },
+        "hoopStressPa": {
+          "value": 1467911.9869445732,
+          "unit": "Pa",
+          "line": "d03:L134",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1467911.9869445732
+          }
+        },
+        "rimSpeedAt6MPaMS": {
+          "value": 28.867513459481287,
+          "unit": "m/s",
+          "line": "d03:L135",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 28.867513459481287
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F7",
+      "purpose": "The size of the usual idealisation on the engine rig",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "engine",
+            "engine": {
+              "crankRadiusM": 0.04,
+              "rodLengthM": 0.14,
+              "reciprocatingMassKg": 0.8,
+              "crankSpeedRadS": 100.0,
+              "strokeElevationDeg": 0,
+              "gasLoad": {
+                "kind": "per-half-turn",
+                "towardShaftN": [
+                  1200.0,
+                  -1200.0
+                ]
+              }
+            }
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 0.05,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 100.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "fluctuationOfEnergyJ": {
+          "value": 28.152697180369486,
+          "unit": "J",
+          "line": "d03:L141",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 28.152697180369486
+          }
+        },
+        "speedMinRadS": {
+          "value": 97.18473028196306,
+          "unit": "rad/s",
+          "line": "d03:L142",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 97.18473028196306
+          }
+        },
+        "speedMaxRadS": {
+          "value": 102.81526971803694,
+          "unit": "rad/s",
+          "line": "d03:L142",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 102.81526971803694
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.056305394360738975,
+          "unit": "1",
+          "line": "d03:L143",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.056305394360738975
+          }
+        },
+        "referenceOnlyWorkPerTurnJ": {
+          "value": 192.00000000000003,
+          "unit": "J",
+          "line": "d03:L140",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 192.00000000000003
+          }
+        },
+        "referenceOnlyWithMovingMassMinRadS": {
+          "value": 97.21536552753646,
+          "unit": "rad/s",
+          "line": "d03:L146",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 97.21536552753646
+          }
+        },
+        "referenceOnlyWithMovingMassMaxRadS": {
+          "value": 102.78463447246354,
+          "unit": "rad/s",
+          "line": "d03:L146",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 102.78463447246354
+          }
+        },
+        "referenceOnlyWithMovingMassCoefficient": {
+          "value": 0.05569268944927074,
+          "unit": "1",
+          "line": "d03:L147",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 0.0,
+            "scale": 0.05569268944927074
+          }
+        },
+        "referenceOnlyUsualExcessShare": {
+          "value": 0.01100153211358795,
+          "unit": "1",
+          "line": "d03:L148",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F7b",
+      "purpose": "The inertia D05 cites",
+      "inputs": {
+        "helper": "inertiaFor",
+        "fluctuationOfEnergyJ": 870.8705357142856,
+        "speedMidRadS": 157.07963267948966,
+        "coefficient": 0.04
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaKgM2": {
+          "value": 0.882376334778082,
+          "unit": "kg m2",
+          "line": "d03:L158",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.882376334778082
+          }
+        },
+        "speedMinRadS": {
+          "value": 153.93804002589988,
+          "unit": "rad/s",
+          "line": "d03:L159",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 153.93804002589988
+          }
+        },
+        "speedMaxRadS": {
+          "value": 160.22122533307945,
+          "unit": "rad/s",
+          "line": "d03:L159",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 160.22122533307945
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F8",
+      "purpose": "Size a flywheel on a straight-line curve",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 25.132741228718345
+        },
+        "allowedCoefficient": 0.03
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaKgM2": {
+          "value": 57.26010857374883,
+          "unit": "kg m2",
+          "line": "d03:L174",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 57.26010857374883
+          }
+        },
+        "speedMinRadS": {
+          "value": 24.75575011028757,
+          "unit": "rad/s",
+          "line": "d03:L175",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 24.75575011028757
+          }
+        },
+        "speedMaxRadS": {
+          "value": 25.509732347149118,
+          "unit": "rad/s",
+          "line": "d03:L175",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.509732347149118
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F9",
+      "purpose": "Speeds with a changing load",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1500.0,
+            "harmonics": [
+              {
+                "order": 3,
+                "cosNm": 0.0,
+                "sinNm": 450.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "curve",
+            "curve": {
+              "kind": "harmonic",
+              "cycleSpanRad": 6.283185307179586,
+              "meanTorqueNm": 1500.0,
+              "harmonics": [
+                {
+                  "order": 1,
+                  "cosNm": 0.0,
+                  "sinNm": 180.0
+                }
+              ]
+            }
+          }
+        },
+        "inertiaKgM2": 6.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 41.8879020478639
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 42.87655405613055,
+          "unit": "rad/s",
+          "line": "d03:L180",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 42.87655405613055
+          }
+        },
+        "speedMinRadS": {
+          "value": 40.899250039597256,
+          "unit": "rad/s",
+          "line": "d03:L181",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 40.899250039597256
+          }
+        },
+        "speedMaxAngleRad": {
+          "value": 0.9377444904051471,
+          "unit": "rad",
+          "line": "d03:L180",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedMinAngleRad": {
+          "value": 2.203848163184646,
+          "unit": "rad",
+          "line": "d03:L181",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.047204656234009955,
+          "unit": "1",
+          "line": "d03:L179",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.047204656234009955
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F10",
+      "purpose": "Exact and linearised",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 600.0,
+            "harmonics": [
+              {
+                "order": 1,
+                "cosNm": 0.0,
+                "sinNm": 250.0
+              },
+              {
+                "order": 2,
+                "cosNm": -100.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 3.0,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 0.0,
+          "speedRadS": 20.94395102393195
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 27.989827860858476,
+          "unit": "rad/s",
+          "line": "d03:L185",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 27.989827860858476
+          }
+        },
+        "speedMinRadS": {
+          "value": 20.668842218144796,
+          "unit": "rad/s",
+          "line": "d03:L185",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 20.668842218144796
+          }
+        },
+        "speedLinearisedAtMaxRadS": {
+          "value": 29.175000141494795,
+          "unit": "rad/s",
+          "line": "d03:L186",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 29.175000141494795
+          }
+        },
+        "speedLinearisedAtMinRadS": {
+          "value": 20.67064906096388,
+          "unit": "rad/s",
+          "line": "d03:L186",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 20.67064906096388
+          }
+        },
+        "linearisedErrorAtMaxShare": {
+          "value": 0.042342964255728324,
+          "unit": "1",
+          "line": "d03:L187",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F11",
+      "purpose": "Cycle time and time mean",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 2.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.21505981942388525,
+          "unit": "1",
+          "line": "d03:L191",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.21505981942388525
+          }
+        },
+        "speedMinRadS": {
+          "value": 28.037774791975803,
+          "unit": "rad/s",
+          "line": "d03:L192",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 28.037774791975803
+          }
+        },
+        "speedMaxRadS": {
+          "value": 34.794078279820056,
+          "unit": "rad/s",
+          "line": "d03:L192",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 34.794078279820056
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.20044122805459796,
+          "unit": "s",
+          "line": "d03:L193",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.20044122805459796
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 31.346771161610107,
+          "unit": "rad/s",
+          "line": "d03:L194",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 31.346771161610107
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": -0.002201283931855475,
+          "unit": "1",
+          "line": "d03:L195",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F12",
+      "purpose": "Stall with a changing load",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1500.0,
+            "harmonics": [
+              {
+                "order": 3,
+                "cosNm": 0.0,
+                "sinNm": 450.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "curve",
+            "curve": {
+              "kind": "harmonic",
+              "cycleSpanRad": 6.283185307179586,
+              "meanTorqueNm": 1500.0,
+              "harmonics": [
+                {
+                  "order": 1,
+                  "cosNm": 0.0,
+                  "sinNm": 180.0
+                }
+              ]
+            }
+          }
+        },
+        "inertiaKgM2": 6.0,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 0.9377444904051471,
+          "speedRadS": 10.471975511965976
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D03.stall"
+      ],
+      "expected": {
+        "smallestInertiaKgM2": {
+          "value": 9.063293996929911,
+          "unit": "kg m2",
+          "line": "d03:L199",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 9.063293996929911
+          }
+        },
+        "flywheelEnergyAtReferenceJ": {
+          "value": 328.9868133696452,
+          "unit": "J",
+          "line": "d03:L200",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 328.9868133696452
+          }
+        },
+        "stallAngleRad": {
+          "value": 1.7010469974865663,
+          "unit": "rad",
+          "line": "d03:L201",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F13",
+      "purpose": "Steel rim (optional)",
+      "inputs": {
+        "inertiaKgM2": 10.0,
+        "meanRadiusM": 0.3,
+        "densityKgM3": 7850.0,
+        "widthToThicknessRatio": 2.0,
+        "speedRadS": 52.35987755982988
+      },
+      "status": "valid",
+      "expected": {
+        "massKg": {
+          "value": 111.11111111111111,
+          "unit": "kg",
+          "line": "d03:L204",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 111.11111111111111
+          }
+        },
+        "sectionM2": {
+          "value": 0.007509079645760574,
+          "unit": "m2",
+          "line": "d03:L205",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.007509079645760574
+          }
+        },
+        "thicknessM": {
+          "value": 0.06127429985630425,
+          "unit": "m",
+          "line": "d03:L206",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.06127429985630425
+          }
+        },
+        "widthM": {
+          "value": 0.1225485997126085,
+          "unit": "m",
+          "line": "d03:L206",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.1225485997126085
+          }
+        },
+        "rimSpeedMS": {
+          "value": 15.707963267948964,
+          "unit": "m/s",
+          "line": "d03:L207",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 15.707963267948964
+          }
+        },
+        "hoopStressPa": {
+          "value": 1936909.863713786,
+          "unit": "Pa",
+          "line": "d03:L208",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1936909.863713786
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F14",
+      "purpose": "Coefficient from a flywheel",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1500.0,
+            "harmonics": [
+              {
+                "order": 3,
+                "cosNm": 0.0,
+                "sinNm": 450.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "curve",
+            "curve": {
+              "kind": "harmonic",
+              "cycleSpanRad": 6.283185307179586,
+              "meanTorqueNm": 1500.0,
+              "harmonics": [
+                {
+                  "order": 1,
+                  "cosNm": 0.0,
+                  "sinNm": 180.0
+                }
+              ]
+            }
+          }
+        },
+        "inertiaKgM2": 8.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 47.12388980384689
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.027973129620154046,
+          "unit": "1",
+          "line": "d03:L211",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.027973129620154046
+          }
+        },
+        "slipRevPerMinAsRadPerS": {
+          "value": 0.0003067596924570171,
+          "unit": "1",
+          "line": "d03:L212",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.0003067596924570171
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F15",
+      "purpose": "Above-and-below wording",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 37.69911184307752
+        },
+        "allowedCoefficient": 0.03
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaKgM2": {
+          "value": 25.448937143888372,
+          "unit": "kg m2",
+          "line": "d03:L215",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.448937143888372
+          }
+        },
+        "slipHalfSpreadInertiaKgM2": {
+          "value": 50.897874287776744,
+          "unit": "kg m2",
+          "line": "d03:L216",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 50.897874287776744
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F16",
+      "purpose": "Highest and lowest speeds",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 600.0,
+            "harmonics": [
+              {
+                "order": 1,
+                "cosNm": 0.0,
+                "sinNm": 250.0
+              },
+              {
+                "order": 2,
+                "cosNm": -100.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 4.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 26.17993877991494
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 28.731244104074218,
+          "unit": "rad/s",
+          "line": "d03:L220",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 28.731244104074218
+          }
+        },
+        "speedMinRadS": {
+          "value": 23.628633455755665,
+          "unit": "rad/s",
+          "line": "d03:L221",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 23.628633455755665
+          }
+        },
+        "speedMaxAngleRad": {
+          "value": 2.817204083288426,
+          "unit": "rad",
+          "line": "d03:L220",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedMinAngleRad": {
+          "value": 0.3243885703013669,
+          "unit": "rad",
+          "line": "d03:L221",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.19490536976477713,
+          "unit": "1",
+          "line": "d03:L219",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.19490536976477713
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F17",
+      "purpose": "Where the fastest and slowest points are (any flywheel)",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 800.0,
+            "harmonics": [
+              {
+                "order": 1,
+                "cosNm": 200.0,
+                "sinNm": 0.0
+              },
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 300.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 20.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxAngleRad": {
+          "value": 1.5707963267948966,
+          "unit": "rad",
+          "line": "d03:L224",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "speedMinAngleRad": {
+          "value": 3.481429563043915,
+          "unit": "rad",
+          "line": "d03:L225",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "secondSpeedMinAngleRad": {
+          "value": 5.943348397725465,
+          "unit": "rad",
+          "line": "d03:L654",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "largestNetTorqueAngleRad": {
+          "value": 0.679837913203376,
+          "unit": "rad",
+          "line": "d03:L226",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F18",
+      "purpose": "Exact and linearised, moderate change",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1500.0,
+            "harmonics": [
+              {
+                "order": 3,
+                "cosNm": 0.0,
+                "sinNm": 450.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "curve",
+            "curve": {
+              "kind": "harmonic",
+              "cycleSpanRad": 6.283185307179586,
+              "meanTorqueNm": 1500.0,
+              "harmonics": [
+                {
+                  "order": 1,
+                  "cosNm": 0.0,
+                  "sinNm": 180.0
+                }
+              ]
+            }
+          }
+        },
+        "inertiaKgM2": 2.0,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 0.0,
+          "speedRadS": 20.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "speedMaxRadS": {
+          "value": 24.86916466008024,
+          "unit": "rad/s",
+          "line": "d03:L668",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 24.86916466008024
+          }
+        },
+        "speedMinRadS": {
+          "value": 11.023821892148664,
+          "unit": "rad/s",
+          "line": "d03:L674",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 11.023821892148664
+          }
+        },
+        "speedLinearisedAtMaxRadS": {
+          "value": 25.461883772254595,
+          "unit": "rad/s",
+          "line": "d03:L670",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.461883772254595
+          }
+        },
+        "linearisedErrorAtMaxShare": {
+          "value": 0.02383349502389123,
+          "unit": "1",
+          "line": "d03:L672",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F19",
+      "purpose": "Stall late in the turn",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 10.0,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 2.9125181892655374,
+          "speedRadS": 12.566370614359172
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D03.stall"
+      ],
+      "expected": {
+        "smallestInertiaKgM2": {
+          "value": 13.742426057699719,
+          "unit": "kg m2",
+          "line": "d03:L236",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 13.742426057699719
+          }
+        },
+        "flywheelEnergyAtReferenceJ": {
+          "value": 789.5683520871486,
+          "unit": "J",
+          "line": "d03:L237",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 789.5683520871486
+          }
+        },
+        "stallAngleRad": {
+          "value": 5.240614570869919,
+          "unit": "rad",
+          "line": "d03:L238",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F20",
+      "purpose": "The lightest flywheel that can run",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 20.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 15.707963267948966
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "smallestInertiaKgM2": {
+          "value": 0.860239277695541,
+          "unit": "kg m2",
+          "line": "d03:L241",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.860239277695541
+          }
+        },
+        "slipCoefficientOneKgM2": {
+          "value": 1.720478555391082,
+          "unit": "kg m2",
+          "line": "d03:L242",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.720478555391082
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F21",
+      "purpose": "Cycle time on a straight-line curve",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 25.132741228718345
+        },
+        "allowedCoefficients": {
+          "sized": 0.03,
+          "light": 0.4
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "breakpointsRad": {
+          "value": [
+            0.0,
+            0.20362174606600514,
+            1.0471975511965976,
+            2.6179938779914944,
+            2.9125181892655374,
+            3.141592653589793,
+            4.1887902047863905,
+            5.759586531581287,
+            6.283185307179586
+          ],
+          "unit": "rad",
+          "line": "d03:L393",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "sized": {
+          "inertiaKgM2": {
+            "value": 57.26010857374883,
+            "unit": "kg m2",
+            "line": "d03:L396",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 57.26010857374883
+            }
+          },
+          "speedMinRadS": {
+            "value": 24.75575011028757,
+            "unit": "rad/s",
+            "line": "d03:L397",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 24.75575011028757
+            }
+          },
+          "speedMaxRadS": {
+            "value": 25.509732347149118,
+            "unit": "rad/s",
+            "line": "d03:L397",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 25.509732347149118
+            }
+          },
+          "cycleTimeS": {
+            "value": 0.2499588973575135,
+            "unit": "s",
+            "line": "d03:L398",
+            "tolerance": {
+              "rtol": 1e-08,
+              "atol": 0.0,
+              "scale": 0.2499588973575135
+            }
+          },
+          "timeMeanSpeedRadS": {
+            "value": 25.13687399649877,
+            "unit": "rad/s",
+            "line": "d03:L399",
+            "tolerance": {
+              "rtol": 1e-08,
+              "atol": 0.0,
+              "scale": 25.13687399649877
+            }
+          }
+        },
+        "light": {
+          "inertiaKgM2": {
+            "value": 4.2945081430311625,
+            "unit": "kg m2",
+            "line": "d03:L404",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 4.2945081430311625
+            }
+          },
+          "speedMinRadS": {
+            "value": 20.106192982974676,
+            "unit": "rad/s",
+            "line": "d03:L405",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 20.106192982974676
+            }
+          },
+          "speedMaxRadS": {
+            "value": 30.159289474462014,
+            "unit": "rad/s",
+            "line": "d03:L405",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 30.159289474462014
+            }
+          },
+          "cycleTimeS": {
+            "value": 0.25137998763561864,
+            "unit": "s",
+            "line": "d03:L406",
+            "tolerance": {
+              "rtol": 1e-08,
+              "atol": 0.0,
+              "scale": 0.25137998763561864
+            }
+          },
+          "timeMeanSpeedRadS": {
+            "value": 24.994771327171893,
+            "unit": "rad/s",
+            "line": "d03:L407",
+            "tolerance": {
+              "rtol": 1e-08,
+              "atol": 0.0,
+              "scale": 24.994771327171893
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F22",
+      "purpose": "A press stroke with jumps",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 56.548667764616276,
+            "vertices": [
+              [
+                0.0,
+                24.0
+              ],
+              [
+                56.548667764616276,
+                24.0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "curve",
+            "curve": {
+              "kind": "polyline",
+              "cycleSpanRad": 56.548667764616276,
+              "vertices": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  400.0
+                ],
+                [
+                  3.3929200658769765,
+                  400.0
+                ],
+                [
+                  3.3929200658769765,
+                  0.0
+                ],
+                [
+                  56.548667764616276,
+                  0.0
+                ]
+              ]
+            }
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 28.274333882308138
+        },
+        "allowedCoefficient": 0.1,
+        "punchEndAngleRad": 3.3929200658769765,
+        "second": {
+          "inertiaKgM2": 2.3936903441021053,
+          "speed": {
+            "kind": "at-angle",
+            "angleRad": 0.0,
+            "speedRadS": 28.274333882308138
+          },
+          "status": "event-limited",
+          "codes": [
+            "D03.stall"
+          ]
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "fluctuationOfEnergyJ": {
+          "value": 1275.737944769743,
+          "unit": "J",
+          "line": "d03:L417",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1275.737944769743
+          }
+        },
+        "inertiaKgM2": {
+          "value": 15.95793562734737,
+          "unit": "kg m2",
+          "line": "d03:L418",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 15.95793562734737
+          }
+        },
+        "speedMinRadS": {
+          "value": 26.86061718819273,
+          "unit": "rad/s",
+          "line": "d03:L419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 26.86061718819273
+          }
+        },
+        "speedMaxRadS": {
+          "value": 29.688050576423546,
+          "unit": "rad/s",
+          "line": "d03:L419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 29.688050576423546
+          }
+        },
+        "cycleTimeS": {
+          "value": 1.999999999999999,
+          "unit": "s",
+          "line": "d03:L420",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 1.999999999999999
+          }
+        },
+        "timeFromRefAtPunchEndS": {
+          "value": 0.11999999999999995,
+          "unit": "s",
+          "line": "d03:L421",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.11999999999999995
+          }
+        },
+        "second": {
+          "inertiaKgM2": {
+            "value": 2.3936903441021053,
+            "unit": "kg m2",
+            "line": "d03:L426",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 2.3936903441021053
+            }
+          },
+          "smallestInertiaKgM2": {
+            "value": 3.191587125469474,
+            "unit": "kg m2",
+            "line": "d03:L427",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 3.191587125469474
+            }
+          },
+          "stallAngleRad": {
+            "value": 2.544690049407732,
+            "unit": "rad",
+            "line": "d03:L428",
+            "tolerance": {
+              "rtol": 0.0,
+              "atol": 1e-06,
+              "scale": 1.0
+            }
+          },
+          "timeToStallS": {
+            "value": 0.17999999999992958,
+            "unit": "s",
+            "line": "d03:L429",
+            "tolerance": {
+              "rtol": 1e-07,
+              "atol": 0.0,
+              "scale": 0.17999999999992958
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F23",
+      "purpose": "Time from the reference angle",
+      "inputs": {
+        "query": "d03Query"
+      },
+      "status": "valid",
+      "expected": {
+        "cases": [
+          {
+            "inputs": {
+              "energy": {
+                "curve": {
+                  "kind": "harmonic",
+                  "cycleSpanRad": 6.283185307179586,
+                  "meanTorqueNm": 1000.0,
+                  "harmonics": [
+                    {
+                      "order": 2,
+                      "cosNm": 0.0,
+                      "sinNm": 400.0
+                    },
+                    {
+                      "order": 4,
+                      "cosNm": -150.0,
+                      "sinNm": 0.0
+                    }
+                  ]
+                },
+                "load": {
+                  "kind": "mean"
+                }
+              },
+              "inertiaKgM2": 21.505981942388523,
+              "speed": {
+                "kind": "midpoint",
+                "speedRadS": 31.41592653589793
+              }
+            },
+            "speedAtZeroRadS": {
+              "value": 31.12008451017074,
+              "unit": "rad/s",
+              "line": "d03:L434",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 31.12008451017074
+              }
+            },
+            "queries": [
+              {
+                "thetaRad": 1.5707963267948966,
+                "timeFromRefS": {
+                  "value": 0.05000200644714299,
+                  "unit": "s",
+                  "line": "d03:L436",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.05000200644714299
+                  }
+                }
+              },
+              {
+                "thetaRad": 3.141592653589793,
+                "timeFromRefS": {
+                  "value": 0.1000018931418426,
+                  "unit": "s",
+                  "line": "d03:L438",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.1000018931418426
+                  }
+                }
+              },
+              {
+                "thetaRad": 6.283185307179586,
+                "timeFromRefS": {
+                  "value": 0.20000378628368523,
+                  "unit": "s",
+                  "line": "d03:L440",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.20000378628368523
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "inputs": {
+              "energy": {
+                "curve": {
+                  "kind": "harmonic",
+                  "cycleSpanRad": 6.283185307179586,
+                  "meanTorqueNm": 1000.0,
+                  "harmonics": [
+                    {
+                      "order": 2,
+                      "cosNm": 0.0,
+                      "sinNm": 400.0
+                    },
+                    {
+                      "order": 4,
+                      "cosNm": -150.0,
+                      "sinNm": 0.0
+                    }
+                  ]
+                },
+                "load": {
+                  "kind": "mean"
+                }
+              },
+              "inertiaKgM2": 1.075299097119426,
+              "speed": {
+                "kind": "midpoint",
+                "speedRadS": 31.41592653589793
+              }
+            },
+            "speedAtZeroRadS": {
+              "value": 25.582207353114402,
+              "unit": "rad/s",
+              "line": "d03:L441",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 25.582207353114402
+              }
+            },
+            "queries": [
+              {
+                "thetaRad": 1.5707963267948966,
+                "timeFromRefS": {
+                  "value": 0.050825925659101635,
+                  "unit": "s",
+                  "line": "d03:L443",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.050825925659101635
+                  }
+                }
+              },
+              {
+                "thetaRad": 3.141592653589793,
+                "timeFromRefS": {
+                  "value": 0.10077831540826106,
+                  "unit": "s",
+                  "line": "d03:L445",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.10077831540826106
+                  }
+                }
+              },
+              {
+                "thetaRad": 6.283185307179586,
+                "timeFromRefS": {
+                  "value": 0.2015566308165221,
+                  "unit": "s",
+                  "line": "d03:L447",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.2015566308165221
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "inputs": {
+              "energy": {
+                "curve": {
+                  "kind": "harmonic",
+                  "cycleSpanRad": 6.283185307179586,
+                  "meanTorqueNm": 1000.0,
+                  "harmonics": [
+                    {
+                      "order": 2,
+                      "cosNm": 0.0,
+                      "sinNm": 400.0
+                    },
+                    {
+                      "order": 4,
+                      "cosNm": -150.0,
+                      "sinNm": 0.0
+                    }
+                  ]
+                },
+                "load": {
+                  "kind": "mean"
+                }
+              },
+              "inertiaKgM2": 1.075299097119426,
+              "speed": {
+                "kind": "at-angle",
+                "angleRad": 0.0,
+                "speedRadS": 31.41592653589793
+              }
+            },
+            "queries": [
+              {
+                "thetaRad": 3.141592653589793,
+                "timeFromRefS": {
+                  "value": 0.0865201575350672,
+                  "unit": "s",
+                  "line": "d03:L449",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.0865201575350672
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "inputs": {
+              "energy": {
+                "curve": {
+                  "kind": "harmonic",
+                  "cycleSpanRad": 6.283185307179586,
+                  "meanTorqueNm": 1000.0,
+                  "harmonics": [
+                    {
+                      "order": 2,
+                      "cosNm": 0.0,
+                      "sinNm": 400.0
+                    },
+                    {
+                      "order": 4,
+                      "cosNm": -150.0,
+                      "sinNm": 0.0
+                    }
+                  ]
+                },
+                "load": {
+                  "kind": "mean"
+                }
+              },
+              "inertiaKgM2": 17.20478555391082,
+              "speed": {
+                "kind": "at-angle",
+                "angleRad": 1.415743816632978,
+                "speedRadS": 6.283185307179586
+              }
+            },
+            "status": "event-limited",
+            "codes": [
+              "D03.stall"
+            ],
+            "queries": [
+              {
+                "thetaRad": 2.0943951023931953,
+                "timeFromRefS": {
+                  "value": 0.11983153508029733,
+                  "unit": "s",
+                  "line": "d03:L453",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.11983153508029733
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "inputs": {
+              "energy": {
+                "curve": {
+                  "kind": "harmonic",
+                  "cycleSpanRad": 6.283185307179586,
+                  "meanTorqueNm": 1000.0,
+                  "harmonics": [
+                    {
+                      "order": 2,
+                      "cosNm": 0.0,
+                      "sinNm": 400.0
+                    },
+                    {
+                      "order": 4,
+                      "cosNm": -150.0,
+                      "sinNm": 0.0
+                    }
+                  ]
+                },
+                "load": {
+                  "kind": "mean"
+                }
+              },
+              "inertiaKgM2": 12.0,
+              "speed": {
+                "kind": "at-angle",
+                "angleRad": 1.415743816632978,
+                "speedRadS": 9.42477796076938
+              }
+            },
+            "queries": [
+              {
+                "thetaRad": 0.0,
+                "timeFromRefS": {
+                  "value": 0.7185287553623999,
+                  "unit": "s",
+                  "line": "d03:L455",
+                  "tolerance": {
+                    "rtol": 1e-08,
+                    "atol": 0.0,
+                    "scale": 0.7185287553623999
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "D03-F24",
+      "purpose": "speedAfter",
+      "inputs": {
+        "helper": "speedAfter",
+        "inertiaKgM2": 30.0,
+        "speedBeforeRadS": 33.510321638291124
+      },
+      "status": "valid",
+      "expected": {
+        "speedBeforeRadS": {
+          "value": 33.510321638291124,
+          "unit": "rad/s",
+          "line": "d03:L503",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 33.510321638291124
+          }
+        },
+        "energyHeldJ": {
+          "value": 16844.124844525835,
+          "unit": "J",
+          "line": "d03:L504",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 16844.124844525835
+          }
+        },
+        "calls": [
+          {
+            "speedBeforeRadS": 33.510321638291124,
+            "energyGivenJ": 6240.0,
+            "speedRadS": {
+              "value": 26.58837445767835,
+              "unit": "rad/s",
+              "line": "d03:L506",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 26.58837445767835
+              }
+            }
+          },
+          {
+            "speedBeforeRadS": 26.58837445767835,
+            "energyGivenJ": -6240.0,
+            "speedRadS": {
+              "value": 33.510321638291124,
+              "unit": "rad/s",
+              "line": "d03:L508",
+              "tolerance": {
+                "rtol": 1e-09,
+                "atol": 0.0,
+                "scale": 33.510321638291124
+              }
+            }
+          },
+          {
+            "speedBeforeRadS": 33.510321638291124,
+            "energyGivenJ": 17000.0,
+            "status": "event-limited",
+            "codes": [
+              "D03.stall"
+            ],
+            "line": "d03:L509"
+          },
+          {
+            "speedBeforeRadS": 33.510321638291124,
+            "energyGivenJ": 16844.124844525835,
+            "status": "event-limited",
+            "codes": [
+              "D03.stall"
+            ],
+            "line": "d03:L510"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D03-F25",
+      "purpose": "Exactly at the limit",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 21.505981942388523,
+        "speed": {
+          "kind": "at-angle",
+          "angleRad": 1.415743816632978,
+          "speedRadS": 6.283185307179586
+        }
+      },
+      "status": "event-limited",
+      "codes": [
+        "D03.stall"
+      ],
+      "expected": {
+        "stallAngleRad": {
+          "value": 3.2966451637517116,
+          "unit": "rad",
+          "line": "d03:L469",
+          "tolerance": {
+            "rtol": 0.0,
+            "atol": 1e-06,
+            "scale": 1.0
+          }
+        },
+        "timeFromRefAtStall": {
+          "status": "singular",
+          "line": "d03:L472"
+        }
+      }
+    },
+    {
+      "id": "D03-F26",
+      "purpose": "Time mean above the midpoint",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 1,
+                "cosNm": 0.0,
+                "sinNm": -400.0
+              },
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 200.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 2.0264236728467555,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "fluctuationOfEnergyJ": {
+          "value": 800.0,
+          "unit": "J",
+          "line": "d03:L493",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 800.0
+          }
+        },
+        "inertiaKgM2": {
+          "value": 2.0264236728467555,
+          "unit": "kg m2",
+          "line": "d03:L494",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2.0264236728467555
+          }
+        },
+        "speedMinRadS": {
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "line": "d03:L495",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 25.132741228718345
+          }
+        },
+        "speedMaxRadS": {
+          "value": 37.69911184307752,
+          "unit": "rad/s",
+          "line": "d03:L495",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 37.69911184307752
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.1928986095398006,
+          "unit": "s",
+          "line": "d03:L496",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.1928986095398006
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 32.57247588341575,
+          "unit": "rad/s",
+          "line": "d03:L497",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 32.57247588341575
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": 0.03681410911743338,
+          "unit": "1",
+          "line": "d03:L498",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F27-1",
+      "purpose": "Refused input",
+      "inputs": {
+        "inertiaKgM2": 0.0
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D03.inertia-out-of-range"
+      ],
+      "expected": {
+        "line": "d03:L588"
+      }
+    },
+    {
+      "id": "D03-F27-2",
+      "purpose": "Refused input",
+      "inputs": {
+        "speedRadS": 0.0
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D03.speed-out-of-range"
+      ],
+      "expected": {
+        "line": "d03:L589"
+      }
+    },
+    {
+      "id": "D03-F27-3",
+      "purpose": "Refused input",
+      "inputs": {
+        "helper": "inertiaFor",
+        "coefficient": 2.0
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D03.fluctuation-out-of-range"
+      ],
+      "expected": {
+        "line": "d03:L590"
+      }
+    },
+    {
+      "id": "D03-F27-4",
+      "purpose": "Refused input",
+      "inputs": {
+        "angleRad": 6.283185307179586,
+        "cycleSpanRad": 6.283185307179586
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D03.angle-out-of-range"
+      ],
+      "expected": {
+        "line": "d03:L591"
+      }
+    },
+    {
+      "id": "D03-F28",
+      "purpose": "Heavier and slower: the factor in the coefficient",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        },
+        "inertiaKgM2": 21.505981942388523,
+        "changed": {
+          "inertiaKgM2": 64.51794582716556,
+          "speed": {
+            "kind": "midpoint",
+            "speedRadS": 15.707963267948966
+          }
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.020000000000000004,
+          "unit": "1",
+          "line": "d03:L680",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.020000000000000004
+          }
+        },
+        "changedCoefficientOfFluctuationOfSpeed": {
+          "value": 0.026666666666666672,
+          "unit": "1",
+          "line": "d03:L681",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.026666666666666672
+          }
+        },
+        "coefficientRatio": {
+          "value": 1.3333333333333333,
+          "unit": "1",
+          "line": "d03:L682",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.3333333333333333
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F29",
+      "purpose": "Time mean against the midpoint on a straight-line curve",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 4.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 20.94395102393195
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.6184091725964875,
+          "unit": "1",
+          "line": "d03:L689",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.6184091725964875
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.30483498460624325,
+          "unit": "s",
+          "line": "d03:L691",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.30483498460624325
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 20.61175922867123,
+          "unit": "rad/s",
+          "line": "d03:L692",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 20.61175922867123
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": -0.015860989881094474,
+          "unit": "1",
+          "line": "d03:L693",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
+      }
+    }
+  ]
+}
