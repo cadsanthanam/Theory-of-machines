@@ -182,9 +182,9 @@ export function TryIsolation() {
       {step === 1 ? <>
         <p data-testid="v04-begin">{beginSentence()}</p>
         <p data-testid="v04-peak">{peakSentence()}</p>
-        <label className="v04-check"><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v04-whole" />Show the whole curve</label>
+        <label className={whole ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v04-whole" /><span className="gear-dot" aria-hidden="true" />Show the whole curve</label>
         {full ? <>
-          <label className="v04-check"><input type="checkbox" checked={heavier} onChange={(e) => setHeavier(e.target.checked)} data-testid="v04-heavier" />Add the heavy damper</label>
+          <label className={heavier ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={heavier} onChange={(e) => setHeavier(e.target.checked)} data-testid="v04-heavier" /><span className="gear-dot" aria-hidden="true" />Add the heavy damper</label>
           <LinePlot testId="v04-full" height={260} x={RPM_X} y={TR_Y} lines={LINES_RPM} areas={[AREA_RPM]}
             series={[{ name: 'Light damper', points: rpmLine(LIGHT_C) }, ...(heavier ? [{ name: 'Heavy damper', points: rpmLine(HEAVY_C) }] : [])]}
             summary="The whole curve: near 1 for slow running, a high top near the natural speed, 1 at 1.41 times it and small beyond. Only steady values are shown." />
@@ -192,7 +192,7 @@ export function TryIsolation() {
         {more ? <PlotTable caption="The machine at chosen speeds, steady running" columns={speedColumns} rows={TABLE_RPM.map(speedRow)} testId="v04-speeds" /> : null}
         {more && visited.size ? <PlotTable caption="Your points" columns={speedColumns} rows={[...visited].sort((a, b) => a - b).map(speedRow)} testId="v04-points" /> : null}
         {floorStill ? <section aria-label="A moving floor" data-testid="v04-floor">
-          <h3 className="section-title">A moving floor</h3>
+          <h2 className="section-title">A moving floor</h2>
           <p>An instrument of 2 kg on mounts of 800 N/m and 16 N·s/m stands on a bench that moves 2 mm up and down.</p>
           <Choice name="v04-bench" legend="Bench speed" options={BENCH_SPEEDS.map((w) => [w, `${w} rad/s`] as const)} value={bench} onPick={setBench} />
           <p data-testid="v04-bench-says">{benchSentence(bench)}</p>

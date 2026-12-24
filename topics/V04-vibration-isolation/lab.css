@@ -4,8 +4,8 @@
 @media(min-width:900px){.v04-stage.v04-two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.v04-two .v04-rigside{order:-1}}
 .v04-stage>div{min-width:0}
 .v04-rigside{justify-self:center;width:100%;max-width:520px;margin-inline:auto}
-.v04-speed{display:flex;align-items:center;gap:8px}.v04-speed input{flex:1;min-width:0;min-height:44px}
-.v04-check{display:flex;align-items:center;gap:8px;min-height:44px}
+.v04-speed{display:flex;align-items:center;gap:8px}.v04-speed button{flex:none;min-width:44px}.v04-speed input{flex:1;min-width:0;min-height:44px}
+.v04-check{width:fit-content;max-width:100%;margin:4px 0}
 .v04-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .v04-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .v04-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
