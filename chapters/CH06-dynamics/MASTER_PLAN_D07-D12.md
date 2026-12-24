@@ -794,7 +794,7 @@ No T2 work (code, tests, builds) is in this sequence. It is not authorised.
 
 **Change log.** Draft 1.1, 24 December 2026: corrected from the findings recorded in sections 5.5 and 7 of the D07 to D12 topic specifications (commits named in the header); no gate, approval or owner decision changes. Draft 1.0, 22 December 2026: first draft.
 
-Each finding was checked against this plan and the reference output, with new values computed in the appended sections of the script where they were needed. "Changed" means the plan's text or numbers changed; "Stands" means the plan was left as it was, for the reason given. 91 rows changed the plan and 13 leave it. Specification findings about their own text, or about another topic's interface only, are not listed.
+Each finding was checked against this plan and the reference output, with new values computed in the appended sections of the script where they were needed. "Changed" means the plan's text or numbers changed; "Stands" means the plan was left as it was, for the reason given. 91 rows changed the plan and 20 leave it; the last 7 rows group the findings that are only about a specification's own text or another topic's interface.
 
 | Source and finding | Result | What changed, or why not |
 |---|---|---|
@@ -902,6 +902,13 @@ Each finding was checked against this plan and the reference output, with new va
 | Across plans: g | Stands | 9.80665 here and in both other plans; 9.81 in the D11 starter and the friction plan. Open owner decision YD-4 (CY-2) |
 | Across plans: inertia J or I | Changed | Recorded as open owner decision YD-16 (CY-3); not settled |
 | Across plans: one mode or Guided and Explore | Changed | YD-7 and CY-12 now say the D01 to D06 specifications keep Guided and Explore. Open owner decision; not settled |
+| D07 5.5-F14 to F18 | Stands | About the specification's own text, choices and unmeasured values; no plan text involved |
+| D08 5.5-F14 to F19 | Stands | F14 to F16 concern how D07's rules carry into D08, F17 to F19 the specification's own text; no plan text involved |
+| D09 5.5-F14, F15, F17 | Stands | Requests or notes about D01, K06 and M04; nothing in this plan to change |
+| D09 5.5-F18 to F24 | Stands | About the specification's own text, choices and unmeasured values; no plan text involved |
+| D10 5.5-F20 to F32 | Stands | About the specification's own items, choices and corrections (F32 already agrees with section 7); no plan text involved |
+| D11 5.5-F23 to F25, F27 | Stands | About the specification's own models and values, and D03's sentence of contrast; no plan text involved |
+| D12 5.5-F16 to F19, F21 | Stands | About the specification's own scope and choices; no plan text involved |
 
 ## Appendix A. Files read
 
