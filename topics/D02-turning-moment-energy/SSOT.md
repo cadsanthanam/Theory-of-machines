@@ -511,9 +511,9 @@ Rows that say "open" need the owner, the plan's author or a shared contract. Rev
 
 ## 6. Implementation and readiness
 
-**Runtime wave 1 (24 December 2026):** draft-labelled, preview-only build on the owner's instruction "now start the runtime implementation for these topics", as the coordinator reads it. `model.ts` and `tests/model.test.ts` exist. It approves nothing and qualifies nothing; T0 and every readiness gate stay BLOCKED. The `'engine'` kind imports D01's model, so `topic.ts` must list D01 in `modelDependencies` before `npm run generate` passes.
+**Runtime wave 1 (24 December 2026):** draft-labelled, preview-only build on the owner's instruction "now start the runtime implementation for these topics", as the coordinator reads it. `model.ts` and `tests/model.test.ts` exist. It approves nothing and qualifies nothing; T0 and every readiness gate stay BLOCKED. `topic.ts` (draft) lists D01 in `modelDependencies`; `Lab.tsx` is a placeholder that draws nothing, and the topic is in no build. The search synonyms in `topic.ts` are `[New]` (1.1 and 1.2 list none). The manifest writes the objectives O1 to O4 as LO1 to LO4, the only IDs the catalogue schema accepts.
 
-Later files: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (written in wave 1), `Lab.tsx`, original figures D02-FIG1 to D02-FIG10 in `assets/`, `tests/reference.json` cut from the two reference outputs, content, sentence and browser tests. The plot pair only after 5.5-F12 is settled.
+Later files: `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (written in wave 1), the real `Lab.tsx` (no Plant visit), original figures D02-FIG1 to D02-FIG10 in `assets/`, `tests/reference.json` cut from the two reference outputs, content, sentence and browser tests. The plot pair only after 5.5-F12 is settled.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
