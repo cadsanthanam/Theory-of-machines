@@ -2,7 +2,7 @@
 
 Draft 1.1 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
 
-**Change log.** Draft 1.0, 22 December 2026: first draft. Draft 1.1, 24 December 2026: corrected from the findings of the topic specifications F01 to F08, one row per finding in appendix C; values appended to the reference output; no owner decision taken and no gate changed. The findings were read from `claude/phase-b-friction` at `abe009b` (F01 to F06) and `claude/phase-b-balancing` at `972c527` (F07 and F08).
+**Change log.** Draft 1.0, 22 December 2026: first draft. Draft 1.1, 24 December 2026: corrected from the findings of the topic specifications F01 to F08, one row per finding in appendix C; values appended to the reference output; no owner decision taken and no gate changed. The findings were read from `claude/phase-b-friction` at `abe009b` (F01 to F06) and `claude/phase-b-balancing` at `e504a1d` (F07 and F08).
 
 This document plans the Friction and drives family topic by topic: what each topic teaches, what the learner does in the Experiment, which numbers appear, how each number was checked, and the order of the document work. It changes no SSOT, gate, approval, queue or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: commit `2f8ea5d` on the local branch `integration/wave1-2026-12-22` (local `development` plus the unreviewed wave-one fixes of 22 December 2026; not pushed).
 
@@ -181,6 +181,7 @@ These would become the chapter SSOT if the owner approves (section 8, item FW-1)
 | μ_e | Effective coefficient, μ / sin β | F06 |
 | ψ | Angle round a wrap (F06, F07); angle of the carrying pin (F08) | F06 to F08 |
 | P_s | Power at which the belt slips | F06 |
+| χ | Angle the driving sprocket has turned | F08 |
 | v | Belt or chain speed (m/s) | F05, F06, F08 |
 | z | Number of teeth | F08 |
 | η | Efficiency | F02 |
@@ -835,7 +836,7 @@ Justified value on entry for activity 3 (FA4): the two readings, 400 N and 35 N,
 
 - The pin centres of the links lie on a regular polygon of z sides, each side one pitch p long. Pitch-circle radius R = p/(2 sin(π/z)); diameter 2R.
 - Speed ratio n₂/n₁ = z₁/z₂, exactly, on average over a tooth. Both sprockets turn the same way. The pitch diameters are not in that same ratio (O-10).
-- Driving sprocket at steady ω. The straight strand is carried by one pin at a time. That pin moves on the pitch circle, so the strand's speed is ω R cos ψ, where ψ runs from −π/z to +π/z as each tooth takes over. Greatest speed ω R; least ω R cos(π/z); mean z p n (with n in turns per second). The ripple, as a share of the greatest speed, is 1 − cos(π/z). The strand also rises and falls by R(1 − cos(π/z)).
+- Driving sprocket at steady ω. The straight strand is carried by one pin at a time. That pin moves on the pitch circle, so the strand's speed is ω R cos ψ, where ψ runs from −π/z to +π/z as each tooth takes over. Greatest speed ω R; least ω R cos(π/z); mean z p n/60 (n in rev/min). The ripple, as a share of the greatest speed, is 1 − cos(π/z). The strand also rises and falls by R(1 − cos(π/z)).
 - Chain length in pitches, short formula (approximate, FE2): K = (z₁ + z₂)/2 + 2C/p + ((z₂ − z₁)/(2π))² p/C, rounded up to an even whole number; the centre distance is then adjusted to suit.
 - Checked two ways `[Derived]`: pitch radius by bisection on the straight distance between two neighbouring pins against the closed form (2.2 × 10⁻¹⁶); greatest and least chain speed by finite differences of the carrying pin's position (6.7 × 10⁻¹¹); mean speed as distance per tooth over time per tooth (2.8 × 10⁻¹⁶); centre distance for a whole number of links by bisection against the quadratic formula (2.2 × 10⁻¹⁶).
 - Out of scope: the ripple of the driven sprocket's own speed, which depends on the span length and on how the two sprockets are phased (the starter's "actual engagement/phase assumptions"); chain types, loads and wear (FF-8).
@@ -883,7 +884,7 @@ The ripple is 1.02 % with 22 teeth and first falls below 1 % with 23.
 
 **9. Assessment blueprint and recap.** LO1: pitch diameter and driven speed for new tooth numbers; one item offers the diameter ratio as a wrong answer. LO2: greatest and least chain speed; explain the ripple in one sentence. LO3: choose the least tooth number for a ripple below a stated figure; chain length in links. The F08 specification adds the worked and practice cases for the first of these and for wrong idea (e). Take-away (draft): "A chain cannot slip, but it rides on a polygon. Count teeth for the ratio, and use more teeth for a smoother drive."
 
-**10. Visualization policy, tests and open items.** `2d-only`: a sprocket and chain in their plane. Tests: the tables and four cases as fixtures, starter check F08-F0 with the corrected radius (O-01); property tests (the mean of ω R cos ψ over one tooth equals z p n; the ripple falls as z rises; the pitch radius tends to z p/(2π) for large z). Open: FD-7 and section 7.2 (the G01 edge); FF-8 (driven-side ripple, chain length model); FF-1; FF-3, FF-4.
+**10. Visualization policy, tests and open items.** `2d-only`: a sprocket and chain in their plane. Tests: the tables and four cases as fixtures, starter check F08-F0 with the corrected radius (O-01); property tests (the mean of ω R cos ψ over one tooth equals z p n/60; the ripple falls as z rises; the pitch radius tends to z p/(2π) for large z). Open: FD-7 and section 7.2 (the G01 edge); FF-8 (driven-side ripple, chain length model); FF-1; FF-3, FF-4.
 
 ---
 
@@ -1017,10 +1018,10 @@ The owner chose "Documents only" on 22 December 2026. This section therefore ord
 | FD-10 | Whether the chapter SSOT (FW-1) is written before the topic SSOTs | Yes, as one session's work, so that the eight SSOTs cite stable rule IDs | FW-2 onward |
 | FD-11 | The F08 starter's hand-check prints 0.040593 m; the value is 0.040592 m to six decimals (2.2, O-01). `topics/` is not edited by this plan | Correct it when FW-9 rewrites that file, not as a separate edit | Nothing |
 | FD-12 | One value of g across chapters (R13) | Decide once for the whole course with faculty (FF-7); this plan is rerun with one constant changed | Fixtures of F01 only; the other seven topics do not use g |
+| FD-13 | Two records to correct outside this directory, which this plan may not edit: `docs/STATUS.md` says Python is not installed on this machine, and `py -3.11` runs 3.11.9 (O-13); status entries about this family should say "topic F01" (O-12) | The coordinating session or the owner makes both edits | Nothing |
 | FD-14 | Who owns the cone factor 1/sin β: F04, as this plan has it, or F03, whose specification includes conical pivots | Follow FF-1: with no conical pivot, F04 owns the factor; with them, F03 owns the face integral and F04 consumes it, as both drafts now assume | F03 and F04 SSOT acceptance |
 | FD-15 | Whether F05's centre distance for a given belt may be found by a bounded bisection in the application (FM2) | Allow it, as Chapter 2 rule KM2 allows a bounded refinement | F05 SSOT acceptance |
 | FD-16 | Whether F08 may take F05's open-belt geometry for display (its belt comparison and straight runs) | Accept as display only; without it the comparison is left out | F08 SSOT acceptance |
-| FD-13 | Two records to correct outside this directory, which this plan may not edit: `docs/STATUS.md` says Python is not installed on this machine, and `py -3.11` runs 3.11.9 (O-13); status entries about this family should say "topic F01" (O-12) | The coordinating session or the owner makes both edits | Nothing |
 
 ### 11.2 Faculty items
 
@@ -1153,7 +1154,7 @@ One row for each finding that the topic specifications F01 to F08 recorded about
 | F01-9 | The example state sentence gives no direction | Changed: FR3 |
 | F01-10, F01-11 | Activity 3 needs a defined pull; the slide needs a run length and an end | Changed: 6.1 heading 7 |
 | F01-12 | F01-W2 cannot open in the Experiment | Changed: note under 6.1 heading 7; the choice stays with FD-2 |
-| F01-13, F02-14, F08-25 | θ, T and ψ have two meanings, or are missing from the symbol table | Changed: FL1 states the exceptions and lists ψ. M is already used for torque (O-02) |
+| F01-13, F02-14, F08-25 | θ, T and ψ have two meanings, or are missing from the symbol table | Changed: FL1 states the exceptions and lists ψ and χ. M is already used for torque (O-02) |
 | F01-14, F02-18 | No estimated effort for the Introduction | Stands: no measured figure exists, and master U2 bars inventing one. For the owner |
 | F01-15, F02-15 | No model domains, steps or marking tolerances | Stands: a family plan; the specifications propose them, and tolerances are FF-15 |
 | F01-20 | D11 takes only rule FR1 from F01 | Changed: 7.3 |
@@ -1238,5 +1239,6 @@ One row for each finding that the topic specifications F01 to F08 recorded about
 | F08-12 | An animated driven sprocket would contradict the model | Changed: 6.8 heading 7 keeps that picture still |
 | F08-13 | The two chain lengths are two models | Changed: FE2 and 6.8 heading 6 |
 | F08-14 | A ratio of whole numbers, and a decimal | Changed: FB6 |
+| F08-27 | n stands for turns per second in z p n, where FL1 makes it rev/min | Changed: 6.8 writes z p n/60 with n in rev/min. The script's output keeps its wording |
 
 Findings not listed here are about a specification's own earlier revision, or ask something of another topic rather than of this plan. Two are for other owners and are passed on, not acted on: D11 speaks of a clutch with flying shoes as part of F04, which this plan leaves out (FF-1); and statements in F07 and F08 about F06 and F05 that later revisions made out of date are theirs to check.
