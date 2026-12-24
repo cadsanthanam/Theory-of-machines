@@ -1,0 +1,3277 @@
+{
+ "topic": "D04",
+ "ssot": "topics/D04-multi-cylinder-torque/SSOT.md revision 0.3",
+ "generator": "topics/D04-multi-cylinder-torque/reference/make_fixtures.py",
+ "referenceOutput": "topics/D04-multi-cylinder-torque/reference/d04_reference_output.txt (520 lines)",
+ "units": "SI; angles in radians; g is not used",
+ "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the case's natural scale, or half a unit of the last printed decimal where that is larger; rtol 1e-7 for D04-F4; words, states, statuses and codes exact",
+ "status": "Phase B draft, 24 December 2026; not reviewed; T0 and all gates BLOCKED",
+ "fixtures": [
+  {
+   "id": "D04-F0",
+   "name": "Starter hand-check: two curves 10 + 2 sin(theta) N m, half a turn apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 10.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      3.141592653589793
+     ]
+    }
+   },
+   "expected": {
+    "meanTorqueNm": {
+     "value": 20.0,
+     "unit": "N m",
+     "line": "d04:L10",
+     "atol": 2e-08,
+     "rtol": 1e-09
+    },
+    "survivingHarmonics": {
+     "value": "none",
+     "line": "d04:L11",
+     "compare": "exact"
+    },
+    "workPerCycleJ": {
+     "value": 125.663706,
+     "unit": "J",
+     "line": "d04:L14",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 0.0,
+     "unit": "J",
+     "line": "d04:L14",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.0,
+     "unit": "-",
+     "line": "d04:L15",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 8.0,
+     "unit": "J",
+     "line": "d04:L17",
+     "atol": 8e-09,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "status": "singular",
+     "line": "d04:L18",
+     "rule": "WD-6"
+    },
+    "largestDepartureFromMeanNm": {
+     "value": 0.0,
+     "unit": "N m",
+     "line": "d04:L19",
+     "atol": 2e-08,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D02.no-fluctuation"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L10 to L20"
+  },
+  {
+   "id": "D04-F1",
+   "name": "Three formula cylinders 120 deg apart on 360 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 400.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       250.0
+      ],
+      [
+       2,
+       -90.0,
+       0.0
+      ],
+      [
+       3,
+       0.0,
+       60.0
+      ],
+      [
+       6,
+       25.0,
+       0.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 3,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "meanTorqueNm": {
+     "value": 1200.0,
+     "unit": "N m",
+     "line": "d04:L28",
+     "atol": 1.2e-06,
+     "rtol": 1e-09
+    },
+    "harmonicCosSinNm": {
+     "3": {
+      "value": [
+       0.0,
+       180.0
+      ],
+      "unit": "N m",
+      "line": "d04:L29",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     },
+     "6": {
+      "value": [
+       75.0,
+       0.0
+      ],
+      "unit": "N m",
+      "line": "d04:L29",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     }
+    },
+    "oneCylinderWorkJ": {
+     "value": 2513.274123,
+     "unit": "J",
+     "line": "d04:L30",
+     "atol": 2.51327e-06,
+     "rtol": 1e-09
+    },
+    "oneCylinderFluctuationJ": {
+     "value": 550.615196,
+     "unit": "J",
+     "line": "d04:L30",
+     "atol": 5.50615e-07,
+     "rtol": 1e-09
+    },
+    "oneCylinderCoefficient": {
+     "value": 0.219082825381008,
+     "unit": "-",
+     "line": "d04:L31",
+     "atol": 2.19083e-10,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 7539.822369,
+     "unit": "J",
+     "line": "d04:L32",
+     "atol": 7.53982e-06,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 128.854081,
+     "unit": "J",
+     "line": "d04:L32",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.0170898033238473,
+     "unit": "-",
+     "line": "d04:L33",
+     "atol": 1.70898e-11,
+     "rtol": 1e-09
+    },
+    "crossingsRad": {
+     "value": [
+      1.1583680432316286,
+      1.9832246103581646,
+      3.252763145624824,
+      4.0776197127513605,
+      5.347158248018019,
+      6.172014815144555
+     ],
+     "unit": "rad",
+     "line": "d04:L34",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 1651.84558738721,
+     "unit": "J",
+     "line": "d04:L35",
+     "atol": 1.65185e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 12.819505,
+     "unit": "-",
+     "line": "d04:L36",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L28 to L36"
+  },
+  {
+   "id": "D04-F1c",
+   "name": "The 360 deg curve 1000 + 400 sin 2th - 150 cos 4th, evenly spaced",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 1000.0,
+     "terms": [
+      [
+       2,
+       0.0,
+       400.0
+      ],
+      [
+       4,
+       -150.0,
+       0.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "cases": [
+     {
+      "cylinders": 1,
+      "meanTorqueNm": {
+       "value": 1000.0,
+       "unit": "N m",
+       "line": "d04:L44",
+       "atol": 0.0005,
+       "rtol": 1e-09
+      },
+      "survivingOrders": {
+       "value": [
+        2,
+        4
+       ],
+       "line": "d04:L44",
+       "compare": "exact"
+      },
+      "fluctuationJ": {
+       "value": 424.511068,
+       "unit": "J",
+       "line": "d04:L44",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.067563,
+       "unit": "-",
+       "line": "d04:L44",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "equalBasisRatio": {
+       "value": 1.0,
+       "unit": "-",
+       "line": "d04:L44",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "cylinders": 2,
+      "meanTorqueNm": {
+       "value": 2000.0,
+       "unit": "N m",
+       "line": "d04:L48",
+       "atol": 0.0005,
+       "rtol": 1e-09
+      },
+      "survivingOrders": {
+       "value": [
+        2,
+        4
+       ],
+       "line": "d04:L48",
+       "compare": "exact"
+      },
+      "fluctuationJ": {
+       "value": 849.022136,
+       "unit": "J",
+       "line": "d04:L48",
+       "atol": 8.4902e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.067563,
+       "unit": "-",
+       "line": "d04:L48",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "equalBasisRatio": {
+       "value": 1.0,
+       "unit": "-",
+       "line": "d04:L48",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "cylinders": 3,
+      "meanTorqueNm": {
+       "value": 3000.0,
+       "unit": "N m",
+       "line": "d04:L51",
+       "atol": 0.0005,
+       "rtol": 1e-09
+      },
+      "survivingOrders": {
+       "value": [],
+       "line": "d04:L51",
+       "compare": "exact"
+      },
+      "fluctuationJ": {
+       "value": 0.0,
+       "unit": "J",
+       "line": "d04:L51",
+       "atol": 1.27353e-06,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.0,
+       "unit": "-",
+       "line": "d04:L51",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "equalBasisRatio": {
+       "status": "singular",
+       "line": "d04:L51",
+       "rule": "WD-6"
+      }
+     },
+     {
+      "cylinders": 4,
+      "meanTorqueNm": {
+       "value": 4000.0,
+       "unit": "N m",
+       "line": "d04:L55",
+       "atol": 0.0005,
+       "rtol": 1e-09
+      },
+      "survivingOrders": {
+       "value": [
+        4
+       ],
+       "line": "d04:L55",
+       "compare": "exact"
+      },
+      "fluctuationJ": {
+       "value": 300.0,
+       "unit": "J",
+       "line": "d04:L55",
+       "atol": 1.69804e-06,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.011937,
+       "unit": "-",
+       "line": "d04:L55",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "equalBasisRatio": {
+       "value": 5.660148,
+       "unit": "-",
+       "line": "d04:L55",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "cylinders": 6,
+      "meanTorqueNm": {
+       "value": 6000.0,
+       "unit": "N m",
+       "line": "d04:L58",
+       "atol": 0.0005,
+       "rtol": 1e-09
+      },
+      "survivingOrders": {
+       "value": [],
+       "line": "d04:L58",
+       "compare": "exact"
+      },
+      "fluctuationJ": {
+       "value": 0.0,
+       "unit": "J",
+       "line": "d04:L58",
+       "atol": 2.54706e-06,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.0,
+       "unit": "-",
+       "line": "d04:L58",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      },
+      "equalBasisRatio": {
+       "status": "singular",
+       "line": "d04:L58",
+       "rule": "WD-6"
+      }
+     }
+    ]
+   },
+   "sourceLines": "d04:L44 to L58"
+  },
+  {
+   "id": "D04-F2-1",
+   "name": "One four-stroke cylinder (D05 preset)",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 1,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0
+     ],
+     "unit": "rad",
+     "line": "d04:L68",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 750.000000000001,
+     "unit": "J",
+     "line": "d04:L69",
+     "atol": 7.5e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 59.6831036594608,
+     "unit": "N m",
+     "line": "d04:L70",
+     "atol": 5.96831e-08,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      668.450761,
+      -140.05635
+     ],
+     "unit": "N m",
+     "line": "d04:L71",
+     "atol": 6.68451e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -629.185268,
+     "unit": "J",
+     "line": "d04:L72",
+     "atol": 6.29185e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.423434729882095,
+     "unit": "rad",
+     "line": "d04:L72",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 241.685268,
+     "unit": "J",
+     "line": "d04:L73",
+     "atol": 2.41685e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.284528538066871,
+     "unit": "rad",
+     "line": "d04:L73",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 870.87053571428,
+     "unit": "J",
+     "line": "d04:L74",
+     "atol": 8.70871e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.1611607142857,
+     "unit": "-",
+     "line": "d04:L75",
+     "atol": 1.16116e-09,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 870.870535714285,
+     "unit": "J",
+     "line": "d04:L76",
+     "atol": 8.70871e-07,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 1.00000000000001,
+     "unit": "-",
+     "line": "d04:L77",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.999999999999994,
+     "unit": "-",
+     "line": "d04:L78",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L68 to L78"
+  },
+  {
+   "id": "D04-F2-2",
+   "name": "Two cylinders 360 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L85",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 1500.0,
+     "unit": "J",
+     "line": "d04:L86",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 119.366207318922,
+     "unit": "N m",
+     "line": "d04:L87",
+     "atol": 1.19366e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      649.352168,
+      -171.887339
+     ],
+     "unit": "N m",
+     "line": "d04:L88",
+     "atol": 6.49352e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -17.233456,
+     "unit": "J",
+     "line": "d04:L89",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 0.2887490167791939,
+     "unit": "rad",
+     "line": "d04:L89",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 662.233456,
+     "unit": "J",
+     "line": "d04:L90",
+     "atol": 6.62233e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 2.8528436368105994,
+     "unit": "rad",
+     "line": "d04:L90",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 679.466911764704,
+     "unit": "J",
+     "line": "d04:L91",
+     "atol": 6.79467e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.452977941176468,
+     "unit": "-",
+     "line": "d04:L92",
+     "atol": 4.52978e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 1741.74107142857,
+     "unit": "J",
+     "line": "d04:L93",
+     "atol": 1.74174e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 2.56339350933946,
+     "unit": "-",
+     "line": "d04:L94",
+     "atol": 2.56339e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.780215754121716,
+     "unit": "-",
+     "line": "d04:L95",
+     "atol": 7.80216e-10,
+     "rtol": 1e-09
+    },
+    "torqueAt0_90_270_450_630DegNm": {
+     "value": [
+      0.0,
+      649.352168,
+      -171.887339,
+      649.352168,
+      -171.887339
+     ],
+     "unit": "N m",
+     "line": "d04:L165",
+     "atol": 6.49352e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L85 to L95"
+  },
+  {
+   "id": "D04-F2-2u",
+   "name": "Two cylinders 180 deg then 540 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      3.141592653589793
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      3.141592653589793
+     ],
+     "unit": "rad",
+     "line": "d04:L100",
+     "atol": 3.14159e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 1499.99999999999,
+     "unit": "J",
+     "line": "d04:L101",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 119.366207318921,
+     "unit": "N m",
+     "line": "d04:L102",
+     "atol": 1.19366e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      636.619772,
+      -159.154943
+     ],
+     "unit": "N m",
+     "line": "d04:L103",
+     "atol": 6.3662e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -1101.178464,
+     "unit": "J",
+     "line": "d04:L104",
+     "atol": 1.10118e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.6380334333903095,
+     "unit": "rad",
+     "line": "d04:L104",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 17.578125,
+     "unit": "J",
+     "line": "d04:L105",
+     "atol": 1.75781e-08,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 12.27184630308513,
+     "unit": "rad",
+     "line": "d04:L105",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 1118.75658885541,
+     "unit": "J",
+     "line": "d04:L106",
+     "atol": 1.11876e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.745837725903613,
+     "unit": "-",
+     "line": "d04:L107",
+     "atol": 7.45838e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 1741.74107142857,
+     "unit": "J",
+     "line": "d04:L108",
+     "atol": 1.74174e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 1.55685435847178,
+     "unit": "-",
+     "line": "d04:L109",
+     "atol": 1.55685e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 1.28464168091048,
+     "unit": "-",
+     "line": "d04:L110",
+     "atol": 1.28464e-09,
+     "rtol": 1e-09
+    },
+    "extraFluctuationAgainstOneJ": {
+     "value": 247.886053141134,
+     "unit": "J",
+     "line": "d04:L167",
+     "atol": 2.47886e-07,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D04.uneven-firing"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L100 to L110"
+  },
+  {
+   "id": "D04-F2-3",
+   "name": "Three cylinders 240 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 3,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      4.1887902047863905,
+      8.377580409572781
+     ],
+     "unit": "rad",
+     "line": "d04:L117",
+     "atol": 8.37758e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 2250.0,
+     "unit": "J",
+     "line": "d04:L118",
+     "atol": 2.25e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 179.049310978382,
+     "unit": "N m",
+     "line": "d04:L119",
+     "atol": 1.79049e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      611.154981,
+      -106.103295
+     ],
+     "unit": "N m",
+     "line": "d04:L120",
+     "atol": 6.11155e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -401.564944,
+     "unit": "J",
+     "line": "d04:L121",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 2.604649090530746,
+     "unit": "rad",
+     "line": "d04:L121",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 28.472823,
+     "unit": "J",
+     "line": "d04:L122",
+     "atol": 2.84728e-08,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 0.3287589445519119,
+     "unit": "rad",
+     "line": "d04:L122",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 430.037767223673,
+     "unit": "J",
+     "line": "d04:L123",
+     "atol": 4.30038e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.191127896543855,
+     "unit": "-",
+     "line": "d04:L124",
+     "atol": 1.91128e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 2612.61160714286,
+     "unit": "J",
+     "line": "d04:L125",
+     "atol": 2.61261e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 6.07530734802642,
+     "unit": "-",
+     "line": "d04:L126",
+     "atol": 6.07531e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.493802177921839,
+     "unit": "-",
+     "line": "d04:L127",
+     "atol": 4.93802e-10,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L117 to L127"
+  },
+  {
+   "id": "D04-F2-4",
+   "name": "Four cylinders 180 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 4,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      3.141592653589793,
+      6.283185307179586,
+      9.42477796076938
+     ],
+     "unit": "rad",
+     "line": "d04:L134",
+     "atol": 9.42478e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 2999.99999999999,
+     "unit": "J",
+     "line": "d04:L135",
+     "atol": 3e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 238.732414637843,
+     "unit": "N m",
+     "line": "d04:L136",
+     "atol": 2.38732e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      477.464829,
+      0.0
+     ],
+     "unit": "N m",
+     "line": "d04:L137",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -93.75,
+     "unit": "J",
+     "line": "d04:L138",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 0.7853981633974483,
+     "unit": "rad",
+     "line": "d04:L138",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 93.75,
+     "unit": "J",
+     "line": "d04:L139",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 8.639379797371932,
+     "unit": "rad",
+     "line": "d04:L139",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 187.500000000002,
+     "unit": "J",
+     "line": "d04:L140",
+     "atol": 1.875e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.0625000000000009,
+     "unit": "-",
+     "line": "d04:L141",
+     "atol": 6.25e-11,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 3483.48214285714,
+     "unit": "J",
+     "line": "d04:L142",
+     "atol": 3.48348e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 18.5785714285712,
+     "unit": "-",
+     "line": "d04:L143",
+     "atol": 1.85786e-08,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.215301806997311,
+     "unit": "-",
+     "line": "d04:L144",
+     "atol": 2.15302e-10,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L134 to L144"
+  },
+  {
+   "id": "D04-F2-6",
+   "name": "Six cylinders 120 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 6,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      2.0943951023931953,
+      4.1887902047863905,
+      6.283185307179586,
+      8.377580409572781,
+      10.471975511965978
+     ],
+     "unit": "rad",
+     "line": "d04:L151",
+     "atol": 1.0472e-08,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 4500.0,
+     "unit": "J",
+     "line": "d04:L152",
+     "atol": 4.5e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 358.098621956764,
+     "unit": "N m",
+     "line": "d04:L153",
+     "atol": 3.58099e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      534.760609,
+      261.014107
+     ],
+     "unit": "N m",
+     "line": "d04:L154",
+     "atol": 5.34761e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -73.581495,
+     "unit": "J",
+     "line": "d04:L155",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 1.143447223456329,
+     "unit": "rad",
+     "line": "d04:L155",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 1.914828,
+     "unit": "J",
+     "line": "d04:L156",
+     "atol": 1.91483e-09,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 10.375725839706247,
+     "unit": "rad",
+     "line": "d04:L156",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 75.4963235294122,
+     "unit": "J",
+     "line": "d04:L157",
+     "atol": 7.54963e-08,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.0167769607843138,
+     "unit": "-",
+     "line": "d04:L158",
+     "atol": 1.6777e-11,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 5225.22321428571,
+     "unit": "J",
+     "line": "d04:L159",
+     "atol": 5.22522e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 69.2116247521649,
+     "unit": "-",
+     "line": "d04:L160",
+     "atol": 6.92116e-08,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.0866906393468581,
+     "unit": "-",
+     "line": "d04:L161",
+     "atol": 8.66906e-11,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L151 to L161"
+  },
+  {
+   "id": "D04-F3",
+   "name": "Firing orders 1-3-4-2 and 1-2-4-3 on 720 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "cases": [
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -30.0,
+        -220.0,
+        1050.0,
+        -50.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 4,
+      "firing": {
+       "kind": "order",
+       "order": [
+        1,
+        3,
+        4,
+        2
+       ]
+      }
+     },
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -30.0,
+        -220.0,
+        1050.0,
+        -50.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 4,
+      "firing": {
+       "kind": "order",
+       "order": [
+        1,
+        2,
+        4,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "delaysOrder1342Rad": {
+     "value": [
+      0.0,
+      9.42477796076938,
+      3.141592653589793,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L172",
+     "atol": 9.42478e-09,
+     "rtol": 1e-09
+    },
+    "delaysOrder1243Rad": {
+     "value": [
+      0.0,
+      3.141592653589793,
+      9.42477796076938,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L173",
+     "atol": 9.42478e-09,
+     "rtol": 1e-09
+    },
+    "sameCombinedCurve": {
+     "value": true,
+     "line": "by rule (route pair, d04:L495)",
+     "compare": "exact"
+    },
+    "fluctuationJ": {
+     "value": 187.500000000002,
+     "unit": "J",
+     "line": "d04:L140",
+     "atol": 1.875e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L172, L173, L140"
+  },
+  {
+   "id": "D04-F4",
+   "name": "Two engine rigs with a double-acting load, cranks 90 deg apart (reference-only, WD-7)",
+   "model": "reference only",
+   "inputsSI": {
+    "single": {
+     "kind": "engine-rig",
+     "crankRadiusM": 0.04,
+     "rodLengthM": 0.14,
+     "reciprocatingMassKg": 0.8,
+     "crankSpeedRadS": 100.0,
+     "gasForceN": 1200.0,
+     "gasActs": "both strokes"
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      1.5707963267948966
+     ]
+    }
+   },
+   "expected": {
+    "oneRigWorkJ": {
+     "value": 192.0,
+     "unit": "J",
+     "line": "d04:L182",
+     "atol": 1.92e-07,
+     "rtol": 1e-07
+    },
+    "oneRigMeanTorqueNm": {
+     "value": 30.5577490736439,
+     "unit": "N m",
+     "line": "d04:L183",
+     "atol": 3.05577e-08,
+     "rtol": 1e-07
+    },
+    "oneRigFluctuationJ": {
+     "value": 28.152697,
+     "unit": "J",
+     "line": "d04:L184",
+     "atol": 5e-07,
+     "rtol": 1e-07
+    },
+    "oneRigCoefficient": {
+     "value": 0.146629,
+     "unit": "-",
+     "line": "d04:L184",
+     "atol": 5e-07,
+     "rtol": 1e-07
+    },
+    "meanTorqueNm": {
+     "value": 61.1154981472878,
+     "unit": "N m",
+     "line": "d04:L185",
+     "atol": 6.11155e-08,
+     "rtol": 1e-07
+    },
+    "crossingsRad": {
+     "value": [
+      0.2690512308411859,
+      1.4554003926407875,
+      1.9244384304924917,
+      2.8570638429419217,
+      5.066072971984332,
+      5.948729607949165
+     ],
+     "unit": "rad",
+     "line": "d04:L186",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 18.031392,
+     "unit": "J",
+     "line": "d04:L187",
+     "atol": 5e-07,
+     "rtol": 1e-07
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.046957,
+     "unit": "-",
+     "line": "d04:L187",
+     "atol": 5e-07,
+     "rtol": 1e-07
+    },
+    "equalBasisFluctuationJ": {
+     "value": 56.3053943607391,
+     "unit": "J",
+     "line": "d04:L188",
+     "atol": 5.63054e-08,
+     "rtol": 1e-07
+    },
+    "equalBasisRatio": {
+     "value": 3.12263160705851,
+     "unit": "-",
+     "line": "d04:L189",
+     "atol": 3.12263e-09,
+     "rtol": 1e-07
+    }
+   },
+   "sourceLines": "d04:L182 to L189"
+  },
+  {
+   "id": "D04-F5a",
+   "name": "Firing order 1-3-3-2",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 4,
+    "firing": {
+     "kind": "order",
+     "order": [
+      1,
+      3,
+      3,
+      2
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L264",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.firing-order-not-a-permutation"
+     ],
+     "line": "d04:L264",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L264"
+  },
+  {
+   "id": "D04-F5b",
+   "name": "Three cylinders, two delays",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 10.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 3,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      3.141592653589793
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L265",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.delay-count-mismatch"
+     ],
+     "line": "d04:L265",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L265"
+  },
+  {
+   "id": "D04-F5c",
+   "name": "A delay of 7 rad on a 360 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 10.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      7.0
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L266",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.delay-outside-cycle"
+     ],
+     "line": "d04:L266",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L266"
+  },
+  {
+   "id": "D04-F5d",
+   "name": "A 720 deg curve on a declared 360 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "unsupported",
+     "line": "d04:L267",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.mixed-cycle-basis"
+     ],
+     "line": "d04:L267",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L267"
+  },
+  {
+   "id": "D04-F6",
+   "name": "Two cylinders at the same firing delay",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      0.0
+     ],
+     "unit": "rad",
+     "line": "d04:L197",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 1500.0,
+     "unit": "J",
+     "line": "d04:L198",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 119.366207318922,
+     "unit": "N m",
+     "line": "d04:L199",
+     "atol": 1.19366e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      1336.901522,
+      -280.1127
+     ],
+     "unit": "N m",
+     "line": "d04:L200",
+     "atol": 1.3369e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -1258.370536,
+     "unit": "J",
+     "line": "d04:L201",
+     "atol": 1.25837e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.423434729882095,
+     "unit": "rad",
+     "line": "d04:L201",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 483.370536,
+     "unit": "J",
+     "line": "d04:L202",
+     "atol": 4.83371e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.284528538066871,
+     "unit": "rad",
+     "line": "d04:L202",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 1741.74107142856,
+     "unit": "J",
+     "line": "d04:L203",
+     "atol": 1.74174e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.1611607142857,
+     "unit": "-",
+     "line": "d04:L204",
+     "atol": 1.16116e-09,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 1741.74107142857,
+     "unit": "J",
+     "line": "d04:L205",
+     "atol": 1.74174e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 1.00000000000001,
+     "unit": "-",
+     "line": "d04:L206",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 1.99999999999999,
+     "unit": "-",
+     "line": "d04:L207",
+     "atol": 2e-09,
+     "rtol": 1e-09
+    },
+    "status": {
+     "value": "valid",
+     "line": "d04:L209",
+     "compare": "exact"
+    },
+    "diagnostics": {
+     "value": [
+      "D04.cylinders-coincide",
+      "D04.uneven-firing"
+     ],
+     "line": "d04:L209",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L197 to L209"
+  },
+  {
+   "id": "D04-F6b",
+   "name": "Three cylinders, two of them together",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 3,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      0.0,
+      6.283185307179586
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      0.0,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L214",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 2250.0,
+     "unit": "J",
+     "line": "d04:L215",
+     "atol": 2.25e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 179.049310978383,
+     "unit": "N m",
+     "line": "d04:L216",
+     "atol": 1.79049e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      1317.802929,
+      -311.943688
+     ],
+     "unit": "N m",
+     "line": "d04:L217",
+     "atol": 1.3178e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -644.106658,
+     "unit": "J",
+     "line": "d04:L218",
+     "atol": 6.44107e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.496609404101209,
+     "unit": "rad",
+     "line": "d04:L218",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 901.606658,
+     "unit": "J",
+     "line": "d04:L219",
+     "atol": 9.01607e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.211353863847757,
+     "unit": "rad",
+     "line": "d04:L219",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 1545.71331521738,
+     "unit": "J",
+     "line": "d04:L220",
+     "atol": 1.54571e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.686983695652166,
+     "unit": "-",
+     "line": "d04:L221",
+     "atol": 6.86984e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 2612.61160714286,
+     "unit": "J",
+     "line": "d04:L222",
+     "atol": 2.61261e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 1.69023038193563,
+     "unit": "-",
+     "line": "d04:L223",
+     "atol": 1.69023e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 1.77490597261921,
+     "unit": "-",
+     "line": "d04:L224",
+     "atol": 1.77491e-09,
+     "rtol": 1e-09
+    },
+    "status": {
+     "value": "valid",
+     "line": "d04:L225",
+     "compare": "exact"
+    },
+    "diagnostics": {
+     "value": [
+      "D04.cylinders-coincide",
+      "D04.uneven-firing"
+     ],
+     "line": "d04:L225",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L214 to L225"
+  },
+  {
+   "id": "D04-F7a",
+   "name": "A delay of 720 deg on a 720 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      12.566370614359172
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L268",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.delay-outside-cycle"
+     ],
+     "line": "d04:L268",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L268"
+  },
+  {
+   "id": "D04-F7b",
+   "name": "A delay of -90 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      -1.5707963267948966
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L269",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.delay-outside-cycle"
+     ],
+     "line": "d04:L269",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L269"
+  },
+  {
+   "id": "D04-F7c",
+   "name": "A delay of 540 deg on a 360 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 10.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      9.42477796076938
+     ]
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L270",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.delay-outside-cycle"
+     ],
+     "line": "d04:L270",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L270"
+  },
+  {
+   "id": "D04-F7d",
+   "name": "No cylinders",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 0,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L271",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.cylinder-count"
+     ],
+     "line": "d04:L271",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L271"
+  },
+  {
+   "id": "D04-F7e",
+   "name": "Thirteen cylinders",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 13,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L272",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.cylinder-count"
+     ],
+     "line": "d04:L272",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L272"
+  },
+  {
+   "id": "D04-F7f",
+   "name": "A 540 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 9.42477796076938,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d04:L273",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "D04.cycle-not-declared"
+     ],
+     "line": "d04:L273",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L273"
+  },
+  {
+   "id": "D04-F8",
+   "name": "Four cylinders 90 deg apart on a 720 deg cycle",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 4,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793,
+      4.71238898038469
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793,
+      4.71238898038469
+     ],
+     "unit": "rad",
+     "line": "d04:L230",
+     "atol": 4.71239e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 3000.0,
+     "unit": "J",
+     "line": "d04:L231",
+     "atol": 3e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 238.732414637843,
+     "unit": "N m",
+     "line": "d04:L232",
+     "atol": 2.38732e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      636.619772,
+      -159.154943
+     ],
+     "unit": "N m",
+     "line": "d04:L233",
+     "atol": 6.3662e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -1715.844907,
+     "unit": "J",
+     "line": "d04:L234",
+     "atol": 1.71584e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 7.1922103774835495,
+     "unit": "rad",
+     "line": "d04:L234",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 180.844907,
+     "unit": "J",
+     "line": "d04:L235",
+     "atol": 1.80845e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 0.9090250703039626,
+     "unit": "rad",
+     "line": "d04:L235",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 1896.68981481481,
+     "unit": "J",
+     "line": "d04:L236",
+     "atol": 1.89669e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.632229938271604,
+     "unit": "-",
+     "line": "d04:L237",
+     "atol": 6.3223e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 3483.48214285714,
+     "unit": "J",
+     "line": "d04:L238",
+     "atol": 3.48348e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 1.83661140353477,
+     "unit": "-",
+     "line": "d04:L239",
+     "atol": 1.83661e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 2.17792397036277,
+     "unit": "-",
+     "line": "d04:L240",
+     "atol": 2.17792e-09,
+     "rtol": 1e-09
+    },
+    "against_F2_4_fluctuationRatio": {
+     "value": 10.1156790123455,
+     "unit": "-",
+     "line": "d04:L242",
+     "atol": 1.01157e-08,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D04.uneven-firing"
+     ],
+     "line": "d04:L241",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L230 to L242"
+  },
+  {
+   "id": "D04-F9",
+   "name": "Three cylinders bunched at 0, 180, 360 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 3,
+    "firing": {
+     "kind": "delays",
+     "delaysRad": [
+      0.0,
+      3.141592653589793,
+      6.283185307179586
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      3.141592653589793,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L247",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 2249.99999999999,
+     "unit": "J",
+     "line": "d04:L248",
+     "atol": 2.25e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 179.049310978382,
+     "unit": "N m",
+     "line": "d04:L249",
+     "atol": 1.79049e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      617.521179,
+      -190.985932
+     ],
+     "unit": "N m",
+     "line": "d04:L250",
+     "atol": 6.17521e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -504.438477,
+     "unit": "J",
+     "line": "d04:L251",
+     "atol": 5.04438e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.835417954486104,
+     "unit": "rad",
+     "line": "d04:L251",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 448.274001,
+     "unit": "J",
+     "line": "d04:L252",
+     "atol": 4.48274e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 2.6861420039648647,
+     "unit": "rad",
+     "line": "d04:L252",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 952.712477851154,
+     "unit": "J",
+     "line": "d04:L253",
+     "atol": 9.52712e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.423427767933847,
+     "unit": "-",
+     "line": "d04:L254",
+     "atol": 4.23428e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 2612.61160714286,
+     "unit": "J",
+     "line": "d04:L255",
+     "atol": 2.61261e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 2.74228759240732,
+     "unit": "-",
+     "line": "d04:L256",
+     "atol": 2.74229e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 1.09397716282793,
+     "unit": "-",
+     "line": "d04:L257",
+     "atol": 1.09398e-09,
+     "rtol": 1e-09
+    },
+    "against_F2_3_fluctuationRatio": {
+     "value": 2.21541583196721,
+     "unit": "-",
+     "line": "d04:L259",
+     "atol": 2.21542e-09,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D04.uneven-firing"
+     ],
+     "line": "d04:L258",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L247 to L259"
+  },
+  {
+   "id": "D04-F10",
+   "name": "P002 and P012: a second cylinder cycle, two 360 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -40.0,
+      -260.0,
+      1300.0,
+      -60.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L294",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 1880.0,
+     "unit": "J",
+     "line": "d04:L295",
+     "atol": 1.88e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 149.605646506382,
+     "unit": "N m",
+     "line": "d04:L296",
+     "atol": 1.49606e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      802.140913,
+      -203.718327
+     ],
+     "unit": "N m",
+     "line": "d04:L297",
+     "atol": 8.02141e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -21.914683,
+     "unit": "J",
+     "line": "d04:L298",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 0.29296573225201217,
+     "unit": "rad",
+     "line": "d04:L298",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 811.914683,
+     "unit": "J",
+     "line": "d04:L299",
+     "atol": 8.11915e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 2.848626921337781,
+     "unit": "rad",
+     "line": "d04:L299",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 833.829365079363,
+     "unit": "J",
+     "line": "d04:L300",
+     "atol": 8.33829e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.443526258020937,
+     "unit": "-",
+     "line": "d04:L301",
+     "atol": 4.43526e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 2151.24038461538,
+     "unit": "J",
+     "line": "d04:L302",
+     "atol": 2.15124e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 2.57995277536266,
+     "unit": "-",
+     "line": "d04:L303",
+     "atol": 2.57995e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.775207987951975,
+     "unit": "-",
+     "line": "d04:L304",
+     "atol": 7.75208e-10,
+     "rtol": 1e-09
+    },
+    "torqueAt450DegNm": {
+     "value": 802.140913183153,
+     "unit": "N m",
+     "line": "d04:L305",
+     "atol": 8.02141e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L294 to L305"
+  },
+  {
+   "id": "D04-F11",
+   "name": "Six cylinders, firing order 1-5-3-6-2-4",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 6,
+    "firing": {
+     "kind": "order",
+     "order": [
+      1,
+      5,
+      3,
+      6,
+      2,
+      4
+     ]
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      8.377580409572781,
+      4.1887902047863905,
+      10.471975511965978,
+      2.0943951023931953,
+      6.283185307179586
+     ],
+     "unit": "rad",
+     "line": "d04:L315",
+     "atol": 1.0472e-08,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 75.4963235294122,
+     "unit": "J",
+     "line": "d04:L157",
+     "atol": 7.54963e-08,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L315, L157"
+  },
+  {
+   "id": "D04-F12",
+   "name": "Two formula cylinders 180 deg apart on 360 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "harmonic",
+     "meanNm": 300.0,
+     "terms": [
+      [
+       1,
+       0.0,
+       120.0
+      ],
+      [
+       2,
+       80.0,
+       0.0
+      ],
+      [
+       3,
+       0.0,
+       -40.0
+      ],
+      [
+       4,
+       0.0,
+       30.0
+      ]
+     ]
+    },
+    "cycleSpanRad": 6.283185307179586,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "meanTorqueNm": {
+     "value": 600.0,
+     "unit": "N m",
+     "line": "d04:L328",
+     "atol": 6e-07,
+     "rtol": 1e-09
+    },
+    "harmonicCosSinNm": {
+     "2": {
+      "value": [
+       160.0,
+       0.0
+      ],
+      "unit": "N m",
+      "line": "d04:L329",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     },
+     "4": {
+      "value": [
+       0.0,
+       60.0
+      ],
+      "unit": "N m",
+      "line": "d04:L329",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     }
+    },
+    "oneCylinderWorkJ": {
+     "value": 1884.955592,
+     "unit": "J",
+     "line": "d04:L330",
+     "atol": 1.88496e-06,
+     "rtol": 1e-09
+    },
+    "oneCylinderFluctuationJ": {
+     "value": 280.349579,
+     "unit": "J",
+     "line": "d04:L330",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "oneCylinderCoefficient": {
+     "value": 0.148730071054573,
+     "unit": "-",
+     "line": "d04:L331",
+     "atol": 1.4873e-10,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 3769.911184,
+     "unit": "J",
+     "line": "d04:L332",
+     "atol": 3.76991e-06,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 160.0,
+     "unit": "J",
+     "line": "d04:L332",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.0424413181578388,
+     "unit": "-",
+     "line": "d04:L333",
+     "atol": 4.24413e-11,
+     "rtol": 1e-09
+    },
+    "crossingsRad": {
+     "value": [
+      0.7853981633974483,
+      2.356194490192345,
+      3.9269908169872414,
+      5.497787143782138
+     ],
+     "unit": "rad",
+     "line": "d04:L334",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 560.69915831152,
+     "unit": "J",
+     "line": "d04:L335",
+     "atol": 5.60699e-07,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 3.50437,
+     "unit": "-",
+     "line": "d04:L336",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L324 to L336"
+  },
+  {
+   "id": "D04-F13",
+   "name": "P101: two cylinders 360 deg apart, torque at 420 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -35.0,
+      -210.0,
+      1100.0,
+      -45.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 2,
+    "firing": {
+     "kind": "even"
+    },
+    "crankAngleRad": 7.3303828583761845
+   },
+   "expected": {
+    "partsNm": [
+     {
+      "value": 466.854499736227,
+      "unit": "N m",
+      "line": "d04:L346",
+      "atol": 4.66854e-07,
+      "rtol": 1e-09
+     },
+     {
+      "value": -14.8544613552436,
+      "unit": "N m",
+      "line": "d04:L347",
+      "atol": 1.48545e-08,
+      "rtol": 1e-09
+     }
+    ],
+    "torqueNm": {
+     "value": 452.000038380983,
+     "unit": "N m",
+     "line": "d04:L348",
+     "atol": 4.52e-07,
+     "rtol": 1e-09
+    },
+    "slipBothReadAt420Nm": {
+     "value": 933.708999472453,
+     "unit": "N m",
+     "line": "d04:L349",
+     "atol": 9.33709e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L345 to L349"
+  },
+  {
+   "id": "D04-F14",
+   "name": "P102, P105, P106: three of those cylinders, 240 deg apart",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -35.0,
+      -210.0,
+      1100.0,
+      -45.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 3,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      4.1887902047863905,
+      8.377580409572781
+     ],
+     "unit": "rad",
+     "line": "d04:L356",
+     "atol": 8.37758e-09,
+     "rtol": 1e-09
+    },
+    "workPerCycleJ": {
+     "value": 2430.0,
+     "unit": "J",
+     "line": "d04:L357",
+     "atol": 2.43e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 193.373255856653,
+     "unit": "N m",
+     "line": "d04:L358",
+     "atol": 1.93373e-07,
+     "rtol": 1e-09
+    },
+    "largestAndSmallestTorqueNm": {
+     "value": [
+      646.169069,
+      -103.981229
+     ],
+     "unit": "N m",
+     "line": "d04:L359",
+     "atol": 6.46169e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -419.601252,
+     "unit": "J",
+     "line": "d04:L360",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 2.608986233721952,
+     "unit": "rad",
+     "line": "d04:L360",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 31.174166,
+     "unit": "J",
+     "line": "d04:L361",
+     "atol": 3.11742e-08,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 8.715778094719479,
+     "unit": "rad",
+     "line": "d04:L361",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 450.775418061665,
+     "unit": "J",
+     "line": "d04:L362",
+     "atol": 4.50775e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 0.185504287268175,
+     "unit": "-",
+     "line": "d04:L363",
+     "atol": 1.85504e-10,
+     "rtol": 1e-09
+    },
+    "equalBasisFluctuationJ": {
+     "value": 2720.45880681818,
+     "unit": "J",
+     "line": "d04:L364",
+     "atol": 2.72046e-06,
+     "rtol": 1e-09
+    },
+    "equalBasisRatio": {
+     "value": 6.03506468590537,
+     "unit": "-",
+     "line": "d04:L365",
+     "atol": 6.03506e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationAgainstOneCylinder": {
+     "value": 0.497094920458163,
+     "unit": "-",
+     "line": "d04:L366",
+     "atol": 4.97095e-10,
+     "rtol": 1e-09
+    },
+    "slipMeanOver360Nm": {
+     "value": 386.746511713305,
+     "unit": "N m",
+     "line": "d04:L367",
+     "atol": 3.86747e-07,
+     "rtol": 1e-09
+    },
+    "slipRatioNotOnEqualBasis": {
+     "value": 2.01168822863512,
+     "unit": "-",
+     "line": "d04:L368",
+     "atol": 2.01169e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L350 to L368"
+  },
+  {
+   "id": "D04-F15",
+   "name": "P103: five cylinders, even, 720 deg",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "single": {
+     "kind": "four-stroke-triangles",
+     "strokeWorksJ": [
+      -30.0,
+      -220.0,
+      1050.0,
+      -50.0
+     ]
+    },
+    "cycleSpanRad": 12.566370614359172,
+    "cylinders": 5,
+    "firing": {
+     "kind": "even"
+    }
+   },
+   "expected": {
+    "firingDelaysRad": {
+     "value": [
+      0.0,
+      2.5132741228718345,
+      5.026548245743669,
+      7.5398223686155035,
+      10.053096491487338
+     ],
+     "unit": "rad",
+     "line": "d04:L370",
+     "atol": 1.00531e-08,
+     "rtol": 1e-09
+    },
+    "slipDelaysSpacedOn360Rad": {
+     "value": [
+      0.0,
+      1.2566370614359172,
+      2.5132741228718345,
+      3.7699111843077517,
+      5.026548245743669
+     ],
+     "unit": "rad",
+     "line": "d04:L371",
+     "atol": 5.02655e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L369 to L371"
+  },
+  {
+   "id": "D04-F16",
+   "name": "P104: orders 1-3-2 and 1-2-3",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "cases": [
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -30.0,
+        -220.0,
+        1050.0,
+        -50.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 3,
+      "firing": {
+       "kind": "order",
+       "order": [
+        1,
+        3,
+        2
+       ]
+      }
+     },
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -30.0,
+        -220.0,
+        1050.0,
+        -50.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 3,
+      "firing": {
+       "kind": "order",
+       "order": [
+        1,
+        2,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "delaysOrder132Rad": {
+     "value": [
+      0.0,
+      8.377580409572781,
+      4.1887902047863905
+     ],
+     "unit": "rad",
+     "line": "d04:L373",
+     "atol": 8.37758e-09,
+     "rtol": 1e-09
+    },
+    "delaysOrder123Rad": {
+     "value": [
+      0.0,
+      4.1887902047863905,
+      8.377580409572781
+     ],
+     "unit": "rad",
+     "line": "d04:L374",
+     "atol": 8.37758e-09,
+     "rtol": 1e-09
+    },
+    "sameCombinedCurve": {
+     "value": true,
+     "line": "by rule (route pair, d04:L496)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d04:L372 to L374"
+  },
+  {
+   "id": "D04-F17",
+   "name": "P108: four cylinders at 90 deg and at 180 deg spacing",
+   "model": "d04-multi-cylinder-torque",
+   "inputsSI": {
+    "cases": [
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -35.0,
+        -210.0,
+        1100.0,
+        -45.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 4,
+      "firing": {
+       "kind": "delays",
+       "delaysRad": [
+        0.0,
+        1.5707963267948966,
+        3.141592653589793,
+        4.71238898038469
+       ]
+      }
+     },
+     {
+      "single": {
+       "kind": "four-stroke-triangles",
+       "strokeWorksJ": [
+        -35.0,
+        -210.0,
+        1100.0,
+        -45.0
+       ]
+      },
+      "cycleSpanRad": 12.566370614359172,
+      "cylinders": 4,
+      "firing": {
+       "kind": "even"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "at90Deg": {
+     "firingDelaysRad": {
+      "value": [
+       0.0,
+       1.5707963267948966,
+       3.141592653589793,
+       4.71238898038469
+      ],
+      "unit": "rad",
+      "line": "d04:L381",
+      "atol": 4.71239e-09,
+      "rtol": 1e-09
+     },
+     "workPerCycleJ": {
+      "value": 3240.0,
+      "unit": "J",
+      "line": "d04:L382",
+      "atol": 3.24e-06,
+      "rtol": 1e-09
+     },
+     "meanTorqueNm": {
+      "value": 257.831007808871,
+      "unit": "N m",
+      "line": "d04:L383",
+      "atol": 2.57831e-07,
+      "rtol": 1e-09
+     },
+     "largestAndSmallestTorqueNm": {
+      "value": [
+       671.63386,
+       -155.971844
+      ],
+      "unit": "N m",
+      "line": "d04:L384",
+      "atol": 6.71634e-07,
+      "rtol": 1e-09
+     },
+     "lowestStoredEnergyJ": {
+      "value": -1806.123348,
+      "unit": "J",
+      "line": "d04:L385",
+      "atol": 1.80612e-06,
+      "rtol": 1e-09
+     },
+     "lowestStoredEnergyAngleRad": {
+      "value": 7.182761164913252,
+      "unit": "rad",
+      "line": "d04:L385",
+      "atol": 8.72665e-07,
+      "rtol": 1e-09
+     },
+     "highestStoredEnergyJ": {
+      "value": 186.123348,
+      "unit": "J",
+      "line": "d04:L386",
+      "atol": 1.86123e-07,
+      "rtol": 1e-09
+     },
+     "highestStoredEnergyAngleRad": {
+      "value": 0.8995758577336653,
+      "unit": "rad",
+      "line": "d04:L386",
+      "atol": 8.72665e-07,
+      "rtol": 1e-09
+     },
+     "fluctuationJ": {
+      "value": 1992.24669603524,
+      "unit": "J",
+      "line": "d04:L387",
+      "atol": 1.99225e-06,
+      "rtol": 1e-09
+     },
+     "coefficientOfFluctuationOfEnergy": {
+      "value": 0.614890955566432,
+      "unit": "-",
+      "line": "d04:L388",
+      "atol": 6.14891e-10,
+      "rtol": 1e-09
+     },
+     "equalBasisFluctuationJ": {
+      "value": 3627.27840909091,
+      "unit": "J",
+      "line": "d04:L389",
+      "atol": 3.62728e-06,
+      "rtol": 1e-09
+     },
+     "equalBasisRatio": {
+      "value": 1.82069741478781,
+      "unit": "-",
+      "line": "d04:L390",
+      "atol": 1.8207e-09,
+      "rtol": 1e-09
+     },
+     "fluctuationAgainstOneCylinder": {
+      "value": 2.19696033372255,
+      "unit": "-",
+      "line": "d04:L391",
+      "atol": 2.19696e-09,
+      "rtol": 1e-09
+     }
+    },
+    "at180Deg": {
+     "firingDelaysRad": {
+      "value": [
+       0.0,
+       3.141592653589793,
+       6.283185307179586,
+       9.42477796076938
+      ],
+      "unit": "rad",
+      "line": "d04:L397",
+      "atol": 9.42478e-09,
+      "rtol": 1e-09
+     },
+     "workPerCycleJ": {
+      "value": 3239.99999999999,
+      "unit": "J",
+      "line": "d04:L398",
+      "atol": 3.24e-06,
+      "rtol": 1e-09
+     },
+     "meanTorqueNm": {
+      "value": 257.83100780887,
+      "unit": "N m",
+      "line": "d04:L399",
+      "atol": 2.57831e-07,
+      "rtol": 1e-09
+     },
+     "largestAndSmallestTorqueNm": {
+      "value": [
+       515.662016,
+       0.0
+      ],
+      "unit": "N m",
+      "line": "d04:L400",
+      "atol": 5.15662e-07,
+      "rtol": 1e-09
+     },
+     "lowestStoredEnergyJ": {
+      "value": -101.25,
+      "unit": "J",
+      "line": "d04:L401",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     },
+     "lowestStoredEnergyAngleRad": {
+      "value": 0.7853981633974483,
+      "unit": "rad",
+      "line": "d04:L401",
+      "atol": 8.72665e-07,
+      "rtol": 1e-09
+     },
+     "highestStoredEnergyJ": {
+      "value": 101.25,
+      "unit": "J",
+      "line": "d04:L402",
+      "atol": 5e-07,
+      "rtol": 1e-09
+     },
+     "highestStoredEnergyAngleRad": {
+      "value": 8.639379797371932,
+      "unit": "rad",
+      "line": "d04:L402",
+      "atol": 8.72665e-07,
+      "rtol": 1e-09
+     },
+     "fluctuationJ": {
+      "value": 202.500000000002,
+      "unit": "J",
+      "line": "d04:L403",
+      "atol": 2.025e-07,
+      "rtol": 1e-09
+     },
+     "coefficientOfFluctuationOfEnergy": {
+      "value": 0.0625000000000008,
+      "unit": "-",
+      "line": "d04:L404",
+      "atol": 6.25e-11,
+      "rtol": 1e-09
+     },
+     "equalBasisFluctuationJ": {
+      "value": 3627.27840909091,
+      "unit": "J",
+      "line": "d04:L405",
+      "atol": 3.62728e-06,
+      "rtol": 1e-09
+     },
+     "equalBasisRatio": {
+      "value": 17.9124859708191,
+      "unit": "-",
+      "line": "d04:L406",
+      "atol": 1.79125e-08,
+      "rtol": 1e-09
+     },
+     "fluctuationAgainstOneCylinder": {
+      "value": 0.223307920883585,
+      "unit": "-",
+      "line": "d04:L407",
+      "atol": 2.23308e-10,
+      "rtol": 1e-09
+     }
+    },
+    "fluctuationRatio90To180": {
+     "value": 9.8382552890628,
+     "unit": "-",
+     "line": "d04:L408",
+     "atol": 9.83826e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d04:L377 to L408"
+  }
+ ]
+}

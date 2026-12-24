@@ -1,6 +1,6 @@
 # D04 — Multi-cylinder torque
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 0.1; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `8a9f556`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN.md` (draft 0.1, D01 to D06, non-normative) is the companion; the upstream drafts are D01 (`topics/D01-slider-crank-forces-torque/SSOT.md`, revision 0.2, commit `49fb05b`), D02 (`topics/D02-turning-moment-energy/SSOT.md`, revision 0.2, commit `f9bfdb7`) and D05 (`topics/D05-four-stroke-idealized-torque/SSOT.md`, revision 0.2, commit `c026000`) | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 0.1; Phase B: the lesson manuscript and fixture data drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully"; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `8a9f556`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN.md` (draft 0.1, D01 to D06, non-normative) is the companion; the upstream drafts are D01 (`topics/D01-slider-crank-forces-torque/SSOT.md`, revision 0.2, commit `49fb05b`), D02 (`topics/D02-turning-moment-energy/SSOT.md`, revision 0.2, commit `f9bfdb7`) and D05 (`topics/D05-four-stroke-idealized-torque/SSOT.md`, revision 0.2, commit `c026000`) | Reviewer: pending
 
 Sole topic SSOT for D04. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (DR1 to DR12) and decisions (DD-1 to DD-12, FD-1 to FD-14) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_reference_output.txt`) or by the topic-local script `reference/d04_reference.py` (output cited as **d04:L*n***, line *n* of `reference/d04_reference_output.txt`). The two scripts share no code; the second recomputes every chapter value it uses and checks that it prints the same digits: 68 of 68 (d04:L481). Tags: `[Memory]` a teaching statement recalled by the author, needing faculty review; `[New]` wording or a value proposed here; `[Derived]` computed; `[Repo]` taken from a repository file. In the plan D04 is section **6.5** (taught after D05, plan 0.5). Sentences in quotation marks are draft learner-facing wording `[New]` (plan DR11, master L2).
 
@@ -17,7 +17,7 @@ Sole topic SSOT for D04. It replaces the starter (revision 0.1-authoring). Maste
 | Duration | 40 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N+P/R2 (`TOPICS.md`, as in the starter), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c6` (D04-C1 to D04-C6); Experiment activities D04-A001 to D04-A003; worked and practice problems D04-P001 to D04-P011; assessment items D04-P101 to D04-P108; figures D04-FIG1 to D04-FIG4; fixtures D04-F0 to D04-F17, with D04-F1c, D04-F2-1 to F2-6, D04-F5a to F5d, D04-F6b and D04-F7a to F7f |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c6` (D04-C1 to D04-C6); Experiment activities D04-A001 to D04-A003; worked and practice problems D04-P001 to D04-P012; assessment items D04-P101 to D04-P108; figures D04-FIG1 to D04-FIG4; fixtures D04-F0 to D04-F17, with D04-F1c, D04-F2-1 to F2-6, D04-F5a to F5d, D04-F6b and D04-F7a to F7f |
 
 ### 1.2 Objectives
 
@@ -27,7 +27,7 @@ The four objectives are the plan's D04-O1 to D04-O4 (plan 6.5 heading 3), worded
 |---|---|---|---|---|---|---|
 | O1 | Build the combined torque curve of several cylinders by shifting one cylinder's curve by each firing delay and adding, on one declared cycle | C1, C2 | D04-A001 | P001 (worked), P002 (practice) | P101, P102 | F2-2, F10, F13, F14 |
 | O2 | Find the firing delays for evenly spaced cylinders (the cycle divided by the number of cylinders) and from a given firing order, and say why the order does not change the combined curve | C3 | D04-A002 | P003 (worked), P004 (practice) | P103, P104 | F3, F11, F15, F16 |
-| O3 | Compare the fluctuation of energy of one and of several cylinders **on an equal basis**, the same work per cycle, and explain which harmonics survive even spacing | C4, C5 | D04-A002 | P005, P007, P008 (worked), P006 (practice) | P105, P106 | F0, F1, F1c, F2-1 to F2-6, F4, F12, F14 |
+| O3 | Compare the fluctuation of energy of one and of several cylinders **on an equal basis**, the same work per cycle, and explain which harmonics survive even spacing | C4, C5 | D04-A001, D04-A002 | P005, P007, P008 (worked), P006, P012 (practice) | P105, P106 | F0, F1, F1c, F2-1 to F2-6, F4, F10, F12, F14 |
 | O4 | Explain what uneven spacing costs, including cylinders that fire together | C6 | D04-A003 | P009, P011 (worked), P010 (practice) | P107, P108 | F2-2u, F6, F6b, F8, F9, F17 |
 
 Excluded content, and why: the balance of the reciprocating and rotating masses and the choice of crank arrangement for balance (later balancing topics; the plan says firing order "matters for balance and bearing loads, which later topics own"); choosing a firing order from the crank throws (the starter's boundary "firing order not inferred"; 2.6); torsional vibration of the crankshaft (vibration topics); speed, power and the flywheel for the combined engine (D05 gives the power relation, D03 the flywheel; the transfer of 1.3 points to them, nothing is computed here); cylinders of different sizes or shapes on one shaft (plan sketch has one `single` curve; WD-10); cylinders on different cycles (`unsupported`, 2.6); a real combustion curve (DR11).
@@ -89,7 +89,7 @@ Cross-field constraints: the single curve's cycle equals Θ; the delay count equ
 | Firing order | list | every cylinder once | — | 1-3-4-2 for four | Explore |
 | One cylinder's curve | choice | D05's preset (720°); the D02 preset curve (360°); the engine rig of D01 (360°) when WD-7 allows | — | D05's preset | Explore |
 
-Guided and Explore follow the plan (WD-1, kept open). The declared cycle follows the chosen curve in the Experiment and is printed on the axis; a typed or imported request may disagree, which 2.6 handles. The Explore delay step of 10° reaches every fixture angle used here (0°, 90°, 180°, 240°, 360°, 480°, 540°, 600°).
+Guided and Explore follow the plan (WD-1, kept open). The declared cycle follows the chosen curve in the Experiment and is printed on the axis; a typed or imported request may disagree, which 2.6 handles. The Explore delay step of 10° reaches every delay of the Experiment's cases (0°, 90°, 180°, 240°, 360°, 480°, 540°, 600°, and the 120° steps of six cylinders). The 144° steps of five cylinders (P103, F15) are an assessment answer and not an Experiment setting (5.5-F18).
 
 ### 2.3 What is consumed, and from whom
 
@@ -152,7 +152,7 @@ Nothing else is consumed. D04 does not use D03 (no flywheel is sized here) or D0
 | Even firing | n delays spaced Θ/n | `valid`; `firingSet: 'even'` | — |
 | One cylinder | n = 1 (F2-1) | `valid`; the single curve unchanged; ratio 1.000 (d04:L77; ch:L346) | Nothing special (plan) |
 | Uneven firing | Delays not spaced Θ/n (F2-2u, F8, F9) | `valid`; `firingSet: 'uneven'`; `D04.uneven-firing` | "These cylinders do not fire at equal intervals. Look at the gaps between working strokes." |
-| **Cylinders that coincide** (named state) | Two or more equal delays (F6, F6b) | `valid`; `firingSet: 'coincident'`; `D04.cylinders-coincide` with `D04.uneven-firing` (d04:L209, L225) | "These cylinders fire together. The shaft sees one larger cylinder." (plan, second sentence adapted) |
+| **Cylinders that coincide** (named state) | Two or more equal delays (F6, F6b) | `valid`; `firingSet: 'coincident'`; `D04.cylinders-coincide` with `D04.uneven-firing` (d04:L209, L225) | "The cylinders that fire together act on the shaft like one larger cylinder." (from the plan, adapted: it must also be true when only some of them coincide, 5.5-F17) |
 | A steady combined torque | ΔE = 0 (F0; F1c with three or six cylinders) | `valid`; `D02.no-fluctuation` passed on (plan); C_E = 0; ratio `singular` (WD-6) | "The cylinders cancel each other's rise and fall exactly." (plan, adapted). The ratio: "Not defined: the combined torque does not fluctuate." |
 | **Offsets that do not fit the cycle** (named state) | A delay below 0 or at or above Θ (F5c, F7a to F7c) | `invalid-input`, `D04.delay-outside-cycle` (plan) | "A firing delay must lie from 0 up to, but not including, the cycle angle (here 720°)." (plan, adapted). If Θ = 360° and the delay lies below 720°: add "This delay would fit a four-stroke cycle of 720°. Check which cycle these cylinders have." |
 | Spacing meant for the other cycle | All delays inside Θ but spaced Θ/2n, the even spacing of a cycle half as long (F8) | `valid`, as uneven firing; the observation sentence of A003 names it | "These delays are spaced for a 360° cycle. On a 720° cycle they leave a long stretch without a working stroke." |
@@ -188,6 +188,8 @@ D04 owns phase composition and the equal-basis comparison (plan 6.5 heading 8). 
 
 ## 3. Teaching content and experiment design
 
+**Learner text (Phase B).** `draft/content.md` holds the manuscript in learner language, block by block under these IDs: D04-intro (3.1); D04-C1 to D04-C6 (3.2); D04-A001 to D04-A003 (3.3); D04-P001 to D04-P012 (3.4); D04-P101 to D04-P108 (3.5); D04-recap (3.7); figure briefs D04-FIG1 to D04-FIG4 with text alternatives. It is a draft and is not reviewed. P008 and the engine-rig choice wait on edge E-a (WD-7).
+
 ### 3.1 Overview (route `intro`)
 
 Application and driving question of 1.3; the refresher of 1.1; the one idea; the four objectives in plain words; D05's single-cylinder curve already drawn on 720°, paused, with its fluctuation 870.871 J shown (d04:L74), as the starting point (plan: "the previous topic's result unchanged").
@@ -217,7 +219,7 @@ Task contract (each activity): starts from its own valid paused preset; one hand
 
 ### 3.4 Solved problems (route `solve`)
 
-One worked and one practice case per objective and per method (master L1; O3 has three methods: harmonics, four-stroke counts, two engines; O4 two: uneven and coincident). Practice cases use new numbers. Hints on request in practice, one at a time (master L2).
+One worked and one practice case per objective and per method (master L2; O3 has three methods: harmonics, four-stroke counts, two engines; O4 two: uneven and coincident). Practice cases use new numbers. Hints on request in practice, one at a time (master L2).
 
 | ID | Kind | Objective | Case | Fixture |
 |---|---|---|---|---|
@@ -232,6 +234,7 @@ One worked and one practice case per objective and per method (master L1; O3 has
 | D04-P009 | worked | O4 | Two cylinders 180° then 540° apart | F2-2u |
 | D04-P010 | practice | O4 | Three cylinders bunched at 0°, 180°, 360° | F9 |
 | D04-P011 | worked | O4 | Two cylinders that fire together | F6 |
+| D04-P012 | practice | O3 | Four-stroke cylinders on an equal basis, new cylinder | F10 |
 
 **D04-P001 (worked, O1).** Two of D05's preset cylinders (stroke works −30, −220, +1050 and −50 J as triangles) share a shaft; the second fires 360° after the first. Find the shaft torque at 90°, 450°, 540° and 630°, and the work per cycle.
 1. Cylinder 2 is 360° behind: at θ it is where cylinder 1 was at θ − 360° (or θ + 360°, on a 720° cycle).
@@ -281,6 +284,8 @@ One worked and one practice case per objective and per method (master L1; O3 has
 1. With equal delays the sum is twice one curve: one cylinder of twice the size.
 2. ΔE = 2 × 870.871 = 1741.741 J; coefficient unchanged at 1.161161 (d04:L74, L203, L204).
 3. One cylinder of the same work is the same thing: ratio 1.000, nothing gained (d04:L206). The model names the state (2.6, d04:L209).
+
+**D04-P012 (practice, O3; added in revision 0.3, 5.5-F19).** The two cylinders of P002 (−40, −260, +1300, −60 J as triangles, 360° apart) swing by 833.829 J; one cylinder alone swings by 1075.620 J (d05:L283). Answer: one cylinder doing the same work swings by 2151.240 J, and the ratio is 2.580 (d04:L302, L303). Hints: (1) the two do twice the work of one; (2) a cylinder twice as strong swings twice as much; (3) divide by the swing of the two.
 
 ### 3.5 Assessment (route `assessment`)
 
@@ -370,7 +375,7 @@ Every fixture is independent of the eventual model: its numbers come from the tw
 | D04-F7a to F7f | Delay 720° on 720°; −90°; 540° on 360°; 0 cylinders; 13 cylinders; a 540° cycle. Accepted: four even; order 1-3-4-2; 0° and 180°; twelve even | `D04.delay-outside-cycle` ×3; `D04.cylinder-count` ×2; `D04.cycle-not-declared` (all `invalid-input`); the accepted four `valid` (one with `D04.uneven-firing`) | d04:L268 to L277 | Offsets that do not fit the cycle (named state); input rules |
 | D04-F8 | as F2-1; four at 0°, 90°, 180°, 270° | 636.619772 / −159.154943 N·m; ΔE 1896.689815 J; C_E 0.632230; ρ 1.836611; 10.115679 times F2-4; `D04.uneven-firing` | d04:L230 to L242 | Spacing meant for the other cycle; A003 More |
 | D04-F9 | as F2-1; three at 0°, 180°, 360° | ΔE 952.712478 J; C_E 0.423428; ρ 2.742288; 2.215416 times F2-3 | d04:L247 to L259 | P010 |
-| D04-F10 | Θ 720°; cylinder −40, −260, +1300, −60 J; two, 0°, 360° | W 1880 J; T_m 149.605647; 802.140913 / −203.718327 N·m; ΔE 833.829365 J; C_E 0.443526; ρ 2.579953; torque at 450° 802.140913 | d04:L294 to L305 | P002 |
+| D04-F10 | Θ 720°; cylinder −40, −260, +1300, −60 J; two, 0°, 360° | W 1880 J; T_m 149.605647; 802.140913 / −203.718327 N·m; ΔE 833.829365 J; C_E 0.443526; ρ 2.579953; torque at 450° 802.140913 | d04:L294 to L305 | P002, P012 |
 | D04-F11 | Six on 720°, order 1-5-3-6-2-4 | Delays 0, 480, 240, 600, 120, 360°; ΔE as F2-6 | d04:L315, L504 | P004 |
 | D04-F12 | Θ 360°; 300 + 120 sin θ + 80 cos 2θ − 40 sin 3θ + 30 sin 4θ; two, 0°, 180° | Combined 600 + 160 cos 2θ + 60 sin 4θ; one: W 1884.955592 J, ΔE 280.349579 J, C_E 0.148730; two: W 3769.911184 J, ΔE 160.000000 J, C_E 0.042441; crossings 45°, 135°, 225°, 315°; ΔE_eq 560.699158 J; ρ 3.504370 | d04:L324 to L336 | P006 |
 | D04-F13 | Θ 720°; cylinder −35, −210, +1100, −45 J; two, 0°, 360°; at 420° | Parts 466.854500 and −14.854461; sum 452.000038 N·m; slip 933.708999 | d04:L345 to L349 | P101 |
@@ -381,11 +386,15 @@ Every fixture is independent of the eventual model: its numbers come from the tw
 
 Model tests compare at rtol 1e-9 on the work per cycle and the fluctuation (plan 6.5 heading 8), crossings at 1e-9 rad; F4 at rtol 1e-7 while it is reference-only.
 
+**Data form (Phase B).** `draft/fixtures.json` holds D04-F0 to D04-F17 as 33 entries (F2, F5, F7 split as in the table), written by `reference/make_fixtures.py` from the reference script: every expected value is read from a named line of the output, inputs are in SI, angles are in radians, and a second run writes the same bytes. Where a line prints a rounded value, the absolute tolerance is at least half a unit of its last decimal; for crossing angles printed to 0.0001° that is 8.7e-7 rad and not the 1e-9 rad above.
+
 ### 5.2 Reference execution, properties and browser scenarios
 
 **Executed (22 December 2026, Python 3.11, `py -3.11 -B`):** `reference/d04_reference.py --write` then `--check`: "output file identical", exit 0; two `--write` runs give byte-identical files (SHA-256 `c576246e…5140`); the output is ASCII only. Every quantity by two or more routes written separately in the script: for harmonic curves, coefficients rotated by each delay and added against the surviving multiples of n (even spacing) and against a direct point-by-point sum of shifted copies; for straight-line curves, the merged-corner curve against the direct sum, exact Fourier coefficients of the sum (orders 1 to 24: those not multiples of n cancel, the others are n times one cylinder's) and n × one cylinder's work; for the engine rigs, the sum of closed-form energies against Simpson's rule of the summed torque; two firing orders against each other; hand forms for four cylinders; Simpson's rule (14400 and 72000 cells) as evidence. No route pair differs beyond its tolerance (d04:L508); the largest disagreement for each quantity is listed (d04:L493 to L506). 68 of 68 chapter values cited print the same digits (d04:L481); two notes on chapter wording are not discrepancies of value (d04:L483 to L488; 5.4).
 
 **Not executed:** any application model, unit, content, browser, accessibility or export test (none exists); `npm ci`, `npm test` and builds (not run, by instruction); the chapter script (not re-run; its committed output was read). No independent review of the script (FD-14).
+
+**Executed for Phase B** (24 December 2026, `py -3.11 -B`): `reference/d04_reference.py --check` (output file identical); `reference/make_fixtures.py`, then `--check` (match) and a second generation with the same SHA-256; a count over `draft/content.md` of 82 numbers in answer tables and 16 in slip tables, all found in the reference outputs of D04, the chapter and D05. Nothing else was run.
 
 **Property tests (for T2):** W = n W_1 for any delays; the sum does not depend on the order of the delays; adding the same angle to every delay shifts the curve and leaves W, ΔE and C_E unchanged; equal delays give ΔE = n ΔE_1 and ρ = 1; for even spacing the harmonics of the sum are n times those of one cylinder at multiples of n and zero otherwise; ΔE ≤ n ΔE_1 always (the swing of a sum is at most the sum of the swings), so ρ ≥ 1 `[Derived]`; E(0) = E(Θ) = 0; n = 1 returns the single curve's D02 run; a delay of Θ or more is always refused.
 
@@ -399,7 +408,7 @@ Model tests compare at rtol 1e-9 on the work per cycle and the fluctuation (plan
 |---|---|---|---|---|---|
 | O1 | C1, C2 | A001 | P001, P002 | P101, P102 | F2-2, F10, F13, F14 |
 | O2 | C3 | A002 | P003, P004 | P103, P104 | F3, F11, F15, F16 |
-| O3 | C4, C5 | A001, A002 | P005 to P008 | P105, P106 | F0, F1, F1c, F2-1 to F2-6, F4, F12, F14 |
+| O3 | C4, C5 | A001, A002 | P005 to P008, P012 | P105, P106 | F0, F1, F1c, F2-1 to F2-6, F4, F10, F12, F14 |
 | O4 | C6 | A003 | P009 to P011 | P107, P108 | F2-2, F2-2u, F6, F6b, F8, F9, F17 |
 
 F5a to F5d and F7a to F7f check the input rules; they belong to no one objective.
@@ -423,17 +432,23 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F7 | The plan's state for a steady sum names `D02.no-fluctuation` (F0) but not what the equal-basis ratio shows when the combined fluctuation is zero. Proposed: `singular` inside a `valid` run, with a sentence (WD-6; DD-7) | 2.5, 2.6; F0, F1c |
 | 5.5-F8 | The plan's equal basis is "the same work per cycle"; it does not say what else is held equal. This file states it (WD-3): same cycle, same work, same curve shape, cylinder size free; ΔE_eq = n ΔE_1. For a real engine the shape is not exactly scalable (the inertia torque of D01 does not grow with the gas work), so the basis is an idealisation the lesson should name | 2.4.6, 4 |
 | 5.5-F9 | "More cylinders, evenly spaced" is not always smoother on an equal basis: for a curve with only even harmonics (the D02 preset), two cylinders 180° apart give ρ = 1.000 (d04:L48). The plan's group B uses only the four-stroke curve; the lesson must not state the one idea as a rule without "for the curves here" | 1.3 (f), C5, F1c |
-| 5.5-F10 | The plan sketch says the sum is "kind 'sum'" and D02 lists `'sum'` as "built by D04". Neither says who merges the corners of a straight-line sum or rotates harmonic coefficients. This file gives D04 the building of the `'sum'` (parts and delays) and D02 its evaluation and integrals, exact by either route | 2.1, 2.3, 2.7 |
+| 5.5-F10 | The plan sketch says the sum is "kind 'sum'" and D02 lists `'sum'` as "built by D04". Neither says who merges the corners of a straight-line sum or rotates harmonic coefficients. This file gives D04 the building of the `'sum'` (parts and delays) and D02 its evaluation and integrals, exact by either route. D02's draft states the same division (D02 2.3: D02 evaluates the sum and its integrals, D04 owns the phase composition); closed between the drafts (revision 0.3). | 2.1, 2.3, 2.7 |
 | 5.5-F11 | D04's delays are differences from cylinder 1, so D05's phase reference (D05 5.5-F11) changes only the axis labels, not any result. The learner wording uses "firing delay" relative to cylinder 1 (WD-9); "fires at" would need D05's 360° offset | 2.1, 4 |
 | 5.5-F12 | The starter's boundary "firing order not inferred" is kept: D04 takes delays or an order and never infers either from crank throws. The plan's group text says firing order "matters for balance and bearing loads, which later topics own"; no topic is yet named for it | 1.2 Excluded, 2.6 |
 | 5.5-F13 | The plot pair waits on a shared contract (D02 5.5-F12); D04 adds up to 12 thin parts to it, which a shared contract should cover | 4 |
 | 5.5-F14 | The plan lists 14 fixtures; the objectives, solved problems and assessment need F1c, F6, F6b, F7a to F7f and F8 to F17 here. Their numbers are new and unreviewed | 5.1; FD-14 |
 | 5.5-F15 | The plan's assessment asks for two firing-delay items; this file has one (P103) plus P104, which also asks for delays from an order, so that O1 to O4 keep two items each | 3.5 |
 | 5.5-F16 | The plan names D01 as needed "only for the two-engine case in Explore", and that case uses the rig at 100 rad/s with its reciprocating mass. Its exactness waits on D02 5.5-F3, as F3 above; nothing in D04 depends on speed otherwise | 2.3; WD-7 |
+| 5.5-F17 | Correction (revision 0.3). The coincident state's sentence of 2.6, "These cylinders fire together. The shaft sees one larger cylinder.", is false for F6b, where only two of three coincide. Replaced by a sentence that names only the cylinders that fire together | 2.6 |
+| 5.5-F18 | Correction (revision 0.3). Revision 0.2 said the Explore delay step of 10° reaches every fixture angle used here; it does not reach P103's 144° (F15). The statement is now limited to the Experiment's cases | 2.2 |
+| 5.5-F19 | Revision 0.2 asked for one worked and one practice case per method (master L2) but had no practice case for the four-stroke equal basis. P012 is added from F10's values, so no reference value changed. Still without a practice case: the two-engine case (P008), which is reference-only (WD-7). Cylinders that coincide (P011) are the plain case n times one curve, not a separate method | 3.4, 5.3 |
+| 5.5-F20 | **What other drafts ask of D04 (revision 0.3 search of `topics/*/SSOT.md` and the chapter plans).** Consistent with this file: D02 2.2 and 2.3 (the `'sum'` is built here and integrated there); D01 2.7 (the two-engine case, F4); D05 2.7 and 5.5-F11 (the single curve and its phase reference; D04-F2-2 is the two-cylinder case D05 5.2 asks for). Not adopted: D03 2.7 lists D04 as a candidate user of its flywheel equations E11 and E12, but D04 sizes no flywheel (1.2 excluded; transfer only); D05 2.7 lists D04 as a user of the power relation, but D04 has no speed input. D05 revision 0.3 changes no value D04 uses | 2.3, 2.7 |
 
 ## 6. Implementation and readiness
 
 Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2: delays, the `'sum'` and the equal basis, consuming D05, D02 and D01 through their declared APIs only), `Lab.tsx`, original figures D04-FIG1 to D04-FIG4 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. The plot pair only after D02 5.5-F12 is settled.
+
+**Phase B record (24 December 2026).** The owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully"; that instruction is taken as the go-ahead for Phase B. It is not an item-by-item scope review, a source check or a faculty approval. Drafted: `draft/content.md`, `draft/fixtures.json` and its generator `reference/make_fixtures.py`. Nothing is implemented: no `topic.ts`, no runtime code, no test, no asset. T0 source intake and every gate below stay BLOCKED.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
@@ -444,7 +459,7 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `top
 | Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on the D01, D02 and D05 drafts and on 5.5-F2, F3, F4 and F10 |
 
-Record of this revision: baseline `8a9f556`, branch `claude/content-d04` cut from the D05 draft head `c026000`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D04.
+Record of this revision: baseline `8a9f556`, branch `claude/content-d04` cut from the D05 draft head `c026000`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D04. Record of revision 0.3: baseline `eed47aa` (`integration/wave1-2026-12-22`), branch `claude/phase-b-governors`, master revision 0.11.
 
 ## 7. Working decisions awaiting the owner
 
@@ -481,3 +496,5 @@ Faculty items the file relies on with the plan's proposal: FD-2 (the extended st
 ## Change log
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 0.1 section 6.5, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (phase composition owned, torque and cycle consumed; the sum of periodic T_i(θ − φ_i) on a common cycle; the boundaries "720° against 360° phase, equal basis, firing order not inferred", now 2.4.2, WD-3 and 2.6; prerequisites D01, D02 and D05; 2d-only) and its hand-check as fixture D04-F0, recomputed and correct. Added: `reference/d04_reference.py` and its output.
+
+**Revision 0.3 (24 December 2026):** Phase B on the owner's instruction of 24 December 2026. Added `draft/content.md`, `draft/fixtures.json` and `reference/make_fixtures.py`. Added the practice problem P012 (3.4, 5.5-F19). Corrected the sentence for coinciding cylinders (2.6, 5.5-F17), the statement about the delay step (2.2, 5.5-F18) and the activity list of O3 (1.2). Recorded the reconciliation with the other drafts (5.5-F10, F20). No model, equation or reference value changed.
