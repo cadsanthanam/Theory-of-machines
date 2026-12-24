@@ -174,7 +174,7 @@ export function TryDamping() {
         {more ? <PlotTable caption="When the mass stays within 1 mm of rest, for dampers of different sizes" columns={bandColumns} rows={bandRows()} testId="v02-band-table" /> : null}
       </> : null}
       {step === 3 ? <p data-testid="v02-short">{shortFormSentence()}</p> : null}
-      {step !== 2 ? <label className="v02-check"><input type="checkbox" checked={through} onChange={(e) => setThrough(e.target.checked)} data-testid="v02-through" />Show the curve through the tops</label> : null}
+      {step !== 2 ? <label className={through ? 'gear-option picked v02-check' : 'gear-option v02-check'}><input type="checkbox" checked={through} onChange={(e) => setThrough(e.target.checked)} data-testid="v02-through" /><span className="gear-dot" aria-hidden="true" />Show the curve through the tops</label> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v02-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: time, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
       <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(AXIS_S.toFixed(3))} step={0.001} testId="v02-time" />
