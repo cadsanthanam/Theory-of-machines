@@ -1,2 +1,2 @@
 # F05 qualification
-`model.test.ts` checks the draft model against every fixture in `../draft/fixtures.json` (runtime wave 1, preview-only draft). It qualifies nothing: T0 and every readiness gate stay BLOCKED, and there are no run, content or browser tests yet. Never claim unexecuted PASS.
+`model.test.ts` checks the draft model against every fixture in `../draft/fixtures.json` (runtime wave 1). `run.test.ts`, `view.test.ts` and `content.test.ts` (runtime wave 2) check the run adapter, the screen helpers and every number and marked answer of the content and lesson against the same file, through `reference.ts`. All are preview-only drafts. They qualify nothing: T0 and every readiness gate stay BLOCKED, and there is no browser test yet. Never claim unexecuted PASS.
