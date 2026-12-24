@@ -437,7 +437,7 @@ if __name__ == "__main__":
     P("    model inputs outside 31.25 mm, pitch 2.5 mm, 2 starts: lead angle %s deg" % F(g102[3] / DEG))
     P("  F02-P103: 12 kN; outside 39 mm, pitch 6 mm, single start; mu 0.13; thread only")
     q3 = jack("P103", 12000.0, 0.039, 0.006, 1, 0.13)
-    P("    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> %s N.m; outside dia as dm -> raise %s N.m;"
+    P("    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> %s N.m; outside dia for the radius only -> raise %s N.m;"
       " lower taken as minus raise or as zero" % (F(12000.0 * q3["dm"] / 2.0 * (0.13 + math.tan(q3["lam"]))),
                                                    F(12000.0 * 0.039 / 2.0 * math.tan(q3["phi"] + q3["lam"]))))
     P("  F02-P104: 20 kN; outside 44 mm, pitch 8 mm, single start; mu 0.11; collar 0.14 on 25 mm; handle 500 mm")
@@ -668,4 +668,39 @@ if __name__ == "__main__":
         found += 1 if hits else 0
         P("    %-22s %-40s %s" % (label, token, ("F01 output line %d" % hits[0]) if hits else "NOT FOUND"))
     P("    %d of %d values print the same digits in the F01 output" % (found, len(wanted)))
+    # ----------------------------------------------------------------------------------------
+    head("11. AUDIT REPAIR, 24 DECEMBER 2026: LATER PARTS, SLIP VALUES AND THE SWEEP GRID")
+    lam3 = pre[(3, "thread")]["lam"]
+    P("  P002 three starts: lam+phi=%s deg; tan(lam+phi)=%s; thread torque to raise %s N.m"
+      % (F((lam3 + phi15) / DEG), F(math.tan(lam3 + phi15)), F(pre[(3, "thread")]["Mr"])))
+    a4 = a_jack(25000.0, 0.050, 0.008, 2, 0.12, 0.10, 0.030, 0.600)
+    P("  P004: 2 pi total torque to raise over one turn %s J; load gains %s J"
+      % (F(TWO_PI * a4["totalTorqueRaiseNm"]), F(25000.0 * a4["leadM"])))
+    a7 = a_jack(4000.0, 0.024, 0.005, 3, 0.12, 0.15, 0.012, 0.250)
+    P("  P007: 2 pi total torque to raise over one turn %s J; load gains %s J"
+      % (F(TWO_PI * a7["totalTorqueRaiseNm"]), F(4000.0 * a7["leadM"])))
+    P("  F02-P105 second part: the same screw with a collar mu_c 0.10 on a friction radius of 20 mm")
+    c5 = jack("P105 with collar", 6000.0, 0.0355, 0.007, 2, 0.12, 0.10, 0.020)
+    a5 = a_jack(6000.0, 0.0355, 0.007, 1, 0.12, 0.10, 0.020)
+    P("    slips: collar taken with the sign of the thread torque dropped -> %s N.m; collar left out -> %s N.m;"
+      " pitch as lead -> total to lower %s N.m"
+      % (F(c5["Mc"] - c5["Ml"]), F(c5["Ml"]), F(a5["totalTorqueLowerNm"])))
+    # the wrong method tan(a) + tan(b) or tan(a) - tan(b) in place of the tangent of the sum or difference
+    lam4 = geometry(0.050, 0.008, 2)[3]
+    r4 = 25000.0 * 0.046 / 2.0
+    mr4w, ml4w = r4 * (math.tan(lam4) + 0.12), r4 * (0.12 - math.tan(lam4))
+    P("  P004 tan-sum slips: thread raise %s N.m, thread lower %s N.m, total raise %s N.m, push to raise %s N"
+      % (F(mr4w), F(ml4w), F(mr4w + a4["collarTorqueNm"]), F((mr4w + a4["collarTorqueNm"]) / 0.600)))
+    lam13 = geometry(0.039, 0.006, 1)[3]
+    mr13w, ml13w = 216.0 * (math.tan(lam13) + 0.13), 216.0 * (0.13 - math.tan(lam13))
+    P("  P103 tan-sum slips: raise %s N.m, lower %s N.m" % (F(mr13w), F(ml13w)))
+    lam14 = geometry(0.044, 0.008, 1)[3]
+    mr14w, ml14w = 400.0 * (math.tan(lam14) + 0.11), 400.0 * (0.11 - math.tan(lam14))
+    P("  P104 tan-sum slips: push to raise %s N, push to lower %s N"
+      % (F((mr14w + 70.0) / 0.500), F((ml14w + 70.0) / 0.500)))
+    lam15 = geometry(0.0355, 0.007, 2)[3]
+    P("  P105: tan-difference slip, size of 96 x (tan(phi) - tan(lam)) -> %s N.m; from angles rounded to 0.1 deg"
+      " (7.9 and 6.8) -> %s N.m" % (F(abs(96.0 * (0.12 - math.tan(lam15)))), F(96.0 * math.tan(1.1 * DEG))))
+    P("  sweep grid of section 5: mu = 0.01 x k for k = 1 to 100; lead angle = 89 deg x j / 400 for j = 1 to 399,"
+      " stopped where lead angle + friction angle reaches 90 deg")
     P("end of output")

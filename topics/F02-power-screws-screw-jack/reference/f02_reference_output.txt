@@ -160,7 +160,7 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
       thread efficiency 0.287819128142348 (work ratio 0.287819128142348)
       one turn raising: work in 250.157105487411 J; load gains 72 J; friction 178.157105487411 J (walk 178.157105487412 J)
       thread torque to lower (lowering sense) 16.5070000358263 N.m (force balance 16.5070000358263, work balance 16.5070000358263); turn it down
-    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> 39.5391559026165 N.m; outside dia as dm -> raise 43.1315515452057 N.m; lower taken as minus raise or as zero
+    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> 39.5391559026165 N.m; outside dia for the radius only -> raise 43.1315515452057 N.m; lower taken as minus raise or as zero
   F02-P104: 20 kN; outside 44 mm, pitch 8 mm, single start; mu 0.11; collar 0.14 on 25 mm; handle 500 mm
   [P104] W=20000 N, outside dia 44 mm, pitch 8 mm, 1 start(s), mu=0.11, collar mu_c=0.14 on friction radius 25 mm, handle 500 mm
       mean dia 40 mm; core dia 36 mm; lead 8 mm; one turn unwrapped: rise 8 mm on a base of 125.663706143592 mm (125.918096561785 mm along the slope)
@@ -408,4 +408,26 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
     F01 108 N.m x F_hu/W   raise 24.0950941577086 N.m               F01 output line 393
     F01 108 N.m x F_hd/W   -8.4706859621058 N.m                     F01 output line 393
     4 of 4 values print the same digits in the F01 output
+====================================================================================================
+11. AUDIT REPAIR, 24 DECEMBER 2026: LATER PARTS, SLIP VALUES AND THE SWEEP GRID
+  P002 three starts: lam+phi=20.5115791776344 deg; tan(lam+phi)=0.374115042447298; thread torque to raise 40.4044245843082 N.m
+  P004: 2 pi total torque to raise over one turn 1316.00219063463 J; load gains 400 J
+  P007: 2 pi total torque to raise over one turn 140.190555110903 J; load gains 60 J
+  F02-P105 second part: the same screw with a collar mu_c 0.10 on a friction radius of 20 mm
+  [P105 with collar] W=6000 N, outside dia 35.5 mm, pitch 7 mm, 2 start(s), mu=0.12, collar mu_c=0.1 on friction radius 20 mm
+      mean dia 32 mm; core dia 28.5 mm; lead 14 mm; one turn unwrapped: rise 14 mm on a base of 100.530964914873 mm (101.501107908808 mm along the slope)
+      lead angle 7.92805467208211 deg (0.138370657305952 rad); friction angle 6.84277341263094 deg (0.119428926018338 rad)
+      thread on its own, no torque: overhauling (both routes); friction needed 827.577173595665 N of a possible 713.118272597965 N (N=5942.65227164971 N)
+      thread torque to raise 25.3120110458615 N.m (force balance 25.3120110458615, work balance 25.3120110458615); thread force at the mean radius 1582.00069036634 N; N=6160.856881643 N
+      thread efficiency 0.528168828446567 (work ratio 0.528168828446566)
+      one turn raising: work in 159.040055898524 J; load gains 84 J; friction 75.0400558985243 J (walk 75.0400558985247 J)
+      thread torque to lower (lowering sense) -1.8186237096526 N.m (force balance -1.8186237096526, work balance -1.8186237096526); hold it back with 1.8186237096526 N.m
+      collar torque 12 N.m; total to raise 37.3120110458615 N.m; total to lower (lowering sense) 10.1813762903474 N.m; jack as a whole: holds
+      overall efficiency 0.358303260665497 (= thread efficiency x thread torque / total: 0.358303260665497)
+    slips: collar taken with the sign of the thread torque dropped -> 13.8186237096526 N.m; collar left out -> -1.8186237096526 N.m; pitch as lead -> total to lower 16.7954235833462 N.m
+  P004 tan-sum slips: thread raise 132.661977236758 N.m, thread lower 5.33802276324186 N.m, total raise 207.661977236758 N.m, push to raise 346.103295394597 N
+  P103 tan-sum slips: raise 39.5391559026165 N.m, lower 16.6208440973835 N.m
+  P104 tan-sum slips: push to raise 278.929581789406 N, push to lower 177.070418210593 N
+  P105: tan-difference slip, size of 96 x (tan(phi) - tan(lam)) -> 1.84901521971921 N.m; from angles rounded to 0.1 deg (7.9 and 6.8) -> 1.84329416714146 N.m
+  sweep grid of section 5: mu = 0.01 x k for k = 1 to 100; lead angle = 89 deg x j / 400 for j = 1 to 399, stopped where lead angle + friction angle reaches 90 deg
 end of output

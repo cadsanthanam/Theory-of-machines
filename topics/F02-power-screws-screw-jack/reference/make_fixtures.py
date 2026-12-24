@@ -89,6 +89,36 @@ UNITS = {"meanDiameterM": "m", "coreDiameterM": "m", "leadM": "m", "unwrappedBas
          "handleForceLowerN": "N", "appliedTorqueNm": "N.m", "bestLeadAngleRad": "rad",
          "bestEfficiency": "1", "efficiencyAtHoldingEdge": "1"}
 STATE_KEYS = ("threadState", "jackState")
+ORDER = ("output", "atPsiRad", "status", "value", "unit", "atol", "rtol", "source", "code", "agreesWith")
+PROP_ORDER = ("property", "value", "unit", "atol", "rtol", "source")
+
+
+def tolerance_of(unit, d):
+    """(atol, rtol) of SSOT 5.1 for a value in this unit, evaluated for the case with inputs d."""
+    if unit == "N":
+        atol = 1e-9 * d["loadN"]
+    elif unit == "N.m":
+        dm = d["meanDiameterM"] if "meanDiameterM" in d else d["outsideDiameterM"] - d["pitchM"] / 2.0
+        atol = 1e-9 * d["loadN"] * dm / 2.0
+    elif unit == "J":
+        atol = 1e-9 * d["loadN"] * d["starts"] * d["pitchM"]
+    elif unit == "mm":
+        atol = 1e-9
+    elif unit in ("m", "rad", "1"):
+        atol = 1e-12
+    else:
+        raise SystemExit("make_fixtures: no tolerance for the unit %r" % unit)
+    return atol, 1e-9
+
+
+def with_tolerances(entry, d, order=ORDER):
+    """Each numeric expected entry gets its own atol and rtol; strings and states get none."""
+    v = entry.get("value")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        entry = dict(entry)
+        entry["atol"], entry["rtol"] = tolerance_of(entry["unit"], d)
+    assert set(entry) <= set(order), sorted(entry)
+    return {k: entry[k] for k in order if k in entry}
 
 
 def inputs(W=8000.0, do=0.030, p=0.006, n=1, mu=0.15, muc=None, Rc=None, handle=0.4, op="let-go"):
@@ -168,6 +198,8 @@ def rule_case(label, d, code, field=None, status="invalid-input", source="rule (
 
 def fixture(fid, purpose, cases, **more):
     f = {"id": fid, "purpose": purpose}
+    for c in cases:
+        c["expected"] = [with_tolerances(e, c["inputs"]) for e in c["expected"]]
     base = cases[0]
     for k in ("inputs", "query", "expected", "expectedStatus"):
         f[k] = base[k]
@@ -178,8 +210,9 @@ def fixture(fid, purpose, cases, **more):
     return f
 
 
-def prop(name, value, rng):
-    return {"property": name, "value": value, "source": src(value, rng)}
+def prop(name, value, rng, unit):
+    return with_tolerances({"property": name, "value": value, "unit": unit, "source": src(value, rng)},
+                           {"loadN": 8000.0}, PROP_ORDER)
 
 
 GEO = ["meanDiameterM", "leadM", "leadAngleRad"]
@@ -203,6 +236,17 @@ F1KEYS = ["meanDiameterM", "coreDiameterM", "leadM", "unwrappedBaseM", "unwrappe
 FX.append(fixture("F02-F1", "Ordinary nominal case", [case(
     "preset jack, one start, thread only", inputs(), F1KEYS, (6, 14), lines={"jackState": (83, 84)})]))
 FX[-1]["expected"][8]["source"] = "rule (SSOT 2.4: no collar, self-locking maps to holds)"
+a1 = solve(inputs())
+lam1p = a1["leadAngleRad"]
+n_up = 8000.0 / (math.cos(lam1p) - 0.15 * math.sin(lam1p))
+n_dn = 8000.0 / (math.cos(lam1p) + 0.15 * math.sin(lam1p))
+FX[-1]["properties"] = [
+    prop("level push on the thread when lowering, in the lowering sense", a1["threadTorqueLowerNm"] / 0.0135,
+         (376, 376), "N"),
+    prop("normal force on the thread, raising", n_up, (375, 375), "N"),
+    prop("friction force on the thread, raising", 0.15 * n_up, (375, 375), "N"),
+    prop("normal force on the thread, lowering", n_dn, (376, 376), "N"),
+    prop("friction force on the thread, lowering", 0.15 * n_dn, (376, 376), "N")]
 
 FX.append(fixture("F02-F2", "Collar addition", [case("preset jack with collar", collar(), COLLAR, (15, 25))]))
 F3KEYS = ["leadM", "leadAngleRad", "threadState"] + TORQUES + ["threadEfficiency"]
@@ -231,7 +275,9 @@ FX[-1]["expected"][3]["source"] = line_with("overhauling", (55, 65))
 
 BEST = ["bestLeadAngleRad", "bestEfficiency", "efficiencyAtHoldingEdge"]
 FX.append(fixture("F02-F7", "Best efficiency; efficiency at the holding edge", [case(
-    "preset coefficient 0.15 (any geometry)", inputs(), BEST, (66, 67))]))
+    "preset coefficient 0.15 (any geometry)", inputs(), BEST, (66, 67))],
+    properties=[prop("lead that puts the preset mean diameter 27 mm on the holding edge",
+                     PI * 27.0 * 0.15, (85, 85), "mm")]))
 
 FX.append(fixture("F02-F8", "Activity A001", [case(
     "%d start(s)" % n, inputs(n=n), ["leadM", "unwrappedBaseM", "leadAngleRad"], (70 + n, 70 + n)) for n in (1, 2, 3)]))
@@ -260,7 +306,7 @@ FX.append(fixture("F02-F12", "Practice case P004", [case(
     ["frictionAngleRad"] + PRACTICE, (92, 103))]))
 P5KEYS = ["meanDiameterM", "leadM", "leadAngleRad", "frictionAngleRad", "threadState"] + TORQUES + ["threadEfficiency"]
 FX.append(fixture("F02-F13", "Practice case P005; outputs depend on mean diameter and lead only", [
-    case("P005 as outside 50 mm, pitch 20 mm, one start", inputs(W=5000.0, do=0.050, p=0.020, mu=0.10), P5KEYS, (104, 112)),
+    case("P005 as outside 50 mm, pitch 20 mm, one start", inputs(W=5000.0, do=0.050, p=0.020, mu=0.10), P5KEYS, (105, 112)),
     case("P005 as outside 45 mm, pitch 10 mm, two starts", inputs(W=5000.0, do=0.045, p=0.010, n=2, mu=0.10), P5KEYS,
          (113, 120))],
     properties=[{"property": "the two inputs give identical torques, lead angle, state and efficiency",
@@ -288,7 +334,10 @@ FX.append(fixture("F02-F19", "Assessment item P104", [case(
     + ["overallEfficiency"], (164, 176))]))
 FX.append(fixture("F02-F20", "Assessment item P105", [case(
     "P105", inputs(W=6000.0, do=0.0355, p=0.007, n=2, mu=0.12),
-    ["meanDiameterM", "leadM", "leadAngleRad", "threadState"] + TORQUES + ["threadEfficiency"], (177, 186))]))
+    ["meanDiameterM", "leadM", "leadAngleRad", "threadState"] + TORQUES + ["threadEfficiency"], (177, 186)),
+    case("P105 with collar", collar(W=6000.0, do=0.0355, p=0.007, n=2, mu=0.12, muc=0.10, Rc=0.020),
+         ["collarTorqueNm", "totalTorqueRaiseNm", "totalTorqueLowerNm", "jackState", "overallEfficiency"],
+         (417, 426))]))
 FX.append(fixture("F02-F21", "Assessment item P106", [case(
     "mu 0.08 (any geometry)", inputs(mu=0.08), ["frictionAngleRad"] + BEST, (187, 190))]))
 
@@ -314,8 +363,11 @@ S = dict(W=1000.0, do=0.007, p=0.005, n=4)
 SKEYS = ["leadAngleRad", "frictionAngleRad", "threadForceRaiseN", "threadTorqueRaiseNm", "threadEfficiency",
          "handleForceRaiseN", "threadTorqueLowerNm"]
 FX.append(fixture("F02-F25", "Singular raise", [
-    case("mu 1.0, let go", inputs(mu=1.0, **S), SKEYS, (242, 248)),
-    case("mu 1.0, raise", inputs(mu=1.0, op="raise", **S), ["threadTorqueRaiseNm"], (242, 248), st=("singular", "f02.cannot-raise"))]))
+    case("mu 1.0, let go", inputs(mu=1.0, **S), SKEYS, (243, 248),
+         lines={k: (247, 247) for k in ("threadForceRaiseN", "threadTorqueRaiseNm", "threadEfficiency",
+                                        "handleForceRaiseN")}),
+    case("mu 1.0, raise", inputs(mu=1.0, op="raise", **S), ["threadTorqueRaiseNm"], (247, 247),
+         st=("singular", "f02.cannot-raise"))]))
 FX.append(fixture("F02-F26", "Near the singular boundary, still valid", [case(
     "mu 0.6", inputs(mu=0.6, **S),
     ["leadAngleRad", "frictionAngleRad", "threadTorqueRaiseNm", "threadEfficiency", "threadTorqueLowerNm"],
@@ -331,39 +383,44 @@ c28 = case("three starts, collar radius set on the jack's holding edge", collar(
            ["collarTorqueNm", "totalTorqueLowerNm", "jackState", "overallEfficiency"], (261, 271))
 c28["expected"][2]["source"] = line_with("jack as a whole: edge", (261, 271))
 FX.append(fixture("F02-F28", "Holding boundary of the jack", [c28],
-                  properties=[prop("collar friction radius used, mm", Rc_edge * 1e3, (260, 260))]))
+                  properties=[prop("collar friction radius used", Rc_edge * 1e3, (260, 260), "mm")]))
 
 lam_values = [(2.0, 276), (4.0, 277), (8.0, 278), (20.0, 279), (40.0, 280), (50.0, 281), (70.0, 282)]
 series = []
 for ld, ln in lam_values:
     lam = ld * DEG
     v = math.tan(lam) / math.tan(lam + math.atan(0.15))
-    series.append({"leadAngleRad": lam, "value": v, "unit": "1", "source": src(v, (ln, ln))})
+    e = with_tolerances({"value": v, "unit": "1", "source": src(v, (ln, ln))}, {}, ORDER)
+    series.append(dict([("leadAngleRad", lam)] + list(e.items())))
 props = [
     {"property": "raising torque exceeds lowering torque (thread only) in every valid case", "source": line_with(
         "raise torque exceeds the lowering torque", (272, 272))},
     {"property": "friction work is never negative at any query", "source": "rule (SSOT 5.2)"},
-    prop("largest efficiency of a thread that holds, sweep", 0.494742189790299, (274, 274)),
-    prop("largest overall efficiency of a jack on its holding edge, sweep", 0.499949998213355, (274, 274)),
+    prop("largest efficiency of a thread that holds, sweep", 0.494742189790299, (274, 274), "1"),
+    prop("largest overall efficiency of a jack on its holding edge, sweep", 0.499949998213355, (274, 274), "1"),
 ]
 base = case("preset coefficient, best point", inputs(), ["bestLeadAngleRad", "bestEfficiency"], (66, 67))
-FX.append(fixture("F02-F29", "Properties", [base], sweep=series, properties=props))
+GRID = {"muThread": "0.01 * k for k = 1 to 100",
+        "leadAngleDeg": "89 * j / 400 for j = 1 to 399",
+        "stop": "for each muThread, stop where lead angle + friction angle reaches 90 deg",
+        "source": line_with("sweep grid of section 5", (432, 432))}
+FX.append(fixture("F02-F29", "Properties", [base], sweep=series, sweepGrid=GRID, properties=props))
 
 
 def q_case(label, d, entries):
-    return {"label": label, "inputs": d, "query": [e["query"] for e in entries], "expected": entries,
+    return {"label": label, "inputs": d, "query": [e["atPsiRad"] for e in entries], "expected": entries,
             "expectedStatus": {"status": "valid", "code": None, "source": "rule (SSOT 2.6)"}}
 
 
 def q_bad(psi, code):
-    return {"query": psi, "status": "unsupported", "code": code, "source": "rule (SSOT 2.6, 2.8)"}
+    return {"atPsiRad": psi, "status": "unsupported", "code": code, "source": "rule (SSOT 2.6, 2.8)"}
 
 
 s_end = R.a_jack(8000.0, 0.030, 0.006, 1, 0.15)["leadM"]
 FX.append(fixture("F02-F30", "Query domain", [
     q_case("preset, raise", inputs(op="raise"), [
         q_bad(-0.001, "f02.angle-out-of-range"),
-        {"query": TWO_PI, "status": "valid", "output": "loadTravelM", "value": s_end, "unit": "m",
+        {"atPsiRad": TWO_PI, "status": "valid", "output": "loadTravelM", "value": s_end, "unit": "m",
          "source": src(s_end, (288, 288), "m")},
         q_bad(TWO_PI + 0.001, "f02.angle-out-of-range")]),
     q_case("preset, let go", inputs(), [q_bad(0.0, "f02.no-handle-motion")])]))
@@ -415,7 +472,8 @@ for n in (1, 2, 3):
     at = next(i + 1 for i, t in enumerate(OUT) if t.strip().startswith(head))
     r = (at, at)
     c = {"label": "%d start(s), lead angle as the slope, horizontal effort" % n,
-         "inputs": {"slopeRad": lam, "muStatic": 0.15, "effortAngleRad": -lam}, "query": None,
+         "inputs": {"slopeRad": lam, "muStatic": 0.15, "effortAngleRad": -lam, "loadN": 8000.0,
+                    "meanDiameterM": 0.027}, "query": None,
          "expected": [
              {"output": "horizontalStartUpPerWeight", "value": up, "unit": "1", "source": src(up, r)},
              {"output": "horizontalLimitDownPerWeight", "value": dn, "unit": "1", "source": src(dn, r)},
@@ -438,14 +496,12 @@ DOC = {
     "generatedBy": "reference/make_fixtures.py",
     "referenceOutput": "reference/f02_reference_output.txt",
     "status": "draft; T0 BLOCKED; not approved",
-    "conventions": {"inputs": "SI; the model's keys of SSOT 2.2 (F02-F35 uses the arguments of F01's perWeight)",
+    "conventions": {"inputs": "SI; the model's keys of SSOT 2.2 (F02-F35 uses the arguments of F01's perWeight, with loadN and meanDiameterM for the two torques)",
                     "signs": "raising torque in the raising sense; lowering torque in the lowering sense (negative = hold it back); load up positive",
                     "defaults": "W = 8000 N, outside 30 mm, pitch 6 mm, one start, mu 0.15, no collar, handle 0.4 m, let-go unless the inputs say otherwise",
                     "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys",
                     "source": "f02:Ln is line n of the reference output, where the value's %.15g string (degrees for an angle in rad, mm for a length in m) is printed"},
-    "tolerance": {"rtol": 1e-9,
-                  "atol": {"N": "1e-9 * loadN", "N.m": "1e-9 * loadN * meanDiameterM / 2", "m": 1e-12, "rad": 1e-12,
-                           "1": 1e-12, "J": "1e-9 * loadN * leadM"},
+    "tolerance": {"rule": "each numeric expected entry, sweep point and numeric property carries its own atol and rtol, |actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
                   "exact": "states, statuses and codes"},
     "fixtures": FX,
 }
