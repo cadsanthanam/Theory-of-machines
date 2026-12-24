@@ -7,6 +7,7 @@
  "fixtures": [
   {
    "id": "C05-F0",
+   "title": "Starter hand-check: pitch circle 40 mm, roller 5 mm",
    "inputs": {
     "pitchCircleRadius_m": 0.04,
     "rollerRadius_m": 0.005
@@ -21,12 +22,15 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L4-L7",
+   "source": [
+    "c05 L4-L7"
+   ],
    "checkedOnCitedLines": true,
    "note": "the starter's 25 per m is the pitch circle's curvature (SSOT C05-R1)"
   },
   {
    "id": "C05-F1",
+   "title": "Brief, stations 0° to 330°",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -146,11 +150,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L12-L23",
+   "source": [
+    "c05 L12-L23"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F2",
+   "title": "Brief, largest pressure angles",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -184,11 +191,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L24-L26",
+   "source": [
+    "c05 L24-L26"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F3",
+   "title": "Brief, curvature",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -216,11 +226,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L27-L29",
+   "source": [
+    "c05 L27-L29"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F4",
+   "title": "Base sweep 20, 30, 40, 50, 60 mm",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -269,11 +282,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L32-L36",
+   "source": [
+    "c05 L32-L36"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F5",
+   "title": "Least base radius for 30°",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -303,11 +319,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L37",
+   "source": [
+    "c05 L37"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F6",
+   "title": "Offset",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -363,11 +382,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L38-L44",
+   "source": [
+    "c05 L38-L44"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F7",
+   "title": "Return angle",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -392,11 +414,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L45",
+   "source": [
+    "c05 L45"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F8",
+   "title": "Laws on the 60° return",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -440,12 +465,15 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L47-L51",
+   "source": [
+    "c05 L47-L51"
+   ],
    "checkedOnCitedLines": true,
    "note": "PAR is uniform acceleration; uniform velocity is not offered with a roller"
   },
   {
    "id": "C05-F9",
+   "title": "Roller sweep, base 30 (C05-P008)",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -515,11 +543,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L54-L61",
+   "source": [
+    "c05 L54-L61"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F10",
+   "title": "Return 90, 60, 45, 40, 35, 30°",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -578,11 +609,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L65-L70",
+   "source": [
+    "c05 L65-L70"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F11",
+   "title": "Pointed boundary",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -605,11 +639,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L71",
+   "source": [
+    "c05 L71"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F12",
+   "title": "Nose formula, r = 60 mm",
    "inputs": {
     "primeRadiusPlusLift_m": 0.06,
     "lift_m": 0.02
@@ -643,11 +680,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L73-L76",
+   "source": [
+    "c05 L73-L76"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F13",
+   "title": "Roller 5, 10, 15, 20, 30 mm on base 30",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -695,11 +735,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L78-L82",
+   "source": [
+    "c05 L78-L82"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F14",
+   "title": "Flat face, base 30",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -729,11 +772,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L83-L84",
+   "source": [
+    "c05 L83-L84"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F15",
+   "title": "Flat face, chapter cam",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -758,11 +804,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L85",
+   "source": [
+    "c05 L85"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F16",
+   "title": "Laws on the chapter rise",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -786,7 +835,8 @@
       "peakFiniteJerk_m_per_s3": 310.0627668029981,
       "stepInAcceleration_m_per_s2": 9.869604401089356,
       "largestRise_rad": 0.29712251634710224,
-      "leastPitchCurveRadius_m": 0.036
+      "leastPitchCurveRadius_m": 0.036,
+      "leastPitchCurveRadiusOnRise_m": 0.04363636363636363
      },
      {
       "law": "PAR",
@@ -795,7 +845,8 @@
       "peakFiniteJerk_m_per_s3": 0.0,
       "stepInAcceleration_m_per_s2": 7.999999999999998,
       "largestRise_rad": 0.3648689351638972,
-      "leastPitchCurveRadius_m": 0.032606436565508025
+      "leastPitchCurveRadius_m": 0.032606436565508025,
+      "leastPitchCurveRadiusOnRise_m": 0.03702405682241943
      },
      {
       "law": "CYC",
@@ -804,7 +855,8 @@
       "peakFiniteJerk_m_per_s3": 789.5683520871485,
       "stepInAcceleration_m_per_s2": 0.0,
       "largestRise_rad": 0.37041168444777284,
-      "leastPitchCurveRadius_m": 0.0316108204017442
+      "leastPitchCurveRadius_m": 0.0316108204017442,
+      "leastPitchCurveRadiusOnRise_m": 0.038856750675831955
      },
      {
       "law": "P345",
@@ -813,7 +865,8 @@
       "peakFiniteJerk_m_per_s3": 1199.9999999999998,
       "stepInAcceleration_m_per_s2": 0.0,
       "largestRise_rad": 0.349599110622363,
-      "leastPitchCurveRadius_m": 0.032978349691543514
+      "leastPitchCurveRadius_m": 0.032978349691543514,
+      "leastPitchCurveRadiusOnRise_m": 0.04000000000000001
      }
     ]
    },
@@ -822,11 +875,17 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L90-L93, c05 L234-L235",
-   "checkedOnCitedLines": true
+   "source": [
+    "c05 L90-L93",
+    "c05 L234-L235",
+    "c05 L247-L250"
+   ],
+   "checkedOnCitedLines": true,
+   "note": "leastPitchCurveRadius_m is over the whole program (law on both strokes, 90 deg return), where it is on the return; leastPitchCurveRadiusOnRise_m is on the rise alone"
   },
   {
    "id": "C05-F17",
+   "title": "C05-P004",
    "inputs": {
     "lift_m": 0.018000000000000002,
     "strokeAngle_rad": 1.3962634015954636,
@@ -863,11 +922,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L94-L97",
+   "source": [
+    "c05 L94-L97"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F18",
+   "title": "C05-P003",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.025,
@@ -898,11 +960,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L100-L105",
+   "source": [
+    "c05 L100-L105"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F19",
+   "title": "C05-P005",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -943,11 +1008,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L106-L116",
+   "source": [
+    "c05 L106-L116"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F20",
+   "title": "C05-P005 drop test (B2)",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -990,12 +1058,15 @@
     "rtol": 1e-06,
     "atolDropTest_m": 1e-09
    },
-   "source": "c05 L117-L118",
+   "source": [
+    "c05 L117-L118"
+   ],
    "checkedOnCitedLines": true,
    "note": "drop test on a polygon of the finished cam"
   },
   {
    "id": "C05-F21",
+   "title": "C05-P006",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.025,
@@ -1031,11 +1102,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L119-L126",
+   "source": [
+    "c05 L119-L126"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F22",
+   "title": "C05-P007 swinging",
    "inputs": {
     "camModel": "c04-swinging-roller-cam",
     "swing_rad": 0.2617993877991494,
@@ -1098,12 +1172,15 @@
     "rtol": 1e-09,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L127-L132",
+   "source": [
+    "c05 L127-L132"
+   ],
    "checkedOnCitedLines": true,
    "note": "the cases list their own return angle, base radius and pivot distance"
   },
   {
    "id": "C05-F23",
+   "title": "Swinging, base 20 to 45 mm",
    "inputs": {
     "camModel": "c04-swinging-roller-cam",
     "swing_rad": 0.2617993877991494,
@@ -1148,12 +1225,16 @@
    "tolerance": {
     "atol": 1e-08
    },
-   "source": "c05 L133-L134, c05 L143",
+   "source": [
+    "c05 L133-L134",
+    "c05 L143"
+   ],
    "checkedOnCitedLines": true,
    "note": "returns rounded to 6 decimals of a degree, as printed"
   },
   {
    "id": "C05-F24",
+   "title": "Monotonicity of the searched quantities",
    "inputs": {
     "sweeps": "six sweeps of the reference block 6"
    },
@@ -1163,11 +1244,14 @@
    "tolerance": {
     "atol": 0
    },
-   "source": "c05 L137-L142",
+   "source": [
+    "c05 L137-L142"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F25",
+   "title": "C05-P101",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.016,
@@ -1211,11 +1295,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L146-L152",
+   "source": [
+    "c05 L146-L152"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F26",
+   "title": "C05-P102",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -1241,11 +1328,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L153-L155",
+   "source": [
+    "c05 L153-L155"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F27",
+   "title": "C05-P103",
    "inputs": {
     "baseRadius_m": 0.025,
     "rollerRadius_m": 0.012,
@@ -1262,11 +1352,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L157-L159",
+   "source": [
+    "c05 L157-L159"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F28",
+   "title": "C05-P104",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.015,
@@ -1290,11 +1383,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L160-L168",
+   "source": [
+    "c05 L160-L168"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F29",
+   "title": "C05-P105",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.016,
@@ -1318,11 +1414,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L169-L171",
+   "source": [
+    "c05 L169-L171"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F30",
+   "title": "C05-P106",
    "inputs": {
     "rollerRadius_m": 0.012,
     "lift_m": 0.02,
@@ -1337,11 +1436,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L172-L174",
+   "source": [
+    "c05 L172-L174"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F31",
+   "title": "C05-P107",
    "inputs": {
     "laws": [
      "UV",
@@ -1370,12 +1472,15 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L175-L181",
+   "source": [
+    "c05 L175-L181"
+   ],
    "checkedOnCitedLines": true,
    "note": "UV's velocity jumps, so its acceleration is not finite there"
   },
   {
    "id": "C05-F32",
+   "title": "C05-P108",
    "inputs": {
     "lift_m": 0.015,
     "strokeAngle_rad": 1.5707963267948966,
@@ -1390,11 +1495,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L182-L184",
+   "source": [
+    "c05 L182-L184"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F33",
+   "title": "Invalid inputs (11 cases)",
    "inputs": {
     "base": "preset search: translating cam, 30 deg, base radius 5 to 200 mm"
    },
@@ -1451,12 +1559,15 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L188-L198",
+   "source": [
+    "c05 L188-L198"
+   ],
    "checkedOnCitedLines": false,
    "note": "each status was checked against the printed lines"
   },
   {
    "id": "C05-F34",
+   "title": "Search states",
    "inputs": {
     "camModel": "c03-translating-cam",
     "cam": "design brief unless named"
@@ -1495,11 +1606,14 @@
     "atolAngle_rad": 1e-09,
     "wholeUnit": "exact"
    },
-   "source": "c05 L200-L204",
+   "source": [
+    "c05 L200-L204"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F35",
+   "title": "Curvature identities",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -1521,11 +1635,14 @@
    "tolerance": {
     "atol": 1e-12
    },
-   "source": "c05 L207-L208",
+   "source": [
+    "c05 L207-L208"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F36",
+   "title": "Prime circle kept at 40 mm",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -1550,11 +1667,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L209-L210",
+   "source": [
+    "c05 L209-L210"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F37",
+   "title": "Dwell curvature and the join",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -1580,11 +1700,14 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L211-L212",
+   "source": [
+    "c05 L211-L212"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C05-F38",
+   "title": "Two-method agreement and chapter digits",
    "inputs": {
     "run": "c05_reference.py"
    },
@@ -1595,12 +1718,15 @@
    "tolerance": {
     "atol": 0
    },
-   "source": "c05 L233-L234",
+   "source": [
+    "c05 L233-L234"
+   ],
    "checkedOnCitedLines": true,
    "note": "evidence of the chapter agreement; not a model output"
   },
   {
    "id": "C05-F39",
+   "title": "C05-P010: base 30, flat face, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.012,
@@ -1631,7 +1757,9 @@
     "atolLength_m": 7.000000000000002e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c05 L236-L244",
+   "source": [
+    "c05 L236-L244"
+   ],
    "checkedOnCitedLines": true
   }
  ]

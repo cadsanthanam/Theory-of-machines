@@ -1234,6 +1234,35 @@ def block_lesson():
         g(lim / MM), ", ".join("%s %s" % (n, g(x)) for n, x in slips)))
 
 
+def rise_min_rho(t):
+    """Tightest convex pitch radius (m) on the rise alone, and the cam angle where it is (method A)."""
+    best = None
+    for p in [q for q in t.m.pcs if q[2] == 0]:
+        a, b, n = p[0], p[1], 2000
+        xs = [a + (b - a) * (i + 0.5) / n for i in range(n)]
+        vs = [t.A(x)["kappa"] for x in xs]
+        i = max(range(n), key=lambda j: vs[j])
+        x, v = golden_max(lambda u: t.A(u)["kappa"], xs[max(i - 1, 0)], xs[min(i + 1, n - 1)])
+        for th, kap in ((a, t.A(a, 1)["kappa"]), (b, t.A(b, -1)["kappa"]), (x, v)):
+            if best is None or kap > best[2]:
+                best = (th, p, kap)
+    return 1.0 / best[2], best[0], best[1]
+
+
+def block_audit_repairs():
+    """SSOT revision 0.3, after the manuscript audit (C05-P009): the tightest convex pitch radius on the rise
+    alone. Section 4 prints the smallest over the whole chapter program (the law on both strokes, return 90 deg),
+    which is on the return."""
+    rule("13. C05-P009: tightest convex pitch radius on the 20 mm rise alone (base 30, roller 10, rise 120 deg)")
+    for law in ("SHM", "PAR", "CYC", "P345"):
+        t = Tr(Program(20 * MM, 120, 60, 90, 90, law, law), 30 * MM, 10 * MM)
+        r, th, piece = rise_min_rho(t)
+        rho, rhoB = r / MM, 1.0 / t.kappaB(th, piece) / MM
+        assert abs(rho - rhoB) < 1e-4
+        print("    %-5s rise only %s mm at %s deg (B1 %s); over the whole program %s mm at %s deg" % (
+            law, g(rho), g(th / DEG), g(rhoB), g(t.min_rho_A()[1] / MM), g(t.min_rho_A()[0] / DEG)))
+
+
 def main():
     sys.stdout.reconfigure(newline="\n")
     print("C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angles in degrees, unless "
@@ -1250,6 +1279,7 @@ def main():
     block_worst()
     block_chapter()
     block_lesson()
+    block_audit_repairs()
 
 
 if __name__ == "__main__":

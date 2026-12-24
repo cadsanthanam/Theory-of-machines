@@ -100,6 +100,9 @@ def rho(t):
     return t.min_rho_A()[1]
 
 
+TITLES = {}
+
+
 def build(LINES):
     built = []
 
@@ -109,8 +112,8 @@ def build(LINES):
             for i in range(a, b + 1):
                 pool.extend(float(m) for m in NUMBER.findall(LINES[i - 1]))
         miss = [v for v in numbers(expected) if not printed(v, pool)] if check else []
-        f = {"id": "C05-F%d" % fid, "inputs": inputs, "expected": expected, "tolerance": tol or EXACT,
-             "source": ", ".join("c05 L%d" % a if a == b else "c05 L%d-L%d" % (a, b) for a, b in lines),
+        f = {"id": "C05-F%d" % fid, "title": TITLES["C05-F%d" % fid], "inputs": inputs, "expected": expected, "tolerance": tol or EXACT,
+             "source": ["c05 L%d" % a if a == b else "c05 L%d-L%d" % (a, b) for a, b in lines],
              "checkedOnCitedLines": check}
         if note:
             f["note"] = note
@@ -227,8 +230,11 @@ def build(LINES):
         rows.append({"law": law, "peakVelocity_m_per_s": cv * h / T, "peakAcceleration_m_per_s2": ca * h / T ** 2,
                      "peakFiniteJerk_m_per_s3": cj * h / T ** 3,
                      "stepInAcceleration_m_per_s2": abs(ref.law_A(law, 0.0)[2]) * h / T ** 2,
-                     "largestRise_rad": ref.phi_rise(tt), "leastPitchCurveRadius_m": rho(tt)})
-    add(16, inp(CHAPTER, 30, 10, strokeTime_s=T), {"byLaw": rows}, [(90, 93), (234, 235)])
+                     "largestRise_rad": ref.phi_rise(tt), "leastPitchCurveRadius_m": rho(tt),
+                     "leastPitchCurveRadiusOnRise_m": ref.rise_min_rho(tt)[0]})
+    add(16, inp(CHAPTER, 30, 10, strokeTime_s=T), {"byLaw": rows}, [(90, 93), (234, 235), (247, 250)],
+        note="leastPitchCurveRadius_m is over the whole program (law on both strokes, 90 deg return), where it is on "
+             "the return; leastPitchCurveRadiusOnRise_m is on the rise alone")
 
     T4, h4 = 80 * DEG / 25.0, 18 * MM
     rows = []
@@ -431,7 +437,15 @@ def build(LINES):
     return built
 
 
+def case_titles():
+    """The case names of SSOT.md 5.1, one per fixture, used as fixture titles."""
+    with open(os.path.join(HERE, "..", "SSOT.md"), encoding="utf-8") as f:
+        rows = re.findall(r"^\| (C05-F\d+) \| (.*?) \| ", f.read(), re.M)
+    return dict(rows)
+
+
 def main():
+    TITLES.update(case_titles())
     LINES = run_reference()
     built = build(LINES)
     bad = [(f["id"], miss[:6]) for f, miss in built if miss]

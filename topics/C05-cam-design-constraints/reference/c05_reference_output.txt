@@ -242,3 +242,9 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
     touching point 12.0 mm right and 18.0 mm left; face at least 30.0 mm
     hand formula h (1 - pi^2 / (2 beta^2)): rise -12.0 mm, return -42.000000000000014 mm
     least base 41.999999999999986 mm; slips s'' alone 53.999999999999986, the end of the rise 12.0; slips rejected: all
+====================================================================================================
+13. C05-P009: tightest convex pitch radius on the 20 mm rise alone (base 30, roller 10, rise 120 deg)
+    SHM   rise only 43.63636363636363 mm at 119.99999999999999 deg (B1 43.63635891456152); over the whole program 36.0 mm at 180.0 deg
+    PAR   rise only 37.02405682241943 mm at 59.99999999999999 deg (B1 37.02406135470523); over the whole program 32.60643656550803 mm at 225.0 deg
+    CYC   rise only 38.856750675831954 mm at 85.23463764498935 deg (B1 38.85675073635432); over the whole program 31.6108204017442 mm at 203.79798789404663 deg
+    P345  rise only 40.00000000000001 mm at 0.0 deg (B1 40.00000166585608); over the whole program 32.978349691543514 mm at 200.5450074922824 deg

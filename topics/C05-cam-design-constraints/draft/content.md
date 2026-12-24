@@ -39,7 +39,9 @@ A cam that must give the same lift in less time pushes harder sideways on the fo
 
 <!-- block: C05-SC kind: scope -->
 
-The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. The 30° figure for a sliding follower is a guide figure, waiting for confirmation. Draft content, faculty review pending.
+The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. The 30° figure for a sliding follower is a guide figure.
+
+<!-- status: draft content, faculty review pending; the 30° guide figure waits for confirmation -->
 
 | Symbol | Meaning | Unit |
 |---|---|---|
@@ -50,7 +52,7 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 | β | Angle of the stroke | degrees |
 | φ | Pressure angle | degrees |
 | ρ | Radius of curvature of the pitch curve where it is convex | mm |
-| κ | Curvature, 1/ρ | 1/m |
+| κ | Curvature, 1/ρ | 1/mm |
 | e | Offset of the follower line | mm |
 
 ---
@@ -63,7 +65,7 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 
 **Gist.** The more the push leans, the harder it presses the follower sideways.
 
-**Body.** The cam pushes the follower along the common normal. The pressure angle is how far that push leans from the follower's path. Designers keep the largest value under a limit; this lab uses 30° for a sliding follower as a guide figure. On the first cam of this topic, the rise reaches 17.0° and the return 31.5°.
+**Body.** The cam pushes the follower along the common normal, the line at right angles to both surfaces where they touch. The pressure angle is how far that push leans from the follower's path. Designers keep the largest value under a limit; this lab uses 30° for a sliding follower as a guide figure. On the first cam of this topic, the rise reaches 17.0° and the return 31.5°.
 
 **Figure brief.** A pressure angle plot with the limit line.
 
@@ -113,12 +115,12 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 
 **Text alternative.** A curve with a small circle fitted to its sharpest bend.
 
-**Check (unmarked).** Is the tightest bend on a dwell?
+**Check (unmarked).** On the first cam of this topic, is the tightest bend on a dwell?
 - Options: no. / yes.
 - Answer: no.
 - Replies:
-  - no: "Right. On a dwell the radius is the distance from the centre."
-  - yes: "On a dwell the pitch curve is a circle about the cam centre."
+  - no: "Right. On a dwell the radius is the distance from the centre, 40 mm or 60 mm here; at the start of the return it is only 24.00 mm."
+  - yes: "On a dwell the pitch curve is a circle about the cam centre, 40 mm or 60 mm in radius here; the tip bends more tightly."
 
 <!-- source: c05 L27, L74 -->
 
@@ -210,7 +212,7 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 
 **Figure brief.** The part of the plot over the line is drawn thicker and marked "over", not only in colour. An undercut stretch of the cam is dotted and labelled "cannot be cut"; a pointed tip is ringed.
 
-**Text alternative.** A table of the plot's values is available from More.
+**Text alternative.** A cam with its follower, and beside it a graph of the size of the pressure angle over one turn, with a dashed limit line at 30° labelled as a guide figure. A dot on the graph follows the cam. Parts of the graph above the line are drawn thicker and marked "over". An undercut stretch of the cam is dotted and labelled "cannot be cut", and a pointed tip is ringed. A table of the plot's values is available from More.
 
 <!-- block: C05-A001 kind: activity -->
 
@@ -242,7 +244,7 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 **Instruction.** Shorten the return and watch the tip of the cam.
 
 **Steps.**
-1. Move the return angle from 90° down toward 30°.
+1. Move the return angle down from 60°, where it starts, toward 30°.
 2. Then change the tip from a roller to a flat face.
 
 **What to observe.**
@@ -285,7 +287,7 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### Is it over the limit, and what would fix it?
 
-**Given.** Base 30, roller 10, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°; limit 30°.
+**Given.** Base 30, roller 10, in line, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°; limit 30°.
 
 **Find.** The largest pressure angles and the changes that bring the return to the limit.
 
@@ -311,7 +313,9 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### Undercut test and a flat face
 
-**Given.** The same cam with a 10 mm roller, then with a flat face on base 30.
+**Given.** A cam with base 30, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°. It is used with a roller of radius 10 in line, then with a flat face.
+
+**Find.** The tightest bend and what is left for the cam there, the return angle at which the cam comes to a point, the base circle a flat face needs and the least length of the face.
 
 **Steps.**
 1. The tightest convex radius is at the tip, where the return starts: s″ = −90 mm, r = 60 mm, ρ = 60²/(60 + 90) = 24.00 mm.
@@ -378,7 +382,9 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### The least base circle for both rules
 
-**Given.** The first cam with the return shortened to 30° (dwell 150°), roller 10; limit 30°.
+**Given.** In line, base 30, roller 10, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 30° simple harmonic, dwell 150°; limit 30°.
+
+**Find.** Is the cam on base 30 undercut? What is the least base circle that avoids undercutting, and the least that also meets the limit?
 
 **Steps.**
 1. On base 30: the tightest convex pitch radius is 8.57 mm, less than the 10 mm roller, so it is undercut. The return also reaches 50.8°.
@@ -399,7 +405,7 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### Where is the tightest bend?
 
-**Given.** The cam of the third problem with the return shortened to 50° cycloidal (dwell 170°); limit 30°. Is it undercut? What base circle meets both rules?
+**Given.** In line, base 28, roller 9, lift 25 mm; rise 100° cycloidal, dwell 40°, return 50° cycloidal, dwell 170°; limit 30°. Is it undercut? What base circle meets both rules?
 
 **Fields.**
 - base 28: largest on the return: answer: 49.9°
@@ -422,12 +428,14 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### A swinging follower
 
-**Given.** The swinging follower of *Oscillating roller cam* (pivot 85, arm 75, base 30, roller 10, swing 15°) with the return in 60°; limit 30°.
+**Given.** A swinging roller follower: pivot 85 mm to the left of the cam centre, roller above the line from the cam centre to the pivot, arm 75 mm, base circle 30 mm, roller 10 mm, swing 15°; the cam turns anticlockwise. Rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°. The limit chosen for this problem is 30°.
+
+**Find.** Is each stroke within the limit, and is the cam undercut? Which of these changes meets the limit: a base circle of 35 mm, or a longer return?
 
 **Steps.**
 1. Rise 12.6°, return 35.5° at 210.0°: over the limit.
 2. Tightest convex pitch radius 24.27 mm, more than the roller: not undercut.
-3. A larger base circle with the pivot and arm kept makes it worse: base 35 gives 35.7°, because the arm no longer starts square to the line from the cam centre. With the pivot moved to 90 mm as well: 31.1°.
+3. A larger base circle with the pivot and arm kept makes it worse: base 35 gives 35.7°, because the arm no longer starts square to the line from the cam centre to the roller's centre. With the pivot moved to 90 mm as well: 31.1°.
 4. Longer returns: 75° gives 30.8°, 80° gives 29.5°. The 80° return meets the limit; the bottom dwell falls from 120° to 100°.
 
 **Results.**
@@ -442,7 +450,7 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### A larger roller
 
-**Given.** The first cam keeps its 30 mm base circle. What roller brings the return to 30°, and what is left for the cam?
+**Given.** In line, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°. The base circle stays at 30 mm. What roller brings the return to 30°, and what is left for the cam?
 
 **Fields.**
 - with a 5 mm roller, return angle: answer: 34.4°; cam left: answer: 15.86 mm
@@ -464,21 +472,23 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 
 ### Laws compared on one rise
 
-**Given.** A 20 mm rise in 0.100 s (cam at 200 rev/min); base 30, roller 10.
+**Given.** A 20 mm rise over 120° of cam turn in 0.100 s (cam at 200 rev/min); base 30, roller 10, in line. Only the rise is compared.
+
+**Find.** For each law, the peaks of velocity, acceleration and jerk, the pressure angle and the tightest pitch radius on the rise.
 
 **Steps.**
 1. Peaks are a coefficient × h/T, h/T² and h/T³.
 2. Simple harmonic: 0.314 m/s, 9.87 m/s², 310 m/s³, and a step of 9.87 m/s² where it meets each dwell, so its jerk is not finite there.
 3. Uniform acceleration: the smallest peak acceleration, 8.00 m/s², but a step of 8.00 m/s² at each end and 16.0 m/s² at mid-stroke. Its jerk is zero between those joins and not finite at them.
-4. Cycloidal and 3-4-5 have no step. Their price: peak velocity 0.400 and 0.375 m/s, acceleration 12.6 and 11.5 m/s², and on the rise 21.2° and 20.0° against 17.0°. The tightest pitch radius falls from 36.00 mm to 31.61 and 32.98 mm.
+4. Cycloidal and 3-4-5 have no step. Their price: peak velocity 0.400 and 0.375 m/s, acceleration 12.6 and 11.5 m/s², and on the rise 21.2° and 20.0° against 17.0°. The tightest pitch radius on the rise is 43.64 mm with simple harmonic motion, 37.02 mm with uniform acceleration, 38.86 mm with cycloidal and 40.00 mm with 3-4-5 (there the tightest point is the start, on the prime circle).
 
 **Results.**
-- simple harmonic: answer: 0.314 m/s; answer: 9.87 m/s²; answer: 310 m/s³; pressure angle answer: 17.0°
-- uniform acceleration: acceleration answer: 8.00 m/s²; pressure angle answer: 20.9°; tightest radius answer: 32.61 mm
-- cycloidal: acceleration answer: 12.6 m/s²; jerk answer: 790 m/s³; pressure angle answer: 21.2°; radius answer: 31.61 mm
-- 3-4-5: acceleration answer: 11.5 m/s²; jerk answer: 1200 m/s³; pressure angle answer: 20.0°; radius answer: 32.98 mm
+- simple harmonic: answer: 0.314 m/s; answer: 9.87 m/s²; answer: 310 m/s³; pressure angle answer: 17.0°; tightest radius answer: 43.64 mm
+- uniform acceleration: acceleration answer: 8.00 m/s²; pressure angle answer: 20.9°; tightest radius answer: 37.02 mm
+- cycloidal: acceleration answer: 12.6 m/s²; jerk answer: 790 m/s³; pressure angle answer: 21.2°; radius answer: 38.86 mm
+- 3-4-5: acceleration answer: 11.5 m/s²; jerk answer: 1200 m/s³; pressure angle answer: 20.0°; radius answer: 40.00 mm
 
-<!-- source: c05 L90 to L93 -->
+<!-- source: c05 L90 to L93, L247 to L250 -->
 
 <!-- block: C05-P010 kind: practice -->
 
@@ -499,7 +509,7 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 1. "A flat face needs Rb + s + s″ to stay positive; look where s is large and s″ most negative."
 2. "s″ = −h π²/(2β²) at the start of the return; at the end of the rise the same formula uses the rise angle."
 
-**Solution.** At the end of the rise s + s″ = 12 − 24 = −12 mm; at the start of the return 12 − 54 = −42 mm. So Rb + s + s″ is least, −12 mm, and the cam turns back from 120° to 133.8°. The base circle must exceed 42 mm. The touching point goes 12 mm right and 18 mm left, so the face must be at least 30 mm long.
+**Solution.** At the end of the rise s + s″ = 12 − 24 = −12 mm; at the start of the return s + s″ = 12 − 54 = −42 mm, the lower of the two. Adding the base circle, the least Rb + s + s″ is 30 − 42 = −12 mm (the same figure as at the end of the rise, by chance, but a different quantity). It is below zero, so the cam turns back from 120° to 133.8°. The base circle must exceed 42 mm. The touching point goes 12 mm right and 18 mm left, so the face must be at least 30 mm long.
 
 <!-- source: c05 L236 to L244 -->
 
@@ -514,7 +524,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 ### Which change brings it under the limit?
 
 **Question.** In line, base 12 mm, roller 8 mm; lift 16 mm, simple harmonic rise over 90°, dwell 30°, simple harmonic return over 120°, dwell 120°; limit 30°.
-(a) What is the largest pressure angle? (b) Which change meets the limit: the line 4 mm to the right, a rise over 100°, or a cycloidal rise? (c) What is the largest pressure angle after it?
+(a) What is the largest pressure angle? (b) Which change meets the limit: the line 4 mm to the right, a rise over 100° (the last wait becomes 110°), or a cycloidal rise? (c) What is the largest pressure angle after it?
 
 **Fields.**
 - (a): answer: 30.8°
@@ -536,7 +546,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Move the line
 
-**Question.** The first cam of this topic. (a) To which side should the follower line move to lower the return? (b) With it 3 mm to that side, what is the largest angle on the return and on the rise?
+**Question.** In line, base 30 mm, roller 10 mm, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 60° simple harmonic, dwell 120°. (a) To which side should the follower line move to lower the return? (b) With it 3 mm to that side, what is the largest angle on the return and on the rise?
 
 **Fields.**
 - (a): answer: left
@@ -605,7 +615,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### The least base circle for the limit
 
-**Question.** The cam of the first question: what is the least base circle, in whole millimetres, that keeps the pressure angle at or below 30°? Use the lab.
+**Question.** A cam in line, roller 8 mm; lift 16 mm, simple harmonic rise over 90°, dwell 30°, simple harmonic return over 120°, dwell 120°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below 30°? Use the lab.
 
 **Fields.**
 - answer: 13 mm
@@ -646,6 +656,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 - answer: cycloidal and 3-4-5 polynomial
   - slip: uniform velocity. "Its velocity jumps; its acceleration is not finite there."
   - slip: simple harmonic. "Its acceleration starts at its peak."
+  - slip: uniform acceleration. "Its acceleration is steady, but it jumps where the stroke meets the dwell."
 
 **Hints.**
 1. "Look at the acceleration where the stroke meets the dwell."
@@ -681,7 +692,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Changes.** Base circle (larger cam); offset (helps one stroke, hurts the other); longer stroke (less dwell); larger roller (less cam left); smoother law (higher peaks).
 
-**Undercutting.** Pitch curve's convex radius less than the roller: undercut; equal: pointed. ρ = r²/(r − s″) where s″ steps at the tip. A flat face needs Rb + s + s″ > 0.
+**Undercutting.** Pitch curve's convex radius less than the roller: undercut; equal: pointed. At the tip of an in-line cam, ρ = r²/(r − s″), with r = Rp + h. A flat face needs Rb + s + s″ > 0.
 
 **Least base circle.** Find it for each rule and take the larger; round up to a whole millimetre.
 
