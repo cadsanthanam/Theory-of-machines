@@ -1,4 +1,4 @@
-# Pivot and collar bearings (lesson manuscript, draft)
+# Pivot and collar bearings
 
 <!-- meta: topic F03; SSOT revision 0.3; content version 0.1-draft; status draft, faculty review pending; T0 BLOCKED -->
 

@@ -1,4 +1,4 @@
-# Power screws and screw jack (lesson manuscript, draft)
+# Power screws and screw jack
 
 <!-- meta: topic F02; SSOT revision 0.3; content version 0.1-draft; status draft, faculty review pending; T0 BLOCKED -->
 

@@ -1,4 +1,4 @@
-# Friction and inclined plane (lesson manuscript, draft)
+# Friction and inclined plane
 
 <!-- meta: topic F01; SSOT revision 0.3; content version 0.1-draft; status draft, faculty review pending; T0 BLOCKED -->
 
