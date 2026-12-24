@@ -1,0 +1,2207 @@
+{
+ "topic": "D05",
+ "ssot": "topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.3",
+ "generator": "topics/D05-four-stroke-idealized-torque/reference/make_fixtures.py",
+ "referenceOutput": "topics/D05-four-stroke-idealized-torque/reference/d05_reference_output.txt (498 lines)",
+ "units": "SI; angles in radians; rev/min only where a key says so; g is not used",
+ "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the case's natural scale, or half a unit of the last printed decimal where that is larger; rtol 1e-7 for the steady-load shape (D02 WD-2); words, states, statuses and codes exact",
+ "status": "Phase B draft, 24 December 2026; not reviewed; T0 and all gates BLOCKED",
+ "fixtures": [
+  {
+   "id": "D05-F0",
+   "name": "Starter hand-check: mean torque 10 N m at 1200 rev/min, 720 deg",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "meanTorqueNm": 10.0,
+    "crankSpeedRadS": 125.66370614359172,
+    "cycleSpanRad": 12.566370614359172
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 125.663706143592,
+     "unit": "J",
+     "line": "d05:L9",
+     "atol": 1.25664e-07,
+     "rtol": 1e-09
+    },
+    "cyclesPerSecond": {
+     "value": 10.0,
+     "unit": "1/s",
+     "line": "d05:L11",
+     "atol": 1e-08,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 1256.63706143592,
+     "unit": "W",
+     "line": "d05:L12",
+     "atol": 1.25664e-06,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L9 to L14"
+  },
+  {
+   "id": "D05-F1",
+   "name": "The preset, triangles, 1500 rev/min",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 750.0,
+     "unit": "J",
+     "line": "d05:L27",
+     "atol": 7.5e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 59.6831036594608,
+     "unit": "N m",
+     "line": "d05:L28",
+     "atol": 5.96831e-08,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -19.098593,
+      -140.05635,
+      668.450761,
+      -31.830989
+     ],
+     "unit": "N m",
+     "line": "d05:L29",
+     "atol": 6.68451e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 9375.0,
+     "unit": "W",
+     "line": "d05:L30",
+     "atol": 9.375e-06,
+     "rtol": 1e-09
+    },
+    "slipPowerOneCyclePerTurnW": {
+     "value": 18750.0,
+     "unit": "W",
+     "line": "d05:L37",
+     "atol": 1.875e-05,
+     "rtol": 1e-09
+    },
+    "torqueAtZeroNm": {
+     "value": 0.0,
+     "unit": "N m",
+     "line": "d05:L38",
+     "atol": 6.6845e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -629.185268,
+     "unit": "J",
+     "line": "d05:L31",
+     "atol": 6.29185e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.423434729882095,
+     "unit": "rad",
+     "line": "d05:L31",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 241.685268,
+     "unit": "J",
+     "line": "d05:L32",
+     "atol": 2.41685e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.284528538066871,
+     "unit": "rad",
+     "line": "d05:L32",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "storedEnergyAtStrokeEndsJ": {
+     "value": [
+      -217.5,
+      -625.0,
+      237.5,
+      0.0
+     ],
+     "unit": "J",
+     "line": "d05:L40",
+     "atol": 6.25e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 870.870535714285,
+     "unit": "J",
+     "line": "d05:L33",
+     "atol": 8.70871e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.161161,
+     "unit": "-",
+     "line": "d05:L34",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "flywheelInertia4pctKgM2": {
+     "value": 0.882376334778082,
+     "unit": "kg m2",
+     "line": "d05:L42",
+     "atol": 8.82376e-10,
+     "rtol": 1e-09
+    },
+    "speedBandRadS": {
+     "value": [
+      153.93804,
+      160.221225
+     ],
+     "unit": "rad/s",
+     "line": "d05:L43",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "flywheelInertia4pctAt3000KgM2": {
+     "value": 0.22059408369452,
+     "unit": "kg m2",
+     "line": "d05:L44",
+     "atol": 2.20594e-10,
+     "rtol": 1e-09
+    },
+    "cycleState": {
+     "value": "driving",
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L26 to L45"
+  },
+  {
+   "id": "D05-F1b",
+   "name": "Experiment what-ifs, triangles",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "cases": [
+     {
+      "change": {
+       "compressionWorkJ": -320.0
+      },
+      "netWorkPerCycleJ": {
+       "value": 650.0,
+       "unit": "J",
+       "line": "d05:L50",
+       "atol": 6.5e-07,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 51.7254,
+       "unit": "N m",
+       "line": "d05:L57",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 8125.0,
+       "unit": "W",
+       "line": "d05:L52",
+       "atol": 8.125e-06,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 893.787202380952,
+       "unit": "J",
+       "line": "d05:L53",
+       "atol": 8.93787e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 1.375057,
+       "unit": "-",
+       "line": "d05:L57",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "change": {
+       "expansionWorkJ": 1250.0
+      },
+      "netWorkPerCycleJ": {
+       "value": 950.0,
+       "unit": "J",
+       "line": "d05:L58",
+       "atol": 9.5e-07,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 75.5986,
+       "unit": "N m",
+       "line": "d05:L65",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 11875.0,
+       "unit": "W",
+       "line": "d05:L60",
+       "atol": 1.1875e-05,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 1023.78125,
+       "unit": "J",
+       "line": "d05:L61",
+       "atol": 1.02378e-06,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 1.077664,
+       "unit": "-",
+       "line": "d05:L65",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "change": {
+       "crankSpeedRadS": 314.1592653589793
+      },
+      "netWorkPerCycleJ": {
+       "value": 750.0,
+       "unit": "J",
+       "line": "d05:L66",
+       "atol": 7.5e-07,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 59.6831,
+       "unit": "N m",
+       "line": "d05:L73",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 18750.0,
+       "unit": "W",
+       "line": "d05:L68",
+       "atol": 1.875e-05,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 870.870535714286,
+       "unit": "J",
+       "line": "d05:L69",
+       "atol": 8.70871e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 1.161161,
+       "unit": "-",
+       "line": "d05:L73",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "change": {
+       "crankSpeedRadS": 62.83185307179586
+      },
+      "netWorkPerCycleJ": {
+       "value": 750.0,
+       "unit": "J",
+       "line": "d05:L74",
+       "atol": 7.5e-07,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 59.6831,
+       "unit": "N m",
+       "line": "d05:L81",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 3750.0,
+       "unit": "W",
+       "line": "d05:L76",
+       "atol": 3.75e-06,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 870.870535714286,
+       "unit": "J",
+       "line": "d05:L77",
+       "atol": 8.70871e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 1.161161,
+       "unit": "-",
+       "line": "d05:L81",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "change": {
+       "expansionWorkJ": 2000.0
+      },
+      "netWorkPerCycleJ": {
+       "value": 1700.0,
+       "unit": "J",
+       "line": "d05:L82",
+       "atol": 1.7e-06,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 135.2817,
+       "unit": "N m",
+       "line": "d05:L89",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 21250.0,
+       "unit": "W",
+       "line": "d05:L84",
+       "atol": 2.125e-05,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 1597.578125,
+       "unit": "J",
+       "line": "d05:L85",
+       "atol": 1.59758e-06,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 0.939752,
+       "unit": "-",
+       "line": "d05:L89",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "change": {
+       "compressionWorkJ": -500.0
+      },
+      "netWorkPerCycleJ": {
+       "value": 470.0,
+       "unit": "J",
+       "line": "d05:L90",
+       "atol": 4.7e-07,
+       "rtol": 1e-09
+      },
+      "meanTorqueNm": {
+       "value": 37.4014,
+       "unit": "N m",
+       "line": "d05:L97",
+       "atol": 5e-05,
+       "rtol": 1e-09
+      },
+      "powerW": {
+       "value": 5875.0,
+       "unit": "W",
+       "line": "d05:L92",
+       "atol": 5.875e-06,
+       "rtol": 1e-09
+      },
+      "fluctuationJ": {
+       "value": 935.787202380952,
+       "unit": "J",
+       "line": "d05:L93",
+       "atol": 9.35787e-07,
+       "rtol": 1e-09
+      },
+      "coefficientOfFluctuationOfEnergy": {
+       "value": 1.991037,
+       "unit": "-",
+       "line": "d05:L97",
+       "atol": 5e-07,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "d05:L50 to L97"
+  },
+  {
+   "id": "D05-F2",
+   "name": "Steady load per stroke through the engine rig's crank, no reciprocating mass",
+   "model": "d05-four-stroke-torque (reference-only until SSOT 2.3 closes)",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "steady-load-through-crank",
+     "crankRadiusM": 0.04,
+     "rodLengthM": 0.14
+    }
+   },
+   "expected": {
+    "gasLoadsTowardShaftN": {
+     "value": [
+      -375.0,
+      2750.0,
+      13125.0,
+      625.0
+     ],
+     "unit": "N",
+     "line": "d05:L105",
+     "atol": 0.0005,
+     "rtol": 1e-09
+    },
+    "strokeWorksJ": [
+     {
+      "value": -30.0,
+      "unit": "J",
+      "line": "d05:L107",
+      "atol": 3e-08,
+      "rtol": 1e-07
+     },
+     {
+      "value": -220.0,
+      "unit": "J",
+      "line": "d05:L109",
+      "atol": 2.2e-07,
+      "rtol": 1e-07
+     },
+     {
+      "value": 1050.0,
+      "unit": "J",
+      "line": "d05:L111",
+      "atol": 1.05e-06,
+      "rtol": 1e-07
+     },
+     {
+      "value": -50.0,
+      "unit": "J",
+      "line": "d05:L113",
+      "atol": 5e-08,
+      "rtol": 1e-07
+     }
+    ],
+    "netWorkPerCycleJ": {
+     "value": 750.0,
+     "unit": "J",
+     "line": "d05:L117",
+     "atol": 7.5e-07,
+     "rtol": 1e-07
+    },
+    "meanTorqueNm": {
+     "value": 59.6831036594608,
+     "unit": "N m",
+     "line": "d05:L118",
+     "atol": 5.96831e-08,
+     "rtol": 1e-07
+    },
+    "crossingsRad": {
+     "value": [
+      6.3717921826448345,
+      9.265689454120844
+     ],
+     "unit": "rad",
+     "line": "d05:L119",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -627.641354,
+     "unit": "J",
+     "line": "d05:L120",
+     "atol": 6.27641e-07,
+     "rtol": 1e-07
+    },
+    "highestStoredEnergyJ": {
+     "value": 242.248435,
+     "unit": "J",
+     "line": "d05:L121",
+     "atol": 2.42248e-07,
+     "rtol": 1e-07
+    },
+    "fluctuationJ": {
+     "value": 869.889789264106,
+     "unit": "J",
+     "line": "d05:L122",
+     "atol": 8.6989e-07,
+     "rtol": 1e-07
+    },
+    "expansionPeakTorqueNm": {
+     "value": 546.128144,
+     "unit": "N m",
+     "line": "d05:L125",
+     "atol": 5.46128e-07,
+     "rtol": 1e-07
+    },
+    "expansionPeakAngleRad": {
+     "value": 7.594548912641038,
+     "unit": "rad",
+     "line": "d05:L125",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "longestTorqueArmMm": {
+     "value": 41.6097633651467,
+     "unit": "mm",
+     "line": "d05:L126",
+     "atol": 4.16098e-08,
+     "rtol": 1e-09
+    },
+    "fluctuationLessTrianglesJ": {
+     "value": -0.980746450179936,
+     "unit": "J",
+     "line": "d05:L128",
+     "atol": 8.6989e-07,
+     "rtol": 1e-07
+    }
+   },
+   "sourceLines": "d05:L104 to L129"
+  },
+  {
+   "id": "D05-F3",
+   "name": "Motored: expansion 280 J",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     280.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": -20.0,
+     "unit": "J",
+     "line": "d05:L166",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": -1.59154943091895,
+     "unit": "N m",
+     "line": "d05:L167",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -19.098593,
+      -140.05635,
+      178.253536,
+      -31.830989
+     ],
+     "unit": "N m",
+     "line": "d05:L168",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": -250.0,
+     "unit": "W",
+     "line": "d05:L169",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -240.014205,
+     "unit": "J",
+     "line": "d05:L170",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.265335824919441,
+     "unit": "rad",
+     "line": "d05:L170",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 45.0625,
+     "unit": "J",
+     "line": "d05:L171",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.503317777109125,
+     "unit": "rad",
+     "line": "d05:L171",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 285.076704545455,
+     "unit": "J",
+     "line": "d05:L172",
+     "atol": 2.85077e-07,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D05.net-work-not-positive"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    },
+    "cycleState": {
+     "value": "motored",
+     "line": "d05:L174",
+     "compare": "exact"
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "shown": false,
+     "line": "d05:L173",
+     "rule": "WD-5"
+    },
+    "powerToSupplyW": {
+     "value": 250.0,
+     "unit": "W",
+     "line": "d05:L175",
+     "atol": 2.5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L165 to L175"
+  },
+  {
+   "id": "D05-F4",
+   "name": "One 1050 J pulse per 360 deg against per 720 deg, 1500 rev/min",
+   "model": "hand relation",
+   "inputsSI": {
+    "pulseWorkJ": 1050.0,
+    "crankSpeedRadS": 157.07963267948966
+   },
+   "expected": {
+    "every360MeanTorqueNm": {
+     "value": 167.11269024649,
+     "unit": "N m",
+     "line": "d05:L216",
+     "atol": 1.67113e-07,
+     "rtol": 1e-09
+    },
+    "every360PowerW": {
+     "value": 26250.0,
+     "unit": "W",
+     "line": "d05:L217",
+     "atol": 2.625e-05,
+     "rtol": 1e-09
+    },
+    "every720MeanTorqueNm": {
+     "value": 83.5563451232451,
+     "unit": "N m",
+     "line": "d05:L218",
+     "atol": 8.35563e-08,
+     "rtol": 1e-09
+    },
+    "every720PowerW": {
+     "value": 13125.0,
+     "unit": "W",
+     "line": "d05:L219",
+     "atol": 1.3125e-05,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L216 to L219"
+  },
+  {
+   "id": "D05-F5",
+   "name": "No net work: expansion 300 J",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     300.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 0.0,
+     "unit": "J",
+     "line": "d05:L182",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 0.0,
+     "unit": "N m",
+     "line": "d05:L183",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -19.098593,
+      -140.05635,
+      190.985932,
+      -31.830989
+     ],
+     "unit": "N m",
+     "line": "d05:L184",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 0.0,
+     "unit": "W",
+     "line": "d05:L185",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -250.0,
+     "unit": "J",
+     "line": "d05:L186",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.283185307179586,
+     "unit": "rad",
+     "line": "d05:L186",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 50.0,
+     "unit": "J",
+     "line": "d05:L187",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.42477796076938,
+     "unit": "rad",
+     "line": "d05:L187",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 300.0,
+     "unit": "J",
+     "line": "d05:L188",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D05.net-work-not-positive"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    },
+    "cycleState": {
+     "value": "no-net-work",
+     "line": "d05:L190",
+     "compare": "exact"
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "status": "singular",
+     "line": "d05:L189",
+     "rule": "D02 DD-7"
+    }
+   },
+   "sourceLines": "d05:L181 to L190"
+  },
+  {
+   "id": "D05-F5m",
+   "name": "Motored, no fuel: expansion 180 J",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     180.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": -120.0,
+     "unit": "J",
+     "line": "d05:L197",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": -9.54929658551372,
+     "unit": "N m",
+     "line": "d05:L198",
+     "atol": 3e-07,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -19.098593,
+      -140.05635,
+      114.591559,
+      -31.830989
+     ],
+     "unit": "N m",
+     "line": "d05:L199",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": -1500.0,
+     "unit": "W",
+     "line": "d05:L200",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -190.511364,
+     "unit": "J",
+     "line": "d05:L201",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.176084922960206,
+     "unit": "rad",
+     "line": "d05:L201",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 22.25,
+     "unit": "J",
+     "line": "d05:L202",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.89601685880785,
+     "unit": "rad",
+     "line": "d05:L202",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 212.761363636364,
+     "unit": "J",
+     "line": "d05:L203",
+     "atol": 2.12761e-07,
+     "rtol": 1e-09
+    },
+    "diagnostics": {
+     "value": [
+      "D05.net-work-not-positive"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    },
+    "cycleState": {
+     "value": "motored",
+     "line": "d05:L205",
+     "compare": "exact"
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "shown": false,
+     "line": "d05:L204",
+     "rule": "WD-5"
+    },
+    "shareOfCompressionWorkGivenBack": {
+     "value": 0.818181818181818,
+     "unit": "-",
+     "line": "d05:L206",
+     "atol": 8.18182e-10,
+     "rtol": 1e-09
+    },
+    "powerToSupplyW": {
+     "value": 1500.0,
+     "unit": "W",
+     "line": "d05:L207",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L196 to L207"
+  },
+  {
+   "id": "D05-F6",
+   "name": "All four stroke works zero",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 0.0,
+     "unit": "J",
+     "line": "d05:L209",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "largestTorqueNm": {
+     "value": 0.0,
+     "unit": "N m",
+     "line": "d05:L209",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 0.0,
+     "unit": "J",
+     "line": "d05:L209",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "cycleState": {
+     "value": "no-net-work",
+     "line": "d05:L210",
+     "compare": "exact"
+    },
+    "diagnostics": {
+     "value": [
+      "D05.net-work-not-positive",
+      "D02.no-fluctuation"
+     ],
+     "line": "by rule (SSOT 2.6)",
+     "compare": "exact"
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "status": "singular",
+     "line": "by rule (D02 DD-7)",
+     "rule": "D02 DD-7"
+    }
+   },
+   "sourceLines": "d05:L209, L210"
+  },
+  {
+   "id": "D05-F7a",
+   "name": "Speed zero",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 0.0,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L224",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.speed-not-positive",
+     "line": "d05:L224",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L224"
+  },
+  {
+   "id": "D05-F7b",
+   "name": "Speed -10 rad/s",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": -10.0,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L225",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.speed-not-positive",
+     "line": "d05:L225",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L225"
+  },
+  {
+   "id": "D05-F7c",
+   "name": "Speed 1200 rad/s",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 1200.0,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L226",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.speed-out-of-range",
+     "line": "d05:L226",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L226"
+  },
+  {
+   "id": "D05-F7d",
+   "name": "Three stroke works",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L227",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.stroke-count",
+     "line": "d05:L227",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L227"
+  },
+  {
+   "id": "D05-F7e",
+   "name": "A work that is not a number (given as the text NaN)",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     "NaN",
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L228",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.not-finite",
+     "line": "d05:L228",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L228"
+  },
+  {
+   "id": "D05-F7f",
+   "name": "A work of 2e6 J",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     2000000.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L229",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.out-of-range",
+     "line": "d05:L229",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L229"
+  },
+  {
+   "id": "D05-F7g",
+   "name": "A 360 deg cycle",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    },
+    "cycleSpanRad": 6.283185307179586
+   },
+   "expected": {
+    "status": {
+     "value": "unsupported",
+     "line": "d05:L230",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D05.not-four-stroke",
+     "line": "d05:L230",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L230"
+  },
+  {
+   "id": "D05-F7h",
+   "name": "Crank shape, rod 40 mm on a 40 mm crank",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "steady-load-through-crank",
+     "crankRadiusM": 0.04,
+     "rodLengthM": 0.04
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L231",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D01.rod-not-longer-than-crank",
+     "line": "d05:L231",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L231"
+  },
+  {
+   "id": "D05-F7i",
+   "name": "Crank shape, crank 150 mm",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "steady-load-through-crank",
+     "crankRadiusM": 0.15,
+     "rodLengthM": 0.3
+    }
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "d05:L232",
+     "compare": "exact"
+    },
+    "code": {
+     "value": "D01.crank-out-of-range",
+     "line": "d05:L232",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "d05:L232"
+  },
+  {
+   "id": "D05-F8",
+   "name": "Information: the crank shape with 0.8 kg reciprocating mass at 1500 rev/min (not a model case)",
+   "model": "reference only (WD-3)",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "steady-load-through-crank",
+     "crankRadiusM": 0.04,
+     "rodLengthM": 0.14
+    },
+    "reciprocatingMassKg": 0.8
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 750.0,
+     "unit": "J",
+     "line": "d05:L147",
+     "atol": 7.5e-07,
+     "rtol": 1e-07
+    },
+    "crossingsRad": {
+     "value": [
+      6.3791941240025425,
+      9.272244910791335
+     ],
+     "unit": "rad",
+     "line": "d05:L149",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 869.915183992208,
+     "unit": "J",
+     "line": "d05:L152",
+     "atol": 8.69915e-07,
+     "rtol": 1e-07
+    },
+    "changeAgainstNoMassJ": {
+     "value": 0.0253947281021283,
+     "unit": "J",
+     "line": "d05:L153",
+     "atol": 8.6989e-07,
+     "rtol": 1e-07
+    },
+    "massTimesRadiusTimesSpeedSquaredN": {
+     "value": 789.568352087149,
+     "unit": "N",
+     "line": "d05:L155",
+     "atol": 7.89568e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L134 to L156"
+  },
+  {
+   "id": "D05-F9",
+   "name": "P002: steady loads through a 50 mm crank, 200 mm rod",
+   "model": "d05-four-stroke-torque (reference-only until SSOT 2.3 closes)",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -300.0,
+     1200.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "steady-load-through-crank",
+     "crankRadiusM": 0.05,
+     "rodLengthM": 0.2
+    }
+   },
+   "expected": {
+    "gasLoadsTowardShaftN": {
+     "value": [
+      -300.0,
+      3000.0,
+      12000.0,
+      500.0
+     ],
+     "unit": "N",
+     "line": "d05:L248",
+     "atol": 0.0005,
+     "rtol": 1e-09
+    },
+    "strokeWorksJ": [
+     {
+      "value": -30.0,
+      "unit": "J",
+      "line": "d05:L250",
+      "atol": 3e-08,
+      "rtol": 1e-07
+     },
+     {
+      "value": -300.0,
+      "unit": "J",
+      "line": "d05:L252",
+      "atol": 3e-07,
+      "rtol": 1e-07
+     },
+     {
+      "value": 1200.0,
+      "unit": "J",
+      "line": "d05:L254",
+      "atol": 1.2e-06,
+      "rtol": 1e-07
+     },
+     {
+      "value": -50.0,
+      "unit": "J",
+      "line": "d05:L256",
+      "atol": 5e-08,
+      "rtol": 1e-07
+     }
+    ],
+    "netWorkPerCycleJ": {
+     "value": 820.0,
+     "unit": "J",
+     "line": "d05:L260",
+     "atol": 8.2e-07,
+     "rtol": 1e-07
+    },
+    "meanTorqueNm": {
+     "value": 65.2535266676771,
+     "unit": "N m",
+     "line": "d05:L261",
+     "atol": 6.52535e-08,
+     "rtol": 1e-07
+    },
+    "fluctuationJ": {
+     "value": 1002.57316046482,
+     "unit": "J",
+     "line": "d05:L265",
+     "atol": 1.00257e-06,
+     "rtol": 1e-07
+    },
+    "expansionPeakTorqueNm": {
+     "value": 618.529619,
+     "unit": "N m",
+     "line": "d05:L266",
+     "atol": 6.1853e-07,
+     "rtol": 1e-07
+    },
+    "expansionPeakAngleRad": {
+     "value": 7.622219362602156,
+     "unit": "rad",
+     "line": "d05:L266",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L247 to L266"
+  },
+  {
+   "id": "D05-F10",
+   "name": "P004 and P009: works -40, -260, +1300, -60 J at 2000 rev/min",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -40.0,
+     -260.0,
+     1300.0,
+     -60.0
+    ],
+    "crankSpeedRadS": 209.43951023931953,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 940.0,
+     "unit": "J",
+     "line": "d05:L277",
+     "atol": 9.4e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 74.8028232531908,
+     "unit": "N m",
+     "line": "d05:L278",
+     "atol": 7.48028e-08,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -25.464791,
+      -165.521141,
+      827.605704,
+      -38.197186
+     ],
+     "unit": "N m",
+     "line": "d05:L279",
+     "atol": 8.27606e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 15666.6666666667,
+     "unit": "W",
+     "line": "d05:L280",
+     "atol": 1.56667e-05,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -775.310096,
+     "unit": "J",
+     "line": "d05:L281",
+     "atol": 7.7531e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.4251608605123165,
+     "unit": "rad",
+     "line": "d05:L281",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 300.310096,
+     "unit": "J",
+     "line": "d05:L282",
+     "atol": 3.0031e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.28280240743665,
+     "unit": "rad",
+     "line": "d05:L282",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 1075.62019230769,
+     "unit": "J",
+     "line": "d05:L283",
+     "atol": 1.07562e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.144277,
+     "unit": "-",
+     "line": "d05:L284",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L276 to L284"
+  },
+  {
+   "id": "D05-F11",
+   "name": "P005 (b): 15 kW at 1800 rev/min",
+   "model": "hand relation",
+   "inputsSI": {
+    "powerW": 15000.0,
+    "crankSpeedRadS": 188.49555921538757
+   },
+   "expected": {
+    "cyclesPerSecond": {
+     "value": 15.0,
+     "unit": "1/s",
+     "line": "d05:L287",
+     "atol": 1.5e-08,
+     "rtol": 1e-09
+    },
+    "netWorkPerCycleJ": {
+     "value": 1000.0,
+     "unit": "J",
+     "line": "d05:L288",
+     "atol": 1e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 79.5774715459477,
+     "unit": "N m",
+     "line": "d05:L289",
+     "atol": 7.95775e-08,
+     "rtol": 1e-09
+    },
+    "slipWorkPerRevolutionJ": {
+     "value": 500.0,
+     "unit": "J",
+     "line": "d05:L292",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L287 to L292"
+  },
+  {
+   "id": "D05-F12",
+   "name": "P006: 22 kW at 2400 rev/min",
+   "model": "hand relation",
+   "inputsSI": {
+    "powerW": 22000.0,
+    "crankSpeedRadS": 251.32741228718345
+   },
+   "expected": {
+    "cyclesPerSecond": {
+     "value": 20.0,
+     "unit": "1/s",
+     "line": "d05:L293",
+     "atol": 2e-08,
+     "rtol": 1e-09
+    },
+    "netWorkPerCycleJ": {
+     "value": 1100.0,
+     "unit": "J",
+     "line": "d05:L294",
+     "atol": 1.1e-06,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 87.5352187005424,
+     "unit": "N m",
+     "line": "d05:L295",
+     "atol": 8.75352e-08,
+     "rtol": 1e-09
+    },
+    "slipWorkPerRevolutionJ": {
+     "value": 550.0,
+     "unit": "J",
+     "line": "d05:L298",
+     "atol": 5.5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L293 to L298"
+  },
+  {
+   "id": "D05-F13",
+   "name": "P009: flywheel for 3 % in total at 2000 rev/min",
+   "model": "d03 inertiaFor (candidate)",
+   "inputsSI": {
+    "fluctuationOfEnergyJ": "D05-F10 expected fluctuationJ",
+    "speedMidRadS": 209.43951023931953,
+    "coefficient": 0.03
+   },
+   "expected": {
+    "inertiaKgM2": {
+     "value": 0.817373332756608,
+     "unit": "kg m2",
+     "line": "d05:L304",
+     "atol": 8.17373e-10,
+     "rtol": 1e-09
+    },
+    "speedBandRadS": {
+     "value": [
+      206.297918,
+      212.581103
+     ],
+     "unit": "rad/s",
+     "line": "d05:L305",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L304, L305"
+  },
+  {
+   "id": "D05-F14",
+   "name": "P010: ledger of a 720 deg diagram",
+   "model": "d02 areas ledger with d05 power relation",
+   "inputsSI": {
+    "areasMm2": [
+     -120,
+     860,
+     -310,
+     240,
+     -670
+    ],
+    "newtonMetresPerMm": 50.0,
+    "degreesPerMm": 6.0,
+    "meanTorqueNm": 300.0,
+    "crankSpeedRadS": 125.66370614359172,
+    "coefficientOfFluctuationOfSpeed": 0.03,
+    "cycleSpanRad": 12.566370614359172
+   },
+   "expected": {
+    "runningTotalsMm2": {
+     "value": [
+      0.0,
+      -120.0,
+      740.0,
+      430.0,
+      670.0,
+      0.0
+     ],
+     "unit": "mm2",
+     "line": "d05:L309",
+     "atol": 7.4e-07,
+     "rtol": 1e-09
+    },
+    "closesToMm2": {
+     "value": 0.0,
+     "unit": "mm2",
+     "line": "d05:L310",
+     "atol": 8.6e-07,
+     "rtol": 1e-09
+    },
+    "joulesPerMm2": {
+     "value": 5.23598775598299,
+     "unit": "J",
+     "line": "d05:L312",
+     "atol": 5.23599e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 4502.94947014537,
+     "unit": "J",
+     "line": "d05:L313",
+     "atol": 4.50295e-06,
+     "rtol": 1e-09
+    },
+    "netWorkPerCycleJ": {
+     "value": 3769.91118430775,
+     "unit": "J",
+     "line": "d05:L314",
+     "atol": 3.76991e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.19444444444444,
+     "unit": "-",
+     "line": "d05:L315",
+     "atol": 1.19444e-09,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 37699.1118430775,
+     "unit": "W",
+     "line": "d05:L316",
+     "atol": 3.76991e-05,
+     "rtol": 1e-09
+    },
+    "inertiaKgM2": {
+     "value": 9.50508687909931,
+     "unit": "kg m2",
+     "line": "d05:L319",
+     "atol": 9.50509e-09,
+     "rtol": 1e-09
+    },
+    "speedBandRadS": {
+     "value": [
+      123.778751,
+      127.548662
+     ],
+     "unit": "rad/s",
+     "line": "d05:L320",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "slipDegreesLeftIn": {
+     "value": 258000.0,
+     "unit": "N m deg",
+     "line": "d05:L321",
+     "atol": 0.000258,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L309 to L321"
+  },
+  {
+   "id": "D05-F15",
+   "name": "P011: ledger, new scales",
+   "model": "d02 areas ledger with d05 power relation",
+   "inputsSI": {
+    "areasMm2": [
+     90,
+     -150,
+     720,
+     -480,
+     -180
+    ],
+    "newtonMetresPerMm": 40.0,
+    "degreesPerMm": 5.0,
+    "meanTorqueNm": 180.0,
+    "crankSpeedRadS": 157.07963267948966,
+    "coefficientOfFluctuationOfSpeed": 0.02,
+    "cycleSpanRad": 12.566370614359172
+   },
+   "expected": {
+    "runningTotalsMm2": {
+     "value": [
+      0.0,
+      90.0,
+      -60.0,
+      660.0,
+      180.0,
+      0.0
+     ],
+     "unit": "mm2",
+     "line": "d05:L325",
+     "atol": 6.6e-07,
+     "rtol": 1e-09
+    },
+    "closesToMm2": {
+     "value": 0.0,
+     "unit": "mm2",
+     "line": "d05:L326",
+     "atol": 7.2e-07,
+     "rtol": 1e-09
+    },
+    "joulesPerMm2": {
+     "value": 3.49065850398866,
+     "unit": "J",
+     "line": "d05:L328",
+     "atol": 3.49066e-09,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 2513.27412287183,
+     "unit": "J",
+     "line": "d05:L329",
+     "atol": 2.51327e-06,
+     "rtol": 1e-09
+    },
+    "netWorkPerCycleJ": {
+     "value": 2261.94671058465,
+     "unit": "J",
+     "line": "d05:L330",
+     "atol": 2.26195e-06,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.11111111111111,
+     "unit": "-",
+     "line": "d05:L331",
+     "atol": 1.11111e-09,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 28274.3338823081,
+     "unit": "W",
+     "line": "d05:L332",
+     "atol": 2.82743e-05,
+     "rtol": 1e-09
+    },
+    "inertiaKgM2": {
+     "value": 5.09295817894065,
+     "unit": "kg m2",
+     "line": "d05:L335",
+     "atol": 5.09296e-09,
+     "rtol": 1e-09
+    },
+    "speedBandRadS": {
+     "value": [
+      155.508836,
+      158.650429
+     ],
+     "unit": "rad/s",
+     "line": "d05:L336",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "slipDegreesLeftIn": {
+     "value": 144000.0,
+     "unit": "N m deg",
+     "line": "d05:L337",
+     "atol": 0.000144,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L325 to L337"
+  },
+  {
+   "id": "D05-F16",
+   "name": "P102: steady loads over a 90 mm stroke",
+   "model": "d05-four-stroke-torque (stroke-work step)",
+   "inputsSI": {
+    "gasLoadsTowardShaftN": [
+     -200.0,
+     2400.0,
+     9000.0,
+     400.0
+    ],
+    "strokeM": 0.09
+   },
+   "expected": {
+    "strokeWorksJ": [
+     {
+      "value": -18.0,
+      "unit": "J",
+      "line": "d05:L343",
+      "atol": 1.8e-08,
+      "rtol": 1e-09
+     },
+     {
+      "value": -216.0,
+      "unit": "J",
+      "line": "d05:L344",
+      "atol": 2.16e-07,
+      "rtol": 1e-09
+     },
+     {
+      "value": 810.0,
+      "unit": "J",
+      "line": "d05:L345",
+      "atol": 8.1e-07,
+      "rtol": 1e-09
+     },
+     {
+      "value": -36.0,
+      "unit": "J",
+      "line": "d05:L346",
+      "atol": 3.6e-08,
+      "rtol": 1e-09
+     }
+    ],
+    "slipCrankRadiusForStrokeJ": {
+     "value": 405.0,
+     "unit": "J",
+     "line": "d05:L347",
+     "atol": 4.05e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L343 to L347"
+  },
+  {
+   "id": "D05-F17",
+   "name": "P103, P104, P107, P108: works -25, -180, +950, -45 J",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -25.0,
+     -180.0,
+     950.0,
+     -45.0
+    ],
+    "crankSpeedRadS": 251.32741228718345,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 700.0,
+     "unit": "J",
+     "line": "d05:L358",
+     "atol": 7e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 55.7042300821634,
+     "unit": "N m",
+     "line": "d05:L359",
+     "atol": 5.57042e-08,
+     "rtol": 1e-09
+    },
+    "strokePeakTorquesNm": {
+     "value": [
+      -15.915494,
+      -114.591559,
+      604.788784,
+      -28.64789
+     ],
+     "unit": "N m",
+     "line": "d05:L360",
+     "atol": 6.04789e-07,
+     "rtol": 1e-09
+    },
+    "powerW": {
+     "value": 14000.0,
+     "unit": "W",
+     "line": "d05:L361",
+     "atol": 1.4e-05,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyJ": {
+     "value": -559.029605,
+     "unit": "J",
+     "line": "d05:L362",
+     "atol": 5.5903e-07,
+     "rtol": 1e-09
+    },
+    "lowestStoredEnergyAngleRad": {
+     "value": 6.427864375523656,
+     "unit": "rad",
+     "line": "d05:L362",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyJ": {
+     "value": 224.029605,
+     "unit": "J",
+     "line": "d05:L363",
+     "atol": 2.2403e-07,
+     "rtol": 1e-09
+    },
+    "highestStoredEnergyAngleRad": {
+     "value": 9.28009889242531,
+     "unit": "rad",
+     "line": "d05:L363",
+     "atol": 8.72665e-07,
+     "rtol": 1e-09
+    },
+    "fluctuationJ": {
+     "value": 783.059210526316,
+     "unit": "J",
+     "line": "d05:L364",
+     "atol": 7.83059e-07,
+     "rtol": 1e-09
+    },
+    "coefficientOfFluctuationOfEnergy": {
+     "value": 1.118656,
+     "unit": "-",
+     "line": "d05:L365",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "slipMeanTorqueTwoPiNm": {
+     "value": 111.408460164327,
+     "unit": "N m",
+     "line": "d05:L366",
+     "atol": 1.11408e-07,
+     "rtol": 1e-09
+    },
+    "peakOverMean": {
+     "value": 10.8571428571429,
+     "unit": "-",
+     "line": "d05:L367",
+     "atol": 1.08571e-08,
+     "rtol": 1e-09
+    },
+    "shareTakenBackByOtherStrokes": {
+     "value": 0.263157894736842,
+     "unit": "-",
+     "line": "d05:L368",
+     "atol": 2.63158e-10,
+     "rtol": 1e-09
+    },
+    "inertia2pctKgM2": {
+     "value": 0.619847547441882,
+     "unit": "kg m2",
+     "line": "d05:L370",
+     "atol": 6.19848e-10,
+     "rtol": 1e-09
+    },
+    "speedBandRadS": {
+     "value": [
+      248.814138,
+      253.840686
+     ],
+     "unit": "rad/s",
+     "line": "d05:L371",
+     "atol": 5e-07,
+     "rtol": 1e-09
+    },
+    "slipInertiaPlusMinusKgM2": {
+     "value": 0.309923773720941,
+     "unit": "kg m2",
+     "line": "d05:L372",
+     "atol": 3.09924e-10,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L357 to L372"
+  },
+  {
+   "id": "D05-F18",
+   "name": "P105: 780 J per cycle at 1800 rev/min",
+   "model": "hand relation",
+   "inputsSI": {
+    "netWorkPerCycleJ": 780.0,
+    "crankSpeedRadS": 188.49555921538757
+   },
+   "expected": {
+    "powerW": {
+     "value": 11700.0,
+     "unit": "W",
+     "line": "d05:L375",
+     "atol": 1.17e-05,
+     "rtol": 1e-09
+    },
+    "slipPowerRevolutionsW": {
+     "value": 23400.0,
+     "unit": "W",
+     "line": "d05:L376",
+     "atol": 2.34e-05,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L375, L376"
+  },
+  {
+   "id": "D05-F19",
+   "name": "P106: 18 kW at 3000 rev/min",
+   "model": "hand relation",
+   "inputsSI": {
+    "powerW": 18000.0,
+    "crankSpeedRadS": 314.1592653589793
+   },
+   "expected": {
+    "netWorkPerCycleJ": {
+     "value": 720.0,
+     "unit": "J",
+     "line": "d05:L378",
+     "atol": 7.2e-07,
+     "rtol": 1e-09
+    },
+    "meanTorqueNm": {
+     "value": 57.2957795130823,
+     "unit": "N m",
+     "line": "d05:L379",
+     "atol": 5.72958e-08,
+     "rtol": 1e-09
+    },
+    "slipWorkPerRevolutionJ": {
+     "value": 360.0,
+     "unit": "J",
+     "line": "d05:L381",
+     "atol": 3.6e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L377 to L381"
+  },
+  {
+   "id": "D05-F20",
+   "name": "The preset curve handed to D04",
+   "model": "d05-four-stroke-torque",
+   "inputsSI": {
+    "strokeWorksJ": [
+     -30.0,
+     -220.0,
+     1050.0,
+     -50.0
+    ],
+    "crankSpeedRadS": 157.07963267948966,
+    "shape": {
+     "kind": "triangle"
+    }
+   },
+   "expected": {
+    "cycleSpanRad": {
+     "value": 12.5663706143592,
+     "unit": "rad",
+     "line": "d05:L386",
+     "atol": 1.25664e-08,
+     "rtol": 1e-09
+    },
+    "startsWith": {
+     "value": "suction",
+     "line": "d05:L387",
+     "compare": "exact"
+    },
+    "workingStrokeStartsRad": {
+     "value": 6.283185307179586,
+     "unit": "rad",
+     "line": "d05:L388",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "vertexAnglesRad": {
+     "value": [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793,
+      4.71238898038469,
+      6.283185307179586,
+      7.853981633974483,
+      9.42477796076938,
+      10.995574287564276,
+      12.566370614359172
+     ],
+     "unit": "rad",
+     "line": "d05:L389",
+     "atol": 1.25664e-08,
+     "rtol": 1e-09
+    },
+    "vertexTorquesNm": {
+     "value": [
+      0.0,
+      -19.098593,
+      0.0,
+      -140.05635,
+      0.0,
+      668.450761,
+      0.0,
+      -31.830989,
+      0.0
+     ],
+     "unit": "N m",
+     "line": "d05:L389",
+     "atol": 6.68451e-07,
+     "rtol": 1e-09
+    },
+    "twoCylinders360ApartWorkPerCycleJ": {
+     "value": 1500.0,
+     "unit": "J",
+     "line": "d05:L391",
+     "atol": 1.5e-06,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "d05:L386 to L391"
+  }
+ ]
+}
