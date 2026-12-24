@@ -12,7 +12,7 @@ Wherever possible each quantity is found twice, by methods that do not share a f
   F07  vector moment balance on the lever         against  lever formulas; summed element friction for the band
   F08  bisection on the chord, finite differences against  closed-form pitch radius and chain speed
 Run:  py -3.11 -B ch05_reference.py > ch05_reference_output.txt      (python3 -B on other systems)
-The last block prints the largest disagreement between the two methods for each quantity.
+A summary block prints the largest disagreement per quantity; corrections of 24 December 2026 follow it.
 Convention F-xy-ccw-v1: x right, y up, counter-clockwise positive, SI units, g = 9.81 m/s2.
 """
 import math
