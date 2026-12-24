@@ -1216,6 +1216,123 @@ def audit_repair(FX, K):
     fx.sort(key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f["id"])])
 
 
+def written_values(FX):
+    """Section 16 (runtime wave 2): slip answers and quoted values of the written sections that no fixture
+    holds. Each is worked out here without the application model and stored in the "written" block of
+    draft/fixtures.json. Appended at the end so that no earlier line moves."""
+    header("16. Runtime wave 2: numbers of the written sections that no fixture holds")
+    written = {}
+
+    def put(key, value, unit=""):
+        line(f"  {key}", value, unit)
+        written[key] = {"value": value, "unit": unit, "line": f"d02:L{len(OUT)}"}
+
+    def T1(t):
+        return 1000.0 + 400.0 * math.sin(2 * t) - 150.0 * math.cos(4 * t)
+
+    def pieces(verts):
+        return [0.5 * (y0 + y1) * (a1 - a0) * DEG for (a0, y0), (a1, y1) in zip(verts, verts[1:])]
+
+    def mean_of(verts):
+        return sum(y for _, y in verts) / len(verts)
+
+    t_hi, v_hi = search_max(T1, 0.0, math.pi / 2, 900)
+    t_lo, v_lo = search_max(lambda t: -T1(t), 0.0, TWO_PI, 3600)
+    put("f1TorqueMax", v_hi, "N m")
+    put("f1TorqueMaxDeg", float(round(t_hi / DEG, 4)), "deg")
+    put("f1TorqueMin", -v_lo, "N m")
+    put("f1TorqueMinDeg", t_lo / DEG % 180.0, "deg")
+    put("f1AboveMean", v_hi - 1000.0, "N m")
+    put("f1BelowMean", 1000.0 + v_lo, "N m")
+    put("rad30", 30 * DEG, "rad")
+    put("rad60", 60 * DEG, "rad")
+    put("rad90", 90 * DEG, "rad")
+    put("c1Triangle", 0.5 * 900 * 60 * DEG, "J")
+    put("c1QuickWork", 100 * TWO_PI, "J")
+    put("c1QuickDegrees", 100.0 * 360.0)
+    put("c2SecondWork", 200.0 * 2 * TWO_PI, "J")
+    put("c2SecondMean", 200.0, "N m")
+    put("c2SecondOneTurn", 200.0 * 2 * TWO_PI / TWO_PI, "N m")
+    put("fourPi", 2 * TWO_PI, "rad")
+    put("c2QuickWork", 160.0 * 2 * TWO_PI, "J")
+    put("c2QuickMean", 160.0, "N m")
+    put("c2QuickOneTurn", 160.0 * 2 * TWO_PI / TWO_PI, "N m")
+    put("c2QuickFourTurns", 160.0 * 2 * TWO_PI / (4 * TWO_PI), "N m")
+    put("c4Crossing", 80.0 * 100.0 / (100.0 + 300.0), "deg")
+    put("c4TouchEnergy", P([(0, 0.0), (45, 400.0), (90, 0.0)]).W(math.pi / 2), "J")
+    put("c5QuickSigns", 350.0 + (-50.0), "J")
+    put("c5QuickSwing", 350.0 - (-50.0), "J")
+    put("c6Degrees", 490.0 * 400.0 * 5.0)
+    put("degreesPerRadian", 1.0 / DEG)
+    put("c6Quick", 200.0 * 3.0 * DEG, "J")
+    put("c6QuickDegrees", 200.0 * 3.0)
+    put("c7NoLoadSwing", simpson(lambda t: 140.0 * math.sin(2 * t), 0.0, math.pi / 2, 1800), "J")
+    put("a001TorqueAt0", T1(0.0), "N m")
+    put("a001EnergyAt45", simpson(lambda t: T1(t) - 1000.0, 0.0, math.pi / 4, 3600), "J")
+
+    v3 = [(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)]
+    for i, value in enumerate(pieces(v3), 1):
+        put(f"p001Piece{i}", value, "J")
+    put("p001Degrees", sum(0.5 * (y0 + y1) * (a1 - a0) for (a0, y0), (a1, y1) in zip(v3, v3[1:])))
+    v11 = [(0, 200), (90, 1100), (180, 200), (270, -300), (360, 200)]
+    put("p002PieceUp", pieces(v11)[0], "J")
+    put("p002PieceDown", pieces(v11)[2], "J")
+    put("p002SlipDegrees", sum(pieces(v11)) / DEG)
+    put("p002SlipAreasAdded", sum(abs(x) for x in pieces(v11)), "J")
+    put("p002SlipAverage", mean_of(v11), "N m")
+    put("p002SlipZeroDown", 180.0 + 90.0 * 200.0 / 500.0, "deg")
+    put("p002SlipZeroUp", 270.0 + 90.0 * 300.0 / 500.0, "deg")
+    v28 = [(0, 100), (180, 1300), (360, 100), (540, -500), (720, 100)]
+    put("p011PieceUp", pieces(v28)[0], "J")
+    put("p011PieceDown", pieces(v28)[2], "J")
+    put("p011SlipOneTurn", sum(pieces(v28)) / TWO_PI, "N m")
+    put("p011SlipAverage", mean_of(v28), "N m")
+    put("p004SlipSine", math.asin(1.0 / 3.0) / DEG, "deg")
+    s5 = (-400.0 + math.sqrt(400.0 ** 2 + 4 * 300.0 * 150.0)) / 600.0
+    put("p005Sine", s5)
+    put("p005TwoThetaA", math.asin(s5) / DEG, "deg")
+    put("p005TwoThetaB", 180.0 - math.asin(s5) / DEG, "deg")
+    put("p006Sine", (-250.0 + math.sqrt(250.0 ** 2 + 4 * 200.0 * 100.0)) / 400.0)
+    put("p006SlipSineAlone", simpson(lambda t: 250.0 * math.sin(t), 0.0, math.pi, 3600), "J")
+    dE6 = byid(FX, "D02-F13", "fluctuationOfEnergyJ")
+    put("p006SlipOverMean", dE6 / 600.0)
+    j8 = 250.0 * 4.0 * DEG
+    put("p008SlipDegrees", 410.0 * 250.0 * 4.0)
+    put("p008SlipHighestOnly", 330.0 * j8, "J")
+    put("p008SlipPositiveAreas", (180.0 + 410.0 + 90.0) * j8, "J")
+    put("p009LoadWork", 1600.0 * TWO_PI, "J")
+    put("p009Excess", 1600.0 - 1000.0, "N m")
+    put("p101SlipHalfTurn", simpson(lambda t: 450.0 + 180.0 * math.sin(t) + 90.0 * math.cos(2 * t), 0.0, math.pi, 3600), "J")
+    put("p101SlipDegrees", 450.0 * 360.0)
+    put("p101SlipOverPi", 450.0 * TWO_PI / math.pi, "N m")
+    v29 = [(0, 0), (180, 2200), (360, 0), (540, -480), (720, 0)]
+    put("p102TriangleUp", 0.5 * 2200.0 * TWO_PI, "J")
+    put("p102TriangleDown", 0.5 * -480.0 * TWO_PI, "J")
+    put("p102SlipOneTurn", sum(pieces(v29)) / TWO_PI, "N m")
+    put("p102SlipAverage", mean_of(v29), "N m")
+    put("p103TorqueMaxDeg", float(round(search_max(lambda t: 900.0 + 240.0 * math.sin(2 * t), 0.0, math.pi / 2, 900)[0] / DEG, 4)), "deg")
+    v18 = [(0, 300), (90, 900), (180, 300), (270, 0), (360, 300)]
+    put("p104PieceUp", pieces(v18)[0], "J")
+    put("p104PieceDown", pieces(v18)[2], "J")
+    mean18 = sum(pieces(v18)) / TWO_PI
+    put("p104NetAtStart", v18[0][1] - mean18, "N m")
+    put("p104NetAtPeak", v18[1][1] - mean18, "N m")
+    put("p104NetAtBottom", v18[3][1] - mean18, "N m")
+    put("p104TriangleWidth", 78.75 * DEG, "rad")
+    put("p104Triangle", 0.5 * (900.0 - mean18) * 78.75 * DEG, "J")
+    put("p105SlipDegrees", 1200.0 / DEG)
+    put("p105SlipHalfTurn", 600.0)
+    put("p105SlipOverMean", 1200.0 / 1800.0)
+    put("p106SlipDegrees", 380.0 * 500.0 * 6.0)
+    put("p106SlipOneArea", 310.0 * 500.0 * 6.0 * DEG, "J")
+    put("p107MaxTorque", search_max(lambda t: 800.0 + 200.0 * math.sin(2 * t), 0.0, math.pi / 2, 900)[1], "N m")
+    FX["written"] = written
+
+
+def byid(FX, fid, key):
+    return next(f for f in FX["fixtures"] if f["id"] == fid)["expected"][key]["value"]
+
+
 def main():
     emit("D02 Turning moment and energy: independent reference (DRAFT, newly authored numbers)")
     emit("Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles in rad (deg shown).")
@@ -1570,6 +1687,7 @@ def main():
     FX = revision_03(KEPT, L5, L8)
     phase_b()
     audit_repair(FX, KEPT)
+    written_values(FX)
     emit("END")
     return FX
 
