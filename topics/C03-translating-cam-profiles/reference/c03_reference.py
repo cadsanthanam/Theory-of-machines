@@ -1340,6 +1340,60 @@ def block_lesson_numbers():
         assert ok
 
 
+def block_audit_repairs():
+    """Revision 0.3, after the manuscript audit: the hold-off on the drawn curve of C03-P007 over its whole
+    range, and the working for a roller's touching point (C03-P001 step 6, C03-P009)."""
+    print(SEP)
+    print("14. Audit repairs (revision 0.3): the drawn curve of C03-P007; a roller's touching point in two sets of axes")
+    p7 = Program(25, 90, 30, 90, 150, "simple-harmonic", "simple-harmonic")
+    c = Cam(p7, "flat-face", 20)
+    poly = c.polygon(14400)
+    held = lambda deg: mm(c.drop(poly, deg * DEG) - c.trace_height(deg * DEG))
+    # On the first half of the drawing the face rests on the point the curve reaches at 90 deg, 45 mm from O,
+    # so it is held off by 45 sin th - (20 + 25 sin^2 th), which is positive for 0.8 < sin th < 1.
+    start = math.degrees(math.asin(0.8))
+    peak_at = math.degrees(math.asin(0.9))
+    peak = 45.0 * 0.9 - (20.0 + 25.0 * 0.9 ** 2)
+    # Past 90 deg it rests on the cusp point of the curve (profile radius 0, u = acos(-13/15)/pi) until that
+    # point, too, drops below the wait height of 45 mm.
+    cusp = 90.0 * math.acos(-13.0 / 15.0) / math.pi
+    x, y = c.A(cusp * DEG)["profile_c"]
+    ax, ay = mm(x), mm(y)
+    reach = math.hypot(ax, ay)
+    lean = math.degrees(math.atan2(-ay, ax))
+    end = lean + 180.0 - math.degrees(math.asin(45.0 / reach))
+    print("  C03-P007 cusp of the drawn curve at %s deg: point (%s, %s) mm, %s mm from O" % (g(cusp), g(ax), g(ay), g(reach)))
+    print("  held off from %s deg (sin = 0.8) to %s deg, and, mirrored, from %s to %s deg" %
+          (g(start), g(end), g(210.0 - end), g(210.0 - start)))
+    print("  largest hold-off %s mm at %s deg (sin = 0.9), and at %s deg" % (g(peak), g(peak_at), g(210.0 - peak_at)))
+    for d in (start - 0.5, start + 0.5, peak_at, 90.0, end - 0.5, end + 0.5, 105.0, 210.0 - peak_at):
+        print("    drop test at %-20s deg: held off %s mm" % (g(d), g(held(d) if abs(held(d)) > 1e-9 else 0.0)))
+    assert abs(held(peak_at) - peak) < 1e-6 and held(start - 0.5) < 1e-9 < held(start + 0.5)
+    assert held(end + 0.5) < 1e-9 < held(end - 0.5)
+    assert max(held(i / 10.0) for i in range(3600)) <= peak + 1e-6
+    print("  wait angles of C03-A003 with the line 5 mm off: low wait %s deg, high wait %s deg" %
+          (g(math.degrees(math.asin(5.0 / 40.0))), g(math.degrees(math.atan(5.0 / (math.sqrt(40.0 ** 2 - 5.0 ** 2) + 20.0))))))
+    for label, rb, rr, th, s, s1 in (("C03-P001 step 6", 30.0, 10.0, 30.0, None, None),
+                                     ("C03-P009", 35.0, 10.0, 40.0, 8.0, 20.0)):
+        if s is None:
+            q = Cam(chapter_program(), "roller", rb, rr, 0).A(th * DEG)
+            s, s1 = mm(q["s"]), mm(q["s1"])
+            assert abs(mm(q["profile_c"][0]) - 18.69) < 0.01 and abs(mm(q["profile_c"][1]) - 27.57) < 0.01
+        h = rb + rr + s
+        length = math.hypot(s1, h)
+        ux, uy = s1 / length, -h / length
+        fx, fy = rr * ux, h + rr * uy
+        a = th * DEG
+        cx, cy = fx * math.cos(a) + fy * math.sin(a), -fx * math.sin(a) + fy * math.cos(a)
+        print("  [%s] base %s, roller %s, in line; at %s deg s = %s mm, s' = %s mm/rad" %
+              (label, g(rb), g(rr), g(th), g(s), g(s1)))
+        print("    fixed axes: trace point (0, %s); the normal passes through (%s, 0), %s mm away; unit (%s, %s)" %
+              (g(h), g(s1), g(length), g(ux), g(uy)))
+        print("    touching point, fixed axes (%s, %s) mm; in the cam's axes (%s, %s) mm; %s mm from O; pressure angle %s deg" %
+              (g(fx), g(fy), g(cx), g(cy), g(math.hypot(fx, fy)), g(math.degrees(math.atan2(s1, h)))))
+    print("  C03-P009 straight in along the line instead: %s mm (rejected by the answer rule)" % g(43.0))
+
+
 def main():
     sys.stdout.reconfigure(newline="\n")
     print("C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, angles in degrees, unless "
@@ -1357,6 +1411,7 @@ def main():
     block_pitch_curvature()
     block_profile_table()
     block_lesson_numbers()
+    block_audit_repairs()
 
 
 if __name__ == "__main__":

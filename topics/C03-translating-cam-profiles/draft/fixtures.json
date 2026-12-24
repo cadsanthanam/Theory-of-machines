@@ -8,7 +8,7 @@
   {
    "id": "C03-F0",
    "title": "Starter hand-check: knife edge, base 30 mm, on each dwell",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -53,12 +53,13 @@
    },
    "source": [
     "c03 L4-L5"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F1",
    "title": "Preset station table",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -272,12 +273,13 @@
    },
    "source": [
     "c03 L10-L25"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F2",
    "title": "Preset largest pressure angle on each stroke",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -335,12 +337,13 @@
    },
    "source": [
     "c03 L26-L27"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F3",
    "title": "Preset at 30 degrees: the cam is not the pitch curve moved along the radius",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -388,12 +391,13 @@
    },
    "source": [
     "c03 L28"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F4",
    "title": "Knife edge in line, base 30 mm",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -450,12 +454,13 @@
    },
    "source": [
     "c03 L32-L33"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F5",
    "title": "Knife edge base 40 and roller 30 + 10 share one pitch curve",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -499,12 +504,13 @@
    },
    "source": [
     "c03 L34"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F6",
    "title": "Flat face base 30, station table",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -667,12 +673,13 @@
    },
    "source": [
     "c03 L36-L48"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F7",
    "title": "Flat face base 30, extremes and verdict",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -723,12 +730,13 @@
    },
    "source": [
     "c03 L49-L52"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F8",
    "title": "Flat face with the line 7 mm to the right",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -774,12 +782,13 @@
    },
    "source": [
     "c03 L53-L54"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F9",
    "title": "The follower line moved 10 mm left to 10 mm right",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -918,12 +927,13 @@
    },
    "source": [
     "c03 L58-L62"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F10",
    "title": "C03-P005: line 5 mm right",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -1121,12 +1131,13 @@
    },
    "source": [
     "c03 L61-L81"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F11",
    "title": "C03-P003",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.03,
      "laws": [
@@ -1322,12 +1333,13 @@
    },
    "source": [
     "c03 L84-L101"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F12",
    "title": "C03-P004: knife edge with a uniform-velocity rise",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.025,
      "laws": [
@@ -1522,12 +1534,13 @@
    },
    "source": [
     "c03 L102-L119"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F13",
    "title": "C03-P006: flat face base 35",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.016,
      "laws": [
@@ -1578,12 +1591,13 @@
    },
    "source": [
     "c03 L120-L137"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F14",
    "title": "C03-P007: flat face base 20, then 26",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.025,
      "laws": [
@@ -1644,7 +1658,13 @@
      "120": 8.428300593504162e-05,
      "125": 2.7615131715993946e-05,
      "130": 7.019112572550362e-05
-    }
+    },
+    "heldOffFrom": 0.9272952180016123,
+    "heldOffTo": 1.6539463462531192,
+    "mirroredFrom": 2.0112450829349733,
+    "mirroredTo": 2.73789621118648,
+    "largestHeldOff": 0.00025,
+    "largestAt": 1.1197695149986342
    },
    "tolerance": {
     "rtol": 1e-09,
@@ -1652,13 +1672,15 @@
     "atolAngle_rad": 1e-09
    },
    "source": [
-    "c03 L138-L163"
-   ]
+    "c03 L138-L163",
+    "c03 L427-L437"
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F15",
    "title": "C03-P008: flat face base 25",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.012,
      "laws": [
@@ -1720,12 +1742,13 @@
    },
    "source": [
     "c03 L164-L195"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F16",
    "title": "Flat face base 30 follows, base 20 comes to a point",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -1772,12 +1795,13 @@
    },
    "source": [
     "c03 L198-L203"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F17",
    "title": "Flat face base 15 turns back",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -1834,12 +1858,13 @@
    },
    "source": [
     "c03 L204-L207"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F18",
    "title": "Flat face base 19.999 and 20.001 mm",
-   "inputsSI": {
+   "inputs": {
     "program": "chapter",
     "baseRadius": [
      0.019999,
@@ -1863,12 +1888,13 @@
    },
    "source": [
     "c03 L208-L209"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F19",
    "title": "Roller with the return in 30 degrees, rollers of 10 and 8 mm",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -1931,12 +1957,13 @@
    },
    "source": [
     "c03 L210-L216"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F20",
    "title": "Flat face on the design-brief cam",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -1989,12 +2016,13 @@
    },
    "source": [
     "c03 L217-L219"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F21",
    "title": "C03-P101",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.024,
      "laws": [
@@ -2043,12 +2071,13 @@
    },
    "source": [
     "c03 L222-L225"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F22",
    "title": "C03-P102",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -2095,12 +2124,13 @@
    },
    "source": [
     "c03 L226-L228"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F23",
    "title": "C03-P103",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.018000000000000002,
      "laws": [
@@ -2151,12 +2181,13 @@
    },
    "source": [
     "c03 L229-L231"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F24",
    "title": "C03-P104",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.018000000000000002,
      "laws": [
@@ -2204,12 +2235,13 @@
    },
    "source": [
     "c03 L232-L234"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F25",
    "title": "C03-P105",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.015,
      "laws": [
@@ -2269,12 +2301,13 @@
    },
    "source": [
     "c03 L235-L239"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F26",
    "title": "C03-P106",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.015,
      "laws": [
@@ -2323,12 +2356,13 @@
    },
    "source": [
     "c03 L240-L247"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F27",
    "title": "C03-P107",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.022,
      "laws": [
@@ -2385,12 +2419,13 @@
    },
    "source": [
     "c03 L248-L258"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F28",
    "title": "C03-P108",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.018000000000000002,
      "laws": [
@@ -2443,12 +2478,13 @@
    },
    "source": [
     "c03 L259-L263"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F29",
    "title": "Roller cam is one roller radius from the pitch curve at every degree",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -2493,12 +2529,13 @@
    },
    "source": [
     "c03 L267"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F30",
    "title": "Seam: the profile at 0 and 360 degrees",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -2554,12 +2591,13 @@
    },
    "source": [
     "c03 L268"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F31",
    "title": "Dwell pressure angle with the line 5 mm either side",
-   "inputsSI": {
+   "inputs": {
     "program": "chapter",
     "offset": [
      0.005,
@@ -2579,12 +2617,13 @@
    },
    "source": [
     "c03 L269-L270"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F32",
    "title": "Preset joins: travel rate on each side",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -2644,12 +2683,13 @@
    },
    "source": [
     "c03 L271-L274"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F33",
    "title": "Flat face base 30 joins: cam radius on each side",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -2708,12 +2748,13 @@
    },
    "source": [
     "c03 L275-L278"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F34",
    "title": "Invalid and boundary inputs",
-   "inputsSI": {
+   "inputs": {
     "cases": 17
    },
    "expected": {
@@ -2960,12 +3001,13 @@
    },
    "source": [
     "c03 L281-L297"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C03-F35",
    "title": "Domain extremes",
-   "inputsSI": {
+   "inputs": {
     "slow": "lift 100, rise 10 SHM, return 340 CYC, knife base 5, line 4.9 right",
     "fast": "lift 1, rise 340 CYC, return 10 P345, roller base 200, roller 100"
    },
@@ -2981,12 +3023,13 @@
    },
    "source": [
     "c03 L298-L300"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F36",
    "title": "Drawing chord error of the preset roller cam at 1 degree",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -3031,12 +3074,13 @@
    },
    "source": [
     "c03 L55"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F37",
    "title": "Frame: inversion and start height",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -3081,12 +3125,13 @@
    },
    "source": [
     "c03 L6-L7"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F38",
    "title": "Two-method agreement and chapter digits",
-   "inputsSI": {},
+   "inputs": {},
    "expected": {
     "chapterValuesMatched": 249,
     "chapterValuesChecked": 249
@@ -3098,12 +3143,13 @@
    },
    "source": [
     "c03 L302-L317"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F39",
    "title": "Smallest convex radius of the pitch curve",
-   "inputsSI": {
+   "inputs": {
     "cases": "see c03 L318 to L355"
    },
    "expected": {
@@ -3135,12 +3181,13 @@
    },
    "source": [
     "c03 L318-L355"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C03-F40",
    "title": "Preset roller cam at every whole degree, cam frame",
-   "inputsSI": {
+   "inputs": {
     "program": {
      "lift": 0.02,
      "laws": [
@@ -4626,7 +4673,41 @@
    },
    "source": [
     "c03 L357-L416"
-   ]
+   ],
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C03-F41",
+   "title": "C03-P009: a roller's touching point in fixed and in cam axes",
+   "inputs": {
+    "baseRadius": 0.035,
+    "rollerRadius": 0.01,
+    "offset": 0.0,
+    "camAngle": 0.6981317007977318,
+    "s": 0.008,
+    "slopePerRad": 0.02
+   },
+   "expected": {
+    "traceHeight": 0.053,
+    "touchingPointFixed": [
+     0.0035305725243424237,
+     0.043643982810492574
+    ],
+    "touchingPointCam": [
+     0.030758386851257986,
+     0.031163822233810996
+    ],
+    "distanceFromCentre": 0.04378655247804071
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": [
+    "c03 L442-L445"
+   ],
+   "checkedOnCitedLines": true
   }
  ]
 }

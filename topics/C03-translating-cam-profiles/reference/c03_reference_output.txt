@@ -422,3 +422,24 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
   C03-P107 (c) twice the larger side                             slip 63.02535746439056, answer 49.512678732195276, rejected: yes
   C03-P108 (a) without the displacement                          slip -56.0, answer -38.0, rejected: yes
   C03-P108 (a) with the sign of s'' lost                         slip 124.0, answer -38.0, rejected: yes
+====================================================================================================
+14. Audit repairs (revision 0.3): the drawn curve of C03-P007; a roller's touching point in two sets of axes
+  C03-P007 cusp of the drawn curve at 75.03678256669288 deg: point (45.08428321036715, -0.8606629658238721) mm, 45.09249752822895 mm from O
+  held off from 53.13010235415599 deg (sin = 0.8) to 94.76414518138672 deg, and, mirrored, from 115.23585481861328 to 156.86989764584402 deg
+  largest hold-off 0.25 mm at 64.15806723683288 deg (sin = 0.9), and at 145.8419327631671 deg
+    drop test at 52.63010235415599    deg: held off -8.974922194315837e-08 mm
+    drop test at 53.63010235415599    deg: held off 0.025349878471490894 mm
+    drop test at 64.15806723683288    deg: held off 0.24999999999999328 mm
+    drop test at 90.0                 deg: held off 0.08428300593504162 mm
+    drop test at 94.26414518138672    deg: held off 0.02347761527313197 mm
+    drop test at 95.26414518138672    deg: held off -8.075741186885921e-07 mm
+    drop test at 105.0                deg: held off 0.0 mm
+    drop test at 145.8419327631671    deg: held off 0.24999999999999328 mm
+  wait angles of C03-A003 with the line 5 mm off: low wait 7.180755781458282 deg, high wait 4.788564797660561 deg
+  [C03-P001 step 6] base 30.0, roller 10.0, in line; at 30.0 deg s = 2.9289321881345245 mm, s' = 10.606601717798213 mm/rad
+    fixed axes: trace point (0, 42.928932188134524); the normal passes through (10.606601717798213, 0), 44.21982834445937 mm away; unit (0.23986076190020292, -0.9708073006012337)
+    touching point, fixed axes (2.3986076190020293, 33.22085918212219) mm; in the cam's axes (18.687684722827754, 27.570804177762334) mm; 33.307338580383856 mm from O; pressure angle 13.878322566115497 deg
+  [C03-P009] base 35.0, roller 10.0, in line; at 40.0 deg s = 8.0 mm, s' = 20.0 mm/rad
+    fixed axes: trace point (0, 53.0); the normal passes through (20.0, 0), 56.64803615307419 mm away; unit (0.35305725243424235, -0.9356017189507422)
+    touching point, fixed axes (3.5305725243424235, 43.643982810492574) mm; in the cam's axes (30.75838685125799, 31.163822233810993) mm; 43.78655247804071 mm from O; pressure angle 20.67442476087389 deg
+  C03-P009 straight in along the line instead: 43.0 mm (rejected by the answer rule)

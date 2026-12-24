@@ -115,9 +115,10 @@ def build(LINES):
         missing = [v for v in numbers(expected) if abs(v) >= 1e-12 and not printed(v, pool)] if check else []
         if not check:
             unchecked.append("C03-F%d" % n)
-        F.append(({"id": "C03-F%d" % n, "title": title, "inputsSI": inp, "expected": expected,
+        F.append(({"id": "C03-F%d" % n, "title": title, "inputs": inp, "expected": expected,
                    "tolerance": EXACT,
-                   "source": ["c03 L%d" % a if a == b else "c03 L%d-L%d" % (a, b) for a, b in lines]}, missing))
+                   "source": ["c03 L%d" % a if a == b else "c03 L%d-L%d" % (a, b) for a, b in lines],
+                   "checkedOnCitedLines": check}, missing))
 
     P, C = ref.Program, ref.Cam
     chap = ref.chapter_program()
@@ -187,9 +188,15 @@ def build(LINES):
     c7, c7b = C(p7, "flat-face", 20), C(p7, "flat-face", 26)
     lq7 = c7.least_s_plus_s2()
     drop7 = ref.hold_off(c7, (80, 85, 90, 105, 120, 125, 130))
+    cusp = 90.0 * math.acos(-13.0 / 15.0) / math.pi
+    x7, y7 = c7.A(cusp * DEG)["profile_c"]
+    end7 = math.atan2(-y7, x7) + math.pi - math.asin(45 * MM / math.hypot(x7, y7))
     add(14, "C03-P007: flat face base 20, then 26", inputs(p7, "flat-face", 20),
         {"leastSPlusS2": lq7[0], "base20": turnback(c7), "base26": turnback(c7b),
-         "heldOff": {str(d): clean(x) for d, x in drop7}}, [(138, 163)])
+         "heldOff": {str(d): clean(x) for d, x in drop7},
+         "heldOffFrom": math.asin(0.8), "heldOffTo": end7, "mirroredFrom": 210 * DEG - end7,
+         "mirroredTo": 210 * DEG - math.asin(0.8), "largestHeldOff": (45 * 0.9 - (20 + 25 * 0.81)) * MM,
+         "largestAt": math.asin(0.9)}, [(138, 163), (427, 437)])
     p8 = P(12, 60, 60, 120, 120, UAR, SHM)
     c8 = C(p8, "flat-face", 25)
     drop8 = ref.hold_off(c8, (35, 45, 55))
@@ -335,6 +342,16 @@ def build(LINES):
     add(39, "Smallest convex radius of the pitch curve", {"cases": "see c03 L318 to L355"}, shape, [(318, 355)])
     add(40, "Preset roller cam at every whole degree, cam frame", inputs(chap, "roller", 30, 10),
         {"points": [pt(preset.A(d * DEG)["profile_c"]) for d in range(360)]}, [(357, 416)])
+    # C03-P009: a roller's touching point from s and s' (base 35, roller 10, in line, 40 deg).
+    h9, s9 = 53 * MM, 20 * MM
+    n9 = math.hypot(s9, h9)
+    fx, fy = 10 * MM * s9 / n9, h9 - 10 * MM * h9 / n9
+    a9 = 40 * DEG
+    add(41, "C03-P009: a roller's touching point in fixed and in cam axes",
+        {"baseRadius": 35 * MM, "rollerRadius": 10 * MM, "offset": 0.0, "camAngle": a9, "s": 8 * MM, "slopePerRad": s9},
+        {"traceHeight": h9, "touchingPointFixed": [fx, fy],
+         "touchingPointCam": [fx * math.cos(a9) + fy * math.sin(a9), -fx * math.sin(a9) + fy * math.cos(a9)],
+         "distanceFromCentre": math.hypot(fx, fy)}, [(442, 445)])
     return F, unchecked
 
 

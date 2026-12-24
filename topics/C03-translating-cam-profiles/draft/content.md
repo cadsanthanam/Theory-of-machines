@@ -39,7 +39,8 @@ A cam that lifts a pusher on a packaging line is cut from a drawing of its outli
 
 <!-- block: C03-SC kind: scope -->
 
-The follower moves up and down on a straight line. The cam turns anticlockwise. The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. A follower that swings on an arm is in *Oscillating roller cam*. Draft content, faculty review pending.
+The follower moves up and down on a straight line. The cam turns anticlockwise. The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. A follower that swings on an arm is in *Oscillating roller cam*.
+<!-- status: draft content, faculty review pending -->
 
 | Symbol | Meaning | Unit |
 |---|---|---|
@@ -66,7 +67,7 @@ The follower moves up and down on a straight line. The cam turns anticlockwise. 
 
 **Gist.** To find the cam, stop it and take the follower round it the other way.
 
-**Body.** Turning the cam anticlockwise under a fixed follower gives the same motion as keeping the cam still and carrying the follower round it clockwise. Every position of the follower is then drawn on one still cam.
+**Body.** Turning the cam anticlockwise under a fixed follower gives the same motion as keeping the cam still and carrying the follower round it clockwise. Every position of the follower is then drawn on one still cam. Each of these positions is called a station.
 
 **Figure brief.** The still cam with four follower positions drawn round it, 90° apart, and an arrow showing the clockwise direction.
 
@@ -132,7 +133,7 @@ The follower moves up and down on a straight line. The cam turns anticlockwise. 
 - **Roller.** Draw a roller circle at every point of the pitch curve. The cam is the curve that touches them all from inside. It touches each circle along the line at right angles to the pitch curve, so it is not the pitch curve moved straight in toward the centre.
 - **Flat face.** Draw the face at every station. The cam is the curve that touches every face line.
 
-**More.** The roller's touching point is one roller radius from the trace point, along the pitch curve's inward normal. A knife edge on a base circle of 40 mm and a roller of 10 mm on a base circle of 30 mm share one pitch curve. For the preset at 30°, the cam is 9.62 mm inside the roller's centre, measured from the cam centre, not 10 mm.
+**More.** The roller's touching point is one roller radius from the trace point, along the pitch curve's inward normal (the normal is the line at right angles to the curve there; inward means toward the cam). For a follower on a straight line, the normal at the trace point passes through a point that is s′ to the side of the cam centre, on the line through the centre at right angles to the follower's line. A knife edge on a base circle of 40 mm and a roller of 10 mm on a base circle of 30 mm share one pitch curve. For the preset at 30°, the cam is 9.62 mm inside the roller's centre, measured from the cam centre, not 10 mm.
 
 **Figure brief.** The three cams for one motion, side by side, each with its follower.
 
@@ -181,7 +182,7 @@ Moving the line to the right lowers the angle on the rise and raises it on the r
 
 **Gist.** A flat face touches the cam to one side of its centre line.
 
-**Body.** The touching point is as far to the side of the follower's line as the slope of the displacement diagram, s′. On the rise it touches on one side and on the return on the other, so the face must be wide enough for both:
+**Body.** The touching point is s′, the slope of the displacement diagram, to the side of the cam centre. Measured from the follower's line it is s′ − e to the side; when the line passes through the cam centre (e = 0) that is just s′. On the rise it touches on one side and on the return on the other, so the face must be wide enough for both:
 
 width = largest s′ − most negative s′.
 
@@ -222,7 +223,7 @@ The cam outline at the touching point has radius ρ = Rb + s + s″. If the base
 
 **Figure brief.** The four curves in four line styles with names: base circle thin solid, prime circle thin dashed, pitch curve dotted, cam thick solid. The offset circle thin dash-dot when the line misses the centre. A part of a cam that turns back is dotted in the warning colour and labelled "cannot be followed".
 
-**Text alternative.** The table in More gives, every 30°, the displacement, the distance of the trace point from the centre, the pressure angle and the cam point.
+**Text alternative.** The cam turns with its follower above it. The base circle, the prime circle, the pitch curve and the cam outline are drawn round the cam centre, each in its own line style, with the small offset circle when the follower's line misses the centre. A part of the cam that cannot be followed is dotted and labelled. The table in More gives, every 30°, the displacement, the distance of the trace point from the centre, the pressure angle and the cam point.
 
 <!-- block: C03-A001 kind: activity -->
 
@@ -279,7 +280,7 @@ The cam outline at the touching point has radius ρ = Rb + s + s″. If the base
 - In line: "The angle reaches 17.0° on the rise and 22.2° on the quicker return."
 - 5 mm right: "The rise drops to 11.5° and the return grows to 27.3°. Moving the line helps one stroke and hurts the other."
 - 5 mm left: "The rise grows to 22.5° and the return drops to 17.0°."
-- With the line off centre, in a wait: "Even at rest the push is 7.2° off the follower's line."
+- With the line off centre, in a wait: "Even at rest the push is off the follower's line: 7.2° in the low wait and 4.8° in the high wait."
 
 **Done when.** The cam has been turned through both strokes for two follower lines.
 
@@ -293,7 +294,7 @@ The cam outline at the touching point has radius ρ = Rb + s + s″. If the base
 
 The cam turns anticlockwise and the stations are 30° apart. Each problem with a drawing can be done twice: with the construction tools and by calculation. Worked problems show one step at a time. Practice problems start empty: check each answer, ask for hints one at a time, and see the solution only when you ask.
 
-**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for a pressure angle. A cam angle within 0.5°. The value printed in the solution is always accepted.
+**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for a pressure angle. A cam angle within 0.5°. A "largest" pressure angle, and any box marked size, takes no sign. The value printed in the solution is always accepted.
 
 <!-- block: C03-P001 kind: worked -->
 
@@ -301,17 +302,19 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 
 **Given.** Base circle 30 mm, roller 10 mm, lift 20 mm; rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°; follower's line through the centre.
 
-**Find.** The pitch curve and the cam at the stations, and the pressure angle.
+**Find.** The pitch curve and the cam at the stations, the pressure angle, and its largest value on each stroke (found by trying angles in the lab).
 
 **Figure brief.** Base circle, prime circle, twelve station lines stepped clockwise from the start line.
+
+**Text alternative.** A base circle of radius 30 mm and a prime circle of radius 40 mm about the cam centre, with twelve station lines every 30°, numbered clockwise from the start line, which points straight up.
 
 **Steps.**
 1. Prime circle radius Rp = 30 + 10 = 40 mm. In line, d = Rp = 40 mm.
 2. At 30°, the rise is a quarter done: s = 2.93 mm and s′ = 10.61 mm/rad.
-3. Hold the cam. The station line is 30° clockwise from the start line. The trace point is 40 + 2.93 = 42.93 mm along it: (21.46, 37.18) mm in the cam's axes.
+3. Hold the cam. The station line is 30° clockwise from the start line. The trace point is 40 + 2.93 = 42.93 mm along it: (21.46, 37.18) mm in the cam's axes (axes drawn on the cam, which lie along the fixed ones, x to the right and y up, at the start).
 4. Do every station the same way. Distances from the centre: 40.00, 42.93, 50.00, 57.07, 60.00, 60.00, 60.00, 55.00, 45.00, 40.00, 40.00, 40.00 mm.
 5. Pressure angle at 30°: tan φ = 10.61/42.93, so φ = 13.9°, the push leaning left. At 60°: tan φ = 15.00/50.00, φ = 16.7°.
-6. The touching point at 30°: 10 mm from the trace point along the pitch curve's inward normal. In the cam's axes it is (18.69, 27.57) mm, 33.31 mm from the centre.
+6. The touching point at 30°, first in the fixed axes. The trace point is straight above the centre at (0, 42.93) mm. The normal passes through (s′, 0) = (10.61, 0), which is 44.22 mm away, so the unit step along the normal is (0.240, −0.971). The touching point is 10 mm along it: (0, 42.93) + 10 × (0.240, −0.971) = (2.40, 33.22) mm. To draw it on the held cam, which has turned 30° anticlockwise, turn the point 30° clockwise: (18.69, 27.57) mm in the cam's axes. Either way it is 33.31 mm from the centre.
 7. A check on a tempting shortcut: 42.93 − 10 = 32.93 mm along the radius is not on the cam. The cam is 9.62 mm inside the trace point measured from the centre.
 8. Trying more angles, the largest pressure angle is 17.0° at 52.3° on the rise and 22.2° at 230.8° on the return.
 9. A knife edge on the same base circle (Rp = 30 mm) has its pitch curve as the cam; its angles grow to 21.2° and 27.3°, because the trace point is closer to the centre.
@@ -321,8 +324,8 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 - cam distance at 30°: answer: 33.31 mm
 - pressure angle at 30°: answer: 13.9°
 - pressure angle at 60°: answer: 16.7°
-- largest on the rise: answer: 17.0° at answer: 52.3°
-- largest on the return: answer: 22.2° at answer: 230.8°
+- largest on the rise (size): answer: 17.0° at answer: 52.3°
+- largest on the return (size): answer: 22.2° at answer: 230.8°
 
 <!-- source: c03 L10 to L33 -->
 
@@ -335,7 +338,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 **Find.** Where the face touches, the least width of face, and the radius of the cam outline.
 
 **Steps.**
-1. The face is Rb + s above the centre and touches the cam s′ to the right of the follower's line.
+1. The face is Rb + s above the centre and touches the cam s′ to the right of the follower's line, because here the line passes through the cam centre (off centre it would be s′ − e).
 2. On the rise s′ is 0, 10.61, 15.00 and 10.61 mm/rad at 0°, 30°, 60° and 90°: the touching point moves up to 15.00 mm to the right. On the return s′ = −17.32 mm/rad at 210° and 240°, and −20.00 at 225°: up to 20.00 mm to the left.
 3. Width at least 15.00 + 20.00 = 35.00 mm.
 4. Radius ρ = Rb + s + s″: at 0° 30 + 0 + 22.50 = 52.50 mm; at 60° 30 + 10 + 0 = 40.00 mm; just after 180° 30 + 20 − 40 = 10.00 mm; at 210° 25.00 mm; at 240° 55.00 mm.
@@ -356,7 +359,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 
 **Given.** Base circle 25 mm, roller 8 mm, follower's line 8 mm to the right; lift 30 mm; rise 150° uniform acceleration and retardation, dwell 30°, return 120° simple harmonic, dwell 60°.
 
-**Find.** The prime radius and start height; the pressure angle at 60°, at 240°, and in each wait; the largest on each stroke.
+**Find.** The prime radius and start height; the pressure angle at 60°, at 240°, and in each wait; and the largest on each stroke (found by trying angles in the lab).
 
 **Fields.**
 - prime radius: answer: 33.00 mm
@@ -367,8 +370,8 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 - φ on the low dwell: answer: −14.0°
   - slip: 0. "With the line off centre the push leans even at rest."
 - φ on the high dwell: answer: −7.4°
-- largest on the rise: answer: 17.6° at answer: 75°
-- largest on the return: answer: 34.9° at answer: 256.6°
+- largest on the rise (size): answer: 17.6° at answer: 75°
+- largest on the return (size): answer: 34.9° at answer: 256.6°
 
 **Hints, one at a time.**
 1. "d = √(Rp² − e²)."
@@ -377,10 +380,10 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 
 **Solution.**
 1. Rp = 33 mm, d = √(33² − 8²) = 32.02 mm.
-2. At 60°: s = 9.60 mm, s′ = 18.33 mm/rad. tan φ = (18.33 − 8)/(32.02 + 9.60), φ = 13.9°.
-3. At 240°: s = 15.00 mm, s′ = −22.50 mm/rad. tan φ = (−22.50 − 8)/47.02, φ = −33.0° (leans right).
+2. At 60°, u = 60/150 = 0.4, in the first half of the rise: s = 2u²h = 9.60 mm and s′ = 4uh/β = 18.33 mm/rad, with β = 2.618 rad. tan φ = (18.33 − 8)/(32.02 + 9.60), φ = 13.9°.
+3. At 240°, half way down the return, u = (240 − 180)/120 = 0.5: s = h(1 + cos πu)/2 = 15.00 mm and s′ = −(πh/(2β)) sin πu = −22.50 mm/rad, with β = 2.094 rad. tan φ = (−22.50 − 8)/47.02, φ = −33.0° (leans right).
 4. Low dwell: tan φ = −8/32.02, φ = −14.0°. High dwell: tan φ = −8/62.02, φ = −7.4°.
-5. Largest: 17.6° at 75° on the rise, half way, where s″ changes sign; 34.9° at 256.6° on the return.
+5. Largest: 17.6° at 75° on the rise, half way, where s″ changes sign; 34.9° at 256.6° on the return, both found by trying angles in the lab.
 6. The return angle is above 30°. *Cam design constraints* takes that up.
 
 <!-- source: c03 L84 to L101 -->
@@ -391,7 +394,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 
 **Given.** Knife edge in line, base circle 20 mm; lift 25 mm; rise 90° uniform velocity, dwell 90°, return 120° simple harmonic, dwell 60°.
 
-**Find.** The cam's distance from the centre at the stations, and the pressure angle at 0°, 30°, 60° and just before 90°.
+**Find.** The cam's distance from the centre at the stations; the pressure angle at 0°, 30°, 60° and just before 90°; and the largest pressure angle on the return with its cam angle (found by trying angles in the lab).
 
 **Fields.**
 - distance at 30°: answer: 28.33 mm
@@ -401,7 +404,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 - φ at 60°: answer: 23.5°
 - φ just before 90°: answer: 19.5°
   - slip: 38.5. "Just before 90° the follower is 45 mm from the centre, so the angle is smaller."
-- largest on the return: answer: 32.0° at answer: 255.1°
+- largest on the return (size): answer: 32.0° at answer: 255.1°
 
 **Hints, one at a time.**
 1. "For a knife edge Rp = Rb."
@@ -412,7 +415,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 1. Distances from the centre are 20 + s.
 2. s′ = 25/(π/2) = 15.92 mm/rad on the rise.
 3. φ: at 0° it jumps from 0° (waiting) to tan φ = 15.92/20, 38.5°; at 30°, 15.92/28.33, 29.3°; at 60°, 23.5°; just before 90°, 15.92/45, 19.5°, then 0°.
-4. Largest on the return 32.0° at 255.1°.
+4. Largest on the return 32.0° at 255.1°, found by trying angles in the lab.
 
 <!-- source: c03 L102 to L119 -->
 
@@ -430,14 +433,14 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 3. Along that line the prime circle is 39.69 mm on. Step off s = 10.00 mm beyond it: 49.69 mm along the line, 49.94 mm from the centre.
 4. Pressure angle at 60°: tan φ = (15.00 − 5)/(39.69 + 10.00), φ = 11.4°. The offset has lowered it from 16.7°.
 5. On the low dwell: tan φ = −5/39.69, φ = −7.2°: the push leans right even at rest.
-6. Largest values: 11.5° on the rise and 27.3° on the return, against 17.0° and 22.2° in line. Moving the line 10 mm right helps the rise less than 5 mm does, 14.5° at its very start, and the return grows to 32.5°.
+6. Largest values: 11.5° on the rise and 27.3° on the return, against 17.0° and 22.2° in line. Moving the line 10 mm right helps the rise less than 5 mm does, 14.5° at its very start, and the return grows to 32.5°. These largest values are found by trying angles in the lab.
 
 **Results.**
 - d: answer: 39.69 mm
 - trace point from the centre at 60°: answer: 49.94 mm
 - φ at 60°: answer: 11.4°
 - φ on the low dwell: answer: −7.2°
-- largest on the rise: answer: 11.5°; on the return: answer: 27.3°
+- largest on the rise (size): answer: 11.5°; on the return (size): answer: 27.3°
 
 <!-- source: c03 L57 to L81 -->
 
@@ -445,7 +448,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 
 ### Width of a flat face
 
-**Given.** Flat face, base circle 35 mm; lift 16 mm; rise 100° cycloidal, dwell 50°, return 110° simple harmonic, dwell 100°.
+**Given.** Flat face on a stem whose line passes through the cam centre, base circle 35 mm; lift 16 mm; rise 100° cycloidal, dwell 50°, return 110° simple harmonic, dwell 100°.
 
 **Find.** How far the touching point moves to each side, the least width, and whether the face can follow.
 
@@ -458,7 +461,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 - can it follow: answer: yes
 
 **Hints, one at a time.**
-1. "The touching point is s′ from the follower's line."
+1. "The line passes through the cam centre, so the touching point is s′ from it."
 2. "Cycloidal: largest s′ = 2h/β. Simple harmonic: (π/2)h/β."
 3. "Check that Rb + s + s″ stays above zero."
 
@@ -479,10 +482,10 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 **Find.** Whether the face can follow, and the smallest base circle that works.
 
 **Steps.**
-1. On the rise s″ = 50 cos πu mm, where u is the part of the rise done. So s + s″ = 12.5 + 37.5 cos πu.
+1. On the rise s″ = 50 cos πu mm/rad², where u is the part of the rise done. So s + s″ = 12.5 + 37.5 cos πu.
 2. At the end of the rise (u = 1) it is −25 mm, and ρ = 20 − 25 = −5 mm.
 3. It is below zero from where 12.5 + 37.5 cos πu = −20, u = 0.835: from 75.0° to 90°. The return mirrors it: 120° to 135.0°.
-4. "A flat face cannot follow this cam. Between 75° and 90°, and between 120° and 135°, the curve it needs turns back on itself." A face resting on that drawn curve is held off the intended motion, by up to 0.08 mm at 90°.
+4. "A flat face cannot follow this cam. Between 75° and 90°, and between 120° and 135°, the curve it needs turns back on itself." A face resting on that drawn curve is held off the intended motion from 53.1° to 94.8°, and again from 115.2° to 156.9°, by as much as 0.25 mm, at 64.2° and at 145.8°. (From 53.1° to 90° it rests on the point of the curve that it was drawn to touch at 90°, 45 mm from the centre, so it is held off by 45 sin θ − (20 + 25 sin² θ).)
 5. The base circle must be larger than 25 mm. With 26 mm the least radius is 1.00 mm and the face follows.
 
 **Results.**
@@ -502,7 +505,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 **Find.** Can a flat face follow? If not, where does the cam turn back, and how large must the base circle be?
 
 **Fields.**
-- s″ in the second half of the rise: answer: −43.77 mm
+- s″ in the second half of the rise: answer: −43.77 mm/rad²
 - ρ just after 30°: answer: −12.77 mm
 - turns back from: answer: 30° to answer: 60°
   - slip: "only at 60°". "It is negative from the middle of the rise, where s″ changes sign."
@@ -514,11 +517,41 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 3. "Check just after 30° and just before 60°."
 
 **Solution.**
-1. s″ = 4 × 12/(π/3)² = 43.77 mm in size.
+1. s″ = 4 × 12/(π/3)² = 43.77 mm/rad² in size.
 2. Second half: ρ = 25 + s − 43.77. Just after 30° it is 25 + 6 − 43.77 = −12.77 mm; just before 60° it is 25 + 12 − 43.77 = −6.77 mm.
 3. It is negative all through, so the cam turns back from 30° to 60°. The base circle must exceed 43.77 − 6 = 37.77 mm.
 
 <!-- source: c03 L164 to L195 -->
+
+<!-- block: C03-P009 kind: practice -->
+
+### Finding the touching point
+
+**Given.** Roller follower on a line through the cam centre: base circle 35 mm, roller 10 mm. When the cam has turned 40°, the follower is 8.00 mm up and s′ = 20.00 mm/rad.
+
+**Find.** The point where the cam touches the roller: its place in the fixed axes (x to the right, y up, from the cam centre), its distance from the centre, and its place in the cam's axes.
+
+**Fields.**
+- height of the trace point above the centre: answer: 53.00 mm
+- touching point, fixed axes, x: answer: 3.53 mm
+- touching point, fixed axes, y: answer: 43.64 mm
+- distance from the cam centre: answer: 43.79 mm
+- slip: 43.00. "That is 10 mm straight down the follower's line; the roller touches the cam along the normal."
+- touching point, cam's axes, x: answer: 30.76 mm
+- slip: 3.53. "That is in the fixed axes. The cam has turned 40°, so turn the point 40° clockwise."
+- touching point, cam's axes, y: answer: 31.16 mm
+
+**Hints, one at a time.**
+1. "The normal at the trace point passes through the point s′ to the side of the cam centre."
+2. "Step 10 mm from the trace point along the normal, then turn the point back through the cam angle."
+
+**Solution.**
+1. The trace point is at (0, 35 + 10 + 8) = (0, 53) mm.
+2. The normal passes through (20, 0). That point is √(20² + 53²) = 56.65 mm away, so the unit step along the normal is (0.353, −0.936).
+3. Touching point: (0, 53) + 10 × (0.353, −0.936) = (3.53, 43.64) mm, which is 43.79 mm from the centre.
+4. In the cam's axes, turn it 40° clockwise: x = 3.53 cos 40° + 43.64 sin 40° = 30.76 mm, y = −3.53 sin 40° + 43.64 cos 40° = 31.16 mm.
+
+<!-- source: c03 L442 to L445 -->
 
 ---
 
@@ -531,6 +564,8 @@ One question at a time. You can retry as often as you like and ask for two hints
 ### Place three points
 
 **Question.** A roller follower moves on a line through the cam centre: base circle 25 mm, roller 10 mm. It rises 24 mm with simple harmonic motion over 120°, waits 60°, comes back over 120° with simple harmonic motion and waits 60°. The cam turns anticlockwise. Nine station points are drawn. Place the points for the stations at 60°, 210° and 270°.
+
+**Figure brief.** The start line, the base and prime circles, the twelve station lines and nine placed points, with the stations at 60°, 210° and 270° left empty.
 
 **Text alternative.** A part-built pitch curve: the start line, the base and prime circles, twelve station lines numbered clockwise, nine placed points.
 
@@ -575,6 +610,8 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Question.** Four curves are drawn for one motion (roller, base circle 25 mm, roller 12 mm, lift 18 mm; rise 90° simple harmonic, wait 60°, return 90° simple harmonic, wait 120°): (A) the path of the roller's centre; (B) a curve that touches every roller circle from inside; (C) curve A moved 12 mm straight in toward the centre at every point; (D) a circle of 25 mm.
 (a) Which is the cam for this roller? (b) Which would be the cam for a knife edge whose tip follows curve A?
+
+**Figure brief.** The four curves of the question drawn round one centre, labelled only A to D, each in its own line style.
 
 **Text alternative.** Four closed curves round one centre, labelled A to D; A is outermost, D a plain circle.
 
@@ -633,8 +670,8 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Pressure angle, offset
 
-**Question.** The same cam as in the question before, with the follower's line moved 6 mm to the right. The motion goes on: wait 40°, simple harmonic return over 120°, wait 100°.
-(a) The size of the pressure angle at 200°, half way down. (b) The size of the pressure angle in the low wait. (c) Moving the line to the right made the return's pressure angle: larger, smaller or no different?
+**Question.** Roller follower: base circle 22 mm, roller 8 mm. It rises 15 mm with cycloidal motion over 100°, waits 40°, comes back with simple harmonic motion over 120° and waits 100°. The follower's line is 6 mm to the right of the cam centre.
+(a) The size of the pressure angle at 200°, half way down. (b) The size of the pressure angle in the low wait. (c) Compared with a line through the cam centre, this line makes the return's pressure angle: larger, smaller or no different?
 
 **Fields.**
 - (a): answer: 25.1°
@@ -656,7 +693,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### How wide must the face be?
 
-**Question.** Flat-face follower, base circle 55 mm. It rises 22 mm with simple harmonic motion over 110°, waits 50°, comes back with cycloidal motion over 80° and waits 120°.
+**Question.** Flat-face follower on a stem whose line passes through the cam centre, base circle 55 mm. It rises 22 mm with simple harmonic motion over 110°, waits 50°, comes back with cycloidal motion over 80° and waits 120°.
 (a) At most, how far right of the stem does the face touch the cam on the rise? (b) How far left on the return? (c) The least width of face.
 
 **Fields.**
@@ -678,7 +715,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Can this face follow?
 
-**Question.** Flat-face follower, base circle 25 mm. It rises 18 mm (simple harmonic, 120°), waits 30°, returns with simple harmonic motion over 60° and waits 150°. Just after the return starts, s″ = −81.0 mm.
+**Question.** Flat-face follower, base circle 25 mm. It rises 18 mm (simple harmonic, 120°), waits 30°, returns with simple harmonic motion over 60° and waits 150°. Just after the return starts, s″ = −81.0 mm/rad².
 (a) What is Rb + s + s″ there? (b) Can a flat face follow this cam?
 
 **Fields.**
