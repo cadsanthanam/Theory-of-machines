@@ -393,3 +393,12 @@ Ideal linear model m x'' + c x' + k x = 0. Not measurements. SI unless a unit is
     preset c=10 at t=60 s: x=1.53638129113787e-54 m v=-5.50999726586406e-54 m/s (route B x=1.53638129112643e-54 m v=-5.50999726580376e-54 m/s); curve through the tops there 1.5335296147444e-54 m
     preset c=0.01: z=0.0001 delta=0.000628318533859551; last top 1 mm or more is top 4767 at t=1497.59722545424 s (> 60 s, so the band time is outside the query domain)
     preset c=0.01 at t=60 s: x=0.0176689888397575 m (route B 0.0176689888396253 m)
+====================================================================================================
+14. VALUES USED ONLY IN THE LESSON MANUSCRIPT (draft/content.md): steps, falls and quick checks
+    falls between successive tops of the 20 mm release (mm): 9.36395834111481, 4.97977255040813, 2.64825341489569
+    V02-P001 step 4: 2 pi x 0.2=1.25663706143592; sqrt(1-0.2^2)=0.979795897113271
+    V02-P003 step 2: 2 pi x 0.05=0.314159265358979; 1-0.05^2=0.9975; ln 5=1.6094379124341; one fifth of 25 mm=5 mm
+    V02-P004 (c): x0 + B t at the furthest point=-0.06 m; -(B) = 0.6 m/s
+    V02-P005: ln 10=2.30258509299405;  V02-P006: ln 4.5=1.50407739677627 (the slip with the log not divided by 3)
+    V02-P106: ln 1.25=0.22314355131421; ln 20=2.99573227355399
+    concept check C3: cc with four times the mass = 200 N.s/m

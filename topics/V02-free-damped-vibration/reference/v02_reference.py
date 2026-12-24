@@ -924,3 +924,15 @@ out("    preset c=0.01: z=%s delta=%s; last top 1 mm or more is top %d at t=%s s
     (g(z), g(dec), nlast, g(nlast * td)))
 xb60 = resp_b(m, k, c, x0, v0, 60.0)[0]
 out("    preset c=0.01 at t=60 s: x=%s m (route B %s m)" % (g(resp_a(m, k, c, x0, v0, 60.0)[0]), g(xb60)))
+
+# ---------------------------------------------------------------- 14. values used only in the lesson manuscript (appended)
+header("14. VALUES USED ONLY IN THE LESSON MANUSCRIPT (draft/content.md): steps, falls and quick checks")
+wn, cc, z, wd, td, dec = under_props(2.5, 1000.0, 10.0)
+tops = [20.0 * math.exp(-n * dec) for n in range(4)]
+out("    falls between successive tops of the 20 mm release (mm): %s" % ", ".join(g(tops[i] - tops[i + 1]) for i in range(3)))
+out("    V02-P001 step 4: 2 pi x 0.2=%s; sqrt(1-0.2^2)=%s" % (g(TWO_PI * 0.2), g(math.sqrt(1 - 0.04))))
+out("    V02-P003 step 2: 2 pi x 0.05=%s; 1-0.05^2=%s; ln 5=%s; one fifth of 25 mm=%s mm" % (g(TWO_PI * 0.05), g(1 - 0.0025), g(math.log(5.0)), g(25.0 / 5)))
+out("    V02-P004 (c): x0 + B t at the furthest point=%s m; -(B) = %s m/s" % (g(0.030 - 0.6 * 0.150), g(0.6)))
+out("    V02-P005: ln 10=%s;  V02-P006: ln 4.5=%s (the slip with the log not divided by 3)" % (g(math.log(10.0)), g(math.log(9.0 / 2.0))))
+out("    V02-P106: ln 1.25=%s; ln 20=%s" % (g(math.log(1.25)), g(math.log(20.0))))
+out("    concept check C3: cc with four times the mass = %s N.s/m" % g(2.0 * math.sqrt(1000.0 * 10.0)))

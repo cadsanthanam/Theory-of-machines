@@ -1,8 +1,8 @@
 # V02 — Free damped vibration
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 1.0; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `1ddda5a` (branch `claude/content-v01-2c9b0b`, which holds the V01 revision 0.2 draft this file consumes); no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase B of `docs/PARALLEL_AUTHORING.md`: specification reconciled with the sibling specifications, lesson manuscript `draft/content.md` and fixture data `draft/fixtures.json` drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully"; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `eed47aa` (branch `integration/wave1-2026-12-22`; revision 0.2 was written at `1ddda5a`); no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
 
-Sole topic SSOT for V02. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (VN, VC, VS, VQ, VP, VE, VM) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. V01 is cited from its own draft SSOT (`topics/V01-free-undamped-vibration/SSOT.md`, revision 0.2) by section number, for example "V01 2.7". Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_vibrations_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_vibrations_reference_output.txt`) or by the topic-local script `reference/v02_reference.py` (output cited as **v02:L*n***, line *n* of `reference/v02_reference_output.txt`). Neither shares code with the application, and the V02 script shares none with the chapter script or with V01's script. No lecture notes or textbook were opened; every teaching statement and formula is `[Memory]` (recalled, checked numerically, **needs faculty review**, FV-7). Sentences in quotation marks are draft `[New]` learner wording. Where this file and the chapter plan differ, this file is the topic authority and the difference is listed in 5.5.
+Sole topic SSOT for V02. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (VN, VC, VS, VQ, VP, VE, VM) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. V01 is cited from its own draft SSOT (`topics/V01-free-undamped-vibration/SSOT.md`, revision 0.3) by section number, for example "V01 2.7". Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_vibrations_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_vibrations_reference_output.txt`) or by the topic-local script `reference/v02_reference.py` (output cited as **v02:L*n***, line *n* of `reference/v02_reference_output.txt`). Neither shares code with the application, and the V02 script shares none with the chapter script or with V01's script. No lecture notes or textbook were opened; every teaching statement and formula is `[Memory]` (recalled, checked numerically, **needs faculty review**, FV-7). Sentences in quotation marks are draft `[New]` learner wording. Where this file and the chapter plan differ, this file is the topic authority and the difference is listed in 5.5.
 
 ## 1. Learning scope and sources
 
@@ -17,7 +17,7 @@ Sole topic SSOT for V02. It replaces the starter (revision 0.1-authoring). Maste
 | Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (VD-11) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V02-C1 to V02-C7); Experiment activities V02-A001 to V02-A003; worked and practice problems V02-P001 to V02-P007; assessment items V02-P101 to V02-P108; figures V02-FIG1 to V02-FIG6; fixtures V02-F0 to V02-F38 |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V02-C1 to V02-C7); Experiment activities V02-A001 to V02-A003; worked and practice problems V02-P001 to V02-P007; assessment items V02-P101 to V02-P108; figures V02-FIG1 to V02-FIG6; fixtures V02-F0 to V02-F38; content blocks of `draft/content.md` carry these IDs plus V02-OV1, V02-SCOPE, V02-SYM and V02-RC1 (3.0) |
 
 ### 1.2 Objectives
 
@@ -162,7 +162,7 @@ with C(q) = Σ q^j/(2j)! and S(q) = Σ q^j/(2j + 1)! (cos and sin(ωd t)/(ωd t)
 | `repeatedRootPerS` | −ωn | 1/s | ζ = 1 |
 | `rootsPerS` s1, s2 | (5) | 1/s | ζ > 1 |
 | `crossingTimeS` | the one time x = 0, or "does not cross" | s | ζ ≥ 1 |
-| `bandTimeS` | last time |x| ≥ b (b = `bandM`); 0 if |x| < b throughout | s (3 s.f.) | c > 0 and the result is ≤ 60 s |
+| `bandTimeS` | last time \|x\| ≥ b (b = `bandM`); 0 if \|x\| < b throughout | s (3 s.f.) | c > 0 and the result is ≤ 60 s |
 | query `displacement` x(t), `velocity` v(t), `acceleration` a(t) | (2), (4), (5) or (6); a = −(c v + k x)/m | m (mm), m/s, m/s² | 0 ≤ t ≤ 60 s |
 | query `curveThroughTops` | x_1 e^(−ζωn (t − t_1)) through the first top (t_1, x_1) | m (mm) | ζ < 1 and the mass moves |
 
@@ -212,7 +212,7 @@ V02 consumes from V01 (V01 2.7, items 1 and 2):
 | Item 1: ωn = √(k/m) | every run (VQ1); cc = 2 m ωn | the `naturalFrequencyRadPerS` output of V01's `solve` for the same m, k, x0, v0 |
 | Item 2: the undamped free response | the whole run when c = 0 | V02's `solve` returns V01's run outputs and V02's `query` returns V01's `query` values, with V02's own ζ = 0, cc, regime `undamped`, δ = 0 and top ratio 1 added. The domains of 2.2 equal V01's, so the call cannot fail validation |
 
-V02 does not re-derive ωn, the undamped motion, or V01's static deflection. The hand-back of item 2 at run time is more than V01 2.7 offers today ("item 2 only as the ζ = 0 limit in its tests"); finding 5.5-F14 records the one-line change V01 would need, and section 7 gives the local reversal.
+V02 does not re-derive ωn, the undamped motion, or V01's static deflection. V01 2.7 (revision 0.3) offers this run-time call of item 2 (finding 5.5-F14, adopted there); section 7 gives the local reversal.
 
 Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, tSI)` for the swept model; `decrementFromTops(...)` as a static model. Snapshot: topicId `V02`, modelId `v02-free-damped`, modelVersion `0.1.0`, schemaVersion 1, conventionId `V-x-eq-v1`, solverConfig `{}`, and the identity of the V01 model version consumed (`v01-free-undamped` 0.1.0), so that a run is reproducible only with the same V01.
 
@@ -220,7 +220,7 @@ Candidate consumers (the chapter plan's VM1 edges; each needs approval at the st
 
 | Consumer | May consume | Does not take from V02 |
 |---|---|---|
-| V03 | items 1 and 2 (cc and ζ, which its magnification factor and phase use; ωd); item 3 (the free response from the start that cancels its steady motion at t = 0, x0 = −x_p(0), v0 = −v_p(0), for its starting transient; VM1); item 5 if its "start-up swing has died away" sentence uses a band | its forced response, MF, φ |
+| V03 | items 1 and 2 (cc and ζ, which its magnification factor and phase use; ωd); item 3 (the free response for its starting transient: the start xs = x0 − x_p(0), vs = v0 − v_p(0), where x_p is V03's steady motion, so the start from rest is xs = −x_p(0), vs = −v_p(0); VM1; finding 5.5-F19); item 5 if its "start-up swing has died away" sentence uses a band | its forced response, MF, φ |
 | V04 | nothing directly; ζ reaches it through V03 (VM1) | transmissibility |
 | V05 | nothing (VM1; V05 is undamped, VD-6). V02 is a learning prerequisite only | — |
 
@@ -231,16 +231,32 @@ If V03's starting transients need a larger domain than 2.2 (for example a swing 
 | Item | Policy |
 |---|---|
 | Query coordinate | Time t in seconds since release; 0 ≤ t ≤ 60 s inclusive; every displayed or exported value at a time is an exact closed-form query (preset c = 10 at 60 s: x = 1.54 × 10⁻⁵⁴ m; v02:L393) |
-| Evaluation | (2), (4) or (5) by regime when |q| > 1; the series of (6) when |q| ≤ 1 (at most 40 terms; it converges for every q); critical branch (4) only when c = cc exactly; s1 = ωn²/s2 |
+| Evaluation | (2), (4) or (5) by regime when \|q\| > 1; the series of (6) when \|q\| ≤ 1 (at most 40 terms; it converges for every q); critical branch (4) only when c = cc exactly; s1 = ωn²/s2 |
 | Time axis of the Experiment | 0 to 5 Tn of the preset rig = 1.5708 s (VP1; v02:L221), the same for every damper |
 | Trace samples | Equal steps from 0 to the end of the axis, both endpoints included; N = 200 × ⌈axis/Tn⌉ intervals using the undamped Tn, which exists for every damper: preset 1000 intervals, step 1.571 ms (v02:L221) |
 | Interpolation | The drawn trace joins samples with straight lines; display only. Largest chord error over the axis: 1.23 × 10⁻⁴ of x0 for c = 10, 1.20 × 10⁻⁴ for c = 100, 1.16 × 10⁻⁴ for c = 200, all under the bound 1 − cos(π/200) = 1.23 × 10⁻⁴ (v02:L222 to L227). Cursor, metrics, tables, sentences, grading and export never interpolate |
-| Band-time search | Bracket in closed form: for ζ < 1 the extremes alternate every Td/2 and fall by e^(−δ/2) each, so the last extreme with |x| ≥ b is found by a formula, and |x| is monotone from it to the next zero; for ζ ≥ 1 there is at most one extreme (closed form), after which |x| falls monotonically, and the upper end of the bracket is where the energy bound of 2.4 drops below b. Then bisection on |x(t)| − b, at most 200 halvings, stopping when the bracket is shorter than 10⁻¹² Tn; `nonconverged` if the cap is reached (not expected: 200 halvings of a 60 s bracket reach 10⁻⁵⁸ s) |
+| Band-time search | Bracket in closed form: for ζ < 1 the extremes alternate every Td/2 and fall by e^(−δ/2) each, so the last extreme with \|x\| ≥ b is found by a formula, and \|x\| is monotone from it to the next zero; for ζ ≥ 1 there is at most one extreme (closed form), after which \|x\| falls monotonically, and the upper end of the bracket is where the energy bound of 2.4 drops below b. Then bisection on \|x(t)\| − b, at most 200 halvings, stopping when the bracket is shorter than 10⁻¹² Tn; `nonconverged` if the cap is reached (not expected: 200 halvings of a 60 s bracket reach 10⁻⁵⁸ s) |
 | Cursor | Not a parameter (master S3). It follows playback, the scrubber in More and the step buttons; a new committed case keeps the cursor time if it is on the axis, otherwise resets it to 0 |
 | Export grid | The trace samples plus the cursor row; the grid is recorded in the export (E2) |
 | Convergence | The series of (6) is tested against route B near ζ = 1 (F11); the band search against route C (F1 to F5, F13) |
 
 ## 3. Teaching content and experiment design
+
+### 3.0 Content blocks (Phase B, `draft/content.md`, content version 0.3)
+
+The lesson manuscript holds every learner-facing block of this section, in learner language (master L2), each under a marker `<!-- block: ID kind: ... -->` whose ID is that of this section.
+
+| Section | Block IDs in `draft/content.md` | Designed in |
+|---|---|---|
+| Overview | V02-OV1 (question, guess, prior link, outcomes), V02-SCOPE, V02-SYM | 3.1 |
+| Concepts | V02-C1 to V02-C7 (each with a quick check; C1 carries the negative-damping note) | 3.2 |
+| Experiment | V02-A001, V02-A002, V02-A003 | 3.3 |
+| Solved problems | V02-P001 to V02-P004 (worked), V02-P005 to V02-P007 (practice: hints, full solution, slip feedback) | 3.4 |
+| Assessment | V02-P101 to V02-P108 (answer, hints, slip feedback, solution line) | 3.5, 3.6 |
+| Recap | V02-RC1 | 3.7 |
+| Figures | V02-FIG1 to V02-FIG6 (briefs in words and text alternatives; no image files) | 3.1 to 3.3, 4 |
+
+Every number of the manuscript is printed by `reference/v02_reference.py`; the values used only in the manuscript (falls between tops, step factors, a quick-check value) are its section 14. The fixture data `draft/fixtures.json` is written by `reference/make_fixtures.py` from the reference output (5.1).
 
 ### 3.1 Overview (route `intro`)
 
@@ -461,11 +477,13 @@ Expected values come from the independent scripts named in the header, never fro
 | V02-F37 | Preset with v0 = NaN; with an extra key `variant` | `invalid-input`, `v02.not-valid` | by rule (master S2) | Non-finite and unknown key |
 | V02-F38 | Helper with x_(i+n) ≥ x_i and with x ≤ 0 | `v02.tops-not-decreasing`; `v02.top-not-positive` | by rule (2.6) | Helper domain |
 
+**Fixture data (Phase B).** `draft/fixtures.json` holds F0 to F38 as pure data: ID, purpose, SI inputs, queries, every expected value with its unit, rtol, atol, the scale the atol is taken from and the output line it was read from, and the expected state of the invalid, boundary and choice cases. It is written by `reference/make_fixtures.py`, which re-runs `reference/v02_reference.py`, stops unless the run reproduces the committed output (apart from line endings), and reads every number from a named line of that output, converting the millimetres of the output to metres in decimal arithmetic; a second run gives a byte-identical file (executed 24 December 2026: 39 fixtures, 241 expected values).
+
 Coverage of the template's categories: ordinary source-style cases F14 to F20, F22 to F29 (new numbers, no source); independently derived nominal F0 to F4; limit and zero F7, F8 (c → 0), F34 (zero swing), F31, F32 (boundaries), F33 (t = 60 s); invalid single-field F9, F30, F37, F38; invalid cross-field F31, F32; branch F3, F11 (the regime split and its continuity), F10, F17 (the one crossing); no event and no singular state exist in the valid domain (2.6); symmetry and property F7, F12, F13 and 5.2; exact against approximate F6, F25; grid convergence: not applicable (closed form), replaced by the sampling bound (2.8, v02:L222 to L227) and the band search against route C.
 
 ### 5.2 Reference execution, properties and browser scenarios
 
-**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output as committed by the plan; not re-run here) and `reference/v02_reference.py`, exit 0, about one second, output byte-identical on a second run. Section 11 of v02 output confirms that 124 of 124 cited chapter values print the same digits as this script (v02:L236 to L361). Largest disagreement between routes, per quantity (v02:L363 to L390), relative to the natural scale: top heights, x0 e^(−nδ) against the closed form at n Td, 8.7e−17, against a search on the transition matrix, 1.1e−13; top times against the search, 8.4e−15 of Td; damped period against timed Runge-Kutta tops, 9.2e−13; decrement measured on the Runge-Kutta run, 3.6e−14; band time, closed form and bisection against Runge-Kutta, 2.8e−12 of Tn; displacement, closed form against the transition matrix and against Runge-Kutta, 2.7e−14 each; velocity, 1.7e−14; ζ from δ, closed inverse against bisection, 1.1e−16; slow over-damped root, two formulas, 8.9e−17; c = 0 against the undamped formula written afresh, 0, and against the transition matrix, 4.9e−12 at t = 60 s; critical crossing time against Runge-Kutta, 5.9e−15; form (6) against the transition matrix near ζ = 1, 9.5e−15; tops after a struck start, closed form against search, 6.2e−14; back-checks of the measured cases by Runge-Kutta, 1.9e−12. No search on a flat extremum is used as a fixture.
+**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output as committed by the plan; not re-run here) and `reference/v02_reference.py`, exit 0, about one second, output byte-identical on a second run. Section 11 of v02 output confirms that 124 of 124 cited chapter values print the same digits as this script (v02:L236 to L361). **Re-executed** 24 December 2026 (Python 3.11.9) after appending section 14 (the manuscript's own values): exit 0, output byte-identical on a second run, lines 1 to 395 unchanged from revision 0.2, so every earlier citation stands. Manuscript check (24 December 2026): every decimal number of `draft/content.md` (370 tokens, 183 distinct) and every integer on its answer, step, hint and slip lines (37 tokens, 20 distinct) is found in the v02 output at its printed rounding; none is missing. Largest disagreement between routes, per quantity (v02:L363 to L390), relative to the natural scale: top heights, x0 e^(−nδ) against the closed form at n Td, 8.7e−17, against a search on the transition matrix, 1.1e−13; top times against the search, 8.4e−15 of Td; damped period against timed Runge-Kutta tops, 9.2e−13; decrement measured on the Runge-Kutta run, 3.6e−14; band time, closed form and bisection against Runge-Kutta, 2.8e−12 of Tn; displacement, closed form against the transition matrix and against Runge-Kutta, 2.7e−14 each; velocity, 1.7e−14; ζ from δ, closed inverse against bisection, 1.1e−16; slow over-damped root, two formulas, 8.9e−17; c = 0 against the undamped formula written afresh, 0, and against the transition matrix, 4.9e−12 at t = 60 s; critical crossing time against Runge-Kutta, 5.9e−15; form (6) against the transition matrix near ζ = 1, 9.5e−15; tops after a struck start, closed form against search, 6.2e−14; back-checks of the measured cases by Runge-Kutta, 1.9e−12. No search on a flat extremum is used as a fixture.
 
 **Property tests** (to be written in T2, not executed): tops at t = n Td equal x0 e^(−nδ) for c = 10 and 16; the ratio of successive tops equals e^δ for released and struck starts; the critical case released at rest never changes sign on 0 to 60 s; the response at t = 0.1 s is continuous in ζ through 1 (F11); at c = 0 every output equals V01's for the same m, k, x0, v0, and for c = 10⁻⁹ the response differs from V01's by less than 10⁻⁹ x0; |x(t)| ≤ √(x0² + m v0²/k) at every sample; the band time of the critical damper is less than that of every over-damped damper of F13.
 
@@ -499,29 +517,41 @@ Findings against the chapter plan (`chapters/CH06-dynamics/MASTER_PLAN_V01-V05.m
 | 5.5-F5 | "Brings the mass to rest" is used for the time to stay within 1 mm, but a damped mass never reaches rest exactly, and the 1 mm band (5 % of the pull) is not named in the learner sentence | Plan 6.2 headings 5, 7 | Every sentence names the band ("within 1 mm of rest for good"); the band is a model input `bandM` (2.2); the P004, P007 and P108 bands are also 5 % of the pull |
 | 5.5-F6 | The plan names cases W1, W2, P1 to P3; master L4 reserves `<topicId>-Pnnn` | Plan 6.2 heading 9; master L4 | V02-P001 to P007 with the mapping of 3.4 (as V01 5.5-F2) |
 | 5.5-F7 | Master L2 asks for one worked and one practice case per distinct method. The plan gives the number of cycles to a fraction (LO3) and the critically damped and over-damped motion (LO4) a practice case each (P1, P2) and no worked case | Plan 6.2 heading 9 | Added worked P003 (cycles to a fraction) and P004 (critical and over-damped, the one crossing) |
-| 5.5-F8 | VM2 says no result depends on anything but explicit formulas, but the band time (the last time |x| ≥ b) has no closed form and needs a search; master S1 then needs an iteration cap and tolerance | VM2; master S1 | A bounded bisection on a closed-form bracket, cap 200 halvings (2.8) |
+| 5.5-F8 | VM2 says no result depends on anything but explicit formulas, but the band time (the last time \|x\| ≥ b) has no closed form and needs a search; master S1 then needs an iteration cap and tolerance | VM2; master S1 | A bounded bisection on a closed-form bracket, cap 200 halvings (2.8) |
 | 5.5-F9 | The chapter output prints 4 to 12 significant figures, too few for a 1e−9 relative fixture tolerance | VM4 | `reference/v02_reference.py` prints full precision and checks 124 cited chapter values |
 | 5.5-F10 | No model domain, upper damping bound or query range is given | VM3; master S1 | Proposed in 2.2, 2.3, 2.8 as `[New]` bounds, equal to V01's where they overlap |
 | 5.5-F11 | VM3 says δ is not defined for ζ ≥ 1 but says nothing of ωd, Td, the tops and the curve through them for ζ ≥ 1, or of the roots and crossing time for ζ < 1, or of the zero-swing case | VM3 | Applicability per output (2.5, 2.6), by omission with a reason, as master S2 requires |
-| 5.5-F12 | The plan's science heading gives the regime forms only. At ζ = 1 + 10⁻¹⁴ the over-damped form loses 9.0 × 10⁻¹¹ of x0 to cancellation (v02:L110, L111), so a regime split with an exact critical branch is not enough on its own; the chapter script avoids this by treating |ζ − 1| < 10⁻¹² as critical, which an application cannot copy without changing results near critical | Plan 6.2 heading 4; VE2 | The one form (6) near ζ = 1; critical branch only at exact equality (2.4, 2.8) |
+| 5.5-F12 | The plan's science heading gives the regime forms only. At ζ = 1 + 10⁻¹⁴ the over-damped form loses 9.0 × 10⁻¹¹ of x0 to cancellation (v02:L110, L111), so a regime split with an exact critical branch is not enough on its own; the chapter script avoids this by treating \|ζ − 1\| < 10⁻¹² as critical, which an application cannot copy without changing results near critical | Plan 6.2 heading 4; VE2 | The one form (6) near ζ = 1; critical branch only at exact equality (2.4, 2.8) |
 | 5.5-F13 | VM1 lets V02 consume V01's ωn but does not say whether the undamped case c = 0 is V02's to evaluate or V01's; evaluating it in V02 would give the undamped response two owners (master P2) | VM1 | Handed back to V01 at c = 0 (2.7) |
-| 5.5-F14 | **Against V01 2.7**: V01's consumer row for V02 says "item 2 only as the ζ = 0 limit in its tests, not as a runtime call". This file calls V01 at run time when c = 0 (5.5-F13). V01's row needs one changed sentence if this is accepted | V01 SSOT 2.7 | V01 not edited on this branch. Reversal in section 7 |
+| 5.5-F14 | **Against V01 2.7** (revision 0.2): V01's consumer row for V02 said "item 2 only as the ζ = 0 limit in its tests, not as a runtime call". This file calls V01 at run time when c = 0 (5.5-F13) | V01 SSOT 2.7 | **Resolved**: V01 revision 0.3 lists the run-time call (its 5.5-F16). Reversal in section 7 |
 | 5.5-F15 | The V02 starter hand-check (ζ = 0.5) is correct and stays a fixture only (plan GV-04): each top is 1/37.6 of the last, so a lesson preset of ζ = 0.5 would show one visible top | Plan GV-04 | F0; the preset uses ζ = 0.1 |
 
 Topic-level findings (not about the plan):
 
 | ID | Finding | Disposition |
 |---|---|---|
-| 5.5-F16 | The helper's m-and-Td route computes k = m ωn², which is V01's relation used backward. V01 offers no inverse | Kept in V02 as part of the decrement helper; if faculty want one owner, an inverse helper could be added to V01 (a V01 change) |
+| 5.5-F16 | The helper's m-and-Td route computes k = m ωn², which is V01's relation used backward. V01 revision 0.3 now offers `staticDeflectionForFrequency` (k = m ωn², δst = g/ωn²), with ωn from 0.1 to 1 × 10⁴ rad/s | **Not adopted**: V02's helper domain (Td from 1 × 10⁻⁵ to 100 s, and ζ close to 1) reaches natural frequencies far outside that range, and the line is one algebraic step on V02's own result. An owner who wants one place for the relation can widen V01's range and let this helper call it |
 | 5.5-F17 | No assessment item asks for a displacement at a time (M5); M5 is taught in P001 and practised in P007 | Accepted; LO-level coverage is complete without it |
 | 5.5-F18 | The effort of 45 minutes and the slow-motion factor 4 are unmeasured proposals | Kept as `[New]`; VD-11 |
 
+Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V02" topics/*/SSOT.md` on `integration/wave1-2026-12-22` and the chapter plan):
+
+| ID | Request | From | Disposition |
+|---|---|---|---|
+| 5.5-F19 | V02's consumer row offered the free part only from the start that cancels the steady motion (from rest), but V03 also hands over starts with x0 and v0 | V03 5.5-F13 | **Adopted** (2.7 row V03): xs = x0 − x_p(0), vs = v0 − v_p(0). No model change: item 3 already takes any valid start. Stale: V03 5.5-F13 ("V02 not edited") |
+| 5.5-F20 | V01 must list V02's run-time call at c = 0 | 5.5-F14; V01 5.5-F16 | **Done** in V01 revision 0.3 |
+| 5.5-F21 | V05 and V04 take nothing from V02 (V05 5.5-F4; VM1) | V05 SSOT, plan | No change: agrees with 2.7 |
+
+No error was found in V02's revision 0.2 numbers on re-reading.
+
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V02 follows V01, both after D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts`, `model.ts` (section 2, importing V01's model through its approved API), `Lab.tsx`, original assets V02-FIG1 to V02-FIG6, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-damper-mass drawing kit, the time-trace plot part with peak dots and a curve overlay, the slow-motion clock. None changes a master contract as far as this file can tell. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no `draft/content.md`, no `draft/fixtures.json`, no test.
+Later T2 files, only after scope approval and the master Q3/Q4 queue (V02 follows V01, both after D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts`, `model.ts` (section 2, importing V01's model through its approved API), `Lab.tsx`, original assets V02-FIG1 to V02-FIG6, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-damper-mass drawing kit, the time-trace plot part with peak dots and a curve overlay, the slow-motion clock. None changes a master contract as far as this file can tell. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (3.0) and `draft/fixtures.json` (5.1) exist; they are drafts awaiting review, not accepted content.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
+| Phase B drafts (`draft/content.md`, `draft/fixtures.json`) | DRAFTED, not accepted | Drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully", taken as the go-ahead for Phase B. That instruction is not an item-by-item scope review, a source check or a faculty approval. Checks run: 5.1 (fixtures generated, byte-identical), 5.2 (reference re-run, manuscript numbers found) |
+| Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation. Depends on the V01 draft, also unreviewed |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1, FV-2, FV-4, FV-6 to FV-9, FV-13; every `[Memory]` statement (FV-7) |
 | Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
@@ -529,7 +559,7 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V02 follow
 | Performance/security/export | BLOCKED | Not executed: nothing built |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of V01, of the chapter plan or of its decisions VD-1 to VD-12 |
 
-Record of this revision: baseline `1ddda5a` (branch `claude/content-v01-2c9b0b`), branch `claude/content-v02`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V02.
+Record of revision 0.2: baseline `1ddda5a`, branch `claude/content-v02`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V02.
 
 ## 7. Working decisions awaiting the owner
 
@@ -555,7 +585,7 @@ Proposals of this file that are not plan decisions and await the owner or facult
 
 | Proposal | Where | To reverse |
 |---|---|---|
-| Hand-back of c = 0 to V01 at run time (5.5-F13, F14) | 2.4, 2.5, 2.7, F7 | Let V02 evaluate c = 0 by its own formula (2) and keep V01 equality as a property test only (V01 2.7 as written); delete the consumed-item-2 row of 2.7 |
+| Hand-back of c = 0 to V01 at run time (5.5-F13, F14) | 2.4, 2.5, 2.7, F7 | Let V02 evaluate c = 0 by its own formula (2) and keep V01 equality as a property test only; delete the consumed-item-2 row of 2.7 and the matching words of V01 2.7's V02 row |
 | The curve through the tops instead of the plan's "envelope" (5.5-F2) | 2.4, 2.5, 4 | Draw ±x0 e^(−ζωn t)/√(1 − ζ²) and call it the envelope |
 | The "Just under critical" card and the footnote to the take-away (5.5-F1) | 3.3 A002 More, 3.7, F5, F13 | Delete the card and the footnote |
 | The band as a model input, 1 mm in the Experiment (5.5-F5) | 2.2, 2.5, 3.3 | Fix b = 5 % of the pull inside the model |
@@ -567,3 +597,5 @@ Proposals of this file that are not plan decisions and await the owner or facult
 ## Change log
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 1.0 section 6.2 and the V01 revision 0.2 draft, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (viscous free response in three regimes, V01 prerequisite, 2d-only, "critical stable branch, overdamped roots, peak applicability") and its hand-check as fixture V02-F0, executed and correct. New: four objectives with mapping; signed derivation with the three regimes, the one form through critical, the decrement and its short form; input, output, applicability and state tables; ownership and consumption statement, with what V02 offers V03 and V05; sampling and search policy; six-section design; three activities with task contracts; seven worked and practice cases (two new) with stepwise solutions; eight assessment items with answer rules, tolerances, hints and feedback; export contract; 39 fixtures; findings; working decisions. Added `reference/v02_reference.py` and its output. No owner decision was taken; VD-1 to VD-12 remain open.
+
+**Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F14, F16, F19 to F21): the run-time hand-back at c = 0 is now listed by V01 0.3; V03's general free-part start adopted in 2.7; the inverse helper of V01 not adopted for the decrement helper, with the reason. No model change. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended section 14 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED.

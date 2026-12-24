@@ -1,0 +1,2971 @@
+{
+ "topicId": "V02",
+ "contentVersion": "0.3",
+ "status": "draft, Phase B, not reviewed",
+ "generatedBy": "reference/make_fixtures.py from reference/v02_reference_output.txt (which it first reproduces)",
+ "tolerance": "pass when |actual - expected| <= atol + rtol |expected| (SSOT 5.1)",
+ "conventionId": "V-x-eq-v1",
+ "fixtures": [
+  {
+   "id": "V02-F0",
+   "purpose": "Starter hand-check kept as a fixture only",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 1.0,
+    "stiffnessNPerM": 100.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.01,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L232"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 8.66025403784439,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": 10.0,
+     "source": "v02:L232"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 3.62759872846844,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L232"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.725519745693687,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L232"
+    }
+   ]
+  },
+  {
+   "id": "V02-F1",
+   "purpose": "Preset light damper: under-damped nominal case",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "queriesSI": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L5"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 100.0,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": "cc",
+     "source": "v02:L5"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L6"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 19.8997487421324,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L7"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.315741941699828,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L7"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.631483883399655,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L7"
+    },
+    {
+     "quantity": "topRatio",
+     "unit": "",
+     "value": 1.88039880262149,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L8"
+    },
+    {
+     "quantity": "nextTopFraction",
+     "unit": "",
+     "value": 0.53180208294426,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L8"
+    },
+    {
+     "quantity": "decrementShortForm",
+     "unit": "",
+     "value": 0.628318530717959,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L78"
+    },
+    {
+     "quantity": "bandTimeS",
+     "unit": "s",
+     "value": 1.44839269677605,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L15"
+    },
+    {
+     "quantity": "topHeight[0]",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "topHeight[1]",
+     "unit": "m",
+     "value": 0.0106360416588852,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "topHeight[2]",
+     "unit": "m",
+     "value": 0.00565626910847707,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "topHeight[3]",
+     "unit": "m",
+     "value": 0.00300801569358137,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "topHeight[4]",
+     "unit": "m",
+     "value": 0.0015996690113756,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "topHeight[5]",
+     "unit": "m",
+     "value": 0.000850707312270927,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L11"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.011379437818922,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L16"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.305103071404095,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L16"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": -0.00516140526879093,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L17"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.300646200850396,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L17"
+    },
+    {
+     "quantity": "displacement@t=0.2",
+     "unit": "m",
+     "value": -0.00996651204328691,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L18"
+    },
+    {
+     "quantity": "velocity@t=0.2",
+     "unit": "m/s",
+     "value": 0.200369757554009,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L18"
+    },
+    {
+     "quantity": "displacement@t=0.3",
+     "unit": "m",
+     "value": 0.0101021111853254,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L19"
+    },
+    {
+     "quantity": "velocity@t=0.3",
+     "unit": "m/s",
+     "value": 0.0679900197729513,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L19"
+    },
+    {
+     "quantity": "displacement@t=0.5",
+     "unit": "m",
+     "value": -0.00673703361180827,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L20"
+    },
+    {
+     "quantity": "velocity@t=0.5",
+     "unit": "m/s",
+     "value": 0.0741382827938423,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L20"
+    },
+    {
+     "quantity": "displacement@t=1.0",
+     "unit": "m",
+     "value": 0.00158232047237925,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L21"
+    },
+    {
+     "quantity": "velocity@t=1.0",
+     "unit": "m/s",
+     "value": -0.0471989678225764,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L21"
+    }
+   ]
+  },
+  {
+   "id": "V02-F2",
+   "purpose": "Preset with the measuring damper c = 16",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 16.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "queriesSI": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+   ],
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.16,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L22"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 19.7423402868049,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L23"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.318259396601478,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L23"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 1.01843006912473,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L23"
+    },
+    {
+     "quantity": "topRatio",
+     "unit": "",
+     "value": 2.76884445561642,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L24"
+    },
+    {
+     "quantity": "nextTopFraction",
+     "unit": "",
+     "value": 0.361161493911861,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L24"
+    },
+    {
+     "quantity": "zetaByInverse",
+     "unit": "",
+     "value": 0.16,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L25"
+    },
+    {
+     "quantity": "zetaShortForm",
+     "unit": "",
+     "value": 0.162088179694622,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L25"
+    },
+    {
+     "quantity": "bandTimeS",
+     "unit": "s",
+     "value": 0.841898012521802,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L31"
+    },
+    {
+     "quantity": "topHeight[0]",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "topHeight[1]",
+     "unit": "m",
+     "value": 0.00722322987823722,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "topHeight[2]",
+     "unit": "m",
+     "value": 0.00260875249369294,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "topHeight[3]",
+     "unit": "m",
+     "value": 0.000942180947868435,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "topHeight[4]",
+     "unit": "m",
+     "value": 0.000340279478667457,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "topHeight[5]",
+     "unit": "m",
+     "value": 0.000122895844863088,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L27"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.0116973912982691,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L32"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.288137434379113,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L32"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": -0.00353644947708111,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L33"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.27062708688872,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L33"
+    },
+    {
+     "quantity": "displacement@t=0.2",
+     "unit": "m",
+     "value": -0.00852955377453697,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L34"
+    },
+    {
+     "quantity": "velocity@t=0.2",
+     "unit": "m/s",
+     "value": 0.154297118117459,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L34"
+    },
+    {
+     "quantity": "displacement@t=0.3",
+     "unit": "m",
+     "value": 0.00672783924821642,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L35"
+    },
+    {
+     "quantity": "velocity@t=0.3",
+     "unit": "m/s",
+     "value": 0.0547276327159384,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L35"
+    },
+    {
+     "quantity": "displacement@t=0.5",
+     "unit": "m",
+     "value": -0.00392481283388762,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L36"
+    },
+    {
+     "quantity": "velocity@t=0.5",
+     "unit": "m/s",
+     "value": 0.0353196488552492,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L36"
+    },
+    {
+     "quantity": "displacement@t=1.0",
+     "unit": "m",
+     "value": 0.000614273089645187,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L37"
+    },
+    {
+     "quantity": "velocity@t=1.0",
+     "unit": "m/s",
+     "value": -0.0128643190353422,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L37"
+    }
+   ]
+  },
+  {
+   "id": "V02-F3",
+   "purpose": "Critically damped: c = cc exactly, no division by zero",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 100.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "queriesSI": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+   ],
+   "expected": [
+    {
+     "quantity": "repeatedRootPerS",
+     "unit": "1/s",
+     "value": -20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L56"
+    },
+    {
+     "quantity": "bandTimeS",
+     "unit": "s",
+     "value": 0.237193225919529,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L57"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.0147151776468577,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L58"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.147151776468577,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L58"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": 0.00812011699419676,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L59"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.10826822658929,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L59"
+    },
+    {
+     "quantity": "displacement@t=0.2",
+     "unit": "m",
+     "value": 0.00183156388887342,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L60"
+    },
+    {
+     "quantity": "velocity@t=0.2",
+     "unit": "m/s",
+     "value": -0.0293050222219747,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L60"
+    },
+    {
+     "quantity": "displacement@t=0.3",
+     "unit": "m",
+     "value": 0.00034702530473329,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L61"
+    },
+    {
+     "quantity": "velocity@t=0.3",
+     "unit": "m/s",
+     "value": -0.00594900522399926,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L61"
+    },
+    {
+     "quantity": "displacement@t=0.5",
+     "unit": "m",
+     "value": 9.98798454774667e-06,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L62"
+    },
+    {
+     "quantity": "velocity@t=0.5",
+     "unit": "m/s",
+     "value": -0.000181599719049939,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L62"
+    },
+    {
+     "quantity": "displacement@t=1.0",
+     "unit": "m",
+     "value": 8.65684521424194e-10,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L63"
+    },
+    {
+     "quantity": "velocity@t=1.0",
+     "unit": "m/s",
+     "value": -1.64892289795085e-08,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L63"
+    },
+    {
+     "quantity": "smallestDisplacement0to60s",
+     "unit": "m",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L64"
+    }
+   ],
+   "expectedState": {
+    "regime": "critically damped",
+    "notApplicable": [
+     "dampedFrequencyRadPerS",
+     "dampedPeriodS",
+     "logDecrement",
+     "tops"
+    ]
+   }
+  },
+  {
+   "id": "V02-F4",
+   "purpose": "Over-damped c = 200",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 200.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "queriesSI": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+   ],
+   "expected": [
+    {
+     "quantity": "rootS1PerS",
+     "unit": "1/s",
+     "value": -5.35898384862245,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L66"
+    },
+    {
+     "quantity": "rootS2PerS",
+     "unit": "1/s",
+     "value": -74.6410161513775,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L66"
+    },
+    {
+     "quantity": "bandTimeS",
+     "unit": "s",
+     "value": 0.572913994949625,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L67"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.0164452684780362,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L68"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.0855636521041118,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L68"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": 0.0126072004455604,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L69"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.0675003374674057,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L69"
+    },
+    {
+     "quantity": "displacement@t=0.2",
+     "unit": "m",
+     "value": 0.00737753820895015,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L70"
+    },
+    {
+     "quantity": "velocity@t=0.2",
+     "unit": "m/s",
+     "value": -0.0395360728773186,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L70"
+    },
+    {
+     "quantity": "displacement@t=0.3",
+     "unit": "m",
+     "value": 0.00431691786708138,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L71"
+    },
+    {
+     "quantity": "velocity@t=0.3",
+     "unit": "m/s",
+     "value": -0.0231342931053231,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L71"
+    },
+    {
+     "quantity": "displacement@t=0.5",
+     "unit": "m",
+     "value": 0.00147808143819246,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L72"
+    },
+    {
+     "quantity": "velocity@t=0.5",
+     "unit": "m/s",
+     "value": -0.00792101455422203,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L72"
+    },
+    {
+     "quantity": "displacement@t=1.0",
+     "unit": "m",
+     "value": 0.00010139342795043,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L73"
+    },
+    {
+     "quantity": "velocity@t=1.0",
+     "unit": "m/s",
+     "value": -0.000543365742742818,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "speed",
+     "source": "v02:L73"
+    }
+   ],
+   "expectedState": {
+    "regime": "over-damped",
+    "notApplicable": [
+     "logDecrement"
+    ]
+   }
+  },
+  {
+   "id": "V02-F5",
+   "purpose": "Just under critical, c = 70 (the More card)",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 70.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.7,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L38"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.439910962495049,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L39"
+    },
+    {
+     "quantity": "bandTimeS",
+     "unit": "s",
+     "value": 0.144991026303561,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L47"
+    },
+    {
+     "quantity": "firstTroughDisplacement",
+     "unit": "m",
+     "value": -0.000919758205205354,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L54"
+    }
+   ]
+  },
+  {
+   "id": "V02-F6",
+   "purpose": "Short forms and their errors",
+   "model": "v02-free-damped/shortForms",
+   "inputsSI": {
+    "dampingRatios": [
+     0.05,
+     0.1,
+     0.16,
+     0.2,
+     0.3,
+     0.5
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "wdOverWn(z=0.05)",
+     "unit": "",
+     "value": 0.998749217771909,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L77"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.05)",
+     "unit": "%",
+     "value": 0.125078222809108,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L77"
+    },
+    {
+     "quantity": "wdOverWn(z=0.1)",
+     "unit": "",
+     "value": 0.99498743710662,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L78"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.1)",
+     "unit": "%",
+     "value": 0.501256289337997,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L78"
+    },
+    {
+     "quantity": "wdOverWn(z=0.16)",
+     "unit": "",
+     "value": 0.987117014340245,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L79"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.16)",
+     "unit": "%",
+     "value": 1.28829856597547,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L79"
+    },
+    {
+     "quantity": "wdOverWn(z=0.2)",
+     "unit": "",
+     "value": 0.979795897113271,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L80"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.2)",
+     "unit": "%",
+     "value": 2.02041028867288,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L80"
+    },
+    {
+     "quantity": "wdOverWn(z=0.3)",
+     "unit": "",
+     "value": 0.953939201416946,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L81"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.3)",
+     "unit": "%",
+     "value": 4.60607985830543,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L81"
+    },
+    {
+     "quantity": "wdOverWn(z=0.5)",
+     "unit": "",
+     "value": 0.866025403784439,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L82"
+    },
+    {
+     "quantity": "shortFormErrorPercent(z=0.5)",
+     "unit": "%",
+     "value": 13.3974596215561,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": 100.0,
+     "source": "v02:L82"
+    }
+   ]
+  },
+  {
+   "id": "V02-F7",
+   "purpose": "No damper: hand-back to V01",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 0.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    0.05,
+    0.1,
+    0.5,
+    1.0,
+    60.0
+   ],
+   "expected": [
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v02:L86"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L86"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L86"
+    },
+    {
+     "quantity": "topRatio",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L86"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.0108060461173628,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L87"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": -0.00832293673094285,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L88"
+    },
+    {
+     "quantity": "displacement@t=0.5",
+     "unit": "m",
+     "value": -0.0167814305815291,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L89"
+    },
+    {
+     "quantity": "displacement@t=1",
+     "unit": "m",
+     "value": 0.00816164123626784,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L90"
+    },
+    {
+     "quantity": "displacement@t=60",
+     "unit": "m",
+     "value": 0.0199219164503761,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L91"
+    }
+   ],
+   "expectedState": {
+    "regime": "undamped",
+    "notApplicable": [
+     "bandTimeS"
+    ],
+    "consumes": "v01-free-undamped"
+   }
+  },
+  {
+   "id": "V02-F8",
+   "purpose": "Continuity as the damper goes to zero",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": [
+     1e-09,
+     1e-06
+    ],
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    1.0
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=1(c=1e-9)",
+     "unit": "m",
+     "value": 0.0081616412348181,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L94"
+    },
+    {
+     "quantity": "displacement@t=1(c=1e-6)",
+     "unit": "m",
+     "value": 0.00816163978652884,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L95"
+    }
+   ]
+  },
+  {
+   "id": "V02-F9",
+   "purpose": "Negative damping is refused",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": -10.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "sideNoteGrowthPerCycle",
+     "unit": "",
+     "value": 1.88039880262149,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L96"
+    }
+   ],
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v02.damping-negative",
+    "source": "SSOT 2.6 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F10",
+   "purpose": "Critical damper, thrown toward the centre: one crossing",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 100.0,
+    "x0M": 0.02,
+    "v0MPerS": -1.0
+   },
+   "expected": [
+    {
+     "quantity": "crossingTimeS",
+     "unit": "s",
+     "value": 0.0333333333333333,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L99"
+    },
+    {
+     "quantity": "furthestPointTimeS",
+     "unit": "s",
+     "value": 0.0833333333333333,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L100"
+    },
+    {
+     "quantity": "furthestPointDisplacement",
+     "unit": "m",
+     "value": -0.00566626808512685,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L100"
+    }
+   ]
+  },
+  {
+   "id": "V02-F11",
+   "purpose": "Continuity through zeta = 1",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "dampingAsCcTimes1PlusEps": [
+     -1e-06,
+     -1e-09,
+     -1e-14,
+     0.0,
+     1e-14,
+     1e-09,
+     1e-06
+    ]
+   },
+   "queriesSI": [
+    0.1
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=0.1(eps=-1e-06)",
+     "unit": "m",
+     "value": 0.00812010977631066,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L102"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=-1e-09)",
+     "unit": "m",
+     "value": 0.00812011698697888,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L104"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=-1e-14)",
+     "unit": "m",
+     "value": 0.00812011699419669,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L106"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=0)",
+     "unit": "m",
+     "value": 0.00812011699419676,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L108"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=1e-14)",
+     "unit": "m",
+     "value": 0.00812011699419683,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L110"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=1e-09)",
+     "unit": "m",
+     "value": 0.00812011700141465,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L112"
+    },
+    {
+     "quantity": "displacement@t=0.1(eps=1e-06)",
+     "unit": "m",
+     "value": 0.0081201242120742,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L114"
+    }
+   ]
+  },
+  {
+   "id": "V02-F12",
+   "purpose": "Struck at rest: the decrement holds for any start",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.0,
+    "v0MPerS": 0.4
+   },
+   "expected": [
+    {
+     "quantity": "topTime[0]",
+     "unit": "s",
+     "value": 0.0739018831187387,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L119"
+    },
+    {
+     "quantity": "topHeight[0]",
+     "unit": "m",
+     "value": 0.017252007393017,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L119"
+    },
+    {
+     "quantity": "topTime[1]",
+     "unit": "s",
+     "value": 0.389643824818566,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L119"
+    },
+    {
+     "quantity": "topHeight[1]",
+     "unit": "m",
+     "value": 0.00917465346657619,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L119"
+    },
+    {
+     "quantity": "successiveTopRatio",
+     "unit": "",
+     "value": 1.88039880262149,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L121"
+    }
+   ]
+  },
+  {
+   "id": "V02-F13",
+   "purpose": "Property: critical is not the shortest band time",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001,
+    "dampingValuesNsPerM": [
+     10,
+     30,
+     50,
+     60,
+     65,
+     69,
+     70,
+     75,
+     80,
+     90,
+     100,
+     150,
+     200
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "bandTimeS(c=10)",
+     "unit": "s",
+     "value": 1.44839269677605,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L126"
+    },
+    {
+     "quantity": "bandTimeS(c=30)",
+     "unit": "s",
+     "value": 0.506854737144869,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L127"
+    },
+    {
+     "quantity": "bandTimeS(c=50)",
+     "unit": "s",
+     "value": 0.264454661015216,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L128"
+    },
+    {
+     "quantity": "bandTimeS(c=60)",
+     "unit": "s",
+     "value": 0.261452422030889,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L129"
+    },
+    {
+     "quantity": "bandTimeS(c=65)",
+     "unit": "s",
+     "value": 0.251531671821465,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L130"
+    },
+    {
+     "quantity": "bandTimeS(c=69)",
+     "unit": "s",
+     "value": 0.219141063669982,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L131"
+    },
+    {
+     "quantity": "bandTimeS(c=70)",
+     "unit": "s",
+     "value": 0.144991026303561,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L132"
+    },
+    {
+     "quantity": "bandTimeS(c=75)",
+     "unit": "s",
+     "value": 0.156251836545296,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L133"
+    },
+    {
+     "quantity": "bandTimeS(c=80)",
+     "unit": "s",
+     "value": 0.169267519569115,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L134"
+    },
+    {
+     "quantity": "bandTimeS(c=90)",
+     "unit": "s",
+     "value": 0.200717123476245,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L135"
+    },
+    {
+     "quantity": "bandTimeS(c=100)",
+     "unit": "s",
+     "value": 0.237193225919529,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L136"
+    },
+    {
+     "quantity": "bandTimeS(c=150)",
+     "unit": "s",
+     "value": 0.412790257925509,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L137"
+    },
+    {
+     "quantity": "bandTimeS(c=200)",
+     "unit": "s",
+     "value": 0.572913994949625,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L138"
+    },
+    {
+     "quantity": "zetaAtOneMmFirstSwing",
+     "unit": "",
+     "value": 0.690106730559822,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L139"
+    },
+    {
+     "quantity": "shortestBandTimeS",
+     "unit": "s",
+     "value": 0.142953733613862,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L140"
+    }
+   ]
+  },
+  {
+   "id": "V02-F14",
+   "purpose": "Worked case P001",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 4.0,
+    "stiffnessNPerM": 2500.0,
+    "dampingNsPerM": 40.0,
+    "x0M": 0.01,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    "Td",
+    0.1,
+    "2Td"
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 25.0,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000002e-08,
+     "atolScale": 25.0,
+     "source": "v02:L144"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 200.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": 200.0,
+     "source": "v02:L144"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L144"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 24.4948974278318,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000002e-08,
+     "atolScale": 25.0,
+     "source": "v02:L144"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.256509966032373,
+     "rtol": 1e-09,
+     "atol": 2.513274122871835e-10,
+     "atolScale": 0.25132741228718347,
+     "source": "v02:L144"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 1.28254983016186,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L145"
+    },
+    {
+     "quantity": "displacement@t=Td",
+     "unit": "m",
+     "value": 0.00277329255639007,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-11,
+     "atolScale": 0.01,
+     "source": "v02:L146"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": -0.00387962695283453,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-11,
+     "atolScale": 0.01,
+     "source": "v02:L147"
+    },
+    {
+     "quantity": "displacement@t=2Td",
+     "unit": "m",
+     "value": 0.00076911516033286,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-11,
+     "atolScale": 0.01,
+     "source": "v02:L148"
+    }
+   ]
+  },
+  {
+   "id": "V02-F15",
+   "purpose": "Worked case P002, decrement helper with the damped period",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "firstTopM": 0.012,
+    "laterTopM": 0.003,
+    "cycles": 4,
+    "massKg": 3.0,
+    "dampedPeriodS": 0.25
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.346573590279973,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L152"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.0550751804337496,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L152"
+    },
+    {
+     "quantity": "zetaShortForm",
+     "unit": "",
+     "value": 0.0551589000381629,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L152"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 25.1327412287183,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000002e-08,
+     "atolScale": 25.0,
+     "source": "v02:L153"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 25.1709454277226,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000002e-08,
+     "atolScale": 25.0,
+     "source": "v02:L153"
+    },
+    {
+     "quantity": "stiffnessNPerM",
+     "unit": "N/m",
+     "value": 1900.72948117617,
+     "rtol": 1e-09,
+     "atol": 1.9e-06,
+     "atolScale": 1900.0,
+     "source": "v02:L153"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 151.025672566336,
+     "rtol": 1e-09,
+     "atol": 1.5100000000000002e-07,
+     "atolScale": 151.0,
+     "source": "v02:L153"
+    },
+    {
+     "quantity": "dampingNsPerM",
+     "unit": "N.s/m",
+     "value": 8.31776616671934,
+     "rtol": 1e-09,
+     "atol": 1.5100000000000002e-07,
+     "atolScale": 151.0,
+     "source": "v02:L153"
+    }
+   ]
+  },
+  {
+   "id": "V02-F16",
+   "purpose": "Worked case P003",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 0.5,
+    "stiffnessNPerM": 1250.0,
+    "dampingNsPerM": 2.5,
+    "x0M": 0.025,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.05,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L157"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.3145527022888,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L158"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.12582108091552,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359175e-10,
+     "atolScale": 0.12566370614359174,
+     "source": "v02:L157"
+    },
+    {
+     "quantity": "topHeight[4]",
+     "unit": "m",
+     "value": 0.00710404979937887,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": 0.025,
+     "source": "v02:L159"
+    },
+    {
+     "quantity": "topTime[4]",
+     "unit": "s",
+     "value": 0.50328432366208,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359175e-10,
+     "atolScale": 0.12566370614359174,
+     "source": "v02:L159"
+    },
+    {
+     "quantity": "topHeight[5]",
+     "unit": "m",
+     "value": 0.00518677602008694,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": 0.025,
+     "source": "v02:L161"
+    },
+    {
+     "quantity": "topHeight[6]",
+     "unit": "m",
+     "value": 0.0037869449458112,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": 0.025,
+     "source": "v02:L162"
+    }
+   ]
+  },
+  {
+   "id": "V02-F17",
+   "purpose": "Worked case P004: critical, heavy and thrown",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 8.0,
+    "stiffnessNPerM": 800.0,
+    "x0M": 0.03,
+    "v0MPerS": [
+     0.0,
+     -0.9
+    ],
+    "dampingNsPerM": [
+     160.0,
+     400.0
+    ],
+    "bandM": 0.0015
+   },
+   "queriesSI": [
+    0.2,
+    0.5
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=0.2(c=160)",
+     "unit": "m",
+     "value": 0.0121801754912951,
+     "rtol": 1e-09,
+     "atol": 3e-11,
+     "atolScale": 0.03,
+     "source": "v02:L167"
+    },
+    {
+     "quantity": "displacement@t=0.5(c=160)",
+     "unit": "m",
+     "value": 0.00121283045983538,
+     "rtol": 1e-09,
+     "atol": 3e-11,
+     "atolScale": 0.03,
+     "source": "v02:L168"
+    },
+    {
+     "quantity": "bandTimeS(c=160)",
+     "unit": "s",
+     "value": 0.474386451839058,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L169"
+    },
+    {
+     "quantity": "rootS1PerS(c=400)",
+     "unit": "1/s",
+     "value": -2.0871215252208,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": 10.0,
+     "source": "v02:L170"
+    },
+    {
+     "quantity": "rootS2PerS(c=400)",
+     "unit": "1/s",
+     "value": -47.9128784747792,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": 10.0,
+     "source": "v02:L170"
+    },
+    {
+     "quantity": "displacement@t=0.2(c=400)",
+     "unit": "m",
+     "value": 0.0206622122587734,
+     "rtol": 1e-09,
+     "atol": 3e-11,
+     "atolScale": 0.03,
+     "source": "v02:L171"
+    },
+    {
+     "quantity": "displacement@t=0.5(c=400)",
+     "unit": "m",
+     "value": 0.0110471738730557,
+     "rtol": 1e-09,
+     "atol": 3e-11,
+     "atolScale": 0.03,
+     "source": "v02:L172"
+    },
+    {
+     "quantity": "bandTimeS(c=400)",
+     "unit": "s",
+     "value": 1.45668101015012,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L173"
+    },
+    {
+     "quantity": "crossingTimeS(thrown)",
+     "unit": "s",
+     "value": 0.05,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L174"
+    },
+    {
+     "quantity": "furthestPointDisplacement(thrown)",
+     "unit": "m",
+     "value": -0.0133878096089058,
+     "rtol": 1e-09,
+     "atol": 3e-11,
+     "atolScale": 0.03,
+     "source": "v02:L175"
+    }
+   ]
+  },
+  {
+   "id": "V02-F18",
+   "purpose": "Practice case P005",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 10.0,
+    "stiffnessNPerM": 9000.0,
+    "dampingNsPerM": 90.0,
+    "x0M": 0.01,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.15,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L178"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 29.6605798999278,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": 30.0,
+     "source": "v02:L178"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.211836226006993,
+     "rtol": 1e-09,
+     "atol": 2.0943951023931955e-10,
+     "atolScale": 0.20943951023931953,
+     "source": "v02:L178"
+    },
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.95326301703147,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L179"
+    },
+    {
+     "quantity": "topAfter3CyclesAsFraction",
+     "unit": "",
+     "value": 0.0572808423220733,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L180"
+    }
+   ]
+  },
+  {
+   "id": "V02-F19",
+   "purpose": "Practice case P006, decrement helper",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "firstTopM": 0.009,
+    "laterTopM": 0.002,
+    "cycles": 3,
+    "massKg": 1.2,
+    "stiffnessNPerM": 3000.0
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.501359132258758,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L183"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.0795409653801222,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L183"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 120.0,
+     "rtol": 1e-09,
+     "atol": 1.2000000000000002e-07,
+     "atolScale": 120.0,
+     "source": "v02:L183"
+    },
+    {
+     "quantity": "dampingNsPerM",
+     "unit": "N.s/m",
+     "value": 9.54491584561466,
+     "rtol": 1e-09,
+     "atol": 1.2000000000000002e-07,
+     "atolScale": 120.0,
+     "source": "v02:L183"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 49.8415799013835,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000004e-08,
+     "atolScale": 50.0,
+     "source": "v02:L183"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.126063124796836,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359175e-10,
+     "atolScale": 0.12566370614359174,
+     "source": "v02:L183"
+    }
+   ]
+  },
+  {
+   "id": "V02-F20",
+   "purpose": "Practice case P007: three regimes",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.0,
+    "stiffnessNPerM": 50.0,
+    "x0M": 0.05,
+    "v0MPerS": 0.0,
+    "dampingNsPerM": [
+     8.0,
+     20.0,
+     52.0
+    ],
+    "bandM": 0.0025
+   },
+   "queriesSI": [
+    0.5
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=0.5(c=8)",
+     "unit": "m",
+     "value": -0.00610276472674404,
+     "rtol": 1e-09,
+     "atol": 5.000000000000001e-11,
+     "atolScale": 0.05,
+     "source": "v02:L188"
+    },
+    {
+     "quantity": "bandTimeS(c=8)",
+     "unit": "s",
+     "value": 1.52175627748845,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359174e-09,
+     "atolScale": 1.2566370614359172,
+     "source": "v02:L188"
+    },
+    {
+     "quantity": "displacement@t=0.5(c=20)",
+     "unit": "m",
+     "value": 0.0143648747591823,
+     "rtol": 1e-09,
+     "atol": 5.000000000000001e-11,
+     "atolScale": 0.05,
+     "source": "v02:L190"
+    },
+    {
+     "quantity": "bandTimeS(c=20)",
+     "unit": "s",
+     "value": 0.948772903678116,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359174e-09,
+     "atolScale": 1.2566370614359172,
+     "source": "v02:L190"
+    },
+    {
+     "quantity": "rootS1PerS(c=52)",
+     "unit": "1/s",
+     "value": -1.0,
+     "rtol": 1e-09,
+     "atol": 5e-09,
+     "atolScale": 5.0,
+     "source": "v02:L191"
+    },
+    {
+     "quantity": "rootS2PerS(c=52)",
+     "unit": "1/s",
+     "value": -25.0,
+     "rtol": 1e-09,
+     "atol": 5e-09,
+     "atolScale": 5.0,
+     "source": "v02:L191"
+    },
+    {
+     "quantity": "displacement@t=0.5(c=52)",
+     "unit": "m",
+     "value": 0.0315901307628389,
+     "rtol": 1e-09,
+     "atol": 5.000000000000001e-11,
+     "atolScale": 0.05,
+     "source": "v02:L192"
+    },
+    {
+     "quantity": "bandTimeS(c=52)",
+     "unit": "s",
+     "value": 3.03655426807425,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359174e-09,
+     "atolScale": 1.2566370614359172,
+     "source": "v02:L192"
+    }
+   ]
+  },
+  {
+   "id": "V02-F21",
+   "purpose": "A002 comparison sentence: critical is soonest of the three",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001,
+    "dampingNsPerM": [
+     10.0,
+     100.0,
+     200.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "bandTimeS(light)",
+     "unit": "s",
+     "value": 1.44839269677605,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L15"
+    },
+    {
+     "quantity": "bandTimeS(critical)",
+     "unit": "s",
+     "value": 0.237193225919529,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L57"
+    },
+    {
+     "quantity": "bandTimeS(heavy)",
+     "unit": "s",
+     "value": 0.572913994949625,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "Tn",
+     "source": "v02:L67"
+    }
+   ],
+   "expectedState": {
+    "soonest": "critical"
+   }
+  },
+  {
+   "id": "V02-F22",
+   "purpose": "Assessment P101",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 6.0,
+    "stiffnessNPerM": 5400.0,
+    "dampingNsPerM": 300.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.833333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L195"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 16.583123951777,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": 30.0,
+     "source": "v02:L195"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.378890330039793,
+     "rtol": 1e-09,
+     "atol": 2.0943951023931955e-10,
+     "atolScale": 0.20943951023931953,
+     "source": "v02:L195"
+    }
+   ]
+  },
+  {
+   "id": "V02-F23",
+   "purpose": "Assessment P102",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 0.4,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 20.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 40.0,
+     "rtol": 1e-09,
+     "atol": 4e-08,
+     "atolScale": 40.0,
+     "source": "v02:L198"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L198"
+    },
+    {
+     "quantity": "dampedFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 43.3012701892219,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000004e-08,
+     "atolScale": 50.0,
+     "source": "v02:L198"
+    },
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.145103949138737,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359175e-10,
+     "atolScale": 0.12566370614359174,
+     "source": "v02:L198"
+    }
+   ]
+  },
+  {
+   "id": "V02-F24",
+   "purpose": "Assessment P103, decrement helper",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "firstTopM": 0.015,
+    "laterTopM": 0.004,
+    "cycles": 5
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.264351167996464,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L200"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.0420356075114795,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L200"
+    }
+   ]
+  },
+  {
+   "id": "V02-F25",
+   "purpose": "Assessment P104, short form rejected",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "firstTopM": 0.01,
+    "laterTopM": 0.003,
+    "cycles": 1,
+    "massKg": 2.0,
+    "stiffnessNPerM": 3200.0
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 1.20397280432594,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L203"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.18819435172945,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L203"
+    },
+    {
+     "quantity": "dampingNsPerM",
+     "unit": "N.s/m",
+     "value": 30.111096276712,
+     "rtol": 1e-09,
+     "atol": 1.6e-07,
+     "atolScale": 160.0,
+     "source": "v02:L203"
+    }
+   ]
+  },
+  {
+   "id": "V02-F26",
+   "purpose": "Assessment P105",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 5.0,
+    "stiffnessNPerM": 8000.0,
+    "dampingNsPerM": 24.0,
+    "x0M": 0.018,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "dampedPeriodS",
+     "unit": "s",
+     "value": 0.157363141722786,
+     "rtol": 1e-09,
+     "atol": 1.5707963267948967e-10,
+     "atolScale": 0.15707963267948966,
+     "source": "v02:L206"
+    },
+    {
+     "quantity": "topHeight[3]",
+     "unit": "m",
+     "value": 0.00579709620279299,
+     "rtol": 1e-09,
+     "atol": 1.8e-11,
+     "atolScale": 0.018,
+     "source": "v02:L207"
+    },
+    {
+     "quantity": "topTime[3]",
+     "unit": "s",
+     "value": 0.472089425168359,
+     "rtol": 1e-09,
+     "atol": 1.5707963267948967e-10,
+     "atolScale": 0.15707963267948966,
+     "source": "v02:L207"
+    }
+   ]
+  },
+  {
+   "id": "V02-F27",
+   "purpose": "Assessment P106, cycles to 5 percent",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "topFractionPerCycle": 0.8,
+    "fractionWanted": 0.05
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 0.22314355131421,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L209"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.0354920237062702,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L209"
+    }
+   ],
+   "expectedState": {
+    "wholeCycles": 14
+   }
+  },
+  {
+   "id": "V02-F28",
+   "purpose": "Assessment P107: which trace is critical",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "dampingNsPerM": [
+     250.0,
+     50.0,
+     100.0
+    ]
+   },
+   "queriesSI": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=0.1(c=250)",
+     "unit": "m",
+     "value": 0.0137748081725156,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L212"
+    },
+    {
+     "quantity": "displacement@t=0.2(c=250)",
+     "unit": "m",
+     "value": 0.00907407712803735,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L212"
+    },
+    {
+     "quantity": "displacement@t=0.3(c=250)",
+     "unit": "m",
+     "value": 0.00597746985065285,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L212"
+    },
+    {
+     "quantity": "displacement@t=0.4(c=250)",
+     "unit": "m",
+     "value": 0.00393760657907908,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L212"
+    },
+    {
+     "quantity": "displacement@t=0.1(c=50)",
+     "unit": "m",
+     "value": 0.00301148730291775,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L213"
+    },
+    {
+     "quantity": "displacement@t=0.2(c=50)",
+     "unit": "m",
+     "value": -0.00306245536828099,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L213"
+    },
+    {
+     "quantity": "displacement@t=0.3(c=50)",
+     "unit": "m",
+     "value": -4.57898801543659e-05,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L213"
+    },
+    {
+     "quantity": "displacement@t=0.4(c=50)",
+     "unit": "m",
+     "value": 0.000419867464390681,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L213"
+    },
+    {
+     "quantity": "displacement@t=0.1(c=100)",
+     "unit": "m",
+     "value": 0.00812011699419676,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L214"
+    },
+    {
+     "quantity": "displacement@t=0.2(c=100)",
+     "unit": "m",
+     "value": 0.00183156388887342,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L214"
+    },
+    {
+     "quantity": "displacement@t=0.3(c=100)",
+     "unit": "m",
+     "value": 0.00034702530473329,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L214"
+    },
+    {
+     "quantity": "displacement@t=0.4(c=100)",
+     "unit": "m",
+     "value": 6.03832730224521e-05,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L214"
+    },
+    {
+     "quantity": "lowestDisplacement(c=50)",
+     "unit": "m",
+     "value": -0.00326066130327139,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L213"
+    }
+   ],
+   "expectedState": {
+    "criticalTrace": "C (c = 100)"
+   }
+  },
+  {
+   "id": "V02-F29",
+   "purpose": "Assessment P108 and property",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 4.0,
+    "stiffnessNPerM": 400.0,
+    "x0M": 0.04,
+    "v0MPerS": 0.0,
+    "bandM": 0.002,
+    "dampingNsPerM": [
+     40.0,
+     160.0,
+     80.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "bandTimeS(c=40)",
+     "unit": "s",
+     "value": 0.528909322030431,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L216"
+    },
+    {
+     "quantity": "bandTimeS(c=160)",
+     "unit": "s",
+     "value": 1.14582798989925,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L217"
+    },
+    {
+     "quantity": "bandTimeS(c=80)",
+     "unit": "s",
+     "value": 0.474386451839058,
+     "rtol": 1e-09,
+     "atol": 6.283185307179587e-10,
+     "atolScale": 0.6283185307179586,
+     "source": "v02:L218"
+    },
+    {
+     "quantity": "firstSwingPastCentre(c=40)",
+     "unit": "m",
+     "value": 0.00652134139286322,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000004e-11,
+     "atolScale": 0.04,
+     "source": "v02:L216"
+    }
+   ]
+  },
+  {
+   "id": "V02-F30",
+   "purpose": "Invalid single fields",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "cases": [
+     {
+      "massKg": 0.0
+     },
+     {
+      "massKg": -1.0
+     },
+     {
+      "stiffnessNPerM": 0.0
+     },
+     {
+      "stiffnessNPerM": -1000.0
+     }
+    ],
+    "otherwise": "preset"
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "codes": [
+     "v02.mass-not-positive",
+     "v02.mass-not-positive",
+     "v02.stiffness-zero",
+     "v02.stiffness-negative"
+    ],
+    "source": "SSOT 2.6 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F31",
+   "purpose": "Damping ratio limit and its boundary",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": [
+     2001.0,
+     2000.0
+    ],
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expectedState": {
+    "c=2001": {
+     "status": "invalid-input",
+     "code": "v02.damping-too-large"
+    },
+    "c=2000": {
+     "status": "valid"
+    },
+    "source": "SSOT 2.2 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F32",
+   "purpose": "Swing limit and its boundary",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.0,
+    "v0MPerS": [
+     25.0,
+     20.0
+    ]
+   },
+   "expectedState": {
+    "v0=25": {
+     "status": "invalid-input",
+     "code": "v02.swing-too-large"
+    },
+    "v0=20": {
+     "status": "valid"
+    },
+    "source": "SSOT 2.2 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F33",
+   "purpose": "Query domain",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    -0.01,
+    60.0,
+    60.001
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=60",
+     "unit": "m",
+     "value": 1.53638129113787e-54,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L393"
+    }
+   ],
+   "expectedState": {
+    "t=-0.01": {
+     "status": "unsupported",
+     "code": "v02.time-out-of-range"
+    },
+    "t=60.001": {
+     "status": "unsupported",
+     "code": "v02.time-out-of-range"
+    },
+    "source": "SSOT 2.6 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F34",
+   "purpose": "Zero swing",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 10.0,
+    "x0M": 0.0,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    0.1
+   ],
+   "expectedState": {
+    "status": "valid",
+    "displacement": 0.0,
+    "velocity": 0.0,
+    "bandTimeS": 0.0,
+    "notApplicable": [
+     "tops",
+     "crossingTimeS",
+     "curveThroughTops"
+    ],
+    "atolSI": 1e-15,
+    "source": "SSOT 2.6 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F35",
+   "purpose": "A003 Compare with two tops of the c = 16 trace",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "firstTopM": 0.02,
+    "laterTopM": 0.00260875249369294,
+    "cycles": 2,
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0
+   },
+   "expected": [
+    {
+     "quantity": "logDecrement",
+     "unit": "",
+     "value": 1.01843006912473,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L23"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.16,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "one",
+     "source": "v02:L25"
+    }
+   ],
+   "expectedState": {
+    "dampingNsPerM": 16.0
+   }
+  },
+  {
+   "id": "V02-F36",
+   "purpose": "Band time beyond the query domain",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "dampingNsPerM": 0.01,
+    "x0M": 0.02,
+    "v0MPerS": 0.0,
+    "bandM": 0.001
+   },
+   "queriesSI": [
+    60.0
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=60",
+     "unit": "m",
+     "value": 0.0176689888397575,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "swing",
+     "source": "v02:L395"
+    }
+   ],
+   "expectedState": {
+    "bandTimeS": {
+     "status": "unsupported",
+     "code": "v02.band-time-out-of-range"
+    },
+    "source": "SSOT 2.6; v02:L394"
+   }
+  },
+  {
+   "id": "V02-F37",
+   "purpose": "Not a number and an unknown key",
+   "model": "v02-free-damped",
+   "inputsSI": {
+    "v0MPerS": "NaN",
+    "alsoTried": {
+     "extraKey": "variant"
+    },
+    "otherwise": "preset"
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v02.not-valid",
+    "source": "master S2 (by rule)"
+   }
+  },
+  {
+   "id": "V02-F38",
+   "purpose": "Helper domain",
+   "model": "v02-free-damped/decrementFromTops",
+   "inputsSI": {
+    "cases": [
+     "later top >= earlier top",
+     "top <= 0"
+    ]
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "codes": [
+     "v02.tops-not-decreasing",
+     "v02.top-not-positive"
+    ],
+    "source": "SSOT 2.6 (by rule)"
+   }
+  }
+ ]
+}
