@@ -2,6 +2,45 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: models merged, lesson pilot merged
+
+Continues the entry below; the reading of the owner's instruction recorded there still stands and still awaits the owner.
+
+| Item | State |
+|---|---|
+| Branch | `integration/wave1-2026-12-22` at `e79b2b1`, local only; `origin` is at `3493403` |
+| Wave 1, done | All 30 topics have `model.ts`, `tests/model.test.ts` reading `draft/fixtures.json` in place, a draft manifest `topic.ts`. Merged family by family from local branches `claude/runtime-*` |
+| Wave 2, pilot done | V01 as a full lesson (six sections, Experiment, unit and browser tests) and a shared line plot, `src/shared/charts/` |
+| Wave 2, in progress | Run adapter, view, written problems and lesson text for the other topics (C01 to C05 merged); then their screens. `Lab.tsx` is an empty placeholder in the 29 topics not yet built |
+| Registry | Unchanged: preview 22 draft topics, production 0. None of the 30 topics is on the review list, so none is in any build |
+| Remote | Nothing of this work is pushed |
+
+**Change to the plan.** Manifests were moved into wave 1: the topic boundary check (master A3) refuses a model that imports another topic's model unless the importer's manifest names it, so a model without a manifest could not be merged. `scripts/topic-boundary-baseline.txt` was not touched; the count of listed exceptions is still 11.
+
+**Checks actually run (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| Each family before its merge, on a trial merge: generator in production and preview mode, the family's tests with `tests/bootstrap` and `tests/scaffold`, ESLint on the family's folders, `tsc --noEmit`; scope limited to the family's own topic folders | PASS for all merges |
+| `npm run check` on `e79b2b1`, production mode | PASS (catalogue 52, eligible 0) |
+| `npm run test` on `e79b2b1`, production mode | PASS, 7,680 tests in 244 files |
+| V01 in a browser, by the coordinator, on a scratch preview build with V01 admitted in that copy only (1024 px and 375 px) | Run, plot, energy bars, solved problems work; no console error; no sideways scroll |
+| V01 browser specs, the accessibility sweep limited to V01 (axe, 44 px targets, overflow; light and dark; 1366, 390, 320 px) and the identifier sweep for V01, Chromium only, same scratch build | PASS: 15, 6 and 1 tests |
+| Firefox, WebKit, the full browser suite, preview-mode unit suite, `npm run build`, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+
+**Working decisions taken in this run, provisional until the owner confirms them**
+
+- **Study time.** Where a specification gave none (C01 to C05, F01 to F06), the manifest and SSOT 1.1 now carry 45 minutes as a labelled, unmeasured planning estimate, as F07 and F08 already did. This settles the inconsistency recorded in the entry below in one direction; the owner may reverse it.
+- **D04.** Where several stored-energy peaks are equal, the reference now names the first, as D02 does (angles change in four fixtures, no value). Nine fixture tolerances were widened to 5e-7 J, because the values are printed to six decimals and SSOT 5.1 already requires half a unit of the last printed digit.
+- **Manuscript corrections found by the models:** C03 (73.7°, not 73.6°; 0.834, not 0.835), C04 (49.45, not 49.44), C05 (25.4°, not 25.7°), F05 (two sentences now say "with no slip").
+- **Objective IDs and synonyms.** Manifests number objectives LO1 to LO4 where a specification wrote O1 to O4; search synonyms are newly written.
+
+**Open, for the owner or faculty:** F07's rope brake can infer a friction coefficient above the limit F06's model accepts (F07 5.5-F31); F04's sizing entry can return dimensions its own solver refuses (F04 5.5-F29); the answer margins the Cams lessons use for rates, times and jerk; V01's features not built (export, import, notebook observation; V01 5.5-F31). Every item in the entry below stays open.
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED.
+
+**Next permissible action:** finish wave 2 family by family; at each family's merge, admit its topics to the preview review list as a provisional working decision and run the browser suite; then one audit and a closing entry. No push until the owner names it.
+
 ## 24 December 2026 · Runtime drafts for Chapters 4 to 7: started
 
 After the entry below was pushed, the owner said on 24 December 2026: "now start the runtime implementation for these topics" (C01–C05, F01–F08, V01–V05, D01–D12). This run reads that as scope approval for draft-labelled, preview-only builds of those 30 topics, of the kind allowed for M02 to M06 on 16 December. It lifts `AGENTS.md` rule 4 for preview builds only. It approves no content, source or right, qualifies no topic and permits no production release; the owner should confirm or narrow this reading, including whether these topics may join the preview's review list.
