@@ -4415,10 +4415,10 @@
     ]
    },
    "expectedState": {
-    "A001@190": "1020 N, 5.12 times the shaking force",
+    "A001@190": "about 1020 N, 5.12 times the shaking force",
     "A001@600": "26.6 N of the machine's 200 N shaking force: isolation of 87 %",
     "A002": [
-     "from 1020 N to 283 N",
+     "from about 1020 N to 283 N",
      "from 26.6 N to 70.1 N"
     ],
     "A003": [

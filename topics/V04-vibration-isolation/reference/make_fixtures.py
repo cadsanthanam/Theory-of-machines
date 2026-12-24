@@ -371,8 +371,8 @@ F.append(case("V04-F43", "Query domain", p600, queries=[-0.001, 0.0, 0.1, 0.1001
               state={"t=-0.001": {"status": "unsupported", "code": "v04.time-out-of-range"}, "t=0.1001": {"status": "unsupported", "code": "v04.time-out-of-range"},
                      "t=0 and 0.1": "valid, and x(0) = x(0.1)", "source": "SSOT 2.7"}))
 F.append(case("V04-F44", "Sentences (display rounding)", {"from": ["V04-F1", "V04-F2", "V04-F10", "V04-F12", "V04-F13", "V04-F19"]},
-              state={"A001@190": "1020 N, 5.12 times the shaking force", "A001@600": "26.6 N of the machine's 200 N shaking force: isolation of 87 %",
-                     "A002": ["from 1020 N to 283 N", "from 26.6 N to 70.1 N"], "A003": ["19.1 N", "39.2 mm", "137 N", "382 rev/min", "26.6 N"],
+              state={"A001@190": "about 1020 N, 5.12 times the shaking force", "A001@600": "26.6 N of the machine's 200 N shaking force: isolation of 87 %",
+                     "A002": ["from about 1020 N to 283 N", "from 26.6 N to 70.1 N"], "A003": ["19.1 N", "39.2 mm", "137 N", "382 rev/min", "26.6 N"],
                      "movingFloor": ["0.529 mm", "2.34 mm"]}, model="sentence"))
 
 doc = {"topicId": "V04", "contentVersion": "0.3-draft",

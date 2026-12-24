@@ -748,3 +748,12 @@ out("    preset at 600 rev/min at the instant the shaking force is at its larges
 x_b = 200.0 / complex(40000.0 - 100.0 * (600 / RPM) ** 2, 400.0 * (600 / RPM))
 w = 600 / RPM
 out("    check by phasor algebra: x = %s mm, floor force %s N" % (g((x_b * 1j).imag * MM), g((x_b * complex(40000.0, 400.0 * w) * 1j).imag)))
+
+
+# ---------------------------------------------------------------- 18. added after the manuscript audit
+header("18. ADDED AFTER THE MANUSCRIPT AUDIT: the short form (damping neglected) for the stiff and soft mounts at 600 rev/min")
+for name, k in (("stiff", 160000.0), ("soft", 25000.0)):
+    r = (600 / RPM) / math.sqrt(k / 100.0)
+    tr = 1.0 / (r * r - 1.0)
+    num = force_a(100.0, k, 0.0, 200.0, 600 / RPM)
+    out("    %s, k=%s N/m: r=%s TR=1/(r^2-1)=%s FT=%s N (general formula with c=0: %s N)" % (name, g(k), g(r), g(tr), g(tr * 200.0), g(num["FT"])))

@@ -20,7 +20,7 @@ A machine with a small out-of-balance stands on four mounts on a workshop floor.
 **Before you start.** In Forced vibration and resonance a force shook a mass on a spring, and the swing was largest near the natural frequency. Now the question is a different one: how much of the shaking reaches the floor?
 
 **You will be able to:**
-- find the share of the shaking force that reaches the floor, the force on the floor and the isolation, for a machine on spring and damper mounts at a given speed;
+- find the share of the shaking force that reaches the floor, the force on the floor and the isolation (the share kept away from the floor), for a machine on spring and damper mounts at a given speed;
 - say when mounts reduce the force (only above 1.41 times the natural frequency, at any damping) and when more damping helps or hurts;
 - choose mount stiffness, or a static deflection, that gives the reduction you need at a given speed;
 - for a floor that moves, find how much the mounted mass moves and, separately, how much the mount stretches.
@@ -39,6 +39,10 @@ The machine here moves only up and down, on ideal spring and damper mounts, on a
 | ωn | natural frequency of the machine on its mounts | rad/s (rev/min) |
 | r, ζ | frequency ratio ω/ωn and damping ratio c/cc | none |
 | TR | transmissibility: the share of the shaking force that reaches the floor | none |
+| isolation | the share kept away from the floor, (1 − TR) × 100 %, quoted only when TR is below 1 | % |
+| MF | magnification factor of Forced vibration and resonance, 1/√((1 − r²)² + (2ζr)²) | none |
+| X0 | slow-push displacement F0/k | m (mm) |
+| mu e | out-of-balance: a small mass mu times its distance e from the axis | kg·m |
 | FT | size of the force on the floor, on top of the weight | N |
 | X | size of the machine's swing | m (mm) |
 | δst | how far the weight squeezes the mounts | m (mm) |
@@ -52,6 +56,8 @@ The machine here moves only up and down, on ideal spring and damper mounts, on a
 [title: Two paths to the floor; figure V04-FIG2]
 
 **Gist.** The mounts pass the shaking to the floor in two ways: through the springs and through the dampers.
+
+The rig of this lesson is a 100 kg machine on mounts of 40 kN/m and 400 N·s/m in all, shaken by a force of 200 N. Its natural frequency on the mounts is 20.0 rad/s (191 rev/min) and ζ = 0.100.
 
 The springs push harder the further the machine moves. The dampers push harder the faster it moves. The two pushes are a quarter of a cycle apart, so they do not add like two ordinary numbers. At 600 rev/min the springs pass 22.5 N and the dampers 14.1 N, and together the floor feels 26.6 N, not 36.6 N. The mounts also carry the machine's weight, 981 N, all the time; the shaking part rides on top of it.
 
@@ -79,7 +85,7 @@ At 600 rev/min TR = 0.133: the floor feels 26.6 N of the machine's 200 N.
 
 **Gist.** Mounts can make things better or much worse, depending on the speed.
 
-Running slowly, the floor feels a little more than the shaking force: 1.33 times at half the natural frequency. Near the natural frequency it feels much more: 5.10 times, 1020 N, at 191 rev/min, while the machine swings 25.0 mm. Only above 1.41 times the natural frequency, 270 rev/min, does the floor feel less than the shaking force, and less still the faster the machine runs. With no damper at all, running exactly at the natural frequency, there is no steady force: it keeps growing.
+Running slowly, the floor feels a little more than the shaking force: 1.33 times at half the natural frequency. Near the natural frequency it feels much more: 5.10 times, about 1020 N, at 191 rev/min, while the machine swings 25.0 mm. Only above 1.41 times the natural frequency, 270 rev/min, does the floor feel less than the shaking force, and less still the faster the machine runs. With no damper at all, running exactly at the natural frequency, there is no steady force: it keeps growing.
 
 **Quick check.** A machine on soft mounts runs exactly at the natural frequency on them. Does the floor feel less than the shaking force?
 - (a) Yes. Reply: Not quite. This is where it feels much more.
@@ -101,9 +107,9 @@ At r = √2 the term (1 − r²)² equals 1, so the top and the bottom of TR are
 
 **Gist.** Below 1.41 times the natural frequency more damping passes less force; above it, more damping passes more.
 
-The heavier damper (2000 N·s/m) cuts the force at 191 rev/min from 1020 N to 283 N, and raises it at 600 rev/min from 26.6 N to 70.1 N. So damping helps while the machine runs up through resonance and costs a little at its running speed.
+The heavier damper (2000 N·s/m) cuts the force at 191 rev/min from about 1020 N to 283 N, and raises it at 600 rev/min from 26.6 N to 70.1 N. So damping helps while the machine runs up through resonance and costs a little at its running speed.
 
-**Note.** These are steady values. A real machine passes through resonance quickly, and the floor feels less than the steady value.
+**Note.** These are steady values. If a machine is run up quickly, it passes through resonance before the swing has time to build up fully, and the floor feels less than the steady value. Run up slowly, or left near resonance, the floor can feel the full steady value.
 
 **Quick check.** Above 1.41 times the natural frequency, does a heavier damper pass more force or less?
 - (a) Less. Reply: Not quite. That is what happens below 1.41.
@@ -114,11 +120,11 @@ The heavier damper (2000 N·s/m) cuts the force at 191 rev/min from 1020 N to 28
 
 **Gist.** To isolate, the machine must run well above its natural frequency on the mounts, so the mounts must be soft.
 
-With damping neglected, TR = 1/(r² − 1), so for a required TR you need r = √(1 + 1/TR). Then ωn = ω/r and k = m ωn². Softer mounts let the machine sink further: δst = g/ωn². At 600 rev/min stiff mounts of 160 kN/m pass 137 N, and soft mounts of 25 kN/m pass 19.1 N, with the machine sitting 39.2 mm lower.
+With damping neglected, and r above 1, TR = 1/(r² − 1), so for a required TR you need r = √(1 + 1/TR). Then ωn = ω/r and k = m ωn². The weight squeezes softer mounts further: δst = g/ωn². At 600 rev/min this short form gives 136 N for stiff mounts of 160 kN/m and 13.5 N for soft mounts of 25 kN/m. With dampers of 400 N·s/m the true values are 137 N and 19.1 N. The weight of the machine squeezes the soft mounts 39.2 mm.
 
-**Note.** Damped mounts pass a little more than this short form says: for TR = 0.1 with ζ = 0.05, the true TR is 0.105.
+**Note.** Damping makes the mounts pass a little more than the short form says when it is light, and much more when it is heavier and the machine is far above resonance. For TR = 0.1 with ζ = 0.05 the true TR is 0.105. The soft mounts above have ζ = 0.126 and pass 19.1 N, not 13.5 N.
 
-**Quick check.** Will stiffer mounts pass more shaking to the floor or less?
+**Quick check.** A machine runs well above its natural frequency on its mounts. If the mounts are made a little stiffer, will they pass more shaking to the floor or less?
 - (a) More. Reply: Right. Stiffer mounts raise the natural frequency, so the machine runs closer to it.
 - (b) Less. Reply: Not quite. Holding the machine firmly is not the same as keeping the shaking off the floor.
 
@@ -127,7 +133,7 @@ With damping neglected, TR = 1/(r² − 1), so for a required TR you need r = �
 
 **Gist.** The same number that says how much force reaches the floor says how much floor motion reaches an instrument.
 
-Now the floor moves, Y sin ωt, and an instrument on mounts should stay still. X/Y = TR. A 2 kg instrument on mounts with ωn 20 rad/s, on a bench that moves 2 mm at 50 rad/s, moves only 0.529 mm.
+Now the floor moves, Y sin ωt, and an instrument on mounts should stay still. X/Y = TR. A 2 kg instrument on mounts of 800 N/m and 16 N·s/m (ωn = 20 rad/s, ζ = 0.200), on a bench that moves 2 mm at 50 rad/s, moves only 0.529 mm.
 
 **Quick check.** If the bench shakes slowly, will the instrument move less than the bench?
 - (a) Yes. Reply: Not quite. Below 1.41 times the natural frequency it moves more than the bench.
@@ -165,10 +171,12 @@ What to look for: the floor force rises to a large value and then falls. Go past
 At 0 rev/min the lab says: "The machine is not running yet: raise the speed."
 
 At other speeds it says, for example:
-- 190 rev/min: "The mounts make it worse: the floor feels 1020 N, 5.12 times the shaking force."
+- 190 rev/min: "The mounts make it worse: the floor feels about 1020 N, 5.12 times the shaking force."
 - 600 rev/min: "The floor feels 26.6 N of the machine's 200 N shaking force: isolation of 87 %."
 
-More: the whole curve, with TR = 1 and r = √2 marked. "Isolation begins above 270 rev/min." The true largest is 1020 N at 189 rev/min, and resonance is at 191 rev/min. A logarithmic view. Only steady values are shown.
+More: the whole curve, with TR = 1 and r = √2 marked. "Isolation begins above 270 rev/min." The true largest is about 1020 N at 189 rev/min, and resonance is at 191 rev/min. A logarithmic view. Only steady values are shown.
+
+Forces of 1000 N and more are shown to the nearest 10 N, so 190 and 191 rev/min both read about 1020 N although the shares are a little different.
 
 | Speed (rev/min) | r | TR | Floor force | Machine swing | What the mounts do |
 |---|---|---|---|---|---|
@@ -208,11 +216,11 @@ What to do:
 What to look for: how long the floor-force arrow is at each speed, with each damper.
 
 The lab says, for each:
-- Light at 191 rev/min: "1020 N, 5.10 times the shaking force."
+- Light at 191 rev/min: "About 1020 N, 5.10 times the shaking force."
 - Heavy at 191 rev/min: "283 N, 1.41 times."
 - Light at 600 rev/min: "26.6 N, isolation of 87 %."
 - Heavy at 600 rev/min: "70.1 N, isolation of 65 %."
-- After all four: "The heavier damper cuts the force at 191 rev/min from 1020 N to 283 N, and raises it at 600 rev/min from 26.6 N to 70.1 N."
+- After all four: "The heavier damper cuts the force at 191 rev/min from about 1020 N to 283 N, and raises it at 600 rev/min from 26.6 N to 70.1 N."
 
 More: both curves, crossing at r = √2. At 600 rev/min the spring and damper parts are 22.5 N and 14.1 N with the light damper, and 21.3 N and 66.8 N with the heavy one. The floor force lags the shaking force by 143.8° (light) and 88.2° (heavy).
 
@@ -227,14 +235,14 @@ What to do:
 1. Guess: stiff, medium or soft?
 2. Try stiff (160 kN/m), medium (40 kN/m) and soft (25 kN/m), each with dampers of 400 N·s/m.
 
-What to look for: how long the floor arrow is, and how low the machine sits.
+What to look for: how long the floor arrow is, and how far the weight of the machine squeezes the mounts.
 
 The lab says:
-- Soft: "The soft mounts pass 19.1 N, and the machine sits 39.2 mm lower on them."
+- Soft: "The soft mounts pass 19.1 N, and the weight of the machine squeezes them 39.2 mm."
 - Stiff: "These mounts pass 137 N: the machine runs too close to their own frequency, 382 rev/min."
 - Medium: "These mounts pass 26.6 N, not yet under 20 N."
 
-| Mounts | ωn (rad/s) | ζ | r | TR | Floor force | Isolation | Sinks |
+| Mounts | ωn (rad/s) | ζ | r | TR | Floor force | Isolation | Squeezed by the weight |
 |---|---|---|---|---|---|---|---|
 | Stiff, 160 kN/m | 40.0 (382 rev/min) | 0.0500 | 1.57 | 0.686 | 137 N | 31 % | 6.13 mm |
 | Medium, 40 kN/m | 20.0 (191 rev/min) | 0.100 | 3.14 | 0.133 | 26.6 N | 87 % | 24.5 mm |
@@ -253,7 +261,9 @@ Upward is positive. All running is steady.
 <!-- block: V04-P001 kind: worked -->
 [method M1; lab link; source v04:L133 to L139]
 
-**A machine on mounts.** A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance of 0.02 kg·m (a small mass times its distance from the axis). Find the shaking force, the transmissibility and the force on the floor.
+**A machine on mounts.** A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance mu e of 0.02 kg·m (a small mass mu at a distance e from the axis). Find the shaking force, the transmissibility and the force on the floor.
+
+Given: m = 200 kg; k = 320 kN/m; c = 800 N·s/m; 1500 rev/min; mu e = 0.02 kg·m.
 
 1. ω = 1500 × 2π/60 = 157.1 rad/s (25.0 Hz).
 2. The shaking force of an out-of-balance is mu e ω² = 0.02 × 157.1² = 493 N. (Where this comes from is taught with balancing; here it only gives the size of the force.)
@@ -266,6 +276,8 @@ Answers: F0 = 493 N; TR = 0.0745; FT = 36.7 N, isolation 93 %; the machine swing
 
 A trap: the spring force alone, k X = 34.2 N, leaves out the dampers.
 
+What it means: the mounts keep 93 % of the shaking away from the floor, because the machine runs nearly four times faster than its natural frequency on them.
+
 More: the floor force lags the shaking force by 157.0°.
 
 [fields: F0 (N); TR; FT (N); isolation (%); X (mm)]
@@ -273,7 +285,9 @@ More: the floor force lags the shaking force by 157.0°.
 <!-- block: V04-P002 kind: worked -->
 [method M2; lab link; source v04:L140 to L146]
 
-**Do the mounts help, and does damping help?** The machine of the experiment (100 kg on 40 kN/m) has a shaking force of 200 N. Look at 150 rev/min, at 1.41 times its natural speed, and at 600 rev/min, first with the light damper (400 N·s/m) and then with the heavy one (2000 N·s/m).
+**Do the mounts help, and does damping help?** The machine of the experiment (100 kg on 40 kN/m) has a shaking force of 200 N. Find the force on the floor at 150 rev/min, at 1.41 times the natural speed, and at 600 rev/min, first with the light damper (400 N·s/m) and then with the heavy one (2000 N·s/m).
+
+Given: m = 100 kg; k = 40 kN/m; F0 = 200 N; c = 400 or 2000 N·s/m.
 
 1. ωn = √(40 000/100) = 20.0 rad/s = 191 rev/min, and √2 × 191 = 270 rev/min.
 2. At 150 rev/min r = 0.785, below √2: the mounts make it worse. Light damper (ζ = 0.100): TR = 2.44, so 489 N. Heavy damper (ζ = 0.500): TR = 1.46, so 291 N. Here the heavy damper helps.
@@ -291,6 +305,8 @@ What it means: whether the mounts help, and whether damping helps, depends only 
 
 **Choose the mounts.** A machine of 80 kg runs at 1500 rev/min. No more than one tenth of its shaking force may reach the floor. Neglecting damping, find the total mount stiffness and how far the machine sinks. Then check with ζ = 0.05.
 
+Given: m = 80 kg; 1500 rev/min; at most TR = 0.1; damping neglected, then ζ = 0.05.
+
 1. ω = 157.1 rad/s and TR = 0.1.
 2. With damping neglected, TR = 1/(r² − 1), so r² = 1 + 1/TR = 11 and r = √11 = 3.32.
 3. ωn = ω/r = 157.1/3.317 = 47.4 rad/s (7.54 Hz).
@@ -304,12 +320,16 @@ More: with ζ = 0.05 allowed for exactly, r = 3.40, k = 171 kN/m and δst = 4.59
 
 Traps: r = √(1/TR) gives 197 kN/m; r = 1/TR gives 19.7 kN/m.
 
+What it means: a little damping makes the mounts fall just short of the target, so choose them somewhat softer than the short form says.
+
 [fields: k (kN/m); δst (mm); TR with ζ = 0.05]
 
 <!-- block: V04-P004 kind: worked -->
 [method M4; lab link; source v04:L155 to L157]
 
 **An instrument on a moving bench.** An instrument of 2 kg stands on mounts with k = 800 N/m and c = 16 N·s/m. Its bench moves up and down 2 mm at 50 rad/s. Find the motion of the instrument and the stretch of the mounts.
+
+Given: m = 2 kg; k = 800 N/m; c = 16 N·s/m; bench motion Y = 2 mm at 50 rad/s.
 
 1. ωn = √(800/2) = 20.0 rad/s; cc = 80 N·s/m; ζ = 0.200; r = 2.50.
 2. 2ζr = 1.00 and 1 − r² = −5.25, so √(5.25² + 1.00²) = 5.34.
@@ -320,6 +340,8 @@ Traps: r = √(1/TR) gives 197 kN/m; r = 1/TR gives 19.7 kN/m.
 Answers: X = 0.529 mm; Z = 2.34 mm; force in the mounts 2.65 N.
 
 A trap: Z = 2 − 0.529 = 1.47 mm subtracts the sizes of two motions that are not in step: the instrument lags the bench by 124° and the stretch lags it by 169°.
+
+What it means: the instrument is kept still, but its mounts must have room to stretch by more than the bench moves.
 
 [fields: X (mm); Z (mm); force (N)]
 
@@ -465,7 +487,7 @@ After a correct answer: damping helps below √2 and hurts above it.
 
 A machine of 250 kg runs at 1200 rev/min and needs 90 % isolation. Neglecting damping, find the total mount stiffness and how far the machine sinks.
 
-Answer boxes: k (N/m); δst (mm).
+Answer boxes: k (kN/m); δst (mm).
 Answer: k = 359 kN/m; δst = 6.83 mm. (ω = 126 rad/s, r = 3.32, ωn = 37.9 rad/s.)
 
 Hints:
@@ -540,6 +562,7 @@ After a correct answer: below 1.41 ωn the mounts amplify the floor's motion.
 ## 6. Recap
 
 <!-- block: V04-RC1 kind: recap -->
+[the four recall questions are for objectives LO1, LO2, LO3, LO4, in that order]
 [route summary]
 
 **Take-away.** Mounts keep a machine's shaking from the floor only when it runs faster than 1.41 times the natural frequency of the machine on its mounts. Softer mounts isolate better and let the machine sink further; damping helps through resonance and costs a little at running speed.
@@ -549,7 +572,7 @@ After a correct answer: below 1.41 ωn the mounts amplify the floor's motion.
 - TR = FT/F0 is the share that gets through; isolation is (1 − TR) × 100 %.
 - Every curve passes through r = √2, TR = 1.
 - Below √2 the mounts make things worse; above it they isolate, and damping costs a little.
-- Soft mounts isolate better and sink further.
+- Above √2, softer mounts isolate better, and the weight squeezes them further.
 - A moving floor: X/Y is the same TR, but the stretch Z/Y is a different curve.
 
 **Formulas.**
@@ -560,13 +583,13 @@ After a correct answer: below 1.41 ωn the mounts amplify the floor's motion.
 | Force on the floor | FT = X √(k² + (cω)²), not k X | steady running |
 | Crossover | TR = 1 at r = √2 | any damping |
 | Isolation | (1 − TR) × 100 % | r > √2 only |
-| Choosing mounts | TR = 1/(r² − 1), r = √(1 + 1/TR); ωn = ω/r; k = m ωn²; δst = g/ωn² | damping neglected |
+| Choosing mounts | TR = 1/(r² − 1), r = √(1 + 1/TR); ωn = ω/r; k = m ωn²; δst = g/ωn² | damping neglected, r above 1 |
 | Moving floor | X/Y = TR; Z/Y = r² × MF | floor moving Y sin ωt |
 
 **Mistakes to avoid.**
 - Wrong: any spring mount reduces the force. Right: only above 1.41 times the natural frequency.
 - Wrong: more damping always helps. Right: above 1.41 ωn it passes more.
-- Wrong: stiffer mounts pass less shaking. Right: softer mounts isolate better.
+- Wrong: stiffer mounts pass less shaking. Right: for a machine running well above its natural frequency on the mounts, softer mounts isolate better.
 - Wrong: a still instrument means a mount that hardly stretches. Right: the mount takes up the floor's motion.
 - Wrong: the floor force is the spring force. Right: the damper pushes too.
 
@@ -575,10 +598,10 @@ After a correct answer: below 1.41 ωn the mounts amplify the floor's motion.
 **Limits.** A shaking force of fixed size at every speed (a real out-of-balance force grows with the square of the speed); steady running only, so the force while the machine runs up through resonance is not computed; ideal mounts and a rigid floor; one direction of motion. Nothing here says anything about comfort, noise, wear or safety.
 
 **Recall.**
-- LO1. TR = 0.133 and the shaking force is 200 N. What reaches the floor? Answer: 26.6 N.
-- LO2. A machine runs at 1.2 times its natural frequency on its mounts. Do the mounts help? Answer: no.
-- LO3. You need more isolation at the same speed: stiffer or softer mounts? Answer: softer.
-- LO4. Far above resonance, what does Z/Y tend to? Answer: 1.
+- TR = 0.133 and the shaking force is 200 N. What reaches the floor? Answer: 26.6 N.
+- A machine runs at 1.2 times its natural frequency on its mounts. Do the mounts help? Answer: no.
+- You need more isolation at the same speed: stiffer or softer mounts? Answer: softer.
+- Far above resonance, what does Z/Y tend to? Answer: 1.
 
 **Next topic.** Two-degree-of-freedom vibration: two masses, two natural frequencies, and the absorber.
 
@@ -589,7 +612,7 @@ After a correct answer: below 1.41 ωn the mounts amplify the floor's motion.
 All figures are original drawings or traces from the model in the style of the Experiment stage. Each has a text alternative.
 
 <!-- block: V04-FIG1 kind: figure -->
-**The machine on its mounts.** Drawn vertically: the machine as a block standing on one spring and one damper (the four mounts drawn as one, labelled "4 mounts, 40 kN/m in all"), the floor below; an arrow on the machine labelled "shaking force", an arrow under the mounts labelled "force on the floor"; an x axis upward with zero at rest; labels "100 kg" and "40 kN/m".
+**The machine on its mounts.** Drawn vertically: the machine as a block standing on one spring and one damper (the four mounts drawn as one, labelled "4 mounts, 40 kN/m and 400 N·s/m in all"), the floor below; an arrow on the machine labelled "shaking force", an arrow under the mounts labelled "force on the floor"; an x axis upward with zero at rest; labels "100 kg" and "40 kN/m".
 Text alternative: "A 100 kg machine stands on mounts on a floor. A shaking force acts on the machine up and down, and the mounts pass a force to the floor."
 
 <!-- block: V04-FIG2 kind: figure -->
