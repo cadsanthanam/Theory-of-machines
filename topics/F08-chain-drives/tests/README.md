@@ -1,2 +1,2 @@
 # F08 qualification
-No executable tests yet. Independent candidate data may be drafted in draft/fixtures.json; T2/T3 testing only after approval. Never claim unexecuted PASS.
+`model.test.ts` checks the draft model against `../draft/fixtures.json`. It is a draft test of an unreviewed model, not a qualification: T2/T3 testing only after approval. Never claim unexecuted PASS.
