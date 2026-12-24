@@ -287,6 +287,22 @@ export function solve(input: Snapshot<Params>): Outcome<RunData> {
   return checked.ok ? solveCase(checked.value) : { status: 'invalid-input', diagnostics: checked.diagnostics };
 }
 
+// ---- The force and speed relation on its own (SSOT 2.4 (2); 2.5 from revision 0.6). The written problems ask it backwards: the unbalance
+// from a known force, and the speed at which a force is reached. Like sumArrows they take SI values that the caller has checked.
+
+/** F = ω² |U|: the force on the two bearings together at a speed. */
+export const forceAtSpeed = (unbalanceKgM: number, speedRadPerS: number): number => speedRadPerS ** 2 * unbalanceKgM;
+/** |U| = F / ω², for a force known at a speed. At rest the force says nothing about U. */
+export function unbalanceFromForce(forceN: number, speedRadPerS: number): number | Withheld {
+  const u = forceN / speedRadPerS ** 2;
+  return speedRadPerS > 0 && forceN >= 0 && Number.isFinite(u) ? u : withheld('underdetermined', 'kg m', 'a force at rest does not show how large the unbalance is');
+}
+/** ω = √(F / |U|): the speed at which the force reaches F. A balanced disc reaches no force at any speed. */
+export function speedForForce(unbalanceKgM: number, forceN: number): number | Withheld {
+  const w = Math.sqrt(forceN / unbalanceKgM);
+  return unbalanceKgM > 0 && forceN >= 0 && Number.isFinite(w) ? w : withheld('underdetermined', 'rad/s', 'a balanced disc puts no turning force on its bearings at any speed');
+}
+
 export interface Position { readonly xM: number; readonly yM: number }
 /** 'either-way': the heavy side is straight above the axis, an unstable balance. */
 export type ReleaseSense = 'clockwise' | 'counter-clockwise' | 'stays' | 'either-way';

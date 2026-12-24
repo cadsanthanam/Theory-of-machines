@@ -1,0 +1,358 @@
+// D07 view: turns the model's SI results into the units of the page, the geometry of the drawings as plain data and the sentences of the
+// Experiment. It also marks a learner's drawing of the m r polygon (topic SSOT 3.7). Every force and unbalance comes from model.ts;
+// this file scales, places, rounds, words and compares. No React and no SVG.
+import { DEG, RPM } from '../../src/shared/learning/authoring';
+import { PRESET, query, snapshotOf, solve } from './model';
+import type { Params, PointMass, QueryData, RunData } from './model';
+
+export type Point = readonly [number, number];
+const TURN_DEG = 360;
+
+// ---- Numbers ---------------------------------------------------------------------------------------------------------------------
+
+/** A rounded number with a true minus sign, and never "−0.0". */
+export function fig(x: number, decimals: number): string {
+  const s = Math.abs(x).toFixed(decimals);
+  return (x < 0 && Number(s) !== 0 ? '−' : '') + s;
+}
+/** `digits` significant figures without a power of ten: 67.08 prints 67.1, 1073.2 prints 1070. What is zero up to rounding prints 0. */
+export function sig(x: number, digits = 3): string {
+  if (Math.abs(x) < 1e-9) return '0';
+  const rounded = Number(x.toPrecision(digits)), decimals = Math.max(0, digits - 1 - Math.floor(Math.log10(Math.abs(rounded))));
+  return fig(rounded, decimals);
+}
+export const kgmm = (kgM: number): number => kgM * 1000;
+export const mm = (m: number): number => m * 1000;
+export const degrees = (rad: number): number => rad / DEG;
+export const radians = (deg: number): number => deg * DEG;
+export const rpmOf = (radPerS: number): number => radPerS / RPM;
+export const speedOf = (revPerMin: number): number => revPerMin * RPM;
+/** A whole or decimal angle brought into 0 up to, but not including, 360. */
+export const wrapDeg = (deg: number): number => ((deg % TURN_DEG) + TURN_DEG) % TURN_DEG;
+/** The number inside a model quantity that may be withheld. Throws when it is, so that a bad constant fails a test. */
+export function numberOf(value: unknown): number {
+  if (typeof value !== 'number') throw new Error('D07 view: the model gives no number here');
+  return value;
+}
+
+/** The model's data for a case that is known to be valid. */
+export function solved(params: Params): RunData {
+  const r = solve(snapshotOf(params));
+  if (r.status !== 'valid' || !r.data) throw new Error('D07 view: ' + (r.diagnostics[0]?.message ?? r.status));
+  return r.data;
+}
+/** The model's answer at one rotor angle of a valid case. */
+export function at(params: Params, phiRad: number): QueryData {
+  const r = query({ runId: '', input: snapshotOf(params), result: solve(snapshotOf(params)) }, phiRad);
+  if (r.status !== 'valid' || !r.data) throw new Error('D07 view: ' + (r.diagnostics[0]?.message ?? r.status));
+  return r.data;
+}
+
+// ---- The Experiment: what is fixed, and the case on screen -------------------------------------------------------------------------
+
+/** Scales, rates and starting values of the three activities (SSOT 2.8, 3.3 and 4). */
+export const EXPERIMENT = {
+  speedsRevPerMin: [600, 1200, 2400],
+  startRevPerMin: 1200,
+  balanceRadiusM: 0.16,
+  balanceStartDeg: 0,
+  /** One turn of the drawing on screen, at every speed. */
+  displayTurnSeconds: 4,
+  releaseDegPerSecond: 90,
+  /** 10 drawing units stand for this force. */
+  forceScale: { units: 10, newtons: 200 },
+  /** 10 drawing units stand for this m r. */
+  arrowScale: { units: 10, kgmm: 5 },
+  /** The closed marker shows when the gap left on the arrow diagram is shorter than this. */
+  closedBelowUnits: 0.5,
+  /** Committed angles after which A002 counts as explored without the closed marker. */
+  triesToExplore: 5,
+  exportStepDeg: 5,
+} as const;
+export const FORCE_SCALE_TEXT = `${EXPERIMENT.forceScale.units} units = ${EXPERIMENT.forceScale.newtons} N`;
+export const ARROW_SCALE_TEXT = `${EXPERIMENT.arrowScale.units} units = ${EXPERIMENT.arrowScale.kgmm} kg·mm`;
+/** One drawing unit of the arrow diagram, in kg·m. */
+export const ARROW_UNIT_KGM = EXPERIMENT.arrowScale.kgmm / EXPERIMENT.arrowScale.units / 1000;
+
+/** The disc of the topic at a chosen speed. */
+export const discAt = (revPerMin: number = EXPERIMENT.startRevPerMin): Params => ({ ...PRESET, speedRadPerS: speedOf(revPerMin) });
+/** The balance mass of the exact size on its circle, as the model finds it for the disc of the topic. */
+export const balanceMassKg = (): number => numberOf(solved(discAt()).correctionMass);
+/** Activity 2: the disc with that balance mass at a whole number of degrees. */
+export const withBalanceAt = (angleDeg: number, revPerMin: number = EXPERIMENT.startRevPerMin): Params =>
+  ({ ...discAt(revPerMin), trialMass: { massKg: balanceMassKg(), radiusM: EXPERIMENT.balanceRadiusM, angleRad: radians(wrapDeg(angleDeg)) } });
+/** Activity 3, "With balance mass": the balance mass at the exact angle, so that the disc stays where it is put. */
+export const withExactBalance = (): Params =>
+  ({ ...discAt(), trialMass: { massKg: balanceMassKg(), radiusM: EXPERIMENT.balanceRadiusM, angleRad: numberOf(solved(discAt()).correctionAngle) } });
+/** The balance angle the arrow keys move to: 1 degree a press, 10 with Shift, wrapping round the rim. */
+export const nudged = (angleDeg: number, direction: 1 | -1, shift: boolean): number => wrapDeg(angleDeg + direction * (shift ? 10 : 1));
+/** The rotor angle of the drawing after `seconds` of play: from the clock, never added up frame by frame. */
+export const playAngleRad = (seconds: number): number => radians(wrapDeg((TURN_DEG * seconds) / EXPERIMENT.displayTurnSeconds));
+
+/** The gap left on the arrow diagram, in drawing units, and whether the closed marker shows. */
+export function gapOf(run: RunData): { readonly units: number; readonly closed: boolean } {
+  const units = (run.residual ?? run.unbalance) / ARROW_UNIT_KGM;
+  return { units, closed: units < EXPERIMENT.closedBelowUnits };
+}
+
+// ---- Sentences -----------------------------------------------------------------------------------------------------------------------
+
+export const massText = (kg: number): string => `${fig(kg, 2)} kg`;
+export const balanceMassText = (kg: number): string => `${sig(kg)} kg`;
+export const forceText = (newtons: number): string => `${sig(newtons)} N`;
+export const unbalanceText = (run: RunData): string =>
+  run.balanced ? '0 kg·mm' : `${sig(kgmm(run.unbalance))} kg·mm at ${fig(degrees(numberOf(run.unbalanceAngle)), 1)}°`;
+export const forceLabel = (newtons: number): string => `${forceText(newtons)}, on the two bearings`;
+export const slowedBadge = (revPerMin: number): string => `Shown slowed: the real disc turns at ${fig(revPerMin, 0)} rev/min.`;
+export const RELEASE_BADGE = 'Shown slowly';
+
+export const STATE_SENTENCES = {
+  balanced: 'These masses already balance each other. No balance mass is needed, the bearings feel no force at any speed, and the disc stays where it is put on knife edges.',
+  noAngle: 'Not defined: there is no unbalance to point anywhere.',
+  closed: 'The bearings feel no force: the arrows close.',
+  atRest: 'At rest the masses pull nothing outward. Spin the disc to feel the force.',
+  onAxis: 'A mass on the axis adds no unbalance.',
+  eitherWay: 'The heavy side is straight above the axis, so the disc could fall either way.',
+} as const;
+/** The boundary states of a case (SSOT 2.6) that need a sentence before any activity sentence. */
+export function stateSentences(params: Params): string[] {
+  const run = solved(params), said: string[] = [];
+  if (run.balanced) said.push(STATE_SENTENCES.balanced);
+  if (params.speedRadPerS === 0) said.push(STATE_SENTENCES.atRest);
+  if (params.masses.some((m) => m.radiusM === 0)) said.push(STATE_SENTENCES.onAxis);
+  return said;
+}
+
+/** Activity 1, after a run at one speed. */
+export const speedSentence = (revPerMin: number): string =>
+  `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(discAt(revPerMin)).rotatingForce)}, turning with the disc.`;
+const SPEED_WORDS: readonly (readonly [number, string, string])[] = [
+  [2, 'twice', 'four times'], [0.5, 'half', 'a quarter of'], [4, 'four times', 'sixteen times'], [0.25, 'a quarter of', 'a sixteenth of'],
+];
+/** Activity 1, after a run at a second speed. A repeated speed, or a ratio with no words, gets the one-speed sentence. */
+export function secondSpeedSentence(previousRevPerMin: number, revPerMin: number): string {
+  const words = SPEED_WORDS.find(([ratio]) => Math.abs(revPerMin / previousRevPerMin - ratio) < 1e-9);
+  if (!words) return speedSentence(revPerMin);
+  return `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(discAt(revPerMin)).rotatingForce)}: ${words[1]} the speed gives ${words[2]} the force.`;
+}
+
+/** Activity 2, after each committed angle (and any case with a placed mass). */
+export function residualSentence(params: Params): string {
+  const run = solved(params);
+  if (run.residual === undefined) throw new Error('D07 view: no placed mass');
+  if (run.residualClosed) return STATE_SENTENCES.closed;
+  const share = typeof run.residualShare === 'number' ? `: ${sig(100 * run.residualShare)} % of the shake is left.` : '.';
+  return `The two bearings together still feel ${forceText(run.residualForce!)}${share}${gapOf(run).closed ? ' The arrows close.' : ''}`;
+}
+
+/** Activity 3, after Release at rotor angle `phiRad`. */
+export function releaseSentence(params: Params, phiRad = 0): string {
+  const q = at(params, phiRad);
+  if (q.senseAtRelease === 'stays') return 'The disc stays where it is put.';
+  if (q.senseAtRelease === 'either-way') return STATE_SENTENCES.eitherWay;
+  const run = solved(params);
+  // The heavy side of the disc as it stands, with any placed mass fitted, as an angle on the disc.
+  const heavy = wrapDeg(degrees(params.trialMass ? Math.atan2(run.residualY!, run.residualX!) : numberOf(run.unbalanceAngle)));
+  return `The disc turns ${q.senseAtRelease} by ${fig(Math.abs(degrees(numberOf(q.turnToRest))), 0)}° until its heavy side, the ${fig(heavy, 0)}° line, is at the bottom.`;
+}
+/** The weight moment at release, and the largest it can be, as the "More" list prints them. */
+export function momentSentences(params: Params, phiRad = 0): readonly [string, string] {
+  const q = at(params, phiRad), run = solved(params), sense = q.weightMoment < 0 ? ' clockwise' : q.weightMoment > 0 ? ' counter-clockwise' : '';
+  return [`Turning moment at release: ${sig(Math.abs(q.weightMoment))} N·m${Math.abs(q.weightMoment) < 1e-9 ? '' : sense}.`, `Largest turning moment: ${sig(run.greatestWeightMoment)} N·m.`];
+}
+
+const PLACES: readonly (readonly [number, string])[] = [[0, 'on the right'], [90, 'at the top'], [180, 'on the left'], [270, 'at the bottom']];
+const placeOf = (deg: number): string => PLACES.find(([a]) => Math.abs(wrapDeg(deg - a + 180) - 180) < 0.5)?.[1] ?? `at ${fig(wrapDeg(deg), 0)}°`;
+/** The text alternative of the disc drawing at a rotor angle: where the heaviest mass is, and the push on the bearings. */
+export function textAlternative(params: Params, phiRad: number): string {
+  const q = at(params, phiRad), heaviest = params.masses.reduce((a, b) => (b.massKg > a.massKg ? b : a));
+  const turned = fig(wrapDeg(degrees(q.phiRad)), 0), place = placeOf(degrees(heaviest.angleRad + q.phiRad));
+  const push = typeof q.forceOnBearingsAngle === 'number' && q.forceOnBearings > 1e-9
+    ? `The two bearings together are pushed ${forceText(q.forceOnBearings)} toward ${fig(degrees(q.forceOnBearingsAngle), 0)}°.`
+    : 'The bearings feel no force.';
+  return `Disc turned ${turned}°. The ${massText(heaviest.massKg)} mass is ${place}. ${push}`;
+}
+
+// ---- Drawing geometry, as data -------------------------------------------------------------------------------------------------------
+
+export interface DiscMass {
+  readonly xMm: number;
+  readonly yMm: number;
+  /** The area of the dot grows with the mass. */
+  readonly dotMm: number;
+  readonly label: string;
+}
+/** A mass of 0.2 kg is drawn with this radius. */
+const DOT_MM_AT_200_G = 12;
+const dotOf = (kg: number): number => DOT_MM_AT_200_G * Math.sqrt(kg / 0.2);
+/** The end view of the disc at a rotor angle. Positions are the model's; the force arrow is in drawing units at the printed scale. */
+export function discDrawing(params: Params, phiRad: number) {
+  const q = at(params, phiRad), far = Math.max(...[...params.masses, ...(params.trialMass ? [params.trialMass] : [])].map((m) => m.radiusM));
+  const place = (m: PointMass, p: { xM: number; yM: number }, label: string): DiscMass => ({ xMm: mm(p.xM), yMm: mm(p.yM), dotMm: dotOf(m.massKg), label });
+  const force = params.trialMass ? q.residualForceOnBearings! : q.forceOnBearings;
+  const fx = params.trialMass ? q.residualForceOnBearingsX! : q.forceOnBearingsX, fy = params.trialMass ? q.residualForceOnBearingsY! : q.forceOnBearingsY;
+  const perNewton = EXPERIMENT.forceScale.units / EXPERIMENT.forceScale.newtons;
+  return {
+    rimMm: Math.max(10, Math.ceil((mm(far) * 1.1) / 10) * 10),
+    markRad: q.phiRad,
+    masses: params.masses.map((m, i) => place(m, q.massPositions[i]!, massText(m.massKg))),
+    balance: params.trialMass ? place(params.trialMass, q.trialMassPosition!, balanceMassText(params.trialMass.massKg)) : null,
+    /** From the shaft centre: the force of the disc, with any placed mass, on its two bearings together. */
+    force: force > 1e-9 ? { dx: fx * perNewton, dy: fy * perNewton, label: forceLabel(force) } : null,
+  };
+}
+
+export interface DiagramArrow {
+  readonly from: Point;
+  readonly to: Point;
+  readonly label: string;
+}
+/** The arrow diagram in the disc's own frame, head to tail in the order of the masses, in drawing units. It never turns and never rescales. */
+export function phasorDrawing(params: Params) {
+  const run = solved(params), u = ARROW_UNIT_KGM;
+  let head: Point = [0, 0];
+  const arrows: DiagramArrow[] = run.massRadius.map((mr, i) => {
+    const from = head;
+    head = [from[0] + run.massRadiusX[i]! / u, from[1] + run.massRadiusY[i]! / u];
+    return { from, to: head, label: `${sig(kgmm(mr))} kg·mm` };
+  });
+  const gap = gapOf(run);
+  return {
+    title: 'On the disc',
+    scale: ARROW_SCALE_TEXT,
+    arrows,
+    total: run.balanced ? null : { from: [0, 0] as Point, to: head, label: `total: ${unbalanceText(run)}` },
+    balance: params.trialMass ? { from: head, to: [run.residualX! / u, run.residualY! / u] as Point, label: 'balance mass' } : null,
+    gapUnits: gap.units,
+    closedMarker: params.trialMass && gap.closed ? 'closed' : null,
+  };
+}
+
+/** The mass table of "More": the accessible form of the arrow diagram. */
+export function massTable(params: Params) {
+  const run = solved(params);
+  return {
+    head: ['Mass (kg)', 'Radius (mm)', 'Angle (°)', 'm r (kg·mm)', 'x part (kg·mm)', 'y part (kg·mm)'],
+    rows: params.masses.map((m, i) => [fig(m.massKg, 2), sig(mm(m.radiusM)), fig(degrees(m.angleRad), 0), sig(kgmm(run.massRadius[i]!)), sig(kgmm(run.massRadiusX[i]!)), sig(kgmm(run.massRadiusY[i]!))]),
+    total: unbalanceText(run),
+  };
+}
+
+// ---- The learner-built polygon (SSOT 3.7) ----------------------------------------------------------------------------------------------
+
+export interface TargetArrow {
+  readonly massKg: number;
+  readonly radiusMm: number;
+  readonly angleDeg: number;
+  readonly lengthU: number;
+}
+export interface Construction {
+  /** kg·mm for one drawing unit, and as the scale bar prints it. */
+  readonly unitKgmm: number;
+  readonly scaleText: string;
+  readonly targets: readonly TargetArrow[];
+  /** The heads of the arrows drawn in the listed order, in units. */
+  readonly heads: readonly Point[];
+  /** The exact unbalance, from the model. */
+  readonly exactKgmm: number;
+  readonly exactDeg: number;
+  /** τ: how far a reading may lie from the exact U, as a vector. */
+  readonly boundKgmm: number;
+}
+/** The share of the perimeter of the closed polygon that bounds a reading (SSOT 3.7). */
+const BOUND_SHARE = 0.025;
+const SURFACE = { halfWidthU: 120, gridU: 10, snapDeg: 1, snapU: 0.5, undoSteps: 30 } as const;
+export const DRAWING_SURFACE = SURFACE;
+export function constructionOf(params: Params, unitKgmm: number): Construction {
+  const run = solved(params);
+  let head: Point = [0, 0];
+  const targets = params.masses.map((m, i): TargetArrow => ({ massKg: m.massKg, radiusMm: mm(m.radiusM), angleDeg: degrees(m.angleRad), lengthU: kgmm(run.massRadius[i]!) / unitKgmm }));
+  const heads = run.massRadius.map((_, i) => (head = [head[0] + kgmm(run.massRadiusX[i]!) / unitKgmm, head[1] + kgmm(run.massRadiusY[i]!) / unitKgmm]));
+  return {
+    unitKgmm, scaleText: `10 units = ${String(10 * unitKgmm)} kg·mm`, targets, heads,
+    exactKgmm: kgmm(run.unbalance), exactDeg: degrees(numberOf(run.unbalanceAngle)),
+    boundKgmm: BOUND_SHARE * kgmm(run.sumMassRadius + run.unbalance),
+  };
+}
+
+/** An item the learner drew, in drawing units. */
+export interface Segment { readonly from: Point; readonly to: Point }
+export const lengthOf = (s: Segment): number => Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]);
+export const directionOf = (s: Segment): number => wrapDeg(degrees(Math.atan2(s.to[1] - s.from[1], s.to[0] - s.from[0])));
+/** An arrow from a tail, of a length, at an angle: what the Arrow tool stores. */
+export const segmentAt = (from: Point, lengthU: number, angleDeg: number): Segment =>
+  ({ from, to: [from[0] + lengthU * Math.cos(radians(angleDeg)), from[1] + lengthU * Math.sin(radians(angleDeg))] });
+
+const angleApart = (a: number, b: number): number => Math.abs(wrapDeg(a - b + 180) - 180);
+const lengthRoom = (targetU: number): number => Math.max(0.01 * targetU, 0.5);
+const ANGLE_ROOM_DEG = 1;
+/** Two points that the tool should have made one: its snapping leaves only rounding. */
+const JOINED_U = 0.05;
+const apart = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const near = (slack: number) => slack + 1e-9;
+const fits = (s: Segment, t: TargetArrow): boolean =>
+  Math.abs(lengthOf(s) - t.lengthU) <= near(lengthRoom(t.lengthU)) && angleApart(directionOf(s), t.angleDeg) <= near(ANGLE_ROOM_DEG);
+const units = (u: number): string => fig(u, 1);
+/** A given or a whole value without a trailing ".0". */
+const plain = (s: string): string => s.replace(/\.0+$/, '');
+const targetWords = (t: TargetArrow): string => `${plain(units(t.lengthU))} units at ${plain(sig(t.angleDeg))}°`;
+
+/** The first hint rung: the arrow in plain words. `number` counts the masses from 1 in the order they are listed. */
+export const arrowHint = (c: Construction, number: number): string => {
+  const t = c.targets[number - 1]!;
+  return `Arrow ${number} is the ${sig(t.massKg, 2)} kg mass: ${plain(sig(t.massKg * t.radiusMm))} kg·mm, so ${targetWords(t)}.`;
+};
+
+export interface DrawingFault {
+  /** The number of the mass, from 1, whose arrow is missing or wrong; 0 for the closing side. */
+  readonly arrow: number;
+  readonly message: string;
+}
+/**
+ * Marks the stored geometry, never pixels: each arrow matches one mass not yet matched, the first tail is at O and each later tail at the
+ * head before, and the closing side joins O and the last head in the direction asked (from O for U, to O for the balance).
+ * Gives the first fault, or null.
+ */
+export function markDrawing(c: Construction, arrows: readonly Segment[], closing: Segment | null, want: 'unbalance' | 'balance'): DrawingFault | null {
+  const open = c.targets.map((_, i) => i), wrong: Segment[] = [];
+  for (const drawn of arrows) {
+    const hit = open.find((i) => fits(drawn, c.targets[i]!));
+    if (hit === undefined) wrong.push(drawn);
+    else open.splice(open.indexOf(hit), 1);
+  }
+  if (arrows.length > 1 && arrows.every((a) => apart(a.from, [0, 0]) <= JOINED_U))
+    return { arrow: 1, message: 'Put each arrow’s tail on the head of the one before.' };
+  if (open.length) {
+    const i = open[0]!, t = c.targets[i]!, drawn = wrong[0];
+    if (!drawn) return { arrow: i + 1, message: arrowHint(c, i + 1) };
+    const d = directionOf(drawn), mirrored = angleApart(d, -t.angleDeg) <= near(ANGLE_ROOM_DEG) && Math.abs(lengthOf(drawn) - t.lengthU) <= near(lengthRoom(t.lengthU));
+    if (mirrored) return { arrow: i + 1, message: `${plain(sig(t.angleDeg))}° is measured counter-clockwise from the 0° line; ${fig(d, 0)}° is measured the other way.` };
+    return { arrow: i + 1, message: `Arrow ${i + 1} should be ${targetWords(t)}; yours is ${units(lengthOf(drawn))} units at ${units(d)}°.` };
+  }
+  if (wrong.length) return { arrow: 0, message: 'There is one arrow too many: draw one arrow for each mass.' };
+  let head: Point = [0, 0];
+  for (const drawn of arrows) {
+    if (apart(drawn.from, head) > JOINED_U) return { arrow: 0, message: 'Put each arrow’s tail on the head of the one before.' };
+    head = drawn.to;
+  }
+  const [from, to]: [Point, Point] = want === 'unbalance' ? [[0, 0], head] : [head, [0, 0]];
+  if (!closing || apart(closing.from, from) > JOINED_U || apart(closing.to, to) > JOINED_U)
+    return { arrow: 0, message: want === 'unbalance' ? 'Draw the closing side from the start to the last head.' : 'Draw the closing side from the last head back to the start.' };
+  return null;
+}
+
+/**
+ * Marks the reading (SSOT 3.7): first against the side the learner drew (±1 % or ±0.5 units, ±1°), then against the exact value within τ.
+ * `sizeKgmm` and `angleDeg` are what the learner typed; `want` says whether the reading is of U or of the balance, −U. Null when it passes.
+ */
+export function markReading(c: Construction, closing: Segment, sizeKgmm: number, angleDeg: number, want: 'unbalance' | 'balance'): string | null {
+  const side = lengthOf(closing), direction = directionOf(closing), readU = sizeKgmm / c.unitKgmm;
+  if (Math.abs(readU - side) > near(lengthRoom(side)) || angleApart(angleDeg, direction) > near(ANGLE_ROOM_DEG))
+    return `Your closing side measures ${units(side)} units at ${units(direction)}°; your reading gives ${units(readU)} units at ${units(angleDeg)}°.`;
+  const exactDeg = wrapDeg(c.exactDeg + (want === 'balance' ? 180 : 0));
+  const miss = Math.hypot(sizeKgmm * Math.cos(radians(angleDeg)) - c.exactKgmm * Math.cos(radians(exactDeg)), sizeKgmm * Math.sin(radians(angleDeg)) - c.exactKgmm * Math.sin(radians(exactDeg)));
+  return miss <= near(c.boundKgmm) ? null : 'Your reading is not close enough to the polygon of these masses. Check each arrow and measure the closing side again.';
+}
+/** After Check: what the drawing gives and what is exact. */
+export const drawingSummary = (c: Construction, closing: Segment): string =>
+  `Your polygon gives ${sig(lengthOf(closing) * c.unitKgmm)} kg·mm at ${units(directionOf(closing))}°. The exact unbalance is ${sig(c.exactKgmm)} kg·mm at ${units(c.exactDeg)}°.`;
