@@ -1,14 +1,16 @@
-# C01 Cam and follower basics: lesson manuscript
+<!--
+C01 Cam and follower basics: lesson manuscript
 
 Draft for faculty review. It follows `SSOT.md` revision 0.3, sections 3.1 to 3.6, and uses no source outside this repository. Every number comes from `reference/c01_reference_output.txt` (c01) or `chapters/CH04-cams/reference/ch04_reference_output.txt` (ch04).
 
 How to read this file:
-- Each block starts with a marker line `<!-- block: ID kind: ... -->`. The marker is not learner text. The IDs are the SSOT's stable IDs.
+- Each block starts with a marker line that begins "block: ID kind:". The marker is not learner text. The IDs are the SSOT's stable IDs.
 - Inside a problem, `answer:` gives the value the check accepts, and `slip:` gives a wrong answer with its feedback.
 - "Figure brief" says what to draw. "Text alternative" is what a screen reader hears.
 - Conventions on every screen: the cam turns anticlockwise; the follower sits above the cam; a follower line to the right of the turning centre is positive. Lengths are shown in mm and angles in degrees.
+-->
 
----
+# Cam and follower basics
 
 ## Overview
 
@@ -25,7 +27,7 @@ The rod that the cam pushes is the follower. In this topic you will learn three 
 
 **Guess first.** The same disc pushes three different followers: one with a sharp point, one with a small wheel, and one with a flat plate. After a quarter turn, which one has been pushed up the most? Write your guess down. The experiment will show you.
 
-**Figure brief (C01-OV-fig).** The preset cam:
+**Figure brief.** The preset cam:
 - a disc of radius 40 mm, turning about a point O that is 10 mm from the disc centre C;
 - a roller follower of radius 10 mm in a vertical guide above O;
 - O marked with a fixed-pivot symbol and C with a small cross;
@@ -39,7 +41,7 @@ The rod that the cam pushes is the follower. In this topic you will learn three 
 - the sliding pair;
 - the higher pair, where two parts touch along a line or at a point.
 
-A cam and its follower are joined by a higher pair. [Link: M01 Concepts, "Contact and closure"]
+A cam and its follower are joined by a higher pair. <!-- link: M01 Concepts, "Contact and closure" -->
 
 **What you will be able to do.**
 1. Describe any follower in three words: how it moves, what touches the cam, and where its line lies.
@@ -77,7 +79,7 @@ This topic treats the cam and follower as perfect, rigid parts that move in one 
 
 <!-- block: C01-C1 kind: concept -->
 
-### C01-C1 A cam and its follower
+### A cam and its follower
 
 **Gist.** A cam is a part that turns. The follower rests on it, and the cam's shape pushes the follower along.
 
@@ -87,7 +89,7 @@ This topic treats the cam and follower as perfect, rigid parts that move in one 
 - The cam and the follower touch each other in a higher pair: along a line across the cam's width, which looks like a point in the drawing.
 - Something must keep the follower pressed onto the cam, often a spring. In this lab we simply assume that they always touch.
 
-**Figure brief (C01-C1-fig).** The preset cam and roller follower, with the frame shaded. Three labels on leader lines:
+**Figure brief.** The preset cam and roller follower, with the frame shaded. Three labels on leader lines:
 - "turning pair" at O;
 - "sliding pair" at the guide;
 - "higher pair" at the point where the roller touches the disc.
@@ -102,11 +104,11 @@ This topic treats the cam and follower as perfect, rigid parts that move in one 
   - Second option: "Not quite. The disc would look the same only if it turned about its own centre. Here its centre goes round O, so its top rises and falls."
   - Third option: "Every follower moves on this cam. The kind of tip changes how it moves, not whether it moves."
 
-**Misconception addressed (e).** The cam pushes the follower up. Nothing in the cam pulls it back down. In this lab, contact is simply assumed.
+**Misconception addressed.** The cam pushes the follower up. Nothing in the cam pulls it back down. In this lab, contact is simply assumed.
 
 <!-- block: C01-C2 kind: concept -->
 
-### C01-C2 Three words for any follower
+### Three words for any follower
 
 **Gist.** Every follower can be described by three separate answers.
 
@@ -117,7 +119,7 @@ This topic treats the cam and follower as perfect, rigid parts that move in one 
 
 The three answers are independent: changing one never changes the others. For a swinging follower the third answer is not used.
 
-**Figure brief (C01-C2-fig).** Two rows of small sketches:
+**Figure brief.** Two rows of small sketches:
 - top row: a sliding follower with each of the three tips;
 - bottom row: a swinging follower with each of the three tips;
 - beside them, one sliding follower drawn twice, once in line (its line passing through O) and once offset (its line passing 6 mm to the left of O, with "6 mm" marked).
@@ -132,7 +134,7 @@ Answer shown on request: "Slides; roller; offset 6 mm to the left."
 
 <!-- block: C01-C3 kind: concept -->
 
-### C01-C3 The trace point
+### The trace point
 
 **Gist.** To describe how a follower moves, follow one point on it: its trace point.
 
@@ -141,7 +143,7 @@ Answer shown on request: "Slides; roller; offset 6 mm to the left."
 - Roller: the trace point is the centre of the wheel. The centre is chosen because it always stays one roller radius away from the cam's edge, however the cam turns. The point of the wheel that touches the cam changes all the time.
 - Flat face: the trace point is the point of the face that lies on the follower's line.
 
-**Figure brief (C01-C3-fig).** The three tips side by side on the same disc, each trace point drawn as a small ring with the label "trace point".
+**Figure brief.** The three tips side by side on the same disc, each trace point drawn as a small ring with the label "trace point".
 
 **Text alternative.** For the knife edge the ring is at the tip. For the roller it is at the wheel's centre. For the flat face it is where the follower's centre line meets the plate.
 
@@ -153,11 +155,11 @@ Answer shown on request: "Slides; roller; offset 6 mm to the left."
   - Second option: "Right. The centre is always one roller radius from the edge."
   - Third option: "The top of the roller is two radii from the cam only when it is straight above the touching point, so its distance changes."
 
-**Misconception addressed (a).** The roller does not roll *on* the pitch curve. It touches the cam's edge, and its centre traces the pitch curve.
+**Misconception addressed.** The roller does not roll *on* the pitch curve. It touches the cam's edge, and its centre traces the pitch curve.
 
 <!-- block: C01-C4 kind: concept -->
 
-### C01-C4 Four curves
+### Four curves
 
 **Gist.** A cam drawing shows four curves. They are easy to mix up, so learn each by what it is.
 
@@ -173,7 +175,7 @@ For a roller, the prime circle is one roller radius larger than the base circle:
 
 **Example.** On the preset, the base circle is 40 − 10 = 30 mm and the roller is 10 mm, so the prime circle is 30 + 10 = 40 mm.
 
-**Figure brief (C01-C4-fig).** The preset cam at θ = 0 with the four curves, each in its own line style and named on a leader line:
+**Figure brief.** The preset cam at θ = 0 with the four curves, each in its own line style and named on a leader line:
 - cam profile: thick solid;
 - base circle: thin solid;
 - prime circle: short dashes;
@@ -192,11 +194,11 @@ Colour is never the only cue.
   - Prime circle: "The prime circle touches the pitch curve only at its lowest point. The roller is not on it."
   - Base circle: "The base circle lies inside the cam, and nothing touches it."
 
-**Misconceptions addressed (a), (b).** The base circle and the prime circle are different circles. They are one roller radius apart.
+**Misconceptions addressed.** The base circle and the prime circle are different circles. They are one roller radius apart.
 
 <!-- block: C01-C5 kind: concept -->
 
-### C01-C5 The simplest cam: a disc turned off-centre
+### The simplest cam: a disc turned off-centre
 
 **Gist.** One turn lifts every follower by twice the off-centre distance. But the three tips move differently on the way up.
 
@@ -207,7 +209,7 @@ Colour is never the only cue.
 - On the way up the three tips differ. At a quarter turn on the preset:
   - the knife edge is up 8.73 mm;
   - the roller is up 8.99 mm;
-  - the flat face is up 10.00 mm. (ch04 L70)
+  - the flat face is up 10.00 mm. <!-- source: ch04 L70 -->
 - The roller moves exactly as a sharp point would if it ran on the pitch circle. A bigger roller moves more like a flat face.
 
 **Equations (More).**
@@ -220,7 +222,7 @@ The bracket is never negative. So at every angle, knife edge ≤ roller ≤ flat
 
 **Remark (More).** In line, the knife-edge formula has the same form as the piston position of a slider-crank with crank q and rod R. The flat-face formula is that of a Scotch yoke.
 
-**Figure brief (C01-C5-fig).** A displacement diagram:
+**Figure brief.** A displacement diagram:
 - s from 0 to 25 mm against θ from 0° to 360°, ticks every 30°;
 - three curves: knife edge solid, roller dashed, flat face dotted, each named at its right end;
 - a vertical line at 90° with the three values marked.
@@ -236,19 +238,19 @@ The bracket is never negative. So at every angle, knife edge ≤ roller ≤ flat
   - Flat face: "Right. The flat face is up 10.00 mm, half the lift already."
   - All the same: "They are the same only at the lowest and highest points, 0° and 180°."
 
-**Misconceptions addressed (c), (d).** The cam alone does not decide the motion: the tip matters too. And the lift is not the cam's largest radius.
+**Misconceptions addressed.** The cam alone does not decide the motion: the tip matters too. And the lift is not the cam's largest radius.
 
 <!-- block: C01-C6 kind: concept -->
 
-### C01-C6 Lift, rise and moving the line
+### Lift, rise and moving the line
 
 **Gist.** If the follower's line misses the turning centre, the lowest and highest points are no longer half a turn apart.
 
 **Body.**
 - The trace point of a knife edge or roller is always the same distance from C, and C is always q from O. So the trace point is nearest to O when O lies between C and the trace point, and farthest when C lies between O and the trace point.
 - In line, these happen at 0° and 180°.
-- Move a knife edge's line 10 mm to the right on the preset. It now lifts 20.71 mm, and the rise takes 187.9° of the turn. (ch04 L83)
-- A flat face on the same line still lifts 20.00 mm in 180°, because a flat plate rests on the top of the disc wherever its line is. (ch04 L85)
+- Move a knife edge's line 10 mm to the right on the preset. It now lifts 20.71 mm, and the rise takes 187.9° of the turn. <!-- source: ch04 L83 -->
+- A flat face on the same line still lifts 20.00 mm in 180°, because a flat plate rests on the top of the disc wherever its line is. <!-- source: ch04 L85 -->
 
 **Equations (More).** Write Re = R for a knife edge and Re = R + Rr for a roller.
 - Lowest height: y_lo = √((Re − q)² − e²).
@@ -259,7 +261,7 @@ The bracket is never negative. So at every angle, knife edge ≤ roller ≤ flat
 
 With an offset, the follower is not at its lowest at θ = 0, so the displacement is measured from the lowest point of the whole turn.
 
-**Figure brief (C01-C6-fig).** The preset with a knife edge on a line 10 mm to the right of O:
+**Figure brief.** The preset with a knife edge on a line 10 mm to the right of O:
 - the line drawn thin, with "10 mm" and an arrow to the right;
 - the lowest and highest positions of the disc drawn faint;
 - labels "lowest at 340.5°" and "highest at 168.5°".
@@ -274,11 +276,11 @@ With an offset, the follower is not at its lowest at θ = 0, so the displacement
   - Less: "Right. On the left it takes 172.1°, the return time it had on the right."
   - Exactly half: "That is true only in line."
 
-**Misconception addressed (f).** Moving the line sideways changes the knife edge most, the roller less, and the flat face not at all.
+**Misconception addressed.** Moving the line sideways changes the knife edge most, the roller less, and the flat face not at all.
 
 <!-- block: C01-C7 kind: concept -->
 
-### C01-C7 What this lab leaves out
+### What this lab leaves out
 
 **Gist.** The drawings are exact for perfect, rigid parts that always touch.
 
@@ -303,13 +305,13 @@ With an offset, the follower is not at its lowest at θ = 0, so the displacement
 
 You can also drag the cam to turn it. The arrow keys move it 5° and Page Up and Page Down move it 30°. A move that passes the lowest or highest point stops on it.
 
-**Figure brief (C01-EX-fig).** The cam drawing at true scale with a scale bar, beside the displacement diagram (fixed range 0 to 25 mm). The rise and the return are shown as two labelled bands; "lowest" and "highest" are marked with dots.
+**Figure brief.** The cam drawing at true scale with a scale bar, beside the displacement diagram (fixed range 0 to 25 mm). The rise and the return are shown as two labelled bands; "lowest" and "highest" are marked with dots.
 
 **Text alternative.** The table in More gives s every 30° and at the lowest and highest points.
 
 <!-- block: C01-A001 kind: activity -->
 
-### C01-A001 Find the circles
+### Find the circles
 
 **Instruction.** Turn the cam and watch the centre of the roller.
 
@@ -317,21 +319,21 @@ You can also drag the cam to turn it. The arrow keys move it 5° and Page Up and
 1. Turn the cam one full turn, by dragging, with the keys or with Play.
 2. Press **Show the circles**.
 
-**What to observe.** The roller's centre stays on a circle that is 10 mm larger in radius than the disc and has the same centre: a circle of 50 mm about C. (ch04 L64)
+**What to observe.** The roller's centre stays on a circle that is 10 mm larger in radius than the disc and has the same centre: a circle of 50 mm about C. <!-- source: ch04 L64 -->
 
 **Observation sentence (after both steps).** "The roller's centre stays on a circle {Rr} mm larger in radius than the disc, with the same centre: {R + Rr} mm." At the preset: 10 mm and 50 mm.
 
 **Done when.** The cam has turned at least 360° and the button has been pressed. Then the four curves appear with their names.
 
 **More.**
-- Base circle 30.00 mm, prime circle 40.00 mm, pitch circle 50.00 mm, lift 20.00 mm. (ch04 L63, L64)
-- "Measured square to the circles, the gap is always 10 mm. Along a line from the turning centre it is between 10.00 and 10.26 mm." (c01 L54 to L56)
+- Base circle 30.00 mm, prime circle 40.00 mm, pitch circle 50.00 mm, lift 20.00 mm. <!-- source: ch04 L63, L64 -->
+- "Measured square to the circles, the gap is always 10 mm. Along a line from the turning centre it is between 10.00 and 10.26 mm." <!-- source: c01 L54 to L56 -->
 
-**Leads to:** C01-P104.
+<!-- leads to: C01-P104 -->
 
 <!-- block: C01-A002 kind: activity -->
 
-### C01-A002 Swap the follower
+### Swap the follower
 
 **Optional guess (unmarked).** Which follower will be highest at a quarter turn?
 
@@ -344,19 +346,19 @@ You can also drag the cam to turn it. The arrow keys move it 5° and Page Up and
 
 **What to observe.** The lift is the same for all three, but the way up is not.
 
-**Observation sentence.** "Same cam, same {lift} mm lift, but at a quarter turn the flat face is up {s_flat} mm and the knife edge only {s_knife} mm." At the preset: 20, 10.00 and 8.73. (ch04 L70) At other angles: "At {θ}° the flat face is up {s_flat} mm and the knife edge {s_knife} mm."
+**Observation sentence.** "Same cam, same {lift} mm lift, but at a quarter turn the flat face is up {s_flat} mm and the knife edge only {s_knife} mm." At the preset: 20, 10.00 and 8.73. <!-- source: ch04 L70 --> At other angles: "At {θ}° the flat face is up {s_flat} mm and the knife edge {s_knife} mm."
 
 **Done when.** Two tips have each been taken to 90° or further.
 
 **More.**
-- The table of the three tips every 30°. (ch04 L66 to L79)
-- "The largest gap is 1.27 mm, between the flat face and the knife edge, at 90°." (ch04 L80)
+- The table of the three tips every 30°. <!-- source: ch04 L66 to L79 -->
+- "The largest gap is 1.27 mm, between the flat face and the knife edge, at 90°." <!-- source: ch04 L80 -->
 
-**Leads to:** C01-P105.
+<!-- leads to: C01-P105 -->
 
 <!-- block: C01-A003 kind: activity -->
 
-### C01-A003 Move the follower off centre
+### Move the follower off centre
 
 **Optional guess (unmarked).** Will the flat face's lift change?
 
@@ -370,16 +372,16 @@ You can also drag the cam to turn it. The arrow keys move it 5° and Page Up and
 **What to observe.** The knife edge now rises a little more than 20 mm and takes longer to rise than to fall. A flat face does not change at all.
 
 **Observation sentence.**
-- Knife edge or roller: "The {tip} now lifts {lift} mm and takes {rise}° to rise." At the preset, knife edge, 10 mm right: 20.71 mm and 188°. (ch04 L83)
-- Flat face: "The flat face still lifts {lift} mm in 180°: moving its line does not change its motion." (20.00 mm, ch04 L85)
+- Knife edge or roller: "The {tip} now lifts {lift} mm and takes {rise}° to rise." At the preset, knife edge, 10 mm right: 20.71 mm and 188°. <!-- source: ch04 L83 -->
+- Flat face: "The flat face still lifts {lift} mm in 180°: moving its line does not change its motion." (20.00 mm) <!-- source: ch04 L85 -->
 
 **Done when.** A line other than "in line" has been chosen and one full turn made.
 
 **More.**
-- The table of the three tips on both sides. (c01 L40 to L45)
-- "With the line 10 mm to the right, the flat face's touching point runs from 20 mm left of its line to the line itself." (c01 L68)
+- The table of the three tips on both sides. <!-- source: c01 L40 to L45 -->
+- "With the line 10 mm to the right, the flat face's touching point runs from 20 mm left of its line to the line itself." <!-- source: c01 L68 -->
 
-**Leads to:** C01-P106.
+<!-- leads to: C01-P106 -->
 
 ---
 
@@ -389,7 +391,7 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 
 <!-- block: C01-P001 kind: worked -->
 
-### C01-P001 Circles and heights of a roller follower (worked)
+### Circles and heights of a roller follower
 
 **Given.**
 - Disc radius R = 40 mm, turned about a point q = 10 mm from its centre.
@@ -399,7 +401,7 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 - The base circle, the prime circle, the pitch curve and the lift.
 - The roller's displacement at 60°, 90° and 120°.
 
-**Figure brief.** The preset at θ = 0 with O, C and the four curves (as C01-C4-fig).
+**Figure brief.** The preset at θ = 0 with O, C and the four curves (as in the figure of the four curves).
 
 **Steps.**
 1. **Base circle.** The nearest point of the disc to O is on the line from C through O, R − q from O. So Rb = 40 − 10 = 30 mm.
@@ -421,11 +423,11 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 - s at 90°: answer: 8.99 mm
 - s at 120°: answer: 14.24 mm
 
-(ch04 L87 to L90; c01 L14 to L18)
+<!-- source: ch04 L87 to L90; c01 L14 to L18 -->
 
 <!-- block: C01-P002 kind: worked -->
 
-### C01-P002 Describing four followers (worked)
+### Describing four followers
 
 **Given.** Four followers, described in words:
 - (i) A rod sliding in a guide that points at the cam's turning centre, ending in a small wheel.
@@ -453,7 +455,7 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 
 <!-- block: C01-P003 kind: practice -->
 
-### C01-P003 Circles and heights of three followers (practice)
+### Circles and heights of three followers
 
 **Given.**
 - Disc radius 60 mm, turned about a point 15 mm from its centre.
@@ -488,11 +490,11 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 4. Roller at 90°: y = √(72² − 15²) = √4959 = 70.4202 mm, so s = 70.4202 − 57 = 13.42 mm.
 5. Flat face at 120°: s = q(1 − cos 120°) = 15 × 1.5 = 22.50 mm.
 
-(ch04 L91, L92; slips c01 L124 to L126)
+<!-- source: ch04 L91, L92; slips c01 L124 to L126 -->
 
 <!-- block: C01-P004 kind: practice -->
 
-### C01-P004 A knife edge on an offset line (practice)
+### A knife edge on an offset line
 
 **Given.**
 - Disc radius 50 mm, turned about a point 12 mm from its centre.
@@ -527,11 +529,11 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 5. Rise = 165.999° − 336.750° + 360° = 189.249°, about 189.2°. Return = 360° − 189.2° = 170.8°.
 6. A flat face lifts 2 × 12 = 24.00 mm on any line.
 
-(ch04 L93 to L95; c01 L73; slips c01 L127, L128)
+<!-- source: ch04 L93 to L95; c01 L73; slips c01 L127, L128 -->
 
 <!-- block: C01-P005 kind: worked -->
 
-### C01-P005 The preset with the line moved to the right (worked)
+### The preset with the line moved to the right
 
 **Given.**
 - The preset disc: R = 40 mm, q = 10 mm.
@@ -560,11 +562,11 @@ All cams turn anticlockwise. Worked problems show one step at a time. Practice p
 - roller lift: answer: 20.43 mm; rise answer: 184.9°
 - flat face lift: answer: 20.00 mm; rise answer: 180°
 
-(ch04 L83 to L85; c01 L40 to L42, L71, L72)
+<!-- source: ch04 L83 to L85; c01 L40 to L42, L71, L72 -->
 
 <!-- block: C01-P006 kind: practice -->
 
-### C01-P006 Describing three followers (practice)
+### Describing three followers
 
 **Given.**
 - (i) A lever on a fixed pin, ending in a sharp point that rests on the cam.
@@ -596,7 +598,7 @@ These rules are tighter than 2 percent because, in this topic, the answer for th
 
 <!-- block: C01-P101 kind: item lo: LO1 -->
 
-### C01-P101
+### Name the follower
 
 **Question.** Which of these is a sliding follower with a knife edge whose line is offset to the right?
 - (A) A lever on a fixed pin, ending in a sharp point.
@@ -617,7 +619,7 @@ These rules are tighter than 2 percent because, in this topic, the answer for th
 
 <!-- block: C01-P102 kind: item lo: LO1 -->
 
-### C01-P102
+### Move the guide
 
 **Question.** A sliding roller follower is in line. Its guide is moved 5 mm to the left; the rod, its wheel and its direction are unchanged. Which description changes?
 - (A) How it moves.
@@ -637,7 +639,7 @@ These rules are tighter than 2 percent because, in this topic, the answer for th
 
 <!-- block: C01-P103 kind: item lo: LO2 -->
 
-### C01-P103
+### Circles and lift
 
 **Question.** A disc of radius 45 mm turns about a point 12 mm from its centre. A roller of radius 8 mm rests on it, in line. Give the base circle radius, the prime circle radius, the radius of the pitch curve and the lift.
 
@@ -654,11 +656,11 @@ These rules are tighter than 2 percent because, in this topic, the answer for th
 1. "Base circle: the disc's nearest point to the turning centre."
 2. "The roller adds its radius to the base circle. The lift is twice the off-centre distance."
 
-(c01 L76 to L78; slips c01 L129 to L131)
+<!-- source: c01 L76 to L78; slips c01 L129 to L131 -->
 
 <!-- block: C01-P104 kind: item lo: LO2 -->
 
-### C01-P104
+### Name the curves
 
 **Question.** The drawing shows a disc cam with a roller and four curves, A to D:
 - A, the disc's edge;
@@ -668,7 +670,7 @@ These rules are tighter than 2 percent because, in this topic, the answer for th
 
 Which is the pitch curve? Curve B has radius 62 mm, the disc centre is 9 mm from the turning centre and the roller radius is 14 mm. Give the disc radius, the base circle radius and the prime circle radius.
 
-**Figure brief (C01-P104-fig).** A disc cam with a roller at its lowest position and the four curves in the line styles of C01-C4, labelled only A, B, C and D. No names are shown.
+**Figure brief.** A disc cam with a roller at its lowest position and the four curves in the line styles of the four-curves figure, labelled only A, B, C and D. No names are shown.
 
 **Text alternative.** Four curves are drawn: A is the disc's outline; B is a larger circle around the disc's centre; C is a small circle around the turning centre inside the disc; D is a circle around the turning centre through the roller's centre.
 
@@ -686,11 +688,11 @@ Which is the pitch curve? Curve B has radius 62 mm, the disc centre is 9 mm from
 1. "The pitch curve is the path of the trace point. For a roller, that is its centre."
 2. "The disc's edge is one roller radius inside the pitch curve."
 
-(c01 L79; slip c01 L132)
+<!-- source: c01 L79; slip c01 L132 -->
 
 <!-- block: C01-P105 kind: item lo: LO3 -->
 
-### C01-P105
+### Which tip is higher?
 
 **Question.** A disc of radius 35 mm turns about a point 8 mm from its centre. With the follower in line, which is higher at 60° of cam turn, a knife edge or a flat face? Then give both displacements, and the displacement of a 6 mm roller.
 
@@ -707,11 +709,11 @@ Which is the pitch curve? Curve B has radius 62 mm, the disc centre is 9 mm from
 1. "Flat face: s = q(1 − cos θ). Knife edge: the tip stays 35 mm from the disc centre."
 2. "At 60° the disc centre is at (8 sin 60°, −8 cos 60°) = (6.93, −4.00) mm."
 
-(c01 L80; slips c01 L133 to L135)
+<!-- source: c01 L80; slips c01 L133 to L135 -->
 
 <!-- block: C01-P106 kind: item lo: LO3 -->
 
-### C01-P106
+### A roller on an offset line
 
 **Question.** The case opens in the lab:
 - a disc of radius 55 mm, turned about a point 10 mm from its centre;
@@ -733,7 +735,7 @@ Give the lift and the cam angle of the rise. What would a flat face on the same 
 1. "The roller's centre is always 63 mm from the disc centre. How near and how far from the turning centre can it be?"
 2. "Lowest y = √(53² − 12²), highest y = √(73² − 12²); rise = 180° + asin(12/53) − asin(12/73)."
 
-(c01 L82 to L84; slips c01 L136 to L138)
+<!-- source: c01 L82 to L84; slips c01 L136 to L138 -->
 
 ---
 
@@ -763,14 +765,14 @@ Give the lift and the cam angle of the rise. What would a flat face on the same 
 **Limits of this lab.** Perfect, rigid parts in one plane that always touch. No springs, forces, speeds or wear.
 
 **Misconceptions corrected.**
-- (a) The roller touches the cam's edge; its centre runs on the pitch curve.
-- (b) The base circle and the prime circle are one roller radius apart.
-- (c) The tip changes the motion, not just the cam.
-- (d) The lift is 2q, not the cam's largest radius.
-- (e) Nothing in the cam pulls the follower back; contact is assumed.
-- (f) Moving the line changes the knife edge most and the flat face not at all.
+- The roller touches the cam's edge; its centre runs on the pitch curve.
+- The base circle and the prime circle are one roller radius apart.
+- The tip changes the motion, not just the cam.
+- The lift is 2q, not the cam's largest radius.
+- Nothing in the cam pulls the follower back; contact is assumed.
+- Moving the line changes the knife edge most and the flat face not at all.
 
-**Looking ahead.** A flat face on this disc cam, in line, moves exactly as the simplest motion law of the next topic, simple harmonic motion, would move it. *Follower motion laws* starts from the motion you want and leaves the cam's shape for later. [Link shown with its real status.]
+**Looking ahead.** A flat face on this disc cam, in line, moves exactly as the simplest motion law of the next topic, simple harmonic motion, would move it. *Follower motion laws* starts from the motion you want and leaves the cam's shape for later. <!-- link shown with its real status -->
 
 **Glossary, plain word first.**
 - follower: the part the cam pushes;
