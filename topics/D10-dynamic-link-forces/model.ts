@@ -73,7 +73,7 @@ export interface D10Run { readonly params: D10Params; readonly turn: D10Turn }
 
 export const SENTENCES = {
   cannotAssemble: 'There are no link forces here, because the linkage cannot be put together at this crank angle.',
-  inLine: 'Here the coupler and the rocker are in one line. The pin forces at B and O4 have no single value, so they are not drawn.',
+  inLine: 'Here the coupler and the rocker are in one line. The pin forces at B and at the rocker\'s fixed pivot have no single value, so they are not drawn.',
   negativeMass: 'A mass cannot be less than zero. Enter zero for a link you want to treat as weightless.',
   inertiaWithoutMass: 'A link with no mass has no inertia. Set its inertia to zero, or give it a mass.',
   negativeInertia: 'An inertia cannot be less than zero.',

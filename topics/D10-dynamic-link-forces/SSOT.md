@@ -23,7 +23,7 @@ Sole topic SSOT for D10. It replaces the starter (revision 0.1-authoring). Maste
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| LO1 | Find the inertia force (−m a_G, acting at the mass centre) and the inertia couple (−I_G α) of each moving link from the accelerations that K05 gives | C1, C2 | D10-A002 (inertia forces drawn at G, More) | P001 (worked); P003, P004 (practice) | P101, P102 | F1, F2, F9, F10, F17, F18 |
+| LO1 | Find the inertia force (−m a_G, acting at the mass centre) and the inertia couple (−I_G α) of each moving link from the accelerations of the four-bar linkage | C1, C2 | D10-A002 (inertia forces drawn at G, More) | P001 (worked); P003, P004 (practice) | P101, P102 | F1, F2, F9, F10, F17, F18 |
 | LO2 | Draw the free-body diagram of each link and solve for the four pin forces and the driving torque at one crank angle, taking the rocker first | C3, C4 | D10-A001 (More: the three diagrams), D10-A002 | P001, P002 (worked); P003, P004 (practice) | P103, P104 | F2, F3, F8 to F10, F12 to F14, F19, F20 |
 | LO3 | Check the driving torque by a power balance, and find it in the slow-turning limit by virtual work | C5 | D10-A001 (More: the virtual-work check) | P001, P005 (worked); P003, P004 (practice) | P105, P106 | F2 to F4, F7, F21, F22 |
 | LO4 | Predict how the driving torque and the pin forces change with speed, and how the driving torque changes over one turn | C6, C7, C8 | D10-A002, D10-A003 | P002 (worked); P006 (practice) | P107, P108 | F4 to F7, F11, F23, F24 |
@@ -169,7 +169,7 @@ Display: three significant figures on screen (YS5); full precision in export (4.
 | State | Condition | Status and code | Learner sentence |
 |---|---|---|---|
 | Linkage does not assemble | M03/K01 report no assembly at this crank angle | `infeasible`, K01's code passed on | K01's own sentence, unchanged. D10 adds in More: "There are no link forces here, because the linkage cannot be put together at this crank angle." |
-| Coupler and rocker in one line | (**B** − **A**) × (**B** − **O**4) = 0 (K01 `singular`, relative determinant below K01's 1e−6) | `singular`, K01's code passed on | K01's own sentence for the speeds; D10 adds: "Here the coupler and the rocker are in one line. The pin forces at B and O4 have no single value, so they are not drawn." Not reached by the preset (least \|sin\| of the coupler–rocker angle over a turn 0.700, d10:L397) |
+| Coupler and rocker in one line | (**B** − **A**) × (**B** − **O**4) = 0 (K01 `singular`, relative determinant below K01's 1e−6) | `singular`, K01's code passed on | K01's own sentence for the speeds; D10 adds: "Here the coupler and the rocker are in one line. The pin forces at B and at the rocker's fixed pivot have no single value, so they are not drawn." Not reached by the preset (least \|sin\| of the coupler–rocker angle over a turn 0.700, d10:L397) |
 | Geometry out of range | a length outside K01's domain | `invalid-input`, K01's code passed on | K01's own sentence |
 | Negative mass | m2, m3 or m4 < 0 | `invalid-input`, `d10.mass-negative` | "A mass cannot be less than zero. Enter zero for a link you want to treat as weightless." |
 | Inertia without mass | I3 > 0 with m3 = 0, or I4 > 0 with m4 = 0 | `invalid-input`, `d10.inertia-without-mass` | "A link with no mass has no inertia. Set its inertia to zero, or give it a mass." |
