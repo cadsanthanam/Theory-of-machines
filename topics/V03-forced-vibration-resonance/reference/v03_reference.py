@@ -830,3 +830,27 @@ for tag, m, k, c, f0, w, x0, v0 in (("preset r=1", 2.5, 1000.0, 10.0, 20.0, 20.0
 out("    the V02 preset (m=2.5, k=1000, c=10) released at rest from 20 mm reaches its 1 mm band (5 %) at the same time by linearity: compare V02 fixture F1")
 q = "start died away (band 5 % of X): closed form + bisection / Runge-Kutta"
 out("    largest disagreement, %s: %.2e of Tn (%s)" % (q, WORST[q][0], WORST[q][1]))
+
+# ---------------------------------------------------------------- 13. values used only in the lesson manuscript and the fixtures (appended, revision 0.3)
+header("13. VALUES USED ONLY IN THE LESSON MANUSCRIPT AND THE FIXTURE DATA (revision 0.3)")
+for w in (5.0, 10.0, 40.0, 60.0):
+    out("    preset w=%s rad/s: lag to the whole degree %d deg" % (g(w), round(steady_a(2.5, 1000.0, 10.0, 20.0, w)[2] * DEG)))
+zh = 20.0 / (2.0 * math.sqrt(2.5 * 1000.0))
+wph = 20.0 * peak_a(zh)[0]
+out("    heavier damper c=20 (z=%s): peak forcing speed %s rad/s" % (g(zh), g(wph)))
+for tag, m, k, c, f0, w in (("P004", 4.0, 1600.0, 24.0, 16.0, 20.0), ("P009", 10.0, 4000.0, 40.0, 50.0, 20.0), ("P107", 3.0, 4800.0, 24.0, 12.0, 40.0)):
+    wn, cc, z = sys_basics(m, k, c)
+    exact = start_band_a(m, k, c, f0, w, 0.0, 0.0, 0.05)
+    short = math.log(20.0) / (z * wn)
+    lo, hi = min(exact, short), max(exact, short)
+    out("    %s: estimate accepted from %s s to %s s (exact and short form, each widened by 0.0001 s + 1 %%)" % (tag, g(lo * 0.99 - 0.0001), g(hi * 1.01 + 0.0001)))
+xa = whole_a(1.0, 400.0, 8.0, 8.0, 30.0, 0.0, 0.0, 2.0)[0]
+xb = whole_a(1.0, 400.0, 8.0, 8.0, 30.0, 0.03, 0.0, 2.0)[0]
+out("    P108: after 2 s the two motions differ by %s mm" % g((xb - xa) * MM))
+out("    slips: P008 z = 1/MF = %s, c = %s N.s/m; P009 ln(20)/wn = %s s; P010 growth without the half %s mm/s" %
+    (g(1.0 / 8.0), g(2.0 * math.sqrt(2000.0 * 5.0) / 8.0), g(math.log(20.0) / 20.0), g(10.0 * 30.0)))
+for r in (1.0 - 1e-9, 1.0 + 1e-9):
+    mf = steady_a(2.5, 1000.0, 0.0, 20.0, 20.0 * r)[0]
+    ref = 1.0 / (2.0 * 1e-9)
+    out("    c=0, r=1%+.0e: MF=%s against 1/(2 x 1e-9)=%s: relative difference %.1e (ill-conditioned: rounding of r alone moves MF by about 1e-7)" %
+        (r - 1.0, g(mf), g(ref), abs(mf - ref) / ref))

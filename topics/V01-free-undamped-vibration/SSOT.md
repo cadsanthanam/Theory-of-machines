@@ -1,6 +1,6 @@
 # V01 — Free undamped vibration
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 1.0; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `a94e728`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase B of `docs/PARALLEL_AUTHORING.md`: specification reconciled with the sibling specifications, lesson manuscript `draft/content.md` and fixture data `draft/fixtures.json` drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully"; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `eed47aa` (branch `integration/wave1-2026-12-22`; revision 0.2 was written at `a94e728`); no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
 
 Sole topic SSOT for V01. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (VN, VC, VS, VQ, VP, VE, VM) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_vibrations_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_vibrations_reference_output.txt`) or by the topic-local script `reference/v01_reference.py` (output cited as **v01:L*n***, line *n* of `reference/v01_reference_output.txt`). Neither shares code with the application. No lecture notes or textbook were opened; every teaching statement and formula is `[Memory]` (recalled, checked numerically, **needs faculty review**, FV-7). Sentences in quotation marks are draft `[New]` learner wording. Where this file and the chapter plan differ, this file is the topic authority and the difference is listed in 5.5.
 
@@ -13,11 +13,11 @@ Sole topic SSOT for V01. It replaces the starter (revision 0.1-authoring). Maste
 | Topic | V01 Free undamped vibration; family Dynamics and vibrations, V subgroup (master A3). Chapter number and name wait on VD-1; no display number is used here |
 | Prerequisite | M01 (as in the starter). It is a **learning** prerequisite: V01 uses the idea that one coordinate fixes the position of a body that slides on a guide (one degree of freedom, a prismatic pair). V01 imports **no** M01 model API |
 | Required prior skills (not edges) | Newton's second law; radians; sine and cosine of an angle that grows with time; kinetic and spring energy at school level |
-| Model ownership | V01 owns model `v01-free-undamped` (section 2.7). It consumes no other topic's model. Candidate consumers: V02, V03, V04 (2.7); no API is frozen |
+| Model ownership | V01 owns model `v01-free-undamped` and its three static helpers (section 2.7). It consumes no other topic's model. Candidate consumers: V02, V03, V04, V05 (2.7); no API is frozen |
 | Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (VD-11) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V01-C1 to V01-C7); Experiment activities V01-A001 to V01-A003; worked and practice problems V01-P001 to V01-P008; assessment items V01-P101 to V01-P108; figures V01-FIG1 to V01-FIG6; fixtures V01-F0 to V01-F33 |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V01-C1 to V01-C7); Experiment activities V01-A001 to V01-A003; worked and practice problems V01-P001 to V01-P008; assessment items V01-P101 to V01-P108; figures V01-FIG1 to V01-FIG6; fixtures V01-F0 to V01-F34; content blocks of `draft/content.md` carry these IDs plus V01-OV1, V01-SCOPE, V01-SYM, V01-C3S and V01-RC1 (3.0) |
 
 ### 1.2 Objectives
 
@@ -47,7 +47,7 @@ Likely misconceptions `[Memory]`, each corrected where named:
 | M-b | A heavier mass swings faster | C3, V01-A002, P105 |
 | M-c | Gravity changes the frequency of a mass hanging on a spring | C6, P106 option d |
 | M-d | The mass is fastest at the ends of its swing | C5, V01-A003, P107 |
-| M-e | A frequency in Hz can be put straight into a formula written for rad/s | C2, P101, P102 |
+| M-e | √(k/m) is the frequency in Hz; or a value in Hz can be put into a formula written for ωn in rad/s | C2, P101, P102 |
 
 ### 1.4 Source map and rights
 
@@ -98,6 +98,7 @@ Only the keys of the chosen variant are allowed; a key of the other variant is a
 |---|---|---|
 | Static deflection | m (as 2.2); δst, `staticDeflectionM`, 1 × 10⁻⁵ ≤ δst ≤ 1 m | k = m g/δst (N/m); ωn = √(g/δst) (rad/s), which needs no mass |
 | Solid round shaft | G, `shearModulusPa`, 1 × 10⁹ ≤ G ≤ 3 × 10¹¹; d, `diameterM`, 0.001 ≤ d ≤ 1; L, `lengthM`, 0.01 ≤ L ≤ 10 | Jp = π d⁴/32 (m⁴); kt = G Jp/L (N·m/rad) |
+| Static deflection for a wanted natural frequency (revision 0.3, for V04; finding 5.5-F19) | m (as 2.2); ωn, `naturalFrequencyRadPerS`, 1 × 10⁻⁵ ≤ ωn ≤ 1 × 10⁵ `[New]` | k = m ωn² (N/m); δst = g/ωn² (m). The same relation as the static-deflection helper, turned round; it checks its inputs only, and a consumer applies its own limits to k and δst (v01:L251 to L256) |
 
 The helpers are static models (master S2: no query). Out-of-range values are `invalid-input` with the sentences of 2.6.
 
@@ -172,19 +173,19 @@ V01 owns exactly these equations (master P2: one owner per shared equation):
 1. ωn = √(k/m), fn = ωn/2π, Tn = 2π/ωn for one mass on one spring, and ωn = √(kt/J) for one disc on one shaft.
 2. The undamped free response (2), its amplitude and phase (3), the first-peak time, velocity and acceleration.
 3. The energy statement E = ½ m v² + ½ k x² = ½ k X², the speed at a position ωn √(X² − x²), and the greatest speed and acceleration.
-4. The static-deflection relation δst = m g/k, equivalently ωn = √(g/δst), with g = 9.80665 m/s².
+4. The static-deflection relation δst = m g/k, equivalently ωn = √(g/δst), with g = 9.80665 m/s², in both directions: from (m, δst) to k and ωn, and from (m, ωn) to k = m ωn² and δst = g/ωn².
 5. The solid round shaft stiffness kt = G π d⁴/(32 L).
 
-Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, tSI)` for the swept model; `staticDeflection({ massKg, staticDeflectionM })` and `solidShaftStiffness({ shearModulusPa, diameterM, lengthM })` as static models. Snapshot: topicId `V01`, modelId `v01-free-undamped`, modelVersion `0.1.0`, schemaVersion 1, conventionId `V-x-eq-v1`, solverConfig `{}`.
+Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, tSI)` for the swept model; `staticDeflection({ massKg, staticDeflectionM })`, `staticDeflectionForFrequency({ massKg, naturalFrequencyRadPerS })` and `solidShaftStiffness({ shearModulusPa, diameterM, lengthM })` as static models. Snapshot: topicId `V01`, modelId `v01-free-undamped`, modelVersion `0.1.0`, schemaVersion 1, conventionId `V-x-eq-v1`, solverConfig `{}`.
 
 Candidate consumers (edges are the chapter plan's VM1 proposals; each needs approval at the start of the consumer's cycle, master Q3):
 
 | Consumer | May consume | Does not take from V01 |
 |---|---|---|
-| V02 | item 1 (ωn of the undamped system, VQ1); item 2 only as the ζ = 0 limit in its **tests** (a property check that its damped response equals V01's at c = 0), not as a runtime call | its own damping, regimes and decrement |
-| V03 | item 1 | its forced response |
-| V04 | item 1 and item 4 (δst = g/ωn², which the V04 plan uses for choosing mounts; see finding 5.5-F9) | transmissibility |
-| V05 | nothing required (VM1); item 1 only if its lesson compares with the single-mass guess √(k/m) | the two-mass model |
+| V02 | item 1 (ωn of the undamped system, VQ1); item 2 at run time when c = 0, V02's hand-back of the undamped case (V02 2.7, 5.5-F13, F14; adopted in revision 0.3, finding 5.5-F16); also a property check in V02's tests that its response tends to V01's as c → 0 | its own damping, regimes and decrement |
+| V03 | item 1; item 2 at c = 0 only through V02's hand-back, never called directly (V03 5.5-F14; finding 5.5-F17) | its forced response |
+| V04 | item 1, item 4 in both directions: δst = m g/k for a given mount, and k = m ωn², δst = g/ωn² for the mount chosen for a wanted ωn (`staticDeflectionForFrequency`; V04 2.6, 5.5-F7; finding 5.5-F18) | transmissibility, the mount design itself |
+| V05 | item 1 (the single-mass frequency √(k/m) for its guesses, its uncoupled states and the machine's own frequency in the absorber helper) and item 5 (kt of a solid round shaft for two rotors on a shaft given by its size) (V05 2.6, 5.5-F2; finding 5.5-F20) | the two-mass model |
 
 V01 does **not** own: damping, critical damping or ζ (V02); forcing, X0 = F0/k, MF, φ (V03); TR (V04); two masses (V05); springs in series or parallel (not planned, FV-4).
 
@@ -202,6 +203,22 @@ V01 does **not** own: damping, critical damping or ζ (V02); forcing, X0 = F0/k,
 
 ## 3. Teaching content and experiment design
 
+### 3.0 Content blocks (Phase B, `draft/content.md`, content version 0.3)
+
+The lesson manuscript holds every learner-facing block of this section, in learner language (master L2), each under a marker `<!-- block: ID kind: ... -->`. The IDs are those of this section, so a block and its design row are found by the same ID.
+
+| Section | Block IDs in `draft/content.md` | Designed in |
+|---|---|---|
+| Overview | V01-OV1 (question, guess, outcomes, prior link), V01-SCOPE, V01-SYM | 3.1 |
+| Concepts | V01-C1 to V01-C7 (each with a quick check), V01-C3S (outside the model) | 3.2 |
+| Experiment | V01-A001, V01-A002, V01-A003 | 3.3 |
+| Solved problems | V01-P001 to V01-P004 (worked), V01-P005 to V01-P008 (practice: hints, full solution, slip feedback) | 3.4 |
+| Assessment | V01-P101 to V01-P108 (answer, rule, hints, slip feedback, solution line) | 3.5, 3.6 |
+| Recap | V01-RC1 | 3.7 |
+| Figures | V01-FIG1 to V01-FIG6 (briefs in words and text alternatives; no image files) | 3.1 to 3.3, 4 |
+
+Every number of the manuscript is printed by `reference/v01_reference.py`; the values used only in the manuscript (worked-step parts, slip values, quick-check numbers) are its section 12 (v01:L257 to L269). The fixture data `draft/fixtures.json` is written by `reference/make_fixtures.py` from the reference output (5.1).
+
 ### 3.1 Overview (route `intro`)
 
 - **Application and question.** The machine on its spring mounts (1.3) and the driving question. Figure V01-FIG1 (original, procedural): the rig drawn horizontally (VC3, VD-8): wall, coil spring, block on a guide, the x axis with its zero at the rest position and "+x" to the right, labels "2.50 kg" and "1000 N/m".
@@ -216,12 +233,12 @@ Each block: key statement (draft `[New]` wording of `[Memory]` content), figure,
 | ID | Block | Key statement | Figure | Misconception | Prediction prompt (optional, unmarked) |
 |---|---|---|---|---|---|
 | V01-C1 | What pulls the mass back | "When you pull the block to one side, the spring pulls it back toward its rest position. Pull twice as far and the spring pulls twice as hard: the force is k x, toward the centre." | V01-FIG2: the block at +20 mm with a force arrow of 20 N toward the wall, and at −20 mm with the arrow reversed (k x = 1000 × 0.020 = 20 N) | — | "If you pull the block 30 mm instead of 20 mm, how hard does the spring pull?" |
-| V01-C2 | One swing: period and frequency | "One swing, out and back, takes a time called the period, Tn. The number of swings in one second is the frequency, fn, in hertz (Hz). Formulas in this topic use the angular frequency, ωn, in radians per second: ωn = 2π fn." Headline example: "3.18 Hz (20.0 rad/s)" (VS2) | V01-FIG3 (part 1): one period marked on a trace | M-e: "A value in Hz must be turned into rad/s (multiply by 2π) before it goes into ωn = √(k/m)." | "If the block swings 3 times a second, how long is one swing?" |
+| V01-C2 | One swing: period and frequency | "One swing, out and back, takes a time called the period, Tn. The number of swings in one second is the frequency, fn, in hertz (Hz). Formulas in this topic use the angular frequency, ωn, in radians per second: ωn = 2π fn." Headline example: "3.18 Hz (20.0 rad/s)" (VS2) | V01-FIG3 (part 1): one period marked on a trace | M-e: "√(k/m) gives ωn in rad/s, not a frequency in Hz (fn = ωn/2π). A formula that needs ωn, such as x = x0 cos ωn t, must not be given a value in Hz." | "If the block swings 3 times a second, how long is one swing?" |
 | V01-C3 | ωn = √(k/m), and why the pull is not in it | "A stiffer spring pulls harder, so the block swings faster. A heavier block is harder to speed up, so it swings slower. Pull twice as far, and the spring pulls twice as hard, but the block has twice as far to go: the two cancel, so the time of one swing stays the same." Ratio rule: Tn grows with √(m/k) | V01-FIG3 (part 2): two traces, 10 mm and 30 mm releases, one period apart marks coinciding | M-a, M-b | "Four times the mass: will one swing take four times as long, twice as long, or the same time?" |
 | V01-C3 side note | Outside the model | The sentences of 2.6 for no spring and for a spring that pushes away; "from the rig's numbers the run-away doubles its distance in 0.0658 s" (ch:L47) | none | — | — |
-| V01-C4 | The motion as a cosine | "Released at rest, the block follows x = x0 cos ωn t. Give it a push as well and it swings further: x = x0 cos ωn t + (v0/ωn) sin ωn t. Its amplitude is X = √(x0² + (v0/ωn)²)." The sign rule: right is positive, a push toward the left is a negative v0 | V01-FIG3 (part 3): the second start (x0 = 12 mm, v0 = +0.32 m/s), amplitude 20.0 mm and first peak at 0.0464 s marked (ch:L22) | — | "Pulled 12 mm and pushed outward, will the swing be more or less than 12 mm?" |
+| V01-C4 | The motion as a cosine | "Released at rest, the block follows x = x0 cos ωn t. Give it a push as well and it swings further: x = x0 cos ωn t + (v0/ωn) sin ωn t. Its amplitude is X = √(x0² + (v0/ωn)²). Its velocity is v = −x0 ωn sin ωn t + v0 cos ωn t." The sign rule: right is positive, a push toward the left is a negative v0 | V01-FIG3 (part 3): the second start (x0 = 12 mm, v0 = +0.32 m/s), amplitude 20.0 mm and first peak at 0.0464 s marked (ch:L22) | — | "Pulled 12 mm and pushed outward, will the swing be more or less than 12 mm?" |
 | V01-C5 | Where it is fastest, and the energy | "At the ends of the swing the block stops for an instant and all the energy is in the spring. At the centre the spring is slack and all the energy is in the moving block, so that is where it is fastest. The total stays the same: ½ k X²." | V01-FIG4: energy bars at the end, at one eighth of a period and at the centre (0.200 J; 0.100 J and 0.100 J; 0.200 J; ch:L10 to L12) | M-d | "Where is the block fastest: at the ends or in the middle?" |
-| V01-C6 | The hanging mass and the static deflection | "Hang the same spring and block vertically. The block settles lower, by δst = m g/k (24.5 mm for the rig, ch:L7), and swings about that new rest position at exactly the same rate. So ωn = √(g/δst): measure how far a machine sinks on its mounts and you know its natural frequency." Direction: up is positive in this topic (VC2; FV-3) | V01-FIG5: the vertical rig, unstretched length, rest position δst lower, x measured up from the rest position | M-c | "Will the hanging block swing faster, slower, or at the same rate as the horizontal one?" |
+| V01-C6 | The hanging mass and the static deflection | "Hang the same spring and block vertically. The block settles lower, by δst = m g/k (24.5 mm for the rig, ch:L7), and swings about that new rest position at exactly the same rate. So ωn = √(g/δst): if the mounts behave like ideal springs, stretching in proportion to the load both at rest and while bouncing (steel coil springs nearly do, rubber mounts do not), measure how far a machine sinks on them and you know its natural frequency." Direction: up is positive in this topic (VC2; FV-3) | V01-FIG5: the vertical rig, unstretched length, rest position δst lower, x measured up from the rest position | M-c | "Will the hanging block swing faster, slower, or at the same rate as the horizontal one?" |
 | V01-C7 | The same idea for a disc on a shaft | "A disc on the end of a shaft that is held at its other end twists back and forth the same way. The disc's inertia J plays the part of the mass and the shaft's torsional stiffness kt the part of the spring: ωn = √(kt/J). For a solid round shaft kt = G π d⁴ / (32 L)." Jp is named in words, "the polar second moment of area" | V01-FIG6: a disc on a shaft held at its far end, the twist θ and its positive sense marked | — | "A thicker shaft of the same length: faster or slower twisting?" |
 
 ### 3.3 Experiment (route `experiment`)
@@ -262,7 +279,7 @@ Mapping to the chapter plan's case names: P001 = plan V01-W1, P002 = V01-W2, P00
 **V01-P001 (worked; M1, M4, M5).** A block of 5 kg on a spring of 4500 N/m. At t = 0 it is 8 mm to the right of rest and moving left at 0.45 m/s. Find the frequency, the amplitude, the position and velocity at 0.05 s, the greatest speed, the energy, and the speed as it passes 8 mm to the right on the way back.
 1. Signs: right is positive, so x0 = +0.008 m and v0 = −0.45 m/s.
 2. ωn = √(k/m) = √(4500/5) = √900 = 30.0 rad/s; fn = 30/2π = 4.77 Hz; Tn = 1/fn = 0.209 s.
-3. v0/ωn = −0.45/30 = −0.015 m = −15.0 mm. X = √(8² + 15²) mm = 17.0 mm. ψ = atan2(−15, 8) = −61.9° (the block is heading left first).
+3. v0/ωn = −0.45/30 = −0.015 m = −15.0 mm. X = √(8² + 15²) mm = 17.0 mm.
 4. At t = 0.05 s, ωn t = 1.5 rad: x = 8 cos 1.5 + (−15) sin 1.5 = 8(0.0707) − 15(0.9975) = −14.4 mm, that is 14.4 mm left of rest. v = −x0 ωn sin ωn t + v0 cos ωn t = −0.008(30)(0.9975) + (−0.45)(0.0707) = −0.271 m/s, moving left.
 5. Greatest speed ωn X = 30 × 0.017 = 0.510 m/s. Energy E = ½ k X² = ½ × 4500 × 0.017² = 0.650 J. Check from the start: ½ k x0² + ½ m v0² = 0.144 + 0.506 = 0.650 J.
 6. Passing +8 mm: |v| = ωn √(X² − x²) = 30 √(17² − 8²) mm/s = 30 × 15 = 450 mm/s = 0.450 m/s, now moving right. It is the starting speed, as it must be: same place, same energy.
@@ -291,7 +308,7 @@ Answers: 0.400 s; 0.490 s; stiffness 1.5 times (v01:L75 to L80). Lab link: A002 
 
 **V01-P005 (practice; M1, M4, M5).** A block of 0.8 kg on a spring of 500 N/m. At t = 0 it is 7 mm to the left of rest and moving right at 0.6 m/s. Find the frequency, the amplitude, the position and velocity at 0.10 s, the energy, and the speed as it passes 15 mm to the right of rest.
 Hints: (1) "Write the signs first: left of rest is negative." (2) "ωn = √(k/m); then v0/ωn in millimetres."
-Solution: x0 = −0.007 m, v0 = +0.6 m/s. ωn = √(500/0.8) = 25.0 rad/s; fn = 3.98 Hz; Tn = 0.251 s. v0/ωn = 24.0 mm; X = √(7² + 24²) = 25.0 mm; ψ = atan2(24, −7) = 106.3°. At 0.10 s, ωn t = 2.5 rad: x = −7 cos 2.5 + 24 sin 2.5 = −7(−0.8011) + 24(0.5985) = +20.0 mm (19.97); v = −x0 ωn sin 2.5 + v0 cos 2.5 = 0.105 − 0.481 = −0.376 m/s, moving left. Greatest speed 0.625 m/s; E = ½ × 500 × 0.025² = 0.156 J. Passing +15 mm: 25 √(25² − 15²) = 500 mm/s = 0.500 m/s (ch:L38 to L40; v01:L81 to L87).
+Solution: x0 = −0.007 m, v0 = +0.6 m/s. ωn = √(500/0.8) = 25.0 rad/s; fn = 3.98 Hz; Tn = 0.251 s. v0/ωn = 24.0 mm; X = √(7² + 24²) = 25.0 mm. At 0.10 s, ωn t = 2.5 rad: x = −7 cos 2.5 + 24 sin 2.5 = −7(−0.8011) + 24(0.5985) = +20.0 mm (19.97); v = −x0 ωn sin 2.5 + v0 cos 2.5 = 0.105 − 0.481 = −0.376 m/s, moving left. Greatest speed 0.625 m/s; E = ½ × 500 × 0.025² = 0.156 J. Passing +15 mm: 25 √(25² − 15²) = 500 mm/s = 0.500 m/s (ch:L38 to L40; v01:L81 to L87).
 
 **V01-P006 (practice; M3).** A disc with J = 0.25 kg·m² is fixed to the free end of a solid steel shaft 20 mm in diameter and 0.5 m long, held at its other end; G = 80 GPa. The disc is twisted 2° and released. Find kt, the natural frequency, the greatest angular speed and the angle after 0.01 s.
 Hints: (1) "Find Jp = π d⁴/32 with d in metres." (2) "Then kt = G Jp/L and ωn = √(kt/J)."
@@ -317,7 +334,7 @@ Two unseen items per objective, not shown in Solved problems; one at a time with
 | V01-P104 | LO2 | "A block of 0.5 kg on a spring of 800 N/m is struck at its rest position and starts moving left at 0.6 m/s. Where is it at 0.03 s, and when does it first reach its leftmost point?" | x(0.03 s) = −14.0 mm (14.0 mm left of rest); first leftmost at 0.0393 s (a quarter period) (v01:L120 to L127) | (1) "Left is negative: v0 = −0.6 m/s, x0 = 0." (2) "With x0 = 0, x = (v0/ωn) sin ωn t." | If +14.0 mm: "The block was moving left, so v0 is negative and it is left of rest." (v01:L128) If 0.157 s: "That is a whole period; the leftmost point comes a quarter of the way through." |
 | V01-P105 | LO3 | "A rig swings once every 0.30 s. Its block is replaced by one 2.25 times as heavy, on the same spring. How long does one swing take now? Answer without working out k or m." | 0.450 s (v01:L129, L130) | (1) "Tn grows with √m." (2) "√2.25 = 1.5." | If 0.675 s: "The period grows with the square root of the mass, not the mass itself." If 0.200 s: "A heavier block swings more slowly, so the period gets longer." |
 | V01-P106 | LO3 | "A rig of 1.5 kg on 2400 N/m swings once every 0.157 s. Choose every change that leaves the time of one swing unchanged: (a) pull it twice as far; (b) double the mass; (c) double both the mass and the stiffness; (d) hang the same rig vertically; (e) double the stiffness." | Exactly {a, c, d} (v01:L131 to L137: b gives 0.222 s, e 0.111 s) | (1) "Which of these change k/m?" (2) "Gravity moves the rest position only." | Missing (a): "The pull changes the size of the swing, not its time." Missing (d): "Hanging it lowers the rest position by m g/k; the rate stays √(k/m)." Choosing (b) or (e): "That changes k/m, so it changes the period." |
-| V01-P107 | LO4 | "A block of 1.2 kg on a spring of 750 N/m is pulled 24 mm and released. How fast is it moving as it passes 12 mm from its rest position?" | 0.520 m/s (greatest speed 0.600 m/s) (v01:L138 to L143) | (1) "Energy at release ½ k X² = energy at 12 mm ½ k x² + ½ m v²." (2) "|v| = ωn √(X² − x²)." | If 0.300 m/s: "Half way out is not half speed: the speed is ωn √(X² − x²)." (v01:L144) If 0.600 m/s: "That is the speed at the centre." |
+| V01-P107 | LO4 | "A block of 1.2 kg on a spring of 750 N/m is pulled 24 mm and released. How fast is it moving as it passes 12 mm from its rest position?" | 0.520 m/s (greatest speed 0.600 m/s) (v01:L138 to L143) | (1) "Energy at release ½ k X² = energy at 12 mm ½ k x² + ½ m v²." (2) "\|v\| = ωn √(X² − x²)." | If 0.300 m/s: "Half way out is not half speed: the speed is ωn √(X² − x²)." (v01:L144) If 0.600 m/s: "That is the speed at the centre." |
 | V01-P108 | LO4 | "A block of 2 kg on a spring of 1800 N/m swings 30 mm each way. Where is the energy shared equally between the spring and the moving block, and how much is each share?" | x = ±21.2 mm; each share 0.405 J (total 0.810 J) (v01:L145, L146) | (1) "Total E = ½ k X²." (2) "Equal shares: ½ k x² = ½ E, so x = X/√2." | If 15 mm: "At half the amplitude the spring holds only a quarter of the energy (0.203 J). The spring energy grows with x²." (v01:L147) |
 
 ### 3.6 Answer rule and tolerances (Solved problems and Assessment)
@@ -422,12 +439,15 @@ Expected values come from the independent scripts named in the header, never fro
 | V01-F31 | P108: m = 2, k = 1800, X = 0.03 | E = 0.81; each share 0.405; x = 0.0212132034355964 | v01:L145 to L147 | Assessment answer |
 | V01-F32 | Preset trace sampling, A002 cases | intervals 1000, 600, 2000; chord error bound 1.23367518339412e−4 of X | v01:L163 to L168 | Sampling policy |
 | V01-F33 | Torsional J = 0.25, kt = 2513.27412287183, θ0 = 0.6, ω0 = 0 | `invalid-input`, `v01.out-of-range` (θ0 > π/6) | by rule (2.2) | Torsional domain |
+| V01-F34 | Static helper turned round (revision 0.3): (m, ωn) = (2.5, 20) and (100, 20) | k = 1000 and 40000; δst = 0.024516625 for both; the forward helper on (m, δst) returns the same k and ωn | v01:L251 to L256 | The relation V04 consumes (5.5-F18) |
+
+**Fixture data (Phase B).** `draft/fixtures.json` holds F0 to F34 as pure data: ID, purpose, SI inputs, queries, every expected value with its unit, rtol, atol, the scale the atol is taken from and the output line it was read from, and the expected state of the invalid and boundary cases. It is written by `reference/make_fixtures.py`, which first re-runs `reference/v01_reference.py`, stops unless the run reproduces the committed output byte for byte, and reads every number from a named line of that output (never typed by hand); a second run gives a byte-identical file (executed 24 December 2026: 35 fixtures, 173 expected values).
 
 Coverage of the template's categories: ordinary source-style cases F16 to F31 (new numbers, no source); independently derived nominal F0, F1; limit and zero F12, F13 (boundary X = 1 m), F14 (t = 60 s); invalid cross-field F13; invalid single-field F9 to F11, F15, F33; singular, branch and event: none exist in the valid domain (2.6), so F9 and F10 test that the two non-vibrating cases are refused, not solved; symmetry and property F7, F8, F29 and the properties of 5.2; energy balance F1, F16, F21 and 5.2; grid convergence: not applicable (no numerical method), replaced by the sampling bound F32; exact and approximate agreement: not applicable (no short form in V01).
 
 ### 5.2 Reference execution, properties and browser scenarios
 
-**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output, as committed by the plan; not re-run here) and `reference/v01_reference.py`, exit 0, output byte-identical on a second run. Largest disagreement between routes, per quantity (v01:L221 to L234): natural period, closed form against timed Runge-Kutta, 7.95e−16 of Tn; displacement and velocity, closed form against the transition matrix, 3.53e−13 of X and 3.87e−14 of ωn X; amplitude against a search for the largest x, 1.92e−13, and against the energy of the transition-matrix state, 1.47e−14; static deflection against the mean rest position of a run with gravity, 3.25e−15; speed at a position, energy against a search on the motion, 1.34e−14; polar second moment, formula against Simpson quadrature, 0; scaled periods, 1.77e−15; equal-energy position, 2.20e−15; negative stiffness, cosh against Runge-Kutta, 5.72e−15. The times found by a search on a flat extremum (first peak 2.83e−8 of Tn; first leftmost point 1.28e−8) are limited by the flatness of the peak, as the chapter plan explains for its own search (appendix B): they are not used as fixture values. Section 7 of v01 output confirms that 40 of 40 cited chapter values print the same digits as this script.
+**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output, as committed by the plan; not re-run here) and `reference/v01_reference.py`, exit 0, output byte-identical on a second run. Largest disagreement between routes, per quantity (v01:L221 to L234): natural period, closed form against timed Runge-Kutta, 7.95e−16 of Tn; displacement and velocity, closed form against the transition matrix, 3.53e−13 of X and 3.87e−14 of ωn X; amplitude against a search for the largest x, 1.92e−13, and against the energy of the transition-matrix state, 1.47e−14; static deflection against the mean rest position of a run with gravity, 3.25e−15; speed at a position, energy against a search on the motion, 1.34e−14; polar second moment, formula against Simpson quadrature, 0; scaled periods, 1.77e−15; equal-energy position, 2.20e−15; negative stiffness, cosh against Runge-Kutta, 5.72e−15. The times found by a search on a flat extremum (first peak 2.83e−8 of Tn; first leftmost point 1.28e−8) are limited by the flatness of the peak, as the chapter plan explains for its own search (appendix B): they are not used as fixture values. Section 7 of v01 output confirms that 40 of 40 cited chapter values print the same digits as this script. **Re-executed** 24 December 2026 (Python 3.11.9) after appending sections 11 (the helper turned round, two routes) and 12 (the manuscript's step, slip and quick-check values): exit 0, output byte-identical on a second run, ASCII only, lines 1 to 249 unchanged from revision 0.2, so every earlier citation stands. Manuscript check (24 December 2026): every decimal number of `draft/content.md` (396 tokens, 163 distinct) and every integer on its answer, step, hint and slip lines (65 tokens, 29 distinct) is found in the v01 output at its printed rounding; none is missing.
 
 **Property tests** (to be written in T2, not executed): the period is the same for pulls of 1, 10, 20 and 30 mm; total energy at 1000 samples of a run equals ½ k X² to 1e−12 relative; x(t + Tn) = x(t) to 1e−9 X; four times the mass halves ωn and four times the stiffness doubles it; the torsional variant with (J, kt, θ0, ω0) = (m, k, x0, v0) gives identical numbers; the static-deflection helper returns ωn equal to √(k/m) for k = m g/δst.
 
@@ -467,6 +487,20 @@ Findings against the chapter plan (`chapters/CH06-dynamics/MASTER_PLAN_V01-V05.m
 | 5.5-F11 | No model domain (ranges of m, k, x0, v0, J, kt, θ0), query time range or cross-field limit is given, though master S1 forbids unspecified ranges | VM2, VM3 | Proposed in 2.2, 2.3 and 2.8 as `[New]` test bounds |
 | 5.5-F12 | No marking tolerance for calculated answers is given (FV-8 open) | 6.1 heading 10; FV-8 | Proposed in 3.6, S4 form, pending FV-8 |
 
+Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V01" topics/*/SSOT.md` on `integration/wave1-2026-12-22` and a read of the chapter plan). Adopted items change only this file; the statements they make stale elsewhere are listed in the last column for the coordinator, not edited.
+
+| ID | Request | From | Disposition |
+|---|---|---|---|
+| 5.5-F16 | V02 hands c = 0 back to V01 at run time; V01's row said "tests only" | V02 5.5-F13, F14 | **Adopted** (2.7 row V02): one owner of the undamped response (master P2) is better served by a call than by a second formula. Stale: V02 5.5-F14 and its section 7 reversal row ("V01 not edited") |
+| 5.5-F17 | V03 reaches V01 item 2 through V02 at c = 0 | V03 5.5-F14 | **Adopted** (2.7 row V03), as "through V02, never directly", so V03 keeps one upstream edge for the free part. Stale: V03 5.5-F14 ("V01 not edited") |
+| 5.5-F18 | V04 needs δst = m g/k and, for its mount design, k = m ωn² and δst = g/ωn² from a wanted ωn; VM1 lists no V04 → V01 edge | V04 2.6, 5.5-F7 | **Adopted**: item 4 now covers both directions and a third static helper `staticDeflectionForFrequency` is added (2.3, 2.7; fixture F34; v01:L251 to L256). The edge still needs approval with V04's cycle. Stale: V04 2.6 ("V01's static model needs a variant that takes ωn") and V04 5.5-F7 |
+| 5.5-F19 | The helper's range of ωn | this file | 1 × 10⁻⁵ to 1 × 10⁵ rad/s `[New]`. A V04 design asks for ωn = ω/r with ω from 1 × 10⁻³ to 1 × 10⁵ rad/s and r from 1.41 to 20, that is from 5 × 10⁻⁵ to 7.1 × 10⁴ rad/s (V04 2.2 limits k itself). Corrected on 24 December 2026: the range first written, 0.1 to 1 × 10⁴ rad/s, did not cover those designs |
+| 5.5-F20 | V05 consumes V01 items 1 and 5; V01's row said "nothing required" | V05 2.6, 5.5-F2 | **Adopted** (2.7 row V05). Stale: V05 5.5-F2 and its section 7 row ("edit V01 and V03 to list the edges") |
+| 5.5-F21 | One value of g across the course: Friction uses 9.81 m/s², Vibrations 9.80665 m/s² | F01 FD-12; CH05 plan R13 | **Not adopted**: a course-wide decision for the owner and faculty (FF-7, FV-11), not one topic's. V01 keeps 9.80665 (plan VS4) as a declared constant recorded in every export; its answer rule already accepts g = 9.81 (P002, P102). If faculty choose 9.81, change one constant and re-run (section 7) |
+| 5.5-F22 | J for the disc's inertia here, I in the D07 to D12 plan | V05 5.5-F5 (CX-3) | **Not adopted** here: a chapter consolidation item. V01 keeps J, with Jp always named in words (5.5-F10) |
+
+No error was found in V01's revision 0.2 numbers on re-reading; the wording of 2.7 and 1.1 was brought into line with the adopted edges.
+
 Topic-level findings (not about the plan):
 
 | ID | Finding | Disposition |
@@ -477,10 +511,12 @@ Topic-level findings (not about the plan):
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no `draft/content.md`, no `draft/fixtures.json`, no test.
+Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (the lesson manuscript, 3.0) and `draft/fixtures.json` (fixture data, 5.1) exist; they are drafts awaiting review, not accepted content.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
+| Phase B drafts (`draft/content.md`, `draft/fixtures.json`) | DRAFTED, not accepted | Drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully", taken as the go-ahead for Phase B. That instruction is not an item-by-item scope review, a source check or a faculty approval. Checks run: 5.1 (fixtures generated, byte-identical), 5.2 (reference re-run, manuscript numbers found) |
+| Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1 to FV-4, FV-6 to FV-11; every `[Memory]` statement (FV-7) |
 | Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
@@ -488,7 +524,7 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follow
 | Performance/security/export | BLOCKED | Not executed: nothing built |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions VD-1 to VD-12 |
 
-Record of this revision: baseline `a94e728` (branch `integration/wave1-2026-12-22`), branch `claude/content-v01-2c9b0b`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V01.
+Record of revision 0.2: baseline `a94e728`, branch `claude/content-v01-2c9b0b`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V01.
 
 ## 7. Working decisions awaiting the owner
 
@@ -508,8 +544,14 @@ The chapter plan's owner decisions VD-1 to VD-12 are undecided. On the owner's d
 | VD-11 Five-student test | Part of "done", with two students who find the subject hard | 1.1 duration, 5.5-F15 | Remove the reference |
 | VD-12 Lecture notes | The one blocker only the owner can remove | 1.4, 6 | Not a decision this file can take |
 
+| g = 9.80665 against 9.81 (5.5-F21) | Kept 9.80665, a declared constant | 2.2, 2.4, P002, P007, P102, F8, F17, F23, F25, F34 | Change `G0` in `reference/v01_reference.py`, re-run it and `reference/make_fixtures.py`, replace the numbers of 3.2 C6, 3.4, 3.5 and 5.1 and the manuscript |
+
 VD-6 (V05 scope) is not used by V01. Proposals of this file that are not plan decisions and await faculty: model domain bounds and the 1 m and 30° swing limits (2.2, 2.3), the query time range (2.8), marking tolerances (3.6, FV-8), the slow-motion rates (4), the assessment items and wording (3.5), the new cases P003, P004, P008.
 
 ## Change log
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 1.0 section 6.1, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (linear SDOF free response, M01 prerequisite, 2d-only, "zero and negative stiffness distinct; energy conservation") and its hand-check as fixture V01-F0, executed and correct. New: four objectives with mapping; signed derivation; input, output and state tables; ownership statement; sampling policy; six-section design; three activities with task contracts; eight worked and practice cases (three new) with stepwise solutions; eight assessment items with answer rules, tolerances, hints and feedback; export contract; 34 fixtures; findings; working decisions. Added `reference/v01_reference.py` and its output. No owner decision was taken; VD-1 to VD-12 remain open.
+
+**Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F16 to F22): V02's run-time hand-back at c = 0, V03's route through V02 and V05's items 1 and 5 adopted in 2.7; V04's need met by a third static helper, the static deflection for a wanted natural frequency (2.3, 2.7, F34); the course-wide g and the J/I symbol left to the owner and faculty, with reasons. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended sections 11 and 12 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED. Corrected the same day, during V04's reconciliation: the range of `staticDeflectionForFrequency` widened to cover every V04 mount design (5.5-F19); no number or fixture changes.
+
+**Revision 0.3, corrected 24 December 2026** after an independent audit of the lesson manuscript: C2 and M-e now say that √(k/m) gives ωn in rad/s (the old example did not show the mistake); the undefined phase ψ and atan2 are removed from the P001 and P005 solutions (the model output is unchanged); the velocity formula is stated in C4; C6 states that the static-sinking rule needs ideal springs. In the fixtures, values that are only floating-point noise around zero (F1) are stored as 0.

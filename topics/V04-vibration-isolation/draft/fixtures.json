@@ -1,0 +1,4438 @@
+{
+ "topicId": "V04",
+ "contentVersion": "0.3-draft",
+ "status": "draft Phase B data; no model or test reads it yet",
+ "generatedBy": "reference/make_fixtures.py from reference/v04_reference_output.txt (which it first reproduces)",
+ "units": "SI unless a quantity name says otherwise (lags in degrees, speeds in rev/min where named)",
+ "tolerance": "|actual - expected| <= atol + rtol*|expected| (SSOT 5.1)",
+ "fixtures": [
+  {
+   "id": "V04-F0",
+   "purpose": "Starter hand-check kept as a fixture",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatios": [
+     0.0,
+     0.3
+    ],
+    "frequencyRatio": 2.0
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(z=0,r=2)",
+     "unit": "",
+     "value": 0.333333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L224"
+    },
+    {
+     "quantity": "crossoverRatio(z=0.3)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L224"
+    },
+    {
+     "quantity": "sqrtTwo",
+     "unit": "",
+     "value": 1.4142135623731,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L224"
+    }
+   ]
+  },
+  {
+   "id": "V04-F1",
+   "purpose": "Preset at 600 rev/min: nominal force case",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 62.8318530717959
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v04:L7"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 4000.0,
+     "rtol": 1e-09,
+     "atol": 4.000000000000001e-06,
+     "atolScale": "itself",
+     "source": "v04:L7"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L7"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 3.14159265358979,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L7"
+    },
+    {
+     "quantity": "staticDeflectionM",
+     "unit": "m",
+     "value": 0.024516625,
+     "rtol": 1e-09,
+     "atol": 2.4516625000000003e-11,
+     "atolScale": "static deflection",
+     "source": "v04:L7"
+    },
+    {
+     "quantity": "magnificationFactor",
+     "unit": "",
+     "value": 0.112462770625876,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000562313853129381,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000005e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 175.947963382649,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.132819635594022,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 26.5639271188045,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 86.7180364405978,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "springPartN",
+     "unit": "N",
+     "value": 22.4925541251752,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "damperPartN",
+     "unit": "N",
+     "value": 14.1324885600243,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L8"
+    },
+    {
+     "quantity": "floorForceLagDeg",
+     "unit": "deg",
+     "value": 143.806055747307,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L9"
+    }
+   ],
+   "expectedState": {
+    "region": "isolating"
+   }
+  },
+  {
+   "id": "V04-F2",
+   "purpose": "Preset at r = 1",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 20.0
+   },
+   "expected": [
+    {
+     "quantity": "magnificationFactor",
+     "unit": "",
+     "value": 5.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.025,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 90.0,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 5.09901951359279,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 1019.80390271856,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "springPartN",
+     "unit": "N",
+     "value": 1000.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "damperPartN",
+     "unit": "N",
+     "value": 200.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L13"
+    },
+    {
+     "quantity": "floorForceLagDeg",
+     "unit": "deg",
+     "value": 78.6900675259798,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L14"
+    },
+    {
+     "quantity": "forceMultiple",
+     "unit": "",
+     "value": 5.09901951359279,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L13"
+    }
+   ],
+   "expectedState": {
+    "region": "below-crossover",
+    "isolationPercent": "not applicable"
+   }
+  },
+  {
+   "id": "V04-F3",
+   "purpose": "Preset at r = sqrt 2: the crossover",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 28.2842712474619
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.999999999999999,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L18"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 200.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L18"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.00481125224324688,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000005e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L18"
+    },
+    {
+     "quantity": "resonanceSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 190.985931710274,
+     "rtol": 1e-09,
+     "atol": 1.9098593171027403e-07,
+     "atolScale": "itself",
+     "source": "v04:L5"
+    },
+    {
+     "quantity": "crossoverSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 270.094894847132,
+     "rtol": 1e-09,
+     "atol": 2.70094894847132e-07,
+     "atolScale": "itself",
+     "source": "v04:L5"
+    }
+   ],
+   "expectedState": {
+    "region": "crossover",
+    "isolationPercent": "not applicable"
+   }
+  },
+  {
+   "id": "V04-F4",
+   "purpose": "The transmissibility table",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatios": [
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "frequencyRatios": [
+     0.5,
+     1.0,
+     1.4142135623731,
+     2.0,
+     2.5,
+     3.0,
+     3.14159265358979,
+     4.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(z=0,r=0.5)",
+     "unit": "",
+     "value": 1.33333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=1.4142135623731)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=2)",
+     "unit": "",
+     "value": 0.333333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=2.5)",
+     "unit": "",
+     "value": 0.19047619047619,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=3)",
+     "unit": "",
+     "value": 0.125,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=3.14159265358979)",
+     "unit": "",
+     "value": 0.112744599959518,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=4)",
+     "unit": "",
+     "value": 0.0666666666666667,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=0.5)",
+     "unit": "",
+     "value": 1.32822894853937,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=1)",
+     "unit": "",
+     "value": 5.09901951359279,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=1.4142135623731)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=2)",
+     "unit": "",
+     "value": 0.355861707107063,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=2.5)",
+     "unit": "",
+     "value": 0.211999576001272,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=3)",
+     "unit": "",
+     "value": 0.145365530138313,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=3.14159265358979)",
+     "unit": "",
+     "value": 0.132819635594022,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=4)",
+     "unit": "",
+     "value": 0.0852538260462372,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L23"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=0.5)",
+     "unit": "",
+     "value": 1.31382688313117,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=1)",
+     "unit": "",
+     "value": 2.69258240356725,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=1.4142135623731)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=2)",
+     "unit": "",
+     "value": 0.412461490721014,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=2.5)",
+     "unit": "",
+     "value": 0.264616480662249,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=3)",
+     "unit": "",
+     "value": 0.193095995737048,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=3.14159265358979)",
+     "unit": "",
+     "value": 0.179274002672813,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=4)",
+     "unit": "",
+     "value": 0.12507687915325,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L24"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=0.5)",
+     "unit": "",
+     "value": 1.24034734589208,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=1)",
+     "unit": "",
+     "value": 1.4142135623731,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=1.4142135623731)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=2)",
+     "unit": "",
+     "value": 0.620173672946042,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=2.5)",
+     "unit": "",
+     "value": 0.463052637306841,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=3)",
+     "unit": "",
+     "value": 0.370116605098803,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=3.14159265358979)",
+     "unit": "",
+     "value": 0.350379242483809,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=4)",
+     "unit": "",
+     "value": 0.265592581009216,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L25"
+    }
+   ],
+   "expectedState": {
+    "transmissibility(z=0,r=1)": {
+     "status": "singular",
+     "code": "v03.no-steady-swing"
+    }
+   }
+  },
+  {
+   "id": "V04-F5",
+   "purpose": "Every curve crosses at r = sqrt 2",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatios": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.5,
+     1.0,
+     2.0
+    ],
+    "frequencyRatio": 1.4142135623730951
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(z=0,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L27"
+    },
+    {
+     "quantity": "transmissibility(z=0.05,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L28"
+    },
+    {
+     "quantity": "crossingRatio(z=0.05)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L28"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L29"
+    },
+    {
+     "quantity": "crossingRatio(z=0.1)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L29"
+    },
+    {
+     "quantity": "transmissibility(z=0.2,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L30"
+    },
+    {
+     "quantity": "crossingRatio(z=0.2)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L30"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L31"
+    },
+    {
+     "quantity": "crossingRatio(z=0.5)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L31"
+    },
+    {
+     "quantity": "transmissibility(z=1,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L32"
+    },
+    {
+     "quantity": "crossingRatio(z=1)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L32"
+    },
+    {
+     "quantity": "transmissibility(z=2,r=sqrt2)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L33"
+    },
+    {
+     "quantity": "crossingRatio(z=2)",
+     "unit": "",
+     "value": 1.41421356237309,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L33"
+    }
+   ]
+  },
+  {
+   "id": "V04-F6",
+   "purpose": "Largest TR by closed form only",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatios": [
+     0.05,
+     0.1,
+     0.2,
+     0.5,
+     1.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "largestTransmissibilityRatio(z=0.05)",
+     "unit": "",
+     "value": 0.997521620628236,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L34"
+    },
+    {
+     "quantity": "largestTransmissibility(z=0.05)",
+     "unit": "",
+     "value": 10.0622137253413,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L34"
+    },
+    {
+     "quantity": "transmissibilityAtOne(z=0.05)",
+     "unit": "",
+     "value": 10.0498756211209,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L34"
+    },
+    {
+     "quantity": "largestTransmissibilityRatio(z=0.1)",
+     "unit": "",
+     "value": 0.990334344316687,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L35"
+    },
+    {
+     "quantity": "largestTransmissibility(z=0.1)",
+     "unit": "",
+     "value": 5.12277357963916,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L35"
+    },
+    {
+     "quantity": "transmissibilityAtOne(z=0.1)",
+     "unit": "",
+     "value": 5.09901951359278,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L35"
+    },
+    {
+     "quantity": "largestTransmissibilityRatio(z=0.2)",
+     "unit": "",
+     "value": 0.96472965548517,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L36"
+    },
+    {
+     "quantity": "largestTransmissibility(z=0.2)",
+     "unit": "",
+     "value": 2.73392111072598,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L36"
+    },
+    {
+     "quantity": "transmissibilityAtOne(z=0.2)",
+     "unit": "",
+     "value": 2.69258240356725,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L36"
+    },
+    {
+     "quantity": "largestTransmissibilityRatio(z=0.5)",
+     "unit": "",
+     "value": 0.855599677167352,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L37"
+    },
+    {
+     "quantity": "largestTransmissibility(z=0.5)",
+     "unit": "",
+     "value": 1.46788982501387,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L37"
+    },
+    {
+     "quantity": "transmissibilityAtOne(z=0.5)",
+     "unit": "",
+     "value": 1.4142135623731,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L37"
+    },
+    {
+     "quantity": "largestTransmissibilityRatio(z=1)",
+     "unit": "",
+     "value": 0.707106781186548,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L38"
+    },
+    {
+     "quantity": "largestTransmissibility(z=1)",
+     "unit": "",
+     "value": 1.15470053837925,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L38"
+    },
+    {
+     "quantity": "transmissibilityAtOne(z=1)",
+     "unit": "",
+     "value": 1.11803398874989,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L38"
+    }
+   ]
+  },
+  {
+   "id": "V04-F7",
+   "purpose": "The price of damping: ordering",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "frequencyRatios": "0.005 to 4 step 0.005",
+    "dampingRatios": [
+     0,
+     0.05,
+     0.1,
+     0.2,
+     0.5,
+     1
+    ]
+   },
+   "expectedState": {
+    "belowSqrtTwo": "TR falls as the damping ratio rises",
+    "aboveSqrtTwo": "TR rises with the damping ratio and falls as r rises",
+    "source": "v04:L39"
+   }
+  },
+  {
+   "id": "V04-F8",
+   "purpose": "Damping ratio whose curve reaches 6",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "transmissibility": 6.0
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatioAtAxisTop",
+     "unit": "",
+     "value": 0.0848125076188904,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L40"
+    }
+   ]
+  },
+  {
+   "id": "V04-F9",
+   "purpose": "Slow and fast ends",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "frequencyRatios": [
+     0.0,
+     0.01,
+     10.0,
+     100.0
+    ],
+    "dampingRatios": [
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(limit r->0)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L41"
+    },
+    {
+     "quantity": "X/Y(limit r->0)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L41"
+    },
+    {
+     "quantity": "Z/Y(limit r->0)",
+     "unit": "",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L41"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=0.01)",
+     "unit": "",
+     "value": 1.0001000096009,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L221"
+    },
+    {
+     "quantity": "Z/Y(z=0.1,r=0.01)",
+     "unit": "",
+     "value": 0.000100009800940688,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L221"
+    },
+    {
+     "quantity": "transmissibility(z=0.1,r=10)",
+     "unit": "",
+     "value": 0.0225819376088572,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L43"
+    },
+    {
+     "quantity": "shortForm(r=10)",
+     "unit": "",
+     "value": 0.0101010101010101,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L43"
+    },
+    {
+     "quantity": "Z/Y(z=0.1,r=10)",
+     "unit": "",
+     "value": 1.00989495114128,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L43"
+    },
+    {
+     "quantity": "Z/Y(z=0.2,r=100)",
+     "unit": "",
+     "value": 1.00009200769657,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L130"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=10)",
+     "unit": "",
+     "value": 0.0101010101010101,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L439"
+    },
+    {
+     "quantity": "transmissibility(z=0.5,r=10)",
+     "unit": "",
+     "value": 0.100999949500038,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L439"
+    },
+    {
+     "quantity": "transmissibility(z=0,r=0.1)",
+     "unit": "",
+     "value": 1.01010101010101,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L439"
+    }
+   ]
+  },
+  {
+   "id": "V04-F10",
+   "purpose": "The A001 speed steps and the hold mark",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedStepRevPerMin": 10.0,
+    "speedFromRevPerMin": 10.0,
+    "speedToRevPerMin": 760.0
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility@180",
+     "unit": "",
+     "value": 4.64398804104873,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L46"
+    },
+    {
+     "quantity": "floorForceN@180",
+     "unit": "N",
+     "value": 928.797608209746,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L46"
+    },
+    {
+     "quantity": "swingAmplitudeM@180",
+     "unit": "m",
+     "value": 0.0228181081218982,
+     "rtol": 1e-09,
+     "atol": 2.2818108121898203e-11,
+     "atolScale": "X",
+     "source": "v04:L46"
+    },
+    {
+     "quantity": "transmissibility@190",
+     "unit": "",
+     "value": 5.11761379747524,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L47"
+    },
+    {
+     "quantity": "floorForceN@190",
+     "unit": "N",
+     "value": 1023.52275949505,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L47"
+    },
+    {
+     "quantity": "swingAmplitudeM@190",
+     "unit": "m",
+     "value": 0.0250961364712503,
+     "rtol": 1e-09,
+     "atol": 2.5096136471250302e-11,
+     "atolScale": "X",
+     "source": "v04:L47"
+    },
+    {
+     "quantity": "transmissibility@200",
+     "unit": "",
+     "value": 4.42958291941975,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L48"
+    },
+    {
+     "quantity": "floorForceN@200",
+     "unit": "N",
+     "value": 885.91658388395,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L48"
+    },
+    {
+     "quantity": "swingAmplitudeM@200",
+     "unit": "m",
+     "value": 0.0216775746823487,
+     "rtol": 1e-09,
+     "atol": 2.16775746823487e-11,
+     "atolScale": "X",
+     "source": "v04:L48"
+    },
+    {
+     "quantity": "transmissibility@270",
+     "unit": "",
+     "value": 1.00130272147879,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L49"
+    },
+    {
+     "quantity": "floorForceN@270",
+     "unit": "N",
+     "value": 200.260544295759,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L49"
+    },
+    {
+     "quantity": "swingAmplitudeM@270",
+     "unit": "m",
+     "value": 0.00481764532421395,
+     "rtol": 1e-09,
+     "atol": 4.81764532421395e-12,
+     "atolScale": "X",
+     "source": "v04:L49"
+    },
+    {
+     "quantity": "transmissibility@280",
+     "unit": "",
+     "value": 0.878526914877342,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L50"
+    },
+    {
+     "quantity": "floorForceN@280",
+     "unit": "N",
+     "value": 175.705382975468,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L50"
+    },
+    {
+     "quantity": "swingAmplitudeM@280",
+     "unit": "m",
+     "value": 0.0042151702237781,
+     "rtol": 1e-09,
+     "atol": 4.2151702237781006e-12,
+     "atolScale": "X",
+     "source": "v04:L50"
+    },
+    {
+     "quantity": "transmissibility@600",
+     "unit": "",
+     "value": 0.132819635594022,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L51"
+    },
+    {
+     "quantity": "floorForceN@600",
+     "unit": "N",
+     "value": 26.5639271188045,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L51"
+    },
+    {
+     "quantity": "swingAmplitudeM@600",
+     "unit": "m",
+     "value": 0.000562313853129381,
+     "rtol": 1e-09,
+     "atol": 5.62313853129381e-13,
+     "atolScale": "X",
+     "source": "v04:L51"
+    },
+    {
+     "quantity": "transmissibility@760",
+     "unit": "",
+     "value": 0.0860258770123083,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L52"
+    },
+    {
+     "quantity": "floorForceN@760",
+     "unit": "N",
+     "value": 17.2051754024617,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L52"
+    },
+    {
+     "quantity": "swingAmplitudeM@760",
+     "unit": "m",
+     "value": 0.000336551557021688,
+     "rtol": 1e-09,
+     "atol": 3.3655155702168803e-13,
+     "atolScale": "X",
+     "source": "v04:L52"
+    },
+    {
+     "quantity": "largestFloorForceOnGridN",
+     "unit": "N",
+     "value": 1023.52275949505,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L53"
+    },
+    {
+     "quantity": "trueLargestFloorForceN",
+     "unit": "N",
+     "value": 1024.55471592783,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L53"
+    },
+    {
+     "quantity": "trueLargestSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 189.139927454006,
+     "rtol": 1e-09,
+     "atol": 1.8913992745400602e-07,
+     "atolScale": "itself",
+     "source": "v04:L53"
+    },
+    {
+     "quantity": "transmissibility@280(first below 1)",
+     "unit": "",
+     "value": 0.878526914877342,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L418"
+    },
+    {
+     "quantity": "isolationPercent@280",
+     "unit": "%",
+     "value": 12.1473085122658,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L418"
+    }
+   ],
+   "expectedState": {
+    "largestOnGridAtRevPerMin": 190,
+    "firstSpeedBelowOneRevPerMin": 280
+   }
+  },
+  {
+   "id": "V04-F11",
+   "purpose": "Sampling bounds of the drawn curves (display only)",
+   "model": "sampling",
+   "inputsSI": {
+    "dampingRatios": [
+     0.1,
+     0.05
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "chordErrorRelative(z=0.1)",
+     "unit": "",
+     "value": 0.000308493339985699,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L55"
+    },
+    {
+     "quantity": "logViewError(z=0.1)",
+     "unit": "",
+     "value": 0.00163536237093254,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L437"
+    },
+    {
+     "quantity": "logViewError(z=0.05)",
+     "unit": "",
+     "value": 0.00631163262523937,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L438"
+    }
+   ],
+   "note": "803 points on the linear grid and 403 on the logarithmic grid (v04:L55, L437)"
+  },
+  {
+   "id": "V04-F12",
+   "purpose": "The heavier damper of A002",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 2000.0,
+    "forceAmplitudeN": 200.0,
+    "speedsRadPerS": [
+     20.0,
+     62.8318530717959
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio@resonance",
+     "unit": "",
+     "value": 0.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L67"
+    },
+    {
+     "quantity": "magnificationFactor@resonance",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L68"
+    },
+    {
+     "quantity": "swingAmplitudeM@resonance",
+     "unit": "m",
+     "value": 0.005,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000005e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L68"
+    },
+    {
+     "quantity": "transmissibility@resonance",
+     "unit": "",
+     "value": 1.4142135623731,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L68"
+    },
+    {
+     "quantity": "floorForceN@resonance",
+     "unit": "N",
+     "value": 282.842712474619,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L68"
+    },
+    {
+     "quantity": "floorForceLagDeg@resonance",
+     "unit": "deg",
+     "value": 45.0,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L69"
+    },
+    {
+     "quantity": "magnificationFactor@600",
+     "unit": "",
+     "value": 0.106275094602051,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "swingAmplitudeM@600",
+     "unit": "m",
+     "value": 0.000531375473010256,
+     "rtol": 1e-09,
+     "atol": 5.0000000000000005e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "transmissibility@600",
+     "unit": "",
+     "value": 0.350379242483809,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "floorForceN@600",
+     "unit": "N",
+     "value": 70.0758484967619,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "springPartN@600",
+     "unit": "N",
+     "value": 21.2550189204102,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "damperPartN@600",
+     "unit": "N",
+     "value": 66.7746112922728,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "floorForceLagDeg@600",
+     "unit": "deg",
+     "value": 88.1527634913504,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L74"
+    },
+    {
+     "quantity": "isolationPercent@600",
+     "unit": "%",
+     "value": 64.9620757516191,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L73"
+    },
+    {
+     "quantity": "heavyOverLightFloorForce@600",
+     "unit": "",
+     "value": 2.63800785867823,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L76"
+    },
+    {
+     "quantity": "damperPartOverFloorForce@600(c=400)",
+     "unit": "",
+     "value": 0.532018044501408,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L440"
+    },
+    {
+     "quantity": "damperPartOverFloorForce@600(c=2000)",
+     "unit": "",
+     "value": 0.952890513988687,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L441"
+    }
+   ]
+  },
+  {
+   "id": "V04-F13",
+   "purpose": "Stiff and soft mounts of A003 (medium as F1)",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": [
+     160000.0,
+     40000.0,
+     25000.0
+    ],
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 62.8318530717959
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS(k=160000)",
+     "unit": "rad/s",
+     "value": 40.0,
+     "rtol": 1e-09,
+     "atol": 4e-08,
+     "atolScale": "wn",
+     "source": "v04:L78"
+    },
+    {
+     "quantity": "dampingRatio(k=160000)",
+     "unit": "",
+     "value": 0.05,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L78"
+    },
+    {
+     "quantity": "frequencyRatio(k=160000)",
+     "unit": "",
+     "value": 1.5707963267949,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L78"
+    },
+    {
+     "quantity": "transmissibility(k=160000)",
+     "unit": "",
+     "value": 0.685914375569677,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L79"
+    },
+    {
+     "quantity": "floorForceN(k=160000)",
+     "unit": "N",
+     "value": 137.182875113935,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L79"
+    },
+    {
+     "quantity": "isolationPercent(k=160000)",
+     "unit": "%",
+     "value": 31.4085624430323,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L79"
+    },
+    {
+     "quantity": "staticDeflectionM(k=160000)",
+     "unit": "m",
+     "value": 0.00612915625,
+     "rtol": 1e-09,
+     "atol": 6.129156250000001e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L78"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS(k=25000)",
+     "unit": "rad/s",
+     "value": 15.8113883008419,
+     "rtol": 1e-09,
+     "atol": 1.58113883008419e-08,
+     "atolScale": "wn",
+     "source": "v04:L86"
+    },
+    {
+     "quantity": "dampingRatio(k=25000)",
+     "unit": "",
+     "value": 0.126491106406735,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L86"
+    },
+    {
+     "quantity": "frequencyRatio(k=25000)",
+     "unit": "",
+     "value": 3.97383530631844,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L86"
+    },
+    {
+     "quantity": "transmissibility(k=25000)",
+     "unit": "",
+     "value": 0.0956442529937946,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L87"
+    },
+    {
+     "quantity": "floorForceN(k=25000)",
+     "unit": "N",
+     "value": 19.1288505987589,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L87"
+    },
+    {
+     "quantity": "isolationPercent(k=25000)",
+     "unit": "%",
+     "value": 90.4355747006205,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L87"
+    },
+    {
+     "quantity": "staticDeflectionM(k=25000)",
+     "unit": "m",
+     "value": 0.0392266,
+     "rtol": 1e-09,
+     "atol": 3.9226600000000005e-11,
+     "atolScale": "static deflection",
+     "source": "v04:L86"
+    }
+   ]
+  },
+  {
+   "id": "V04-F14",
+   "purpose": "The short form and its error",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "requiredTransmissibilities": [
+     0.5,
+     0.2,
+     0.1,
+     0.05
+    ],
+    "designDampingRatio": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "shortFormRatio(TR=0.5)",
+     "unit": "",
+     "value": 1.73205080756888,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L92"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.5,z=0.05)",
+     "unit": "",
+     "value": 0.505552298531881,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L92"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.5,z=0.1)",
+     "unit": "",
+     "value": 0.521387245906701,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L92"
+    },
+    {
+     "quantity": "shortFormRatio(TR=0.2)",
+     "unit": "",
+     "value": 2.44948974278318,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L97"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.2,z=0.05)",
+     "unit": "",
+     "value": 0.2056659515799,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L97"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.2,z=0.1)",
+     "unit": "",
+     "value": 0.221649199570773,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L97"
+    },
+    {
+     "quantity": "shortFormRatio(TR=0.1)",
+     "unit": "",
+     "value": 3.3166247903554,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L102"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.1,z=0.05)",
+     "unit": "",
+     "value": 0.105298639194636,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L102"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.1,z=0.1)",
+     "unit": "",
+     "value": 0.11973686801785,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L102"
+    },
+    {
+     "quantity": "shortFormRatio(TR=0.05)",
+     "unit": "",
+     "value": 4.58257569495584,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L107"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.05,z=0.05)",
+     "unit": "",
+     "value": 0.0549855681822797,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L107"
+    },
+    {
+     "quantity": "transmissibilityAtShortRatio(TR=0.05,z=0.1)",
+     "unit": "",
+     "value": 0.0677521973332871,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L107"
+    }
+   ]
+  },
+  {
+   "id": "V04-F15",
+   "purpose": "The exact design with damping",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "requiredTransmissibilities": [
+     0.5,
+     0.2,
+     0.1,
+     0.05
+    ],
+    "designDampingRatios": [
+     0.05,
+     0.1,
+     0.2
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "exactRatio(TR=0.5,z=0.05)",
+     "unit": "",
+     "value": 1.73854595264202,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L94"
+    },
+    {
+     "quantity": "exactRatio(TR=0.5,z=0.1)",
+     "unit": "",
+     "value": 1.75802870162456,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L95"
+    },
+    {
+     "quantity": "exactRatio(TR=0.5,z=0.2)",
+     "unit": "",
+     "value": 1.83580072799612,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L96"
+    },
+    {
+     "quantity": "exactRatio(TR=0.2,z=0.05)",
+     "unit": "",
+     "value": 2.478986810746,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L99"
+    },
+    {
+     "quantity": "exactRatio(TR=0.2,z=0.1)",
+     "unit": "",
+     "value": 2.5685902190331,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L100"
+    },
+    {
+     "quantity": "exactRatio(TR=0.2,z=0.2)",
+     "unit": "",
+     "value": 2.93652721571698,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L101"
+    },
+    {
+     "quantity": "exactRatio(TR=0.1,z=0.05)",
+     "unit": "",
+     "value": 3.39949433850105,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L104"
+    },
+    {
+     "quantity": "exactRatio(TR=0.1,z=0.1)",
+     "unit": "",
+     "value": 3.65602912922897,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L105"
+    },
+    {
+     "quantity": "exactRatio(TR=0.1,z=0.2)",
+     "unit": "",
+     "value": 4.72047391078293,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L106"
+    },
+    {
+     "quantity": "exactRatio(TR=0.05,z=0.05)",
+     "unit": "",
+     "value": 4.81593893973755,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L109"
+    },
+    {
+     "quantity": "exactRatio(TR=0.05,z=0.1)",
+     "unit": "",
+     "value": 5.5570400442078,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L110"
+    },
+    {
+     "quantity": "exactRatio(TR=0.05,z=0.2)",
+     "unit": "",
+     "value": 8.4514014527731,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L111"
+    }
+   ]
+  },
+  {
+   "id": "V04-F16",
+   "purpose": "The design limit r <= 20",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "cases": [
+     {
+      "zd": 0.0,
+      "tr": 0.003
+     },
+     {
+      "zd": 0.0,
+      "tr": 0.002
+     },
+     {
+      "zd": 0.2,
+      "tr": 0.03
+     },
+     {
+      "zd": 0.2,
+      "tr": 0.02
+     }
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio(z=0,TR=0.003)",
+     "unit": "",
+     "value": 18.2847842025366,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L409"
+    },
+    {
+     "quantity": "frequencyRatio(z=0.2,TR=0.03)",
+     "unit": "",
+     "value": 13.62347282206,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L411"
+    },
+    {
+     "quantity": "frequencyRatioBeyond(z=0,TR=0.002)",
+     "unit": "",
+     "value": 22.3830292855994,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L410"
+    },
+    {
+     "quantity": "frequencyRatioBeyond(z=0.2,TR=0.02)",
+     "unit": "",
+     "value": 20.1981562945933,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L412"
+    },
+    {
+     "quantity": "smallestReachableTR(z=0)",
+     "unit": "",
+     "value": 0.0025062656641604,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L413"
+    },
+    {
+     "quantity": "smallestReachableTR(z=0.2)",
+     "unit": "",
+     "value": 0.0202020994801909,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L413"
+    },
+    {
+     "quantity": "smallestReachableTR(z=1)",
+     "unit": "",
+     "value": 0.0997817906421075,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L413"
+    }
+   ],
+   "expectedState": {
+    "(z=0,TR=0.002)": {
+     "status": "infeasible",
+     "code": "v04.design-out-of-reach"
+    },
+    "(z=0.2,TR=0.02)": {
+     "status": "infeasible",
+     "code": "v04.design-out-of-reach"
+    }
+   }
+  },
+  {
+   "id": "V04-F17",
+   "purpose": "Moving support: the preset and P004",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 2.0,
+    "stiffnessNPerM": 800.0,
+    "dampingNsPerM": 16.0,
+    "baseAmplitudeM": 0.002,
+    "speedRadPerS": 50.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 80.0,
+     "rtol": 1e-09,
+     "atol": 8e-08,
+     "atolScale": "itself",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.264616480662249,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000529232961324498,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "stretchRatio",
+     "unit": "",
+     "value": 1.16945067431247,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "stretchAmplitudeM",
+     "unit": "m",
+     "value": 0.00233890134862494,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "mountForceN",
+     "unit": "N",
+     "value": 2.64616480662249,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L115"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 124.215702132437,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L406"
+    },
+    {
+     "quantity": "stretchLagDeg",
+     "unit": "deg",
+     "value": 169.215702132437,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L406"
+    },
+    {
+     "quantity": "supportForceHandedToV03N",
+     "unit": "N",
+     "value": 1.6,
+     "rtol": 1e-09,
+     "atol": 1.6000000000000003e-09,
+     "atolScale": "itself",
+     "source": "v04:L406"
+    }
+   ]
+  },
+  {
+   "id": "V04-F18",
+   "purpose": "The stretch curve",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatio": 0.2,
+    "frequencyRatios": [
+     0.5,
+     1.0,
+     1.4142135623730951,
+     2.0,
+     4.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "Z/Y(r=0.5)",
+     "unit": "",
+     "value": 0.322078313200415,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L118"
+    },
+    {
+     "quantity": "Z/Y(r=1)",
+     "unit": "",
+     "value": 2.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L118"
+    },
+    {
+     "quantity": "Z/Y(r=sqrt2)",
+     "unit": "",
+     "value": 1.74077655955698,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L118"
+    },
+    {
+     "quantity": "Z/Y(r=2)",
+     "unit": "",
+     "value": 1.28831325280166,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L118"
+    },
+    {
+     "quantity": "Z/Y(r=4)",
+     "unit": "",
+     "value": 1.06064981392206,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L118"
+    }
+   ]
+  },
+  {
+   "id": "V04-F19",
+   "purpose": "The moving floor of A001 More",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 2.0,
+    "stiffnessNPerM": 800.0,
+    "dampingNsPerM": 16.0,
+    "baseAmplitudeM": 0.002,
+    "speedsRadPerS": [
+     10.0,
+     20.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility@w=10",
+     "unit": "",
+     "value": 1.31382688313117,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L120"
+    },
+    {
+     "quantity": "swingAmplitudeM@w=10",
+     "unit": "m",
+     "value": 0.00262765376626235,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L120"
+    },
+    {
+     "quantity": "stretchRatio@w=10",
+     "unit": "",
+     "value": 0.322078313200415,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L120"
+    },
+    {
+     "quantity": "stretchAmplitudeM@w=10",
+     "unit": "m",
+     "value": 0.000644156626400831,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L120"
+    },
+    {
+     "quantity": "mountForceN@w=10",
+     "unit": "N",
+     "value": 0.525530753252469,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L120"
+    },
+    {
+     "quantity": "transmissibility@w=20",
+     "unit": "",
+     "value": 2.69258240356725,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L124"
+    },
+    {
+     "quantity": "swingAmplitudeM@w=20",
+     "unit": "m",
+     "value": 0.0053851648071345,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L124"
+    },
+    {
+     "quantity": "stretchRatio@w=20",
+     "unit": "",
+     "value": 2.5,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L124"
+    },
+    {
+     "quantity": "stretchAmplitudeM@w=20",
+     "unit": "m",
+     "value": 0.005,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000004e-12,
+     "atolScale": "Y",
+     "source": "v04:L124"
+    },
+    {
+     "quantity": "mountForceN@w=20",
+     "unit": "N",
+     "value": 4.3081318457076,
+     "rtol": 1e-09,
+     "atol": 1.6000000000000003e-09,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L124"
+    }
+   ]
+  },
+  {
+   "id": "V04-F20",
+   "purpose": "Worked case P001",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 200.0,
+    "stiffnessNPerM": 320000.0,
+    "dampingNsPerM": 800.0,
+    "forceAmplitudeN": 493.480220054468,
+    "speedRadPerS": 157.07963267949
+   },
+   "expected": [
+    {
+     "quantity": "shakingForceN",
+     "unit": "N",
+     "value": 493.480220054468,
+     "rtol": 1e-09,
+     "atol": 4.934802200544681e-07,
+     "atolScale": "F0",
+     "source": "v04:L133"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 40.0,
+     "rtol": 1e-09,
+     "atol": 4e-08,
+     "atolScale": "wn",
+     "source": "v04:L135"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 16000.0,
+     "rtol": 1e-09,
+     "atol": 1.6000000000000003e-05,
+     "atolScale": "itself",
+     "source": "v04:L135"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.05,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L135"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 3.92699081698724,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L135"
+    },
+    {
+     "quantity": "magnificationFactor",
+     "unit": "",
+     "value": 0.0693163891721816,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000106894584318967,
+     "rtol": 1e-09,
+     "atol": 1.5421256876702126e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 178.440188578248,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.074469567398868,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 36.7492585073544,
+     "rtol": 1e-09,
+     "atol": 4.934802200544681e-07,
+     "atolScale": "F0",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 92.5530432601132,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "springPartN",
+     "unit": "N",
+     "value": 34.2062669820693,
+     "rtol": 1e-09,
+     "atol": 4.934802200544681e-07,
+     "atolScale": "F0",
+     "source": "v04:L136"
+    },
+    {
+     "quantity": "floorForceLagDeg",
+     "unit": "deg",
+     "value": 157.000298076493,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L137"
+    }
+   ]
+  },
+  {
+   "id": "V04-F21",
+   "purpose": "Worked case P002",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "forceAmplitudeN": 200.0,
+    "dampingNsPerM": [
+     400.0,
+     2000.0
+    ],
+    "speedsRadPerS": [
+     15.707963267949,
+     28.2842712474619,
+     62.8318530717959
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(c=400,150)",
+     "unit": "",
+     "value": 2.44449417645877,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L141"
+    },
+    {
+     "quantity": "floorForceN(c=400,150)",
+     "unit": "N",
+     "value": 488.898835291754,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L141"
+    },
+    {
+     "quantity": "transmissibility(c=400,crossover)",
+     "unit": "",
+     "value": 0.999999999999999,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L142"
+    },
+    {
+     "quantity": "floorForceN(c=400,crossover)",
+     "unit": "N",
+     "value": 200.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L142"
+    },
+    {
+     "quantity": "transmissibility(c=400,600)",
+     "unit": "",
+     "value": 0.132819635594022,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L143"
+    },
+    {
+     "quantity": "floorForceN(c=400,600)",
+     "unit": "N",
+     "value": 26.5639271188045,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L143"
+    },
+    {
+     "quantity": "transmissibility(c=2000,150)",
+     "unit": "",
+     "value": 1.45507905962902,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L144"
+    },
+    {
+     "quantity": "floorForceN(c=2000,150)",
+     "unit": "N",
+     "value": 291.015811925805,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L144"
+    },
+    {
+     "quantity": "transmissibility(c=2000,crossover)",
+     "unit": "",
+     "value": 1.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L145"
+    },
+    {
+     "quantity": "floorForceN(c=2000,crossover)",
+     "unit": "N",
+     "value": 200.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L145"
+    },
+    {
+     "quantity": "transmissibility(c=2000,600)",
+     "unit": "",
+     "value": 0.350379242483809,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L146"
+    },
+    {
+     "quantity": "floorForceN(c=2000,600)",
+     "unit": "N",
+     "value": 70.0758484967619,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L146"
+    }
+   ]
+  },
+  {
+   "id": "V04-F22",
+   "purpose": "Worked case P003: design and check",
+   "model": "v04-mount-design and v04-isolation",
+   "inputsSI": {
+    "design": [
+     {
+      "massKg": 80.0,
+      "speedRadPerS": 157.07963267949,
+      "requiredTransmissibility": 0.1,
+      "designDampingRatio": 0.0
+     },
+     {
+      "massKg": 80.0,
+      "speedRadPerS": 157.07963267949,
+      "requiredTransmissibility": 0.1,
+      "designDampingRatio": 0.05
+     }
+    ],
+    "check": {
+     "variant": "force",
+     "massKg": 80.0,
+     "stiffnessNPerM": 179447.352747079,
+     "dampingNsPerM": 378.890330039793,
+     "forceAmplitudeN": 100.0,
+     "speedRadPerS": 157.07963267949
+    }
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio(z=0)",
+     "unit": "",
+     "value": 3.3166247903554,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L147"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS(z=0)",
+     "unit": "rad/s",
+     "value": 47.3612912549741,
+     "rtol": 1e-09,
+     "atol": 4.73612912549741e-08,
+     "atolScale": "wn",
+     "source": "v04:L147"
+    },
+    {
+     "quantity": "naturalFrequencyHz(z=0)",
+     "unit": "Hz",
+     "value": 7.53778361444409,
+     "rtol": 1e-09,
+     "atol": 7.53778361444409e-09,
+     "atolScale": "itself",
+     "source": "v04:L147"
+    },
+    {
+     "quantity": "stiffnessNPerM(z=0)",
+     "unit": "N/m",
+     "value": 179447.352747079,
+     "rtol": 1e-09,
+     "atol": 0.00017944735274707903,
+     "atolScale": "k",
+     "source": "v04:L147"
+    },
+    {
+     "quantity": "staticDeflectionM(z=0)",
+     "unit": "m",
+     "value": 0.00437193409649098,
+     "rtol": 1e-09,
+     "atol": 4.3719340964909806e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L147"
+    },
+    {
+     "quantity": "frequencyRatio(z=0.05)",
+     "unit": "",
+     "value": 3.39949433850105,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L148"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS(z=0.05)",
+     "unit": "rad/s",
+     "value": 46.2067640179543,
+     "rtol": 1e-09,
+     "atol": 4.62067640179543e-08,
+     "atolScale": "wn",
+     "source": "v04:L148"
+    },
+    {
+     "quantity": "stiffnessNPerM(z=0.05)",
+     "unit": "N/m",
+     "value": 170805.203280874,
+     "rtol": 1e-09,
+     "atol": 0.00017080520328087402,
+     "atolScale": "k",
+     "source": "v04:L148"
+    },
+    {
+     "quantity": "staticDeflectionM(z=0.05)",
+     "unit": "m",
+     "value": 0.00459313876234736,
+     "rtol": 1e-09,
+     "atol": 4.59313876234736e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L148"
+    },
+    {
+     "quantity": "dampingRatio@check",
+     "unit": "",
+     "value": 0.05,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L150"
+    },
+    {
+     "quantity": "transmissibility@check",
+     "unit": "",
+     "value": 0.105298639194636,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L151"
+    },
+    {
+     "quantity": "floorForceN@check",
+     "unit": "N",
+     "value": 10.5298639194636,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-07,
+     "atolScale": "F0",
+     "source": "v04:L151"
+    },
+    {
+     "quantity": "isolationPercent@check",
+     "unit": "%",
+     "value": 89.4701360805364,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L151"
+    }
+   ]
+  },
+  {
+   "id": "V04-F23",
+   "purpose": "Practice case P005",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 50.0,
+    "stiffnessNPerM": 180000.0,
+    "dampingNsPerM": 600.0,
+    "forceAmplitudeN": 300.0,
+    "speedRadPerS": 150.79644737231
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 60.0,
+     "rtol": 1e-09,
+     "atol": 6.000000000000001e-08,
+     "atolScale": "wn",
+     "source": "v04:L159"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 6000.0,
+     "rtol": 1e-09,
+     "atol": 6e-06,
+     "atolScale": "itself",
+     "source": "v04:L159"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L159"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.51327412287183,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L159"
+    },
+    {
+     "quantity": "magnificationFactor",
+     "unit": "",
+     "value": 0.187256947775566,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000312094912959277,
+     "rtol": 1e-09,
+     "atol": 1.666666666666667e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 174.599004656124,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.209582429167447,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 62.8747287502341,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-07,
+     "atolScale": "F0",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 79.0417570832553,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "springPartN",
+     "unit": "N",
+     "value": 56.1770843326699,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-07,
+     "atolScale": "F0",
+     "source": "v04:L160"
+    },
+    {
+     "quantity": "floorForceLagDeg",
+     "unit": "deg",
+     "value": 147.912394553909,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L161"
+    }
+   ]
+  },
+  {
+   "id": "V04-F24",
+   "purpose": "Practice case P006: below the crossover",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 50.0,
+    "stiffnessNPerM": 180000.0,
+    "dampingNsPerM": 600.0,
+    "forceAmplitudeN": 300.0,
+    "speedRadPerS": 75.398223686155
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 1.25663706143592,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L164"
+    },
+    {
+     "quantity": "magnificationFactor",
+     "unit": "",
+     "value": 1.58398306852882,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L165"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.00263997178088136,
+     "rtol": 1e-09,
+     "atol": 2.6399717808813603e-12,
+     "atolScale": "max(X, X0)",
+     "source": "v04:L165"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 1.63324360405144,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L165"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 489.973081215433,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-07,
+     "atolScale": "F0",
+     "source": "v04:L165"
+    },
+    {
+     "quantity": "crossoverFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 84.8528137423857,
+     "rtol": 1e-09,
+     "atol": 6.000000000000001e-08,
+     "atolScale": "wn",
+     "source": "v04:L431"
+    },
+    {
+     "quantity": "crossoverSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 810.284684541396,
+     "rtol": 1e-09,
+     "atol": 8.102846845413961e-07,
+     "atolScale": "itself",
+     "source": "v04:L431"
+    }
+   ],
+   "expectedState": {
+    "region": "below-crossover"
+   }
+  },
+  {
+   "id": "V04-F25",
+   "purpose": "Practice case P007: design and check",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "design": [
+     {
+      "massKg": 120.0,
+      "speedRadPerS": 100.530964914873,
+      "requiredTransmissibility": 0.15,
+      "designDampingRatio": 0.0
+     },
+     {
+      "massKg": 120.0,
+      "speedRadPerS": 100.530964914873,
+      "requiredTransmissibility": 0.15,
+      "designDampingRatio": 0.08
+     }
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio(z=0)",
+     "unit": "",
+     "value": 2.76887462097269,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L168"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS(z=0)",
+     "unit": "rad/s",
+     "value": 36.3075179184377,
+     "rtol": 1e-09,
+     "atol": 3.6307517918437704e-08,
+     "atolScale": "wn",
+     "source": "v04:L168"
+    },
+    {
+     "quantity": "stiffnessNPerM(z=0)",
+     "unit": "N/m",
+     "value": 158188.302887721,
+     "rtol": 1e-09,
+     "atol": 0.000158188302887721,
+     "atolScale": "k",
+     "source": "v04:L168"
+    },
+    {
+     "quantity": "staticDeflectionM(z=0)",
+     "unit": "m",
+     "value": 0.00743922261328809,
+     "rtol": 1e-09,
+     "atol": 7.43922261328809e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L168"
+    },
+    {
+     "quantity": "frequencyRatio(z=0.08)",
+     "unit": "",
+     "value": 2.88591796561458,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L169"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS(z=0.08)",
+     "unit": "rad/s",
+     "value": 34.8350043600302,
+     "rtol": 1e-09,
+     "atol": 3.48350043600302e-08,
+     "atolScale": "wn",
+     "source": "v04:L169"
+    },
+    {
+     "quantity": "stiffnessNPerM(z=0.08)",
+     "unit": "N/m",
+     "value": 145617.303451599,
+     "rtol": 1e-09,
+     "atol": 0.000145617303451599,
+     "atolScale": "k",
+     "source": "v04:L169"
+    },
+    {
+     "quantity": "staticDeflectionM(z=0.08)",
+     "unit": "m",
+     "value": 0.00808144342812358,
+     "rtol": 1e-09,
+     "atol": 8.081443428123581e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L169"
+    },
+    {
+     "quantity": "transmissibility(short-form stiffness,z=0.08)",
+     "unit": "",
+     "value": 0.163699913032042,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L170"
+    },
+    {
+     "quantity": "isolationPercent(short-form stiffness,z=0.08)",
+     "unit": "%",
+     "value": 83.6300086967958,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L170"
+    }
+   ]
+  },
+  {
+   "id": "V04-F26",
+   "purpose": "Practice case P008",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 5.0,
+    "stiffnessNPerM": 4500.0,
+    "dampingNsPerM": 60.0,
+    "baseAmplitudeM": 0.0015,
+    "speedRadPerS": 75.398223686155
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 30.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": "wn",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 300.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-07,
+     "atolScale": "itself",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.51327412287183,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.262065434944804,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000393098152417205,
+     "rtol": 1e-09,
+     "atol": 1.5e-12,
+     "atolScale": "Y",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "stretchRatio",
+     "unit": "",
+     "value": 1.16740485423106,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "stretchAmplitudeM",
+     "unit": "m",
+     "value": 0.00175110728134659,
+     "rtol": 1e-09,
+     "atol": 1.5e-12,
+     "atolScale": "Y",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "mountForceN",
+     "unit": "N",
+     "value": 11.173602974852,
+     "rtol": 1e-09,
+     "atol": 4.2636691012706e-08,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L172"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 124.140617023103,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L407"
+    },
+    {
+     "quantity": "stretchLagDeg",
+     "unit": "deg",
+     "value": 169.292324155268,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L407"
+    },
+    {
+     "quantity": "supportForceHandedToV03N",
+     "unit": "N",
+     "value": 6.75,
+     "rtol": 1e-09,
+     "atol": 6.75e-09,
+     "atolScale": "itself",
+     "source": "v04:L407"
+    }
+   ]
+  },
+  {
+   "id": "V04-F27",
+   "purpose": "Assessment answer P101",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 150.0,
+    "stiffnessNPerM": 600000.0,
+    "dampingNsPerM": 1200.0,
+    "forceAmplitudeN": 400.0,
+    "speedRadPerS": 188.495559215388
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 63.2455532033676,
+     "rtol": 1e-09,
+     "atol": 6.32455532033676e-08,
+     "atolScale": "wn",
+     "source": "v04:L178"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.0632455532033676,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L178"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.98037647973883,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L178"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.135421707962624,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L179"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 54.1686831850497,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000003e-07,
+     "atolScale": "F0",
+     "source": "v04:L179"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 86.4578292037376,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L179"
+    },
+    {
+     "quantity": "springPartN",
+     "unit": "N",
+     "value": 50.6864613187061,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000003e-07,
+     "atolScale": "F0",
+     "source": "v04:L179"
+    }
+   ]
+  },
+  {
+   "id": "V04-F28",
+   "purpose": "Assessment answer P102",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 60.0,
+    "stiffnessNPerM": 96000.0,
+    "dampingNsPerM": 480.0,
+    "forceAmplitudeN": 250.0,
+    "speedRadPerS": 94.2477796076938
+   },
+   "expected": [
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L184"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.35619449019234,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L184"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.24158117638436,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L185"
+    },
+    {
+     "quantity": "floorForceN",
+     "unit": "N",
+     "value": 60.3952940960901,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-07,
+     "atolScale": "F0",
+     "source": "v04:L185"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 75.841882361564,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L185"
+    },
+    {
+     "quantity": "slipFloorForceN(w=15)",
+     "unit": "N",
+     "value": 290.621461436221,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-07,
+     "atolScale": "F0",
+     "source": "v04:L188"
+    }
+   ]
+  },
+  {
+   "id": "V04-F29",
+   "purpose": "Assessment answer P103",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 40.0,
+    "stiffnessNPerM": 36000.0,
+    "dampingNsPerM": 240.0,
+    "speedsRevPerMin": [
+     180,
+     300,
+     420,
+     900
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio@180",
+     "unit": "",
+     "value": 0.628318530717959,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L190"
+    },
+    {
+     "quantity": "transmissibility@180",
+     "unit": "",
+     "value": 1.6305213604374,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L190"
+    },
+    {
+     "quantity": "frequencyRatio@300",
+     "unit": "",
+     "value": 1.0471975511966,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L191"
+    },
+    {
+     "quantity": "transmissibility@300",
+     "unit": "",
+     "value": 4.42958291941975,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L191"
+    },
+    {
+     "quantity": "frequencyRatio@420",
+     "unit": "",
+     "value": 1.46607657167524,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L192"
+    },
+    {
+     "quantity": "transmissibility@420",
+     "unit": "",
+     "value": 0.878526914877342,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L192"
+    },
+    {
+     "quantity": "frequencyRatio@900",
+     "unit": "",
+     "value": 3.14159265358979,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L193"
+    },
+    {
+     "quantity": "transmissibility@900",
+     "unit": "",
+     "value": 0.132819635594022,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L193"
+    },
+    {
+     "quantity": "resonanceSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 286.478897565412,
+     "rtol": 1e-09,
+     "atol": 2.8647889756541205e-07,
+     "atolScale": "itself",
+     "source": "v04:L432"
+    },
+    {
+     "quantity": "crossoverSpeedRevPerMin",
+     "unit": "rev/min",
+     "value": 405.142342270698,
+     "rtol": 1e-09,
+     "atol": 4.0514234227069803e-07,
+     "atolScale": "itself",
+     "source": "v04:L194"
+    }
+   ],
+   "expectedState": {
+    "mountsHelpAtRevPerMin": [
+     420,
+     900
+    ]
+   }
+  },
+  {
+   "id": "V04-F30",
+   "purpose": "Assessment answer P104",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "dampingRatios": [
+     0.05,
+     0.3
+    ],
+    "frequencyRatios": [
+     3.0,
+     1.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(z=0.05,r=3)",
+     "unit": "",
+     "value": 0.130412167520342,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L196"
+    },
+    {
+     "quantity": "transmissibility(z=0.3,r=3)",
+     "unit": "",
+     "value": 0.251112930267976,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L196"
+    },
+    {
+     "quantity": "transmissibility(z=0.05,r=1)",
+     "unit": "",
+     "value": 10.0498756211209,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L197"
+    },
+    {
+     "quantity": "transmissibility(z=0.3,r=1)",
+     "unit": "",
+     "value": 1.9436506316151,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L197"
+    }
+   ]
+  },
+  {
+   "id": "V04-F31",
+   "purpose": "Assessment answer P105",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "massKg": 250.0,
+    "speedRadPerS": 125.663706143592,
+    "requiredTransmissibility": 0.1,
+    "designDampingRatio": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 3.3166247903554,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L198"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 37.8890330039793,
+     "rtol": 1e-09,
+     "atol": 3.7889033003979304e-08,
+     "atolScale": "wn",
+     "source": "v04:L198"
+    },
+    {
+     "quantity": "stiffnessNPerM",
+     "unit": "N/m",
+     "value": 358894.705494158,
+     "rtol": 1e-09,
+     "atol": 0.00035889470549415806,
+     "atolScale": "k",
+     "source": "v04:L198"
+    },
+    {
+     "quantity": "staticDeflectionM",
+     "unit": "m",
+     "value": 0.00683114702576716,
+     "rtol": 1e-09,
+     "atol": 6.83114702576716e-12,
+     "atolScale": "static deflection",
+     "source": "v04:L198"
+    },
+    {
+     "quantity": "slipStiffnessNPerM(r=sqrt(1/TR))",
+     "unit": "N/m",
+     "value": 394784.176043574,
+     "rtol": 1e-09,
+     "atol": 0.000394784176043574,
+     "atolScale": "k",
+     "source": "v04:L199"
+    },
+    {
+     "quantity": "slipStiffnessNPerM(TR=0.9)",
+     "unit": "N/m",
+     "value": 1870030.30757483,
+     "rtol": 1e-09,
+     "atol": 0.0018700303075748301,
+     "atolScale": "k",
+     "source": "v04:L199"
+    }
+   ]
+  },
+  {
+   "id": "V04-F32",
+   "purpose": "Assessment answer P106: from the static deflection",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "staticDeflectionM": 0.005,
+    "speedRadPerS": 104.71975511966,
+    "dampingRatio": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 44.2869055139327,
+     "rtol": 1e-09,
+     "atol": 4.4286905513932705e-08,
+     "atolScale": "wn",
+     "source": "v04:L200"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 2.36457602770902,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L200"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.217807041605871,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L200"
+    },
+    {
+     "quantity": "isolationPercent",
+     "unit": "%",
+     "value": 78.2192958394129,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L200"
+    },
+    {
+     "quantity": "transmissibility(z=0.1)",
+     "unit": "",
+     "value": 0.239667165515902,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L201"
+    },
+    {
+     "quantity": "slipIsolationPercent(g left out)",
+     "unit": "%",
+     "value": 98.1423390207782,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L433"
+    }
+   ]
+  },
+  {
+   "id": "V04-F33",
+   "purpose": "Assessment answer P107",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 3.0,
+    "stiffnessNPerM": 2700.0,
+    "dampingNsPerM": 36.0,
+    "baseAmplitudeM": 0.001,
+    "speedRadPerS": 125.663706143592
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 30.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": "wn",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 180.0,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "itself",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 4.18879020478639,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 0.117328681114958,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.000117328681114958,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-12,
+     "atolScale": "Y",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "stretchRatio",
+     "unit": "",
+     "value": 1.05504205200148,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "stretchAmplitudeM",
+     "unit": "m",
+     "value": 0.00105504205200148,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-12,
+     "atolScale": "Y",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "mountForceN",
+     "unit": "N",
+     "value": 5.55834080402977,
+     "rtol": 1e-09,
+     "atol": 4.737410112522913e-08,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L203"
+    },
+    {
+     "quantity": "slipStretchM(1 - X/Y)",
+     "unit": "m",
+     "value": 0.000882671318885042,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-12,
+     "atolScale": "Y",
+     "source": "v04:L204"
+    }
+   ]
+  },
+  {
+   "id": "V04-F34",
+   "purpose": "Assessment answer P108",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 1.5,
+    "stiffnessNPerM": 600.0,
+    "dampingNsPerM": 12.0,
+    "baseAmplitudeM": 0.003,
+    "speedRadPerS": 15.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "wn",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "criticalDampingNsPerM",
+     "unit": "N.s/m",
+     "value": 60.0,
+     "rtol": 1e-09,
+     "atol": 6.000000000000001e-08,
+     "atolScale": "itself",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "dampingRatio",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "frequencyRatio",
+     "unit": "",
+     "value": 0.75,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "transmissibility",
+     "unit": "",
+     "value": 1.96809645714603,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "swingAmplitudeM",
+     "unit": "m",
+     "value": 0.00590428937143809,
+     "rtol": 1e-09,
+     "atol": 3e-12,
+     "atolScale": "Y",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "stretchRatio",
+     "unit": "",
+     "value": 1.06036566665911,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "stretchAmplitudeM",
+     "unit": "m",
+     "value": 0.00318109699997734,
+     "rtol": 1e-09,
+     "atol": 3e-12,
+     "atolScale": "Y",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "mountForceN",
+     "unit": "N",
+     "value": 1.99269766286036,
+     "rtol": 1e-09,
+     "atol": 1.0125e-09,
+     "atolScale": "m w^2 Y",
+     "source": "v04:L207"
+    },
+    {
+     "quantity": "lagDeg",
+     "unit": "deg",
+     "value": 17.73974507481,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L408"
+    },
+    {
+     "quantity": "stretchLagDeg",
+     "unit": "deg",
+     "value": 34.4389893088036,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L408"
+    },
+    {
+     "quantity": "supportForceHandedToV03N",
+     "unit": "N",
+     "value": 1.8,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-09,
+     "atolScale": "itself",
+     "source": "v04:L408"
+    },
+    {
+     "quantity": "slipStretchM(1 - X/Y)",
+     "unit": "m",
+     "value": 0.00290428937143809,
+     "rtol": 1e-09,
+     "atol": 3e-12,
+     "atolScale": "Y",
+     "source": "v04:L208"
+    }
+   ]
+  },
+  {
+   "id": "V04-F35",
+   "purpose": "No damper: the inherited named state and its neighbourhood",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 0.0,
+    "forceAmplitudeN": 200.0,
+    "frequencyRatios": [
+     1.0,
+     "1 - 1e-9",
+     "1 + 1e-9",
+     2.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(r=2)",
+     "unit": "",
+     "value": 0.333333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L22"
+    }
+   ],
+   "expectedState": {
+    "r=1": {
+     "state": "no-steady-swing",
+     "code": "v03.no-steady-swing",
+     "omitted": [
+      "transmissibility",
+      "floorForceN",
+      "swingAmplitudeM",
+      "isolationPercent"
+     ]
+    },
+    "r=1-1e-9 and 1+1e-9": {
+     "transmissibility": "finite, above 4.9e8 (not a fixture value)",
+     "swingAmplitudeM": "omitted, v04.swing-beyond-limit"
+    },
+    "source": "v04:L218, L219"
+   }
+  },
+  {
+   "id": "V04-F36",
+   "purpose": "Small damping is not singular",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 4.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 20.0,
+    "dampingValuesNsPerM": [
+     4.0,
+     0.004
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "transmissibility(z=0.001)",
+     "unit": "",
+     "value": 500.000999999,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L216"
+    },
+    {
+     "quantity": "transmissibility(z=1e-6)",
+     "unit": "",
+     "value": 500000.000001,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L217"
+    },
+    {
+     "quantity": "floorForceN(z=0.001)",
+     "unit": "N",
+     "value": 100000.1999998,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-07,
+     "atolScale": "F0",
+     "source": "v04:L416"
+    }
+   ],
+   "expectedState": {
+    "swingAmplitudeM": {
+     "status": "omitted",
+     "code": "v04.swing-beyond-limit",
+     "wouldBeM": 2.5
+    }
+   }
+  },
+  {
+   "id": "V04-F37",
+   "purpose": "Phases, checked by three routes",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "cases": [
+     "preset at 600 rev/min",
+     "preset at r=1",
+     "P005",
+     "base preset",
+     "P008",
+     "P108"
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "lagDeg(preset@600)",
+     "unit": "deg",
+     "value": 175.947963382649,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L403"
+    },
+    {
+     "quantity": "floorForceLagDeg(preset@600)",
+     "unit": "deg",
+     "value": 143.806055747307,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L403"
+    },
+    {
+     "quantity": "lagDeg(preset@r=1)",
+     "unit": "deg",
+     "value": 90.0,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L404"
+    },
+    {
+     "quantity": "floorForceLagDeg(preset@r=1)",
+     "unit": "deg",
+     "value": 78.6900675259798,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L404"
+    },
+    {
+     "quantity": "lagDeg(P005)",
+     "unit": "deg",
+     "value": 174.599004656124,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L405"
+    },
+    {
+     "quantity": "floorForceLagDeg(P005)",
+     "unit": "deg",
+     "value": 147.912394553909,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L405"
+    },
+    {
+     "quantity": "lagDeg(base preset)",
+     "unit": "deg",
+     "value": 124.215702132437,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L406"
+    },
+    {
+     "quantity": "stretchLagDeg(base preset)",
+     "unit": "deg",
+     "value": 169.215702132437,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L406"
+    },
+    {
+     "quantity": "lagDeg(P008)",
+     "unit": "deg",
+     "value": 124.140617023103,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L407"
+    },
+    {
+     "quantity": "stretchLagDeg(P008)",
+     "unit": "deg",
+     "value": 169.292324155268,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L407"
+    },
+    {
+     "quantity": "lagDeg(P108)",
+     "unit": "deg",
+     "value": 17.73974507481,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L408"
+    },
+    {
+     "quantity": "stretchLagDeg(P108)",
+     "unit": "deg",
+     "value": 34.4389893088036,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "pi rad",
+     "source": "v04:L408"
+    }
+   ]
+  },
+  {
+   "id": "V04-F38",
+   "purpose": "Invalid single fields",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 62.8318530717959,
+    "changedFields": [
+     "massKg=0",
+     "stiffnessNPerM=0",
+     "stiffnessNPerM=-40000",
+     "dampingNsPerM=-1",
+     "dampingNsPerM=80001",
+     "forceAmplitudeN=0",
+     "forceAmplitudeN=-200"
+    ]
+   },
+   "expectedState": {
+    "massKg=0": {
+     "status": "invalid-input",
+     "code": "v04.mass-not-positive"
+    },
+    "stiffnessNPerM=0": {
+     "status": "invalid-input",
+     "code": "v04.stiffness-zero"
+    },
+    "stiffnessNPerM=-40000": {
+     "status": "invalid-input",
+     "code": "v04.stiffness-negative"
+    },
+    "dampingNsPerM=-1": {
+     "status": "invalid-input",
+     "code": "v04.damping-negative"
+    },
+    "dampingNsPerM=80001": {
+     "status": "invalid-input",
+     "code": "v04.damping-too-large"
+    },
+    "forceAmplitudeN=0": {
+     "status": "invalid-input",
+     "code": "v04.force-not-positive"
+    },
+    "forceAmplitudeN=-200": {
+     "status": "invalid-input",
+     "code": "v04.force-not-positive"
+    }
+   }
+  },
+  {
+   "id": "V04-F39",
+   "purpose": "Speed domain",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedsRadPerS": [
+     0.0,
+     -1.0,
+     400.0,
+     401.0
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "frequencyRatio@400",
+     "unit": "",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L414"
+    },
+    {
+     "quantity": "frequencyRatio@401",
+     "unit": "",
+     "value": 20.05,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "1",
+     "source": "v04:L414"
+    }
+   ],
+   "expectedState": {
+    "w=0": {
+     "status": "invalid-input",
+     "code": "v04.speed-not-positive"
+    },
+    "w=-1": {
+     "status": "invalid-input",
+     "code": "v04.speed-not-positive"
+    },
+    "w=400": {
+     "status": "valid"
+    },
+    "w=401": {
+     "status": "invalid-input",
+     "code": "v04.speed-too-fast"
+    }
+   }
+  },
+  {
+   "id": "V04-F40",
+   "purpose": "Moving-support domain",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "base",
+    "massKg": 2.0,
+    "stiffnessNPerM": 800.0,
+    "dampingNsPerM": 16.0,
+    "baseAmplitudeM": 0.002,
+    "speedRadPerS": 50.0,
+    "changedFields": [
+     "baseAmplitudeM=0",
+     "baseAmplitudeM=-0.002",
+     "baseAmplitudeM=0.1",
+     "baseAmplitudeM=0.1001",
+     "stiffnessNPerM=1e9 and baseAmplitudeM=0.01"
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "supportForceN(k=1e9,Y=0.01)",
+     "unit": "N",
+     "value": 10000000.0,
+     "rtol": 1e-09,
+     "atol": 0.01,
+     "atolScale": "itself",
+     "source": "v04:L415"
+    }
+   ],
+   "expectedState": {
+    "Y=0": {
+     "status": "invalid-input",
+     "code": "v04.base-motion-not-positive"
+    },
+    "Y=-0.002": {
+     "status": "invalid-input",
+     "code": "v04.base-motion-not-positive"
+    },
+    "Y=0.1": {
+     "status": "valid"
+    },
+    "Y=0.1001": {
+     "status": "invalid-input",
+     "code": "v04.out-of-range"
+    },
+    "kY=1e7 N": {
+     "status": "invalid-input",
+     "code": "v04.base-force-out-of-range"
+    }
+   }
+  },
+  {
+   "id": "V04-F41",
+   "purpose": "Design domain",
+   "model": "v04-mount-design",
+   "inputsSI": {
+    "requiredTransmissibilities": [
+     0.0,
+     1.0,
+     1.2,
+     0.0005
+    ],
+    "designDampingRatios": [
+     -0.1,
+     1.5
+    ],
+    "outOfReach": {
+     "massKg": 100000.0,
+     "speedRadPerS": 100000.0,
+     "requiredTransmissibility": 0.5,
+     "designDampingRatio": 0.0
+    }
+   },
+   "expectedState": {
+    "requiredTransmissibility 0, 1, 1.2, 0.0005": {
+     "status": "invalid-input",
+     "code": "v04.reduction-out-of-range"
+    },
+    "designDampingRatio -0.1, 1.5": {
+     "status": "invalid-input",
+     "code": "v04.design-damping-out-of-range"
+    },
+    "outOfReach": {
+     "status": "infeasible",
+     "code": "v04.design-out-of-reach"
+    }
+   }
+  },
+  {
+   "id": "V04-F42",
+   "purpose": "Invalid snapshots",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 62.8318530717959,
+    "variants": [
+     "speedRadPerS=NaN",
+     "extra baseAmplitudeM",
+     "unknown key",
+     "solverConfig {\"steps\": 1}"
+    ]
+   },
+   "expectedState": {
+    "NaN": {
+     "status": "invalid-input",
+     "code": "v04.not-valid"
+    },
+    "baseAmplitudeM on a force run": {
+     "status": "invalid-input",
+     "code": "v04.not-valid"
+    },
+    "unknown key": {
+     "status": "invalid-input",
+     "code": "v04.not-valid"
+    },
+    "solverConfig": {
+     "status": "unsupported"
+    }
+   }
+  },
+  {
+   "id": "V04-F43",
+   "purpose": "Query domain",
+   "model": "v04-isolation",
+   "inputsSI": {
+    "variant": "force",
+    "massKg": 100.0,
+    "stiffnessNPerM": 40000.0,
+    "dampingNsPerM": 400.0,
+    "forceAmplitudeN": 200.0,
+    "speedRadPerS": 62.8318530717959
+   },
+   "queriesSI": [
+    -0.001,
+    0.0,
+    0.1,
+    0.1001
+   ],
+   "expectedState": {
+    "t=-0.001": {
+     "status": "unsupported",
+     "code": "v04.time-out-of-range"
+    },
+    "t=0.1001": {
+     "status": "unsupported",
+     "code": "v04.time-out-of-range"
+    },
+    "t=0 and 0.1": "valid, and x(0) = x(0.1)",
+    "source": "SSOT 2.7"
+   }
+  },
+  {
+   "id": "V04-F44",
+   "purpose": "Sentences (display rounding)",
+   "model": "sentence",
+   "inputsSI": {
+    "from": [
+     "V04-F1",
+     "V04-F2",
+     "V04-F10",
+     "V04-F12",
+     "V04-F13",
+     "V04-F19"
+    ]
+   },
+   "expectedState": {
+    "A001@190": "about 1020 N, 5.12 times the shaking force",
+    "A001@600": "26.6 N of the machine's 200 N shaking force: isolation of 87 %",
+    "A002": [
+     "from about 1020 N to 283 N",
+     "from 26.6 N to 70.1 N"
+    ],
+    "A003": [
+     "19.1 N",
+     "39.2 mm",
+     "137 N",
+     "382 rev/min",
+     "26.6 N"
+    ],
+    "movingFloor": [
+     "0.529 mm",
+     "2.34 mm"
+    ]
+   }
+  }
+ ]
+}

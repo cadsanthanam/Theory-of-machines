@@ -448,3 +448,12 @@ Ideal linear model; steady running only; g = 9.80665 m/s^2. Not measurements. SI
     speeds: 150 rev/min=15.707963267949 rad/s; 1000 rev/min=104.71975511966 rad/s; r=4 for the preset=763.943726841098 rev/min
     arrow scale: 1019.80 N is 0.815843122174846 of 1250 N; 137.18 N is 0.548731500455742 of 250 N; 200 N is 0.8 of 250 N
     preset weight m g=980.665 N; resonance 190.985931710274 rev/min
+====================================================================================================
+17. VALUES ADDED WITH REVISION 0.3: the lesson manuscript and the Experiment text alternative
+    V04-P004 step 4: r^2 = 6.25
+    preset at 600 rev/min at the instant the shaking force is at its largest upward (w t = 90 deg): force 200 N, x = -0.56090822892581 mm, floor force -21.4376929925363 N (negative: downward, below the rest position)
+    check by phasor algebra: x = -0.56090822892581 mm, floor force -21.4376929925363 N
+====================================================================================================
+18. ADDED AFTER THE MANUSCRIPT AUDIT: the short form (damping neglected) for the stiff and soft mounts at 600 rev/min
+    stiff, k=160000 N/m: r=1.5707963267949 TR=1/(r^2-1)=0.681476932117884 FT=136.295386423577 N (general formula with c=0: 136.295386423577 N)
+    soft, k=25000 N/m: r=3.97383530631844 TR=1/(r^2-1)=0.0676070032727795 FT=13.5214006545559 N (general formula with c=0: 13.5214006545559 N)

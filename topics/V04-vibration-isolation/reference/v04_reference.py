@@ -736,3 +736,24 @@ out("    speeds: 150 rev/min=%s rad/s; 1000 rev/min=%s rad/s; r=4 for the preset
 out("    arrow scale: 1019.80 N is %s of 1250 N; 137.18 N is %s of 250 N; 200 N is %s of 250 N" %
     (g(force_a(100, 40000, 400, 200, 20.0)["FT"] / 1250), g(force_a(100, 160000, 400, 200, 600 / RPM)["FT"] / 250), g(200 / 250.0)))
 out("    preset weight m g=%s N; resonance %s rev/min" % (g(100 * G0), g(20 * RPM)))
+
+# ---------------------------------------------------------------- 17. values added with revision 0.3
+header("17. VALUES ADDED WITH REVISION 0.3: the lesson manuscript and the Experiment text alternative")
+out("    V04-P004 step 4: r^2 = %s" % g(2.5 * 2.5))
+a = force_a(100.0, 40000.0, 400.0, 200.0, 600 / RPM)
+x_q = a["X"] * math.sin(math.pi / 2 - a["phi"])
+f_q = a["FT"] * math.sin(math.pi / 2 - (a["phi"] - a["alpha"]))
+out("    preset at 600 rev/min at the instant the shaking force is at its largest upward (w t = 90 deg): force %s N, x = %s mm, floor force %s N (negative: downward, below the rest position)"
+    % (g(200.0), g(x_q * MM), g(f_q)))
+x_b = 200.0 / complex(40000.0 - 100.0 * (600 / RPM) ** 2, 400.0 * (600 / RPM))
+w = 600 / RPM
+out("    check by phasor algebra: x = %s mm, floor force %s N" % (g((x_b * 1j).imag * MM), g((x_b * complex(40000.0, 400.0 * w) * 1j).imag)))
+
+
+# ---------------------------------------------------------------- 18. added after the manuscript audit
+header("18. ADDED AFTER THE MANUSCRIPT AUDIT: the short form (damping neglected) for the stiff and soft mounts at 600 rev/min")
+for name, k in (("stiff", 160000.0), ("soft", 25000.0)):
+    r = (600 / RPM) / math.sqrt(k / 100.0)
+    tr = 1.0 / (r * r - 1.0)
+    num = force_a(100.0, k, 0.0, 200.0, 600 / RPM)
+    out("    %s, k=%s N/m: r=%s TR=1/(r^2-1)=%s FT=%s N (general formula with c=0: %s N)" % (name, g(k), g(r), g(tr), g(tr * 200.0), g(num["FT"])))

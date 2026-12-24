@@ -924,3 +924,48 @@ out("    preset c=0.01: z=%s delta=%s; last top 1 mm or more is top %d at t=%s s
     (g(z), g(dec), nlast, g(nlast * td)))
 xb60 = resp_b(m, k, c, x0, v0, 60.0)[0]
 out("    preset c=0.01 at t=60 s: x=%s m (route B %s m)" % (g(resp_a(m, k, c, x0, v0, 60.0)[0]), g(xb60)))
+
+# ---------------------------------------------------------------- 14. values used only in the lesson manuscript (appended)
+header("14. VALUES USED ONLY IN THE LESSON MANUSCRIPT (draft/content.md): steps, falls and quick checks")
+wn, cc, z, wd, td, dec = under_props(2.5, 1000.0, 10.0)
+tops = [20.0 * math.exp(-n * dec) for n in range(4)]
+out("    falls between successive tops of the 20 mm release (mm): %s" % ", ".join(g(tops[i] - tops[i + 1]) for i in range(3)))
+out("    V02-P001 step 4: 2 pi x 0.2=%s; sqrt(1-0.2^2)=%s" % (g(TWO_PI * 0.2), g(math.sqrt(1 - 0.04))))
+out("    V02-P003 step 2: 2 pi x 0.05=%s; 1-0.05^2=%s; ln 5=%s; one fifth of 25 mm=%s mm" % (g(TWO_PI * 0.05), g(1 - 0.0025), g(math.log(5.0)), g(25.0 / 5)))
+out("    V02-P004 (c): x0 + B t at the furthest point=%s m; -(B) = %s m/s" % (g(0.030 - 0.6 * 0.150), g(0.6)))
+out("    V02-P005: ln 10=%s;  V02-P006: ln 4.5=%s (the slip with the log not divided by 3)" % (g(math.log(10.0)), g(math.log(9.0 / 2.0))))
+out("    V02-P106: ln 1.25=%s; ln 20=%s" % (g(math.log(1.25)), g(math.log(20.0))))
+out("    concept check C3: cc with four times the mass = %s N.s/m" % g(2.0 * math.sqrt(1000.0 * 10.0)))
+
+# ---------------------------------------------------------------- 15. closed forms added after the manuscript audit (appended)
+header("15. ADDED AFTER THE MANUSCRIPT AUDIT: exact trough of P107 trace B, and the methods taught for band times")
+m, k, c, x0 = 2.5, 1000.0, 50.0, 0.020
+wn, cc, z, wd, td, dec = under_props(m, k, c)
+trough = -x0 * math.exp(-math.pi * z / math.sqrt(1.0 - z * z))
+note("trough: closed form / route B at pi/wd", trough, resp_b(m, k, c, x0, 0.0, math.pi / wd)[0], x0, "P107 B")
+out("    [V02-P107] trace B first trough, closed form -x0 exp(-pi z/sqrt(1-z^2)): lowest %s mm at t=pi/wd=%s s (route B %s mm)" %
+    (g(trough * MM), g(math.pi / wd), g(resp_b(m, k, c, x0, 0.0, math.pi / wd)[0] * MM)))
+m, k, c, x0 = 4.0, 400.0, 40.0, 0.040
+wn, cc, z, wd, td, dec = under_props(m, k, c)
+out("    [V02-P108] P (c=40): first swing past the centre %s mm at %s s; next top %s mm at %s s; band 2 mm" %
+    (g(x0 * math.exp(-dec / 2) * MM), g(td / 2), g(x0 * math.exp(-dec) * MM), g(td)))
+wn = math.sqrt(k / m)
+s1, s2 = -wn * (2.0 - math.sqrt(3.0)), -wn * (2.0 + math.sqrt(3.0))
+c1 = -s2 * x0 / (s1 - s2)
+out("    [V02-P108] Q (c=160): s1=%s 1/s s2=%s 1/s C1=%s mm; C1/band=%s; ln(C1/band)/|s1|=%s s" %
+    (g(s1), g(s2), g(c1 * MM), g(c1 / 0.002), g(math.log(c1 / 0.002) / -s1)))
+out("    [V02-P004] (a) solve (1+wn t) exp(-wn t) = band/x0 = %s by trial: t=0.4 gives %s; t=0.5 gives %s; t=0.47 gives %s; t=0.474 gives %s" %
+    (g(0.0015 / 0.030), g(5.0 * math.exp(-4.0)), g(6.0 * math.exp(-5.0)), g(5.7 * math.exp(-4.7)), g(5.74 * math.exp(-4.74))))
+s1 = -10.0 * (2.5 - math.sqrt(2.5 * 2.5 - 1.0))
+s2 = -10.0 * (2.5 + math.sqrt(2.5 * 2.5 - 1.0))
+c1 = -s2 * 0.030 / (s1 - s2)
+out("    [V02-P004] (b) C1=%s mm; C1/band=%s; ln of it=%s; t=ln(C1/band)/|s1|=%s s" %
+    (g(c1 * MM), g(c1 / 0.0015), g(math.log(c1 / 0.0015)), g(math.log(c1 / 0.0015) / -s1)))
+m, k, x0 = 2.0, 50.0, 0.050
+wn, cc, z, wd, td, dec = under_props(m, k, 8.0)
+out("    [V02-P007] c=8: swings at each half period, mm: %s at %s s, %s at %s s, %s at %s s; band 2.5 mm" %
+    (g(x0 * math.exp(-dec / 2) * MM), g(td / 2), g(x0 * math.exp(-dec) * MM), g(td), g(x0 * math.exp(-1.5 * dec) * MM), g(1.5 * td)))
+out("    [V02-P007] c=20: (1+wn t) exp(-wn t)=0.05 at wn t=4.744 gives %s, so t=4.744/5=%s s" % (g(5.744 * math.exp(-4.744)), g(4.744 / 5.0)))
+s1, s2 = -5.0 * (2.6 - 2.4), -5.0 * (2.6 + 2.4)
+c1 = -s2 * x0 / (s1 - s2)
+out("    [V02-P007] c=52: C1=%s mm; C1/band=%s; t=ln(C1/band)/|s1|=%s s" % (g(c1 * MM), g(c1 / 0.0025), g(math.log(c1 / 0.0025) / -s1)))
