@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write ../draft/fixtures.json: the fixtures F06-F0 to F06-F36 of SSOT 5.1 as pure data.
+"""Write ../draft/fixtures.json: the fixtures F06-F0 to F06-F38 of SSOT 5.1 as pure data.
 
 Standard library only. Every expected number is computed by the topic's own reference module
 f06_reference.py (imported from this folder, route A closed forms) and is looked up in the committed
@@ -262,7 +262,7 @@ for fid, purpose, T0, T0_in in (("F06-F10", "Activity A002, first setting", T0P,
     cases[0]["expected"].append(printed("slipPowerW", Ps, "W", "reaches %s W", n))
     _, T1s, T2s = R.a_slip_power(0.3, TH, 0.35, V, T0)
     FX.append(fixture(fid, purpose, cases, properties=[
-        {"property": "tensions at the slip load", "tightTensionN": T1s, "slackTensionN": T2s,
+        {"property": "tensions at the slip power", "tightTensionN": T1s, "slackTensionN": T2s,
          "source": src("tight %s N, slack %s N" % (F(T1s), F(T2s)), n)}]))
 
 
@@ -274,15 +274,15 @@ def slip_outputs(mu, th, T0, tag):
 
 
 ps12, t12 = slip_outputs(0.3, TH, 500.0, "A002 slip, T0 500")
-FX.append(fixture("F06-F12", "The 500 N case: the load at which it slips", [case(
-    "T0 500 N; tensions at the slip load", inputs("initial-tension", T0=500.0, P=R.a_slip_power(0.3, TH, 0.35, V, 500.0)[0]),
+FX.append(fixture("F06-F12", "The 500 N case: the slip power", [case(
+    "T0 500 N; tensions at the slip power", inputs("initial-tension", T0=500.0, P=R.a_slip_power(0.3, TH, 0.35, V, 500.0)[0]),
     ps12 + t12 + [item("slipState", "on-the-point-of-slipping", source="rule (SSOT 2.6)")])]))
 
 budget = []
 for label, P, n in (("3 kW", 3000.0, 26), ("the power at the limit", PRE["P"], 27), ("5 kW", 5000.0, 28)):
     lo = R.a_least(0.3, TH, 0.35, V, P)[2]
     hi = 900.0 - P / V / 2
-    ok = lo <= hi * (1 + 1e-12)
+    ok = lo + P / V / 2 <= 900.0 * (1 + 1e-9)          # SSOT 2.5: false only beyond the state band
     budget.append(case(label, inputs("power-required", P=4749.03374152649 if n == 27 else P), [
         printed("leastInitialTensionN", lo, "N", "from %s N", n),
         printed("mostInitialTensionN", hi, "N", "to %s N", n),
@@ -295,7 +295,7 @@ FX.append(fixture("F06-F14", "Crossed drive, slackened", [case(
     "crossed, T0 400 N", inputs("initial-tension", th1=THX, th2=THX, T0=400.0, P=0.0), [
         item("slipState", "holding", source="rule (SSOT 2.6)"),
         printed("slipPowerW", Ps14, "W", "reaches %s W", n14)],
-)], properties=[{"property": "tensions at the slip load", "tightTensionN": T14, "slackTensionN": T24,
+)], properties=[{"property": "tensions at the slip power", "tightTensionN": T14, "slackTensionN": T24,
                  "source": src("tight %s N, slack %s N" % (F(T14), F(T24)), n14)}]))
 
 th6 = 170 * DEG
@@ -499,7 +499,7 @@ def ratio_case(label, mu, wrap, n):
 
 
 mur = math.log(400 / 35) / (3 * PI)
-FX.append(fixture("F06-F35", "The entry wrapRatio on F07's cases", [
+FX.append(fixture("F06-F35", "The entry wrapRatio: F07's band and first rope, and the ten-turn edge of its domain", [
     ratio_case("band, 225 deg", 0.25, 225 * DEG, line_of("    band: mu 0.25")),
     ratio_case("rope, 1.5 turns", mur, 3 * PI, line_of("    rope: mu %s" % F(mur))),
     ratio_case("rope, 10 turns", 0.25, 20 * PI, line_of("10 turns = ")),
@@ -532,6 +532,43 @@ FX.append(fixture("F06-F36", "Over the limit while holding; slack side used up",
         absent("grippingRatio", "rule (SSOT 2.6)"),
         item("diagnostics", ["f06.slack-below-centrifugal"], source="rule (SSOT 2.6)")])]))
 
+n37 = line_of("  [P105 (c)] load")
+lo37 = R.a_least(0.3, th9, 0.3, 10.0, 3000.0)[2]
+FX.append(fixture("F06-F37", "Assessment item P105 (c): the range of initial tension", [case(
+    "P105 (c)", inputs("power-required", th1=th9, th2=None, m=0.3, v=10.0, Tmax=700.0, P=3000.0), [
+        printed("leastInitialTensionN", lo37, "N", "from %s N", n37),
+        printed("mostInitialTensionN", 700.0 - 3000.0 / 10.0 / 2, "N", "to %s N", n37),
+        item("budgetFeasible", True, source=src("feasible", n37))])]))
+
+v38 = math.sqrt(1200 / 1.5)
+FX.append(fixture("F06-F38", "Assessment item P106: the speed of most power", [case(
+    "P106 at the best speed", inputs(mu=0.3, th1=170 * DEG, th2=None, m=0.5, v=v38, Tmax=1200.0),
+    speed_outputs("P106", 0.3, 170 * DEG, 0.5, 1200.0) +
+    [item("speedState", "at-best", source="rule (SSOT 2.6)")])]))
+
+# Model tolerance of SSOT 5.1, written on every expected number (order: output, value, unit, atol, rtol, source)
+ATOL = {"N": 1e-9, "W": 1e-9, "1": 1e-12, "%": 1e-9, "rad": 1e-12, "m/s": 1e-12}
+COUNTS = ("beltsNeeded",)
+
+
+def with_tolerance(e):
+    v = e.get("value")
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return e
+    exact = e["output"] in COUNTS
+    out = {}
+    for key, val in e.items():
+        if key == "source":
+            out["atol"] = 0.0 if exact else ATOL[e["unit"]]
+            out["rtol"] = 0.0 if exact else 1e-9
+        out[key] = val
+    return out
+
+
+for f in FX:
+    for c in [f] + f.get("variants", []):
+        c["expected"] = [with_tolerance(e) for e in c["expected"]]
+
 DOC = {
     "topicId": "F06",
     "ssotRevision": "0.3",
@@ -551,7 +588,7 @@ DOC = {
 
 if __name__ == "__main__":
     ids = [f["id"] for f in FX]
-    assert ids == ["F06-F%d" % i for i in range(37)], ids
+    assert ids == ["F06-F%d" % i for i in range(39)], ids
     text = json.dumps(DOC, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     with open(os.path.join(HERE, "..", "draft", "fixtures.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)

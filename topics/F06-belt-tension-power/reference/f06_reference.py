@@ -18,6 +18,7 @@ It does three things:
      as this script, by formatting this script's value with the chapter's format.
 Section 10 of the output adds the intermediate steps and common-slip values of the lesson manuscript and the cases added
 in SSOT revision 0.3 (the number of belts of P002, a limit given with an initial tension, the ratio entry for F07).
+Section 11 adds the values of the audit repair of 24 December 2026.
 
 Tensions T1 (tight side) and T2 (slack side) are the tensions actually in the belt (plan rule FB3);
 the gripping tension is T - Tc with Tc = m v^2.
@@ -478,6 +479,57 @@ def lesson_section(pre, vbelt):
     P("    band tension at psi %s rad from a slack side of 600 N: %s N" % (F(1.0), F(600 * a_ratio(0.25, 1.0))))
 
 
+def audit_section(pre):
+    """Section 11: values added by the audit repair of 24 December 2026 (tight side, pair and range teaching, P005
+    working, P006 (d), P105 (c), re-tensioning behind the best speed, the forces on the short piece)."""
+    TH, V = 2.89093699125366, 9.42477796076938
+    mu, m, Tmax = 0.30, 0.35, 900.0
+    Tc = m * V * V
+    R = a_ratio(mu, TH)
+    head("11. AUDIT REPAIR (24 December 2026): TEACHING EXAMPLES, NEW PARTS AND THEIR SLIPS")
+    P("  a pair of tensions on the preset drive (the example of the lesson):")
+    pair_case("teaching pair 900 and 500", mu, TH, m, V, 900.0, 500.0)
+    pair_case("teaching pair 900 and 300", mu, TH, m, V, 900.0, 300.0)
+    half3 = 3000.0 / V / 2
+    lo3 = Tc + half3 * (R + 1) / (R - 1)
+    agree("least tensions for a power: A / 2x2 solve (B)", "range expression, 3000 W", lo3,
+          a_least(mu, TH, m, V, 3000.0)[2])
+    P("  range of initial tension, preset at 3000 W: half the rim pull %s N; (R + 1)/(R - 1) = %s; least T0 = Tc + that "
+      "half x (R + 1)/(R - 1) = %s N; most T0 = %s N" % (F(half3), F((R + 1) / (R - 1)), F(lo3), F(900.0 - half3)))
+    print_R = a_ratio(mu, TH)
+    pt = pre["T0"] + half3
+    ps = pre["T0"] - half3
+    P("  P005 working: gripping tensions %s N and %s N; least slack side %s N, tight side %s N; limiting ratio %s"
+      % (F(pt - Tc), F(ps - Tc), F(a_least(mu, TH, m, V, 3000.0)[0]), F(a_least(mu, TH, m, V, 3000.0)[1]), F(print_R)))
+    vb = math.sqrt(Tmax / (3 * m))
+    at_vb = a_limit(mu, TH, m, vb, Tmax)
+    P("  re-tensioning with the tight side held at 900 N: initial tension %s N at %s m/s and %s N at %s m/s"
+      % (F(pre["T0"]), F(V), F(at_vb["T0"]), F(vb)))
+    Ta = Tc + (pre["T2"] - Tc) * math.exp(mu * 89.5 * DEG)
+    Tb = Tc + (pre["T2"] - Tc) * math.exp(mu * 90.5 * DEG)
+    inward = (Ta + Tb) * math.sin(0.5 * DEG)
+    along = (Tb - Ta) * math.cos(0.5 * DEG)
+    push = (Ta + Tb - 2 * Tc) * math.sin(0.5 * DEG)
+    P("  the two end pulls on the short piece added together: inwards %s N, towards the tight end %s N; the push is "
+      "%s N; inwards less the push %s N = 2 m v^2 sin(half the angle) %s N" % (F(inward), F(along), F(push), F(inward - push),
+                                                                     F(2 * Tc * math.sin(0.5 * DEG))))
+    # F06-P006 (d): the slips of its two new fields
+    R6 = a_ratio(0.35, 170 * DEG)
+    pl6 = 2500.0 / 12.0
+    T2n = pl6 / (R6 - 1)
+    P("  P006 (d) slips: R - 1 = %s; least initial tension with Tc left out %s N; most with the whole rim pull taken "
+      "from the limit %s N" % (F(R6 - 1), F(T2n + pl6 / 2), F(800.0 - pl6)))
+    # F06-P105 (c)
+    budget_case("P105 (c)", 0.30, 160 * DEG, 0.30, 10.0, 3000.0, 700.0)
+    R5 = a_ratio(0.3, 160 * DEG)
+    T2m = 300.0 / (R5 - 1)
+    P("  P105 (c): R - 1 = %s; half the rim pull %s N; least slack side %s N, tight side %s N; slips: least with Tc "
+      "left out %s N; most with the whole rim pull taken from the limit %s N"
+      % (F(R5 - 1), F(150.0), F(30.0 + T2m), F(330.0 + T2m), F(T2m + 150.0), F(700.0 - 300.0)))
+    P("  P103 working: (Tmax - Tc)/R = %s N with R = %s" % (F(910.0 / a_ratio(0.25, 170 * DEG)),
+                                                           F(a_ratio(0.25, 170 * DEG))))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -727,5 +779,6 @@ if __name__ == "__main__":
         P("  %s deg = %s rad" % (F(float(d)), F(d * DEG)))
     P("  3 turns = 6 pi = %s rad; pi = %s rad" % (F(6 * PI), F(PI)))
     lesson_section(pre, vbelt)
+    audit_section(pre)
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

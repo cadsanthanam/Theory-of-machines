@@ -41,12 +41,16 @@
           "output": "slackTensionN",
           "value": 100.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L130"
         },
         {
           "output": "tightTensionN",
           "value": 256.633239520814,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L131"
         }
       ],
@@ -74,12 +78,16 @@
               "output": "slackTensionN",
               "value": 100.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L130"
             },
             {
               "output": "powerW",
               "value": 1566.33239520814,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L131"
             }
           ],
@@ -106,18 +114,24 @@
               "output": "centrifugalTensionN",
               "value": 35.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L132"
             },
             {
               "output": "slackTensionN",
               "value": 135.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L132"
             },
             {
               "output": "powerW",
               "value": 1566.33239520814,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L132"
             }
           ],
@@ -148,12 +162,16 @@
           "output": "effectiveCoefficient",
           "value": 0.3,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L6"
         },
         {
           "output": "governingWrapRad",
           "value": 2.89093699125366,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L6"
         },
         {
@@ -165,30 +183,40 @@
           "output": "limitingRatio",
           "value": 2.3804298898886325,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
           "output": "centrifugalTensionN",
           "value": 31.089253863431477,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
           "output": "tightTensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "slackTensionN",
           "value": 396.11187008390755,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "grippingRatio",
           "value": 2.3804298898886325,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
@@ -200,36 +228,48 @@
           "output": "rimPullN",
           "value": 503.88812991609245,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerW",
           "value": 4749.033741526486,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerAtLimitW",
           "value": 4749.033741526486,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "initialTensionN",
           "value": 648.0559350419537,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 4918.952132169928,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L9"
         },
         {
           "output": "massErrorPercent",
           "value": 3.5779571148893297,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L9"
         }
       ],
@@ -266,18 +306,24 @@
           "output": "bestSpeedMPerS",
           "value": 29.277002188456,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L10"
         },
         {
           "output": "bestPowerW",
           "value": 10186.777374696054,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L10"
         },
         {
           "output": "noPowerSpeedMPerS",
           "value": 50.709255283710995,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L10"
         },
         {
@@ -312,12 +358,16 @@
           "output": "powerW",
           "value": 2584.214188767398,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L62"
         },
         {
           "output": "centrifugalTensionN",
           "value": 8.75,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L62"
         },
         {
@@ -351,12 +401,16 @@
               "output": "powerW",
               "value": 7143.739363338767,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L64"
             },
             {
               "output": "centrifugalTensionN",
               "value": 78.75,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L64"
             },
             {
@@ -389,12 +443,16 @@
               "output": "powerW",
               "value": 8814.598747661024,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L65"
             },
             {
               "output": "centrifugalTensionN",
               "value": 140.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L65"
             },
             {
@@ -427,12 +485,16 @@
               "output": "powerW",
               "value": 9876.554929019858,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L66"
             },
             {
               "output": "centrifugalTensionN",
               "value": 218.75,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L66"
             },
             {
@@ -465,12 +527,16 @@
               "output": "powerW",
               "value": 10185.413829875402,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L67"
             },
             {
               "output": "centrifugalTensionN",
               "value": 294.34999999999997,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L67"
             },
             {
@@ -503,12 +569,16 @@
               "output": "powerW",
               "value": 10177.38210667441,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L68"
             },
             {
               "output": "centrifugalTensionN",
               "value": 315.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L68"
             },
             {
@@ -541,12 +611,16 @@
               "output": "powerW",
               "value": 9564.85447988382,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L69"
             },
             {
               "output": "centrifugalTensionN",
               "value": 428.75,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L69"
             },
             {
@@ -579,12 +653,16 @@
               "output": "powerW",
               "value": 7886.746247907233,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L70"
             },
             {
               "output": "centrifugalTensionN",
               "value": 560.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L70"
             },
             {
@@ -617,12 +695,16 @@
               "output": "powerW",
               "value": 4990.831610003799,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L71"
             },
             {
               "output": "centrifugalTensionN",
               "value": 708.7499999999999,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L71"
             },
             {
@@ -655,12 +737,16 @@
               "output": "powerW",
               "value": 724.88476543265,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L72"
             },
             {
               "output": "centrifugalTensionN",
               "value": 875.0,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L72"
             },
             {
@@ -697,12 +783,16 @@
           "output": "effectiveCoefficient",
           "value": 0.8771413200489262,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L14"
         },
         {
           "output": "governingWrapRad",
           "value": 2.89093699125366,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L14"
         },
         {
@@ -714,30 +804,40 @@
           "output": "limitingRatio",
           "value": 12.626026624992855,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L15"
         },
         {
           "output": "centrifugalTensionN",
           "value": 31.089253863431477,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L15"
         },
         {
           "output": "tightTensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "slackTensionN",
           "value": 99.90827127438678,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "grippingRatio",
           "value": 12.626026624992855,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L15"
         },
         {
@@ -749,36 +849,48 @@
           "output": "rimPullN",
           "value": 800.0917287256132,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "powerW",
           "value": 7540.686891487032,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "powerAtLimitW",
           "value": 7540.686891487032,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "initialTensionN",
           "value": 499.9541356371934,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L16"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 7810.489434632522,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L17"
         },
         {
           "output": "massErrorPercent",
           "value": 3.577957114889374,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L17"
         }
       ],
@@ -809,18 +921,24 @@
               "output": "powerAtLimitW",
               "value": 7540.686891487032,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L16"
             },
             {
               "output": "beltsNeededExact",
               "value": 2.652278272232568,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L262"
             },
             {
               "output": "beltsNeeded",
               "value": 3,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f06:L262"
             }
           ],
@@ -849,18 +967,24 @@
               "output": "powerAtLimitW",
               "value": 4749.033741526486,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L8"
             },
             {
               "output": "beltsNeededExact",
               "value": 4.211383007266523,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L262"
             },
             {
               "output": "beltsNeeded",
               "value": 5,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f06:L262"
             }
           ],
@@ -891,12 +1015,16 @@
           "output": "effectiveCoefficient",
           "value": 0.3,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L6"
         },
         {
           "output": "governingWrapRad",
           "value": 2.89093699125366,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L6"
         },
         {
@@ -908,30 +1036,40 @@
           "output": "limitingRatio",
           "value": 2.3804298898886325,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
           "output": "centrifugalTensionN",
           "value": 31.089253863431477,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
           "output": "tightTensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "slackTensionN",
           "value": 396.11187008390755,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "grippingRatio",
           "value": 2.3804298898886325,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L7"
         },
         {
@@ -943,36 +1081,48 @@
           "output": "rimPullN",
           "value": 503.88812991609245,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerW",
           "value": 4749.033741526486,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerAtLimitW",
           "value": 4749.033741526486,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "initialTensionN",
           "value": 648.0559350419537,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L8"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 4918.952132169928,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L9"
         },
         {
           "output": "massErrorPercent",
           "value": 3.5779571148893297,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L9"
         }
       ],
@@ -1006,6 +1156,8 @@
           "output": "limitingRatio",
           "value": 2.7667531779324275,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L18"
         }
       ],
@@ -1035,12 +1187,16 @@
           "output": "effectiveCoefficient",
           "value": 0.3,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L20"
         },
         {
           "output": "governingWrapRad",
           "value": 3.73353026030766,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L20"
         },
         {
@@ -1052,30 +1208,40 @@
           "output": "limitingRatio",
           "value": 3.0650352743811182,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L21"
         },
         {
           "output": "centrifugalTensionN",
           "value": 31.089253863431477,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L21"
         },
         {
           "output": "tightTensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "slackTensionN",
           "value": 314.58052504040546,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "grippingRatio",
           "value": 3.0650352743811182,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L21"
         },
         {
@@ -1087,36 +1253,48 @@
           "output": "rimPullN",
           "value": 585.4194749595945,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "powerW",
           "value": 5517.448565404367,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "powerAtLimitW",
           "value": 5517.448565404367,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "initialTensionN",
           "value": 607.2902625202028,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L22"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 5714.860508910614,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L23"
         },
         {
           "output": "massErrorPercent",
           "value": 3.577957114889352,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L23"
         }
       ],
@@ -1150,30 +1328,40 @@
           "output": "limitingRatio",
           "value": 2.009993927249936,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L80"
         },
         {
           "output": "centrifugalTensionN",
           "value": 112.5,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L80"
         },
         {
           "output": "slackTensionN",
           "value": 607.5524815148403,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L79"
         },
         {
           "output": "tightTensionN",
           "value": 1107.5524815148403,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L79"
         },
         {
           "output": "initialTensionN",
           "value": 857.5524815148403,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L79"
         }
       ],
@@ -1203,12 +1391,16 @@
           "output": "effectiveCoefficient",
           "value": 0.8600349762920279,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L82"
         },
         {
           "output": "governingWrapRad",
           "value": 2.6179938779914944,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L82"
         },
         {
@@ -1220,30 +1412,40 @@
           "output": "limitingRatio",
           "value": 9.502608147710994,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L83"
         },
         {
           "output": "centrifugalTensionN",
           "value": 160.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L83"
         },
         {
           "output": "tightTensionN",
           "value": 1200.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "slackTensionN",
           "value": 269.4436373502907,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "grippingRatio",
           "value": 9.502608147710994,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L83"
         },
         {
@@ -1255,54 +1457,72 @@
           "output": "rimPullN",
           "value": 930.5563626497093,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "powerW",
           "value": 18611.127252994185,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "powerAtLimitW",
           "value": 18611.127252994185,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "initialTensionN",
           "value": 734.7218186751454,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L84"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 21474.377599608673,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L85"
         },
         {
           "output": "massErrorPercent",
           "value": 15.384615384615374,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L85"
         },
         {
           "output": "bestSpeedMPerS",
           "value": 31.622776601683793,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L87"
         },
         {
           "output": "bestPowerW",
           "value": 22635.981516420925,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L87"
         },
         {
           "output": "noPowerSpeedMPerS",
           "value": 54.772255750516614,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L87"
         }
       ],
@@ -1332,30 +1552,40 @@
               "output": "slackTensionN",
               "value": 395.22194193300845,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L86"
             },
             {
               "output": "tightTensionN",
               "value": 2395.2219419330086,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L86"
             },
             {
               "output": "leastInitialTensionN",
               "value": 1395.2219419330086,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L86"
             },
             {
               "output": "beltsNeededExact",
               "value": 2.149251867243277,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L86"
             },
             {
               "output": "beltsNeeded",
               "value": 3,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f06:L86"
             },
             {
@@ -1398,18 +1628,24 @@
           "output": "tightTensionN",
           "value": 648.0559350419537,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L40"
         },
         {
           "output": "slackTensionN",
           "value": 648.0559350419537,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L40"
         },
         {
           "output": "grippingRatio",
           "value": 1.0,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L40"
         },
         {
@@ -1421,6 +1657,8 @@
           "output": "slipPowerW",
           "value": 4749.033741526484,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L58"
         }
       ],
@@ -1456,18 +1694,24 @@
               "output": "tightTensionN",
               "value": 701.1075827392522,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L41"
             },
             {
               "output": "slackTensionN",
               "value": 595.0042873446553,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L41"
             },
             {
               "output": "grippingRatio",
               "value": 1.1881547557609664,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L41"
             },
             {
@@ -1479,6 +1723,8 @@
               "output": "wrapNeededRad",
               "value": 0.5746715941622031,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L41"
             }
           ],
@@ -1513,18 +1759,24 @@
               "output": "tightTensionN",
               "value": 754.1592304365506,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L42"
             },
             {
               "output": "slackTensionN",
               "value": 541.9526396473568,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L42"
             },
             {
               "output": "grippingRatio",
               "value": 1.4153881383837295,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L42"
             },
             {
@@ -1536,6 +1788,8 @@
               "output": "wrapNeededRad",
               "value": 1.1580126540858884,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L42"
             }
           ],
@@ -1570,18 +1824,24 @@
               "output": "tightTensionN",
               "value": 780.6850542851998,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L43"
             },
             {
               "output": "slackTensionN",
               "value": 515.4268157987076,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L43"
             },
             {
               "output": "grippingRatio",
               "value": 1.547672242116831,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L43"
             },
             {
@@ -1593,6 +1853,8 @@
               "output": "wrapNeededRad",
               "value": 1.4558400761696932,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L43"
             }
           ],
@@ -1627,18 +1889,24 @@
               "output": "tightTensionN",
               "value": 807.2108781338491,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L44"
             },
             {
               "output": "slackTensionN",
               "value": 488.90099195005837,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L44"
             },
             {
               "output": "grippingRatio",
               "value": 1.695285550156777,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L44"
             },
             {
@@ -1650,6 +1918,8 @@
               "output": "wrapNeededRad",
               "value": 1.7595039760425732,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L44"
             }
           ],
@@ -1684,18 +1954,24 @@
               "output": "tightTensionN",
               "value": 833.7367019824983,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L45"
             },
             {
               "output": "slackTensionN",
               "value": 462.37516810140914,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L45"
             },
             {
               "output": "grippingRatio",
               "value": 1.8610564862458663,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L45"
             },
             {
@@ -1707,6 +1983,8 @@
               "output": "wrapNeededRad",
               "value": 2.070481099434179,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L45"
             }
           ],
@@ -1741,18 +2019,24 @@
               "output": "tightTensionN",
               "value": 860.2625258311475,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L46"
             },
             {
               "output": "slackTensionN",
               "value": 435.8493442527599,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L46"
             },
             {
               "output": "grippingRatio",
               "value": 2.0485549135295313,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L46"
             },
             {
@@ -1764,6 +2048,8 @@
               "output": "wrapNeededRad",
               "value": 2.390448747825773,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L46"
             }
           ],
@@ -1798,18 +2084,24 @@
               "output": "tightTensionN",
               "value": 886.7883496797967,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L47"
             },
             {
               "output": "slackTensionN",
               "value": 409.3235204041107,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L47"
             },
             {
               "output": "grippingRatio",
               "value": 2.262352122779797,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L47"
             },
             {
@@ -1821,6 +2113,8 @@
               "output": "wrapNeededRad",
               "value": 2.7213501145285086,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L47"
             }
           ],
@@ -1855,18 +2149,24 @@
               "output": "tightTensionN",
               "value": 913.314173528446,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L48"
             },
             {
               "output": "slackTensionN",
               "value": 382.79769655546147,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L48"
             },
             {
               "output": "grippingRatio",
               "value": 2.508398470370317,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L48"
             }
           ],
@@ -1879,7 +2179,7 @@
       ],
       "properties": [
         {
-          "property": "tensions at the slip load",
+          "property": "tensions at the slip power",
           "tightTensionN": 899.9999999999999,
           "slackTensionN": 396.11187008390755,
           "source": "f06:L58"
@@ -1912,18 +2212,24 @@
           "output": "tightTensionN",
           "value": 400.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L49"
         },
         {
           "output": "slackTensionN",
           "value": 400.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L49"
         },
         {
           "output": "grippingRatio",
           "value": 1.0,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L49"
         },
         {
@@ -1935,6 +2241,8 @@
           "output": "slipPowerW",
           "value": 2839.650234705842,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L60"
         }
       ],
@@ -1970,18 +2278,24 @@
               "output": "tightTensionN",
               "value": 453.05164769729845,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L50"
             },
             {
               "output": "slackTensionN",
               "value": 346.94835230270155,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L50"
             },
             {
               "output": "grippingRatio",
               "value": 1.3359197057133285,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L50"
             },
             {
@@ -1993,6 +2307,8 @@
               "output": "wrapNeededRad",
               "value": 0.965399909314567,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L50"
             }
           ],
@@ -2027,18 +2343,24 @@
               "output": "tightTensionN",
               "value": 506.1032953945969,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L51"
             },
             {
               "output": "slackTensionN",
               "value": 293.8967046054031,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L51"
             },
             {
               "output": "grippingRatio",
               "value": 1.8074603295685914,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L51"
             },
             {
@@ -2050,6 +2372,8 @@
               "output": "wrapNeededRad",
               "value": 1.9730757571001156,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L51"
             }
           ],
@@ -2084,18 +2408,24 @@
               "output": "tightTensionN",
               "value": 532.6291192432461,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L52"
             },
             {
               "output": "slackTensionN",
               "value": 267.3708807567539,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L52"
             },
             {
               "output": "grippingRatio",
               "value": 2.1226359068801077,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L52"
             },
             {
@@ -2107,6 +2437,8 @@
               "output": "wrapNeededRad",
               "value": 2.5088622288783275,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L52"
             }
           ],
@@ -2141,18 +2473,24 @@
               "output": "tightTensionN",
               "value": 559.1549430918953,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L53"
             },
             {
               "output": "slackTensionN",
               "value": 240.84505690810465,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L53"
             },
             {
               "output": "grippingRatio",
               "value": 2.517526006734593,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L53"
             }
           ],
@@ -2187,18 +2525,24 @@
               "output": "tightTensionN",
               "value": 585.6807669405446,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L54"
             },
             {
               "output": "slackTensionN",
               "value": 214.31923305945543,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L54"
             },
             {
               "output": "grippingRatio",
               "value": 3.026750947146031,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L54"
             }
           ],
@@ -2233,18 +2577,24 @@
               "output": "tightTensionN",
               "value": 612.2065907891938,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L55"
             },
             {
               "output": "slackTensionN",
               "value": 187.7934092108062,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L55"
             },
             {
               "output": "grippingRatio",
               "value": 3.7083722230439102,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L55"
             }
           ],
@@ -2279,18 +2629,24 @@
               "output": "tightTensionN",
               "value": 638.732414637843,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L56"
             },
             {
               "output": "slackTensionN",
               "value": 161.26758536215698,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L56"
             },
             {
               "output": "grippingRatio",
               "value": 4.667774995874491,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L56"
             }
           ],
@@ -2325,18 +2681,24 @@
               "output": "tightTensionN",
               "value": 665.2582384864922,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L57"
             },
             {
               "output": "slackTensionN",
               "value": 134.74176151350775,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L57"
             },
             {
               "output": "grippingRatio",
               "value": 6.118221343606771,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L57"
             }
           ],
@@ -2349,7 +2711,7 @@
       ],
       "properties": [
         {
-          "property": "tensions at the slip load",
+          "property": "tensions at the slip power",
           "tightTensionN": 550.6481238351652,
           "slackTensionN": 249.3518761648348,
           "source": "f06:L60"
@@ -2358,7 +2720,7 @@
     },
     {
       "id": "F06-F12",
-      "purpose": "The 500 N case: the load at which it slips",
+      "purpose": "The 500 N case: the slip power",
       "inputs": {
         "section": "flat",
         "frictionCoefficient": 0.3,
@@ -2377,18 +2739,24 @@
           "output": "slipPowerW",
           "value": 3609.389328631456,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L59"
         },
         {
           "output": "tightTensionN",
           "value": 691.4840510649445,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L59"
         },
         {
           "output": "slackTensionN",
           "value": 308.51594893505546,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L59"
         },
         {
@@ -2402,7 +2770,7 @@
         "code": null,
         "source": "rule (SSOT 2.6)"
       },
-      "label": "T0 500 N; tensions at the slip load"
+      "label": "T0 500 N; tensions at the slip power"
     },
     {
       "id": "F06-F13",
@@ -2424,12 +2792,16 @@
           "output": "leastInitialTensionN",
           "value": 420.83170343815925,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L26"
         },
         {
           "output": "mostInitialTensionN",
           "value": 740.8450569081047,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L26"
         },
         {
@@ -2464,12 +2836,16 @@
               "output": "leastInitialTensionN",
               "value": 648.0559350419538,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L27"
             },
             {
               "output": "mostInitialTensionN",
               "value": 648.0559350419537,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L27"
             },
             {
@@ -2503,12 +2879,16 @@
               "output": "leastInitialTensionN",
               "value": 680.6600031546444,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L28"
             },
             {
               "output": "mostInitialTensionN",
               "value": 634.7417615135078,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L28"
             },
             {
@@ -2551,6 +2931,8 @@
           "output": "slipPowerW",
           "value": 3532.5277749486377,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L91"
         }
       ],
@@ -2562,7 +2944,7 @@
       "label": "crossed, T0 400 N",
       "properties": [
         {
-          "property": "tensions at the slip load",
+          "property": "tensions at the slip power",
           "tightTensionN": 587.4064189974968,
           "slackTensionN": 212.5935810025033,
           "source": "f06:L91"
@@ -2589,24 +2971,32 @@
           "output": "tightTensionN",
           "value": 604.1666666666666,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L93"
         },
         {
           "output": "slackTensionN",
           "value": 395.8333333333333,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L93"
         },
         {
           "output": "grippingRatio",
           "value": 1.5789717461787864,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L93"
         },
         {
           "output": "limitingRatio",
           "value": 2.824894178437509,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L93"
         },
         {
@@ -2618,6 +3008,8 @@
           "output": "wrapNeededRad",
           "value": 1.3050681189231306,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L93"
         },
         {
@@ -2629,6 +3021,8 @@
           "output": "slipPowerW",
           "value": 5313.093806789123,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L95"
         }
       ],
@@ -2657,12 +3051,16 @@
               "output": "leastInitialTensionN",
               "value": 254.32853741783003,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L94"
             },
             {
               "output": "mostInitialTensionN",
               "value": 695.8333333333334,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L94"
             },
             {
@@ -2694,18 +3092,24 @@
               "output": "bestSpeedMPerS",
               "value": 32.65986323710904,
               "unit": "m/s",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L96"
             },
             {
               "output": "bestPowerW",
               "value": 11252.488865109814,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L96"
             },
             {
               "output": "noPowerSpeedMPerS",
               "value": 56.568542494923804,
               "unit": "m/s",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L96"
             }
           ],
@@ -2736,12 +3140,16 @@
           "output": "effectiveCoefficient",
           "value": 0.7309511000407719,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L120"
         },
         {
           "output": "limitingRatio",
           "value": 6.7776165918087266,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L120"
         }
       ],
@@ -2769,6 +3177,8 @@
               "output": "limitingRatio",
               "value": 1.9241772417607732,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L120"
             }
           ],
@@ -2799,12 +3209,16 @@
           "output": "effectiveCoefficient",
           "value": 0.970820393249937,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L122"
         },
         {
           "output": "governingWrapRad",
           "value": 2.792526803190927,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L122"
         },
         {
@@ -2816,30 +3230,40 @@
           "output": "limitingRatio",
           "value": 15.044943719059093,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L123"
         },
         {
           "output": "centrifugalTensionN",
           "value": 81.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L123"
         },
         {
           "output": "tightTensionN",
           "value": 700.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "slackTensionN",
           "value": 122.14339086665005,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "grippingRatio",
           "value": 15.044943719059093,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L123"
         },
         {
@@ -2851,36 +3275,48 @@
           "output": "rimPullN",
           "value": 577.8566091333499,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "powerW",
           "value": 10401.418964400298,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "powerAtLimitW",
           "value": 10401.418964400298,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "initialTensionN",
           "value": 411.07169543332503,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L124"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 11762.509329693392,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L125"
         },
         {
           "output": "massErrorPercent",
           "value": 13.085621970920847,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L125"
         }
       ],
@@ -2910,12 +3346,16 @@
               "output": "beltsNeededExact",
               "value": 2.403518220500927,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L126"
             },
             {
               "output": "beltsNeeded",
               "value": 3,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f06:L126"
             }
           ],
@@ -2946,12 +3386,16 @@
           "output": "limitingRatio",
           "value": 2.3111795940138995,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L100"
         },
         {
           "output": "grippingRatio",
           "value": 2.0714285714285716,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L100"
         },
         {
@@ -2963,6 +3407,8 @@
           "output": "powerW",
           "value": 3000.0,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L100"
         }
       ],
@@ -2991,12 +3437,16 @@
               "output": "limitingRatio",
               "value": 2.3111795940138995,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L101"
             },
             {
               "output": "grippingRatio",
               "value": 2.3333333333333335,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L101"
             },
             {
@@ -3008,6 +3458,8 @@
               "output": "powerW",
               "value": 3600.0,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L101"
             }
           ],
@@ -3050,6 +3502,8 @@
           "output": "limitingRatio",
           "value": 1.9925297340114954,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L104"
         }
       ],
@@ -3085,12 +3539,16 @@
           "output": "effectiveCoefficient",
           "value": 0.25,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L106"
         },
         {
           "output": "governingWrapRad",
           "value": 2.9670597283903604,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L106"
         },
         {
@@ -3102,30 +3560,40 @@
           "output": "limitingRatio",
           "value": 2.0996379646838745,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L107"
         },
         {
           "output": "centrifugalTensionN",
           "value": 90.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L107"
         },
         {
           "output": "tightTensionN",
           "value": 1000.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "slackTensionN",
           "value": 523.4080519148031,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "grippingRatio",
           "value": 2.0996379646838745,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L107"
         },
         {
@@ -3137,36 +3605,48 @@
           "output": "rimPullN",
           "value": 476.5919480851969,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "powerW",
           "value": 7148.879221277954,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "powerAtLimitW",
           "value": 7148.879221277954,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "initialTensionN",
           "value": 761.7040259574015,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L108"
         },
         {
           "output": "powerMassIgnoredW",
           "value": 7855.911232173577,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L109"
         },
         {
           "output": "massErrorPercent",
           "value": 9.890109890109922,
           "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L109"
         }
       ],
@@ -3196,24 +3676,32 @@
           "output": "powerAtLimitW",
           "value": 10113.12386055784,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L110"
         },
         {
           "output": "beltsNeededExact",
           "value": 1.1865769830824637,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L110"
         },
         {
           "output": "beltsNeeded",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f06:L110"
         },
         {
           "output": "tightTensionN",
           "value": 1771.8053489545332,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L110"
         }
       ],
@@ -3243,18 +3731,24 @@
           "output": "tightTensionN",
           "value": 600.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L114"
         },
         {
           "output": "slackTensionN",
           "value": 300.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L114"
         },
         {
           "output": "grippingRatio",
           "value": 2.111111111111111,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L114"
         },
         {
@@ -3266,6 +3760,8 @@
           "output": "slipPowerW",
           "value": 3326.279435168119,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L115"
         }
       ],
@@ -3302,12 +3798,16 @@
           "output": "grippingRatio",
           "value": 2.3804298898886325,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L133"
         },
         {
           "output": "wrapNeededRad",
           "value": 2.89093699125366,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L133"
         }
       ],
@@ -3343,6 +3843,8 @@
           "output": "powerW",
           "value": 4749.033741526486,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L146"
         }
       ],
@@ -3377,12 +3879,16 @@
           "output": "powerW",
           "value": 0.0,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "rule (SSOT 2.6); f06:L138 prints 3.34e-12"
         },
         {
           "output": "centrifugalTensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L138"
         },
         {
@@ -3417,12 +3923,16 @@
           "output": "limitingRatio",
           "value": 1.0,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L134"
         },
         {
           "output": "powerW",
           "value": 0.0,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L134"
         },
         {
@@ -3455,6 +3965,8 @@
               "output": "limitingRatio",
               "value": 1.0,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L135"
             }
           ],
@@ -3506,12 +4018,16 @@
           "output": "centrifugalTensionN",
           "value": 0.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L136"
         },
         {
           "output": "powerW",
           "value": 4918.952132169928,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L136"
         },
         {
@@ -3553,6 +4069,8 @@
           "output": "centrifugalTensionN",
           "value": 1058.75,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L73"
         }
       ],
@@ -3582,24 +4100,32 @@
           "output": "powerW",
           "value": 0.0,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L137"
         },
         {
           "output": "bestSpeedMPerS",
           "value": 29.277002188456,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L10"
         },
         {
           "output": "bestPowerW",
           "value": 10186.777374696054,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L10"
         },
         {
           "output": "noPowerSpeedMPerS",
           "value": 50.709255283710995,
           "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L10"
         }
       ],
@@ -3660,6 +4186,8 @@
           "output": "slipPowerW",
           "value": 68.58949657363415,
           "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L140"
         }
       ],
@@ -3695,12 +4223,16 @@
               "output": "centrifugalTensionN",
               "value": 31.089253863431477,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L141"
             },
             {
               "output": "slipPowerW",
               "value": 0.0,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "rule (SSOT 2.5)"
             }
           ],
@@ -3730,6 +4262,8 @@
           "output": "limitingRatio",
           "value": 111.31777848985621,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L147"
         }
       ],
@@ -3767,6 +4301,8 @@
           "output": "tensionN",
           "value": 396.11187008390755,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L156",
           "atPsiRad": 0.0
         },
@@ -3774,6 +4310,8 @@
           "output": "tensionN",
           "value": 455.185028758645,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L157",
           "atPsiRad": 0.5
         },
@@ -3781,6 +4319,8 @@
           "output": "tensionN",
           "value": 523.8182473330763,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L158",
           "atPsiRad": 1.0
         },
@@ -3788,6 +4328,8 @@
           "output": "tensionN",
           "value": 603.5586708615054,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L159",
           "atPsiRad": 1.5
         },
@@ -3795,6 +4337,8 @@
           "output": "tensionN",
           "value": 696.2038254464906,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L160",
           "atPsiRad": 2.0
         },
@@ -3802,6 +4346,8 @@
           "output": "tensionN",
           "value": 803.8421384661814,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L161",
           "atPsiRad": 2.5
         },
@@ -3809,6 +4355,8 @@
           "output": "tensionN",
           "value": 900.0,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L162",
           "atPsiRad": 2.89093699125366
         }
@@ -3845,6 +4393,8 @@
               "output": "tensionN",
               "value": 396.11187008390755,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L32",
               "atPsiRad": 0.0
             },
@@ -3852,6 +4402,8 @@
               "output": "tensionN",
               "value": 458.19812428562005,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L33",
               "atPsiRad": 0.5235987755982988
             },
@@ -3859,6 +4411,8 @@
               "output": "tensionN",
               "value": 530.8445541846966,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L34",
               "atPsiRad": 1.0471975511965976
             },
@@ -3866,6 +4420,8 @@
               "output": "tensionN",
               "value": 615.8473272612508,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L35",
               "atPsiRad": 1.5707963267948966
             },
@@ -3873,6 +4429,8 @@
               "output": "tensionN",
               "value": 715.3081189442295,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L36",
               "atPsiRad": 2.0943951023931953
             },
@@ -3880,6 +4438,8 @@
               "output": "tensionN",
               "value": 831.6860760880004,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L37",
               "atPsiRad": 2.6179938779914944
             }
@@ -4138,7 +4698,7 @@
     },
     {
       "id": "F06-F35",
-      "purpose": "The entry wrapRatio on F07's cases",
+      "purpose": "The entry wrapRatio: F07's band and first rope, and the ten-turn edge of its domain",
       "inputs": {
         "frictionCoefficient": 0.25,
         "wrapRad": 3.9269908169872414
@@ -4149,6 +4709,8 @@
           "output": "limitingRatio",
           "value": 2.669116995041537,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f06:L285"
         }
       ],
@@ -4171,6 +4733,8 @@
               "output": "limitingRatio",
               "value": 11.428571428571427,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L286"
             }
           ],
@@ -4192,6 +4756,8 @@
               "output": "limitingRatio",
               "value": 6635623.99934113,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f06:L287"
             }
           ],
@@ -4260,12 +4826,16 @@
           "output": "tightTensionN",
           "value": 807.2108781338491,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L281"
         },
         {
           "output": "slackTensionN",
           "value": 488.90099195005837,
           "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f06:L281"
         },
         {
@@ -4306,12 +4876,16 @@
               "output": "tightTensionN",
               "value": 1009.1549430918953,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L282"
             },
             {
               "output": "slackTensionN",
               "value": 690.8450569081047,
               "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L282"
             },
             {
@@ -4351,6 +4925,8 @@
               "output": "slipPowerW",
               "value": 2839.650234705842,
               "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f06:L60"
             },
             {
@@ -4383,6 +4959,101 @@
           }
         }
       ]
+    },
+    {
+      "id": "F06-F37",
+      "purpose": "Assessment item P105 (c): the range of initial tension",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.3,
+        "beltSpeedMPerS": 10.0,
+        "given": "power-required",
+        "tensionLimitN": 700.0,
+        "loadPowerW": 3000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leastInitialTensionN",
+          "value": 408.80160839112307,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L299"
+        },
+        {
+          "output": "mostInitialTensionN",
+          "value": 550.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L299"
+        },
+        {
+          "output": "budgetFeasible",
+          "value": true,
+          "source": "f06:L299"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105 (c)"
+    },
+    {
+      "id": "F06-F38",
+      "purpose": "Assessment item P106: the speed of most power",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.9670597283903604,
+        "beltMassPerMetre": 0.5,
+        "beltSpeedMPerS": 28.284271247461902,
+        "given": "tension-limit",
+        "tensionLimitN": 1200.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestSpeedMPerS",
+          "value": 28.284271247461902,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "bestPowerW",
+          "value": 13336.43368139936,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "noPowerSpeedMPerS",
+          "value": 48.98979485566356,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "speedState",
+          "value": "at-best",
+          "source": "rule (SSOT 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P106 at the best speed"
     }
   ]
 }

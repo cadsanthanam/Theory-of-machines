@@ -286,3 +286,16 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
     rope: mu 0.258479987089234, 1.5 turns = 9.42477796076938 rad: ratio 11.4285714285714 (elements 11.428571428511); slack 35 N gives tight 400 N
     rope: mu 0.25, 10 turns = 62.8318530717959 rad: ratio 6635623.99934113 (elements 6635622.18929687, Runge-Kutta 6635623.99932823)
     band tension at psi 1 rad from a slack side of 600 N: 770.415250012645 N
+
+==== 11. AUDIT REPAIR (24 December 2026): TEACHING EXAMPLES, NEW PARTS AND THEIR SLIPS
+  a pair of tensions on the preset drive (the example of the lesson):
+  [teaching pair 900 and 500] T1 900 N, T2 500 N, Tc 31.0892538634315 N: gripping ratio 1.85304080423762, total ratio 1.8, limit 2.38042988988863: holding; power 3769.91118430775 W
+  [teaching pair 900 and 300] T1 900 N, T2 300 N, Tc 31.0892538634315 N: gripping ratio 3.23122358857048, total ratio 3, limit 2.38042988988863: slipping; power 5654.86677646163 W
+  range of initial tension, preset at 3000 W: half the rim pull 159.154943091895 N; (R + 1)/(R - 1) = 2.44882403275211; least T0 = Tc + that half x (R + 1)/(R - 1) = 420.831703438159 N; most T0 = 740.845056908105 N
+  P005 working: gripping tensions 776.121624270418 N and 457.811738086627 N; least slack side 261.676760346264 N, tight side 579.986646530055 N; limiting ratio 2.38042988988863
+  re-tensioning with the tight side held at 900 N: initial tension 648.055935041954 N at 9.42477796076938 m/s and 726.027656296164 N at 29.277002188456 m/s
+  the two end pulls on the short piece added together: inwards 10.748462100676 N, towards the tight end 3.06167302648307 N; the push is 10.2058591457617 N; inwards less the push 0.542602954914388 N = 2 m v^2 sin(half the angle) 0.542602954914388 N
+  P006 (d) slips: R - 1 = 1.82489417843751; least initial tension with Tc left out 218.32853741783 N; most with the whole rim pull taken from the limit 591.666666666667 N
+  [P105 (c)] load 3000 W at 10 m/s, limit 700 N: holds for initial tensions from 408.801608391123 N (bisection 408.801608391123) to 550 N: feasible
+  P105 (c): R - 1 = 1.3111795940139; half the rim pull 150 N; least slack side 258.801608391123 N, tight side 558.801608391123 N; slips: least with Tc left out 378.801608391123 N; most with the whole rim pull taken from the limit 400 N
+  P103 working: (Tmax - Tc)/R = 433.408051914803 N with R = 2.09963796468387
