@@ -58,6 +58,8 @@ def case(fid, purpose, inputs, rows=(), queries=None, state=None, model="v03-ste
     expected = []
     for name, unit, x, line, scale in rows:
         s = abs(x) if scale == "self" else SCALES[scale] if isinstance(scale, str) else float(scale)
+        if scale != "self" and abs(x) < 1e-9 * s:
+            x = 0.0  # floating-point noise around zero, far inside the tolerance
         expected.append({"quantity": name, "unit": unit, "value": x, "rtol": RTOL, "atol": 1e-9 * s if s else 1e-15,
                          "atolScale": scale if scale != "self" else name, "source": "v03:L%d" % line})
     rec = {"id": fid, "purpose": purpose, "model": model, "inputsSI": inputs}

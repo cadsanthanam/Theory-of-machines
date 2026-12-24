@@ -1068,7 +1068,7 @@
     {
      "quantity": "freePartStartVelocityMPerS",
      "unit": "m/s",
-     "value": -1.22464679914735e-16,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
@@ -1269,7 +1269,7 @@
     {
      "quantity": "displacement@t=pi/2",
      "unit": "m",
-     "value": 2.32038340891077e-16,
+     "value": 0.0,
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,

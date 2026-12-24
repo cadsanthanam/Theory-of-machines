@@ -23,7 +23,7 @@ Some machines shake their own frame badly at one speed, and run smoothly above a
 - find how far the mass swings and how far behind the force it is, from the mass, spring, damper, force and forcing speed;
 - describe the response curve: slow forcing, forcing near the natural frequency and fast forcing, and how the lag goes from 0 through 90° to 180°;
 - find where the swing is largest and how large, tell that place from the natural frequency and the damped frequency, and say when there is no peak at all;
-- tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the matching speed.
+- tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the matching speed, which means forcing at the natural frequency (ω = ωn).
 
 About 50 minutes.
 
@@ -37,6 +37,7 @@ The force here keeps the same size at every speed. The damper pushes back with a
 | F0 | size of the force | N |
 | ω | how fast the force repeats, as an angle each second | rad/s (Hz = ω/2π) |
 | ωn | natural angular frequency, with no damper and no force | rad/s |
+| cc | critical damping coefficient 2√(k m) | N·s/m |
 | ωd | damped angular frequency of a free swing | rad/s |
 | r | frequency ratio ω/ωn | none |
 | ζ (zeta) | damping ratio c/cc | none |
@@ -54,7 +55,7 @@ The force here keeps the same size at every speed. The damper pushes back with a
 
 **Gist.** The force pushes right, then left, then right again, over and over.
 
-We write it F(t) = F0 sin ωt. F0 is its size: 20 N on the rig. ω says how fast it repeats, in rad/s; one push and one pull take 2π/ω seconds. Push slowly and hold, and 20 N moves the mass 20.0 mm. We call that the slow-push displacement, X0 = F0/k. Everything else in this lesson is compared with it.
+We write it F(t) = F0 sin ωt. F0 is its size. The rig is the one of Free damped vibration, 2.50 kg on 1000 N/m with its 10 N·s/m damper (ζ = 0.1), and here F0 is 20 N. ω says how fast it repeats, in rad/s; one push and one pull take 2π/ω seconds. Push slowly and hold, and 20 N moves the mass 20.0 mm. We call that the slow-push displacement, X0 = F0/k. Everything else in this lesson is compared with it.
 
 **Equation.** F(t) = F0 sin ωt; X0 = F0/k
 
@@ -67,7 +68,7 @@ We write it F(t) = F0 sin ωt. F0 is its size: 20 N on the rig. ω says how fast
 
 **Gist.** When the force repeats slowly, the spring alone resists it and the mass moves with the force.
 
-The mass has time to follow. It swings about X0: 21.3 mm at 5 rad/s, only 3° behind the force. Very slow forcing gives almost exactly X0. (A force that does not repeat at all is just no force at all, so the slow push is a limit.)
+The mass has time to follow. Its swing is close to X0: 21.3 mm at 5 rad/s, only 3° behind the force. Very slow forcing gives almost exactly X0. (At ω = 0 the formula F0 sin ωt gives no force at all, so X0 is the value the swing comes close to, not one the rig reaches.)
 
 **Quick check.** Forcing very slowly, about how far will 20 N move this mass?
 - (a) About 20 mm. Reply: Right. That is the slow-push displacement X0 = F0/k.
@@ -106,6 +107,8 @@ The rig's natural frequency is ωn = √(k/m) = 20 rad/s. At that rate the sprin
 
 **Equation.** MF = X/X0 = 1/√((1 − r²)² + (2ζr)²), with r = ω/ωn
 
+Why this shape: the spring and the mass's inertia together give a part in step with the motion, 1 − r², which is zero at r = 1. The damper gives a part a quarter of a cycle apart from it, 2ζr. Two parts a quarter cycle apart add like the two sides of a right angle, so the force needed for each millimetre of swing goes with the square root of the sum of their squares, and the swing goes with one over it.
+
 The largest swing is not exactly at the natural frequency. It is a little below, at r = √(1 − 2ζ²), where MF = 1/(2ζ√(1 − ζ²)). For the rig that is 19.8 rad/s and 100.5 mm, against 100 mm at 20.0 rad/s. The damped frequency of a free swing, 19.9 rad/s, is a third, different value. So there are three frequencies to keep apart: the peak, the damped frequency and the natural frequency.
 
 With ζ of 0.707 or more there is no peak at all: the swing is largest for the slowest forcing and only gets smaller as the force repeats faster. A force twice as large doubles every swing but does not move the peak.
@@ -121,9 +124,11 @@ With ζ of 0.707 or more there is no peak at all: the swing is largest for the s
 
 **Gist.** The mass reaches its far end a little after the force reaches its largest. That delay is the lag.
 
-**Equation.** φ = atan2(2ζr, 1 − r²), between 0° and 180°
+**Equation.** φ = tan⁻¹(2ζr/(1 − r²)), between 0° and 180°
 
-Below the natural frequency the lag is less than 90°. Above it, more than 90°. At r = 1 it is exactly 90°, a quarter of a cycle, for any damper. Use atan2, not a plain atan: above r = 1 the plain atan gives a negative angle, which is wrong here.
+The lag is the angle of the same right triangle, with sides 1 − r² and 2ζr. When r is above 1, 1 − r² is negative and the calculator gives a negative angle: add 180°. At r = 1, φ = 90°.
+
+Below the natural frequency the lag is less than 90°. Above it, more than 90°. At r = 1 it is exactly 90°, a quarter of a cycle, for any damper.
 
 **Quick check.** At the matching speed, when the force is at its largest, where is the mass?
 - (a) At the far end. Reply: Not quite. That would be no lag at all.
@@ -250,11 +255,13 @@ Right is positive. Every start is from rest unless stated.
 
 **Steady swing and lag.** A block of 10 kg on a spring of 4000 N/m with a damper of 40 N·s/m is pushed by a force of 50 N at 15 rad/s. Find the size of the steady swing and the lag.
 
+Given: m = 10 kg; k = 4000 N/m; c = 40 N·s/m; F0 = 50 N; ω = 15 rad/s.
+
 1. ωn = √(k/m) = √400 = 20.0 rad/s; cc = 2√(k m) = 400 N·s/m; ζ = c/cc = 40/400 = 0.100.
 2. r = ω/ωn = 15/20 = 0.750; X0 = F0/k = 50/4000 = 12.5 mm.
 3. 1 − r² = 0.4375 and 2ζr = 0.150, so √(0.4375² + 0.150²) = 0.4625 and MF = 1/0.4625 = 2.16.
 4. X = X0 × MF = 12.5 × 2.162 = 27.0 mm.
-5. φ = atan2(0.150, 0.4375) = 18.9°: below the natural frequency, so less than 90°.
+5. φ = tan⁻¹(0.150/0.4375) = 18.9°: below the natural frequency, so less than 90°.
 
 Answers: X = 27.0 mm; 18.9° behind the force.
 
@@ -267,6 +274,8 @@ What it means: the force repeats at three quarters of the natural rate, and the 
 
 **At the natural frequency and at the peak.** The same system. Find the swing and lag at ω = ωn, the forcing speed and swing at the peak, and the damped frequency.
 
+Given: m = 10 kg; k = 4000 N/m; c = 40 N·s/m; F0 = 50 N.
+
 1. At ω = ωn, r = 1, so MF = 1/(2ζ) = 5.00: X = 62.5 mm and φ = 90.0°.
 2. The peak is at r = √(1 − 2ζ²) = √0.98 = 0.990, so ω = 19.8 rad/s (3.15 Hz). There MF = 1/(2ζ√(1 − ζ²)) = 5.03, X = 62.8 mm and the lag is 84.2°.
 3. ωd = ωn √(1 − ζ²) = 19.9 rad/s. The peak is below both ωd and ωn.
@@ -275,12 +284,14 @@ Answers: at ωn, 62.5 mm, 90.0° behind; peak 62.8 mm at 19.8 rad/s; ωd = 19.9 
 
 What it means: here the peak is only 0.5 % higher than the swing at ωn. With more damping the two differ more.
 
-[fields: X at ωn (mm); φ at ωn; ω peak (rad/s); X peak (mm); ωd (rad/s)]
+[fields: X at ωn (mm); φ at ωn; ω peak (rad/s); X peak (mm); ωd (rad/s). Answer rule: for the two swings and the two speeds, atol 0.05 mm or 0.05 rad/s with rtol 0, so that the three nearly equal values are told apart; φ by SSOT 3.6]
 
 <!-- block: V03-P003 kind: worked -->
 [method M3; lab link; source v03:L91 to L93]
 
 **Damping from a resonance test.** A block of 8 kg on a spring of 7200 N/m is forced by 18 N at its natural frequency, and the steady swing is measured as 30 mm. Find ζ and c.
+
+Given: m = 8 kg; k = 7200 N/m; F0 = 18 N at the natural frequency; steady swing 30 mm.
 
 1. ωn = √(7200/8) = 30.0 rad/s; X0 = 18/7200 = 2.50 mm.
 2. MF = X/X0 = 30/2.5 = 12.0.
@@ -293,12 +304,16 @@ Answers: ζ = 0.0417; c = 20.0 N·s/m.
 
 A trap: writing ζ = 1/MF = 0.0833 forgets the 2 and doubles the damper to 40 N·s/m.
 
+What it means: one swing measured at the natural frequency is enough to find the damper.
+
 [fields: ζ; c (N·s/m)]
 
 <!-- block: V03-P004 kind: worked -->
 [method M4; lab link; source v03:L94 to L96, L352]
 
 **How long the start lasts.** A block of 4 kg on a spring of 1600 N/m with a damper of 24 N·s/m is at rest when a force of 16 N at 20 rad/s is switched on. Find the steady swing, estimate how long the start takes to die away, and find how much of the start is left after 0.5 s.
+
+Given: m = 4 kg; k = 1600 N/m; c = 24 N·s/m; F0 = 16 N at 20 rad/s, switched on with the block at rest.
 
 1. ωn = 20.0 rad/s, so r = 1; cc = 160 N·s/m; ζ = 0.150; X0 = 10.0 mm; MF = 1/(2ζ) = 3.33; X = 33.3 mm.
 2. The start part shrinks as e^(−ζωn t), and ζωn = 3.00 per second. It starts as large as X, so it is down to 5 % when e^(−3t) = 0.05: t = ln 20/3 = 1.00 s.
@@ -315,12 +330,16 @@ What it means: the exact time for the start part to stay within 5 % is 0.979 s. 
 
 **No damper.** A block of 2 kg on a spring of 800 N/m has no damper. A force of 8 N is switched on at its natural frequency. How fast does the swing grow, where is the block after 1 s, and what happens instead at 18 rad/s?
 
+Given: m = 2 kg; k = 800 N/m; no damper; F0 = 8 N switched on with the block at rest, first at the natural frequency and then at 18 rad/s.
+
 1. ωn = 20.0 rad/s; X0 = 8/800 = 10.0 mm.
 2. There is no steady swing. From rest x = (X0/2)(sin ωn t − ωn t cos ωn t), and the swing grows by X0 ωn/2 = 100 mm every second.
 3. At t = 1 s, ωn t = 20 rad, sin 20 = 0.9129 and cos 20 = 0.4081. x = 5 × (0.9129 − 20 × 0.4081) = −36.2 mm: 36.2 mm left of rest. This is not one of the far ends; the swing by then reaches about 100 mm.
 4. At 18 rad/s (r = 0.9) there is a steady part X0/(1 − r²) = 52.6 mm, with no lag, plus a free swing that never dies. The two go in and out of step every 2π/(20 − 18) = 3.14 s, and the swing reaches up to X0/(1 − r) = 100 mm.
 
 Answers: 100 mm each second; −36.2 mm; it swells and fades every 3.14 s, up to 100 mm.
+
+What it means: without a damper, forcing at the natural frequency builds the swing up for as long as the force lasts. A little off it, the swing stays bounded but never settles.
 
 [fields: growth (mm/s); x at 1 s (mm, signed); beat time (s); largest (mm)]
 
@@ -331,13 +350,13 @@ Answers: 100 mm each second; −36.2 mm; it swells and fades every 3.14 s, up to
 
 Hints:
 1. First turn 6 Hz into rad/s: ω = 2π × 6.
-2. r is more than 1, so the lag is more than 90°: use atan2, not atan.
+2. r is more than 1, so the lag is more than 90°: add 180° to the negative angle your calculator gives.
 
 Solution: ω = 37.7 rad/s; ωn = 30.0 rad/s; cc = 1200 N·s/m; ζ = 0.200; r = 1.257; X0 = 5.00 mm; MF = 1.30; X = 6.52 mm; φ = 139.0°.
 
 Feedback on common slips:
 - 5.19 mm at 4.8°: "6 Hz is 37.7 rad/s, not 6 rad/s."
-- −41.0°: "The lag is between 0° and 180°. Use atan2, or add 180°."
+- −41.0°: "The lag is between 0° and 180°. When r is above 1, add 180°."
 
 <!-- block: V03-P007 kind: practice -->
 [method M2; source v03:L105]
@@ -371,7 +390,7 @@ Feedback on common slips:
 <!-- block: V03-P009 kind: practice -->
 [method M4; source v03:L107, L353]
 
-**About how long?** The system of P001 is at rest when the 50 N force is switched on at 20 rad/s. About how long until the start has died away to 5 % of the steady 62.5 mm?
+**About how long?** A block of 10 kg on a spring of 4000 N/m with a damper of 40 N·s/m is at rest when a force of 50 N is switched on at 20 rad/s. About how long until the start has died away to 5 % of the steady 62.5 mm?
 
 Hints:
 1. The start part shrinks as e^(−ζωn t).
@@ -434,7 +453,7 @@ Hints:
 
 Feedback:
 - 15.8 mm, or 2.7°: "9 Hz is 56.5 rad/s, not 9 rad/s."
-- −15.8°: "The lag is between 0° and 180°: use atan2, or add 180°."
+- −15.8°: "The lag is between 0° and 180°. When r is above 1, add 180°."
 - Otherwise: "Check that ω is in rad/s before you divide by ωn."
 
 After a correct answer: r = 56.5/40 = 1.41, so the mass moves well behind the force: 14.5 mm, 164.2° behind.
@@ -442,20 +461,20 @@ After a correct answer: r = 56.5/40 = 1.41, so the mass moves well behind the fo
 <!-- block: V03-P103 kind: item -->
 [LO2; marked exactly; source v03:L121 to L124]
 
-A system with natural frequency 12 Hz and ζ = 0.05 is forced at 3 Hz, 12 Hz and 36 Hz. For each, choose the part of the curve (rising slowly, at the top, far side) and say whether the mass is nearly in step, a quarter cycle behind, or nearly opposite.
+A system with natural frequency 12 Hz and ζ = 0.05 is forced at 3 Hz, 12 Hz and 36 Hz. For each, say how the swing compares with the slow push (about the same, far larger, much smaller) and whether the mass is nearly in step, a quarter cycle behind, or nearly opposite.
 
-Answer boxes: for 3, 12 and 36 Hz: part (choice); phase (choice).
-Answer: 3 Hz: rising slowly, nearly in step (MF = 1.07, 1.5°). 12 Hz: at the top, a quarter cycle behind (MF = 10.0, 90°). 36 Hz: far side, nearly opposite (MF = 0.125, 177.9°).
+Answer boxes: for 3, 12 and 36 Hz: size of swing (choice); phase (choice).
+Answer: 3 Hz: about the same, nearly in step (MF = 1.07, 1.5°). 12 Hz: far larger, a quarter cycle behind (MF = 10.0, 90°). 36 Hz: much smaller, nearly opposite (MF = 0.125, 177.9°).
 
 Hints:
 1. Work out r for each.
-2. r below 1: nearly in step. r equal to 1: a quarter cycle. r above 1: nearly opposite.
+2. r well below 1: nearly in step. r equal to 1: a quarter cycle. r well above 1: nearly opposite.
 
 Feedback:
 - 36 Hz "nearly in step": "Far above the natural frequency the mass cannot keep up: it moves against the force."
 - Otherwise: "Work out r = forced frequency divided by natural frequency for each."
 
-After a correct answer: r = 0.25, 1 and 3 place the three points on the curve.
+After a correct answer: r = 0.25, 1 and 3 are well below, at and well above the natural frequency.
 
 <!-- block: V03-P104 kind: item -->
 [LO2; answer rule SSOT 3.6; source v03:L125 to L128]
@@ -476,7 +495,7 @@ Feedback:
 After a correct answer: the lag passes from below 90° through 90° to above 90° as r goes through 1.
 
 <!-- block: V03-P105 kind: item -->
-[LO3; answer rule SSOT 3.6; source v03:L129, L130]
+[LO3; answer rule: ω atol 0.05 rad/s, X atol 0.05 mm, both rtol 0 (SSOT 3.6), so the swing at ωn, 16.7 mm, is not accepted; source v03:L129, L130]
 
 A block of 8 kg on a spring of 12 800 N/m with a damper of 96 N·s/m is forced by 64 N. At what forcing speed is the swing largest, and how large is it?
 
@@ -489,26 +508,31 @@ Hints:
 
 Feedback:
 - 40.0 rad/s: "The largest swing is a little below the natural frequency, at r = √(1 − 2ζ²)."
+- 16.7 mm: "That is the swing at the natural frequency. The largest swing, a little below it, is larger."
 - 39.5 rad/s: "That is the damped frequency of a free swing, not the peak of the forced swing."
 - Otherwise: "Find ζ, then the peak r, then multiply by ωn."
-
-A swing of 16.7 mm is accepted as well as 16.9 mm; the forcing speed is what tells the peak from the natural frequency.
 
 After a correct answer: r = √(1 − 2 × 0.150²) = 0.977 of ωn, so ω = 39.1 rad/s.
 
 <!-- block: V03-P106 kind: item -->
 [LO3; choice; source v03:L131]
 
-A system has ζ = 0.8. At what frequency ratio is its forced swing largest?
+A system has ζ = 0.8. Where is its forced swing largest?
 
-Answer: there is no peak. 1 − 2ζ² = −0.28 is negative. The swing is largest as r goes to 0, and it falls for every r above 0 (MF = 1 at r = 0, 0.912 at r = 0.5, 0.625 at r = 1).
+Options:
+- (a) At r = 1.
+- (b) A little below r = 1.
+- (c) There is no peak: the slowest forcing gives the largest swing.
+
+Answer: (c), there is no peak. 1 − 2ζ² = −0.28 is negative. The swing is largest as r goes to 0, and it falls for every r above 0 (MF = 1 at r = 0, 0.912 at r = 0.5, 0.625 at r = 1).
 
 Hints:
 1. The peak is at r = √(1 − 2ζ²) only when that number exists.
 2. Is 1 − 2 × 0.8² positive?
 
 Feedback:
-- r = 1, with MF 0.625: "At this damping MF is already below 1 at r = 1: there is no peak at all."
+- (a): "At this damping MF is only 0.625 at r = 1, less than the slow push: there is no peak at all."
+- (b): "A peak a little below r = 1 needs 1 − 2ζ² to be positive. Here it is not."
 - Otherwise: "Check the sign of 1 − 2ζ²."
 
 After a correct answer: with this much damping, slow forcing gives the largest swing.
@@ -555,9 +579,10 @@ After a correct answer: after 2 s the two motions already differ by only about 0
 ## 6. Recap
 
 <!-- block: V03-RC1 kind: recap -->
+[the four recall questions are for objectives LO1, LO2, LO3, LO4, in that order]
 [route summary]
 
-**Take-away.** Forced near its own frequency, a system swings far more than the force would move it slowly, and only the damping limits the swing. Below that frequency the mass keeps in step with the force; above it, the mass moves opposite.
+**Take-away.** Forced near its own frequency, a system swings far more than the force would move it slowly, and only the damping limits the swing. Well below that frequency the mass keeps nearly in step with the force; at it, the mass is a quarter of a cycle behind; well above it, the mass moves nearly opposite.
 
 **Ideas.**
 - The slow push X0 = F0/k is the yardstick: MF says how many times larger the swing is.
@@ -573,7 +598,7 @@ After a correct answer: after 2 s the two motions already differ by only about 0
 |---|---|---|
 | Frequency ratio, slow push | r = ω/ωn; X0 = F0/k | force F0 sin ωt |
 | Magnification factor | MF = X/X0 = 1/√((1 − r²)² + (2ζr)²) | steady motion |
-| Lag | φ = atan2(2ζr, 1 − r²), 0° to 180° | steady motion |
+| Lag | φ = tan⁻¹(2ζr/(1 − r²)), 0° to 180°; add 180° to a negative angle; 90° at r = 1 | steady motion |
 | Peak | r = √(1 − 2ζ²); MF = 1/(2ζ√(1 − ζ²)) | ζ < 0.707; no peak above |
 | At the natural frequency | MF = 1/(2ζ) | r = 1 exactly |
 | Start dies away | t ≈ ln(20)/(ζωn) to 5 % | from rest at r = 1 |
@@ -589,10 +614,10 @@ After a correct answer: after 2 s the two motions already differ by only about 0
 **Limits.** The force here has the same size at every speed, the damper is ideal, and the swings are small. Nothing here says anything about comfort, wear or safety.
 
 **Recall.**
-- LO1. X0 is 20 mm and MF is 5. How large is the swing? Answer: 100 mm.
-- LO2. Far above the natural frequency, what is the lag near? Answer: 180°.
-- LO3. ζ = 0.8: which forcing speed gives the largest swing? Answer: the slowest; there is no peak.
-- LO4. Does the steady swing depend on how the motion started? Answer: no.
+- X0 is 20 mm and MF is 5. How large is the swing? Answer: 100 mm.
+- Far above the natural frequency, what is the lag near? Answer: 180°.
+- ζ = 0.8: which forcing speed gives the largest swing? Answer: the slowest; there is no peak.
+- Does the steady swing depend on how the motion started? Answer: no.
 
 **Next topic.** Vibration isolation: putting a machine like this on mounts, and how much of its force reaches the floor.
 
@@ -603,8 +628,8 @@ After a correct answer: after 2 s the two motions already differ by only about 0
 All figures are original drawings or traces from the model in the style of the Experiment rig. Each has a text alternative.
 
 <!-- block: V03-FIG1 kind: figure -->
-**The forced rig.** As the damped rig of Free damped vibration, drawn horizontally, with a force arrow on the block labelled "F0 sin ωt", the x axis with zero at rest and "+x" to the right, and labels "2.50 kg" and "1000 N/m".
-Text alternative: "A block on a guide joined to a wall by a spring and a damper. A force that pushes right and left acts on the block."
+**The forced rig.** As the damped rig of Free damped vibration, drawn horizontally, with a force arrow on the block labelled "F0 sin ωt", the x axis with zero at rest and "+x" to the right, and labels "2.50 kg", "1000 N/m" and "10 N·s/m".
+Text alternative: "A block of 2.50 kg on a guide joined to a wall by a spring of 1000 N/m and a damper of 10 N·s/m. A force that pushes right and left acts on the block."
 
 <!-- block: V03-FIG2 kind: figure -->
 **The force against time.** One cycle of F0 sin ωt, with F0 = 20 N and the time of one cycle, 2π/ω, marked.
