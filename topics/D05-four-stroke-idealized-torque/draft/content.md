@@ -429,6 +429,26 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 
 **Meaning.** Report the power with its sign. Writing +250 W would say that the engine gives power, which is the opposite of what happens.
 
+<!-- block: D05-P012 | kind: practice | objective: LO3 | method: M3 | fixture: D05-F5m | lab: D05-A002 -->
+
+**Problem.** An engine is turned with no fuel. Its expansion stroke gives back only 180 J, while suction, compression and exhaust take 30, 220 and 50 J. Find the net work per cycle, the mean torque and the power at 1500 rev/min, and the power an outside motor must supply.
+
+| Field | Quantity | Unit | Answer | Accepted |
+|---|---|---|---|---|
+| Wnet | Net work per cycle | J | -120 | 0.5 % + 0.5 J |
+| Tm | Mean torque | N·m | -9.549 | 0.5 % + 0.05 N·m |
+| P | Power | W | -1500 | 0.5 % + 1 W |
+| supply | Power the motor supplies | W | 1500 | 0.5 % + 1 W |
+
+**Hints.** (1) Add the four works with their signs. (2) A cycle is two turns. (3) A negative power is power that goes into the engine.
+
+| Slip | Feedback |
+|---|---|
+| The signs dropped, so the power is positive | Keep the signs. The three losing strokes take more than expansion gives back. |
+| Power twice the right size | Count cycles, not turns: there are 1500/120 cycles a second. |
+
+**Solution.** Net work = −30 − 220 + 180 − 50 = −120 J. Mean torque = −120 / 4π = −9.549 N·m. Power = −120 × 12.5 = −1500 W. The motor must supply 1500 W.
+
 <!-- block: D05-P008 | kind: worked | objective: LO4 | method: M4 | fixture: D05-F1 | lab: D05-A003 -->
 
 ### Fluctuation of energy and the flywheel

@@ -17,7 +17,7 @@ Sole topic SSOT for D05. It replaces the starter (revision 0.1-authoring). Maste
 | Duration | 40 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N+P/R2 (`TOPICS.md`, as in the starter), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D05-C1 to D05-C7); Experiment activities D05-A001 to D05-A003; worked and practice problems D05-P001 to D05-P011; assessment items D05-P101 to D05-P108; figures D05-FIG1 to D05-FIG5; fixtures D05-F0 to D05-F20, with D05-F1b, D05-F5m and D05-F7a to F7i |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D05-C1 to D05-C7); Experiment activities D05-A001 to D05-A003; worked and practice problems D05-P001 to D05-P012; assessment items D05-P101 to D05-P108; figures D05-FIG1 to D05-FIG5; fixtures D05-F0 to D05-F20, with D05-F1b, D05-F5m and D05-F7a to F7i |
 
 ### 1.2 Objectives
 
@@ -27,7 +27,7 @@ The four objectives are the plan's D05-O1 to D05-O4 (plan 6.4 heading 3), worded
 |---|---|---|---|---|---|---|
 | O1 | Place the four strokes on a 720° axis and give the sign of the work done on the crank in each, including from a steady gas load and the piston's direction of travel | C1, C2, C3 | D05-A001 | P001 (worked), P002 (practice) | P101, P102 | F1, F2, F9, F16 |
 | O2 | Find the net work per cycle and the mean torque (net work divided by 4π), and say why the mean is far below the peak | C3, C4 | D05-A001 | P003 (worked), P004 (practice) | P103, P104 | F1, F1b, F10, F17 |
-| O3 | Find the power from the net work per cycle and the speed (one working stroke in two turns), and the reverse; give the power its sign when the cycle does not pay | C5, C7 | D05-A002 | P005, P007 (worked), P006 (practice) | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
+| O3 | Find the power from the net work per cycle and the speed (one working stroke in two turns), and the reverse; give the power its sign when the cycle does not pay | C5, C7 | D05-A002 | P005, P007 (worked), P006, P012 (practice) | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
 | O4 | Find the fluctuation of energy of the cycle and the flywheel it calls for | C6 | D05-A003 | P008, P010 (worked), P009, P011 (practice) | P107, P108 | F1, F1b, F2, F5, F6, F8, F10, F13, F14, F15, F17 |
 
 Excluded content, and why: combustion, gas pressures against crank angle and indicator diagrams of a real engine (DR11: "no measured combustion claims", the starter's critical boundary; the stroke works are given numbers); two-stroke engines and steam engines on a 360° cycle (plan 6.4 heading 6 hands them to D02 and D04; `unsupported` here, 2.6); valve timing, overlap and the angles at which valves open (not in the plan); the inertia of the reciprocating parts in the stroke shape (plan D05-F2 leaves it out; its size here is printed, 5.5-F8); several cylinders (D04); the speed curve inside the cycle, stall and the time-average speed (D03, which D05 consumes for the flywheel size only); engine efficiency, fuel and mean effective pressure (not in the plan or the catalogue row); friction losses other than those already inside the stroke works; clockwise rotation (DD-5).
@@ -190,7 +190,7 @@ D05 owns exactly equation set E15 of plan 4.2 and the four-stroke schedule. The 
 
 ## 3. Teaching content and experiment design
 
-**Learner text (Phase B).** `draft/content.md` holds the manuscript in learner language, block by block under these IDs: D05-intro (3.1); D05-C1 to D05-C7 (3.2); D05-A001 to D05-A003 (3.3); D05-P001 to D05-P011 (3.4); D05-P101 to D05-P108 (3.5); D05-recap (3.7); figure briefs D05-FIG1 to D05-FIG5 with text alternatives. It is a draft and is not reviewed. Its flywheel parts wait on D03's helper (WD-9) and the crank shape on D01 and D02 (WD-8).
+**Learner text (Phase B).** `draft/content.md` holds the manuscript in learner language, block by block under these IDs: D05-intro (3.1); D05-C1 to D05-C7 (3.2); D05-A001 to D05-A003 (3.3); D05-P001 to D05-P012 (3.4); D05-P101 to D05-P108 (3.5); D05-recap (3.7); figure briefs D05-FIG1 to D05-FIG5 with text alternatives. It is a draft and is not reviewed. Its flywheel parts wait on D03's helper (WD-9) and the crank shape on D01 and D02 (WD-8).
 
 ### 3.1 Overview (route `intro`)
 
@@ -222,7 +222,7 @@ Task contract (each activity): starts from its own valid paused preset; one hand
 
 ### 3.4 Solved problems (route `solve`)
 
-One worked and one practice case per objective and per method (master L1; O3 and O4 have two methods each). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). Angles in degrees in the wording, radians in every area.
+One worked and one practice case per objective and per method (master L2; O3 and O4 have two methods each). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). Angles in degrees in the wording, radians in every area.
 
 | ID | Kind | Objective | Case | Fixture |
 |---|---|---|---|---|
@@ -237,6 +237,7 @@ One worked and one practice case per objective and per method (master L1; O3 and
 | D05-P009 | practice | O4 | Fluctuation and flywheel, new cycle | F10, F13 |
 | D05-P010 | worked | O4 | A 720° diagram given as areas | F14 |
 | D05-P011 | practice | O4 | A 720° diagram given as areas, new scales | F15 |
+| D05-P012 | practice | O3 | A cycle that does not pay, new case | F5m |
 
 **D05-P001 (worked, O1).** A single-cylinder four-stroke engine has an 80 mm stroke. Treat the gas load as steady in each stroke: 375 N away from the shaft in suction, and 2750 N, 13125 N and 625 N toward the shaft in compression, expansion and exhaust. Find the work done on the crank in each stroke, with its sign.
 1. In suction and expansion the piston moves toward the shaft; in compression and exhaust it moves away.
@@ -290,6 +291,8 @@ Check: D02's exact integration gives the same 870.870536 J (d05:L33).
 Check: with the angle scale left in degrees the "energy" would be 258000, which is not a work (d05:L321).
 
 **D05-P011 (practice, O4).** 1 mm = 40 N·m, 1 mm = 5°; mean line 180 N·m; areas +90, −150, +720, −480, −180 mm²; 1500 rev/min; 2 % in total. Answer: totals 0, +90, −60, +660, +180, 0; ΔE = 720 mm² = 2513.274 J; power 28274 W; I = 5.093 kg·m² (d05:L325 to L335). Hints: (1) start the total at 0; (2) one mm² is 3.490659 J (d05:L328); (3) work per cycle is the mean torque times 4π.
+
+**D05-P012 (practice, O3; added in revision 0.3, 5.5-F22).** Expansion 180 J against losses of 30, 220 and 50 J (an engine turned with no fuel), 1500 rev/min. Answer: net −120 J; mean torque −9.549 N·m; power −1500 W; the motor supplies 1500 W (d05:L197, L198, L200, L207). Hints: (1) keep the signs; (2) a cycle is two turns; (3) a negative power goes into the engine.
 
 ### 3.5 Assessment (route `assessment`)
 
@@ -396,7 +399,7 @@ Model tests compare at rtol 1e-9 on the natural scale (the net work, the power o
 
 **Not executed:** any application model, unit, content, browser, accessibility or export test (none exists); `npm ci`, `npm test` and builds (not run, by instruction); the chapter script (not re-run; its committed output was read). No independent review of the script (FD-14). D03's specification was not read at revision 0.2 (it has been since: 5.5-F10).
 
-**Executed for Phase B** (24 December 2026, `py -3.11 -B`): `reference/d05_reference.py --check` (output file identical); `reference/make_fixtures.py`, then `--check` (match) and a second generation with the same SHA-256; a count over `draft/content.md` of 63 numbers in answer tables and 11 in slip tables, all found in the two reference outputs (d05 and ch). Nothing else was run.
+**Executed for Phase B** (24 December 2026, `py -3.11 -B`): `reference/d05_reference.py --check` (output file identical); `reference/make_fixtures.py`, then `--check` (match) and a second generation with the same SHA-256; a count over `draft/content.md` of 67 numbers in answer tables and 11 in slip tables, all found in the two reference outputs (d05 and ch). Nothing else was run.
 
 **Property tests (for T2):** W_net = T_m × 4π; P = T_m ω = W_net N/120; P changes sign with W_net and doubles with N; ΔE and the crossings do not change with N; scaling every stroke work scales W_net, T_m, P and ΔE by the same factor; the triangle and steady-load shapes give the same stroke works and W_net; E(0) = E(4π) = 0; with T_m > 0 and the three other works not positive, ΔE = W_e (1 − T_m/T_peak)²; adding the same work to compression and taking it from exhaust leaves W_net unchanged; a 360° request is always `unsupported`.
 
@@ -410,7 +413,7 @@ Model tests compare at rtol 1e-9 on the natural scale (the net work, the power o
 |---|---|---|---|---|---|
 | O1 | C1, C2, C3 | A001 | P001, P002 | P101, P102 | F1, F2, F9, F16 |
 | O2 | C3, C4 | A001 | P003, P004 | P103, P104 | F1, F1b, F10, F17 |
-| O3 | C5, C7 | A002 | P005, P006, P007 | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
+| O3 | C5, C7 | A002 | P005, P006, P007, P012 | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
 | O4 | C6, C7 | A003 | P008 to P011 | P107, P108 | F1, F1b, F2, F5, F6, F8, F10, F13, F14, F15, F17 |
 
 F7a to F7i check the input rules and F20 the hand-over to D04; neither belongs to one objective.
@@ -446,6 +449,7 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F19 | Plan 7.1 says D05 uses the engine rig for the optional stroke shape; the rig's declared speed is 100 rad/s, the D05 preset 1500 rev/min (157.08 rad/s, d05:L487). Harmless while the reciprocating mass is left out, because the shape then does not depend on speed (5.5-F8, F13) | 2.2 |
 | 5.5-F20 | **What other drafts ask of D05 (revision 0.3 search of `topics/*/SSOT.md` and the chapter plans).** Taken up: D03's offer of the flywheel helper (5.5-F10); D02 5.5-F11, the missing rule for a negative net work (5.5-F4); D04's use of the phase reference (5.5-F11). Already answered: D01 1.2 and 5.5-F22 on the 720° schedule (5.5-F2, F15); D01 2.7 listing D05 under its gas-load equation E1 (5.5-F17: not needed, so no edge is adopted). Nothing else asks anything of D05. The requests to D01 and D02 (5.5-F2, F3) stand unchanged until those topics provide them | 2.3, 2.7 |
 | 5.5-F21 | Revision 0.2 asks model tests to compare crossing angles at 1e-9 rad (5.1), but the reference prints them to 0.0001°, so its fixtures can hold them only to 8.7e-7 rad. A tighter test needs the reference to print more decimals. Left as it is, so that the committed output is unchanged | 5.1 |
+| 5.5-F22 | Revision 0.2 asked for one worked and one practice case per method (master L2) and named two methods under O3, but the cycle that does not pay (P007) had no practice case. P012 is added from F5m's values, so no reference value changed | 3.4, 5.3 |
 
 ## 6. Implementation and readiness
 
@@ -498,4 +502,4 @@ Faculty items the file relies on with the plan's proposal: FD-2 (extended stop a
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 0.1 section 6.4, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (the explicitly idealised 720° stroke torque schedule; cycle span 4π, signed work integral and P = W × cycles per second; prerequisites D01 and D02, with D03 added for O4; "no measured combustion claims; phase conventions", now DR11, 2.1 and 2.7) and its hand-check as fixture D05-F0, recomputed and correct. Added: `reference/d05_reference.py` and its output.
 
-**Revision 0.3 (24 December 2026):** Phase B on the owner's instruction of 24 December 2026. Added `draft/content.md`, `draft/fixtures.json` and `reference/make_fixtures.py`. Reconciled with the other drafts: D03 offers the flywheel helper (2.3, 5.5-F10); a rule for a negative net work offered to D02 (5.5-F4); D04's use of the phase reference noted (5.5-F11); search recorded (5.5-F20). Added answer tolerances for angles, speeds, the coefficient and cycles per second (3.6) and recorded the printed precision of crossing angles (5.5-F21). No model, equation or reference value changed.
+**Revision 0.3 (24 December 2026):** Phase B on the owner's instruction of 24 December 2026. Added `draft/content.md`, `draft/fixtures.json` and `reference/make_fixtures.py`. Reconciled with the other drafts: D03 offers the flywheel helper (2.3, 5.5-F10); a rule for a negative net work offered to D02 (5.5-F4); D04's use of the phase reference noted (5.5-F11); search recorded (5.5-F20). Added the practice problem P012 for a cycle that does not pay (3.4, 5.5-F22), for which there was none. Added answer tolerances for angles, speeds, the coefficient and cycles per second (3.6) and recorded the printed precision of crossing angles (5.5-F21). No model, equation or reference value changed.
