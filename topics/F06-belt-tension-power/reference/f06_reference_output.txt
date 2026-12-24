@@ -85,10 +85,10 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
     belt's mass ignored: slack side 126.281120019566 N, power 21474.3775996087 W, 15.3846153846154 % too high
   [P004 belts] to carry 40000 W at 20 m/s: rim pull 2000 N; least slack side 395.221941933008 N, tight side 2395.22194193301 N, initial tension 1395.22194193301 N; limit 1200 N: over; one belt carries 18611.1272529942 W; belts needed 2.14925186724328 -> 3
   [P004 speed] best speed 31.6227766016838 m/s (search 31.6227696667769), centrifugal tension there 400 N = Tmax/3; most power 22635.9815164209 W; no power at 54.7722557505166 m/s (bisection 54.7722557505122)
-  F06-P005 (worked, new): preset at 3000 W with the preset initial tension, and slackened to 400 N; crossed
+  F06-P005 (worked, new): preset at 3000 W with the preset initial tension, and slackened to 400 N; then the crossed preset
   [P005 (a)] initial tension 648.055935041954 N, load 3000 W: tight 807.210878133849 N, slack 488.900991950058 N; gripping ratio 1.69528555015678 against the limit 2.38042988988863: holding; wrap needed 1.75950397604257 rad = 100.812151863727 deg of 165.638488437083 deg (march 1.75950397604274 rad); tight side within the limit 900 N
   [P005 (b)] initial tension 400 N, load 3000 W: tight 559.154943091895 N, slack 240.845056908105 N; gripping ratio 2.51752600673459 against the limit 2.38042988988863: slipping; tight side within the limit 900 N
-  [P005 (c) crossed, T0 400] initial tension 400 N at 9.42477796076938 m/s: slips when the power reaches 3532.52777494864 W (2x2 3532.52777494864, march 3532.52777494716); tight 587.406418997497 N, slack 212.593581002503 N
+  [crossed preset, T0 400] initial tension 400 N at 9.42477796076938 m/s: slips when the power reaches 3532.52777494864 W (2x2 3532.52777494864, march 3532.52777494716); tight 587.406418997497 N, slack 212.593581002503 N
   F06-P006 (practice, new): mu 0.35, wrap 170 deg, 0.25 kg/m, 12 m/s, T0 500 N, load 2.5 kW; limit 800 N
   [P006 (a)] initial tension 500 N, load 2500 W: tight 604.166666666667 N, slack 395.833333333333 N; gripping ratio 1.57897174617879 against the limit 2.82489417843751: holding; wrap needed 1.30506811892313 rad = 74.7748951913728 deg of 170 deg (march 1.30506811890372 rad); tight side within the limit 800 N
   [P006 (a) budget] load 2500 W at 12 m/s, limit 800 N: holds for initial tensions from 254.32853741783 N (bisection 254.32853741783) to 695.833333333333 N: feasible
@@ -174,7 +174,7 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
   tension at psi: closed form (A) / Runge-Kutta (C)                              2.78e-15  (A001 60)
   wrap the load needs: ln(ratio)/mu_e (A) / element march (B)                    1.49e-11  (P006 (a))
   slip power for an initial tension: A / 2x2 solve (B)                           8.29e-16  (too slack: slip power)
-  slip power for an initial tension: A / Runge-Kutta + bisection (C)             4.19e-13  (P005 (c) crossed, T0 400)
+  slip power for an initial tension: A / Runge-Kutta + bisection (C)             4.19e-13  (crossed preset, T0 400)
   least tensions for a power: A / 2x2 solve (B)                                  1.45e-16  (P108 belts)
   starter tight side: A / elements (B)                                           4.87e-13  (starter)
 
@@ -249,3 +249,40 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
   170 deg = 2.96705972839036 rad
   202 deg = 3.52556508902855 rad
   3 turns = 6 pi = 18.8495559215388 rad; pi = 3.14159265358979 rad
+
+==== 10. LESSON STEPS, COMMON SLIPS AND REVISION 0.3 CASES
+  one short piece of the preset belt, 1 deg of wrap centred at 90 deg (balance of route B):
+    slack-end tension 614.318436391695 N, tight-end tension 617.380226001745 N; difference 3.06178961004957 N; rim push 10.2058591457617 N; friction limit mu x push 3.0617577437285 N
+    gripping tension at 90 deg 584.758073397819 N; times the angle in radians 0.0174532925199433 = 10.2059537084106 N
+  wrap and ratio: half the preset wrap 82.8192442185417 deg allows 1.54286418387641; twice the preset wrap 331.276976874167 deg allows 5.66644646067521; 2 x 2.38042988988863 = 4.76085977977726
+  preset: ln(limit) = mu theta = 0.867281097376098; m v^2 = 0.35 x 9.42477796076938^2 = 31.0892538634315 N; speed squared 88.8264396098042
+  preset steps: Tmax - Tc = 868.910746136568 N; (Tmax - Tc)/R = 365.022616220476 N; 1 - 1/R = 0.57990781234612; gripping slack side 365.022616220476 N
+  P002: 3 x m = 1.05; Tmax/(3m) = 857.142857142857; Tmax/m = 2571.42857142857; Tmax - Tc at the best speed 600 N
+    V-belt: sin(20 deg) = 0.342020143325669; mu_e theta = 2.53576028868651; (Tmax - Tc)/R = 68.8190174109553 N; power over the flat belt's 1.5878360318963 times
+    (c) belts for 20000 W: flat 4.21138300726652 -> 5 belts; V 2.65227827223257 -> 3 belts
+  V-belt carrying 3000 W at 9.42 m/s: least slack side 58.4683315527522 N, least initial tension 217.623274644648 N
+  P005: rim pull 318.309886183791 N, half of it 159.154943091895 N; (R - 1)/(R + 1): R - 1 = 1.38042988988863, R + 1 = 3.38042988988863; ln(gripping ratio at 3000 W) = 0.527851192812772
+  P003 slips: mu theta = 0.698131700797732; wrap left in degrees e^(0.25 x 160) = 2.3538526683702e+17; Tc as m v = 7.5 N; rim pull 500 N
+    centrifugal tension left out: slack side 495.05248151484 N, tight side 995.05248151484 N, initial tension 745.05248151484 N; R - 1 = 1.00999392724994
+  P004 slips: sin(19 deg) = 0.325568154457157; mu / sin(38 deg) = 0.454795388735168, its ratio 3.28922358145407; mu / cos(19 deg) = 0.296133790732268
+    flat-belt ratio with mu 0.28: 2.08139488312582, its power 10806.701674618 W; mu_e theta = 2.25156630279109; (Tmax - Tc)/R = 109.443637350291 N
+    belts rounded down 2; speed with Tc = Tmax/2 taken 38.7298334620742 m/s; Tmax/(3m) = 1000
+  P006: rim pull 208.333333333333 N, half of it 104.166666666667 N; Tc 36 N; R = 2.82489417843751; ln(gripping ratio) = 0.456773841623096
+    slips: the whole rim pull added and taken: tight 708.333333333333 N, slack 291.666666666667 N; Tc left out of the slip power 5725.31660214345 W
+    slips: best speed with Tc = Tmax/2 40 m/s, power there 10336.0710209507 W; power at 32.659863237109 m/s with the mass left out 16878.7332976647 W
+  P101 (a) gripping tensions 580 N and 280 N; (b) 630 N and 270 N; mu theta 0.837758040957278
+  P103: (Tmax - Tc)/R = 433.408051914803 N; slip: the factor 1 - 1/R left out, power 13650 W
+  P105: gripping tensions 570 N and 270 N; slip: the whole rim pull added and taken: tight 750 N, slack 150 N, gripping ratio 6; slip power without the factor 2: 1663.13971758406 W
+  P106: T_max/(3m) = 800; slips: power at 34.6410161513775 m/s 12250.2965654609 W; with the mass left out at 28.2842712474619 m/s 20004.650522099 W
+  P107: mu_e theta = 1.91362550501789; slips: flat over V-belt 0.283901754502651; effective coefficient over mu 2.92380440016309
+  P108: sin(18 deg) = 0.309016994374947; slips: mu / sin(36 deg) = 0.510390485011224, its power 8463.00254089985 W; flat-belt power 6321.08516116252 W
+  one short piece in a 40 deg V groove: each flank pushes 14.9199679389113 N for a rim push of 10.2058591457617 N
+  [a limit given with an initial tension] preset, limit 900 N, load 3000 W:
+  [T0 648.055935041954 with the limit] initial tension 648.055935041954 N, load 3000 W: tight 807.210878133849 N, slack 488.900991950058 N; gripping ratio 1.69528555015678 against the limit 2.38042988988863: holding; wrap needed 1.75950397604257 rad = 100.812151863727 deg of 165.638488437083 deg (march 1.75950397604274 rad); tight side within the limit 900 N
+  [T0 850 with the limit] initial tension 850 N, load 3000 W: tight 1009.1549430919 N, slack 690.845056908105 N; gripping ratio 1.48246621661354 against the limit 2.38042988988863: holding; wrap needed 1.3123568783702 rad = 75.1925103455762 deg of 165.638488437083 deg (march 1.31235687836578 rad); tight side above the limit 900 N
+  [slack side below Tc: preset, T0 400, load 10000 W] initial tension 400 N, load 10000 W: the slack side would be -130.516476972984 N, not above Tc 31.0892538634315 N: slipping; tensions not reported
+  [ratio entry, F07's cases] no centrifugal tension:
+    band: mu 0.25, wrap 3.92699081698724 rad (225 deg): ratio 2.66911699504154 (elements 2.66911699504114); slack 600 N gives tight 1601.47019702492 N
+    rope: mu 0.258479987089234, 1.5 turns = 9.42477796076938 rad: ratio 11.4285714285714 (elements 11.428571428511); slack 35 N gives tight 400 N
+    rope: mu 0.25, 10 turns = 62.8318530717959 rad: ratio 6635623.99934113 (elements 6635622.18929687, Runge-Kutta 6635623.99932823)
+    band tension at psi 1 rad from a slack side of 600 N: 770.415250012645 N
