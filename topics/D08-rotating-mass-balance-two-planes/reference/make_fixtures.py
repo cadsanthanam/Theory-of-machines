@@ -740,7 +740,7 @@ FIX.append(f.done())
 doc = {
     "topic": "D08",
     "title": "Rotating mass balance: two planes",
-    "ssotRevision": "0.5",
+    "ssotRevision": "0.6",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d08-two-plane-balance",
     "modelVersion": "0.1.0",
@@ -753,6 +753,17 @@ doc = {
     "defaults": "where SSOT 5.1 states no planes, radii, bearings or speed for a case, the preset values of SSOT 2.2 are used",
     "fixtures": FIX,
 }
+# Numbers of the written lesson pages that no fixture holds: section E11 of d08_extra_output.txt, printed in full there.
+WRITTEN_LINE = re.compile(r"^  E11 (\S+) \((.*?)\)\s+(\S.*)$")
+written = {}
+for k, line in enumerate(LINES["d08x"], 1):
+    m = WRITTEN_LINE.match(line)
+    if m:
+        values = [float(v) for v in m.group(3).split(", ")]
+        written[m.group(1)] = {"value": values if len(values) > 1 else values[0], "unit": m.group(2), "source": f"d08x:L{k}"}
+assert written, "section E11 of d08_extra_output.txt is missing"
+doc["written"] = written
+
 ids = [d["id"] for d in FIX]
 assert ids == [f"D08-F{i}" for i in range(42)], ids
 text = json.dumps(doc, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
