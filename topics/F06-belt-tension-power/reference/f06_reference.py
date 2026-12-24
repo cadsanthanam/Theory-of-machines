@@ -16,6 +16,9 @@ It does three things:
      and property cases;
   3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
      as this script, by formatting this script's value with the chapter's format.
+Section 10 of the output adds the intermediate steps and common-slip values of the lesson manuscript and the cases added
+in SSOT revision 0.3 (the number of belts of P002, a limit given with an initial tension, the ratio entry for F07).
+Section 11 adds the values of the audit repair of 24 December 2026.
 
 Tensions T1 (tight side) and T2 (slack side) are the tensions actually in the belt (plan rule FB3);
 the gripping tension is T - Tc with Tc = m v^2.
@@ -301,10 +304,14 @@ def load_case(tag, mu, theta, m, v, T0, Pd, groove=None, Tmax=None):
     Tc = m * v * v
     pull = Pd / v
     T1, T2 = T0 + pull / 2, T0 - pull / 2
-    if T2 <= Tc:
+    if T0 <= Tc:
         P("  [%s] initial tension %s N, load %s W: slack side %s N not above Tc %s N: no grip"
           % (tag, F(T0), F(Pd), F(T2), F(Tc)))
         return None
+    if T2 <= Tc:
+        P("  [%s] initial tension %s N, load %s W: the slack side would be %s N, not above Tc %s N: slipping; "
+          "tensions not reported" % (tag, F(T0), F(Pd), F(T2), F(Tc)))
+        return "slipping"
     ratio = (T1 - Tc) / (T2 - Tc)
     st = a_state(ratio, R)
     need = math.log(ratio) / me if ratio >= 1 else 0.0
@@ -358,6 +365,169 @@ def budget_case(tag, mu, theta, m, v, Pd, Tmax, groove=None):
     P("  [%s] load %s W at %s m/s, limit %s N: holds for initial tensions from %s N (bisection %s) to %s N: %s"
       % (tag, F(Pd), F(v), F(Tmax), F(lo), F(loB), F(hi), "feasible" if lo <= hi * (1 + 1e-12) else "no initial tension works"))
     return lo, hi
+
+
+def lesson_section(pre, vbelt):
+    """Section 10: values the lesson and the revision 0.3 fixtures need that sections 1 to 9 do not print."""
+    TH, V = 2.89093699125366, 9.42477796076938
+    mu, m, Tmax = 0.30, 0.35, 900.0
+    Tc = m * V * V
+    R = a_ratio(mu, TH)
+    tens = lambda psi: Tc + (pre["T2"] - Tc) * math.exp(mu * psi)
+    head("10. LESSON STEPS, COMMON SLIPS AND REVISION 0.3 CASES")
+    P("  one short piece of the preset belt, 1 deg of wrap centred at 90 deg (balance of route B):")
+    Ta, Tb = tens(89.5 * DEG), tens(90.5 * DEG)
+    dN = (Ta + Tb - 2 * m * V * V) * math.sin(0.5 * DEG)
+    P("    slack-end tension %s N, tight-end tension %s N; difference %s N; rim push %s N; friction limit mu x push %s N"
+      % (F(Ta), F(Tb), F(Tb - Ta), F(dN), F(mu * dN)))
+    P("    gripping tension at 90 deg %s N; times the angle in radians %s = %s N"
+      % (F(tens(90 * DEG) - Tc), F(DEG), F((tens(90 * DEG) - Tc) * DEG)))
+    half = a_ratio(mu, TH / 2)
+    P("  wrap and ratio: half the preset wrap %s deg allows %s; twice the preset wrap %s deg allows %s; 2 x %s = %s"
+      % (F(TH / 2 / DEG), F(half), F(2 * TH / DEG), F(a_ratio(mu, 2 * TH)), F(R), F(2 * R)))
+    P("  preset: ln(limit) = mu theta = %s; m v^2 = %s x %s^2 = %s N; speed squared %s"
+      % (F(mu * TH), F(m), F(V), F(Tc), F(V * V)))
+    P("  preset steps: Tmax - Tc = %s N; (Tmax - Tc)/R = %s N; 1 - 1/R = %s; gripping slack side %s N"
+      % (F(Tmax - Tc), F((Tmax - Tc) / R), F(1 - 1 / R), F(pre["T2"] - Tc)))
+    P("  P002: 3 x m = %s; Tmax/(3m) = %s; Tmax/m = %s; Tmax - Tc at the best speed %s N"
+      % (F(3 * m), F(Tmax / (3 * m)), F(Tmax / m), F(Tmax - Tmax / 3)))
+    P("    V-belt: sin(20 deg) = %s; mu_e theta = %s; (Tmax - Tc)/R = %s N; power over the flat belt's %s times"
+      % (F(math.sin(20 * DEG)), F(vbelt["R"] and mu_eff(mu, 40.0) * TH), F((Tmax - Tc) / vbelt["R"]),
+         F(vbelt["P"] / pre["P"])))
+    P("    (c) belts for 20000 W: flat %s -> %d belts; V %s -> %d belts"
+      % (F(20000 / pre["P"]), math.ceil(20000 / pre["P"]), F(20000 / vbelt["P"]), math.ceil(20000 / vbelt["P"])))
+    lo3, _, t3 = a_least(mu_eff(mu, 40.0), TH, m, V, 3000.0)
+    P("  V-belt carrying 3000 W at 9.42 m/s: least slack side %s N, least initial tension %s N" % (F(lo3), F(t3)))
+    pull = 3000.0 / V
+    P("  P005: rim pull %s N, half of it %s N; (R - 1)/(R + 1): R - 1 = %s, R + 1 = %s; ln(gripping ratio at 3000 W) = %s"
+      % (F(pull), F(pull / 2), F(R - 1), F(R + 1), F(math.log((pre["T0"] + pull / 2 - Tc) / (pre["T0"] - pull / 2 - Tc)))))
+
+    # F06-P003 and its slips
+    R3, Tc3, pl = a_ratio(0.25, 160 * DEG), 0.5 * 15.0 ** 2, 7500.0 / 15.0
+    nT2 = pl / (R3 - 1)
+    P("  P003 slips: mu theta = %s; wrap left in degrees e^(0.25 x 160) = %s; Tc as m v = %s N; rim pull %s N"
+      % (F(0.25 * 160 * DEG), F(math.exp(0.25 * 160)), F(0.5 * 15.0), F(pl)))
+    P("    centrifugal tension left out: slack side %s N, tight side %s N, initial tension %s N; R - 1 = %s"
+      % (F(nT2), F(nT2 + pl), F(nT2 + pl / 2), F(R3 - 1)))
+
+    # F06-P004 and its slips
+    th4, me4 = 150 * DEG, mu_eff(0.28, 38.0)
+    R4, Tc4 = a_ratio(me4, th4), 0.4 * 400
+    wr = 0.28 / math.sin(38 * DEG)
+    P("  P004 slips: sin(19 deg) = %s; mu / sin(38 deg) = %s, its ratio %s; mu / cos(19 deg) = %s"
+      % (F(math.sin(19 * DEG)), F(wr), F(a_ratio(wr, th4)), F(0.28 / math.cos(19 * DEG))))
+    P("    flat-belt ratio with mu 0.28: %s, its power %s W; mu_e theta = %s; (Tmax - Tc)/R = %s N"
+      % (F(a_ratio(0.28, th4)), F(a_power_at(0.28, th4, 0.4, 20.0, 1200.0)), F(me4 * th4), F((1200 - Tc4) / R4)))
+    P("    belts rounded down %d; speed with Tc = Tmax/2 taken %s m/s; Tmax/(3m) = %s"
+      % (int(40000.0 / a_power_at(me4, th4, 0.4, 20.0, 1200.0)), F(math.sqrt(1200 / (2 * 0.4))), F(1200 / 1.2)))
+
+    # F06-P006 and its slips
+    th6, R6 = 170 * DEG, a_ratio(0.35, 170 * DEG)
+    pl6, Tc6 = 2500.0 / 12.0, 0.25 * 144.0
+    P("  P006: rim pull %s N, half of it %s N; Tc %s N; R = %s; ln(gripping ratio) = %s"
+      % (F(pl6), F(pl6 / 2), F(Tc6), F(R6),
+         F(math.log((500 + pl6 / 2 - Tc6) / (500 - pl6 / 2 - Tc6)))))
+    P("    slips: the whole rim pull added and taken: tight %s N, slack %s N; Tc left out of the slip power %s W"
+      % (F(500 + pl6), F(500 - pl6), F(a_slip_power(0.35, th6, 0.0, 12.0, 500.0)[0])))
+    vh = math.sqrt(800 / (2 * 0.25))
+    P("    slips: best speed with Tc = Tmax/2 %s m/s, power there %s W; power at %s m/s with the mass left out %s W"
+      % (F(vh), F(a_power_at(0.35, th6, 0.25, vh, 800.0)), F(math.sqrt(800 / 0.75)),
+         F(a_power_at(0.35, th6, 0.0, math.sqrt(800 / 0.75), 800.0))))
+
+    # assessment slips
+    P("  P101 (a) gripping tensions %s N and %s N; (b) %s N and %s N; mu theta %s"
+      % (F(580.0), F(280.0), F(630.0), F(270.0), F(0.3 * 160 * DEG)))
+    R103 = a_ratio(0.25, 170 * DEG)
+    P("  P103: (Tmax - Tc)/R = %s N; slip: the factor 1 - 1/R left out, power %s W"
+      % (F((1000 - 90) / R103), F((1000 - 90) * 15.0)))
+    P("  P105: gripping tensions %s N and %s N; slip: the whole rim pull added and taken: tight %s N, slack %s N, "
+      "gripping ratio %s; slip power without the factor 2: %s W"
+      % (F(570.0), F(270.0), F(750.0), F(150.0), F((750 - 30) / (150 - 30)),
+         F(a_slip_power(0.3, 160 * DEG, 0.30, 10.0, 450.0)[0] / 2)))
+    vh6 = math.sqrt(1200 / (2 * 0.5))
+    vb6 = math.sqrt(1200 / 1.5)
+    P("  P106: T_max/(3m) = %s; slips: power at %s m/s %s W; with the mass left out at %s m/s %s W"
+      % (F(1200 / 1.5), F(vh6), F(a_power_at(0.3, 170 * DEG, 0.5, vh6, 1200.0)), F(vb6),
+         F(a_power_at(0.3, 170 * DEG, 0.0, vb6, 1200.0))))
+    me7 = mu_eff(0.25, 40.0)
+    P("  P107: mu_e theta = %s; slips: flat over V-belt %s; effective coefficient over mu %s"
+      % (F(me7 * 150 * DEG), F(a_ratio(0.25, 150 * DEG) / a_ratio(me7, 150 * DEG)), F(me7 / 0.25)))
+    w8 = 0.30 / math.sin(36 * DEG)
+    P("  P108: sin(18 deg) = %s; slips: mu / sin(36 deg) = %s, its power %s W; flat-belt power %s W"
+      % (F(math.sin(18 * DEG)), F(w8), F(a_power_at(w8, 160 * DEG, 0.25, 18.0, 700.0)),
+         F(a_power_at(0.30, 160 * DEG, 0.25, 18.0, 700.0))))
+    nf = 0.3 / math.sin(20 * DEG)
+    P("  one short piece in a 40 deg V groove: each flank pushes %s N for a rim push of %s N" %
+      (F(dN / (2 * math.sin(20 * DEG))), F(dN)))
+
+    # revision 0.3 cases
+    P("  [a limit given with an initial tension] preset, limit 900 N, load 3000 W:")
+    for T0 in (pre["T0"], 850.0):
+        load_case("T0 %s with the limit" % F(T0), 0.30, TH, 0.35, V, T0, 3000.0, Tmax=900.0)
+    load_case("slack side below Tc: preset, T0 400, load 10000 W", 0.30, TH, 0.35, V, 400.0, 10000.0)
+    P("  [ratio entry, F07's cases] no centrifugal tension:")
+    band = a_ratio(0.25, 225 * DEG)
+    P("    band: mu 0.25, wrap %s rad (225 deg): ratio %s (elements %s); slack 600 N gives tight %s N"
+      % (F(225 * DEG), F(band), F(b_ratio(0.25, 225 * DEG)), F(600 * band)))
+    mur = math.log(400 / 35) / (3 * PI)
+    rope = a_ratio(mur, 3 * PI)
+    P("    rope: mu %s, 1.5 turns = %s rad: ratio %s (elements %s); slack 35 N gives tight %s N"
+      % (F(mur), F(3 * PI), F(rope), F(b_ratio(mur, 3 * PI)), F(35 * rope)))
+    ten = a_ratio(0.25, 20 * PI)
+    P("    rope: mu 0.25, 10 turns = %s rad: ratio %s (elements %s, Runge-Kutta %s)"
+      % (F(20 * PI), F(ten), F(b_ratio(0.25, 20 * PI)), F(c_march(0.25, 20 * PI, 0, 0, 1.0, 8000))))
+    P("    band tension at psi %s rad from a slack side of 600 N: %s N" % (F(1.0), F(600 * a_ratio(0.25, 1.0))))
+
+
+def audit_section(pre):
+    """Section 11: values added by the audit repair of 24 December 2026 (tight side, pair and range teaching, P005
+    working, P006 (d), P105 (c), re-tensioning behind the best speed, the forces on the short piece)."""
+    TH, V = 2.89093699125366, 9.42477796076938
+    mu, m, Tmax = 0.30, 0.35, 900.0
+    Tc = m * V * V
+    R = a_ratio(mu, TH)
+    head("11. AUDIT REPAIR (24 December 2026): TEACHING EXAMPLES, NEW PARTS AND THEIR SLIPS")
+    P("  a pair of tensions on the preset drive (the example of the lesson):")
+    pair_case("teaching pair 900 and 500", mu, TH, m, V, 900.0, 500.0)
+    pair_case("teaching pair 900 and 300", mu, TH, m, V, 900.0, 300.0)
+    half3 = 3000.0 / V / 2
+    lo3 = Tc + half3 * (R + 1) / (R - 1)
+    agree("least tensions for a power: A / 2x2 solve (B)", "range expression, 3000 W", lo3,
+          a_least(mu, TH, m, V, 3000.0)[2])
+    P("  range of initial tension, preset at 3000 W: half the rim pull %s N; (R + 1)/(R - 1) = %s; least T0 = Tc + that "
+      "half x (R + 1)/(R - 1) = %s N; most T0 = %s N" % (F(half3), F((R + 1) / (R - 1)), F(lo3), F(900.0 - half3)))
+    print_R = a_ratio(mu, TH)
+    pt = pre["T0"] + half3
+    ps = pre["T0"] - half3
+    P("  P005 working: gripping tensions %s N and %s N; least slack side %s N, tight side %s N; limiting ratio %s"
+      % (F(pt - Tc), F(ps - Tc), F(a_least(mu, TH, m, V, 3000.0)[0]), F(a_least(mu, TH, m, V, 3000.0)[1]), F(print_R)))
+    vb = math.sqrt(Tmax / (3 * m))
+    at_vb = a_limit(mu, TH, m, vb, Tmax)
+    P("  re-tensioning with the tight side held at 900 N: initial tension %s N at %s m/s and %s N at %s m/s"
+      % (F(pre["T0"]), F(V), F(at_vb["T0"]), F(vb)))
+    Ta = Tc + (pre["T2"] - Tc) * math.exp(mu * 89.5 * DEG)
+    Tb = Tc + (pre["T2"] - Tc) * math.exp(mu * 90.5 * DEG)
+    inward = (Ta + Tb) * math.sin(0.5 * DEG)
+    along = (Tb - Ta) * math.cos(0.5 * DEG)
+    push = (Ta + Tb - 2 * Tc) * math.sin(0.5 * DEG)
+    P("  the two end pulls on the short piece added together: inwards %s N, towards the tight end %s N; the push is "
+      "%s N; inwards less the push %s N = 2 m v^2 sin(half the angle) %s N" % (F(inward), F(along), F(push), F(inward - push),
+                                                                     F(2 * Tc * math.sin(0.5 * DEG))))
+    # F06-P006 (d): the slips of its two new fields
+    R6 = a_ratio(0.35, 170 * DEG)
+    pl6 = 2500.0 / 12.0
+    T2n = pl6 / (R6 - 1)
+    P("  P006 (d) slips: R - 1 = %s; least initial tension with Tc left out %s N; most with the whole rim pull taken "
+      "from the limit %s N" % (F(R6 - 1), F(T2n + pl6 / 2), F(800.0 - pl6)))
+    # F06-P105 (c)
+    budget_case("P105 (c)", 0.30, 160 * DEG, 0.30, 10.0, 3000.0, 700.0)
+    R5 = a_ratio(0.3, 160 * DEG)
+    T2m = 300.0 / (R5 - 1)
+    P("  P105 (c): R - 1 = %s; half the rim pull %s N; least slack side %s N, tight side %s N; slips: least with Tc "
+      "left out %s N; most with the whole rim pull taken from the limit %s N"
+      % (F(R5 - 1), F(150.0), F(30.0 + T2m), F(330.0 + T2m), F(T2m + 150.0), F(700.0 - 300.0)))
+    P("  P103 working: (Tmax - Tc)/R = %s N with R = %s" % (F(910.0 / a_ratio(0.25, 170 * DEG)),
+                                                           F(a_ratio(0.25, 170 * DEG))))
 
 
 def check_chapter(lines, rows):
@@ -431,10 +601,10 @@ if __name__ == "__main__":
     p4 = limit_case("P004", 0.28, 150 * DEG, 0.40, 20.0, 1200.0, groove=38.0)
     least_case("P004 belts", 0.28, 150 * DEG, 0.40, 20.0, 40000.0, groove=38.0, Tmax=1200.0)
     speed_case("P004 speed", 0.28, 150 * DEG, 0.40, 1200.0, groove=38.0)
-    P("  F06-P005 (worked, new): preset at 3000 W with the preset initial tension, and slackened to 400 N; crossed")
+    P("  F06-P005 (worked, new): preset at 3000 W with the preset initial tension, and slackened to 400 N; then the crossed preset")
     load_case("P005 (a)", 0.30, TH, 0.35, V, T0p, 3000.0, Tmax=900.0)
     load_case("P005 (b)", 0.30, TH, 0.35, V, 400.0, 3000.0, Tmax=900.0)
-    slip_case("P005 (c) crossed, T0 400", 0.30, THX, 0.35, V, 400.0)
+    slip_case("crossed preset, T0 400", 0.30, THX, 0.35, V, 400.0)
     P("  F06-P006 (practice, new): mu 0.35, wrap 170 deg, 0.25 kg/m, 12 m/s, T0 500 N, load 2.5 kW; limit 800 N")
     load_case("P006 (a)", 0.35, 170 * DEG, 0.25, 12.0, 500.0, 2500.0, Tmax=800.0)
     budget_case("P006 (a) budget", 0.35, 170 * DEG, 0.25, 12.0, 2500.0, 800.0)
@@ -608,5 +778,7 @@ if __name__ == "__main__":
     for d in (36, 38, 40, 150, 158, 160, 165, 170, 202):
         P("  %s deg = %s rad" % (F(float(d)), F(d * DEG)))
     P("  3 turns = 6 pi = %s rad; pi = %s rad" % (F(6 * PI), F(PI)))
+    lesson_section(pre, vbelt)
+    audit_section(pre)
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

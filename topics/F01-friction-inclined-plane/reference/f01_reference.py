@@ -5,7 +5,7 @@ Pure Python standard library. Nothing here imports or copies the application's c
 here imports the chapter reference script (chapters/CH05-friction-drives/reference/ch05_reference.py).
 It is a second, separate implementation written for topics/F01-friction-inclined-plane/SSOT.md.
 
-It does three things:
+It does three things (sections 1 to 8), and since SSOT revision 0.3 two more (sections 9 and 10):
   1. prints every F01 fixture value at full double precision (the chapter output prints three or
      four decimals, too few for the 1e-9 relative fixture tolerance of the SSOT);
   2. computes the numbers the chapter output does not hold: the Experiment sweeps, the new solved
@@ -13,7 +13,12 @@ It does three things:
      the six assessment items F01-P101 to F01-P106 with the values of their common slips, and the
      boundary, singular, infeasible and invalid cases;
   3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
-     as this script, by formatting this script's value with the chapter's format.
+     as this script, by formatting this script's value with the chapter's format;
+  4. prints the efforts and the no-push state per unit weight, the candidate entry of SSOT 2.7 for F02
+     (section 9, fixture F01-F41);
+  5. prints the intermediate and slip values that draft/content.md shows a learner (section 10);
+  6. prints the values added by the audit repair of 24 December 2026 (section 11).
+Sections 9 to 11 are appended after section 8, so the line numbers of sections 1 to 8 are unchanged.
 
 Routes (no route shares a formula with another for the same quantity):
   A  scalar equations on the plane's own axes, efforts by the friction-angle closed forms
@@ -149,6 +154,24 @@ def a_horizontal(W, al, mus):
     up = W * math.tan(al + ph) if al + ph < math.pi / 2 - 1e-12 else None
     dn = W * math.tan(al - ph)
     return up, dn
+
+
+def a_per_weight(al, mus, th):
+    """Added in SSOT revision 0.3 (2.7): the efforts of route A per unit weight (W = 1) and the
+    no-push state on slope al, classified with the band of SSOT 2.6 for W = 1 and F = 0."""
+    need, N = math.sin(al), math.cos(al)
+    lim = mus * N
+    if abs(need) <= BAND:
+        st = "held (no friction needed)"
+    elif abs(need) < lim - BAND:
+        st = "held"
+    elif abs(need) <= lim + BAND:
+        st = "impending-down"
+    else:
+        st = "sliding-down"
+    hu, hd = a_horizontal(1.0, al, mus)
+    return {"up": a_up(1.0, al, mus, th), "down": a_down(1.0, al, mus, th), "hu": hu, "hd": hd,
+            "least": a_least(1.0, al, mus), "state": st}
 
 
 def a_slide(a, L):
@@ -768,4 +791,87 @@ if __name__ == "__main__":
     ]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+
+    # -----------------------------------------------------------------------------------------
+    # Added in SSOT revision 0.3. Sections 1 to 8 above are unchanged, so every earlier line
+    # citation still holds.
+    head("9. PER UNIT WEIGHT (SSOT 2.7, the candidate entry offered to F02; fixture F01-F41)")
+    P("    every force of sections 1 to 6 is W times a function of alpha, mu_s and theta; here W = 1")
+    lam = math.atan(0.006 / (math.pi * 0.027))
+    for tag, al, mu_ in (("F02 preset thread: lead angle atan(6 mm / (pi x 27 mm))", lam, 0.15),
+                         ("preset crate: 20 deg, mu_s 0.30", 20 * DEG, 0.30)):
+        r = a_per_weight(al, mu_, -al)
+        bu, _ = b_effort(1.0, al, mu_, -al, +1)
+        bd, _ = b_effort(1.0, al, mu_, -al, -1)
+        P("  [%s] alpha=%s deg (%s rad), mu_s=%s, phi=%s deg" % (tag, F(al / DEG), F(al), F(mu_), F(math.atan(mu_) / DEG)))
+        P("    horizontal start up F_hu/W=%s (route B %s); horizontal limit down F_hd/W=%s (route B %s)"
+          % (F(r["hu"]), F(bu), F(r["hd"]), F(bd)))
+        P("    along the line theta=-alpha: F_u/W=%s (%s), F_d/W=%s (%s); least F_min/W=%s (%s)"
+          % (F(r["up"][0]), r["up"][2], F(r["down"][0]), r["down"][2], F(r["least"][0]), r["least"][3]))
+        P("    no push: %s" % r["state"])
+    r = a_per_weight(lam, 0.15, -lam)
+    P("    F02 preset, times W d_m/2 = 108 N.m: raise %s N.m; limit down (signed) %s N.m"
+      % (F(108.0 * r["hu"]), F(108.0 * r["hd"])))
+    W = 40.0 * G
+    up, dn = a_horizontal(W, 20 * DEG, 0.30)
+    r = a_per_weight(20 * DEG, 0.30, -20 * DEG)
+    P("    preset crate, W times the ratios minus section 1: %s N, %s N"
+      % (F(W * r["hu"] - up), F(W * r["hd"] - dn)))
+    for tag, al, mu_ in (("level, mu_s 0.15", 0.0, 0.15), ("at the friction angle atan 0.15", math.atan(0.15), 0.15),
+                         ("30 deg, mu_s 0.15", 30 * DEG, 0.15), ("60 deg, mu_s 1.5", 60 * DEG, 1.5)):
+        r = a_per_weight(al, mu_, -al)
+        P("  [%s] no push: %s; F_hu/W%s; F_hd/W=%s"
+          % (tag, r["state"], ("=" + F(r["hu"])) if r["hu"] is not None else " singular", F(r["hd"])))
+
+    # -----------------------------------------------------------------------------------------
+    head("10. INTERMEDIATE AND SLIP VALUES READ IN draft/content.md (SSOT 3.2 to 3.5)")
+    W, a20, ph = 40.0 * G, 20 * DEG, math.atan(0.30)
+    P("    P001: alpha+phi_s=%s deg; sin(alpha+phi_s)=%s; cos(phi_s)=%s; net force down the slope W sin - mu_k N=%s N"
+      % (F((a20 + ph) / DEG), F(math.sin(a20 + ph)), F(math.cos(ph)), F(W * math.sin(a20) - 0.25 * W * math.cos(a20))))
+    P("    A003 friction at its limit mu_s N_u: " + "; ".join(
+        "%d deg %s N" % (i, F(0.30 * a_up(W, a20, 0.30, i * DEG)[1])) for i in (0, 10, 16, 17, 18, 25, 30, 40, 50)))
+    w2, a12, ph2 = 60.0 * G, 12 * DEG, math.atan(0.25)
+    fu2 = a_up(w2, a12, 0.25, 25 * DEG)[0]
+    fm2 = a_least(w2, a12, 0.25)[0]
+    P("    P002: F_u sin 25 deg=%s N; alpha+phi=%s deg; tan(alpha+phi)=%s; rope minus least %s N; horizontal minus least %s N"
+      % (F(fu2 * math.sin(25 * DEG)), F((a12 + ph2) / DEG), F(math.tan(a12 + ph2)), F(fu2 - fm2),
+         F(a_horizontal(w2, a12, 0.25)[0] - fm2)))
+    w4, a35, ph4 = 25.0 * G, 35 * DEG, math.atan(0.40)
+    P("    P004: alpha+phi=%s deg, alpha-phi=%s deg; tan(alpha+phi)=%s, tan(alpha-phi)=%s; slips W(tan alpha + mu)=%s N, W(tan alpha - mu)=%s N"
+      % (F((a35 + ph4) / DEG), F((a35 - ph4) / DEG), F(math.tan(a35 + ph4)), F(math.tan(a35 - ph4)),
+         F(w4 * (math.tan(a35) + 0.40)), F(w4 * (math.tan(a35) - 0.40))))
+    w5, a10 = 15.0 * G, 10 * DEG
+    n5 = w5 * math.cos(a10)
+    P("    P005: W sin + 20=%s N; net force with 90 N=%s N; slips a with mu_s N=%s, with no friction=%s, with friction added=%s m/s2"
+      % (F(w5 * math.sin(a10) + 20.0), F(90.0 - w5 * math.sin(a10) - 0.30 * n5), F((90.0 - w5 * math.sin(a10) - 0.35 * n5) / 15.0),
+         F((90.0 - w5 * math.sin(a10)) / 15.0), F((90.0 - w5 * math.sin(a10) + 0.30 * n5) / 15.0)))
+    w6, ph6 = 35.0 * G, math.atan(0.15)
+    P("    P006: W sin=%s N; F_u sin 30 deg=%s N; alpha+phi=%s deg; 30 deg - phi=%s deg; slip with N = W cos alpha: %s N"
+      % (F(w6 * math.sin(a10)), F(a_up(w6, a10, 0.15, 30 * DEG)[0] * math.sin(30 * DEG)), F((a10 + ph6) / DEG),
+         F(30.0 - ph6 / DEG), F((w6 * math.sin(a10) + 0.15 * w6 * math.cos(a10)) / math.cos(30 * DEG))))
+    P("    P007: 0.62 read as an angle in radians=%s deg; mu_s W=%s N" % (F(0.62 / DEG), F(0.62 * 2.5 * G)))
+    P("    P102: W sin(alpha)=%s N" % F(12.0 * G * math.sin(8 * DEG)))
+    P("    P103: W=%s N; mu_s W cos(alpha)=%s N" % (F(50.0 * G), F(0.20 * 50.0 * G * math.cos(30 * DEG))))
+    ph3 = math.atan(0.30)
+    P("    P104: alpha+phi=%s deg, alpha-phi=%s deg" % (F((25 * DEG + ph3) / DEG), F((25 * DEG - ph3) / DEG)))
+    ph7 = math.atan(0.36)
+    P("    P105: W=%s N; alpha+phi_s=%s deg; sin(alpha+phi_s)=%s" % (F(45.0 * G), F((15 * DEG + ph7) / DEG), F(math.sin(15 * DEG + ph7))))
+
+    # -----------------------------------------------------------------------------------------
+    # Added by the audit repair of 24 December 2026. Sections 1 to 10 are unchanged.
+    head("11. VALUES ADDED BY THE AUDIT REPAIR OF 24 DECEMBER 2026 (draft/content.md, SSOT 3 and 5.1)")
+    W, a20, ph = 40.0 * G, 20 * DEG, math.atan(0.30)
+    P("    C1: preset 20 deg, rope 240 N at 30 deg: N=%s N" % F(W * math.cos(a20) - 240.0 * math.sin(30 * DEG)))
+    state_case("figure 2: 20 deg, rope 100 N at 25 deg", 40.0, 20.0, 0.30, 0.25, 100.0, 25.0)
+    state_case("figure 5 badge: 20 deg, pull straight off 400 N", 40.0, 20.0, 0.30, 0.25, 400.0, 90.0)
+    P("    A003 guess: rope at 15 deg needs %s N (along the ramp %s N); equal to along the ramp again at 2 phi_s=%s deg"
+      % (F(a_up(W, a20, 0.30, 15 * DEG)[0]), F(a_up(W, a20, 0.30, 0.0)[0]), F(2.0 * ph / DEG)))
+    w7, a15, ph7 = 45.0 * G, 15 * DEG, math.atan(0.36)
+    P("    P105 rope at 35 deg: theta - phi_s=%s deg; slip with N = W cos alpha: %s N"
+      % (F(35.0 - ph7 / DEG), F((w7 * math.sin(a15) + 0.36 * w7 * math.cos(a15)) / math.cos(35 * DEG))))
+    state_case("P101 (b) level floor, push 98.1 N", 20.0, 0.0, 0.50, 0.45, 98.1, 0.0)
+    w2 = 60.0 * G
+    ph2r = round(math.atan(0.25) / DEG, 1) * DEG
+    P("    P002 push down the ramp with phi rounded to 0.1 deg: %s N"
+      % F(-w2 * math.sin(12 * DEG - ph2r) / math.cos(ph2r)))
     P("end of output")

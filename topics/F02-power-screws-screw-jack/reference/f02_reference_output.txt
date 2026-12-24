@@ -160,7 +160,7 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
       thread efficiency 0.287819128142348 (work ratio 0.287819128142348)
       one turn raising: work in 250.157105487411 J; load gains 72 J; friction 178.157105487411 J (walk 178.157105487412 J)
       thread torque to lower (lowering sense) 16.5070000358263 N.m (force balance 16.5070000358263, work balance 16.5070000358263); turn it down
-    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> 39.5391559026165 N.m; outside dia as dm -> raise 43.1315515452057 N.m; lower taken as minus raise or as zero
+    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> 39.5391559026165 N.m; outside dia for the radius only -> raise 43.1315515452057 N.m; lower taken as minus raise or as zero
   F02-P104: 20 kN; outside 44 mm, pitch 8 mm, single start; mu 0.11; collar 0.14 on 25 mm; handle 500 mm
   [P104] W=20000 N, outside dia 44 mm, pitch 8 mm, 1 start(s), mu=0.11, collar mu_c=0.14 on friction radius 25 mm, handle 500 mm
       mean dia 40 mm; core dia 36 mm; lead 8 mm; one turn unwrapped: rise 8 mm on a base of 125.663706143592 mm (125.918096561785 mm along the slope)
@@ -369,4 +369,65 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
     chapter output line 75 prints 3.015075   yes
     chapter output line 75 prints 0.995025   yes
     52 of 52 cited values print the same digits in the chapter output
+====================================================================================================
+9. INTERMEDIATE AND SLIP VALUES READ IN draft/content.md (SSOT 3.2 to 3.5)
+  preset: W dm/2 = 108 N.m; tan(lam)=0.0707355302630646; lam+phi=12.5768736816492 deg; tan(lam+phi)=0.223102723682487; phi-lam=4.48465753824702 deg; tan(phi-lam)=0.0784322774269056
+  FIG4 preset, raising: push 1784.82178945989 N; normal 8105.99638108735 N; friction 1215.8994571631 N
+  FIG4 preset, lowering: push 627.458219415245 N the lowering way; normal 7935.78776489758 N; friction 1190.36816473464 N
+  preset 1 start(s): work in per turn with collar 272.031099484671 J; load gains 48 J; lowering torque size without collar 8.4706859621058 N.m
+  preset 2 start(s): work in per turn with collar 322.712941179278 J; load gains 96 J; lowering torque size without collar 0.901984752256038 N.m
+  preset 3 start(s): work in per turn with collar 374.505644791019 J; load gains 144 J; lowering torque size without collar 6.51105838004414 N.m
+  P002: 2 pi M_c over one turn 120.637157897848 J; collar share of the raising torque 0.443468258321861
+  P003: phi/2=4.26538280497407 deg; sin(phi)=0.148340452930245; tan(2 phi)=0.30690537084399; 1-mu^2=0.9775; pi x 27 mm=84.8230016469244 mm
+  P004: W dm/2=575 N.m; tan(lam)=0.110716482150884; phi=6.84277341263094 deg; lam+phi=13.1606293570545 deg; tan(lam+phi)=0.233823050016113; phi-lam=0.524917468207366 deg; tan(phi-lam)=0.00916179445090108
+  P005: W dm/2=100 N.m; tan(lam)=0.159154943091895; phi=5.71059313749964 deg; lam+phi=14.7536542165373 deg; tan(lam+phi)=0.263346228492819; phi-lam=-3.33246794153805 deg; tan(phi-lam)=-0.0582282123102374
+  P007: W dm/2=43 N.m; tan(lam)=0.222076664779389; phi=6.84277341263094 deg; lam+phi=19.36363351216 deg; tan(lam+phi)=0.351442321411557; phi-lam=-5.67808668689808 deg; tan(phi-lam)=-0.0994270144095046
+  P103: W dm/2=216 N.m; tan(lam)=0.0530516476972985; phi=7.40691212849523 deg; lam+phi=10.4437007819305 deg; tan(lam+phi)=0.184322869851306; phi-lam=4.37012347505991 deg; tan(phi-lam)=0.076421296462159
+  P104: W dm/2=400 N.m; tan(lam)=0.0636619772367581; phi=6.27729848959755 deg; lam+phi=9.91994537732013 deg; tan(lam+phi)=0.174886676716292; phi-lam=2.63465160187498 deg; tan(phi-lam)=0.0460157826355078
+  P105: W dm/2=96 N.m; tan(lam)=0.139260575205408; phi=6.84277341263094 deg; lam+phi=14.7708280847131 deg; tan(lam+phi)=0.263666781727724; phi-lam=-1.08528125945117 deg; tan(phi-lam)=-0.0189439969755479
+  P004 slips: pitch as lead -> lead angle 3.16855949539308 deg, raise 101.505287116937 N.m, lower 36.9237274688261 N.m, efficiency 0.313589464376459
+    outside dia used as mean dia -> lead angle 5.81604115899485 deg, raise 140.377829431668 N.m
+    efficiency as tan(lam)/tan(phi) -> 0.922637351257364; collar left out on the handle -> raise 224.080422932108 N, lower 8.78005301544687 N
+    collar subtracted when lowering -> -69.7319681907319 N.m, -116.219946984553 N on the handle
+  P005 slips: lead divided by mean dia without pi -> lead angle 26.565051177078 deg; tan(phi) + tan(lam) for tan(phi+lam) -> raise 25.9154943091895 N.m
+    mean dia used as radius -> raise 52.6692456985639 N.m, lower -11.6456424620475 N.m; efficiency as tan(lam)/tan(phi) -> 1.59154943091895
+  P006 slips: 45 deg - phi -> 39.2894068625003 deg; 45 deg + phi/2 -> 47.8552965687498 deg; (1 - mu)/2 -> 0.45
+  P007 slips: collar subtracted when lowering -> -11.4753616196087 N.m, -45.9014464784348 N on the handle
+    pitch as lead -> lead angle 4.23363001701251 deg, lower total 9.15949481523331 N.m, raise total 15.6178754096581 N.m, handle lower 36.6379792609332 N, handle raise 62.4715016386325 N
+  P103 slips: outside dia used for both lead angle and radius -> lead angle 2.80357770574704 deg, raise 42.1474750624175 N.m, lower 18.8408992077353 N.m; outside dia for the radius only -> lower 17.8825833721452 N.m
+  P105 slips: pitch as lead -> lower 4.79542358334617 N.m (turn it down), efficiency 0.3641215928184
+  P106 slips: 45 deg - phi -> 40.4260787400991 deg
+====================================================================================================
+10. PER UNIT LOAD, AS CONSUMED FROM F01 (SSOT 2.7; fixture F02-F35)
+  F02's side: tan(lam + phi) is F01's F_hu/W and tan(lam - phi) is F01's F_hd/W (F01 perWeight, alpha = lam)
+    1 start(s): alpha=0.0706179077427033 rad; F_hu/W=0.223102723682487; F_hd/W=-0.0784322774269056; thread self-locking; times W dm/2: raise 24.0950941577086 N.m, lower (lowering sense) 8.4706859621058 N.m
+    2 start(s): alpha=0.140538431112589 rad; F_hu/W=0.297790368411168; F_hd/W=-0.00835171066903738; thread self-locking; times W dm/2: raise 32.1613597884062 N.m, lower (lowering sense) 0.901984752256038 N.m
+    3 start(s): alpha=0.209104643823733 rad; F_hu/W=0.374115042447298; F_hd/W=0.0602875775930013; thread overhauling; times W dm/2: raise 40.4044245843082 N.m, lower (lowering sense) -6.51105838004414 N.m
+    F01 F_hu/W             F_hu/W=0.223102723682487                 F01 output line 386
+    F01 F_hd/W             F_hd/W=-0.0784322774269056               F01 output line 386
+    F01 108 N.m x F_hu/W   raise 24.0950941577086 N.m               F01 output line 393
+    F01 108 N.m x F_hd/W   -8.4706859621058 N.m                     F01 output line 393
+    4 of 4 values print the same digits in the F01 output
+====================================================================================================
+11. AUDIT REPAIR, 24 DECEMBER 2026: LATER PARTS, SLIP VALUES AND THE SWEEP GRID
+  P002 three starts: lam+phi=20.5115791776344 deg; tan(lam+phi)=0.374115042447298; thread torque to raise 40.4044245843082 N.m
+  P004: 2 pi total torque to raise over one turn 1316.00219063463 J; load gains 400 J
+  P007: 2 pi total torque to raise over one turn 140.190555110903 J; load gains 60 J
+  F02-P105 second part: the same screw with a collar mu_c 0.10 on a friction radius of 20 mm
+  [P105 with collar] W=6000 N, outside dia 35.5 mm, pitch 7 mm, 2 start(s), mu=0.12, collar mu_c=0.1 on friction radius 20 mm
+      mean dia 32 mm; core dia 28.5 mm; lead 14 mm; one turn unwrapped: rise 14 mm on a base of 100.530964914873 mm (101.501107908808 mm along the slope)
+      lead angle 7.92805467208211 deg (0.138370657305952 rad); friction angle 6.84277341263094 deg (0.119428926018338 rad)
+      thread on its own, no torque: overhauling (both routes); friction needed 827.577173595665 N of a possible 713.118272597965 N (N=5942.65227164971 N)
+      thread torque to raise 25.3120110458615 N.m (force balance 25.3120110458615, work balance 25.3120110458615); thread force at the mean radius 1582.00069036634 N; N=6160.856881643 N
+      thread efficiency 0.528168828446567 (work ratio 0.528168828446566)
+      one turn raising: work in 159.040055898524 J; load gains 84 J; friction 75.0400558985243 J (walk 75.0400558985247 J)
+      thread torque to lower (lowering sense) -1.8186237096526 N.m (force balance -1.8186237096526, work balance -1.8186237096526); hold it back with 1.8186237096526 N.m
+      collar torque 12 N.m; total to raise 37.3120110458615 N.m; total to lower (lowering sense) 10.1813762903474 N.m; jack as a whole: holds
+      overall efficiency 0.358303260665497 (= thread efficiency x thread torque / total: 0.358303260665497)
+    slips: collar taken with the sign of the thread torque dropped -> 13.8186237096526 N.m; collar left out -> -1.8186237096526 N.m; pitch as lead -> total to lower 16.7954235833462 N.m
+  P004 tan-sum slips: thread raise 132.661977236758 N.m, thread lower 5.33802276324186 N.m, total raise 207.661977236758 N.m, push to raise 346.103295394597 N
+  P103 tan-sum slips: raise 39.5391559026165 N.m, lower 16.6208440973835 N.m
+  P104 tan-sum slips: push to raise 278.929581789406 N, push to lower 177.070418210593 N
+  P105: tan-difference slip, size of 96 x (tan(phi) - tan(lam)) -> 1.84901521971921 N.m; from angles rounded to 0.1 deg (7.9 and 6.8) -> 1.84329416714146 N.m
+  sweep grid of section 5: mu = 0.01 x k for k = 1 to 100; lead angle = 89 deg x j / 400 for j = 1 to 399, stopped where lead angle + friction angle reaches 90 deg
 end of output

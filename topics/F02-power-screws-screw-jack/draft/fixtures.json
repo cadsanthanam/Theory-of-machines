@@ -1,0 +1,3804 @@
+{
+  "topicId": "F02",
+  "ssotRevision": "0.3",
+  "generatedBy": "reference/make_fixtures.py",
+  "referenceOutput": "reference/f02_reference_output.txt",
+  "status": "draft; T0 BLOCKED; not approved",
+  "conventions": {
+    "inputs": "SI; the model's keys of SSOT 2.2 (F02-F35 uses the arguments of F01's perWeight, with loadN and meanDiameterM for the two torques)",
+    "signs": "raising torque in the raising sense; lowering torque in the lowering sense (negative = hold it back); load up positive",
+    "defaults": "W = 8000 N, outside 30 mm, pitch 6 mm, one start, mu 0.15, no collar, handle 0.4 m, let-go unless the inputs say otherwise",
+    "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys",
+    "source": "f02:Ln is line n of the reference output, where the value's %.15g string (degrees for an angle in rad, mm for a length in m) is printed"
+  },
+  "tolerance": {
+    "rule": "each numeric expected entry, sweep point and numeric property carries its own atol and rtol, |actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
+    "exact": "states, statuses and codes"
+  },
+  "fixtures": [
+    {
+      "id": "F02-F0",
+      "purpose": "Starter hand-check kept",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.04314159265358979,
+        "pitchM": 0.006283185307179587,
+        "starts": 1,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.04,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L196"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.04995839572194276,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L197"
+        },
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L198"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 3.0150753768844223,
+          "unit": "N.m",
+          "atol": 2.0000000000000004e-08,
+          "rtol": 1e-09,
+          "source": "f02:L199"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 0.9950248756218909,
+          "unit": "N.m",
+          "atol": 2.0000000000000004e-08,
+          "rtol": 1e-09,
+          "source": "f02:L202"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.3316666666666666,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L200"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "W 1000 N, mean diameter 40 mm, tan(lead angle) 0.05"
+    },
+    {
+      "id": "F02-F1",
+      "purpose": "Ordinary nominal case",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.027,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L7"
+        },
+        {
+          "output": "coreDiameterM",
+          "value": 0.024,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L7"
+        },
+        {
+          "output": "leadM",
+          "value": 0.006,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L7"
+        },
+        {
+          "output": "unwrappedBaseM",
+          "value": 0.08482300164692441,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L7"
+        },
+        {
+          "output": "unwrappedSlopeLengthM",
+          "value": 0.08503494345499467,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L7"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.07061790774270325,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L8"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.14888994760949725,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L8"
+        },
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L9"
+        },
+        {
+          "output": "jackState",
+          "value": "holds",
+          "source": "rule (SSOT 2.4: no collar, self-locking maps to holds)"
+        },
+        {
+          "output": "threadForceRaiseN",
+          "value": 1784.8217894598945,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L10"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 24.095094157708576,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L10"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 8.470685962105804,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L13"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.31705363832192973,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L11"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 60.23773539427144,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L14"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 21.17671490526451,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L14"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset jack, one start, thread only",
+      "properties": [
+        {
+          "property": "level push on the thread when lowering, in the lowering sense",
+          "value": 627.4582194152448,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L376"
+        },
+        {
+          "property": "normal force on the thread, raising",
+          "value": 8105.996381087354,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L375"
+        },
+        {
+          "property": "friction force on the thread, raising",
+          "value": 1215.899457163103,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L375"
+        },
+        {
+          "property": "normal force on the thread, lowering",
+          "value": 7935.7877648975755,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L376"
+        },
+        {
+          "property": "friction force on the thread, lowering",
+          "value": 1190.3681647346364,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L376"
+        }
+      ]
+    },
+    {
+      "id": "F02-F2",
+      "purpose": "Collar addition",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "given",
+        "collarMu": 0.12,
+        "collarFrictionRadiusM": 0.02,
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "collarTorqueNm",
+          "value": 19.2,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L23"
+        },
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 43.295094157708576,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L23"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 27.670685962105804,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L23"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.17645041354069432,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L24"
+        },
+        {
+          "output": "jackState",
+          "value": "holds",
+          "source": "f02:L23"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 108.23773539427144,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L25"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 69.1767149052645,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L25"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset jack with collar"
+    },
+    {
+      "id": "F02-F3",
+      "purpose": "Two starts, close to the holding edge",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 2,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadM",
+          "value": 0.012,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L27"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.1405384311125886,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L28"
+        },
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L29"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 32.16135978840619,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L30"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 0.9019847522560376,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L33"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.4750692954944591,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L31"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "two starts, thread only"
+    },
+    {
+      "id": "F02-F4",
+      "purpose": "Collar, two starts",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 2,
+        "muThread": 0.15,
+        "collar": "given",
+        "collarMu": 0.12,
+        "collarFrictionRadiusM": 0.02,
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 51.36135978840619,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L43"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 20.101984752256037,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L43"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.2974779990204009,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L44"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 128.40339947101546,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L45"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 50.25496188064009,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L45"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "two starts with collar"
+    },
+    {
+      "id": "F02-F5",
+      "purpose": "Overhauling thread; signed lowering torque",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 3,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadM",
+          "value": 0.018000000000000002,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L47"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.20910464382373312,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L48"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L49"
+        },
+        {
+          "output": "jackState",
+          "value": "runs-back",
+          "source": "rule (SSOT 2.4: no collar, overhauling maps to runs-back)"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 40.4044245843082,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L50"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -6.511058380044145,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L53"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.5672228237630609,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L51"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 101.0110614607705,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L54"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": -16.27764595011036,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L54"
+        },
+        {
+          "output": "appliedTorqueNm",
+          "value": 0.0,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "three starts, thread only, let-go",
+      "variants": [
+        {
+          "label": "three starts, thread only, raise",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 3,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "raise"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leadM",
+              "value": 0.018000000000000002,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L47"
+            },
+            {
+              "output": "leadAngleRad",
+              "value": 0.20910464382373312,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L48"
+            },
+            {
+              "output": "threadState",
+              "value": "overhauling",
+              "source": "f02:L49"
+            },
+            {
+              "output": "jackState",
+              "value": "runs-back",
+              "source": "rule (SSOT 2.4: no collar, overhauling maps to runs-back)"
+            },
+            {
+              "output": "threadTorqueRaiseNm",
+              "value": 40.4044245843082,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L50"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": -6.511058380044145,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L53"
+            },
+            {
+              "output": "threadEfficiency",
+              "value": 0.5672228237630609,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L51"
+            },
+            {
+              "output": "handleForceRaiseN",
+              "value": 101.0110614607705,
+              "unit": "N",
+              "atol": 8.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L54"
+            },
+            {
+              "output": "handleForceLowerN",
+              "value": -16.27764595011036,
+              "unit": "N",
+              "atol": 8.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L54"
+            },
+            {
+              "output": "appliedTorqueNm",
+              "value": 40.4044245843082,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L50"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "three starts, thread only, lower",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 3,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "lower"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leadM",
+              "value": 0.018000000000000002,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L47"
+            },
+            {
+              "output": "leadAngleRad",
+              "value": 0.20910464382373312,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L48"
+            },
+            {
+              "output": "threadState",
+              "value": "overhauling",
+              "source": "f02:L49"
+            },
+            {
+              "output": "jackState",
+              "value": "runs-back",
+              "source": "rule (SSOT 2.4: no collar, overhauling maps to runs-back)"
+            },
+            {
+              "output": "threadTorqueRaiseNm",
+              "value": 40.4044245843082,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L50"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": -6.511058380044145,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L53"
+            },
+            {
+              "output": "threadEfficiency",
+              "value": 0.5672228237630609,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L51"
+            },
+            {
+              "output": "handleForceRaiseN",
+              "value": 101.0110614607705,
+              "unit": "N",
+              "atol": 8.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L54"
+            },
+            {
+              "output": "handleForceLowerN",
+              "value": -16.27764595011036,
+              "unit": "N",
+              "atol": 8.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L54"
+            },
+            {
+              "output": "appliedTorqueNm",
+              "value": -6.511058380044145,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L53"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F6",
+      "purpose": "Collar holds an overhauling thread",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 3,
+        "muThread": 0.15,
+        "collar": "given",
+        "collarMu": 0.12,
+        "collarFrictionRadiusM": 0.02,
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "collarTorqueNm",
+          "value": 19.2,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L63"
+        },
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 59.604424584308205,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L63"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 12.688941619955855,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L63"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L58"
+        },
+        {
+          "output": "jackState",
+          "value": "holds",
+          "source": "f02:L63"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.38450688795453175,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L64"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 149.0110614607705,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L65"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 31.72235404988964,
+          "unit": "N",
+          "atol": 8.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L65"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "three starts with collar"
+    },
+    {
+      "id": "F02-F7",
+      "purpose": "Best efficiency; efficiency at the holding edge",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestLeadAngleRad",
+          "value": 0.7109531895926997,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L66"
+        },
+        {
+          "output": "bestEfficiency",
+          "value": 0.7416437737576498,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L66"
+        },
+        {
+          "output": "efficiencyAtHoldingEdge",
+          "value": 0.48875,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L67"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset coefficient 0.15 (any geometry)",
+      "properties": [
+        {
+          "property": "lead that puts the preset mean diameter 27 mm on the holding edge",
+          "value": 12.723450247038661,
+          "unit": "mm",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f02:L85"
+        }
+      ]
+    },
+    {
+      "id": "F02-F8",
+      "purpose": "Activity A001",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadM",
+          "value": 0.006,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L71"
+        },
+        {
+          "output": "unwrappedBaseM",
+          "value": 0.08482300164692441,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L71"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.07061790774270325,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L71"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "1 start(s)",
+      "variants": [
+        {
+          "label": "2 start(s)",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 2,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leadM",
+              "value": 0.012,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L72"
+            },
+            {
+              "output": "unwrappedBaseM",
+              "value": 0.08482300164692441,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L72"
+            },
+            {
+              "output": "leadAngleRad",
+              "value": 0.1405384311125886,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L72"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "3 start(s)",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 3,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leadM",
+              "value": 0.018000000000000002,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L73"
+            },
+            {
+              "output": "unwrappedBaseM",
+              "value": 0.08482300164692441,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L73"
+            },
+            {
+              "output": "leadAngleRad",
+              "value": 0.20910464382373312,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L73"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F9",
+      "purpose": "Activity A002, raising: work balance",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "raise"
+      },
+      "query": [
+        0.0,
+        1.5707963267948966,
+        3.141592653589793,
+        6.283185307179586
+      ],
+      "expected": [
+        {
+          "output": "appliedTorqueNm",
+          "value": 24.095094157708576,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L285"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L286"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L286"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L286"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L286"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 1.5707963267948966,
+          "value": 0.0015,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L76"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 1.5707963267948966,
+          "value": 37.848485396705804,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L76"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 1.5707963267948966,
+          "value": 12.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L76"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 1.5707963267948966,
+          "value": 25.848485396705804,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L76"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 3.141592653589793,
+          "value": 0.003,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L287"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 3.141592653589793,
+          "value": 75.69697079341161,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L287"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 3.141592653589793,
+          "value": 24.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L287"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 3.141592653589793,
+          "value": 51.69697079341161,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L287"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 6.283185307179586,
+          "value": 0.006,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L288"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 6.283185307179586,
+          "value": 151.39394158682322,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L288"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 6.283185307179586,
+          "value": 48.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L288"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 6.283185307179586,
+          "value": 103.39394158682322,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L288"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, raise"
+    },
+    {
+      "id": "F02-F10",
+      "purpose": "Activity A002, lowering",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "lower"
+      },
+      "query": [
+        0.0,
+        3.141592653589793,
+        6.283185307179586
+      ],
+      "expected": [
+        {
+          "output": "appliedTorqueNm",
+          "value": 8.470685962105804,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L289"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L290"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L290"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L290"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 0.0,
+          "value": 0.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L290"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 3.141592653589793,
+          "value": -0.003,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L291"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 3.141592653589793,
+          "value": 26.611444789417785,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L291"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 3.141592653589793,
+          "value": -24.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L291"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 3.141592653589793,
+          "value": 50.61144478941779,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L291"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 6.283185307179586,
+          "value": -0.006,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L292"
+        },
+        {
+          "output": "workInJ",
+          "atPsiRad": 6.283185307179586,
+          "value": 53.22288957883557,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L292"
+        },
+        {
+          "output": "workOnLoadJ",
+          "atPsiRad": 6.283185307179586,
+          "value": -48.0,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L292"
+        },
+        {
+          "output": "frictionWorkJ",
+          "atPsiRad": 6.283185307179586,
+          "value": 101.22288957883558,
+          "unit": "J",
+          "atol": 4.8000000000000006e-08,
+          "rtol": 1e-09,
+          "source": "f02:L292"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, lower"
+    },
+    {
+      "id": "F02-F11",
+      "purpose": "Activity A003",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L83"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "1 start(s), thread only",
+      "variants": [
+        {
+          "label": "2 start(s), thread only",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 2,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "threadState",
+              "value": "self-locking",
+              "source": "f02:L83"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "3 start(s), thread only",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 3,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "threadState",
+              "value": "overhauling",
+              "source": "f02:L83"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "1 start(s), with collar",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": 0.12,
+            "collarFrictionRadiusM": 0.02,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "jackState",
+              "value": "holds",
+              "source": "f02:L84"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "2 start(s), with collar",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 2,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": 0.12,
+            "collarFrictionRadiusM": 0.02,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "jackState",
+              "value": "holds",
+              "source": "f02:L84"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "3 start(s), with collar",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 3,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": 0.12,
+            "collarFrictionRadiusM": 0.02,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "jackState",
+              "value": "holds",
+              "source": "f02:L84"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F12",
+      "purpose": "Practice case P004",
+      "inputs": {
+        "loadN": 25000.0,
+        "outsideDiameterM": 0.05,
+        "pitchM": 0.008,
+        "starts": 2,
+        "muThread": 0.12,
+        "collar": "given",
+        "collarMu": 0.1,
+        "collarFrictionRadiusM": 0.03,
+        "handleLengthM": 0.6,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionAngleRad",
+          "value": 0.11942892601833845,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L95"
+        },
+        {
+          "output": "meanDiameterM",
+          "value": 0.046,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L94"
+        },
+        {
+          "output": "leadM",
+          "value": 0.016,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L94"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.11026738789688725,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L95"
+        },
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L96"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 134.44825375926476,
+          "unit": "N.m",
+          "atol": 5.75e-07,
+          "rtol": 1e-09,
+          "source": "f02:L97"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 5.268031809268123,
+          "unit": "N.m",
+          "atol": 5.75e-07,
+          "rtol": 1e-09,
+          "source": "f02:L100"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.4735054227684324,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L98"
+        },
+        {
+          "output": "collarTorqueNm",
+          "value": 75.0,
+          "unit": "N.m",
+          "atol": 5.75e-07,
+          "rtol": 1e-09,
+          "source": "f02:L101"
+        },
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 209.44825375926476,
+          "unit": "N.m",
+          "atol": 5.75e-07,
+          "rtol": 1e-09,
+          "source": "f02:L101"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 80.26803180926812,
+          "unit": "N.m",
+          "atol": 5.75e-07,
+          "rtol": 1e-09,
+          "source": "f02:L101"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.30395086181969233,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L102"
+        },
+        {
+          "output": "jackState",
+          "value": "holds",
+          "source": "f02:L101"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 349.0804229321079,
+          "unit": "N",
+          "atol": 2.5e-05,
+          "rtol": 1e-09,
+          "source": "f02:L103"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 133.78005301544687,
+          "unit": "N",
+          "atol": 2.5e-05,
+          "rtol": 1e-09,
+          "source": "f02:L103"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004"
+    },
+    {
+      "id": "F02-F13",
+      "purpose": "Practice case P005; outputs depend on mean diameter and lead only",
+      "inputs": {
+        "loadN": 5000.0,
+        "outsideDiameterM": 0.05,
+        "pitchM": 0.02,
+        "starts": 1,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.04,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L106"
+        },
+        {
+          "output": "leadM",
+          "value": 0.02,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L106"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.15783119028815884,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L107"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.09966865249116204,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L107"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L108"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 26.33462284928193,
+          "unit": "N.m",
+          "atol": 1.0000000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L109"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -5.822821231023744,
+          "unit": "N.m",
+          "atol": 1.0000000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L112"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.6043562651448225,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L110"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P005 as outside 50 mm, pitch 20 mm, one start",
+      "variants": [
+        {
+          "label": "P005 as outside 45 mm, pitch 10 mm, two starts",
+          "inputs": {
+            "loadN": 5000.0,
+            "outsideDiameterM": 0.045,
+            "pitchM": 0.01,
+            "starts": 2,
+            "muThread": 0.1,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "meanDiameterM",
+              "value": 0.04,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L114"
+            },
+            {
+              "output": "leadM",
+              "value": 0.02,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L114"
+            },
+            {
+              "output": "leadAngleRad",
+              "value": 0.15783119028815884,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L115"
+            },
+            {
+              "output": "frictionAngleRad",
+              "value": 0.09966865249116204,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L115"
+            },
+            {
+              "output": "threadState",
+              "value": "overhauling",
+              "source": "f02:L116"
+            },
+            {
+              "output": "threadTorqueRaiseNm",
+              "value": 26.33462284928193,
+              "unit": "N.m",
+              "atol": 1.0000000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L117"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": -5.822821231023744,
+              "unit": "N.m",
+              "atol": 1.0000000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L120"
+            },
+            {
+              "output": "threadEfficiency",
+              "value": 0.6043562651448225,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L118"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "the two inputs give identical torques, lead angle, state and efficiency",
+          "source": "rule (SSOT 5.1)"
+        }
+      ]
+    },
+    {
+      "id": "F02-F14",
+      "purpose": "Practice case P006",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestLeadAngleRad",
+          "value": 0.7355638371518672,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L122"
+        },
+        {
+          "output": "bestEfficiency",
+          "value": 0.8190024875775822,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L122"
+        },
+        {
+          "output": "efficiencyAtHoldingEdge",
+          "value": 0.495,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L123"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu 0.10 (any geometry)"
+    },
+    {
+      "id": "F02-F15",
+      "purpose": "Practice case P007",
+      "inputs": {
+        "loadN": 4000.0,
+        "outsideDiameterM": 0.024,
+        "pitchM": 0.005,
+        "starts": 3,
+        "muThread": 0.12,
+        "collar": "given",
+        "collarMu": 0.15,
+        "collarFrictionRadiusM": 0.012,
+        "handleLengthM": 0.25,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.021500000000000002,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L126"
+        },
+        {
+          "output": "leadM",
+          "value": 0.015,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L126"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.2185302339183664,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L127"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L128"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 15.112019820696966,
+          "unit": "N.m",
+          "atol": 4.300000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f02:L129"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -4.275361619608699,
+          "unit": "N.m",
+          "atol": 4.300000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f02:L132"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.6319007451562029,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L130"
+        },
+        {
+          "output": "collarTorqueNm",
+          "value": 7.2,
+          "unit": "N.m",
+          "atol": 4.300000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f02:L133"
+        },
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 22.312019820696968,
+          "unit": "N.m",
+          "atol": 4.300000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f02:L133"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 2.9246383803913014,
+          "unit": "N.m",
+          "atol": 4.300000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f02:L133"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.42798888949783237,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L134"
+        },
+        {
+          "output": "jackState",
+          "value": "holds",
+          "source": "f02:L133"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 89.24807928278787,
+          "unit": "N",
+          "atol": 4.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L135"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 11.698553521565206,
+          "unit": "N",
+          "atol": 4.000000000000001e-06,
+          "rtol": 1e-09,
+          "source": "f02:L135"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P007 with collar",
+      "variants": [
+        {
+          "label": "P007, thread only",
+          "inputs": {
+            "loadN": 4000.0,
+            "outsideDiameterM": 0.024,
+            "pitchM": 0.005,
+            "starts": 3,
+            "muThread": 0.12,
+            "collar": "none",
+            "handleLengthM": 0.25,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "jackState",
+              "value": "runs-back",
+              "source": "rule (SSOT 2.4: no collar, overhauling maps to runs-back)"
+            },
+            {
+              "output": "handleForceRaiseN",
+              "value": 60.448079282787866,
+              "unit": "N",
+              "atol": 4.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L144"
+            },
+            {
+              "output": "handleForceLowerN",
+              "value": -17.101446478434795,
+              "unit": "N",
+              "atol": 4.000000000000001e-06,
+              "rtol": 1e-09,
+              "source": "f02:L144"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F16",
+      "purpose": "Assessment item P101",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.04,
+        "pitchM": 0.004,
+        "starts": 3,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.038,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L148"
+        },
+        {
+          "output": "leadM",
+          "value": 0.012,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L148"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.10018239974054345,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L148"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P101"
+    },
+    {
+      "id": "F02-F17",
+      "purpose": "Assessment item P102",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.03125,
+        "pitchM": 0.0025,
+        "starts": 2,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.03,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L150"
+        },
+        {
+          "output": "leadM",
+          "value": 0.005,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L151"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.053001960689651316,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L151"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P102"
+    },
+    {
+      "id": "F02-F18",
+      "purpose": "Assessment item P103",
+      "inputs": {
+        "loadN": 12000.0,
+        "outsideDiameterM": 0.039,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.13,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.036,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L156"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.05300196068965132,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L157"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.12927500404814307,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L157"
+        },
+        {
+          "output": "threadState",
+          "value": "self-locking",
+          "source": "f02:L158"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 39.813739887882164,
+          "unit": "N.m",
+          "atol": 2.16e-07,
+          "rtol": 1e-09,
+          "source": "f02:L159"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 16.50700003582634,
+          "unit": "N.m",
+          "atol": 2.16e-07,
+          "rtol": 1e-09,
+          "source": "f02:L162"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.28781912814234795,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L160"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P103"
+    },
+    {
+      "id": "F02-F19",
+      "purpose": "Assessment item P104",
+      "inputs": {
+        "loadN": 20000.0,
+        "outsideDiameterM": 0.044,
+        "pitchM": 0.008,
+        "starts": 1,
+        "muThread": 0.11,
+        "collar": "given",
+        "collarMu": 0.14,
+        "collarFrictionRadiusM": 0.025,
+        "handleLengthM": 0.5,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadAngleRad",
+          "value": 0.06357618167828313,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L167"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 69.95467068651674,
+          "unit": "N.m",
+          "atol": 4e-07,
+          "rtol": 1e-09,
+          "source": "f02:L169"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 18.40631305420311,
+          "unit": "N.m",
+          "atol": 4e-07,
+          "rtol": 1e-09,
+          "source": "f02:L172"
+        },
+        {
+          "output": "collarTorqueNm",
+          "value": 70.00000000000001,
+          "unit": "N.m",
+          "atol": 4e-07,
+          "rtol": 1e-09,
+          "source": "f02:L173"
+        },
+        {
+          "output": "totalTorqueRaiseNm",
+          "value": 139.95467068651675,
+          "unit": "N.m",
+          "atol": 4e-07,
+          "rtol": 1e-09,
+          "source": "f02:L173"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 88.40631305420312,
+          "unit": "N.m",
+          "atol": 4e-07,
+          "rtol": 1e-09,
+          "source": "f02:L173"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "value": 279.9093413730335,
+          "unit": "N",
+          "atol": 2e-05,
+          "rtol": 1e-09,
+          "source": "f02:L175"
+        },
+        {
+          "output": "handleForceLowerN",
+          "value": 176.81262610840625,
+          "unit": "N",
+          "atol": 2e-05,
+          "rtol": 1e-09,
+          "source": "f02:L175"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.18195027554129736,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L174"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P104"
+    },
+    {
+      "id": "F02-F20",
+      "purpose": "Assessment item P105",
+      "inputs": {
+        "loadN": 6000.0,
+        "outsideDiameterM": 0.0355,
+        "pitchM": 0.007,
+        "starts": 2,
+        "muThread": 0.12,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "meanDiameterM",
+          "value": 0.031999999999999994,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L179"
+        },
+        {
+          "output": "leadM",
+          "value": 0.014,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L177"
+        },
+        {
+          "output": "leadAngleRad",
+          "value": 0.13837065730595227,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L180"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L181"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 25.312011045861485,
+          "unit": "N.m",
+          "atol": 9.599999999999999e-08,
+          "rtol": 1e-09,
+          "source": "f02:L182"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -1.8186237096526021,
+          "unit": "N.m",
+          "atol": 9.599999999999999e-08,
+          "rtol": 1e-09,
+          "source": "f02:L185"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.5281688284465665,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L183"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105",
+      "variants": [
+        {
+          "label": "P105 with collar",
+          "inputs": {
+            "loadN": 6000.0,
+            "outsideDiameterM": 0.0355,
+            "pitchM": 0.007,
+            "starts": 2,
+            "muThread": 0.12,
+            "collar": "given",
+            "collarMu": 0.1,
+            "collarFrictionRadiusM": 0.02,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "collarTorqueNm",
+              "value": 12.0,
+              "unit": "N.m",
+              "atol": 9.599999999999999e-08,
+              "rtol": 1e-09,
+              "source": "f02:L425"
+            },
+            {
+              "output": "totalTorqueRaiseNm",
+              "value": 37.31201104586148,
+              "unit": "N.m",
+              "atol": 9.599999999999999e-08,
+              "rtol": 1e-09,
+              "source": "f02:L425"
+            },
+            {
+              "output": "totalTorqueLowerNm",
+              "value": 10.181376290347398,
+              "unit": "N.m",
+              "atol": 9.599999999999999e-08,
+              "rtol": 1e-09,
+              "source": "f02:L425"
+            },
+            {
+              "output": "jackState",
+              "value": "holds",
+              "source": "f02:L425"
+            },
+            {
+              "output": "overallEfficiency",
+              "value": 0.35830326066549695,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L426"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F21",
+      "purpose": "Assessment item P106",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.08,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionAngleRad",
+          "value": 0.07982998571223732,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L188"
+        },
+        {
+          "output": "bestLeadAngleRad",
+          "value": 0.7454831705413296,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L188"
+        },
+        {
+          "output": "bestEfficiency",
+          "value": 0.8522888165889989,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L188"
+        },
+        {
+          "output": "efficiencyAtHoldingEdge",
+          "value": 0.4968,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L189"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu 0.08 (any geometry)"
+    },
+    {
+      "id": "F02-F22",
+      "purpose": "Holding boundary of the thread",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.0707355302630646,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadAngleRad",
+          "value": 0.07061790774270325,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L208"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.07061790774270325,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L208"
+        },
+        {
+          "output": "threadState",
+          "value": "edge",
+          "source": "f02:L206"
+        },
+        {
+          "output": "jackState",
+          "value": "edge",
+          "source": "rule (SSOT 2.4: no collar, edge maps to edge)"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 0.0,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L213"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 15.355707051097617,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L210"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.4974982423792016,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L211"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu = tan(lead angle)",
+      "variants": [
+        {
+          "label": "the same, lower: no torque",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.0707355302630646,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "lower"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "appliedTorqueNm",
+              "value": 0.0,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L213"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F23",
+      "purpose": "Both sides of the holding edge",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.0707345302630646,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L218"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -0.0001074623182545164,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L222"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu = tan(lead angle) - 1e-6",
+      "variants": [
+        {
+          "label": "mu = tan(lead angle) + 1e-6",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.0707365302630646,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "threadState",
+              "value": "self-locking",
+              "source": "f02:L226"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": 0.00010746230312711707,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L230"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F24",
+      "purpose": "Smooth thread",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.0,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionAngleRad",
+          "value": 0.0,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L234"
+        },
+        {
+          "output": "threadState",
+          "value": "overhauling",
+          "source": "f02:L235"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 7.639437268410977,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L236"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -7.639437268410977,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L239"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 1.0,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L237"
+        },
+        {
+          "output": "bestLeadAngleRad",
+          "status": "unsupported",
+          "source": "f02:L240",
+          "code": "f02.no-best-angle"
+        },
+        {
+          "output": "bestEfficiency",
+          "status": "unsupported",
+          "source": "f02:L240",
+          "code": "f02.no-best-angle"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu = 0"
+    },
+    {
+      "id": "F02-F25",
+      "purpose": "Singular raise",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.007,
+        "pitchM": 0.005,
+        "starts": 4,
+        "muThread": 1.0,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadAngleRad",
+          "value": 0.9554822602744015,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L245"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.7853981633974483,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L245"
+        },
+        {
+          "output": "threadForceRaiseN",
+          "status": "singular",
+          "source": "f02:L247",
+          "code": "f02.cannot-raise"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "status": "singular",
+          "source": "f02:L247",
+          "code": "f02.cannot-raise"
+        },
+        {
+          "output": "threadEfficiency",
+          "status": "singular",
+          "source": "f02:L247",
+          "code": "f02.cannot-raise"
+        },
+        {
+          "output": "handleForceRaiseN",
+          "status": "singular",
+          "source": "f02:L247",
+          "code": "f02.cannot-raise"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -0.38642264617748573,
+          "unit": "N.m",
+          "atol": 2.2500000000000007e-09,
+          "rtol": 1e-09,
+          "source": "f02:L248"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu 1.0, let go",
+      "variants": [
+        {
+          "label": "mu 1.0, raise",
+          "inputs": {
+            "loadN": 1000.0,
+            "outsideDiameterM": 0.007,
+            "pitchM": 0.005,
+            "starts": 4,
+            "muThread": 1.0,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "raise"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "threadTorqueRaiseNm",
+              "status": "singular",
+              "source": "f02:L247",
+              "code": "f02.cannot-raise"
+            }
+          ],
+          "expectedStatus": {
+            "status": "singular",
+            "code": "f02.cannot-raise",
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F26",
+      "purpose": "Near the singular boundary, still valid",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.007,
+        "pitchM": 0.005,
+        "starts": 4,
+        "muThread": 0.6,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leadAngleRad",
+          "value": 0.9554822602744015,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L251"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.5404195002705842,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L251"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 29.986040929470807,
+          "unit": "N.m",
+          "atol": 2.2500000000000007e-09,
+          "rtol": 1e-09,
+          "source": "f02:L253"
+        },
+        {
+          "output": "threadEfficiency",
+          "value": 0.10615268849011346,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L254"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": -0.9914932512688673,
+          "unit": "N.m",
+          "atol": 2.2500000000000007e-09,
+          "rtol": 1e-09,
+          "source": "f02:L256"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu 0.6"
+    },
+    {
+      "id": "F02-F27",
+      "purpose": "Lead-angle domain",
+      "inputs": {
+        "loadN": 1000.0,
+        "outsideDiameterM": 0.005,
+        "pitchM": 0.0045,
+        "starts": 4,
+        "muThread": 0.1,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f02.lead-angle-too-steep",
+        "source": "f02:L258"
+      },
+      "label": "5 mm outside, 4.5 mm pitch, four starts"
+    },
+    {
+      "id": "F02-F28",
+      "purpose": "Holding boundary of the jack",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 3,
+        "muThread": 0.15,
+        "collar": "given",
+        "collarMu": 0.12,
+        "collarFrictionRadiusM": 0.006782352479212651,
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "collarTorqueNm",
+          "value": 6.511058380044145,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L269"
+        },
+        {
+          "output": "totalTorqueLowerNm",
+          "value": 0.0,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L269"
+        },
+        {
+          "output": "jackState",
+          "value": "edge",
+          "source": "f02:L269"
+        },
+        {
+          "output": "overallEfficiency",
+          "value": 0.4885020969015045,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L270"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "three starts, collar radius set on the jack's holding edge",
+      "properties": [
+        {
+          "property": "collar friction radius used",
+          "value": 6.78235247921265,
+          "unit": "mm",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f02:L260"
+        }
+      ]
+    },
+    {
+      "id": "F02-F29",
+      "purpose": "Properties",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestLeadAngleRad",
+          "value": 0.7109531895926997,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L66"
+        },
+        {
+          "output": "bestEfficiency",
+          "value": 0.7416437737576498,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L66"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset coefficient, best point",
+      "sweep": [
+        {
+          "leadAngleRad": 0.03490658503988659,
+          "value": 0.18785261691231267,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L276"
+        },
+        {
+          "leadAngleRad": 0.06981317007977318,
+          "value": 0.31461988412306774,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L277"
+        },
+        {
+          "leadAngleRad": 0.13962634015954636,
+          "value": 0.4735240604319511,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L278"
+        },
+        {
+          "leadAngleRad": 0.3490658503988659,
+          "value": 0.6694922421776138,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L279"
+        },
+        {
+          "leadAngleRad": 0.6981317007977318,
+          "value": 0.7415697867038608,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L280"
+        },
+        {
+          "leadAngleRad": 0.8726646259971648,
+          "value": 0.7294275969723627,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L281"
+        },
+        {
+          "leadAngleRad": 1.2217304763960306,
+          "value": 0.5574444111446041,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L282"
+        }
+      ],
+      "sweepGrid": {
+        "muThread": "0.01 * k for k = 1 to 100",
+        "leadAngleDeg": "89 * j / 400 for j = 1 to 399",
+        "stop": "for each muThread, stop where lead angle + friction angle reaches 90 deg",
+        "source": "f02:L432"
+      },
+      "properties": [
+        {
+          "property": "raising torque exceeds lowering torque (thread only) in every valid case",
+          "source": "f02:L272"
+        },
+        {
+          "property": "friction work is never negative at any query",
+          "source": "rule (SSOT 5.2)"
+        },
+        {
+          "property": "largest efficiency of a thread that holds, sweep",
+          "value": 0.494742189790299,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L274"
+        },
+        {
+          "property": "largest overall efficiency of a jack on its holding edge, sweep",
+          "value": 0.499949998213355,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L274"
+        }
+      ]
+    },
+    {
+      "id": "F02-F30",
+      "purpose": "Query domain",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "raise"
+      },
+      "query": [
+        -0.001,
+        6.283185307179586,
+        6.284185307179587
+      ],
+      "expected": [
+        {
+          "atPsiRad": -0.001,
+          "status": "unsupported",
+          "source": "rule (SSOT 2.6, 2.8)",
+          "code": "f02.angle-out-of-range"
+        },
+        {
+          "output": "loadTravelM",
+          "atPsiRad": 6.283185307179586,
+          "status": "valid",
+          "value": 0.006,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L288"
+        },
+        {
+          "atPsiRad": 6.284185307179587,
+          "status": "unsupported",
+          "source": "rule (SSOT 2.6, 2.8)",
+          "code": "f02.angle-out-of-range"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, raise",
+      "variants": [
+        {
+          "label": "preset, let go",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": [
+            0.0
+          ],
+          "expected": [
+            {
+              "atPsiRad": 0.0,
+              "status": "unsupported",
+              "source": "rule (SSOT 2.6, 2.8)",
+              "code": "f02.no-handle-motion"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F31",
+      "purpose": "Cross-field constraint: pitch not smaller than the outside diameter",
+      "inputs": {
+        "loadN": 8000.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.03,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f02.pitch-too-large",
+        "source": "rule (SSOT 2.2, 2.6)"
+      },
+      "label": "p = d_o = 30 mm"
+    },
+    {
+      "id": "F02-F32",
+      "purpose": "Single-field signs",
+      "inputs": {
+        "loadN": 0.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f02.load-not-positive",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "loadN"
+      },
+      "label": "W = 0",
+      "variants": [
+        {
+          "label": "W = -1",
+          "inputs": {
+            "loadN": -1.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.load-not-positive",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "loadN"
+          }
+        },
+        {
+          "label": "mu = -0.1",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": -0.1,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.mu-negative",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "muThread"
+          }
+        },
+        {
+          "label": "collar mu_c = -0.1",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": -0.1,
+            "collarFrictionRadiusM": 0.02,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.mu-negative",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collarMu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F33",
+      "purpose": "Single-field domains",
+      "inputs": {
+        "loadN": 1000001.0,
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f02.out-of-range",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "loadN"
+      },
+      "label": "W = 1 000 001",
+      "variants": [
+        {
+          "label": "d_o = 0.21",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.21,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "outsideDiameterM"
+          }
+        },
+        {
+          "label": "p = 0.0004",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.0004,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "pitchM"
+          }
+        },
+        {
+          "label": "n = 5",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 5,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "starts"
+          }
+        },
+        {
+          "label": "mu = 1.01",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 1.01,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "muThread"
+          }
+        },
+        {
+          "label": "handle = 0.04",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.04,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "handleLengthM"
+          }
+        },
+        {
+          "label": "collar radius 0.0005",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": 0.12,
+            "collarFrictionRadiusM": 0.0005,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collarFrictionRadiusM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F34",
+      "purpose": "Non-finite, missing and unknown keys; mode schema",
+      "inputs": {
+        "loadN": "NaN",
+        "outsideDiameterM": 0.03,
+        "pitchM": 0.006,
+        "starts": 1,
+        "muThread": 0.15,
+        "collar": "none",
+        "handleLengthM": 0.4,
+        "operation": "let-go"
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f02.not-valid",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "loadN"
+      },
+      "label": "W is not a number",
+      "variants": [
+        {
+          "label": "pitchM missing",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "pitchM"
+          }
+        },
+        {
+          "label": "extra key mu",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go",
+            "mu": 0.15
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "mu"
+          }
+        },
+        {
+          "label": "starts 1.5",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1.5,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "starts"
+          }
+        },
+        {
+          "label": "collar none with collarMu",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "none",
+            "handleLengthM": 0.4,
+            "operation": "let-go",
+            "collarMu": 0.12
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collarMu"
+          }
+        },
+        {
+          "label": "collar given without its radius",
+          "inputs": {
+            "loadN": 8000.0,
+            "outsideDiameterM": 0.03,
+            "pitchM": 0.006,
+            "starts": 1,
+            "muThread": 0.15,
+            "collar": "given",
+            "collarMu": 0.12,
+            "handleLengthM": 0.4,
+            "operation": "let-go"
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f02.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collarFrictionRadiusM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02-F35",
+      "purpose": "Consumption contract: F01's perWeight entry (SSOT 2.7)",
+      "inputs": {
+        "slopeRad": 0.07061790774270325,
+        "muStatic": 0.15,
+        "effortAngleRad": -0.07061790774270325,
+        "loadN": 8000.0,
+        "meanDiameterM": 0.027
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "horizontalStartUpPerWeight",
+          "value": 0.22310272368248682,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L403",
+          "agreesWith": "f01:L386"
+        },
+        {
+          "output": "horizontalLimitDownPerWeight",
+          "value": -0.0784322774269056,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f02:L403",
+          "agreesWith": "f01:L386"
+        },
+        {
+          "output": "noPushState",
+          "value": "held",
+          "source": "rule (SSOT 2.4: F02 state self-locking)"
+        },
+        {
+          "output": "threadTorqueRaiseNm",
+          "value": 24.095094157708576,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L403"
+        },
+        {
+          "output": "threadTorqueLowerNm",
+          "value": 8.470685962105804,
+          "unit": "N.m",
+          "atol": 1.0800000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f02:L403"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.7)"
+      },
+      "label": "1 start(s), lead angle as the slope, horizontal effort",
+      "variants": [
+        {
+          "label": "2 start(s), lead angle as the slope, horizontal effort",
+          "inputs": {
+            "slopeRad": 0.1405384311125886,
+            "muStatic": 0.15,
+            "effortAngleRad": -0.1405384311125886,
+            "loadN": 8000.0,
+            "meanDiameterM": 0.027
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.2977903684111684,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L404"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": -0.008351710669037385,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L404"
+            },
+            {
+              "output": "noPushState",
+              "value": "held",
+              "source": "rule (SSOT 2.4: F02 state self-locking)"
+            },
+            {
+              "output": "threadTorqueRaiseNm",
+              "value": 32.16135978840619,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L404"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": 0.9019847522560376,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L404"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "3 start(s), lead angle as the slope, horizontal effort",
+          "inputs": {
+            "slopeRad": 0.20910464382373312,
+            "muStatic": 0.15,
+            "effortAngleRad": -0.20910464382373312,
+            "loadN": 8000.0,
+            "meanDiameterM": 0.027
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.37411504244729815,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L405"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": 0.060287577593001344,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f02:L405"
+            },
+            {
+              "output": "noPushState",
+              "value": "sliding-down",
+              "source": "rule (SSOT 2.4: F02 state overhauling)"
+            },
+            {
+              "output": "threadTorqueRaiseNm",
+              "value": 40.4044245843082,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L405"
+            },
+            {
+              "output": "threadTorqueLowerNm",
+              "value": -6.511058380044145,
+              "unit": "N.m",
+              "atol": 1.0800000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f02:L405"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        }
+      ]
+    }
+  ]
+}

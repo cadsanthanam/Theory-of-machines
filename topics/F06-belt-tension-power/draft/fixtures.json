@@ -1,0 +1,5059 @@
+{
+  "topicId": "F06",
+  "ssotRevision": "0.3",
+  "generatedBy": "reference/make_fixtures.py",
+  "referenceOutput": "reference/f06_reference_output.txt",
+  "status": "draft; T0 BLOCKED; not approved",
+  "conventions": {
+    "inputs": "SI; the keys of SSOT 2.2 (F06-F35 uses the keys of the entry wrapRatio of SSOT 2.7)",
+    "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of angles round the wrap from the slack end in rad, and a queried output carries atPsiRad",
+    "expected": "the outputs listed are checked; an item with status absent must not be present in the run; an empty list checks the status only",
+    "source": "f06:Ln is line n of the reference output, where the value's %.15g string is printed"
+  },
+  "tolerance": {
+    "rtol": 1e-09,
+    "atol": {
+      "N": 1e-09,
+      "W": 1e-09,
+      "1": 1e-12,
+      "%": 1e-09,
+      "rad": 1e-12,
+      "m/s": 1e-12
+    },
+    "exact": "states, pulleys, diagnostics, numbers of belts, statuses and codes"
+  },
+  "fixtures": [
+    {
+      "id": "F06-F0",
+      "purpose": "Starter hand-check",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 3.141592653589793,
+        "beltMassPerMetre": 0.0,
+        "beltSpeedMPerS": 10.0,
+        "given": "power-required",
+        "loadPowerW": 1566.33239520814
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slackTensionN",
+          "value": 100.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L130"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 256.633239520814,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L131"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "least tensions, massless",
+      "variants": [
+        {
+          "label": "tension limit, massless",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 3.141592653589793,
+            "beltMassPerMetre": 0.0,
+            "beltSpeedMPerS": 10.0,
+            "given": "tension-limit",
+            "tensionLimitN": 256.633239520814
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slackTensionN",
+              "value": 100.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L130"
+            },
+            {
+              "output": "powerW",
+              "value": 1566.33239520814,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L131"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "tension limit, 0.35 kg/m",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 3.141592653589793,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 10.0,
+            "given": "tension-limit",
+            "tensionLimitN": 291.633239520814
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centrifugalTensionN",
+              "value": 35.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L132"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 135.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L132"
+            },
+            {
+              "output": "powerW",
+              "value": 1566.33239520814,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L132"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F1",
+      "purpose": "Ordinary nominal case (the preset)",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.3,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L6"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.89093699125366,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L6"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.3804298898886325,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 31.089253863431477,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 396.11187008390755,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.3804298898886325,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 503.88812991609245,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerW",
+          "value": 4749.033741526486,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 4749.033741526486,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 648.0559350419537,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 4918.952132169928,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L9"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 3.5779571148893297,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L9"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset",
+      "properties": [
+        {
+          "property": "ratio of the whole tensions (not a model output)",
+          "value": 2.2720854081180524,
+          "source": "f06:L8"
+        }
+      ]
+    },
+    {
+      "id": "F06-F2",
+      "purpose": "Best and no-power speeds",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestSpeedMPerS",
+          "value": 29.277002188456,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        },
+        {
+          "output": "bestPowerW",
+          "value": 10186.777374696054,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        },
+        {
+          "output": "noPowerSpeedMPerS",
+          "value": 50.709255283710995,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        },
+        {
+          "output": "speedState",
+          "value": "below-best",
+          "source": "rule (SSOT 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset speeds"
+    },
+    {
+      "id": "F06-F3",
+      "purpose": "Activity A003: speed steps",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 5.0,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "powerW",
+          "value": 2584.214188767398,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L62"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 8.75,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L62"
+        },
+        {
+          "output": "speedState",
+          "value": "below-best",
+          "source": "rule (SSOT 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "v 5 m/s",
+      "variants": [
+        {
+          "label": "v 15 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 15.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 7143.739363338767,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L64"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 78.75,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L64"
+            },
+            {
+              "output": "speedState",
+              "value": "below-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 20 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 20.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 8814.598747661024,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L65"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 140.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L65"
+            },
+            {
+              "output": "speedState",
+              "value": "below-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 25 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 25.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 9876.554929019858,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L66"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 218.75,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L66"
+            },
+            {
+              "output": "speedState",
+              "value": "below-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 29 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 29.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 10185.413829875402,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L67"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 294.34999999999997,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L67"
+            },
+            {
+              "output": "speedState",
+              "value": "below-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 30 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 30.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 10177.38210667441,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L68"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 315.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L68"
+            },
+            {
+              "output": "speedState",
+              "value": "above-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 35 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 35.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 9564.85447988382,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L69"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 428.75,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L69"
+            },
+            {
+              "output": "speedState",
+              "value": "above-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 40 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 40.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 7886.746247907233,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L70"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 560.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L70"
+            },
+            {
+              "output": "speedState",
+              "value": "above-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 45 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 45.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 4990.831610003799,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L71"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 708.7499999999999,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L71"
+            },
+            {
+              "output": "speedState",
+              "value": "above-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "v 50 m/s",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 50.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerW",
+              "value": 724.88476543265,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L72"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 875.0,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L72"
+            },
+            {
+              "output": "speedState",
+              "value": "above-best",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F4",
+      "purpose": "V-belt, A001 More; the number of belts of P002 (c)",
+      "inputs": {
+        "section": "v-belt",
+        "grooveAngleRad": 0.6981317007977318,
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.8771413200489262,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L14"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.89093699125366,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L14"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 12.626026624992855,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L15"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 31.089253863431477,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L15"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 99.90827127438678,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 12.626026624992855,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L15"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 800.0917287256132,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "powerW",
+          "value": 7540.686891487032,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 7540.686891487032,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 499.9541356371934,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L16"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 7810.489434632522,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L17"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 3.577957114889374,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L17"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "V-belt at its limit",
+      "variants": [
+        {
+          "label": "20 kW, V-belts",
+          "inputs": {
+            "section": "v-belt",
+            "grooveAngleRad": 0.6981317007977318,
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "power-required",
+            "tensionLimitN": 900.0,
+            "loadPowerW": 20000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerAtLimitW",
+              "value": 7540.686891487032,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L16"
+            },
+            {
+              "output": "beltsNeededExact",
+              "value": 2.652278272232568,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L262"
+            },
+            {
+              "output": "beltsNeeded",
+              "value": 3,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f06:L262"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "20 kW, flat belts",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "power-required",
+            "tensionLimitN": 900.0,
+            "loadPowerW": 20000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "powerAtLimitW",
+              "value": 4749.033741526486,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L8"
+            },
+            {
+              "output": "beltsNeededExact",
+              "value": 4.211383007266523,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L262"
+            },
+            {
+              "output": "beltsNeeded",
+              "value": 5,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f06:L262"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F5",
+      "purpose": "The smaller wrap governs whichever pulley has it",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 3.39224831592592,
+        "wrapDrivenRad": 2.89093699125366,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.3,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L6"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.89093699125366,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L6"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driven",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.3804298898886325,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 31.089253863431477,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 396.11187008390755,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.3804298898886325,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L7"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 503.88812991609245,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerW",
+          "value": 4749.033741526486,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 4749.033741526486,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 648.0559350419537,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L8"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 4918.952132169928,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L9"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 3.5779571148893297,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L9"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "wraps swapped"
+    },
+    {
+      "id": "F06-F6",
+      "purpose": "One wrap given",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "governingPulley",
+          "value": "driver-only",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.7667531779324275,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L18"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "driver only"
+    },
+    {
+      "id": "F06-F7",
+      "purpose": "Crossed drive",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 3.73353026030766,
+        "wrapDrivenRad": 3.73353026030766,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.3,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L20"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 3.73353026030766,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L20"
+        },
+        {
+          "output": "governingPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 3.0650352743811182,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L21"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 31.089253863431477,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L21"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 314.58052504040546,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 3.0650352743811182,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L21"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 585.4194749595945,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "powerW",
+          "value": 5517.448565404367,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 5517.448565404367,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 607.2902625202028,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L22"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 5714.860508910614,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L23"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 3.577957114889352,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L23"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "crossed preset"
+    },
+    {
+      "id": "F06-F8",
+      "purpose": "Practice P003: least tensions",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.25,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.5,
+        "beltSpeedMPerS": 15.0,
+        "given": "power-required",
+        "loadPowerW": 7500.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "governingPulley",
+          "value": "driver-only",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.009993927249936,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L80"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 112.5,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L80"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 607.5524815148403,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L79"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 1107.5524815148403,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L79"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 857.5524815148403,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L79"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P003"
+    },
+    {
+      "id": "F06-F9",
+      "purpose": "Practice P004: V-belts and their number",
+      "inputs": {
+        "section": "v-belt",
+        "grooveAngleRad": 0.6632251157578453,
+        "frictionCoefficient": 0.28,
+        "wrapDriverRad": 2.6179938779914944,
+        "beltMassPerMetre": 0.4,
+        "beltSpeedMPerS": 20.0,
+        "given": "tension-limit",
+        "tensionLimitN": 1200.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.8600349762920279,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L82"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.6179938779914944,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L82"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driver-only",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 9.502608147710994,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L83"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 160.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L83"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 1200.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 269.4436373502907,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 9.502608147710994,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L83"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 930.5563626497093,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "powerW",
+          "value": 18611.127252994185,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 18611.127252994185,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 734.7218186751454,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L84"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 21474.377599608673,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L85"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 15.384615384615374,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L85"
+        },
+        {
+          "output": "bestSpeedMPerS",
+          "value": 31.622776601683793,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L87"
+        },
+        {
+          "output": "bestPowerW",
+          "value": 22635.981516420925,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L87"
+        },
+        {
+          "output": "noPowerSpeedMPerS",
+          "value": 54.772255750516614,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L87"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004 at the limit",
+      "variants": [
+        {
+          "label": "P004, 40 kW",
+          "inputs": {
+            "section": "v-belt",
+            "grooveAngleRad": 0.6632251157578453,
+            "frictionCoefficient": 0.28,
+            "wrapDriverRad": 2.6179938779914944,
+            "beltMassPerMetre": 0.4,
+            "beltSpeedMPerS": 20.0,
+            "given": "power-required",
+            "tensionLimitN": 1200.0,
+            "loadPowerW": 40000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slackTensionN",
+              "value": 395.22194193300845,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L86"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 2395.2219419330086,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L86"
+            },
+            {
+              "output": "leastInitialTensionN",
+              "value": 1395.2219419330086,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L86"
+            },
+            {
+              "output": "beltsNeededExact",
+              "value": 2.149251867243277,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L86"
+            },
+            {
+              "output": "beltsNeeded",
+              "value": 3,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f06:L86"
+            },
+            {
+              "output": "budgetFeasible",
+              "value": false,
+              "source": "rule (SSOT 2.5)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F10",
+      "purpose": "Activity A002, first setting",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 648.055935041954,
+        "loadPowerW": 0.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L40"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 648.0559350419537,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L40"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 648.0559350419537,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L40"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 1.0,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L40"
+        },
+        {
+          "output": "tightWithinLimit",
+          "value": true,
+          "source": "f06:L40"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 4749.033741526484,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L58"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "T0 648.055935041954 N, load 0 W",
+      "variants": [
+        {
+          "label": "T0 648.055935041954 N, load 1000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 1000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L41"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 701.1075827392522,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L41"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 595.0042873446553,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L41"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.1881547557609664,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L41"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L41"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 0.5746715941622031,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L41"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 2000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 2000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L42"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 754.1592304365506,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L42"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 541.9526396473568,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L42"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.4153881383837295,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L42"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L42"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 1.1580126540858884,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L42"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 2500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 2500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L43"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 780.6850542851998,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L43"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 515.4268157987076,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L43"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.547672242116831,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L43"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L43"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 1.4558400761696932,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L43"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 3000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 3000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L44"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 807.2108781338491,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L44"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 488.90099195005837,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L44"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.695285550156777,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L44"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L44"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 1.7595039760425732,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L44"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 3500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 3500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L45"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 833.7367019824983,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L45"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 462.37516810140914,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L45"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.8610564862458663,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L45"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L45"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 2.070481099434179,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L45"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 4000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 4000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L46"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 860.2625258311475,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L46"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 435.8493442527599,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L46"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.0485549135295313,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L46"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L46"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 2.390448747825773,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L46"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 4500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 4500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L47"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 886.7883496797967,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L47"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 409.3235204041107,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L47"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.262352122779797,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L47"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L47"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 2.7213501145285086,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L47"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 648.055935041954 N, load 5000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 648.055935041954,
+            "loadPowerW": 5000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L48"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 913.314173528446,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L48"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 382.79769655546147,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L48"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.508398470370317,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L48"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "tensions at the slip power",
+          "tightTensionN": 899.9999999999999,
+          "slackTensionN": 396.11187008390755,
+          "source": "f06:L58"
+        }
+      ]
+    },
+    {
+      "id": "F06-F11",
+      "purpose": "Activity A002, second setting",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 400.0,
+        "loadPowerW": 0.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L49"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 400.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L49"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 400.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L49"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 1.0,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L49"
+        },
+        {
+          "output": "tightWithinLimit",
+          "value": true,
+          "source": "f06:L49"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 2839.650234705842,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L60"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "T0 400 N, load 0 W",
+      "variants": [
+        {
+          "label": "T0 400 N, load 1000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 1000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L50"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 453.05164769729845,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L50"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 346.94835230270155,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L50"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.3359197057133285,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L50"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L50"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 0.965399909314567,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L50"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 2000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 2000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L51"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 506.1032953945969,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L51"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 293.8967046054031,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L51"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 1.8074603295685914,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L51"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L51"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 1.9730757571001156,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L51"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 2500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 2500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L52"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 532.6291192432461,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L52"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 267.3708807567539,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L52"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.1226359068801077,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L52"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": true,
+              "source": "f06:L52"
+            },
+            {
+              "output": "wrapNeededRad",
+              "value": 2.5088622288783275,
+              "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L52"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 3000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 3000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L53"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 559.1549430918953,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L53"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 240.84505690810465,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L53"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.517526006734593,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L53"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 3500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 3500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L54"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 585.6807669405446,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L54"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 214.31923305945543,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L54"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 3.026750947146031,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L54"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 4000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 4000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L55"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 612.2065907891938,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L55"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 187.7934092108062,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L55"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 3.7083722230439102,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L55"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 4500 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 4500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L56"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 638.732414637843,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L56"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 161.26758536215698,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L56"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 4.667774995874491,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L56"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 5000 W",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 5000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L57"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 665.2582384864922,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L57"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 134.74176151350775,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L57"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 6.118221343606771,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L57"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "tensions at the slip power",
+          "tightTensionN": 550.6481238351652,
+          "slackTensionN": 249.3518761648348,
+          "source": "f06:L60"
+        }
+      ]
+    },
+    {
+      "id": "F06-F12",
+      "purpose": "The 500 N case: the slip power",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 500.0,
+        "loadPowerW": 3609.389328631456
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipPowerW",
+          "value": 3609.389328631456,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L59"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 691.4840510649445,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L59"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 308.51594893505546,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L59"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "T0 500 N; tensions at the slip power"
+    },
+    {
+      "id": "F06-F13",
+      "purpose": "The range of initial tension for a load",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "power-required",
+        "tensionLimitN": 900.0,
+        "loadPowerW": 3000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leastInitialTensionN",
+          "value": 420.83170343815925,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L26"
+        },
+        {
+          "output": "mostInitialTensionN",
+          "value": 740.8450569081047,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L26"
+        },
+        {
+          "output": "budgetFeasible",
+          "value": true,
+          "source": "f06:L26"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "3 kW",
+      "variants": [
+        {
+          "label": "the power at the limit",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "power-required",
+            "tensionLimitN": 900.0,
+            "loadPowerW": 4749.03374152649
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leastInitialTensionN",
+              "value": 648.0559350419538,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L27"
+            },
+            {
+              "output": "mostInitialTensionN",
+              "value": 648.0559350419537,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L27"
+            },
+            {
+              "output": "budgetFeasible",
+              "value": true,
+              "source": "f06:L27"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "5 kW",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "power-required",
+            "tensionLimitN": 900.0,
+            "loadPowerW": 5000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leastInitialTensionN",
+              "value": 680.6600031546444,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L28"
+            },
+            {
+              "output": "mostInitialTensionN",
+              "value": 634.7417615135078,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L28"
+            },
+            {
+              "output": "budgetFeasible",
+              "value": false,
+              "source": "f06:L28"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F14",
+      "purpose": "Crossed drive, slackened",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 3.73353026030766,
+        "wrapDrivenRad": 3.73353026030766,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 400.0,
+        "loadPowerW": 0.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 3532.5277749486377,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L91"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "crossed, T0 400 N",
+      "properties": [
+        {
+          "property": "tensions at the slip power",
+          "tightTensionN": 587.4064189974968,
+          "slackTensionN": 212.5935810025033,
+          "source": "f06:L91"
+        }
+      ]
+    },
+    {
+      "id": "F06-F15",
+      "purpose": "Practice P006",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.35,
+        "wrapDriverRad": 2.9670597283903604,
+        "beltMassPerMetre": 0.25,
+        "beltSpeedMPerS": 12.0,
+        "given": "initial-tension",
+        "tensionLimitN": 800.0,
+        "initialTensionN": 500.0,
+        "loadPowerW": 2500.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "tightTensionN",
+          "value": 604.1666666666666,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L93"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 395.8333333333333,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L93"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 1.5789717461787864,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L93"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.824894178437509,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L93"
+        },
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L93"
+        },
+        {
+          "output": "wrapNeededRad",
+          "value": 1.3050681189231306,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L93"
+        },
+        {
+          "output": "tightWithinLimit",
+          "value": true,
+          "source": "f06:L93"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 5313.093806789123,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L95"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P006 (a), (b)",
+      "variants": [
+        {
+          "label": "P006 range",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.35,
+            "wrapDriverRad": 2.9670597283903604,
+            "beltMassPerMetre": 0.25,
+            "beltSpeedMPerS": 12.0,
+            "given": "power-required",
+            "tensionLimitN": 800.0,
+            "loadPowerW": 2500.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leastInitialTensionN",
+              "value": 254.32853741783003,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L94"
+            },
+            {
+              "output": "mostInitialTensionN",
+              "value": 695.8333333333334,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L94"
+            },
+            {
+              "output": "budgetFeasible",
+              "value": true,
+              "source": "f06:L94"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "P006 (c)",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.35,
+            "wrapDriverRad": 2.9670597283903604,
+            "beltMassPerMetre": 0.25,
+            "beltSpeedMPerS": 12.0,
+            "given": "tension-limit",
+            "tensionLimitN": 800.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "bestSpeedMPerS",
+              "value": 32.65986323710904,
+              "unit": "m/s",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L96"
+            },
+            {
+              "output": "bestPowerW",
+              "value": 11252.488865109814,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L96"
+            },
+            {
+              "output": "noPowerSpeedMPerS",
+              "value": 56.568542494923804,
+              "unit": "m/s",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L96"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F16",
+      "purpose": "Assessment item P107",
+      "inputs": {
+        "section": "v-belt",
+        "grooveAngleRad": 0.6981317007977318,
+        "frictionCoefficient": 0.25,
+        "wrapDriverRad": 2.6179938779914944,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.7309511000407719,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L120"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 6.7776165918087266,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L120"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "V-belt",
+      "variants": [
+        {
+          "label": "flat belt on the same wrap",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.25,
+            "wrapDriverRad": 2.6179938779914944,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "limitingRatio",
+              "value": 1.9241772417607732,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L120"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F17",
+      "purpose": "Assessment item P108",
+      "inputs": {
+        "section": "v-belt",
+        "grooveAngleRad": 0.6283185307179586,
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.25,
+        "beltSpeedMPerS": 18.0,
+        "given": "tension-limit",
+        "tensionLimitN": 700.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.970820393249937,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L122"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.792526803190927,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L122"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driver-only",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 15.044943719059093,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L123"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 81.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L123"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 700.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 122.14339086665005,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 15.044943719059093,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L123"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 577.8566091333499,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "powerW",
+          "value": 10401.418964400298,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 10401.418964400298,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 411.07169543332503,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L124"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 11762.509329693392,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L125"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 13.085621970920847,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L125"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P108 one belt",
+      "variants": [
+        {
+          "label": "P108, 25 kW",
+          "inputs": {
+            "section": "v-belt",
+            "grooveAngleRad": 0.6283185307179586,
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.792526803190927,
+            "beltMassPerMetre": 0.25,
+            "beltSpeedMPerS": 18.0,
+            "given": "power-required",
+            "tensionLimitN": 700.0,
+            "loadPowerW": 25000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltsNeededExact",
+              "value": 2.403518220500927,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L126"
+            },
+            {
+              "output": "beltsNeeded",
+              "value": 3,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f06:L126"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F18",
+      "purpose": "Assessment item P101: a pair of tensions",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.2,
+        "beltSpeedMPerS": 10.0,
+        "given": "tension-pair",
+        "tightTensionN": 600.0,
+        "slackTensionN": 300.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "limitingRatio",
+          "value": 2.3111795940138995,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L100"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.0714285714285716,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L100"
+        },
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L100"
+        },
+        {
+          "output": "powerW",
+          "value": 3000.0,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L100"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "600 and 300 N",
+      "variants": [
+        {
+          "label": "650 and 290 N",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.792526803190927,
+            "beltMassPerMetre": 0.2,
+            "beltSpeedMPerS": 10.0,
+            "given": "tension-pair",
+            "tightTensionN": 650.0,
+            "slackTensionN": 290.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "limitingRatio",
+              "value": 2.3111795940138995,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L101"
+            },
+            {
+              "output": "grippingRatio",
+              "value": 2.3333333333333335,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L101"
+            },
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L101"
+            },
+            {
+              "output": "powerW",
+              "value": 3600.0,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L101"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "ratio of the whole tensions in the second pair, below the limit (the common slip)",
+          "value": 2.2413793103448274,
+          "source": "f06:L101"
+        }
+      ]
+    },
+    {
+      "id": "F06-F19",
+      "purpose": "Assessment item P102",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.25,
+        "wrapDriverRad": 2.7576202181510405,
+        "wrapDrivenRad": 3.5255650890285457,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "governingPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 1.9925297340114954,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L104"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "open drive 158 and 202 deg",
+      "properties": [
+        {
+          "property": "the other pulley's limit",
+          "value": 2.414256258691093,
+          "source": "f06:L104"
+        }
+      ]
+    },
+    {
+      "id": "F06-F20",
+      "purpose": "Assessment item P103",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.25,
+        "wrapDriverRad": 2.9670597283903604,
+        "beltMassPerMetre": 0.4,
+        "beltSpeedMPerS": 15.0,
+        "given": "tension-limit",
+        "tensionLimitN": 1000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effectiveCoefficient",
+          "value": 0.25,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L106"
+        },
+        {
+          "output": "governingWrapRad",
+          "value": 2.9670597283903604,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L106"
+        },
+        {
+          "output": "governingPulley",
+          "value": "driver-only",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "limitingRatio",
+          "value": 2.0996379646838745,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L107"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 90.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L107"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 1000.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 523.4080519148031,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.0996379646838745,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L107"
+        },
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "rimPullN",
+          "value": 476.5919480851969,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "powerW",
+          "value": 7148.879221277954,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "powerAtLimitW",
+          "value": 7148.879221277954,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "initialTensionN",
+          "value": 761.7040259574015,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L108"
+        },
+        {
+          "output": "powerMassIgnoredW",
+          "value": 7855.911232173577,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L109"
+        },
+        {
+          "output": "massErrorPercent",
+          "value": 9.890109890109922,
+          "unit": "%",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L109"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P103"
+    },
+    {
+      "id": "F06-F21",
+      "purpose": "Assessment item P104",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.8797932657906435,
+        "beltMassPerMetre": 0.3,
+        "beltSpeedMPerS": 12.0,
+        "given": "power-required",
+        "tensionLimitN": 1500.0,
+        "loadPowerW": 12000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "powerAtLimitW",
+          "value": 10113.12386055784,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L110"
+        },
+        {
+          "output": "beltsNeededExact",
+          "value": 1.1865769830824637,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L110"
+        },
+        {
+          "output": "beltsNeeded",
+          "value": 2,
+          "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
+          "source": "f06:L110"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 1771.8053489545332,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L110"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P104"
+    },
+    {
+      "id": "F06-F22",
+      "purpose": "Assessment item P105",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.3,
+        "beltSpeedMPerS": 10.0,
+        "given": "initial-tension",
+        "initialTensionN": 450.0,
+        "loadPowerW": 3000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "tightTensionN",
+          "value": 600.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L114"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 300.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L114"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.111111111111111,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L114"
+        },
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L114"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 3326.279435168119,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L115"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105"
+    },
+    {
+      "id": "F06-F23",
+      "purpose": "Exactly at the slip load",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 648.055935041954,
+        "loadPowerW": 4749.03374152649
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "f06:L133"
+        },
+        {
+          "output": "grippingRatio",
+          "value": 2.3804298898886325,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L133"
+        },
+        {
+          "output": "wrapNeededRad",
+          "value": 2.89093699125366,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L133"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "load = slip power"
+    },
+    {
+      "id": "F06-F24",
+      "purpose": "A pair at the limit",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-pair",
+        "tightTensionN": 900.0,
+        "slackTensionN": 396.111870083908
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "on-the-point-of-slipping",
+          "source": "f06:L146"
+        },
+        {
+          "output": "powerW",
+          "value": 4749.033741526486,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L146"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "900 N and the slack side of the limit"
+    },
+    {
+      "id": "F06-F25",
+      "purpose": "No power, inside the band",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 50.709255283711,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "speedState",
+          "value": "no-power-speed",
+          "source": "rule (SSOT 2.6)"
+        },
+        {
+          "output": "powerW",
+          "value": 0.0,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "rule (SSOT 2.6); f06:L138 prints 3.34e-12"
+        },
+        {
+          "output": "centrifugalTensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L138"
+        },
+        {
+          "output": "massErrorPercent",
+          "status": "absent",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset at the no-power speed"
+    },
+    {
+      "id": "F06-F26",
+      "purpose": "No grip: zero friction or zero wrap",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.0,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "limitingRatio",
+          "value": 1.0,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L134"
+        },
+        {
+          "output": "powerW",
+          "value": 0.0,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L134"
+        },
+        {
+          "output": "massErrorPercent",
+          "status": "absent",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu 0",
+      "variants": [
+        {
+          "label": "wrap 0",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 0.0,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "limitingRatio",
+              "value": 1.0,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L135"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "mu 0 with a load",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.0,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "power-required",
+            "tensionLimitN": 900.0,
+            "loadPowerW": 1000.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f06.no-grip",
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F27",
+      "purpose": "Massless belt",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.0,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centrifugalTensionN",
+          "value": 0.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L136"
+        },
+        {
+          "output": "powerW",
+          "value": 4918.952132169928,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L136"
+        },
+        {
+          "output": "bestSpeedMPerS",
+          "status": "absent",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "diagnostics",
+          "value": [
+            "f06.massless-belt"
+          ],
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "m 0"
+    },
+    {
+      "id": "F06-F28",
+      "purpose": "Over the limit from its own mass",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 55.0,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centrifugalTensionN",
+          "value": 1058.75,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L73"
+        }
+      ],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f06.centrifugal-over-limit",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "v 55 m/s"
+    },
+    {
+      "id": "F06-F29",
+      "purpose": "Belt at rest",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 0.0,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "powerW",
+          "value": 0.0,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L137"
+        },
+        {
+          "output": "bestSpeedMPerS",
+          "value": 29.277002188456,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        },
+        {
+          "output": "bestPowerW",
+          "value": 10186.777374696054,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        },
+        {
+          "output": "noPowerSpeedMPerS",
+          "value": 50.709255283710995,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L10"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "v 0 at the limit",
+      "variants": [
+        {
+          "label": "v 0 with a load",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 0.0,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 500.0,
+            "loadPowerW": 100.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f06.at-rest",
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F30",
+      "purpose": "Too slack; no grip",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 40.0,
+        "loadPowerW": 100.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "slipping",
+          "source": "f06:L139"
+        },
+        {
+          "output": "slipPowerW",
+          "value": 68.58949657363415,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L140"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "T0 40 N, load 100 W",
+      "variants": [
+        {
+          "label": "T0 30 N, no load",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 30.0,
+            "loadPowerW": 0.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "no-grip",
+              "source": "f06:L141"
+            },
+            {
+              "output": "centrifugalTensionN",
+              "value": 31.089253863431477,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L141"
+            },
+            {
+              "output": "slipPowerW",
+              "value": 0.0,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "rule (SSOT 2.5)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F31",
+      "purpose": "Several turns",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.25,
+        "wrapDriverRad": 18.84955592153876,
+        "beltMassPerMetre": 0.0,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "limitingRatio",
+          "value": 111.31777848985621,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L147"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "3 turns, massless"
+    },
+    {
+      "id": "F06-F32",
+      "purpose": "Queries round the wrap",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        2.89093699125366
+      ],
+      "expected": [
+        {
+          "output": "tensionN",
+          "value": 396.11187008390755,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L156",
+          "atPsiRad": 0.0
+        },
+        {
+          "output": "tensionN",
+          "value": 455.185028758645,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L157",
+          "atPsiRad": 0.5
+        },
+        {
+          "output": "tensionN",
+          "value": 523.8182473330763,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L158",
+          "atPsiRad": 1.0
+        },
+        {
+          "output": "tensionN",
+          "value": 603.5586708615054,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L159",
+          "atPsiRad": 1.5
+        },
+        {
+          "output": "tensionN",
+          "value": 696.2038254464906,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L160",
+          "atPsiRad": 2.0
+        },
+        {
+          "output": "tensionN",
+          "value": 803.8421384661814,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L161",
+          "atPsiRad": 2.5
+        },
+        {
+          "output": "tensionN",
+          "value": 900.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L162",
+          "atPsiRad": 2.89093699125366
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.8)"
+      },
+      "label": "psi in radians",
+      "variants": [
+        {
+          "label": "psi every 30 deg",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": [
+            0.0,
+            0.5235987755982988,
+            1.0471975511965976,
+            1.5707963267948966,
+            2.0943951023931953,
+            2.6179938779914944
+          ],
+          "expected": [
+            {
+              "output": "tensionN",
+              "value": 396.11187008390755,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L32",
+              "atPsiRad": 0.0
+            },
+            {
+              "output": "tensionN",
+              "value": 458.19812428562005,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L33",
+              "atPsiRad": 0.5235987755982988
+            },
+            {
+              "output": "tensionN",
+              "value": 530.8445541846966,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L34",
+              "atPsiRad": 1.0471975511965976
+            },
+            {
+              "output": "tensionN",
+              "value": 615.8473272612508,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L35",
+              "atPsiRad": 1.5707963267948966
+            },
+            {
+              "output": "tensionN",
+              "value": 715.3081189442295,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L36",
+              "atPsiRad": 2.0943951023931953
+            },
+            {
+              "output": "tensionN",
+              "value": 831.6860760880004,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L37",
+              "atPsiRad": 2.6179938779914944
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F33",
+      "purpose": "Properties over a grid of 240 cases",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset; the properties below",
+      "properties": [
+        {
+          "property": "the ratio rises with wrap",
+          "value": 0.000513391158908139,
+          "source": "f06:L149"
+        },
+        {
+          "property": "a V-belt's ratio exceeds a flat belt's",
+          "value": 1.0265256436279,
+          "source": "f06:L150"
+        },
+        {
+          "property": "the best speed beats its neighbours at 1 %",
+          "value": 0.0166241879533686,
+          "source": "f06:L151"
+        },
+        {
+          "property": "the slip power at the limit's initial tension equals the power at the limit",
+          "value": 2.88657986402541e-15,
+          "source": "f06:L152"
+        },
+        {
+          "property": "the pair at the limit is on the point of slipping",
+          "source": "f06:L153"
+        }
+      ]
+    },
+    {
+      "id": "F06-F34",
+      "purpose": "Single-field and cross-field domains",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": -0.1,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "tension-limit",
+        "tensionLimitN": 900.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f06.out-of-range",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "frictionCoefficient"
+      },
+      "label": "mu -0.1",
+      "variants": [
+        {
+          "label": "m 6",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 6.0,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "beltMassPerMetre"
+          }
+        },
+        {
+          "label": "v 120",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 120.0,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "beltSpeedMPerS"
+          }
+        },
+        {
+          "label": "wrap is not a number (the string \"NaN\" stands for a NaN double)",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": "NaN",
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "wrapDriverRad"
+          }
+        },
+        {
+          "label": "tight below slack",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-pair",
+            "tightTensionN": 300.0,
+            "slackTensionN": 600.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.tight-below-slack",
+            "source": "rule (SSOT 2.2, 2.6)"
+          }
+        },
+        {
+          "label": "v-belt with no groove angle",
+          "inputs": {
+            "section": "v-belt",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "grooveAngleRad"
+          }
+        },
+        {
+          "label": "extra key radius",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0,
+            "radius": 0.1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "radius"
+          }
+        },
+        {
+          "label": "psi -0.01",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": [
+            -0.01
+          ],
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f06.angle-out-of-range",
+            "source": "rule (SSOT 2.6, 2.8)"
+          }
+        },
+        {
+          "label": "psi theta + 0.01",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "tension-limit",
+            "tensionLimitN": 900.0
+          },
+          "query": [
+            2.90093699125366
+          ],
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f06.angle-out-of-range",
+            "source": "rule (SSOT 2.6, 2.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F35",
+      "purpose": "The entry wrapRatio: F07's band and first rope, and the ten-turn edge of its domain",
+      "inputs": {
+        "frictionCoefficient": 0.25,
+        "wrapRad": 3.9269908169872414
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "limitingRatio",
+          "value": 2.669116995041537,
+          "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L285"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.7)"
+      },
+      "label": "band, 225 deg",
+      "variants": [
+        {
+          "label": "rope, 1.5 turns",
+          "inputs": {
+            "frictionCoefficient": 0.2584799870892342,
+            "wrapRad": 9.42477796076938
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "limitingRatio",
+              "value": 11.428571428571427,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L286"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "rope, 10 turns",
+          "inputs": {
+            "frictionCoefficient": 0.25,
+            "wrapRad": 62.83185307179586
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "limitingRatio",
+              "value": 6635623.99934113,
+              "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f06:L287"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "coefficient 7",
+          "inputs": {
+            "frictionCoefficient": 7.0,
+            "wrapRad": 1.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.out-of-range",
+            "source": "rule (SSOT 2.7)",
+            "field": "frictionCoefficient"
+          }
+        },
+        {
+          "label": "wrap 70 rad",
+          "inputs": {
+            "frictionCoefficient": 0.25,
+            "wrapRad": 70.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f06.out-of-range",
+            "source": "rule (SSOT 2.7)",
+            "field": "wrapRad"
+          }
+        }
+      ],
+      "entry": "wrapRatio"
+    },
+    {
+      "id": "F06-F36",
+      "purpose": "Over the limit while holding; slack side used up",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.89093699125366,
+        "wrapDrivenRad": 3.39224831592592,
+        "beltMassPerMetre": 0.35,
+        "beltSpeedMPerS": 9.42477796076938,
+        "given": "initial-tension",
+        "tensionLimitN": 900.0,
+        "initialTensionN": 648.055935041954,
+        "loadPowerW": 3000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "slipState",
+          "value": "holding",
+          "source": "f06:L281"
+        },
+        {
+          "output": "tightTensionN",
+          "value": 807.2108781338491,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L281"
+        },
+        {
+          "output": "slackTensionN",
+          "value": 488.90099195005837,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L281"
+        },
+        {
+          "output": "tightWithinLimit",
+          "value": true,
+          "source": "f06:L281"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "T0 648 N",
+      "variants": [
+        {
+          "label": "T0 850 N",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 850.0,
+            "loadPowerW": 3000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "holding",
+              "source": "f06:L282"
+            },
+            {
+              "output": "tightTensionN",
+              "value": 1009.1549430918953,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L282"
+            },
+            {
+              "output": "slackTensionN",
+              "value": 690.8450569081047,
+              "unit": "N",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L282"
+            },
+            {
+              "output": "tightWithinLimit",
+              "value": false,
+              "source": "f06:L282"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "T0 400 N, load 10 kW",
+          "inputs": {
+            "section": "flat",
+            "frictionCoefficient": 0.3,
+            "wrapDriverRad": 2.89093699125366,
+            "wrapDrivenRad": 3.39224831592592,
+            "beltMassPerMetre": 0.35,
+            "beltSpeedMPerS": 9.42477796076938,
+            "given": "initial-tension",
+            "tensionLimitN": 900.0,
+            "initialTensionN": 400.0,
+            "loadPowerW": 10000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "slipState",
+              "value": "slipping",
+              "source": "f06:L283"
+            },
+            {
+              "output": "slipPowerW",
+              "value": 2839.650234705842,
+              "unit": "W",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f06:L60"
+            },
+            {
+              "output": "tightTensionN",
+              "status": "absent",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "slackTensionN",
+              "status": "absent",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "grippingRatio",
+              "status": "absent",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "diagnostics",
+              "value": [
+                "f06.slack-below-centrifugal"
+              ],
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06-F37",
+      "purpose": "Assessment item P105 (c): the range of initial tension",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.792526803190927,
+        "beltMassPerMetre": 0.3,
+        "beltSpeedMPerS": 10.0,
+        "given": "power-required",
+        "tensionLimitN": 700.0,
+        "loadPowerW": 3000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leastInitialTensionN",
+          "value": 408.80160839112307,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L299"
+        },
+        {
+          "output": "mostInitialTensionN",
+          "value": 550.0,
+          "unit": "N",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L299"
+        },
+        {
+          "output": "budgetFeasible",
+          "value": true,
+          "source": "f06:L299"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105 (c)"
+    },
+    {
+      "id": "F06-F38",
+      "purpose": "Assessment item P106: the speed of most power",
+      "inputs": {
+        "section": "flat",
+        "frictionCoefficient": 0.3,
+        "wrapDriverRad": 2.9670597283903604,
+        "beltMassPerMetre": 0.5,
+        "beltSpeedMPerS": 28.284271247461902,
+        "given": "tension-limit",
+        "tensionLimitN": 1200.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "bestSpeedMPerS",
+          "value": 28.284271247461902,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "bestPowerW",
+          "value": 13336.43368139936,
+          "unit": "W",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "noPowerSpeedMPerS",
+          "value": 48.98979485566356,
+          "unit": "m/s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f06:L117"
+        },
+        {
+          "output": "speedState",
+          "value": "at-best",
+          "source": "rule (SSOT 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P106 at the best speed"
+    }
+  ]
+}

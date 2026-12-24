@@ -41,6 +41,7 @@ Routes (no route shares a formula with another for the same quantity):
 """
 import math
 import os
+import re
 import sys
 
 PI = math.pi
@@ -398,6 +399,201 @@ def centre_case(tag, drive, d1, d2, L):
     return C, Cs, Lmin
 
 
+# ---------------------------------------------------------------- sections 9 to 13 (revision 0.3; appended)
+def tangents(drive, d1, d2, C):
+    """The four touching points of route B in running order: span 1 start and end, span 2 start and end."""
+    path = b_build(drive, d1, d2, C)
+    s1, s2 = path["segs"][0], path["segs"][2]
+    return (s1[2], s1[3], s2[2], s2[3])
+
+
+def pts(tag, drive, d1, d2, C):
+    P("    tangent points %s, running order: %s" % (tag, "; ".join("(%s, %s)" % (F(x), F(y)) for x, y in tangents(drive, d1, d2, C))))
+
+
+def touch_chain(z1, z2):
+    """F08's formula (6) with the pitch circles touching, in pitches (the pitch cancels). Only for the comparison."""
+    A, c = (z1 + z2) / 2.0, (1 / math.sin(PI / z1) + 1 / math.sin(PI / z2)) / 2.0
+    return A + 2 * c + ((z2 - z1) / (2 * PI)) ** 2 / c
+
+
+def touch_belt(z1, z2):
+    """The exact open belt on the two pitch circles touching, in pitches."""
+    d1, d2 = 1 / math.sin(PI / z1), 1 / math.sin(PI / z2)
+    return a_length_at("open", d1, d2, (d1 + d2) / 2)
+
+
+# What F08 quotes (topics/F08-chain-drives: SSOT 2.4 and reference output lines 64 to 71, as read on
+# 24 December 2026), copied here as literals so that this script does not depend on F08's files.
+# centres wanted (m), links: belt on the pitch circles at those centres (pitches), and centres for the links (mm).
+F08_QUOTED = ((0.5, 92, 90.9155442151827, 508.655659682012),
+              (0.4, 80, 78.4056484607924, 412.763888668048),
+              (0.6, 104, 103.45502118139, 604.342572918342))
+
+
+def f08_section(linesch):
+    head("9. F08's CANDIDATE EDGE (SSOT 2.7): a thin open belt on F08's two pitch circles (F08's preset, 17 and 38 teeth)")
+    p, z1, z2 = 0.015875, 17, 38
+    d1, d2 = p / math.sin(PI / z1), p / math.sin(PI / z2)
+    P("  inputs formed with F08's own pitch-circle relation d = p / sin(pi/z), p = 0.015875 m: driver %s m, driven %s m"
+      % (F(d1), F(d2)))
+    rows = []
+    for Cw, n, qpitches, qmm in F08_QUOTED:
+        L = a_geometry("open", d1, d2, Cw)[4]
+        path = b_build("open", d1, d2, Cw)
+        agree("length: closed form (A) / construction (B)", "F08 %g" % Cw, L, path["L"])
+        P("  [F08 centres %s m] exact belt length %s m = %s pitches" % (F(Cw), F(L), F(L / p)))
+        C, Cs, Lmin = centre_case("F08 %d links" % n, "open", d1, d2, n * p)
+        for quoted, val, unit in ((qpitches, L / p, "pitches"), (qmm, C * 1000, "mm")):
+            ok = abs(quoted - val) <= 1e-12 * val
+            rows.append(ok)
+            P("    F08 quotes %s %s; this script %s: %s" % (F(quoted), unit, F(val), "agree" if ok else "NO"))
+    for ln, token in ((236, "90.9155 pitches"), (237, "508.656 mm treating the chain as a belt on the pitch circles")):
+        ok = token in linesch[ln - 1]
+        rows.append(ok)
+        P("    chapter output line %d holds '%s': %s" % (ln, token, "yes" if ok else "NO"))
+    P("  tangent points at F08's chain centre distance for 92 links, 0.509204456649912 m (F08-A003's drawing):")
+    pts("F08 preset", "open", d1, d2, 0.509204456649912)
+    P("    belt-line angle there %s deg" % F(deg(a_gamma("open", d1, d2, 0.509204456649912))))
+    P("  tangent points of the F05 preset (200 and 500 mm, 1.2 m):")
+    pts("preset open", "open", 0.2, 0.5, 1.2)
+    pts("preset crossed", "crossed", 0.2, 0.5, 1.2)
+    P("  domain: F08 allows p 0.005 to 0.1 m and 7 to 150 teeth: pitch diameters %s to %s m; up to 4000 links: %s m"
+      % (F(0.005 / math.sin(PI / 7)), F(0.1 / math.sin(PI / 150)), F(4000 * 0.1)))
+    e1, e2 = p / math.sin(PI / 19), p / math.sin(PI / 57)
+    P("  shortest chain against shortest belt, pitch circles touching, 19 and 57 teeth: F08's short formula %s pitches "
+      "(its chain-too-short limit), exact belt %s pitches" % (F(touch_chain(19, 57)), F(touch_belt(19, 57))))
+    gap = []
+    for a in range(7, 151):
+        for b in range(a, 151):
+            lo, hi = touch_chain(a, b), touch_belt(a, b)
+            n = math.floor(lo + 1e-9) + 1
+            if n <= hi:
+                gap.append((a, b, n, lo, hi))
+    P("  whole link counts above F08's limit and not above the belt's shortest length (teeth 7 to 150, z1 <= z2): "
+      "%d tooth pairs; with an even count: %d" % (len(gap), sum(1 for g in gap if g[2] % 2 == 0)))
+    first = [g for g in gap if g[2] % 2 == 0][0]
+    P("    first even one: %d and %d teeth, %d links: chain limit %s pitches, belt limit %s pitches"
+      % (first[0], first[1], first[2], F(first[3]), F(first[4])))
+    P("    %d of %d quoted F08 and chapter values agree" % (sum(rows), len(rows)))
+    return rows.count(False)
+
+
+def lesson_section():
+    head("10. LESSON INTERMEDIATE VALUES (draft/content.md)")
+    C = 1.2
+    for drive in ("open", "crossed"):
+        g, w1, w2, span, L, Ls = a_geometry(drive, 0.2, 0.5, C)
+        e = 0.15 if drive == "open" else 0.35
+        turn = 2 * g * 0.15 if drive == "open" else None
+        P("  [preset %s] sin gamma %s; 2 C cos gamma %s m; 2 cos gamma %s; span %s mm; arcs %s and %s mm, together %s mm; "
+          "length %s mm" % (drive, F(e / C), F(2 * C * math.cos(g)), F(2 * math.cos(g)), F(span * 1000),
+                            F(0.1 * w1 * 1000), F(0.25 * w2 * 1000), F((0.1 * w1 + 0.25 * w2) * 1000), F(L * 1000)))
+        P("    short formula terms: 2C %s m, pi (R + r) %s m, (R -/+ r)^2/C %s m; gamma %s rad"
+          % (F(2 * C), F(PI * 0.35), F(e * e / C), F(g)))
+        if drive == "open":
+            P("    exact formula terms: pi (R + r) %s m, 2 gamma (R - r) %s m" % (F(PI * 0.35), F(turn)))
+        else:
+            P("    exact formula terms: (pi + 2 gamma)(R + r) %s m" % F((PI + 2 * g) * 0.35))
+    d10 = a_length_at("open", 0.2, 0.5, 1.21) - a_length_at("open", 0.2, 0.5, 1.2)
+    P("  preset open: shafts 10 mm further apart need %s mm more belt" % F(d10 * 1000))
+    P("  P004: crossed minus open length %s mm; open wraps (deg) %s and %s"
+      % (F((a_length_at("crossed", 0.3, 0.6, 1.5) - a_length_at("open", 0.3, 0.6, 1.5)) * 1000),
+         F(deg(a_geometry("open", 0.3, 0.6, 1.5)[1])), F(deg(a_geometry("open", 0.3, 0.6, 1.5)[2]))))
+    for tag, drive, d1, d2, C in (("P001", "open", 0.2, 0.5, 1.2), ("P002", "crossed", 0.2, 0.5, 1.2),
+                                  ("P003", "open", 0.15, 0.45, 0.9), ("P004", "crossed", 0.3, 0.6, 1.5),
+                                  ("P103", "open", 0.18, 0.54, 1.0), ("P104", "crossed", 0.16, 0.4, 0.8),
+                                  ("P105", "open", 0.24, 0.6, 1.5), ("P106", "crossed", 0.3, 0.5, 0.5)):
+        g, w1, w2, span, L, Ls = a_geometry(drive, d1, d2, C)
+        R, r = max(d1, d2) / 2, min(d1, d2) / 2
+        e = R - r if drive == "open" else R + r
+        extra = 2 * g * (R - r) if drive == "open" else (PI + 2 * g) * (R + r)
+        P("  [%s] sin gamma %s; 2 C cos gamma %s m; pi (R + r) %s m; %s %s m; 2C %s m; (R -/+ r)^2/C %s m; arcs %s and %s m"
+          % (tag, F(e / C), F(2 * C * math.cos(g)), F(PI * (R + r)),
+             "2 gamma (R - r)" if drive == "open" else "(pi + 2 gamma)(R + r)", F(extra), F(2 * C), F(e * e / C),
+             F(d1 / 2 * w1), F(d2 / 2 * w2)))
+    for tag, drive, d1, d2, L in (("P005 open", "open", 0.2, 0.5, 3.2), ("P005 crossed", "crossed", 0.2, 0.5, 3.2),
+                                  ("P006", "crossed", 0.25, 0.35, 3.0), ("P107", "open", 0.2, 0.4, 3.0),
+                                  ("P108 (b)", "crossed", 0.2, 0.3, 2.4), ("A003 fit", "open", 0.2, 0.5, 3.0)):
+        R, r = max(d1, d2) / 2, min(d1, d2) / 2
+        e = R - r if drive == "open" else R + r
+        P("  [%s] b = L - pi (R + r) = %s m; 8 (R -/+ r)^2 = %s m2" % (tag, F(L - PI * (R + r)), F(8 * e * e)))
+    P("  P102: diameters with the belt, %s and %s mm; 2 %% slip leaves 0.98" % (F(250 + 6), F(400 + 6)))
+    P("  P106: length and short formula each rounded to 0.001 m first give a difference of %s mm"
+      % F(round((round(a_length_at("crossed", 0.3, 0.5, 0.5), 3) - round(a_geometry("crossed", 0.3, 0.5, 0.5)[5], 3)) * 1000, 6)))
+
+
+def slip_section():
+    head("11. COMMON SLIPS of the practice problems and items (values used in the feedback)")
+    g = math.asin(0.3 / 0.9)
+    L3 = a_length_at("open", 0.15, 0.45, 0.9)
+    g3 = a_gamma("open", 0.15, 0.45, 0.9)
+    P("  P003: diameters as radii, gamma %s deg, small wrap %s deg, large %s deg; 2 gamma (R - r) left out %s m; "
+      "diameters in pi (R + r) %s m" % (F(deg(g)), F(deg(PI - 2 * g)), F(deg(PI + 2 * g)), F(L3 - 2 * g3 * 0.15), F(L3 + PI * 0.3)))
+    P("  P003: ratio inverted %s rev/min; thickness on the driver only %s rev/min; slip added: %s rev/min, with thickness %s rev/min"
+      % (F(1440 * 3.0), F(1440 * 156 / 450.0), F(1440 / 3.0 * 1.02), F(1440 * 156 / 456.0 * 1.02)))
+    P("  P003: belt speed from the driven diameter %s m/s" % F(PI * 0.45 * 1440 / 60))
+    g4 = a_gamma("crossed", 0.3, 0.6, 1.5)
+    P("  P004: diameters as radii, gamma %s deg; pi - 2 gamma %s deg" % (F(deg(math.asin(0.9 / 1.5))), F(deg(PI - 2 * g4))))
+    P("  P004: ratio inverted %s rev/min; thickness on the driver only %s rev/min; slip added: %s rev/min, with thickness %s rev/min"
+      % (F(240 * 2.0), F(240 * 308 / 600.0), F(240 * 0.5 * 1.04), F(240 * 308 / 608.0 * 1.04)))
+    b = 3.0 - PI * 0.3
+    Co = a_centre_for("open", 0.25, 0.35, 3.0)
+    P("  P006: short formula with (R - r)^2: %s m; the open belt's centre distance %s m, its shortest %s m"
+      % (F((b + math.sqrt(b * b - 8 * 0.05 ** 2)) / 4), F(Co[0]), F(Co[1])))
+    b7 = 3.0 - PI * 0.3
+    P("  P107: short formula with (R + r)^2: %s m" % F((b7 + math.sqrt(b7 * b7 - 8 * 0.3 ** 2)) / 4))
+    b8 = 2.4 - PI * 0.25
+    P("  P108 (b): short formula with (R - r)^2: %s m" % F((b8 + math.sqrt(b8 * b8 - 8 * 0.05 ** 2)) / 4))
+
+
+def si_section():
+    head("12. VALUES IN SI FOR draft/fixtures.json (speeds in rad/s; band-edge and query-side values)")
+    for tag, drive, d1, d2, rpm, t, s in (("preset open", "open", 0.2, 0.5, 900.0, 0.005, 0.03),
+                                           ("preset crossed", "crossed", 0.2, 0.5, 900.0, 0.005, 0.03),
+                                           ("P003", "open", 0.15, 0.45, 1440.0, 0.006, 0.02),
+                                           ("P004 crossed", "crossed", 0.3, 0.6, 240.0, 0.008, 0.04),
+                                           ("starter", "open", 0.2, 0.2, 600.0, 0.0, 0.0),
+                                           ("equal crossed", "crossed", 0.2, 0.2, 600.0, 0.0, 0.0),
+                                           ("speed-up", "open", 0.5, 0.2, 360.0, 0.0, 0.0),
+                                           ("P101", "open", 0.12, 0.36, 1450.0, 0.0, 0.0),
+                                           ("P102", "crossed", 0.25, 0.4, 600.0, 0.006, 0.02),
+                                           ("clockwise", "crossed", 0.2, 0.5, -900.0, 0.0, 0.0)):
+        w = rpm * RPM
+        ra = a_ratio(drive, d1, d2, t, s)
+        P("  [%s] driver %s rad/s; driven %s rad/s; belt speed %s m/s; centre line %s m/s"
+          % (tag, F(w), F(ra * w), F(abs(w) * d1 / 2), F(abs(w) * (d1 + t) / 2)))
+
+
+def repair_section():
+    head("14. AUDIT REPAIR (24 December 2026): the shortest open belt by parts, the other two joints, one F08 limit in metres")
+    R, r = 0.25, 0.1
+    C = R + r
+    g = math.asin((R - r) / C)
+    span = C * math.cos(g)
+    arcs, extra = PI * (R + r), 2 * g * (R - r)
+    total = 2 * span + arcs + extra
+    P("  preset open, pulleys touching: centres %s mm; sin gamma %s; gamma %s rad = %s deg; each straight part %s mm "
+      "(2 sqrt(R r) %s mm); pi (R + r) %s mm; 2 gamma (R - r) %s mm; shortest open belt %s mm"
+      % (F(C * 1000), F((R - r) / C), F(g), F(deg(g)), F(span * 1000), F(2 * math.sqrt(R * r) * 1000),
+         F(arcs * 1000), F(extra * 1000), F(total * 1000)))
+    agree("shortest open belt: parts / bisection bracket length", "preset", total, a_centre_for("open", 0.2, 0.5, 3.2)[1])
+    for drive in ("open", "crossed"):
+        path = b_build(drive, 0.2, 0.5, 1.2)
+        v = 900.0 * RPM * 0.1
+        j2 = seg_len(path["segs"][0]) + seg_len(path["segs"][1])
+        for s in (j2, j2 + seg_len(path["segs"][2])):
+            sgn, (x, y), (tx, ty) = b_query(path, s)
+            P("  [%s] s %s m: %s; point (%s, %s) m; running direction (%s, %s); time from s = 0 %s s; "
+              "driver turned %s rad, driven %s rad (thin belt, no slip)"
+              % (drive, F(s), sgn, F(x), F(y), F(tx), F(ty), F(s / v), F(s / 0.1),
+                 F((1 if drive == "open" else -1) * s / 0.25 + 0.0)))
+    p = 0.015875
+    g1, g2 = p / math.sin(PI / 7), p / math.sin(PI / 12)
+    P("  F08 pitch circles, 7 and 12 teeth: shortest open belt %s m = %s pitches; 16 links are %s m"
+      % (F(a_centre_for("open", g1, g2, 16 * p)[1]), F(a_centre_for("open", g1, g2, 16 * p)[1] / p), F(16 * p)))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -597,5 +793,17 @@ if __name__ == "__main__":
     rows.extend([(171, "length %.6f m", eq["L"]), (171, "wrap %.6f rad", eq["w1"])])
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    AGREE.clear()
+    bad += f08_section(lines)
+    lesson_section()
+    slip_section()
+    si_section()
+    head("13. ROUTE AGREEMENT for the cases of sections 9 to 12")
+    for k, (d, case) in AGREE.items():
+        P("  %-75s %.2e  (%s)" % (k, d, case))
+    AGREE.clear()
+    repair_section()
+    for k, (d, case) in AGREE.items():
+        P("  %-75s %.2e  (%s)" % (k, d, case))
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

@@ -215,6 +215,23 @@ def ring_shares(tag, W, ri, ro, mu, radii):
           % (tag, F(r * 1e3), F(dWu), F(mu * dWu * r), F(dWw), F(mu * dWw * r)))
 
 
+def one_pair(W, ri, ro, mu, beta_deg=90.0):
+    """SSOT 2.7 candidate entry onePair: one pair of faces under the full load, no speed, collars or sizing."""
+    A = a_bearing(W, ri, ro, mu, 0.0, beta_deg * DEG)
+    out = {"normalForceN": A["N"], "torqueRatio": A["ratio"]}
+    for asn in ("up", "uw"):
+        out[asn] = {"frictionRadiusM": A[asn]["Rf"], "effectiveRadiusM": A[asn]["Reff"], "frictionTorqueNm": A[asn]["M"]}
+    out["pressurePa"] = a_pressure(W, ri, ro, "up", ro)
+    out["innerEdgePressurePa"] = a_pressure(W, ri, ro, "uw", ri)  # None: unbounded (solid face)
+    out["outerEdgePressurePa"] = a_pressure(W, ri, ro, "uw", ro)
+    return out
+
+
+def step(label, pairs):
+    """One line of section 10: 'label: name value; name value'."""
+    P("    %s: %s" % (label, "; ".join("%s %s" % (k, F(x)) for k, x in pairs)))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -391,4 +408,124 @@ if __name__ == "__main__":
              (106, "%.6f", f0["uw"]["M"])]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    head("9. CONTRACT WITH F04 (SSOT 2.7): the entry onePair, one pair of faces under the full force")
+    for label, args in (("F04 preset flat pair: W 3200 N, ri 80 mm, ro 120 mm, mu 0.3", (3200.0, 0.080, 0.120, 0.3)),
+                        ("the same radii, solid disc ri = 0", (3200.0, 0.0, 0.120, 0.3)),
+                        ("the same ring as a cone, half-angle 20 deg", (3200.0, 0.080, 0.120, 0.3, 20.0))):
+        o = one_pair(*args)
+        P("  %s" % label)
+        P("    normal force %s N; uniform pressure / uniform wear torque %s" % (F(o["normalForceN"]), F(o["torqueRatio"])))
+        for asn, name in (("up", "uniform pressure"), ("uw", "uniform wear")):
+            a = o[asn]
+            P("    %s: friction radius %s mm; effective radius %s mm; torque %s N.m"
+              % (name, F(a["frictionRadiusM"] * 1e3), F(a["effectiveRadiusM"] * 1e3), F(a["frictionTorqueNm"])))
+        P("    pressure under uniform pressure %s MPa; uniform wear inner edge %s, outer edge %s MPa"
+          % (F(o["pressurePa"] / 1e6),
+             "without limit (singular)" if o["innerEdgePressurePa"] is None else F(o["innerEdgePressurePa"] / 1e6) + " MPa",
+             F(o["outerEdgePressurePa"] / 1e6)))
+
+    head("10. INTERMEDIATE STEPS OF THE LESSON AND THE VALUES OF THE COMMON SLIPS (draft/content.md)")
+    s60, c60d = math.sin(60 * DEG), math.cos(60 * DEG)
+    disc = lambda W, ri, ro: W / (math.pi * (ro ** 2 - ri ** 2)) / 1e6
+    wear = lambda W, ri, ro, r: W / (2 * math.pi * (ro - ri)) / r / 1e6
+    P("  Concepts and Experiment")
+    for r in (0.030, 0.040, 0.045, 0.050, 0.060):
+        step("pressure strip of the preset at r = %s mm" % F(r * 1e3),
+             [("uniform pressure MPa", disc(12000, 0.03, 0.06)), ("uniform wear MPa", wear(12000, 0.03, 0.06, r))])
+    step("preset with 2 collars, one collar", [("load N", 6000.0), ("torque up N.m", 0.05 * 6000 * pre["up"]["Rf"]),
+                                              ("torque uw N.m", 0.05 * 6000 * pre["uw"]["Rf"]),
+                                              ("pressure up MPa", disc(6000, 0.03, 0.06))])
+    step("thin ring of the preset, 1 mm wide, area mm2", [("at 30 mm", 2 * math.pi * 30), ("at 60 mm", 2 * math.pi * 60)])
+    step("cone gain 1/sin(beta)", [("60 deg", 1 / s60), ("30 deg", 1 / math.sin(30 * DEG))])
+    P("  F03-P001")
+    step("P001 steps", [("area mm2", p1["area"] * 1e6), ("ro3 - ri3 mm3", 60.0 ** 3 - 30.0 ** 3),
+                        ("ro2 - ri2 mm2", 60.0 ** 2 - 30.0 ** 2), ("quotient mm", (60.0 ** 3 - 30.0 ** 3) / (60.0 ** 2 - 30.0 ** 2)),
+                        ("omega rad/s", 240 * RPM)])
+    step("P001 slips", [("diameters in the area MPa", disc(12000, 0.06, 0.12)), ("hole forgotten MPa", disc(12000, 0.0, 0.06)),
+                        ("outer radius used for R_f N.m", 0.05 * 12000 * 0.06),
+                        ("rev/min as rad/s up W", pre["up"]["M"] * 240), ("rev/min as rad/s uw W", pre["uw"]["M"] * 240),
+                        ("2 pi left out up W", pre["up"]["M"] * 240 / 60), ("2 pi left out uw W", pre["uw"]["M"] * 240 / 60),
+                        ("percent of the larger torque", 100 * (pre["up"]["M"] - pre["uw"]["M"]) / pre["up"]["M"])])
+    P("  F03-P002")
+    step("P002 slips", [("diameter as radius MPa", disc(20000, 0.0, 0.1)), ("diameter as radius R_up mm", 2 * 100 / 3.0),
+                        ("diameter as radius M_up N.m", 2 * p2["up"]["M"]), ("diameter as radius M_uw N.m", 2 * p2["uw"]["M"]),
+                        ("rev/min as rad/s up W", p2["up"]["M"] * 150), ("rev/min as rad/s uw W", p2["uw"]["M"] * 150),
+                        ("percent of the larger torque", 100 * (p2["up"]["M"] - p2["uw"]["M"]) / p2["up"]["M"])])
+    step("P002 steps", [("omega rad/s", 150 * RPM), ("face area mm2", math.pi * 50.0 ** 2)])
+    P("  F03-P003")
+    step("P003 steps", [("sin 60", s60), ("gain 1/sin 60", 1 / s60), ("omega rad/s", 200 * RPM)])
+    step("P003 slips", [("N = W sin(beta) N", 15000 * s60), ("N = W/cos(beta) N", 15000 / c60d),
+                        ("M_up times sin N.m", p3f["up"]["M"] * s60), ("M_uw times sin N.m", p3f["uw"]["M"] * s60),
+                        ("M_up over cos N.m", p3f["up"]["M"] / c60d), ("M_uw over cos N.m", p3f["uw"]["M"] / c60d),
+                        ("rev/min as rad/s up W", p3["up"]["M"] * 200), ("rev/min as rad/s uw W", p3["uw"]["M"] * 200)])
+    P("  F03-P004")
+    step("P004 slips", [("pressure with 7 collars MPa", disc(30000, 0.04, 0.07) / 7),
+                        ("M_up times 8 N.m", 8 * p4["up"]["M"]), ("M_up of one collar N.m", p4["up"]["M"] / 8),
+                        ("M_uw times 8 N.m", 8 * p4["uw"]["M"]), ("M_uw of one collar N.m", p4["uw"]["M"] / 8),
+                        ("rev/min as rad/s up W", p4["up"]["M"] * 120), ("rev/min as rad/s uw W", p4["uw"]["M"] * 120)])
+    step("P004 steps", [("omega rad/s", 120 * RPM), ("load on one of 8 collars N", 30000 / 8.0)])
+    P("  F03-P005")
+    step("P005 slips", [("hole forgotten MPa", disc(9000, 0.0, 0.075)), ("diameters in the area MPa", disc(9000, 0.09, 0.15)),
+                        ("outer radius used for R_f N.m", 0.05 * 9000 * 0.075),
+                        ("rev/min as rad/s up W", p5["up"]["M"] * 300), ("rev/min as rad/s uw W", p5["uw"]["M"] * 300),
+                        ("percent of the larger torque", 100 * (p5["up"]["M"] - p5["uw"]["M"]) / p5["up"]["M"])])
+    step("P005 steps", [("area mm2", math.pi * (75.0 ** 2 - 45.0 ** 2)), ("omega rad/s", 300 * RPM)])
+    P("  F03-P006")
+    s45 = math.sin(45 * DEG)
+    flat6 = a_bearing(8000.0, 0.0, 0.040, 0.10, 120 * RPM)
+    step("P006 steps", [("sin 45", s45), ("omega rad/s", 120 * RPM)])
+    step("P006 slips", [("N = W sin(beta) N", 8000 * s45),
+                        ("flat M_up N.m", flat6["up"]["M"]), ("flat M_uw N.m", flat6["uw"]["M"]),
+                        ("M_up times sin N.m", flat6["up"]["M"] * s45), ("M_uw times sin N.m", flat6["uw"]["M"] * s45),
+                        ("flat power up W", flat6["up"]["P"]), ("flat power uw W", flat6["uw"]["P"])])
+    P("  F03-P007")
+    step("P007 slips", [("percent of the larger torque", 100 * (p7["up"]["M"] - p7["uw"]["M"]) / p7["up"]["M"])])
+    step("P007 steps", [("mu W N", 0.12 * 8000), ("ro3 - ri3 mm3", 25.0 ** 3 - 15.0 ** 3), ("ro2 - ri2 mm2", 25.0 ** 2 - 15.0 ** 2)])
+    P("  F03-P101 and F03-P102")
+    step("P101 steps", [("area mm2", math.pi * (80.0 ** 2 - 40.0 ** 2)), ("p x r N/m", 16000 / (2 * math.pi * 0.04))])
+    step("P102 slips", [("factor 2 left out, pressure at 10 mm MPa", 10000 / (math.pi * 0.05) / 0.010 / 1e6),
+                        ("uniform pressure MPa", disc(10000, 0.0, 0.05)), ("whole load N", 10000.0)])
+    step("P102 load per radius", [("N per mm", 10000 / 0.050 / 1000.0)])
+    P("  F03-P103 and F03-P104")
+    step("P103 slips", [("uniform pressure power W", q3["up"]["P"]), ("diameters for radii power W", 2 * q3["uw"]["P"])])
+    step("P104 steps", [("sin 75", math.sin(75 * DEG)), ("omega rad/s", 180 * RPM)])
+    flat104 = a_bearing(10000.0, 0.030, 0.060, 0.07, 180 * RPM)
+    step("P104 slips", [("flat power up W", flat104["up"]["P"]), ("cone uniform wear power W", q4["uw"]["P"]),
+                        ("rev/min as rad/s power W", q4["up"]["M"] * 180)])
+    P("  F03-P105 and F03-P106")
+    for ri in (0.0, 0.030, 0.050):
+        A = a_bearing(12000.0, ri, 0.060, 0.05, 0.0)
+        step("P105 ri %s mm, k" % F(ri * 1e3), [("ri/ro", ri / 0.060),
+             ("percent of the larger torque", 100 * (A["up"]["M"] - A["uw"]["M"]) / A["up"]["M"])])
+    step("P106 slips", [("percent of the larger torque", 100 * (q6["up"]["M"] - q6["uw"]["M"]) / q6["up"]["M"])])
+
+    head("11. ADDED BY THE AUDIT REPAIR OF 24 DECEMBER 2026 (the lines above are unchanged)")
+    P("  F03-P105, new data. It replaces the three bearings of section 4 and of the P105 lines of section 10.")
+    for ri in (0.012, 0.032, 0.044):
+        A = bearing("P105 ri %s mm" % F(ri * 1e3), 12000.0, ri, 0.080, 0.05, 0.0)
+        up, uw = A["up"]["M"], A["uw"]["M"]
+        step("P105 ri %s mm, ro 80 mm" % F(ri * 1e3), [("ri/ro", ri / 0.080), ("percent more than uniform wear", 100 * (up - uw) / uw),
+             ("percent of the larger torque", 100 * (up - uw) / up)])
+    P("  F03-P103, the part with three collars sharing the same load")
+    t = bearing("P103 with 3 collars", 18000.0, 0.035, 0.065, 0.06, 360.0, collars=3)
+    step("P103 three collars", [("total torque uw N.m", t["uw"]["M"]), ("one collar torque uw N.m", t["uw"]["M"] / 3),
+                                ("slip, each collar taking the whole load N.m", 3 * t["uw"]["M"])])
+    step("P104 slip", [("uniform wear without sin(beta) N.m", flat104["uw"]["M"]),
+                       ("its power W", flat104["uw"]["M"] * 180 * RPM)])
+    P("  F03-P005 and F03-P007: percent more than uniform wear, printed to two decimals in the lesson")
+    step("percent", [("P005", 100 * (p5["ratio"] - 1)), ("P007", 100 * (p7["ratio"] - 1))])
+    P("  Pressure times radius in N/mm (load in N, radii in mm)")
+    step("p x r N/mm", [("preset", 12000 / (2 * math.pi * 30.0)), ("P002", 20000 / (2 * math.pi * 50.0)),
+                        ("P004, one of 8 collars", 3750 / (2 * math.pi * 30.0)), ("P005", 9000 / (2 * math.pi * 30.0)),
+                        ("P101", 16000 / (2 * math.pi * 40.0)), ("P102", 10000 / (2 * math.pi * 50.0)),
+                        ("P106", 5000 / (2 * math.pi * 80.0))])
+    P("  F03-F25: the preset collar at rest")
+    bearing("preset collar at rest", 12000.0, 0.030, 0.060, 0.05, 0.0)
+    P("  F03-F26: the preset collar as a cone of half-angle 90 deg, which is the flat face")
+    flat90 = bearing("preset collar, half-angle 90 deg", 12000.0, 0.030, 0.060, 0.05, 240.0)
+    P("      total normal force W/sin(beta) = %s N; face width along the cone %s mm"
+      % (F(flat90["N"]), F(flat90["width"] * 1e3)))
+    P("  F03-F29: the preset collar at twice the load")
+    bearing("preset collar, 2 W", 24000.0, 0.030, 0.060, 0.05, 240.0)
+
     P("end of output")

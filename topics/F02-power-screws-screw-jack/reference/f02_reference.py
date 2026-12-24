@@ -6,7 +6,7 @@ reference script (chapters/CH05-friction-drives/reference/ch05_reference.py) or 
 script (topics/F01-friction-inclined-plane/reference/f01_reference.py). It is a separate
 implementation written for topics/F02-power-screws-screw-jack/SSOT.md.
 
-It does three things:
+It does five things:
   1. prints every F02 fixture value at full double precision (the chapter output prints two or
      three decimals, too few for the 1e-9 relative fixture tolerance of the SSOT);
   2. computes the numbers the chapter output does not hold: the Experiment cases, the new solved
@@ -14,7 +14,14 @@ It does three things:
      assessment items F02-P101 to F02-P106 with the values of their common slips, and the
      boundary, singular and invalid cases;
   3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
-     as this script, by formatting this script's value with the chapter's format.
+     as this script, by formatting this script's value with the chapter's format;
+  4. prints the intermediate steps and the values of the common slips that draft/content.md reads
+     (section 9, added in SSOT revision 0.3);
+  5. prints F02's side of the per-unit-weight contract with F01 (SSOT 2.7, fixture F02-F35) and
+     looks the same digits up in the F01 topic's committed reference output, which it only reads
+     (section 10, added in SSOT revision 0.3).
+
+make_fixtures.py in this folder imports the route A functions from this file.
 
 Routes (no route shares a formula with another for the same quantity):
   A  closed forms: thread force W tan(lambda +/- phi), torque (W dm / 2) tan(phi +/- lambda),
@@ -112,6 +119,44 @@ def a_edge_eff(mu):
     return (1.0 - mu * mu) / 2.0
 
 
+def a_jack(W, do, p, n, mu, muc=None, Rc=None, handle=0.4):
+    """Every run output of SSOT 2.5 by route A, SI, for one set of inputs (collar when muc is given).
+    A quantity that is singular is None. Used by make_fixtures.py; nothing here is printed."""
+    dm, dc, L, lam, base, helix = geometry(do, p, n)
+    phi = math.atan(mu)
+    Mr, Ml, eta = a_torques(W, dm, lam, mu)
+    lb, eb = a_best(mu)
+    state = a_thread_state(lam, mu)
+    r = {"meanDiameterM": dm, "coreDiameterM": dc, "leadM": L, "unwrappedBaseM": base,
+         "unwrappedSlopeLengthM": helix, "leadAngleRad": lam, "frictionAngleRad": phi,
+         "threadState": state,
+         "threadForceRaiseN": None if Mr is None else W * math.tan(lam + phi),
+         "threadTorqueRaiseNm": Mr, "threadTorqueLowerNm": Ml, "threadEfficiency": eta,
+         "bestLeadAngleRad": lb, "bestEfficiency": eb, "efficiencyAtHoldingEdge": a_edge_eff(mu)}
+    Mc = 0.0 if muc is None else muc * W * Rc
+    tr = None if Mr is None else Mr + Mc
+    tl = Ml + Mc
+    if muc is None:
+        r["jackState"] = {"self-locking": "holds", "edge": "edge", "overhauling": "runs-back"}[state]
+    else:
+        band = 1e-12 * W * (dm / 2.0 + Rc)
+        r["jackState"] = "holds" if tl > band else ("edge" if tl >= -band else "runs-back")
+        r["collarTorqueNm"] = Mc
+        r["totalTorqueRaiseNm"] = tr
+        r["totalTorqueLowerNm"] = tl
+        r["overallEfficiency"] = None if tr is None else W * L / (TWO_PI * tr)
+    r["handleForceRaiseN"] = None if tr is None else tr / handle
+    r["handleForceLowerN"] = tl / handle
+    return r
+
+
+def a_per_unit(lam, mu):
+    """F02's side of the F01 contract (SSOT 2.7): the thread forces per unit load, W = 1."""
+    phi = math.atan(mu)
+    up = None if lam + phi >= math.pi / 2.0 - TOL_ANGLE else math.tan(lam + phi)
+    return up, math.tan(lam - phi), a_thread_state(lam, mu)
+
+
 # -------------------------------------------------------------------------------------- route B
 def solve2(a11, a12, b1, a21, a22, b2):
     """Gaussian elimination with partial pivoting for a 2 x 2 system."""
@@ -126,8 +171,8 @@ def solve2(a11, a12, b1, a21, a22, b2):
 
 
 def b_effort(W, lam, mu, sense):
-    """Thread element: helix tangent t = (cos lam, sin lam), normal n = (-sin lam, cos lam) in (u, z).
-    Forces on the load-carrying nut element: weight (0, -W), normal N n, friction against the
+    """Thread element that carries the load: helix tangent t = (cos lam, sin lam), normal n = (-sin lam, cos lam) in (u, z).
+    Forces on that element: weight (0, -W), normal N n, friction against the
     motion, effort Fu along +u (raising sense). sense +1 raising (motion along +t), -1 lowering.
     Unknowns Fu, N.  u: Fu - N sin lam - sense mu N cos lam = 0
                      z: -W + N cos lam - sense mu N sin lam = 0"""
@@ -392,7 +437,7 @@ if __name__ == "__main__":
     P("    model inputs outside 31.25 mm, pitch 2.5 mm, 2 starts: lead angle %s deg" % F(g102[3] / DEG))
     P("  F02-P103: 12 kN; outside 39 mm, pitch 6 mm, single start; mu 0.13; thread only")
     q3 = jack("P103", 12000.0, 0.039, 0.006, 1, 0.13)
-    P("    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> %s N.m; outside dia as dm -> raise %s N.m;"
+    P("    slips: tan(phi) + tan(lam) used for tan(phi + lam) -> %s N.m; outside dia for the radius only -> raise %s N.m;"
       " lower taken as minus raise or as zero" % (F(12000.0 * q3["dm"] / 2.0 * (0.13 + math.tan(q3["lam"]))),
                                                    F(12000.0 * 0.039 / 2.0 * math.tan(q3["phi"] + q3["lam"]))))
     P("  F02-P104: 20 kN; outside 44 mm, pitch 8 mm, single start; mu 0.11; collar 0.14 on 25 mm; handle 500 mm")
@@ -525,4 +570,137 @@ if __name__ == "__main__":
     ]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    # ----------------------------------------------------------------------------------------
+    head("9. INTERMEDIATE AND SLIP VALUES READ IN draft/content.md (SSOT 3.2 to 3.5)")
+    lam1, phi15 = pre[(1, "thread")]["lam"], math.atan(mu0)
+    dm0 = 0.027
+    P("  preset: W dm/2 = %s N.m; tan(lam)=%s; lam+phi=%s deg; tan(lam+phi)=%s; phi-lam=%s deg; tan(phi-lam)=%s"
+      % (F(W0 * dm0 / 2.0), F(math.tan(lam1)), F((lam1 + phi15) / DEG), F(math.tan(lam1 + phi15)),
+         F((phi15 - lam1) / DEG), F(math.tan(phi15 - lam1))))
+    Fu_r, N_r = b_effort(W0, lam1, mu0, +1)
+    Fu_l, N_l = b_effort(W0, lam1, mu0, -1)
+    P("  FIG4 preset, raising: push %s N; normal %s N; friction %s N" % (F(Fu_r), F(N_r), F(mu0 * N_r)))
+    P("  FIG4 preset, lowering: push %s N the lowering way; normal %s N; friction %s N"
+      % (F(-Fu_l), F(N_l), F(mu0 * N_l)))
+    for n in (1, 2, 3):
+        t, c = pre[(n, "thread")], pre[(n, "collar")]
+        P("  preset %d start(s): work in per turn with collar %s J; load gains %s J; lowering torque size without collar %s N.m"
+          % (n, F(TWO_PI * c["Mr_t"]), F(W0 * t["L"]), F(abs(t["Ml"]))))
+    P("  P002: 2 pi M_c over one turn %s J; collar share of the raising torque %s" %
+      (F(TWO_PI * 19.2), F(19.2 / pre[(1, "collar")]["Mr_t"])))
+    P("  P003: phi/2=%s deg; sin(phi)=%s; tan(2 phi)=%s; 1-mu^2=%s; pi x 27 mm=%s mm"
+      % (F(phi15 / 2.0 / DEG), F(math.sin(phi15)), F(math.tan(2.0 * phi15)), F(1.0 - mu0 * mu0), F(math.pi * 27.0)))
+
+    def steps(tag, W, do, p, n, mu):
+        dm, dc, L, lam, base, helix = geometry(do, p, n)
+        phi = math.atan(mu)
+        P("  %s: W dm/2=%s N.m; tan(lam)=%s; phi=%s deg; lam+phi=%s deg; tan(lam+phi)=%s; phi-lam=%s deg; tan(phi-lam)=%s"
+          % (tag, F(W * dm / 2.0), F(math.tan(lam)), F(phi / DEG), F((lam + phi) / DEG), F(math.tan(lam + phi)),
+             F((phi - lam) / DEG), F(math.tan(phi - lam))))
+
+    steps("P004", 25000.0, 0.050, 0.008, 2, 0.12)
+    steps("P005", 5000.0, 0.050, 0.020, 1, 0.10)
+    steps("P007", 4000.0, 0.024, 0.005, 3, 0.12)
+    steps("P103", 12000.0, 0.039, 0.006, 1, 0.13)
+    steps("P104", 20000.0, 0.044, 0.008, 1, 0.11)
+    steps("P105", 6000.0, 0.0355, 0.007, 2, 0.12)
+
+    # slips of the practice problems
+    a = a_jack(25000.0, 0.050, 0.008, 2, 0.12, 0.10, 0.030, 0.600)
+    s_pitch = a_jack(25000.0, 0.050, 0.008, 1, 0.12, 0.10, 0.030, 0.600)
+    lam_out = math.atan(0.016 / (math.pi * 0.050))
+    Mr_out = a_torques(25000.0, 0.050, lam_out, 0.12)[0]
+    P("  P004 slips: pitch as lead -> lead angle %s deg, raise %s N.m, lower %s N.m, efficiency %s"
+      % (F(s_pitch["leadAngleRad"] / DEG), F(s_pitch["threadTorqueRaiseNm"]), F(s_pitch["threadTorqueLowerNm"]),
+         F(s_pitch["threadEfficiency"])))
+    P("    outside dia used as mean dia -> lead angle %s deg, raise %s N.m" % (F(lam_out / DEG), F(Mr_out)))
+    P("    efficiency as tan(lam)/tan(phi) -> %s; collar left out on the handle -> raise %s N, lower %s N"
+      % (F(math.tan(a["leadAngleRad"]) / 0.12), F(a["threadTorqueRaiseNm"] / 0.6), F(a["threadTorqueLowerNm"] / 0.6)))
+    P("    collar subtracted when lowering -> %s N.m, %s N on the handle"
+      % (F(a["threadTorqueLowerNm"] - a["collarTorqueNm"]), F((a["threadTorqueLowerNm"] - a["collarTorqueNm"]) / 0.6)))
+    b = a_jack(5000.0, 0.050, 0.020, 1, 0.10)
+    l5 = b["leadAngleRad"]
+    P("  P005 slips: lead divided by mean dia without pi -> lead angle %s deg; tan(phi) + tan(lam) for tan(phi+lam) -> raise %s N.m"
+      % (F(math.atan(0.020 / 0.040) / DEG), F(5000.0 * 0.020 * (0.10 + math.tan(l5)))))
+    P("    mean dia used as radius -> raise %s N.m, lower %s N.m; efficiency as tan(lam)/tan(phi) -> %s"
+      % (F(2.0 * b["threadTorqueRaiseNm"]), F(2.0 * b["threadTorqueLowerNm"]), F(math.tan(l5) / 0.10)))
+    phi6 = math.atan(0.10)
+    P("  P006 slips: 45 deg - phi -> %s deg; 45 deg + phi/2 -> %s deg; (1 - mu)/2 -> %s"
+      % (F((math.pi / 4.0 - phi6) / DEG), F((math.pi / 4.0 + phi6 / 2.0) / DEG), F((1.0 - 0.10) / 2.0)))
+    c = a_jack(4000.0, 0.024, 0.005, 3, 0.12, 0.15, 0.012, 0.250)
+    cp = a_jack(4000.0, 0.024, 0.005, 1, 0.12, 0.15, 0.012, 0.250)
+    P("  P007 slips: collar subtracted when lowering -> %s N.m, %s N on the handle"
+      % (F(c["threadTorqueLowerNm"] - 7.2), F((c["threadTorqueLowerNm"] - 7.2) / 0.25)))
+    P("    pitch as lead -> lead angle %s deg, lower total %s N.m, raise total %s N.m, handle lower %s N, handle raise %s N"
+      % (F(cp["leadAngleRad"] / DEG), F(cp["totalTorqueLowerNm"]), F(cp["totalTorqueRaiseNm"]),
+         F(cp["handleForceLowerN"]), F(cp["handleForceRaiseN"])))
+
+    # slips of the assessment items not already printed in section 4
+    lam103 = math.atan(0.006 / (math.pi * 0.039))
+    Mr103, Ml103, _ = a_torques(12000.0, 0.039, lam103, 0.13)
+    lam103h = math.atan(0.006 / (math.pi * 0.036))
+    P("  P103 slips: outside dia used for both lead angle and radius -> lead angle %s deg, raise %s N.m, lower %s N.m;"
+      " outside dia for the radius only -> lower %s N.m"
+      % (F(lam103 / DEG), F(Mr103), F(Ml103), F(12000.0 * 0.039 / 2.0 * math.tan(math.atan(0.13) - lam103h))))
+    d = a_jack(6000.0, 0.0355, 0.007, 1, 0.12)
+    P("  P105 slips: pitch as lead -> lower %s N.m (turn it down), efficiency %s"
+      % (F(d["threadTorqueLowerNm"]), F(d["threadEfficiency"])))
+    P("  P106 slips: 45 deg - phi -> %s deg" % F((math.pi / 4.0 - math.atan(0.08)) / DEG))
+
+    # ----------------------------------------------------------------------------------------
+    head("10. PER UNIT LOAD, AS CONSUMED FROM F01 (SSOT 2.7; fixture F02-F35)")
+    P("  F02's side: tan(lam + phi) is F01's F_hu/W and tan(lam - phi) is F01's F_hd/W (F01 perWeight, alpha = lam)")
+    for n in (1, 2, 3):
+        lam = pre[(n, "thread")]["lam"]
+        up, dn, st = a_per_unit(lam, mu0)
+        P("    %d start(s): alpha=%s rad; F_hu/W=%s; F_hd/W=%s; thread %s; times W dm/2: raise %s N.m, lower (lowering sense) %s N.m"
+          % (n, F(lam), F(up), F(dn), st, F(W0 * dm0 / 2.0 * up), F(-W0 * dm0 / 2.0 * dn)))
+    f01_path = os.path.join(here, "..", "..", "F01-friction-inclined-plane", "reference", "f01_reference_output.txt")
+    with open(f01_path, encoding="utf-8") as fh:
+        f01_lines = fh.read().split("\n")
+    up, dn, st = a_per_unit(lam1, mu0)
+    wanted = [("F_hu/W=" + F(up), "F01 F_hu/W"), ("F_hd/W=" + F(dn), "F01 F_hd/W"),
+              ("raise %s N.m" % F(W0 * dm0 / 2.0 * up), "F01 108 N.m x F_hu/W"),
+              ("%s N.m" % F(W0 * dm0 / 2.0 * dn), "F01 108 N.m x F_hd/W")]
+    found = 0
+    for token, label in wanted:
+        hits = [i + 1 for i, text in enumerate(f01_lines) if token in text]
+        found += 1 if hits else 0
+        P("    %-22s %-40s %s" % (label, token, ("F01 output line %d" % hits[0]) if hits else "NOT FOUND"))
+    P("    %d of %d values print the same digits in the F01 output" % (found, len(wanted)))
+    # ----------------------------------------------------------------------------------------
+    head("11. AUDIT REPAIR, 24 DECEMBER 2026: LATER PARTS, SLIP VALUES AND THE SWEEP GRID")
+    lam3 = pre[(3, "thread")]["lam"]
+    P("  P002 three starts: lam+phi=%s deg; tan(lam+phi)=%s; thread torque to raise %s N.m"
+      % (F((lam3 + phi15) / DEG), F(math.tan(lam3 + phi15)), F(pre[(3, "thread")]["Mr"])))
+    a4 = a_jack(25000.0, 0.050, 0.008, 2, 0.12, 0.10, 0.030, 0.600)
+    P("  P004: 2 pi total torque to raise over one turn %s J; load gains %s J"
+      % (F(TWO_PI * a4["totalTorqueRaiseNm"]), F(25000.0 * a4["leadM"])))
+    a7 = a_jack(4000.0, 0.024, 0.005, 3, 0.12, 0.15, 0.012, 0.250)
+    P("  P007: 2 pi total torque to raise over one turn %s J; load gains %s J"
+      % (F(TWO_PI * a7["totalTorqueRaiseNm"]), F(4000.0 * a7["leadM"])))
+    P("  F02-P105 second part: the same screw with a collar mu_c 0.10 on a friction radius of 20 mm")
+    c5 = jack("P105 with collar", 6000.0, 0.0355, 0.007, 2, 0.12, 0.10, 0.020)
+    a5 = a_jack(6000.0, 0.0355, 0.007, 1, 0.12, 0.10, 0.020)
+    P("    slips: collar taken with the sign of the thread torque dropped -> %s N.m; collar left out -> %s N.m;"
+      " pitch as lead -> total to lower %s N.m"
+      % (F(c5["Mc"] - c5["Ml"]), F(c5["Ml"]), F(a5["totalTorqueLowerNm"])))
+    # the wrong method tan(a) + tan(b) or tan(a) - tan(b) in place of the tangent of the sum or difference
+    lam4 = geometry(0.050, 0.008, 2)[3]
+    r4 = 25000.0 * 0.046 / 2.0
+    mr4w, ml4w = r4 * (math.tan(lam4) + 0.12), r4 * (0.12 - math.tan(lam4))
+    P("  P004 tan-sum slips: thread raise %s N.m, thread lower %s N.m, total raise %s N.m, push to raise %s N"
+      % (F(mr4w), F(ml4w), F(mr4w + a4["collarTorqueNm"]), F((mr4w + a4["collarTorqueNm"]) / 0.600)))
+    lam13 = geometry(0.039, 0.006, 1)[3]
+    mr13w, ml13w = 216.0 * (math.tan(lam13) + 0.13), 216.0 * (0.13 - math.tan(lam13))
+    P("  P103 tan-sum slips: raise %s N.m, lower %s N.m" % (F(mr13w), F(ml13w)))
+    lam14 = geometry(0.044, 0.008, 1)[3]
+    mr14w, ml14w = 400.0 * (math.tan(lam14) + 0.11), 400.0 * (0.11 - math.tan(lam14))
+    P("  P104 tan-sum slips: push to raise %s N, push to lower %s N"
+      % (F((mr14w + 70.0) / 0.500), F((ml14w + 70.0) / 0.500)))
+    lam15 = geometry(0.0355, 0.007, 2)[3]
+    P("  P105: tan-difference slip, size of 96 x (tan(phi) - tan(lam)) -> %s N.m; from angles rounded to 0.1 deg"
+      " (7.9 and 6.8) -> %s N.m" % (F(abs(96.0 * (0.12 - math.tan(lam15)))), F(96.0 * math.tan(1.1 * DEG))))
+    P("  sweep grid of section 5: mu = 0.01 x k for k = 1 to 100; lead angle = 89 deg x j / 400 for j = 1 to 399,"
+      " stopped where lead angle + friction angle reaches 90 deg")
     P("end of output")

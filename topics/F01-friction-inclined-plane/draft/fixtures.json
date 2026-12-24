@@ -1,0 +1,6959 @@
+{
+  "topicId": "F01",
+  "ssotRevision": "0.3",
+  "generatedBy": "reference/make_fixtures.py",
+  "referenceOutput": "reference/f01_reference_output.txt",
+  "status": "draft; T0 BLOCKED; not approved",
+  "conventions": {
+    "inputs": "SI; an angle given in degrees in SSOT 5.1 is that value times pi/180 in double precision",
+    "signs": "up the slope positive; theta from the up-slope direction, positive away from the surface",
+    "defaults": "g = 9.81, L = 2, mode given, theta = 0, F = 0 unless the inputs say otherwise",
+    "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys",
+    "source": "f01:Ln is line n of the reference output, where the value's %.15g string (degrees for an angle in rad) is printed"
+  },
+  "tolerance": {
+    "rule": "each numeric expected entry carries its own atol and rtol, |actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
+    "exact": "states, statuses, codes and events"
+  },
+  "fixtures": [
+    {
+      "id": "F01-F0",
+      "purpose": "Starter hand-check kept, executed 22 December 2026, correct",
+      "inputs": {
+        "massKg": 10.0,
+        "slopeRad": 0.5235987755982988,
+        "muStatic": 0.5773502691896257,
+        "muKinetic": 0.5773502691896257,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "weightN",
+          "value": 98.10000000000001,
+          "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L225"
+        },
+        {
+          "output": "state",
+          "value": "impending-down",
+          "source": "f01:L225"
+        },
+        {
+          "output": "normalForceN",
+          "value": 84.95709211125344,
+          "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L225"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 49.05,
+          "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L225"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 49.050000000000004,
+          "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L225"
+        },
+        {
+          "output": "frictionN",
+          "value": 49.050000000000004,
+          "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L225"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "10 kg on 30 deg, mu_s = mu_k = tan 30 deg",
+      "variants": [
+        {
+          "label": "mu_s = mu_k = 0.5",
+          "inputs": {
+            "massKg": 10.0,
+            "slopeRad": 0.5235987755982988,
+            "muStatic": 0.5,
+            "muKinetic": 0.5,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L229"
+            },
+            {
+              "output": "normalForceN",
+              "value": 84.95709211125344,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L229"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 49.05,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L229"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 42.47854605562672,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L229"
+            },
+            {
+              "output": "frictionN",
+              "value": 42.47854605562672,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L229"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -0.6571453944373274,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L231"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "mu_s = mu_k = 0.6",
+          "inputs": {
+            "massKg": 10.0,
+            "slopeRad": 0.5235987755982988,
+            "muStatic": 0.6,
+            "muKinetic": 0.6,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L234"
+            },
+            {
+              "output": "normalForceN",
+              "value": 84.95709211125344,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L234"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 49.05,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L234"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 50.97425526675207,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L234"
+            },
+            {
+              "output": "frictionN",
+              "value": 49.05,
+              "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L234"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F1",
+      "purpose": "Ordinary nominal case, slide",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": [
+        0.5,
+        1.0,
+        "end of run"
+      ],
+      "expected": [
+        {
+          "output": "weightN",
+          "value": 392.40000000000003,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L6"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.2914567944778671,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L6"
+        },
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L9"
+        },
+        {
+          "output": "normalForceN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L9"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 134.2087042409924,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L9"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 110.62061531891715,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L9"
+        },
+        {
+          "output": "frictionN",
+          "value": 92.18384609909762,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L10"
+        },
+        {
+          "output": "frictionOnRampN",
+          "value": -92.18384609909762,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L10"
+        },
+        {
+          "output": "reactionN",
+          "value": 380.083734442262,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L10"
+        },
+        {
+          "output": "reactionTiltRad",
+          "value": 0.24497866312686414,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L7"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -1.0506214535473695,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L11"
+        },
+        {
+          "output": "timeToRunEndS",
+          "value": 1.9512228054372829,
+          "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L12"
+        },
+        {
+          "output": "speedAtRunEndMPerS",
+          "value": -2.0499965400432942,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L12"
+        },
+        {
+          "output": "displacementM",
+          "value": -0.13132768169342118,
+          "unit": "m",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 0.5
+        },
+        {
+          "output": "velocityMPerS",
+          "value": -0.5253107267736847,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 0.5
+        },
+        {
+          "output": "displacementM",
+          "value": -0.5253107267736847,
+          "unit": "m",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 1.0
+        },
+        {
+          "output": "velocityMPerS",
+          "value": -1.0506214535473695,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L292",
+          "atTimeS": 1.0
+        },
+        {
+          "output": "displacementM",
+          "value": -2.0,
+          "unit": "m",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L296",
+          "atTimeS": 1.9512228054372829
+        },
+        {
+          "output": "velocityMPerS",
+          "value": -2.0499965400432942,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L292",
+          "atTimeS": 1.9512228054372829
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "expectedEvents": [
+        {
+          "event": "end-of-run",
+          "atTimeS": 1.9512228054372829,
+          "source": "f01:L12"
+        }
+      ],
+      "label": "preset 20 deg, no push"
+    },
+    {
+      "id": "F01-F2",
+      "purpose": "Efforts along the plane",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "value": 244.82931955990952,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L13"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L13"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 23.588088922075265,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L14"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, theta = 0"
+    },
+    {
+      "id": "F01-F3",
+      "purpose": "Least and horizontal efforts",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leastEffortStartUpN",
+          "value": 234.50395766729034,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L15"
+        },
+        {
+          "output": "leastEffortAngleRad",
+          "value": 0.2914567944778671,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L15"
+        },
+        {
+          "output": "normalAtLeastEffortN",
+          "value": 301.3511680037548,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L15"
+        },
+        {
+          "output": "horizontalStartUpN",
+          "value": 292.4778942302597,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L16"
+        },
+        {
+          "output": "horizontalLimitDownN",
+          "value": 22.630834847709615,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L16"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset"
+    },
+    {
+      "id": "F01-F4",
+      "purpose": "Contact boundary, both sides",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 368.7353843963905,
+        "effortAngleRad": 1.5707963267948966,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f01.contact-lost",
+        "source": "f01:L17"
+      },
+      "label": "pull straight off with W cos(alpha)",
+      "variants": [
+        {
+          "label": "pull straight off with W cos(alpha) - 1e-6 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 368.7353833963905,
+            "effortAngleRad": 1.5707963267948966,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L282"
+            },
+            {
+              "output": "normalForceN",
+              "value": 9.999999974752427e-07,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L282"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F5",
+      "purpose": "Pull straight off; misconception M-d",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 300.0,
+        "effortAngleRad": 1.5707963267948966,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L20"
+        },
+        {
+          "output": "normalForceN",
+          "value": 68.73538439639049,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L20"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 134.20870424099238,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L20"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 20.620615318917146,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L20"
+        },
+        {
+          "output": "frictionN",
+          "value": 17.18384609909762,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L21"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -2.925621453547369,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L22"
+        },
+        {
+          "output": "timeToRunEndS",
+          "value": 1.1692864840947343,
+          "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L23"
+        },
+        {
+          "output": "speedAtRunEndMPerS",
+          "value": -3.4208896232105293,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L23"
+        },
+        {
+          "output": "effortStartUpN",
+          "status": "infeasible",
+          "code": "f01.lifts-before-moving-up",
+          "source": "f01:L24"
+        },
+        {
+          "output": "effortLimitDownN",
+          "status": "unsupported",
+          "code": "f01.steep-pull-hold-not-given",
+          "source": "f01:L25"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "expectedEvents": [
+        {
+          "event": "end-of-run",
+          "atTimeS": 1.1692864840947343,
+          "source": "f01:L23"
+        }
+      ],
+      "label": "preset, pull 300 N at 90 deg"
+    },
+    {
+      "id": "F01-F6",
+      "purpose": "Held case, friction not mu N; stays by itself",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.2617993877991494,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L27"
+        },
+        {
+          "output": "normalForceN",
+          "value": 379.02929423583043,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L27"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 101.56059329822915,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L27"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 113.70878827074912,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L27"
+        },
+        {
+          "output": "frictionN",
+          "value": 101.56059329822915,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L27"
+        },
+        {
+          "output": "reactionN",
+          "value": 392.40000000000003,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L27"
+        },
+        {
+          "output": "reactionTiltRad",
+          "value": 0.2617993877991494,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L26"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 215.2693815689783,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L29"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": -12.148194972519986,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L30"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "entry 15 deg"
+    },
+    {
+      "id": "F01-F7",
+      "purpose": "Held cases; zero friction",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.17453292519943295,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L32"
+        },
+        {
+          "output": "normalForceN",
+          "value": 386.43856228199047,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L32"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 68.13954491650347,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L32"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 115.93156868459714,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L32"
+        },
+        {
+          "output": "frictionN",
+          "value": 68.13954491650347,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L32"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "10 deg",
+      "variants": [
+        {
+          "label": "0 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.0,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L35"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": true,
+              "source": "f01:L35"
+            },
+            {
+              "output": "frictionN",
+              "value": 0.0,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L34"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 117.72,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L35"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F8",
+      "purpose": "Angle of repose boundary",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.2914567944778671,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "impending-down",
+          "source": "f01:L38"
+        },
+        {
+          "output": "normalForceN",
+          "value": 375.85103432077983,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L38"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 112.75531029623396,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L38"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 112.75531029623394,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L38"
+        },
+        {
+          "output": "frictionN",
+          "value": 112.75531029623394,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L38"
+        },
+        {
+          "output": "reactionTiltRad",
+          "value": 0.2914567944778671,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L37"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "slope = atan 0.3"
+    },
+    {
+      "id": "F01-F9",
+      "purpose": "Friction changes direction",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 134.2087042409924,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L41"
+        },
+        {
+          "output": "frictionNeededNone",
+          "value": true,
+          "source": "f01:L41"
+        },
+        {
+          "output": "normalForceN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L41"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "push W sin(alpha) along the plane"
+    },
+    {
+      "id": "F01-F10",
+      "purpose": "Mode equivalence; classification band",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 244.82931955990952,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "impending-up",
+          "source": "f01:L44"
+        },
+        {
+          "output": "frictionN",
+          "value": -110.62061531891715,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L44"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "F = F_u along",
+      "variants": [
+        {
+          "label": "F = F_d along",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 23.588088922075265,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-down",
+              "source": "f01:L47"
+            },
+            {
+              "output": "frictionN",
+              "value": 110.62061531891715,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L47"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "F = F_min at theta = phi_s",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 234.50395766729034,
+            "effortAngleRad": 0.2914567944778671,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "f01:L50"
+            },
+            {
+              "output": "normalForceN",
+              "value": 301.3511680037548,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L50"
+            },
+            {
+              "output": "frictionN",
+              "value": -90.40535040112644,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L50"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "mode start-up, theta = 0",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 244.82931955990952,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L43"
+            },
+            {
+              "output": "frictionN",
+              "value": -110.62061531891715,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L44"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "mode limit-down, theta = 0",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "limit-down",
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-down",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 23.588088922075265,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L46"
+            },
+            {
+              "output": "frictionN",
+              "value": 110.62061531891715,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L47"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "F = F_u - half the band",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 244.8293195595909,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "f01:L277"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "F = F_u + half the band",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 244.82931956022813,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "f01:L279"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "F = F_u - 1e-6 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 244.82931855990952,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L276"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "F = F_u + 1e-6 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 244.82932055990952,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L280"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F11",
+      "purpose": "Activity A001",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.0,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L56"
+        },
+        {
+          "output": "normalForceN",
+          "value": 392.40000000000003,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L56"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 0.0,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L56"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 117.72,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L56"
+        },
+        {
+          "output": "frictionN",
+          "value": 0.0,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L56"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "A001 slope 0 deg",
+      "variants": [
+        {
+          "label": "A001 slope 5 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.08726646259971647,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L57"
+            },
+            {
+              "output": "normalForceN",
+              "value": 390.906799531201,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L57"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 34.199913454181065,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L57"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 117.27203985936029,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L57"
+            },
+            {
+              "output": "frictionN",
+              "value": 34.199913454181065,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L57"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A001 slope 10 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L58"
+            },
+            {
+              "output": "normalForceN",
+              "value": 386.43856228199047,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L58"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 68.13954491650347,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L58"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 115.93156868459714,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L58"
+            },
+            {
+              "output": "frictionN",
+              "value": 68.13954491650347,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L58"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A001 slope 15 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L59"
+            },
+            {
+              "output": "normalForceN",
+              "value": 379.02929423583043,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L59"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 101.56059329822915,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L59"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 113.70878827074912,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L59"
+            },
+            {
+              "output": "frictionN",
+              "value": 101.56059329822915,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L59"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A001 slope 16.5 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.2879793265790644,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L60"
+            },
+            {
+              "output": "normalForceN",
+              "value": 376.240863962279,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L60"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 111.44762126181925,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L60"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 112.87225918868369,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L60"
+            },
+            {
+              "output": "frictionN",
+              "value": 111.44762126181925,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L60"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A001 slope 17 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.29670597283903605,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L61"
+            },
+            {
+              "output": "normalForceN",
+              "value": 375.25398623989514,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 114.72665693320192,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 112.57619587196854,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            },
+            {
+              "output": "frictionN",
+              "value": 93.81349655997379,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -0.5228290093307034,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 2.7659871450662594,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L61"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 2.7659871450662594,
+              "source": "f01:L61"
+            }
+          ]
+        },
+        {
+          "label": "A001 slope 20 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L62"
+            },
+            {
+              "output": "normalForceN",
+              "value": 368.7353843963905,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 134.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 110.62061531891715,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            },
+            {
+              "output": "frictionN",
+              "value": 92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -1.0506214535473695,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 1.9512228054372829,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L62"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 1.9512228054372829,
+              "source": "f01:L62"
+            }
+          ]
+        },
+        {
+          "label": "A001 slope 25 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.4363323129985824,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L63"
+            },
+            {
+              "output": "normalForceN",
+              "value": 355.63517563318146,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 165.83540590705047,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 106.69055268995443,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            },
+            {
+              "output": "frictionN",
+              "value": 88.90879390829537,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -1.9231652999688778,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 1.442187371996552,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L63"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 1.442187371996552,
+              "source": "f01:L63"
+            }
+          ]
+        },
+        {
+          "label": "A001 slope 30 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.5235987755982988,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L64"
+            },
+            {
+              "output": "normalForceN",
+              "value": 339.8283684450138,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 196.2,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 101.94851053350413,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            },
+            {
+              "output": "frictionN",
+              "value": 84.95709211125344,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -2.7810726972186637,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 1.1992889299263005,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L64"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 1.1992889299263005,
+              "source": "f01:L64"
+            }
+          ]
+        }
+      ],
+      "sweep": {
+        "vary": "slopeRad",
+        "fromDeg": 0,
+        "toDeg": 30,
+        "stepDeg": 0.5,
+        "expect": "held for every slope up to 16.5 deg; sliding-down for every slope from 17 deg",
+        "source": "f01:L55"
+      }
+    },
+    {
+      "id": "F01-F12",
+      "purpose": "Activity A002",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L66"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 134.2087042409924,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L66"
+        },
+        {
+          "output": "frictionN",
+          "value": 92.18384609909762,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L66"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -1.0506214535473695,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L66"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "A002 push 0 N",
+      "variants": [
+        {
+          "label": "A002 push 10 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 10.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L67"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 124.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L67"
+            },
+            {
+              "output": "frictionN",
+              "value": 92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L67"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -0.8006214535473696,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L67"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 20 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 20.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L68"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 114.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L68"
+            },
+            {
+              "output": "frictionN",
+              "value": 92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L68"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -0.5506214535473696,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L68"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 30 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 30.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L69"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 104.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L69"
+            },
+            {
+              "output": "frictionN",
+              "value": 104.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L69"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L69"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 40 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 40.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L70"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 94.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L70"
+            },
+            {
+              "output": "frictionN",
+              "value": 94.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L70"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L70"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 50 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 50.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L71"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 84.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L71"
+            },
+            {
+              "output": "frictionN",
+              "value": 84.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L71"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L71"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 60 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 60.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L72"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 74.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L72"
+            },
+            {
+              "output": "frictionN",
+              "value": 74.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L72"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L72"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 70 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 70.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L73"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 64.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L73"
+            },
+            {
+              "output": "frictionN",
+              "value": 64.2087042409924,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L73"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L73"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 80 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 80.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L74"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 54.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L74"
+            },
+            {
+              "output": "frictionN",
+              "value": 54.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L74"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L74"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 90 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 90.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L75"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 44.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L75"
+            },
+            {
+              "output": "frictionN",
+              "value": 44.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L75"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L75"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 100 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 100.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L76"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 34.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L76"
+            },
+            {
+              "output": "frictionN",
+              "value": 34.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L76"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L76"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 110 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 110.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L77"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 24.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L77"
+            },
+            {
+              "output": "frictionN",
+              "value": 24.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L77"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L77"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 120 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 120.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L78"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 14.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L78"
+            },
+            {
+              "output": "frictionN",
+              "value": 14.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L78"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L78"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 130 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 130.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L79"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": 4.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L79"
+            },
+            {
+              "output": "frictionN",
+              "value": 4.208704240992404,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L79"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L79"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 140 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 140.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L80"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -5.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L80"
+            },
+            {
+              "output": "frictionN",
+              "value": -5.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L80"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L80"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 150 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 150.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L81"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -15.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L81"
+            },
+            {
+              "output": "frictionN",
+              "value": -15.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L81"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L81"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 160 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 160.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L82"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -25.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L82"
+            },
+            {
+              "output": "frictionN",
+              "value": -25.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L82"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L82"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 170 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 170.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L83"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -35.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L83"
+            },
+            {
+              "output": "frictionN",
+              "value": -35.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L83"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L83"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 180 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 180.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L84"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -45.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L84"
+            },
+            {
+              "output": "frictionN",
+              "value": -45.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L84"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L84"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 190 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 190.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L85"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -55.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L85"
+            },
+            {
+              "output": "frictionN",
+              "value": -55.791295759007596,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L85"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L85"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 200 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 200.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L86"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -65.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L86"
+            },
+            {
+              "output": "frictionN",
+              "value": -65.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L86"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L86"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 210 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 210.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L87"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -75.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L87"
+            },
+            {
+              "output": "frictionN",
+              "value": -75.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L87"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L87"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 220 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 220.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L88"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -85.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L88"
+            },
+            {
+              "output": "frictionN",
+              "value": -85.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L88"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L88"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 230 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 230.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L89"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -95.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L89"
+            },
+            {
+              "output": "frictionN",
+              "value": -95.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L89"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L89"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 240 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 240.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L90"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -105.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L90"
+            },
+            {
+              "output": "frictionN",
+              "value": -105.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L90"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.0,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L90"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 250 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 250.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L91"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -115.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L91"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L91"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.5901862414977493,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L91"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 260 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 260.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L92"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -125.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L92"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L92"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 0.8401862414977493,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L92"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 270 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 270.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L93"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -135.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L93"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L93"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 1.0901862414977495,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L93"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 280 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 280.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L94"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -145.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L94"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L94"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 1.3401862414977495,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L94"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 290 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 290.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L95"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -155.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L95"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L95"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 1.5901862414977495,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L95"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A002 push 300 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 300.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L96"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -165.7912957590076,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L96"
+            },
+            {
+              "output": "frictionN",
+              "value": -92.18384609909762,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L96"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 1.8401862414977495,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L96"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F13",
+      "purpose": "Activity A003, hold mark",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "start-up",
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "impending-up",
+          "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+        },
+        {
+          "output": "appliedForceN",
+          "value": 244.82931955990952,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L100"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L100"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "A003 rope 0 deg",
+      "variants": [
+        {
+          "label": "A003 rope 10 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.17453292519943295,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 236.11611400716174,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L101"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 327.73425148124966,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L101"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 16 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.2792526803190927,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 234.5214223080279,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L102"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 304.09251966896386,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L102"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 17 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.29670597283903605,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 234.50718845057082,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L103"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 300.172117939361,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L103"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 18 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.3141592653589793,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 234.56440257380393,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L104"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 296.2509977256784,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L104"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 25 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.4363323129985824,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 236.98665717994706,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L105"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 268.5804952832622,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L105"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 30 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.5235987755982988,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 240.9677146338881,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L106"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 248.25152707944645,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L106"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 40 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.6981317007977318,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 255.32823104585137,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L107"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 204.61356107693527,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L107"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "A003 rope 50 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.8726646259971648,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "rule (SSOT 2.6 (v): the state of the effort mode)"
+            },
+            {
+              "output": "appliedForceN",
+              "value": 280.5742093564312,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L108"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 153.8030704363956,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L108"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "sweep": {
+        "vary": "effortAngleRad",
+        "fromDeg": 0,
+        "toDeg": 50,
+        "stepDeg": 1,
+        "expect": "every effortStartUpN valid; the least of the 51 at 17 deg; falls to it and rises after it",
+        "source": "f01:L99"
+      },
+      "properties": [
+        {
+          "property": "least effortStartUpN of the 51 rope angles (at 17 deg)",
+          "value": 234.50718845057082,
+          "unit": "N",
+          "source": "f01:L99"
+        },
+        {
+          "property": "that least minus leastEffortStartUpN",
+          "value": 0.0032307832804860936,
+          "unit": "N",
+          "source": "f01:L109"
+        }
+      ]
+    },
+    {
+      "id": "F01-F14",
+      "purpose": "Worked case P001 (= F1 and F2)",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L114"
+        },
+        {
+          "output": "normalForceN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L114"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 134.2087042409924,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L114"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 110.62061531891715,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L114"
+        },
+        {
+          "output": "frictionN",
+          "value": 92.18384609909762,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L115"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -1.0506214535473695,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L116"
+        },
+        {
+          "output": "timeToRunEndS",
+          "value": 1.9512228054372829,
+          "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L117"
+        },
+        {
+          "output": "speedAtRunEndMPerS",
+          "value": -2.0499965400432942,
+          "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L117"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 244.82931955990952,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L119"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 368.7353843963905,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L114"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 23.588088922075265,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L120"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "expectedEvents": [
+        {
+          "event": "end-of-run",
+          "atTimeS": 1.9512228054372829,
+          "source": "f01:L117"
+        }
+      ],
+      "label": "P001"
+    },
+    {
+      "id": "F01-F15",
+      "purpose": "Worked case P002",
+      "inputs": {
+        "massKg": 60.0,
+        "slopeRad": 0.20943951023931956,
+        "muStatic": 0.25,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "weightN",
+          "value": 588.6,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L123"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.24497866312686414,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L123"
+        },
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L125"
+        },
+        {
+          "output": "normalForceN",
+          "value": 575.737677791918,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L123"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 122.37682121533315,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L123"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 143.9344194479795,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L125"
+        },
+        {
+          "output": "frictionN",
+          "value": 122.37682121533315,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L123"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 266.3112406633127,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L129"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": -21.557598232646342,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L130"
+        },
+        {
+          "output": "leastEffortStartUpN",
+          "value": 258.3598528339113,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L131"
+        },
+        {
+          "output": "normalAtLeastEffortN",
+          "value": 513.0762094005503,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L131"
+        },
+        {
+          "output": "horizontalStartUpN",
+          "value": 287.5404442412212,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L132"
+        },
+        {
+          "output": "horizontalLimitDownN",
+          "value": -20.927156683482263,
+          "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L132"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P002, theta = 0",
+      "variants": [
+        {
+          "label": "P002, rope at 25 deg",
+          "inputs": {
+            "massKg": 60.0,
+            "slopeRad": 0.20943951023931956,
+            "muStatic": 0.25,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.4363323129985824,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 263.16318982896877,
+              "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L127"
+            },
+            {
+              "output": "normalAtStartUpN",
+              "value": 464.5201079522615,
+              "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L127"
+            },
+            {
+              "output": "effortLimitDownN",
+              "value": -26.925012790839215,
+              "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L128"
+            },
+            {
+              "output": "normalAtLimitDownN",
+              "value": 587.1166798949286,
+              "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L128"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F16",
+      "purpose": "Worked case P003; mass independence",
+      "inputs": {
+        "massKg": 8.0,
+        "slopeRad": 0.2617993877991494,
+        "muStatic": 0.4663076581549986,
+        "muKinetic": 0.4663076581549986,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L137"
+        },
+        {
+          "output": "normalForceN",
+          "value": 75.80585884716608,
+          "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L137"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 20.31211865964583,
+          "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L137"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 35.348852513450396,
+          "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L137"
+        },
+        {
+          "output": "frictionN",
+          "value": 20.31211865964583,
+          "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f01:L137"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "8 kg at 15 deg",
+      "variants": [
+        {
+          "label": "16 kg at 15 deg",
+          "inputs": {
+            "massKg": 16.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.4663076581549986,
+            "muKinetic": 0.4663076581549986,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L140"
+            },
+            {
+              "output": "frictionN",
+              "value": 40.62423731929166,
+              "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L140"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 70.69770502690079,
+              "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L140"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "8 kg at 25 deg",
+          "inputs": {
+            "massKg": 8.0,
+            "slopeRad": 0.4363323129985824,
+            "muStatic": 0.4663076581549986,
+            "muKinetic": 0.4663076581549986,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-down",
+              "source": "f01:L143"
+            },
+            {
+              "output": "frictionN",
+              "value": 33.16708118141009,
+              "unit": "N",
+              "atol": 7.848000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f01:L143"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "16 kg at 25 deg",
+          "inputs": {
+            "massKg": 16.0,
+            "slopeRad": 0.4363323129985824,
+            "muStatic": 0.4663076581549986,
+            "muKinetic": 0.4663076581549986,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-down",
+              "source": "f01:L146"
+            },
+            {
+              "output": "frictionN",
+              "value": 66.33416236282018,
+              "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L146"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "frictionN / frictionLimitN at 15 deg",
+          "value": 0.57461889751349,
+          "unit": "1",
+          "source": "f01:L148"
+        }
+      ]
+    },
+    {
+      "id": "F01-F17",
+      "purpose": "Practice case P004",
+      "inputs": {
+        "massKg": 25.0,
+        "slopeRad": 0.6108652381980153,
+        "muStatic": 0.4,
+        "muKinetic": 0.4,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "weightN",
+          "value": 245.25,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L150"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.3805063771123649,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L150"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 221.02843655984415,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L151"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 200.89703886187525,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L151"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 60.310805470343944,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L152"
+        },
+        {
+          "output": "horizontalStartUpN",
+          "value": 374.80140693212206,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L153"
+        },
+        {
+          "output": "horizontalLimitDownN",
+          "value": 57.51650312273169,
+          "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
+          "source": "f01:L153"
+        },
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L155"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -2.4124322188137572,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L157"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004"
+    },
+    {
+      "id": "F01-F18",
+      "purpose": "Practice case P005",
+      "inputs": {
+        "massKg": 15.0,
+        "slopeRad": 0.17453292519943295,
+        "muStatic": 0.35,
+        "muKinetic": 0.3,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L160"
+        },
+        {
+          "output": "normalForceN",
+          "value": 144.91446085574643,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L160"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 25.5523293436888,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L160"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 50.720061299511244,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L160"
+        },
+        {
+          "output": "frictionN",
+          "value": 25.5523293436888,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L160"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 76.27239064320005,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L170"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": -25.16773195582244,
+          "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L171"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P005, no push",
+      "variants": [
+        {
+          "label": "P005, push 20 N",
+          "inputs": {
+            "massKg": 15.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.35,
+            "muKinetic": 0.3,
+            "effortMode": "given",
+            "effortN": 20.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L163"
+            },
+            {
+              "output": "frictionN",
+              "value": 5.5523293436888,
+              "unit": "N",
+              "atol": 1.4715000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L163"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "P005, push 90 N, run length 1.5 m",
+          "inputs": {
+            "massKg": 15.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.35,
+            "muKinetic": 0.3,
+            "effortMode": "given",
+            "effortN": 90.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 1.5
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-up",
+              "source": "f01:L166"
+            },
+            {
+              "output": "frictionN",
+              "value": -43.474338256723925,
+              "unit": "N",
+              "atol": 1.4715000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L167"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": 1.3982221599724851,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L168"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 1.4647804567780436,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L169"
+            },
+            {
+              "output": "speedAtRunEndMPerS",
+              "value": 2.0480884941616795,
+              "unit": "m/s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L169"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 1.4647804567780436,
+              "source": "f01:L169"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F01-F19",
+      "purpose": "Practice case P006",
+      "inputs": {
+        "massKg": 35.0,
+        "slopeRad": 0.17453292519943295,
+        "muStatic": 0.15,
+        "muKinetic": 0.15,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.5235987755982988,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "weightN",
+          "value": 343.35,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L173"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.14888994760949725,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L173"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 117.25736909726186,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L174"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 279.50505744811073,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L174"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 11.253798499820581,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L175"
+        },
+        {
+          "output": "leastEffortStartUpN",
+          "value": 109.12137634514858,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L178"
+        },
+        {
+          "output": "normalAtLeastEffortN",
+          "value": 321.9466276053306,
+          "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
+          "source": "f01:L178"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P006, rope at 30 deg",
+      "variants": [
+        {
+          "label": "P006, along the slope",
+          "inputs": {
+            "massKg": 35.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.15,
+            "muKinetic": 0.15,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 110.3421631014518,
+              "unit": "N",
+              "atol": 3.4335000000000007e-07,
+              "rtol": 1e-09,
+              "source": "f01:L176"
+            },
+            {
+              "output": "effortLimitDownN",
+              "value": 8.902040502429285,
+              "unit": "N",
+              "atol": 3.4335000000000007e-07,
+              "rtol": 1e-09,
+              "source": "f01:L177"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F20",
+      "purpose": "Practice case P007",
+      "inputs": {
+        "massKg": 2.5,
+        "slopeRad": 0.5235987755982988,
+        "muStatic": 0.62,
+        "muKinetic": 0.62,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionAngleRad",
+          "value": 0.5549957273385867,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L181"
+        },
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L183"
+        },
+        {
+          "output": "normalForceN",
+          "value": 21.23927302781336,
+          "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
+          "source": "f01:L183"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 12.2625,
+          "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
+          "source": "f01:L183"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 13.168349277244284,
+          "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
+          "source": "f01:L183"
+        },
+        {
+          "output": "frictionN",
+          "value": 12.2625,
+          "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
+          "source": "f01:L183"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P007"
+    },
+    {
+      "id": "F01-F21",
+      "purpose": "Assessment answer P101",
+      "inputs": {
+        "massKg": 30.0,
+        "slopeRad": 0.4363323129985824,
+        "muStatic": 0.55,
+        "muKinetic": 0.45,
+        "effortMode": "given",
+        "effortN": 50.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L189"
+        },
+        {
+          "output": "normalForceN",
+          "value": 266.7263817248861,
+          "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
+          "source": "f01:L189"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": 74.37655443028785,
+          "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
+          "source": "f01:L189"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 146.69950994868736,
+          "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
+          "source": "f01:L189"
+        },
+        {
+          "output": "frictionN",
+          "value": 74.37655443028785,
+          "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
+          "source": "f01:L189"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P101",
+      "variants": [
+        {
+          "label": "P101 (b), level floor",
+          "inputs": {
+            "massKg": 20.0,
+            "slopeRad": 0.0,
+            "muStatic": 0.5,
+            "muKinetic": 0.45,
+            "effortMode": "given",
+            "effortN": 98.1,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "f01:L422"
+            },
+            {
+              "output": "normalForceN",
+              "value": 196.20000000000002,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -98.1,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 98.10000000000001,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L421"
+            },
+            {
+              "output": "frictionN",
+              "value": -98.10000000000001,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "slips": [
+        {
+          "slip": "mu_k N",
+          "value": 120.02687177619875,
+          "unit": "N",
+          "source": "f01:L191"
+        },
+        {
+          "slip": "W sin(alpha)",
+          "value": 124.37655443028785,
+          "unit": "N",
+          "source": "f01:L191"
+        }
+      ]
+    },
+    {
+      "id": "F01-F22",
+      "purpose": "Assessment answer P102",
+      "inputs": {
+        "massKg": 12.0,
+        "slopeRad": 0.13962634015954636,
+        "muStatic": 0.4,
+        "muKinetic": 0.32,
+        "effortMode": "given",
+        "effortN": 80.0,
+        "effortAngleRad": 0.5235987755982988,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "sliding-up",
+          "source": "f01:L194"
+        },
+        {
+          "output": "normalForceN",
+          "value": 76.57435705225768,
+          "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L194"
+        },
+        {
+          "output": "frictionNeededN",
+          "value": -52.89857485773619,
+          "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L194"
+        },
+        {
+          "output": "frictionLimitN",
+          "value": 30.629742820903076,
+          "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L194"
+        },
+        {
+          "output": "frictionN",
+          "value": -24.503794256722458,
+          "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L195"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": 2.3662317167511446,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L196"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P102",
+      "slips": [
+        {
+          "slip": "friction with N taken as W cos(alpha)",
+          "value": 37.303794256722455,
+          "unit": "N",
+          "source": "f01:L197"
+        },
+        {
+          "slip": "acceleration with N taken as W cos(alpha)",
+          "value": 1.2995650500844782,
+          "unit": "m/s2",
+          "source": "f01:L197"
+        },
+        {
+          "slip": "acceleration with mu_s N",
+          "value": 1.8557360030694265,
+          "unit": "m/s2",
+          "source": "f01:L197"
+        }
+      ]
+    },
+    {
+      "id": "F01-F23",
+      "purpose": "Assessment answer P103",
+      "inputs": {
+        "massKg": 50.0,
+        "slopeRad": 0.5235987755982988,
+        "muStatic": 0.2,
+        "muKinetic": 0.2,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "value": 330.2070921112534,
+          "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L200"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 160.29290788874656,
+          "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L201"
+        },
+        {
+          "output": "normalAtStartUpN",
+          "value": 424.7854605562672,
+          "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L200"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P103"
+    },
+    {
+      "id": "F01-F24",
+      "purpose": "Assessment answer P104",
+      "inputs": {
+        "massKg": 20.0,
+        "slopeRad": 0.4363323129985824,
+        "muStatic": 0.3,
+        "muKinetic": 0.3,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "horizontalStartUpN",
+          "value": 174.8031811407464,
+          "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L204"
+        },
+        {
+          "output": "horizontalLimitDownN",
+          "value": 28.625127657327802,
+          "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L204"
+        },
+        {
+          "output": "effortStartUpN",
+          "value": 136.26297929850244,
+          "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L205"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 29.57242660854801,
+          "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
+          "source": "f01:L206"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P104",
+      "slips": [
+        {
+          "slip": "W (tan(alpha) + mu_s)",
+          "value": 150.34956253001073,
+          "unit": "N",
+          "source": "f01:L207"
+        },
+        {
+          "slip": "W (tan(alpha) - mu_s)",
+          "value": 32.62956253001073,
+          "unit": "N",
+          "source": "f01:L207"
+        }
+      ]
+    },
+    {
+      "id": "F01-F25",
+      "purpose": "Assessment answer P105",
+      "inputs": {
+        "massKg": 45.0,
+        "slopeRad": 0.2617993877991494,
+        "muStatic": 0.36,
+        "muKinetic": 0.36,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "value": 267.76253162601915,
+          "unit": "N",
+          "atol": 4.414500000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L209"
+        },
+        {
+          "output": "leastEffortStartUpN",
+          "value": 251.93439537702326,
+          "unit": "N",
+          "atol": 4.414500000000001e-07,
+          "rtol": 1e-09,
+          "source": "f01:L213"
+        },
+        {
+          "output": "leastEffortAngleRad",
+          "value": 0.34555558058171215,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L213"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105, along the ramp",
+      "variants": [
+        {
+          "label": "P105, rope at 20 deg",
+          "inputs": {
+            "massKg": 45.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.36,
+            "muKinetic": 0.36,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.3490658503988659,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 251.93594755207033,
+              "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L210"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "P105, rope at 35 deg",
+          "inputs": {
+            "massKg": 45.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.36,
+            "muKinetic": 0.36,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.6108652381980153,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 261.06884105265334,
+              "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L211"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "P105, horizontal",
+          "inputs": {
+            "massKg": 45.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.36,
+            "muKinetic": 0.36,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": -0.2617993877991494,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 306.8029034788882,
+              "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
+              "source": "f01:L212"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F26",
+      "purpose": "Assessment answer P106",
+      "inputs": {
+        "massKg": 1.0,
+        "slopeRad": 0.4537856055185257,
+        "muStatic": 0.45,
+        "muKinetic": 0.45,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionAngleRad",
+          "value": 0.4228539261329407,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L215"
+        },
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L217"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -0.33269463261317656,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L219"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P106, 1 kg on 26 deg"
+    },
+    {
+      "id": "F01-F27",
+      "purpose": "Singular effort",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": -1.3962634015954636,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "status": "singular",
+          "code": "f01.push-into-surface",
+          "source": "f01:L237"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": 50.28472915680232,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L238"
+        },
+        {
+          "output": "normalAtLimitDownN",
+          "value": 418.25617552812844,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L238"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, theta = -80 deg",
+      "variants": [
+        {
+          "label": "preset, theta = phi_s - 90 deg + 0.1 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": -1.2775942030650351,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "value": 134360.93874896664,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L239"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "effortStartUpN is singular for theta at or below phi_s - 90 deg, deg",
+          "value": -73.30075576600638,
+          "unit": "deg",
+          "source": "f01:L236"
+        }
+      ]
+    },
+    {
+      "id": "F01-F28",
+      "purpose": "Infeasible and unsupported efforts; vertical-pull boundary",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 1.3962634015954636,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "status": "infeasible",
+          "code": "f01.lifts-before-moving-up",
+          "source": "f01:L242"
+        },
+        {
+          "output": "effortLimitDownN",
+          "status": "unsupported",
+          "code": "f01.steep-pull-hold-not-given",
+          "source": "f01:L243"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, theta = 80 deg",
+      "variants": [
+        {
+          "label": "preset, theta = 75 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 1.3089969389957472,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "effortStartUpN",
+              "status": "infeasible",
+              "code": "f01.lifts-before-moving-up",
+              "source": "f01:L246"
+            },
+            {
+              "output": "effortLimitDownN",
+              "status": "unsupported",
+              "code": "f01.steep-pull-hold-not-given",
+              "source": "f01:L247"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "start-up formula at theta = 80 deg (not an output: the status is infeasible), N",
+          "value": 521.9234192471039,
+          "unit": "N",
+          "source": "f01:L242"
+        },
+        {
+          "property": "normal force that formula would need (negative: the crate lifts off), N",
+          "value": -145.25884535679847,
+          "unit": "N",
+          "source": "f01:L242"
+        },
+        {
+          "property": "pull direction from which the start-up effort lifts the crate: 90 deg - alpha = 70 deg",
+          "value": 70.0,
+          "unit": "deg",
+          "source": "f01:L244"
+        }
+      ]
+    },
+    {
+      "id": "F01-F29",
+      "purpose": "Least-effort domain boundary",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 1.0471975511965976,
+        "muStatic": 1.5,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "leastEffortStartUpN",
+          "status": "infeasible",
+          "code": "f01.least-pull-lifts",
+          "source": "f01:L249"
+        },
+        {
+          "output": "horizontalStartUpN",
+          "status": "singular",
+          "code": "f01.push-into-surface",
+          "source": "f01:L249"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "60 deg, mu_s 1.5",
+      "variants": [
+        {
+          "label": "60 deg, mu_s tan 30 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 1.0471975511965976,
+            "muStatic": 0.5773502691896257,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leastEffortStartUpN",
+              "status": "infeasible",
+              "code": "f01.least-pull-lifts",
+              "source": "f01:L250"
+            },
+            {
+              "output": "horizontalStartUpN",
+              "status": "singular",
+              "code": "f01.push-into-surface",
+              "source": "f01:L250"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "59.9 deg, mu_s tan 30 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 1.0454522219446034,
+            "muStatic": 0.5773502691896257,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "leastEffortStartUpN",
+              "value": 392.39940234077415,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L251"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F30",
+      "purpose": "Zero friction; smooth sentence",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.0,
+        "muStatic": 0.0,
+        "muKinetic": 0.0,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L254"
+        },
+        {
+          "output": "frictionNeededNone",
+          "value": true,
+          "source": "f01:L254"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "smooth, level",
+      "variants": [
+        {
+          "label": "smooth, 10 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.0,
+            "muKinetic": 0.0,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L257"
+            },
+            {
+              "output": "frictionN",
+              "value": 0.0,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L256"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -1.7034886229125867,
+              "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
+              "source": "f01:L259"
+            },
+            {
+              "output": "timeToRunEndS",
+              "value": 1.5323584832406167,
+              "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L260"
+            },
+            {
+              "output": "speedAtRunEndMPerS",
+              "value": -2.6103552424239784,
+              "unit": "m/s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L260"
+            },
+            {
+              "output": "effortStartUpN",
+              "value": 68.13954491650347,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L257"
+            },
+            {
+              "output": "effortLimitDownN",
+              "value": 68.13954491650347,
+              "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
+              "source": "f01:L257"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          },
+          "expectedEvents": [
+            {
+              "event": "end-of-run",
+              "atTimeS": 1.5323584832406167,
+              "source": "f01:L260"
+            }
+          ]
+        },
+        {
+          "label": "smooth, 10 deg, push F_u along",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.17453292519943295,
+            "muStatic": 0.0,
+            "muKinetic": 0.0,
+            "effortMode": "given",
+            "effortN": 68.13954491650347,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "rule (SSOT 2.4 smooth ramp, 2.6)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F31",
+      "purpose": "Symmetry property",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.0,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "effortStartUpN",
+          "value": 117.72000000000001,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L265"
+        },
+        {
+          "output": "effortLimitDownN",
+          "value": -117.72000000000001,
+          "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
+          "source": "f01:L266"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "level floor, preset coefficients",
+      "properties": [
+        {
+          "property": "effortStartUpN + effortLimitDownN",
+          "value": 0.0,
+          "unit": "N",
+          "source": "f01:L267"
+        }
+      ]
+    },
+    {
+      "id": "F01-F32",
+      "purpose": "Mass independence property",
+      "inputs": {
+        "massKg": 0.1,
+        "slopeRad": 0.2617993877991494,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "held",
+          "source": "f01:L269"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "m = 0.1 kg at 15 deg",
+      "variants": [
+        {
+          "label": "m = 40 kg at 15 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L270"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "m = 1000 kg at 15 deg",
+          "inputs": {
+            "massKg": 1000.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "held",
+              "source": "f01:L271"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "frictionN / frictionLimitN, the same for the three masses",
+          "value": 0.893163974770409,
+          "unit": "1",
+          "source": "f01:L269"
+        }
+      ]
+    },
+    {
+      "id": "F01-F33",
+      "purpose": "Gravity range ends",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.78,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "state",
+          "value": "sliding-down",
+          "source": "f01:L273"
+        },
+        {
+          "output": "normalForceN",
+          "value": 367.6077532514474,
+          "unit": "N",
+          "atol": 3.912e-07,
+          "rtol": 1e-09,
+          "source": "f01:L273"
+        },
+        {
+          "output": "accelerationMPerS2",
+          "value": -1.0474085439034941,
+          "unit": "m/s2",
+          "atol": 9.78e-09,
+          "rtol": 1e-09,
+          "source": "f01:L273"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "g = 9.78",
+      "variants": [
+        {
+          "label": "g = 9.84",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.84,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "sliding-down",
+              "source": "f01:L274"
+            },
+            {
+              "output": "normalForceN",
+              "value": 369.8630155413336,
+              "unit": "N",
+              "atol": 3.936e-07,
+              "rtol": 1e-09,
+              "source": "f01:L274"
+            },
+            {
+              "output": "accelerationMPerS2",
+              "value": -1.053834363191245,
+              "unit": "m/s2",
+              "atol": 9.84e-09,
+              "rtol": 1e-09,
+              "source": "f01:L274"
+            }
+          ],
+          "expectedStatus": {
+            "status": "event-limited",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F34",
+      "purpose": "Friction-angle property",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.2914567944778671,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "reactionTiltRad",
+          "value": 0.2914567944778671,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L287"
+        },
+        {
+          "output": "frictionAngleRad",
+          "value": 0.2914567944778671,
+          "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f01:L287"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset coefficients at the friction angle",
+      "properties": [
+        {
+          "property": "greatest reactionTiltRad over the held slopes of A001 (less than frictionAngleRad)",
+          "value": 0.2879793265790644,
+          "unit": "rad",
+          "source": "f01:L286"
+        }
+      ]
+    },
+    {
+      "id": "F01-F35",
+      "purpose": "Query domain",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": [
+        -0.01,
+        1.9512228054372829,
+        1.9522228054372828
+      ],
+      "expected": [
+        {
+          "atTimeS": -0.01,
+          "status": "unsupported",
+          "code": "f01.time-out-of-range",
+          "source": "rule (SSOT 2.6, 2.8)"
+        },
+        {
+          "output": "displacementM",
+          "value": -2.0,
+          "unit": "m",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L296",
+          "atTimeS": 1.9512228054372829,
+          "status": "valid"
+        },
+        {
+          "atTimeS": 1.9522228054372828,
+          "status": "unsupported",
+          "code": "f01.time-out-of-range",
+          "source": "f01:L297"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset run",
+      "variants": [
+        {
+          "label": "entry run (held)",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.2617993877991494,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": [
+            10.0,
+            60.0,
+            60.001
+          ],
+          "expected": [
+            {
+              "output": "displacementM",
+              "value": 0.0,
+              "unit": "m",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L304",
+              "atTimeS": 10.0,
+              "status": "valid"
+            },
+            {
+              "output": "velocityMPerS",
+              "value": 0.0,
+              "unit": "m/s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L304",
+              "atTimeS": 10.0,
+              "status": "valid"
+            },
+            {
+              "output": "displacementM",
+              "value": 0.0,
+              "unit": "m",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 60.0,
+              "status": "valid"
+            },
+            {
+              "atTimeS": 60.001,
+              "status": "unsupported",
+              "code": "f01.time-out-of-range",
+              "source": "rule (SSOT 2.8)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F36",
+      "purpose": "Cross-field constraint",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.35,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f01.kinetic-above-static",
+        "source": "rule (SSOT 2.2, 2.6)"
+      },
+      "label": "preset with mu_k = 0.35"
+    },
+    {
+      "id": "F01-F37",
+      "purpose": "Single-field domains",
+      "inputs": {
+        "massKg": 0.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f01.mass-not-positive",
+        "source": "rule (SSOT 2.2, 2.6)"
+      },
+      "label": "m = 0",
+      "variants": [
+        {
+          "label": "m = -1",
+          "inputs": {
+            "massKg": -1.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.mass-not-positive",
+            "source": "rule (SSOT 2.2, 2.6)"
+          }
+        },
+        {
+          "label": "m = 1000.5",
+          "inputs": {
+            "massKg": 1000.5,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "massKg"
+          }
+        },
+        {
+          "label": "alpha = -0.01 rad",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": -0.01,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "slopeRad"
+          }
+        },
+        {
+          "label": "alpha = pi/3 + 0.01 rad",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 1.0571975511965976,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "slopeRad"
+          }
+        },
+        {
+          "label": "mu_s = -0.1",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": -0.1,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.mu-negative",
+            "source": "rule (SSOT 2.2, 2.6)"
+          }
+        },
+        {
+          "label": "theta = pi/2 + 0.001 rad",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 1.5717963267948964,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "effortAngleRad"
+          }
+        },
+        {
+          "label": "F = 100001 N",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 100001.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "effortN"
+          }
+        },
+        {
+          "label": "g = 9.7",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.7,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "gravityMPerS2"
+          }
+        },
+        {
+          "label": "L = 0",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 0.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "runLengthM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F38",
+      "purpose": "Non-finite, missing, unknown keys; mode schema",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": "NaN",
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f01.not-valid",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "effortN"
+      },
+      "label": "effortN not finite (the string \"NaN\" stands for a NaN double)",
+      "variants": [
+        {
+          "label": "slopeRad missing",
+          "inputs": {
+            "massKg": 40.0,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "slopeRad"
+          }
+        },
+        {
+          "label": "unknown key mu",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "given",
+            "effortN": 0.0,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0,
+            "mu": 0.3
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "mu"
+          }
+        },
+        {
+          "label": "mode start-up with effortN present",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0,
+            "effortN": 100.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f01.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "effortN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F39",
+      "purpose": "Effort status carried to the run",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.3490658503988659,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "start-up",
+        "effortAngleRad": -1.3962634015954636,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "singular",
+        "code": "f01.push-into-surface",
+        "source": "f01:L237"
+      },
+      "label": "mode start-up, theta = -80 deg",
+      "variants": [
+        {
+          "label": "mode start-up, theta = 80 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "start-up",
+            "effortAngleRad": 1.3962634015954636,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f01.lifts-before-moving-up",
+            "source": "f01:L242"
+          }
+        },
+        {
+          "label": "mode limit-down, theta = 80 deg",
+          "inputs": {
+            "massKg": 40.0,
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "muKinetic": 0.25,
+            "effortMode": "limit-down",
+            "effortAngleRad": 1.3962634015954636,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f01.steep-pull-hold-not-given",
+            "source": "f01:L243"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01-F40",
+      "purpose": "Sampling policy",
+      "inputs": {
+        "massKg": 40.0,
+        "slopeRad": 0.29670597283903605,
+        "muStatic": 0.3,
+        "muKinetic": 0.25,
+        "effortMode": "given",
+        "effortN": 0.0,
+        "effortAngleRad": 0.0,
+        "gravityMPerS2": 9.81,
+        "runLengthM": 2.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "accelerationMPerS2",
+          "value": -0.5228290093307034,
+          "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
+          "source": "f01:L61"
+        },
+        {
+          "output": "timeToRunEndS",
+          "value": 2.7659871450662594,
+          "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L289"
+        }
+      ],
+      "expectedStatus": {
+        "status": "event-limited",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "expectedEvents": [
+        {
+          "event": "end-of-run",
+          "atTimeS": 2.7659871450662594,
+          "source": "f01:L289"
+        }
+      ],
+      "label": "A001 at 17 deg, the slowest slide of the presets",
+      "properties": [
+        {
+          "property": "export grid step of the preset run (t_L / 100), s",
+          "value": 0.01951222805437283,
+          "unit": "s",
+          "source": "f01:L297"
+        }
+      ]
+    },
+    {
+      "id": "F01-F41",
+      "purpose": "Consumption contract offered to F02: perWeight (SSOT 2.7)",
+      "inputs": {
+        "slopeRad": 0.07061790774270325,
+        "muStatic": 0.15,
+        "effortAngleRad": -0.07061790774270325
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "horizontalStartUpPerWeight",
+          "value": 0.22310272368248682,
+          "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L386"
+        },
+        {
+          "output": "horizontalLimitDownPerWeight",
+          "value": -0.0784322774269056,
+          "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L386"
+        },
+        {
+          "output": "leastEffortPerWeight",
+          "value": 0.21774931396546784,
+          "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L387"
+        },
+        {
+          "output": "noPushState",
+          "value": "held",
+          "source": "f01:L388"
+        },
+        {
+          "output": "frictionNeededNone",
+          "value": false,
+          "source": "f01:L388"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.7)"
+      },
+      "label": "F02 preset lead angle, mu 0.15, horizontal",
+      "variants": [
+        {
+          "label": "preset crate, 20 deg, mu_s 0.30, horizontal",
+          "inputs": {
+            "slopeRad": 0.3490658503988659,
+            "muStatic": 0.3,
+            "effortAngleRad": -0.3490658503988659
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.7453565092514264,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L390"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": 0.05767287168121716,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L390"
+            },
+            {
+              "output": "leastEffortPerWeight",
+              "value": 0.5976145710175594,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L391"
+            },
+            {
+              "output": "noPushState",
+              "value": "sliding-down",
+              "source": "f01:L392"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": false,
+              "source": "f01:L392"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "level, mu_s 0.15",
+          "inputs": {
+            "slopeRad": 0.0,
+            "muStatic": 0.15,
+            "effortAngleRad": -0.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.15,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L395"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": -0.15,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L395"
+            },
+            {
+              "output": "noPushState",
+              "value": "held",
+              "source": "f01:L395"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": true,
+              "source": "f01:L395"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "at the friction angle atan 0.15",
+          "inputs": {
+            "slopeRad": 0.14888994760949725,
+            "muStatic": 0.15,
+            "effortAngleRad": -0.14888994760949725
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.3069053708439898,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L396"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": 0.0,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L396"
+            },
+            {
+              "output": "noPushState",
+              "value": "impending-down",
+              "source": "f01:L396"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": false,
+              "source": "f01:L396"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "30 deg, mu_s 0.15",
+          "inputs": {
+            "slopeRad": 0.5235987755982988,
+            "muStatic": 0.15,
+            "effortAngleRad": -0.5235987755982988
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "value": 0.7963129977293625,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L397"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": 0.3932903277041736,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L397"
+            },
+            {
+              "output": "noPushState",
+              "value": "sliding-down",
+              "source": "f01:L397"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": false,
+              "source": "f01:L397"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "60 deg, mu_s 1.5",
+          "inputs": {
+            "slopeRad": 1.0471975511965976,
+            "muStatic": 1.5,
+            "effortAngleRad": -1.0471975511965976
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "horizontalStartUpPerWeight",
+              "status": "singular",
+              "code": "f01.push-into-surface",
+              "source": "f01:L398"
+            },
+            {
+              "output": "horizontalLimitDownPerWeight",
+              "value": 0.06449302180889534,
+              "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L398"
+            },
+            {
+              "output": "noPushState",
+              "value": "sliding-down",
+              "source": "f01:L398"
+            },
+            {
+              "output": "frictionNeededNone",
+              "value": false,
+              "source": "f01:L398"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "108 N.m (W d_m/2 of F02's preset) times horizontalStartUpPerWeight of the first case, N.m",
+          "value": 24.095094157708576,
+          "unit": "N.m",
+          "source": "f01:L393"
+        },
+        {
+          "property": "108 N.m times horizontalLimitDownPerWeight of the first case, N.m",
+          "value": -8.470685962105804,
+          "unit": "N.m",
+          "source": "f01:L393"
+        }
+      ]
+    }
+  ]
+}

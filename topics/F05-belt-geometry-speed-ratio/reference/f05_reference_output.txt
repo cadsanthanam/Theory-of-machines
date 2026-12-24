@@ -398,3 +398,108 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
     chapter output line 171 prints length 1.628319 m yes
     chapter output line 171 prints wrap 3.141593 rad yes
     101 of 101 cited values print the same digits in the chapter output
+
+==== 9. F08's CANDIDATE EDGE (SSOT 2.7): a thin open belt on F08's two pitch circles (F08's preset, 17 and 38 teeth)
+  inputs formed with F08's own pitch-circle relation d = p / sin(pi/z), p = 0.015875 m: driver 0.0863947845340599 m, driven 0.192239353668876 m
+  [F08 centres 0.5 m] exact belt length 1.44328426441602 m = 90.9155442151827 pitches
+  [F08 92 links] open drive, driver 0.0863947845340599 m, driven 0.192239353668876 m, belt 1.4605 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.139317069101468 m): 0.73666811691436 m
+    bracket [0.139317069101468, 0.511411259595583] m; centre distance 0.508655659682011 m (secant on B 0.508655659682012); check length 1.4605 m
+    short formula centre distance 0.508658164887615 m (ok), 0.00250520560385326 mm from the exact
+    by hand: exact length at the short-formula centre distance 1.46050498321861 m (gamma there 5.97202833009451 deg, 2 cos gamma 1.98914561481957); one correction C + (L - L(C))/(2 cos gamma) gives 0.508655659682079 m, 6.7612582199672e-11 mm from the exact
+    at that centre distance: gamma 5.97205785021461 deg; wrap on the driver 168.055884299571 deg, on the driven pulley 191.944115700429 deg
+    F08 quotes 90.9155442151827 pitches; this script 90.9155442151827: agree
+    F08 quotes 508.655659682012 mm; this script 508.655659682011: agree
+  [F08 centres 0.4 m] exact belt length 1.24468966931508 m = 78.4056484607924 pitches
+  [F08 80 links] open drive, driver 0.0863947845340599 m, driven 0.192239353668876 m, belt 1.27 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.139317069101468 m): 0.73666811691436 m
+    bracket [0.139317069101468, 0.416161259595583] m; centre distance 0.412763888668048 m (secant on B 0.412763888668048); check length 1.27 m
+    short formula centre distance 0.412768598167036 m (ok), 0.00470949898789819 mm from the exact
+    by hand: exact length at the short-formula centre distance 1.27000934125889 m (gamma there 7.36633840401957 deg, 2 cos gamma 1.98349331875881); one correction C + (L - L(C))/(2 cos gamma) gives 0.412763888668497 m, 4.49085213460876e-10 mm from the exact
+    at that centre distance: gamma 7.36642291767246 deg; wrap on the driver 165.267154164655 deg, on the driven pulley 194.732845835345 deg
+    F08 quotes 78.4056484607924 pitches; this script 78.4056484607924: agree
+    F08 quotes 412.763888668048 mm; this script 412.763888668048: agree
+  [F08 centres 0.6 m] exact belt length 1.64234846125457 m = 103.45502118139 pitches
+  [F08 104 links] open drive, driver 0.0863947845340599 m, driven 0.192239353668876 m, belt 1.651 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.139317069101468 m): 0.73666811691436 m
+    bracket [0.139317069101468, 0.606661259595583] m; centre distance 0.604342572918342 m (secant on B 0.604342572918341); check length 1.651 m
+    short formula centre distance 0.604344062839588 m (ok), 0.00148992124637815 mm from the exact
+    by hand: exact length at the short-formula centre distance 1.65100296839506 m (gamma there 5.02381439288754 deg, 2 cos gamma 1.99231677333667); one correction C + (L - L(C))/(2 cos gamma) gives 0.604342572918356 m, 1.40998324127395e-11 mm from the exact
+    at that centre distance: gamma 5.02382681023086 deg; wrap on the driver 169.952346379538 deg, on the driven pulley 190.047653620462 deg
+    F08 quotes 103.45502118139 pitches; this script 103.45502118139: agree
+    F08 quotes 604.342572918342 mm; this script 604.342572918342: agree
+    chapter output line 236 holds '90.9155 pitches': yes
+    chapter output line 237 holds '508.656 mm treating the chain as a belt on the pitch circles': yes
+  tangent points at F08's chain centre distance for 92 links, 0.509204456649912 m (F08-A003's drawing):
+    tangent points F08 preset, running order: (0.499214613034979, 0.0955991385908157); (-0.00448956142522032, 0.0429634558302848); (-0.00448956142522032, -0.0429634558302848); (0.499214613034979, -0.0955991385908157)
+    belt-line angle there 5.96559807026155 deg
+  tangent points of the F05 preset (200 and 500 mm, 1.2 m):
+    tangent points preset open, running order: (1.16875, 0.248039185412305); (-0.0125, 0.0992156741649222); (-0.0125, -0.0992156741649222); (1.16875, -0.248039185412305)
+    tangent points preset crossed, running order: (1.12708333333333, -0.239130005901021); (0.0291666666666667, 0.0956520023604083); (0.0291666666666667, -0.0956520023604083); (1.12708333333333, 0.239130005901021)
+  domain: F08 allows p 0.005 to 0.1 m and 7 to 150 teeth: pitch diameters 0.0115238243548124 to 4.77499737647178 m; up to 4000 links: 400 m
+  shortest chain against shortest belt, pitch circles touching, 19 and 57 teeth: F08's short formula 65.2477330544699 pitches (its chain-too-short limit), exact belt 65.3639605761684 pitches
+  whole link counts above F08's limit and not above the belt's shortest length (teeth 7 to 150, z1 <= z2): 1724 tooth pairs; with an even count: 868
+    first even one: 7 and 12 teeth, 16 links: chain limit 15.873788972039 pitches, belt limit 16.0559374376234 pitches
+    8 of 8 quoted F08 and chapter values agree
+
+==== 10. LESSON INTERMEDIATE VALUES (draft/content.md)
+  [preset open] sin gamma 0.125; 2 C cos gamma 2.38117617995813 m; 2 cos gamma 1.98431348329844; span 1190.58808997907 mm; arcs 289.093699125366 and 848.062078981481 mm, together 1137.15577810685 mm; length 3518.33195806498 mm
+    short formula terms: 2C 2.4 m, pi (R + r) 1.09955742875643 m, (R -/+ r)^2/C 0.01875 m; gamma 0.125327831168065 rad
+    exact formula terms: pi (R + r) 1.09955742875643 m, 2 gamma (R - r) 0.0375983493504196 m
+  [preset crossed] sin gamma 0.291666666666667; 2 C cos gamma 2.2956480566498 m; 2 cos gamma 1.91304004720817; span 1147.8240283249 mm; arcs 373.353026030766 and 933.382565076914 mm, together 1306.73559110768 mm; length 3602.38364775748 mm
+    short formula terms: 2C 2.4 m, pi (R + r) 1.09955742875643 m, (R -/+ r)^2/C 0.102083333333333 m; gamma 0.295968803358931 rad
+    exact formula terms: (pi + 2 gamma)(R + r) 1.30673559110768 m
+  preset open: shafts 10 mm further apart need 19.8444363067494 mm more belt
+  P004: crossed minus open length 121.028455196367 mm; open wraps (deg) 168.521659045466 and 191.478340954534
+  [P001] sin gamma 0.125; 2 C cos gamma 2.38117617995813 m; pi (R + r) 1.09955742875643 m; 2 gamma (R - r) 0.0375983493504196 m; 2C 2.4 m; (R -/+ r)^2/C 0.01875 m; arcs 0.289093699125366 and 0.848062078981481 m
+  [P002] sin gamma 0.291666666666667; 2 C cos gamma 2.2956480566498 m; pi (R + r) 1.09955742875643 m; (pi + 2 gamma)(R + r) 1.30673559110768 m; 2C 2.4 m; (R -/+ r)^2/C 0.102083333333333 m; arcs 0.373353026030766 and 0.933382565076914 m
+  [P003] sin gamma 0.166666666666667; 2 C cos gamma 1.77482393492988 m; pi (R + r) 0.942477796076938 m; 2 gamma (R - r) 0.0502344237659068 m; 2C 1.8 m; (R -/+ r)^2/C 0.025 m; arcs 0.210502237136281 and 0.782209982706564 m
+  [P004] sin gamma 0.3; 2 C cos gamma 2.86181760425084 m; pi (R + r) 1.41371669411541 m; (pi + 2 gamma)(R + r) 1.68794008272926 m; 2C 3 m; (R -/+ r)^2/C 0.135 m; arcs 0.562646694243088 and 1.12529338848618 m
+  [P103] sin gamma 0.18; 2 C cos gamma 1.96733322037727 m; pi (R + r) 1.13097335529233 m; 2 gamma (R - r) 0.0651551224487572 m; 2C 2 m; (R -/+ r)^2/C 0.0324 m; arcs 0.250165777598703 and 0.94596270014238 m
+  [P104] sin gamma 0.35; 2 C cos gamma 1.49879951961562 m; pi (R + r) 0.879645943005142 m; (pi + 2 gamma)(R + r) 1.07988576104663 m; 2C 1.6 m; (R -/+ r)^2/C 0.098 m; arcs 0.308538788870465 and 0.771346972176163 m
+  [P105] sin gamma 0.12; 2 C cos gamma 2.97832167503781 m; pi (R + r) 1.31946891450771 m; 2 gamma (R - r) 0.0433043576621237 m; 2C 3 m; (R -/+ r)^2/C 0.0216 m; arcs 0.348121546656026 and 1.01465172551381 m
+  [P106] sin gamma 0.8; 2 C cos gamma 0.6 m; pi (R + r) 1.25663706143592 m; (pi + 2 gamma)(R + r) 1.99847323583721 m; 2C 1 m; (R -/+ r)^2/C 0.32 m; arcs 0.749427463438953 and 1.24904577239825 m
+  [P005 open] b = L - pi (R + r) = 2.10044257124357 m; 8 (R -/+ r)^2 = 0.18 m2
+  [P005 crossed] b = L - pi (R + r) = 2.10044257124357 m; 8 (R -/+ r)^2 = 0.98 m2
+  [P006] b = L - pi (R + r) = 2.05752220392306 m; 8 (R -/+ r)^2 = 0.72 m2
+  [P107] b = L - pi (R + r) = 2.05752220392306 m; 8 (R -/+ r)^2 = 0.08 m2
+  [P108 (b)] b = L - pi (R + r) = 1.61460183660255 m; 8 (R -/+ r)^2 = 0.5 m2
+  [A003 fit] b = L - pi (R + r) = 1.90044257124357 m; 8 (R -/+ r)^2 = 0.18 m2
+  P102: diameters with the belt, 256 and 406 mm; 2 % slip leaves 0.98
+  P106: length and short formula each rounded to 0.001 m first give a difference of 21 mm
+
+==== 11. COMMON SLIPS of the practice problems and items (values used in the feedback)
+  P003: diameters as radii, gamma 19.4712206344907 deg, small wrap 141.057558731019 deg, large 218.942441268981 deg; 2 gamma (R - r) left out 2.71730173100682 m; diameters in pi (R + r) 3.71001395084967 m
+  P003: ratio inverted 4320 rev/min; thickness on the driver only 499.2 rev/min; slip added: 489.6 rev/min, with thickness 502.484210526316 rev/min
+  P003: belt speed from the driven diameter 33.9292006587698 m/s
+  P004: diameters as radii, gamma 36.869897645844 deg; pi - 2 gamma 145.084793752556 deg
+  P004: ratio inverted 480 rev/min; thickness on the driver only 123.2 rev/min; slip added: 124.8 rev/min, with thickness 126.442105263158 rev/min
+  P006: short formula with (R - r)^2: 1.02754460976438 m; the open belt's centre distance 1.02754436927817 m, its shortest 1.55083058230887 m
+  P107: short formula with (R + r)^2: 0.982982035429199 m
+  P108 (b): short formula with (R - r)^2: 0.805749567794913 m
+
+==== 12. VALUES IN SI FOR draft/fixtures.json (speeds in rad/s; band-edge and query-side values)
+  [preset open] driver 94.2477796076938 rad/s; driven 37.1112296534454 rad/s; belt speed 9.42477796076938 m/s; centre line 9.66039740978861 m/s
+  [preset crossed] driver 94.2477796076938 rad/s; driven -37.1112296534454 rad/s; belt speed 9.42477796076938 m/s; centre line 9.66039740978861 m/s
+  [P003] driver 150.79644737231 rad/s; driven 50.5564931453482 rad/s; belt speed 11.3097335529233 m/s; centre line 11.7621228950402 m/s
+  [P004 crossed] driver 25.1327412287183 rad/s; driven -12.222448892282 rad/s; belt speed 3.76991118430775 m/s; centre line 3.87044214922263 m/s
+  [starter] driver 62.8318530717959 rad/s; driven 62.8318530717959 rad/s; belt speed 6.28318530717959 m/s; centre line 6.28318530717959 m/s
+  [equal crossed] driver 62.8318530717959 rad/s; driven -62.8318530717959 rad/s; belt speed 6.28318530717959 m/s; centre line 6.28318530717959 m/s
+  [speed-up] driver 37.6991118430775 rad/s; driven 94.2477796076938 rad/s; belt speed 9.42477796076938 m/s; centre line 9.42477796076938 m/s
+  [P101] driver 151.843644923507 rad/s; driven 50.6145483078356 rad/s; belt speed 9.1106186954104 m/s; centre line 9.1106186954104 m/s
+  [P102] driver 62.8318530717959 rad/s; driven -38.8257519671235 rad/s; belt speed 7.85398163397448 m/s; centre line 8.04247719318987 m/s
+  [clockwise] driver -94.2477796076938 rad/s; driven 37.6991118430775 rad/s; belt speed 9.42477796076938 m/s; centre line 9.42477796076938 m/s
+
+==== 13. ROUTE AGREEMENT for the cases of sections 9 to 12
+  length: closed form (A) / construction (B)                                  1.78e-16  (F08 0.4)
+  centre distance for a length: bisection on A / secant on B                  5.55e-16  (F08 104 links)
+  length at the centre distance found: A / target                             1.52e-16  (F08 92 links)
+
+==== 14. AUDIT REPAIR (24 December 2026): the shortest open belt by parts, the other two joints, one F08 limit in metres
+  preset open, pulleys touching: centres 350 mm; sin gamma 0.428571428571429; gamma 0.442911044073639 rad = 25.3769335251523 deg; each straight part 316.227766016838 mm (2 sqrt(R r) 316.227766016838 mm); pi (R + r) 1099.55742875643 mm; 2 gamma (R - r) 132.873313222092 mm; shortest open belt 1864.88627401219 mm
+  [open] s 1.47968178910443 m: arc-driver; point (-0.0124999999999999, -0.0992156741649222) m; running direction (0.992156741649222, -0.124999999999999); time from s = 0 0.156999113959353 s; driver turned 14.7968178910443 rad, driven 5.91872715641773 rad (thin belt, no slip)
+  [open] s 2.6702698790835 m: span-2; point (1.16875, -0.248039185412305) m; running direction (0.992156741649221, -0.125); time from s = 0 0.283324433763691 s; driver turned 26.702698790835 rad, driven 10.681079516334 rad (thin belt, no slip)
+  [crossed] s 1.52117705435567 m: arc-driver; point (0.0291666666666667, -0.0956520023604083) m; running direction (0.956520023604083, 0.291666666666667); time from s = 0 0.161401898345782 s; driver turned 15.2117705435567 rad, driven -6.08470821742266 rad (thin belt, no slip)
+  [crossed] s 2.66900108268057 m: span-2; point (1.12708333333333, 0.239130005901021) m; running direction (0.956520023604083, 0.291666666666667); time from s = 0 0.283189810284155 s; driver turned 26.6900108268057 rad, driven -10.6760043307223 rad (thin belt, no slip)
+  F08 pitch circles, 7 and 12 teeth: shortest open belt 0.254888006822271 m = 16.0559374376234 pitches; 16 links are 0.254 m
+  shortest open belt: parts / bisection bracket length                        0.00e+00  (preset)
