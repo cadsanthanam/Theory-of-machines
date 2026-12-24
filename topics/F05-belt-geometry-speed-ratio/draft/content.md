@@ -1,4 +1,4 @@
-# F05 — Belt geometry and speed ratio (lesson manuscript, draft)
+# Belt geometry and speed ratio (lesson manuscript, draft)
 
 <!-- meta: topic F05; SSOT revision 0.3; content version 0.1-draft; status draft, faculty review pending; T0 BLOCKED -->
 
@@ -26,7 +26,7 @@ Less than half, for an open belt. In the drive you will study it covers 165.6° 
 
 <!-- block: F05-intro.figure -->
 <!-- figure: F05-FIG1 -->
-**Figure 1 — The drive.** Draw: two pulleys seen along their shafts, a small one of 200 mm diameter on the left, labelled "driver (motor)", and a large one of 500 mm diameter on the right, labelled "driven (machine)". An open flat belt round both. A dimension line between the two centres marked "1.2 m". A curved arrow on the driver labelled "900 rev/min anticlockwise". No arrow on the driven pulley. Scale/units: the two diameters and the centre distance to one scale. Do not: no textbook figure, no copied drawing, no photograph. **Text alternative:** "A small motor pulley and a large machine pulley, 1.2 m apart, joined by an open belt. The motor turns anticlockwise at 900 revolutions per minute."
+**Figure 1 — The drive.** <!-- figure F05, learner Figure 1. Brief: Draw: two pulleys seen along their shafts, a small one of 200 mm diameter on the left, labelled "driver (motor)", and a large one of 500 mm diameter on the right, labelled "driven (machine)". An open flat belt round both. A dimension line between the two centres marked "1.2 m". A curved arrow on the driver labelled "900 rev/min anticlockwise". No arrow on the driven pulley. Scale/units: the two diameters and the centre distance to one scale. Do not: no textbook figure, no copied drawing, no photograph. --> **Text alternative:** "A small motor pulley and a large machine pulley, 1.2 m apart, joined by an open belt. The motor turns anticlockwise at 900 revolutions per minute."
 
 <!-- block: F05-intro.prior -->
 <!-- route: G01 -->
@@ -102,7 +102,7 @@ Answer: B.
 - Reply to C: "C is the long side, the one between the two centres."
 
 <!-- figure: F05-FIG2 -->
-**Figure 2 — The triangle on the drive.** Draw: the drive of this topic (pulleys of 200 mm and 500 mm, shafts 1.2 m apart) twice, open and crossed, side by side. In each, the line of centres, the radius to each touching point, and the parallel line from the small pulley's centre, making a right-angled triangle. Label "C", "R − r" (open), "R + r" (crossed) and "γ", with the right angle marked. Scale/units: one length scale. Do not: no textbook figure, no copied drawing. **Text alternative:** "On each drive a right-angled triangle. Its long side is the centre distance. Its short side is the difference of the radii for the open belt and their sum for the crossed belt."
+**Figure 2 — The triangle on the drive.** <!-- figure F05, learner Figure 2. Brief: Draw: the drive of this topic (pulleys of 200 mm and 500 mm, shafts 1.2 m apart) twice, open and crossed, side by side. In each, the line of centres, the radius to each touching point, and the parallel line from the small pulley's centre, making a right-angled triangle. Label "C", "R − r" (open), "R + r" (crossed) and "γ", with the right angle marked. Scale/units: one length scale. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "On each drive a right-angled triangle. Its long side is the centre distance. Its short side is the difference of the radii for the open belt and their sum for the crossed belt."
 
 ### Idea 2: How much of each pulley the belt covers
 <!-- block: F05-C2; maps to ConceptData -->
@@ -139,7 +139,7 @@ Answer: B.
 <!-- src: f05:L8 -->
 
 <!-- figure: F05-FIG3 -->
-**Figure 3 — The wraps.** Draw: the same open and crossed drives, with each angle of wrap as a shaded sector and its value beside it: 165.6° and 194.4° (open), 213.9° on both (crossed). Scale/units: angles in degrees. Do not: no textbook figure; shading with a pattern and a label, never colour alone. **Text alternative:** "Open belt: 165.6° of the small pulley and 194.4° of the large one are covered. Crossed belt: 213.9° of each." <!-- src: f05:L8, L18 -->
+**Figure 3 — The wraps.** <!-- figure F05, learner Figure 3. Brief: Draw: the same open and crossed drives, with each angle of wrap as a shaded sector and its value beside it: 165.6° and 194.4° (open), 213.9° on both (crossed). Scale/units: angles in degrees. Do not: no textbook figure; shading with a pattern and a label, never colour alone. --> **Text alternative:** "Open belt: 165.6° of the small pulley and 194.4° of the large one are covered. Crossed belt: 213.9° of each." <!-- src: f05:L8, L18 -->
 
 ### Idea 3: How long the belt is
 <!-- block: F05-C3; maps to ConceptData -->
@@ -183,7 +183,7 @@ Answer: A.
 <!-- src: f05:L10, L20 -->
 
 <!-- figure: F05-FIG4 -->
-**Figure 4 — The belt unrolled.** Draw: the four parts of the open belt laid end to end against a ruler marked in metres: straight part 1, the curve on the driver, straight part 2, the curve on the driven pulley. Number the parts 1 to 4 and give each a different pattern. Mark the end at 3518.33 mm, that is 3.518 m. Scale/units: m. Do not: no textbook figure, no copied drawing. **Text alternative:** "The belt laid straight against a ruler: parts of 1190.59 mm, 289.09 mm, 1190.59 mm and 848.06 mm, ending at 3518.33 mm, that is 3.518 m." <!-- src: f05:L31 to L34 -->
+**Figure 4 — The belt unrolled.** <!-- figure F05, learner Figure 4. Brief: Draw: the four parts of the open belt laid end to end against a ruler marked in metres: straight part 1, the curve on the driver, straight part 2, the curve on the driven pulley. Number the parts 1 to 4 and give each a different pattern. Mark the end at 3518.33 mm, that is 3.518 m. Scale/units: m. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The belt laid straight against a ruler: parts of 1190.59 mm, 289.09 mm, 1190.59 mm and 848.06 mm, ending at 3518.33 mm, that is 3.518 m." <!-- src: f05:L31 to L34 -->
 
 ### Idea 4: How fast the driven pulley turns
 <!-- block: F05-C4; maps to ConceptData -->
@@ -224,7 +224,7 @@ Answer: B.
 <!-- src: f05:L225 -->
 
 <!-- figure: F05-FIG5 -->
-**Figure 5 — One belt speed.** Draw: the open drive with a thin belt and no slip, with one arrow along the belt at each rim, both the same length, labelled "9.42 m/s", and a scale bar marked "5 m/s". Curved arrows on the pulleys with "900 rev/min" and "360.0 rev/min" and their direction in words. Scale/units: m/s, rev/min. Do not: no textbook figure, no copied drawing. **Text alternative:** "With a thin belt and no slip, both rims move at 9.42 m/s. The small pulley turns at 900 rev/min and the large one at 360.0 rev/min." <!-- src: f05:L14, L15 -->
+**Figure 5 — One belt speed.** <!-- figure F05, learner Figure 5. Brief: Draw: the open drive with a thin belt and no slip, with one arrow along the belt at each rim, both the same length, labelled "9.42 m/s", and a scale bar marked "5 m/s". Curved arrows on the pulleys with "900 rev/min" and "360.0 rev/min" and their direction in words. Scale/units: m/s, rev/min. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "With a thin belt and no slip, both rims move at 9.42 m/s. The small pulley turns at 900 rev/min and the large one at 360.0 rev/min." <!-- src: f05:L14, L15 -->
 
 ### Idea 5: Which way it turns
 <!-- block: F05-C5; maps to ConceptData -->
@@ -256,7 +256,7 @@ Answer: B.
 <!-- src: f05:L249 -->
 
 <!-- figure: F05-FIG6 -->
-**Figure 6 — Which way they turn.** Draw: the open and the crossed drive side by side, with a curved arrow on each pulley and the words "anticlockwise" or "clockwise" beside it. **Text alternative:** "Open belt: both pulleys anticlockwise. Crossed belt: motor anticlockwise, machine clockwise."
+**Figure 6 — Which way they turn.** <!-- figure F05, learner Figure 6. Brief: Draw: the open and the crossed drive side by side, with a curved arrow on each pulley and the words "anticlockwise" or "clockwise" beside it. --> **Text alternative:** "Open belt: both pulleys anticlockwise. Crossed belt: motor anticlockwise, machine clockwise."
 
 ### Idea 6: Fitting a belt you can buy
 <!-- block: F05-C6; maps to ConceptData -->
@@ -296,7 +296,7 @@ Answer: B.
 <!-- src: f05:L452 -->
 
 <!-- figure: F05-FIG7 -->
-**Figure 7 — Moving the shafts apart.** Draw: the open drive of this topic with the large pulley drawn twice, at 1.2 m and a little further out, and the two straight parts of each belt, with a small arrow labelled "shafts move apart" along the line of centres. **Text alternative:** "Moving the large pulley further out makes both straight parts longer."
+**Figure 7 — Moving the shafts apart.** <!-- figure F05, learner Figure 7. Brief: Draw: the open drive of this topic with the large pulley drawn twice, at 1.2 m and a little further out, and the two straight parts of each belt, with a small arrow labelled "shafts move apart" along the line of centres. --> **Text alternative:** "Moving the large pulley further out makes both straight parts longer."
 
 ## 3. Experiment
 
@@ -466,9 +466,9 @@ Options of `sense`: The same way as the motor / The opposite way to the motor.
 
 **Solution.**
 1. **Radii.** r = 100 mm (motor), R = 250 mm (machine).
-2. **Belt-line angle.** Open belt: sin γ = (R − r)/C = 150/1200 = 0.125, so γ = **7.18°** (0.1253 rad). (exact)
+2. **Belt-line angle.** Open belt: sin γ = (R − r)/C = 150/1200 = 0.125, so γ = **7.18°** (0.1253 rad).
 3. **Wraps.** The motor pulley is the small one: π − 2γ = **165.6°** (2.89094 rad). The machine pulley: π + 2γ = **194.4°** (3.39225 rad). Together they make 360°.
-4. **Length.** Each straight part is C cos γ = 1190.59 mm. The curves are 100 × 2.89094 = 289.09 mm and 250 × 3.39225 = 848.06 mm. L = 2 × 1190.59 + 289.09 + 848.06 = 3518.33 mm, that is **3.518 m**. (exact)
+4. **Length.** Each straight part is C cos γ = 1190.59 mm. The curves are 100 × 2.89094 = 289.09 mm and 250 × 3.39225 = 848.06 mm. L = 2 × 1190.59 + 289.09 + 848.06 = 3518.33 mm, that is **3.518 m**.
 5. **Short formula.** 2C + π(R + r) + (R − r)²/C = 2400 + 1099.56 + 18.75 = 3518.31 mm. It is 0.02 mm short. (approximate, and good enough here)
 6. **Middle line.** It runs half a thickness outside each pulley. The straight parts stay the same, and the two curves together gain π × t, because the wraps add to a full turn. π × 5 = 15.7 mm, so **3.534 m**.
 7. **Speeds.** Thin belt: n₂ = 900 × 200/500 = **360.0 rev/min**. With thickness: 900 × 205/505 = 365.35, so **365.3 rev/min**. With slip: 360.0 × 0.97 = **349.2 rev/min**. With both: 365.35 × 0.97 = **354.4 rev/min**.
@@ -477,10 +477,10 @@ Options of `sense`: The same way as the motor / The opposite way to the motor.
 
 **Meaning.** You would order a belt of about 3.518 m on the pulleys, and the machine would turn at about 354 rev/min, not 360. The thick belt and the slip pull the speed in opposite directions.
 
-Open this case in the lab <!-- route /#/lab/F05/experiment ; activity A001, drive open (the lab's starting case) -->
+[Open this case in the lab](/#/lab/F05/experiment) <!-- activity A001, drive open (the lab's starting case) -->
 
 <!-- figure: F05-FIG8 -->
-**Figure 8 — The triangle for the open drive.** Draw: the open side of Figure 2 alone, with C = 1200 mm, R − r = 150 mm and γ = 7.18° labelled. Scale/units: mm and degrees. Do not: no textbook figure, no copied drawing. **Text alternative:** "Open belt: a right-angled triangle with long side 1200 mm, short side 150 mm and an angle of 7.18° between the belt and the line of centres." <!-- src: f05:L7 to L15, L446 to L448; ch:L136 to L138, L143 -->
+**Figure 8 — The triangle for the open drive.** <!-- figure F05, learner Figure 8. Brief: Draw: the open side of Figure 2 alone, with C = 1200 mm, R − r = 150 mm and γ = 7.18° labelled. Scale/units: mm and degrees. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "Open belt: a right-angled triangle with long side 1200 mm, short side 150 mm and an angle of 7.18° between the belt and the line of centres." <!-- src: f05:L7 to L15, L446 to L448; ch:L136 to L138, L143 -->
 
 ### Worked problem 2: The same drive with a crossed belt
 <!-- block: F05-P002; kind worked; method M2, M3, M1 -->
@@ -510,7 +510,7 @@ Options of `sense`: The same way as the motor / The opposite way to the motor.
 **Solution.**
 1. **Belt-line angle.** Crossed: sin γ = (R + r)/C = 350/1200 = 0.2917, so γ = **16.96°**.
 2. **Wraps.** Both pulleys: π + 2γ = **213.9°** (3.73353 rad). On the small pulley that is 48.3° more than with the open belt.
-3. **Length.** Each straight part is C cos γ = 1147.82 mm. The two curves together are 3.73353 × 350 = 1306.74 mm. L = 2 × 1147.82 + 1306.74 = 3602.38 mm, that is **3.602 m**. (exact)
+3. **Length.** Each straight part is C cos γ = 1147.82 mm. The two curves together are 3.73353 × 350 = 1306.74 mm. L = 2 × 1147.82 + 1306.74 = 3602.38 mm, that is **3.602 m**.
 4. **Compare.** The open belt is 3518.332 mm. 3602.384 − 3518.332 = 84.052 mm, so the crossed belt is **84.1 mm** longer.
 5. **Short formula.** 2400 + 1099.56 + 102.08 = 3601.64 mm, **0.74 mm** short. (approximate)
 6. **Speed.** 900 × 205/505 × 0.97 = **354.4 rev/min** with both. A crossed belt reverses the direction: **clockwise, the opposite way to the motor**.
@@ -518,10 +518,10 @@ Options of `sense`: The same way as the motor / The opposite way to the motor.
 
 **Meaning.** Crossing the belt reverses the machine and costs a little more belt. It also covers more of each pulley.
 
-Open this case in the lab <!-- route /#/lab/F05/experiment ; activity A001, drive crossed -->
+[Open this case in the lab](/#/lab/F05/experiment) <!-- activity A001, drive crossed -->
 
 <!-- figure: F05-FIG9 -->
-**Figure 9 — The triangle for the crossed drive.** Draw: the crossed side of Figure 2 alone, with R + r = 350 mm and γ = 16.96° labelled. Scale/units: mm and degrees. Do not: no textbook figure, no copied drawing. **Text alternative:** "Crossed belt: a right-angled triangle with long side 1200 mm, short side 350 mm and an angle of 16.96° between the belt and the line of centres." <!-- src: f05:L17 to L26, L449 to L451; ch:L139 to L144 -->
+**Figure 9 — The triangle for the crossed drive.** <!-- figure F05, learner Figure 9. Brief: Draw: the crossed side of Figure 2 alone, with R + r = 350 mm and γ = 16.96° labelled. Scale/units: mm and degrees. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "Crossed belt: a right-angled triangle with long side 1200 mm, short side 350 mm and an angle of 16.96° between the belt and the line of centres." <!-- src: f05:L17 to L26, L449 to L451; ch:L139 to L144 -->
 
 ### Practice problem 1: A faster motor, an open belt
 <!-- block: F05-P003; kind practice; method M1, M2, M3 -->
@@ -659,7 +659,7 @@ Options of `sense`: The same way as the driver / The opposite way to the driver.
 1. **Can it fit?** With the pulleys touching, C = R + r = 350 mm, and sin γ = (R − r)/C = 150/350, so γ = 25.377° (0.44291 rad). Each straight part is 350 × cos γ = 316.23 mm. The curves are π(R + r) = 1099.56 mm and 2γ(R − r) = 2 × 0.44291 × 150 = 132.87 mm. The shortest open belt is 2 × 316.23 + 1099.56 + 132.87 = 1864.89 mm, **1.865 m**. 3.200 m is longer, so it fits.
 2. **Short formula.** b = L − π(R + r) = 3.200 − 1.09956 = 2.10044 m. Solve 2C² − bC + (R − r)² = 0: C = (b + √(b² − 8(R − r)²))/4 = **1039.40 mm**. (approximate)
 3. **Check.** The exact length at 1039.40 mm is 3.200038 m, a little too long. There γ = 8.30° and 2 cos γ = 1.979.
-4. **Correct.** Too long by 0.038 mm, so move the shafts in by 0.038/1.979 = 0.019 mm: C = **1039.38 mm**. (exact)
+4. **Correct.** Too long by 0.038 mm, so move the shafts in by 0.038/1.979 = 0.019 mm: C = **1039.38 mm**.
 5. **Wrap** on the small pulley: **163.4°**.
 6. **Crossed.** The shortest crossed belt is 2π(R + r) = **2.199 m**. The short formula, with (R + r)², gives **988.24 mm**.
 7. **Check and correct.** The exact length at 988.24 mm is 3.20135 m, 1.35 mm too long. There 2 cos γ = 1.870, so move in by 0.72 mm: C = **987.52 mm**, with a wrap of **221.5°** on each pulley.
@@ -667,7 +667,7 @@ Options of `sense`: The same way as the driver / The opposite way to the driver.
 **Meaning.** The short formula is very close for the open belt and 0.72 mm out for the crossed one. The crossed belt needs the shafts closer.
 
 <!-- figure: F05-FIG10. No lab link: the lab's only fitting case is a 3.000 m belt (SSOT 3.4). -->
-**Figure 10 — The drive for a 3.200 m belt.** Draw: the open drive with the shafts 1039.38 mm apart, with that distance marked and "L = 3.200 m" written along the belt. Scale/units: mm and m. Do not: no textbook figure, no copied drawing. **Text alternative:** "Open belt on pulleys of 200 mm and 500 mm with the shafts 1039.38 mm apart. The belt is 3.200 m long." <!-- src: f05:L106 to L117, L462, L463 -->
+**Figure 10 — The drive for a 3.200 m belt.** <!-- figure F05, learner Figure 10. Brief: Draw: the open drive with the shafts 1039.38 mm apart, with that distance marked and "L = 3.200 m" written along the belt. Scale/units: mm and m. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "Open belt on pulleys of 200 mm and 500 mm with the shafts 1039.38 mm apart. The belt is 3.200 m long." <!-- src: f05:L106 to L117, L462, L463 -->
 
 ### Practice problem 3: A crossed belt from stock
 <!-- block: F05-P006; kind practice; method M4 -->
