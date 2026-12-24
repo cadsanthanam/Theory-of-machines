@@ -27,7 +27,7 @@ No. The belt's own mass takes more of the tension the faster it goes. With its t
 
 <!-- block: F06-intro.figure -->
 <!-- figure: F06-FIG1 -->
-**Figure 1 — The loaded drive.** Draw: the drive of Belt geometry seen along the shafts: a 200 mm motor pulley on the left, labelled "driver", and a 500 mm pulley on the right, labelled "driven", shafts 1.2 m apart, an open flat belt round both. A curved arrow on the driver marked "anticlockwise". The upper straight part, which runs onto the driver, drawn thicker and labelled "tight". The lower straight part drawn thinner and labelled "slack". Scale/units: the pulleys and distance to one scale; tension shown only as thickness here, with no numbers. Do not: no textbook figure, no copied drawing, no photograph. **Text alternative:** "A small motor pulley turns anticlockwise and drives a large pulley through an open belt. The upper part of the belt, running onto the motor pulley, is tight. The lower part is slack."
+**Figure 1 — The loaded drive.** <!-- figure F06, learner Figure 1. Brief: Draw: the drive of Belt geometry seen along the shafts: a 200 mm motor pulley on the left, labelled "driver", and a 500 mm pulley on the right, labelled "driven", shafts 1.2 m apart, an open flat belt round both. A curved arrow on the driver marked "anticlockwise". The upper straight part, which runs onto the driver, drawn thicker and labelled "tight". The lower straight part drawn thinner and labelled "slack". Scale/units: the pulleys and distance to one scale; tension shown only as thickness here, with no numbers. Do not: no textbook figure, no copied drawing, no photograph. --> **Text alternative:** "A small motor pulley turns anticlockwise and drives a large pulley through an open belt. The upper part of the belt, running onto the motor pulley, is tight. The lower part is slack."
 
 <!-- block: F06-intro.prior -->
 - Friction and inclined plane | About to slip | On a ramp, friction holds a crate up to μ times the push between the surfaces, and no more; at that limit the crate is on the point of slipping. <!-- F01 -->
@@ -114,7 +114,7 @@ Answer: B.
 - Reply to C: "Then the belt could not turn the machine. One side must pull harder."
 
 <!-- figure: F06-FIG2 -->
-**Figure 2 — One short piece.** Draw: the small pulley with a short piece of belt highlighted, then the same piece drawn large beside it. On the large piece, name the pull at the slack end "T" and the pull at the tight end "T + dT", drawn faint and not to scale. Then draw three forces to one scale, with a bar marked "10 N": the two end pulls added together, one arrow labelled "pull of the belt", pointing inwards and a little towards the tight end; the pulley's push "dN", 10.21 N, outwards; and friction "dF", 3.06 N, along the surface towards the slack end. The pull of the belt is 10.75 N inwards and 3.06 N towards the tight end. Under the drawing write: "These three do not cancel. The push is 0.54 N less than the inward pull. That remainder turns the moving piece round the circle." Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "A short piece of belt. It is pulled at both ends, a little harder at the tight end. Together the two end pulls give 10.75 N inwards and 3.06 N towards the tight end. The pulley pushes outwards with 10.21 N, and friction of 3.06 N acts towards the slack end. The 0.54 N left over inwards turns the moving piece round the circle." <!-- src: f06:L255, L297 -->
+**Figure 2 — One short piece.** <!-- figure F06, learner Figure 2. Brief: Draw: the small pulley with a short piece of belt highlighted, then the same piece drawn large beside it. On the large piece, name the pull at the slack end "T" and the pull at the tight end "T + dT", drawn faint and not to scale. Then draw three forces to one scale, with a bar marked "10 N": the two end pulls added together, one arrow labelled "pull of the belt", pointing inwards and a little towards the tight end; the pulley's push "dN", 10.21 N, outwards; and friction "dF", 3.06 N, along the surface towards the slack end. The pull of the belt is 10.75 N inwards and 3.06 N towards the tight end. Under the drawing write: "These three do not cancel. The push is 0.54 N less than the inward pull. That remainder turns the moving piece round the circle." Scale/units: N. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A short piece of belt. It is pulled at both ends, a little harder at the tight end. Together the two end pulls give 10.75 N inwards and 3.06 N towards the tight end. The pulley pushes outwards with 10.21 N, and friction of 3.06 N acts towards the slack end. The 0.54 N left over inwards turns the moving piece round the circle." <!-- src: f06:L255, L297 -->
 
 ### Idea 2: Wrap multiplies grip
 <!-- block: F06-C2; maps to ConceptData -->
@@ -160,7 +160,7 @@ A pair with T_2 at or below T_c and T_1 larger is impossible too.
 **Example.** On the drive, T_c = 31.1 N. With 900 N and 500 N: (900 − 31.1)/(500 − 31.1) = 1.853, below 2.380, so the belt holds. With 900 N and 300 N: (900 − 31.1)/(300 − 31.1) = 3.231, above 2.380, so the pair is impossible. <!-- src: f06:L292, L293 -->
 
 <!-- figure: F06-FIG3 -->
-**Figure 3 — Tension round the wrap.** Draw: the small pulley with the belt round its 165.6° of wrap. The belt's thickness grows in proportion to the tension, from 396.1 N at the slack end to 900.0 N at the tight end, with 615.8 N marked at 90°. Beside the pulley draw a short key piece of belt, as thick as the belt is drawn where the tension is 500 N, and label it "500 N". Label the two ends "slack" and "tight". Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "The belt round the pulley, getting thicker from the slack end to the tight end: 396.1 N at 0°, 615.8 N at 90°, 900.0 N at 165.6°." <!-- src: f06:L32, L35, L38 -->
+**Figure 3 — Tension round the wrap.** <!-- figure F06, learner Figure 3. Brief: Draw: the small pulley with the belt round its 165.6° of wrap. The belt's thickness grows in proportion to the tension, from 396.1 N at the slack end to 900.0 N at the tight end, with 615.8 N marked at 90°. Beside the pulley draw a short key piece of belt, as thick as the belt is drawn where the tension is 500 N, and label it "500 N". Label the two ends "slack" and "tight". Scale/units: N. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The belt round the pulley, getting thicker from the slack end to the tight end: 396.1 N at 0°, 615.8 N at 90°, 900.0 N at 165.6°." <!-- src: f06:L32, L35, L38 -->
 
 ### Idea 3: Which pulley slips first
 <!-- block: F06-C3; maps to ConceptData -->
@@ -196,7 +196,7 @@ Answer: A.
 <!-- src: f06:L18 -->
 
 <!-- figure: F06-FIG6 -->
-**Figure 4 — The two wraps.** Draw: the drive of Figure 1 with each angle of wrap shaded with a pattern: 165.6° on the small pulley, labelled "holds 2.380", and 194.4° on the large one, labelled "holds 2.767". Do not: no textbook figure, no copied drawing. **Text alternative:** "The small pulley is wrapped 165.6° and can hold a ratio of 2.380. The large pulley is wrapped 194.4° and could hold 2.767. The friction is the same on both." <!-- src: f06:L18 -->
+**Figure 4 — The two wraps.** <!-- figure F06, learner Figure 4. Brief: Draw: the drive of Figure 1 with each angle of wrap shaded with a pattern: 165.6° on the small pulley, labelled "holds 2.380", and 194.4° on the large one, labelled "holds 2.767". Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The small pulley is wrapped 165.6° and can hold a ratio of 2.380. The large pulley is wrapped 194.4° and could hold 2.767. The friction is the same on both." <!-- src: f06:L18 -->
 
 ### Idea 4: The belt's own mass and the initial tension
 <!-- block: F06-C4; maps to ConceptData -->
@@ -245,7 +245,7 @@ If the least is more than the most, no initial tension works.
 **Example.** For 3 kW on the drive, P/(2v) = 3000/(2 × 9.425) = 159.2 N. Least: 31.09 + 159.155 × 3.3804/1.3804 = 420.8 N. Most: 900 − 159.2 = 740.8 N. <!-- src: f06:L26, L294 -->
 
 <!-- figure: F06-FIG4 -->
-**Figure 5 — Two tensions, split.** Draw: two vertical bars to one force scale, "tight 900.0 N" and "slack 396.1 N". Split each bar into a lower part "T_c = 31.1 N" with a hatched pattern and an upper part "gripping" (868.9 N and 365.0 N) with a solid fill. Under the bars write "gripping ratio 2.380". Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "Two bars. The tight side is 900.0 N and the slack side 396.1 N. In each, 31.1 N carries the belt round the curve; the rest, 868.9 N and 365.0 N, grips, in the ratio 2.380." <!-- src: f06:L7, L259 -->
+**Figure 5 — Two tensions, split.** <!-- figure F06, learner Figure 5. Brief: Draw: two vertical bars to one force scale, "tight 900.0 N" and "slack 396.1 N". Split each bar into a lower part "T_c = 31.1 N" with a hatched pattern and an upper part "gripping" (868.9 N and 365.0 N) with a solid fill. Under the bars write "gripping ratio 2.380". Scale/units: N. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "Two bars. The tight side is 900.0 N and the slack side 396.1 N. In each, 31.1 N carries the belt round the curve; the rest, 868.9 N and 365.0 N, grips, in the ratio 2.380." <!-- src: f06:L7, L259 -->
 
 ### Idea 5: Too fast is worse
 <!-- block: F06-C5; maps to ConceptData -->
@@ -283,7 +283,7 @@ Answer: B.
 <!-- src: f06:L70 -->
 
 <!-- figure: F06-FIG5 -->
-**Figure 6 — Power against speed.** Draw: a curve of power (0 to 12 kW) against belt speed (0 to 55 m/s) for the drive's belt, with the peak marked "10.19 kW at 29.28 m/s" and the end marked "no power at 50.71 m/s". Mark also 9.42 m/s, 4.75 kW. Scale/units: kW, m/s. Do not: no textbook figure, no copied drawing. **Text alternative:** "With the tight side kept at 900 N, the power rises from zero, reaches 10.19 kW at 29.28 m/s, then falls to zero at 50.71 m/s. At 9.42 m/s it is 4.75 kW." <!-- src: f06:L10, L63 -->
+**Figure 6 — Power against speed.** <!-- figure F06, learner Figure 6. Brief: Draw: a curve of power (0 to 12 kW) against belt speed (0 to 55 m/s) for the drive's belt, with the peak marked "10.19 kW at 29.28 m/s" and the end marked "no power at 50.71 m/s". Mark also 9.42 m/s, 4.75 kW. Scale/units: kW, m/s. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "With the tight side kept at 900 N, the power rises from zero, reaches 10.19 kW at 29.28 m/s, then falls to zero at 50.71 m/s. At 9.42 m/s it is 4.75 kW." <!-- src: f06:L10, L63 -->
 
 ### Idea 6: A V-belt grips harder
 <!-- block: F06-C6; maps to ConceptData -->
@@ -319,7 +319,7 @@ Answer: A.
 <!-- src: f06:L26, L263 -->
 
 <!-- figure: F06-FIG7 -->
-**Figure 7 — A V-belt in its groove.** Draw: a cut across a V-belt in its groove of angle 2β: the two flank pushes, each at right angles to its side of the groove, labelled "14.92 N", their combined outward push labelled "10.21 N", and the angle β marked. Do not: no textbook figure, no copied drawing. **Text alternative:** "A V-belt in its groove. Each side pushes it with 14.92 N at a slant; together they give the same outward push of 10.21 N as a flat belt would get, so friction on the two sides is larger." <!-- src: f06:L279 -->
+**Figure 7 — A V-belt in its groove.** <!-- figure F06, learner Figure 7. Brief: Draw: a cut across a V-belt in its groove of angle 2β: the two flank pushes, each at right angles to its side of the groove, labelled "14.92 N", their combined outward push labelled "10.21 N", and the angle β marked. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A V-belt in its groove. Each side pushes it with 14.92 N at a slant; together they give the same outward push of 10.21 N as a flat belt would get, so friction on the two sides is larger." <!-- src: f06:L279 -->
 
 ## 3. Experiment
 
@@ -501,7 +501,7 @@ Options of `pulley`: The small pulley / The large pulley.
 **Solution.**
 1. **Wraps in radians.** Small pulley 165.6° = 2.891 rad; large 194.4° = 3.392 rad.
 2. **Limits.** e^(0.30 × 2.891) = **2.380** (2.3804) and e^(0.30 × 3.392) = 2.767. The **small pulley** holds less, so it slips first.
-3. **Centrifugal tension.** T_c = m v² = 0.35 × 9.42² = **31.1 N**. (exact)
+3. **Centrifugal tension.** T_c = m v² = 0.35 × 9.42² = **31.1 N**.
 4. **Slack side.** At the point of slipping (T_1 − T_c)/(T_2 − T_c) = 2.380, so T_2 = 31.1 + (900 − 31.1)/2.3804 = 31.1 + 365.0 = **396.1 N**.
 5. **Power.** Rim pull 900.0 − 396.1 = 503.9 N. P = 503.9 × 9.42 = **4.75 kW**.
 6. **Initial tension.** T_0 = (900.000 + 396.112)/2 = 648.056 N, that is **648.1 N**. (approximate)
@@ -510,7 +510,7 @@ Options of `pulley`: The small pulley / The large pulley.
 **Meaning.** The belt can carry 4.75 kW. A motor that asks for more makes it slip on the small pulley, even though the belt is whole. Compare gripping tensions: the whole tensions, 900.0 and 396.1 N, are in the ratio 2.272, not 2.380.
 
 <!-- figure: F06-FIG8 -->
-**Figure 8 — The pulley at its limit.** Draw: the small pulley with the belt round its 165.6° of wrap, the tight side drawn thicker and labelled "tight 900.0 N", the slack side labelled "slack 396.1 N", and the rim pull 503.9 N noted beside them. Do not: no textbook figure, no copied drawing. **Text alternative:** "The small pulley, wrapped 165.6°. The tight side carries 900.0 N and the slack side 396.1 N, a rim pull of 503.9 N." <!-- src: f06:L7, L8; ch:L174 to L177 -->
+**Figure 8 — The pulley at its limit.** <!-- figure F06, learner Figure 8. Brief: Draw: the small pulley with the belt round its 165.6° of wrap, the tight side drawn thicker and labelled "tight 900.0 N", the slack side labelled "slack 396.1 N", and the rim pull 503.9 N noted beside them. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The small pulley, wrapped 165.6°. The tight side carries 900.0 N and the slack side 396.1 N, a rim pull of 503.9 N." <!-- src: f06:L7, L8; ch:L174 to L177 -->
 
 [Open this case in the lab](/#/lab/F06/experiment) <!-- preset: F06-A001, the drive at its limit -->
 
@@ -540,7 +540,7 @@ Options of `pulley`: The small pulley / The large pulley.
 
 **Solution.**
 1. **Best speed.** The power is greatest where T_max = 3 m v²: v = √(900/(3 × 0.35)) = **29.28 m/s**. There T_c = 300.0 N.
-2. **Most power.** P = (900 − 300)(1 − 1/2.380) × 29.28 = **10.19 kW**. (exact)
+2. **Most power.** P = (900 − 300)(1 − 1/2.380) × 29.28 = **10.19 kW**.
 3. **No power.** When m v² = T_max: v = √(900/0.35) = **50.71 m/s**.
 4. **V-belt.** β = 20°, so μ_e = 0.30/sin 20° = 0.87714, that is **0.877**. The limiting ratio is e^(0.87714 × 2.89094) = **12.626**.
 5. **V-belt at 9.42 m/s.** T_2 = 31.1 + 868.9/12.626 = **99.9 N**. Rim pull 900.0 − 99.9 = 800.1 N, so P = 800.1 × 9.42 = **7.54 kW**, 1.59 times the flat belt's.
@@ -549,7 +549,7 @@ Options of `pulley`: The small pulley / The large pulley.
 **Meaning.** Round the number of belts up: part of a belt cannot be fitted, and fewer belts would slip.
 
 <!-- figure: F06-FIG9 -->
-**Figure 9 — One flat belt and one V-belt.** Draw: the flat belt's curve of power against speed, with the tight side kept at 900 N, its peak marked "10.19 kW at 29.28 m/s" and its end "no power at 50.71 m/s"; at 9.42 m/s mark two points, "flat belt 4.75 kW" and "V-belt 7.54 kW". Scale/units: kW, m/s. Do not: no textbook figure, no copied drawing. **Text alternative:** "The flat belt's power rises to 10.19 kW at 29.28 m/s and falls to zero at 50.71 m/s. At 9.42 m/s the flat belt carries 4.75 kW and the V-belt 7.54 kW." <!-- src: f06:L10, L14 to L16, L63; ch:L178, L186 to L188 -->
+**Figure 9 — One flat belt and one V-belt.** <!-- figure F06, learner Figure 9. Brief: Draw: the flat belt's curve of power against speed, with the tight side kept at 900 N, its peak marked "10.19 kW at 29.28 m/s" and its end "no power at 50.71 m/s"; at 9.42 m/s mark two points, "flat belt 4.75 kW" and "V-belt 7.54 kW". Scale/units: kW, m/s. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The flat belt's power rises to 10.19 kW at 29.28 m/s and falls to zero at 50.71 m/s. At 9.42 m/s the flat belt carries 4.75 kW and the V-belt 7.54 kW." <!-- src: f06:L10, L14 to L16, L63; ch:L178, L186 to L188 -->
 
 [Open this case in the lab](/#/lab/F06/experiment) <!-- preset: F06-A003, the drive at 9.42 m/s -->
 
@@ -683,7 +683,7 @@ Options of `state` and `state400`: holds / is on the point of slipping / slips.
 **Meaning.** 3 kW holds for any initial tension from 420.8 N to 740.8 N. The setting of 648.1 N is inside this range; 400 N is not.
 
 <!-- figure: F06-FIG10 -->
-**Figure 10 — The range of initial tension.** Draw: a horizontal line of initial tension from 400 to 900 N, with the range 420.8 to 740.8 N marked "holds 3 kW", and the two settings 400 N and 648.1 N marked. Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "A line of initial tension from 400 to 900 N. A 3 kW load holds from 420.8 N to 740.8 N. The setting 648.1 N is inside this range and 400 N is below it." <!-- src: f06:L26, L44, L53, L60, L89, L90, L264, L295; ch:L182, L185 -->
+**Figure 10 — The range of initial tension.** <!-- figure F06, learner Figure 10. Brief: Draw: a horizontal line of initial tension from 400 to 900 N, with the range 420.8 to 740.8 N marked "holds 3 kW", and the two settings 400 N and 648.1 N marked. Scale/units: N. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A line of initial tension from 400 to 900 N. A 3 kW load holds from 420.8 N to 740.8 N. The setting 648.1 N is inside this range and 400 N is below it." <!-- src: f06:L26, L44, L53, L60, L89, L90, L264, L295; ch:L182, L185 -->
 
 [Open this case in the lab](/#/lab/F06/experiment) <!-- preset: F06-A002, initial tension 648.1 N, load 3 kW -->
 
