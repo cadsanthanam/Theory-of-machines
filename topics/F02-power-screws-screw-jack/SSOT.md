@@ -289,7 +289,7 @@ Learner headings in the manuscript carry descriptive titles numbered within the 
 
 - **Application and question.** The screw jack under a beam and the driving question (1.3). Figure F02-FIG1 (original, procedural): a screw jack under a beam in side view, the screw with one turn of its thread highlighted, the load cup, the collar ring and the handle; labels "load 8 kN", "handle".
 - **Prerequisite refresher.** Two sentences and two links: "In Links, joints and constrained motion you met the screw pair: it turns and advances together, by its lead in each turn. In Friction and inclined plane you met a crate on a ramp and the friction angle. Here the ramp is wrapped round a screw."
-- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Not shown until a measured figure exists (1.1).
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
 - **Teaching values.** The sentences of 1.3.
 - **Guess first** (optional, unmarked; added in revision 0.3 for the Overview's prediction, WD-4): "You turn the handle to lower the load. Do you have to push at all, or does the load come down by itself?" Options: I have to push / It comes down by itself. The note answers it for this jack: 8.47 N·m to turn it down; a coarser thread on the same screw lets the load run down (f02:L13, L53).
 - **Primary action.** Start experiment; secondary link: Concepts.
@@ -676,3 +676,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Planning figure, 24 December 2026 (revision unchanged):** `estimatedMinutes` 45 replaces the placeholder 1 (1.1, 5.5-F33). Still draft; no approval; every gate as before.
 
 **Revision 0.3, runtime wave 2 stage A, 24 December 2026:** run, view, content and lesson drafts, preview-only; no approval. Findings 5.5-F34 to 5.5-F38; section 12 of the reference output and the `lesson` block of the fixtures added; 5.2 and section 6 brought up to date. Status still draft; T0 and every gate BLOCKED.
+
+**Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.
