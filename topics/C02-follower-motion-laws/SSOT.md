@@ -21,7 +21,7 @@ No lecture notes or textbook were available; source intake (T0) is **BLOCKED** (
 | Prerequisites | C01 Cam/follower basics (the starter's proposal, kept; plan CM1). No other edge is proposed |
 | Model-owner dependencies | None computed. From C01, C02 uses vocabulary only, as prose: follower, trace point, base circle, and the rule that displacement is measured upward from the follower's lowest position (C01 SSOT 2.2, 2.9). No C01 function is imported. C02 owns the items of 2.10; the consumers named there are candidates, not frozen edges |
 | Required prior skills | Sine and cosine of an angle; radians; reading a graph; the idea of a slope. Refresher: one sentence in Overview and the C01 link |
-| Duration | Not stated. Master U2 forbids an invented duration; a figure is recorded only after a student test (plan section 6) |
+| Duration | 45 minutes of study `[New]`: a planning estimate that has not been measured, not the approved duration of the title bar (master U2); for the owner to confirm or replace (C02-T5) |
 | Status in the syllabus | Catalogue N+E/R2 (`TOPICS.md`), provisional; the syllabus is not approved; which laws are examined is faculty item FC-3 |
 | Difficulty | Intermediate |
 | Stable IDs | Concepts blocks C02-C1 to C02-C7 (local subsection IDs, master U1); activities C02-A001 to C02-A003; solved problems C02-P001 to C02-P008; assessment items C02-P101 to C02-P108; fixtures C02-F0 to C02-F39; findings C02-R1 to C02-R14; reconciliation rows C02-Q1 to C02-Q5 (5.5). Lesson blocks of `draft/content.md` carry these IDs, plus C02-OV (Overview), C02-SC (scope and symbols), C02-EX (Experiment stage) and C02-RC (Recap). The chapter plan's case names are kept as aliases (3.4) |
@@ -609,7 +609,7 @@ One wording error was found on re-reading and corrected: activity 2's sentence f
 | C02-T2 | C02-F7, C02-F12 and C02-F34 give a jerk at angles that are acceleration-step joins, where 2.7 makes the query's jerk `singular` | The fixture value is the after-side one. The test reads it from `atJoin.after` and checks that the jerk itself is `singular` |
 | C02-T3 | 2.9 did not say which 50 points inside a degree C02-F11 samples | The 49 points at k/50, k = 1 to 49 (matches the fixture within the model tolerance) |
 | C02-T4 | 2.1 gave the model version as `0.1.0-draft` and 2.10 as `0.1.0` | `0.1.0-draft` |
-| C02-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number; 1.1 gives no duration and master U2 forbids inventing one. Shared reading screens display the field | `topic.ts` carries `estimatedMinutes` 1 as a marked placeholder that is not an estimate and must not be shown, as other wave 1 topics do. The draft manifest and an empty `Lab.tsx` put the topic in no build. A duration stays for the owner |
+| C02-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number, and a page prints the figure. 1.1 gave no study time; master L1 asks the Introduction for an estimated effort | `topic.ts` and 1.1 carry 45 minutes `[New]`, a labelled planning estimate that has not been measured. This provisionally reverses the earlier position that no figure is recorded before a student test; master U2's rule against an invented duration concerns the approved duration in the title bar. For the owner to confirm or replace |
 
 ## 6. Findings
 

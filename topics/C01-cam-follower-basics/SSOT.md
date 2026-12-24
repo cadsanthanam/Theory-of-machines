@@ -21,7 +21,7 @@ No lecture notes or textbook were available; source intake (T0) is **BLOCKED** (
 | Prerequisites | M01 Links, joints and constrained motion (the starter's proposal, kept; plan CM1). No other edge is proposed |
 | Model-owner dependencies | None computed. C01 consumes from M01 vocabulary only, as prose: revolute pair, prismatic pair, higher pair (line or point contact) and force closure, which M01 defines in its lesson text (`topics/M01-links-joints/lesson.ts`, concept "Contact and closure") `[Repo]`. No M01 model API is imported. C01 owns the items of 2.9; the consumers named there are candidates, not frozen edges |
 | Required prior skills | Right-angled triangles (Pythagoras), sine and cosine of an angle, reading a graph. Refresher: one sentence and a link to M01 in Overview |
-| Duration | Not stated. Master U2 forbids an invented duration; a figure is recorded only after a student test (plan section 6) |
+| Duration | 45 minutes of study `[New]`: a planning estimate that has not been measured, not the approved duration of the title bar (master U2); for the owner to confirm or replace (C01-T5) |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved; core or enrichment is a faculty decision |
 | Difficulty | Introductory |
 | Stable IDs | Concepts blocks C01-C1 to C01-C7 (local subsection IDs, master U1); activities C01-A001 to C01-A003; solved problems C01-P001 to C01-P006; assessment items C01-P101 to C01-P106; fixtures C01-F0 to C01-F27; findings C01-R1 to C01-R13; reconciliation rows C01-Q1 to C01-Q5 (5.5). Lesson blocks of `draft/content.md` carry these IDs, plus C01-OV (Overview), C01-SC (scope and symbols), C01-EX (Experiment stage) and C01-RC (Recap). The chapter plan's case names W1, W2, P1, P2 are kept as aliases in 3.4 |
@@ -514,7 +514,7 @@ Searched on 24 December 2026: `grep -rn "C01" topics/*/SSOT.md` and `chapters/CH
 | C01-T2 | Fixture C01-F23 names the state `no-lift`; 2.6 gave that state no code | The valid result carries the diagnostic `no-lift` |
 | C01-T3 | 2.6 had no code for an unknown tip or for a missing R, q or e | `tip-unknown`; a missing value is `not-a-number` |
 | C01-T4 | Fixture C01-F26 names `line-given-for-swinging`; 2.8 gave no codes | The four codes of 2.8 |
-| C01-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number; 1.1 gives no duration and master U2 forbids inventing one. Shared reading screens display the field | `topic.ts` carries `estimatedMinutes` 1 as a marked placeholder that is not an estimate and must not be shown, as other wave 1 topics do. The draft manifest and an empty `Lab.tsx` put the topic in no build. A duration stays for the owner |
+| C01-T5 | The manifest (master S5) requires `estimatedMinutes` as a positive whole number, and a page prints the figure. 1.1 gave no study time; master L1 asks the Introduction for an estimated effort | `topic.ts` and 1.1 carry 45 minutes `[New]`, a labelled planning estimate that has not been measured. This provisionally reverses the earlier position that no figure is recorded before a student test; master U2's rule against an invented duration concerns the approved duration in the title bar. For the owner to confirm or replace |
 
 C01-F13 lies outside the input range, so its test calls the exported height equations; the solver refuses those rollers. C01-F0 is tested as a disc turned about its own centre (q = 0), and C01-F20 by giving the solver the disc one roller radius smaller than the pitch circle: the model has no inverse problem.
 
