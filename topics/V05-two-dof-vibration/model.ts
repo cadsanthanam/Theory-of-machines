@@ -274,6 +274,29 @@ export function forcedAmplitudes(p: ForcedParameters): { determinant: number; am
   return { determinant, amplitudesM: [(f0 * d2) / determinant + 0, (f0 * kc) / determinant + 0] };
 }
 
+/**
+ * Started from rest at t = 0 under the force F0 sin ωt, with no damping: the largest swing of mass 1 in the first forcing periods. The motion is
+ * the steady one plus the free motion that cancels its starting speeds, sampled 200 times a forcing period. Nothing is given at a natural
+ * frequency, or for a pair that can drift.
+ */
+export function largestSwingFromRest(p: ForcedParameters, periods = 10): number | undefined {
+  const { mass1Kg: m1, mass2Kg: m2, springLeftNPerM: kA, springMiddleNPerM: kc, springRightNPerM: kB, forcingRadPerS: w } = p;
+  const { amplitudesM } = forcedAmplitudes(p), pair = modesOf(m1, m2, kA, kc, kB);
+  const speeds = pair.modes.map((m) => m.naturalFrequencyRadPerS);
+  if (!amplitudesM || speeds.some((s) => s === 0)) return undefined;
+  const shares = modeShares(pair, -w * amplitudesM[0], -w * amplitudesM[1]);
+  if (!shares) return undefined;
+  const shapes = vectors(pair), step = (2 * Math.PI) / w / 200;
+  let largest = 0;
+  for (let i = 0; i <= 200 * periods; i += 1) {
+    const t = i * step;
+    let x1 = amplitudesM[0] * Math.sin(w * t);
+    for (const k of [0, 1] as const) x1 += shapes[k][0] * (shares[k] / speeds[k]!) * Math.sin(speeds[k]! * t);
+    largest = Math.max(largest, Math.abs(x1));
+  }
+  return largest;
+}
+
 // ── The free model ────────────────────────────────────────────────────────────────────────────────────────────────
 
 const pairOf = (p: FreeParameters) => p.variant === 'translational'
