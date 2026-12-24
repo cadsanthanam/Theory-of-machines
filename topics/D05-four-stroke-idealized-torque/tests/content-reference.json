@@ -1,0 +1,21 @@
+{
+  "note": "Written by reference/make_content_reference.py. Do not edit by hand.",
+  "values": {
+    "t8_fluctuation": 783.0592105263158,
+    "t8_inertia": 0.619847547441882,
+    "t8_band_rpm": [
+      2376.0,
+      2424.0
+    ],
+    "strokes_m": [
+      0.08,
+      0.1,
+      0.09
+    ],
+    "stroke_practice_mm": 100,
+    "cycles_per_second_1500": 12.5,
+    "preset_mean_over_peak": 0.08928571428571429,
+    "preset_share_above_mean": 0.8294005102040816,
+    "speed_squared_1500": 24674.011002723397
+  }
+}
