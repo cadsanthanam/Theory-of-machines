@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D01 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
-const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode;
+// The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
+const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics/D01-slider-crank-forces-torque/topic');
+const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/D01/experiment'); await expect(page.getByTestId('d01-engine')).toBeVisible(); };
 const angle = async (page: Page) => Number(await page.getByTestId('d01-experiment').getAttribute('data-angle'));
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();

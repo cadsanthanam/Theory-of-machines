@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // V01 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
-const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode;
+// The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
+const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics/V01-free-undamped-vibration/topic');
+const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/V01/experiment'); await expect(page.getByTestId('v01-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('v01-says');
 const rig = async (page: Page) => Number(await page.getByTestId('v01-rig').getAttribute('data-x'));

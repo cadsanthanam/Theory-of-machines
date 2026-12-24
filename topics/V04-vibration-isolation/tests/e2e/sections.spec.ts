@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // The written sections of V04 exist only in a preview build that admits it; in production each test returns at once (experiment.spec.ts checks the route).
-const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode;
+// The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
+const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics/V04-vibration-isolation/topic');
+const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page, section: string) => { await page.goto('/Theory-of-machines/#/lab/V04/' + section); await expect(page.getByTestId('lesson-content')).toBeVisible(); };
 
 test('V04 Overview, Concepts and Recap: question, objectives, eight ideas with a check each, formulas', async ({ page }) => {
