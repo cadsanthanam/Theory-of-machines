@@ -1621,7 +1621,7 @@
      "source": "v02:L139"
     },
     {
-     "quantity": "shortestBandTimeS",
+     "quantity": "bandTimeS(z=zOneMm+1e-6)",
      "unit": "s",
      "value": 0.142953733613862,
      "rtol": 1e-09,

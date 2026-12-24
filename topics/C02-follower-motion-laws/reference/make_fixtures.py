@@ -67,11 +67,20 @@ def points(p, degs, side="after"):
     return {"%g" % d: point(p, d, side) for d in degs}
 
 
+# The reference prints each class as a phrase; the fixtures carry the class names of SSOT 2.5.
+CLASS = {"velocity-steps": "velocity-step", "acceleration-steps": "acceleration-step",
+         "jerk-steps-by-a-finite-amount": "jerk-step", "smooth-to-third-order": "smooth", "smooth": "smooth"}
+
+
+def class_name(kind):
+    return CLASS[kind.split(":")[0].replace(" ", "-")]
+
+
 def joins(p):
     out = []
     for jn in p.joins():
         before, after, steps, kind = ref.classify(p, jn)
-        out.append({"angle": clean(jn), "class": kind.split(":")[0].replace(" ", "-"),
+        out.append({"angle": clean(jn), "class": class_name(kind),
                     "dv": clean(steps[0]), "da": clean(steps[1]), "dj": clean(steps[2])})
     return out
 
@@ -259,12 +268,12 @@ def build(LINES):
         p = prog(20, rise, 0, ret, 360 - rise - ret, law, law, w200)
         before, after, steps, kind = ref.classify(p, rise * DEG)
         meet.append({"rise": rise * DEG, "return": ret * DEG, "law": law,
-                     "class": kind.split(":")[0].replace(" ", "-"), "da": clean(steps[1]), "dv": clean(steps[0])})
+                     "class": class_name(kind), "da": clean(steps[1]), "dv": clean(steps[0])})
     add(32, "A stroke meeting a stroke", {"lift": 0.02, "camSpeed": w200}, {"cases": meet}, [(245, 247)])
     p = prog(20, 180, 60, 120, 0, CYC, SHM, w200)
     before, after, steps, kind = ref.classify(p, 0.0)
     add(33, "The seam as a join", params(20, 180, 60, 120, 0, CYC, SHM, w200, theta=0.0),
-        {"aBefore": before[2], "aAfter": clean(after[2]), "class": kind.split(":")[0].replace(" ", "-")},
+        {"aBefore": before[2], "aAfter": clean(after[2]), "class": class_name(kind)},
         [(248, 248)])
     add(34, "Preset at 0 and at 2 pi", dict(pp, theta=[0.0, TAU]),
         {"both": point(preset, 0)}, [(249, 249)])

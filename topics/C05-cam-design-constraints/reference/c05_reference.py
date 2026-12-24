@@ -300,6 +300,50 @@ class Tr:
         th, side, k = self.scan_A("kappa", 1.0)
         return th, 1.0 / k
 
+    def negative(self):
+        """First and last cam angle (deg) with Rb + s + s'' < 0: a 0.01 deg grid, then each end by bisection."""
+        bad = lambda x: self.A(x * DEG)["flat"] < 0
+        hit = [i for i in range(36000) if bad(i / 100)]
+        ends = []
+        for i, step in ((hit[0], -1), (hit[-1], 1)):
+            inside, outside = i / 100, (i + step) / 100
+            for _ in range(60):
+                mid = 0.5 * (inside + outside)
+                inside, outside = (mid, outside) if bad(mid) else (inside, mid)
+            ends.append(0.5 * (inside + outside))
+        return ends
+
+    def point(self, th):
+        """The profile point in the cam frame (the loop of an undercut profile included)."""
+        q = self.A(th)
+        nx, ny = -(q["s1"] - self.e) / q["V"], q["r"] / q["V"]
+        return rot(-th, (self.e - self.Rr * nx, q["r"] - self.Rr * ny))
+
+    def corner(self):
+        """(a, b, point): the cam angles whose profile points coincide, where the loop is cut off. None with no loop."""
+        hit = [i for i in range(36000) if self.A(i / 100 * DEG)["sigma"] < -1e-9 * self.Rp]
+        if not hit:
+            return None
+        lo, hi = hit[0] / 100 * DEG, hit[-1] / 100 * DEG
+        a, b, h = lo - (hi - lo), hi + (hi - lo), 1e-7
+        for _ in range(60):
+            p, q, pa, qb = self.point(a), self.point(b), self.point(a + h), self.point(b + h)
+            fx, fy = p[0] - q[0], p[1] - q[1]
+            j11, j12 = (pa[0] - p[0]) / h, -(qb[0] - q[0]) / h
+            j21, j22 = (pa[1] - p[1]) / h, -(qb[1] - q[1]) / h
+            det = j11 * j22 - j12 * j21
+            a, b = a - (fx * j22 - j12 * fy) / det, b - (j11 * fy - fx * j21) / det
+        p, q = self.point(a), self.point(b)
+        assert math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-12 and a < lo and b > hi
+        return a, b, p
+
+    def below(self, cut, th):
+        """How far the roller centre sits below the program on the cam as cut: it rests on the corner inside the loop."""
+        if cut is None or not cut[0] < th < cut[1]:
+            return 0.0
+        X, Y = rot(th, cut[2])
+        return (self.d + self.m.at(th, 1)[0]) - (Y + math.sqrt(self.Rr * self.Rr - (X - self.e) ** 2))
+
     def min_sigma_A(self):
         th, side, v = self.scan_A("sigma", -1.0)
         return th, v
@@ -688,7 +732,7 @@ def block_undercut():
     s1max = tf.scan_A("s1", 1.0)[2]
     s1min = tf.scan_A("s1", -1.0)[2]
     lim = -(v - 30 * MM)
-    neg = [i / 100 for i in range(36000) if tf.A(i / 100 * DEG)["flat"] < 0]
+    neg = tf.negative()
     # B: flat-face limit from a fine table of s + s'' by method B differences (C, a hand table)
     sB2 = []
     for i in range(3600):
@@ -752,7 +796,7 @@ def block_cases():
     t2 = Tr(m, Rb_need, 9 * MM)
     print("    least base radius for 30 deg: %s mm (prime %s mm; B1 %s mm); search %s, %d crossing; whole mm %d; "
           "then the return is %s deg" % (g(Rb_need / MM), g((Rb_need + 9 * MM) / MM), g(Rb_B / MM), st, cr,
-                                        math.ceil(Rb_need / MM - 1e-9), g(phi_ret(t2) / DEG)))
+                                        math.ceil(Rb_need / MM - 1e-9), g(phi_ret(Tr(m, math.ceil(Rb_need / MM - 1e-9) * MM, 9 * MM)) / DEG)))
     best = None
     for p in [q for q in m.pcs if q[2] == 0]:
         xs = [p[0] + (p[1] - p[0]) * (i + 0.5) / 2000 for i in range(2000)]
@@ -789,13 +833,14 @@ def block_cases():
         tt = Tr(m5, Rb * MM, Rr)
         print("      base %2d: smallest pitch radius %s mm, cam %s, return %s deg"
               % (Rb, g(tt.min_rho_A()[1] / MM), tt.verdict(), g(phi_ret(tt) / DEG)))
-    pts = t5.polygon()
-    offs = []
-    for dg in (179.7, 180.3, 181.0, 182.0, 185.0, 200.0):
-        thh = dg * DEG
-        offs.append((dg, t5.drop(pts, thh) - (t5.d + m5.at(thh)[0])))
-    print("    B2 drop test, base 30: roller centre held above the program by " +
-          ", ".join("%s mm at %s deg" % (g(o / MM), g(dg)) for dg, o in offs))
+    cut5 = t5.corner()
+    loose = [p for k, p in enumerate(t5.polygon()) if not cut5[0] < TAU * (k + 0.37) / 14400 < cut5[1]] + [cut5[2]]
+    offs = [(dg, t5.below(cut5, dg * DEG)) for dg in (179.7, 180.3, 181.0, 182.0, 185.0, 200.0)]
+    big = max((t5.below(cut5, cut5[0] + (cut5[1] - cut5[0]) * k / 4000), cut5[0] + (cut5[1] - cut5[0]) * k / 4000) for k in range(4001))
+    poly = max(abs((t5.d + m5.at(dg * DEG)[0]) - t5.drop(loose, dg * DEG) - o) for dg, o in offs)
+    print("    B2 drop test, base 30, on the cam as cut (loop removed at its corner): roller centre below the program by " +
+          ", ".join("%s mm at %s deg" % (g(o / MM), g(dg)) for dg, o in offs) +
+          "; largest %s mm at %s deg; the loop-free polygon agrees to %s mm" % (g(big[0] / MM), g(big[1] / DEG), g(poly / MM)))
     ptb = tb.polygon()
     wb = max(abs(tb.drop(ptb, (i * 7.3 + 1.1) * DEG) - (tb.d + m5.at((i * 7.3 + 1.1) * DEG)[0])) for i in range(49))
     worst("program recovered from the finished cam at the no-undercut base (A vs B2 drop test), relative to Rp + h",
@@ -1038,7 +1083,7 @@ def block_invalid():
             ("brief cam, 30 deg, base 5 to 200 mm", lambda Rb: 30 * DEG - phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
             ("brief cam, 12 deg, base 5 to 200 mm", lambda Rb: 12 * DEG - phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
             ("brief cam, 30 deg, base 40 to 200 mm", lambda Rb: 30 * DEG - phi_all(Tr(BRIEF, Rb, 10 * MM)), 40, 200),
-            ("brief cam, 5 deg, base 5 to 200 mm", lambda Rb: 5 * DEG - phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
+            ("brief cam, 10 deg, base 5 to 100 mm", lambda Rb: 10 * DEG - phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 100),
             ("chapter cam, no undercutting, base 5 to 200", lambda Rb: Tr(CHAPTER, Rb, 10 * MM).min_sigma_A()[1], 5, 200)):
         st, x, cr, n = grid_search(F, lo * MM, hi * MM, 1 * MM)
         print("    %-46s -> %s%s" % (name, st, "" if x is None else " at %s mm" % g(x / MM)))
@@ -1150,7 +1195,7 @@ def block_chapter():
     cited.append((336, [fmt(s1max / MM, 4), fmt(-s1min / MM, 4), fmt((s1max - s1min) / MM, 4)]))
     v = tf.scan_A("flat", -1.0)[2]
     cited.append((337, [fmt((v - 30 * MM) / MM, 4), fmt(v / MM, 4), fmt(-(v - 30 * MM) / MM, 4)]))
-    neg = [i / 100 for i in range(36000) if tf.A(i / 100 * DEG)["flat"] < 0]
+    neg = tf.negative()
     cited.append((338, [fmt(neg[0], 2), fmt(neg[-1], 2)]))
     tc = Tr(CHAPTER, 30 * MM, 0.0)
     a1, a2 = tc.scan_A("s1", 1.0)[2], tc.scan_A("s1", -1.0)[2]
@@ -1213,7 +1258,7 @@ def block_lesson():
     right, left = t.scan_A("s1", 1.0)[2], t.scan_A("s1", -1.0)[2]
     end = t.A(90 * DEG, -1)
     start = t.A(120 * DEG, 1)
-    neg = [i / 100 for i in range(36000) if t.A(i / 100 * DEG)["flat"] < 0]
+    neg = t.negative()
     print("  base 30, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180; flat face")
     print("    end of the rise: s %s mm, s'' %s mm, s + s'' %s mm" % (g(end["s"] / MM), g(end["s2"] / MM),
                                                                      g((end["s"] + end["s2"]) / MM)))

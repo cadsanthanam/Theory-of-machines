@@ -11,32 +11,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "knife-edge",
     "baseRadius": 0.03,
@@ -62,32 +43,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -282,32 +244,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -346,32 +289,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -400,32 +324,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "knife-edge",
     "baseRadius": 0.03,
@@ -463,32 +368,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "knife-edge",
     "baseRadius": 0.04,
@@ -513,32 +399,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.03,
@@ -682,32 +549,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.03,
@@ -739,32 +587,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.03,
@@ -791,32 +620,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -936,32 +746,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -1140,32 +931,13 @@
    "inputs": {
     "program": {
      "lift": 0.03,
-     "laws": [
-      "uniform-acceleration",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.6179938779914944
-      ],
-      [
-       "top",
-       2.6179938779914944,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       5.235987755982989
-      ],
-      [
-       "bottom",
-       5.235987755982989,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.6179938779914944,
+     "topDwell": 0.5235987755982988,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.0471975511965976,
+     "riseLaw": "uniform-acceleration",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.025,
@@ -1342,32 +1114,13 @@
    "inputs": {
     "program": {
      "lift": 0.025,
-     "laws": [
-      "uniform-velocity",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.5707963267948966
-      ],
-      [
-       "top",
-       1.5707963267948966,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       5.235987755982989
-      ],
-      [
-       "bottom",
-       5.235987755982989,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.5707963267948966,
+     "topDwell": 1.5707963267948966,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.0471975511965976,
+     "riseLaw": "uniform-velocity",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "knife-edge",
     "baseRadius": 0.02,
@@ -1543,32 +1296,13 @@
    "inputs": {
     "program": {
      "lift": 0.016,
-     "laws": [
-      "cycloidal",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.7453292519943295
-      ],
-      [
-       "top",
-       1.7453292519943295,
-       2.6179938779914944
-      ],
-      [
-       "return",
-       2.6179938779914944,
-       4.537856055185257
-      ],
-      [
-       "bottom",
-       4.537856055185257,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.7453292519943295,
+     "topDwell": 0.8726646259971648,
+     "returnAngle": 1.9198621771937625,
+     "bottomDwell": 1.7453292519943295,
+     "riseLaw": "cycloidal",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.035,
@@ -1580,8 +1314,8 @@
     "left": -0.01309090909090909,
     "leftAt": 3.5779249665883945,
     "width": 0.03142555853509543,
-    "leastSPlusS2": -0.01856239141186472,
-    "leastRadius": 0.016437608588135283,
+    "leastSPlusS2": -0.0185624102169721,
+    "leastRadius": 0.016437589783027902,
     "verdict": "follows"
    },
    "tolerance": {
@@ -1600,32 +1334,13 @@
    "inputs": {
     "program": {
      "lift": 0.025,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.5707963267948966
-      ],
-      [
-       "top",
-       1.5707963267948966,
-       2.0943951023931953
-      ],
-      [
-       "return",
-       2.0943951023931953,
-       3.6651914291880923
-      ],
-      [
-       "bottom",
-       3.6651914291880923,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.5707963267948966,
+     "topDwell": 0.5235987755982988,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 2.6179938779914944,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.02,
@@ -1652,12 +1367,12 @@
     },
     "heldOff": {
      "80": 7.019112572550362e-05,
-     "85": 2.7615131715993946e-05,
-     "90": 8.428300593504162e-05,
+     "85": 2.761526874005965e-05,
+     "90": 8.428321036713787e-05,
      "105": 0.0,
-     "120": 8.428300593504162e-05,
-     "125": 2.7615131715993946e-05,
-     "130": 7.019112572550362e-05
+     "120": 8.428321036713787e-05,
+     "125": 2.7615268740052712e-05,
+     "130": 7.019112572551056e-05
     },
     "heldOffFrom": 0.9272952180016123,
     "heldOffTo": 1.6539463462531192,
@@ -1683,32 +1398,13 @@
    "inputs": {
     "program": {
      "lift": 0.012,
-     "laws": [
-      "uniform-acceleration",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.0471975511965976
-      ],
-      [
-       "top",
-       1.0471975511965976,
-       2.0943951023931953
-      ],
-      [
-       "return",
-       2.0943951023931953,
-       4.1887902047863905
-      ],
-      [
-       "bottom",
-       4.1887902047863905,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.0471975511965976,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 2.0943951023931953,
+     "riseLaw": "uniform-acceleration",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.025,
@@ -1731,8 +1427,8 @@
     "baseMustExceed": 0.03777075133348993,
     "heldOff": {
      "35": 0.0007000547870227164,
-     "45": 0.0003753961917533355,
-     "55": 0.0009479051619617068
+     "45": 0.00037539619175332856,
+     "55": 0.0009479051619616999
     }
    },
    "tolerance": {
@@ -1751,32 +1447,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.02,
@@ -1804,32 +1481,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.015,
@@ -1844,8 +1502,8 @@
      ]
     ],
     "heldOff": {
-     "180": 0.00010566059825692364,
-     "185": 4.0129783938969155e-05,
+     "180": 0.00010566061773238655,
+     "185": 4.012979770982167e-05,
      "190": 7.134514756820115e-05,
      "195": 0.0001471498822730108,
      "200": 0.00022879729631702234
@@ -1865,7 +1523,16 @@
    "id": "C03-F18",
    "title": "Flat face base 19.999 and 20.001 mm",
    "inputs": {
-    "program": "chapter",
+    "program": {
+     "lift": 0.02,
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
+    },
     "baseRadius": [
      0.019999,
      0.020001
@@ -1897,32 +1564,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       3.6651914291880923
-      ],
-      [
-       "bottom",
-       3.6651914291880923,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 0.5235987755982988,
+     "bottomDwell": 2.6179938779914944,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -1944,7 +1592,7 @@
      "leastTravelRate": 0.0003448275862069361
     },
     "heldOff10": {
-     "180": 4.4585951650216726e-05,
+     "180": 4.4586118590650425e-05,
      "182": 3.4641541706105505e-05,
      "185": 0.0001500192542650547,
      "190": 0.0
@@ -1966,32 +1614,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.1887902047863905
-      ],
-      [
-       "bottom",
-       4.1887902047863905,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.0471975511965976,
+     "bottomDwell": 2.0943951023931953,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.03,
@@ -2025,32 +1654,13 @@
    "inputs": {
     "program": {
      "lift": 0.024,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       5.235987755982989
-      ],
-      [
-       "bottom",
-       5.235987755982989,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.0471975511965976,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.025,
@@ -2080,32 +1690,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -2133,32 +1724,13 @@
    "inputs": {
     "program": {
      "lift": 0.018000000000000002,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.5707963267948966
-      ],
-      [
-       "top",
-       1.5707963267948966,
-       2.6179938779914944
-      ],
-      [
-       "return",
-       2.6179938779914944,
-       4.1887902047863905
-      ],
-      [
-       "bottom",
-       4.1887902047863905,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.5707963267948966,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 2.0943951023931953,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.025,
@@ -2190,32 +1762,13 @@
    "inputs": {
     "program": {
      "lift": 0.018000000000000002,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.5707963267948966
-      ],
-      [
-       "top",
-       1.5707963267948966,
-       2.6179938779914944
-      ],
-      [
-       "return",
-       2.6179938779914944,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.5707963267948966,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.028,
@@ -2244,32 +1797,13 @@
    "inputs": {
     "program": {
      "lift": 0.015,
-     "laws": [
-      "cycloidal",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.7453292519943295
-      ],
-      [
-       "top",
-       1.7453292519943295,
-       2.443460952792061
-      ],
-      [
-       "return",
-       2.443460952792061,
-       4.537856055185257
-      ],
-      [
-       "bottom",
-       4.537856055185257,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.7453292519943295,
+     "topDwell": 0.6981317007977318,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.7453292519943295,
+     "riseLaw": "cycloidal",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.022,
@@ -2310,32 +1844,13 @@
    "inputs": {
     "program": {
      "lift": 0.015,
-     "laws": [
-      "cycloidal",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.7453292519943295
-      ],
-      [
-       "top",
-       1.7453292519943295,
-       2.443460952792061
-      ],
-      [
-       "return",
-       2.443460952792061,
-       4.537856055185257
-      ],
-      [
-       "bottom",
-       4.537856055185257,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.7453292519943295,
+     "topDwell": 0.6981317007977318,
+     "returnAngle": 2.0943951023931953,
+     "bottomDwell": 1.7453292519943295,
+     "riseLaw": "cycloidal",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.022,
@@ -2365,32 +1880,13 @@
    "inputs": {
     "program": {
      "lift": 0.022,
-     "laws": [
-      "simple-harmonic",
-      "cycloidal"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       1.9198621771937625
-      ],
-      [
-       "top",
-       1.9198621771937625,
-       2.792526803190927
-      ],
-      [
-       "return",
-       2.792526803190927,
-       4.1887902047863905
-      ],
-      [
-       "bottom",
-       4.1887902047863905,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 1.9198621771937625,
+     "topDwell": 0.8726646259971648,
+     "returnAngle": 1.3962634015954636,
+     "bottomDwell": 2.0943951023931953,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "cycloidal",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.055,
@@ -2400,8 +1896,8 @@
     "right": 0.017999999999999995,
     "left": 0.03151267873219528,
     "width": 0.049512678732195274,
-    "leastRadius": 0.004006984813581242,
-    "leastAt": 3.1534608925033543,
+    "leastRadius": 0.0040069154500690166,
+    "leastAt": 3.153141863564424,
     "base40": {
      "intervals": [
       [
@@ -2409,7 +1905,7 @@
        3.2826241404410146
       ]
      ],
-     "leastTravelRate": -0.010993015186418757
+     "leastTravelRate": -0.010993084549930976
     }
    },
    "tolerance": {
@@ -2428,32 +1924,13 @@
    "inputs": {
     "program": {
      "lift": 0.018000000000000002,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       2.6179938779914944
-      ],
-      [
-       "return",
-       2.6179938779914944,
-       3.6651914291880923
-      ],
-      [
-       "bottom",
-       3.6651914291880923,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 0.5235987755982988,
+     "returnAngle": 1.0471975511965976,
+     "bottomDwell": 2.6179938779914944,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.025,
@@ -2487,32 +1964,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -2538,32 +1996,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -2598,7 +2037,19 @@
    "id": "C03-F31",
    "title": "Dwell pressure angle with the line 5 mm either side",
    "inputs": {
-    "program": "chapter",
+    "program": {
+     "lift": 0.02,
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
+    },
+    "follower": "roller",
+    "baseRadius": 0.03,
+    "rollerRadius": 0.01,
     "offset": [
      0.005,
      -0.005
@@ -2626,32 +2077,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -2692,32 +2124,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "flat-face",
     "baseRadius": 0.03,
@@ -2762,10 +2175,16 @@
      {
       "label": "preset",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2776,10 +2195,16 @@
      {
       "label": "knife edge with a roller radius",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "knife-edge",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2790,10 +2215,16 @@
      {
       "label": "follower 'mushroom'",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "mushroom",
        "baseRadius": 0.03,
        "offset": 0.0
@@ -2803,10 +2234,16 @@
      {
       "label": "base 4 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.004,
        "rollerRadius": 0.01,
@@ -2817,10 +2254,16 @@
      {
       "label": "base 5 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.005,
        "rollerRadius": 0.01,
@@ -2831,10 +2274,16 @@
      {
       "label": "base 201 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.201,
        "rollerRadius": 0.01,
@@ -2845,10 +2294,16 @@
      {
       "label": "roller 0.5 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.0005,
@@ -2859,10 +2314,16 @@
      {
       "label": "roller 1 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.001,
@@ -2873,10 +2334,16 @@
      {
       "label": "offset 39.999 mm (prime 40)",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2887,10 +2354,16 @@
      {
       "label": "offset 40 mm (prime 40)",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2901,10 +2374,16 @@
      {
       "label": "offset -40 mm",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2915,10 +2394,16 @@
      {
       "label": "offset NaN",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2929,10 +2414,16 @@
      {
       "label": "roller with a uniform-velocity rise",
       "inputs": {
-       "program": [
-        "uniform-velocity",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "uniform-velocity",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "rollerRadius": 0.01,
@@ -2943,10 +2434,16 @@
      {
       "label": "knife edge with a uniform-velocity rise",
       "inputs": {
-       "program": [
-        "uniform-velocity",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "uniform-velocity",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "knife-edge",
        "baseRadius": 0.02,
        "offset": 0.0
@@ -2956,10 +2453,16 @@
      {
       "label": "flat face, offset 50 mm (larger than base)",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "flat-face",
        "baseRadius": 0.03,
        "offset": 0.05
@@ -2969,10 +2472,16 @@
      {
       "label": "flat face with a uniform-velocity rise",
       "inputs": {
-       "program": [
-        "uniform-velocity",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "uniform-velocity",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "flat-face",
        "baseRadius": 0.03,
        "offset": 0.05
@@ -2982,10 +2491,16 @@
      {
       "label": "roller without a roller radius",
       "inputs": {
-       "program": [
-        "simple-harmonic",
-        "simple-harmonic"
-       ],
+       "program": {
+        "lift": 0.02,
+        "riseAngle": 2.0943951023931953,
+        "topDwell": 1.0471975511965976,
+        "returnAngle": 1.5707963267948966,
+        "bottomDwell": 1.5707963267948966,
+        "riseLaw": "simple-harmonic",
+        "returnLaw": "simple-harmonic",
+        "camSpeed": 20.943951023931955
+       },
        "follower": "roller",
        "baseRadius": 0.03,
        "offset": 0.0
@@ -3008,13 +2523,42 @@
    "id": "C03-F35",
    "title": "Domain extremes",
    "inputs": {
-    "slow": "lift 100, rise 10 SHM, return 340 CYC, knife base 5, line 4.9 right",
-    "fast": "lift 1, rise 340 CYC, return 10 P345, roller base 200, roller 100"
+    "slow": {
+     "program": {
+      "lift": 0.1,
+      "riseAngle": 0.17453292519943295,
+      "topDwell": 0.0,
+      "returnAngle": 5.934119456780721,
+      "bottomDwell": 0.17453292519943295,
+      "riseLaw": "simple-harmonic",
+      "returnLaw": "cycloidal",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "knife-edge",
+     "baseRadius": 0.005,
+     "offset": 0.004900000000000001
+    },
+    "fast": {
+     "program": {
+      "lift": 0.001,
+      "riseAngle": 5.934119456780721,
+      "topDwell": 0.17453292519943295,
+      "returnAngle": 0.17453292519943295,
+      "bottomDwell": 0.0,
+      "riseLaw": "cycloidal",
+      "returnLaw": "polynomial-345",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "roller",
+     "baseRadius": 0.2,
+     "offset": 0.0,
+     "rollerRadius": 0.1
+    }
    },
    "expected": {
     "knifeRisePeak": 1.559345663047894,
     "knifeReturnPeak": 1.386211692241068,
-    "rollerLeastTravelRate": 0.1379797373367117
+    "rollerLeastTravelRate": 0.13797972703844896
    },
    "tolerance": {
     "rtol": 1e-09,
@@ -3032,32 +2576,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -3083,32 +2608,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,
@@ -3150,7 +2656,69 @@
    "id": "C03-F39",
    "title": "Smallest convex radius of the pitch curve",
    "inputs": {
-    "cases": "see c03 L318 to L355"
+    "preset": {
+     "program": {
+      "lift": 0.02,
+      "riseAngle": 2.0943951023931953,
+      "topDwell": 1.0471975511965976,
+      "returnAngle": 1.5707963267948966,
+      "bottomDwell": 1.5707963267948966,
+      "riseLaw": "simple-harmonic",
+      "returnLaw": "simple-harmonic",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "roller",
+     "baseRadius": 0.03,
+     "offset": 0.0,
+     "rollerRadius": 0.01
+    },
+    "brief": {
+     "program": {
+      "lift": 0.02,
+      "riseAngle": 2.0943951023931953,
+      "topDwell": 1.0471975511965976,
+      "returnAngle": 1.0471975511965976,
+      "bottomDwell": 2.0943951023931953,
+      "riseLaw": "simple-harmonic",
+      "returnLaw": "simple-harmonic",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "roller",
+     "baseRadius": 0.03,
+     "offset": 0.0,
+     "rollerRadius": 0.01
+    },
+    "P003": {
+     "program": {
+      "lift": 0.03,
+      "riseAngle": 2.6179938779914944,
+      "topDwell": 0.5235987755982988,
+      "returnAngle": 2.0943951023931953,
+      "bottomDwell": 1.0471975511965976,
+      "riseLaw": "uniform-acceleration",
+      "returnLaw": "simple-harmonic",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "roller",
+     "baseRadius": 0.025,
+     "offset": 0.008,
+     "rollerRadius": 0.008
+    },
+    "cycloidalKnife": {
+     "program": {
+      "lift": 0.02,
+      "riseAngle": 2.0943951023931953,
+      "topDwell": 1.0471975511965976,
+      "returnAngle": 1.5707963267948966,
+      "bottomDwell": 1.5707963267948966,
+      "riseLaw": "cycloidal",
+      "returnLaw": "cycloidal",
+      "camSpeed": 20.943951023931955
+     },
+     "follower": "knife-edge",
+     "baseRadius": 0.04,
+     "offset": 0.0
+    }
    },
    "expected": {
     "preset": {
@@ -3190,32 +2758,13 @@
    "inputs": {
     "program": {
      "lift": 0.02,
-     "laws": [
-      "simple-harmonic",
-      "simple-harmonic"
-     ],
-     "segments": [
-      [
-       "rise",
-       0.0,
-       2.0943951023931953
-      ],
-      [
-       "top",
-       2.0943951023931953,
-       3.141592653589793
-      ],
-      [
-       "return",
-       3.141592653589793,
-       4.71238898038469
-      ],
-      [
-       "bottom",
-       4.71238898038469,
-       6.283185307179586
-      ]
-     ]
+     "riseAngle": 2.0943951023931953,
+     "topDwell": 1.0471975511965976,
+     "returnAngle": 1.5707963267948966,
+     "bottomDwell": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic",
+     "camSpeed": 20.943951023931955
     },
     "follower": "roller",
     "baseRadius": 0.03,

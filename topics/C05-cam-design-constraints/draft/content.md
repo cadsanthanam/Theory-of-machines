@@ -353,7 +353,7 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 1. "Check both strokes; the shorter one with the same lift is usually worse."
 2. "The lab's Find the least gives the base circle."
 
-**Solution.** Rise 30.7° at 44.8° and return 26.4°: the rise is over. Least base 29.39 mm (prime 38.39 mm), so 30 mm; the return is then 25.7°. Tightest convex pitch radius 32.75 mm at 73.1°, cam 23.75 mm: not undercut.
+**Solution.** Rise 30.7° at 44.8° and return 26.4°: the rise is over. Least base 29.39 mm (prime 38.39 mm), so 30 mm; with 30 mm the return is 25.4°. Tightest convex pitch radius 32.75 mm at 73.1°, cam 23.75 mm: not undercut.
 
 <!-- source: c05 L100 to L105 -->
 

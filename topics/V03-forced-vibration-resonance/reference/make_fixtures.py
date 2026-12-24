@@ -165,7 +165,7 @@ F.append(case("V03-F15", "Swing limit and its boundary", rig(None, forceAmplitud
               [E("steadyAmplitudeM@F0=199", "m", 157, "X=", X0), E("steadyAmplitudeM@c=0,w=19.9", "m", 158, "|=", X0)], model=SW,
               state={"F0=199": {"status": "valid"}, "F0=201": {"status": "invalid-input", "code": "v03.swing-too-large"},
                      "c=0,w=19.9": {"status": "invalid-input", "code": "v03.swing-too-large"}, "source": "SSOT 2.2, 2.5 (by rule)"}))
-F.append(case("V03-F16", "Hold mark on the learner's 1 rad/s grid", rig(None, forcingValuesRadPerS="0, 1, ..., 60"),
+F.append(case("V03-F16", "Hold mark on the learner's 1 rad/s grid", rig(None, forcingValuesRadPerS="1, 2, ..., 60"),
               [E("steadyAmplitudeM@w=%d" % w, "m", ln, "X=", X0, mm=True) for w, ln in zip(range(18, 23), range(40, 45))]
               + [E("largestOnGridM", "m", 45, "grid: ", X0, mm=True)], state={"largestAtRadPerS": 20.0}))
 F.append(case("V03-F17", "Sampling bound of the drawn curve (display only)", {"dampingRatios": [0.1, 0.05], "rRange": [0, 3], "rStep": 0.005},

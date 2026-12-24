@@ -589,7 +589,7 @@ zs = math.log(20.0) / math.sqrt(math.pi ** 2 + math.log(20.0) ** 2)
 out("    swing past the centre equals 1 mm when pi z/sqrt(1-z^2) = ln 20: z = %s (c = %s N.s/m)" % (g(zs), g(zs * cc)))
 bz = a_band(m, k, (zs + 1e-6) * cc, x0, v0, 0.001)
 bzc = c_band(m, k, (zs + 1e-6) * cc, x0, v0, 0.001)
-out("    just above that, z=%s: band time %s s (route C %s s) = shortest band time of any damper" % (g(zs + 1e-6), g(bz), g(bzc)))
+out("    just above that, z=%s: band time %s s (route C %s s), 2e-7 s above the least value, which is approached only as z falls to the value above" % (g(zs + 1e-6), g(bz), g(bzc)))
 note("band time: closed form + bisection / route C", bz, bzc, TWO_PI / wn, "z=%.6f" % (zs + 1e-6))
 
 # ---------------------------------------------------------------- 7. solved problems
