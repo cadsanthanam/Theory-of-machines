@@ -469,7 +469,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 1. Right: 2 × 16/1.745 = 18.33 mm, at 50°.
 2. Left: (π/2) × 16/1.920 = 13.09 mm, at 205°.
 3. Width 31.43 mm.
-4. The least Rb + s + s″ is 16.44 mm at 73.6°: the face follows.
+4. The least Rb + s + s″ is 16.44 mm at 73.7°: the face follows.
 
 <!-- source: c03 L120 to L137 -->
 
