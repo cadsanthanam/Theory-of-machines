@@ -493,6 +493,7 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8 (afte
 | Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
 | Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on D01's draft and model and on 5.5-F12 |
+| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; answers and slip values 61 of 61 found in the reference output; solution-step numbers 302 of 302 found; 43 fixtures with 633 values, each on its line (one, the ΔE of F8, differs only in the fifteenth significant digit) |
 
 Record of revision 0.2: baseline `8a9f556`, branch `claude/content-d02` cut from the D01 draft head `49fb05b`, master revision 0.11. Revision 0.3 and Phase B: branch `claude/phase-b-engine`, after the D01 Phase B commit `66dd0ec`. No reviewer, lock, CI run, artifact or URL exists for D02.
 
