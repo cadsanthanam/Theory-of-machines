@@ -1,0 +1,7317 @@
+{
+  "topic": "D01",
+  "title": "Slider-crank forces and torque",
+  "ssotRevision": "0.3",
+  "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, source check or faculty approval",
+  "generatedBy": "reference/d01_reference.py --fixtures (pure data; do not edit by hand)",
+  "lineSource": "reference/d01_reference_output.txt; 'd01:Ln' is line n, the line that prints the value",
+  "convention": "D-xy-ccw-v1; SI; angles in rad; strokeElevationDeg an exact degree value; gas loads and the piston effort positive toward the shaft; the inertia force positive away from it",
+  "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale, where scale is the natural scale of SSOT 5.1 for the value's unit (forces F_L + |W| + m_R r w^2 (1 + r/l), torques that times r, work that times 2r, lengths l + r); refined angles of extremes use rtol 1e-7 on 1 rad. Statuses, codes and texts are exact",
+  "fixtures": [
+    {
+      "id": "D01-F0",
+      "purpose": "The starter's hand-check; F_L = -1000 N is 1000 N away from the shaft (5.5-F18)",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": -1000.0
+        },
+        "crankAngleRad": 1.5707963267948966
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.19364916731037085,
+          "unit": "m",
+          "line": "d01:L23",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.05,
+          "unit": "m/rad",
+          "line": "d01:L24",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.012909944487358055,
+          "unit": "m/rad2",
+          "line": "d01:L25",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L26",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 0.0,
+          "unit": "m/s2",
+          "line": "d01:L27",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.25268025514207865,
+          "unit": "rad",
+          "line": "d01:L28",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": -1000.0,
+          "unit": "N",
+          "line": "d01:L29",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L30",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L31",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -0.0,
+          "unit": "N",
+          "line": "d01:L32",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": -1000.0,
+          "unit": "N",
+          "line": "d01:L33",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": -1032.7955589886444,
+          "unit": "N",
+          "line": "d01:L34",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -258.1988897471611,
+          "unit": "N",
+          "line": "d01:L35",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": -258.1988897471611,
+          "unit": "N",
+          "line": "d01:L36",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": -1000.0,
+          "unit": "N",
+          "line": "d01:L37",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 258.198889747161,
+          "unit": "N",
+          "line": "d01:L38",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": -50.0,
+          "unit": "N m",
+          "line": "d01:L39",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 50.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 0.0,
+          "unit": "m/s2",
+          "line": "d01:L42",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": -1000.0,
+          "unit": "N",
+          "line": "d01:L43",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1000.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -50.0,
+          "unit": "N m",
+          "line": "d01:L44",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 50.0
+          }
+        },
+        "starterGeneralizedTorqueNm": {
+          "value": -50.0,
+          "unit": "N m",
+          "line": "d01:L46",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 50.0
+          }
+        },
+        "virtualWorkTorqueNm": {
+          "value": -50.0,
+          "unit": "N m",
+          "line": "d01:L47",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 50.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1469"
+    },
+    {
+      "id": "D01-F1-000",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.18000000000000002,
+          "unit": "m",
+          "line": "d01:L71",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.0,
+          "unit": "m/rad",
+          "line": "d01:L72",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.05142857142857143,
+          "unit": "m/rad2",
+          "line": "d01:L73",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L74",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -514.2857142857142,
+          "unit": "m/s2",
+          "line": "d01:L75",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.0,
+          "unit": "rad",
+          "line": "d01:L76",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L77",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L78",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L79",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 411.4285714285714,
+          "unit": "N",
+          "line": "d01:L80",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L81",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L82",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L83",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L84",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L85",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L86",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L87",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -514.2857142857142,
+          "unit": "m/s2",
+          "line": "d01:L90",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L91",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L92",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1470"
+    },
+    {
+      "id": "D01-F1-030",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.5235987755982988
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.17320508075688773,
+          "unit": "m",
+          "line": "d01:L110",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.024999999999999998,
+          "unit": "m/rad",
+          "line": "d01:L111",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.04059494080239557,
+          "unit": "m/rad2",
+          "line": "d01:L112",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -2.5,
+          "unit": "m/s",
+          "line": "d01:L113",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -405.9494080239557,
+          "unit": "m/s2",
+          "line": "d01:L114",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.14334756890536532,
+          "unit": "rad",
+          "line": "d01:L115",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L116",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L117",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L118",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 324.75952641916456,
+          "unit": "N",
+          "line": "d01:L119",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 875.2404735808354,
+          "unit": "N",
+          "line": "d01:L120",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 884.3105652982141,
+          "unit": "N",
+          "line": "d01:L121",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 126.33008075688768,
+          "unit": "N",
+          "line": "d01:L122",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 134.17540075688768,
+          "unit": "N",
+          "line": "d01:L123",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 547.0252959880221,
+          "unit": "N",
+          "line": "d01:L124",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 694.8154441628826,
+          "unit": "N",
+          "line": "d01:L125",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 21.881011839520884,
+          "unit": "N m",
+          "line": "d01:L126",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -403.5530186566327,
+          "unit": "m/s2",
+          "line": "d01:L129",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 877.1575850746938,
+          "unit": "N",
+          "line": "d01:L130",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 21.88395599747613,
+          "unit": "N m",
+          "line": "d01:L131",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1471"
+    },
+    {
+      "id": "D01-F1-060",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 1.0471975511965976
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.15564659966250538,
+          "unit": "m",
+          "line": "d01:L149",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.03974855533593004,
+          "unit": "m/rad",
+          "line": "d01:L150",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.01429463734878877,
+          "unit": "m/rad2",
+          "line": "d01:L151",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -3.974855533593004,
+          "unit": "m/s",
+          "line": "d01:L152",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -142.94637348788768,
+          "unit": "m/s2",
+          "line": "d01:L153",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.2500328930988039,
+          "unit": "rad",
+          "line": "d01:L154",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L155",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L156",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L157",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 114.35709879031015,
+          "unit": "N",
+          "line": "d01:L158",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1085.6429012096899,
+          "unit": "N",
+          "line": "d01:L159",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1120.4851912802408,
+          "unit": "N",
+          "line": "d01:L160",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 277.248182917987,
+          "unit": "N",
+          "line": "d01:L161",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 285.093502917987,
+          "unit": "N",
+          "line": "d01:L162",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 1078.8184233448244,
+          "unit": "N",
+          "line": "d01:L163",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 302.7174810447935,
+          "unit": "N",
+          "line": "d01:L164",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 43.15273693379298,
+          "unit": "N m",
+          "line": "d01:L165",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -142.85714285714292,
+          "unit": "m/s2",
+          "line": "d01:L168",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1085.7142857142858,
+          "unit": "N",
+          "line": "d01:L169",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 42.9831384082399,
+          "unit": "N m",
+          "line": "d01:L170",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1472"
+    },
+    {
+      "id": "D01-F1-090",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 1.5707963267948966
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.1341640786499874,
+          "unit": "m",
+          "line": "d01:L188",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.04,
+          "unit": "m/rad",
+          "line": "d01:L189",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.011925695879998876,
+          "unit": "m/rad2",
+          "line": "d01:L190",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -4.0,
+          "unit": "m/s",
+          "line": "d01:L191",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 119.25695879998877,
+          "unit": "m/s2",
+          "line": "d01:L192",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.28975170143604745,
+          "unit": "rad",
+          "line": "d01:L193",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L194",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L195",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L196",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -95.40556703999101,
+          "unit": "N",
+          "line": "d01:L197",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1295.405567039991,
+          "unit": "N",
+          "line": "d01:L198",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1351.7536229554375,
+          "unit": "N",
+          "line": "d01:L199",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 386.2153208444107,
+          "unit": "N",
+          "line": "d01:L200",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 394.0606408444107,
+          "unit": "N",
+          "line": "d01:L201",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 1295.405567039991,
+          "unit": "N",
+          "line": "d01:L202",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -386.2153208444105,
+          "unit": "N",
+          "line": "d01:L203",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 51.81622268159964,
+          "unit": "N m",
+          "line": "d01:L204",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 114.28571428571425,
+          "unit": "m/s2",
+          "line": "d01:L207",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1291.4285714285713,
+          "unit": "N",
+          "line": "d01:L208",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 51.65714285714285,
+          "unit": "N m",
+          "line": "d01:L209",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1473"
+    },
+    {
+      "id": "D01-F1-120",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 2.0943951023931953
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.11564659966250537,
+          "unit": "m",
+          "line": "d01:L227",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.029533476966825057,
+          "unit": "m/rad",
+          "line": "d01:L228",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.025705362651211233,
+          "unit": "m/rad2",
+          "line": "d01:L229",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -2.953347696682506,
+          "unit": "m/s",
+          "line": "d01:L230",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 257.0536265121123,
+          "unit": "m/s2",
+          "line": "d01:L231",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.2500328930988039,
+          "unit": "rad",
+          "line": "d01:L232",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L233",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L234",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L235",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -205.64290120968985,
+          "unit": "N",
+          "line": "d01:L236",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1405.6429012096899,
+          "unit": "N",
+          "line": "d01:L237",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1450.7551730672103,
+          "unit": "N",
+          "line": "d01:L238",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 358.9688098708268,
+          "unit": "N",
+          "line": "d01:L239",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 366.81412987082683,
+          "unit": "N",
+          "line": "d01:L240",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 1037.838056161438,
+          "unit": "N",
+          "line": "d01:L241",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1013.6975591192468,
+          "unit": "N",
+          "line": "d01:L242",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 41.513522246457526,
+          "unit": "N m",
+          "line": "d01:L243",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 257.1428571428571,
+          "unit": "m/s2",
+          "line": "d01:L246",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1405.7142857142858,
+          "unit": "N",
+          "line": "d01:L247",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 41.738889664843484,
+          "unit": "N m",
+          "line": "d01:L248",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1474"
+    },
+    {
+      "id": "D01-F1-150",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 2.6179938779914944
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.10392304845413264,
+          "unit": "m",
+          "line": "d01:L266",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.014999999999999996,
+          "unit": "m/rad",
+          "line": "d01:L267",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.02868709150035953,
+          "unit": "m/rad2",
+          "line": "d01:L268",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -1.4999999999999996,
+          "unit": "m/s",
+          "line": "d01:L269",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 286.8709150035953,
+          "unit": "m/s2",
+          "line": "d01:L270",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.14334756890536532,
+          "unit": "rad",
+          "line": "d01:L271",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L272",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L273",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L274",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -229.49673200287626,
+          "unit": "N",
+          "line": "d01:L275",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1429.4967320028763,
+          "unit": "N",
+          "line": "d01:L276",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1444.3105652982142,
+          "unit": "N",
+          "line": "d01:L277",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 206.3300807568877,
+          "unit": "N",
+          "line": "d01:L278",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 214.17540075688768,
+          "unit": "N",
+          "line": "d01:L279",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 536.0612745010785,
+          "unit": "N",
+          "line": "d01:L280",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1341.1455249197704,
+          "unit": "N",
+          "line": "d01:L281",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 21.44245098004314,
+          "unit": "N m",
+          "line": "d01:L282",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 289.26730437091834,
+          "unit": "m/s2",
+          "line": "d01:L285",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1431.4138434967347,
+          "unit": "N",
+          "line": "d01:L286",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 21.54461543109529,
+          "unit": "N m",
+          "line": "d01:L287",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1475"
+    },
+    {
+      "id": "D01-F1-180",
+      "purpose": "The engine rig at one angle: nominal, both stops, the sign change of F_R",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 3.141592653589793
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.1,
+          "unit": "m",
+          "line": "d01:L305",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -3.4989908547067235e-18,
+          "unit": "m/rad",
+          "line": "d01:L306",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.028571428571428574,
+          "unit": "m/rad2",
+          "line": "d01:L307",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -3.4989908547067237e-16,
+          "unit": "m/s",
+          "line": "d01:L308",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 18.000000000000004
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 285.7142857142857,
+          "unit": "m/s2",
+          "line": "d01:L309",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 3.4989908547067234e-17,
+          "unit": "rad",
+          "line": "d01:L310",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L311",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L312",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L313",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -228.57142857142858,
+          "unit": "N",
+          "line": "d01:L314",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L315",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L316",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 4.998558363866748e-14,
+          "unit": "N",
+          "line": "d01:L317",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 7.84532000000005,
+          "unit": "N",
+          "line": "d01:L318",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankPinEffortN": {
+          "value": 1.749495427353362e-13,
+          "unit": "N",
+          "line": "d01:L319",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L320",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 6.997981709413448e-15,
+          "unit": "N m",
+          "line": "d01:L321",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 285.7142857142857,
+          "unit": "m/s2",
+          "line": "d01:L324",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L325",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 4.9985583638667485e-15,
+          "unit": "N m",
+          "line": "d01:L326",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1476"
+    },
+    {
+      "id": "D01-F2",
+      "purpose": "The approximate (short) forms, labelled: largest error over a turn",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodToCrankRatios": [
+          2.5,
+          3.5,
+          5.0
+        ],
+        "torqueCase": "the engine rig (D01-F1)"
+      },
+      "status": "valid",
+      "expected": {
+        "n2.5.accelerationErrorPercentOfRw2": {
+          "value": 3.6435780471984724,
+          "unit": "%",
+          "line": "d01:L381",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "n2.5.speedRatioErrorPercentOfR": {
+          "value": 1.1441714866775465,
+          "unit": "%",
+          "line": "d01:L382",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "n3.5.accelerationErrorPercentOfRw2": {
+          "value": 1.2428111285686314,
+          "unit": "%",
+          "line": "d01:L385",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "n3.5.speedRatioErrorPercentOfR": {
+          "value": 0.39713401023964284,
+          "unit": "%",
+          "line": "d01:L386",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "n5.0.accelerationErrorPercentOfRw2": {
+          "value": 0.41241452319314403,
+          "unit": "%",
+          "line": "d01:L389",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "n5.0.speedRatioErrorPercentOfR": {
+          "value": 0.13290758764826147,
+          "unit": "%",
+          "line": "d01:L390",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        },
+        "rig.largestTorqueErrorNm": {
+          "value": 0.24949884660307475,
+          "unit": "N m",
+          "line": "d01:L392",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "rig.largestTorqueErrorAngleRad": {
+          "value": 1.318481783179991,
+          "unit": "rad",
+          "line": "d01:L392",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "rig.largestTorqueErrorPercentOfGreatest": {
+          "value": 0.4810789334209397,
+          "unit": "%",
+          "line": "d01:L393",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D01-F3",
+      "purpose": "Upright engine (cylinder above), weight, pressure form; P001, P003",
+      "inputs": {
+        "crankRadiusM": 0.06,
+        "rodLengthM": 0.24,
+        "reciprocatingMassKg": 1.5,
+        "crankSpeedRadS": 94.24777960769379,
+        "strokeElevationDeg": 90,
+        "gasLoad": {
+          "kind": "single-acting",
+          "gaugePressurePa": 700000.0,
+          "boreM": 0.09
+        },
+        "crankAngleRad": 0.6981317007977318
+      },
+      "status": "valid",
+      "expected": {
+        "crankSpeedRadS": {
+          "value": 94.24777960769379,
+          "unit": "rad/s",
+          "line": "d01:L400",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 94.24777960769379
+          }
+        },
+        "boreAreaM2": {
+          "value": 0.0063617251235193305,
+          "unit": "m2",
+          "line": "d01:L401",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.0063617251235193305
+          }
+        },
+        "pistonPositionM": {
+          "value": 0.2828435791145107,
+          "unit": "m",
+          "line": "d01:L417",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.0460505693416375,
+          "unit": "m/rad",
+          "line": "d01:L418",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.04883809205812459,
+          "unit": "m/rad2",
+          "line": "d01:L419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -4.340163910119472,
+          "unit": "m/s",
+          "line": "d01:L420",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 28.274333882308134
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -433.8113834859062,
+          "unit": "m/s2",
+          "line": "d01:L421",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2664.793188294126
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.16139669119115796,
+          "unit": "rad",
+          "line": "d01:L422",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 4453.207586463532,
+          "unit": "N",
+          "line": "d01:L423",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 14.709975,
+          "unit": "N",
+          "line": "d01:L424",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 9.007261899643794e-16,
+          "unit": "N",
+          "line": "d01:L425",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 650.7170752288594,
+          "unit": "N",
+          "line": "d01:L426",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 3817.200486234672,
+          "unit": "N",
+          "line": "d01:L427",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 3867.4627977484724,
+          "unit": "N",
+          "line": "d01:L428",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 621.489291829089,
+          "unit": "N",
+          "line": "d01:L429",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 621.489291829089,
+          "unit": "N",
+          "line": "d01:L430",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "crankPinEffortN": {
+          "value": 2929.737594704703,
+          "unit": "N",
+          "line": "d01:L431",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 2524.6596044105318,
+          "unit": "N",
+          "line": "d01:L432",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "crankTorqueNm": {
+          "value": 175.78425568228218,
+          "unit": "N m",
+          "line": "d01:L433",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 328.0329004244297
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -431.40682684113017,
+          "unit": "m/s2",
+          "line": "d01:L436",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2664.793188294126
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 3820.807321201836,
+          "unit": "N",
+          "line": "d01:L437",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5467.215007073829
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 175.57876134922975,
+          "unit": "N m",
+          "line": "d01:L438",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 328.0329004244297
+          }
+        },
+        "laidHorizontal.pistonPositionM": {
+          "value": 0.2828435791145107,
+          "unit": "m",
+          "line": "d01:L455",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "laidHorizontal.dxDthetaM": {
+          "value": -0.0460505693416375,
+          "unit": "m/rad",
+          "line": "d01:L456",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "laidHorizontal.d2xDtheta2M": {
+          "value": -0.04883809205812459,
+          "unit": "m/rad2",
+          "line": "d01:L457",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.3
+          }
+        },
+        "laidHorizontal.pistonVelocityMS": {
+          "value": -4.340163910119472,
+          "unit": "m/s",
+          "line": "d01:L458",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 28.274333882308134
+          }
+        },
+        "laidHorizontal.pistonAccelerationMS2": {
+          "value": -433.8113834859062,
+          "unit": "m/s2",
+          "line": "d01:L459",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2664.793188294126
+          }
+        },
+        "laidHorizontal.rodSlantRad": {
+          "value": 0.16139669119115796,
+          "unit": "rad",
+          "line": "d01:L460",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "laidHorizontal.gasLoadTowardShaftN": {
+          "value": 4453.207586463532,
+          "unit": "N",
+          "line": "d01:L461",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L462",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.weightAcrossStrokeN": {
+          "value": 14.709975,
+          "unit": "N",
+          "line": "d01:L463",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.inertiaForceAwayFromShaftN": {
+          "value": 650.7170752288594,
+          "unit": "N",
+          "line": "d01:L464",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.pistonEffortTowardShaftN": {
+          "value": 3802.4905112346723,
+          "unit": "N",
+          "line": "d01:L465",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.rodForceCompressionN": {
+          "value": 3852.5591317572666,
+          "unit": "N",
+          "line": "d01:L466",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.wallForceOnPistonYN": {
+          "value": 619.0943188695755,
+          "unit": "N",
+          "line": "d01:L467",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.guideForceOnPistonYN": {
+          "value": 633.8042938695755,
+          "unit": "N",
+          "line": "d01:L468",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.crankPinEffortN": {
+          "value": 2918.447549308849,
+          "unit": "N",
+          "line": "d01:L469",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.crankRadialForceTowardShaftN": {
+          "value": 2514.930568747272,
+          "unit": "N",
+          "line": "d01:L470",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.crankTorqueNm": {
+          "value": 175.10685295853094,
+          "unit": "N m",
+          "line": "d01:L471",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 327.15030192442975
+          }
+        },
+        "laidHorizontal.approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -431.40682684113017,
+          "unit": "m/s2",
+          "line": "d01:L474",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2664.793188294126
+          }
+        },
+        "laidHorizontal.approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 3806.0973462018364,
+          "unit": "N",
+          "line": "d01:L475",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5452.505032073829
+          }
+        },
+        "laidHorizontal.approxTwoHarmonic.crankTorqueNm": {
+          "value": 174.90278923840222,
+          "unit": "N m",
+          "line": "d01:L476",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 327.15030192442975
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1477"
+    },
+    {
+      "id": "D01-F4",
+      "purpose": "Double-acting form with a piston rod; P005",
+      "inputs": {
+        "crankRadiusM": 0.1,
+        "rodLengthM": 0.3,
+        "reciprocatingMassKg": 12.0,
+        "crankSpeedRadS": 25.13274122871834,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "double-acting",
+          "coverPressurePa": 500000.0,
+          "crankSidePressurePa": 100000.0,
+          "boreM": 0.15,
+          "pistonRodM": 0.03
+        },
+        "crankAngleRad": 1.0471975511965976
+      },
+      "status": "valid",
+      "expected": {
+        "coverSideAreaM2": {
+          "value": 0.017671458676442587,
+          "unit": "m2",
+          "line": "d01:L484",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.017671458676442587
+          }
+        },
+        "crankSideAreaM2": {
+          "value": 0.016964600329384884,
+          "unit": "m2",
+          "line": "d01:L485",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.017671458676442587
+          }
+        },
+        "gasLoadFromPressuresN": {
+          "value": 7139.269305282805,
+          "unit": "N",
+          "line": "d01:L486",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "pistonPositionM": {
+          "value": 0.3372281323269014,
+          "unit": "m",
+          "line": "d01:L502",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.4
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.10167810760733205,
+          "unit": "m/rad",
+          "line": "d01:L503",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.4
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.03338349647695614,
+          "unit": "m/rad2",
+          "line": "d01:L504",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.4
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -2.555449567120854,
+          "unit": "m/s",
+          "line": "d01:L505",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 10.053096491487338
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -21.086841840173907,
+          "unit": "m/s2",
+          "line": "d01:L506",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 252.66187266788748
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.29284277172857553,
+          "unit": "rad",
+          "line": "d01:L507",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 7139.269305282805,
+          "unit": "N",
+          "line": "d01:L508",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L509",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 117.6798,
+          "unit": "N",
+          "line": "d01:L510",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 253.0421020820869,
+          "unit": "N",
+          "line": "d01:L511",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 6886.227203200719,
+          "unit": "N",
+          "line": "d01:L512",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 7192.429739469252,
+          "unit": "N",
+          "line": "d01:L513",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 2076.2756231050216,
+          "unit": "N",
+          "line": "d01:L514",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 2193.9554231050215,
+          "unit": "N",
+          "line": "d01:L515",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "crankPinEffortN": {
+          "value": 7001.785505755798,
+          "unit": "N",
+          "line": "d01:L516",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 1645.0061667330465,
+          "unit": "N",
+          "line": "d01:L517",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "crankTorqueNm": {
+          "value": 700.1785505755798,
+          "unit": "N m",
+          "line": "d01:L518",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 814.9916795954356
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -21.0551560556573,
+          "unit": "m/s2",
+          "line": "d01:L521",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 252.66187266788748
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 6886.607432614917,
+          "unit": "N",
+          "line": "d01:L522",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 8149.916795954356
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 695.7973146291125,
+          "unit": "N m",
+          "line": "d01:L523",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 814.9916795954356
+          }
+        },
+        "approxTwoHarmonic.torqueErrorPercentOfExact": {
+          "value": -0.6257312428188111,
+          "unit": "%",
+          "line": "d01:L525",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 100.0
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1478"
+    },
+    {
+      "id": "D01-F5a",
+      "purpose": "Reversal speed and the effort at 0.9 and 1.1 of it; weight effect",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "reversalSpeedRadS": {
+          "value": 170.7825127659933,
+          "unit": "rad/s",
+          "line": "d01:L533",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 170.7825127659933
+          }
+        },
+        "reversalSpeedRevPerMin": {
+          "value": 1630.852866021753,
+          "unit": "rev/min",
+          "line": "d01:L533",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1630.852866021753
+          }
+        },
+        "pistonEffortAt0.9N": {
+          "value": 228.00000000000034,
+          "unit": "N",
+          "line": "d01:L534",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortAt1.1N": {
+          "value": -251.99999999999977,
+          "unit": "N",
+          "line": "d01:L534",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1479"
+    },
+    {
+      "id": "D01-F5b",
+      "purpose": "Reversal speed and the effort at 0.9 and 1.1 of it; weight effect",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 90,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "reversalSpeedRadS": {
+          "value": 171.3398713895215,
+          "unit": "rad/s",
+          "line": "d01:L538",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 171.3398713895215
+          }
+        },
+        "reversalSpeedRevPerMin": {
+          "value": 1636.1752488223176,
+          "unit": "rev/min",
+          "line": "d01:L538",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1636.1752488223176
+          }
+        },
+        "pistonEffortAt0.9N": {
+          "value": 229.4906108,
+          "unit": "N",
+          "line": "d01:L539",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1619.2738914285712
+          }
+        },
+        "pistonEffortAt1.1N": {
+          "value": -253.64751720000004,
+          "unit": "N",
+          "line": "d01:L539",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1619.2738914285712
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1480"
+    },
+    {
+      "id": "D01-F5c",
+      "purpose": "Reversal speed and the effort at 0.9 and 1.1 of it; weight effect",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": -90,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "reversalSpeedRadS": {
+          "value": 170.22332920477015,
+          "unit": "rad/s",
+          "line": "d01:L543",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 170.22332920477015
+          }
+        },
+        "reversalSpeedRevPerMin": {
+          "value": 1625.5130563498894,
+          "unit": "rev/min",
+          "line": "d01:L543",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1625.5130563498894
+          }
+        },
+        "pistonEffortAt0.9N": {
+          "value": 226.5093892,
+          "unit": "N",
+          "line": "d01:L544",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1619.2738914285712
+          }
+        },
+        "pistonEffortAt1.1N": {
+          "value": -250.35248279999996,
+          "unit": "N",
+          "line": "d01:L544",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1619.2738914285712
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1481"
+    },
+    {
+      "id": "D01-F5d",
+      "purpose": "Reversal speed and the effort at 0.9 and 1.1 of it; weight effect",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 1.0471975511965976
+      },
+      "status": "valid",
+      "expected": {
+        "reversalSpeedRadS": {
+          "value": 323.93588320200615,
+          "unit": "rad/s",
+          "line": "d01:L548",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 323.93588320200615
+          }
+        },
+        "reversalSpeedRevPerMin": {
+          "value": 3093.3598233862886,
+          "unit": "rev/min",
+          "line": "d01:L548",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3093.3598233862886
+          }
+        },
+        "pistonEffortAt0.9N": {
+          "value": 228.0,
+          "unit": "N",
+          "line": "d01:L549",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortAt1.1N": {
+          "value": -252.00000000000045,
+          "unit": "N",
+          "line": "d01:L549",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1482"
+    },
+    {
+      "id": "D01-F5e",
+      "purpose": "Per-quantity Failure: no reversal speed where inertia acts with the load",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 2.0943951023931953
+      },
+      "status": "valid",
+      "expected": {
+        "reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L550"
+        },
+        "reversalSpeedReason": {
+          "value": "inertia acts with the load at this angle",
+          "unit": "text",
+          "line": "d01:L550"
+        },
+        "d2xDtheta2M": {
+          "value": 0.025705362651211233,
+          "unit": "m/rad2",
+          "line": "d01:L550",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1483"
+    },
+    {
+      "id": "D01-F6",
+      "purpose": "Rest is valid (DD-3): diagnostic D01.static-case",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.5235987755982988
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.17320508075688773,
+          "unit": "m",
+          "line": "d01:L576",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.024999999999999998,
+          "unit": "m/rad",
+          "line": "d01:L577",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.04059494080239557,
+          "unit": "m/rad2",
+          "line": "d01:L578",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L579",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L580",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.14334756890536532,
+          "unit": "rad",
+          "line": "d01:L581",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L582",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L583",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L584",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L585",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L586",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1212.4355652982142,
+          "unit": "N",
+          "line": "d01:L587",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 173.2050807568877,
+          "unit": "N",
+          "line": "d01:L588",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 181.05040075688768,
+          "unit": "N",
+          "line": "d01:L589",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 749.9999999999999,
+          "unit": "N",
+          "line": "d01:L590",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 952.6279441628827,
+          "unit": "N",
+          "line": "d01:L591",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 29.999999999999996,
+          "unit": "N m",
+          "line": "d01:L592",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 48.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L595",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L596",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 29.93845991166472,
+          "unit": "N m",
+          "line": "d01:L597",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 48.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1484"
+    },
+    {
+      "id": "D01-F7a",
+      "purpose": "Refused input: rod 40 mm, crank 50 mm",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.04,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.rod-not-longer-than-crank"
+      ],
+      "statusLine": "d01:L609",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7b",
+      "purpose": "Refused input: rod equal to crank, 50 mm",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.05,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.rod-not-longer-than-crank"
+      ],
+      "statusLine": "d01:L610",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7c",
+      "purpose": "Refused input: crank 150 mm",
+      "inputs": {
+        "crankRadiusM": 0.15,
+        "rodLengthM": 0.3,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.crank-out-of-range"
+      ],
+      "statusLine": "d01:L611",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7d",
+      "purpose": "Refused input: speed 1200 rad/s",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 1200.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.speed-out-of-range"
+      ],
+      "statusLine": "d01:L612",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7e",
+      "purpose": "Refused input: clockwise, -100 rad/s",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": -100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.speed-out-of-range"
+      ],
+      "statusLine": "d01:L613",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7f",
+      "purpose": "Refused input: stroke direction 45 deg",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 45,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.stroke-direction-unknown"
+      ],
+      "statusLine": "d01:L614",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7g",
+      "purpose": "Refused input: rod 350 mm",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.35,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.rod-out-of-range"
+      ],
+      "statusLine": "d01:L615",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7h",
+      "purpose": "Refused input: reciprocating mass 60 kg",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 60.0,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.mass-out-of-range"
+      ],
+      "statusLine": "d01:L616",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7i",
+      "purpose": "Refused input: piston rod 150 mm on a 150 mm bore",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "double-acting",
+          "coverPressurePa": 500000.0,
+          "crankSidePressurePa": 100000.0,
+          "boreM": 0.15,
+          "pistonRodM": 0.15
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.piston-rod-not-smaller-than-bore"
+      ],
+      "statusLine": "d01:L617",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7j",
+      "purpose": "Refused input (revision 0.3): gas load 2 000 000 N",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 2000000.0
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.gas-load-out-of-range"
+      ],
+      "statusLine": "d01:L1434",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7k",
+      "purpose": "Refused input (revision 0.3): gas load per half turn with three values",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "per-half-turn",
+          "towardShaftN": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.half-turn-load-count"
+      ],
+      "statusLine": "d01:L1435",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7l",
+      "purpose": "Refused input (revision 0.3): gas load per half turn [+1200, -2 000 000] N",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "per-half-turn",
+          "towardShaftN": [
+            1200.0,
+            -2000000.0
+          ]
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.gas-load-out-of-range"
+      ],
+      "statusLine": "d01:L1436",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7m",
+      "purpose": "Refused input (revision 0.3): bore 0.6 m",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "single-acting",
+          "gaugePressurePa": 700000.0,
+          "boreM": 0.6
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.bore-out-of-range"
+      ],
+      "statusLine": "d01:L1437",
+      "expected": {}
+    },
+    {
+      "id": "D01-F7n",
+      "purpose": "Refused input (revision 0.3): pressure 60 MPa on a 90 mm bore",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "single-acting",
+          "gaugePressurePa": 60000000.0,
+          "boreM": 0.09
+        }
+      },
+      "status": "invalid-input",
+      "codes": [
+        "D01.pressure-out-of-range"
+      ],
+      "statusLine": "d01:L1438",
+      "expected": {}
+    },
+    {
+      "id": "D01-F8a",
+      "purpose": "The stops: no torque whatever the force",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "pistonAccelerationMS2": {
+          "value": -514.2857142857142,
+          "unit": "m/s2",
+          "line": "d01:L599",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 411.4285714285714,
+          "unit": "N",
+          "line": "d01:L599",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L599",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L599",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L600",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1485"
+    },
+    {
+      "id": "D01-F8b",
+      "purpose": "The stops: no torque whatever the force",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 3.141592653589793
+      },
+      "status": "valid",
+      "expected": {
+        "pistonAccelerationMS2": {
+          "value": 285.7142857142857,
+          "unit": "m/s2",
+          "line": "d01:L601",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1800.0000000000002
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -228.57142857142858,
+          "unit": "N",
+          "line": "d01:L601",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L601",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1428.5714285714287,
+          "unit": "N",
+          "line": "d01:L601",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L602",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1486"
+    },
+    {
+      "id": "D01-F9",
+      "purpose": "Work identity: the inertia torque alone (F_L = 0)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 0.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "inertiaWorkJ.from0to60deg": {
+          "value": -6.31979060517397,
+          "unit": "J",
+          "line": "d01:L624",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 6.4
+          }
+        },
+        "inertiaWorkJ.from0to75deg": {
+          "value": -6.925441949802664,
+          "unit": "J",
+          "line": "d01:L626",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 6.4
+          }
+        },
+        "inertiaWorkJ.from0to180deg": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d01:L628",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 6.4
+          }
+        },
+        "inertiaWorkJ.from0to360deg": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d01:L630",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 6.4
+          }
+        },
+        "largestInertiaTorqueNm": {
+          "value": 8.396944309650944,
+          "unit": "N m",
+          "line": "d01:L631",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 16.457142857142856
+          }
+        },
+        "largestInertiaTorqueAngleRad": {
+          "value": 0.628094852520652,
+          "unit": "rad",
+          "line": "d01:L631",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1487"
+    },
+    {
+      "id": "D01-F10",
+      "purpose": "P002 practice O1 and P004 practice O2: horizontal, r 45, l 180 mm, 1.1 kg, 1500 rev/min, 135 deg, 0.40 MPa on an 80 mm bore",
+      "inputs": {
+        "crankRadiusM": 0.045,
+        "rodLengthM": 0.18,
+        "reciprocatingMassKg": 1.1,
+        "crankSpeedRadS": 157.07963267948966,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "single-acting",
+          "gaugePressurePa": 400000.0,
+          "boreM": 0.08
+        },
+        "crankAngleRad": 2.356194490192345
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.14534537201187112,
+          "unit": "m",
+          "line": "d01:L662",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.026104799438386065,
+          "unit": "m/rad",
+          "line": "d01:L663",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.03163545013032985,
+          "unit": "m/rad2",
+          "line": "d01:L664",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -4.100532306953431,
+          "unit": "m/s",
+          "line": "d01:L665",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 35.34291735288517
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 780.573444591866,
+          "unit": "m/s2",
+          "line": "d01:L666",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5551.652475612764
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.17771060084511173,
+          "unit": "rad",
+          "line": "d01:L667",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 2010.6192982974676,
+          "unit": "N",
+          "line": "d01:L687",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L669",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 10.787315,
+          "unit": "N",
+          "line": "d01:L670",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -858.6307890510526,
+          "unit": "N",
+          "line": "d01:L671",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 2869.25008734852,
+          "unit": "N",
+          "line": "d01:L672",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 2915.1610039085576,
+          "unit": "N",
+          "line": "d01:L673",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 515.3325285285812,
+          "unit": "N",
+          "line": "d01:L674",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 526.1198435285812,
+          "unit": "N",
+          "line": "d01:L675",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "crankPinEffortN": {
+          "value": 1664.4710681956626,
+          "unit": "N",
+          "line": "d01:L676",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -2393.261319172802,
+          "unit": "N",
+          "line": "d01:L677",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "crankTorqueNm": {
+          "value": 74.90119806880482,
+          "unit": "N m",
+          "line": "d01:L678",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 159.179567809094
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 785.1222224593739,
+          "unit": "m/s2",
+          "line": "d01:L681",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 5551.652475612764
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 2874.2537430027787,
+          "unit": "N",
+          "line": "d01:L682",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3537.323729090978
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 75.29051675937302,
+          "unit": "N m",
+          "line": "d01:L683",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 159.179567809094
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 157.07963267948966,
+          "unit": "rad/s",
+          "line": "d01:L685",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 157.07963267948966
+          }
+        },
+        "at135deg.reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L686"
+        },
+        "at135deg.reversalSpeedReason": {
+          "value": "inertia acts with the load at this angle",
+          "unit": "text",
+          "line": "d01:L686"
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1488"
+    },
+    {
+      "id": "D01-F11",
+      "purpose": "P006 practice O3: cylinder below, r 35, l 125 mm, 0.6 kg, 2400 rev/min, 250 deg, F_L 300 N",
+      "inputs": {
+        "crankRadiusM": 0.035,
+        "rodLengthM": 0.125,
+        "reciprocatingMassKg": 0.6,
+        "crankSpeedRadS": 251.32741228718345,
+        "strokeElevationDeg": -90,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 300.0
+        },
+        "crankAngleRad": 4.363323129985824
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.10862489100016277,
+          "unit": "m",
+          "line": "d01:L704",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.16
+          }
+        },
+        "dxDthetaM": {
+          "value": 0.029624550279910834,
+          "unit": "m/rad",
+          "line": "d01:L705",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.16
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.01966374077572527,
+          "unit": "m/rad2",
+          "line": "d01:L706",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.16
+          }
+        },
+        "pistonVelocityMS": {
+          "value": 7.445461562021546,
+          "unit": "m/s",
+          "line": "d01:L707",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 40.21238596594935
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 1242.0693920126619,
+          "unit": "m/s2",
+          "line": "d01:L708",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 10106.474906715503
+          }
+        },
+        "rodSlantRad": {
+          "value": -0.26624845037340683,
+          "unit": "rad",
+          "line": "d01:L709",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 300.0,
+          "unit": "N",
+          "line": "d01:L710",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "weightTowardShaftN": {
+          "value": -5.88399,
+          "unit": "N",
+          "line": "d01:L711",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 3.602904759857517e-16,
+          "unit": "N",
+          "line": "d01:L712",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -745.2416352075971,
+          "unit": "N",
+          "line": "d01:L713",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1039.3576452075972,
+          "unit": "N",
+          "line": "d01:L714",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1077.3171653225877,
+          "unit": "N",
+          "line": "d01:L715",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -283.45715733989596,
+          "unit": "N",
+          "line": "d01:L716",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": -283.45715733989596,
+          "unit": "N",
+          "line": "d01:L717",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "crankPinEffortN": {
+          "value": -879.7286519789193,
+          "unit": "N",
+          "line": "d01:L718",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -621.8438498417823,
+          "unit": "N",
+          "line": "d01:L719",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "crankTorqueNm": {
+          "value": -30.790502819262176,
+          "unit": "N m",
+          "line": "d01:L720",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 70.13201210148716
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 1230.3332343354357,
+          "unit": "m/s2",
+          "line": "d01:L723",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 10106.474906715503
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1032.3159506012614,
+          "unit": "N",
+          "line": "d01:L724",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2003.7717743282046
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -30.70064531707732,
+          "unit": "N m",
+          "line": "d01:L725",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 70.13201210148716
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 251.32741228718345,
+          "unit": "rad/s",
+          "line": "d01:L727",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 251.32741228718345
+          }
+        },
+        "at250deg.reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L728"
+        },
+        "at250deg.reversalSpeedReason": {
+          "value": "inertia acts with the load at this angle",
+          "unit": "text",
+          "line": "d01:L728"
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1489"
+    },
+    {
+      "id": "D01-F12",
+      "purpose": "P008 practice O4: horizontal, r 50, l 200 mm, 1.2 kg, F_L 900 N, 20 deg (speed from the reversal)",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 1.2,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 900.0
+        },
+        "crankAngleRad": 0.3490658503988659
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.2462521787079982,
+          "unit": "m",
+          "line": "d01:L745",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.02113319665979809,
+          "unit": "m/rad",
+          "line": "d01:L746",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.05667697523936609,
+          "unit": "m/rad2",
+          "line": "d01:L747",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L748",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L749",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.08560956958415838,
+          "unit": "rad",
+          "line": "d01:L750",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 900.0,
+          "unit": "N",
+          "line": "d01:L751",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L752",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 11.76798,
+          "unit": "N",
+          "line": "d01:L753",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L754",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 900.0,
+          "unit": "N",
+          "line": "d01:L755",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 903.3081508046835,
+          "unit": "N",
+          "line": "d01:L756",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 77.23739580136565,
+          "unit": "N",
+          "line": "d01:L757",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 89.00537580136564,
+          "unit": "N",
+          "line": "d01:L758",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 380.39753987636567,
+          "unit": "N",
+          "line": "d01:L759",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 819.306613525233,
+          "unit": "N",
+          "line": "d01:L760",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 19.019876993818283,
+          "unit": "N m",
+          "line": "d01:L761",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 45.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L764",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.25
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 900.0,
+          "unit": "N",
+          "line": "d01:L765",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 900.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 19.006586754141875,
+          "unit": "N m",
+          "line": "d01:L766",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 45.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L768",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at20deg.reversalSpeedRadS": {
+          "value": 115.03428551502368,
+          "unit": "rad/s",
+          "line": "d01:L770",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 115.03428551502368
+          }
+        },
+        "at20deg.reversalSpeedRevPerMin": {
+          "value": 1098.4965098856262,
+          "unit": "rev/min",
+          "line": "d01:L770",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1098.4965098856262
+          }
+        },
+        "partB.pistonEffortTowardShaftN": {
+          "value": -778.1379727886404,
+          "unit": "N",
+          "line": "d01:L1102",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2750.5508252042546
+          }
+        },
+        "partB.rodForceCompressionN": {
+          "value": -780.9981925229021,
+          "unit": "N",
+          "line": "d01:L1103",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2750.5508252042546
+          }
+        }
+      },
+      "partB": {
+        "crankSpeedRadS": 157.07963267948966,
+        "note": "part (b): the same case at 1500 rev/min"
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1490"
+    },
+    {
+      "id": "D01-F13",
+      "purpose": "P101 O1: horizontal, r 30, l 120 mm, 0.5 kg, 3000 rev/min, extended stop, F_L 800 N",
+      "inputs": {
+        "crankRadiusM": 0.03,
+        "rodLengthM": 0.12,
+        "reciprocatingMassKg": 0.5,
+        "crankSpeedRadS": 314.1592653589793,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 800.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.15,
+          "unit": "m",
+          "line": "d01:L787",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.15
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.0,
+          "unit": "m/rad",
+          "line": "d01:L788",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.15
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.0375,
+          "unit": "m/rad2",
+          "line": "d01:L789",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.15
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L790",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 47.1238898038469
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -3701.101650408509,
+          "unit": "m/s2",
+          "line": "d01:L791",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 14804.406601634037
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.0,
+          "unit": "rad",
+          "line": "d01:L792",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 800.0,
+          "unit": "N",
+          "line": "d01:L813",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L794",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 4.903325,
+          "unit": "N",
+          "line": "d01:L795",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 1850.5508252042546,
+          "unit": "N",
+          "line": "d01:L796",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": -1050.5508252042546,
+          "unit": "N",
+          "line": "d01:L797",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "rodForceCompressionN": {
+          "value": -1050.5508252042546,
+          "unit": "N",
+          "line": "d01:L798",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -0.0,
+          "unit": "N",
+          "line": "d01:L799",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 4.903325,
+          "unit": "N",
+          "line": "d01:L800",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "crankPinEffortN": {
+          "value": -0.0,
+          "unit": "N",
+          "line": "d01:L801",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1050.5508252042546,
+          "unit": "N",
+          "line": "d01:L802",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "crankTorqueNm": {
+          "value": -0.0,
+          "unit": "N m",
+          "line": "d01:L803",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 79.51652475612764
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -3701.101650408509,
+          "unit": "m/s2",
+          "line": "d01:L806",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 14804.406601634037
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": -1050.5508252042546,
+          "unit": "N",
+          "line": "d01:L807",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2650.5508252042546
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -0.0,
+          "unit": "N m",
+          "line": "d01:L808",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 79.51652475612764
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 314.1592653589793,
+          "unit": "rad/s",
+          "line": "d01:L810",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 314.1592653589793
+          }
+        },
+        "at0deg.reversalSpeedRadS": {
+          "value": 206.55911179772892,
+          "unit": "rad/s",
+          "line": "d01:L812",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 206.55911179772892
+          }
+        },
+        "at0deg.reversalSpeedRevPerMin": {
+          "value": 1972.4942209967996,
+          "unit": "rev/min",
+          "line": "d01:L812",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1972.4942209967996
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1491"
+    },
+    {
+      "id": "D01-F14",
+      "purpose": "P102 O1: cylinder above, r 55, l 200 mm, 2.0 kg, 1200 rev/min, 210 deg, F_L 0",
+      "inputs": {
+        "crankRadiusM": 0.055,
+        "rodLengthM": 0.2,
+        "reciprocatingMassKg": 2.0,
+        "crankSpeedRadS": 125.66370614359172,
+        "strokeElevationDeg": 90,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 0.0
+        },
+        "crankAngleRad": 3.6651914291880923
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.1504689561484312,
+          "unit": "m",
+          "line": "d01:L830",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.255
+          }
+        },
+        "dxDthetaM": {
+          "value": 0.020887879420556896,
+          "unit": "m/rad",
+          "line": "d01:L831",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.255
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.03977568109159617,
+          "unit": "m/rad2",
+          "line": "d01:L832",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.255
+          }
+        },
+        "pistonVelocityMS": {
+          "value": 2.6248483414676387,
+          "unit": "m/s",
+          "line": "d01:L833",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 32.04424506661589
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 628.1123794527109,
+          "unit": "m/s2",
+          "line": "d01:L834",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 4026.798595644458
+          }
+        },
+        "rodSlantRad": {
+          "value": -0.1379369964183846,
+          "unit": "rad",
+          "line": "d01:L835",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L836",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 19.6133,
+          "unit": "N",
+          "line": "d01:L837",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 1.200968253285839e-15,
+          "unit": "N",
+          "line": "d01:L838",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -1256.2247589054218,
+          "unit": "N",
+          "line": "d01:L839",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1275.8380589054218,
+          "unit": "N",
+          "line": "d01:L840",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1288.0724716416305,
+          "unit": "N",
+          "line": "d01:L841",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -177.10996485072425,
+          "unit": "N",
+          "line": "d01:L842",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": -177.10996485072425,
+          "unit": "N",
+          "line": "d01:L843",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "crankPinEffortN": {
+          "value": -484.5373006286149,
+          "unit": "N",
+          "line": "d01:L844",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1193.4631525524842,
+          "unit": "N",
+          "line": "d01:L845",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "crankTorqueNm": {
+          "value": -26.64955153457382,
+          "unit": "N m",
+          "line": "d01:L846",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 122.88938901824484
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 632.7426627716742,
+          "unit": "m/s2",
+          "line": "d01:L849",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 4026.798595644458
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1285.0986255433484,
+          "unit": "N",
+          "line": "d01:L850",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2234.3525276044516
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -26.923693778268987,
+          "unit": "N m",
+          "line": "d01:L851",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 122.88938901824484
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 125.66370614359172,
+          "unit": "rad/s",
+          "line": "d01:L853",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 125.66370614359172
+          }
+        },
+        "at210deg.reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L854"
+        },
+        "at210deg.reversalSpeedReason": {
+          "value": "inertia acts with the load at this angle",
+          "unit": "text",
+          "line": "d01:L854"
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1492"
+    },
+    {
+      "id": "D01-F15",
+      "purpose": "P103 O2: r 50, l 175 mm, at rest, F_L 2400 N, 50 deg",
+      "inputs": {
+        "crankRadiusM": 0.05,
+        "rodLengthM": 0.175,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 2400.0
+        },
+        "crankAngleRad": 0.8726646259971648
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.20289634162476286,
+          "unit": "m",
+          "line": "d01:L871",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.04551135543545743,
+          "unit": "m/rad",
+          "line": "d01:L872",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.029901411156614953,
+          "unit": "m/rad2",
+          "line": "d01:L873",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L874",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L875",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.2206560779760541,
+          "unit": "rad",
+          "line": "d01:L876",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 2400.0,
+          "unit": "N",
+          "line": "d01:L877",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L878",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L879",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L880",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 2400.0,
+          "unit": "N",
+          "line": "d01:L881",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 2459.6361822964204,
+          "unit": "N",
+          "line": "d01:L882",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 538.3401798693003,
+          "unit": "N",
+          "line": "d01:L883",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 538.3401798693003,
+          "unit": "N",
+          "line": "d01:L884",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 2184.5450609019563,
+          "unit": "N",
+          "line": "d01:L885",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 1130.2977599511457,
+          "unit": "N",
+          "line": "d01:L886",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 109.22725304509783,
+          "unit": "N m",
+          "line": "d01:L887",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 120.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L890",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.22499999999999998
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 2400.0,
+          "unit": "N",
+          "line": "d01:L891",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 2400.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 108.8077517973438,
+          "unit": "N m",
+          "line": "d01:L892",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 120.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L894",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1493"
+    },
+    {
+      "id": "D01-F16",
+      "purpose": "P104 O2: r 40, l 160 mm, at rest, F_L 1500 N, 140 deg",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.16,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1500.0
+        },
+        "crankAngleRad": 2.443460952792061
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.12727883062682221,
+          "unit": "m",
+          "line": "d01:L911",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.02072262921383148,
+          "unit": "m/rad",
+          "line": "d01:L912",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "d2xDtheta2M": {
+          "value": 0.028724827410768514,
+          "unit": "m/rad2",
+          "line": "d01:L913",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L914",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": 0.0,
+          "unit": "m/s2",
+          "line": "d01:L915",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.16139669119115801,
+          "unit": "rad",
+          "line": "d01:L916",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L917",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L918",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L919",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": -0.0,
+          "unit": "N",
+          "line": "d01:L920",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L921",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1519.7509844040362,
+          "unit": "N",
+          "line": "d01:L922",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 244.21927564595893,
+          "unit": "N",
+          "line": "d01:L923",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 244.21927564595893,
+          "unit": "N",
+          "line": "d01:L924",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 777.0985955186806,
+          "unit": "N",
+          "line": "d01:L925",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": -1306.047789110311,
+          "unit": "N",
+          "line": "d01:L926",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 31.083943820747223,
+          "unit": "N m",
+          "line": "d01:L927",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 60.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": 0.0,
+          "unit": "m/s2",
+          "line": "d01:L930",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.2
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L931",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 31.18119843360081,
+          "unit": "N m",
+          "line": "d01:L932",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 60.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L934",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1494"
+    },
+    {
+      "id": "D01-F17",
+      "purpose": "P105 O3: r 70, l 280 mm, at rest, F_L 3000 N, 65 deg",
+      "inputs": {
+        "crankRadiusM": 0.07,
+        "rodLengthM": 0.28,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 3000.0
+        },
+        "crankAngleRad": 1.1344640137963142
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.30230139351823265,
+          "unit": "m",
+          "line": "d01:L951",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.07032340874980737,
+          "unit": "m/rad",
+          "line": "d01:L952",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.01820779914682893,
+          "unit": "m/rad2",
+          "line": "d01:L953",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L954",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L955",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.2285617851405896,
+          "unit": "rad",
+          "line": "d01:L956",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 3000.0,
+          "unit": "N",
+          "line": "d01:L957",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L958",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L959",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L960",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 3000.0,
+          "unit": "N",
+          "line": "d01:L961",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 3080.103422521522,
+          "unit": "N",
+          "line": "d01:L962",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 697.8804291773731,
+          "unit": "N",
+          "line": "d01:L963",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 697.8804291773731,
+          "unit": "N",
+          "line": "d01:L964",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 3013.8603749917447,
+          "unit": "N",
+          "line": "d01:L965",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 635.3603178381655,
+          "unit": "N",
+          "line": "d01:L966",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 210.97022624942215,
+          "unit": "N m",
+          "line": "d01:L967",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 210.00000000000003
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L970",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.35000000000000003
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 3000.0,
+          "unit": "N",
+          "line": "d01:L971",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3000.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 210.43330190956968,
+          "unit": "N m",
+          "line": "d01:L972",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 210.00000000000003
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L974",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1495"
+    },
+    {
+      "id": "D01-F18",
+      "purpose": "P106 O3: the engine rig at rest, F_L 500 N, 300 deg",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 500.0
+        },
+        "crankAngleRad": 5.235987755982989
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.15564659966250538,
+          "unit": "m",
+          "line": "d01:L991",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": 0.03974855533593004,
+          "unit": "m/rad",
+          "line": "d01:L992",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.01429463734878877,
+          "unit": "m/rad2",
+          "line": "d01:L993",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": 0.0,
+          "unit": "m/s",
+          "line": "d01:L994",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L995",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": -0.2500328930988039,
+          "unit": "rad",
+          "line": "d01:L996",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 500.0,
+          "unit": "N",
+          "line": "d01:L997",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L998",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L999",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1000",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 500.0,
+          "unit": "N",
+          "line": "d01:L1001",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 516.04684654214,
+          "unit": "N",
+          "line": "d01:L1002",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -127.68847961381228,
+          "unit": "N",
+          "line": "d01:L1003",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": -127.68847961381228,
+          "unit": "N",
+          "line": "d01:L1004",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": -496.8569416991254,
+          "unit": "N",
+          "line": "d01:L1005",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 139.41853288382725,
+          "unit": "N",
+          "line": "d01:L1006",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": -19.874277667965018,
+          "unit": "N m",
+          "line": "d01:L1007",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 20.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L1010",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 500.0,
+          "unit": "N",
+          "line": "d01:L1011",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 500.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -19.794866372215743,
+          "unit": "N m",
+          "line": "d01:L1012",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 20.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L1014",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1496"
+    },
+    {
+      "id": "D01-F19",
+      "purpose": "P107 O4: horizontal, r 60, l 210 mm, 1.4 kg, F_L 1500 N, extended stop",
+      "inputs": {
+        "crankRadiusM": 0.06,
+        "rodLengthM": 0.21,
+        "reciprocatingMassKg": 1.4,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1500.0
+        },
+        "crankAngleRad": 0.0
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.27,
+          "unit": "m",
+          "line": "d01:L1031",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "dxDthetaM": {
+          "value": -0.0,
+          "unit": "m/rad",
+          "line": "d01:L1032",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.07714285714285714,
+          "unit": "m/rad2",
+          "line": "d01:L1033",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "pistonVelocityMS": {
+          "value": -0.0,
+          "unit": "m/s",
+          "line": "d01:L1034",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L1035",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "rodSlantRad": {
+          "value": 0.0,
+          "unit": "rad",
+          "line": "d01:L1036",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L1037",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1038",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 13.729309999999998,
+          "unit": "N",
+          "line": "d01:L1039",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1040",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L1041",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L1042",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1043",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": 13.729309999999998,
+          "unit": "N",
+          "line": "d01:L1044",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1045",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L1046",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1047",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 90.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L1050",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.27
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1500.0,
+          "unit": "N",
+          "line": "d01:L1051",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1500.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1052",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 90.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L1054",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at0deg.reversalSpeedRadS": {
+          "value": 117.85113019775793,
+          "unit": "rad/s",
+          "line": "d01:L1056",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 117.85113019775793
+          }
+        },
+        "at0deg.reversalSpeedRevPerMin": {
+          "value": 1125.3953951963827,
+          "unit": "rev/min",
+          "line": "d01:L1056",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1125.3953951963827
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1497"
+    },
+    {
+      "id": "D01-F20",
+      "purpose": "P108 O4: the engine rig (0.8 kg, F_L 1200 N, horizontal) at 30, 110 and 330 deg",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        },
+        "crankAngleRad": 5.759586531581287
+      },
+      "status": "valid",
+      "expected": {
+        "pistonPositionM": {
+          "value": 0.17320508075688773,
+          "unit": "m",
+          "line": "d01:L1073",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "dxDthetaM": {
+          "value": 0.025000000000000022,
+          "unit": "m/rad",
+          "line": "d01:L1074",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "d2xDtheta2M": {
+          "value": -0.04059494080239555,
+          "unit": "m/rad2",
+          "line": "d01:L1075",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonVelocityMS": {
+          "value": 0.0,
+          "unit": "m/s",
+          "line": "d01:L1076",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L1077",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "rodSlantRad": {
+          "value": -0.14334756890536546,
+          "unit": "rad",
+          "line": "d01:L1078",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L1079",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "weightTowardShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1080",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "weightAcrossStrokeN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L1081",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "inertiaForceAwayFromShaftN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L1082",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "pistonEffortTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L1083",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "rodForceCompressionN": {
+          "value": 1212.4355652982142,
+          "unit": "N",
+          "line": "d01:L1084",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "wallForceOnPistonYN": {
+          "value": -173.20508075688787,
+          "unit": "N",
+          "line": "d01:L1085",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "guideForceOnPistonYN": {
+          "value": -165.35976075688788,
+          "unit": "N",
+          "line": "d01:L1086",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankPinEffortN": {
+          "value": -750.000000000001,
+          "unit": "N",
+          "line": "d01:L1087",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankRadialForceTowardShaftN": {
+          "value": 952.6279441628819,
+          "unit": "N",
+          "line": "d01:L1088",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "crankTorqueNm": {
+          "value": -30.000000000000043,
+          "unit": "N m",
+          "line": "d01:L1089",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 48.0
+          }
+        },
+        "approxTwoHarmonic.pistonAccelerationMS2": {
+          "value": -0.0,
+          "unit": "m/s2",
+          "line": "d01:L1092",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "approxTwoHarmonic.pistonEffortTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L1093",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1200.0
+          }
+        },
+        "approxTwoHarmonic.crankTorqueNm": {
+          "value": -29.938459911664747,
+          "unit": "N m",
+          "line": "d01:L1094",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 48.0
+          }
+        },
+        "crankSpeedRadS": {
+          "value": 0.0,
+          "unit": "rad/s",
+          "line": "d01:L1096",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at30deg.reversalSpeedRadS": {
+          "value": 192.22491313078032,
+          "unit": "rad/s",
+          "line": "d01:L1098",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 192.22491313078032
+          }
+        },
+        "at30deg.reversalSpeedRevPerMin": {
+          "value": 1835.612706610432,
+          "unit": "rev/min",
+          "line": "d01:L1098",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1835.612706610432
+          }
+        },
+        "at110deg.reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L1099"
+        },
+        "at110deg.reversalSpeedReason": {
+          "value": "inertia acts with the load at this angle",
+          "unit": "text",
+          "line": "d01:L1099"
+        },
+        "at330deg.reversalSpeedRadS": {
+          "value": 192.22491313078038,
+          "unit": "rad/s",
+          "line": "d01:L1101",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 192.22491313078038
+          }
+        },
+        "at330deg.reversalSpeedRevPerMin": {
+          "value": 1835.6127066104327,
+          "unit": "rev/min",
+          "line": "d01:L1101",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1835.6127066104327
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1498"
+    },
+    {
+      "id": "D01-F21",
+      "purpose": "Side thrust and the guide force with the weight across (WD-3)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "at0deg.wallForceOnPistonYN": {
+          "value": 0.0,
+          "unit": "N",
+          "line": "d01:L637",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at0deg.guideForceOnPistonYN": {
+          "value": 7.84532,
+          "unit": "N",
+          "line": "d01:L637",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at30deg.wallForceOnPistonYN": {
+          "value": 126.33008075688768,
+          "unit": "N",
+          "line": "d01:L638",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at30deg.guideForceOnPistonYN": {
+          "value": 134.17540075688768,
+          "unit": "N",
+          "line": "d01:L638",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at90deg.wallForceOnPistonYN": {
+          "value": 386.2153208444107,
+          "unit": "N",
+          "line": "d01:L639",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at90deg.guideForceOnPistonYN": {
+          "value": 394.0606408444107,
+          "unit": "N",
+          "line": "d01:L639",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at270deg.wallForceOnPistonYN": {
+          "value": -386.21532084441077,
+          "unit": "N",
+          "line": "d01:L640",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at270deg.guideForceOnPistonYN": {
+          "value": -378.37000084441075,
+          "unit": "N",
+          "line": "d01:L640",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1499"
+    },
+    {
+      "id": "D01-F22",
+      "purpose": "Driving and resisting halves; zero work and mean torque over a turn (C7)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "workJ.from0to180deg": {
+          "value": 96.00000000000001,
+          "unit": "J",
+          "line": "d01:L355",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from180to360deg": {
+          "value": -96.00000000000001,
+          "unit": "J",
+          "line": "d01:L357",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from0to360deg": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d01:L359",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "meanTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L360",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1500"
+    },
+    {
+      "id": "D01-F23",
+      "purpose": "Run extremes: longest torque arm; greatest torque at 100 rad/s and at rest",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "longestTorqueArmAngleRad": {
+          "value": 1.3113633766954012,
+          "unit": "rad",
+          "line": "d01:L333",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "longestTorqueArmM": {
+          "value": 0.041609763365146685,
+          "unit": "m",
+          "line": "d01:L334",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 0.18000000000000002
+          }
+        },
+        "greatestTorqueNm": {
+          "value": 51.86235132536255,
+          "unit": "N m",
+          "line": "d01:L338",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "greatestTorqueAngleRad": {
+          "value": 1.5360268826252177,
+          "unit": "rad",
+          "line": "d01:L339",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "atRest.greatestTorqueNm": {
+          "value": 49.93171603817603,
+          "unit": "N m",
+          "line": "d01:L341",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 48.0
+          }
+        },
+        "atRest.greatestTorqueAngleRad": {
+          "value": 1.311363376492809,
+          "unit": "rad",
+          "line": "d01:L342",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1501"
+    },
+    {
+      "id": "D01-F24",
+      "purpose": "Curve extremes over a turn at 100 rad/s (5.5-F16)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "mostNegativeTorqueNm": {
+          "value": -51.86235132536255,
+          "unit": "N m",
+          "line": "d01:L343",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "mostNegativeTorqueAngleRad": {
+          "value": 4.747158433623007,
+          "unit": "rad",
+          "line": "d01:L344",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "largestPistonEffortN": {
+          "value": 1429.6970083020242,
+          "unit": "N",
+          "line": "d01:L347",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "largestPistonEffortAngleRad": {
+          "value": 2.7024660724560365,
+          "unit": "rad",
+          "line": "d01:L348",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "largestRodForceN": {
+          "value": 1455.3029248290409,
+          "unit": "N",
+          "line": "d01:L349",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "largestRodForceAngleRad": {
+          "value": 2.2643744269122594,
+          "unit": "rad",
+          "line": "d01:L350",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "largestSideThrustN": {
+          "value": 394.34797224623486,
+          "unit": "N",
+          "line": "d01:L351",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "largestSideThrustAngleRad": {
+          "value": 1.7394449802065224,
+          "unit": "rad",
+          "line": "d01:L352",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1502"
+    },
+    {
+      "id": "D01-F25",
+      "purpose": "Reversal-speed states over the turn",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "lowestReversalSpeedRadS": {
+          "value": 170.7825127659933,
+          "unit": "rad/s",
+          "line": "d01:L552",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 170.7825127659933
+          }
+        },
+        "lowestReversalSpeedAngleRad": {
+          "value": 1.0536711856208184e-08,
+          "unit": "rad",
+          "line": "d01:L552",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "noReversalFromAngleRad": {
+          "value": 1.3113633777632878,
+          "unit": "rad",
+          "line": "d01:L553",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "noReversalToAngleRad": {
+          "value": 4.971821929416299,
+          "unit": "rad",
+          "line": "d01:L553",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at75deg.reversalSpeedRadS": {
+          "value": 3519.663951898183,
+          "unit": "rad/s",
+          "line": "d01:L554",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 3519.663951898183
+          }
+        },
+        "at90deg.reversalSpeedRadS": {
+          "value": "infeasible",
+          "unit": "status",
+          "line": "d01:L555"
+        },
+        "at300deg.reversalSpeedRadS": {
+          "value": 323.93588320200615,
+          "unit": "rad/s",
+          "line": "d01:L556",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 323.93588320200615
+          }
+        },
+        "at75deg.diagnostics": {
+          "value": [
+            "D01.reversal-above-speed-range"
+          ],
+          "unit": "codes",
+          "line": "d01:L1507"
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1503"
+    },
+    {
+      "id": "D01-F26",
+      "purpose": "Half-turn list (D02-F5's load), the stop rule, work between two angles (5.5-F23, F24)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "per-half-turn",
+          "towardShaftN": [
+            1200.0,
+            -1200.0
+          ]
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "cycleSpanRad": {
+          "value": 6.283185307179586,
+          "unit": "rad",
+          "line": "d01:L1380",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at60deg.gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L1382",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at60deg.pistonEffortTowardShaftN": {
+          "value": 1085.6429012096899,
+          "unit": "N",
+          "line": "d01:L1382",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at60deg.crankTorqueNm": {
+          "value": 43.15273693379298,
+          "unit": "N m",
+          "line": "d01:L1383",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "at180deg.gasLoadTowardShaftN": {
+          "value": -1200.0,
+          "unit": "N",
+          "line": "d01:L1385",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at180deg.pistonEffortTowardShaftN": {
+          "value": -971.4285714285714,
+          "unit": "N",
+          "line": "d01:L1385",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at180deg.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1386",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "at240deg.gasLoadTowardShaftN": {
+          "value": -1200.0,
+          "unit": "N",
+          "line": "d01:L1388",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at240deg.pistonEffortTowardShaftN": {
+          "value": -994.35709879031,
+          "unit": "N",
+          "line": "d01:L1388",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at240deg.crankTorqueNm": {
+          "value": 29.36682247392259,
+          "unit": "N m",
+          "line": "d01:L1389",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "at360deg.gasLoadTowardShaftN": {
+          "value": 1200.0,
+          "unit": "N",
+          "line": "d01:L1391",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at360deg.pistonEffortTowardShaftN": {
+          "value": 788.5714285714287,
+          "unit": "N",
+          "line": "d01:L1391",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        },
+        "at360deg.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1392",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        },
+        "workJ.from0to180deg": {
+          "value": 96.00000000000001,
+          "unit": "J",
+          "line": "d01:L1394",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from180to360deg": {
+          "value": 96.00000000000001,
+          "unit": "J",
+          "line": "d01:L1396",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from0to360deg": {
+          "value": 192.00000000000003,
+          "unit": "J",
+          "line": "d01:L1398",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from30to250deg": {
+          "value": 111.19798130632506,
+          "unit": "J",
+          "line": "d01:L1400",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "meanTorqueNm": {
+          "value": 30.55774907364391,
+          "unit": "N m",
+          "line": "d01:L1401",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 64.45714285714286
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1504"
+    },
+    {
+      "id": "D01-F27",
+      "purpose": "720 deg half-turn list (D05-F2's loads), reduction modulo 4 pi",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.0,
+        "crankSpeedRadS": 0.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "per-half-turn",
+          "towardShaftN": [
+            -375.0,
+            2750.0,
+            13125.0,
+            625.0
+          ]
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "cycleSpanRad": {
+          "value": 12.566370614359172,
+          "unit": "rad",
+          "line": "d01:L1404",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "workJ.halfTurn1": {
+          "value": -30.000000000000007,
+          "unit": "J",
+          "line": "d01:L1406",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1050.0
+          }
+        },
+        "workJ.halfTurn2": {
+          "value": -220.00000000000006,
+          "unit": "J",
+          "line": "d01:L1408",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1050.0
+          }
+        },
+        "workJ.halfTurn3": {
+          "value": 1050.0000000000002,
+          "unit": "J",
+          "line": "d01:L1410",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1050.0
+          }
+        },
+        "workJ.halfTurn4": {
+          "value": -50.00000000000001,
+          "unit": "J",
+          "line": "d01:L1412",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1050.0
+          }
+        },
+        "workJ.cycle": {
+          "value": 750.0000000000002,
+          "unit": "J",
+          "line": "d01:L1413",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1050.0
+          }
+        },
+        "meanTorqueNm": {
+          "value": 59.68310365946077,
+          "unit": "N m",
+          "line": "d01:L1414",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "greatestTorqueNm": {
+          "value": 546.1281441675502,
+          "unit": "N m",
+          "line": "d01:L1415",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "greatestTorqueAngleRad": {
+          "value": 7.594548681388625,
+          "unit": "rad",
+          "line": "d01:L1415",
+          "tolerance": {
+            "rtol": 1e-07,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        },
+        "at60deg.halfTurn": {
+          "value": 1,
+          "unit": "count",
+          "line": "d01:L1416"
+        },
+        "at60deg.gasLoadTowardShaftN": {
+          "value": -375.0,
+          "unit": "N",
+          "line": "d01:L1416",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 13125.0
+          }
+        },
+        "at60deg.crankTorqueNm": {
+          "value": -14.905708250973762,
+          "unit": "N m",
+          "line": "d01:L1416",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "at780deg.halfTurn": {
+          "value": 1,
+          "unit": "count",
+          "line": "d01:L1417"
+        },
+        "at780deg.gasLoadTowardShaftN": {
+          "value": -375.0,
+          "unit": "N",
+          "line": "d01:L1417",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 13125.0
+          }
+        },
+        "at780deg.crankTorqueNm": {
+          "value": -14.905708250973769,
+          "unit": "N m",
+          "line": "d01:L1417",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "at0deg.halfTurn": {
+          "value": 1,
+          "unit": "count",
+          "line": "d01:L1418"
+        },
+        "at0deg.gasLoadTowardShaftN": {
+          "value": -375.0,
+          "unit": "N",
+          "line": "d01:L1418",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 13125.0
+          }
+        },
+        "at0deg.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1418",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "at720deg.halfTurn": {
+          "value": 1,
+          "unit": "count",
+          "line": "d01:L1419"
+        },
+        "at720deg.gasLoadTowardShaftN": {
+          "value": -375.0,
+          "unit": "N",
+          "line": "d01:L1419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 13125.0
+          }
+        },
+        "at720deg.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1419",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        },
+        "at540deg.halfTurn": {
+          "value": 4,
+          "unit": "count",
+          "line": "d01:L1420"
+        },
+        "at540deg.gasLoadTowardShaftN": {
+          "value": 625.0,
+          "unit": "N",
+          "line": "d01:L1420",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 13125.0
+          }
+        },
+        "at540deg.crankTorqueNm": {
+          "value": 0.0,
+          "unit": "N m",
+          "line": "d01:L1420",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 525.0
+          }
+        }
+      },
+      "diagnostics": [
+        "D01.static-case"
+      ],
+      "statusLine": "d01:L1505"
+    },
+    {
+      "id": "D01-F28",
+      "purpose": "d01WorkBetween and d01InertiaForceAt with the constant load (5.5-F24, F28)",
+      "inputs": {
+        "crankRadiusM": 0.04,
+        "rodLengthM": 0.14,
+        "reciprocatingMassKg": 0.8,
+        "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0,
+        "gasLoad": {
+          "kind": "force",
+          "towardShaftN": 1200.0
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "workJ.from0to60deg": {
+          "value": 22.904289799819598,
+          "unit": "J",
+          "line": "d01:L1423",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from60to240deg": {
+          "value": 50.830885558174074,
+          "unit": "J",
+          "line": "d01:L1425",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from240to60deg": {
+          "value": -50.830885558174074,
+          "unit": "J",
+          "line": "d01:L1427",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "workJ.from0to720deg": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d01:L1429",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 128.9142857142857
+          }
+        },
+        "inertiaForceAloneAt30deg.inertiaForceAwayFromShaftN": {
+          "value": 324.75952641916456,
+          "unit": "N",
+          "line": "d01:L1432",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1611.4285714285713
+          }
+        }
+      },
+      "diagnostics": [],
+      "statusLine": "d01:L1506"
+    }
+  ]
+}

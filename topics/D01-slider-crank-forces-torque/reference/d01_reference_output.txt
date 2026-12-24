@@ -1462,4 +1462,47 @@ Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural sc
   P108: d2x/dtheta2 at 110 deg (the rig)                     +0.0226614777530703 m/rad2
   P108: m_R d2x/dtheta2 at 330 deg, 0.8 x                    -0.0324759526419164 kg m
   C5: theta + phi at 30 deg (the rig)                        38.2132 deg
+
+================================================================================================
+19. Phase B: status and diagnostics of each valid fixture (2.6), from its inputs
+================================================================================================
+  D01-F0                                                     valid; diagnostics: D01.static-case
+  D01-F1-000                                                 valid; diagnostics: none
+  D01-F1-030                                                 valid; diagnostics: none
+  D01-F1-060                                                 valid; diagnostics: none
+  D01-F1-090                                                 valid; diagnostics: none
+  D01-F1-120                                                 valid; diagnostics: none
+  D01-F1-150                                                 valid; diagnostics: none
+  D01-F1-180                                                 valid; diagnostics: none
+  D01-F3                                                     valid; diagnostics: none
+  D01-F4                                                     valid; diagnostics: none
+  D01-F5a                                                    valid; diagnostics: none
+  D01-F5b                                                    valid; diagnostics: none
+  D01-F5c                                                    valid; diagnostics: none
+  D01-F5d                                                    valid; diagnostics: none
+  D01-F5e                                                    valid; diagnostics: none
+  D01-F6                                                     valid; diagnostics: D01.static-case
+  D01-F8a                                                    valid; diagnostics: none
+  D01-F8b                                                    valid; diagnostics: none
+  D01-F9                                                     valid; diagnostics: none
+  D01-F10                                                    valid; diagnostics: none
+  D01-F11                                                    valid; diagnostics: none
+  D01-F12                                                    valid; diagnostics: D01.static-case
+  D01-F13                                                    valid; diagnostics: none
+  D01-F14                                                    valid; diagnostics: none
+  D01-F15                                                    valid; diagnostics: D01.static-case
+  D01-F16                                                    valid; diagnostics: D01.static-case
+  D01-F17                                                    valid; diagnostics: D01.static-case
+  D01-F18                                                    valid; diagnostics: D01.static-case
+  D01-F19                                                    valid; diagnostics: D01.static-case
+  D01-F20                                                    valid; diagnostics: D01.static-case
+  D01-F21                                                    valid; diagnostics: none
+  D01-F22                                                    valid; diagnostics: none
+  D01-F23                                                    valid; diagnostics: none
+  D01-F24                                                    valid; diagnostics: none
+  D01-F25                                                    valid; diagnostics: none
+  D01-F26                                                    valid; diagnostics: none
+  D01-F27                                                    valid; diagnostics: D01.static-case
+  D01-F28                                                    valid; diagnostics: none
+  D01-F25 at 75 deg: reversal speed                          3519.6640 rad/s; diagnostics: D01.reversal-above-speed-range
 END

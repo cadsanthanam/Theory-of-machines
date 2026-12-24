@@ -46,6 +46,7 @@ WORST = {}          # quantity -> (largest relative disagreement, tolerance, whe
 CITES = []          # (line, printed, ours, same?)
 KNOWN = []          # (line, printed, here, why): chapter values this script does not reproduce
 FAILS = []
+FIX = {}            # fixture id -> record for draft/fixtures.json (--fixtures); filled as lines are printed
 
 
 def emit(text=""):
@@ -80,6 +81,61 @@ def agree(qty, routes, a, b, scale, tol):
     if not ok:
         FAILS.append(qty)
     return ok
+
+
+# --------------------------------------------------------------------------------------
+# Fixture recorder (--fixtures): each value is stored when the line that prints it is emitted,
+# with that line's number, so draft/fixtures.json never holds a hand-copied value
+# --------------------------------------------------------------------------------------
+
+def fx(fid, purpose=None, inputs=None, **extra):
+    f = FIX.setdefault(fid, {"id": fid})
+    if purpose is not None:
+        f["purpose"] = purpose
+    if inputs is not None:
+        f["inputs"] = inputs
+    f.update(extra)
+    f.setdefault("expected", {})
+    return f
+
+
+def rec(fid, key, value, unit, scale, rtol=1e-9):
+    """Store value (a float, a string or None) against the line just printed."""
+    if fid is None:
+        return
+    entry = {"value": value, "unit": unit, "line": f"d01:L{len(OUT)}"}
+    if isinstance(value, float):
+        entry["tolerance"] = {"rtol": rtol, "atol": 1e-12, "scale": scale}
+    fx(fid)["expected"][key] = entry
+
+
+def rec_status(fid, inputs, purpose, status, codes):
+    fx(fid, purpose, inputs, status=status, codes=list(codes), statusLine=f"d01:L{len(OUT)}")
+
+
+def natural(c):
+    """Natural scales of 5.1: forces F_L + |W| + m r w^2 (1 + r/l) (at least 1 N), torque that x r,
+    work that x 2r, lengths l + r."""
+    loads = c.get("FLlist", [c.get("FL", 0.0)])
+    r, l, m, w = c["r"], c["l"], c["m"], c["w"]
+    F = max(max(abs(f) for f in loads) + abs(m * G0 * math.sin(math.radians(c.get("beta", 0)))) +
+            m * r * w * w * (1 + r / l), 1.0)
+    return {"N": F, "N m": F * r, "J": 2 * F * r, "m": l + r, "m/rad": l + r, "m/rad2": l + r,
+            "m/s": (l + r) * max(w, 1.0), "m/s2": (l + r) * max(w * w, 1.0), "rad": 1.0}
+
+
+def inputs_of(c, th=None, gas=None):
+    d = {"crankRadiusM": c["r"], "rodLengthM": c["l"], "reciprocatingMassKg": c["m"],
+         "crankSpeedRadS": c["w"], "strokeElevationDeg": c.get("beta", 0)}
+    if gas is not None:
+        d["gasLoad"] = gas
+    elif "FLlist" in c:
+        d["gasLoad"] = {"kind": "per-half-turn", "towardShaftN": list(c["FLlist"])}
+    else:
+        d["gasLoad"] = {"kind": "force", "towardShaftN": c["FL"]}
+    if th is not None:
+        d["crankAngleRad"] = th
+    return d
 
 
 # --------------------------------------------------------------------------------------
@@ -401,8 +457,12 @@ def reversal_B(c, th, hi):
 # Report of one case, with both routes
 # --------------------------------------------------------------------------------------
 
-def case_report(name, c, th_deg, short=True, quiet=False):
+def case_report(name, c, th_deg, short=True, quiet=False, fid=None, prefix="", gas=None, purpose=None):
     th = math.radians(th_deg)
+    if fid is not None and not prefix:
+        fx(fid, purpose, inputs_of(c, th, gas), status="valid")
+    S_ = natural(c)
+    put = lambda key, val, unit: rec(fid, prefix + key, val, unit, S_[unit] if unit in S_ else S_["N"])
     A = forces_A(c, th)
     B = forces_B(c, th)
     r, w = c["r"], c["w"]
@@ -425,22 +485,39 @@ def case_report(name, c, th_deg, short=True, quiet=False):
         emit(f"  {name}")
         line("theta", f"{th_deg:g} deg = {full(th)} rad")
         line("piston position x", A["x"], "m")
+        put("pistonPositionM", A["x"], "m")
         line("dx/dtheta (torque arm is -dx/dtheta)", A["x1"], "m/rad")
+        put("dxDthetaM", A["x1"], "m/rad")
         line("d2x/dtheta2", A["x2"], "m/rad2")
+        put("d2xDtheta2M", A["x2"], "m/rad2")
         line("piston velocity v", A["v"], "m/s")
+        put("pistonVelocityMS", A["v"], "m/s")
         line("piston acceleration a", A["a"], "m/s2")
+        put("pistonAccelerationMS2", A["a"], "m/s2")
         line("rod slant phi", f"{full(A['phi'])} rad = {math.degrees(A['phi']):.6f} deg")
+        put("rodSlantRad", A["phi"], "rad")
         line("gas load F_L (toward the shaft)", c["FL"], "N")
+        put("gasLoadTowardShaftN", c["FL"], "N")
         line("weight along the stroke (toward the shaft)", weight_toward(c), "N")
+        put("weightTowardShaftN", weight_toward(c), "N")
         line("weight across the stroke (on the guide)", weight_across(c), "N")
+        put("weightAcrossStrokeN", weight_across(c), "N")
         line("inertia force F_I = -m a (away from the shaft)", A["FI"], "N")
+        put("inertiaForceAwayFromShaftN", A["FI"], "N")
         line("piston effort F_P (toward the shaft)", A["FP"], "N")
+        put("pistonEffortTowardShaftN", A["FP"], "N")
         line("rod force F_Q (compression)", A["FQ"], "N")
+        put("rodForceCompressionN", A["FQ"], "N")
         line("side thrust F_N = F_P tan phi (guide on piston, +y)", A["FN"], "N")
+        put("wallForceOnPistonYN", A["FN"], "N")
         line("guide force with the weight across, F_N + m g cos beta", A["guide"], "N")
+        put("guideForceOnPistonYN", A["guide"], "N")
         line("crank-pin effort F_T (counter-clockwise tangent)", A["FT"], "N")
+        put("crankPinEffortN", A["FT"], "N")
         line("radial force F_R (toward the shaft)", A["FR"], "N")
+        put("crankRadialForceTowardShaftN", A["FR"], "N")
         line("crank torque T (counter-clockwise)", A["T"], "N m")
+        put("crankTorqueNm", A["T"], "N m")
     if short:
         S = short_forces(c, th)
         x1c, x2c = short_C(c["r"], c["l"], th)
@@ -449,8 +526,11 @@ def case_report(name, c, th_deg, short=True, quiet=False):
         agree("short d2x/dtheta2", "series form / five-point of the two-term position", x2s, x2c, r, 1e-6)
         if not quiet:
             line("short form (approximate): a", S["a"], "m/s2")
+            put("approxTwoHarmonic.pistonAccelerationMS2", S["a"], "m/s2")
             line("short form (approximate): F_P", S["FP"], "N")
+            put("approxTwoHarmonic.pistonEffortTowardShaftN", S["FP"], "N")
             line("short form (approximate): T", S["T"], "N m")
+            put("approxTwoHarmonic.crankTorqueNm", S["T"], "N m")
             line("short form minus exact: T", S["T"] - A["T"], "N m")
         A["short"] = S
     return A
@@ -496,9 +576,12 @@ def main():
     header("1. D01-F0, the starter hand-check")
     c0 = dict(r=0.05, l=0.20, m=0.0, w=0.0, FL=-1000.0, beta=0)
     A0 = case_report("r 0.05 m, l 0.20 m, theta 90 deg, 1000 N on the piston AWAY from the shaft "
-                     "(F_L = -1000 N), at rest, no mass", c0, 90.0, short=True)
+                     "(F_L = -1000 N), at rest, no mass", c0, 90.0, short=True, fid="D01-F0",
+                     purpose="The starter's hand-check; F_L = -1000 N is 1000 N away from the shaft (5.5-F18)")
     line("starter: generalized torque = F_x dx/dtheta with F_x = +1000 N along +x", 1000.0 * A0["x1"], "N m")
+    rec("D01-F0", "starterGeneralizedTorqueNm", 1000.0 * A0["x1"], "N m", natural(c0)["N m"])
     line("this model: T = -F_P dx/dtheta with F_P = -1000 N", A0["Tvw"], "N m")
+    rec("D01-F0", "virtualWorkTorqueNm", A0["Tvw"], "N m", natural(c0)["N m"])
     cite(13, "-0.050000", A0["x1"], ".6f")
     cite(13, "-50.000000", A0["T"], ".6f")
 
@@ -513,7 +596,8 @@ def main():
     rows = {}
     for deg, ln in ((0, 17), (30, 25), (60, 33), (90, 41), (120, 49), (150, 57), (180, 65)):
         emit("")
-        R = case_report(f"preset at {deg} deg", c1, float(deg))
+        R = case_report(f"preset at {deg} deg", c1, float(deg), fid=f"D01-F1-{deg:03d}",
+                        purpose="The engine rig at one angle: nominal, both stops, the sign change of F_R")
         rows[deg] = R
         cite(ln, f"{R['x'] * 1000:.3f}", R["x"] * 1000, ".3f")
         cite(ln, f"{R['a']:+.3f}", R["a"], "+.3f")
@@ -537,8 +621,12 @@ def main():
     t_arm, v_arm = grid_then_golden_max(arm, 0.0, math.pi, 3600)
     t_zero = bisect(lambda t: kin_B(r, l, t)[2], 0.5, 2.0)
     agree("angle of the longest torque arm", "golden max of -dx/dtheta / root of d2x/dtheta2", t_arm, t_zero, 1.0, 1e-7)
+    fx("D01-F23", "Run extremes: longest torque arm; greatest torque at 100 rad/s and at rest", inputs_of(c1),
+       status="valid")
     line("torque arm -dx/dtheta greatest at", f"{math.degrees(t_arm):.6f} deg")
+    rec("D01-F23", "longestTorqueArmAngleRad", t_arm, "rad", 1.0, 1e-7)
     line("longest torque arm", v_arm, "m")
+    rec("D01-F23", "longestTorqueArmM", v_arm, "m", natural(c1)["m"])
     line("longest torque arm / r", v_arm / r)
     cite(73, "75.136", math.degrees(t_arm), ".3f")
     cite(73, "41.6098", v_arm * 1000, ".4f")
@@ -550,7 +638,9 @@ def main():
     agree("greatest torque, preset", "closed form, grid 3600 / vector, grid 36000", vA, vB, vA, 1e-12)
     agree("angle of the greatest torque, preset", "same two routes", tA, tB, 1.0, 1e-6)
     line("greatest torque on 0 to 180 deg at 100 rad/s", vA, "N m")
+    rec("D01-F23", "greatestTorqueNm", vA, "N m", natural(c1)["N m"])
     line("  at", f"{math.degrees(tA):.4f} deg")
+    rec("D01-F23", "greatestTorqueAngleRad", tA, "rad", 1.0, 1e-7)
     KNOWN.append((74, "88.00 deg", f"{math.degrees(tA):.4f} deg", "the chapter prints the best point of a 0.05 deg grid; "
                   "the refined peak lies between grid points"))
     cite(74, "51.862", vA, ".3f")
@@ -558,25 +648,36 @@ def main():
     tR, vR = grid_then_golden_max(T_of(c_rest), 0.0, math.pi, 3600)
     agree("greatest torque at rest", "golden max / F_L x longest arm", vR, 1200.0 * v_arm, vR, 1e-12)
     line("greatest torque on 0 to 180 deg at rest (w = 0)", vR, "N m")
+    rec("D01-F23", "atRest.greatestTorqueNm", vR, "N m", natural(c_rest)["N m"])
     line("  at", f"{math.degrees(tR):.4f} deg")
+    rec("D01-F23", "atRest.greatestTorqueAngleRad", tR, "rad", 1.0, 1e-7)
     cite(75, "49.932", vR, ".3f")
     KNOWN.append((75, "75.15 deg", f"{math.degrees(tR):.4f} deg", "same 0.05 deg grid; the chapter's own line 73 "
                   "gives 75.136 deg for the same angle"))
     tmin, vmin = grid_then_golden_max(lambda t: -forces_A(c1, t)["T"], math.pi, 2 * math.pi, 3600)
+    fx("D01-F24", "Curve extremes over a turn at 100 rad/s (5.5-F16)", inputs_of(c1), status="valid")
     line("most negative torque on 180 to 360 deg at 100 rad/s", -vmin, "N m")
+    rec("D01-F24", "mostNegativeTorqueNm", -vmin, "N m", natural(c1)["N m"])
     line("  at", f"{math.degrees(tmin):.4f} deg")
+    rec("D01-F24", "mostNegativeTorqueAngleRad", tmin, "rad", 1.0, 1e-7)
     fpmin_t, fpmin = grid_then_golden_max(lambda t: -forces_A(c1, t)["FP"], 0.0, 2 * math.pi, 3600)
     line("smallest piston effort over the turn at 100 rad/s", -fpmin, "N")
     line("  at", f"{math.degrees(fpmin_t):.4f} deg")
     fpmax_t, fpmax = grid_then_golden_max(lambda t: forces_A(c1, t)["FP"], 0.0, 2 * math.pi, 3600)
     line("largest piston effort over the turn at 100 rad/s", fpmax, "N")
+    rec("D01-F24", "largestPistonEffortN", fpmax, "N", natural(c1)["N"])
     line("  at", f"{math.degrees(fpmax_t):.4f} deg")
+    rec("D01-F24", "largestPistonEffortAngleRad", fpmax_t, "rad", 1.0, 1e-7)
     qmax_t, qmax = grid_then_golden_max(lambda t: forces_A(c1, t)["FQ"], 0.0, 2 * math.pi, 3600)
     line("largest rod force over the turn at 100 rad/s", qmax, "N")
+    rec("D01-F24", "largestRodForceN", qmax, "N", natural(c1)["N"])
     line("  at", f"{math.degrees(qmax_t):.4f} deg")
+    rec("D01-F24", "largestRodForceAngleRad", qmax_t, "rad", 1.0, 1e-7)
     nmax_t, nmax = grid_then_golden_max(lambda t: forces_A(c1, t)["FN"], 0.0, math.pi, 3600)
     line("largest side thrust on 0 to 180 deg at 100 rad/s", nmax, "N")
+    rec("D01-F24", "largestSideThrustN", nmax, "N", natural(c1)["N"])
     line("  at", f"{math.degrees(nmax_t):.4f} deg")
+    rec("D01-F24", "largestSideThrustAngleRad", nmax_t, "rad", 1.0, 1e-7)
     emit("  work of the torque (gas load and inertia, preset), two routes:")
     for a_deg, b_deg in ((0, 180), (180, 360), (0, 360)):
         a, b = math.radians(a_deg), math.radians(b_deg)
@@ -587,7 +688,11 @@ def main():
         agree(f"work {a_deg} to {b_deg} deg", "Simpson 4000 / F_L (x_a - x_b) - change of (1/2) m v^2",
               closed, quad, c1["FL"] * 2 * r, 1e-10)
         line(f"  work of the crank torque, {a_deg} to {b_deg} deg", closed if abs(closed) > 1e-12 else 0.0, "J")
+        fx("D01-F22", "Driving and resisting halves; zero work and mean torque over a turn (C7)", inputs_of(c1),
+           status="valid")
+        rec("D01-F22", f"workJ.from{a_deg}to{b_deg}deg", closed if abs(closed) > 1e-12 else 0.0, "J", natural(c1)["J"])
     line("mean torque over a turn with a constant gas load", 0.0, "N m")
+    rec("D01-F22", "meanTorqueNm", 0.0, "N m", natural(c1)["N m"])
 
     # ---------------------------------------------------------------- what-if speeds
     header("4. Speeds and gas loads (the Experiment's what-if tables)")
@@ -625,8 +730,13 @@ def main():
         tv2, vv2 = grid_then_golden_max(ev, 0.0, 2 * math.pi, 36000)
         agree(f"short acceleration error, n {n}", "grid 3600 / grid 36000", va, va2, 1.0, 1e-12)
         agree(f"short speed-ratio error, n {n}", "grid 3600 / grid 36000", vv, vv2, 1.0, 1e-12)
+        fx("D01-F2", "The approximate (short) forms, labelled: largest error over a turn",
+           {"crankRadiusM": 0.04, "rodToCrankRatios": [2.5, 3.5, 5.0], "torqueCase": "the engine rig (D01-F1)"},
+           status="valid")
         line(f"n = {n}: acceleration error, share of r w^2", f"{100 * va:.6f} % at {math.degrees(ta):.4f} deg")
+        rec("D01-F2", f"n{n}.accelerationErrorPercentOfRw2", 100 * va, "%", 100.0)
         line(f"n = {n}: speed-ratio error, share of r", f"{100 * vv:.6f} % at {math.degrees(tv):.4f} deg")
+        rec("D01-F2", f"n{n}.speedRatioErrorPercentOfR", 100 * vv, "%", 100.0)
         cite(ln, f"{100 * va:.3f}", 100 * va, ".3f")
         cite(ln, f"{100 * vv:.3f}", 100 * vv, ".3f")
     eT = lambda t: abs(short_forces(c1, t)["T"] - forces_A(c1, t)["T"])
@@ -634,7 +744,10 @@ def main():
     tT2, vT2 = grid_then_golden_max(eT, 0.0, math.pi, 36000)
     agree("short torque error, preset", "grid 3600 / grid 36000", vT, vT2, vA, 1e-12)
     line("preset, 0 to 180 deg: largest |short - exact| torque", f"{vT:.6f} N m at {math.degrees(tT):.4f} deg")
+    rec("D01-F2", "rig.largestTorqueErrorNm", vT, "N m", natural(c1)["N m"])
+    rec("D01-F2", "rig.largestTorqueErrorAngleRad", tT, "rad", 1.0, 1e-7)
     line("  as a share of the greatest torque", f"{100 * vT / vA:.6f} %")
+    rec("D01-F2", "rig.largestTorqueErrorPercentOfGreatest", 100 * vT / vA, "%", 100.0)
     cite(91, "0.2495", vT, ".4f")
     cite(91, "0.481", 100 * vT / vA, ".3f")
     tT3, vT3 = grid_then_golden_max(eT, 0.0, 2 * math.pi, 3600)
@@ -649,11 +762,16 @@ def main():
     agree("bore area", "pi d^2 / 4 / polygon of 2^24 sides", area_closed, area_poly, area_closed, 1e-12)
     w3 = 900.0 * 2 * math.pi / 60.0
     c3 = dict(r=0.06, l=0.24, m=1.5, w=w3, FL=0.70e6 * area_closed, beta=90)
+    gas3 = {"kind": "single-acting", "gaugePressurePa": 0.70e6, "boreM": 0.09}
+    fx("D01-F3", "Upright engine (cylinder above), weight, pressure form; P001, P003", inputs_of(c3, math.radians(40.0), gas3),
+       status="valid")
     line("crank speed", w3, "rad/s")
+    rec("D01-F3", "crankSpeedRadS", w3, "rad/s", w3)
     line("bore area", area_closed, "m2")
-    R3 = case_report("vertical, 40 deg", c3, 40.0)
+    rec("D01-F3", "boreAreaM2", area_closed, "m2", area_closed)
+    R3 = case_report("vertical, 40 deg", c3, 40.0, fid="D01-F3", gas=gas3)
     c3h = dict(c3, beta=0)
-    R3h = case_report("same engine laid horizontal, 40 deg", c3h, 40.0)
+    R3h = case_report("same engine laid horizontal, 40 deg", c3h, 40.0, fid="D01-F3", prefix="laidHorizontal.")
     for printed, v, fmt in (("94.2478", w3, ".4f"), ("4453.21", c3["FL"], ".2f"), ("14.710", weight_toward(c3), ".3f"),
                             ("-433.811", R3["a"], ".3f"), ("+650.72", R3["FI"], "+.2f")):
         cite(100, printed, v, fmt)
@@ -679,10 +797,16 @@ def main():
     FL4 = 0.50e6 * Acov - 0.10e6 * Acs
     w4 = 240.0 * 2 * math.pi / 60.0
     c4 = dict(r=0.10, l=0.30, m=12.0, w=w4, FL=FL4, beta=0)
+    gas4 = {"kind": "double-acting", "coverPressurePa": 0.50e6, "crankSidePressurePa": 0.10e6, "boreM": 0.15,
+            "pistonRodM": 0.03}
+    fx("D01-F4", "Double-acting form with a piston rod; P005", inputs_of(c4, math.radians(60.0), gas4), status="valid")
     line("cover-side area", Acov, "m2")
+    rec("D01-F4", "coverSideAreaM2", Acov, "m2", Acov)
     line("crank-side area (bore less piston rod)", Acs, "m2")
+    rec("D01-F4", "crankSideAreaM2", Acs, "m2", Acov)
     line("gas load p_cover A_cover - p_crank A_crank", FL4, "N")
-    R4 = case_report("double-acting, 60 deg", c4, 60.0)
+    rec("D01-F4", "gasLoadFromPressuresN", FL4, "N", natural(c4)["N"])
+    R4 = case_report("double-acting, 60 deg", c4, 60.0, fid="D01-F4", gas=gas4)
     cite(111, "17671.46", Acov * 1e6, ".2f")
     cite(111, "16964.60", Acs * 1e6, ".2f")
     cite(111, "7139.27", FL4, ".2f")
@@ -696,14 +820,17 @@ def main():
     cite(113, "695.797", R4["short"]["T"], ".3f")
     line("short-form torque error as a share of the exact torque",
          f"{100 * (R4['short']['T'] - R4['T']) / R4['T']:+.6f} %")
+    rec("D01-F4", "approxTwoHarmonic.torqueErrorPercentOfExact", 100 * (R4['short']['T'] - R4['T']) / R4['T'], "%", 100.0)
 
     # ---------------------------------------------------------------- F5 reversal
     header("8. D01-F5, the speed at which the piston effort reverses")
-    for label, cc, deg, ln in (("preset, horizontal, extended stop", preset(), 0.0, 116),
-                               ("preset, cylinder above, extended stop", preset(beta=90), 0.0, 118),
-                               ("preset, cylinder below, extended stop", preset(beta=-90), 0.0, 120),
-                               ("preset, horizontal, 60 deg", preset(), 60.0, 122)):
+    for (label, cc, deg, ln), f5 in zip((("preset, horizontal, extended stop", preset(), 0.0, 116),
+                                         ("preset, cylinder above, extended stop", preset(beta=90), 0.0, 118),
+                                         ("preset, cylinder below, extended stop", preset(beta=-90), 0.0, 120),
+                                         ("preset, horizontal, 60 deg", preset(), 60.0, 122)), "abcd"):
         th = math.radians(deg)
+        fid5 = "D01-F5" + f5
+        fx(fid5, "Reversal speed and the effort at 0.9 and 1.1 of it; weight effect", inputs_of(cc, th), status="valid")
         wA, why = reversal_A(cc, th)
         wB = reversal_B(cc, th, 1000.0)
         agree("reversal speed", "closed form / bisection of F_P(w) = 0", wA, wB, wA, 1e-12)
@@ -713,7 +840,11 @@ def main():
         agree("effort at 0.9 of the reversal speed", "direct / 0.19 (F_L + W)", lo, 0.19 * load, load, 1e-12)
         agree("effort at 1.1 of the reversal speed", "direct / -0.21 (F_L + W)", hi, -0.21 * load, load, 1e-12)
         line(label, f"{full(wA)} rad/s = {wA * 60 / (2 * math.pi):.4f} rev/min")
+        rec(fid5, "reversalSpeedRadS", wA, "rad/s", wA)
+        rec(fid5, "reversalSpeedRevPerMin", wA * 60 / (2 * math.pi), "rev/min", wA * 60 / (2 * math.pi))
         line("  F_P at 0.9 x and at 1.1 x", f"{lo:+.4f} N, {hi:+.4f} N")
+        rec(fid5, "pistonEffortAt0.9N", lo, "N", natural(cc)["N"])
+        rec(fid5, "pistonEffortAt1.1N", hi, "N", natural(cc)["N"])
         cite(ln, f"{wA:.4f}", wA, ".4f")
         cite(ln, f"{wA * 60 / (2 * math.pi):.1f}", wA * 60 / (2 * math.pi), ".1f")
         cite(ln, f"{lo:+.2f}", lo, "+.2f")
@@ -721,6 +852,11 @@ def main():
     wA, why = reversal_A(preset(), math.radians(120.0))
     x2_120 = kin_A(0.04, 0.14, math.radians(120.0))[2]
     line("preset, horizontal, 120 deg", f"none ({why}); d2x/dtheta2 = {x2_120:+.6f} m")
+    fx("D01-F5e", "Per-quantity Failure: no reversal speed where inertia acts with the load",
+       inputs_of(preset(), math.radians(120.0)), status="valid")
+    rec("D01-F5e", "reversalSpeedRadS", "infeasible", "status", None)
+    rec("D01-F5e", "reversalSpeedReason", why, "text", None)
+    rec("D01-F5e", "d2xDtheta2M", x2_120, "m/rad2", natural(preset())["m"])
     cite(123, f"{x2_120:+.6f}", x2_120, "+.6f")
     # lowest reversal speed anywhere in the turn
     def neg_rev(t):
@@ -730,10 +866,15 @@ def main():
     agree("lowest reversal speed in the turn", "grid and golden / closed form at the extended stop",
           -vl, reversal_A(preset(), 0.0)[0], 170.0, 1e-12)
     line("lowest reversal speed in the turn (preset, horizontal)", f"{-vl:.6f} rad/s at {abs(math.degrees(tl)):.4f} deg")
+    fx("D01-F25", "Reversal-speed states over the turn", inputs_of(preset()), status="valid")
+    rec("D01-F25", "lowestReversalSpeedRadS", -vl, "rad/s", -vl)
+    rec("D01-F25", "lowestReversalSpeedAngleRad", abs(tl), "rad", 1.0, 1e-7)
     lo_ang = bisect(lambda t: kin_A(0.04, 0.14, t)[2], 0.5, 2.0)
     hi_ang = bisect(lambda t: kin_A(0.04, 0.14, t)[2], 4.2, 5.8)
     line("no reversal speed between (preset geometry, F_L + W > 0)",
          f"{math.degrees(lo_ang):.4f} and {math.degrees(hi_ang):.4f} deg")
+    rec("D01-F25", "noReversalFromAngleRad", lo_ang, "rad", 1.0)
+    rec("D01-F25", "noReversalToAngleRad", hi_ang, "rad", 1.0)
     for deg in (75.0, 90.0, 300.0):
         cc = preset()
         wv, why = reversal_A(cc, math.radians(deg))
@@ -741,17 +882,28 @@ def main():
         if wv is not None and wv > LIMITS["w"][1]:
             txt += " (above the 1000 rad/s of the model)"
         line(f"  reversal speed at {deg:g} deg", txt)
+        rec("D01-F25", f"at{deg:g}deg.reversalSpeedRadS", wv if wv is not None else "infeasible",
+            "rad/s" if wv is not None else "status", wv)
 
     # ---------------------------------------------------------------- F6, F8
     header("9. D01-F6 and D01-F8: crank at rest, and the two stops")
-    R6 = case_report("at rest, 30 deg", preset(w=0.0), 30.0)
+    R6 = case_report("at rest, 30 deg", preset(w=0.0), 30.0, fid="D01-F6",
+                     purpose="Rest is valid (DD-3): diagnostic D01.static-case")
     cite(131, "1200.00", R6["FP"], ".2f")
     cite(131, "30.000", R6["T"], ".3f")
     for deg, ln in ((0.0, 141), (180.0, 144)):
         R = forces_A(preset(), math.radians(deg))
+        f8 = "D01-F8a" if deg == 0.0 else "D01-F8b"
+        fx(f8, "The stops: no torque whatever the force", inputs_of(preset(), math.radians(deg)), status="valid")
+        n8 = natural(preset())
         line(f"stop at {deg:g} deg: a, F_I, F_P, F_Q",
              f"{R['a']:+.4f} m/s2, {R['FI']:+.3f} N, {R['FP']:+.3f} N, {R['FQ']:+.3f} N")
+        rec(f8, "pistonAccelerationMS2", R["a"], "m/s2", n8["m/s2"])
+        rec(f8, "inertiaForceAwayFromShaftN", R["FI"], "N", n8["N"])
+        rec(f8, "pistonEffortTowardShaftN", R["FP"], "N", n8["N"])
+        rec(f8, "rodForceCompressionN", R["FQ"], "N", n8["N"])
         line(f"stop at {deg:g} deg: torque (zero to rounding)", f"{R['T']:+.2e} N m")
+        rec(f8, "crankTorqueNm", 0.0, "N m", n8["N m"])
         cite(ln, f"{R['a']:+.4f}", R["a"], "+.4f")
         cite(ln, f"{R['FI']:+.3f}", R["FI"], "+.3f")
         cite(ln, f"{R['FP']:+.3f}", R["FP"], "+.3f")
@@ -770,7 +922,14 @@ def main():
                       ("reciprocating mass 60 kg", preset(m=60.0))):
         codes = validate(cc)
         line(label, "invalid-input: " + ", ".join(codes))
-    line("piston rod 150 mm on a 150 mm bore", "invalid-input: " + ", ".join(validate_cylinder(0.15, 0.15)))
+        f7 = "D01-F7" + "abcdefgh"[len([k for k in FIX if k.startswith("D01-F7")])]
+        rec_status(f7, inputs_of(cc), "Refused input: " + label, "invalid-input", codes)
+    gas7i = {"kind": "double-acting", "coverPressurePa": 0.50e6, "crankSidePressurePa": 0.10e6, "boreM": 0.15,
+             "pistonRodM": 0.15}
+    codes7i = validate_cylinder(0.15, 0.15, (0.50e6, 0.10e6))
+    line("piston rod 150 mm on a 150 mm bore", "invalid-input: " + ", ".join(codes7i))
+    rec_status("D01-F7i", inputs_of(preset(), None, gas7i), "Refused input: piston rod 150 mm on a 150 mm bore",
+               "invalid-input", codes7i)
     line("the preset", "valid" if not validate(preset()) else "INVALID")
 
     # ---------------------------------------------------------------- F9 inertia work
@@ -783,10 +942,14 @@ def main():
         closed = -0.5 * c9["m"] * v * v
         agree(f"inertia work 0 to {deg} deg", "-(1/2) m v^2 / Simpson 4000", closed, quad, 6.4, 1e-10)
         line(f"inertia work 0 to {deg} deg", f"{(closed if abs(closed) > 1e-12 else 0.0):+.9f} J")
+        fx("D01-F9", "Work identity: the inertia torque alone (F_L = 0)", inputs_of(c9), status="valid")
+        rec("D01-F9", f"inertiaWorkJ.from0to{deg}deg", closed if abs(closed) > 1e-12 else 0.0, "J", 6.4)
         if deg in (60, 75):
             cite(ln, f"{closed:.6f}", closed, ".6f")
     ti, vi = grid_then_golden_max(lambda t: abs(forces_A(c9, t)["T"]), 0.0, math.pi, 3600)
     line("largest inertia torque (and its mirror at 360 deg less)", f"{vi:.6f} N m at {math.degrees(ti):.4f} deg")
+    rec("D01-F9", "largestInertiaTorqueNm", vi, "N m", natural(c9)["N m"])
+    rec("D01-F9", "largestInertiaTorqueAngleRad", ti, "rad", 1.0, 1e-7)
     cite(154, f"{vi:.3f}", vi, ".3f")
     cite(154, f"{math.degrees(ti):.1f}", math.degrees(ti), ".1f")
     line("(1/2) m (r w)^2", 0.5 * 0.8 * (0.04 * 100) ** 2, "J")
@@ -796,6 +959,10 @@ def main():
     for deg in (0.0, 30.0, 90.0, 270.0):
         R = forces_A(preset(), math.radians(deg))
         line(f"preset at {deg:g} deg: F_N, guide force F_N + m g", f"{R['FN']:+.4f} N, {R['guide']:+.4f} N")
+        fx("D01-F21", "Side thrust and the guide force with the weight across (WD-3)", inputs_of(preset()),
+           status="valid")
+        rec("D01-F21", f"at{deg:g}deg.wallForceOnPistonYN", R["FN"], "N", natural(preset())["N"])
+        rec("D01-F21", f"at{deg:g}deg.guideForceOnPistonYN", R["guide"], "N", natural(preset())["N"])
     line("m_R g (0.8 kg)", 0.8 * G0, "N")
 
     # ---------------------------------------------------------------- problems
@@ -825,11 +992,14 @@ def main():
         ("D01-F20, P108 O4: the engine rig (0.8 kg, F_L 1200 N, horizontal) at 30, 110 and 330 deg",
          preset(w=0.0), 330.0),
     ]
+    gas_of = {"D01-F10": {"kind": "single-acting", "gaugePressurePa": 0.40e6, "boreM": 0.08}}
     for label, cc, deg in probs:
         emit("")
         assert not validate(cc), label
-        R = case_report(label, cc, deg)
+        fidp = label.split(",")[0]
+        R = case_report(label, cc, deg, fid=fidp, gas=gas_of.get(fidp), purpose=label.split(", ", 1)[1])
         line("  crank speed", cc["w"], "rad/s")
+        rec(fidp, "crankSpeedRadS", cc["w"], "rad/s", max(cc["w"], 1.0))
         if cc["m"] > 0:
             for d in ((30.0, 110.0, 330.0) if "P108" in label else (deg,)):
                 wv, why = reversal_A(cc, math.radians(d))
@@ -837,15 +1007,24 @@ def main():
                     wB = reversal_B(cc, math.radians(d), 1000.0)
                     agree("reversal speed", "closed form / bisection of F_P(w) = 0", wv, wB, wv, 1e-12)
                     line(f"  reversal speed at {d:g} deg", f"{full(wv)} rad/s = {wv * 60 / (2 * math.pi):.4f} rev/min")
+                    rec(fidp, f"at{d:g}deg.reversalSpeedRadS", wv, "rad/s", wv)
+                    rec(fidp, f"at{d:g}deg.reversalSpeedRevPerMin", wv * 60 / (2 * math.pi), "rev/min",
+                        wv * 60 / (2 * math.pi))
                 else:
                     line(f"  reversal speed at {d:g} deg", f"none ({why})")
+                    rec(fidp, f"at{d:g}deg.reversalSpeedRadS", "infeasible", "status", None)
+                    rec(fidp, f"at{d:g}deg.reversalSpeedReason", why, "text", None)
         if "P002" in label or "P101" in label:
             line("  gas load", cc["FL"], "N")
+            rec(fidp, "gasLoadTowardShaftN", cc["FL"], "N", natural(cc)["N"])
     # P008: effort at 1500 rev/min after the reversal speed is known
     c6 = dict(r=0.050, l=0.200, m=1.2, w=rpm(1500), FL=900.0, beta=0)
     R = forces_A(c6, math.radians(20.0))
+    fx("D01-F12", partB={"crankSpeedRadS": c6["w"], "note": "part (b): the same case at 1500 rev/min"})
     line("P008 part (b): F_P at 1500 rev/min, 20 deg", R["FP"], "N")
+    rec("D01-F12", "partB.pistonEffortTowardShaftN", R["FP"], "N", natural(c6)["N"])
     line("P008 part (b): rod force at 1500 rev/min, 20 deg", R["FQ"], "N")
+    rec("D01-F12", "partB.rodForceCompressionN", R["FQ"], "N", natural(c6)["N"])
 
     # ---------------------------------------------------------------- cites
     header("14. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)")
@@ -898,6 +1077,7 @@ def main():
 
     section_17(T_of)
     section_18()
+    section_19()
     emit("END")
 
 
@@ -915,49 +1095,72 @@ def section_17(T_of):
     # ---- F26: D02-F5's load, driving on both strokes, through the rig (two values over 360 deg)
     c26 = preset(FLlist=[1200.0, -1200.0])
     emit("  D01-F26: the engine rig (0.8 kg, 100 rad/s, horizontal), gas load per half turn [+1200, -1200] N")
+    fx("D01-F26", "Half-turn list (D02-F5's load), the stop rule, work between two angles (5.5-F23, F24)",
+       inputs_of(c26), status="valid")
+    n26 = natural(c26)
     line("cycle span", f"{math.degrees(cycle_span(c26)):.0f} deg = {full(cycle_span(c26))} rad")
+    rec("D01-F26", "cycleSpanRad", cycle_span(c26), "rad", 1.0)
     for d in (60.0, 180.0, 240.0, 360.0):
         A = forces_at(c26, deg(d))
         B = forces_at(c26, deg(d), forces_B)
         agree("crank torque, half-turn load", "angle form / moment of the vector force", A["T"], B["T"],
               1200.0 + 0.8 * 0.04 * 1e4 * (1 + 0.04 / 0.14), 1e-12)
         line(f"  {d:g} deg: gas load F_L, piston effort F_P", f"{load_at(c26, deg(d)):+.4f} N, {A['FP']:+.6f} N")
+        rec("D01-F26", f"at{d:g}deg.gasLoadTowardShaftN", load_at(c26, deg(d)), "N", n26["N"])
+        rec("D01-F26", f"at{d:g}deg.pistonEffortTowardShaftN", A["FP"], "N", n26["N"])
         line(f"  {d:g} deg: crank torque T", f"{zero(A['T']):+.6f} N m")
+        rec("D01-F26", f"at{d:g}deg.crankTorqueNm", zero(A["T"]), "N m", n26["N m"])
     for a_d, b_d in ((0, 180), (180, 360), (0, 360), (30, 250)):
         wc, ws = work_closed(c26, deg(a_d), deg(b_d)), work_simpson(c26, deg(a_d), deg(b_d))
         agree(f"work {a_d} to {b_d} deg, half-turn load", "closed form / Simpson piecewise", wc, ws, 96.0, 1e-10)
         line(f"  work of the crank torque, {a_d} to {b_d} deg", wc, "J")
+        rec("D01-F26", f"workJ.from{a_d}to{b_d}deg", wc, "J", n26["J"])
     W26 = work_closed(c26, 0.0, 2 * math.pi)
     line("  mean torque over the cycle = work / cycle span", W26 / cycle_span(c26), "N m")
+    rec("D01-F26", "meanTorqueNm", W26 / cycle_span(c26), "N m", n26["N m"])
     line("  4 r F (both strokes driving; inertia part returns to 0)", 4 * 0.04 * 1200.0, "J")
     # ---- F27: D05-F2's four steady loads through the rig, no reciprocating mass, 720 deg
     loads = [-375.0, 2750.0, 13125.0, 625.0]
     c27 = dict(r=0.040, l=0.140, m=0.0, w=0.0, FL=0.0, beta=0, FLlist=loads)
     emit("  D01-F27: rig geometry, no reciprocating mass, at rest, gas load per half turn "
          "[-375, +2750, +13125, +625] N over 720 deg")
+    fx("D01-F27", "720 deg half-turn list (D05-F2's loads), reduction modulo 4 pi", inputs_of(c27), status="valid")
+    n27 = natural(c27)
     line("cycle span", f"{math.degrees(cycle_span(c27)):.0f} deg = {full(cycle_span(c27))} rad")
+    rec("D01-F27", "cycleSpanRad", cycle_span(c27), "rad", 1.0)
     for k in range(4):
         a, b = k * math.pi, (k + 1) * math.pi
         wc, ws = work_closed(c27, a, b), work_simpson(c27, a, b)
         agree(f"work of half turn {k + 1}", "closed form / Simpson", wc, ws, 1050.0, 1e-10)
         line(f"  work of half turn {k + 1} ({180 * k} to {180 * (k + 1)} deg)", wc, "J")
+        rec("D01-F27", f"workJ.halfTurn{k + 1}", wc, "J", n27["J"])
     Wn = work_closed(c27, 0.0, 4 * math.pi)
     line("  net work over the cycle", Wn, "J")
+    rec("D01-F27", "workJ.cycle", Wn, "J", n27["J"])
     line("  mean torque over the cycle", Wn / cycle_span(c27), "N m")
+    rec("D01-F27", "meanTorqueNm", Wn / cycle_span(c27), "N m", n27["N m"])
     tp, vp = grid_then_golden_max(lambda t: forces_at(c27, t)["T"], 0.0, 4 * math.pi, 7200)
     line("  greatest torque over the cycle", f"{vp:.6f} N m at {math.degrees(tp):.4f} deg")
+    rec("D01-F27", "greatestTorqueNm", vp, "N m", n27["N m"])
+    rec("D01-F27", "greatestTorqueAngleRad", tp, "rad", 1.0, 1e-7)
     for d in (60.0, 780.0, 0.0, 720.0, 540.0):
         A = forces_at(c27, deg(d))
         line(f"  {d:g} deg: half turn, F_L, T", f"{half_turn(c27, deg(d)) + 1}, {load_at(c27, deg(d)):+.1f} N, "
              f"{zero(A['T']):+.6f} N m")
+        rec("D01-F27", f"at{d:g}deg.halfTurn", half_turn(c27, deg(d)) + 1, "count", None)
+        rec("D01-F27", f"at{d:g}deg.gasLoadTowardShaftN", load_at(c27, deg(d)), "N", n27["N"])
+        rec("D01-F27", f"at{d:g}deg.crankTorqueNm", zero(A["T"]), "N m", n27["N m"])
     # ---- F28: work between two angles with the constant load of the rig
     c1 = preset()
     emit("  D01-F28: work between two angles, the engine rig with its constant load of 1200 N")
+    fx("D01-F28", "d01WorkBetween and d01InertiaForceAt with the constant load (5.5-F24, F28)", inputs_of(c1),
+       status="valid")
     for a_d, b_d in ((0, 60), (60, 240), (240, 60), (0, 720)):
         wc = work_closed(c1, deg(a_d), deg(b_d))
         ws = work_simpson(c1, deg(a_d), deg(b_d))
         agree(f"work {a_d} to {b_d} deg, constant load", "closed form / Simpson piecewise", wc, ws, 96.0, 1e-10)
         line(f"  work of the crank torque, {a_d} to {b_d} deg", wc if abs(wc) > 1e-12 else 0.0, "J")
+        rec("D01-F28", f"workJ.from{a_d}to{b_d}deg", wc if abs(wc) > 1e-12 else 0.0, "J", natural(c1)["J"])
     # ---- the inertia force alone (D09): no gas load and no stroke direction needed
     emit("  The inertia force alone (no gas load, no stroke direction): the rig at 30 deg")
     FI_alone = -c1["m"] * c1["w"] ** 2 * kin_A(c1["r"], c1["l"], deg(30.0))[2]
@@ -965,13 +1168,22 @@ def section_17(T_of):
     FI_vec = -forces_B(dict(c1, FL=0.0), deg(30.0))["FP"]
     agree("inertia force alone", "-m w^2 d2x/dtheta2 / vector equilibrium with no load", FI_alone, FI_vec, 320.0, 1e-12)
     line("  F_I alone; F_I of the full query", f"{FI_alone:+.6f} N; {FI_full:+.6f} N")
+    rec("D01-F28", "inertiaForceAloneAt30deg.inertiaForceAwayFromShaftN", FI_alone, "N", natural(c1)["N"])
     # ---- more refused inputs
     emit("  More inputs the model refuses (revision 0.3)")
-    line("gas load 2 000 000 N", "invalid-input: " + ", ".join(validate(preset(FL=2.0e6))))
-    line("gas load per half turn with three values", "invalid-input: " + ", ".join(validate_half_turns([1.0, 2.0, 3.0])))
-    line("gas load per half turn [+1200, -2 000 000] N", "invalid-input: " + ", ".join(validate_half_turns([1200.0, -2.0e6])))
-    line("bore 0.6 m", "invalid-input: " + ", ".join(validate_cylinder(0.6, 0.0, (0.7e6,))))
-    line("pressure 60 MPa on a 90 mm bore", "invalid-input: " + ", ".join(validate_cylinder(0.09, 0.0, (60.0e6,))))
+    for f7, label, inp, codes in (
+            ("D01-F7j", "gas load 2 000 000 N", inputs_of(preset(FL=2.0e6)), validate(preset(FL=2.0e6))),
+            ("D01-F7k", "gas load per half turn with three values", inputs_of(preset(FLlist=[1.0, 2.0, 3.0])),
+             validate_half_turns([1.0, 2.0, 3.0])),
+            ("D01-F7l", "gas load per half turn [+1200, -2 000 000] N", inputs_of(preset(FLlist=[1200.0, -2.0e6])),
+             validate_half_turns([1200.0, -2.0e6])),
+            ("D01-F7m", "bore 0.6 m", inputs_of(preset(), None, {"kind": "single-acting", "gaugePressurePa": 0.7e6,
+                                                                 "boreM": 0.6}), validate_cylinder(0.6, 0.0, (0.7e6,))),
+            ("D01-F7n", "pressure 60 MPa on a 90 mm bore",
+             inputs_of(preset(), None, {"kind": "single-acting", "gaugePressurePa": 60.0e6, "boreM": 0.09}),
+             validate_cylinder(0.09, 0.0, (60.0e6,)))):
+        line(label, "invalid-input: " + ", ".join(codes))
+        rec_status(f7, inp, "Refused input (revision 0.3): " + label, "invalid-input", codes)
     line("D01-F26 and D01-F27 loads", "valid" if not (validate_half_turns(c26["FLlist"]) or validate_half_turns(loads))
          else "INVALID")
     emit(f"  route pairs in this section that differ beyond tolerance: {len(FAILS) - fails_before}")
@@ -1014,6 +1226,81 @@ def section_18():
     line("C5: theta + phi at 30 deg (the rig)", f"{tsum(0.04, 0.14, 30.0):.4f} deg")
 
 
+def gas_force(gas, c, th):
+    """E1: the gas load toward the shaft from the gasLoad input form (for the diagnostics only)."""
+    k = gas["kind"]
+    if k == "force":
+        return gas["towardShaftN"]
+    if k == "per-half-turn":
+        return load_at(dict(c, FLlist=gas["towardShaftN"]), th)
+    A = math.pi * gas["boreM"] ** 2 / 4.0
+    if k == "single-acting":
+        return gas["gaugePressurePa"] * A
+    return gas["coverPressurePa"] * A - gas["crankSidePressurePa"] * (A - math.pi * gas["pistonRodM"] ** 2 / 4.0)
+
+
+def diagnostics_of(inp):
+    """The diagnostics of 2.6 for a valid case: D01.static-case at rest; D01.reversal-above-speed-range
+    where the reversal speed at the queried angle exists and exceeds the model's 1000 rad/s."""
+    c = dict(r=inp["crankRadiusM"], l=inp["rodLengthM"], m=inp["reciprocatingMassKg"], w=inp["crankSpeedRadS"],
+             beta=inp["strokeElevationDeg"], FL=0.0)
+    codes = []
+    if c["w"] == 0.0:
+        codes.append("D01.static-case")
+    th = inp.get("crankAngleRad")
+    if th is not None:
+        c["FL"] = gas_force(inp["gasLoad"], c, th)
+        wv, _ = reversal_A(c, th)
+        if wv is not None and wv > LIMITS["w"][1]:
+            codes.append("D01.reversal-above-speed-range")
+    return codes
+
+
+def section_19():
+    """Phase B: the run status and diagnostics of every valid fixture, from its inputs (2.6)."""
+    header("19. Phase B: status and diagnostics of each valid fixture (2.6), from its inputs")
+    for fid in sorted(FIX, key=fixture_order):
+        f = FIX[fid]
+        if f.get("status") != "valid" or "crankSpeedRadS" not in f.get("inputs", {}):
+            continue
+        codes = diagnostics_of(f["inputs"])
+        line(f"{fid}", "valid; diagnostics: " + (", ".join(codes) if codes else "none"))
+        f["diagnostics"] = codes
+        f["statusLine"] = f"d01:L{len(OUT)}"
+    c = preset()
+    wv, _ = reversal_A(c, math.radians(75.0))
+    codes = diagnostics_of(inputs_of(c, math.radians(75.0)))
+    line("D01-F25 at 75 deg: reversal speed", f"{wv:.4f} rad/s; diagnostics: " + ", ".join(codes))
+    rec("D01-F25", "at75deg.diagnostics", codes, "codes", None)
+
+
+def fixture_order(fid):
+    m = re.match(r"D01-F(\d+)(.*)", fid)
+    return (int(m.group(1)), m.group(2))
+
+
+def write_fixtures(path):
+    import json
+    doc = {
+        "topic": "D01",
+        "title": "Slider-crank forces and torque",
+        "ssotRevision": "0.3",
+        "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
+                  "source check or faculty approval",
+        "generatedBy": "reference/d01_reference.py --fixtures (pure data; do not edit by hand)",
+        "lineSource": "reference/d01_reference_output.txt; 'd01:Ln' is line n, the line that prints the value",
+        "convention": "D-xy-ccw-v1; SI; angles in rad; strokeElevationDeg an exact degree value; gas loads and the "
+                      "piston effort positive toward the shaft; the inertia force positive away from it",
+        "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale, where scale is the "
+                         "natural scale of SSOT 5.1 for the value's unit (forces F_L + |W| + m_R r w^2 (1 + r/l), "
+                         "torques that times r, work that times 2r, lengths l + r); refined angles of extremes use "
+                         "rtol 1e-7 on 1 rad. Statuses, codes and texts are exact",
+        "fixtures": [FIX[k] for k in sorted(FIX, key=fixture_order)],
+    }
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
     main()
     text = "\n".join(OUT) + "\n"
@@ -1026,4 +1313,6 @@ if __name__ == "__main__":
     if "--write" in sys.argv:
         with open(OUTFILE, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
+    if "--fixtures" in sys.argv:
+        write_fixtures(os.path.join(HERE, "..", "draft", "fixtures.json"))
     sys.exit(1 if FAILS else 0)
