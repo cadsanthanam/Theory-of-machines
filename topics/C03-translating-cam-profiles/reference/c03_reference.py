@@ -1225,6 +1225,121 @@ def block_worst():
         print("  %.2e  %s" % (WORST[label], label))
 
 
+# ---------------------------------------------------------------- revision 0.3: radius of the pitch curve
+def convex_radius(cam, th, side="after"):
+    """Radius of curvature of the pitch curve where it is convex (bulges away from O), else None.
+    Curvature, convex positive: (1 - dphi/dtheta) / |V| (closed form A)."""
+    a = cam.A(th, side)
+    nV = math.hypot(*a["V"])
+    k = (1.0 - a["dphi"]) / nV
+    return 1.0 / k if k > 1e-9 / cam.L else None
+
+
+def circle_radius_B(cam, th, h=1e-4):
+    """B1: radius of the circle through three pitch points (positions only)."""
+    p, q, r = cam.PB(th - h), cam.PB(th), cam.PB(th + h)
+    ax, ay, bx, by = q[0] - p[0], q[1] - p[1], r[0] - q[0], r[1] - q[1]
+    cross = ax * by - ay * bx
+    return math.hypot(ax, ay) * math.hypot(bx, by) * math.dist(p, r) / (2.0 * abs(cross))
+
+
+def least_convex_radius(cam, n=2000):
+    """Smallest convex pitch radius over the turn and its cam angle, with one-sided values at the breaks."""
+    best = (float("inf"), None)
+    for lo, hi in cam.pieces():
+        pts = [(lo, convex_radius(cam, lo, "after"))]
+        pts += [(lo + (hi - lo) * j / n, convex_radius(cam, lo + (hi - lo) * j / n)) for j in range(1, n)]
+        pts.append((hi, convex_radius(cam, hi, "before")))
+        for j, (t, r) in enumerate(pts):
+            if r is not None and r < best[0] - 1e-12 * cam.L:
+                best = (r, t)
+            if 0 < j < n and r is not None and pts[j - 1][1] is not None and pts[j + 1][1] is not None and \
+                    r <= pts[j - 1][1] and r < pts[j + 1][1]:
+                x0, x1 = pts[j - 1][0], pts[j + 1][0]
+                for _ in range(100):
+                    m1, m2 = x0 + (x1 - x0) / 3.0, x1 - (x1 - x0) / 3.0
+                    if convex_radius(cam, m1) < convex_radius(cam, m2):
+                        x1 = m2
+                    else:
+                        x0 = m1
+                rm = convex_radius(cam, 0.5 * (x0 + x1))
+                if rm < best[0] - 1e-12 * cam.L:
+                    best = (rm, 0.5 * (x0 + x1))
+    return best
+
+
+def block_pitch_curvature():
+    print(SEP)
+    print("11. Revision 0.3: radius of curvature of the pitch curve where convex (A: |V| / (1 - dphi); "
+          "B1: circle through three pitch points)")
+    worst = 0.0
+    cases = (("chapter preset, roller base 30, roller 10", Cam(chapter_program(), "roller", 30, 10, 0)),
+             ("C05 brief cam (return 60 SHM, dwell 120), roller base 30, roller 10",
+              Cam(Program(20, 120, 60, 60, 120, "simple-harmonic", "simple-harmonic"), "roller", 30, 10, 0)),
+             ("C03-P003 cam (offset 8 mm right), roller base 25, roller 8",
+              Cam(Program(30, 150, 30, 120, 60, "uniform-acceleration", "simple-harmonic"), "roller", 25, 8, 8)),
+             ("chapter lift and angles, cycloidal both, knife edge base 40",
+              Cam(Program(20, 120, 60, 90, 90, "cycloidal", "cycloidal"), "knife-edge", 40)))
+    for name, cam in cases:
+        r, th = least_convex_radius(cam)
+        print("  %s" % name)
+        print("    smallest convex pitch radius %s mm at %s deg; cam radius there %s mm" %
+              (g(mm(r)), g(th / DEG), g(mm(r - cam.Rr))))
+        for d in (30, 150, 180, 210, 300):
+            after = convex_radius(cam, d * DEG, "after")
+            before = convex_radius(cam, d * DEG, "before")
+            print("    %3d deg: before %s, after %s mm" % (d, "not convex" if before is None else g(mm(before)),
+                                                        "not convex" if after is None else g(mm(after))))
+        for i in range(48):
+            th_ = (i + 0.37) * TAU / 48.0
+            if min(abs(th_ - x) for x in cam.p.smooth_breaks + [0.0]) < 0.01:
+                continue
+            a = convex_radius(cam, th_)
+            if a is not None and a < 10.0 * cam.L:
+                worst = max(worst, abs(circle_radius_B(cam, th_) - a) / a)
+        for d in (30, 210):
+            a = cam.A(d * DEG)
+            nV = math.hypot(*a["V"])
+            rr = convex_radius(cam, d * DEG)
+            if rr is not None and cam.kind == "roller":
+                print("    %3d deg: sigma %s equals (1 - dphi)(radius - roller) %s mm/rad" %
+                      (d, g(mm(a["sigma"])), g(mm((1.0 - a["dphi"]) * (rr - cam.Rr)))))
+    print("  largest relative difference A against B1 at angles away from the joins: %.2e" % worst)
+    assert worst < 1e-5
+
+
+def block_profile_table():
+    print(SEP)
+    print("12. Revision 0.3: the preset roller cam at every whole degree, cam frame, mm (for C02's static "
+          "illustration and the lesson figures). Each row: first angle, then six points (x, y)")
+    cam = Cam(chapter_program(), "roller", 30, 10, 0)
+    for first in range(0, 360, 6):
+        pts = []
+        for d in range(first, first + 6):
+            x, y = cam.A(d * DEG)["profile_c"]
+            pts.append("(%.6f, %.6f)" % (mm(x) if abs(mm(x)) > 5e-7 else 0.0, mm(y) if abs(mm(y)) > 5e-7 else 0.0))
+        print("  %3d deg: %s" % (first, " ".join(pts)))
+
+
+def block_lesson_numbers():
+    """Revision 0.3: numbers named in draft/content.md that the blocks above do not print."""
+    print(SEP)
+    print("13. Numbers named in draft/content.md and not printed above (answer rule: |x - e| <= atol + 0.01 |e|)")
+    second = -4.0 * 12.0 / (math.pi / 3.0) ** 2
+    print("  C03-P008 s'' in the second half of the rise: %s mm" % g(second))
+    rows = (("C03-P102 (b) starting from 40 instead of 39.19: distance from O", math.hypot(40.0 + 10.0, 8.0),
+             math.hypot(math.sqrt(40.0 ** 2 - 8.0 ** 2) + 10.0, 8.0), 0.02),
+            ("C03-P107 (b) with the simple harmonic factor", (math.pi / 2.0) * 22.0 / (80.0 * DEG), 2.0 * 22.0 / (80.0 * DEG), 0.02),
+            ("C03-P107 (c) twice the larger side", 2.0 * 2.0 * 22.0 / (80.0 * DEG),
+             2.0 * 22.0 / (80.0 * DEG) + (math.pi / 2.0) * 22.0 / (110.0 * DEG), 0.02),
+            ("C03-P108 (a) without the displacement", 25.0 - 81.0, 25.0 + 18.0 - 81.0, 0.02),
+            ("C03-P108 (a) with the sign of s'' lost", 25.0 + 18.0 + 81.0, 25.0 + 18.0 - 81.0, 0.02))
+    for name, slip, ans, atol in rows:
+        ok = abs(slip - ans) > atol + 0.01 * abs(ans)
+        print("  %-62s slip %s, answer %s, rejected: %s" % (name, g(slip), g(ans), "yes" if ok else "NO"))
+        assert ok
+
+
 def main():
     sys.stdout.reconfigure(newline="\n")
     print("C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, angles in degrees, unless "
@@ -1239,6 +1354,9 @@ def main():
     block_invalid()
     block_worst()
     block_chapter()
+    block_pitch_curvature()
+    block_profile_table()
+    block_lesson_numbers()
 
 
 if __name__ == "__main__":
