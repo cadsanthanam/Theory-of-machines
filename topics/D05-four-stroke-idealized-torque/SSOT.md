@@ -172,7 +172,7 @@ D05 owns exactly equation set E15 of plan 4.2 and the four-stroke schedule. The 
 | Item | Content | Candidate consumers (plans) | Today |
 |---|---|---|---|
 | E15 cycle | Θ = 4π; the four strokes in order from suction at θ = 0; the stroke a given angle belongs to | D04 | No consumer exists |
-| E15 power | P = W_net N/120 = T_m ω; cycles per second N/120; the sign rule | D04 (its readouts), D06 none | — |
+| E15 power | P = W_net N/120 = T_m ω; cycles per second N/120; the sign rule | none proposed (D04 shows no power, D04 5.5-F20; D06 none) | — |
 | Four-stroke gas-load schedule | The four steady loads F_k = s_k W_k / 2r and the half turn each applies to; evaluated by D01, integrated by D02 | D04 (Explore: four-stroke cylinders with the crank shape) | Waits on D01's per-half-turn load (5.5-F2) |
 | Single-cylinder 720° torque curve | `torqueCurve`, kind `'polyline'` for triangles (nine corners, d05:L389) or the 720° engine curve; **phase reference**: the curve starts with suction at θ = 0 and the working stroke starts at 360° (d05:L387, L388) | D04: shifts it by each cylinder's firing delay and adds (plan 6.5 heading 8; D04-F2 uses the preset, ch:L345, L346 reproduced, d05:L450) | — |
 
@@ -450,6 +450,7 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F20 | **What other drafts ask of D05 (revision 0.3 search of `topics/*/SSOT.md` and the chapter plans).** Taken up: D03's offer of the flywheel helper (5.5-F10); D02 5.5-F11, the missing rule for a negative net work (5.5-F4); D04's use of the phase reference (5.5-F11). Already answered: D01 1.2 and 5.5-F22 on the 720° schedule (5.5-F2, F15); D01 2.7 listing D05 under its gas-load equation E1 (5.5-F17: not needed, so no edge is adopted). Nothing else asks anything of D05. The requests to D01 and D02 (5.5-F2, F3) stand unchanged until those topics provide them | 2.3, 2.7 |
 | 5.5-F21 | Revision 0.2 asks model tests to compare crossing angles at 1e-9 rad (5.1), but the reference prints them to 0.0001°, so its fixtures can hold them only to 8.7e-7 rad. A tighter test needs the reference to print more decimals. Left as it is, so that the committed output is unchanged | 5.1 |
 | 5.5-F22 | Revision 0.2 asked for one worked and one practice case per method (master L2) and named two methods under O3, but the cycle that does not pay (P007) had no practice case. P012 is added from F5m's values, so no reference value changed | 3.4, 5.3 |
+| 5.5-F23 | Correction (revision 0.3). The consumer table of 2.7 named D04 as a user of the power relation E15. The D04 draft has no speed input and shows no power, so no consumer of E15 is proposed | 2.7 |
 
 ## 6. Implementation and readiness
 
