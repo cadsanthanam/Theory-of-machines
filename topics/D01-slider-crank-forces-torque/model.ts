@@ -435,6 +435,19 @@ export function d01ShortFormError(params: D01Params): Outcome<{ readonly largest
   return { status: 'valid', data: { largestTorqueErrorNm: found.value, angleRad: found.angle }, diagnostics: runDiagnostics(p) };
 }
 
+/** Short-form torque less exact torque at each whole degree of the cycle: the curve whose largest size `d01ShortFormError` gives. */
+export function d01ShortFormErrorCurve(params: D01Params): Outcome<{ readonly angleRad: readonly number[]; readonly errorNm: readonly number[] }> {
+  const checked = validateD01Params(params);
+  if (!checked.ok) return { status: 'invalid-input', diagnostics: checked.diagnostics };
+  const p = checked.value, loads = halfTurnLoads(p.gasLoad), degrees = loads.length * 180;
+  const angleRad = Array.from({ length: degrees + 1 }, (_, i) => (i * Math.PI) / 180);
+  const errorNm = angleRad.map((angle) => {
+    const turned = mod(angle, loads.length * Math.PI), load = loads[mod(halfTurnOf(turned), loads.length)]!;
+    return shortFormsAt(p, load, turned).crankTorqueNm - forcesAt(p, load, turned).torque + 0;
+  });
+  return { status: 'valid', data: { angleRad, errorNm }, diagnostics: runDiagnostics(p) };
+}
+
 /** Where no speed reverses the piston effort, and the lowest speed that does where one exists. */
 function reversalOverCycle(p: D01Params, loads: readonly number[]) {
   const zero = zeroAcceleration(p.crankRadiusM * 1000, p.rodLengthM * 1000, 1)!, along = weightOf(p).along;

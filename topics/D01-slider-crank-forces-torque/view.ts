@@ -108,8 +108,24 @@ export interface ForceArrow {
   readonly label: string;
   readonly dashed: boolean;
   readonly clipped: boolean;
+  /** The symbol of the lesson for this force, and its subscript. */
+  readonly symbol: readonly [string, string];
+  /** Which way it pushes, in words. */
+  readonly way: string;
 }
-export function arrowsOf(s: Pick<Settings, 'crankMm' | 'rodMm'>, d: D01Forces): readonly ForceArrow[] {
+const SYMBOLS: Readonly<Record<ArrowKey, readonly [string, string]>> = {
+  gas: ['F', 'L'], weight: ['W', ''], inertia: ['F', 'I'], effort: ['F', 'P'], rod: ['F', 'Q'], wall: ['F', 'N'], pin: ['F', 'Q'], across: ['F', 'T'], along: ['F', 'R'],
+};
+function wayOf(key: ArrowKey, value: number, effort: number): string {
+  if (key === 'gas' || key === 'weight' || key === 'effort') return value > 0 ? 'toward the shaft' : 'away from the shaft';
+  if (key === 'inertia') return value > 0 ? 'away from the shaft' : 'toward the shaft';
+  if (key === 'rod' || key === 'pin') return value > 0 ? 'the rod pushes' : 'the rod pulls';
+  if (key === 'wall') return effort > 0 ? 'toward the crank pin’s side' : 'away from the crank pin’s side';
+  if (key === 'across') return value > 0 ? 'counter-clockwise' : 'clockwise';
+  return value > 0 ? 'toward the shaft' : 'away from the shaft';
+}
+/** The forces drawn as arrows, `perSquare` newtons to each grid square. A force that rounds to nothing is left out. */
+export function arrowsOf(s: Pick<Settings, 'crankMm' | 'rodMm'>, d: D01Forces, perSquare: number = N_PER_SQUARE): readonly ForceArrow[] {
   const { A, B } = poseOf(s, d), a = d.crankAngleRad, rod = s.rodMm, along: Vec = [(B[0] - A[0]) / rod, (B[1] - A[1]) / rod];
   const times = (k: number, [x, y]: Vec): Vec => [k * x + 0, k * y + 0];
   const list: readonly (readonly [ArrowKey, string, Vec, Vec, number, boolean])[] = [
@@ -125,25 +141,28 @@ export function arrowsOf(s: Pick<Settings, 'crankMm' | 'rodMm'>, d: D01Forces): 
   ];
   const longest = LONGEST_ARROW_SQUARES * SQUARE_MM;
   return list.filter(([, , , , value]) => Math.abs(value) >= 0.05).map(([key, name, atMm, forceN, valueN, dashed]) => {
-    const full = times(SQUARE_MM / N_PER_SQUARE, forceN), length = Math.hypot(...full), clipped = length > longest;
-    return { key, name, atMm, vecMm: clipped ? times(longest / length, full) : full, valueN, label: `${name} ${sig(Math.abs(valueN))} N`, dashed, clipped };
+    const full = times(SQUARE_MM / perSquare, forceN), length = Math.hypot(...full), clipped = length > longest;
+    return { key, name, atMm, vecMm: clipped ? times(longest / length, full) : full, valueN, label: `${name} ${sig(Math.abs(valueN))} N`, dashed, clipped, symbol: SYMBOLS[key], way: wayOf(key, valueN, d.pistonEffortTowardShaftN) };
   });
 }
-/** A stage that holds the engine at every crank angle and the longest arrow, turned with the engine. */
+/** A stage that holds the engine at every crank angle and the longest arrow along the stroke, turned with the engine. */
 export function stageOf(s: Settings): { x: number; y: number; width: number; height: number } {
-  const reach = LONGEST_ARROW_SQUARES * SQUARE_MM, corners: Vec[] = [];
-  for (const x of [-(s.crankMm + reach), s.crankMm + s.rodMm + reach]) for (const y of [-(s.crankMm + reach), s.crankMm + reach]) corners.push(turn([x, y], s.betaDeg));
+  // Across the stroke the arrows are short (the side thrust and the slant of the rod), so less room is left there than along it.
+  const reach = LONGEST_ARROW_SQUARES * SQUARE_MM, across = s.crankMm + 3 * SQUARE_MM, corners: Vec[] = [];
+  for (const x of [-(s.crankMm + reach), s.crankMm + s.rodMm + reach]) for (const y of [-across, across]) corners.push(turn([x, y], s.betaDeg));
   const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]), x = Math.min(...xs), y = Math.min(...ys);
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
 }
 
 // ---- Numbers beside the drawing.
 export type Rows = readonly (readonly [string, string])[];
+/** A readout: a force or torque within half a hundredth of nothing is printed as 0, not as the last digits of a rounding. */
+const shown = (x: number): string => (Math.abs(x) < 0.005 ? '0' : sig(x));
 export const readouts = (d: D01Forces): Rows => [
-  ['Piston effort, toward the shaft positive', sig(d.pistonEffortTowardShaftN) + ' N'],
-  ['Rod force, compression positive', sig(d.rodForceCompressionN) + ' N'],
-  ['Side thrust on the piston', sig(d.wallForceOnPistonYN) + ' N'],
-  ['Crank torque, counter-clockwise positive', sig(d.crankTorqueNm) + ' N·m'],
+  ['Piston effort, toward the shaft positive', shown(d.pistonEffortTowardShaftN) + ' N'],
+  ['Rod force, compression positive', shown(d.rodForceCompressionN) + ' N'],
+  ['Side thrust on the piston', shown(d.wallForceOnPistonYN) + ' N'],
+  ['Crank torque, counter-clockwise positive', shown(d.crankTorqueNm) + ' N·m'],
 ];
 export const twoWays = (s: Settings, d: D01Forces): Rows => [
   ['Crank-pin effort × crank radius', `${sig(d.crankPinEffortN)} N × ${fig(s.crankMm / 1000, 3)} m = ${sig(d.crankTorqueNm)} N·m`],
@@ -204,20 +223,21 @@ export const STOPS = [[0, 'extended stop'], [180, 'folded stop'], [360, 'extende
 export interface PlotData { readonly series: readonly Series[]; readonly limit: number; readonly bands: readonly Band[]; readonly unit: string; readonly title: string }
 /** Crank torque over a turn: the present curve, the gas load alone (crank at rest) and, when asked, the short form. */
 export function torquePlot(s: Settings, rows: readonly CurveRow[], activity: Activity, short: boolean): PlotData {
-  const torque = rows.map((r) => r.torque), alone = runOf({ ...s, speedRadS: 0 }).torqueCurve.torqueNm;
+  const torque = rows.map((r) => r.torque);
+  // At rest the torque is the gas load's own (with the weight), so a second line would only lie on the first.
   const series: Series[] = [
     { key: 'torque', name: 'Crank torque', values: torque, line: 'solid' },
-    { key: 'alone', name: 'Gas load alone (crank at rest)', values: alone, line: 'faint' },
     ...(short ? [{ key: 'short', name: 'Short form, approximate', values: rows.map((r) => r.short), line: 'dashed' } as const] : []),
+    ...(s.speedRadS === 0 ? [] : [{ key: 'alone', name: 'Gas load alone (crank at rest)', values: runOf({ ...s, speedRadS: 0 }).torqueCurve.torqueNm, line: 'faint' } as const]),
   ];
   return { series, limit: niceLimit(series.flatMap((x) => x.values), TORQUE_AXIS[activity]), bands: bandsOf(torque), unit: 'N·m', title: 'Crank torque against crank angle' };
 }
 export function forcePlot(rows: readonly CurveRow[]): PlotData {
   const series: Series[] = [
     { key: 'effort', name: 'Piston effort, on the rod', values: rows.map((r) => r.effort), line: 'solid' },
+    { key: 'inertia', name: 'Inertia force, on the piston', values: rows.map((r) => r.inertia), line: 'dashed' },
     { key: 'rod', name: 'Rod force, on the piston and the crank pin', values: rows.map((r) => r.rod), line: 'faint' },
     { key: 'side', name: 'Side thrust, on the piston', values: rows.map((r) => r.side), line: 'solid' },
-    { key: 'inertia', name: 'Inertia force, on the piston', values: rows.map((r) => r.inertia), line: 'dashed' },
   ];
   return { series, limit: niceLimit(series.flatMap((x) => x.values), 500), bands: [], unit: 'N', title: 'Forces against crank angle' };
 }
@@ -243,4 +263,16 @@ export function observation(activity: Activity, s: Settings): string {
   const error = d01ShortFormError(paramsOf(s));
   if (error.status !== 'valid') throw new Error('D01 view: no short-form error');
   return `With the cylinder above the shaft the reversal speed rises to ${speedAt(90)} rad/s; below, it falls to ${speedAt(-90)} rad/s. The approximate torque is never more than ${fig(error.data!.largestTorqueErrorNm, 2)} N·m from the exact one here.`;
+}
+
+// ---- Words for a reader who cannot see the drawing or the plot.
+export const forceLine = (a: ForceArrow): string => `${a.label}, ${a.way}${a.clipped ? ' (arrow cut short)' : ''}`;
+export function engineText(s: Settings, d: D01Forces, arrows: readonly ForceArrow[]): string {
+  const stands = s.betaDeg === 0 ? 'Horizontal engine' : s.betaDeg > 0 ? 'Upright engine, cylinder above the shaft,' : 'Upright engine, cylinder below the shaft,';
+  return `${stands} with the crank at ${fig(d.crankAngleRad / DEG, 0)}° from the extended stop. ${arrows.length ? 'Forces: ' + arrows.map(forceLine).join('; ') + '.' : 'No force acts.'}`;
+}
+/** Where a torque curve drives and resists, and its value at the cursor. */
+export function torqueSummary(values: readonly number[], deg: number): string {
+  const spans = bandsOf(values).map((b) => `${b.kind} from ${b.from}° to ${b.to}°`).join(', ');
+  return `Crank torque in newton metres against crank angle over one turn: ${spans || 'zero all the way round'}. At ${deg}° it is ${sig(values[deg] ?? 0)} N·m.`;
 }

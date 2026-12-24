@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import { DEG } from '../../../src/shared/learning/authoring';
 import {
-  CONTROLS, CURSOR, PRESETS, RIG, SPEED_STEPS, TABLE_HEAD, arrowsOf, bandsOf, curveOf, decimalsFor, effortAgainstSpeed, fig, forcePlot, forcesOf, niceLimit, observation, paramsOf, poseOf, read,
-  readouts, reversalText, sig, stageOf, stateSentence, tableRows, textsOf, torquePlot, turn, twoWays,
+  CONTROLS, CURSOR, PRESETS, RIG, SPEED_STEPS, TABLE_HEAD, arrowsOf, bandsOf, curveOf, decimalsFor, effortAgainstSpeed, engineText, fig, forcePlot, forcesOf, niceLimit, observation, paramsOf, poseOf, read,
+  readouts, reversalText, sig, stageOf, stateSentence, tableRows, textsOf, torquePlot, torqueSummary, turn, twoWays,
 } from '../view';
 
 type Fixture = { id: string; expected: Record<string, { value: unknown }> };
@@ -99,7 +99,9 @@ describe('the curves and the table', () => {
   it('gives the torque plot with the gas load alone, the short form on request and the driving bands', () => {
     const plot = torquePlot(RIG, rows, 2, false), short = torquePlot(RIG, rows, 3, true);
     expect(plot.series.map((s) => s.key)).toEqual(['torque', 'alone']);
-    expect(short.series.map((s) => [s.key, s.line])).toEqual([['torque', 'solid'], ['alone', 'faint'], ['short', 'dashed']]);
+    expect(short.series.map((s) => [s.key, s.line])).toEqual([['torque', 'solid'], ['short', 'dashed'], ['alone', 'faint']]);
+    const rest = { ...RIG, speedRadS: 0 };
+    expect(torquePlot(rest, curveOf(rest), 1, false).series.map((s) => s.key)).toEqual(['torque']);
     expect(plot.series[1]!.values[75]).toBeCloseTo(value('F23', 'atRest.greatestTorqueNm'), 2);
     expect([plot.limit, torquePlot({ ...RIG, speedRadS: 0 }, curveOf({ ...RIG, speedRadS: 0 }), 1, false).limit]).toEqual([120, 60]);
     expect(plot.bands).toEqual([{ from: 0, to: 180, kind: 'driving' }, { from: 180, to: 360, kind: 'resisting' }]);
@@ -108,11 +110,21 @@ describe('the curves and the table', () => {
     expect(niceLimit([700], 500)).toBe(800);
   });
   it('gives the force plot and the effort against speed', () => {
-    expect(forcePlot(rows).series.map((s) => s.key)).toEqual(['effort', 'rod', 'side', 'inertia']);
+    expect(forcePlot(rows).series.map((s) => s.key)).toEqual(['effort', 'inertia', 'rod', 'side']);
     expect(forcePlot(rows).limit).toBeGreaterThanOrEqual(value('F24', 'largestRodForceN'));
     const curve = effortAgainstSpeed(RIG, 0, [0, value('F5a', 'reversalSpeedRadS')]);
     expect(curve[0]).toEqual([0, 1200]);
     expect(curve[1]![1]).toBeCloseTo(0, 6);
+  });
+});
+
+describe('words for the drawing and the plot', () => {
+  it('names each force with its body, its value and its way', () => {
+    const d = forcesOf(at30), arrows = arrowsOf(at30, d), by = Object.fromEntries(arrows.map((a) => [a.key, a]));
+    expect([by.gas!.way, by.inertia!.way, by.wall!.way, by.across!.way, by.along!.way]).toEqual(['toward the shaft', 'away from the shaft', 'toward the crank pin’s side', 'counter-clockwise', 'toward the shaft']);
+    expect(engineText(at30, d, arrows)).toContain('Gas load on piston 1200 N, toward the shaft');
+    expect(arrowsOf(at30, d, 2000).find((a) => a.key === 'gas')!.vecMm[0]).toBeCloseTo(-15, 9);
+    expect(torqueSummary(curveOf(RIG).map((r) => r.torque), 30)).toBe('Crank torque in newton metres against crank angle over one turn: driving from 0° to 180°, resisting from 180° to 360°. At 30° it is 21.88 N·m.');
   });
 });
 

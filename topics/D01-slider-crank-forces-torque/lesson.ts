@@ -207,11 +207,12 @@ export const FIGURES: Readonly<Record<string, { readonly title: string; readonly
 };
 
 // ---- The words of the three activities. What the learner should see is worded from the model in view.ts (observation).
-export interface ActivityText { readonly title: string; readonly mode: 'Guided' | 'Explore'; readonly start: string; readonly predict: string; readonly act: string; readonly lookFor: string; readonly why: string; readonly more: string }
+export interface ActivityText { readonly title: string; readonly mode: 'Guided' | 'Explore'; readonly start: string; readonly predict: string; /** The answers offered for the prediction; none is marked. */ readonly options: readonly string[]; readonly act: string; readonly lookFor: string; readonly why: string; readonly more: string }
 export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   1: { title: 'Where the torque comes from', mode: 'Guided',
     start: `The crank of the engine rig is stopped. The gas load of ${gas} N stays on. You turn the crank by hand.`,
     predict: 'At which crank angle will the same push give the most torque: 45°, about 75°, 90° or 135°?',
+    options: ['45°', 'About 75°', '90°', '135°'],
     act: 'Move the crank angle slowly from one end of the stroke to the other.',
     lookFor: 'The torque readout, how far the piston moves as you turn the crank a little, and the two parts of the rod’s push on the crank pin.',
     why: 'At rest the piston effort equals the gas load, so the torque is the gas load times the torque arm, and the torque arm is longest near 75°. Only the part of the rod’s push across the crank turns the shaft.',
@@ -219,6 +220,7 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   2: { title: 'What the piston’s mass takes away', mode: 'Guided',
     start: 'The crank of the engine rig is at the extended end, where the crank and rod lie in one line.',
     predict: 'The crank now turns fast. At the extended end, will the push on the crank pin be more than, equal to or less than the gas load? Then: find the speed at which the rod stops pushing.',
+    options: ['More than the gas load', 'Equal to the gas load', 'Less than the gas load'],
     act: 'Set the speed to 0, then raise it in steps to 200 rad/s. Then move the speed freely until the piston effort reads zero.',
     lookFor: 'The piston effort at the extended end, and the dashed inertia arrow.',
     why: 'At the extended end the piston accelerates toward the shaft, so its inertia force points away from the shaft and grows with ω².',
@@ -226,6 +228,7 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   3: { title: 'Stand the engine upright, and try the short form', mode: 'Explore',
     start: 'The engine rig lies horizontal.',
     predict: 'With the cylinder above the shaft, will the reversal speed be higher or lower?',
+    options: ['Higher', 'Lower'],
     act: 'Choose “cylinder above” and read the reversal speed at the extended end; choose “cylinder below” and read it again. Then switch on the approximate curve.',
     lookFor: 'The reversal speed, and the gap between the exact and the dashed approximate torque curves.',
     why: 'Above the shaft the weight adds to the gas load, so more inertia is needed to cancel it. The short form leaves out small terms that shrink as the rod gets longer compared with the crank.',

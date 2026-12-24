@@ -293,3 +293,20 @@ describe('input rules no fixture covers', () => {
     expect(model.d01InertiaForceAt(RIG, 1)).toMatchObject({ status: 'invalid-input', diagnostics: [{ code: 'D01.unknown-field' }] });
   });
 });
+
+describe('the short-form error over a turn', () => {
+  const curve = data<{ angleRad: readonly number[]; errorNm: readonly number[] }>(model.d01ShortFormErrorCurve(RIG));
+  const want = (id: string, key: string) => fixtures.find((c) => c.id === 'D01-' + id)!.expected![key]!.value as number;
+
+  it('is the short-form torque less the exact torque of the reference', () => {
+    expect(curve.errorNm).toHaveLength(361);
+    for (const [id, angle] of [['F1-000', 0], ['F1-030', 30], ['F1-060', 60], ['F1-090', 90], ['F1-120', 120], ['F1-150', 150], ['F1-180', 180]] as const)
+      expect(curve.errorNm[angle], id).toBeCloseTo(want(id, 'approxTwoHarmonic.crankTorqueNm') - want(id, 'crankTorqueNm'), 8);
+  });
+  it('nowhere exceeds the largest error of the reference, and comes close to it', () => {
+    const top = Math.max(...curve.errorNm.map(Math.abs)), limit = want('F2', 'rig.largestTorqueErrorNm');
+    expect(top).toBeLessThanOrEqual(limit + 1e-9);
+    expect(top).toBeGreaterThan(0.999 * limit);
+    expect(model.d01ShortFormErrorCurve({ ...RIG, rodLengthM: 0.03 }).status).toBe('invalid-input');
+  });
+});
