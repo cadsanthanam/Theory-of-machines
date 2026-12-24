@@ -445,4 +445,38 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   P107 slip: smallest inertia from the whole energy          +3.3953054526271 kg m2
 
   route pairs that differ beyond tolerance in sections 14 to 19: 0
+
+================================================================================================
+20. Lesson manuscript: inputs in SI and intermediate values
+================================================================================================
+  P001: d, t in m; tau in Pa                                 0.020, 0.012; 300000000
+  P001: sheared area pi d t                                  0.000753982 m2 = 753.982 mm2
+  P001: largest force                                        226.195 kN = 226194.671 N
+  P002: d, t in m; tau in Pa                                 0.025, 0.010; 350000000
+  P002: sheared area pi d t                                  0.000785398 m2 = 785.398 mm2
+  P002: largest force                                        274.889 kN = 274889.357 N
+  P101: d, t in m; tau in Pa                                 0.016, 0.008; 400000000
+  P101: sheared area pi d t                                  0.000402124 m2 = 402.124 mm2
+  P101: largest force                                        160.850 kN = 160849.544 N
+  power during the punch, E / punch time                     11309.734 W
+  C3 and C4 quick checks: 600 J / 2 s; 1000 J less 10 %      300 W; 1200; 100 J; 900 J
+  C5 quick check: 27 deg / 360 deg                           0.075
+  P006: twice the stroke 80 mm                               160 mm
+  P006: w and w^2 at 300 rev/min                             31.415927 rad/s; 986.960440
+  P006: C_s for 8 % in total                                 +0.08
+  P007: w^2 at 240 and 216 rev/min, difference               631.654682, 511.640292, 120.014390
+  P008: w at 285 rev/min; w^2 at 300 and 285; difference     29.845130; 986.960440, 890.731797, 96.228643
+  P008 slip: 3000 J x 30                                     90000 W
+  P009: w^2 before and after the rivet                       1122.941656, 706.941656
+  P010: motor during the rivet; w^2 before and after; E      750 J; 986.960440, 561.960440; 5000 J
+  P012: punch torque, motor torque, net                      233.333, 14.583, 218.750 N m
+  P102: cycle time 60 / 45                                   1.333333 s
+  P103: motor / flywheel                                     144 J / 1656 J; share 0.08
+  P104: w, w^2, w^2 x 0.05                                   26.179939, 685.389195, 34.269460
+  P106: E; w, w^2 before; w^2 after                          6000 J; 29.321531, 859.752206, 466.152206
+  P108: energy per hole                                      2000 J
+  answer rule, absolute parts: kN, J, W, kg m2, rev/min, deg, s, share, count0.05, 0.5, 0.5, 0.005, 0.05, 0.05, 0.005, 0.0005, 0.5
+  the two motor choices with the Experiment's flywheel, I = 16 kg m2
+  holes a 500 W motor punches from the starting speed        +17
+  1000 W motor: full again at; idle time; cycle time         2198.612 deg; 0.613 s; 1.970 s
 END

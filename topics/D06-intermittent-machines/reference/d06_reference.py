@@ -395,6 +395,58 @@ def revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12):
 
     emit("")
     emit(f"  route pairs that differ beyond tolerance in sections 14 to 19: {len(FAILS) - before}")
+    lesson_numbers(Eh, pr, I1, wm, E9)
+
+
+def lesson_numbers(Eh, pr, I1, wm, E9):
+    """Section 20: inputs in SI and intermediate values that the lesson manuscript shows."""
+    header("20. Lesson manuscript: inputs in SI and intermediate values")
+    for tag, d, t, tau in (("P001", 0.020, 0.012, 300e6), ("P002", 0.025, 0.010, 350e6), ("P101", 0.016, 0.008, 400e6)):
+        area = math.pi * d * t
+        line(f"{tag}: d, t in m; tau in Pa", f"{d:.3f}, {t:.3f}; {tau:.0f}")
+        line(f"{tag}: sheared area pi d t", f"{area:.9f} m2 = {area * 1e6:.3f} mm2")
+        line(f"{tag}: largest force", f"{tau * area / 1000:.3f} kN = {tau * area:.3f} N")
+    line("power during the punch, E / punch time", f"{Eh / 0.12:.3f} W")
+    line("C3 and C4 quick checks: 600 J / 2 s; 1000 J less 10 %", f"{600 / 2:.0f} W; {600 * 2:.0f}; {1000 * 0.1:.0f} J; {1000 * 0.9:.0f} J")
+    line("C5 quick check: 27 deg / 360 deg", f"{27 / 360:.3f}")
+    line("P006: twice the stroke 80 mm", f"{2 * 80:.0f} mm")
+    line("P006: w and w^2 at 300 rev/min", f"{300 * RPM:.6f} rad/s; {(300 * RPM) ** 2:.6f}")
+    line("P006: C_s for 8 % in total", 0.08)
+    line("P007: w^2 at 240 and 216 rev/min, difference",
+         f"{(240 * RPM) ** 2:.6f}, {(216 * RPM) ** 2:.6f}, {(240 * RPM) ** 2 - (216 * RPM) ** 2:.6f}")
+    line("P008: w at 285 rev/min; w^2 at 300 and 285; difference",
+         f"{285 * RPM:.6f}; {(300 * RPM) ** 2:.6f}, {(285 * RPM) ** 2:.6f}, {(300 * RPM) ** 2 - (285 * RPM) ** 2:.6f}")
+    line("P008 slip: 3000 J x 30", f"{3000 * 30:.0f} W")
+    w5 = 320 * RPM
+    line("P009: w^2 before and after the rivet", f"{w5 ** 2:.6f}, {w5 ** 2 - 2 * 6240 / 30:.6f}")
+    line("P010: motor during the rivet; w^2 before and after; E",
+         f"{1500 * 0.5:.0f} J; {(300 * RPM) ** 2:.6f}, {(300 * RPM) ** 2 - 2 * 4250 / 20:.6f}; {5000:.0f} J")
+    f6 = 0.010 / (2 * 0.080)
+    p = press(E9, f6, 3.0, 15.0)
+    line("P012: punch torque, motor torque, net", f"{p['Tp']:.3f}, {p['Tm']:.3f}, {p['Tp'] - p['Tm']:.3f} N m")
+    line("P102: cycle time 60 / 45", f"{60 / 45:.6f} s")
+    line("P103: motor / flywheel", f"{1800 * 0.08:.0f} J / {1800 * 0.92:.0f} J; share {0.08}")
+    w = 250 * RPM
+    line("P104: w, w^2, w^2 x 0.05", f"{w:.6f}, {w * w:.6f}, {w * w * 0.05:.6f}")
+    w = 280 * RPM
+    line("P106: E; w, w^2 before; w^2 after", f"{6000:.0f} J; {w:.6f}, {w * w:.6f}, {w * w - 2 * 4920 / 25:.6f}")
+    line("P108: energy per hole", f"{2000:.0f} J")
+    line("answer rule, absolute parts: kN, J, W, kg m2, rev/min, deg, s, share, count",
+         f"{0.05}, {0.5}, {0.5}, {0.005}, {0.05}, {0.05}, {0.005}, {0.0005}, {0.5}")
+
+    emit("  the two motor choices with the Experiment's flywheel, I = 16 kg m2")
+    tc, I = 2.0, 16.0
+    _, a16, _ = band(pr["dE"], I, wm)
+    T = 500.0 * tc / pr["span"]
+    k = 0
+    while 0.5 * I * a16 * a16 - k * (Eh - T * pr["span"]) > Eh - T * pr["thp"]:
+        k += 1
+    line("holes a 500 W motor punches from the starting speed", k)
+    T = 1000.0 * tc / pr["span"]
+    _, a, b = band(Eh - T * pr["thp"], I, wm)
+    idle = (pr["span"] - Eh / T) / a
+    cyc = 2 * (Eh / T) / (a + b) + idle
+    line("1000 W motor: full again at; idle time; cycle time", f"{Eh / T / DEG:.3f} deg; {idle:.3f} s; {cyc:.3f} s")
 
 
 def main():
