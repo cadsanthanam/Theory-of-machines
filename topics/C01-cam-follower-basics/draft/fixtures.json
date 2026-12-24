@@ -1,0 +1,1404 @@
+{
+ "topicId": "C01",
+ "modelId": "c01-disc-cam",
+ "ssotRevision": "0.3",
+ "units": "SI: m and rad",
+ "generator": "topics/C01-cam-follower-basics/reference/make_fixtures.py",
+ "reference": "topics/C01-cam-follower-basics/reference/c01_reference_output.txt",
+ "note": "Expected values from the closed forms of c01_reference.py (method A); a source entry 'c01 Lnn' is the output line holding the printed value, 'ch04 Lnn' the chapter output line cited by the SSOT.",
+ "fixtures": [
+  {
+   "id": "C01-F0",
+   "purpose": "starter hand-check: prime radius at zero lift",
+   "inputs": {
+    "baseRadius": 0.03,
+    "Rr": 0.005,
+    "e": 0.0
+   },
+   "expected": {
+    "primeRadius": 0.035
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L4",
+    "c01 L5",
+    "c01 L6"
+   ]
+  },
+  {
+   "id": "C01-F1",
+   "purpose": "circle relations of the preset",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "Rr": 0.01
+   },
+   "expected": {
+    "baseRadius": 0.03,
+    "lowestHeight": 0.04,
+    "highestHeight": 0.060000000000000005,
+    "lift": 0.020000000000000004,
+    "primeRadius": 0.04,
+    "lowestAngle": 0.0,
+    "highestAngle": 3.141592653589793,
+    "riseAngle": 3.141592653589793,
+    "returnAngle": 3.141592653589793,
+    "pitchCurve": {
+     "centreCamFrame": [
+      0.0,
+      -0.01
+     ],
+     "radius": 0.05
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L63",
+    "ch04 L64",
+    "c01 L9",
+    "c01 L10"
+   ]
+  },
+  {
+   "id": "C01-F2",
+   "purpose": "in-line displacement of the three tips",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "RrRoller": 0.01
+   },
+   "query": {
+    "thetaDeg": [
+     0,
+     30,
+     60,
+     90,
+     120,
+     150,
+     180
+    ]
+   },
+   "expected": {
+    "displacement": {
+     "knife": {
+      "0": 0.0,
+      "30": 0.0010260156281244742,
+      "60": 0.004051248379533273,
+      "90": 0.00872983346207417,
+      "120": 0.014051248379533275,
+      "150": 0.018346523703813247,
+      "180": 0.020000000000000004
+     },
+     "roller": {
+      "0": 0.0,
+      "30": 0.0010891178174866137,
+      "60": 0.00424428900898053,
+      "90": 0.00898979485566357,
+      "120": 0.014244289008980525,
+      "150": 0.018409625893175387,
+      "180": 0.020000000000000004
+     },
+     "flat": {
+      "0": 0.0,
+      "30": 0.0013397459621556154,
+      "60": 0.0050000000000000044,
+      "90": 0.010000000000000002,
+      "120": 0.015,
+      "150": 0.01866025403784439,
+      "180": 0.020000000000000004
+     }
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L66 to L73",
+    "c01 L19"
+   ]
+  },
+  {
+   "id": "C01-F3",
+   "purpose": "mirror symmetry s(360 - theta) = s(theta), in line",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "RrRoller": 0.01
+   },
+   "query": {
+    "thetaDeg": "0 to 360 every 5"
+   },
+   "expected": {
+    "property": "s(2*pi - theta) == s(theta) for knife, roller and flat face",
+    "largestDifference_mm": 6.94e-15
+   },
+   "tolerance": {
+    "absolute_m": 1e-12
+   },
+   "source": [
+    "c01 L31"
+   ]
+  },
+  {
+   "id": "C01-F4",
+   "purpose": "largest gaps between tips, in line",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "RrRoller": 0.01
+   },
+   "expected": {
+    "flatMinusKnife": 0.001270166537925832,
+    "flatMinusRoller": 0.0010102051443364318,
+    "atThetaDeg": 90.0
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L80",
+    "ch04 L81",
+    "c01 L34"
+   ]
+  },
+  {
+   "id": "C01-F5",
+   "purpose": "order knife <= roller <= flat face",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "RrRoller": 0.01
+   },
+   "query": {
+    "thetaDeg": "0 to 360 every 5"
+   },
+   "expected": {
+    "property": "s_knife <= s_roller <= s_flat at every angle"
+   },
+   "tolerance": {
+    "absolute_m": 1e-12
+   },
+   "source": [
+    "c01 L30"
+   ]
+  },
+  {
+   "id": "C01-F6",
+   "purpose": "roller on R equals knife edge on R + Rr",
+   "inputs": {
+    "roller": {
+     "tip": "roller",
+     "R": 0.04,
+     "q": 0.01,
+     "e": 0.0,
+     "Rr": 0.01
+    },
+    "knife": {
+     "tip": "knife",
+     "R": 0.05,
+     "q": 0.01,
+     "e": 0.0
+    }
+   },
+   "expected": {
+    "property": "equal heights at every angle",
+    "largestDifference_mm_methodB": 1.88e-08
+   },
+   "tolerance": {
+    "absolute_m": 1e-12
+   },
+   "source": [
+    "c01 L29"
+   ]
+  },
+  {
+   "id": "C01-F7",
+   "purpose": "pitch curve does not depend on the line",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "Rr": 0.01,
+    "e": [
+     0.0,
+     0.01,
+     -0.01
+    ]
+   },
+   "expected": {
+    "pitchCurve": {
+     "centreCamFrame": [
+      0.0,
+      -0.01
+     ],
+     "radius": 0.05
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L10",
+    "c01 L11",
+    "c01 L12"
+   ]
+  },
+  {
+   "id": "C01-F8",
+   "purpose": "offset line 10 mm right, three tips",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.01,
+    "RrRoller": 0.01
+   },
+   "expected": {
+    "knife": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.0282842712474619,
+     "highestHeight": 0.04898979485566357,
+     "lift": 0.02070552360820167,
+     "primeRadius": 0.03,
+     "lowestAngle": 5.943348397725464,
+     "highestAngle": 2.9402347327994627,
+     "riseAngle": 3.2800716422535845,
+     "returnAngle": 3.0031136649260017
+    },
+    "roller": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.03872983346207417,
+     "highestHeight": 0.05916079783099617,
+     "lift": 0.020430964368922,
+     "primeRadius": 0.04,
+     "lowestAngle": 6.030505052037507,
+     "highestAngle": 2.974144574370104,
+     "riseAngle": 3.2268248295121826,
+     "returnAngle": 3.0563604776674036
+    },
+    "flat": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.03,
+     "highestHeight": 0.05,
+     "lift": 0.020000000000000004,
+     "lowestAngle": 0.0,
+     "highestAngle": 3.141592653589793,
+     "riseAngle": 3.141592653589793,
+     "returnAngle": 3.141592653589793
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L83 to L85",
+    "c01 L40",
+    "c01 L41",
+    "c01 L42"
+   ]
+  },
+  {
+   "id": "C01-F9",
+   "purpose": "offset mirror: line 10 mm left",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": -0.01,
+    "RrRoller": 0.01
+   },
+   "expected": {
+    "knife": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.0282842712474619,
+     "highestHeight": 0.04898979485566357,
+     "lift": 0.02070552360820167,
+     "primeRadius": 0.03,
+     "lowestAngle": 0.3398369094541219,
+     "highestAngle": 3.3429505743801236,
+     "riseAngle": 3.0031136649260017,
+     "returnAngle": 3.2800716422535845
+    },
+    "roller": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.03872983346207417,
+     "highestHeight": 0.05916079783099617,
+     "lift": 0.020430964368922,
+     "primeRadius": 0.04,
+     "lowestAngle": 0.25268025514207865,
+     "highestAngle": 3.3090407328094824,
+     "riseAngle": 3.0563604776674036,
+     "returnAngle": 3.2268248295121826
+    },
+    "flat": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.03,
+     "highestHeight": 0.05,
+     "lift": 0.020000000000000004,
+     "lowestAngle": 0.0,
+     "highestAngle": 3.141592653589793,
+     "riseAngle": 3.141592653589793,
+     "returnAngle": 3.141592653589793
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L43",
+    "c01 L44",
+    "c01 L46",
+    "c01 L47"
+   ]
+  },
+  {
+   "id": "C01-F10",
+   "purpose": "with an offset the follower is not lowest at theta = 0",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.01,
+    "RrRoller": 0.01
+   },
+   "query": {
+    "thetaDeg": 0
+   },
+   "expected": {
+    "displacementAtZero": {
+     "knife": 0.0004455622146122655,
+     "roller": 0.0002599613935894002,
+     "flat": 0.0
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L49",
+    "c01 L50",
+    "c01 L51"
+   ]
+  },
+  {
+   "id": "C01-F11",
+   "purpose": "gap between pitch circle and disc along lines from O",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "Rr": 0.01
+   },
+   "expected": {
+    "smallestAlongRay": 0.01,
+    "largestAlongRay": 0.010259961393589402,
+    "squareToCircles": 0.01
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L54",
+    "c01 L55",
+    "c01 L56"
+   ]
+  },
+  {
+   "id": "C01-F12",
+   "purpose": "touching points for the drawing",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "RrRoller": 0.01
+   },
+   "expected": {
+    "e+0_theta30": {
+     "flatX": 0.004999999999999999,
+     "flatFromLine": 0.004999999999999999,
+     "rollerContact": [
+      0.001,
+      0.03113924344642041
+     ]
+    },
+    "e+0_theta90": {
+     "flatX": 0.01,
+     "flatFromLine": 0.01,
+     "rollerContact": [
+      0.002,
+      0.03919183588453085
+     ]
+    },
+    "e+0_theta150": {
+     "flatX": 0.004999999999999999,
+     "flatFromLine": 0.004999999999999999,
+     "rollerContact": [
+      0.001,
+      0.048459751522109185
+     ]
+    },
+    "e+0_theta270": {
+     "flatX": -0.01,
+     "flatFromLine": -0.01,
+     "rollerContact": [
+      -0.002,
+      0.03919183588453085
+     ]
+    },
+    "e+10_theta30": {
+     "flatX": 0.004999999999999999,
+     "flatFromLine": -0.005000000000000001,
+     "rollerContact": [
+      0.009,
+      0.03113924344642041
+     ]
+    },
+    "e+10_theta90": {
+     "flatX": 0.01,
+     "flatFromLine": 0.0,
+     "rollerContact": [
+      0.01,
+      0.04
+     ]
+    },
+    "e+10_theta150": {
+     "flatX": 0.004999999999999999,
+     "flatFromLine": -0.005000000000000001,
+     "rollerContact": [
+      0.009,
+      0.048459751522109185
+     ]
+    },
+    "e+10_theta270": {
+     "flatX": -0.01,
+     "flatFromLine": -0.02,
+     "rollerContact": [
+      0.006,
+      0.036660605559646724
+     ]
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L59",
+    "c01 L66",
+    "c01 L68"
+   ]
+  },
+  {
+   "id": "C01-F13",
+   "purpose": "a larger roller moves more like a flat face (evidence only; outside the domain)",
+   "inputs": {
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0
+   },
+   "query": {
+    "thetaDeg": 90
+   },
+   "expected": {
+    "flatAheadAt90": {
+     "10": 0.0010102051443364318,
+     "100": 0.00035759956231059403,
+     "1000": 4.8078034373670586e-05,
+     "10000": 4.980080916754115e-06
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L34",
+    "c01 L37"
+   ]
+  },
+  {
+   "id": "C01-F14",
+   "purpose": "periodic seam",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "Rr": 0.01
+   },
+   "expected": {
+    "heightAt0MinusHeightAt2pi": 0.0
+   },
+   "tolerance": {
+    "absolute_m": 1e-15
+   },
+   "source": [
+    "c01 L32"
+   ]
+  },
+  {
+   "id": "C01-F15",
+   "purpose": "C01-P001 worked answer",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.04,
+    "q": 0.01,
+    "e": 0.0,
+    "Rr": 0.01
+   },
+   "query": {
+    "thetaDeg": [
+     60,
+     90,
+     120
+    ]
+   },
+   "expected": {
+    "baseRadius": 0.03,
+    "lowestHeight": 0.04,
+    "highestHeight": 0.060000000000000005,
+    "lift": 0.020000000000000004,
+    "primeRadius": 0.04,
+    "lowestAngle": 0.0,
+    "highestAngle": 3.141592653589793,
+    "riseAngle": 3.141592653589793,
+    "returnAngle": 3.141592653589793,
+    "displacement": {
+     "60": 0.00424428900898053,
+     "90": 0.00898979485566357,
+     "120": 0.014244289008980525
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L87 to L90",
+    "c01 L18"
+   ]
+  },
+  {
+   "id": "C01-F16",
+   "purpose": "C01-P003 practice answer",
+   "inputs": {
+    "R": 0.06,
+    "q": 0.015,
+    "e": 0.0,
+    "RrRoller": 0.012
+   },
+   "expected": {
+    "roller": {
+     "baseRadius": 0.045,
+     "lowestHeight": 0.056999999999999995,
+     "highestHeight": 0.087,
+     "lift": 0.03,
+     "primeRadius": 0.056999999999999995,
+     "lowestAngle": 0.0,
+     "highestAngle": 3.141592653589793,
+     "riseAngle": 3.141592653589793,
+     "returnAngle": 3.141592653589793
+    },
+    "pitchCircleRadius": 0.072,
+    "knifeAt90": 0.013094750193111251,
+    "rollerAt90": 0.013420167565833016,
+    "flatAt120": 0.022499999999999992
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L91",
+    "ch04 L92",
+    "c01 L124"
+   ]
+  },
+  {
+   "id": "C01-F17",
+   "purpose": "C01-P004 practice answer",
+   "inputs": {
+    "tip": "knife",
+    "R": 0.05,
+    "q": 0.012,
+    "e": 0.015
+   },
+   "expected": {
+    "baseRadius": 0.038000000000000006,
+    "lowestHeight": 0.03491418050019219,
+    "highestHeight": 0.06015812497078013,
+    "lift": 0.02524394447058794,
+    "primeRadius": 0.038000000000000006,
+    "lowestAngle": 5.877403890325347,
+    "highestAngle": 2.897232554028536,
+    "riseAngle": 3.3030139708827764,
+    "returnAngle": 2.98017133629681,
+    "inLineLift": 0.024,
+    "flatFaceLift": 0.024
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L93 to L95",
+    "c01 L73"
+   ]
+  },
+  {
+   "id": "C01-F18",
+   "purpose": "C01-P005 worked answer",
+   "inputs": {
+    "knife": {
+     "tip": "knife",
+     "R": 0.04,
+     "q": 0.01,
+     "e": 0.01
+    },
+    "roller": {
+     "tip": "roller",
+     "R": 0.04,
+     "q": 0.01,
+     "e": 0.01,
+     "Rr": 0.01
+    }
+   },
+   "expected": {
+    "knife": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.0282842712474619,
+     "highestHeight": 0.04898979485566357,
+     "lift": 0.02070552360820167,
+     "primeRadius": 0.03,
+     "lowestAngle": 5.943348397725464,
+     "highestAngle": 2.9402347327994627,
+     "riseAngle": 3.2800716422535845,
+     "returnAngle": 3.0031136649260017
+    },
+    "roller": {
+     "baseRadius": 0.03,
+     "lowestHeight": 0.03872983346207417,
+     "highestHeight": 0.05916079783099617,
+     "lift": 0.020430964368922,
+     "primeRadius": 0.04,
+     "lowestAngle": 6.030505052037507,
+     "highestAngle": 2.974144574370104,
+     "riseAngle": 3.2268248295121826,
+     "returnAngle": 3.0563604776674036
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "ch04 L83",
+    "ch04 L84",
+    "c01 L71",
+    "c01 L72"
+   ]
+  },
+  {
+   "id": "C01-F19",
+   "purpose": "C01-P103 item answer",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.045,
+    "q": 0.012,
+    "e": 0.0,
+    "Rr": 0.008
+   },
+   "expected": {
+    "baseRadius": 0.033,
+    "lowestHeight": 0.040999999999999995,
+    "highestHeight": 0.065,
+    "lift": 0.024000000000000007,
+    "primeRadius": 0.041,
+    "lowestAngle": 0.0,
+    "highestAngle": 3.141592653589793,
+    "riseAngle": 3.141592653589793,
+    "returnAngle": 3.141592653589793,
+    "pitchCircleRadius": 0.053,
+    "largestCamRadius": 0.057
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L76",
+    "c01 L78"
+   ]
+  },
+  {
+   "id": "C01-F20",
+   "purpose": "C01-P104 item answer",
+   "inputs": {
+    "pitchCircleRadius": 0.062,
+    "q": 0.009,
+    "Rr": 0.014
+   },
+   "expected": {
+    "R": 0.048,
+    "baseRadius": 0.039,
+    "primeRadius": 0.053
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L79"
+   ]
+  },
+  {
+   "id": "C01-F21",
+   "purpose": "C01-P105 item answer",
+   "inputs": {
+    "R": 0.035,
+    "q": 0.008,
+    "e": 0.0,
+    "RrRoller": 0.006
+   },
+   "expected": {
+    "at60": {
+     "knife": 0.0033074335968168826,
+     "roller": 0.003410394702353499,
+     "flat": 0.004
+    },
+    "at90": {
+     "knife": 0.007073450074801639,
+     "roller": 0.0072119385257662025,
+     "flat": 0.008
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L80",
+    "c01 L81"
+   ]
+  },
+  {
+   "id": "C01-F22",
+   "purpose": "C01-P106 item answer and its distractors",
+   "inputs": {
+    "R": 0.055,
+    "q": 0.01,
+    "e": 0.012,
+    "RrRoller": 0.008
+   },
+   "expected": {
+    "roller": {
+     "baseRadius": 0.045,
+     "lowestHeight": 0.05162363799656122,
+     "highestHeight": 0.07200694410957877,
+     "lift": 0.020383306113017544,
+     "primeRadius": 0.053,
+     "lowestAngle": 6.054789692891817,
+     "highestAngle": 2.976459614594105,
+     "riseAngle": 3.204855228881874,
+     "returnAngle": 3.0783300782977125
+    },
+    "knife": {
+     "baseRadius": 0.045,
+     "lowestHeight": 0.04337049688440288,
+     "highestHeight": 0.06388270501473775,
+     "lift": 0.020512208130334872,
+     "primeRadius": 0.045,
+     "lowestAngle": 6.013252511346183,
+     "highestAngle": 2.955912147880235,
+     "riseAngle": 3.2258449437136383,
+     "returnAngle": 3.057340363465948
+    },
+    "flat": {
+     "baseRadius": 0.045,
+     "lowestHeight": 0.045,
+     "highestHeight": 0.065,
+     "lift": 0.020000000000000004,
+     "lowestAngle": 0.0,
+     "highestAngle": 3.141592653589793,
+     "riseAngle": 3.141592653589793,
+     "returnAngle": 3.141592653589793
+    }
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L82",
+    "c01 L83",
+    "c01 L84"
+   ]
+  },
+  {
+   "id": "C01-F23",
+   "purpose": "zero and boundary: q = 0",
+   "inputs": {
+    "tip": "roller",
+    "R": 0.04,
+    "q": 0.0,
+    "e": 0.0,
+    "Rr": 0.01
+   },
+   "expected": {
+    "status": "valid",
+    "sentence": "no-lift",
+    "lift": 0.0,
+    "angleOutputs": "not defined"
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L87"
+   ]
+  },
+  {
+   "id": "C01-F24",
+   "purpose": "line limit depends on the tip",
+   "inputs": {
+    "R": 0.028,
+    "q": 0.01,
+    "e": [
+     0.018,
+     -0.018
+    ]
+   },
+   "expected": {
+    "knife": [
+     "invalid-input",
+     "line-misses"
+    ],
+    "roller": [
+     "valid",
+     null
+    ],
+    "flat": [
+     "valid",
+     null
+    ],
+    "knifeLeft": [
+     "invalid-input",
+     "line-misses"
+    ]
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L89",
+    "c01 L90",
+    "c01 L91",
+    "c01 L100"
+   ]
+  },
+  {
+   "id": "C01-F25",
+   "purpose": "invalid input and recovery (values in mm)",
+   "inputs": {
+    "cases": [
+     [
+      "q = R",
+      "roller",
+      25,
+      25,
+      0,
+      10
+     ],
+     [
+      "q > R",
+      "roller",
+      20,
+      25,
+      0,
+      10
+     ],
+     [
+      "Rr 0",
+      "roller",
+      40,
+      10,
+      0,
+      0
+     ],
+     [
+      "Rr with a knife edge",
+      "knife",
+      40,
+      10,
+      0,
+      10
+     ],
+     [
+      "R 85",
+      "roller",
+      85,
+      10,
+      0,
+      10
+     ],
+     [
+      "q 10.5",
+      "roller",
+      40,
+      10.5,
+      0,
+      10
+     ],
+     [
+      "Rr not a number",
+      "roller",
+      40,
+      10,
+      0,
+      "NaN"
+     ],
+     [
+      "e 25",
+      "knife",
+      40,
+      10,
+      25
+     ],
+     [
+      "knife, e 20",
+      "knife",
+      40,
+      10,
+      20
+     ]
+    ]
+   },
+   "expected": {
+    "q = R": [
+     "invalid-input",
+     "q-not-inside"
+    ],
+    "q > R": [
+     "invalid-input",
+     "q-not-inside"
+    ],
+    "Rr 0": [
+     "invalid-input",
+     "Rr-range"
+    ],
+    "Rr with a knife edge": [
+     "invalid-input",
+     "roller-key"
+    ],
+    "R 85": [
+     "invalid-input",
+     "R-range"
+    ],
+    "q 10.5": [
+     "invalid-input",
+     "q-range"
+    ],
+    "Rr not a number": [
+     "invalid-input",
+     "not-a-number"
+    ],
+    "e 25": [
+     "invalid-input",
+     "e-range"
+    ],
+    "knife, e 20": [
+     "valid",
+     null
+    ]
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L93",
+    "c01 L96",
+    "c01 L99"
+   ]
+  },
+  {
+   "id": "C01-F26",
+   "purpose": "classification by the rule of SSOT 2.8 (qualitative; no reference line)",
+   "inputs": {
+    "C01-P002 (i)": [
+     "slides",
+     "roller",
+     0
+    ],
+    "C01-P002 (ii)": [
+     "swings",
+     "roller"
+    ],
+    "C01-P002 (iii)": [
+     "slides",
+     "knife edge",
+     8
+    ],
+    "C01-P002 (iv)": [
+     "slides",
+     "flat face",
+     -5
+    ],
+    "C01-P006 (i)": [
+     "swings",
+     "knife edge"
+    ],
+    "C01-P006 (ii)": [
+     "slides",
+     "roller",
+     -6
+    ],
+    "C01-P006 (iii)": [
+     "swings",
+     "flat face"
+    ],
+    "C01-P101 (A)": [
+     "swings",
+     "knife edge"
+    ],
+    "C01-P101 (B)": [
+     "slides",
+     "knife edge",
+     0
+    ],
+    "C01-P101 (C)": [
+     "slides",
+     "knife edge",
+     7
+    ],
+    "C01-P101 (D)": [
+     "slides",
+     "roller",
+     7
+    ],
+    "C01-P102 before": [
+     "slides",
+     "roller",
+     0
+    ],
+    "C01-P102 after": [
+     "slides",
+     "roller",
+     -5
+    ],
+    "swinging with a line": [
+     "swings",
+     "roller",
+     3
+    ]
+   },
+   "expected": {
+    "C01-P002 (i)": {
+     "moves": "slides",
+     "touches": "roller",
+     "line": "in line"
+    },
+    "C01-P002 (ii)": {
+     "moves": "swings",
+     "touches": "roller",
+     "line": "not used"
+    },
+    "C01-P002 (iii)": {
+     "moves": "slides",
+     "touches": "knife edge",
+     "line": "offset 8 mm to the right"
+    },
+    "C01-P002 (iv)": {
+     "moves": "slides",
+     "touches": "flat face",
+     "line": "offset 5 mm to the left"
+    },
+    "C01-P006 (i)": {
+     "moves": "swings",
+     "touches": "knife edge",
+     "line": "not used"
+    },
+    "C01-P006 (ii)": {
+     "moves": "slides",
+     "touches": "roller",
+     "line": "offset 6 mm to the left"
+    },
+    "C01-P006 (iii)": {
+     "moves": "swings",
+     "touches": "flat face",
+     "line": "not used"
+    },
+    "C01-P101 (A)": {
+     "moves": "swings",
+     "touches": "knife edge",
+     "line": "not used"
+    },
+    "C01-P101 (B)": {
+     "moves": "slides",
+     "touches": "knife edge",
+     "line": "in line"
+    },
+    "C01-P101 (C)": {
+     "moves": "slides",
+     "touches": "knife edge",
+     "line": "offset 7 mm to the right"
+    },
+    "C01-P101 (D)": {
+     "moves": "slides",
+     "touches": "roller",
+     "line": "offset 7 mm to the right"
+    },
+    "C01-P102 before": {
+     "moves": "slides",
+     "touches": "roller",
+     "line": "in line"
+    },
+    "C01-P102 after": {
+     "moves": "slides",
+     "touches": "roller",
+     "line": "offset 5 mm to the left"
+    },
+    "swinging with a line": [
+     "invalid-input",
+     "line-given-for-swinging"
+    ]
+   },
+   "tolerance": {
+    "exact": true
+   },
+   "source": [
+    "SSOT 2.8 rule"
+   ]
+  },
+  {
+   "id": "C01-F27",
+   "purpose": "near the line limit",
+   "inputs": {
+    "tip": "knife",
+    "R": 0.028,
+    "q": 0.01,
+    "e": 0.017
+   },
+   "expected": {
+    "baseRadius": 0.018000000000000002,
+    "lowestHeight": 0.005916079783099619,
+    "highestHeight": 0.03398529093593285,
+    "lift": 0.028069211152833236,
+    "primeRadius": 0.018000000000000002,
+    "lowestAngle": 5.047285138824068,
+    "highestAngle": 2.6777719368663355,
+    "riseAngle": 3.913672105221853,
+    "returnAngle": 2.369513201957733
+   },
+   "tolerance": {
+    "length": {
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "unit": "m"
+    },
+    "angle": {
+     "rtol": 0.0,
+     "atol": 1e-09,
+     "unit": "rad"
+    }
+   },
+   "source": [
+    "c01 L101",
+    "c01 L102"
+   ]
+  }
+ ]
+}

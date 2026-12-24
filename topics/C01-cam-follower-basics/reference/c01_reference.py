@@ -557,6 +557,62 @@ def main():
     ang = max(WORST[k] for k in ORDER if "angle" in k)
     print("  overall largest for lengths: %.2e; for cam angles: %.2e deg" % (overall, ang))
 
+    # -------------------------------------------------------------------------------- slips (revision 0.3)
+    block_slips()
+
+
+def accepted(answer, value, angle=False):
+    """Answer rule of SSOT 3.5: lengths within 0.5 percent or 0.02 mm, whichever is larger; angles within 0.5 deg."""
+    if angle:
+        return abs(value - answer) <= 0.5
+    return abs(value - answer) <= max(0.005 * abs(answer), 0.02)
+
+
+def block_slips():
+    """The wrong answers named in the lesson's feedback (draft/content.md), each computed from the mistake it
+    describes and checked to lie outside the answer rule. Added in SSOT revision 0.3, after the lines cited there."""
+    rule("Slips named in the lesson feedback (draft/content.md): each wrong answer, the right answer, and the rule")
+    rows = []
+    # C01-P003: R 60, q 15, roller 12, in line
+    R, q, Rr = 60.0, 15.0, 12.0
+    rows.append(("C01-P003 prime radius taken as disc radius less roller", R - Rr, R - q + Rr, False))
+    rows.append(("C01-P003 lift taken as the largest radius R + q", R + q, 2 * q, False))
+    rows.append(("C01-P003 lift taken as the base radius R - q", R - q, 2 * q, False))
+    # C01-P004: R 50, q 12, knife, line 15 right
+    R, q, e = 50 * MM, 12 * MM, 15 * MM
+    lo, hi, _, _ = a_extremes(R, q, "knife", e)
+    rows.append(("C01-P004 rise taken as half a turn", 180.0, a_rise(R, q, "knife", e), True))
+    rows.append(("C01-P004 knife-edge lift taken as 2q", 2 * q / MM, (hi - lo) / MM, False))
+    # C01-P103: R 45, q 12, roller 8
+    R, q, Rr = 45.0, 12.0, 8.0
+    rows.append(("C01-P103 base radius taken about the disc centre", R, R - q, False))
+    rows.append(("C01-P103 prime radius taken as the base radius", R - q, R - q + Rr, False))
+    rows.append(("C01-P103 lift taken as the largest radius R + q", R + q, 2 * q, False))
+    # C01-P104: pitch circle 62, q 9, roller 14
+    rows.append(("C01-P104 disc radius with the roller added", 62.0 + 14.0, 62.0 - 14.0, False))
+    # C01-P105: R 35, q 8, roller 6, in line, 60 deg
+    R, q, Rr, th = 35 * MM, 8 * MM, 6 * MM, 60 * DEG
+    sk = a_disp(R, q, th, "knife") / MM
+    sr = a_disp(R, q, th, "roller", 0.0, Rr) / MM
+    sf = a_disp(R, q, th, "flat") / MM
+    rows.append(("C01-P105 knife edge given the flat-face value", sf, sk, False))
+    rows.append(("C01-P105 knife edge given as height above O", a_height(R, q, th, "knife") / MM, sk, False))
+    rows.append(("C01-P105 roller given the knife-edge value", sk, sr, False))
+    # C01-P106: R 55, q 10, roller 8, line 12 right
+    R, q, Rr, e = 55 * MM, 10 * MM, 8 * MM, 12 * MM
+    lo, hi, _, _ = a_extremes(R, q, "roller", e, Rr)
+    klo, khi, _, _ = a_extremes(R, q, "knife", e)
+    rows.append(("C01-P106 roller lift taken as 2q", 2 * q / MM, (hi - lo) / MM, False))
+    rows.append(("C01-P106 rise taken as half a turn", 180.0, a_rise(R, q, "roller", e, Rr), True))
+    rows.append(("C01-P106 roller lift given the knife-edge value", (khi - klo) / MM, (hi - lo) / MM, False))
+    bad = 0
+    for name, slip, ans, ang in rows:
+        ok = not accepted(ans, slip, ang)
+        bad += 0 if ok else 1
+        print("  %-58s slip %10.4f  answer %10.4f %s  rejected: %s" % (name, slip, ans, "deg" if ang else "mm ", "yes" if ok else "NO"))
+    assert bad == 0, "a slip falls inside the answer rule"
+    print("  every slip rejected by the answer rule: yes (%d slips)" % len(rows))
+
 
 if __name__ == "__main__":
     main()

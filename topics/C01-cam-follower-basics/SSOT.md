@@ -1,6 +1,6 @@
 # C01 — Cam/follower basics
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: topic specification complete for scope review; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) | Chapter: no chapter SSOT exists for the Cams family; the companion is `chapters/CH04-cams/MASTER_PLAN.md` draft 1.0 (22 December 2026, non-normative) | Baseline: branch `claude/content-c01-d8a189` cut from `integration/wave1-2026-12-22` at `a94e728` | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase B of `docs/PARALLEL_AUTHORING.md` drafted: lesson manuscript `draft/content.md` and fixture data `draft/fixtures.json`; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) | Chapter: no chapter SSOT exists for the Cams family; the companion is `chapters/CH04-cams/MASTER_PLAN.md` draft 1.0 (22 December 2026, non-normative) | Baseline: revision 0.2 on branch `claude/content-c01-d8a189` cut from `integration/wave1-2026-12-22` at `a94e728`; revision 0.3 on `claude/phase-b-cams` cut from `integration/wave1-2026-12-22` at `eed47aa` | Reviewer: pending
 
 Sole topic SSOT for C01. It replaces the starter (revision 0.1-authoring, which cited master v0.9). Master rules are referred to by ID (P, A, L, U, S, E, D, Q) and are not copied. Chapter-plan rules (CN, CC, CF, CP, CG, CM, CV), owner decisions (CD) and faculty items (FC) are those of `chapters/CH04-cams/MASTER_PLAN.md`; they are proposals until a chapter SSOT is written (plan step CB-2), and the ones this file relies on are listed in section 7.
 
@@ -24,7 +24,7 @@ No lecture notes or textbook were available; source intake (T0) is **BLOCKED** (
 | Duration | Not stated. Master U2 forbids an invented duration; a figure is recorded only after a student test (plan section 6) |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved; core or enrichment is a faculty decision |
 | Difficulty | Introductory |
-| Stable IDs | Concepts blocks C01-C1 to C01-C7 (local subsection IDs, master U1); activities C01-A001 to C01-A003; solved problems C01-P001 to C01-P006; assessment items C01-P101 to C01-P106; fixtures C01-F0 to C01-F27; findings C01-R1 to C01-R13. The chapter plan's case names W1, W2, P1, P2 are kept as aliases in 3.4 |
+| Stable IDs | Concepts blocks C01-C1 to C01-C7 (local subsection IDs, master U1); activities C01-A001 to C01-A003; solved problems C01-P001 to C01-P006; assessment items C01-P101 to C01-P106; fixtures C01-F0 to C01-F27; findings C01-R1 to C01-R13; reconciliation rows C01-Q1 to C01-Q5 (5.5). Lesson blocks of `draft/content.md` carry these IDs, plus C01-OV (Overview), C01-SC (scope and symbols), C01-EX (Experiment stage) and C01-RC (Recap). The chapter plan's case names W1, W2, P1, P2 are kept as aliases in 3.4 |
 
 ### 1.2 Objectives
 
@@ -265,13 +265,15 @@ C01 owns, and is the only place that defines:
 3. **The four curves and their relation**: base circle (smallest circle about the turning centre inside the cam), prime circle (smallest circle about the turning centre touching the pitch curve; the circle the trace point sits on at its lowest, in line), pitch curve (path of the trace point relative to the cam), cam profile (the cam's edge); and Rp = Rb + Rr for a roller, Rp = Rb for a knife edge (equation 4).
 4. **The disc cam model** `c01-disc-cam` (2.1 to 2.7). No later topic consumes it (plan CM1); C02 onward use the chapter cam.
 
-Candidate consumers, not frozen edges (master Q3: edges are approved at the start of each cycle): C02 (names only), C03 and C04 (names, trace point, Rp = Rb + Rr), C05 (names). Whether a later topic imports a C01 function for Rp or restates the definition with a reference to C01 is decided when that topic's scope is approved; no API is frozen here. The sign convention `C-xy-ccw-v1` is a chapter proposal (CC1 to CC3, CD-3), used by C01, not owned by it.
+Candidate consumers, not frozen edges (master Q3: edges are approved at the start of each cycle), as the consumers' own specifications ask (5.5): C02 (names, the trace point, and the rule of 2.2 that displacement is measured upward from the lowest position over the turn; C02-R14), C03 (names, trace point, Rp = Rb + Rr, the cam frame of 2.2, and the flat face's trace point as the point of the face on the follower's line; C03-R15), C04 (names, Rp = Rb + Rr and the cam frame; C04-R17), C05 (names). Each consumer cites these as prose and imports nothing. One fact links the models without an edge: an in-line flat face on the disc cam moves as s = q(1 − cos θ), which is C02's simple harmonic rise of 2q over 180° followed by its return (C02-F31); the Recap of `draft/content.md` names it as the bridge to C02. Whether a later topic imports a C01 function for Rp or restates the definition with a reference to C01 is decided when that topic's scope is approved; no API is frozen here. The sign convention `C-xy-ccw-v1` is a chapter proposal (CC1 to CC3, CD-3), used by C01, not owned by it.
 
 C01 does **not** own: any motion law, the translating pitch curve built from a program, pressure angle, face width for a program (C03), swinging-follower geometry (C04), curvature and undercutting (C05).
 
 ## 3. Teaching content and experiment design
 
 Six sections (master L1, U1): Overview, Concepts, Experiment, Solved problems, Assessment, Recap. Chapter rules X1 to X10 and V1 to V8 of the Chapter 1 SSOT are applied as proposed by plan CN1 (CD-2). No Plant visit (CD-8, CV2).
+
+**Content blocks.** The learner text of this section is `draft/content.md` (Phase B, revision 0.3). Each block there is marked with the ID used here: Overview C01-OV and scope C01-SC (3.1), concepts C01-C1 to C01-C7 (3.2), the stage C01-EX and activities C01-A001 to C01-A003 (3.3), solved problems C01-P001 to C01-P006 (3.4), items C01-P101 to C01-P106 (3.5), Recap C01-RC (3.6). Where the two differ, this section governs and the manuscript is corrected.
 
 ### 3.1 Overview (route `intro`)
 
@@ -491,6 +493,20 @@ None recorded: no source was opened (1.5). If the notes give a different answer 
 
 Distinct methods and their cases (master L2): circle relations, worked C01-P001, practice C01-P003; height at an angle, in line, worked C01-P001, practice C01-P003; lowest, highest, lift and rise with an offset, worked C01-P005, practice C01-P004; classification, worked C01-P002, practice C01-P006.
 
+### 5.5 Reconciliation with the other Cams specifications (revision 0.3)
+
+Searched on 24 December 2026: `grep -rn "C01" topics/*/SSOT.md` and `chapters/CH04-cams/MASTER_PLAN.md`. Every request that asks something of C01:
+
+| ID | Request (where) | Decision | Reason or change |
+|---|---|---|---|
+| C01-Q1 | C02-R14: C02 also takes the trace point and the rule that displacement is measured from the lowest position | Adopted | 2.9 candidate consumers list it |
+| C01-Q2 | C02-R14: the in-line flat face on the disc cam is exactly a C02 SHM program (C02-F31) | Adopted as a teaching bridge, not an edge | 2.9 and the Recap of `draft/content.md`; no model of C01 or C02 imports the other |
+| C01-Q3 | C03-R15: C03 relies on C01's cam frame and the flat face's trace point | Adopted | 2.9 |
+| C01-Q4 | C04-R17: C04 relies on C01's cam frame | Adopted | 2.9 |
+| C01-Q5 | C04-R17 (also C03): a shared inversion module | Not adopted here | Not a C01 matter: C01 has no inversion code, and master A3 extracts a shared part only on a second actual reuse |
+
+The chapter plan asks nothing further of C01 beyond what revision 0.2 already did (H-04, H-07, H-10). No error was found in revision 0.2 on re-reading; the model and its numbers are unchanged. The reference script gained one block at its end (c01 L122 to L139) that computes each wrong answer named in the lesson's feedback and checks that the answer rule of 3.5 rejects it; lines 1 to 121 are byte-identical to revision 0.2's output, so every citation above stands.
+
 ## 6. Findings
 
 Found while writing this file. None changes a number of the chapter plan; the plan is not edited (brief).
@@ -541,7 +557,10 @@ Later approved T2 files only, in this directory: `topic.ts`, `lesson.ts`, `model
 | Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
 | Performance/security/export | BLOCKED | Not executed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no manifest exists |
+| Phase B (lesson manuscript and fixture data) | Drafted | Drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully", relayed by the coordinating session as the go-ahead for Phase B. That is not an item-by-item scope review, a source check or a faculty approval: T0 and every gate above stay BLOCKED |
 
 Executed for this file `[Run]`, 22 December 2026, Windows 11, Python 3.11.9: `py -3.11 -B c01_reference.py > c01_reference_output.txt` in `reference/`, exit code 0 in about 6 s; a second run gave an identical file (line-feed endings). The chapter output was read, not re-run. Not run: `npm ci`, `npm test`, any build, any browser test, any GitHub Action.
 
-**Change log.** Revision 0.1-authoring: starter. Revision 0.2 (22 December 2026): rewritten to the topic template from the chapter plan draft 1.0, section 6.1. Replaced: sections 1 to 6 of the starter. Kept: prerequisite M01, the `2d-only` proposal, the starter's hand-check as C01-F0 (term corrected, C01-R13), the stable ID patterns. New: three objectives with mapping, the disc-cam derivation including the closed form for the rise angle, input, output and state tables with exact sentences, the classification model, the ownership statement, six solved problems, six assessment items, 28 fixtures, the topic-local reference script, thirteen findings and the working decisions.
+Executed for revision 0.3 `[Run]`, 24 December 2026, same machine: `py -3.11 -B c01_reference.py > c01_reference_output.txt`, exit code 0; lines 1 to 121 identical to revision 0.2's output; the new slips block (c01 L122 to L139) reports all 15 slips rejected. `py -3.11 -B make_fixtures.py` (in `reference/`) re-runs the reference script, refuses to write unless it reproduces the committed output byte for byte, and writes `draft/fixtures.json` (28 fixtures, C01-F0 to C01-F27, values in SI from the closed forms, each with the output lines that print it); a second run gave a byte-identical file, and the file parses as strict JSON. A content check (every number written after `answer:` or `slip:` in `draft/content.md` sought, at its printed digits, among the numbers of the c01 and ch04 outputs) found 50 of 50 answers and 15 of 15 slips; 26 blocks, all IDs unique.
+
+**Change log.** Revision 0.1-authoring: starter. Revision 0.2 (22 December 2026): rewritten to the topic template from the chapter plan draft 1.0, section 6.1. Replaced: sections 1 to 6 of the starter. Kept: prerequisite M01, the `2d-only` proposal, the starter's hand-check as C01-F0 (term corrected, C01-R13), the stable ID patterns. New: three objectives with mapping, the disc-cam derivation including the closed form for the rise angle, input, output and state tables with exact sentences, the classification model, the ownership statement, six solved problems, six assessment items, 28 fixtures, the topic-local reference script, thirteen findings and the working decisions. Revision 0.3 (24 December 2026, Phase B on the owner's instruction of that day): reconciled with the C02 to C05 specifications (5.5: four requests adopted in 2.9, one not adopted, with reasons); content block IDs added (1.1, section 3); `draft/content.md` and `draft/fixtures.json` written; `reference/make_fixtures.py` added; a slips block appended to the reference run; the Phase B row and the run record added to section 8. Model and numbers unchanged.
