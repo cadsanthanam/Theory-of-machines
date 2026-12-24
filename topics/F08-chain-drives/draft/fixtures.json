@@ -1,0 +1,4258 @@
+{
+  "topic": "F08",
+  "title": "Chain drives",
+  "ssotRevision": "0.3",
+  "status": "draft; T0 BLOCKED; not reviewed",
+  "modelId": "f08-chain-drive",
+  "modelVersion": "0.1.0",
+  "conventionId": "F-xy-ccw-v1",
+  "units": "SI (m, m/s, rad, rad/s, s, 1/s); shares are fractions; pairs are [driver, driven]; answerRule values are in the unit printed to the learner",
+  "generator": "reference/make_fixtures.py, from reference/f08_reference.py; values computed, never typed",
+  "sourceKey": "f08:Ln is line n of reference/f08_reference_output.txt; f08x:Ln of reference/f08_extra_output.txt",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for answerRule the learner rule of 3.6); 'exact' for states, statuses, codes, whole numbers and values that are zero by rule",
+  "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold",
+  "fixtures": [
+    {
+      "id": "F08-F0",
+      "purpose": "Starter hand-check: pitch radius, and 20 driving 40",
+      "inputs": {
+        "pitchM": 0.0127,
+        "driverTeeth": 20,
+        "drivenTeeth": 40,
+        "driverSpeedRadS": 0.0,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.04059207795652285,
+          0.08093389225420808
+        ],
+        "pitchDiameterM": [
+          0.0811841559130457,
+          0.16186778450841616
+        ],
+        "speedRatio": 0.5,
+        "toothRatio": 2.0,
+        "pitchDiameterRatio": 1.993834667466256,
+        "drivenSpeedRadS": 0.0,
+        "chainSpeedMaxMPerS": 0.0,
+        "chainSpeedMinMPerS": 0.0,
+        "chainSpeedMeanMPerS": 0.0,
+        "rippleShare": 0.01231165940486223,
+        "strandRiseM": 0.0004997558383363253,
+        "rippleRateHz": 0.0,
+        "absent": [
+          "toothPeriodS"
+        ]
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": "exact",
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 4.0592077956522854e-11
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 4.0592077956522854e-11
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 4.0592077956522854e-11
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "rippleRateHz": "exact",
+        "absent": "exact"
+      },
+      "source": "f08:L6, f08:L8, f08x:L104, f08x:L105"
+    },
+    {
+      "id": "F08-F1",
+      "purpose": "Preset drive, ordinary nominal case",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.04319739226702996,
+          0.09611967683443808
+        ],
+        "pitchDiameterM": [
+          0.08639478453405992,
+          0.19223935366887615
+        ],
+        "speedRatio": 0.4473684210526316,
+        "toothRatio": 2.235294117647059,
+        "pitchDiameterRatio": 2.225126837292921,
+        "drivenSpeedRadS": 14.054493450270128,
+        "chainSpeedMaxMPerS": 1.3570861020033786,
+        "chainSpeedMinMPerS": 1.3339791322242047,
+        "chainSpeedMeanMPerS": 1.349375,
+        "rippleShare": 0.017026900316098215,
+        "strandRiseM": 0.000735517692046111,
+        "rippleRateHz": 85.0,
+        "toothPeriodS": 0.011764705882352941,
+        "drivenPinOffsetsM": [
+          [
+            5.885632728518629e-18,
+            0.09611967683443808
+          ],
+          [
+            -0.015820778826480877,
+            0.09480872972506481
+          ],
+          [
+            -0.031210008048267752,
+            0.0909116476167046
+          ],
+          [
+            -0.045747909608916795,
+            0.08453473275033872
+          ],
+          [
+            -0.05903792745133443,
+            0.0758519307401452
+          ],
+          [
+            -0.0707175445332704,
+            0.06510008579058654
+          ],
+          [
+            -0.08046817134721887,
+            0.0525724802039188
+          ],
+          [
+            -0.0880238362116824,
+            0.03861083440351583
+          ],
+          [
+            -0.09317844028530678,
+            0.02359598569151821
+          ],
+          [
+            -0.09579137940601341,
+            0.007937500000000033
+          ],
+          [
+            -0.09579137940601341,
+            -0.00793750000000001
+          ],
+          [
+            -0.09317844028530678,
+            -0.02359598569151819
+          ],
+          [
+            -0.08802383621168242,
+            -0.03861083440351581
+          ],
+          [
+            -0.08046817134721887,
+            -0.052572480203918824
+          ],
+          [
+            -0.07071754453327042,
+            -0.06510008579058654
+          ],
+          [
+            -0.05903792745133445,
+            -0.07585193074014518
+          ],
+          [
+            -0.045747909608916774,
+            -0.08453473275033874
+          ],
+          [
+            -0.031210008048267693,
+            -0.09091164761670463
+          ],
+          [
+            -0.015820778826480947,
+            -0.0948087297250648
+          ],
+          [
+            -1.7656898185555885e-17,
+            -0.09611967683443808
+          ],
+          [
+            0.015820778826480912,
+            -0.0948087297250648
+          ],
+          [
+            0.03121000804826774,
+            -0.09091164761670462
+          ],
+          [
+            0.04574790960891674,
+            -0.08453473275033875
+          ],
+          [
+            0.059037927451334425,
+            -0.07585193074014521
+          ],
+          [
+            0.07071754453327042,
+            -0.06510008579058653
+          ],
+          [
+            0.08046817134721887,
+            -0.05257248020391881
+          ],
+          [
+            0.08802383621168243,
+            -0.03861083440351576
+          ],
+          [
+            0.09317844028530677,
+            -0.023595985691518225
+          ],
+          [
+            0.09579137940601341,
+            -0.007937500000000045
+          ],
+          [
+            0.09579137940601341,
+            0.007937499999999998
+          ],
+          [
+            0.09317844028530678,
+            0.023595985691518176
+          ],
+          [
+            0.08802383621168246,
+            0.03861083440351572
+          ],
+          [
+            0.0804681713472189,
+            0.05257248020391877
+          ],
+          [
+            0.0707175445332704,
+            0.06510008579058656
+          ],
+          [
+            0.05903792745133439,
+            0.07585193074014522
+          ],
+          [
+            0.04574790960891686,
+            0.0845347327503387
+          ],
+          [
+            0.031210008048267783,
+            0.0909116476167046
+          ],
+          [
+            0.015820778826480874,
+            0.09480872972506481
+          ]
+        ]
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 3.141592653589793e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 8.500000000000001e-08
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 1.1764705882352942e-11
+        },
+        "drivenPinOffsetsM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        }
+      },
+      "source": "f08:L12, f08:L13, f08:L14, f08:L15, f08:L16, f08x:L106, f08x:L107, f08x:L108, f08x:L109"
+    },
+    {
+      "id": "F08-F2",
+      "purpose": "Queries on F1: one tooth in quarters, then 2.5 teeth",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.0
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": -0.18479956785822313,
+            "teethTurned": 0,
+            "strandDisplacementM": 0.0,
+            "chainSpeedMPerS": 1.3339791322242047,
+            "carryingPinHeightM": 0.04246187457498385
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.09239978392911156
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": -0.09239978392911156,
+            "teethTurned": 0,
+            "strandDisplacementM": 0.003951747482428418,
+            "chainSpeedMPerS": 1.3512970119397734,
+            "carryingPinHeightM": 0.04301311980710457
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.18479956785822313
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": 0.0,
+            "teethTurned": 0,
+            "strandDisplacementM": 0.0079375,
+            "chainSpeedMPerS": 1.3570861020033786,
+            "carryingPinHeightM": 0.04319739226702996
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.2771993517873347
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": 0.09239978392911155,
+            "teethTurned": 0,
+            "strandDisplacementM": 0.011923252517571582,
+            "chainSpeedMPerS": 1.3512970119397734,
+            "carryingPinHeightM": 0.04301311980710457
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.36959913571644626
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": -0.18479956785822313,
+            "teethTurned": 1,
+            "strandDisplacementM": 0.015875,
+            "chainSpeedMPerS": 1.3339791322242047,
+            "carryingPinHeightM": 0.04246187457498385
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.9239978392911157
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": 2.7755575615628914e-17,
+            "teethTurned": 2,
+            "strandDisplacementM": 0.0396875,
+            "chainSpeedMPerS": 1.3570861020033786,
+            "carryingPinHeightM": 0.04319739226702996
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        }
+      ],
+      "source": "f08:L19, f08:L20, f08:L21, f08:L22, f08:L23, f08:L24, f08x:L110, f08x:L111, f08x:L112, f08x:L113, f08x:L114, f08x:L115"
+    },
+    {
+      "id": "F08-F3",
+      "purpose": "Activity A002: 9 and 25 teeth",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 9,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.023207697426294506,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.04641539485258901,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.23684210526315788,
+            "toothRatio": 4.222222222222222,
+            "pitchDiameterRatio": 4.141715357144122,
+            "drivenSpeedRadS": 7.440614179554774,
+            "chainSpeedMaxMPerS": 0.7290913174118157,
+            "chainSpeedMinMPerS": 0.6851217308509597,
+            "chainSpeedMeanMPerS": 0.714375,
+            "rippleShare": 0.06030737921409157,
+            "strandRiseM": 0.0013995954093734397,
+            "rippleRateHz": 45.0,
+            "toothPeriodS": 0.022222222222222223
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 3.141592653589793e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 7.290913174118157e-10
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 7.290913174118157e-10
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 7.290913174118157e-10
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 4.5000000000000006e-08
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 2.2222222222222225e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 25,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.06333116743475334,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.12666233486950668,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.6578947368421053,
+            "toothRatio": 1.52,
+            "pitchDiameterRatio": 1.51773101188234,
+            "drivenSpeedRadS": 20.66837272098548,
+            "chainSpeedMaxMPerS": 1.9896073035628623,
+            "chainSpeedMinMPerS": 1.973918655707373,
+            "chainSpeedMeanMPerS": 1.9843749999999998,
+            "rippleShare": 0.007885298685522124,
+            "strandRiseM": 0.000499385171325842,
+            "rippleRateHz": 124.99999999999999,
+            "toothPeriodS": 0.008
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 3.141592653589793e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.9896073035628626e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.9896073035628626e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.9896073035628626e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 1.25e-07
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 8.000000000000001e-12
+            }
+          }
+        }
+      ],
+      "source": "f08:L28, f08:L29, f08:L30, f08:L36, f08:L37, f08:L38, f08x:L116, f08x:L117, f08x:L118, f08x:L119, f08x:L120, f08x:L121"
+    },
+    {
+      "id": "F08-F4",
+      "purpose": "Ripple share against the number of teeth",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 7,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.09903113209758085
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 9,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.06030737921409157
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 11,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.04050702638550263
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 13,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.029058182573947988
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 15,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.02185239926619431
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.017026900316098215
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 19,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.013638696597277677
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 21,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.011169173774871477
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 22,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.010178558119067316
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 23,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.009314053963669244
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 25,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.007885298685522124
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 30,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.00547810463172671
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 40,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.003082666266872036
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 60,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.0013704652454261668
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 100,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.0004934396342684
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 150,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "rippleShare": 0.0002193165251545004
+          },
+          "tolerance": {
+            "status": "exact",
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        }
+      ],
+      "property": "rippleShare falls strictly as driverTeeth rises",
+      "source": "f08:L40, f08:L41, f08:L42, f08:L43, f08:L44, f08:L45, f08:L46, f08:L47, f08:L48, f08:L49, f08:L50, f08:L51, f08:L52, f08:L53, f08:L54, f08:L55, f08x:L122, f08x:L123, f08x:L124, f08x:L125, f08x:L126, f08x:L127, f08x:L128, f08x:L129, f08x:L130, f08x:L131, f08x:L132, f08x:L133, f08x:L134, f08x:L135, f08x:L136, f08x:L137"
+    },
+    {
+      "id": "F08-F5",
+      "purpose": "Large-z limit of equation (1); not a model run",
+      "cases": [
+        {
+          "inputs": {
+            "equation": "(1)",
+            "pitchM": 1.0,
+            "teeth": 17
+          },
+          "expected": {
+            "radiusOverThin": 1.0057145730455794
+          },
+          "tolerance": {
+            "radiusOverThin": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "equation": "(1)",
+            "pitchM": 1.0,
+            "teeth": 60
+          },
+          "expected": {
+            "radiusOverThin": 1.000457072318981
+          },
+          "tolerance": {
+            "radiusOverThin": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "equation": "(1)",
+            "pitchM": 1.0,
+            "teeth": 150
+          },
+          "expected": {
+            "radiusOverThin": 1.0000731119222863
+          },
+          "tolerance": {
+            "radiusOverThin": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "equation": "(1)",
+            "pitchM": 1.0,
+            "teeth": 1000
+          },
+          "expected": {
+            "radiusOverThin": 1.0000016449359608
+          },
+          "tolerance": {
+            "radiusOverThin": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        }
+      ],
+      "source": "f08:L57, f08:L58, f08:L59, f08:L60, f08x:L138, f08x:L139, f08x:L140, f08x:L141"
+    },
+    {
+      "id": "F08-F6",
+      "purpose": "Preset length for centres of about 500 mm",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-centres",
+        "centreDistanceM": 0.5,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchesShortFormula": 90.846794455018,
+        "linksChosen": 92,
+        "chainLengthM": 1.4605000000000001,
+        "centreDistanceForLinksM": 0.5092044566499118,
+        "touchingPitches": 46.324639066161836,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchesShortFormula": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L64, f08:L65, f08:L72, f08x:L142"
+    },
+    {
+      "id": "F08-F7",
+      "purpose": "Activity A003: centres of about 400 and 600 mm",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.4,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchesShortFormula": 78.3370363758591,
+            "linksChosen": 80,
+            "chainLengthM": 1.27,
+            "centreDistanceForLinksM": 0.4133131226042777,
+            "touchingPitches": 46.324639066161836,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchesShortFormula": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.6,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchesShortFormula": 103.38610824007404,
+            "linksChosen": 104,
+            "chainLengthM": 1.651,
+            "centreDistanceForLinksM": 0.6048917377339277,
+            "touchingPitches": 46.324639066161836,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchesShortFormula": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        }
+      ],
+      "source": "f08:L67, f08:L68, f08:L70, f08:L71, f08x:L143, f08x:L144"
+    },
+    {
+      "id": "F08-F8",
+      "purpose": "Given links: 92",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-links",
+        "links": 92,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "linksChosen": 92,
+        "chainLengthM": 1.4605000000000001,
+        "centreDistanceForLinksM": 0.5092044566499118,
+        "touchingPitches": 46.324639066161836,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L72, f08x:L145"
+    },
+    {
+      "id": "F08-F9",
+      "purpose": "Practice P003: clockwise driver, with its chain",
+      "inputs": {
+        "pitchM": 0.01905,
+        "driverTeeth": 21,
+        "drivenTeeth": 57,
+        "driverSpeedRadS": -50.26548245743669,
+        "lengthMode": "given-centres",
+        "centreDistanceM": 0.76,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.063908045981675,
+          0.17290592208629935
+        ],
+        "pitchDiameterM": [
+          0.12781609196335,
+          0.3458118441725987
+        ],
+        "speedRatio": 0.3684210526315789,
+        "toothRatio": 2.7142857142857144,
+        "pitchDiameterRatio": 2.7055423058291974,
+        "drivenSpeedRadS": -18.518861958002994,
+        "chainSpeedMaxMPerS": 3.212368764180942,
+        "chainSpeedMinMPerS": 3.176489259224836,
+        "chainSpeedMeanMPerS": 3.2004,
+        "rippleShare": 0.011169173774871477,
+        "strandRiseM": 0.0007138000711818049,
+        "rippleRateHz": 168.0,
+        "toothPeriodS": 0.005952380952380953,
+        "pitchesShortFormula": 119.61288757524183,
+        "linksChosen": 120,
+        "chainLengthM": 2.286,
+        "centreDistanceForLinksM": 0.7637254786752591,
+        "touchingPitches": 66.50314315558559,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 5.026548245743669e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.2123687641809422e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.2123687641809422e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.2123687641809422e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 1.6800000000000002e-07
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 5.952380952380954e-12
+        },
+        "pitchesShortFormula": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L81, f08:L82, f08:L83, f08:L84, f08:L85, f08:L87, f08:L88, f08x:L146, f08x:L147, f08x:L148, f08x:L149"
+    },
+    {
+      "id": "F08-F10",
+      "purpose": "Practice P004: 11 and 25 teeth at the same ratio",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.0127,
+            "driverTeeth": 11,
+            "drivenTeeth": 33,
+            "driverSpeedRadS": 62.83185307179586,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.02253910613381482,
+              0.06680269638070015
+            ],
+            "pitchDiameterM": [
+              0.04507821226762964,
+              0.1336053927614003
+            ],
+            "speedRatio": 0.3333333333333333,
+            "toothRatio": 3.0,
+            "pitchDiameterRatio": 2.963857394525413,
+            "drivenSpeedRadS": 20.943951023931955,
+            "chainSpeedMaxMPerS": 1.4161738049694657,
+            "chainSpeedMinMPerS": 1.3588088152851099,
+            "chainSpeedMeanMPerS": 1.3969999999999998,
+            "rippleShare": 0.04050702638550263,
+            "strandRiseM": 0.0009129921668680812,
+            "rippleRateHz": 110.0,
+            "toothPeriodS": 0.00909090909090909
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 6.283185307179586e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.4161738049694658e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.4161738049694658e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.4161738049694658e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 1.1e-07
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 9.09090909090909e-12
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.0127,
+            "driverTeeth": 25,
+            "drivenTeeth": 75,
+            "driverSpeedRadS": 62.83185307179586,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.05066493394780267,
+              0.15163942373446904
+            ],
+            "pitchDiameterM": [
+              0.10132986789560534,
+              0.3032788474689381
+            ],
+            "speedRatio": 0.3333333333333333,
+            "toothRatio": 3.0,
+            "pitchDiameterRatio": 2.9929857184990096,
+            "drivenSpeedRadS": 20.94395102393195,
+            "chainSpeedMaxMPerS": 3.1833716857005796,
+            "chainSpeedMinMPerS": 3.1582698491317966,
+            "chainSpeedMeanMPerS": 3.175,
+            "rippleShare": 0.007885298685522124,
+            "strandRiseM": 0.00039950813706067365,
+            "rippleRateHz": 249.99999999999997,
+            "toothPeriodS": 0.004
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 6.283185307179586e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 3.1833716857005797e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 3.1833716857005797e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 3.1833716857005797e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 2.5e-07
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 4.000000000000001e-12
+            }
+          }
+        }
+      ],
+      "source": "f08:L91, f08:L92, f08:L93, f08:L94, f08:L95, f08:L97, f08:L98, f08:L99, f08:L100, f08:L101, f08x:L150, f08x:L151, f08x:L152, f08x:L153, f08x:L154, f08x:L155"
+    },
+    {
+      "id": "F08-F11",
+      "purpose": "Worked P005: least teeth for 2 %, then 16 driving 40",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "rippleTargetShare": 0.02,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "leastDriverTeeth": 16
+          },
+          "tolerance": {
+            "status": "exact",
+            "leastDriverTeeth": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.0127,
+            "driverTeeth": 16,
+            "drivenTeeth": 40,
+            "driverSpeedRadS": 20.94395102393195,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.03254902618631713,
+              0.08093389225420808
+            ],
+            "pitchDiameterM": [
+              0.06509805237263426,
+              0.16186778450841616
+            ],
+            "speedRatio": 0.4,
+            "toothRatio": 2.5,
+            "pitchDiameterRatio": 2.4865226932113518,
+            "drivenSpeedRadS": 8.377580409572781,
+            "chainSpeedMaxMPerS": 0.6817052103229045,
+            "chainSpeedMinMPerS": 0.6686064358588931,
+            "chainSpeedMeanMPerS": 0.6773333333333332,
+            "rippleShare": 0.01921471959676957,
+            "strandRiseM": 0.0006254204113179937,
+            "rippleRateHz": 53.33333333333333,
+            "toothPeriodS": 0.018750000000000003
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 2.0943951023931953e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 6.817052103229046e-10
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 6.817052103229046e-10
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 6.817052103229046e-10
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.27e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 5.3333333333333334e-08
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 1.8750000000000003e-11
+            }
+          }
+        }
+      ],
+      "source": "f08:L102, f08:L103, f08:L105, f08:L106, f08:L107, f08:L108, f08:L109, f08x:L156, f08x:L157, f08x:L158, f08x:L159"
+    },
+    {
+      "id": "F08-F12",
+      "purpose": "Practice P006: least teeth for 0.5 %; size against teeth",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "rippleTargetShare": 0.005,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "leastDriverTeeth": 32
+          },
+          "tolerance": {
+            "status": "exact",
+            "leastDriverTeeth": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.0254,
+            "driverTeeth": 32,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchDiameterM": [
+              0.25913834982940953,
+              0.30758296587020184
+            ],
+            "rippleShare": 0.004815273327803071
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 2.54e-11
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.0508,
+            "driverTeeth": 16,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchDiameterM": [
+              0.26039220949053704,
+              0.6151659317404037
+            ],
+            "rippleShare": 0.01921471959676957
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 5.08e-11
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            }
+          }
+        }
+      ],
+      "source": "f08:L111, f08:L113, f08:L117, f08:L119, f08x:L160, f08x:L161, f08x:L162, f08x:L164, f08x:L165"
+    },
+    {
+      "id": "F08-F13",
+      "purpose": "Assessment P101",
+      "inputs": {
+        "pitchM": 0.0127,
+        "driverTeeth": 19,
+        "drivenTeeth": 47,
+        "driverSpeedRadS": 75.39822368615503,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.03857963976318655,
+          0.09507036396006462
+        ],
+        "pitchDiameterM": [
+          0.0771592795263731,
+          0.19014072792012923
+        ],
+        "speedRatio": 0.40425531914893614,
+        "toothRatio": 2.473684210526316,
+        "pitchDiameterRatio": 2.4642626147790687,
+        "drivenSpeedRadS": 30.48013297950948,
+        "chainSpeedMaxMPerS": 2.9088363085960207,
+        "chainSpeedMinMPerS": 2.8691635727319342,
+        "chainSpeedMeanMPerS": 2.8955999999999995,
+        "rippleShare": 0.013638696597277677,
+        "strandRiseM": 0.0005261760015623709,
+        "rippleRateHz": 228.0,
+        "toothPeriodS": 0.0043859649122807015
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 7.539822368615504e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 2.908836308596021e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 2.908836308596021e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 2.908836308596021e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 2.28e-07
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 4.3859649122807014e-12
+        }
+      },
+      "source": "f08:L125, f08:L126, f08:L127, f08:L128, f08:L129, f08x:L167, f08x:L168, f08x:L169"
+    },
+    {
+      "id": "F08-F14",
+      "purpose": "Assessment P102",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 15,
+        "drivenTeeth": 45,
+        "driverSpeedRadS": 94.24777960769379,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.038177266361406545,
+          0.11378872202049167
+        ],
+        "pitchDiameterM": [
+          0.07635453272281309,
+          0.22757744404098335
+        ],
+        "speedRatio": 0.3333333333333333,
+        "toothRatio": 3.0,
+        "pitchDiameterRatio": 2.98053613748314,
+        "drivenSpeedRadS": 31.41592653589793,
+        "chainSpeedMaxMPerS": 3.5981225860540658,
+        "chainSpeedMinMPerS": 3.5194949746949007,
+        "chainSpeedMeanMPerS": 3.571875,
+        "rippleShare": 0.02185239926619431,
+        "strandRiseM": 0.0008342648674213052,
+        "rippleRateHz": 225.0,
+        "toothPeriodS": 0.0044444444444444444
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 9.424777960769379e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.598122586054066e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.598122586054066e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.598122586054066e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 2.2500000000000002e-07
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 4.444444444444445e-12
+        }
+      },
+      "source": "f08:L130, f08:L131, f08x:L170, f08x:L171, f08x:L172"
+    },
+    {
+      "id": "F08-F15",
+      "purpose": "Assessment P103",
+      "inputs": {
+        "pitchM": 0.01905,
+        "driverTeeth": 13,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 41.8879020478639,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.0398009884908951,
+          0.11534361220132569
+        ],
+        "pitchDiameterM": [
+          0.0796019769817902,
+          0.23068722440265138
+        ],
+        "speedRatio": 0.34210526315789475,
+        "toothRatio": 2.923076923076923,
+        "pitchDiameterRatio": 2.898008732313565,
+        "drivenSpeedRadS": 14.330071753216597,
+        "chainSpeedMaxMPerS": 1.6671799073147724,
+        "chainSpeedMinMPerS": 1.618734689184402,
+        "chainSpeedMeanMPerS": 1.651,
+        "rippleShare": 0.029058182573947988,
+        "strandRiseM": 0.0011565443901920323,
+        "rippleRateHz": 86.66666666666664,
+        "toothPeriodS": 0.011538461538461539
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 4.1887902047863906e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.6671799073147724e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.6671799073147724e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.6671799073147724e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.905e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 8.666666666666665e-08
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 1.153846153846154e-11
+        }
+      },
+      "source": "f08:L135, f08:L136, f08:L137, f08x:L173, f08x:L174, f08x:L175"
+    },
+    {
+      "id": "F08-F16",
+      "purpose": "Assessment P105",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "none",
+        "rippleTargetShare": 0.015,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "leastDriverTeeth": 19
+      },
+      "tolerance": {
+        "status": "exact",
+        "leastDriverTeeth": "exact"
+      },
+      "source": "f08:L141, f08x:L176"
+    },
+    {
+      "id": "F08-F17",
+      "purpose": "Assessment P106",
+      "inputs": {
+        "pitchM": 0.0127,
+        "driverTeeth": 15,
+        "drivenTeeth": 45,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-centres",
+        "centreDistanceM": 0.45,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchesShortFormula": 101.50953124841232,
+        "linksChosen": 102,
+        "chainLengthM": 1.2953999999999999,
+        "centreDistanceForLinksM": 0.45314281208193197,
+        "touchingPitches": 51.5268187485912,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchesShortFormula": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.27e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L144, f08:L145, f08x:L177"
+    },
+    {
+      "id": "F08-F18",
+      "purpose": "Assessment P107",
+      "inputs": {
+        "pitchM": 0.0254,
+        "driverTeeth": 11,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 15.707963267948966,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.04507821226762964,
+          0.15379148293510092
+        ],
+        "pitchDiameterM": [
+          0.09015642453525928,
+          0.30758296587020184
+        ],
+        "speedRatio": 0.2894736842105263,
+        "toothRatio": 3.4545454545454546,
+        "pitchDiameterRatio": 3.411658874625282,
+        "drivenSpeedRadS": 4.547041998616806,
+        "chainSpeedMaxMPerS": 0.7080869024847328,
+        "chainSpeedMinMPerS": 0.6794044076425549,
+        "chainSpeedMeanMPerS": 0.6984999999999999,
+        "rippleShare": 0.04050702638550263,
+        "strandRiseM": 0.0018259843337361623,
+        "rippleRateHz": 27.5,
+        "toothPeriodS": 0.03636363636363636
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 2.54e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 2.54e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 1.5707963267948965e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 7.080869024847329e-10
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 7.080869024847329e-10
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 7.080869024847329e-10
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 2.54e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 2.75e-08
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 3.636363636363636e-11
+        }
+      },
+      "source": "f08:L149, f08:L150, f08:L151, f08x:L178, f08x:L179, f08x:L180"
+    },
+    {
+      "id": "F08-F19",
+      "purpose": "Assessment P108 and both sides of the chain-too-short state",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 19,
+            "drivenTeeth": 57,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 110,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "linksChosen": 110,
+            "chainLengthM": 1.74625,
+            "centreDistanceForLinksM": 0.5633181562849814,
+            "touchingPitches": 65.24773305446985,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 19,
+            "drivenTeeth": 57,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 64,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "infeasible",
+            "code": "f08.chain-too-short",
+            "validOutputs": "the speed and ripple outputs stay valid; the length outputs are empty"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact",
+            "validOutputs": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 19,
+            "drivenTeeth": 57,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 66,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "linksChosen": 66,
+            "chainLengthM": 1.04775,
+            "centreDistanceForLinksM": 0.1991010450829877,
+            "touchingPitches": 65.24773305446985,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        }
+      ],
+      "source": "f08:L154, f08:L156, f08x:L181, f08x:L182"
+    },
+    {
+      "id": "F08-F20",
+      "purpose": "Too few teeth and its boundary",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 7,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.018294071163264737,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.036588142326529474,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.18421052631578946,
+            "toothRatio": 5.428571428571429,
+            "pitchDiameterRatio": 5.25414359530045,
+            "drivenSpeedRadS": 5.787144361875934,
+            "chainSpeedMaxMPerS": 0.5747251957076138,
+            "chainSpeedMinMPerS": 0.5178095089316851,
+            "chainSpeedMeanMPerS": 0.555625,
+            "rippleShare": 0.09903113209758085,
+            "strandRiseM": 0.0018116825779718147,
+            "rippleRateHz": 35.0,
+            "toothPeriodS": 0.02857142857142857
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 3.141592653589793e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 5.747251957076139e-10
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 5.747251957076139e-10
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 5.747251957076139e-10
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 3.5e-08
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 2.8571428571428573e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 6,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.too-few-teeth"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 3,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.too-few-teeth"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 6,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.too-few-teeth"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact"
+          }
+        }
+      ],
+      "source": "f08:L159, f08x:L183, f08x:L184, f08x:L185"
+    },
+    {
+      "id": "F08-F21",
+      "purpose": "Upper corner: 150 teeth",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 150,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.3790154167574479,
+          0.09611967683443808
+        ],
+        "pitchDiameterM": [
+          0.7580308335148958,
+          0.19223935366887615
+        ],
+        "speedRatio": 3.9473684210526314,
+        "toothRatio": 0.25333333333333335,
+        "pitchDiameterRatio": 0.25360360709535507,
+        "drivenSpeedRadS": 124.01023632591289,
+        "chainSpeedMaxMPerS": 11.90712048882472,
+        "chainSpeedMinMPerS": 11.904509060534515,
+        "chainSpeedMeanMPerS": 11.906250000000002,
+        "rippleShare": 0.0002193165251545004,
+        "strandRiseM": 8.312434418322826e-05,
+        "rippleRateHz": 750.0,
+        "toothPeriodS": 0.0013333333333333333
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 3.141592653589793e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.1907120488824721e-08
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.1907120488824721e-08
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.1907120488824721e-08
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 7.5e-07
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 1.3333333333333334e-12
+        }
+      },
+      "source": "f08:L161, f08x:L186, f08x:L187, f08x:L188"
+    },
+    {
+      "id": "F08-F22",
+      "purpose": "Driver at rest, with a query",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 0.0,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.04319739226702996,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.08639478453405992,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.4473684210526316,
+            "toothRatio": 2.235294117647059,
+            "pitchDiameterRatio": 2.225126837292921,
+            "drivenSpeedRadS": 0.0,
+            "chainSpeedMaxMPerS": 0.0,
+            "chainSpeedMinMPerS": 0.0,
+            "chainSpeedMeanMPerS": 0.0,
+            "rippleShare": 0.017026900316098215,
+            "strandRiseM": 0.000735517692046111,
+            "rippleRateHz": 0.0,
+            "absent": [
+              "toothPeriodS"
+            ]
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": "exact",
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 4.3197392267029964e-11
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 4.3197392267029964e-11
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 4.3197392267029964e-11
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": "exact",
+            "absent": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 0.0,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.18479956785822313
+          },
+          "expected": {
+            "status": "valid",
+            "psiRad": 0.0,
+            "teethTurned": 0,
+            "strandDisplacementM": 0.0079375,
+            "chainSpeedMPerS": 0.0,
+            "carryingPinHeightM": 0.04319739226702996
+          },
+          "tolerance": {
+            "status": "exact",
+            "psiRad": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "teethTurned": "exact",
+            "strandDisplacementM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "chainSpeedMPerS": {
+              "rtol": 1e-09,
+              "atol": 4.3197392267029964e-11
+            },
+            "carryingPinHeightM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        }
+      ],
+      "source": "f08:L163, f08:L164, f08x:L189, f08x:L190, f08x:L191"
+    },
+    {
+      "id": "F08-F23",
+      "purpose": "Sense of rotation: clockwise run; pin positions both ways",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": -31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.04319739226702996,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.08639478453405992,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.4473684210526316,
+            "toothRatio": 2.235294117647059,
+            "pitchDiameterRatio": 2.225126837292921,
+            "drivenSpeedRadS": -14.054493450270128,
+            "chainSpeedMaxMPerS": 1.3570861020033786,
+            "chainSpeedMinMPerS": 1.3339791322242047,
+            "chainSpeedMeanMPerS": 1.349375,
+            "rippleShare": 0.017026900316098215,
+            "strandRiseM": 0.000735517692046111,
+            "rippleRateHz": 85.0,
+            "toothPeriodS": 0.011764705882352941
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 3.141592653589793e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 1.3570861020033788e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 8.500000000000001e-08
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 1.1764705882352942e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.0
+          },
+          "expected": {
+            "status": "valid",
+            "pinPositionsM": [
+              [
+                0.007937499999999998,
+                0.04246187457498385
+              ],
+              [
+                -0.007937500000000002,
+                0.04246187457498385
+              ],
+              [
+                -0.02274049664179415,
+                0.036727163124262795
+              ],
+              [
+                -0.03447226320267211,
+                0.026032244781373705
+              ],
+              [
+                -0.041548359600624654,
+                0.011821527531112097
+              ],
+              [
+                -0.04301311980710457,
+                -0.003985752517571585
+              ],
+              [
+                -0.03866871983971026,
+                -0.01925473460294008
+              ],
+              [
+                -0.029101894987189573,
+                -0.03192325808601387
+              ],
+              [
+                -0.015604697957481942,
+                -0.04028036867169191
+              ],
+              [
+                -7.93523222569963e-18,
+                -0.04319739226702996
+              ],
+              [
+                0.01560469795748196,
+                -0.0402803686716919
+              ],
+              [
+                0.029101894987189545,
+                -0.0319232580860139
+              ],
+              [
+                0.038668719839710264,
+                -0.019254734602940075
+              ],
+              [
+                0.04301311980710457,
+                -0.003985752517571543
+              ],
+              [
+                0.041548359600624654,
+                0.011821527531112083
+              ],
+              [
+                0.034472263202672146,
+                0.02603224478137366
+              ],
+              [
+                0.022740496641794162,
+                0.03672716312426279
+              ],
+              [
+                0.0238125,
+                0.04246187457498385
+              ],
+              [
+                0.0396875,
+                0.04246187457498385
+              ],
+              [
+                0.0555625,
+                0.04246187457498385
+              ],
+              [
+                0.0714375,
+                0.04246187457498385
+              ],
+              [
+                0.0873125,
+                0.04246187457498385
+              ],
+              [
+                0.1031875,
+                0.04246187457498385
+              ],
+              [
+                0.1190625,
+                0.04246187457498385
+              ],
+              [
+                0.1349375,
+                0.04246187457498385
+              ]
+            ]
+          },
+          "tolerance": {
+            "status": "exact",
+            "pinPositionsM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": -31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.0
+          },
+          "expected": {
+            "status": "valid",
+            "pinPositionsM": [
+              [
+                0.007937499999999998,
+                -0.04246187457498385
+              ],
+              [
+                -0.007937500000000002,
+                -0.04246187457498385
+              ],
+              [
+                -0.02274049664179415,
+                -0.036727163124262795
+              ],
+              [
+                -0.03447226320267211,
+                -0.026032244781373705
+              ],
+              [
+                -0.041548359600624654,
+                -0.011821527531112097
+              ],
+              [
+                -0.04301311980710457,
+                0.003985752517571585
+              ],
+              [
+                -0.03866871983971026,
+                0.01925473460294008
+              ],
+              [
+                -0.029101894987189573,
+                0.03192325808601387
+              ],
+              [
+                -0.015604697957481942,
+                0.04028036867169191
+              ],
+              [
+                -7.93523222569963e-18,
+                0.04319739226702996
+              ],
+              [
+                0.01560469795748196,
+                0.0402803686716919
+              ],
+              [
+                0.029101894987189545,
+                0.0319232580860139
+              ],
+              [
+                0.038668719839710264,
+                0.019254734602940075
+              ],
+              [
+                0.04301311980710457,
+                0.003985752517571543
+              ],
+              [
+                0.041548359600624654,
+                -0.011821527531112083
+              ],
+              [
+                0.034472263202672146,
+                -0.02603224478137366
+              ],
+              [
+                0.022740496641794162,
+                -0.03672716312426279
+              ],
+              [
+                0.0238125,
+                -0.04246187457498385
+              ],
+              [
+                0.0396875,
+                -0.04246187457498385
+              ],
+              [
+                0.0555625,
+                -0.04246187457498385
+              ],
+              [
+                0.0714375,
+                -0.04246187457498385
+              ],
+              [
+                0.0873125,
+                -0.04246187457498385
+              ],
+              [
+                0.1031875,
+                -0.04246187457498385
+              ],
+              [
+                0.1190625,
+                -0.04246187457498385
+              ],
+              [
+                0.1349375,
+                -0.04246187457498385
+              ]
+            ]
+          },
+          "tolerance": {
+            "status": "exact",
+            "pinPositionsM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            }
+          }
+        }
+      ],
+      "property": "the pin positions of the clockwise query are those of the counter-clockwise one with y reversed",
+      "source": "f08:L165, f08x:L192, f08x:L193, f08x:L194, f08x:L195, f08x:L196"
+    },
+    {
+      "id": "F08-F24",
+      "purpose": "Step-up drive: 38 driving 17",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 38,
+        "drivenTeeth": 17,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "none",
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.09611967683443808,
+          0.04319739226702996
+        ],
+        "pitchDiameterM": [
+          0.19223935366887615,
+          0.08639478453405992
+        ],
+        "speedRatio": 2.235294117647059,
+        "toothRatio": 0.4473684210526316,
+        "pitchDiameterRatio": 0.4494125832469826,
+        "drivenSpeedRadS": 70.2238357861248,
+        "chainSpeedMaxMPerS": 3.0196887060849567,
+        "chainSpeedMinMPerS": 3.0093749381916433,
+        "chainSpeedMeanMPerS": 3.0162500000000003,
+        "rippleShare": 0.003415506993330153,
+        "strandRiseM": 0.00032829742842465753,
+        "rippleRateHz": 190.0,
+        "toothPeriodS": 0.005263157894736842
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 3.141592653589793e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.019688706084957e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.019688706084957e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 3.019688706084957e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 1.9e-07
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 5.263157894736842e-12
+        }
+      },
+      "source": "f08:L167, f08:L168, f08:L169, f08:L170, f08:L171, f08x:L197, f08x:L198, f08x:L199"
+    },
+    {
+      "id": "F08-F25",
+      "purpose": "Equal sprockets",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 17,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-centres",
+        "centreDistanceM": 0.5,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchRadiusM": [
+          0.04319739226702996,
+          0.04319739226702996
+        ],
+        "pitchDiameterM": [
+          0.08639478453405992,
+          0.08639478453405992
+        ],
+        "speedRatio": 1.0,
+        "toothRatio": 1.0,
+        "pitchDiameterRatio": 1.0,
+        "drivenSpeedRadS": 31.41592653589793,
+        "chainSpeedMaxMPerS": 1.3570861020033786,
+        "chainSpeedMinMPerS": 1.3339791322242047,
+        "chainSpeedMeanMPerS": 1.349375,
+        "rippleShare": 0.017026900316098215,
+        "strandRiseM": 0.000735517692046111,
+        "rippleRateHz": 85.0,
+        "toothPeriodS": 0.011764705882352941,
+        "pitchesShortFormula": 79.99212598425197,
+        "linksChosen": 80,
+        "chainLengthM": 1.27,
+        "centreDistanceForLinksM": 0.5000625,
+        "touchingPitches": 27.884382303503614,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchRadiusM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "pitchDiameterM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "speedRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "toothRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pitchDiameterRatio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "drivenSpeedRadS": {
+          "rtol": 1e-09,
+          "atol": 3.141592653589793e-08
+        },
+        "chainSpeedMaxMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "chainSpeedMinMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "chainSpeedMeanMPerS": {
+          "rtol": 1e-09,
+          "atol": 1.3570861020033788e-09
+        },
+        "rippleShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "strandRiseM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "rippleRateHz": {
+          "rtol": 1e-09,
+          "atol": 8.500000000000001e-08
+        },
+        "toothPeriodS": {
+          "rtol": 1e-09,
+          "atol": 1.1764705882352942e-11
+        },
+        "pitchesShortFormula": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L172, f08x:L200, f08x:L201, f08x:L202, f08x:L203"
+    },
+    {
+      "id": "F08-F26",
+      "purpose": "Sprockets overlap on both sides of the boundary",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.139317069101468,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "infeasible",
+            "code": "f08.sprockets-overlap",
+            "validOutputs": "the speed and ripple outputs stay valid; the length outputs are empty"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact",
+            "validOutputs": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.14,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchesShortFormula": 46.404468385469215,
+            "linksChosen": 48,
+            "chainLengthM": 0.762,
+            "centreDistanceForLinksM": 0.15355187742953183,
+            "touchingPitches": 46.324639066161836,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchesShortFormula": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        }
+      ],
+      "source": "f08x:L204"
+    },
+    {
+      "id": "F08-F27",
+      "purpose": "Odd number of links",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-links",
+        "links": 91,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "linksChosen": 91,
+        "chainLengthM": 1.444625,
+        "centreDistanceForLinksM": 0.5012229377955678,
+        "touchingPitches": 46.324639066161836,
+        "diagnostics": [
+          "f08.odd-links"
+        ]
+      },
+      "tolerance": {
+        "status": "exact",
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L174, f08x:L205"
+    },
+    {
+      "id": "F08-F28",
+      "purpose": "Chain too short next to the boundary",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 46,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "infeasible",
+            "code": "f08.chain-too-short",
+            "validOutputs": "the speed and ripple outputs stay valid; the length outputs are empty"
+          },
+          "tolerance": {
+            "status": "exact",
+            "code": "exact",
+            "validOutputs": "exact"
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 48,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "linksChosen": 48,
+            "chainLengthM": 0.762,
+            "centreDistanceForLinksM": 0.15355187742953183,
+            "touchingPitches": 46.324639066161836,
+            "diagnostics": []
+          },
+          "tolerance": {
+            "status": "exact",
+            "linksChosen": "exact",
+            "chainLengthM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "centreDistanceForLinksM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "touchingPitches": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "diagnostics": "exact"
+          }
+        }
+      ],
+      "source": "f08:L175, f08:L177, f08x:L206"
+    },
+    {
+      "id": "F08-F29",
+      "purpose": "Rounding band: K is 92 to rounding and stays 92",
+      "inputs": {
+        "pitchM": 0.015875,
+        "driverTeeth": 17,
+        "drivenTeeth": 38,
+        "driverSpeedRadS": 31.41592653589793,
+        "lengthMode": "given-centres",
+        "centreDistanceM": 0.509204456649912,
+        "solverConfig": {}
+      },
+      "expected": {
+        "status": "valid",
+        "pitchesShortFormula": 92.00000000000003,
+        "linksChosen": 92,
+        "chainLengthM": 1.4605000000000001,
+        "centreDistanceForLinksM": 0.5092044566499118,
+        "touchingPitches": 46.324639066161836,
+        "diagnostics": []
+      },
+      "tolerance": {
+        "status": "exact",
+        "pitchesShortFormula": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "linksChosen": "exact",
+        "chainLengthM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "centreDistanceForLinksM": {
+          "rtol": 1e-09,
+          "atol": 1.5875e-11
+        },
+        "touchingPitches": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "diagnostics": "exact"
+      },
+      "source": "f08:L178, f08x:L207"
+    },
+    {
+      "id": "F08-F30",
+      "purpose": "Invariants: mean over a tooth; speed doubled; pitch doubled",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 1.0,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "meanPerUnitSpeed": 0.042951940266925254
+          },
+          "tolerance": {
+            "meanPerUnitSpeed": {
+              "rtol": 1e-09,
+              "atol": 4.295194026692526e-11
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 62.83185307179586,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.04319739226702996,
+              0.09611967683443808
+            ],
+            "pitchDiameterM": [
+              0.08639478453405992,
+              0.19223935366887615
+            ],
+            "speedRatio": 0.4473684210526316,
+            "toothRatio": 2.235294117647059,
+            "pitchDiameterRatio": 2.225126837292921,
+            "drivenSpeedRadS": 28.108986900540256,
+            "chainSpeedMaxMPerS": 2.7141722040067573,
+            "chainSpeedMinMPerS": 2.6679582644484094,
+            "chainSpeedMeanMPerS": 2.69875,
+            "rippleShare": 0.017026900316098215,
+            "strandRiseM": 0.000735517692046111,
+            "rippleRateHz": 170.0,
+            "toothPeriodS": 0.0058823529411764705
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 6.283185307179586e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 1.5875e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 1.7000000000000001e-07
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 5.882352941176471e-12
+            }
+          }
+        },
+        {
+          "inputs": {
+            "pitchM": 0.03175,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "valid",
+            "pitchRadiusM": [
+              0.08639478453405992,
+              0.19223935366887615
+            ],
+            "pitchDiameterM": [
+              0.17278956906811985,
+              0.3844787073377523
+            ],
+            "speedRatio": 0.4473684210526316,
+            "toothRatio": 2.235294117647059,
+            "pitchDiameterRatio": 2.225126837292921,
+            "drivenSpeedRadS": 14.054493450270128,
+            "chainSpeedMaxMPerS": 2.7141722040067573,
+            "chainSpeedMinMPerS": 2.6679582644484094,
+            "chainSpeedMeanMPerS": 2.69875,
+            "rippleShare": 0.017026900316098215,
+            "strandRiseM": 0.001471035384092222,
+            "rippleRateHz": 85.0,
+            "toothPeriodS": 0.011764705882352941
+          },
+          "tolerance": {
+            "status": "exact",
+            "pitchRadiusM": {
+              "rtol": 1e-09,
+              "atol": 3.175e-11
+            },
+            "pitchDiameterM": {
+              "rtol": 1e-09,
+              "atol": 3.175e-11
+            },
+            "speedRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "toothRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "pitchDiameterRatio": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "drivenSpeedRadS": {
+              "rtol": 1e-09,
+              "atol": 3.141592653589793e-08
+            },
+            "chainSpeedMaxMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "chainSpeedMinMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "chainSpeedMeanMPerS": {
+              "rtol": 1e-09,
+              "atol": 2.7141722040067577e-09
+            },
+            "rippleShare": {
+              "rtol": 1e-09,
+              "atol": 1e-09
+            },
+            "strandRiseM": {
+              "rtol": 1e-09,
+              "atol": 3.175e-11
+            },
+            "rippleRateHz": {
+              "rtol": 1e-09,
+              "atol": 8.500000000000001e-08
+            },
+            "toothPeriodS": {
+              "rtol": 1e-09,
+              "atol": 1.1764705882352942e-11
+            }
+          }
+        }
+      ],
+      "property": "the time average of the chain speed over one tooth equals chainSpeedMeanMPerS",
+      "source": "f08:L179, f08:L180, f08x:L208, f08x:L209, f08x:L210, f08x:L211, f08x:L212, f08x:L213, f08x:L214"
+    },
+    {
+      "id": "F08-F31",
+      "purpose": "Whole-number and range rules",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 16.5,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.teeth-not-whole"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 0,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "driverTeeth"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 151,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "drivenTeeth"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 92.5,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.links-not-whole"
+          },
+          "tolerance": "exact"
+        }
+      ],
+      "source": "by rule (SSOT 2.2, 2.6, 2.8)"
+    },
+    {
+      "id": "F08-F32",
+      "purpose": "One value outside its domain at a time",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": 0.0049,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "pitchM"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.101,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "pitchM"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 400.1,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "driverSpeedRadS"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.019,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "centreDistanceM"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 10.1,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "centreDistanceM"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 3,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "links"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-links",
+            "links": 4001,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "links"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "rippleTargetShare": 0.0002,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "rippleTargetShare"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "rippleTargetShare": 0.1,
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.out-of-range",
+            "field": "rippleTargetShare"
+          },
+          "tolerance": "exact"
+        }
+      ],
+      "source": "by rule (SSOT 2.2, 2.6, 2.8)"
+    },
+    {
+      "id": "F08-F33",
+      "purpose": "Not a number, missing or unknown key, and queries with no answer",
+      "cases": [
+        {
+          "inputs": {
+            "pitchM": "NaN",
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.not-valid"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.not-valid"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "given-centres",
+            "centreDistanceM": 0.5,
+            "solverConfig": {},
+            "links": 92
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.not-valid"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {},
+            "centreDistanceM": 0.5
+          },
+          "expected": {
+            "status": "invalid-input",
+            "code": "f08.not-valid"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": -0.01
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.angle-outside-turn"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 17,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 6.293185307179586
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.angle-outside-turn"
+          },
+          "tolerance": "exact"
+        },
+        {
+          "inputs": {
+            "pitchM": 0.015875,
+            "driverTeeth": 6,
+            "drivenTeeth": 38,
+            "driverSpeedRadS": 31.41592653589793,
+            "lengthMode": "none",
+            "solverConfig": {}
+          },
+          "query": {
+            "chiRad": 0.0
+          },
+          "expected": {
+            "status": "unsupported",
+            "code": "f08.no-drive"
+          },
+          "tolerance": "exact"
+        }
+      ],
+      "answerRule": [
+        {
+          "name": "P101 driven speed 291.1",
+          "answer": 291.1,
+          "expected": 291.06382978723406,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "P101 driven speed from diameters",
+          "answer": 292.1766518235115,
+          "expected": 291.06382978723406,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": false
+        },
+        {
+          "name": "P101 driver diameter 77.2 mm",
+          "answer": 77.2,
+          "expected": 77.1592795263731,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "P102 teeth 45",
+          "answer": 45,
+          "expected": 45,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": true
+        },
+        {
+          "name": "P102 teeth 44",
+          "answer": 44,
+          "expected": 45,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": false
+        },
+        {
+          "name": "P102 diameter 227.6 mm",
+          "answer": 227.6,
+          "expected": 227.57744404098335,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "P102 diameter as 3 x the driver's",
+          "answer": 229.06359816843926,
+          "expected": 227.57744404098335,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": false
+        },
+        {
+          "name": "P103 greatest 1.667",
+          "answer": 1.667,
+          "expected": 1.6671799073147724,
+          "atol": 0.0005,
+          "rtol": 0.001,
+          "accept": true
+        },
+        {
+          "name": "P103 least 1.619",
+          "answer": 1.619,
+          "expected": 1.618734689184402,
+          "atol": 0.0005,
+          "rtol": 0.001,
+          "accept": true
+        },
+        {
+          "name": "P103 mean 1.651",
+          "answer": 1.651,
+          "expected": 1.651,
+          "atol": 0.0005,
+          "rtol": 0.001,
+          "accept": true
+        },
+        {
+          "name": "P103 greatest given as the mean",
+          "answer": 1.6671799073147724,
+          "expected": 1.651,
+          "atol": 0.0005,
+          "rtol": 0.001,
+          "accept": false
+        },
+        {
+          "name": "P103 least given as the greatest",
+          "answer": 1.618734689184402,
+          "expected": 1.6671799073147724,
+          "atol": 0.0005,
+          "rtol": 0.001,
+          "accept": false
+        },
+        {
+          "name": "P105 teeth 19",
+          "answer": 19,
+          "expected": 19,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": true
+        },
+        {
+          "name": "P105 teeth 18",
+          "answer": 18,
+          "expected": 19,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": false
+        },
+        {
+          "name": "P106 links 102",
+          "answer": 102,
+          "expected": 102,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": true
+        },
+        {
+          "name": "P106 links rounded down",
+          "answer": 101,
+          "expected": 102,
+          "atol": 0.0,
+          "rtol": 0.0,
+          "accept": false
+        },
+        {
+          "name": "P107 rise 1.83 mm",
+          "answer": 1.83,
+          "expected": 1.8259843337361623,
+          "atol": 0.005,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "P107 ripples per second 27.5",
+          "answer": 27.5,
+          "expected": 27.5,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "P107 turns per second",
+          "answer": 2.5,
+          "expected": 27.5,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": false
+        },
+        {
+          "name": "P108 centres 563.3 mm",
+          "answer": 563.3,
+          "expected": 563.3181562849813,
+          "atol": 0.05,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "F08 preset ripple 1.70 %",
+          "answer": 1.7,
+          "expected": 1.7026900316098215,
+          "atol": 0.005,
+          "rtol": 0.002,
+          "accept": true
+        },
+        {
+          "name": "F08 preset ratio of teeth vs of diameters",
+          "answer": 2.225126837292921,
+          "expected": 2.235294117647059,
+          "atol": 0.0005,
+          "rtol": 0.002,
+          "accept": false
+        },
+        {
+          "name": "P107 pitch used as the radius",
+          "answer": 1.0288784701917668,
+          "expected": 1.8259843337361623,
+          "atol": 0.005,
+          "rtol": 0.002,
+          "accept": false
+        }
+      ],
+      "source": "by rule (SSOT 2.2, 2.6, 2.8); answerRule: f08:L184-L205, f08x:L58"
+    }
+  ]
+}
