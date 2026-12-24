@@ -576,6 +576,7 @@ Found while writing the runtime draft (wave 1, 24 December 2026).
 | C04-T13 | Section 4 asks for a sharp point marked with a small ring, arc travel on a second axis and the side of the pressure angle in words on the plot's axis | The sharp point is named in the sentence under the drawing; no second axis; the two sides are written under the plot |
 | C04-T14 | 3.3 gives the middle roller of the short-return choice as 8.74 mm | The choice uses the model's least pitch-curve radius (8.743 mm), shown as 8.74 mm; 8.74 mm exactly would still follow |
 | C04-T15 | Section 4.1 asks for export (JSON, CSV, printable record), saved learner notes and progress marks | Not built in this runtime draft; left for the qualification stage |
+| C04-T16 | A dotted stretch of the cam that cannot be followed can be shorter than a millimetre and cannot then be seen | It is also ringed in the error colour |
 
 ## 6. Findings
 

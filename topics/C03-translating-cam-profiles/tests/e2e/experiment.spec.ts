@@ -51,6 +51,8 @@ test('C03 activity 2: the cam for each tip, and a flat face on too small a base'
   await page.getByRole('group', { name: 'Base circle for the flat face' }).getByText('15 mm').click();
   await expect(says(page)).toContainText('cannot follow');
   await expect(page.locator('[data-back]')).not.toHaveCount(0);
+  await expect(page.locator('[data-back]').first()).not.toHaveCSS('stroke', 'none');
+  await expect(page.locator('[data-turnback]').first()).not.toHaveCSS('stroke', 'none');
   await page.screenshot({ path: 'w1-evidence/c03-turns-back.png', fullPage: true });
 });
 

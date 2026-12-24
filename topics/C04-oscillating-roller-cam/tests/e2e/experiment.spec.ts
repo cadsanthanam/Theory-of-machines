@@ -55,6 +55,8 @@ test('C04 activity 2: hold the cam, step the pivot round, then show the cam', as
   await more(page);
   await page.getByRole('group', { name: /^A short return/ }).getByText('10 mm').click();
   await expect(page.getByTestId('c04-verdict')).toContainText('cannot follow');
+  await expect(page.locator('[data-back]').first()).not.toHaveCSS('stroke', 'none');
+  await expect(page.locator('[data-turnback]').first()).not.toHaveCSS('stroke', 'none');
   await page.screenshot({ path: 'w1-evidence/c04-turns-back.png', fullPage: true });
 });
 

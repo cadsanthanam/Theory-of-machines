@@ -54,8 +54,10 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
     <circle r={c.prime} fill="none" stroke="var(--ground)" strokeWidth={0.8 * u} strokeDasharray={`${5 * u} ${4 * u}`} data-curve="prime" />
     {c.offset ? <circle r={c.offset} fill="none" stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${8 * u} ${3 * u} ${2 * u} ${3 * u}`} data-curve="offset" /> : null}
     {show.pitch ? <path d={path(pitch.map(spin))} fill="none" stroke="var(--moving)" strokeWidth={1.6 * u} strokeDasharray={`${1.5 * u} ${3 * u}`} strokeLinecap="round" data-curve="pitch" /> : null}
-    {show.cam ? <g data-curve="cam">{cam.map((piece, i) => <path key={i} d={path(piece.points.map(spin))} fill="none" stroke={piece.cannotBeFollowed ? 'var(--danger)' : 'var(--moving)'}
+    {show.cam ? <g data-curve="cam">{cam.map((piece, i) => <path key={i} d={path(piece.points.map(spin))} fill="none" stroke={piece.cannotBeFollowed ? 'var(--error)' : 'var(--moving)'}
       strokeWidth={(piece.cannotBeFollowed ? 2 : 2.8) * u} strokeDasharray={piece.cannotBeFollowed ? `${2 * u} ${3 * u}` : undefined} data-back={piece.cannotBeFollowed || undefined} />)}</g> : null}
+    {show.cam ? cam.filter((piece) => piece.cannotBeFollowed).map((piece, i) => { const p = spin(piece.points[Math.floor(piece.points.length / 2)]!); // the stretch can be too short to see
+      return <circle key={i} cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />; }) : null}
     <line x1={0} y1={0} x2={0} y2={-(c.prime + s.liftMm + 4)} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${2 * u} ${3 * u}`} />
     <circle r={2.2 * u} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.4 * u} />
     <g stroke="none">

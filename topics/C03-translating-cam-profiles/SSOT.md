@@ -612,6 +612,7 @@ Found while writing the runtime draft (wave 1, 24 December 2026).
 | C03-T16 | Section 4.1 asks for export (JSON, CSV, printable record), saved learner notes and progress marks | Not built in this runtime draft; left for the qualification stage |
 | C03-T17 | The shared solved page shows one practice problem beside each worked example; C03 has five practice and four worked | The fifth practice problem is shown under the page in its own block |
 | C03-T18 | Activity 1 did not say whether the cam outline is drawn before the follower is carried round | The cam is drawn from the start; the pitch curve appears as the twelve dots |
+| C03-T19 | A dotted stretch of the cam that cannot be followed can be shorter than a millimetre and cannot then be seen | It is also ringed in the error colour |
 
 ## 6. Findings
 
