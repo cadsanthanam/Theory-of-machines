@@ -8,6 +8,9 @@ the generator looks for the output line that prints it: first inside the lines t
 the fixture, then on the fixture's own lines in section 8 of f07_extra_output.txt, which is a second
 evaluation. f07:Ln is line n of f07_reference_output.txt, f07x:Ln of f07_extra_output.txt. A value
 printed on no such line stops the run; zeros and repeated inputs are not looked up. Rule cases (invalid inputs) carry their expected status and code, by SSOT 2.6.
+Each case carries a "units" object (one unit per numeric input, query and output). The answer-rule
+cases of F07-F36 are in the unit printed beside the learner's box and are checked, one by one, against
+section 9 of f07_extra_output.txt.
 
 Run from this folder:  py -3.11 -B make_fixtures.py
 A second run writes a byte-identical file (json.dumps with indent 2, ensure_ascii False, LF, final
@@ -34,6 +37,18 @@ TOKEN = re.compile(r"(?<![A-Za-z0-9_.])-?\d+(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z0-
 RTOL = 1e-9
 DEG, RPM = R.DEG, R.RPM
 S = {"ccw": 1, "cw": -1}
+# the unit of every numeric key; "1" is a pure number
+UNIT = {"drumSpeedRadS": "rad/s", "angularSpeedRadS": "rad/s", "pullN": "N", "targetTorqueNm": "N m",
+        "leverArmM": "m", "blockArmM": "m", "faceHeightM": "m", "drumRadiusM": "m", "bandArmM": "m",
+        "drumDiameterM": "m", "ropeDiameterM": "m", "mu": "1", "ropeMu": "1", "ropeTurns": "1",
+        "wrapRad": "rad", "psiRad": "rad", "deadWeightN": "N", "springReadingN": "N",
+        "leverArmOfNormalM": "m", "selfLockHeightM": "m", "selfLockMu": "1", "selfEnergisingFactor": "1",
+        "normalForceN": "N", "frictionForceN": "N", "brakingTorqueNm": "N m", "signedDrumTorqueNm": "N m",
+        "heatRateW": "W", "pivotForceN": "N", "bearingForceN": "N", "pivotForceSizeN": "N",
+        "bearingForceSizeN": "N", "tensionRatio": "1", "tightTensionN": "N", "slackTensionN": "N",
+        "leverEndTensionN": "N", "tensionN": "N", "frictionPerRadianNPerRad": "N/rad",
+        "brakingTorqueThinNm": "N m", "heatRateThinW": "W", "workPerTurnJ": "J", "inferredMu": "1",
+        "torqueRatioToF1": "1", "normalForceRatioCcwToCw": "1"}
 
 
 # ------------------------------------------------------------------------------------ sources
@@ -103,7 +118,7 @@ def case(src, inputs, expected, tolerance, query=None):
 
 
 # ------------------------------------------------------------------------------------ devices
-def block(src, sense="ccw", c=0.04, F=180.0, a=0.6, b=0.24, r=0.16, mu=0.35, w=300.0 * RPM, M=None):
+def block(src, sense="ccw", c=0.04, F=180.0, a=0.6, b=0.24, r=0.16, mu=0.35, w=300.0 * RPM, M=None, sizes=False):
     s = S[sense]
     inp = {"device": "block", "drumSense": sense, "drumSpeedRadS": w,
            "effortMode": "given-pull" if M is None else "given-torque"}
@@ -138,11 +153,20 @@ def block(src, sense="ccw", c=0.04, F=180.0, a=0.6, b=0.24, r=0.16, mu=0.35, w=3
                          exp["pivotForceN"] + exp["bearingForceN"]):
         if abs(got - want) > 1e-8 * max(abs(want), F):
             sys.exit("closed form and free body disagree")
+    # friction directions from the free-body solution: the pin's x force is minus the friction on the block
+    if B["Rx"] == 0:
+        exp.update({"frictionOnBlock": "none", "frictionOnDrum": "none"})
+    else:
+        on_block, on_drum = ("toward-pivot", "away-from-pivot") if B["Rx"] > 0 else ("away-from-pivot", "toward-pivot")
+        exp.update({"frictionOnBlock": on_block, "frictionOnDrum": on_drum})
+    if sizes:
+        exp["pivotForceSizeN"] = math.hypot(*exp["pivotForceN"])
+        exp["bearingForceSizeN"] = math.hypot(*exp["bearingForceN"])
     if M is not None:
         exp["pullN"] = F
     Fs = F * a / b
     force, torque = tol(Fs), tol(Fs * r)
-    return case(src, inp, exp, {"leverArmOfNormalM": LENGTH, "selfLockHeightM": LENGTH, "selfLockMu": RATIO,
+    return case(src, inp, exp, {"pivotForceSizeN": force, "bearingForceSizeN": force, "leverArmOfNormalM": LENGTH, "selfLockHeightM": LENGTH, "selfLockMu": RATIO,
                                 "selfEnergisingFactor": RATIO, "normalForceN": force, "frictionForceN": force,
                                 "brakingTorqueNm": torque, "signedDrumTorqueNm": torque,
                                 "heatRateW": tol(Fs * r * w), "pivotForceN": force, "bearingForceN": force,
@@ -224,9 +248,9 @@ def build():
         band(s, "cw", a=1.0, b=1.0, r=0.2, mu=mu0, theta=math.pi, w=10.0, M=40.0))
 
     s = Source("6-11", fid="F07-F1")
-    add("F07-F1", "Block preset, friction helps", s, block(s))
+    add("F07-F1", "Block preset, friction helps", s, block(s, sizes=True))
     s = Source("12-18", fid="F07-F2")
-    add("F07-F2", "Block preset, drum reversed", s, block(s, "cw"),
+    add("F07-F2", "Block preset, drum reversed", s, block(s, "cw", sizes=True),
         torqueRatioToF1=R.a_block(180.0, 0.6, 0.24, 0.04, 0.16, 0.35, 1, 0)["M"]
         / R.a_block(180.0, 0.6, 0.24, 0.04, 0.16, 0.35, -1, 0)["M"])
     s = Source("19-25", fid="F07-F3")
@@ -293,11 +317,20 @@ def build():
         *[block(s, sense, 0.05, a=0.6, b=0.25, r=0.18, mu=0.35, w=0.0, M=45.0) for sense in ("ccw", "cw")])
     p3 = {"F": 80.0, "a": 0.5, "b": 0.15, "r": 0.1, "w": 0.0}
     s = Source("143-164", "61-64", fid="F07-F18")
+    ratio = R.a_block(80.0, 0.5, 0.15, 0.1, 0.1, 0.4, 1, 0)["N"] / R.a_block(80.0, 0.5, 0.15, 0.1, 0.1, 0.4, -1, 0)["N"]
+    s.find("normalForceRatioCcwToCw", ratio)
     add("F07-F18", "Assessment P103, and the new lining", s,
-        block(s, "ccw", 0.1, mu=0.4, **p3), block(s, "cw", 0.1, mu=0.4, **p3), block(s, "ccw", 0.1, mu=0.6, **p3))
+        block(s, "ccw", 0.1, mu=0.4, **p3), block(s, "cw", 0.1, mu=0.4, **p3), block(s, "ccw", 0.1, mu=0.6, **p3),
+        normalForceRatioCcwToCw=ratio)
     s = Source("165-178", "65-68", fid="F07-F19")
+    below_mm = 0.2 / 0.3 * 1000.0
+    s.find("selfLockHeightM", below_mm)
     add("F07-F19", "Assessment P104: pivot below the face", s,
-        *[block(s, sense, -0.08, F=120.0, a=0.6, b=0.2, r=0.15, mu=0.3, w=0.0) for sense in ("ccw", "cw")])
+        *[block(s, sense, -0.08, F=120.0, a=0.6, b=0.2, r=0.15, mu=0.3, w=0.0) for sense in ("ccw", "cw")],
+        learnerAnswer={"ask": "P104: how far below the face the pivot would have to be for the brake to grip by itself",
+                       "value": below_mm, "unit": "mm",
+                       "note": "selfLockHeightM is signed (negative: the pivot below the face); the learner's box takes "
+                               "its size, in mm"})
     s = Source("179-184", "69-71", fid="F07-F20")
     add("F07-F20", "Assessment P105", s,
         band(s, "cw", F=150.0, a=0.6, b=0.12, r=0.25, mu=0.3, theta=240.0 * DEG, w=0.0))
@@ -316,7 +349,7 @@ def build():
     s = Source("208, 6-11, 44-47", fid="F07-F25")
     add("F07-F25", "No pull: no torque", s, block(s, F=0.0), band(s, F=0.0))
     s = Source("209, 6-11", fid="F07-F26")
-    add("F07-F26", "Drum held still: as F1 with no heat", s, block(s, w=0.0), state="drum held still")
+    add("F07-F26", "Drum held still: as F1 with no heat", s, block(s, w=0.0, sizes=True), state="drum held still")
     s = Source("216-217, 6-11", fid="F07-F27")
     add("F07-F27", "Mirror: pivot below the face with the drum reversed", s, block(s, "cw", -0.04))
 
@@ -353,7 +386,7 @@ def build():
     out_of_range = [(b0, "pullN", 5001.0), (b0, "leverArmM", 0.04), (b0, "blockArmM", 0.009),
                     (b0, "faceHeightM", 1.01), (b0, "drumRadiusM", 0.019), (b0, "drumSpeedRadS", 501.0),
                     (n0, "wrapRad", 0.0), (n0, "wrapRad", 2.0 * math.pi), (r0, "ropeDiameterM", 0.11),
-                    (change(r0, ropeTurns=1.5), "ropeTurns", 0.2), (change(r0, ropeTurns=1.5), "ropeTurns", 6.5)]
+                    (change(r0, ropeTurns=1.5), "ropeTurns", 0.2), (change(r0, ropeTurns=1.5), "ropeTurns", 10.5)]
     rows = [bad(change(b0, mu=-0.01), "f07.mu-negative")]
     for base, key, value in out_of_range:
         row = bad(change(base, **{key: value}), "f07.out-of-range")
@@ -373,66 +406,151 @@ def build():
         bad(n0, "f07.angle-outside-wrap", "unsupported", {"psiRad": psi_max + 0.01}),
         bad(b0, "f07.no-wrap", "unsupported", {"psiRad": 0.0}))
 
-    add("F07-F36", "Answer rule of SSOT 3.6 on the printed answers and the slips", None, *answer_cases())
-    fixtures[-1]["source"] = "f07:L239-L260; f07x:L82"
+    rows, lines = answer_cases()
+    add("F07-F36", "Answer rule of SSOT 3.6, in the unit of each box, on the printed answers and the slips", None, *rows)
+    if lines != list(range(lines[0], lines[0] + len(lines))):
+        sys.exit("section 9 lines are not in the order of the cases")
+    fixtures[-1]["source"] = "f07:L239-L260; f07x:L%d-L%d" % (lines[0], lines[-1])
+    for item in fixtures:
+        add_units(item)
     return fixtures
 
 
+def add_units(item):
+    """A "units" object beside every numeric value of a case (F36 cases carry one "unit" each)."""
+    for part in item.get("cases", [item]):
+        if item["id"] == "F07-F36":
+            continue
+        units = {}
+        for group in ("inputs", "query", "expected"):
+            for key, value in part.get(group, {}).items():
+                numeric = isinstance(value, (int, float, list)) and not isinstance(value, bool) or value == "NaN"
+                if numeric and key != "noValue":
+                    units[key] = UNIT[key]
+        part["units"] = units
+    extra = {k: UNIT[k] for k in ("torqueRatioToF1", "normalForceRatioCcwToCw", "selfLockHeightM") if k in item}
+    if extra:
+        item.setdefault("units", {}).update(extra)
+
+
 def answer_cases():
-    """The 20 checks of f07_reference.py section 8, read back from its own lines, plus the 74.1 N of the manuscript."""
-    tolerances = {"force": (0.05, 0.01), "torque": (0.005, 0.01), "power": (0.5, 0.01),
-                  "length": (0.00005, 0.002), "ratio": (0.0005, 0.002), "coefficient": (0.0005, 0.005)}
+    """The learner rule in the unit of each box. Every case is computed here with f07_reference.py's
+    functions and compared with its line in section 9 of f07_extra_output.txt, a second evaluation; the
+    twenty checks of f07_reference.py section 8 (in SI) are also read back from their lines."""
+    # (atol in the unit of the box, rtol)
+    rule = {"force": (0.05, 0.01), "torque": (0.005, 0.01), "power": (0.0005, 0.01),
+            "length": (0.05, 0.002), "ratio": (0.0005, 0.002), "coefficient": (0.0005, 0.005)}
+    unit = {"force": "N", "torque": "N m", "power": "kW", "length": "mm", "ratio": "1", "coefficient": "1"}
     q1 = R.a_block(200.0, 0.8, 0.30, 0.06, 0.20, 0.30, -1, 400.0 * RPM)
     q1s = R.a_block(200.0, 0.8, 0.30, 0.06, 0.20, 0.30, 1, 400.0 * RPM)
     q2a = R.a_block_pull(45.0, 0.6, 0.25, 0.05, 0.18, 0.35, 1)[1]
     q2b = R.a_block_pull(45.0, 0.6, 0.25, 0.05, 0.18, 0.35, -1)[1]
     q2z = R.a_block_pull(45.0, 0.6, 0.25, 0.0, 0.18, 0.35, 1)[1]
-    q3 = (R.a_block(80.0, 0.5, 0.15, 0.10, 0.10, 0.40, 1, 0.0)["N"]
-          / R.a_block(80.0, 0.5, 0.15, 0.10, 0.10, 0.40, -1, 0.0)["N"])
+    n3a = R.a_block(80.0, 0.5, 0.15, 0.10, 0.10, 0.40, 1, 0.0)["N"]
+    n3b = R.a_block(80.0, 0.5, 0.15, 0.10, 0.10, 0.40, -1, 0.0)["N"]
+    n3z = R.a_block(80.0, 0.5, 0.15, 0.0, 0.10, 0.40, 1, 0.0)["N"]
     q4a = R.a_block(120.0, 0.6, 0.20, -0.08, 0.15, 0.30, 1, 0.0)["M"]
     q4b = R.a_block(120.0, 0.6, 0.20, -0.08, 0.15, 0.30, -1, 0.0)["M"]
-    q5 = R.a_band(150.0, 0.6, 0.12, 0.25, 0.30, 240.0 * DEG, -1, 0.0)["M"]
+    h4 = 0.20 / 0.30 * 1000.0
+    q5 = R.a_band(150.0, 0.6, 0.12, 0.25, 0.30, 240.0 * DEG, -1, 0.0)
     q5s = R.a_band(150.0, 0.6, 0.12, 0.25, 0.30, 240.0 * DEG, 1, 0.0)["M"]
     q6a = R.a_band_pull(300.0, 0.9, 0.1, 0.3, 0.25, 210.0 * DEG, -1)[2]
     q6b = R.a_band_pull(300.0, 0.9, 0.1, 0.3, 0.25, 210.0 * DEG, 1)[2]
     q7 = R.a_rope(500.0, 60.0, 0.9, 0.018, 300.0 * RPM)
+    q7d = R.a_rope(500.0, 60.0, 2 * 0.9, 2 * 0.018, 300.0 * RPM)["P"]  # diameter used as the arm
     q8 = R.a_rope(300.0, 40.0, 0.5, 0.010, 600.0 * RPM)
     mu8 = math.log(7.5) / (4.0 * math.pi)
-    rows = [("force", q2a, 276.8), ("torque", q1["M"], 30.19), ("torque", q1["M"], q1s["M"]),
-            ("power", q1["heat"], 1260.0), ("force", q2a, q2b), ("force", q2a, q2z),
-            ("ratio", q3, 1.727), ("length", 0.15 / 0.40, 0.375), ("torque", q4b, 18.41), ("torque", q4b, q4a),
-            ("torque", q5, 471.3), ("torque", q5, q5s), ("force", q6a, 74.07), ("force", q6a, q6b),
-            ("power", q7["P"], 6340.0), ("power", q7["P"], q7["Pthin"]),
-            ("power", q7["P"], 500.0 * 0.459 * 300.0 * RPM), ("coefficient", mu8, 0.1603),
-            ("coefficient", mu8, math.log(7.5) / (2.0 * math.pi)), ("power", q8["P"], 4170.0),
-            ("force", q6a, 74.1)]
-    out = []
-    for kind, expected, answer in rows:
-        atol, rtol = tolerances[kind]
-        out.append({"inputs": {"quantity": kind, "expected": expected, "answer": answer},
-                    "expected": {"accepted": R.accept(expected, answer, atol, rtol)},
-                    "tolerance": {"atol": atol, "rtol": rtol}})
-    printed = LINES["f07"][239:259]
-    for row, line in zip(out[1:2] + out[2:4] + out[:1] + out[4:20], printed):
-        want = "answer %.6g: %s" % (row["inputs"]["answer"], "accepted" if row["expected"]["accepted"] else "rejected")
-        if want not in line:
+    p4a = R.a_block_pull(60.0, 0.75, 0.30, 0.05, 0.15, 0.30, 1)[1]
+    p4b = R.a_block_pull(60.0, 0.75, 0.30, 0.05, 0.15, 0.30, -1)[1]
+    p5a = R.a_band_pull(400.0, 0.8, 0.12, 0.25, 0.30, 270.0 * DEG, -1)[2]
+    p5b = R.a_band_pull(400.0, 0.8, 0.12, 0.25, 0.30, 270.0 * DEG, 1)[2]
+    p6 = R.a_rope(650.0, 48.0, 1.5, 0.025, 180.0 * RPM)["P"]
+    p6d = R.a_rope(650.0, 48.0, 2 * 1.5, 2 * 0.025, 180.0 * RPM)["P"]
+    mu6 = math.log(650.0 / 48.0) / (2.0 * math.pi)
+
+    # first, the twenty SI checks that f07_reference.py prints (heat rate in W, height in m)
+    si = [(q1["M"], 30.19), (q1["M"], q1s["M"]), (q1["heat"], 1260.0), (q2a, 276.8), (q2a, q2b), (q2a, q2z),
+          (n3a / n3b, 1.727), (0.15 / 0.40, 0.375), (q4b, 18.41), (q4b, q4a), (q5["M"], 471.3), (q5["M"], q5s),
+          (q6a, 74.07), (q6a, q6b), (q7["P"], 6340.0), (q7["P"], q7["Pthin"]),
+          (q7["P"], 500.0 * 0.459 * 300.0 * RPM), (mu8, 0.1603), (mu8, math.log(7.5) / (2.0 * math.pi)),
+          (q8["P"], 4170.0)]
+    for (expected, answer), line in zip(si, LINES["f07"][239:259]):
+        if "expected %.6g, answer %.6g:" % (expected, answer) not in line:
             sys.exit("answer case does not match the reference line: " + line)
-    return out[1:4] + out[:1] + out[4:]
+
+    cases = [
+        ("P101 torque printed", "torque", q1["M"], 30.19),
+        ("P101 slip, friction taken as helping (torque)", "torque", q1["M"], q1s["M"]),
+        ("P101 heat rate printed", "power", q1["heat"] / 1000.0, 1.26),
+        ("P102 pull printed", "force", q2a, 276.8),
+        ("P102 slip, clockwise pull for the ccw drum", "force", q2a, q2b),
+        ("P102 slip, friction's moment left out", "force", q2a, q2z),
+        ("P103 normal-force ratio printed", "ratio", n3a / n3b, 1.727),
+        ("P103 self-grip height printed", "length", 0.15 / 0.40 * 1000.0, 375.0),
+        ("P104 cw torque printed", "torque", q4b, 18.41),
+        ("P104 slip, ccw torque given for cw", "torque", q4b, q4a),
+        ("P105 torque printed", "torque", q5["M"], 471.3),
+        ("P105 slip, lever end taken as tight", "torque", q5["M"], q5s),
+        ("P106 pull, slack end on lever, two decimals", "force", q6a, 74.07),
+        ("P106 slip, the two ends swapped", "force", q6a, q6b),
+        ("P107 power printed", "power", q7["P"] / 1000.0, 6.34),
+        ("P107 slip, rope thickness left out", "power", q7["P"] / 1000.0, q7["Pthin"] / 1000.0),
+        ("P107 slip, W in place of W - S", "power", q7["P"] / 1000.0, 500.0 * 0.459 * 300.0 * RPM / 1000.0),
+        ("P108 mu printed", "coefficient", mu8, 0.1603),
+        ("P108 slip, one turn in place of two", "coefficient", mu8, math.log(7.5) / (2.0 * math.pi)),
+        ("P108 power printed", "power", q8["P"] / 1000.0, 4.17),
+        ("P106 pull, slack end on lever, one decimal", "force", q6a, 74.1),
+        ("P101 slip, friction taken as helping (force)", "force", q1["N"], q1s["N"]),
+        ("P103 slip, compared with a level face", "ratio", n3a / n3b, n3a / n3z),
+        ("P104 slip, cw torque given for ccw", "torque", q4a, q4b),
+        ("P104 distance printed", "length", h4, 666.7),
+        ("P105 slip, degrees in the exponent (tight tension)", "force", q5["T1"], q5["T2"] * math.exp(0.30 * 240.0)),
+        ("P107 slip, diameter in place of radius", "power", q7["P"] / 1000.0, q7d / 1000.0),
+        ("P108 slip, turns in place of radians", "coefficient", mu8, math.log(7.5) / 2.0),
+        ("P004 slip, the two pulls swapped", "force", p4a, p4b),
+        ("P005 slip, the two pulls swapped", "force", p5a, p5b),
+        ("P006 slip, diameter in place of radius", "power", p6 / 1000.0, p6d / 1000.0),
+        ("P006 slip, turns in place of radians", "coefficient", mu6, math.log(650.0 / 48.0)),
+    ]
+    text = LINES["f07x"]
+    head = next(k for k, line in enumerate(text) if line.startswith("9. ANSWER RULE"))
+    out, lines = [], []
+    for name, kind, expected, answer in cases:
+        atol, rtol = rule[kind]
+        accepted = R.accept(expected, answer, atol, rtol)
+        found = [k for k in range(head + 1, len(text)) if text[k].startswith("  %-52s [%s] " % (name, unit[kind]))]
+        if len(found) != 1:
+            sys.exit("no single section 9 line for " + name)
+        m = re.search(r"expected (\S+), answer (\S+), .*: (accepted|rejected) \(as intended\)$", text[found[0]])
+        if not (m and math.isclose(float(m.group(1)), expected, rel_tol=1e-12)
+                and math.isclose(float(m.group(2)), answer, rel_tol=1e-12)
+                and (m.group(3) == "accepted") == accepted):
+            sys.exit("answer case does not match section 9: " + text[found[0]])
+        lines.append(found[0] + 1)
+        out.append({"name": name,
+                    "inputs": {"quantity": kind, "unit": unit[kind], "expected": expected, "answer": answer},
+                    "expected": {"accepted": accepted},
+                    "tolerance": {"atol": atol, "rtol": rtol}})
+    if text[head + len(cases) + 1] != "  %d of %d as intended" % (len(cases), len(cases)):
+        sys.exit("section 9 holds cases that are not in the fixtures")
+    return out, lines
 
 
 def main():
     data = {
         "topic": "F07",
         "title": "Brakes and dynamometers",
-        "ssotRevision": "0.3",
+        "ssotRevision": "0.4",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f07-brake-dynamometer",
         "modelVersion": "0.1.0",
         "conventionId": "F-xy-ccw-v1",
-        "units": "SI (m, N, N m, W, J, rad, rad/s); angles in radians; drumSense ccw or cw",
+        "units": "model cases in SI (m, N, N m, W, J, rad, rad/s; 1 is a pure number), one unit per value in each case's "
+                 "units object; angles in radians; drumSense ccw or cw; F07-F36 is in the unit of the learner's box "
+                 "(N, N m, kW, mm), given case by case as inputs.unit",
         "generator": "reference/make_fixtures.py, from reference/f07_reference.py; values computed, never typed",
         "sourceKey": "f07:Ln is line n of reference/f07_reference_output.txt; f07x:Ln of reference/f07_extra_output.txt",
-        "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for F36 the learner rule of 3.6); "
+        "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for F36 the learner rule of 3.6, atol in the unit of the box); "
                         "'exact' for states, statuses, codes, inputs repeated and values that are zero by rule",
         "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; "
                     "noValue lists outputs that must be empty with the run's status and code",

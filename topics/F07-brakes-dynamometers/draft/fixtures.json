@@ -1,15 +1,15 @@
 {
   "topic": "F07",
   "title": "Brakes and dynamometers",
-  "ssotRevision": "0.3",
+  "ssotRevision": "0.4",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "f07-brake-dynamometer",
   "modelVersion": "0.1.0",
   "conventionId": "F-xy-ccw-v1",
-  "units": "SI (m, N, N m, W, J, rad, rad/s); angles in radians; drumSense ccw or cw",
+  "units": "model cases in SI (m, N, N m, W, J, rad, rad/s; 1 is a pure number), one unit per value in each case's units object; angles in radians; drumSense ccw or cw; F07-F36 is in the unit of the learner's box (N, N m, kW, mm), given case by case as inputs.unit",
   "generator": "reference/make_fixtures.py, from reference/f07_reference.py; values computed, never typed",
   "sourceKey": "f07:Ln is line n of reference/f07_reference_output.txt; f07x:Ln of reference/f07_extra_output.txt",
-  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for F36 the learner rule of 3.6); 'exact' for states, statuses, codes, inputs repeated and values that are zero by rule",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for F36 the learner rule of 3.6, atol in the unit of the box); 'exact' for states, statuses, codes, inputs repeated and values that are zero by rule",
   "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; noValue lists outputs that must be empty with the run's status and code",
   "fixtures": [
     {
@@ -78,7 +78,25 @@
           "atol": 9.999999999999998e-08
         }
       },
-      "source": "f07:L204, f07:L205, f07:L206"
+      "source": "f07:L204, f07:L205, f07:L206",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "targetTorqueNm": "N m",
+        "leverArmM": "m",
+        "bandArmM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "wrapRad": "rad",
+        "angularSpeedRadS": "rad/s",
+        "tensionRatio": "1",
+        "tightTensionN": "N",
+        "slackTensionN": "N",
+        "leverEndTensionN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pullN": "N"
+      }
     },
     {
       "id": "F07-F1",
@@ -116,7 +134,11 @@
         "bearingForceN": [
           -167.2566371681416,
           477.8761061946903
-        ]
+        ],
+        "frictionOnBlock": "toward-pivot",
+        "frictionOnDrum": "away-from-pivot",
+        "pivotForceSizeN": 341.6210727084993,
+        "bearingForceSizeN": 506.3006572666031
       },
       "tolerance": {
         "status": "exact",
@@ -165,9 +187,42 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 4.5000000000000003e-07
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact",
+        "pivotForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
+        },
+        "bearingForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
         }
       },
-      "source": "f07:L7, f07:L8, f07:L9, f07:L10, f07:L11, f07x:L90"
+      "source": "f07:L7, f07:L8, f07:L9, f07:L10, f07:L11, f07x:L90",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N",
+        "pivotForceSizeN": "N",
+        "bearingForceSizeN": "N"
+      }
     },
     {
       "id": "F07-F2",
@@ -205,7 +260,11 @@
         "bearingForceN": [
           148.81889763779526,
           425.1968503937008
-        ]
+        ],
+        "frictionOnBlock": "away-from-pivot",
+        "frictionOnDrum": "toward-pivot",
+        "pivotForceSizeN": 286.8249635877593,
+        "bearingForceSizeN": 450.48798638682007
       },
       "tolerance": {
         "status": "exact",
@@ -254,10 +313,44 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 4.5000000000000003e-07
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact",
+        "pivotForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
+        },
+        "bearingForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
         }
       },
       "torqueRatioToF1": 1.1238938053097347,
-      "source": "f07:L13, f07:L14, f07:L15, f07:L16, f07:L17, f07x:L91"
+      "source": "f07:L13, f07:L14, f07:L15, f07:L16, f07:L17, f07x:L91",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N",
+        "pivotForceSizeN": "N",
+        "bearingForceSizeN": "N",
+        "torqueRatioToF1": "1"
+      }
     },
     {
       "id": "F07-F3",
@@ -296,7 +389,9 @@
             "bearingForceN": [
               -157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -341,7 +436,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -377,7 +494,9 @@
             "bearingForceN": [
               157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -422,7 +541,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         }
       ],
@@ -465,7 +606,9 @@
             "bearingForceN": [
               -157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -510,7 +653,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -546,7 +711,9 @@
             "bearingForceN": [
               157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -591,7 +758,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -628,7 +817,9 @@
             "bearingForceN": [
               -167.2566371681416,
               477.8761061946903
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -677,7 +868,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -714,7 +928,9 @@
             "bearingForceN": [
               148.81889763779526,
               425.1968503937008
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -763,7 +979,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -800,7 +1039,9 @@
             "bearingForceN": [
               -222.3529411764706,
               635.2941176470589
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -849,7 +1090,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -886,7 +1150,9 @@
             "bearingForceN": [
               121.93548387096773,
               348.38709677419354
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -935,7 +1201,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -972,7 +1261,9 @@
             "bearingForceN": [
               -378.0,
               1080.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1021,7 +1312,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1058,7 +1372,9 @@
             "bearingForceN": [
               99.47368421052632,
               284.2105263157895
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1107,7 +1423,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1144,7 +1483,9 @@
             "bearingForceN": [
               -1260.0,
               3600.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1193,7 +1534,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1230,7 +1594,9 @@
             "bearingForceN": [
               84.0,
               240.00000000000003
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1279,7 +1645,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1333,6 +1722,19 @@
               "atol": 1e-12
             },
             "noValue": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1"
           }
         },
         {
@@ -1369,7 +1771,9 @@
             "bearingForceN": [
               77.9381443298969,
               222.68041237113403
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1418,7 +1822,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         }
       ],
@@ -1462,7 +1889,9 @@
             "bearingForceN": [
               -157500000.01004264,
               450000000.0286933
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1508,7 +1937,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1562,6 +2014,19 @@
               "atol": 1e-12
             },
             "noValue": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1"
           }
         },
         {
@@ -1615,6 +2080,19 @@
               "atol": 1e-12
             },
             "noValue": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1"
           }
         },
         {
@@ -1668,6 +2146,19 @@
               "atol": 1e-12
             },
             "noValue": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1"
           }
         },
         {
@@ -1704,7 +2195,9 @@
             "bearingForceN": [
               78.75000000000394,
               225.00000000001125
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1750,7 +2243,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1787,7 +2303,9 @@
             "bearingForceN": [
               78.75,
               225.0
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1833,7 +2351,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -1870,7 +2411,9 @@
             "bearingForceN": [
               78.7499606250197,
               224.99988750005627
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -1916,12 +2459,38 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         }
       ],
       "selfLockHeightM": 0.6857142857142857,
-      "source": "f07:L26, f07:L210, f07:L211, f07:L212, f07:L215, f07x:L106, f07x:L110, f07x:L111, f07x:L112"
+      "source": "f07:L26, f07:L210, f07:L211, f07:L212, f07:L215, f07x:L106, f07x:L110, f07x:L111, f07x:L112",
+      "units": {
+        "selfLockHeightM": "m"
+      }
     },
     {
       "id": "F07-F6",
@@ -1984,7 +2553,24 @@
           "atol": 3.769911184307752e-06
         }
       },
-      "source": "f07:L45, f07:L46, f07:L47"
+      "source": "f07:L45, f07:L46, f07:L47",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "bandArmM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "wrapRad": "rad",
+        "angularSpeedRadS": "rad/s",
+        "tensionRatio": "1",
+        "tightTensionN": "N",
+        "slackTensionN": "N",
+        "leverEndTensionN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W"
+      }
     },
     {
       "id": "F07-F7",
@@ -2047,7 +2633,24 @@
           "atol": 3.769911184307752e-06
         }
       },
-      "source": "f07:L49, f07:L50, f07:L51"
+      "source": "f07:L49, f07:L50, f07:L51",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "bandArmM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "wrapRad": "rad",
+        "angularSpeedRadS": "rad/s",
+        "tensionRatio": "1",
+        "tightTensionN": "N",
+        "slackTensionN": "N",
+        "leverEndTensionN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W"
+      }
     },
     {
       "id": "F07-F8",
@@ -2116,6 +2719,24 @@
               "rtol": 1e-09,
               "atol": 4.493393825765556e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         },
         {
@@ -2181,6 +2802,24 @@
               "rtol": 1e-09,
               "atol": 1.1993393825765557e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         }
       ],
@@ -2222,6 +2861,18 @@
               "rtol": 1e-09,
               "atol": 6.000000000000001e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad",
+            "tensionN": "N",
+            "frictionPerRadianNPerRad": "N/rad"
           }
         },
         {
@@ -2256,6 +2907,18 @@
               "rtol": 1e-09,
               "atol": 6.000000000000001e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad",
+            "tensionN": "N",
+            "frictionPerRadianNPerRad": "N/rad"
           }
         },
         {
@@ -2290,6 +2953,18 @@
               "rtol": 1e-09,
               "atol": 6.000000000000001e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad",
+            "tensionN": "N",
+            "frictionPerRadianNPerRad": "N/rad"
           }
         },
         {
@@ -2324,6 +2999,18 @@
               "rtol": 1e-09,
               "atol": 6.000000000000001e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad",
+            "tensionN": "N",
+            "frictionPerRadianNPerRad": "N/rad"
           }
         },
         {
@@ -2358,6 +3045,18 @@
               "rtol": 1e-09,
               "atol": 6.000000000000001e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad",
+            "tensionN": "N",
+            "frictionPerRadianNPerRad": "N/rad"
           }
         }
       ],
@@ -2416,6 +3115,21 @@
               "rtol": 1e-09,
               "atol": 1e-12
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "ropeTurns": "1",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "angularSpeedRadS": "rad/s",
+            "brakingTorqueNm": "N m",
+            "heatRateW": "W",
+            "brakingTorqueThinNm": "N m",
+            "heatRateThinW": "W",
+            "workPerTurnJ": "J",
+            "inferredMu": "1"
           }
         },
         {
@@ -2467,6 +3181,21 @@
               "rtol": 1e-09,
               "atol": 1e-12
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "ropeTurns": "1",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "angularSpeedRadS": "rad/s",
+            "brakingTorqueNm": "N m",
+            "heatRateW": "W",
+            "brakingTorqueThinNm": "N m",
+            "heatRateThinW": "W",
+            "workPerTurnJ": "J",
+            "inferredMu": "1"
           }
         }
       ],
@@ -2525,6 +3254,21 @@
               "rtol": 1e-09,
               "atol": 7.665486074759096e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "ropeMu": "1",
+            "ropeTurns": "1",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "angularSpeedRadS": "rad/s",
+            "springReadingN": "N",
+            "brakingTorqueNm": "N m",
+            "heatRateW": "W",
+            "brakingTorqueThinNm": "N m",
+            "heatRateThinW": "W",
+            "workPerTurnJ": "J"
           }
         },
         {
@@ -2576,6 +3320,21 @@
               "rtol": 1e-09,
               "atol": 1.5330972149518192e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "ropeMu": "1",
+            "ropeTurns": "1",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "angularSpeedRadS": "rad/s",
+            "springReadingN": "N",
+            "brakingTorqueNm": "N m",
+            "heatRateW": "W",
+            "brakingTorqueThinNm": "N m",
+            "heatRateThinW": "W",
+            "workPerTurnJ": "J"
           }
         },
         {
@@ -2627,6 +3386,21 @@
               "rtol": 1e-09,
               "atol": 2.2996458224277287e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "ropeMu": "1",
+            "ropeTurns": "1",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "angularSpeedRadS": "rad/s",
+            "springReadingN": "N",
+            "brakingTorqueNm": "N m",
+            "heatRateW": "W",
+            "brakingTorqueThinNm": "N m",
+            "heatRateThinW": "W",
+            "workPerTurnJ": "J"
           }
         }
       ],
@@ -2671,6 +3445,8 @@
               -400.00000000000006,
               1333.3333333333335
             ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot",
             "pullN": 506.6666666666667
           },
           "tolerance": {
@@ -2718,10 +3494,34 @@
               "rtol": 1e-09,
               "atol": 1.2666666666666669e-06
             },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact",
             "pullN": {
               "rtol": 1e-09,
               "atol": 1.2666666666666669e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N",
+            "pullN": "N"
           }
         },
         {
@@ -2759,6 +3559,8 @@
               400.0000000000001,
               1333.3333333333337
             ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot",
             "pullN": 560.0000000000001
           },
           "tolerance": {
@@ -2806,10 +3608,34 @@
               "rtol": 1e-09,
               "atol": 1.4000000000000006e-06
             },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact",
             "pullN": {
               "rtol": 1e-09,
               "atol": 1.4000000000000006e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N",
+            "pullN": "N"
           }
         }
       ],
@@ -2879,6 +3705,24 @@
               "rtol": 1e-09,
               "atol": 5.142698401354755e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         },
         {
@@ -2941,6 +3785,24 @@
               "rtol": 1e-09,
               "atol": 2.1142698401354754e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         }
       ],
@@ -2998,7 +3860,22 @@
           "atol": 1e-12
         }
       },
-      "source": "f07:L101, f07:L102, f07:L103, f07:L104"
+      "source": "f07:L101, f07:L102, f07:L103, f07:L104",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "deadWeightN": "N",
+        "springReadingN": "N",
+        "ropeTurns": "1",
+        "drumDiameterM": "m",
+        "ropeDiameterM": "m",
+        "angularSpeedRadS": "rad/s",
+        "brakingTorqueNm": "N m",
+        "heatRateW": "W",
+        "brakingTorqueThinNm": "N m",
+        "heatRateThinW": "W",
+        "workPerTurnJ": "J",
+        "inferredMu": "1"
+      }
     },
     {
       "id": "F07-F15",
@@ -3038,7 +3915,9 @@
             "bearingForceN": [
               -128.44036697247708,
               321.10091743119267
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3084,7 +3963,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.8e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3121,7 +4023,9 @@
             "bearingForceN": [
               99.29078014184397,
               248.2269503546099
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3167,7 +4071,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.8e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3204,7 +4131,9 @@
             "bearingForceN": [
               -2799.9999999999977,
               6999.999999999994
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3250,7 +4179,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.8e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3286,7 +4238,9 @@
             "bearingForceN": [
               -112.0,
               280.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3328,7 +4282,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.8e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3382,6 +4358,19 @@
               "atol": 1e-12
             },
             "noValue": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1"
           }
         }
       ],
@@ -3423,7 +4412,9 @@
         "bearingForceN": [
           150.94339622641508,
           503.1446540880503
-        ]
+        ],
+        "frictionOnBlock": "away-from-pivot",
+        "frictionOnDrum": "toward-pivot"
       },
       "tolerance": {
         "status": "exact",
@@ -3472,9 +4463,32 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 5.333333333333335e-07
-        }
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact"
       },
-      "source": "f07:L133, f07:L134, f07:L135, f07:L136, f07:L137, f07x:L126"
+      "source": "f07:L133, f07:L134, f07:L135, f07:L136, f07:L137, f07x:L126",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N"
+      }
     },
     {
       "id": "F07-F17",
@@ -3515,6 +4529,8 @@
               -250.0,
               714.2857142857143
             ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot",
             "pullN": 276.78571428571433
           },
           "tolerance": {
@@ -3562,10 +4578,34 @@
               "rtol": 1e-09,
               "atol": 6.642857142857144e-07
             },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact",
             "pullN": {
               "rtol": 1e-09,
               "atol": 6.642857142857144e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N",
+            "pullN": "N"
           }
         },
         {
@@ -3603,6 +4643,8 @@
               250.0,
               714.2857142857143
             ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot",
             "pullN": 318.45238095238096
           },
           "tolerance": {
@@ -3650,10 +4692,34 @@
               "rtol": 1e-09,
               "atol": 7.642857142857144e-07
             },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact",
             "pullN": {
               "rtol": 1e-09,
               "atol": 7.642857142857144e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N",
+            "pullN": "N"
           }
         }
       ],
@@ -3697,7 +4763,9 @@
             "bearingForceN": [
               -145.45454545454547,
               363.6363636363637
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3743,7 +4811,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.666666666666667e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3780,7 +4871,9 @@
             "bearingForceN": [
               84.21052631578948,
               210.52631578947367
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3826,7 +4919,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.666666666666667e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -3863,7 +4979,9 @@
             "bearingForceN": [
               -266.6666666666667,
               444.44444444444446
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3909,11 +5027,38 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 2.666666666666667e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         }
       ],
-      "source": "f07:L145, f07:L146, f07:L147, f07:L149, f07:L151, f07:L152, f07:L153, f07:L155, f07:L159, f07:L160, f07:L161, f07:L163, f07:L164, f07x:L129, f07x:L131"
+      "normalForceRatioCcwToCw": 1.7272727272727275,
+      "source": "f07:L145, f07:L146, f07:L147, f07:L149, f07:L151, f07:L152, f07:L153, f07:L155, f07:L156, f07:L159, f07:L160, f07:L161, f07:L163, f07:L164, f07x:L129, f07x:L131",
+      "units": {
+        "normalForceRatioCcwToCw": "1"
+      }
     },
     {
       "id": "F07-F19",
@@ -3953,7 +5098,9 @@
             "bearingForceN": [
               -96.42857142857143,
               321.42857142857144
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -3999,7 +5146,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 3.6000000000000005e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -4036,7 +5206,9 @@
             "bearingForceN": [
               122.72727272727272,
               409.09090909090907
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -4082,11 +5254,40 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 3.6000000000000005e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         }
       ],
-      "source": "f07:L167, f07:L168, f07:L169, f07:L171, f07:L173, f07:L174, f07:L175, f07:L177, f07x:L132"
+      "learnerAnswer": {
+        "ask": "P104: how far below the face the pivot would have to be for the brake to grip by itself",
+        "value": 666.6666666666667,
+        "unit": "mm",
+        "note": "selfLockHeightM is signed (negative: the pivot below the face); the learner's box takes its size, in mm"
+      },
+      "source": "f07:L167, f07:L168, f07:L169, f07:L171, f07:L173, f07:L174, f07:L175, f07:L177, f07:L178, f07x:L132"
     },
     {
       "id": "F07-F20",
@@ -4146,7 +5347,24 @@
         },
         "heatRateW": "exact"
       },
-      "source": "f07:L181, f07:L182, f07:L183"
+      "source": "f07:L181, f07:L182, f07:L183",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "bandArmM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "wrapRad": "rad",
+        "angularSpeedRadS": "rad/s",
+        "tensionRatio": "1",
+        "tightTensionN": "N",
+        "slackTensionN": "N",
+        "leverEndTensionN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W"
+      }
     },
     {
       "id": "F07-F21",
@@ -4212,6 +5430,24 @@
               "rtol": 1e-09,
               "atol": 6.666587495959613e-07
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         },
         {
@@ -4274,6 +5510,24 @@
               "rtol": 1e-09,
               "atol": 1.6666587495959614e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pullN": "N"
           }
         }
       ],
@@ -4325,7 +5579,20 @@
           "atol": 1.4419910279977151e-06
         }
       },
-      "source": "f07:L191, f07:L192, f07:L193"
+      "source": "f07:L191, f07:L192, f07:L193",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "deadWeightN": "N",
+        "springReadingN": "N",
+        "drumDiameterM": "m",
+        "ropeDiameterM": "m",
+        "angularSpeedRadS": "rad/s",
+        "brakingTorqueNm": "N m",
+        "heatRateW": "W",
+        "brakingTorqueThinNm": "N m",
+        "heatRateThinW": "W",
+        "workPerTurnJ": "J"
+      }
     },
     {
       "id": "F07-F23",
@@ -4379,7 +5646,22 @@
           "atol": 1e-12
         }
       },
-      "source": "f07:L197, f07:L198, f07:L199, f07:L200"
+      "source": "f07:L197, f07:L198, f07:L199, f07:L200",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "deadWeightN": "N",
+        "springReadingN": "N",
+        "ropeTurns": "1",
+        "drumDiameterM": "m",
+        "ropeDiameterM": "m",
+        "angularSpeedRadS": "rad/s",
+        "brakingTorqueNm": "N m",
+        "heatRateW": "W",
+        "brakingTorqueThinNm": "N m",
+        "heatRateThinW": "W",
+        "workPerTurnJ": "J",
+        "inferredMu": "1"
+      }
     },
     {
       "id": "F07-F24",
@@ -4418,7 +5700,9 @@
             "bearingForceN": [
               0.0,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "none",
+            "frictionOnDrum": "none"
           },
           "tolerance": {
             "status": "exact",
@@ -4463,7 +5747,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -4524,6 +5830,23 @@
               "rtol": 1e-09,
               "atol": 3.769911184307752e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W"
           }
         },
         {
@@ -4547,6 +5870,15 @@
           "tolerance": {
             "status": "exact",
             "code": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "targetTorqueNm": "N m",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
           }
         }
       ],
@@ -4590,7 +5922,9 @@
             "bearingForceN": [
               0.0,
               0.0
-            ]
+            ],
+            "frictionOnBlock": "none",
+            "frictionOnDrum": "none"
           },
           "tolerance": {
             "status": "exact",
@@ -4618,7 +5952,30 @@
             "signedDrumTorqueNm": "exact",
             "heatRateW": "exact",
             "pivotForceN": "exact",
-            "bearingForceN": "exact"
+            "bearingForceN": "exact",
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -4661,6 +6018,23 @@
             "brakingTorqueNm": "exact",
             "signedDrumTorqueNm": "exact",
             "heatRateW": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W"
           }
         }
       ],
@@ -4702,7 +6076,11 @@
         "bearingForceN": [
           -167.2566371681416,
           477.8761061946903
-        ]
+        ],
+        "frictionOnBlock": "toward-pivot",
+        "frictionOnDrum": "away-from-pivot",
+        "pivotForceSizeN": 341.6210727084993,
+        "bearingForceSizeN": 506.3006572666031
       },
       "tolerance": {
         "status": "exact",
@@ -4748,10 +6126,43 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 4.5000000000000003e-07
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact",
+        "pivotForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
+        },
+        "bearingForceSizeN": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000003e-07
         }
       },
       "state": "drum held still",
-      "source": "f07:L7, f07:L8, f07:L9, f07:L11, f07x:L141"
+      "source": "f07:L7, f07:L8, f07:L9, f07:L11, f07x:L141",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N",
+        "pivotForceSizeN": "N",
+        "bearingForceSizeN": "N"
+      }
     },
     {
       "id": "F07-F27",
@@ -4789,7 +6200,9 @@
         "bearingForceN": [
           167.2566371681416,
           477.8761061946903
-        ]
+        ],
+        "frictionOnBlock": "away-from-pivot",
+        "frictionOnDrum": "toward-pivot"
       },
       "tolerance": {
         "status": "exact",
@@ -4838,9 +6251,32 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 4.5000000000000003e-07
-        }
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact"
       },
-      "source": "f07:L7, f07:L8, f07:L9, f07:L10, f07:L11, f07:L217, f07x:L142"
+      "source": "f07:L7, f07:L8, f07:L9, f07:L10, f07:L11, f07:L217, f07x:L142",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N"
+      }
     },
     {
       "id": "F07-F28",
@@ -4880,7 +6316,9 @@
             "bearingForceN": [
               -109.56521739130434,
               313.04347826086956
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -4926,7 +6364,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -4963,7 +6424,9 @@
             "bearingForceN": [
               -148.81889763779526,
               425.1968503937008
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5009,7 +6472,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5045,7 +6531,9 @@
             "bearingForceN": [
               -157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5087,7 +6575,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5124,7 +6634,9 @@
             "bearingForceN": [
               -167.2566371681416,
               477.8761061946903
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5170,7 +6682,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5207,7 +6742,9 @@
             "bearingForceN": [
               -280.0,
               800.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5253,7 +6790,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5290,7 +6850,9 @@
             "bearingForceN": [
               280.0,
               800.0
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5336,7 +6898,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5373,7 +6958,9 @@
             "bearingForceN": [
               167.2566371681416,
               477.8761061946903
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5419,7 +7006,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5455,7 +7065,9 @@
             "bearingForceN": [
               157.5,
               450.0
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5497,7 +7109,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5534,7 +7168,9 @@
             "bearingForceN": [
               148.81889763779526,
               425.1968503937008
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5580,7 +7216,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5617,7 +7276,9 @@
             "bearingForceN": [
               109.56521739130434,
               313.04347826086956
-            ]
+            ],
+            "frictionOnBlock": "away-from-pivot",
+            "frictionOnDrum": "toward-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5663,7 +7324,30 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 4.5000000000000003e-07
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfLockMu": "1",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5724,6 +7408,23 @@
               "rtol": 1e-09,
               "atol": 3.769911184307752e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W"
           }
         },
         {
@@ -5784,6 +7485,23 @@
               "rtol": 1e-09,
               "atol": 3.769911184307752e-06
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W"
           }
         }
       ],
@@ -5848,7 +7566,24 @@
         },
         "heatRateW": "exact"
       },
-      "source": "f07:L221, f07x:L155"
+      "source": "f07:L221, f07x:L155",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "bandArmM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "wrapRad": "rad",
+        "angularSpeedRadS": "rad/s",
+        "tensionRatio": "1",
+        "tightTensionN": "N",
+        "slackTensionN": "N",
+        "leverEndTensionN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W"
+      }
     },
     {
       "id": "F07-F30",
@@ -5887,7 +7622,9 @@
             "bearingForceN": [
               -1500000.0,
               1500000.0
-            ]
+            ],
+            "frictionOnBlock": "toward-pivot",
+            "frictionOnDrum": "away-from-pivot"
           },
           "tolerance": {
             "status": "exact",
@@ -5932,7 +7669,29 @@
             "bearingForceN": {
               "rtol": 1e-09,
               "atol": 0.0015
-            }
+            },
+            "frictionOnBlock": "exact",
+            "frictionOnDrum": "exact"
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "angularSpeedRadS": "rad/s",
+            "leverArmOfNormalM": "m",
+            "selfLockHeightM": "m",
+            "selfEnergisingFactor": "1",
+            "normalForceN": "N",
+            "frictionForceN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W",
+            "pivotForceN": "N",
+            "bearingForceN": "N"
           }
         },
         {
@@ -5993,6 +7752,23 @@
               "rtol": 1e-09,
               "atol": 1.5
             }
+          },
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "angularSpeedRadS": "rad/s",
+            "tensionRatio": "1",
+            "tightTensionN": "N",
+            "slackTensionN": "N",
+            "leverEndTensionN": "N",
+            "brakingTorqueNm": "N m",
+            "signedDrumTorqueNm": "N m",
+            "heatRateW": "W"
           }
         }
       ],
@@ -6044,7 +7820,20 @@
           "atol": 1.5330972149518192e-06
         }
       },
-      "source": "f07:L234, f07x:L156"
+      "source": "f07:L234, f07x:L156",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "deadWeightN": "N",
+        "springReadingN": "N",
+        "drumDiameterM": "m",
+        "ropeDiameterM": "m",
+        "angularSpeedRadS": "rad/s",
+        "brakingTorqueNm": "N m",
+        "heatRateW": "W",
+        "brakingTorqueThinNm": "N m",
+        "heatRateThinW": "W",
+        "workPerTurnJ": "J"
+      }
     },
     {
       "id": "F07-F32",
@@ -6082,7 +7871,9 @@
         "bearingForceN": [
           -334.5132743362832,
           955.7522123893806
-        ]
+        ],
+        "frictionOnBlock": "toward-pivot",
+        "frictionOnDrum": "away-from-pivot"
       },
       "tolerance": {
         "status": "exact",
@@ -6131,9 +7922,32 @@
         "bearingForceN": {
           "rtol": 1e-09,
           "atol": 9.000000000000001e-07
-        }
+        },
+        "frictionOnBlock": "exact",
+        "frictionOnDrum": "exact"
       },
-      "source": "f07:L7, f07:L237, f07x:L157"
+      "source": "f07:L7, f07:L237, f07x:L157",
+      "units": {
+        "drumSpeedRadS": "rad/s",
+        "pullN": "N",
+        "leverArmM": "m",
+        "blockArmM": "m",
+        "faceHeightM": "m",
+        "drumRadiusM": "m",
+        "mu": "1",
+        "angularSpeedRadS": "rad/s",
+        "leverArmOfNormalM": "m",
+        "selfLockHeightM": "m",
+        "selfLockMu": "1",
+        "selfEnergisingFactor": "1",
+        "normalForceN": "N",
+        "frictionForceN": "N",
+        "brakingTorqueNm": "N m",
+        "signedDrumTorqueNm": "N m",
+        "heatRateW": "W",
+        "pivotForceN": "N",
+        "bearingForceN": "N"
+      }
     },
     {
       "id": "F07-F33",
@@ -6157,7 +7971,16 @@
             "status": "invalid-input",
             "code": "f07.pivot-inside-drum"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6174,7 +7997,14 @@
             "status": "invalid-input",
             "code": "f07.spring-not-less-than-weight"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m"
+          }
         },
         {
           "inputs": {
@@ -6191,7 +8021,14 @@
             "status": "invalid-input",
             "code": "f07.spring-not-less-than-weight"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m"
+          }
         }
       ],
       "source": "by rule (SSOT 2.2, 2.6, 2.8)"
@@ -6218,7 +8055,16 @@
             "status": "invalid-input",
             "code": "f07.mu-negative"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6239,7 +8085,16 @@
             "code": "f07.out-of-range",
             "field": "pullN"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6260,7 +8115,16 @@
             "code": "f07.out-of-range",
             "field": "leverArmM"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6281,7 +8145,16 @@
             "code": "f07.out-of-range",
             "field": "blockArmM"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6302,7 +8175,16 @@
             "code": "f07.out-of-range",
             "field": "faceHeightM"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6323,7 +8205,16 @@
             "code": "f07.out-of-range",
             "field": "drumRadiusM"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6344,7 +8235,16 @@
             "code": "f07.out-of-range",
             "field": "drumSpeedRadS"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6365,7 +8265,16 @@
             "code": "f07.out-of-range",
             "field": "wrapRad"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad"
+          }
         },
         {
           "inputs": {
@@ -6386,7 +8295,16 @@
             "code": "f07.out-of-range",
             "field": "wrapRad"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad"
+          }
         },
         {
           "inputs": {
@@ -6404,7 +8322,14 @@
             "code": "f07.out-of-range",
             "field": "ropeDiameterM"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m"
+          }
         },
         {
           "inputs": {
@@ -6423,7 +8348,15 @@
             "code": "f07.out-of-range",
             "field": "ropeTurns"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "ropeTurns": "1"
+          }
         },
         {
           "inputs": {
@@ -6435,14 +8368,22 @@
             "drumDiameterM": 1.2,
             "ropeDiameterM": 0.02,
             "solverConfig": {},
-            "ropeTurns": 6.5
+            "ropeTurns": 10.5
           },
           "expected": {
             "status": "invalid-input",
             "code": "f07.out-of-range",
             "field": "ropeTurns"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "ropeTurns": "1"
+          }
         }
       ],
       "source": "by rule (SSOT 2.2, 2.6, 2.8)"
@@ -6469,7 +8410,16 @@
             "status": "invalid-input",
             "code": "f07.not-valid"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1"
+          }
         },
         {
           "inputs": {
@@ -6488,7 +8438,15 @@
             "status": "invalid-input",
             "code": "f07.not-valid"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m"
+          }
         },
         {
           "inputs": {
@@ -6509,7 +8467,17 @@
             "status": "invalid-input",
             "code": "f07.not-valid"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "targetTorqueNm": "N m"
+          }
         },
         {
           "inputs": {
@@ -6530,7 +8498,17 @@
             "status": "invalid-input",
             "code": "f07.not-valid"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad"
+          }
         },
         {
           "inputs": {
@@ -6548,7 +8526,15 @@
             "status": "invalid-input",
             "code": "f07.not-valid"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "deadWeightN": "N",
+            "springReadingN": "N",
+            "drumDiameterM": "m",
+            "ropeDiameterM": "m",
+            "ropeMu": "1"
+          }
         },
         {
           "inputs": {
@@ -6571,7 +8557,17 @@
             "status": "unsupported",
             "code": "f07.angle-outside-wrap"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad"
+          }
         },
         {
           "inputs": {
@@ -6594,7 +8590,17 @@
             "status": "unsupported",
             "code": "f07.angle-outside-wrap"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "bandArmM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "wrapRad": "rad",
+            "psiRad": "rad"
+          }
         },
         {
           "inputs": {
@@ -6617,18 +8623,30 @@
             "status": "unsupported",
             "code": "f07.no-wrap"
           },
-          "tolerance": "exact"
+          "tolerance": "exact",
+          "units": {
+            "drumSpeedRadS": "rad/s",
+            "pullN": "N",
+            "leverArmM": "m",
+            "blockArmM": "m",
+            "faceHeightM": "m",
+            "drumRadiusM": "m",
+            "mu": "1",
+            "psiRad": "rad"
+          }
         }
       ],
       "source": "by rule (SSOT 2.2, 2.6, 2.8)"
     },
     {
       "id": "F07-F36",
-      "purpose": "Answer rule of SSOT 3.6 on the printed answers and the slips",
+      "purpose": "Answer rule of SSOT 3.6, in the unit of each box, on the printed answers and the slips",
       "cases": [
         {
+          "name": "P101 torque printed",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 30.188679245283016,
             "answer": 30.19
           },
@@ -6641,8 +8659,10 @@
           }
         },
         {
+          "name": "P101 slip, friction taken as helping (torque)",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 30.188679245283016,
             "answer": 34.04255319148936
           },
@@ -6655,22 +8675,26 @@
           }
         },
         {
+          "name": "P101 heat rate printed",
           "inputs": {
             "quantity": "power",
-            "expected": 1264.540439180797,
-            "answer": 1260.0
+            "unit": "kW",
+            "expected": 1.264540439180797,
+            "answer": 1.26
           },
           "expected": {
             "accepted": true
           },
           "tolerance": {
-            "atol": 0.5,
+            "atol": 0.0005,
             "rtol": 0.01
           }
         },
         {
+          "name": "P102 pull printed",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 276.78571428571433,
             "answer": 276.8
           },
@@ -6683,8 +8707,10 @@
           }
         },
         {
+          "name": "P102 slip, clockwise pull for the ccw drum",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 276.78571428571433,
             "answer": 318.45238095238096
           },
@@ -6697,8 +8723,10 @@
           }
         },
         {
+          "name": "P102 slip, friction's moment left out",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 276.78571428571433,
             "answer": 297.61904761904765
           },
@@ -6711,8 +8739,10 @@
           }
         },
         {
+          "name": "P103 normal-force ratio printed",
           "inputs": {
             "quantity": "ratio",
+            "unit": "1",
             "expected": 1.7272727272727275,
             "answer": 1.727
           },
@@ -6725,22 +8755,26 @@
           }
         },
         {
+          "name": "P103 self-grip height printed",
           "inputs": {
             "quantity": "length",
-            "expected": 0.37499999999999994,
-            "answer": 0.375
+            "unit": "mm",
+            "expected": 374.99999999999994,
+            "answer": 375.0
           },
           "expected": {
             "accepted": true
           },
           "tolerance": {
-            "atol": 5e-05,
+            "atol": 0.05,
             "rtol": 0.002
           }
         },
         {
+          "name": "P104 cw torque printed",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 18.409090909090907,
             "answer": 18.41
           },
@@ -6753,8 +8787,10 @@
           }
         },
         {
+          "name": "P104 slip, ccw torque given for cw",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 18.409090909090907,
             "answer": 14.464285714285714
           },
@@ -6767,8 +8803,10 @@
           }
         },
         {
+          "name": "P105 torque printed",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 471.2973045535749,
             "answer": 471.3
           },
@@ -6781,8 +8819,10 @@
           }
         },
         {
+          "name": "P105 slip, lever end taken as tight",
           "inputs": {
             "quantity": "torque",
+            "unit": "N m",
             "expected": 471.2973045535749,
             "answer": 134.1357106244945
           },
@@ -6795,8 +8835,10 @@
           }
         },
         {
+          "name": "P106 pull, slack end on lever, two decimals",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 74.07319439955127,
             "answer": 74.07
           },
@@ -6809,8 +8851,10 @@
           }
         },
         {
+          "name": "P106 slip, the two ends swapped",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 74.07319439955127,
             "answer": 185.1843055106624
           },
@@ -6823,50 +8867,58 @@
           }
         },
         {
+          "name": "P107 power printed",
           "inputs": {
             "quantity": "power",
-            "expected": 6344.760523189946,
-            "answer": 6340.0
+            "unit": "kW",
+            "expected": 6.344760523189946,
+            "answer": 6.34
           },
           "expected": {
             "accepted": true
           },
           "tolerance": {
-            "atol": 0.5,
+            "atol": 0.0005,
             "rtol": 0.01
           }
         },
         {
+          "name": "P107 slip, rope thickness left out",
           "inputs": {
             "quantity": "power",
-            "expected": 6344.760523189946,
-            "answer": 6220.353454107791
+            "unit": "kW",
+            "expected": 6.344760523189946,
+            "answer": 6.220353454107791
           },
           "expected": {
             "accepted": false
           },
           "tolerance": {
-            "atol": 0.5,
+            "atol": 0.0005,
             "rtol": 0.01
           }
         },
         {
+          "name": "P107 slip, W in place of W - S",
           "inputs": {
             "quantity": "power",
-            "expected": 6344.760523189946,
-            "answer": 7209.955139988575
+            "unit": "kW",
+            "expected": 6.344760523189946,
+            "answer": 7.209955139988575
           },
           "expected": {
             "accepted": false
           },
           "tolerance": {
-            "atol": 0.5,
+            "atol": 0.0005,
             "rtol": 0.01
           }
         },
         {
+          "name": "P108 mu printed",
           "inputs": {
             "quantity": "coefficient",
+            "unit": "1",
             "expected": 0.16034088778504607,
             "answer": 0.1603
           },
@@ -6879,8 +8931,10 @@
           }
         },
         {
+          "name": "P108 slip, one turn in place of two",
           "inputs": {
             "quantity": "coefficient",
+            "unit": "1",
             "expected": 0.16034088778504607,
             "answer": 0.32068177557009214
           },
@@ -6893,22 +8947,26 @@
           }
         },
         {
+          "name": "P108 power printed",
           "inputs": {
             "quantity": "power",
-            "expected": 4165.751858660065,
-            "answer": 4170.0
+            "unit": "kW",
+            "expected": 4.165751858660065,
+            "answer": 4.17
           },
           "expected": {
             "accepted": true
           },
           "tolerance": {
-            "atol": 0.5,
+            "atol": 0.0005,
             "rtol": 0.01
           }
         },
         {
+          "name": "P106 pull, slack end on lever, one decimal",
           "inputs": {
             "quantity": "force",
+            "unit": "N",
             "expected": 74.07319439955127,
             "answer": 74.1
           },
@@ -6919,9 +8977,185 @@
             "atol": 0.05,
             "rtol": 0.01
           }
+        },
+        {
+          "name": "P101 slip, friction taken as helping (force)",
+          "inputs": {
+            "quantity": "force",
+            "unit": "N",
+            "expected": 503.1446540880503,
+            "answer": 567.3758865248227
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P103 slip, compared with a level face",
+          "inputs": {
+            "quantity": "ratio",
+            "unit": "1",
+            "expected": 1.7272727272727275,
+            "answer": 1.3636363636363638
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.0005,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "P104 slip, cw torque given for ccw",
+          "inputs": {
+            "quantity": "torque",
+            "unit": "N m",
+            "expected": 14.464285714285714,
+            "answer": 18.409090909090907
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.005,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P104 distance printed",
+          "inputs": {
+            "quantity": "length",
+            "unit": "mm",
+            "expected": 666.6666666666667,
+            "answer": 666.7
+          },
+          "expected": {
+            "accepted": true
+          },
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "P105 slip, degrees in the exponent (tight tension)",
+          "inputs": {
+            "quantity": "force",
+            "unit": "N",
+            "expected": 2635.1892182142997,
+            "answer": 1.394003808963096e+34
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P107 slip, diameter in place of radius",
+          "inputs": {
+            "quantity": "power",
+            "unit": "kW",
+            "expected": 6.344760523189946,
+            "answer": 12.689521046379893
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.0005,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P108 slip, turns in place of radians",
+          "inputs": {
+            "quantity": "coefficient",
+            "unit": "1",
+            "expected": 0.16034088778504607,
+            "answer": 1.0074515102711323
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.0005,
+            "rtol": 0.005
+          }
+        },
+        {
+          "name": "P004 slip, the two pulls swapped",
+          "inputs": {
+            "quantity": "force",
+            "unit": "N",
+            "expected": 506.6666666666667,
+            "answer": 560.0000000000001
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P005 slip, the two pulls swapped",
+          "inputs": {
+            "quantity": "force",
+            "unit": "N",
+            "expected": 77.14047602032132,
+            "answer": 317.1404760203213
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P006 slip, diameter in place of radius",
+          "inputs": {
+            "quantity": "power",
+            "unit": "kW",
+            "expected": 8.652417406884327,
+            "answer": 17.304834813768654
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.0005,
+            "rtol": 0.01
+          }
+        },
+        {
+          "name": "P006 slip, turns in place of radians",
+          "inputs": {
+            "quantity": "coefficient",
+            "unit": "1",
+            "expected": 0.4147213912351533,
+            "answer": 2.605771351981792
+          },
+          "expected": {
+            "accepted": false
+          },
+          "tolerance": {
+            "atol": 0.0005,
+            "rtol": 0.005
+          }
         }
       ],
-      "source": "f07:L239-L260; f07x:L82"
+      "source": "f07:L239-L260; f07x:L160-L191"
     }
   ]
 }

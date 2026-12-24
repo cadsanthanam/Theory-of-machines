@@ -6,7 +6,10 @@ practice solutions write out (moments, lever arms, radians, ratios), the lever m
 Concepts and Experiment sections, and the answer rule of SSOT 3.6 applied to the answers as the
 manuscript prints them. Its last section prints, at full precision, every output of the fixture cases
 of SSOT 5.1, so that each number of draft/fixtures.json has a printed line, from a second evaluation.
-It is cited by the SSOT as f07x:Ln.
+Section 9 (revision 0.4, appended after the earlier "end of output" line so that no line number
+moves) applies the answer rule in the unit printed beside each box, to the printed answers and to every
+wrong answer the manuscript names; fixture F07-F36 is checked against it. It is cited by the SSOT as
+f07x:Ln.
 
 Python standard library only. It imports nothing from the application, the chapter script, any other
 topic or f07_reference.py, so its arithmetic is a second, separate evaluation.
@@ -109,6 +112,82 @@ def fx_rope(fid, W=400.0, S=35.0, D=1.2, d=0.02, w=250.0 * RPM, turns=None, mu=N
     if mu is None and turns is not None:
         line += "; mu %s" % G(math.log(W / S) / (turns * 2.0 * math.pi))
     P(line)
+
+
+# (atol in the unit of the box, rtol) by kind of quantity, SSOT 3.6
+BOX_RULE = {"force": (0.05, 0.01), "torque": (0.005, 0.01), "power": (0.0005, 0.01), "length": (0.05, 0.002),
+            "ratio": (0.0005, 0.002), "coefficient": (0.0005, 0.005)}
+BOX_UNIT = {"force": "N", "torque": "N m", "power": "kW", "length": "mm", "ratio": "1", "coefficient": "1"}
+
+
+def box_answers():
+    """Section 9: (name, kind, expected, answer, wanted), all in the unit of the box."""
+    om = lambda n: n * RPM
+    block_N = lambda Fp, a, b, c, mu, s: Fp * a / (b - s * mu * c)
+    block_M = lambda Fp, a, b, c, r, mu, s: mu * block_N(Fp, a, b, c, mu, s) * r
+    pull = lambda M, a, b, c, r, mu, s: M / (mu * r) * (b - s * mu * c) / a
+    e105, e106 = math.exp(0.30 * 240.0 * DEG), math.exp(0.25 * 210.0 * DEG)
+    e205 = math.exp(0.30 * 270.0 * DEG)
+
+    m101 = block_M(200.0, 0.8, 0.30, 0.06, 0.20, 0.30, -1)
+    n101 = block_N(200.0, 0.8, 0.30, 0.06, 0.30, -1)
+    n101s = block_N(200.0, 0.8, 0.30, 0.06, 0.30, 1)
+    q101 = m101 * om(400.0) / 1000.0
+    f2a, f2b = pull(45.0, 0.6, 0.25, 0.05, 0.18, 0.35, 1), pull(45.0, 0.6, 0.25, 0.05, 0.18, 0.35, -1)
+    f2z = pull(45.0, 0.6, 0.25, 0.0, 0.18, 0.35, 1)
+    r3 = block_N(80.0, 0.5, 0.15, 0.10, 0.40, 1) / block_N(80.0, 0.5, 0.15, 0.10, 0.40, -1)
+    r3level = block_N(80.0, 0.5, 0.15, 0.10, 0.40, 1) / (80.0 * 0.5 / 0.15)
+    h3 = 0.15 / 0.40 * 1000.0
+    cw4 = block_M(120.0, 0.6, 0.20, -0.08, 0.15, 0.30, -1)
+    ccw4 = block_M(120.0, 0.6, 0.20, -0.08, 0.15, 0.30, 1)
+    h4 = 0.20 / 0.30 * 1000.0
+    T2 = 150.0 * 0.6 / 0.12
+    m105 = (T2 * e105 - T2) * 0.25
+    m105s = (T2 - T2 / e105) * 0.25
+    slack = 300.0 / 0.3 / (e106 - 1.0) * 0.1 / 0.9
+    tight = slack * e106
+    p107 = 440.0 * 0.459 * om(300.0) / 1000.0
+    mu108 = math.log(7.5) / (4.0 * math.pi)
+    p108 = 260.0 * 0.255 * om(600.0) / 1000.0
+    pull4a, pull4b = pull(60.0, 0.75, 0.30, 0.05, 0.15, 0.30, 1), pull(60.0, 0.75, 0.30, 0.05, 0.15, 0.30, -1)
+    pull5a = 400.0 / 0.25 / (e205 - 1.0) * 0.12 / 0.8
+    pull5b = pull5a * e205
+    p6 = 602.0 * 0.7625 * om(180.0) / 1000.0
+    mu6 = math.log(650.0 / 48.0) / (2.0 * math.pi)
+    return [
+        ("P101 torque printed", "torque", m101, 30.19, True),
+        ("P101 slip, friction taken as helping (torque)", "torque", m101, block_M(200.0, 0.8, 0.30, 0.06, 0.20, 0.30, 1), False),
+        ("P101 heat rate printed", "power", q101, 1.26, True),
+        ("P102 pull printed", "force", f2a, 276.8, True),
+        ("P102 slip, clockwise pull for the ccw drum", "force", f2a, f2b, False),
+        ("P102 slip, friction's moment left out", "force", f2a, f2z, False),
+        ("P103 normal-force ratio printed", "ratio", r3, 1.727, True),
+        ("P103 self-grip height printed", "length", h3, 375.0, True),
+        ("P104 cw torque printed", "torque", cw4, 18.41, True),
+        ("P104 slip, ccw torque given for cw", "torque", cw4, ccw4, False),
+        ("P105 torque printed", "torque", m105, 471.3, True),
+        ("P105 slip, lever end taken as tight", "torque", m105, m105s, False),
+        ("P106 pull, slack end on lever, two decimals", "force", slack, 74.07, True),
+        ("P106 slip, the two ends swapped", "force", slack, tight, False),
+        ("P107 power printed", "power", p107, 6.34, True),
+        ("P107 slip, rope thickness left out", "power", p107, 440.0 * 0.45 * om(300.0) / 1000.0, False),
+        ("P107 slip, W in place of W - S", "power", p107, 500.0 * 0.459 * om(300.0) / 1000.0, False),
+        ("P108 mu printed", "coefficient", mu108, 0.1603, True),
+        ("P108 slip, one turn in place of two", "coefficient", mu108, math.log(7.5) / (2.0 * math.pi), False),
+        ("P108 power printed", "power", p108, 4.17, True),
+        ("P106 pull, slack end on lever, one decimal", "force", slack, 74.1, True),
+        ("P101 slip, friction taken as helping (force)", "force", n101, n101s, False),
+        ("P103 slip, compared with a level face", "ratio", r3, r3level, False),
+        ("P104 slip, cw torque given for ccw", "torque", ccw4, cw4, False),
+        ("P104 distance printed", "length", h4, 666.7, True),
+        ("P105 slip, degrees in the exponent (tight tension)", "force", T2 * e105, T2 * math.exp(0.30 * 240.0), False),
+        ("P107 slip, diameter in place of radius", "power", p107, 440.0 * 0.918 * om(300.0) / 1000.0, False),
+        ("P108 slip, turns in place of radians", "coefficient", mu108, math.log(7.5) / 2.0, False),
+        ("P004 slip, the two pulls swapped", "force", pull4a, pull4b, False),
+        ("P005 slip, the two pulls swapped", "force", pull5a, pull5b, False),
+        ("P006 slip, diameter in place of radius", "power", p6, 602.0 * 1.525 * om(180.0) / 1000.0, False),
+        ("P006 slip, turns in place of radians", "coefficient", mu6, math.log(650.0 / 48.0), False),
+    ]
 
 
 def fixture_values():
@@ -267,3 +346,16 @@ if __name__ == "__main__":
     P("8. FIXTURE VALUES at full precision (SI: m, N, N m, W); zero outputs are printed as 0")
     fixture_values()
     P("end of output")
+
+    P("9. ANSWER RULE IN THE UNIT OF EACH BOX (SSOT 3.6, revision 0.4); appended, the lines above are unchanged")
+    cases = box_answers()
+    good = 0
+    for name, kind, expected, answer, want in cases:
+        atol, rtol = BOX_RULE[kind]
+        got = abs(answer - expected) <= atol + rtol * abs(expected)
+        good += got == want
+        P("  %-52s [%s] expected %.15g, answer %.15g, atol %g, rtol %g: %s (%s)" %
+          (name, BOX_UNIT[kind], expected, answer, atol, rtol, "accepted" if got else "rejected",
+           "as intended" if got == want else "NOT AS INTENDED"))
+    P("  %d of %d as intended" % (good, len(cases)))
+    P("end of section 9")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """F07: check the numbers of draft/content.md against the topic's two reference outputs,
-f07_reference_output.txt (cited f07) and f07_extra_output.txt (cited f07x). Only the lines of
-f07x above its section 8 (the full-precision fixture values) are searched, so that a manuscript
-number cannot be "found" only because some fixture happens to hold it.
+f07_reference_output.txt (cited f07) and f07_extra_output.txt (cited f07x). Section 8 of f07x (the
+full-precision fixture values) is not searched, so that a manuscript number cannot be "found" only
+because some fixture happens to hold it.
 
 Python 3.11 standard library only. Reads three files, writes nothing. Run from this folder:
     py -3.11 -B check_content.py          (counts, the answer numbers, and every number not found)
@@ -46,9 +46,12 @@ def round_sig(x, n):
 def outputs():
     nums = []
     for tag, path in OUTPUTS:
+        fixture_section = False
         for k, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if tag == "f07x" and line.startswith("8. FIXTURE VALUES"):
-                break
+            if tag == "f07x" and line.startswith(("8. FIXTURE VALUES", "9. ANSWER RULE")):
+                fixture_section = line.startswith("8.")
+            if fixture_section:
+                continue
             for m in NUM_OUT.finditer(line):
                 t = m.group(0)
                 nums.append((f"{tag}:L{k}", t, float(t), sig(t)))

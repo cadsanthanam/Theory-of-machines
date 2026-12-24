@@ -5,7 +5,7 @@ Only cleared public links/permitted locators. Private originals, extracted pages
 
 Also here, standard library only, all run from this folder with `py -3.11 -B`:
 
-- `f07_extra.py` > `f07_extra_output.txt`: working values of `../draft/content.md`, the answer rule on the printed answers, and a second full-precision evaluation of the fixture cases; cited as f07x:L*n*.
+- `f07_extra.py` > `f07_extra_output.txt`: working values of `../draft/content.md`, the answer rule on the printed answers, a second full-precision evaluation of the fixture cases and (section 9) the answer rule in the unit of each box; cited as f07x:L*n*.
 - `make_fixtures.py`: writes `../draft/fixtures.json` from the functions of `f07_reference.py`.
 - `check_content.py`: looks up every number of `../draft/content.md` in the two outputs.
 
