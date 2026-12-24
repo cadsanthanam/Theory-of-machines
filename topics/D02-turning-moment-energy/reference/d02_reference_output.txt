@@ -620,4 +620,260 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   P005: second crossing (180 deg - asin(s)) / 2              +81.1161455648128 deg
   P005: E at the first crossing, by the closed form          -12.255534028346 J
   P005: E at the second crossing, by the closed form         +412.255534028346 J
+
+================================================================================================
+13. Revision 0.3: crossing kinds, breakpoints and status; engine curves, sums, negative work, a long cycle
+================================================================================================
+  check work per cycle (closed form / Simpson): A -1884.95559215388  B -1884.95559215388  rel 1.2e-16  tol 1e-10  same
+  D02-F23: T = -300 + 200 sin 2theta, load at the mean (negative work)
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         -1884.95559215388 J
+  mean torque W / span                                       -300 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 90.0000, 180.0000, 270.0000 deg
+  check highest stored energy (at the crossings / direct search): A +200  B +200  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +200  B +200.00000000001  rel 5.2e-14  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +200.00000000001 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +200.000000 J at   90.0000 deg, net torque +0.000000 N m
+    E = +0.000000 J at  180.0000 deg, net torque -0.000000 N m
+    E = +200.000000 J at  270.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +200.000000 J at 90.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +200 J
+  coefficient of fluctuation of energy                       not defined (negative work per cycle): unsupported
+  check work per cycle (closed form / Simpson): A +4712.38898038469  B +4712.38898038469  rel 0.0e+00  tol 1e-10  same
+  D02-F26: the sum of F18's curve and itself 180 deg later
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +4712.38898038469 J
+  mean torque W / span                                       +750 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 45.0000, 135.0000, 225.0000, 315.0000 deg
+  check highest stored energy (at the crossings / direct search): A +58.9048622548086  B +58.9048622548086  rel 6.0e-17  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -58.9048622548086  B -58.9048622548086  rel 1.2e-16  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +117.809724509617  B +117.809724509617  rel 2.4e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +117.809724509617 J
+    E = +0.000000 J at    0.0000 deg, net torque -150.000000 N m
+    E = -58.904862 J at   45.0000 deg, net torque +0.000000 N m
+    E = +58.904862 J at  135.0000 deg, net torque +0.000000 N m
+    E = -58.904862 J at  225.0000 deg, net torque +0.000000 N m
+    E = +58.904862 J at  315.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +58.904862 J at 135.0000 deg
+  lowest stored energy (first of equals)                     -58.904862 J at 45.0000 deg
+  fluctuation of energy                                      +117.809724509617 J
+  coefficient of fluctuation of energy                       +0.025
+  check work per cycle, sum of straight lines (merged corners / Simpson of the two parts): A +4712.38898038469  B +4712.38898038469  rel 0.0e+00  tol 1e-12  same
+  D02-F0
+  crossings                                                  0.000, 180.000 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 180.000, 360.000 deg
+  status                                                     valid
+  D02-F1
+  crossings                                                  8.884, 81.116, 188.884, 261.116 deg
+  crossing kinds                                             low, high, low, high
+  breakpoints                                                0.000, 8.884, 81.116, 188.884, 261.116, 360.000 deg
+  status                                                     valid
+  D02-F2
+  crossings                                                  0.000, 53.729, 126.271, 180.000, 233.729, 306.271 deg
+  crossing kinds                                             low, high, low, high, low, high
+  breakpoints                                                0.000, 53.729, 126.271, 180.000, 233.729, 306.271, 360.000 deg
+  status                                                     valid
+  D02-F3
+  crossings                                                  11.667, 166.875 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 11.667, 60.000, 150.000, 166.875, 180.000, 240.000, 330.000, 360.000 deg
+  status                                                     valid
+  D02-F6
+  crossings                                                  none deg
+  crossing kinds                                             none
+  breakpoints                                                0.000, 360.000 deg
+  status                                                     valid; D02.no-fluctuation
+  D02-F7
+  crossings                                                  none deg
+  crossing kinds                                             none
+  breakpoints                                                0.000, 360.000 deg
+  status                                                     valid; fluctuation and coefficient infeasible: D02.cycle-does-not-balance
+  D02-F9
+  crossings                                                  0.000, 180.000 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 45.000, 90.000, 135.000, 180.000, 270.000, 360.000 deg
+  status                                                     valid
+  D02-F10
+  crossings                                                  33.750, 326.250 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 33.750, 180.000, 326.250, 360.000, 540.000, 720.000 deg
+  status                                                     valid
+  D02-F11
+  crossings                                                  10.000, 170.000 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 10.000, 90.000, 170.000, 180.000, 270.000, 360.000 deg
+  status                                                     valid
+  D02-F12
+  crossings                                                  90.000, 199.471, 270.000, 340.529 deg
+  crossing kinds                                             high, low, high, low
+  breakpoints                                                0.000, 90.000, 199.471, 270.000, 340.529, 360.000 deg
+  status                                                     valid
+  D02-F13
+  crossings                                                  18.586, 161.414 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 18.586, 161.414, 360.000 deg
+  status                                                     valid
+  D02-F15
+  crossings                                                  5.768, 84.232, 185.768, 264.232 deg
+  crossing kinds                                             low, high, low, high
+  breakpoints                                                0.000, 5.768, 84.232, 185.768, 264.232, 360.000 deg
+  status                                                     valid; fluctuation and coefficient infeasible: D02.cycle-does-not-balance
+  D02-F16
+  crossings                                                  201.471, 338.529 deg
+  crossing kinds                                             high, low
+  breakpoints                                                0.000, 201.471, 338.529, 360.000 deg
+  status                                                     valid
+  D02-F17
+  crossings                                                  0.000, 75.522, 180.000, 284.478 deg
+  crossing kinds                                             low, high, low, high
+  breakpoints                                                0.000, 75.522, 180.000, 284.478, 360.000 deg
+  status                                                     valid
+  D02-F18
+  crossings                                                  11.250, 168.750 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 11.250, 90.000, 168.750, 180.000, 270.000, 360.000 deg
+  status                                                     valid
+  D02-F19
+  crossings                                                  0.000, 180.000 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 180.000, 360.000 deg
+  status                                                     valid
+  D02-F21
+  crossings                                                  none deg
+  crossing kinds                                             none
+  breakpoints                                                0.000, 360.000 deg
+  status                                                     valid; fluctuation and coefficient infeasible: D02.cycle-does-not-balance
+  D02-F22
+  crossings                                                  0.000, 180.000 deg
+  crossing kinds                                             low, high
+  breakpoints                                                0.000, 180.000, 360.000 deg
+  status                                                     valid; coefficient singular (zero work)
+  D02-F23
+  crossings                                                  0.000, 90.000, 180.000, 270.000 deg
+  crossing kinds                                             low, high, low, high
+  breakpoints                                                0.000, 90.000, 180.000, 270.000, 360.000 deg
+  status                                                     valid; coefficient unsupported (negative work per cycle)
+  D02-F26
+  crossings                                                  45.000, 135.000, 225.000, 315.000 deg
+  crossing kinds                                             low, high, low, high
+  breakpoints                                                0.000, 45.000, 90.000, 135.000, 180.000, 225.000, 270.000, 315.000, 360.000 deg
+  status                                                     valid
+  check highest stored energy, engine (closed form at the crossings / direct search): A +11.415079493659  B +11.415079493659  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy, engine (closed form at the crossings / direct search): A -16.7376176867106  B -16.7376176867105  rel 2.0e-15  tol 1e-12  same
+  check fluctuation, engine (closed form / Simpson of the force-route torque): A +28.1526971803695  B +28.152697176003  rel 1.6e-10  tol 1e-07  same
+  check net work of the net torque, engine (closed form / Simpson): A +0  B +6.02184968556685e-13  rel 3.1e-15  tol 1e-09  same
+  D02-F5: the rig, gas load per half turn [+1200, -1200] N, 100 rad/s
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle                                             +192 J
+  mean torque                                                +30.5577490736439 N m
+  net work per cycle (load at the mean)                      +0 J
+  crossings                                                  41.482, 137.067, 242.369, 337.233 deg
+  crossing kinds                                             low, high, low, high
+    E = +0.000000 J at     0.000 deg
+    E = -11.213244 J at    41.482 deg
+    E = +11.415079 J at   137.067 deg
+    E = -16.737618 J at   242.369 deg
+    E = +5.838556 J at   337.233 deg
+  highest stored energy (first of equals)                    +11.415079 J at 137.067 deg
+  lowest stored energy (first of equals)                     -16.737618 J at 242.369 deg
+  fluctuation of energy                                      +28.1526971803695 J
+  coefficient of fluctuation of energy                       +0.146628631147758
+  breakpoints                                                0.000, 41.482, 137.067, 180.000, 242.369, 337.233, 360.000 deg
+  status                                                     valid
+  check highest stored energy, engine (closed form at the crossings / direct search): A +0  B +9.59846260903589e-32  rel 1.4e-32  tol 1e-12  same
+  check lowest stored energy, engine (closed form at the crossings / direct search): A -6.92548962921401  B -6.92548962921401  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, engine (closed form / Simpson of the force-route torque): A +6.92548962921401  B +6.92548963059667  rel 2.0e-10  tol 1e-07  same
+  check net work of the net torque, engine (closed form / Simpson): A +0  B +1.38143619807241e-15  rel 2.0e-16  tol 1e-09  same
+  D02-F8: the rig, no gas load
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle                                             +0 J
+  mean torque                                                +0 N m
+  net work per cycle (load at the mean)                      +0 J
+  crossings                                                  0.000, 75.136, 180.000, 284.864 deg
+  crossing kinds                                             high, low, high, low
+    E = +0.000000 J at     0.000 deg
+    E = -6.925490 J at    75.136 deg
+    E = +0.000000 J at   180.000 deg
+    E = -6.925490 J at   284.864 deg
+  highest stored energy (first of equals)                    +0.000000 J at 0.000 deg
+  lowest stored energy (first of equals)                     -6.925490 J at 75.136 deg
+  fluctuation of energy                                      +6.92548962921401 J
+  coefficient of fluctuation of energy                       not defined (zero work): singular
+  breakpoints                                                0.000, 75.136, 180.000, 284.864, 360.000 deg
+  status                                                     valid
+  torque of F5 at 60 and at 240 deg                          +43.152737, +29.366822 N m
+  check highest stored energy, engine (closed form at the crossings / direct search): A +15.1848573034642  B +15.1848573034642  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy, engine (closed form at the crossings / direct search): A -2.8465346268116  B -2.84653462681149  rel 6.3e-15  tol 1e-12  same
+  check fluctuation, engine (closed form / Simpson of the force-route torque): A +18.0313919302758  B +18.0313919330736  rel 1.6e-10  tol 1e-07  same
+  check net work of the net torque, engine (closed form / Simpson): A +0  B +1.18155485395732e-12  rel 3.1e-15  tol 1e-09  same
+  D02-F24: the sum of two F5 rigs, the second 90 deg later
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle                                             +384 J
+  mean torque                                                +61.1154981472878 N m
+  net work per cycle (load at the mean)                      +0 J
+  crossings                                                  15.415, 83.388, 110.262, 163.698, 290.265, 340.837 deg
+  crossing kinds                                             low, high, low, high, low, high
+    E = +0.000000 J at     0.000 deg
+    E = -2.228355 J at    15.415 deg
+    E = +14.531191 J at    83.388 deg
+    E = +12.583636 J at   110.262 deg
+    E = +15.184857 J at   163.698 deg
+    E = -2.846535 J at   290.265 deg
+    E = +2.686807 J at   340.837 deg
+  highest stored energy (first of equals)                    +15.184857 J at 163.698 deg
+  lowest stored energy (first of equals)                     -2.846535 J at 290.265 deg
+  fluctuation of energy                                      +18.0313919302758 J
+  coefficient of fluctuation of energy                       +0.0469567498184267
+  breakpoints                                                0.000, 15.415, 83.388, 90.000, 110.262, 163.698, 180.000, 270.000, 290.265, 340.837, 360.000 deg
+  status                                                     valid
+  check highest stored energy, engine (closed form at the crossings / direct search): A +242.248435062725  B +242.248435062725  rel 1.3e-16  tol 1e-12  same
+  check lowest stored energy, engine (closed form at the crossings / direct search): A -627.64135420138  B -627.641354201381  rel 3.9e-16  tol 1e-12  same
+  check fluctuation, engine (closed form / Simpson of the force-route torque): A +869.889789264106  B +869.889789302882  rel 4.5e-11  tol 1e-07  same
+  check net work of the net torque, engine (closed form / Simpson): A +0  B +2.66513200397611e-12  rel 3.6e-15  tol 1e-09  same
+  D02-F25: rig geometry, no mass, at rest, gas loads [-375, +2750, +13125, +625] N
+  cycle span                                                 720.000000 deg = +12.5663706143592 rad
+  work per cycle                                             +750 J
+  mean torque                                                +59.6831036594608 N m
+  net work per cycle (load at the mean)                      +0 J
+  crossings                                                  365.077, 530.885 deg
+  crossing kinds                                             low, high
+    E = +0.000000 J at     0.000 deg
+    E = -627.641354 J at   365.077 deg
+    E = +242.248435 J at   530.885 deg
+  highest stored energy (first of equals)                    +242.248435 J at 530.885 deg
+  lowest stored energy (first of equals)                     -627.641354 J at 365.077 deg
+  fluctuation of energy                                      +869.889789264106 J
+  coefficient of fluctuation of energy                       +1.15985305235214
+  breakpoints                                                0.000, 180.000, 360.000, 365.077, 530.885, 540.000, 720.000 deg
+  status                                                     valid
+  check fluctuation, pulse (crossing energies / motor torque share (T_p - T_m) x pulse angle): A +1275.73794476974  B +1275.73794476974  rel 0.0e+00  tol 1e-12  same
+  D02-F27: motor a steady curve, load a rectangular pulse, cycle 3240 deg
+  cycle span                                                 3240.000000 deg = +56.5486677646163 rad
+  work per cycle of the engine curve (the motor)             +1357.16802635079 J
+  mean torque                                                +24 N m
+  pulse torque of the load                                   +400 N m
+  pulse ends at                                              +194.4 deg
+  net work per cycle (engine less load)                      +0 J
+  crossings (both at jumps)                                  0.000, 194.400 deg
+  crossing kinds                                             high, low
+    E = +0.000000 J at     0.000 deg
+    E = -1275.737945 J at   194.400 deg
+  highest stored energy (first of equals)                    +0.000000 J at 0.000 deg
+  lowest stored energy (first of equals)                     -1275.737945 J at 194.400 deg
+  fluctuation of energy                                      +1275.73794476974 J
+  coefficient of fluctuation of energy                       +0.94
+  breakpoints                                                0.000, 194.400, 3240.000 deg
+  load torque read at the jump at 0 deg (the value after it) +400 N m
+  status                                                     valid
+  refused inputs added in revision 0.3:
+    cycle angle 101 pi (above 100 pi)                        invalid-input: D02.out-of-range
+    sum with a part of another cycle                         invalid-input: D02.part-span-differs
+    sum with a ledger of areas as a part                     invalid-input: D02.part-kind-not-allowed
+    sum of 13 parts                                          invalid-input: D02.out-of-range
 END

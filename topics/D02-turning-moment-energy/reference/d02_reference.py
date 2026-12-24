@@ -2,7 +2,7 @@
 """D02 Turning moment and energy: independent reference numbers.
 
 DRAFT. Written for the topic specification topics/D02-turning-moment-energy/SSOT.md
-(revision 0.2). Python 3.11, standard library only. It imports nothing from the
+(revision 0.3). Python 3.11, standard library only. It imports nothing from the
 application, from the chapter scripts (chapters/CH06-dynamics/reference/) or from any
 other topic's script (D01's included); it reads one chapter output file only to check
 that the values the specification cites from it print the same digits here.
@@ -10,6 +10,8 @@ that the values the specification cites from it print the same digits here.
 Run:   py -3.11 -B d02_reference.py            (prints the report)
        py -3.11 -B d02_reference.py --write    (also writes d02_reference_output.txt)
        py -3.11 -B d02_reference.py --check    (fails unless the file on disk is identical)
+       py -3.11 -B d02_reference.py --fixtures (also writes ../draft/fixtures.json, each
+                                                value with the output line that prints it)
 
 Sign convention (D-xy-ccw-v1 of the chapter plan): crank angle theta counter-clockwise
 from the extended stop; engine torque T on the crank counter-clockwise positive; load
@@ -27,6 +29,7 @@ Routes, written separately here:
   C  grid refinement (two grids) as evidence of convergence only.
 """
 
+import json
 import math
 import os
 import re
@@ -39,7 +42,10 @@ CHAPTER_OUT = os.path.normpath(os.path.join(
 TWO_PI = 2.0 * math.pi
 DEG = math.pi / 180.0
 
+FIXFILE = os.path.normpath(os.path.join(HERE, "..", "draft", "fixtures.json"))
+
 OUT, WORST, CITES, KNOWN, FAILS = [], {}, [], [], []
+KEPT = {}           # case name -> result with the output lines of its values (--fixtures)
 
 
 def emit(text=""):
@@ -211,9 +217,7 @@ def validate_polyline(verts, span_expected=None):
     span = verts[-1][0] - verts[0][0]
     if span <= 0:
         codes.append("D02.cycle-span-not-positive")
-    if verts[0][0] != 0.0:
-        codes.append("D02.curve-does-not-start-at-zero")
-    if span_expected is not None and abs(span - span_expected) > 1e-12:
+    if verts[0][0] != 0.0 or (span_expected is not None and abs(verts[-1][0] - span_expected) > 1e-9):
         codes.append("D02.curve-does-not-span-the-cycle")
     if abs(verts[-1][1] - verts[0][1]) > 1e-9 * max(1.0, max(abs(y) for _, y in verts)):
         codes.append("D02.curve-not-periodic")
@@ -367,18 +371,26 @@ def run_case(name, engine, load, kind, grids=(3600, 7200), engine_work=None, qui
     else:
         WB = sum(simpson(engine.T, a0, a1, 2) for (a0, _), (a1, _) in zip(engine.v, engine.v[1:]) if a1 > a0)
     agree("work per cycle", "closed form / Simpson", W, WB, abs(W) if W else 1.0, 1e-10)
+    L = {}
     balanced = abs(Wnet) <= 1e-9 * max(abs(W), 1.0)
-    res = dict(W=W, mean=mean, Wnet=Wnet, xs=xs, balanced=balanced, net=net, netW=netW, span=span)
+    res = dict(W=W, mean=mean, Wnet=Wnet, xs=xs, balanced=balanced, net=net, netW=netW, span=span, L=L)
+    KEPT[name] = res
     if not quiet:
         emit(f"  {name}")
         line("cycle span", f"{span / DEG:.6f} deg = {full(span)} rad")
+        L["span"] = len(OUT)
         line("work per cycle of the engine curve", W, "J")
+        L["W"] = len(OUT)
         line("mean torque W / span", mean, "N m")
+        L["mean"] = len(OUT)
         line("net work per cycle (engine less load)", Wnet if abs(Wnet) > 1e-9 else 0.0, "J")
+        L["Wnet"] = len(OUT)
         line("crossings of the load line", degs(xs) + " deg")
+        L["xs"] = len(OUT)
     if not balanced:
         if not quiet:
             line("cycle balances?", "no: fluctuation and coefficient not defined (infeasible)")
+            L["status"] = len(OUT)
         res.update(dE=None)
         return res
     pts, vals, (tmax, emax), (tmin, emin) = energy_summary(netW, xs, span)
@@ -392,15 +404,22 @@ def run_case(name, engine, load, kind, grids=(3600, 7200), engine_work=None, qui
               max(dE, 1.0), 1e-7 if kind == "harmonic" else 1e-12)
         if not quiet:
             line(f"  Simpson fluctuation, grid {g}", smax - smin, "J")
-    CE = dE / W if W != 0 else None
+    CE = dE / W if W > 1e-9 else None
     res.update(dE=dE, emax=(tmax, emax), emin=(tmin, emin), CE=CE, pts=pts, vals=vals)
     if not quiet:
+        L["E"] = []
         for t, v in zip(pts, vals):
             emit(f"    E = {v:+.6f} J at {t / DEG:9.4f} deg, net torque {net.T(t):+.6f} N m")
+            L["E"].append(len(OUT))
         line("highest stored energy (first of equals)", f"{emax:+.6f} J at {tmax / DEG:.4f} deg")
+        L["emax"] = len(OUT)
         line("lowest stored energy (first of equals)", f"{emin:+.6f} J at {tmin / DEG:.4f} deg")
+        L["emin"] = len(OUT)
         line("fluctuation of energy", dE, "J")
-        line("coefficient of fluctuation of energy", "not defined (zero work)" if CE is None else full(CE))
+        L["dE"] = len(OUT)
+        no_value = "not defined (zero work)" if W > -1e-9 else "not defined (negative work per cycle): unsupported"
+        line("coefficient of fluctuation of energy", no_value if CE is None else full(CE))
+        L["CE"] = len(OUT)
     return res
 
 
@@ -473,6 +492,489 @@ def P(verts_deg):
     return Polyline([(a * DEG, y) for a, y in verts_deg])
 
 
+# --------------------------------------------------------------------------------------
+# Revision 0.3: what other topics asked D02 to offer (printed at the END of the output)
+# --------------------------------------------------------------------------------------
+
+SPAN_MAX = 100.0 * math.pi          # one bound on the cycle angle, every curve kind
+
+
+def breakpoints(span, corners, xs):
+    """0, the cycle end, the corners of the net torque and the crossings, ascending."""
+    out = []
+    for a in sorted([0.0, span] + list(corners) + list(xs)):
+        if not out or a - out[-1] > 1e-9:
+            out.append(a)
+    return out
+
+
+def kinds_of(net_T, span, xs):
+    """'high' where the net torque goes from positive to negative, 'low' the other way."""
+    out = []
+    for x in xs:
+        before, after = net_T((x - 1e-6) % span), net_T((x + 1e-6) % span)
+        out.append("high" if before > 0 > after else "low" if before < 0 < after else "?")
+    if "?" in out:
+        FAILS.append("crossing kind")
+    return out
+
+
+def deg3(xs):
+    return ", ".join(f"{x / DEG:.3f}" for x in xs) if xs else "none"
+
+
+# The engine for any half-turn list of gas loads (two or four values), written here.
+def eng_load(Fs, t):
+    return Fs[int(math.floor(t / math.pi + 1e-12)) % len(Fs)]
+
+
+def eng_torque(r, l, m, w, Fs, t):
+    """Route B: angle form of the forces."""
+    phi = math.asin(r * math.sin(t) / l)
+    FP = eng_load(Fs, t) + m * w * w * engine_acc_ratio(r, l, t)
+    return FP / math.cos(phi) * math.sin(t + phi) * r
+
+
+def eng_work(r, l, m, w, Fs, a, b):
+    """Route A: work of the crank torque from a to b (any angles), half turn by half turn."""
+    if b < a:
+        return -eng_work(r, l, m, w, Fs, b, a)
+    cuts = [a] + [k * math.pi for k in range(math.floor(a / math.pi) + 1, math.ceil(b / math.pi))] + [b]
+    gas = sum(eng_load(Fs, 0.5 * (p + q)) * (engine_pos(r, l, p) - engine_pos(r, l, q))
+              for p, q in zip(cuts, cuts[1:]) if q > p)
+    va, vb = w * engine_vel_ratio(r, l, a), w * engine_vel_ratio(r, l, b)
+    return gas - 0.5 * m * (vb * vb - va * va)
+
+
+def engine_case(fid, label, span, torque, work, corners, engine_scale):
+    """Stored energy, crossings and extremes of an engine curve or a sum of engine curves."""
+    W = work(span)
+    mean = W / span
+    net_T = lambda t: torque(t) - mean
+    E = lambda t: work(t) - mean * t
+    n = int(round(span / TWO_PI * 3600))                  # cells of 0.1 deg
+    small = 1e-9 * engine_scale
+    xs = []
+    for i in range(n):
+        a, b = span * i / n, span * (i + 1) / n
+        ya, yb = net_T(a), net_T(b)
+        if abs(ya) <= small:
+            if (net_T((a - 1e-7) % span) > 0) != (net_T(a + 1e-7) > 0):
+                xs.append(a)
+        elif abs(yb) > small and (ya > 0) != (yb > 0):
+            xs.append(bisect(net_T, a, b))
+    pts = [0.0] + [x for x in xs if x > 1e-9]
+    vals = [E(t) for t in pts]
+    hi, lo = max(vals), min(vals)
+    tie = 1e-9 * max(hi - lo, 1.0)
+    imax = next(i for i, v in enumerate(vals) if v >= hi - tie)
+    imin = next(i for i, v in enumerate(vals) if v <= lo + tie)
+    dE = vals[imax] - vals[imin]
+    (_, ebx), (_, ebn) = direct_extremes(E, span)
+    agree("highest stored energy, engine", "closed form at the crossings / direct search", vals[imax], ebx, dE, 1e-12)
+    agree("lowest stored energy, engine", "closed form at the crossings / direct search", vals[imin], ebn, dE, 1e-12)
+    smax, smin, Wz = simpson_energy_extremes(net_T, span, n)
+    agree("fluctuation, engine", "closed form / Simpson of the force-route torque", dE, smax - smin, dE, 1e-7)
+    agree("net work of the net torque, engine", "closed form / Simpson", 0.0, Wz, abs(W) if abs(W) > 1.0 else dE, 1e-9)
+    kinds = kinds_of(net_T, span, xs)
+    bps = breakpoints(span, corners, xs)
+    CE = dE / W if W > 1e-9 else None
+    L = {}
+    emit(f"  {label}")
+    line("cycle span", f"{span / DEG:.6f} deg = {full(span)} rad")
+    L["span"] = len(OUT)
+    line("work per cycle", W if abs(W) > 1e-9 else 0.0, "J")
+    L["W"] = len(OUT)
+    line("mean torque", mean if abs(W) > 1e-9 else 0.0, "N m")
+    L["mean"] = len(OUT)
+    line("net work per cycle (load at the mean)", 0.0, "J")
+    L["Wnet"] = len(OUT)
+    line("crossings", deg3(xs) + " deg")
+    L["xs"] = len(OUT)
+    line("crossing kinds", ", ".join(kinds))
+    L["kinds"] = len(OUT)
+    L["E"] = []
+    for t, v in zip(pts, vals):
+        emit(f"    E = {v:+.6f} J at {t / DEG:9.3f} deg")
+        L["E"].append(len(OUT))
+    line("highest stored energy (first of equals)", f"{vals[imax]:+.6f} J at {pts[imax] / DEG:.3f} deg")
+    L["emax"] = len(OUT)
+    line("lowest stored energy (first of equals)", f"{vals[imin]:+.6f} J at {pts[imin] / DEG:.3f} deg")
+    L["emin"] = len(OUT)
+    line("fluctuation of energy", dE, "J")
+    L["dE"] = len(OUT)
+    line("coefficient of fluctuation of energy",
+         full(CE) if CE is not None else "not defined (zero work): singular")
+    L["CE"] = len(OUT)
+    line("breakpoints", deg3(bps) + " deg")
+    L["bps"] = len(OUT)
+    line("status", "valid")
+    L["status"] = len(OUT)
+    return dict(W=W, mean=mean, Wnet=0.0, xs=xs, kinds=kinds, bps=bps, pts=pts, vals=vals, span=span,
+                emax=(pts[imax], vals[imax]), emin=(pts[imin], vals[imin]), dE=dE, CE=CE, L=L)
+
+
+def rig(gas, mass=0.8, speed=100.0):
+    return {"crankRadiusM": 0.04, "rodLengthM": 0.14, "reciprocatingMassKg": mass, "crankSpeedRadS": speed,
+            "strokeElevationDeg": 0, "gasLoad": gas}
+
+
+def validate_sum(span, parts):
+    """parts: (kind, part span). Returns the codes of a 'sum' curve."""
+    codes = []
+    if not 1 <= len(parts) <= 12:
+        codes.append("D02.out-of-range")
+    if any(kind not in ("harmonic", "polyline", "engine") for kind, _ in parts):
+        codes.append("D02.part-kind-not-allowed")
+    if any(abs(sp - span) > 1e-9 for _, sp in parts):
+        codes.append("D02.part-span-differs")
+    return codes
+
+
+def jv(curve):
+    if isinstance(curve, Harmonic):
+        return {"kind": "harmonic", "cycleSpanRad": curve.span, "meanTorqueNm": curve.mean,
+                "harmonics": [{"order": k, "cosNm": c, "sinNm": s} for k, c, s in curve.terms]}
+    return {"kind": "polyline", "cycleSpanRad": curve.span, "vertices": [[a, y] for a, y in curve.v]}
+
+
+def val(value, unit, ln, scale, atol=0.0):
+    return {"value": value, "unit": unit, "line": f"d02:L{ln}",
+            "tolerance": {"rtol": 1e-09, "atol": atol, "scale": scale}}
+
+
+def txt(value, ln):
+    return {"value": value, "line": f"d02:L{ln}"}
+
+
+def none_of(status, ln, code=None):
+    out = {"status": status, "line": f"d02:L{ln}"}
+    if code:
+        out["diagnostic"] = code
+    return out
+
+
+def expected_of(R, L, status_line, kinds, bps, kinds_line, bps_line, diags):
+    """The D02Run of a harmonic, polyline or engine case as fixture data."""
+    ang = dict(atol=1e-9)
+    scaleW = max(abs(R["W"]), 1.0)
+    e = {"cycleSpanRad": val(R["span"], "rad", L["span"], R["span"]),
+         "workPerCycleJ": val(R["W"], "J", L["W"], scaleW),
+         "meanTorqueNm": val(R["mean"], "N m", L["mean"], scaleW / R["span"]),
+         "netWorkPerCycleJ": val(R["Wnet"] if abs(R["Wnet"]) > 1e-9 else 0.0, "J", L["Wnet"], scaleW),
+         "crossingsRad": val(R["xs"], "rad", L["xs"], 1.0, **ang),
+         "crossingKinds": txt(kinds, kinds_line),
+         "breakpointsRad": val(bps, "rad", bps_line, 1.0, **ang),
+         "diagnostics": txt(diags, status_line)}
+    if R.get("dE") is None:
+        e["energyMax"] = e["energyMin"] = none_of("infeasible", status_line, "D02.cycle-does-not-balance")
+        e["fluctuationOfEnergyJ"] = none_of("infeasible", status_line, "D02.cycle-does-not-balance")
+        e["coefficientOfFluctuationOfEnergy"] = none_of("infeasible", status_line, "D02.cycle-does-not-balance")
+        return e
+    dE = max(R["dE"], 1.0)
+    at = []
+    for x in R["xs"]:
+        i = min(range(len(R["pts"])), key=lambda j: abs(R["pts"][j] - x))
+        at.append((R["vals"][i], L["E"][i]))
+    e["energyAtCrossingsJ"] = [val(v, "J", ln, dE) for v, ln in at]
+    for key, src in (("energyMax", "emax"), ("energyMin", "emin")):
+        e[key] = {"angleRad": val(R[src][0], "rad", L[src], 1.0, **ang),
+                  "valueJ": val(R[src][1], "J", L[src], dE)}
+    fl = R["dE"] if R["dE"] > 1e-9 else 0.0
+    e["fluctuationOfEnergyJ"] = val(fl, "J", L["dE"], dE)
+    if R["W"] > 1e-9:
+        e["coefficientOfFluctuationOfEnergy"] = val(fl / R["W"], "1", L["CE"], 1.0, atol=1e-12)
+    elif R["W"] < -1e-9:
+        e["coefficientOfFluctuationOfEnergy"] = none_of("unsupported", L["CE"])
+    else:
+        e["coefficientOfFluctuationOfEnergy"] = none_of("singular", L["CE"])
+    return e
+
+
+def revision_03(K, L5, L8):
+    header("13. Revision 0.3: crossing kinds, breakpoints and status; engine curves, sums, negative work, a long cycle")
+    r, l, m, w, F = 0.04, 0.14, 0.8, 100.0, 1200.0
+
+    # F23 and F26 go through the same routine as every harmonic and straight-line case
+    run_case("D02-F23: T = -300 + 200 sin 2theta, load at the mean (negative work)",
+             H(-300.0, [(2, 0.0, 200.0)]), None, "harmonic", grids=(3600,))
+    base = P([(0, 300), (90, 900), (180, 300), (270, 0), (360, 300)])
+    summed = P([(a, base.T(a * DEG) + base.T(((a - 180) % 360) * DEG)) for a in (0, 90, 180, 270, 360)])
+    R26 = run_case("D02-F26: the sum of F18's curve and itself 180 deg later", summed, None, "polyline", grids=(3600,))
+    WB26 = sum(simpson(lambda t: base.T(t) + base.T((t - math.pi) % TWO_PI), a * DEG, (a + 90) * DEG, 2)
+               for a in (0, 90, 180, 270))
+    agree("work per cycle, sum of straight lines", "merged corners / Simpson of the two parts", R26["W"], WB26,
+          R26["W"], 1e-12)
+
+    ids = [("D02-F0", "starter"), ("D02-F1", "preset"), ("D02-F2", "varying load"), ("D02-F3", "polyline"),
+           ("D02-F6", "F6:"), ("D02-F7", "F7:"), ("D02-F9", "F9:"), ("D02-F10", "F10:"), ("D02-F11", "D02-F11"),
+           ("D02-F12", "D02-F12"), ("D02-F13", "D02-F13"), ("D02-F15", "D02-F15"), ("D02-F16", "D02-F16"),
+           ("D02-F17", "D02-F17"), ("D02-F18", "D02-F18"), ("D02-F19", "D02-F19"), ("D02-F21", "D02-F21"),
+           ("D02-F22", "D02-F22"), ("D02-F23", "D02-F23"), ("D02-F26", "D02-F26")]
+    extra = {}
+    for fid, start in ids:
+        R = next(v for k, v in K.items() if k.startswith(start))
+        net, span = R["net"], R["span"]
+        corners = [a for a, _ in net.v] if isinstance(net, Polyline) else []
+        kinds = kinds_of(net.T, span, R["xs"])
+        bps = breakpoints(span, corners, R["xs"])
+        emit(f"  {fid}")
+        line("crossings", deg3(R["xs"]) + " deg")
+        line("crossing kinds", ", ".join(kinds) if kinds else "none")
+        kl = len(OUT)
+        line("breakpoints", deg3(bps) + " deg")
+        bl = len(OUT)
+        diags = []
+        if not R["balanced"]:
+            diags = ["D02.cycle-does-not-balance"]
+            status = "valid; fluctuation and coefficient infeasible: D02.cycle-does-not-balance"
+        else:
+            if not R["xs"]:
+                diags = ["D02.no-fluctuation"]
+            status = "valid" + ("; D02.no-fluctuation" if diags else "")
+            if R["W"] < -1e-9:
+                status += "; coefficient unsupported (negative work per cycle)"
+            elif R["W"] <= 1e-9:
+                status += "; coefficient singular (zero work)"
+        line("status", status)
+        extra[fid] = (R, kinds, bps, kl, bl, len(OUT), diags)
+
+    # F5 and F8: the engine of D01, whose work between two angles D01 0.3 offers
+    both = [F, -F]
+    R5 = engine_case("D02-F5", "D02-F5: the rig, gas load per half turn [+1200, -1200] N, 100 rad/s", TWO_PI,
+                     lambda t: eng_torque(r, l, m, w, both, t), lambda t: eng_work(r, l, m, w, both, 0.0, t),
+                     [math.pi], 50.0)
+    R8 = engine_case("D02-F8: the rig, no gas load (inertia torque alone)", "D02-F8: the rig, no gas load", TWO_PI,
+                     lambda t: eng_torque(r, l, m, w, [0.0, 0.0], t),
+                     lambda t: eng_work(r, l, m, w, [0.0, 0.0], 0.0, t), [], 50.0)
+    line("torque of F5 at 60 and at 240 deg", f"{eng_torque(r, l, m, w, both, 60 * DEG):+.6f}, "
+         f"{eng_torque(r, l, m, w, both, 240 * DEG):+.6f} N m")
+
+    # F24: a sum of two engine parts, 90 deg apart
+    d = math.pi / 2
+    R24 = engine_case("D02-F24", "D02-F24: the sum of two F5 rigs, the second 90 deg later", TWO_PI,
+                      lambda t: eng_torque(r, l, m, w, both, t) + eng_torque(r, l, m, w, both, (t - d) % TWO_PI),
+                      lambda t: eng_work(r, l, m, w, both, 0.0, t) + eng_work(r, l, m, w, both, -d, t - d),
+                      [0.0, math.pi, d, math.pi + d], 100.0)
+
+    # F25: an engine curve over 720 deg (four values on the half turns)
+    four = [-375.0, 2750.0, 13125.0, 625.0]
+    R25 = engine_case("D02-F25", "D02-F25: rig geometry, no mass, at rest, gas loads [-375, +2750, +13125, +625] N",
+                      2 * TWO_PI, lambda t: eng_torque(r, l, 0.0, 0.0, four, t),
+                      lambda t: eng_work(r, l, 0.0, 0.0, four, 0.0, t), [math.pi, TWO_PI, 3 * math.pi], 600.0)
+
+    # F27: a punching pulse on a 3240 deg cycle
+    E_hole = 0.5 * math.pi * 0.020 * 0.012 * 300e6 * 0.012
+    span, fshare = 9 * TWO_PI, 0.06
+    Tm, Tp = E_hole / span, E_hole / (fshare * span)
+    pulse_end = fshare * span
+    net27 = Polyline([(0.0, Tm), (0.0, Tm - Tp), (pulse_end, Tm - Tp), (pulse_end, Tm), (span, Tm)])
+    xs27 = crossings_polyline(net27)
+    kinds27 = kinds_of(net27.T, span, xs27)
+    bps27 = breakpoints(span, [a for a, _ in net27.v], xs27)
+    pts27 = [0.0] + [x for x in xs27 if x != 0.0]
+    vals27 = [net27.W(t) for t in pts27]
+    dE27 = max(vals27) - min(vals27)
+    agree("fluctuation, pulse", "crossing energies / motor torque share (T_p - T_m) x pulse angle", dE27,
+          (Tp - Tm) * pulse_end, dE27, 1e-12)
+    emit("  D02-F27: motor a steady curve, load a rectangular pulse, cycle 3240 deg")
+    L27 = {}
+    line("cycle span", f"{span / DEG:.6f} deg = {full(span)} rad")
+    L27["span"] = len(OUT)
+    line("work per cycle of the engine curve (the motor)", Tm * span, "J")
+    L27["W"] = len(OUT)
+    line("mean torque", Tm, "N m")
+    L27["mean"] = len(OUT)
+    line("pulse torque of the load", Tp, "N m")
+    line("pulse ends at", pulse_end / DEG, "deg")
+    line("net work per cycle (engine less load)", 0.0 if abs(net27.W(span)) < 1e-9 else net27.W(span), "J")
+    L27["Wnet"] = len(OUT)
+    line("crossings (both at jumps)", deg3(xs27) + " deg")
+    L27["xs"] = len(OUT)
+    line("crossing kinds", ", ".join(kinds27))
+    L27["kinds"] = len(OUT)
+    L27["E"] = []
+    for t, v in zip(pts27, vals27):
+        emit(f"    E = {v:+.6f} J at {t / DEG:9.3f} deg")
+        L27["E"].append(len(OUT))
+    line("highest stored energy (first of equals)", f"{vals27[0]:+.6f} J at {pts27[0] / DEG:.3f} deg")
+    L27["emax"] = len(OUT)
+    line("lowest stored energy (first of equals)", f"{vals27[1]:+.6f} J at {pts27[1] / DEG:.3f} deg")
+    L27["emin"] = len(OUT)
+    line("fluctuation of energy", dE27, "J")
+    L27["dE"] = len(OUT)
+    line("coefficient of fluctuation of energy", dE27 / (Tm * span))
+    L27["CE"] = len(OUT)
+    line("breakpoints", deg3(bps27) + " deg")
+    L27["bps"] = len(OUT)
+    line("load torque read at the jump at 0 deg (the value after it)", Tp, "N m")
+    line("status", "valid")
+    L27["status"] = len(OUT)
+
+    # refused inputs added in revision 0.3
+    emit("  refused inputs added in revision 0.3:")
+    newref = []
+    for label, codes in (
+            ("cycle angle 101 pi (above 100 pi)", ["D02.out-of-range"] if 101 * math.pi > SPAN_MAX else []),
+            ("sum with a part of another cycle", validate_sum(TWO_PI, [("harmonic", TWO_PI), ("harmonic", 2 * TWO_PI)])),
+            ("sum with a ledger of areas as a part", validate_sum(TWO_PI, [("areas", TWO_PI)])),
+            ("sum of 13 parts", validate_sum(TWO_PI, [("harmonic", TWO_PI)] * 13)),
+    ):
+        line("  " + label, ("invalid-input: " + ", ".join(codes)) if codes else "valid")
+        newref.append((codes, len(OUT)))
+
+    # --------------------------------------------------------------- fixtures
+    fx = []
+
+    def add(fid, purpose, inputs, expected, status="valid", codes=None, **more):
+        rec = {"id": fid, "purpose": purpose, "inputs": inputs, "status": status}
+        if codes:
+            rec["codes"] = codes
+        rec.update(more)
+        rec["expected"] = expected
+        fx.append(rec)
+
+    purpose = {"D02-F0": "Starter hand-check", "D02-F1": "The preset", "D02-F2": "A varying load",
+               "D02-F3": "Straight lines; corners are nodes", "D02-F6": "Steady torque",
+               "D02-F7": "A load the engine never reaches", "D02-F9": "A touch that is not a crossing",
+               "D02-F10": "A 720 deg cycle", "D02-F11": "P002", "D02-F12": "P004", "D02-F13": "P006",
+               "D02-F15": "Unbalanced with crossings (P010)", "D02-F16": "P101", "D02-F17": "P103",
+               "D02-F18": "P104", "D02-F19": "P105", "D02-F21": "P107", "D02-F22": "Zero work (P108)",
+               "D02-F23": "Balanced cycle with negative work", "D02-F26": "A sum of straight-line curves"}
+    loads = {"D02-F2": {"kind": "curve", "curve": jv(H(1500.0, [(1, 0.0, 180.0)]))},
+             "D02-F7": {"kind": "constant", "torqueNm": 1600.0},
+             "D02-F15": {"kind": "constant", "torqueNm": 1300.0},
+             "D02-F17": {"kind": "curve", "curve": jv(H(900.0, [(1, 0.0, 120.0)]))},
+             "D02-F21": {"kind": "constant", "torqueNm": 1100.0}}
+    engines = {"D02-F0": H(10.0, [(1, 0.0, 2.0)]), "D02-F1": H(1000.0, [(2, 0.0, 400.0), (4, -150.0, 0.0)]),
+               "D02-F2": H(1500.0, [(3, 0.0, 450.0)]),
+               "D02-F3": P([(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)]),
+               "D02-F6": H(250.0, []), "D02-F7": H(1000.0, [(2, 0.0, 400.0), (4, -150.0, 0.0)]),
+               "D02-F9": P([(0, 1000), (45, 1400), (90, 1000), (135, 1400), (180, 1000), (270, 600), (360, 1000)]),
+               "D02-F10": P([(0, 0), (180, 1600), (360, 0), (540, -400), (720, 0)]),
+               "D02-F11": P([(0, 200), (90, 1100), (180, 200), (270, -300), (360, 200)]),
+               "D02-F12": H(800.0, [(1, 200.0, 0.0), (2, 0.0, 300.0)]),
+               "D02-F13": H(600.0, [(1, 0.0, 250.0), (2, -100.0, 0.0)]),
+               "D02-F15": H(1200.0, [(2, 0.0, 500.0)]), "D02-F16": H(450.0, [(1, 0.0, 180.0), (2, 90.0, 0.0)]),
+               "D02-F17": H(900.0, [(2, 0.0, 240.0)]), "D02-F18": base,
+               "D02-F19": H(1800.0, [(1, 0.0, 600.0), (2, 0.0, -200.0)]), "D02-F21": H(800.0, [(2, 0.0, 200.0)]),
+               "D02-F22": H(0.0, [(1, 0.0, 300.0)]), "D02-F23": H(-300.0, [(2, 0.0, 200.0)])}
+    for fid, _ in ids:
+        R, kinds, bps, kl, bl, sl, diags = extra[fid]
+        if fid == "D02-F26":
+            curve = {"kind": "sum", "cycleSpanRad": TWO_PI,
+                     "parts": [{"curve": jv(base), "delayRad": 0.0}, {"curve": jv(base), "delayRad": math.pi}]}
+        else:
+            curve = jv(engines[fid])
+        add(fid, purpose[fid], {"curve": curve, "load": loads.get(fid, {"kind": "mean"})},
+            expected_of(R, R["L"], sl, kinds, bps, kl, bl, diags))
+
+    # F1b: the preset's terms varied (Experiment)
+    for n_, (s2_, c4_) in enumerate(((200, -150), (600, -150), (400, 0), (400, -300)), 1):
+        R = K[f"whatif {s2_} {c4_}"]
+        ln = R["row"]
+        h = H(1000.0, [(2, 0.0, float(s2_))] + ([(4, float(c4_), 0.0)] if c4_ else []))
+        add(f"D02-F1b-{n_}", "Preset terms varied", {"curve": jv(h), "load": {"kind": "mean"}},
+            {"workPerCycleJ": val(R["W"], "J", ln, R["W"]),
+             "fluctuationOfEnergyJ": val(R["dE"], "J", ln, R["dE"]),
+             "coefficientOfFluctuationOfEnergy": val(R["CE"], "1", ln, 1.0, atol=1e-12),
+             "energyMaxAngleRad": val(R["emax"][0], "rad", ln, 1.0, atol=1e-9),
+             "energyMinAngleRad": val(R["emin"][0], "rad", ln, 1.0, atol=1e-9)}, fixtureOf="D02-F1b")
+
+    # Ledgers
+    for fid, key in (("D02-F4", "ledger F4"), ("D02-F4x", "ledger F4x"), ("D02-F14", "ledger D02-F14"),
+                     ("D02-F20", "ledger D02-F20")):
+        G = K[key]
+        L = G["L"]
+        inputs = {"curve": {"kind": "areas", "signedAreasMm2": G["areas"], "torqueScaleNmPerMm": G["kT"],
+                            "angleScaleRadPerMm": G["deg"] * DEG}}
+        exp = {"runningTotalsMm2": val(G["totals"], "mm2", L["totals"], 1.0, atol=1e-9)}
+        if not G["ok"]:
+            add(fid, "A ledger that does not close", inputs,
+                {"runningTotalsMm2": exp["runningTotalsMm2"]}, "invalid-input", ["D02.areas-do-not-close"],
+                line=f"d02:L{L['status']}")
+            continue
+        exp.update({"joulesPerMm2": val(G["J"], "J", L["J"], G["J"]),
+                    "fluctuationMm2": val(G["mm2"], "mm2", L["dE"], G["mm2"]),
+                    "fluctuationOfEnergyJ": val(G["mm2"] * G["J"], "J", L["dE"], G["mm2"] * G["J"]),
+                    "highestAfterArea": txt(G["totals"].index(max(G["totals"])), L["after"]),
+                    "lowestAfterArea": txt(G["totals"].index(min(G["totals"])), L["after"]),
+                    "workPerCycleJ": none_of("unsupported", L["after"]),
+                    "meanTorqueNm": none_of("unsupported", L["after"]),
+                    "coefficientOfFluctuationOfEnergy": none_of("unsupported", L["after"])})
+        add(fid, "A ledger of areas", inputs, exp)
+
+    # Engine curves and their sums
+    for fid, R, curve, why in (
+            ("D02-F5", R5, {"kind": "engine", "engine": rig({"kind": "per-half-turn", "towardShaftN": both})},
+             "Engine curve of D01, one turn"),
+            ("D02-F8", R8, {"kind": "engine", "engine": rig({"kind": "force", "towardShaftN": 0.0})},
+             "Zero work: the inertia torque alone"),
+            ("D02-F24", R24, {"kind": "sum", "cycleSpanRad": TWO_PI, "parts": [
+                {"curve": {"kind": "engine", "engine": rig({"kind": "per-half-turn", "towardShaftN": both})},
+                 "delayRad": dl} for dl in (0.0, d)]}, "A sum of engine curves"),
+            ("D02-F25", R25, {"kind": "engine", "engine": rig({"kind": "per-half-turn", "towardShaftN": four},
+                                                              0.0, 0.0)}, "Engine curve over 720 deg")):
+        L = R["L"]
+        diags = []
+        add(fid, why, {"curve": curve, "load": {"kind": "mean"}},
+            expected_of(R, L, L["status"], R["kinds"], R["bps"], L["kinds"], L["bps"], diags),
+            consumes="D01 (not yet built)")
+
+    R27 = dict(span=span, W=Tm * span, mean=Tm, Wnet=0.0, xs=xs27, pts=pts27, vals=vals27,
+               emax=(pts27[0], vals27[0]), emin=(pts27[1], vals27[1]), dE=dE27)
+    add("D02-F27", "A long cycle with jumps (the press of D06)",
+        {"curve": jv(Polyline([(0.0, Tm), (span, Tm)])),
+         "load": {"kind": "curve", "curve": jv(Polyline([(0.0, 0.0), (0.0, Tp), (pulse_end, Tp), (pulse_end, 0.0),
+                                                         (span, 0.0)]))}},
+        expected_of(R27, L27, L27["status"], kinds27, bps27, L27["kinds"], L27["bps"], []))
+
+    # Refused inputs
+    old = K["refused"]
+    two_pi = TWO_PI
+    old_inputs = [
+        {"kind": "polyline", "cycleSpanRad": 0.0, "vertices": [[0.0, 5.0], [0.0, 5.0]]},
+        {"kind": "harmonic", "cycleSpanRad": 0.0, "meanTorqueNm": 10.0, "harmonics": [{"order": 1, "cosNm": 0.0, "sinNm": 2.0}]},
+        {"kind": "polyline", "cycleSpanRad": two_pi, "vertices": [[0.0, 0.0], [2.0, 5.0], [1.0, 3.0], [two_pi, 0.0]]},
+        {"kind": "polyline", "cycleSpanRad": two_pi, "vertices": [[0.0, 0.0], [300 * DEG, 0.0]]},
+        {"kind": "polyline", "cycleSpanRad": two_pi, "vertices": [[0.0, 0.0], [math.pi, 5.0], [two_pi, 3.0]]},
+        {"kind": "harmonic", "cycleSpanRad": two_pi, "meanTorqueNm": 10.0, "harmonics": [{"order": 1.5, "cosNm": 0.0, "sinNm": 2.0}]},
+    ]
+    for n_, (curve, (_, codes, ln)) in enumerate(zip(old_inputs, old), 1):
+        add(f"D02-F10x-{n_}", "A refused input", {"curve": curve}, {}, "invalid-input", codes,
+            line=f"d02:L{ln}", fixtureOf="D02-F10x")
+    sine = {"kind": "harmonic", "cycleSpanRad": two_pi, "meanTorqueNm": 10.0, "harmonics": []}
+    new_inputs = [
+        {"kind": "harmonic", "cycleSpanRad": 101 * math.pi, "meanTorqueNm": 10.0, "harmonics": []},
+        {"kind": "sum", "cycleSpanRad": two_pi, "parts": [
+            {"curve": sine, "delayRad": 0.0}, {"curve": dict(sine, cycleSpanRad=2 * two_pi), "delayRad": 0.0}]},
+        {"kind": "sum", "cycleSpanRad": two_pi, "parts": [
+            {"curve": {"kind": "areas", "signedAreasMm2": [1.0, -1.0], "torqueScaleNmPerMm": 1.0,
+                       "angleScaleRadPerMm": 1.0}, "delayRad": 0.0}]},
+        {"kind": "sum", "cycleSpanRad": two_pi, "parts": [{"curve": sine, "delayRad": 0.0}] * 13},
+    ]
+    for n_, (curve, (codes, ln)) in enumerate(zip(new_inputs, newref), len(old_inputs) + 1):
+        add(f"D02-F10x-{n_}", "A refused input", {"curve": curve}, {}, "invalid-input", codes,
+            line=f"d02:L{ln}", fixtureOf="D02-F10x")
+
+    fx.sort(key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f["id"])])
+    return {"topic": "D02", "title": "Turning moment and energy", "ssotRevision": "0.3",
+            "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
+                      "source check or faculty approval",
+            "generatedBy": "reference/d02_reference.py --fixtures (pure data; do not edit by hand)",
+            "lineSource": "reference/d02_reference_output.txt; 'd02:Ln' is line n, the line that prints the value",
+            "convention": "D-xy-ccw-v1; SI; angles in rad; engine torque counter-clockwise positive; load torque "
+                          "positive when it opposes the turning",
+            "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale (lists value by "
+                             "value). Statuses, codes, kinds and area numbers are exact. Lines print degrees "
+                             "where the data is in radians",
+            "fixtures": fx}
+
+
+def phase_b():
+    pass
+
+
 def main():
     emit("D02 Turning moment and energy: independent reference (DRAFT, newly authored numbers)")
     emit("Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles in rad (deg shown).")
@@ -517,6 +1019,7 @@ def main():
         emit(f"    sin 2theta {s2:4d}, cos 4theta {c4:+5d} N m: fluctuation {R['dE']:.6f} J, coefficient "
              f"{R['CE']:.6f}, highest at {R['emax'][0] / DEG:.4f} deg, lowest at {R['emin'][0] / DEG:.4f} deg, "
              f"work {R['W']:.6f} J")
+        KEPT[f"whatif {s2} {c4}"] = dict(R, row=len(OUT))
         cite(ln, f"{R['dE']:.3f}", R["dE"], ".3f")
         cite(ln, f"{R['CE']:.5f}", R["CE"], ".5f")
         cite(ln, f"{R['emax'][0] / DEG:.2f}", R["emax"][0] / DEG, ".2f")
@@ -596,9 +1099,14 @@ def main():
         J_per_mm2 = nm_per_mm * deg_per_mm * DEG
         emit(f"  {label}")
         line("running totals at the crossings", ", ".join(f"{t:+g}" for t in totals) + " mm2")
+        L = {"totals": len(OUT) }
         line("closes to", f"{close:+g} mm2 (accepted within 0.5 mm2 per area: {'yes' if ok else 'no'})")
+        L["close"] = len(OUT)
+        keep = dict(areas=areas, kT=nm_per_mm, deg=deg_per_mm, totals=totals, L=L, ok=ok)
+        KEPT["ledger " + label.split(":")[0].split(",")[0]] = keep
         if not ok:
             line("status", "invalid-input: D02.areas-do-not-close")
+            L["status"] = len(OUT)
             return None
         fl_a = max(totals) - min(totals)
         # route B: the largest |sum| of a run of neighbouring areas
@@ -610,9 +1118,13 @@ def main():
                 fl_b = max(fl_b, abs(s))
         agree("ledger fluctuation in mm2", "running total / largest run of neighbours", fl_a, fl_b, max(fl_a, 1.0), 1e-12)
         line("1 mm2 of area is", J_per_mm2, "J")
+        L["J"] = len(OUT)
         line("fluctuation", f"{fl_a:g} mm2 = {fl_a * J_per_mm2:.6f} J")
+        L["dE"] = len(OUT)
         line("highest after area / lowest after area", f"{totals.index(max(totals))} / {totals.index(min(totals))} "
              f"(of {len(areas)}; the start is after area 0)")
+        L["after"] = len(OUT)
+        keep.update(J=J_per_mm2, mm2=fl_a)
         line("if the angle scale were left in degrees", f"{fl_a * nm_per_mm * deg_per_mm:.0f} (wrong by {1 / DEG:.4f})")
         return fl_a, J_per_mm2, nAbs
     fl4, J4, _ = ledger([320, -410, 280, -350, 490, -330], 400.0, 5.0, "F4")
@@ -648,14 +1160,22 @@ def main():
     smax, smin, _ = simpson_energy_extremes(T5, TWO_PI, 7200)
     agree("fluctuation, engine, grid 7200", "closed form / Simpson of the force-route torque",
           emax5 - emin5, smax - smin, 28.0, 1e-7)
+    L5 = {}
     line("work per turn", WA, "J")
+    L5["W"] = len(OUT)
     line("4 r F", 4 * r * F, "J")
     line("mean torque", mean5, "N m")
+    L5["mean"] = len(OUT)
     line("crossings", degs(xs5) + " deg")
+    L5["xs"] = len(OUT)
     line("highest stored energy", f"{emax5:+.6f} J at {pts[vals.index(emax5)] / DEG:.4f} deg")
+    L5["emax"] = len(OUT)
     line("lowest stored energy", f"{emin5:+.6f} J at {pts[vals.index(emin5)] / DEG:.4f} deg")
+    L5["emin"] = len(OUT)
     line("fluctuation of energy", emax5 - emin5, "J")
+    L5["dE"] = len(OUT)
     line("coefficient of fluctuation of energy", (emax5 - emin5) / WA)
+    L5["CE"] = len(OUT)
     E5m = lambda t: engine_energy_A(r, l, 0.0, w, F, t, True, mean5)
     (_, a_), (_, b_) = direct_extremes(E5m, TWO_PI)
     line("without the reciprocating mass: fluctuation", a_ - b_, "J")
@@ -677,6 +1197,7 @@ def main():
     R6 = run_case("F6: T = 250 N m, constant", H(250.0, []), None, "harmonic", grids=(3600,))
     cite(221, "1570.796327", R6["W"], ".6f")
     line("F6 diagnostic", "D02.no-fluctuation (no crossings, fluctuation 0)")
+    R6["L"]["diag"] = len(OUT)
     R7 = run_case("F7: preset against a steady load of 1600 N m", pre, H(1600.0, []), "harmonic")
     WB7 = simpson(lambda t: pre.T(t) - 1600.0, 0.0, TWO_PI, 3600)
     agree("net work per cycle, F7", "closed form / Simpson", R7["Wnet"], WB7, abs(R7["Wnet"]), 1e-10)
@@ -689,10 +1210,14 @@ def main():
     smax, smin, Wz = simpson_energy_extremes(lambda t: engine_torque_B(r, l, m, w, 0.0, t, False), TWO_PI, 7200)
     agree("fluctuation, F8, grid 7200", "direct search / Simpson of the force-route torque", e8x - e8n,
           smax - smin, 6.9, 1e-7)
+    L8 = {}
     line("F8: work per turn of the inertia torque alone", E8(TWO_PI) if abs(E8(TWO_PI)) > 1e-12 else 0.0, "J")
+    L8["W"] = len(OUT)
     line("F8: fluctuation", e8x - e8n, "J")
+    L8["dE"] = len(OUT)
     line("F8: v_max", vmax, "m/s")
     line("F8: coefficient", "not defined (zero work): singular")
+    L8["CE"] = len(OUT)
     cite(228, "6.925490", e8x - e8n, ".6f")
     cite(228, "4.16098", vmax, ".5f")
 
@@ -716,6 +1241,7 @@ def main():
             ("harmonic of order 0.5 on a 720 deg cycle (allowed)", validate_harmonic(H(10.0, [(0.5, 0.0, 2.0)], span=2 * TWO_PI))),
     ):
         line("  " + label, ("invalid-input: " + ", ".join(codes)) if codes else "valid")
+        KEPT.setdefault("refused", []).append((label, codes, len(OUT)))
 
     # ---------------------------------------------------------------- problems
     header("9. Solved problems (practice) and assessment items: new numbers")
@@ -800,11 +1326,14 @@ def main():
          200 * (1 - math.cos(math.asin(sq))) - 37.5 * math.sin(2 * math.asin(sq)), "J")
     line("P005: E at the second crossing, by the closed form",
          200 * (1 - math.cos(math.pi - math.asin(sq))) - 37.5 * math.sin(2 * (math.pi - math.asin(sq))), "J")
+    FX = revision_03(KEPT, L5, L8)
+    phase_b()
     emit("END")
+    return FX
 
 
 if __name__ == "__main__":
-    main()
+    FX = main()
     text = "\n".join(OUT) + "\n"
     if "--check" in sys.argv:
         with open(OUTFILE, encoding="utf-8") as fh:
@@ -812,6 +1341,9 @@ if __name__ == "__main__":
         print("output file identical" if ok else "output file DIFFERS")
         sys.exit(0 if ok and not FAILS else 1)
     sys.stdout.write(text)
+    if "--fixtures" in sys.argv:
+        with open(FIXFILE, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(FX, indent=2, ensure_ascii=False) + "\n")
     if "--write" in sys.argv:
         with open(OUTFILE, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
