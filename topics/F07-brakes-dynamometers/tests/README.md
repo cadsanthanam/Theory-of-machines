@@ -1,2 +1,2 @@
 # F07 qualification
-No executable tests yet. Independent candidate data may be drafted in draft/fixtures.json; T2/T3 testing only after approval. Never claim unexecuted PASS.
+`model.test.ts` checks the draft model against every fixture in `../draft/fixtures.json` (runtime wave 1, preview-only draft). It qualifies nothing: T0 and every readiness gate stay BLOCKED, and there are no run, content or browser tests yet. Never claim unexecuted PASS.
