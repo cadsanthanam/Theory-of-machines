@@ -208,6 +208,26 @@ F.append(case("V01-F34", "Static helper turned round (revision 0.3, for V04)", {
               [("stiffnessNPerM(2.5 kg, 20 rad/s)", "N/m", 253, "-> k="), ("staticDeflectionM(2.5 kg, 20 rad/s)", "m", 253, "d_st="),
                ("stiffnessNPerM(100 kg, 20 rad/s)", "N/m", 254, "-> k="), ("staticDeflectionM(100 kg, 20 rad/s)", "m", 254, "d_st=")]))
 
+# Numbers a learner reads that are not results of the model: parts of the worked steps and the values of named slips (sections 10 and 12 of the
+# reference output). Appended for the written sections; nothing above changes.
+def printed(fid, purpose, values):
+    return case(fid, purpose, {"model": "printed values"}, [(name, "", line, label, 1.0) for name, line, label in values])
+
+
+F.append(printed("V01-F35", "Parts printed in the worked steps and solutions",
+                 [("P001 cos", 240, "cos="), ("P001 sin", 240, "sin="), ("P005 cos", 241, "cos="), ("P005 sin", 241, "sin="),
+                  ("P003 wn t at 0.005 s", 242, "wn t="), ("P003 cos at 0.005 s", 242, "cos="), ("P003 wn t at 0.010 s", 243, "wn t="), ("P003 cos at 0.010 s", 243, "cos="),
+                  ("P006 wn t", 244, "wn t="), ("P006 cos", 244, "cos="), ("P001 -x0 wn sin", 247, "-x0 wn sin="), ("P001 v0 cos", 247, "v0 cos="),
+                  ("P005 -x0 wn sin", 248, "-x0 wn sin="), ("P005 v0 cos", 248, "v0 cos="), ("P001 spring energy at start", 249, "spring"),
+                  ("P001 motion energy at start", 249, "motion"), ("P001 8 cos", 259, "8 cos 1.5="), ("P001 -15 sin", 259, "-15 sin 1.5="),
+                  ("P005 -7 cos", 260, "-7 cos 2.5="), ("P005 24 sin", 260, "24 sin 2.5="), ("P103 5 cos", 261, "5 cos 2.4="), ("P103 12 sin", 261, "12 sin 2.4="),
+                  ("P001 sum of squares", 269, "8^2+15^2="), ("P005 sum of squares", 269, "7^2+24^2="), ("P103 sum of squares", 269, "5^2+12^2=")]))
+F.append(printed("V01-F36", "Values of the slips and quick checks named in the written sections",
+                 [("P005 slip, X as a sum", 262, "X as a sum="), ("P105 slip, mass factor", 130, "0.30 x 2.25 ="), ("P105 slip, divided", 130, "0.30 / 1.5 ="),
+                  ("P004 slip, period times 1.5", 80, "period 1.5 times ="), ("C1 force at 30 mm", 267, "C1 30 mm pull="), ("C1 one and a half times", 267, "1.5 x 30="),
+                  ("C2 one third", 267, "C2 1/3="), ("C2 divided by 2 pi too", 267, "1/(3 x 2 pi)="), ("C6 factor for millimetres", 267, "sqrt(1000)="),
+                  ("C5 equal share position", 267, "C5 1/sqrt 2="), ("C7 thicker shaft factor", 268, "multiplies kt by"), ("P108 spring share at half amplitude", 147, "spring share there")]))
+
 doc = {"topicId": "V01", "contentVersion": "0.3", "status": "draft, Phase B, not reviewed",
        "generatedBy": "reference/make_fixtures.py from reference/v01_reference_output.txt (which it first reproduces)",
        "tolerance": "pass when |actual - expected| <= atol + rtol |expected| (SSOT 5.1)",
