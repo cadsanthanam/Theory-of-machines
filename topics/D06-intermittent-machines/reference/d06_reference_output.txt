@@ -586,4 +586,109 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   P107 shown: slips                                          116.3 deg, 5.199 kg m2
 
   route pairs that differ beyond tolerance in section 25: 0
+
+================================================================================================
+26. Runtime wave 2: numbers of the written sections and the screen that no fixture holds
+================================================================================================
+    p002SlipRadius                                           +137.444678594553 kN
+    p002SlipFace                                             +171.805848243192 kN
+    p002SlipNoHalf                                           +2748.89357189107 J
+    p004SlipTimesRate                                        +27488.9357189107 W
+    p004SlipByRate                                           +68.7223392972767 W
+    p006SlipShare                                            +0.125
+    p006SlipMotor                                            +171.805848243192 J
+    p006SlipFlywheel                                         +1202.64093770234 J
+    p006SlipWholeEnergy                                      +17.4075719006761 kg m2
+    p006SlipHalfBand                                         +32.6391973137676 kg m2
+    p006SlipRevMin                                           +0.178964425253325 kg m2
+    p006SlipBefore                                           +324 rev/min
+    p006SlipAfter                                            +276 rev/min
+    p008SlipTimesRate                                        +90000 W
+    p008SlipWholeInertia                                     +62.3514976260539 kg m2
+    p008SlipRevMin                                           +0.547008547008547 kg m2
+    p010SlipSpeed                                            +210.726048131094 rev/min
+    p010SlipRefill                                           +3.33333333333333 s
+    p010SlipRate                                             +1270.58823529412
+    p012SlipNoHalf                                           +1610.67982727992 J
+    p012SlipPunchOnly                                        +197.75390625 deg
+    p012SlipWholeEnergy                                      +2.78521150410817 kg m2
+    p101SlipRadius                                           +321.699087727595 J
+    p102SlipTimesRate                                        +54000 W
+    p102SlipByRate                                           +26.6666666666667 W
+    p104SlipWholeEnergy                                      +73.7928042023225 kg m2
+    p104SlipHalfBand                                         +135.653154959163 kg m2
+    p105SlipRatio                                            +1.5
+    p105SlipCube                                             +3.375
+    p106SlipRefill                                           +3.33333333333333 s
+    p106SlipSpeed                                            +186.089356671762 rev/min
+    p107SlipPunchOnly                                        +116.33317596243 deg
+    p107SlipWholeEnergy                                      +5.19886090099802 kg m2
+    p108SlipShafts                                           +22.2222222222222 J
+    sharedAreaPreset                                         +0.00075398223686155 m2
+    sharedAreaPresetMm2                                      +753.98223686155 mm2
+    sharedMid270                                             +28.2743338823081 rad/s
+    sharedMid270Squared                                      +799.437956488238 rad2/s2
+    sharedPunchPowerKW                                       +11.3097335529233 kW
+    sharedCrankPunchDeg                                      +21.6 deg
+    p003Cycle                                                +2.5 s
+    p004Cycle                                                +3 s
+    p002Area                                                 +0.000785398163397448 m2
+    p005Fast                                                 +29.6880505764235 rad/s
+    p005Slow                                                 +26.8606171881927 rad/s
+    p006Mid                                                  +31.4159265358979 rad/s
+    p006MidSquared                                           +986.960440108936 rad2/s2
+    p007From                                                 +25.1327412287183 rad/s
+    p007To                                                   +22.6194671058465 rad/s
+    p007FromSquared                                          +631.654681669719 rad2/s2
+    p007ToSquared                                            +511.640292152472 rad2/s2
+    p007Difference                                           +120.014389517247 rad2/s2
+    p007Percent                                              +10.5263157894737 %
+    p008From                                                 +31.4159265358979 rad/s
+    p008To                                                   +29.845130209103 rad/s
+    p008FromSquared                                          +986.960440108936 rad2/s2
+    p008ToSquared                                            +890.731797198314 rad2/s2
+    p008Difference                                           +96.2286429106214 rad2/s2
+    p009Before                                               +33.5103216382911 rad/s
+    p009BeforeSquared                                        +1122.94165630172 rad2/s2
+    p009AfterSquared                                         +706.941656301722 rad2/s2
+    p010Before                                               +31.4159265358979 rad/s
+    p010BeforeSquared                                        +986.960440108936 rad2/s2
+    p010AfterSquared                                         +561.960440108936 rad2/s2
+    p010Cycle                                                +3.33333333333333 s
+    p011Speed                                                +28.2743338823081 rad/s
+    p011SpeedSquared                                         +799.437956488238 rad2/s2
+    p011Net                                                  +376 N m
+    p011Percent                                              +75 %
+    p012SpeedSquared                                         +986.960440108936 rad2/s2
+    p012Speed                                                +31.4159265358979 rad/s
+    p012MotorTorque                                          +14.5833333333333 N m
+    p012PunchTorque                                          +233.333333333333 N m
+    p012Net                                                  +218.75 N m
+    p012StopRad                                              +3.68155389092554 rad
+    p012Percent                                              +62.5 %
+    p101Area                                                 +0.000402123859659494 m2
+    p101ForceKN                                              +160.849543863797 kN
+    p102Cycle                                                +1.333 s
+    p104Speed                                                +23.0383461263251 rad/s
+    p104SpeedSquared                                         +530.765392236361 rad2/s2
+    p104Product                                              +31.8459235341817 rad2/s2
+    p106Before                                               +29.3215314335047 rad/s
+    p106BeforeSquared                                        +859.752205606006 rad2/s2
+    p106AfterSquared                                         +466.152205606006 rad2/s2
+    p107Speed                                                +24.0855436775217 rad/s
+    p107SpeedSquared                                         +580.113414241808 rad2/s2
+    p107StopRad                                              +2.11499682275659 rad
+    p107Percent                                              +70 %
+    p108Share                                                +0.1
+    p008FromMotor                                            +600 J
+    p009FromMotor                                            +1760 J
+    p010FromMotor                                            +750 J
+    p106FromMotor                                            +1080 J
+    p107PunchAngle                                           +172.8 deg
+    p107NetTorque                                            +480 N m
+    slowdownHoles                                            +17
+    slowdownSecondSpeed                                      +28.924326421818 rad/s
+    slowdownStoppingSpeed                                    +10.9725862857356 rad/s
+    slowdownTriangleHoles                                    +17
+    fallingForceStallDeg                                     +94.1488185589389 deg
 END

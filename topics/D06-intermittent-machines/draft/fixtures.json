@@ -2621,5 +2621,512 @@
         }
       }
     }
-  ]
+  ],
+  "written": {
+    "p002SlipRadius": {
+      "value": 137.44467859455347,
+      "unit": "kN",
+      "line": "d06:L593"
+    },
+    "p002SlipFace": {
+      "value": 171.80584824319183,
+      "unit": "kN",
+      "line": "d06:L594"
+    },
+    "p002SlipNoHalf": {
+      "value": 2748.8935718910693,
+      "unit": "J",
+      "line": "d06:L595"
+    },
+    "p004SlipTimesRate": {
+      "value": 27488.935718910692,
+      "unit": "W",
+      "line": "d06:L596"
+    },
+    "p004SlipByRate": {
+      "value": 68.72233929727673,
+      "unit": "W",
+      "line": "d06:L597"
+    },
+    "p006SlipShare": {
+      "value": 0.125,
+      "unit": "1",
+      "line": "d06:L598"
+    },
+    "p006SlipMotor": {
+      "value": 171.80584824319183,
+      "unit": "J",
+      "line": "d06:L599"
+    },
+    "p006SlipFlywheel": {
+      "value": 1202.6409377023429,
+      "unit": "J",
+      "line": "d06:L600"
+    },
+    "p006SlipWholeEnergy": {
+      "value": 17.407571900676054,
+      "unit": "kg m2",
+      "line": "d06:L601"
+    },
+    "p006SlipHalfBand": {
+      "value": 32.6391973137676,
+      "unit": "kg m2",
+      "line": "d06:L602"
+    },
+    "p006SlipRevMin": {
+      "value": 0.17896442525332482,
+      "unit": "kg m2",
+      "line": "d06:L603"
+    },
+    "p006SlipBefore": {
+      "value": 324.0,
+      "unit": "rev/min",
+      "line": "d06:L604"
+    },
+    "p006SlipAfter": {
+      "value": 276.0,
+      "unit": "rev/min",
+      "line": "d06:L605"
+    },
+    "p008SlipTimesRate": {
+      "value": 90000,
+      "unit": "W",
+      "line": "d06:L606"
+    },
+    "p008SlipWholeInertia": {
+      "value": 62.35149762605393,
+      "unit": "kg m2",
+      "line": "d06:L607"
+    },
+    "p008SlipRevMin": {
+      "value": 0.5470085470085471,
+      "unit": "kg m2",
+      "line": "d06:L608"
+    },
+    "p010SlipSpeed": {
+      "value": 210.72604813109368,
+      "unit": "rev/min",
+      "line": "d06:L609"
+    },
+    "p010SlipRefill": {
+      "value": 3.3333333333333335,
+      "unit": "s",
+      "line": "d06:L610"
+    },
+    "p010SlipRate": {
+      "value": 1270.5882352941176,
+      "unit": "1",
+      "line": "d06:L611"
+    },
+    "p012SlipNoHalf": {
+      "value": 1610.6798272799235,
+      "unit": "J",
+      "line": "d06:L612"
+    },
+    "p012SlipPunchOnly": {
+      "value": 197.75390625,
+      "unit": "deg",
+      "line": "d06:L613"
+    },
+    "p012SlipWholeEnergy": {
+      "value": 2.785211504108169,
+      "unit": "kg m2",
+      "line": "d06:L614"
+    },
+    "p101SlipRadius": {
+      "value": 321.69908772759476,
+      "unit": "J",
+      "line": "d06:L615"
+    },
+    "p102SlipTimesRate": {
+      "value": 54000,
+      "unit": "W",
+      "line": "d06:L616"
+    },
+    "p102SlipByRate": {
+      "value": 26.666666666666668,
+      "unit": "W",
+      "line": "d06:L617"
+    },
+    "p104SlipWholeEnergy": {
+      "value": 73.79280420232246,
+      "unit": "kg m2",
+      "line": "d06:L618"
+    },
+    "p104SlipHalfBand": {
+      "value": 135.653154959163,
+      "unit": "kg m2",
+      "line": "d06:L619"
+    },
+    "p105SlipRatio": {
+      "value": 1.5,
+      "unit": "1",
+      "line": "d06:L620"
+    },
+    "p105SlipCube": {
+      "value": 3.375,
+      "unit": "1",
+      "line": "d06:L621"
+    },
+    "p106SlipRefill": {
+      "value": 3.3333333333333335,
+      "unit": "s",
+      "line": "d06:L622"
+    },
+    "p106SlipSpeed": {
+      "value": 186.08935667176152,
+      "unit": "rev/min",
+      "line": "d06:L623"
+    },
+    "p107SlipPunchOnly": {
+      "value": 116.33317596243005,
+      "unit": "deg",
+      "line": "d06:L624"
+    },
+    "p107SlipWholeEnergy": {
+      "value": 5.198860900998018,
+      "unit": "kg m2",
+      "line": "d06:L625"
+    },
+    "p108SlipShafts": {
+      "value": 22.22222222222222,
+      "unit": "J",
+      "line": "d06:L626"
+    },
+    "sharedAreaPreset": {
+      "value": 0.0007539822368615504,
+      "unit": "m2",
+      "line": "d06:L627"
+    },
+    "sharedAreaPresetMm2": {
+      "value": 753.9822368615504,
+      "unit": "mm2",
+      "line": "d06:L628"
+    },
+    "sharedMid270": {
+      "value": 28.274333882308138,
+      "unit": "rad/s",
+      "line": "d06:L629"
+    },
+    "sharedMid270Squared": {
+      "value": 799.437956488238,
+      "unit": "rad2/s2",
+      "line": "d06:L630"
+    },
+    "sharedPunchPowerKW": {
+      "value": 11.309733552923257,
+      "unit": "kW",
+      "line": "d06:L631"
+    },
+    "sharedCrankPunchDeg": {
+      "value": 21.599999999999998,
+      "unit": "deg",
+      "line": "d06:L632"
+    },
+    "p003Cycle": {
+      "value": 2.5,
+      "unit": "s",
+      "line": "d06:L633"
+    },
+    "p004Cycle": {
+      "value": 3.0,
+      "unit": "s",
+      "line": "d06:L634"
+    },
+    "p002Area": {
+      "value": 0.0007853981633974483,
+      "unit": "m2",
+      "line": "d06:L635"
+    },
+    "p005Fast": {
+      "value": 29.688050576423546,
+      "unit": "rad/s",
+      "line": "d06:L636"
+    },
+    "p005Slow": {
+      "value": 26.86061718819273,
+      "unit": "rad/s",
+      "line": "d06:L637"
+    },
+    "p006Mid": {
+      "value": 31.41592653589793,
+      "unit": "rad/s",
+      "line": "d06:L638"
+    },
+    "p006MidSquared": {
+      "value": 986.9604401089358,
+      "unit": "rad2/s2",
+      "line": "d06:L639"
+    },
+    "p007From": {
+      "value": 25.132741228718345,
+      "unit": "rad/s",
+      "line": "d06:L640"
+    },
+    "p007To": {
+      "value": 22.61946710584651,
+      "unit": "rad/s",
+      "line": "d06:L641"
+    },
+    "p007FromSquared": {
+      "value": 631.6546816697189,
+      "unit": "rad2/s2",
+      "line": "d06:L642"
+    },
+    "p007ToSquared": {
+      "value": 511.6402921524723,
+      "unit": "rad2/s2",
+      "line": "d06:L643"
+    },
+    "p007Difference": {
+      "value": 120.01438951724663,
+      "unit": "rad2/s2",
+      "line": "d06:L644"
+    },
+    "p007Percent": {
+      "value": 10.526315789473685,
+      "unit": "%",
+      "line": "d06:L645"
+    },
+    "p008From": {
+      "value": 31.41592653589793,
+      "unit": "rad/s",
+      "line": "d06:L646"
+    },
+    "p008To": {
+      "value": 29.845130209103033,
+      "unit": "rad/s",
+      "line": "d06:L647"
+    },
+    "p008FromSquared": {
+      "value": 986.9604401089358,
+      "unit": "rad2/s2",
+      "line": "d06:L648"
+    },
+    "p008ToSquared": {
+      "value": 890.7317971983144,
+      "unit": "rad2/s2",
+      "line": "d06:L649"
+    },
+    "p008Difference": {
+      "value": 96.22864291062137,
+      "unit": "rad2/s2",
+      "line": "d06:L650"
+    },
+    "p009Before": {
+      "value": 33.510321638291124,
+      "unit": "rad/s",
+      "line": "d06:L651"
+    },
+    "p009BeforeSquared": {
+      "value": 1122.9416563017223,
+      "unit": "rad2/s2",
+      "line": "d06:L652"
+    },
+    "p009AfterSquared": {
+      "value": 706.9416563017223,
+      "unit": "rad2/s2",
+      "line": "d06:L653"
+    },
+    "p010Before": {
+      "value": 31.41592653589793,
+      "unit": "rad/s",
+      "line": "d06:L654"
+    },
+    "p010BeforeSquared": {
+      "value": 986.9604401089358,
+      "unit": "rad2/s2",
+      "line": "d06:L655"
+    },
+    "p010AfterSquared": {
+      "value": 561.9604401089358,
+      "unit": "rad2/s2",
+      "line": "d06:L656"
+    },
+    "p010Cycle": {
+      "value": 3.3333333333333335,
+      "unit": "s",
+      "line": "d06:L657"
+    },
+    "p011Speed": {
+      "value": 28.274333882308138,
+      "unit": "rad/s",
+      "line": "d06:L658"
+    },
+    "p011SpeedSquared": {
+      "value": 799.437956488238,
+      "unit": "rad2/s2",
+      "line": "d06:L659"
+    },
+    "p011Net": {
+      "value": 376.00000000000006,
+      "unit": "N m",
+      "line": "d06:L660"
+    },
+    "p011Percent": {
+      "value": 75,
+      "unit": "%",
+      "line": "d06:L661"
+    },
+    "p012SpeedSquared": {
+      "value": 986.9604401089358,
+      "unit": "rad2/s2",
+      "line": "d06:L662"
+    },
+    "p012Speed": {
+      "value": 31.41592653589793,
+      "unit": "rad/s",
+      "line": "d06:L663"
+    },
+    "p012MotorTorque": {
+      "value": 14.583333333333336,
+      "unit": "N m",
+      "line": "d06:L664"
+    },
+    "p012PunchTorque": {
+      "value": 233.33333333333337,
+      "unit": "N m",
+      "line": "d06:L665"
+    },
+    "p012Net": {
+      "value": 218.75000000000003,
+      "unit": "N m",
+      "line": "d06:L666"
+    },
+    "p012StopRad": {
+      "value": 3.681553890925539,
+      "unit": "rad",
+      "line": "d06:L667"
+    },
+    "p012Percent": {
+      "value": 62.50000000000001,
+      "unit": "%",
+      "line": "d06:L668"
+    },
+    "p101Area": {
+      "value": 0.00040212385965949355,
+      "unit": "m2",
+      "line": "d06:L669"
+    },
+    "p101ForceKN": {
+      "value": 160.8495438637974,
+      "unit": "kN",
+      "line": "d06:L670"
+    },
+    "p102Cycle": {
+      "value": 1.333,
+      "unit": "s",
+      "line": "d06:L671"
+    },
+    "p104Speed": {
+      "value": 23.03834612632515,
+      "unit": "rad/s",
+      "line": "d06:L672"
+    },
+    "p104SpeedSquared": {
+      "value": 530.765392236361,
+      "unit": "rad2/s2",
+      "line": "d06:L673"
+    },
+    "p104Product": {
+      "value": 31.845923534181658,
+      "unit": "rad2/s2",
+      "line": "d06:L674"
+    },
+    "p106Before": {
+      "value": 29.321531433504735,
+      "unit": "rad/s",
+      "line": "d06:L675"
+    },
+    "p106BeforeSquared": {
+      "value": 859.7522056060062,
+      "unit": "rad2/s2",
+      "line": "d06:L676"
+    },
+    "p106AfterSquared": {
+      "value": 466.1522056060062,
+      "unit": "rad2/s2",
+      "line": "d06:L677"
+    },
+    "p107Speed": {
+      "value": 24.085543677521745,
+      "unit": "rad/s",
+      "line": "d06:L678"
+    },
+    "p107SpeedSquared": {
+      "value": 580.1134142418077,
+      "unit": "rad2/s2",
+      "line": "d06:L679"
+    },
+    "p107StopRad": {
+      "value": 2.114996822756591,
+      "unit": "rad",
+      "line": "d06:L680"
+    },
+    "p107Percent": {
+      "value": 70,
+      "unit": "%",
+      "line": "d06:L681"
+    },
+    "p108Share": {
+      "value": 0.1,
+      "unit": "1",
+      "line": "d06:L682"
+    },
+    "p008FromMotor": {
+      "value": 600.0,
+      "unit": "J",
+      "line": "d06:L683"
+    },
+    "p009FromMotor": {
+      "value": 1760.0,
+      "unit": "J",
+      "line": "d06:L684"
+    },
+    "p010FromMotor": {
+      "value": 750.0,
+      "unit": "J",
+      "line": "d06:L685"
+    },
+    "p106FromMotor": {
+      "value": 1080.0,
+      "unit": "J",
+      "line": "d06:L686"
+    },
+    "p107PunchAngle": {
+      "value": 172.79999999999998,
+      "unit": "deg",
+      "line": "d06:L687"
+    },
+    "p107NetTorque": {
+      "value": 479.99999999999994,
+      "unit": "N m",
+      "line": "d06:L688"
+    },
+    "slowdownHoles": {
+      "value": 17,
+      "unit": "1",
+      "line": "d06:L689"
+    },
+    "slowdownSecondSpeed": {
+      "value": 28.924326421817955,
+      "unit": "rad/s",
+      "line": "d06:L690"
+    },
+    "slowdownStoppingSpeed": {
+      "value": 10.972586285735588,
+      "unit": "rad/s",
+      "line": "d06:L691"
+    },
+    "slowdownTriangleHoles": {
+      "value": 17,
+      "unit": "1",
+      "line": "d06:L692"
+    },
+    "fallingForceStallDeg": {
+      "value": 94.14881855893894,
+      "unit": "deg",
+      "line": "d06:L693"
+    }
+  }
 }

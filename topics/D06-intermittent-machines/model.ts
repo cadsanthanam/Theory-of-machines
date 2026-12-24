@@ -361,3 +361,67 @@ export function d06Query(run: D06Run, coordinate: number): Outcome<D03Query> {
   };
   return { status: 'valid', data, diagnostics: [] };
 }
+
+// ---------------------------------------------------------------------------------------------------------------------- For the screen
+/** The flywheel at one time of the cycle on the angle schedule: the angle reached by then, and D03's answer at that angle. */
+export function d06AtTime(run: D06Run, timeS: number): Outcome<D03Query & { readonly angleRad: number }> {
+  if (!Number.isFinite(timeS) || timeS < 0) return { status: 'invalid-input', diagnostics: [note('D06.not-finite', SENTENCES.notFinite, ['timeS'])] };
+  if (run.schedule !== 'angle') return { status: 'unsupported', diagnostics: [note('D06.mixed-schedule', SENTENCES.noAngle, ['timeS'])] };
+  if (!run.flywheel) return { status: 'unsupported', diagnostics: [note('D06.no-flywheel', SENTENCES.noFlywheel)] };
+  const stopped = run.stallTimeS.status === 'valid';
+  const lastTime = stopped ? numberOf(run.stallTimeS) : numberOf(run.cycleTimeS);
+  const lastAngle = stopped ? numberOf(run.stallAngleRad) : numberOf(run.cycleAngleRad);
+  const at = (angleRad: number) => d06Query(run, angleRad).data as D03Query;
+  if (timeS > lastTime * (1 + 1e-12)) {
+    // After a stop the answer is the point where the flywheel stopped.
+    return stopped ? { status: 'event-limited', data: { ...at(lastAngle), angleRad: lastAngle }, diagnostics: [note('D06.stall', SENTENCES.stallPunch, ['timeS'])] }
+      : { status: 'invalid-input', diagnostics: [note('D06.not-finite', 'The time must be inside one cycle.', ['timeS'])] };
+  }
+  // The time grows with the angle, so halving the interval finds the angle.
+  let low = 0, high = lastAngle;
+  if (timeS >= lastTime) low = lastAngle;
+  else for (let i = 0; i < 60; i++) {
+    const middle = (low + high) / 2;
+    if (numberOf(at(middle).timeFromRefS) <= timeS) low = middle; else high = middle;
+  }
+  return { status: 'valid', data: { ...at(low), angleRad: low }, diagnostics: [] };
+}
+
+/** A list of speeds longer than this is cut; the count of operations is not. */
+const SLOWDOWN_LIST = 100;
+/**
+ * A motor too small: each operation leaves the flywheel short, so it is slower at the start of the next. Counts the operations finished from the
+ * speed before the first one (the stated speed, or the speed of the just-enough motor), and lists the speed at the start of each, ending with
+ * the operation in which it stops. `holes` is null where the motor is big enough.
+ */
+export function d06Slowdown(params: D06Params): Outcome<{ holes: number | null; startSpeedsRadS: readonly number[] }> {
+  const asked = d06Run(params);
+  if (asked.status === 'valid' || asked.status === 'event-limited') return { status: 'valid', data: { holes: null, startSpeedsRadS: [] }, diagnostics: [] };
+  if (asked.status !== 'infeasible' || asked.diagnostics[0]?.code !== 'D06.motor-too-small') return { status: asked.status, diagnostics: asked.diagnostics };
+  const data = asked.data as Pick<D06Run, 'energyPerOperationJ' | 'dutyFraction' | 'motorPowerW' | 'netEnergyPerCycleJ'>;
+  const { inertiaKgM2: inertia, operation: op } = params;
+  if (inertia === undefined) return { status: 'unsupported', diagnostics: [note('D06.no-flywheel', SENTENCES.noFlywheel)] };
+
+  let start: number;
+  if (params.speed?.kind === 'before-operation') start = params.speed.speedRadS;
+  else {
+    const enough = d06Run({ ...params, motor: { kind: 'balanced' } });
+    const before = enough.data?.speedBeforeRadS;
+    if (before?.status !== 'valid') return { status: enough.status === 'valid' || enough.status === 'event-limited' ? 'unsupported' : enough.status, diagnostics: enough.diagnostics };
+    start = before.valueSI;
+  }
+  // What the flywheel gives during the operation with this motor, and what it is short by in each cycle.
+  const energy = data.energyPerOperationJ, power = data.motorPowerW, short = -data.netEnergyPerCycleJ;
+  let draw: number;
+  if (op.kind === 'timed') draw = Math.max(0, energy - power * op.operationTimeS);
+  else {
+    const cycle = params.cycleTimeS!, fromMotor = power * cycle * data.dutyFraction;
+    draw = energy - fromMotor;
+    // A triangular pulse stays below the motor's torque at both ends of the operation.
+    if (params.pulseShape === 'triangle') draw += (fromMotor * fromMotor) / (8 * energy);
+  }
+  const held = (inertia * start * start) / 2;
+  const holes = held > draw ? Math.ceil((held - draw) / short - 1e-9) : 0;
+  const startSpeedsRadS = Array.from({ length: Math.min(holes + 1, SLOWDOWN_LIST) }, (_, i) => Math.sqrt(Math.max(start * start - (2 * i * short) / inertia, 0)));
+  return { status: 'valid', data: { holes, startSpeedsRadS }, diagnostics: [] };
+}
