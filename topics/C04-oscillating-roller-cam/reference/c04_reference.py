@@ -690,7 +690,7 @@ def block_preset():
 
 def block_rates():
     print(SEP)
-    print("3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's v and a scaled by swing / lift)")
+    print("3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's shape times the swing and the cam speed)")
     cam = preset()
     w = 200 * TAU / 60
     print("  cam speed %s rad/s; rise takes %s s, return %s s" % (g(w), g(120 * DEG / w), g(90 * DEG / w)))

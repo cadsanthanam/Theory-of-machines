@@ -39,7 +39,7 @@ C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angl
     least travel rate along the cam 30.00000000000003 mm/rad at 270.0 deg
     the cam nowhere turns back on itself
 ====================================================================================================
-3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's v and a scaled by swing / lift)
+3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's shape times the swing and the cam speed)
   cam speed 20.943951023931955 rad/s; rise takes 0.09999999999999999 s, return 0.075 s
   rise   largest angular velocity 4.112335167120566 rad/s (B1 4.112334849940524), angular acceleration 129.19281950124926 rad/s2; roller centre 0.30842513753404244 m/s and 9.689461462593693 m/s2 along its arc
          (B1 second difference near the stroke ends 129.19267415641482 rad/s2, within 1.12502254371994e-06 of the end value)

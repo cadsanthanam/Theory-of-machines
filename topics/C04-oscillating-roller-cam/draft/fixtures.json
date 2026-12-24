@@ -1,0 +1,1779 @@
+{
+ "topic": "C04",
+ "model": "c04-swinging-roller-cam",
+ "conventionId": "C-xy-ccw-v1",
+ "units": "SI (m, rad)",
+ "reference": "reference/c04_reference_output.txt",
+ "fixtures": [
+  {
+   "id": "C04-F0",
+   "inputs": {
+    "pivot_m": [
+     0.08,
+     0.0
+    ],
+    "armLength_m": 0.03,
+    "armDirection_rad": 3.141592653589793,
+    "camAngle_rad": 0.0
+   },
+   "expected": {
+    "rollerCentre_m": [
+     0.05,
+     0.0
+    ]
+   },
+   "tolerance": {
+    "atolLength_m": 1e-12
+   },
+   "source": "c04 L4",
+   "checkedOnCitedLines": true,
+   "note": "starter formula check; this layout is outside the model domain (SSOT C04-R1)"
+  },
+  {
+   "id": "C04-F1",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "stations": [
+     {
+      "camAngle_rad": 0.0,
+      "swing_rad": 0.0,
+      "radius_m": 0.04000000000000003,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.08933219167924404,
+      "profileRadius_m": 0.03000000000000003
+     },
+     {
+      "camAngle_rad": 0.5235987755982988,
+      "swing_rad": 0.03833963268794208,
+      "radius_m": 0.04287480347289327,
+      "pressureAngle_rad": -0.20312527390290747,
+      "pitchCurveRadius_m": 0.06324842156081564,
+      "profileRadius_m": 0.03324705790073908
+     },
+     {
+      "camAngle_rad": 1.0471975511965976,
+      "swing_rad": 0.13089969389957468,
+      "radius_m": 0.049793598613325225,
+      "pressureAngle_rad": -0.17736856204643917,
+      "pitchCurveRadius_m": 0.048230594449195405,
+      "profileRadius_m": 0.040331881922607976
+     },
+     {
+      "camAngle_rad": 1.5707963267948966,
+      "swing_rad": 0.2234597551112073,
+      "radius_m": 0.05665104969368414,
+      "pressureAngle_rad": 0.005679603912504406,
+      "pitchCurveRadius_m": 0.04346273344744466,
+      "profileRadius_m": 0.0468574900391533
+     },
+     {
+      "camAngle_rad": 2.0943951023931953,
+      "swing_rad": 0.2617993877991494,
+      "radius_m": 0.05946636633310555,
+      "pressureAngle_rad": 0.21881121714440427,
+      "pitchCurveRadius_m": 0.05946636633310555,
+      "profileRadius_m": 0.04946636633310555
+     },
+     {
+      "camAngle_rad": 2.6179938779914944,
+      "swing_rad": 0.2617993877991494,
+      "radius_m": 0.05946636633310555,
+      "pressureAngle_rad": 0.21881121714440427,
+      "pitchCurveRadius_m": 0.05946636633310555,
+      "profileRadius_m": 0.04946636633310555
+     },
+     {
+      "camAngle_rad": 3.141592653589793,
+      "swing_rad": 0.2617993877991494,
+      "radius_m": 0.05946636633310555,
+      "pressureAngle_rad": 0.21881121714440427,
+      "pitchCurveRadius_m": 0.03615798823934085,
+      "profileRadius_m": 0.049466366333105555
+     },
+     {
+      "camAngle_rad": 3.6651914291880923,
+      "swing_rad": 0.196349540849362,
+      "radius_m": 0.054650777922738016,
+      "pressureAngle_rad": 0.4534594268354932,
+      "pitchCurveRadius_m": 0.04140653190725322,
+      "profileRadius_m": 0.045136650344513356
+     },
+     {
+      "camAngle_rad": 4.1887902047863905,
+      "swing_rad": 0.06544984694978744,
+      "radius_m": 0.04490552180908904,
+      "pressureAngle_rad": 0.41563637644061135,
+      "pitchCurveRadius_m": 0.06083867710046803,
+      "profileRadius_m": 0.035693278397071516
+     },
+     {
+      "camAngle_rad": 4.71238898038469,
+      "swing_rad": 0.0,
+      "radius_m": 0.04000000000000003,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000003,
+      "profileRadius_m": 0.03000000000000003
+     },
+     {
+      "camAngle_rad": 5.235987755982989,
+      "swing_rad": 0.0,
+      "radius_m": 0.04000000000000003,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000003,
+      "profileRadius_m": 0.030000000000000034
+     },
+     {
+      "camAngle_rad": 5.759586531581287,
+      "swing_rad": 0.0,
+      "radius_m": 0.04000000000000003,
+      "pressureAngle_rad": 0.0,
+      "pitchCurveRadius_m": 0.04000000000000003,
+      "profileRadius_m": 0.03000000000000003
+     },
+     {
+      "camAngle_rad": 0.7155849933176751,
+      "swing_rad": 0.06843975824009142,
+      "radius_m": 0.0451293172206372,
+      "pressureAngle_rad": -0.21915056643341405,
+      "pitchCurveRadius_m": 0.05575843932077028,
+      "profileRadius_m": 0.03563914312599
+     },
+     {
+      "camAngle_rad": 3.8746309394274117,
+      "swing_rad": 0.14458243774510346,
+      "radius_m": 0.0508119689266282,
+      "pressureAngle_rad": 0.4775025091407273,
+      "pitchCurveRadius_m": 0.044898546377008894,
+      "profileRadius_m": 0.0415529185166849
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L12-L25",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F2",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "pressureAngle_rad": -0.21915056708186298,
+      "camAngle_rad": 0.7155456238725135
+     },
+     {
+      "stroke": "return",
+      "pressureAngle_rad": 0.4775071741880408,
+      "camAngle_rad": 3.8774978606842385
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L27-L28",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F3",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camAngle_rad": 0.5235987755982988
+   },
+   "expected": {
+    "profileRadius_m": 0.03324705790073908,
+    "rollerCentreLessRollerRadius_m": 0.03287480347289327
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L34",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F4",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "radiusAtFullSwing_m": 0.05946636633310555,
+    "radiusGain_m": 0.01946636633310555,
+    "arcTravel_m": 0.019634954084936204,
+    "startSquare": true
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L29-L30",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F5",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "leastPitchCurveRadius_m": 0.03615798823934085,
+    "camAngle_rad": 3.141592653589793,
+    "camRadiusThere_m": 0.026157988239340846,
+    "leastTravelRate_m": 0.030000000000000027,
+    "profileVerdict": "follows",
+    "turnBackIntervals_rad": []
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L31-L33",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F6",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camSpeed_rad_per_s": 20.943951023931955
+   },
+   "expected": {
+    "camSpeed_rad_per_s": 20.943951023931955,
+    "riseTime_s": 0.09999999999999999,
+    "returnTime_s": 0.075,
+    "rates": [
+     {
+      "stroke": "rise",
+      "angularVelocity_rad_per_s": 4.112335167120566,
+      "angularAcceleration_rad_per_s2": 129.19281950124926,
+      "centreSpeed_m_per_s": 0.30842513753404244,
+      "centreAcceleration_m_per_s2": 9.689461462593693
+     },
+     {
+      "stroke": "return",
+      "angularVelocity_rad_per_s": 5.483113556160754,
+      "angularAcceleration_rad_per_s2": 229.67612355777644,
+      "centreSpeed_m_per_s": 0.41123351671205655,
+      "centreAcceleration_m_per_s2": 17.22570926683323
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L42-L47",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F7",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camSpeed_rad_per_s": 20.943951023931955,
+    "camAngle_rad": 1.0471975511965976
+   },
+   "expected": {
+    "swing_rad": 0.13089969389957468,
+    "angularVelocity_rad_per_s": 4.112335167120566,
+    "angularAcceleration_rad_per_s2": 0.0
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolAngle_rad": 1e-09,
+    "atolRate": 1e-12
+   },
+   "source": "c04 L48",
+   "checkedOnCitedLines": true,
+   "note": "the angular acceleration is zero: absolute tolerance only"
+  },
+  {
+   "id": "C04-F8",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "clockwise"
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "pressureAngle_rad": 0.39909779841462445,
+      "camAngle_rad": 1.1793834846639353
+     },
+     {
+      "stroke": "return",
+      "pressureAngle_rad": -0.3094231819255012,
+      "camAngle_rad": 4.141304382856255
+     }
+    ],
+    "leastPitchCurveRadius_m": 0.035607956015158336,
+    "camAngle_rad": 3.3088669241829773,
+    "profileVerdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L35-L40",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F9",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camAngle_rad": 0.0
+   },
+   "expected": {
+    "startDirection_rad": 0.4899573262537286,
+    "rollerCentre_m": [
+     -0.018823529411764725,
+     0.035294117647058844
+    ],
+    "angleOCP_rad": 1.5707963267948966
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L10",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F10",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3490658503988659,
+     "rise_rad": 2.6179938779914944,
+     "topDwell_rad": 0.5235987755982988,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.0471975511965976,
+     "riseLaw": "cycloidal",
+     "returnLaw": "cycloidal"
+    },
+    "pivotDistance_m": 0.12,
+    "armLength_m": 0.1,
+    "baseRadius_m": 0.035,
+    "rollerRadius_m": 0.012,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "startDirection_rad": 0.39074647774447385,
+    "stations": [
+     {
+      "camAngle_rad": 1.0471975511965976,
+      "swing_rad": 0.10697160392107562,
+      "radius_m": 0.05754838951368544,
+      "pressureAngle_rad": -0.4763543308656154,
+      "pitchCurveRadius_m": 0.07402410217285192,
+      "profileRadius_m": 0.04662657690620469
+     },
+     {
+      "camAngle_rad": 1.5707963267948966,
+      "swing_rad": 0.24209424647779024,
+      "radius_m": 0.07104635345933726,
+      "pressureAngle_rad": -0.2861555853548736,
+      "pitchCurveRadius_m": 0.05631338288525782,
+      "profileRadius_m": 0.05982844633806986
+     },
+     {
+      "camAngle_rad": 4.1887902047863905,
+      "swing_rad": 0.17453292519943303,
+      "radius_m": 0.0642920267461035,
+      "pressureAngle_rad": 0.4619229943000665,
+      "pitchCurveRadius_m": 0.056278517626283886,
+      "profileRadius_m": 0.0539510797158527
+     }
+    ],
+    "pressureAngleLowDwell_rad": -0.2352489712278303,
+    "pressureAngleHighDwell_rad": 0.13961577379382373,
+    "peaks": [
+     {
+      "stroke": "rise",
+      "pressureAngle_rad": -0.48189205621538117,
+      "camAngle_rad": 0.9488699122400581
+     },
+     {
+      "stroke": "return",
+      "pressureAngle_rad": 0.4628844741033304,
+      "camAngle_rad": 4.155023731860899
+     }
+    ],
+    "radiusAtFullSwing_m": 0.0816928260367906,
+    "radiusGain_m": 0.034692826036790594,
+    "arcTravel_m": 0.03490658503988659,
+    "leastPitchCurveRadius_m": 0.04699999999999999,
+    "profileVerdict": "follows"
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L51-L72",
+   "checkedOnCitedLines": true,
+   "note": "the least pitch radius is held over the whole low dwell (SSOT C04-R16)"
+  },
+  {
+   "id": "C04-F11",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3490658503988659,
+     "rise_rad": 2.6179938779914944,
+     "topDwell_rad": 0.5235987755982988,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.0471975511965976,
+     "riseLaw": "cycloidal",
+     "returnLaw": "cycloidal"
+    },
+    "pivotDistance_m": 0.12,
+    "armLength_m": 0.1,
+    "baseRadius_m": 0.035,
+    "rollerRadius_m": 0.012,
+    "direction": "counter-clockwise",
+    "camSpeed_rad_per_s": 20.943951023931955
+   },
+   "expected": {
+    "rates": [
+     {
+      "stroke": "rise",
+      "angularVelocity_rad_per_s": 5.585053606381854,
+      "angularAcceleration_rad_per_s2": 140.36770703771532
+     },
+     {
+      "stroke": "return",
+      "angularVelocity_rad_per_s": 6.98131700797732,
+      "angularAcceleration_rad_per_s2": 219.32454224643033
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L73-L74",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F12",
+   "inputs": {
+    "armLength_m": 0.09,
+    "pivotDistance_m": 0.11,
+    "primeRadius_m": 0.045,
+    "arcTravel_m": 0.024
+   },
+   "expected": {
+    "swing_rad": 0.26666666666666666,
+    "startDirection_rad": 0.407967017196331,
+    "radiusAtFullSwing_m": 0.06882928873224327,
+    "radiusGain_m": 0.02382928873224327
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L75-L77",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F13",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "byDirection": [
+     {
+      "direction": "counter-clockwise",
+      "pressureAngle60_rad": -0.17736856204643917,
+      "pressureAngle210_rad": 0.4534594268354932,
+      "pressureAngleTopDwell_rad": 0.21881121714440427
+     },
+     {
+      "direction": "clockwise",
+      "pressureAngle60_rad": 0.39454767903270466,
+      "pressureAngle210_rad": -0.14307786916814977,
+      "pressureAngleTopDwell_rad": 0.21881121714440427
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L78-L81",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F14",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3490658503988659,
+     "rise_rad": 2.6179938779914944,
+     "topDwell_rad": 0.5235987755982988,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.0471975511965976,
+     "riseLaw": "cycloidal",
+     "returnLaw": "cycloidal"
+    },
+    "pivotDistance_m": 0.12,
+    "armLength_m": 0.1,
+    "baseRadius_m": 0.035,
+    "rollerRadius_m": 0.012,
+    "direction": "clockwise"
+   },
+   "expected": {
+    "peaks": [
+     {
+      "stroke": "rise",
+      "pressureAngle_rad": 0.37943532486155207,
+      "camAngle_rad": 1.4023967948450173
+     },
+     {
+      "stroke": "return",
+      "pressureAngle_rad": -0.5582211552244873,
+      "camAngle_rad": 4.4465393810246905
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L82-L84",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F15",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "limit_rad": 0.4363323129985824,
+    "offeredReturns_rad": [
+     1.5707963267948966,
+     1.8325957145940461,
+     2.0943951023931953
+    ]
+   },
+   "expected": {
+    "choices": [
+     {
+      "return_rad": 1.5707963267948966,
+      "largestRise_rad": 0.21915056708186298,
+      "largestReturn_rad": 0.4775071741880408,
+      "meets25deg": false
+     },
+     {
+      "return_rad": 1.8325957145940461,
+      "largestRise_rad": 0.21915056708186298,
+      "largestReturn_rad": 0.43309733635647873,
+      "meets25deg": true
+     },
+     {
+      "return_rad": 2.0943951023931953,
+      "largestRise_rad": 0.21915056708186298,
+      "largestReturn_rad": 0.39909779841462434,
+      "meets25deg": true
+     }
+    ],
+    "shortestReturn_rad": 1.8325957145940461
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L86-L90",
+   "checkedOnCitedLines": true,
+   "note": "the chosen return angle is stated in SSOT 3.4; the angles are offered inputs"
+  },
+  {
+   "id": "C04-F16",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3490658503988659,
+     "rise_rad": 2.6179938779914944,
+     "topDwell_rad": 0.5235987755982988,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.0471975511965976,
+     "riseLaw": "cycloidal",
+     "returnLaw": "cycloidal"
+    },
+    "pivotDistance_m": 0.12,
+    "armLength_m": 0.1,
+    "baseRadius_m": 0.035,
+    "rollerRadius_m": 0.012,
+    "direction": "counter-clockwise",
+    "limit_rad": 0.47123889803846897,
+    "offeredRises_rad": [
+     2.6179938779914944,
+     2.8797932657906435,
+     3.141592653589793
+    ]
+   },
+   "expected": {
+    "choices": [
+     {
+      "rise_rad": 2.6179938779914944,
+      "largestRise_rad": 0.48189205621538117,
+      "largestReturn_rad": 0.4628844741033304,
+      "meets27deg": false
+     },
+     {
+      "rise_rad": 2.8797932657906435,
+      "largestRise_rad": 0.4530488116256439,
+      "largestReturn_rad": 0.4628844741033303,
+      "meets27deg": true
+     },
+     {
+      "rise_rad": 3.141592653589793,
+      "largestRise_rad": 0.4287119100314126,
+      "largestReturn_rad": 0.4628844741033302,
+      "meets27deg": true
+     }
+    ],
+    "shortestRise_rad": 2.8797932657906435
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L91-L94",
+   "checkedOnCitedLines": true,
+   "note": "the rise angles are offered inputs"
+  },
+  {
+   "id": "C04-F17",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 0.6981317007977318,
+     "bottomDwell_rad": 2.443460952792061,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "leastPitchCurveRadius_m": 0.013948046625844167,
+    "leastTravelRate_m": 0.016832176809447777,
+    "profileVerdict": "follows",
+    "turnBackIntervals_rad": []
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L107-L110",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F18",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 0.5235987755982988,
+     "bottomDwell_rad": 2.6179938779914944,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "primeRadius_m": 0.04
+   },
+   "expected": {
+    "cases": [
+     {
+      "rollerRadius_m": 0.008,
+      "leastTravelRate_m": 0.005053296788347823,
+      "profileVerdict": "follows"
+     },
+     {
+      "rollerRadius_m": 0.008742953386842653,
+      "leastTravelRate_m": 0.0,
+      "profileVerdict": "sharp-point"
+     },
+     {
+      "rollerRadius_m": 0.008741953386842654,
+      "leastTravelRate_m": 6.8016336931056576e-06,
+      "profileVerdict": "follows"
+     },
+     {
+      "rollerRadius_m": 0.008743953386842652,
+      "leastTravelRate_m": -6.801633693084841e-06,
+      "profileVerdict": "turns-back"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolTravelRate_m": 1e-12
+   },
+   "source": "c04 L111-L114",
+   "checkedOnCitedLines": true,
+   "note": "the roller radius is varied with the base radius so that the prime circle stays 40 mm"
+  },
+  {
+   "id": "C04-F19",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 0.5235987755982988,
+     "bottomDwell_rad": 2.6179938779914944,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "leastPitchCurveRadius_m": 0.008742953386842653,
+    "leastTravelRate_m": -0.008549970597841614,
+    "profileVerdict": "turns-back",
+    "turnBackIntervals_rad": [
+     [
+      3.141592653589793,
+      3.1714035692348626
+     ]
+    ],
+    "dropTestHeldOff_m": [
+     {
+      "camAngle_rad": 3.141592653589793,
+      "arc_m": 8.682743517170188e-06
+     },
+     {
+      "camAngle_rad": 3.1590459461097367,
+      "arc_m": 6.912619517766838e-06
+     },
+     {
+      "camAngle_rad": 3.1764992386296798,
+      "arc_m": 2.2372878551638054e-05
+     },
+     {
+      "camAngle_rad": 3.2288591161895095,
+      "arc_m": 0.0
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolDropTest_m": 1e-09
+   },
+   "source": "c04 L102-L106",
+   "checkedOnCitedLines": true,
+   "note": "the drop test is independent of the formulas; hold-off values under 1e-12 m are zero"
+  },
+  {
+   "id": "C04-F20",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "sweep": "every whole degree"
+   },
+   "expected": {
+    "largestDistanceError_m": 0.0
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L148",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F21",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "offeredSwings_rad": [
+     0.17453292519943295,
+     0.2617993877991494,
+     0.3490658503988659,
+     0.4363323129985824
+    ]
+   },
+   "expected": {
+    "bySwing": [
+     {
+      "swing_rad": 0.17453292519943295,
+      "rise_rad": 0.15404661940533637,
+      "return_rad": 0.3510574876276832
+     },
+     {
+      "swing_rad": 0.2617993877991494,
+      "rise_rad": 0.21915056708186298,
+      "return_rad": 0.4775071741880408
+     },
+     {
+      "swing_rad": 0.3490658503988659,
+      "rise_rad": 0.2802796569323486,
+      "return_rad": 0.5796375480315157
+     },
+     {
+      "swing_rad": 0.4363323129985824,
+      "rise_rad": 0.33863496791817743,
+      "return_rad": 0.6630836405738121
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L95-L99",
+   "checkedOnCitedLines": true,
+   "note": "largest sizes; with 20 and 25 degrees the rise value is the dwell value"
+  },
+  {
+   "id": "C04-F22",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3141592653589793,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.1,
+    "armLength_m": 0.08,
+    "baseRadius_m": 0.032,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "startDirection_rad": 0.4159076209299977,
+    "radiusAtFullSwing_m": 0.06691728670615207
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L117-L119",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 16.05 deg, 50.31 deg, 34.40 mm, 60 mm"
+  },
+  {
+   "id": "C04-F23",
+   "inputs": {
+    "armLength_m": 0.06,
+    "pivotDistance_m": 0.1,
+    "primeRadius_m": 0.045,
+    "arcTravel_m": 0.014
+   },
+   "expected": {
+    "swing_rad": 0.23333333333333334,
+    "startDirection_rad": 0.2669371482867813,
+    "radiusAtFullSwing_m": 0.05541268584068707
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L120-L123",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 0.23 deg, 17.83 deg, 59 mm, 43.88 mm"
+  },
+  {
+   "id": "C04-F24",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2792526803190927,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 0.5235987755982988,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.09,
+    "armLength_m": 0.07,
+    "baseRadius_m": 0.028,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "points": [
+     {
+      "station_rad": 1.0471975511965976,
+      "pitchPoint_m": [
+       0.016510260627369766,
+       0.044528399443785976
+      ],
+      "distanceFromO_m": 0.047490705016971856
+     },
+     {
+      "station_rad": 4.1887902047863905,
+      "pitchPoint_m": [
+       -0.01291709000727114,
+       -0.038628030846063505
+      ],
+      "distanceFromO_m": 0.04073052886104448
+     }
+    ],
+    "distanceBand_m": 0.0005864306286700948
+   },
+   "tolerance": {
+    "directionBand_rad": 0.03490658503988659
+   },
+   "source": "c04 L124-L126",
+   "checkedOnCitedLines": true,
+   "note": "construction marking: direction within 2 deg, distance within the band"
+  },
+  {
+   "id": "C04-F25",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camAngle_rad": 0.5235987755982988
+   },
+   "expected": {
+    "profileRadius_m": 0.03324705790073908
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolLength_m": 2e-05
+   },
+   "source": "c04 L127-L129",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 32.87 mm"
+  },
+  {
+   "id": "C04-F26",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3141592653589793,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.1,
+    "armLength_m": 0.08,
+    "baseRadius_m": 0.032,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "pressureAngle60_rad": 0.3993202051213101,
+    "pressureAngle210_rad": 0.3516628864510515
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L130-L132",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: measured from the arm, slope per degree, clockwise value"
+  },
+  {
+   "id": "C04-F27",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3141592653589793,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.1,
+    "armLength_m": 0.08,
+    "baseRadius_m": 0.032,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "riseCounterClockwise_rad": 0.4775383237899989,
+    "riseClockwise_rad": 0.27832674597913043,
+    "smallerRiseDirection": "clockwise",
+    "pressureAngleTopDwell_rad": 0.08208921794716247
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L133-L136",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 0 deg, 15.9 deg (low dwell)"
+  },
+  {
+   "id": "C04-F28",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2792526803190927,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.1,
+    "armLength_m": 0.08,
+    "baseRadius_m": 0.032,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "requiredArcTravel_m": 0.02
+   },
+   "expected": {
+    "arcTravel14_m": 0.019547687622336492,
+    "arcTravel16_m": 0.02234021442552742,
+    "chosenSwing_rad": 0.2792526803190927,
+    "pressureAngleTopDwell_rad": 0.049995048415906615
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L137-L140",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 0 deg, 14 degree swing"
+  },
+  {
+   "id": "C04-F29",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.3490658503988659,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 2.0943951023931953,
+     "bottomDwell_rad": 1.0471975511965976,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "limit_rad": 0.5235987755982988
+   },
+   "expected": {
+    "return90_rad": 0.5796375480315157,
+    "return120_rad": 0.49020586121870763,
+    "chosenReturn_rad": 2.0943951023931953
+   },
+   "tolerance": {
+    "rtol": 0.01,
+    "atolAngle_rad": 0.003490658503988659
+   },
+   "source": "c04 L141-L144",
+   "checkedOnCitedLines": true,
+   "note": "slips rejected by the answer rule: 33.2 deg (90 degree return), 16.1 deg (rise)"
+  },
+  {
+   "id": "C04-F30",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "profileAt0_m": [
+     -0.014117647058823547,
+     0.02647058823529414
+    ],
+    "profileAt360_m": [
+     -0.014117647058823554,
+     0.026470588235294138
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L149",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F31",
+   "inputs": {
+    "cams": "preset counter-clockwise and clockwise, C04-P101, C04-P003",
+    "sweep": "3600 cam angles each"
+   },
+   "expected": {
+    "smallestSpeedOverCSinPsi": 1.0
+   },
+   "tolerance": {
+    "atLeast": 0.999999999
+   },
+   "source": "c04 L150",
+   "checkedOnCitedLines": true,
+   "note": "|V| >= c sin psi > 0 while 0 < psi < 180 deg, so no zero tangent"
+  },
+  {
+   "id": "C04-F32",
+   "inputs": {
+    "layouts": "preset, C04-P003, C04-P101"
+   },
+   "expected": {
+    "layouts": [
+     {
+      "pivotDistance_m": 0.085,
+      "armLength_m": 0.075,
+      "primeRadius_m": 0.04,
+      "pressureAngleStart_rad": 0.0,
+      "startIsSquare": true
+     },
+     {
+      "pivotDistance_m": 0.12,
+      "armLength_m": 0.1,
+      "primeRadius_m": 0.047,
+      "pressureAngleStart_rad": -0.2352489712278303,
+      "startIsSquare": false
+     },
+     {
+      "pivotDistance_m": 0.1,
+      "armLength_m": 0.08,
+      "primeRadius_m": 0.042,
+      "pressureAngleStart_rad": -0.27673286952837073,
+      "startIsSquare": false
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L151-L153",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F33",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise"
+   },
+   "expected": {
+    "dwells": [
+     {
+      "camAngle_rad": 2.6179938779914944,
+      "counterClockwise_rad": 0.21881121714440427,
+      "clockwise_rad": 0.21881121714440427
+     },
+     {
+      "camAngle_rad": 5.235987755982989,
+      "counterClockwise_rad": 0.0,
+      "clockwise_rad": 0.0
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L154-L155",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F34",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "offset_rad": 1e-09
+   },
+   "expected": {
+    "joins": [
+     {
+      "camAngle_rad": 0.0,
+      "pressureAngleBefore_rad": 0.0,
+      "pressureAngleAfter_rad": -5.522330836388304e-10,
+      "pitchCurveRadiusBefore_m": 0.04000000000000003,
+      "pitchCurveRadiusAfter_m": 0.08933219167924404,
+      "travelRateBefore_m": 0.030000000000000027,
+      "travelRateAfter_m": 0.03552233083638833
+     },
+     {
+      "camAngle_rad": 2.0943951023931953,
+      "pressureAngleBefore_rad": 0.2188112167818021,
+      "pressureAngleAfter_rad": 0.21881121714440427,
+      "pitchCurveRadiusBefore_m": 0.04364176899136696,
+      "pitchCurveRadiusAfter_m": 0.05946636633310555,
+      "travelRateBefore_m": 0.04584034527034801,
+      "travelRateAfter_m": 0.04946636633310555
+     },
+     {
+      "camAngle_rad": 3.141592653589793,
+      "pressureAngleBefore_rad": 0.21881121714440427,
+      "pressureAngleAfter_rad": 0.2188112177890303,
+      "pitchCurveRadiusBefore_m": 0.05946636633310555,
+      "pitchCurveRadiusAfter_m": 0.036157988245435556,
+      "travelRateBefore_m": 0.04946636633310555,
+      "travelRateAfter_m": 0.04302010668305034
+     },
+     {
+      "camAngle_rad": 4.71238898038469,
+      "pressureAngleBefore_rad": 9.81747845591688e-10,
+      "pressureAngleAfter_rad": 0.0,
+      "pitchCurveRadiusBefore_m": 2.191505142196041,
+      "pitchCurveRadiusAfter_m": 0.04000000000000003,
+      "travelRateBefore_m": 0.03981747704246812,
+      "travelRateAfter_m": 0.030000000000000027
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-06,
+    "atolAngle_rad": 1e-08
+   },
+   "source": "c04 L156-L159",
+   "checkedOnCitedLines": true,
+   "note": "values 1e-9 rad either side of each join"
+  },
+  {
+   "id": "C04-F35",
+   "inputs": {
+    "base": {
+     "program": {
+      "swing": 15,
+      "rise": 120,
+      "top": 60,
+      "return": 90,
+      "bottom": 90,
+      "riseLaw": "simple-harmonic",
+      "returnLaw": "simple-harmonic"
+     },
+     "pivotDistance": 0.085,
+     "armLength": 0.075,
+     "baseRadius": 0.03,
+     "rollerRadius": 0.01,
+     "direction": "counter-clockwise"
+    },
+    "programUnits": "swing and stroke angles in degrees, as the reference's validate() takes them"
+   },
+   "expected": {
+    "cases": [
+     {
+      "case": "preset",
+      "changesFromPreset": {},
+      "status": "valid"
+     },
+     {
+      "case": "clockwise",
+      "changesFromPreset": {
+       "direction": "clockwise"
+      },
+      "status": "valid"
+     },
+     {
+      "case": "unknown direction",
+      "changesFromPreset": {
+       "direction": "both"
+      },
+      "status": "unknown-direction"
+     },
+     {
+      "case": "extra key",
+      "changesFromPreset": {
+       "offset": 0.0
+      },
+      "status": "unknown-key"
+     },
+     {
+      "case": "no roller radius",
+      "changesFromPreset": {
+       "rollerRadius": null
+      },
+      "status": "missing-key"
+     },
+     {
+      "case": "arm not a number",
+      "changesFromPreset": {
+       "armLength": "NaN"
+      },
+      "status": "not-a-number"
+     },
+     {
+      "case": "arm 40 mm",
+      "changesFromPreset": {
+       "armLength": 0.04
+      },
+      "status": "arm-cannot-reach"
+     },
+     {
+      "case": "arm 45.001 mm",
+      "changesFromPreset": {
+       "armLength": 0.045001
+      },
+      "status": "valid"
+     },
+     {
+      "case": "arm 130 mm",
+      "changesFromPreset": {
+       "armLength": 0.13
+      },
+      "status": "arm-cannot-reach"
+     },
+     {
+      "case": "pivot 30, arm 5",
+      "changesFromPreset": {
+       "pivotDistance": 0.03,
+       "armLength": 0.005
+      },
+      "status": "arm-cannot-reach"
+     },
+     {
+      "case": "arm past the line of centres",
+      "changesFromPreset": {
+       "pivotDistance": 0.03,
+       "armLength": 0.03,
+       "baseRadius": 0.045,
+       "prog_swing": 60
+      },
+      "status": "arm-past-line-of-centres"
+     },
+     {
+      "case": "swing 150 deg",
+      "changesFromPreset": {
+       "prog_swing": 150
+      },
+      "status": "swing-range"
+     },
+     {
+      "case": "swing 60 deg on the preset",
+      "changesFromPreset": {
+       "prog_swing": 60
+      },
+      "status": "pivot-inside-cam"
+     },
+     {
+      "case": "swing 0.4 deg",
+      "changesFromPreset": {
+       "prog_swing": 0.4
+      },
+      "status": "swing-range"
+     },
+     {
+      "case": "pivot inside the cam",
+      "changesFromPreset": {
+       "pivotDistance": 0.045,
+       "armLength": 0.02,
+       "prog_swing": 60
+      },
+      "status": "pivot-inside-cam"
+     },
+     {
+      "case": "pivot 45, arm 20, swing 30",
+      "changesFromPreset": {
+       "pivotDistance": 0.045,
+       "armLength": 0.02,
+       "prog_swing": 30
+      },
+      "status": "valid"
+     },
+     {
+      "case": "uniform velocity rise",
+      "changesFromPreset": {
+       "prog_riseLaw": "uniform-velocity"
+      },
+      "status": "unsupported velocity-step-with-roller"
+     },
+     {
+      "case": "angles do not close",
+      "changesFromPreset": {
+       "prog_bottom": 80
+      },
+      "status": "angles-sum (C02)"
+     },
+     {
+      "case": "base 4 mm",
+      "changesFromPreset": {
+       "baseRadius": 0.004
+      },
+      "status": "base-range"
+     },
+     {
+      "case": "roller 0.5 mm",
+      "changesFromPreset": {
+       "rollerRadius": 0.0005
+      },
+      "status": "roller-range"
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09
+   },
+   "source": "c04 L161-L181",
+   "checkedOnCitedLines": false,
+   "note": "each status was checked against the printed lines; inputs are the preset with the listed changes"
+  },
+  {
+   "id": "C04-F36",
+   "inputs": {
+    "cases": [
+     {
+      "program": {
+       "swing_rad": 1.0471975511965976,
+       "rise_rad": 0.17453292519943295,
+       "topDwell_rad": 0.0,
+       "return_rad": 5.934119456780721,
+       "bottomDwell_rad": 0.17453292519943295,
+       "riseLaw": "simple-harmonic",
+       "returnLaw": "cycloidal"
+      },
+      "pivotDistance_m": 0.3,
+      "armLength_m": 0.06,
+      "baseRadius_m": 0.2,
+      "rollerRadius_m": 0.05,
+      "direction": "counter-clockwise"
+     },
+     {
+      "program": {
+       "swing_rad": 0.008726646259971648,
+       "rise_rad": 5.934119456780721,
+       "topDwell_rad": 0.0,
+       "return_rad": 0.17453292519943295,
+       "bottomDwell_rad": 0.17453292519943295,
+       "riseLaw": "cycloidal",
+       "returnLaw": "polynomial-345"
+      },
+      "pivotDistance_m": 0.085,
+      "armLength_m": 0.075,
+      "baseRadius_m": 0.03,
+      "rollerRadius_m": 0.01,
+      "direction": "counter-clockwise"
+     }
+    ]
+   },
+   "expected": {
+    "cases": [
+     {
+      "status": "valid",
+      "largestRise_rad": 1.2539537572987813,
+      "largestReturn_rad": 0.9217600594497344,
+      "leastTravelRate_m": -1.4378115877216666,
+      "turnsBack": true
+     },
+     {
+      "status": "valid",
+      "largestRise_rad": 0.008656401370144194,
+      "largestReturn_rad": 0.1768562732520514,
+      "leastTravelRate_m": 0.00035738311729863886,
+      "turnsBack": false
+     }
+    ]
+   },
+   "tolerance": {
+    "rtol": 1e-09,
+    "atolLength_m": 6e-11,
+    "atolAngle_rad": 1e-09,
+    "atolPeakCamAngle_rad": 2e-05
+   },
+   "source": "c04 L182-L186",
+   "checkedOnCitedLines": true,
+   "note": "two corners of the model domain"
+  },
+  {
+   "id": "C04-F37",
+   "inputs": {
+    "program": {
+     "swing_rad": 0.2617993877991494,
+     "rise_rad": 2.0943951023931953,
+     "topDwell_rad": 1.0471975511965976,
+     "return_rad": 1.5707963267948966,
+     "bottomDwell_rad": 1.5707963267948966,
+     "riseLaw": "simple-harmonic",
+     "returnLaw": "simple-harmonic"
+    },
+    "pivotDistance_m": 0.085,
+    "armLength_m": 0.075,
+    "baseRadius_m": 0.03,
+    "rollerRadius_m": 0.01,
+    "direction": "counter-clockwise",
+    "camAngle_rad": 1.234
+   },
+   "expected": {
+    "turnedForwardLessRollerCentre_m": 0.0
+   },
+   "tolerance": {
+    "atolLength_m": 1e-12
+   },
+   "source": "c04 L6",
+   "checkedOnCitedLines": true
+  },
+  {
+   "id": "C04-F38",
+   "inputs": {
+    "run": "c04_reference.py"
+   },
+   "expected": {
+    "chapterValuesAgreeing": 306
+   },
+   "tolerance": {
+    "atol": 0
+   },
+   "source": "c04 L203",
+   "checkedOnCitedLines": true,
+   "note": "evidence of the chapter agreement; not a model output"
+  }
+ ]
+}
