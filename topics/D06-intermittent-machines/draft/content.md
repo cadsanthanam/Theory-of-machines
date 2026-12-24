@@ -20,6 +20,8 @@ The same idea works for any machine whose load comes in short pulses: a shearing
 
 Three things to remember before you begin. Work is force times distance. Power is energy each second. A turning speed of 270 rev/min is 28.27 rad/s.
 
+Time: about 45 minutes.
+
 By the end you can:
 - find the energy of one hole from the force and the distance;
 - find the motor power from the energy and the time of one cycle;
