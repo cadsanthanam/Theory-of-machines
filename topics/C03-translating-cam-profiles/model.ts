@@ -191,9 +191,9 @@ function roots(f: Sample, [a, b]: readonly [number, number], n = 400): number[] 
 }
 interface Extreme { readonly value: number; readonly angle: number; readonly side: Side }
 /** The smallest value over the turn: at a piece end, or where the slope passes through zero inside a piece. The first of equal values wins. */
-function smallest(cam: Cam, value: (p: CamPoint) => number | null, slope: (p: CamPoint) => number, tolerance: number): Extreme | null {
+function smallest(cam: Cam, value: (p: CamPoint) => number | null, slope: (p: CamPoint) => number, tolerance: number, pieces = piecesOf(cam)): Extreme | null {
   let best: Extreme | null = null;
-  for (const piece of piecesOf(cam)) {
+  for (const piece of pieces) {
     const [a, b] = piece;
     const inner = roots((t, side) => slope(cam.at(t, side)), piece);
     for (const angle of [a, ...inner, b]) {
@@ -332,10 +332,16 @@ export function flatFaceHeldOff(cam: Cam): HeldOff[] {
 }
 
 export interface LeastRadius { readonly radius: number; readonly camAngle: number; readonly camRadiusThere: number }
-export function leastPitchCurveRadius(cam: Cam): LeastRadius {
-  const slope = (p: CamPoint) => { const g = derivatives(cam, p); return g.sizeSlope * (1 - p.pressureAngleRate) + g.size * g.rateSlope; };
-  const least = smallest(cam, (p) => p.pitchCurveRadius, slope, tolerance(cam) * 1e-3)!;
-  return { radius: least.value, camAngle: least.angle, camRadiusThere: least.value - (cam.input.rollerRadius ?? 0) };
+const radiusSlope = (cam: Cam) => (p: CamPoint) => { const g = derivatives(cam, p); return g.sizeSlope * (1 - p.pressureAngleRate) + g.size * g.rateSlope; };
+const leastRadiusOf = (cam: Cam, least: Extreme): LeastRadius => ({ radius: least.value, camAngle: least.angle, camRadiusThere: least.value - (cam.input.rollerRadius ?? 0) });
+export const leastPitchCurveRadius = (cam: Cam): LeastRadius => leastRadiusOf(cam, smallest(cam, (p) => p.pitchCurveRadius, radiusSlope(cam), tolerance(cam) * 1e-3)!);
+
+/** The same on one stroke alone, both of its ends included; null where the stroke has no convex part. */
+export function leastPitchCurveRadiusOn(cam: Cam, stroke: 'rise' | 'return'): LeastRadius | null {
+  const segment = cam.motion.segments.find((s) => s.kind === stroke)!;
+  const pieces = piecesOf(cam).filter(([a, b]) => a >= segment.start - JOIN_TOLERANCE_RAD && b <= segment.end + JOIN_TOLERANCE_RAD);
+  const least = smallest(cam, (p) => p.pitchCurveRadius, radiusSlope(cam), tolerance(cam) * 1e-3, pieces);
+  return least && leastRadiusOf(cam, least);
 }
 
 export interface Station {
