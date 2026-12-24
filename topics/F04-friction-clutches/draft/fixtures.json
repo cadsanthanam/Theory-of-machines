@@ -5,25 +5,15 @@
   "referenceOutput": "reference/f04_reference_output.txt",
   "status": "draft; T0 BLOCKED; not approved",
   "conventions": {
-    "inputs": "SI; the model's keys of SSOT 2.2 (F04-F15 and F04-F16 use the inputs of the size entry); speedRevPerMin is in rev/min",
+    "inputs": "SI; the model's keys of SSOT 2.2 (F04-F15, F04-F16 and F04-F36 use the inputs of the size entry); speedRevPerMin is in rev/min",
     "signs": "every output is a size; friction on the driving side acts against its rotation, on the driven side with it",
     "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of times in s, and a queried output carries atTimeS",
     "expected": "the outputs listed are checked; where the status is not valid the list is empty",
     "source": "f04:Ln is line n of the reference output, where the value's %.15g string is printed (mm for a radius, MPa for a pressure, degrees for an angle)"
   },
   "tolerance": {
-    "rtol": 1e-09,
-    "atol": {
-      "N.m": "1e-9 * pairs * mu * springForceN * outerRadiusM",
-      "N": "1e-9 * springForceN",
-      "m": 1e-12,
-      "Pa": "1e-9 * springForceN / outerRadiusM^2",
-      "J": "1e-9 * the starting kinetic energy (or the engine's work)",
-      "s": 1e-12,
-      "rad/s": "1e-9 * speedDrivingRadPerS",
-      "1": 1e-12
-    },
-    "exact": "counts, states, statuses and codes"
+    "rule": "each numeric expected entry carries its own atol and rtol, |actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
+    "exact": "counts (atol and rtol 0), states, statuses and codes"
   },
   "fixtures": [
     {
@@ -46,12 +36,16 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L142"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 30.0,
           "unit": "N.m",
+          "atol": 3.6e-08,
+          "rtol": 1e-09,
           "source": "f04:L143"
         }
       ],
@@ -84,78 +78,104 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L6"
         },
         {
           "output": "forcePerPairN",
           "value": 3200.0,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L6"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L7"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 192.0,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L7"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 159154.94309189537,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L7"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 106103.2953945969,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L7"
         },
         {
           "output": "powerAtCapacityW.uniformWear",
           "value": 48254.86315913922,
           "unit": "W",
+          "atol": 5.790583579096706e-05,
+          "rtol": 1e-09,
           "source": "f04:L7"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 4166.666666666667,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L8"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10133333333333332,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L9"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 194.55999999999997,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L9"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 127323.95447351626,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L9"
         },
         {
           "output": "powerAtCapacityW.uniformPressure",
           "value": 48898.261334594405,
           "unit": "W",
+          "atol": 5.790583579096706e-05,
+          "rtol": 1e-09,
           "source": "f04:L9"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 4111.842105263159,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L10"
         },
         {
@@ -196,54 +216,72 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L12"
         },
         {
           "output": "forcePerPairN",
           "value": 3200.0,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L12"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L13"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 96.0,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L13"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 159154.94309189537,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L13"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 106103.2953945969,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L13"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10133333333333332,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L14"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 97.27999999999999,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L14"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 127323.95447351626,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L14"
         },
         {
@@ -280,54 +318,72 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L16"
         },
         {
           "output": "forcePerPairN",
           "value": 6400.0,
           "unit": "N",
+          "atol": 6.4000000000000006e-06,
+          "rtol": 1e-09,
           "source": "f04:L16"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L17"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 384.0,
           "unit": "N.m",
+          "atol": 4.6079999999999994e-07,
+          "rtol": 1e-09,
           "source": "f04:L17"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 318309.88618379075,
           "unit": "Pa",
+          "atol": 0.0004444444444444445,
+          "rtol": 1e-09,
           "source": "f04:L17"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 212206.5907891938,
           "unit": "Pa",
+          "atol": 0.0004444444444444445,
+          "rtol": 1e-09,
           "source": "f04:L17"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10133333333333332,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L18"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 389.11999999999995,
           "unit": "N.m",
+          "atol": 4.6079999999999994e-07,
+          "rtol": 1e-09,
           "source": "f04:L18"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 254647.90894703253,
           "unit": "Pa",
+          "atol": 0.0004444444444444445,
+          "rtol": 1e-09,
           "source": "f04:L18"
         },
         {
@@ -366,78 +422,104 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L20"
         },
         {
           "output": "forcePerPairN",
           "value": 3200.0,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L20"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L21"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 192.0,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L21"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 159154.94309189537,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L21"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 106103.2953945969,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L21"
         },
         {
           "output": "powerAtCapacityW.uniformWear",
           "value": 48254.86315913922,
           "unit": "W",
+          "atol": 5.790583579096706e-05,
+          "rtol": 1e-09,
           "source": "f04:L21"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 4166.666666666667,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L22"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10133333333333332,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L23"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 194.55999999999997,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L23"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 127323.95447351626,
           "unit": "Pa",
+          "atol": 0.00022222222222222226,
+          "rtol": 1e-09,
           "source": "f04:L23"
         },
         {
           "output": "powerAtCapacityW.uniformPressure",
           "value": 48898.261334594405,
           "unit": "W",
+          "atol": 5.790583579096706e-05,
+          "rtol": 1e-09,
           "source": "f04:L23"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 4111.842105263159,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L24"
         },
         {
@@ -479,12 +561,16 @@
           "output": "capacityNm.uniformWear",
           "value": 0.0,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L35"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 0.0,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L35"
         },
         {
@@ -521,18 +607,24 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L29"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 96.0,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L29"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 97.27999999999999,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L29"
         },
         {
@@ -568,18 +660,24 @@
               "output": "pairs",
               "value": 2,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f04:L30"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 192.0,
               "unit": "N.m",
+              "atol": 2.3039999999999997e-07,
+              "rtol": 1e-09,
               "source": "f04:L30"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 194.55999999999997,
               "unit": "N.m",
+              "atol": 2.3039999999999997e-07,
+              "rtol": 1e-09,
               "source": "f04:L30"
             },
             {
@@ -614,18 +712,24 @@
               "output": "pairs",
               "value": 3,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f04:L31"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 287.99999999999994,
               "unit": "N.m",
+              "atol": 3.456e-07,
+              "rtol": 1e-09,
               "source": "f04:L31"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 291.8399999999999,
               "unit": "N.m",
+              "atol": 3.456e-07,
+              "rtol": 1e-09,
               "source": "f04:L31"
             },
             {
@@ -660,18 +764,24 @@
               "output": "pairs",
               "value": 4,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f04:L32"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 384.0,
               "unit": "N.m",
+              "atol": 4.6079999999999994e-07,
+              "rtol": 1e-09,
               "source": "f04:L32"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 389.11999999999995,
               "unit": "N.m",
+              "atol": 4.6079999999999994e-07,
+              "rtol": 1e-09,
               "source": "f04:L32"
             },
             {
@@ -706,18 +816,24 @@
               "output": "pairs",
               "value": 5,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f04:L33"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 480.0,
               "unit": "N.m",
+              "atol": 5.76e-07,
+              "rtol": 1e-09,
               "source": "f04:L33"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 486.3999999999999,
               "unit": "N.m",
+              "atol": 5.76e-07,
+              "rtol": 1e-09,
               "source": "f04:L33"
             },
             {
@@ -752,18 +868,24 @@
               "output": "pairs",
               "value": 6,
               "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
               "source": "f04:L34"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 575.9999999999999,
               "unit": "N.m",
+              "atol": 6.912e-07,
+              "rtol": 1e-09,
               "source": "f04:L34"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 583.6799999999998,
               "unit": "N.m",
+              "atol": 6.912e-07,
+              "rtol": 1e-09,
               "source": "f04:L34"
             },
             {
@@ -919,30 +1041,40 @@
           "output": "normalForcePerPairN",
           "value": 3200.0,
           "unit": "N",
+          "atol": 3.2000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L37"
         },
         {
           "output": "coneGain",
           "value": 1.0,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L37"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 96.0,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L37"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 97.27999999999999,
           "unit": "N.m",
+          "atol": 1.1519999999999999e-07,
+          "rtol": 1e-09,
           "source": "f04:L37"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L37"
         }
       ],
@@ -973,30 +1105,40 @@
               "output": "normalForcePerPairN",
               "value": 3695.0417228136052,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L38"
             },
             {
               "output": "coneGain",
               "value": 1.1547005383792517,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L38"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 110.85125168440815,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L38"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 112.32926837353358,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L38"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L38"
             }
           ],
@@ -1026,30 +1168,40 @@
               "output": "normalForcePerPairN",
               "value": 4525.483399593903,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L39"
             },
             {
               "output": "coneGain",
               "value": 1.414213562373095,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L39"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 135.7645019878171,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L39"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 137.57469534765465,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L39"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L39"
             }
           ],
@@ -1079,30 +1231,40 @@
               "output": "normalForcePerPairN",
               "value": 6400.000000000001,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L40"
             },
             {
               "output": "coneGain",
               "value": 2.0000000000000004,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L40"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 192.00000000000003,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L40"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 194.56,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L40"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L40"
             }
           ],
@@ -1132,30 +1294,40 @@
               "output": "normalForcePerPairN",
               "value": 9356.17408052188,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L41"
             },
             {
               "output": "coneGain",
               "value": 2.9238044001630876,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L41"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 280.68522241565637,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L41"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 284.4276920478651,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L41"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L41"
             }
           ],
@@ -1185,30 +1357,40 @@
               "output": "normalForcePerPairN",
               "value": 14784.724209104956,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L42"
             },
             {
               "output": "coneGain",
               "value": 4.620226315345299,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L42"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 443.5417262731487,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L42"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 449.4556159567906,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L42"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L42"
             }
           ],
@@ -1238,30 +1420,40 @@
               "output": "normalForcePerPairN",
               "value": 18428.065546059628,
               "unit": "N",
+              "atol": 3.2000000000000003e-06,
+              "rtol": 1e-09,
               "source": "f04:L43"
             },
             {
               "output": "coneGain",
               "value": 5.758770483143634,
               "unit": "1",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L43"
             },
             {
               "output": "capacityNm.uniformWear",
               "value": 552.8419663817889,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L43"
             },
             {
               "output": "capacityNm.uniformPressure",
               "value": 560.2131926002127,
               "unit": "N.m",
+              "atol": 1.1519999999999999e-07,
+              "rtol": 1e-09,
               "source": "f04:L43"
             },
             {
               "output": "frictionAngleRad",
               "value": 0.2914567944778671,
               "unit": "rad",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L43"
             }
           ],
@@ -1294,66 +1486,88 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L52"
         },
         {
           "output": "forcePerPairN",
           "value": 2010.6192982974676,
           "unit": "N",
+          "atol": 2.0106192982974676e-06,
+          "rtol": 1e-09,
           "source": "f04:L52"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L53"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 120.63715789784806,
           "unit": "N.m",
+          "atol": 1.4476458947741766e-07,
+          "rtol": 1e-09,
           "source": "f04:L53"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 100000.00000000001,
           "unit": "Pa",
+          "atol": 0.00013962634015954637,
+          "rtol": 1e-09,
           "source": "f04:L53"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 66666.66666666667,
           "unit": "Pa",
+          "atol": 0.00013962634015954637,
+          "rtol": 1e-09,
           "source": "f04:L53"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 2000.0,
           "unit": "N",
+          "atol": 2.0106192982974676e-06,
+          "rtol": 1e-09,
           "source": "f04:L54"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10133333333333332,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L55"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 122.24565333648601,
           "unit": "N.m",
+          "atol": 1.4476458947741766e-07,
+          "rtol": 1e-09,
           "source": "f04:L55"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 80000.0,
           "unit": "Pa",
+          "atol": 0.00013962634015954637,
+          "rtol": 1e-09,
           "source": "f04:L55"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 1973.6842105263163,
           "unit": "N",
+          "atol": 2.0106192982974676e-06,
+          "rtol": 1e-09,
           "source": "f04:L56"
         },
         {
@@ -1395,78 +1609,104 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L73"
         },
         {
           "output": "forcePerPairN",
           "value": 600.0,
           "unit": "N",
+          "atol": 6.000000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L73"
         },
         {
           "output": "normalForcePerPairN",
           "value": 2772.135789207179,
           "unit": "N",
+          "atol": 6.000000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L74"
         },
         {
           "output": "coneGain",
           "value": 4.620226315345299,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L74"
         },
         {
           "output": "halfAngleRad",
           "value": 0.2181661564992912,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L73"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.24497866312686414,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L74"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.1,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L75"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 69.30339473017948,
           "unit": "N.m",
+          "atol": 1.581164855226789e-08,
+          "rtol": 1e-09,
           "source": "f04:L75"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 93287.60611821392,
           "unit": "Pa",
+          "atol": 5.399822239138446e-05,
+          "rtol": 1e-09,
           "source": "f04:L75"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 83710.26822076552,
           "unit": "Pa",
+          "atol": 5.399822239138446e-05,
+          "rtol": 1e-09,
           "source": "f04:L75"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.10009759605517014,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L76"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 69.37103210953512,
           "unit": "N.m",
+          "atol": 1.581164855226789e-08,
+          "rtol": 1e-09,
           "source": "f04:L76"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 88239.82275485495,
           "unit": "Pa",
+          "atol": 5.399822239138446e-05,
+          "rtol": 1e-09,
           "source": "f04:L76"
         },
         {
@@ -1518,48 +1758,64 @@
           "output": "capacityNm.uniformWear",
           "value": 120.0,
           "unit": "N.m",
+          "atol": 1.44e-07,
+          "rtol": 1e-09,
           "source": "f04:L256"
         },
         {
           "output": "commonSpeedRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L60"
         },
         {
           "output": "slipTimeS",
           "value": 0.46875,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L60"
         },
         {
           "output": "kineticEnergyBeforeJ",
           "value": 5625.0,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L61"
         },
         {
           "output": "kineticEnergyAfterJ",
           "value": 1406.25,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L61"
         },
         {
           "output": "heatJ",
           "value": 4218.75,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L61"
         },
         {
           "output": "heatFraction",
           "value": 0.75,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L61"
         },
         {
           "output": "speedDrivingRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L161",
           "atTimeS": 0.0
         },
@@ -1567,6 +1823,8 @@
           "output": "speedDrivenRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L161",
           "atTimeS": 0.0
         },
@@ -1574,6 +1832,8 @@
           "output": "slipSpeedRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L161",
           "atTimeS": 0.0
         },
@@ -1581,6 +1841,8 @@
           "output": "heatSoFarJ",
           "value": 0.0,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L161",
           "atTimeS": 0.0
         },
@@ -1594,6 +1856,8 @@
           "output": "speedDrivingRadPerS",
           "value": 126.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L162",
           "atTimeS": 0.1
         },
@@ -1601,6 +1865,8 @@
           "output": "speedDrivenRadPerS",
           "value": 8.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L162",
           "atTimeS": 0.1
         },
@@ -1608,6 +1874,8 @@
           "output": "slipSpeedRadPerS",
           "value": 118.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L162",
           "atTimeS": 0.1
         },
@@ -1615,6 +1883,8 @@
           "output": "heatSoFarJ",
           "value": 1608.0,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L162",
           "atTimeS": 0.1
         },
@@ -1628,6 +1898,8 @@
           "output": "speedDrivingRadPerS",
           "value": 90.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L163",
           "atTimeS": 0.25
         },
@@ -1635,6 +1907,8 @@
           "output": "speedDrivenRadPerS",
           "value": 20.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L163",
           "atTimeS": 0.25
         },
@@ -1642,6 +1916,8 @@
           "output": "slipSpeedRadPerS",
           "value": 70.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L163",
           "atTimeS": 0.25
         },
@@ -1649,6 +1925,8 @@
           "output": "heatSoFarJ",
           "value": 3300.0,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L163",
           "atTimeS": 0.25
         },
@@ -1662,6 +1940,8 @@
           "output": "speedDrivingRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L164",
           "atTimeS": 0.46875
         },
@@ -1669,6 +1949,8 @@
           "output": "speedDrivenRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L164",
           "atTimeS": 0.46875
         },
@@ -1676,6 +1958,8 @@
           "output": "slipSpeedRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L164",
           "atTimeS": 0.46875
         },
@@ -1683,6 +1967,8 @@
           "output": "heatSoFarJ",
           "value": 4218.75,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L164",
           "atTimeS": 0.46875
         },
@@ -1696,6 +1982,8 @@
           "output": "speedDrivingRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L165",
           "atTimeS": 0.6
         },
@@ -1703,6 +1991,8 @@
           "output": "speedDrivenRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L165",
           "atTimeS": 0.6
         },
@@ -1710,6 +2000,8 @@
           "output": "slipSpeedRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L165",
           "atTimeS": 0.6
         },
@@ -1717,6 +2009,8 @@
           "output": "heatSoFarJ",
           "value": 4218.75,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L165",
           "atTimeS": 0.6
         },
@@ -1730,6 +2024,8 @@
           "output": "speedDrivingRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L166",
           "atTimeS": 0.703125
         },
@@ -1737,6 +2033,8 @@
           "output": "speedDrivenRadPerS",
           "value": 37.5,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L166",
           "atTimeS": 0.703125
         },
@@ -1744,6 +2042,8 @@
           "output": "slipSpeedRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L166",
           "atTimeS": 0.703125
         },
@@ -1751,6 +2051,8 @@
           "output": "heatSoFarJ",
           "value": 4218.75,
           "unit": "J",
+          "atol": 5.625e-06,
+          "rtol": 1e-09,
           "source": "f04:L166",
           "atTimeS": 0.703125
         },
@@ -1791,102 +2093,136 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L86"
         },
         {
           "output": "forcePerPairN",
           "value": 400.0,
           "unit": "N",
+          "atol": 4.0000000000000003e-07,
+          "rtol": 1e-09,
           "source": "f04:L86"
         },
         {
           "output": "normalForcePerPairN",
           "value": 1545.4813220625094,
           "unit": "N",
+          "atol": 4.0000000000000003e-07,
+          "rtol": 1e-09,
           "source": "f04:L87"
         },
         {
           "output": "coneGain",
           "value": 3.8637033051562737,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L87"
         },
         {
           "output": "halfAngleRad",
           "value": 0.2617993877991494,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L86"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L87"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.08,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L88"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 37.091551729500225,
           "unit": "N.m",
+          "atol": 1.0799999999999999e-08,
+          "rtol": 1e-09,
           "source": "f04:L88"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 45472.8408833987,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L88"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 35367.765131532324,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L88"
         },
         {
           "output": "powerAtCapacityW.uniformWear",
           "value": 5826.327321182184,
           "unit": "W",
+          "atol": 1.696460032938488e-06,
+          "rtol": 1e-09,
           "source": "f04:L88"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 431.3650751708679,
           "unit": "N",
+          "atol": 4.0000000000000003e-07,
+          "rtol": 1e-09,
           "source": "f04:L89"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.08041666666666666,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L90"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 37.28473689475804,
           "unit": "N.m",
+          "atol": 1.0799999999999999e-08,
+          "rtol": 1e-09,
           "source": "f04:L90"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 39788.73577297385,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L90"
         },
         {
           "output": "powerAtCapacityW.uniformPressure",
           "value": 5856.672775980009,
           "unit": "W",
+          "atol": 1.696460032938488e-06,
+          "rtol": 1e-09,
           "source": "f04:L90"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 429.13002296791007,
           "unit": "N",
+          "atol": 4.0000000000000003e-07,
+          "rtol": 1e-09,
           "source": "f04:L91"
         },
         {
@@ -1927,54 +2263,72 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L93"
         },
         {
           "output": "forcePerPairN",
           "value": 400.0,
           "unit": "N",
+          "atol": 4.0000000000000003e-07,
+          "rtol": 1e-09,
           "source": "f04:L93"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.08,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L94"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 9.6,
           "unit": "N.m",
+          "atol": 1.0799999999999999e-08,
+          "rtol": 1e-09,
           "source": "f04:L94"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 45472.8408833987,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L94"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 35367.765131532324,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L94"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.08041666666666666,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L95"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 9.65,
           "unit": "N.m",
+          "atol": 1.0799999999999999e-08,
+          "rtol": 1e-09,
           "source": "f04:L95"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 39788.73577297385,
           "unit": "Pa",
+          "atol": 4.938271604938272e-05,
+          "rtol": 1e-09,
           "source": "f04:L95"
         },
         {
@@ -2007,24 +2361,32 @@
           "output": "innerRadiusM",
           "value": 0.07985890849310162,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L50"
         },
         {
           "output": "outerRadiusM",
           "value": 0.11978836273965243,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L50"
         },
         {
           "output": "springForceN",
           "value": 2003.5335195424216,
           "unit": "N",
+          "atol": 2.003533519542422e-06,
+          "rtol": 1e-09,
           "source": "f04:L50"
         },
         {
           "output": "capacityNm",
           "value": 120.0,
           "unit": "N.m",
+          "atol": 1.4400000000000007e-07,
+          "rtol": 1e-09,
           "source": "f04:L50"
         }
       ],
@@ -2051,24 +2413,32 @@
           "output": "innerRadiusM",
           "value": 0.09821329538134195,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L99"
         },
         {
           "output": "outerRadiusM",
           "value": 0.1374986135338787,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L99"
         },
         {
           "output": "springForceN",
           "value": 3636.4003036059958,
           "unit": "N",
+          "atol": 3.636400303605996e-06,
+          "rtol": 1e-09,
           "source": "f04:L99"
         },
         {
           "output": "capacityNm",
           "value": 300.0,
           "unit": "N.m",
+          "atol": 3.5e-07,
+          "rtol": 1e-09,
           "source": "f04:L99"
         }
       ],
@@ -2111,36 +2481,48 @@
           "output": "commonSpeedRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L62"
         },
         {
           "output": "slipTimeS",
           "value": 1.875,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L63"
         },
         {
           "output": "workByEngineJ",
           "value": 33750.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L63"
         },
         {
           "output": "energyToDrivenJ",
           "value": 16875.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L63"
         },
         {
           "output": "heatJ",
           "value": 16875.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L63"
         },
         {
           "output": "speedDrivingRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L169",
           "atTimeS": 1.0
         },
@@ -2148,6 +2530,8 @@
           "output": "speedDrivenRadPerS",
           "value": 80.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L169",
           "atTimeS": 1.0
         },
@@ -2155,6 +2539,8 @@
           "output": "slipSpeedRadPerS",
           "value": 70.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L169",
           "atTimeS": 1.0
         },
@@ -2162,6 +2548,8 @@
           "output": "heatSoFarJ",
           "value": 13200.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L169",
           "atTimeS": 1.0
         },
@@ -2169,6 +2557,8 @@
           "output": "workByEngineSoFarJ",
           "value": 18000.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L290",
           "atTimeS": 1.0
         },
@@ -2182,6 +2572,8 @@
           "output": "speedDrivingRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L170",
           "atTimeS": 1.875
         },
@@ -2189,6 +2581,8 @@
           "output": "speedDrivenRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L170",
           "atTimeS": 1.875
         },
@@ -2196,6 +2590,8 @@
           "output": "slipSpeedRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L170",
           "atTimeS": 1.875
         },
@@ -2203,6 +2599,8 @@
           "output": "heatSoFarJ",
           "value": 16875.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L170",
           "atTimeS": 1.875
         },
@@ -2210,6 +2608,8 @@
           "output": "workByEngineSoFarJ",
           "value": 33750.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L290",
           "atTimeS": 1.875
         },
@@ -2223,6 +2623,8 @@
           "output": "speedDrivingRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L171",
           "atTimeS": 2.8125
         },
@@ -2230,6 +2632,8 @@
           "output": "speedDrivenRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L171",
           "atTimeS": 2.8125
         },
@@ -2237,6 +2641,8 @@
           "output": "slipSpeedRadPerS",
           "value": 0.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L171",
           "atTimeS": 2.8125
         },
@@ -2244,6 +2650,8 @@
           "output": "heatSoFarJ",
           "value": 16875.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L171",
           "atTimeS": 2.8125
         },
@@ -2251,6 +2659,8 @@
           "output": "workByEngineSoFarJ",
           "value": 33750.0,
           "unit": "J",
+          "atol": 3.375000000000001e-05,
+          "rtol": 1e-09,
           "source": "f04:L290",
           "atTimeS": 2.8125
         },
@@ -2297,36 +2707,48 @@
           "output": "commonSpeedRadPerS",
           "value": 52.5,
           "unit": "rad/s",
+          "atol": 1.2000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L81"
         },
         {
           "output": "slipTimeS",
           "value": 0.6,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L81"
         },
         {
           "output": "kineticEnergyBeforeJ",
           "value": 6840.0,
           "unit": "J",
+          "atol": 6.840000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L82"
         },
         {
           "output": "kineticEnergyAfterJ",
           "value": 4410.0,
           "unit": "J",
+          "atol": 6.840000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L82"
         },
         {
           "output": "heatJ",
           "value": 2430.0,
           "unit": "J",
+          "atol": 6.840000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L82"
         },
         {
           "output": "heatFraction",
           "value": 0.35526315789473684,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L82"
         }
       ],
@@ -2365,30 +2787,40 @@
               "output": "commonSpeedRadPerS",
               "value": 120.0,
               "unit": "rad/s",
+              "atol": 1.2000000000000002e-07,
+              "rtol": 1e-09,
               "source": "f04:L83"
             },
             {
               "output": "slipTimeS",
               "value": 2.4,
               "unit": "s",
+              "atol": 1e-12,
+              "rtol": 1e-09,
               "source": "f04:L84"
             },
             {
               "output": "workByEngineJ",
               "value": 25920.0,
               "unit": "J",
+              "atol": 2.5920000000000003e-05,
+              "rtol": 1e-09,
               "source": "f04:L84"
             },
             {
               "output": "energyToDrivenJ",
               "value": 16200.0,
               "unit": "J",
+              "atol": 2.5920000000000003e-05,
+              "rtol": 1e-09,
               "source": "f04:L84"
             },
             {
               "output": "heatJ",
               "value": 9720.0,
               "unit": "J",
+              "atol": 2.5920000000000003e-05,
+              "rtol": 1e-09,
               "source": "f04:L84"
             }
           ],
@@ -2429,36 +2861,48 @@
           "output": "commonSpeedRadPerS",
           "value": 80.0,
           "unit": "rad/s",
+          "atol": 2.0000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L133"
         },
         {
           "output": "slipTimeS",
           "value": 0.48,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L133"
         },
         {
           "output": "kineticEnergyBeforeJ",
           "value": 8960.0,
           "unit": "J",
+          "atol": 8.96e-06,
+          "rtol": 1e-09,
           "source": "f04:L134"
         },
         {
           "output": "kineticEnergyAfterJ",
           "value": 5120.0,
           "unit": "J",
+          "atol": 8.96e-06,
+          "rtol": 1e-09,
           "source": "f04:L134"
         },
         {
           "output": "heatJ",
           "value": 3840.0,
           "unit": "J",
+          "atol": 8.96e-06,
+          "rtol": 1e-09,
           "source": "f04:L134"
         },
         {
           "output": "heatFraction",
           "value": 0.42857142857142855,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L134"
         }
       ],
@@ -2498,30 +2942,40 @@
           "output": "commonSpeedRadPerS",
           "value": 150.0,
           "unit": "rad/s",
+          "atol": 1.5000000000000002e-07,
+          "rtol": 1e-09,
           "source": "f04:L137"
         },
         {
           "output": "slipTimeS",
           "value": 2.0,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L138"
         },
         {
           "output": "workByEngineJ",
           "value": 45000.0,
           "unit": "J",
+          "atol": 4.5e-05,
+          "rtol": 1e-09,
           "source": "f04:L138"
         },
         {
           "output": "energyToDrivenJ",
           "value": 22500.0,
           "unit": "J",
+          "atol": 4.5e-05,
+          "rtol": 1e-09,
           "source": "f04:L138"
         },
         {
           "output": "heatJ",
           "value": 22500.0,
           "unit": "J",
+          "atol": 4.5e-05,
+          "rtol": 1e-09,
           "source": "f04:L138"
         }
       ],
@@ -2537,8 +2991,8 @@
       "purpose": "Assessment item P101",
       "inputs": {
         "clutch": "plate",
-        "discsDrivingSide": 4,
-        "discsDrivenSide": 3,
+        "discsDrivingSide": 5,
+        "discsDrivenSide": 4,
         "springForceN": 2000.0,
         "mu": 0.3,
         "innerRadiusM": 0.05,
@@ -2550,14 +3004,18 @@
       "expected": [
         {
           "output": "pairs",
-          "value": 6,
+          "value": 8,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L103"
         },
         {
           "output": "forcePerPairN",
           "value": 2000.0,
           "unit": "N",
+          "atol": 2.0000000000000003e-06,
+          "rtol": 1e-09,
           "source": "f04:L103"
         }
       ],
@@ -2588,12 +3046,16 @@
           "output": "pairs",
           "value": 3,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L105"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 67.5,
           "unit": "N.m",
+          "atol": 7.875000000000003e-08,
+          "rtol": 1e-09,
           "source": "f04:L105"
         }
       ],
@@ -2626,78 +3088,104 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L107"
         },
         {
           "output": "forcePerPairN",
           "value": 4000.0,
           "unit": "N",
+          "atol": 4.000000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L107"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.125,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L108"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 280.0,
           "unit": "N.m",
+          "atol": 3.360000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L108"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 127323.95447351629,
           "unit": "Pa",
+          "atol": 0.0001777777777777778,
+          "rtol": 1e-09,
           "source": "f04:L108"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 84882.63631567753,
           "unit": "Pa",
+          "atol": 0.0001777777777777778,
+          "rtol": 1e-09,
           "source": "f04:L108"
         },
         {
           "output": "powerAtCapacityW.uniformWear",
           "value": 87964.5943005142,
           "unit": "W",
+          "atol": 0.00010555751316061706,
+          "rtol": 1e-09,
           "source": "f04:L108"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 3571.428571428571,
           "unit": "N",
+          "atol": 4.000000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L109"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.12666666666666665,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L110"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 283.7333333333333,
           "unit": "N.m",
+          "atol": 3.360000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L110"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 101859.16357881304,
           "unit": "Pa",
+          "atol": 0.0001777777777777778,
+          "rtol": 1e-09,
           "source": "f04:L110"
         },
         {
           "output": "powerAtCapacityW.uniformPressure",
           "value": 89137.45555785438,
           "unit": "W",
+          "atol": 0.00010555751316061706,
+          "rtol": 1e-09,
           "source": "f04:L110"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 3524.436090225564,
           "unit": "N",
+          "atol": 4.000000000000001e-06,
+          "rtol": 1e-09,
           "source": "f04:L111"
         },
         {
@@ -2714,6 +3202,8 @@
           "output": "powerTransmittedW",
           "value": 78539.81633974482,
           "unit": "W",
+          "atol": 0.00010555751316061706,
+          "rtol": 1e-09,
           "source": "f04:L109"
         }
       ],
@@ -2745,66 +3235,88 @@
           "output": "pairs",
           "value": 2,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L115"
         },
         {
           "output": "forcePerPairN",
           "value": 3000.0,
           "unit": "N",
+          "atol": 3e-06,
+          "rtol": 1e-09,
           "source": "f04:L115"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.115,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L116"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 220.8,
           "unit": "N.m",
+          "atol": 2.688000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L116"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 106103.29539459686,
           "unit": "Pa",
+          "atol": 0.0001530612244897959,
+          "rtol": 1e-09,
           "source": "f04:L116"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 68209.26132509798,
           "unit": "Pa",
+          "atol": 0.0001530612244897959,
+          "rtol": 1e-09,
           "source": "f04:L116"
         },
         {
           "output": "springForceForDemandN.uniformWear",
           "value": 4076.086956521739,
           "unit": "N",
+          "atol": 3e-06,
+          "rtol": 1e-09,
           "source": "f04:L117"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.11681159420289855,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L118"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 224.2782608695652,
           "unit": "N.m",
+          "atol": 2.688000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L118"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 83037.36161316276,
           "unit": "Pa",
+          "atol": 0.0001530612244897959,
+          "rtol": 1e-09,
           "source": "f04:L118"
         },
         {
           "output": "springForceForDemandN.uniformPressure",
           "value": 4012.872208436724,
           "unit": "N",
+          "atol": 3e-06,
+          "rtol": 1e-09,
           "source": "f04:L119"
         },
         {
@@ -2846,78 +3358,104 @@
           "output": "pairs",
           "value": 1,
           "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
           "source": "f04:L123"
         },
         {
           "output": "forcePerPairN",
           "value": 500.0,
           "unit": "N",
+          "atol": 5.000000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L123"
         },
         {
           "output": "normalForcePerPairN",
           "value": 1461.9022000815437,
           "unit": "N",
+          "atol": 5.000000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L124"
         },
         {
           "output": "coneGain",
           "value": 2.9238044001630876,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L124"
         },
         {
           "output": "halfAngleRad",
           "value": 0.3490658503988659,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L123"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L124"
         },
         {
           "output": "frictionRadiusM.uniformWear",
           "value": 0.12,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L125"
         },
         {
           "output": "capacityNm.uniformWear",
           "value": 52.62847920293557,
           "unit": "N.m",
+          "atol": 1.95e-08,
+          "rtol": 1e-09,
           "source": "f04:L125"
         },
         {
           "output": "innerEdgePressurePa.uniformWear",
           "value": 36171.57797543075,
           "unit": "Pa",
+          "atol": 2.958579881656805e-05,
+          "rtol": 1e-09,
           "source": "f04:L125"
         },
         {
           "output": "outerEdgePressurePa.uniformWear",
           "value": 30606.719825364486,
           "unit": "Pa",
+          "atol": 2.958579881656805e-05,
+          "rtol": 1e-09,
           "source": "f04:L125"
         },
         {
           "output": "frictionRadiusM.uniformPressure",
           "value": 0.12027777777777779,
           "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L126"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 52.75030438627571,
           "unit": "N.m",
+          "atol": 1.95e-08,
+          "rtol": 1e-09,
           "source": "f04:L126"
         },
         {
           "output": "innerEdgePressurePa.uniformPressure",
           "value": 33157.27981081152,
           "unit": "Pa",
+          "atol": 2.958579881656805e-05,
+          "rtol": 1e-09,
           "source": "f04:L126"
         },
         {
@@ -2945,7 +3483,7 @@
         "mu": 0.3,
         "innerRadiusM": 0.07,
         "outerRadiusM": 0.09,
-        "halfAngleRad": 0.2617993877991494,
+        "halfAngleRad": 0.3141592653589793,
         "faceCondition": "run-in",
         "engaged": true
       },
@@ -2953,8 +3491,10 @@
       "expected": [
         {
           "output": "coneGain",
-          "value": 3.8637033051562737,
+          "value": 3.23606797749979,
           "unit": "1",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L130"
         }
       ],
@@ -2964,11 +3504,37 @@
         "source": "rule (SSOT 2.6)"
       },
       "label": "P106",
-      "properties": [
+      "variants": [
         {
-          "property": "push a flat pair needs for the same torque, N",
-          "value": 1159.1109915468821,
-          "source": "f04:L130"
+          "label": "a flat pair of the same rings asked for the cone's torque",
+          "inputs": {
+            "clutch": "plate",
+            "discsDrivingSide": 1,
+            "discsDrivenSide": 1,
+            "springForceN": 300.0,
+            "mu": 0.3,
+            "innerRadiusM": 0.07,
+            "outerRadiusM": 0.09,
+            "faceCondition": "run-in",
+            "engaged": true,
+            "demandedTorqueNm": 23.299689437998488
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "springForceForDemandN.uniformWear",
+              "value": 970.820393249937,
+              "unit": "N",
+              "atol": 3.0000000000000004e-07,
+              "rtol": 1e-09,
+              "source": "f04:L130"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
         }
       ]
     },
@@ -2993,12 +3559,16 @@
           "output": "capacityNm.uniformWear",
           "value": 0.0,
           "unit": "N.m",
+          "atol": 0.0,
+          "rtol": 1e-09,
           "source": "f04:L148"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 0.0,
           "unit": "N.m",
+          "atol": 0.0,
+          "rtol": 1e-09,
           "source": "rule (SSOT 2.4)"
         },
         {
@@ -3055,18 +3625,24 @@
           "output": "slipTimeS",
           "value": 0.0,
           "unit": "s",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f04:L156"
         },
         {
           "output": "commonSpeedRadPerS",
           "value": 100.0,
           "unit": "rad/s",
+          "atol": 1.0000000000000001e-07,
+          "rtol": 1e-09,
           "source": "f04:L156"
         },
         {
           "output": "heatJ",
           "value": 0.0,
           "unit": "J",
+          "atol": 1e-05,
+          "rtol": 1e-09,
           "source": "f04:L156"
         }
       ],
@@ -3097,12 +3673,16 @@
           "output": "capacityNm.uniformWear",
           "value": 115.19999999999999,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L150"
         },
         {
           "output": "capacityNm.uniformPressure",
           "value": 153.6,
           "unit": "N.m",
+          "atol": 2.3039999999999997e-07,
+          "rtol": 1e-09,
           "source": "f04:L150"
         },
         {
@@ -3592,10 +4172,47 @@
             }
           },
           "query": null,
-          "expected": [],
+          "expected": [
+            {
+              "output": "commonSpeedRadPerS",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "slipTimeS",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "kineticEnergyBeforeJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "kineticEnergyAfterJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "heatJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            },
+            {
+              "output": "heatFraction",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.6)"
+            }
+          ],
           "expectedStatus": {
-            "status": "unsupported",
-            "code": "f04.never-locks",
+            "status": "valid",
+            "code": null,
             "source": "rule (SSOT 2.6)"
           }
         },
@@ -3621,11 +4238,48 @@
             }
           },
           "query": null,
-          "expected": [],
+          "expected": [
+            {
+              "output": "commonSpeedRadPerS",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            },
+            {
+              "output": "slipTimeS",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            },
+            {
+              "output": "kineticEnergyBeforeJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            },
+            {
+              "output": "kineticEnergyAfterJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            },
+            {
+              "output": "heatJ",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            },
+            {
+              "output": "heatFraction",
+              "status": "unsupported",
+              "code": "f04.never-locks",
+              "source": "rule (SSOT 2.2, 2.6)"
+            }
+          ],
           "expectedStatus": {
-            "status": "unsupported",
-            "code": "f04.never-locks",
-            "source": "rule (SSOT 2.2, 2.6)"
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
           }
         },
         {
@@ -3652,11 +4306,47 @@
           "query": [
             -0.01
           ],
-          "expected": [],
+          "expected": [
+            {
+              "output": "speedDrivingRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": -0.01
+            },
+            {
+              "output": "speedDrivenRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": -0.01
+            },
+            {
+              "output": "slipSpeedRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": -0.01
+            },
+            {
+              "output": "heatSoFarJ",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": -0.01
+            },
+            {
+              "output": "state",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": -0.01
+            }
+          ],
           "expectedStatus": {
-            "status": "unsupported",
-            "code": "f04.time-out-of-range",
-            "source": "rule (SSOT 2.8)"
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
           }
         },
         {
@@ -3683,11 +4373,47 @@
           "query": [
             0.71
           ],
-          "expected": [],
+          "expected": [
+            {
+              "output": "speedDrivingRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.71
+            },
+            {
+              "output": "speedDrivenRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.71
+            },
+            {
+              "output": "slipSpeedRadPerS",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.71
+            },
+            {
+              "output": "heatSoFarJ",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.71
+            },
+            {
+              "output": "state",
+              "status": "unsupported",
+              "code": "f04.time-out-of-range",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.71
+            }
+          ],
           "expectedStatus": {
-            "status": "unsupported",
-            "code": "f04.time-out-of-range",
-            "source": "rule (SSOT 2.8)"
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
           }
         },
         {
@@ -3706,14 +4432,494 @@
           "query": [
             0.0
           ],
-          "expected": [],
+          "expected": [
+            {
+              "output": "speedDrivingRadPerS",
+              "status": "unsupported",
+              "code": "f04.no-slip-case",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.0
+            },
+            {
+              "output": "speedDrivenRadPerS",
+              "status": "unsupported",
+              "code": "f04.no-slip-case",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.0
+            },
+            {
+              "output": "slipSpeedRadPerS",
+              "status": "unsupported",
+              "code": "f04.no-slip-case",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.0
+            },
+            {
+              "output": "heatSoFarJ",
+              "status": "unsupported",
+              "code": "f04.no-slip-case",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.0
+            },
+            {
+              "output": "state",
+              "status": "unsupported",
+              "code": "f04.no-slip-case",
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 0.0
+            }
+          ],
           "expectedStatus": {
-            "status": "unsupported",
-            "code": "f04.no-slip-case",
-            "source": "rule (SSOT 2.8)"
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
           }
         }
       ]
+    },
+    {
+      "id": "F04-F35",
+      "purpose": "Practice problem P004",
+      "inputs": {
+        "clutch": "plate",
+        "discsDrivingSide": 3,
+        "discsDrivenSide": 2,
+        "springForceN": 1500.0,
+        "mu": 0.1,
+        "innerRadiusM": 0.06,
+        "outerRadiusM": 0.09,
+        "faceCondition": "run-in",
+        "engaged": true,
+        "demandedTorqueNm": 60.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "pairs",
+          "value": 4,
+          "unit": "1",
+          "atol": 0.0,
+          "rtol": 0.0,
+          "source": "f04:L65"
+        },
+        {
+          "output": "forcePerPairN",
+          "value": 1500.0,
+          "unit": "N",
+          "atol": 1.5e-06,
+          "rtol": 1e-09,
+          "source": "f04:L65"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.075,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f04:L66"
+        },
+        {
+          "output": "capacityNm.uniformWear",
+          "value": 45.0,
+          "unit": "N.m",
+          "atol": 5.400000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f04:L66"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 132629.11924324612,
+          "unit": "Pa",
+          "atol": 0.0001851851851851852,
+          "rtol": 1e-09,
+          "source": "f04:L66"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 88419.41282883075,
+          "unit": "Pa",
+          "atol": 0.0001851851851851852,
+          "rtol": 1e-09,
+          "source": "f04:L66"
+        },
+        {
+          "output": "springForceForDemandN.uniformWear",
+          "value": 2000.0,
+          "unit": "N",
+          "atol": 1.5e-06,
+          "rtol": 1e-09,
+          "source": "f04:L67"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.07599999999999998,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f04:L68"
+        },
+        {
+          "output": "capacityNm.uniformPressure",
+          "value": 45.59999999999999,
+          "unit": "N.m",
+          "atol": 5.400000000000001e-08,
+          "rtol": 1e-09,
+          "source": "f04:L68"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformPressure",
+          "value": 106103.2953945969,
+          "unit": "Pa",
+          "atol": 0.0001851851851851852,
+          "rtol": 1e-09,
+          "source": "f04:L68"
+        },
+        {
+          "output": "springForceForDemandN.uniformPressure",
+          "value": 1973.684210526316,
+          "unit": "N",
+          "atol": 1.5e-06,
+          "rtol": 1e-09,
+          "source": "f04:L69"
+        },
+        {
+          "output": "clutchState",
+          "value": "engaged-slipping",
+          "source": "f04:L67"
+        },
+        {
+          "output": "clutchStateOtherAssumption",
+          "value": "engaged-slipping",
+          "source": "f04:L69"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "(a) and (b): 1.5 kN spring, 60 N.m asked",
+      "variants": [
+        {
+          "label": "(b): the spring found for 60 N.m",
+          "inputs": {
+            "clutch": "plate",
+            "discsDrivingSide": 3,
+            "discsDrivenSide": 2,
+            "springForceN": 2000.0,
+            "mu": 0.1,
+            "innerRadiusM": 0.06,
+            "outerRadiusM": 0.09,
+            "faceCondition": "run-in",
+            "engaged": true,
+            "demandedTorqueNm": 60.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "pairs",
+              "value": 4,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f04:L302"
+            },
+            {
+              "output": "forcePerPairN",
+              "value": 2000.0,
+              "unit": "N",
+              "atol": 2.0000000000000003e-06,
+              "rtol": 1e-09,
+              "source": "f04:L302"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.075,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f04:L303"
+            },
+            {
+              "output": "capacityNm.uniformWear",
+              "value": 60.0,
+              "unit": "N.m",
+              "atol": 7.200000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f04:L303"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformWear",
+              "value": 176838.8256576615,
+              "unit": "Pa",
+              "atol": 0.00024691358024691364,
+              "rtol": 1e-09,
+              "source": "f04:L303"
+            },
+            {
+              "output": "outerEdgePressurePa.uniformWear",
+              "value": 117892.55043844102,
+              "unit": "Pa",
+              "atol": 0.00024691358024691364,
+              "rtol": 1e-09,
+              "source": "f04:L303"
+            },
+            {
+              "output": "springForceForDemandN.uniformWear",
+              "value": 2000.0,
+              "unit": "N",
+              "atol": 2.0000000000000003e-06,
+              "rtol": 1e-09,
+              "source": "f04:L304"
+            },
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.07599999999999998,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f04:L305"
+            },
+            {
+              "output": "capacityNm.uniformPressure",
+              "value": 60.79999999999999,
+              "unit": "N.m",
+              "atol": 7.200000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f04:L305"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformPressure",
+              "value": 141471.0605261292,
+              "unit": "Pa",
+              "atol": 0.00024691358024691364,
+              "rtol": 1e-09,
+              "source": "f04:L305"
+            },
+            {
+              "output": "springForceForDemandN.uniformPressure",
+              "value": 1973.684210526316,
+              "unit": "N",
+              "atol": 2.0000000000000003e-06,
+              "rtol": 1e-09,
+              "source": "f04:L306"
+            },
+            {
+              "output": "clutchState",
+              "value": "on-the-point-of-slipping",
+              "source": "f04:L304"
+            },
+            {
+              "output": "clutchStateOtherAssumption",
+              "value": "engaged-no-slip",
+              "source": "f04:L306"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "(c): 1.5 kN spring, 40 N.m at 3000 rev/min",
+          "inputs": {
+            "clutch": "plate",
+            "discsDrivingSide": 3,
+            "discsDrivenSide": 2,
+            "springForceN": 1500.0,
+            "mu": 0.1,
+            "innerRadiusM": 0.06,
+            "outerRadiusM": 0.09,
+            "faceCondition": "run-in",
+            "engaged": true,
+            "demandedTorqueNm": 40.0,
+            "speedRevPerMin": 3000.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "pairs",
+              "value": 4,
+              "unit": "1",
+              "atol": 0.0,
+              "rtol": 0.0,
+              "source": "f04:L294"
+            },
+            {
+              "output": "forcePerPairN",
+              "value": 1500.0,
+              "unit": "N",
+              "atol": 1.5e-06,
+              "rtol": 1e-09,
+              "source": "f04:L294"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.075,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f04:L295"
+            },
+            {
+              "output": "capacityNm.uniformWear",
+              "value": 45.0,
+              "unit": "N.m",
+              "atol": 5.400000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f04:L295"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformWear",
+              "value": 132629.11924324612,
+              "unit": "Pa",
+              "atol": 0.0001851851851851852,
+              "rtol": 1e-09,
+              "source": "f04:L295"
+            },
+            {
+              "output": "outerEdgePressurePa.uniformWear",
+              "value": 88419.41282883075,
+              "unit": "Pa",
+              "atol": 0.0001851851851851852,
+              "rtol": 1e-09,
+              "source": "f04:L295"
+            },
+            {
+              "output": "powerAtCapacityW.uniformWear",
+              "value": 14137.166941154068,
+              "unit": "W",
+              "atol": 1.6964600329384886e-05,
+              "rtol": 1e-09,
+              "source": "f04:L295"
+            },
+            {
+              "output": "springForceForDemandN.uniformWear",
+              "value": 1333.3333333333335,
+              "unit": "N",
+              "atol": 1.5e-06,
+              "rtol": 1e-09,
+              "source": "f04:L296"
+            },
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.07599999999999998,
+              "unit": "m",
+              "atol": 1e-12,
+              "rtol": 1e-09,
+              "source": "f04:L297"
+            },
+            {
+              "output": "capacityNm.uniformPressure",
+              "value": 45.59999999999999,
+              "unit": "N.m",
+              "atol": 5.400000000000001e-08,
+              "rtol": 1e-09,
+              "source": "f04:L297"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformPressure",
+              "value": 106103.2953945969,
+              "unit": "Pa",
+              "atol": 0.0001851851851851852,
+              "rtol": 1e-09,
+              "source": "f04:L297"
+            },
+            {
+              "output": "powerAtCapacityW.uniformPressure",
+              "value": 14325.662500369453,
+              "unit": "W",
+              "atol": 1.6964600329384886e-05,
+              "rtol": 1e-09,
+              "source": "f04:L297"
+            },
+            {
+              "output": "springForceForDemandN.uniformPressure",
+              "value": 1315.7894736842106,
+              "unit": "N",
+              "atol": 1.5e-06,
+              "rtol": 1e-09,
+              "source": "f04:L298"
+            },
+            {
+              "output": "clutchState",
+              "value": "engaged-no-slip",
+              "source": "f04:L296"
+            },
+            {
+              "output": "clutchStateOtherAssumption",
+              "value": "engaged-no-slip",
+              "source": "f04:L298"
+            },
+            {
+              "output": "powerTransmittedW",
+              "value": 12566.370614359172,
+              "unit": "W",
+              "atol": 1.6964600329384886e-05,
+              "rtol": 1e-09,
+              "source": "f04:L296"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04-F36",
+      "purpose": "Assessment item P109 (size entry)",
+      "inputs": {
+        "targetTorqueNm": 200.0,
+        "pairs": 2,
+        "mu": 0.3,
+        "pressureLimitPa": 120000.0,
+        "radiusRatio": 1.6
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "innerRadiusM",
+          "value": 0.08275755971264157,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f04:L310"
+        },
+        {
+          "output": "outerRadiusM",
+          "value": 0.1324120955402265,
+          "unit": "m",
+          "atol": 1e-12,
+          "rtol": 1e-09,
+          "source": "f04:L310"
+        },
+        {
+          "output": "springForceN",
+          "value": 3098.330319315695,
+          "unit": "N",
+          "atol": 3.098330319315695e-06,
+          "rtol": 1e-09,
+          "source": "f04:L310"
+        },
+        {
+          "output": "capacityNm",
+          "value": 200.0,
+          "unit": "N.m",
+          "atol": 2.4615384615384616e-07,
+          "rtol": 1e-09,
+          "source": "f04:L310"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.5)"
+      },
+      "label": "P109"
     }
   ]
 }

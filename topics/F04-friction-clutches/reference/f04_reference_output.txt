@@ -99,8 +99,8 @@ Both assumptions are always shown: uniform wear (run-in faces) and uniform press
       inner radius 98.213295381342 mm (bisection 98.213295381342), outer 137.498613533879 mm, axial force 3636.400303606 N; check capacity 300 N.m
 ====================================================================================================
 4. ASSESSMENT ITEMS (SSOT 3.5) and the values of the common slips
-  F04-P101: 4 discs on the engine shaft and 3 on the gearbox shaft, spring force 2 kN
-    pairs 6 (n1 + n2 - 1 = 6); force at every pair 2000 N; slips: 7 discs counted; force shared 333.333333333333 N
+  F04-P101: 5 discs on the engine shaft and 4 on the gearbox shaft, spring force 2 kN
+    pairs 8 (n1 + n2 - 1 = 8); force at every pair 2000 N; slips: 9 discs counted; force shared 250 N
   F04-P102: 2 + 2 discs, W 1.5 kN, mu 0.25, friction radius 60 mm
     pairs 3; capacity 67.5 N.m; slip with 4 pairs 90 N.m; slip with 1 pair 22.5 N.m
   F04-P103: worn single plate, radii 100 and 150 mm, W 4 kN, mu 0.28, 3000 rev/min, demand 250 N.m
@@ -126,8 +126,8 @@ Both assumptions are always shown: uniform wear (run-in faces) and uniform press
       uniform pressure (new faces): friction radius 120.277777777778 mm; capacity 52.7503043862757 N.m; pressure at the inner edge 0.0331572798108115 MPa (everywhere)
       leading assumption (new faces): uniform pressure; ratio uniform pressure / uniform wear 1.00231481481481
     slips: sin left out 18.0416666666667 N.m; times sin 6.17061341916727 N.m; cos used 19.1995406450862 N.m
-  F04-P106: a cone of half-angle 15 deg and W 300 N; a flat pair of the same radii needs W/sin(beta)
-    flat axial force 1159.11099154688 N; gain 3.86370330515627; slip: W sin(beta) 77.6457135307562 N
+  F04-P106: a cone of half-angle 18 deg and W 300 N; a flat pair of the same radii needs W/sin(beta)
+    flat axial force 970.820393249937 N; gain 3.23606797749979; slip: W sin(beta) 92.7050983124842 N
   F04-P107: slip, free rotors
   [P107] rotor 1 0.4 kg.m2 at 200 rad/s; rotor 2 1.2 kg.m2 at 40 rad/s; friction torque 100 N.m; no other torque
       common speed 80 rad/s (stepping 79.9999999999526); slip lasts 0.48 s (stepping 0.479999999998776)
@@ -288,4 +288,31 @@ Both assumptions are always shown: uniform wear (run-in faces) and uniform press
     P108: load acceleration 75 rad/s2; work 45000 J; energy to the load 22500 J
   Fixtures
     P003 held: work by the engine so far at t = 1 s: 18000 J; from the meeting time on: 33750 J
+====================================================================================================
+11. AUDIT REPAIR, 24 DECEMBER 2026: ADDED CASES AND VALUES (lines above keep their numbers)
+  F04-P004 (c): the 1.5 kN spring, run in, 3000 rev/min, 40 N.m asked
+  [P004 (c)] plate; discs 3 + 2 -> 4 pairs; W = 1500 N; mu = 0.1; ri = 60 mm, ro = 90 mm; 3000 rev/min (314.159265358979 rad/s); demanded torque 40 N.m
+      uniform wear (run-in faces): friction radius 75 mm; capacity 45 N.m; pressure at the inner edge 0.132629119243246 MPa, outer edge 0.0884194128288308 MPa; power at capacity 14137.1669411541 W
+         axial force needed for 40 N.m: 1333.33333333333 N; state engaged-no-slip; power transmitted 12566.3706143592 W
+      uniform pressure (new faces): friction radius 76 mm; capacity 45.6 N.m; pressure at the inner edge 0.106103295394597 MPa (everywhere); power at capacity 14325.6625003695 W
+         axial force needed for 40 N.m: 1315.78947368421 N; state engaged-no-slip; power transmitted 12566.3706143592 W
+      leading assumption (run-in faces): uniform wear; ratio uniform pressure / uniform wear 1.01333333333333
+    slip: rev/min not converted: 40 x 3000 = 120000 W
+  F04-P004 (b): the clutch with the spring found for 60 N.m
+  [P004 spring for 60 N.m] plate; discs 3 + 2 -> 4 pairs; W = 2000 N; mu = 0.1; ri = 60 mm, ro = 90 mm; demanded torque 60 N.m
+      uniform wear (run-in faces): friction radius 75 mm; capacity 60 N.m; pressure at the inner edge 0.176838825657662 MPa, outer edge 0.117892550438441 MPa
+         axial force needed for 60 N.m: 2000 N; state on-the-point-of-slipping; inner-edge pressure then 0.176838825657662 MPa
+      uniform pressure (new faces): friction radius 76 mm; capacity 60.8 N.m; pressure at the inner edge 0.141471060526129 MPa (everywhere)
+         axial force needed for 60 N.m: 1973.68421052632 N; state engaged-no-slip; inner-edge pressure then 0.139609599203417 MPa
+      leading assumption (run-in faces): uniform wear; ratio uniform pressure / uniform wear 1.01333333333333
+  F04-P109 (assessment item): sizing within a pressure limit
+  [P109] target 200 N.m, 2 pairs, mu 0.3, pressure limit 0.12 MPa at the inner edge (uniform wear), ro = 1.6 ri
+      inner radius 82.7575597126416 mm (bisection 82.7575597126416), outer 132.412095540227 mm, axial force 3098.33031931569 N; check capacity 200 N.m
+    k^2 - 1 = 1.56; denominator 352863.686851206; ri^3 = 0.00056679110787712 m3; ri = 0.0827575597126416 m; ro - ri = 0.0496545358275849 m
+    slips: one pair: ri 104.267991519889 mm, ro 166.828786431822 mm, W 4918.2928082267 N; k - 1 used for k^2 - 1: ri 113.797343875883 mm, ro 182.075750201412 mm; uniform-pressure force on the sized ring 4027.8294151104 N
+  F04-P104: the spring for new faces (4012.87220843672 N) after running in (uniform wear): capacity 295.347394540943 N.m
+  Recall question: discs 5 + 5 -> 9 pairs
+  F04-P006 and P107, slip time worked with the mean of the two speeds: from the second rotor 1.2 s and 0.96 s
+  F04-P006 (b) slips, second rotor taken from rest: engine work 34560 J; heat 17280 J
+  largest disagreement between routes for the added cases: 2.01e-15
 end of output

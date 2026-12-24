@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write ../draft/fixtures.json: the fixtures F04-F0 to F04-F34 of SSOT 5.1 as pure data.
+"""Write ../draft/fixtures.json: the fixtures F04-F0 to F04-F36 of SSOT 5.1 as pure data.
 
 Standard library only. Every expected number is computed by route A (closed forms) of the topic's own
 reference module f04_reference.py (imported from this folder), and every one is looked up in the
@@ -7,7 +7,8 @@ committed output f04_reference_output.txt: "source" names the line on which its 
 (%.15g) appears beside the words for that quantity. The output prints radii in mm, pressures in MPa,
 angles in degrees and one fraction in percent; the data hold SI and fractions. A value that is not
 printed there stops the script. Rule-based cases (invalid inputs, query domain, "no demand") carry
-"rule (SSOT ...)".
+"rule (SSOT ...)". Every expected number carries its own atol and rtol, the SSOT 5.1 formulas
+evaluated for that case (counts are exact: both 0).
 
 Run from this folder:  py -3.11 -B make_fixtures.py
 A second run writes a byte-identical file (json.dumps, indent 2, ensure_ascii False, final newline,
@@ -325,8 +326,8 @@ FX.append(fixture("F04-F20", "Assessment item P108", [case(
     slip_outputs(1.0, 150.0, 2.0, 0.0, 150.0, (137, 138), held=True))]))
 
 FX.append(fixture("F04-F21", "Assessment item P101", [case(
-    "P101", clutch_inputs(n1=4, n2=3, W=2000.0, ri=0.05, ro=0.1), [
-        item("pairs", R.a_pairs(4, 3), "1", src("pairs 6", (103, 103))),
+    "P101", clutch_inputs(n1=5, n2=4, W=2000.0, ri=0.05, ro=0.1), [
+        item("pairs", R.a_pairs(5, 4), "1", src("pairs 8", (103, 103))),
         item("forcePerPairN", 2000.0, "N", src("force at every pair 2000 N", (103, 103)))])]))
 c102 = R.a_capacity(3, 0.25, 1500.0, 0.05, 0.07, "uw")
 FX.append(fixture("F04-F22", "Assessment item P102", [case(
@@ -339,12 +340,17 @@ FX.append(fixture("F04-F24", "Assessment item P104", [clutch_case(
     "P104", clutch_inputs(W=3000.0, mu=0.32, ri=0.09, ro=0.14, demand=300.0, condition="new"), block("P104"))]))
 FX.append(fixture("F04-F25", "Assessment item P105", [clutch_case(
     "P105", clutch_inputs(n1=1, W=500.0, ri=0.11, ro=0.13, beta=20.0, condition="new"), block("P105"))]))
-g15 = 1.0 / math.sin(15 * DEG)
-FX.append(fixture("F04-F26", "Assessment item P106", [case(
-    "P106", clutch_inputs(n1=1, W=300.0, ri=0.07, ro=0.09, beta=15.0),
-    [item("coneGain", g15, "1", src("gain %s" % F(g15), (130, 130)))])],
-    properties=[{"property": "push a flat pair needs for the same torque, N", "value": 300.0 * g15,
-                 "source": src("flat axial force %s N" % F(300.0 / math.sin(15 * DEG)), (130, 130))}]))
+g18 = 1.0 / math.sin(18 * DEG)
+cap106 = R.a_capacity(1, 0.3, 300.0, 0.07, 0.09, "uw", 18 * DEG)
+flat106 = R.a_axial_for(cap106, 1, 0.3, 0.07, 0.09, "uw")
+FX.append(fixture("F04-F26", "Assessment item P106", [
+    case("P106", clutch_inputs(n1=1, W=300.0, ri=0.07, ro=0.09, beta=18.0),
+         [item("coneGain", g18, "1", src("gain %s" % F(g18), (130, 130)))]),
+    case("a flat pair of the same rings asked for the cone's torque",
+         clutch_inputs(n1=1, W=300.0, ri=0.07, ro=0.09, demand=cap106),
+         [item("springForceForDemandN.uniformWear", 300.0 * g18, "N",
+               src("flat axial force %s N" % F(300.0 / math.sin(18 * DEG)), (130, 130)))])]))
+assert abs(flat106 - 300.0 * g18) < 1e-9
 
 FX.append(fixture("F04-F27", "Zero friction", [case("mu = 0", clutch_inputs(mu=0.0, demand=250.0), [
     item("capacityNm.uniformWear", 0.0, "N.m", src("capacity 0 N.m", (148, 148))),
@@ -415,18 +421,104 @@ FX.append(fixture("F04-F33", "Single-field domains", [
     rule_case("extra key radius", extra, "f04.not-valid", "radius")]))
 
 p003 = slip_inputs(0.5, 150.0, 1.5, 0.0)
+SLIP_FREE = ("commonSpeedRadPerS", "slipTimeS", "kineticEnergyBeforeJ", "kineticEnergyAfterJ", "heatJ", "heatFraction")
+QUERY_FREE = ("speedDrivingRadPerS", "speedDrivenRadPerS", "slipSpeedRadPerS", "heatSoFarJ", "state")
+
+
+def unsupported(outputs, code, source, **more):
+    out = []
+    for o in outputs:
+        e = {"output": o, "status": "unsupported", "code": code, "source": source}
+        e.update(more)
+        out.append(e)
+    return out
+
+
+def query_case(label, inputs, t, code):
+    return case(label, inputs, unsupported(QUERY_FREE, code, "rule (SSOT 2.8)", atTimeS=t), query=[t])
+
+
 FX.append(fixture("F04-F34", "Slip domain; query domain", [
     rule_case("driven side faster", clutch_inputs(W=2000.0, slip=slip_inputs(0.5, 150.0, 1.5, 160.0)), "f04.driven-faster"),
-    rule_case("capacity slip torque with mu = 0", clutch_inputs(mu=0.0, slip=p003), "f04.never-locks",
-              status="unsupported", source="rule (SSOT 2.6)"),
-    rule_case("slip case with the clutch disengaged", clutch_inputs(W=2000.0, engaged=False, slip=p003), "f04.never-locks",
-              status="unsupported", source="rule (SSOT 2.2, 2.6)"),
-    rule_case("query at t = -0.01 s", clutch_inputs(W=2000.0, slip=p003), "f04.time-out-of-range",
-              status="unsupported", source="rule (SSOT 2.8)", query=[-0.01]),
-    rule_case("query at t = 0.71 s", clutch_inputs(W=2000.0, slip=p003), "f04.time-out-of-range",
-              status="unsupported", source="rule (SSOT 2.8)", query=[0.71]),
-    rule_case("query of a run without a slip case", clutch_inputs(), "f04.no-slip-case",
-              status="unsupported", source="rule (SSOT 2.8)", query=[0.0])]))
+    case("capacity slip torque with mu = 0", clutch_inputs(mu=0.0, slip=p003),
+         unsupported(SLIP_FREE, "f04.never-locks", "rule (SSOT 2.6)")),
+    case("slip case with the clutch disengaged", clutch_inputs(W=2000.0, engaged=False, slip=p003),
+         unsupported(SLIP_FREE, "f04.never-locks", "rule (SSOT 2.2, 2.6)")),
+    query_case("query at t = -0.01 s", clutch_inputs(W=2000.0, slip=p003), -0.01, "f04.time-out-of-range"),
+    query_case("query at t = 0.71 s", clutch_inputs(W=2000.0, slip=p003), 0.71, "f04.time-out-of-range"),
+    query_case("query of a run without a slip case", clutch_inputs(), 0.0, "f04.no-slip-case")]))
+
+FX.append(fixture("F04-F35", "Practice problem P004", [
+    clutch_case("(a) and (b): 1.5 kN spring, 60 N.m asked", clutch_inputs(n1=3, n2=2, W=1500.0, mu=0.1, ri=0.06, ro=0.09,
+                                                                        demand=60.0), block("P004")),
+    clutch_case("(b): the spring found for 60 N.m",
+                clutch_inputs(n1=3, n2=2, W=2000.0, mu=0.1, ri=0.06, ro=0.09, demand=60.0),
+                block("P004 spring for 60 N.m")),
+    clutch_case("(c): 1.5 kN spring, 40 N.m at 3000 rev/min",
+                clutch_inputs(n1=3, n2=2, W=1500.0, mu=0.1, ri=0.06, ro=0.09, demand=40.0, rpm=3000.0),
+                block("P004 (c)"))]))
+FX.append(fixture("F04-F36", "Assessment item P109 (size entry)",
+                  [size_case("P109", 200.0, 0.30, 0.12e6, 1.6, (line("[P109] target", (1, len(OUT))),
+                                                                line("[P109] target", (1, len(OUT))) + 1))]))
+
+
+ORDER = ("output", "value", "unit", "atol", "rtol", "source")
+
+
+def tolerance_of(entry, inputs, cases_values):
+    """(atol, rtol) of one numeric expected entry: SSOT 5.1 evaluated for this case."""
+    unit = entry["unit"]
+    if entry["output"] == "pairs":
+        return 0.0, 0.0
+    if unit in ("m", "s", "rad", "1"):
+        return 1e-12, 1e-9
+    if "targetTorqueNm" in inputs:
+        n, mu = inputs["pairs"], inputs["mu"]
+        W, ro = cases_values["springForceN"], cases_values["outerRadiusM"]
+    else:
+        n, mu = R.a_pairs(inputs["discsDrivingSide"], inputs["discsDrivenSide"]), inputs["mu"]
+        W, ro = inputs["springForceN"], inputs["outerRadiusM"]
+    if unit == "N.m":
+        return 1e-9 * n * mu * W * ro, 1e-9
+    if unit == "N":
+        return 1e-9 * W, 1e-9
+    if unit == "Pa":
+        return 1e-9 * W / ro ** 2, 1e-9
+    if unit == "W":
+        return 1e-9 * n * mu * W * ro * inputs["speedRevPerMin"] * R.RPM, 1e-9
+    s = inputs["slip"]
+    if unit == "rad/s":
+        return 1e-9 * s["speedDrivingRadPerS"], 1e-9
+    assert unit == "J", unit
+    ke0 = 0.5 * s["inertiaDrivingKgM2"] * s["speedDrivingRadPerS"] ** 2 \
+        + 0.5 * s["inertiaDrivenKgM2"] * s["speedDrivenRadPerS"] ** 2
+    if s["driving"] == "held":
+        M = s.get("slipTorqueNm") or R.a_capacity(n, mu, W, inputs["innerRadiusM"], ro, "uw")
+        w1 = s["speedDrivingRadPerS"]
+        t = s["inertiaDrivenKgM2"] * (w1 - s["speedDrivenRadPerS"]) / M
+        return 1e-9 * M * w1 * t, 1e-9
+    return 1e-9 * ke0, 1e-9
+
+
+def with_tolerances(part):
+    values = {e["output"]: e["value"] for e in part["expected"] if "value" in e}
+    out = []
+    for e in part["expected"]:
+        v = e.get("value")
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            out.append(e)
+            continue
+        atol, rtol = tolerance_of(e, part["inputs"], values)
+        d = dict(e, atol=atol, rtol=rtol)
+        ordered = {k: d[k] for k in ORDER}
+        ordered.update({k: d[k] for k in d if k not in ORDER})
+        out.append(ordered)
+    part["expected"] = out
+
+
+for f in FX:
+    for part in [f] + f.get("variants", []):
+        with_tolerances(part)
 
 DOC = {
     "topicId": "F04",
@@ -434,23 +526,20 @@ DOC = {
     "generatedBy": "reference/make_fixtures.py",
     "referenceOutput": "reference/f04_reference_output.txt",
     "status": "draft; T0 BLOCKED; not approved",
-    "conventions": {"inputs": "SI; the model's keys of SSOT 2.2 (F04-F15 and F04-F16 use the inputs of the size entry); speedRevPerMin is in rev/min",
+    "conventions": {"inputs": "SI; the model's keys of SSOT 2.2 (F04-F15, F04-F16 and F04-F36 use the inputs of the size entry); speedRevPerMin is in rev/min",
                     "signs": "every output is a size; friction on the driving side acts against its rotation, on the driven side with it",
                     "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of times in s, and a queried output carries atTimeS",
                     "expected": "the outputs listed are checked; where the status is not valid the list is empty",
                     "source": "f04:Ln is line n of the reference output, where the value's %.15g string is printed (mm for a radius, MPa for a pressure, degrees for an angle)"},
-    "tolerance": {"rtol": 1e-9,
-                  "atol": {"N.m": "1e-9 * pairs * mu * springForceN * outerRadiusM", "N": "1e-9 * springForceN",
-                           "m": 1e-12, "Pa": "1e-9 * springForceN / outerRadiusM^2",
-                           "J": "1e-9 * the starting kinetic energy (or the engine's work)", "s": 1e-12,
-                           "rad/s": "1e-9 * speedDrivingRadPerS", "1": 1e-12},
-                  "exact": "counts, states, statuses and codes"},
+    "tolerance": {"rule": "each numeric expected entry carries its own atol and rtol, |actual - expected| <= "
+                          "atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
+                  "exact": "counts (atol and rtol 0), states, statuses and codes"},
     "fixtures": FX,
 }
 
 if __name__ == "__main__":
     ids = [f["id"] for f in FX]
-    assert ids == ["F04-F%d" % i for i in range(35)], ids
+    assert ids == ["F04-F%d" % i for i in range(37)], ids
     text = json.dumps(DOC, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     with open(os.path.join(HERE, "..", "draft", "fixtures.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)

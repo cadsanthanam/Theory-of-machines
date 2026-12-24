@@ -10,13 +10,13 @@ It does three things:
      decimals, too few for the 1e-9 relative fixture tolerance of the SSOT);
   2. computes the numbers the chapter output does not hold: the Experiment steps, the clutch states
      against a demanded torque, the new solved problems F04-P007 and F04-P008, the part added to
-     F04-P006, the eight assessment items F04-P101 to F04-P108 with the values of their common slips,
+     F04-P006, the nine assessment items F04-P101 to F04-P109 with the values of their common slips,
      and the boundary and property cases;
   3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
      as this script, by formatting this script's value with the chapter's format; and that F03's
      printed contract lines for one pair of faces (its entry onePair) hold the same torques;
   4. prints the intermediate steps of the lesson and the values of the common slips that the
-     manuscript draft/content.md quotes (section 10).
+     manuscript draft/content.md quotes (sections 10 and 11; section 11 was added by the audit repair).
 
 Routes (no route shares a formula with another for the same quantity):
   A  closed forms: pairs n = n1 + n2 - 1; capacity n mu W R_f / sin(beta) with R_f written here
@@ -427,10 +427,10 @@ if __name__ == "__main__":
     ri8, ro8, W8 = size("P008", 300.0, 2, 0.35, 0.15e6, 1.4)
 
     head("4. ASSESSMENT ITEMS (SSOT 3.5) and the values of the common slips")
-    P("  F04-P101: 4 discs on the engine shaft and 3 on the gearbox shaft, spring force 2 kN")
-    _, f101, R101, n101 = b_capacity(4, 3, 0.3, 2000.0, 0.05, 0.1, "uw")
-    P("    pairs %d (n1 + n2 - 1 = %d); force at every pair %s N; slips: 7 discs counted; force shared %s N"
-      % (n101, a_pairs(4, 3), F(f101[0]), F(2000.0 / 6)))
+    P("  F04-P101: 5 discs on the engine shaft and 4 on the gearbox shaft, spring force 2 kN")
+    _, f101, R101, n101 = b_capacity(5, 4, 0.3, 2000.0, 0.05, 0.1, "uw")
+    P("    pairs %d (n1 + n2 - 1 = %d); force at every pair %s N; slips: 9 discs counted; force shared %s N"
+      % (n101, a_pairs(5, 4), F(f101[0]), F(2000.0 / 8)))
     P("  F04-P102: 2 + 2 discs, W 1.5 kN, mu 0.25, friction radius 60 mm")
     P("    pairs %d; capacity %s N.m; slip with 4 pairs %s N.m; slip with 1 pair %s N.m"
       % (a_pairs(2, 2), F(3 * 0.25 * 1500 * 0.06), F(4 * 0.25 * 1500 * 0.06), F(0.25 * 1500 * 0.06)))
@@ -446,9 +446,9 @@ if __name__ == "__main__":
     c5 = a_capacity(1, 0.3, 500.0, 0.11, 0.13, "up")
     P("    slips: sin left out %s N.m; times sin %s N.m; cos used %s N.m"
       % (F(c5), F(c5 * math.sin(20 * DEG)), F(c5 / math.cos(20 * DEG))))
-    P("  F04-P106: a cone of half-angle 15 deg and W 300 N; a flat pair of the same radii needs W/sin(beta)")
+    P("  F04-P106: a cone of half-angle 18 deg and W 300 N; a flat pair of the same radii needs W/sin(beta)")
     P("    flat axial force %s N; gain %s; slip: W sin(beta) %s N"
-      % (F(300.0 / math.sin(15 * DEG)), F(1 / math.sin(15 * DEG)), F(300.0 * math.sin(15 * DEG))))
+      % (F(300.0 / math.sin(18 * DEG)), F(1 / math.sin(18 * DEG)), F(300.0 * math.sin(18 * DEG))))
     P("  F04-P107: slip, free rotors")
     q7 = slip("P107", 0.4, 200.0, 1.2, 40.0, 100.0)
     P("    slips: mean of the speeds %s rad/s; heat from the driver's energy only %s J"
@@ -611,5 +611,34 @@ if __name__ == "__main__":
     P("    P108: load acceleration %s rad/s2; work %s J; energy to the load %s J" % (F(150 / 2.0), F(150 * 150 * 2.0), F(0.5 * 2 * 150 ** 2)))
     P("  Fixtures")
     P("    P003 held: work by the engine so far at t = 1 s: %s J; from the meeting time on: %s J" % (F(120 * 150 * 1.0), F(120 * 150 * 1.875)))
+
+    head("11. AUDIT REPAIR, 24 DECEMBER 2026: ADDED CASES AND VALUES (lines above keep their numbers)")
+    first_new = len(ROWS)
+    P("  F04-P004 (c): the 1.5 kN spring, run in, 3000 rev/min, 40 N.m asked")
+    clutch("P004 (c)", 3, 2, 1500.0, 0.10, 0.060, 0.090, rpm=3000.0, demand=40.0)
+    P("    slip: rev/min not converted: 40 x 3000 = %s W" % F(40.0 * 3000.0))
+    P("  F04-P004 (b): the clutch with the spring found for 60 N.m")
+    clutch("P004 spring for 60 N.m", 3, 2, 2000.0, 0.10, 0.060, 0.090, demand=60.0, plimit=True)
+    P("  F04-P109 (assessment item): sizing within a pressure limit")
+    ri9, ro9, W9 = size("P109", 200.0, 2, 0.30, 0.12e6, 1.6)
+    den9 = 2 * 0.30 * math.pi * 1.2e5 * (1.6 ** 2 - 1.0)
+    P("    k^2 - 1 = %s; denominator %s; ri^3 = %s m3; ri = %s m; ro - ri = %s m"
+      % (F(1.6 ** 2 - 1.0), F(den9), F(200.0 / den9), F(ri9), F(ro9 - ri9)))
+    one9 = a_size(200.0, 1, 0.30, 1.2e5, 1.6)
+    rk = (200.0 / (2 * 0.30 * math.pi * 1.2e5 * (1.6 - 1.0))) ** (1.0 / 3.0)
+    P("    slips: one pair: ri %s mm, ro %s mm, W %s N; k - 1 used for k^2 - 1: ri %s mm, ro %s mm; "
+      "uniform-pressure force on the sized ring %s N"
+      % (F(one9[0] * 1e3), F(one9[1] * 1e3), F(one9[2]), F(rk * 1e3), F(1.6 * rk * 1e3),
+         F(1.2e5 * math.pi * (ro9 * ro9 - ri9 * ri9))))
+    w104 = a_axial_for(300.0, 2, 0.32, 0.09, 0.14, "up")
+    P("  F04-P104: the spring for new faces (%s N) after running in (uniform wear): capacity %s N.m"
+      % (F(w104), F(a_capacity(2, 0.32, w104, 0.09, 0.14, "uw"))))
+    P("  Recall question: discs 5 + 5 -> %d pairs" % a_pairs(5, 5))
+    P("  F04-P006 and P107, slip time worked with the mean of the two speeds: from the second rotor %s s and %s s"
+      % (F((0.5 * (120.0 + 30.0) - 30.0) / (90.0 / 2.4)), F((0.5 * (200.0 + 40.0) - 40.0) / (100.0 / 1.2))))
+    w_rest = 90.0 * 120.0 * (2.4 * 120.0 / 90.0)
+    P("  F04-P006 (b) slips, second rotor taken from rest: engine work %s J; heat %s J"
+      % (F(w_rest), F(w_rest - 0.5 * 2.4 * 120.0 ** 2)))
+    P("  largest disagreement between routes for the added cases: %.2e" % max(d for _, _, d in ROWS[first_new:]))
 
     P("end of output")
