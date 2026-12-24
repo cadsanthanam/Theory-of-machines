@@ -159,6 +159,18 @@ function clustered(f: (x: number) => number, a: number, b: number, halvings: num
   return sum;
 }
 
+/**
+ * dθ/ω for θ = θs − u², that is 2u/ω du. Near a stall ω² is the difference of two nearly equal energies, so it is taken instead from the
+ * mean net torque over [θs − u², θs]: ω² = 2u² (−mean)/I, and u cancels. The torque is read just before the stall where it steps there.
+ */
+function slownessBeforeStall(c: Curve, u: number): number {
+  const half = (u * u) / 2, mid = c.stall! - half;
+  const net = (angle: number) => netTorque(c.run, Math.min(angle, c.stall! - 2e-9)).net;
+  let mean = 0;
+  for (let j = 0; j < NODES.length; j++) mean += (WEIGHTS[j]! * (net(mid - half * NODES[j]!) + net(mid + half * NODES[j]!))) / 2;
+  return 2 / Math.sqrt(Math.max((-2 * mean) / c.inertia, Number.MIN_VALUE));
+}
+
 /** ∫dθ/ω from the reference angle forward to `to` (at most the stall angle). */
 function timeTo(c: Curve, to: number): number {
   if (to <= c.from) return 0;
@@ -171,8 +183,7 @@ function timeTo(c: Curve, to: number): number {
     const a = cuts[i]!, b = cuts[i + 1]!;
     if (c.stall !== null && a >= stallPieceStart - 1e-9) {
       // θ = θs − u² takes the square-root singularity out of the piece that ends at the stall.
-      const stall = c.stall;
-      time += clustered((u) => 2 * u * slowness(stall - u * u), Math.sqrt(Math.max(stall - b, 0)), Math.sqrt(stall - a), 10);
+      time += clustered((u) => slownessBeforeStall(c, u), Math.sqrt(Math.max(c.stall - b, 0)), Math.sqrt(c.stall - a), 10);
       continue;
     }
     const whole = b < to - 1e-9;
