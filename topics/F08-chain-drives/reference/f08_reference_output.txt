@@ -293,3 +293,53 @@ Driver counter-clockwise unless stated; speeds of the chain are sizes. psi from 
     chapter output line 259 prints 0.040592     yes
     chapter output line 259 prints 0.500000     yes
     66 of 66 cited chapter values print the same digits
+
+11. AUDIT REPAIR (SSOT revision 0.4); lines 1 to 295 are as before
+  Pitch-circle diameters marked in the lesson. The rows of section 8 that mark a diameter with the
+  length rule are replaced by the diameter rule below (atol 0.06 mm, rtol 0).
+    P101 driver      d 77.1592795263731 mm (closure walk 77.1592795263731); from the arc pitch z p / pi 76.8081755361487 mm, 0.351103990224416 mm less; length rule allows 0.204318559052746 mm, so it would reject the slip; diameter rule rejects the slip and accepts 77.2 mm (from a five-figure sine)
+    P101 driven      d 190.140727920129 mm (closure walk 190.14072792013); from the arc pitch z p / pi 189.999171063105 mm, 0.141556857024568 mm less; length rule allows 0.430281455840258 mm, so it would accept the slip; diameter rule rejects the slip and accepts 190.1 mm (from a five-figure sine)
+    P102 driven      d 227.577444040983 mm (closure walk 227.577444040983); from the arc pitch z p / pi 227.392624942545 mm, 0.184819098437885 mm less; length rule allows 0.505154888081967 mm, so it would accept the slip; diameter rule rejects the slip and accepts 227.6 mm (from a five-figure sine)
+    P003 driver      d 127.81609196335 mm (closure walk 127.81609196335); from the arc pitch z p / pi 127.339869967825 mm, 0.47622199552454 mm less; length rule allows 0.3056321839267 mm, so it would reject the slip; diameter rule rejects the slip and accepts 127.8 mm (from a five-figure sine)
+    P003 driven      d 345.811844172599 mm (closure walk 345.8118441726); from the arc pitch z p / pi 345.636789912669 mm, 0.175054259929539 mm less; length rule allows 0.741623688345197 mm, so it would accept the slip; diameter rule rejects the slip and accepts 345.8 mm (from a five-figure sine)
+    P004 drive A     d 45.0782122676296 mm (closure walk 45.0782122676296); from the arc pitch z p / pi 44.4678910998756 mm, 0.61032116775408 mm less; length rule allows 0.140156424535259 mm, so it would reject the slip; diameter rule rejects the slip and accepts 45.1 mm (from a five-figure sine)
+    P004 drive B     d 101.329867895605 mm (closure walk 101.329867895605); from the arc pitch z p / pi 101.063388863354 mm, 0.266479032251809 mm less; length rule allows 0.252659735791211 mm, so it would reject the slip; diameter rule rejects the slip and accepts 101.3 mm (from a five-figure sine)
+    P006 sprocket A  d 259.13834982941 mm (closure walk 259.138349829409); from the arc pitch z p / pi 258.722275490185 mm, 0.416074339224508 mm less; length rule allows 0.568276699658819 mm, so it would accept the slip; diameter rule rejects the slip and accepts 259.1 mm (from a five-figure sine)
+    P006 sprocket B  d 260.392209490537 mm (closure walk 260.392209490537); from the arc pitch z p / pi 258.722275490185 mm, 1.66993400035199 mm less; length rule allows 0.570784418981074 mm, so it would reject the slip; diameter rule rejects the slip and accepts 260.4 mm (from a five-figure sine)
+  Further slips named in the lesson's feedback:
+    P101 driven speed turned upside down, 720 x 47 / 19: 1781.05263157895 rev/min
+    P102 teeth, 15 x 300 / 900: 5
+    P003 links rounded down: 119
+    P006 least teeth, one too few: 31
+  Answer rule, further checks (|answer - expected| <= atol + rtol |expected|):
+    P101 driver diameter 77.2 mm, diameter rule  answer 77.2               expected 77.1592795263731   diameter -> accept (intended accept)
+    P101 driven diameter 190.1 mm                answer 190.1              expected 190.140727920129   diameter -> accept (intended accept)
+    P101 driver diameter from the arc            answer 76.8081755361487   expected 77.1592795263731   diameter -> reject (intended reject)
+    P101 driven diameter from the arc            answer 189.999171063105   expected 190.140727920129   diameter -> reject (intended reject)
+    P102 diameter 227.6 mm, diameter rule        answer 227.6              expected 227.577444040983   diameter -> accept (intended accept)
+    P102 diameter from the arc                   answer 227.392624942545   expected 227.577444040983   diameter -> reject (intended reject)
+    P102 diameter as 3 x driver, diameter rule   answer 229.063598168439   expected 227.577444040983   diameter -> reject (intended reject)
+    P003 driver diameter 127.8 mm                answer 127.8              expected 127.81609196335    diameter -> accept (intended accept)
+    P003 driver diameter from the arc            answer 127.339869967825   expected 127.81609196335    diameter -> reject (intended reject)
+    P003 driven diameter 345.8 mm                answer 345.8              expected 345.811844172599   diameter -> accept (intended accept)
+    P003 driven diameter from the arc            answer 345.636789912669   expected 345.811844172599   diameter -> reject (intended reject)
+    P004 drive A diameter 45.1 mm                answer 45.1               expected 45.0782122676296   diameter -> accept (intended accept)
+    P004 drive B diameter 101.3 mm               answer 101.3              expected 101.329867895605   diameter -> accept (intended accept)
+    P006 sprocket A diameter 259.1 mm            answer 259.1              expected 259.13834982941    diameter -> accept (intended accept)
+    P006 sprocket B diameter 260.4 mm            answer 260.4              expected 260.392209490537   diameter -> accept (intended accept)
+    P006 sprocket A diameter from the arc        answer 258.722275490185   expected 259.13834982941    diameter -> reject (intended reject)
+    P101 driven speed upside down                answer 1781.05263157895   expected 291.063829787234   shaft -> reject (intended reject)
+    P102 teeth 5                                 answer 5                  expected 45                 count -> reject (intended reject)
+    P003 links rounded down to 119               answer 119                expected 120                count -> reject (intended reject)
+    P006 teeth 31                                answer 31                 expected 32                 count -> reject (intended reject)
+    20 of 20 behave as intended
+  P003 sprockets, can a chain be too short (21 and 57 teeth, pitch 19.05 mm):
+    R1 63.908045981675 mm, R2 172.905922086299 mm, R1 + R2 236.813968067974 mm; (z1 + z2)/2 39, 2C/p 24.8623588522808, last part 2.64078430330483; pitches needed 66.5031431555856
+    exact belt on the pitch circles at touching 66.5993263843194 pitches (comparison); smallest even number of links above 66.5031431555856: 68
+    60 links: state infeasible f08.chain-too-short; centres none mm
+    68 links: state valid -; centres 252.647950839792 mm
+  Rounding to the nearest even number instead of up (preset, 500 mm wanted):
+    pitches 90.846794455018; nearest even number 90; next even number up 92; centres for 90 links 493.239986044974 mm (bisection 493.239986044974), 6.76001395502595 mm closer than wanted
+  Ripple rate as a worked step (P001 d): 17 x 300 / 60 = 85 a second
+  A chain the model allows and no belt on the pitch circles fits (7 and 12 teeth, pitch 15.875 mm):
+    short formula at touching 15.873788972039 pitches; belt at touching 16.0559374376234 pitches; 16 links: state valid; centres 49.997771271086 mm, pitch circles touch at 48.9622161479427 mm

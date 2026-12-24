@@ -212,3 +212,21 @@ SI unless a unit is printed. Full precision is %.15g.
     F08-F30: pitchRadiusM [0.0863947845340599 0.192239353668876]; pitchDiameterM [0.17278956906812 0.384478707337752]; speedRatio 0.447368421052632; toothRatio 2.23529411764706; pitchDiameterRatio 2.22512683729292; drivenSpeedRadS 14.0544934502701
     F08-F30: chainSpeedMaxMPerS 2.71417220400676; chainSpeedMinMPerS 2.66795826444841; chainSpeedMeanMPerS 2.69875; rippleShare 0.0170269003160982; strandRiseM 0.00147103538409222; rippleRateHz 85
     F08-F30: toothPeriodS 0.0117647058823529
+
+6. AUDIT REPAIR (SSOT revision 0.4): new fixture values, second evaluation
+    F08-F6: touchingCentreDistanceM 0.139317069101468
+    F08-F7: touchingCentreDistanceM 0.139317069101468
+    F08-F8: touchingCentreDistanceM 0.139317069101468
+    F08-F9: touchingCentreDistanceM 0.236813968067974
+    F08-F9: linksChosen 68; chainLengthM 1.2954; centreDistanceForLinksM 0.252647950839792; touchingPitches 66.5031431555856
+    F08-F11: leastTeethBound 15.6817087689755
+    F08-F12: leastTeethBound 31.4028272825127
+    F08-F16: leastTeethBound 18.1152727846255
+    F08-F16: teeth 18; rippleShare 0.0151922469877919
+    F08-F17: touchingCentreDistanceM 0.121572790705519
+    F08-F19: touchingCentreDistanceM 0.192312818109233
+    F08-F25: touchingCentreDistanceM 0.0863947845340599
+    F08-F26: touchingCentreDistanceM 0.139317069101468
+    F08-F27: touchingCentreDistanceM 0.139317069101468
+    F08-F28: touchingCentreDistanceM 0.139317069101468
+    F08-F29: touchingCentreDistanceM 0.139317069101468

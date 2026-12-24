@@ -9,6 +9,8 @@ f08_extra_output.txt, which is a second evaluation written another way (required
 lines of f08_reference_output.txt that SSOT 5.1 cites for the fixture (added when the same number is
 there, in SI or in mm, percent or rev/min). f08:Ln is line n of f08_reference_output.txt, f08x:Ln of
 f08_extra_output.txt. A value printed on no required line stops the run. Zeros are not looked up.
+Every expected number of a case has its unit under "units"; every answer-rule entry has its unit under
+"unit" (the unit printed beside the box).
 Rule cases (invalid inputs and queries with no answer) carry their expected status and code, by SSOT
 2.6.
 
@@ -41,6 +43,19 @@ RPM = R.RPM
 TWO_PI = R.TWO_PI
 W = 300.0 * RPM
 P0 = 0.015875
+UNITS = {"pitchRadiusM": "m", "pitchDiameterM": "m", "speedRatio": "1", "toothRatio": "1",
+         "pitchDiameterRatio": "1", "drivenSpeedRadS": "rad/s", "chainSpeedMaxMPerS": "m/s",
+         "chainSpeedMinMPerS": "m/s", "chainSpeedMeanMPerS": "m/s", "rippleShare": "1", "strandRiseM": "m",
+         "rippleRateHz": "1/s", "toothPeriodS": "s", "leastDriverTeeth": "teeth", "leastTeethBound": "teeth",
+         "pitchesShortFormula": "pitches", "linksChosen": "links", "chainLengthM": "m",
+         "centreDistanceForLinksM": "m", "touchingPitches": "pitches", "touchingCentreDistanceM": "m",
+         "psiRad": "rad", "teethTurned": "teeth", "strandDisplacementM": "m", "chainSpeedMPerS": "m/s",
+         "carryingPinHeightM": "m", "pinPositionsM": "m", "drivenPinOffsetsM": "m", "radiusOverThin": "1",
+         "meanPerUnitSpeed": "m/rad"}
+
+
+def units(expected):
+    return {k: UNITS[k] for k in expected if k in UNITS}
 
 
 # ------------------------------------------------------------------------------------ sources
@@ -89,6 +104,12 @@ class Source:
         if not found or (self.own and not any(same(float(t), v) for k in self.own for t in TOKEN.findall(TEXT["f08x"][k - 1]))):
             sys.exit("%s: value %r of %s is not on the required output lines" % (self.fid, v, key))
 
+    def state(self, line_number, words):
+        """A line of the main output that states a named state, for a case that has no number."""
+        if words not in TEXT["f08"][line_number - 1]:
+            sys.exit("%s: f08:L%d does not hold %r" % (self.fid, line_number, words))
+        self.used["f08"].add(line_number)
+
     def text(self):
         parts = ["%s:L%d" % (tag, k) for tag in ("f08", "f08x") for k in sorted(self.used[tag])]
         return ", ".join(parts) if parts else "by rule (SSOT 2.6)"
@@ -112,6 +133,8 @@ def tolerances(inp, expected):
             out[key] = tol(speed)
         elif key == "drivenSpeedRadS":
             out[key] = tol(w)
+        elif key == "leastTeethBound":
+            out[key] = tol(1.0)
         elif key in ("speedRatio", "toothRatio", "pitchDiameterRatio", "rippleShare", "pitchesShortFormula",
                      "touchingPitches", "radiusOverThin", "meanPerUnitSpeed", "psiRad"):
             out[key] = tol(1.0)
@@ -152,10 +175,14 @@ def case(src, inp, expected, query=None, **extra):
             src.find(key, v)
     if "leastDriverTeeth" in expected:
         src.find("leastDriverTeeth", float(expected["leastDriverTeeth"]))
+    unnamed = [k for k in expected if k not in UNITS and k not in ("status", "code", "diagnostics", "validOutputs", "absent")]
+    if unnamed:
+        sys.exit("%s: no unit for %s" % (src.fid, unnamed))
     out = {"inputs": inp}
     if query is not None:
         out["query"] = query
     out["expected"] = {k: clean(v) for k, v in expected.items()}
+    out["units"] = units(out["expected"])
     out["tolerance"] = tolerances(inp, out["expected"])
     out.update(extra)
     return out
@@ -174,7 +201,7 @@ def drive(inp):
     if w:
         out["toothPeriodS"] = a["tooth_time"]
     if "rippleTargetShare" in inp:
-        out["leastDriverTeeth"] = R.a_least_teeth(inp["rippleTargetShare"])[0]
+        out["leastDriverTeeth"], out["leastTeethBound"] = R.a_least_teeth(inp["rippleTargetShare"])
     return out
 
 
@@ -192,7 +219,8 @@ def lengths(inp):
     out["linksChosen"] = K
     out["chainLengthM"] = K * p
     out["centreDistanceForLinksM"] = R.a_C_for_K(p, z1, z2, K)
-    out["touchingPitches"] = R.a_K(p, z1, z2, R.a_radius(p, z1) + R.a_radius(p, z2))
+    out["touchingCentreDistanceM"] = R.a_radius(p, z1) + R.a_radius(p, z2)
+    out["touchingPitches"] = R.a_K(p, z1, z2, out["touchingCentreDistanceM"])
     out["diagnostics"] = [code] if code else []
     return out
 
@@ -281,6 +309,7 @@ def build():
     for v in numbers(pins):
         s.find("drivenPinOffsetsM", v)
     f1["expected"]["drivenPinOffsetsM"] = clean(pins)
+    f1["units"]["drivenPinOffsetsM"] = UNITS["drivenPinOffsetsM"]
     f1["tolerance"]["drivenPinOffsetsM"] = tol(P0)
     add("F08-F1", "Preset drive, ordinary nominal case", s, f1)
 
@@ -303,7 +332,7 @@ def build():
         value = R.a_radius(1.0, z) / (z / TWO_PI)
         s.find("radiusOverThin", value)
         limit.append({"inputs": {"equation": "(1)", "pitchM": 1.0, "teeth": z}, "expected": {"radiusOverThin": value},
-                      "tolerance": {"radiusOverThin": tol(1.0)}})
+                      "units": units(["radiusOverThin"]), "tolerance": {"radiusOverThin": tol(1.0)}})
     add("F08-F5", "Large-z limit of equation (1); not a model run", s, *limit)
 
     s = Source("F08-F6", "63-65, 72")
@@ -314,18 +343,21 @@ def build():
     s = Source("F08-F8", "72")
     add("F08-F8", "Given links: 92", s, chain(s, mode="given-links", K=92))
 
-    s = Source("F08-F9", "79-88")
-    add("F08-F9", "Practice P003: clockwise driver, with its chain", s,
-        run(s, p=0.01905, z1=21, z2=57, w=-480.0 * RPM, mode="given-centres", C=0.76))
+    s = Source("F08-F9", "79-88, 337-340")
+    s.state(339, "60 links: state infeasible f08.chain-too-short")
+    add("F08-F9", "Practice P003: clockwise driver, with its chain; 60 and 68 links on the same sprockets", s,
+        run(s, p=0.01905, z1=21, z2=57, w=-480.0 * RPM, mode="given-centres", C=0.76),
+        chain(s, p=0.01905, z1=21, z2=57, w=-480.0 * RPM, mode="given-links", K=60),
+        chain(s, p=0.01905, z1=21, z2=57, w=-480.0 * RPM, mode="given-links", K=68))
     s = Source("F08-F10", "89-101")
     add("F08-F10", "Practice P004: 11 and 25 teeth at the same ratio", s,
         run(s, p=0.0127, z1=11, z2=33, w=600.0 * RPM), run(s, p=0.0127, z1=25, z2=75, w=600.0 * RPM))
     s = Source("F08-F11", "102-109")
     add("F08-F11", "Worked P005: least teeth for 2 %, then 16 driving 40", s,
-        run(s, r=0.02, keys=["leastDriverTeeth"]), run(s, p=0.0127, z1=16, z2=40, w=200.0 * RPM))
+        run(s, r=0.02, keys=["leastDriverTeeth", "leastTeethBound"]), run(s, p=0.0127, z1=16, z2=40, w=200.0 * RPM))
     s = Source("F08-F12", "110-120")
     add("F08-F12", "Practice P006: least teeth for 0.5 %; size against teeth", s,
-        run(s, r=0.005, keys=["leastDriverTeeth"]),
+        run(s, r=0.005, keys=["leastDriverTeeth", "leastTeethBound"]),
         run(s, p=0.0254, z1=32, keys=["pitchDiameterM", "rippleShare"]),
         run(s, p=0.0508, z1=16, keys=["pitchDiameterM", "rippleShare"]))
     s = Source("F08-F13", "123-129")
@@ -335,7 +367,8 @@ def build():
     s = Source("F08-F15", "133-138")
     add("F08-F15", "Assessment P103", s, run(s, p=0.01905, z1=13, w=400.0 * RPM))
     s = Source("F08-F16", "140-141")
-    add("F08-F16", "Assessment P105", s, run(s, r=0.015, keys=["leastDriverTeeth"]))
+    add("F08-F16", "Assessment P105, and the ripple with one tooth too few", s,
+        run(s, r=0.015, keys=["leastDriverTeeth", "leastTeethBound"]), run(s, z1=18, keys=["rippleShare"]))
     s = Source("F08-F17", "142-146")
     add("F08-F17", "Assessment P106", s, chain(s, p=0.0127, z1=15, z2=45, mode="given-centres", C=0.45))
     s = Source("F08-F18", "147-152")
@@ -365,6 +398,7 @@ def build():
     add("F08-F25", "Equal sprockets", s, run(s, z2=17, mode="given-centres", C=0.5))
 
     s = Source("F08-F26", "173")
+    s.state(173, "infeasible f08.sprockets-overlap")
     add("F08-F26", "Sprockets overlap on both sides of the boundary", s,
         chain(s, mode="given-centres", C=0.139317069101468), chain(s, mode="given-centres", C=0.14))
     s = Source("F08-F27", "174")
@@ -380,7 +414,8 @@ def build():
     unit = R.a_speeds(P0, 17, 1.0)["vmean"]
     s.find("meanPerUnitSpeed", unit)
     add("F08-F30", "Invariants: mean over a tooth; speed doubled; pitch doubled", s,
-        {"inputs": inputs(w=1.0), "expected": {"meanPerUnitSpeed": unit}, "tolerance": {"meanPerUnitSpeed": tol(unit)}},
+        {"inputs": inputs(w=1.0), "expected": {"meanPerUnitSpeed": unit}, "units": units(["meanPerUnitSpeed"]),
+         "tolerance": {"meanPerUnitSpeed": tol(unit)}},
         run(s, w=2 * W), run(s, p=2 * P0),
         property="the time average of the chain speed over one tooth equals chainSpeedMeanMPerS")
 
@@ -413,18 +448,26 @@ def build():
         bad(inputs(), "f08.angle-outside-turn", "unsupported", {"chiRad": TWO_PI + 0.01}),
         bad(inputs(z1=6), "f08.no-drive", "unsupported", {"chiRad": 0.0}),
         answerRule=answer_cases())
-    fixtures[-1]["source"] = "by rule (SSOT 2.2, 2.6, 2.8); answerRule: f08:L184-L205, f08x:L58"
+    fixtures[-1]["source"] = "by rule (SSOT 2.2, 2.6, 2.8); answerRule: f08:L184-L205, f08:L315-L334, f08x:L58"
     return fixtures
 
 
 def answer_cases():
-    """The 22 checks of f08_reference.py section 8, computed again and matched to its lines, plus the 1.03 mm slip."""
+    """The checks of f08_reference.py sections 8 and 11, computed again and matched to their lines, plus the
+    1.03 mm slip. The three rows of section 8 that mark a diameter with the length rule are left out:
+    section 11 marks pitch-circle diameters with the diameter rule."""
     rules = {"length": (0.05, 0.002), "speed": (0.0005, 0.001), "shaft": (0.05, 0.002), "ripple": (0.005, 0.002),
-             "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0), "rise": (0.005, 0.002)}
+             "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0), "rise": (0.005, 0.002),
+             "diameter": (0.06, 0.0)}
+    unit_of = {"length": "mm", "speed": "m/s", "shaft": "rev/min", "ripple": "%", "ratio": "1", "rate": "1/s",
+               "rise": "mm", "diameter": "mm"}
+    D = lambda p, z: 2e3 * R.a_radius(p, z)
+    arc = lambda p, z: 1e3 * z * p / math.pi
     pre = R.a_speeds(P0, 17, W)
     R2 = R.a_radius(P0, 38)
     n101 = 720 * 19 / 47
     d102 = 2e3 * R.a_radius(P0, 45)
+    K119 = R.a_K(0.01905, 21, 57, 0.760)
     q3 = R.a_speeds(0.01905, 13, 400 * RPM)
     q7 = R.a_speeds(0.0254, 11, 150 * RPM)
     K106 = R.a_K(0.0127, 15, 45, 0.450)
@@ -434,11 +477,8 @@ def answer_cases():
     checks = [
         ("P101 driven speed 291.1", "shaft", 291.1, n101, True),
         ("P101 driven speed from diameters", "shaft", 720 * R.a_radius(0.0127, 19) / R.a_radius(0.0127, 47), n101, False),
-        ("P101 driver diameter 77.2 mm", "length", 77.2, 2e3 * R.a_radius(0.0127, 19), True),
         ("P102 teeth 45", "count", 45, 45, True),
         ("P102 teeth 44", "count", 44, 45, False),
-        ("P102 diameter 227.6 mm", "length", 227.6, d102, True),
-        ("P102 diameter as 3 x the driver's", "length", 6e3 * R.a_radius(P0, 15), d102, False),
         ("P103 greatest 1.667", "speed", 1.667, q3["vmax"], True),
         ("P103 least 1.619", "speed", 1.619, q3["vmin"], True),
         ("P103 mean 1.651", "speed", 1.651, q3["vmean"], True),
@@ -455,16 +495,39 @@ def answer_cases():
         ("F08 preset ripple 1.70 %", "ripple", 1.70, 100 * pre["ripple"], True),
         ("F08 preset ratio of teeth vs of diameters", "ratio", R2 / pre["R"], 38 / 17, False),
         ("P107 pitch used as the radius", "rise", 25.4 * pre_ripple(11), 1e3 * q7["rise"], False),
+        ("P101 driver diameter 77.2 mm, diameter rule", "diameter", 77.2, D(0.0127, 19), True),
+        ("P101 driven diameter 190.1 mm", "diameter", 190.1, D(0.0127, 47), True),
+        ("P101 driver diameter from the arc", "diameter", arc(0.0127, 19), D(0.0127, 19), False),
+        ("P101 driven diameter from the arc", "diameter", arc(0.0127, 47), D(0.0127, 47), False),
+        ("P102 diameter 227.6 mm, diameter rule", "diameter", 227.6, d102, True),
+        ("P102 diameter from the arc", "diameter", arc(P0, 45), d102, False),
+        ("P102 diameter as 3 x driver, diameter rule", "diameter", 3 * D(P0, 15), d102, False),
+        ("P003 driver diameter 127.8 mm", "diameter", 127.8, D(0.01905, 21), True),
+        ("P003 driver diameter from the arc", "diameter", arc(0.01905, 21), D(0.01905, 21), False),
+        ("P003 driven diameter 345.8 mm", "diameter", 345.8, D(0.01905, 57), True),
+        ("P003 driven diameter from the arc", "diameter", arc(0.01905, 57), D(0.01905, 57), False),
+        ("P004 drive A diameter 45.1 mm", "diameter", 45.1, D(0.0127, 11), True),
+        ("P004 drive B diameter 101.3 mm", "diameter", 101.3, D(0.0127, 25), True),
+        ("P006 sprocket A diameter 259.1 mm", "diameter", 259.1, D(0.0254, 32), True),
+        ("P006 sprocket B diameter 260.4 mm", "diameter", 260.4, D(0.0508, 16), True),
+        ("P006 sprocket A diameter from the arc", "diameter", arc(0.0254, 32), D(0.0254, 32), False),
+        ("P101 driven speed upside down", "shaft", 720 * 47 / 19, n101, False),
+        ("P102 teeth 5", "count", 15 * 300 / 900, 45, False),
+        ("P003 links rounded down to 119", "count", math.floor(K119), R.even_up(K119), False),
+        ("P006 teeth 31", "count", 31, R.a_least_teeth(0.005)[0], False),
     ]
+    printed = TEXT["f08"][183:205] + TEXT["f08"][314:334]
     out = []
     for name, kind, answer, expected, want in checks:
         atol, rtol = rules[kind]
         if R.accept(answer, expected, atol, rtol) != want:
             sys.exit("answer rule: %s does not behave as intended" % name)
         if name != "P107 pitch used as the radius" and not any(
-                line.startswith("    %s " % name) and "%.15g" % answer in line for line in TEXT["f08"][183:205]):
-            sys.exit("answer rule: %s is not on f08:L184-L205" % name)
-        out.append({"name": name, "answer": answer, "expected": expected, "atol": atol, "rtol": rtol, "accept": want})
+                line.startswith("    %s " % name) and "%.15g" % answer in line for line in printed):
+            sys.exit("answer rule: %s is not on f08:L184-L205 or L315-L334" % name)
+        unit = unit_of.get(kind) or ("links" if "links" in name else "teeth")
+        out.append({"name": name, "quantity": kind, "unit": unit, "answer": answer, "expected": expected,
+                    "atol": atol, "rtol": rtol, "accept": want})
     return out
 
 
@@ -476,12 +539,12 @@ def main():
     document = {
         "topic": "F08",
         "title": "Chain drives",
-        "ssotRevision": "0.3",
+        "ssotRevision": "0.4",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f08-chain-drive",
         "modelVersion": "0.1.0",
         "conventionId": "F-xy-ccw-v1",
-        "units": "SI (m, m/s, rad, rad/s, s, 1/s); shares are fractions; pairs are [driver, driven]; answerRule values are in the unit printed to the learner",
+        "units": "SI (m, m/s, rad, rad/s, s, 1/s); shares are fractions; pairs are [driver, driven]; each case names the unit of every expected number under units. answerRule entries are NOT in SI: answer, expected and atol are in the unit printed beside the learner's box, named in each entry's unit (ripple in percent)",
         "generator": "reference/make_fixtures.py, from reference/f08_reference.py; values computed, never typed",
         "sourceKey": "f08:Ln is line n of reference/f08_reference_output.txt; f08x:Ln of reference/f08_extra_output.txt",
         "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for answerRule the learner rule of 3.6); 'exact' for states, statuses, codes, whole numbers and values that are zero by rule",

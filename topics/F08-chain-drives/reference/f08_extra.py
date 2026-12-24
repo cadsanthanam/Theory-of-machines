@@ -352,6 +352,29 @@ def main():
     run("F08-F30", om=2 * w)
     run("F08-F30", p=0.03175)
 
+    # Appended for SSOT revision 0.4 (audit repair). Nothing above changed, so every earlier output line
+    # keeps its number and its text.
+    head("6. AUDIT REPAIR (SSOT revision 0.4): new fixture values, second evaluation")
+
+    def touching(fid, p, z1, z2):
+        line(fid, ("touchingCentreDistanceM", radius(p, z1) + radius(p, z2)))
+
+    touching("F08-F6", 0.015875, 17, 38)
+    touching("F08-F7", 0.015875, 17, 38)
+    touching("F08-F8", 0.015875, 17, 38)
+    touching("F08-F9", 0.01905, 21, 57)
+    length("F08-F9", 0.01905, 21, 57, K=68)
+    for r, fid in ((0.02, "F08-F11"), (0.005, "F08-F12"), (0.015, "F08-F16")):
+        line(fid, ("leastTeethBound", PI / (2.0 * math.asin(math.sqrt(r / 2.0)))))
+    line("F08-F16", ("teeth", 18), ("rippleShare", ripple(18)))
+    touching("F08-F17", 0.0127, 15, 45)
+    touching("F08-F19", 0.015875, 19, 57)
+    touching("F08-F25", 0.015875, 17, 17)
+    touching("F08-F26", 0.015875, 17, 38)
+    touching("F08-F27", 0.015875, 17, 38)
+    touching("F08-F28", 0.015875, 17, 38)
+    touching("F08-F29", 0.015875, 17, 38)
+
 
 if __name__ == "__main__":
     main()
