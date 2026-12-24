@@ -379,4 +379,34 @@ Signs: up the slope positive; theta from the up-slope direction, positive away f
     chapter output line 33 prints 49.050       yes
     chapter output line 33 prints 0.57735      yes
     53 of 53 cited values print the same digits in the chapter output
+====================================================================================================
+9. PER UNIT WEIGHT (SSOT 2.7, the candidate entry offered to F02; fixture F01-F41)
+    every force of sections 1 to 6 is W times a function of alpha, mu_s and theta; here W = 1
+  [F02 preset thread: lead angle atan(6 mm / (pi x 27 mm))] alpha=4.04610807170111 deg (0.0706179077427033 rad), mu_s=0.15, phi=8.53076560994813 deg
+    horizontal start up F_hu/W=0.223102723682487 (route B 0.223102723682487); horizontal limit down F_hd/W=-0.0784322774269056 (route B -0.0784322774269056)
+    along the line theta=-alpha: F_u/W=0.223102723682487 (valid), F_d/W=-0.0784322774269056 (valid); least F_min/W=0.217749313965468 (valid)
+    no push: held
+  [preset crate: 20 deg, mu_s 0.30] alpha=20 deg (0.349065850398866 rad), mu_s=0.3, phi=16.6992442339936 deg
+    horizontal start up F_hu/W=0.745356509251426 (route B 0.745356509251426); horizontal limit down F_hd/W=0.0576728716812172 (route B 0.0576728716812172)
+    along the line theta=-alpha: F_u/W=0.745356509251426 (valid), F_d/W=0.0576728716812172 (valid); least F_min/W=0.597614571017559 (valid)
+    no push: sliding-down
+    F02 preset, times W d_m/2 = 108 N.m: raise 24.0950941577086 N.m; limit down (signed) -8.4706859621058 N.m
+    preset crate, W times the ratios minus section 1: 0 N, 0 N
+  [level, mu_s 0.15] no push: held (no friction needed); F_hu/W=0.15; F_hd/W=-0.15
+  [at the friction angle atan 0.15] no push: impending-down; F_hu/W=0.30690537084399; F_hd/W=0
+  [30 deg, mu_s 0.15] no push: sliding-down; F_hu/W=0.796312997729362; F_hd/W=0.393290327704174
+  [60 deg, mu_s 1.5] no push: sliding-down; F_hu/W singular; F_hd/W=0.0644930218088953
+====================================================================================================
+10. INTERMEDIATE AND SLIP VALUES READ IN draft/content.md (SSOT 3.2 to 3.5)
+    P001: alpha+phi_s=36.6992442339936 deg; sin(alpha+phi_s)=0.597614571017559; cos(phi_s)=0.957826285221151; net force down the slope W sin - mu_k N=42.0248581418948 N
+    A003 friction at its limit mu_s N_u: 0 deg 110.620615318917 N; 10 deg 98.3202754443749 N; 16 deg 91.2277559006892 N; 17 deg 90.0516353818083 N; 18 deg 88.8752993177035 N; 25 deg 80.5741485849787 N; 30 deg 74.4754581238339 N; 40 deg 61.3840683230806 N; 50 deg 46.1409211309187 N
+    P002: F_u sin 25 deg=111.217569839656 N; alpha+phi=26.0362434679265 deg; tan(alpha+phi)=0.488515875367348; rope minus least 4.80333699505746 N; horizontal minus least 29.1805914073099 N
+    P004: alpha+phi=56.8014094863518 deg, alpha-phi=13.1985905136482 deg; tan(alpha+phi)=1.5282422301004, tan(alpha-phi)=0.234521929144676; slips W(tan alpha + mu)=269.825898745931 N, W(tan alpha - mu)=73.6258987459313 N
+    P005: W sin + 20=45.5523293436888 N; net force with 90 N=20.9733323995873 N; slips a with mu_s N=0.915173957119997, with no friction=4.29651137708741, with friction added=7.19480059420234 m/s2
+    P006: W sin=59.6221018019405 N; F_u sin 30 deg=58.6286845486309 N; alpha+phi=18.5307656099481 deg; 30 deg - phi=21.4692343900519 deg; slip with N = W cos alpha: 127.412155139178 N
+    P007: 0.62 read as an angle in radians=35.523383298111 deg; mu_s W=15.2055 N
+    P102: W sin(alpha)=16.3834574450189 N
+    P103: W=490.5 N; mu_s W cos(alpha)=84.9570921112534 N
+    P104: alpha+phi=41.6992442339936 deg, alpha-phi=8.30075576600638 deg
+    P105: W=441.45 N; alpha+phi_s=34.7988763545249 deg; sin(alpha+phi_s)=0.570697463760388
 end of output
