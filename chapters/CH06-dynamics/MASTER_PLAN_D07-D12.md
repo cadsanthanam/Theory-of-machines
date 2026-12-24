@@ -1,8 +1,8 @@
 # Dynamics and vibrations, balancing and machine-dynamics part: plan for D07 to D12
 
-Draft 1.1 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
+Draft 1.2 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
 
-This document plans six topics, D07 to D12, one topic at a time: rotating mass balance in one plane and in two planes, reciprocating mass balance, dynamic link forces, governors, and gyroscopic effects. For each it says what the topic teaches, what the learner does in the Experiment tab, which numbers appear, how each number was checked, and the order of the document work. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation. The master `SSOT.md` (revision 0.11) and the gates in `docs/STATUS.md` prevail. Baseline read: local branch `integration/wave1-2026-12-22` at `a94e728` (22 December 2026), which is local `development` plus that day's wave 1 and wave 2 integration merges. None of it is pushed. Draft 1.1 also reads the six topic specifications on the local branches `claude/phase-b-balancing` (`e504a1d`: D07 to D09), `claude/phase-b-engine` (`36ac4c0`: D10) and `claude/phase-b-governors` (`8260b3e`: D11, D12); section 13 lists what changed and what did not.
+This document plans six topics, D07 to D12, one topic at a time: rotating mass balance in one plane and in two planes, reciprocating mass balance, dynamic link forces, governors, and gyroscopic effects. For each it says what the topic teaches, what the learner does in the Experiment tab, which numbers appear, how each number was checked, and the order of the document work. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation. The master `SSOT.md` (revision 0.11) and the gates in `docs/STATUS.md` prevail. Baseline read: local branch `integration/wave1-2026-12-22` at `a94e728` (22 December 2026), which is local `development` plus that day's wave 1 and wave 2 integration merges. None of it is pushed. Draft 1.2 is compared with the six topic specifications as they stand after their audit, on the local branches `claude/phase-b-balancing` (`29300b2`: D07 to D09), `claude/phase-b-engine` (`2387af0`: D10) and `claude/phase-b-governors` (`485fe6d`: D11, D12); where the two differ, the specification is the topic authority. Section 13 lists what changed and what did not.
 
 ## 0. How to read this plan
 
@@ -44,7 +44,7 @@ Every formula in this plan is `[Memory]`. It was written from recall and then ch
 | 1 | D07 | Rotating mass balance: one plane | "Where, and how heavy, must the balance mass be?" | Add every m r as an arrow; the balance mass closes the polygon | "Put the balance mass opposite the heaviest mass" |
 | 2 | D08 | Rotating mass balance: two planes | "The shaft does not roll on knife edges. Why does it still shake when it spins?" | Forces can cancel while their couples do not; two correction planes fix both | "Balanced at rest means balanced when running" |
 | 3 | D09 | Reciprocating mass balance | "Why can a rotating counterweight never fully balance a piston?" | The piston's force acts along one line; a rotating mass makes a force in every direction | "A counterweight removes the shaking" |
-| 4 | D10 | Dynamic link forces | "How much harder must the pins work when the linkage runs fast?" | Each moving link needs a force m a_G and a couple I α; these grow with the square of the speed | "Pin forces are the same as when the linkage is still" |
+| 4 | D10 | Dynamic link forces | "How much harder must the pins work when the linkage runs fast?" | Each moving link needs a force m a_G and a couple I α; at a given crank angle these grow with the square of the speed | "Pin forces are the same as when the linkage is still" |
 | 5 | D11 | Governors | "The load drops and the engine speeds up. What brings the speed back?" | A governor finds a new balance of ball force against weight or spring at a new mean speed | "A governor smooths the speed within a cycle, like a flywheel" |
 | 6 | D12 | Gyroscopic effects | "Why does the bow rise when the ship turns to port?" | Turning a spin axis needs a couple about a third axis, Ω × H; the frame feels the opposite | "The couple acts about the spin axis or about the turn axis" |
 
@@ -73,7 +73,7 @@ Every formula in this plan is `[Memory]`. It was written from recall and then ch
 | HY-01 | **The six candidate hand-checks in the starters (section 5 of each) are all correct.** Details in the table below | `[Derived]` output block "STARTER HAND-CHECKS" | Kept as proposed fixtures D07-F0 to D12-F0. The starters are not edited by this plan; recording the run in each starter is build item YB-6 |
 | HY-02 | The starters cite master v0.9 and its approval commit. The master is now revision 0.11 | Starter headers; master section 10 | Each topic SSOT rewrite is made against the current master |
 | HY-03 | Every starter's section 3 asks for "prediction, exact preset and action", the master's default pattern. Chapters 1 and 2 replaced it with one mode and an optional, unmarked guess; both other parts of this family propose the same (V part VN1; D part DR7). Only a chapter SSOT can make that replacement (master P2) | Starter section 3 | Rule YN1; decision YD-7 |
-| HY-04 | The D01 to D06 part hands D09 the inertia force of the reciprocating parts, F_I = −m_R a (its E2, owned by D01), and says D09 "should consume D01's inertia force and not restate it". The D09 starter's proposed prerequisites are M04, K06 and D07, with no D01 edge | `MASTER_PLAN.md` section 9; D09 starter section 1 | Decision YD-2. Until it is decided, D09 is planned to compute m a from K06's exact acceleration, which is the same number (`[Derived]`: +411.429 N and −228.571 N at the two stops, as D01's +411.43 N and −228.57 N) |
+| HY-04 | The D01 to D06 part hands D09 the inertia force of the reciprocating parts, F_I = −m_R a (its E2, owned by D01), and says D09 "should consume D01's inertia force and not restate it". The D09 starter's proposed prerequisites are M04, K06 and D07, with no D01 edge | `MASTER_PLAN.md` section 9; D09 starter section 1 | Decision YD-2. The D09 specification follows the YD-2 recommendation and takes D01's inertia force (a candidate edge; YD-2 is still open). It is the same number as m a from K06's exact acceleration (`[Derived]`: +411.429 N and −228.571 N at the two stops, as D01's +411.43 N and −228.57 N) |
 | HY-05 | The D01 to D06 part hands D10 the slider-crank with a massive connecting rod (its DR10, faculty item FD-3). The D10 starter is built on the four-bar (prerequisites M03, K01, K05) and has no slider-crank edge | `MASTER_PLAN.md` sections 9 and 12.2; D10 starter section 1 | Decision YD-3. This plan keeps D10 on the four-bar for its first release and computes no rod-mass case |
 | HY-06 | The D11 starter's check uses g = 9.81. The D01 to D06 and V parts use 9.80665. The friction plan (FS2) uses 9.81 | D11 starter section 5; both part plans; friction plan section 4 | This part uses 9.80665 and states 9.81 only where a case says so (YS4); decision YD-4 and CY-2 |
 | HY-07 | The friction plan lists D11 as a consumer of F01. What D11 needs is F01's direction rule (friction opposes the slip, or the impending slip), applied to the sleeve. It needs no F01 model call: the sleeve friction is a given force | Friction plan rule FR1 and its consumer list; D11 starter section 1 | D11 cites the rule and does not re-derive it (YM6) |
@@ -98,11 +98,11 @@ The six starter checks, as run `[Derived]`:
 
 The principles of the Chapter 1 and Chapter 2 plans carry over where they apply (one mechanism, one handle, one sentence; a fixed, printed scale; extremes are found, not announced). This part adds six. Each is a design position to be tested with students, not evidence of learning.
 
-1. **The machine first, the polygon second.** The learner sees the rotor wobble or the frame shake before any diagram is drawn. The polygon is drawn from the masses on the screen, one arrow at a time.
+1. **The machine first, the polygon second.** The learner sees the rotor wobble or the frame shake before working on any diagram. The polygon is drawn from the masses on the screen, one arrow at a time.
 2. **One rule for every balancing topic.** "Add up m r with its direction; put back the opposite." D07 uses it for forces, D08 adds the same rule for couples, D09 shows where it stops working.
 3. **Every arrow says what pushes on what.** A force is always "of A on B" (YQ8). The frame's view and the rotor's view are never mixed on one diagram.
-4. **Speed shows up as its square.** Every topic in D07 to D10 shows a doubling of speed giving four times the force, by running the same case at two speeds.
-5. **Limits of the model are part of the lesson.** A rotor already balanced has no unbalance angle. Two correction planes in one place have no solution. A spin parallel to the turn has no gyroscopic couple. Each is shown as what it is, never as a zero or a large number (master U5).
+4. **Speed shows up as its square.** Every topic in D07 to D10 shows that doubling the speed gives four times the force: D07 and D10 by running the same case at two speeds, D08 in its Concepts, and D09 in its formula P = m_R r ω².
+5. **Limits of the model are part of the lesson.** A rotor already balanced has no unbalance angle. Two correction planes in one place have no unique solution. A spin parallel to the turn has no gyroscopic couple. Each is shown as what it is, never as a zero or a large number (master U5).
 6. **Every number says what kind it is.** Exact for the stated model, a short form with its stated error, or an idealisation of a real machine (rule YX1).
 
 ## 4. Proposed rules for this part
@@ -119,7 +119,7 @@ These are proposals. They become rules only if the owner approves them and they 
 
 **YN4. No Plant visit station is proposed.** The tab stays absent (Chapter 1 SSOT N8). Decision YD-6.
 
-**YN5. What may be on the stage on entry** (the X1 exception, justified per topic and no more): the machine drawing; for D07 and D08 one empty phasor diagram beside it that fills as the learner acts (in D08 the activity and the selected plane decide whether it holds the force or the couple polygon; the other is in More); for D09 one figure set by the activity (a force curve in activities 1 and 2, the phasor diagram in activity 3); for D10 nothing but the linkage, the torque curve and the inertia arrows appearing only after the action; for D11 one speed-against-ball-radius curve, drawn point by point; for D12 the three labelled axes of the vehicle frame. At most two figures with units on entry. Tables and a second diagram stay in More.
+**YN5. What may be on the stage on entry** (the X1 exception, justified per topic and no more): the machine drawing; for D07 one empty phasor diagram beside it that fills as the learner acts; for D08 one phasor diagram that already shows the activity's starting polygon (the activity and the selected plane decide whether it holds the force or the couple polygon; the other is in More); for D09 one figure set by the activity (a force curve in activities 1 and 2, the phasor diagram in activity 3); for D10 nothing but the linkage, the torque curve and the inertia arrows appearing only after the action; for D11 one speed-against-ball-radius curve, drawn point by point; for D12 the vehicle or the stand, with the three labelled axes of its frame. At most two figures with units on entry. Tables and a second diagram stay in More.
 
 ### 4.2 Coordinates and signs
 
@@ -192,9 +192,9 @@ These are proposals. They become rules only if the owner approves them and they 
 
 ### 4.5 Pictures and diagrams
 
-**YP1. A fixed, printed scale on every phasor and polygon.** The scale (for example "10 mm = 5 kg·mm") is printed beside it, and the diagram never rescales silently while the learner works. When the resultant shrinks after a correction the arrow shrinks; a marker shows "closed" when its length is below the drawing tolerance.
+**YP1. A fixed, printed scale on every phasor and polygon.** The scale (for example "10 drawing units = 5 kg·mm") is printed beside it, and the diagram never rescales silently while the learner works. When the resultant shrinks after a correction the arrow shrinks; a marker shows "closed" when its length is below the drawing tolerance.
 
-**YP2. Polygons are drawn head to tail in the order of the masses**, and the closing side is the correction, drawn in a different line style. Whether the learner builds the polygon by hand (the starters: "learner-built with geometric scoring") is FY-3.
+**YP2. Polygons are drawn head to tail in the order of the masses**, and the closing side, drawn back to the start, is the correction, in a different line style (drawn from the start to the last head it is the total). Whether the learner builds the polygon by hand (the starters: "learner-built with geometric scoring") is FY-3.
 
 **YP3. Force arrows.** Arrow kind, colour and head for force are not chosen here; they wait on the D part's DD-10 and the V part's CX-11 (CY-10).
 
@@ -206,13 +206,13 @@ These are proposals. They become rules only if the owner approves them and they 
 
 ### 4.6 Exact, approximate and idealised
 
-**YX1.** Every learner-facing number is one of three kinds, and the screen says which.
+**YX1.** Every learner-facing number is exact, approximate or idealised, or is marked illustrative where it rests on a stand-in (D11's throttle link), and the screen says which.
 
 | Topic | Exact for the stated model | Approximate, with its stated error | Idealised (what the real machine has that the model leaves out) |
 |---|---|---|---|
 | D07 | Unbalance, correction, rotating force | — | Rigid rotor; point masses; all masses in one plane; the bare disc is balanced; the steady weight on the bearings is not part of the rotating force |
 | D08 | Force and couple phasors, two-plane corrections, rigid-shaft bearing reactions | — | Rigid shaft (no bending: below the first critical speed); point masses; simple bearings; the bearing loads are the forces of the shaft on its bearings, without weight |
-| D09 | The shaking force −m_R a from K06's exact acceleration | Primary plus secondary: largest error 3.977 N on the D01 rig (1.243 % of P), at 90°; it grows as the rod gets shorter, to 53.3 % of P at n = 1.25 `[Derived]` | Rod mass left out (or split by the D part's rule); the gas force adds no net force on the frame, only a torque reaction (D01) |
+| D09 | The shaking force −m_R a from K06's exact acceleration | Primary plus secondary: largest error 3.977 N on the D01 rig (1.243 % of P), at 90°; it grows as the rod gets shorter, to 53.3 % of P at n = 1.25 `[Derived]` | Rod mass left out; the gas force adds no net force on the frame, only a torque reaction (D01) |
 | D10 | Pin forces and driving torque for the stated masses | — | Slender uniform bars; G at mid-length; frictionless pins; rigid links; steady crank speed |
 | D11 | Equilibrium speeds of the stated governors | — | Arms massless; ball weight neglected in the Hartnell governor; a constant sleeve friction; equilibrium only, not the motion (hunting) |
 | D12 | M = Ω × H for the planned cases: a spin axis at right angles to a steady turn, or along it (no couple), or at the instant of fastest pitch | — | Rigid rotor and bearings; the manoeuvre is given, not computed; the wheel on a stand is shown in steady precession only (6.6 heading 7). A slanted axis or a changing Ω would need the rotor's transverse inertia, and is out of scope |
@@ -239,11 +239,11 @@ The lever rule for a couple on two bearings is the same equation in YE2 and YE7 
 |---|---|---|---|
 | D07, D11, D12 | M01 | Links, frame, one degree of freedom | Starter edge |
 | D08 | D07 | YE1 | Starter edge |
-| D09 | M04, K06, D07 | Slider-crank frame; exact and short-form piston acceleration; the phasor addition of YE1 | Starter edges. D01's E2 only if YD-2 adds the edge |
+| D09 | M04, K06, D07 | Slider-crank frame; exact and short-form piston acceleration; the phasor addition of YE1 | Starter edges. The D09 specification also consumes D01's E2 (YD-2) and D08's couple sum (YD-14) as candidate edges; both decisions are open |
 | D10 | M03, K01, K05 | Four-bar pose, velocities, accelerations | Starter edges. Kinematics reproduced to the published fixtures (HY-09). K05 outputs a_A, a_B, α3, α4 only; D10 forms a_G3 = (a_A + a_B)/2 and a_G4 = a_B/2, exact for rigid links, until K05 offers a coupler point's acceleration |
 | D11 | F01 | Direction rule for friction | Starter edge; rule only (HY-07) |
 
-**YM3. Failure values** (master S2). `invalid-input`: a negative mass, radius, length, inertia or stiffness; a rod not longer than the crank. `singular`: coincident correction planes (D08); a four-bar with coupler and rocker in one line, where the 9 × 9 system loses rank and the pin forces have no unique value (K01's own status, passed on; a rocker stop, with crank and coupler in one line, is regular). `infeasible`: a four-bar that does not assemble (K01's status, passed on). `Not defined` (a quantity status inside a valid result, never zero): the angle of a zero unbalance (D07, D08), the direction of a zero gyroscopic couple (D12). `infeasible` also: a Hartnell design whose required spring force falls as the radius grows (negative stiffness), and a governor radius larger than the arm length (D11); a positive stiffness can still give an unstable governor (300 rev/min at 90 mm and 260 at 120 mm: 43.9 N/m), so stability is judged from the preload, not the sign of k. D12: a wheel with no spin has no precession rate (`infeasible`). Numeric domains, the states near the limits (for example planes very close together, where the masses reach 315 kg at 1 mm apart) and the remaining state sentences are set in each topic specification, which proposes them as `[New]`.
+**YM3. Failure values** (master S2). `invalid-input`: a negative mass, radius, length, inertia or stiffness; a rod not longer than the crank. `singular`: coincident correction planes (D08); a four-bar with coupler and rocker in one line, where the 9 × 9 system loses rank and the pin forces have no unique value (K01's own status, passed on; a rocker stop, with crank and coupler in one line, is regular). `infeasible`: a four-bar that does not assemble (K01's status, passed on). "Not defined" on screen (status `underdetermined`, inside a valid result, never zero): the angle of a zero unbalance (D07, D08), the direction of a zero gyroscopic couple (D12). `infeasible` also: a Hartnell design whose required spring force falls as the radius grows (negative stiffness), and a governor radius equal to or larger than the arm length (D11); a positive stiffness can still give an unstable governor (300 rev/min at 90 mm and 260 at 120 mm: 43.9 N/m), so stability is judged from the preload, not the sign of k. D12: a wheel with no spin has no precession rate (`infeasible`). Numeric domains, the states near the limits (for example planes very close together, where the masses reach 315 kg at 1 mm apart) and the remaining state sentences are set in each topic specification, which proposes them as `[New]`.
 
 **YM4.** No model in this part reads another part's reference script. The reference script shares no code with the application.
 
@@ -318,9 +318,9 @@ Common to all six:
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Spin it | "Run the disc and watch the force on the bearings." | Speed buttons 600, 1200, 2400 rev/min; Play | "At 1200 rev/min the bearings feel 268 N, turning with the disc. At twice the speed it is four times as much: 1070 N." | U = 17.0 kg·mm at 32.0°; the force at three speeds |
-| 2 | Place the balance mass | "Drag the balance mass round the rim until the bearings go quiet." | The balance mass (drag, or angle buttons in 1° steps) | At 212°: "Only 0.07 N is left: the arrows close." (The exact angle is 211.985°; on 5° steps 210° and 215° would still leave 9.29 N and 14.1 N, so the steps are 1°.) Opposite the heaviest mass (180°): "Still 148 N, more than half the shake is left." | The closed polygon at its fixed scale; the mass 0.106 kg at 160 mm |
-| 3 | Rest it on knife edges | "Stop the disc on the knife edges and let it go." | Action button Release | Before: "The disc rolls 122° clockwise, until its heavy side, at 32°, is at the bottom." After: "The disc stays where it is put." | Static balance means the mass centre is on the axis |
+| 1 | Spin it | "Run the disc and watch the force on the bearings." | Speed buttons 600, 1200, 2400 rev/min; Play | "At 1200 rev/min the two bearings together feel 268 N, turning with the disc." After a run at 2400 rev/min: "At 2400 rev/min the two bearings together feel 1070 N: twice the speed gives four times the force." | U = 17.0 kg·mm at 32.0°; the force at three speeds |
+| 2 | Place the balance mass | "Drag the balance mass round the rim until the bearings go quiet." | The balance mass (drag, or arrow keys: 1° a press, 10° with Shift; the specification gives no button for the drag, which Chapter 1 rule X9 asks for) | At 212°: "The two bearings together still feel 0.0714 N: 0.0266 % of the shake is left. The arrows close." (The exact angle is 211.985°; on 5° steps 210° and 215° would still leave 9.29 N and 14.1 N, so the steps are 1°.) Opposite the heaviest mass (180°): "The two bearings together still feel 148 N: 55.1 % of the shake is left." | The closed polygon at its fixed scale; the mass 0.106 kg at 160 mm |
+| 3 | Rest it on knife edges | "Set the disc on the knife edges and let it go." | Action button Release | Before: "The disc rolls 122° clockwise, until its heavy side, at 32°, is at the bottom." After: "The disc stays where it is put." | Static balance means the mass centre is on the axis |
 
 **8. Visualization policy.** `2d-only`. The motion is a rotation in one plane; a third dimension adds nothing to any objective. Workspace pattern simulation-first: the end view of the disc with the phasor diagram beside it (YN5).
 
@@ -333,11 +333,11 @@ Common to all six:
 | D07-P1 | 0.5 kg at 200 mm, 0°; 0.7 kg at 150 mm, 135°; 0.4 kg at 250 mm, 250°. Balance mass at 180 mm; speed 900 rev/min | m r 100, 105, 100 kg·mm; U 21.46 kg·mm at 246.81°; force 190.6 N; balance 0.1192 kg at 66.81° |
 | D07-P2 | 3 kg at 120 mm, 40° and 2 kg at 150 mm, 160°. A single 2.5 kg mass is to balance them. Find its radius and angle | Unbalance 334.07 kg·mm at 91.05°; 133.63 mm at 271.05° |
 
-W1 teaches the polygon with four arrows. W2 teaches that removing material on the heavy side is the same as adding on the light side. P2 turns the question round: the mass is given, the radius is found.
+W1 teaches adding four m r by their x and y parts. W2 teaches that removing material on the heavy side is the same as adding on the light side. P2 turns the question round: the mass is given, the radius is found.
 
-**10. Assessment blueprint.** LO1: the unbalance of three masses (size and angle). LO2: the balance mass at a stated radius; choose which of four proposed positions balances. LO3: the force at a new speed without recalculating U. LO4: say which of two discs rolls on knife edges, and to which side. In the preset the heaviest mass also has the largest m r, so at least one item gives a heavier mass at a smaller radius, to separate "opposite the heaviest" from "opposite the largest m r".
+**10. Assessment blueprint.** LO1: the unbalance of three masses (size and angle). LO2: the balance mass at a stated radius; choose every placement that balances, from five proposed. LO3: the force at a new speed without recalculating U. LO4: say which of two discs rolls on knife edges, and to which side. In the preset the heaviest mass also has the largest m r, so at least one item gives a heavier mass at a smaller radius, to separate "opposite the heaviest" from "opposite the largest m r".
 
-**11. Recap.** Take-away (draft): "Add up every m r as an arrow. The balance mass closes the arrows, and then the disc is quiet at every speed." Formula sheet: U = Σ m r (with direction); m_c r_c = |U|, opposite U; force = ω²|U|.
+**11. Recap.** Take-away (draft): "Add up every m r as an arrow. The balance mass closes the arrows, and then a stiff disc is quiet at every speed." Formula sheet: U = Σ m r (with direction); m_c r_c = |U|, opposite U; force = ω²|U|.
 
 **12. Tests and open items.** Fixtures: heading 5, the four cases, D07-F0. Property tests: the force scales with ω²; the correction does not depend on the speed; the result does not depend on the order of the masses; any r_c gives the same m_c r_c. The knife-edge test (activity 3) is part of D07's set: the disc comes to rest with U pointing down, which needs no dynamics of the turn (computed: 122° clockwise). The polygon's "closed" marker appears below 0.5 drawing units `[New]`. Open: FY-2, FY-3, FY-15.
 
@@ -372,7 +372,7 @@ W1 teaches the polygon with four arrows. W2 teaches that removing material on th
 | Bearing loads before, at 900 rev/min | 489.7 N at z = 0; 398.3 N at z = 800 mm |
 | Bearing loads after | below 10⁻¹² N |
 | Activity A pair: 1.0 kg at 100 mm, 0°, z 200 mm and 1.0 kg at 100 mm, 180°, z 600 mm | Force phasor 0 (rounding); couple phasor 40 000 kg·mm²; 355.3 N·m at 900 rev/min; bearings 444.1 N each, opposite |
-| Activity B: the preset corrected in L only, by the one-plane rule | Force phasor 0; couple 36 587.5 kg·mm², 325.0 N·m; bearings 406.2 N each, opposite |
+| Activity B: the preset corrected in L only, by the one-plane rule | Force phasor 0; U_z 36 587.5 kg·mm², couple 325.0 N·m; bearings 406.2 N each, opposite |
 | Planes L and M at the same z | `singular`: no pair of corrections exists |
 
 **6. Overview and Concepts.** Overview: the balancing machine, one question. Concepts: C1 two equal masses opposite but in different planes: no unbalance, but a couple; C2 the moment of m r about a plane, m r z, and its polygon (YQ5); C3 static and dynamic balance (YQ2); C4 two planes: take moments about L to find M, then the force polygon to find L; C5 why the result does not depend on the reference plane; C6 bearing forces before and after; C7 limit: a rigid shaft (YX1).
@@ -381,9 +381,9 @@ W1 teaches the polygon with four arrows. W2 teaches that removing material on th
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
-| 1 | Balanced at rest | "Put the shaft on knife edges, then spin it." | Action buttons Release, then Play | "It stays put on the knife edges. Spinning at 900 rev/min, each bearing is pushed 444 N, in opposite directions." | Force polygon closed; couple 40 000 kg·mm² |
-| 2 | One plane is not enough | "Balance the preset shaft in plane L only, as in D07." | Action button Balance in L | "The shaft no longer rolls on knife edges, but running it still pushes each bearing 406 N." | The couple left, 36 600 kg·mm² |
-| 3 | Two planes | "Now place the two balance masses in L and M." | One handle, with a selector for plane L or M (1° steps) | With 208° in L and 44° in M: "Before, the bearings were pushed 490 N and 398 N; now 2.3 N and 3.4 N." (The exact angles 207.706° and 43.542° are not on any step grid; the nearest 5° steps would leave 20.5 N and 9.0 N.) | 0.571 kg at 208° in L; 0.488 kg at 44° in M; both polygons closed |
+| 1 | Balanced at rest | "Put the shaft on knife edges, then spin it." | Action buttons Release, then Play | "It stays put on the knife edges. Spinning at 900 rev/min, each bearing is pushed 444 N, in opposite directions." | Force polygon closed on the stage; U_z = 40 000 kg·mm², couple 355 N·m |
+| 2 | One plane is not enough | "Balance the preset shaft in plane L only, as in D07." | Action button Balance in L | "The shaft no longer rolls on knife edges, but running it still pushes each bearing 406 N." | U_z left, 36 600 kg·mm²; couple 325 N·m |
+| 3 | Two planes | "Turn the balance mass in plane M until the couple polygon closes, then the one in plane L until the force polygon closes." | One handle, with a selector for plane L or M (1° steps) | With 208° in L and 44° in M: "Before, the bearings were pushed 490 N and 398 N; now 2.3 N and 3.4 N." (The exact angles 207.706° and 43.542° are not on any step grid; the nearest 5° steps would leave 20.5 N and 9.0 N.) | The exact balance: 0.571 kg at 207.7° in L, 0.488 kg at 43.5° in M; both polygons closed |
 
 **8. Visualization policy.** `2d-only`. The masses sit along the shaft, but every quantity is a phasor in the end plane or a position along the shaft: an end view and a side view, side by side, show all of it. A 3D view would show the masses at their angles but would hide the closed polygons the objectives depend on.
 
@@ -415,8 +415,8 @@ W2 teaches a mass outside the planes (its z − z_L is negative). P2 teaches a s
 | ID | The learner can |
 |---|---|
 | LO1 | Split the shaking force of one cylinder into its primary and secondary parts, and state how far the two together are from the exact force |
-| LO2 | Choose a counterweight share and find the force left along and across the stroke, and the largest left in any direction |
-| LO3 | Find the primary and secondary forces and couples of an in-line engine from its crank angles and cylinder spacing, and say which are balanced |
+| LO2 | Choose a counterweight share and find the force left along and across the stroke, the largest left in any direction, and what the counterweight does not touch |
+| LO3 | Find the primary and secondary forces and couples of an in-line engine from its crank angles and cylinder spacing, say which are balanced, and compare an engine before and after its cranks are rearranged |
 
 **3. Wrong ideas addressed `[Memory]`.** (a) A counterweight can balance a piston completely. (b) The secondary force is always negligible. (c) Primary plus secondary is the exact force. (d) If the forces of an engine balance, so do its couples. (e) The gas force shakes the frame along the stroke (it pushes the piston and the cylinder head equally, so it adds no net force; it does turn the engine against its mounts, the torque reaction of D01).
 
@@ -447,7 +447,7 @@ W2 teaches a mass outside the planes (its z − z_L is negative). P2 teaches a s
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
-| 1 | Two harmonics | "Run the engine and compare the force with its two parts." | Play; the crank angle cursor | "Once a turn plus twice a turn comes within 4 N of the true force, out of 411 N." | The four harmonics; P = 320 N, S = 91.4 N |
+| 1 | Two waves | "Run the engine and compare the force with its two parts." | Play; the crank angle cursor | "Once a turn plus twice a turn comes within 4 N of the true force, out of 411 N." | The four harmonics; P = 320 N, S = 91.4 N |
 | 2 | Add a counterweight | "Choose how much counterweight to add, and watch the shake." | Share buttons 0, ½, ⅔, 1 | At ½: "The once-a-turn shake is 160 N whichever way you look: half of it moved across the stroke. The twice-a-turn part is still there." At 1: "The once-a-turn shake along the stroke is gone, but 320 N of it now acts across. The twice-a-turn part is still there." | The along and across curves on one scale |
 | 3 | More cylinders | "Choose an engine and see what is left." | Engine buttons: 2, 3, 4, 6 cylinders | Four cylinders: "The once-a-turn forces and couples cancel. 366 N twice a turn is left." Six: "The once-a-turn and twice-a-turn forces and couples all cancel. Only a very small shake is left." | The phasor diagrams at α_i and 2α_i |
 
@@ -462,7 +462,7 @@ W2 teaches a mass outside the planes (its z − z_L is negative). P2 teaches a s
 | D09-P1 | One cylinder: r 50 mm, l 225 mm, m_R 1.8 kg, 900 rev/min; crank at 45° | n = 4.5; P 799.4 N, S 177.7 N; at 45°: primary 565.3 N, secondary 0, sum 565.3 N, exact 567.6 N; stops +977.1 N, −621.8 N |
 | D09-P2 | Four cylinders at 0, 180, 180, 0°, pitch 110 mm; each 1.2 kg, r 45 mm, l 160 mm; 3000 rev/min | Primary force and couple 0; secondary force 5996 N; secondary couple 0 |
 
-**10. Assessment blueprint.** LO1: P and S for a cylinder; the share of the exact force the short form misses at a stated angle (no item asks a learner to tell them apart where they differ by less than the answer tolerance, as at W1's 30° or P1's 45°, 0.40 %). LO2: the residual along and across for a stated share; the share that makes the largest residual smallest. LO3: which of the four amplitudes are zero for a stated crank arrangement; one amplitude by phasors.
+**10. Assessment blueprint.** LO1: P and S for a cylinder; how far the short form is from the exact force at a stated angle, as a share of P (where an item asks for only one of the two and they differ by less than the tolerance, as at W1's 30°, either is accepted; P1 asks for both at 45°, 0.40 % apart, and marks those two answers at 0.1 %). LO2: the residual along and across for a stated share; the share that makes the largest residual smallest. LO3: which of the four amplitudes are zero for a stated crank arrangement; one amplitude by phasors.
 
 **11. Recap.** Take-away (draft): "A piston shakes along one line, once a turn and, a little, twice a turn. A rotating counterweight can only move part of that shake to the side. Several cylinders, with their cranks spread out, can cancel it."
 
@@ -480,8 +480,8 @@ W2 teaches a mass outside the planes (its z − z_L is negative). P2 teaches a s
 |---|---|
 | LO1 | Find the inertia force and inertia couple of each moving link from accelerations given by K05 |
 | LO2 | Draw the free-body diagram of each link and solve for the pin forces and the driving torque at one crank angle |
-| LO3 | Check the driving torque by a power balance (virtual work) |
-| LO4 | Predict how the driving torque and the pin forces change with speed, and over one turn |
+| LO3 | Check the driving torque by a power balance, and find it in the slow-turning limit by virtual work |
+| LO4 | Predict how the driving torque and the pin forces change with speed, and how the driving torque changes over one turn |
 
 **3. Wrong ideas addressed `[Memory]`.** (a) A linkage at steady speed needs no torque beyond the load. (b) The inertia force acts at the pin. (c) The inertia couple can be left out. (d) Doubling the speed doubles the forces. (e) The torque needed at steady speed is the same at every crank angle.
 
@@ -530,11 +530,11 @@ W2 teaches a mass outside the planes (its z − z_L is negative). P2 teaches a s
 
 W2 teaches when weight matters and when it does not. P1 is the position where the coupler and rocker turn at the same rate.
 
-**10. Assessment blueprint.** LO1: inertia force and couple of one link from given a_G and α. LO2: one pin force and T at a given angle, with the free-body diagrams. LO3: T from a power balance. LO4: T at a new speed without solving again; the sign of T at a stated angle from the curve.
+**10. Assessment blueprint.** LO1: inertia force and couple of one link from given a_G and α. LO2: one pin force and T at a given angle. LO3: T from a power balance. LO4: T at a new speed without solving again; the sign of T at a stated angle from the curve.
 
-**11. Recap.** Take-away (draft): "A moving link needs a force m a_G at its mass centre and a couple I α. They grow with the square of the speed, so a fast linkage works its pins far harder than a slow one."
+**11. Recap.** Take-away (draft): "A moving link needs a force m a_G at its mass centre and a couple I α. At the same crank angle they grow with the square of the speed, so a fast linkage works its pins far harder than a slow one."
 
-**12. Tests and open items.** Fixtures: heading 5, the four cases, D10-F0, and a `singular` pose from another linkage (the preset never reaches it: the least |sin| of its coupler-rocker angle is 0.700): K01-F18's 40/30/50/60 mm at the crank angle arccos(−1/4). Property tests: T from the solve equals the power balance; the static case equals virtual work; forces scale with ω² at fixed geometry with no weight and no load; F_ij = −F_ji. Open: YD-3 (slider-crank with rod mass), YD-13, FY-6, FY-7.
+**12. Tests and open items.** Fixtures: heading 5, the four cases, D10-F0, and a `singular` pose from another linkage (the preset never reaches it: the least |sin| of its coupler-rocker angle is 0.700): K01-F18's 40/30/50/60 mm at the crank angle arccos(−1/4). Property tests: T from the solve equals the power balance; the static case equals virtual work; forces scale with ω² at fixed geometry with no weight and no load; F_ij = −F_ji. Open: YD-3 (slider-crank with rod mass), YD-13, YD-17 (offset inertia force, two-mass model and correction couple), FY-6, FY-7.
 
 ---
 
@@ -574,14 +574,14 @@ W2 teaches when weight matters and when it does not. P1 is the position where th
 
 The throttle in activity 1 is illustrative only (YX1), and its loaded speeds are labelled so: the plan does not model the engine's torque curve; it shows the governor's new balance. The Hartnell numbers neglect the ball's weight; with the balls above the fulcrum it would change the preset's speeds at 1000 N preload by +0.47 % at 100 mm and −0.31 % at 140 mm. Both Porter cases here have m_s = 8 m, so both give a Porter to Watt ratio of 3; it is not a constant, and the topic's other cases use other ratios.
 
-**6. Overview and Concepts.** Overview: the generator set, one question. Concepts: C1 governor against flywheel (LO4); C2 the Watt governor: ω² = g/h, and why it is too slow for an engine; C3 the sleeve load: Porter; C4 range and sensitiveness; C5 friction and the dead band (F01's rule, applied to the sleeve); C6 a spring instead of weight: Hartnell; C7 stable, isochronous, unstable; C8 what is not modelled: hunting, effort, power.
+**6. Overview and Concepts.** Overview: the generator set, one question. Concepts: C1 governor against flywheel (LO4); C2 the balls are pulled in, not pushed out; C3 Watt and Porter: ω² = g/h, then the sleeve load; C4 range and sensitiveness; C5 friction and the dead band (F01's rule, applied to the sleeve); C6 a spring instead of weight: Hartnell; C7 stable, isochronous, unstable; C8 what is not modelled: hunting, effort, power.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | Change the load | "Switch the load from full to half to none and watch the balls." | Load buttons 100, 50, 0 % | "With no load the balls move out, the sleeve rises 100 mm and the engine settles at 232 rev/min instead of 201." | The speed-against-radius curve; the Watt curve beside it |
-| 2 | Sticky sleeve | "Add friction at the sleeve and change the speed slowly." | Friction switch (0 or 20 N); speed slider in 1 rev/min steps | "Between 196 and 228 rev/min the sleeve does not move at all." | Starting at r = 175 mm, so that the sleeve can be seen to fall as well as rise; dead band 32.2 rev/min (30.4 at the bottom) |
+| 2 | Sticky sleeve | "With friction at the sleeve, change the speed slowly, up and then down." | Friction switch (0 or 20 N); speed slider in 1 rev/min steps | "At 175 mm the sleeve does not move at all between 196 and 228 rev/min." | Starting at r = 175 mm, so that the sleeve can be seen to fall as well as rise; dead band 32.2 rev/min (30.4 at the bottom) |
 | 3 | Set the spring | "Choose the spring's preload and run the governor through its travel." | Preload buttons 1000 N, 1284 N (isochronous), 1500 N; the middle one carries 1284.30 N exactly | 1000 N: "The faster it runs, the further out the balls go: stable." 1284 N: "One speed, 450 rev/min, holds the balls anywhere." 1500 N: "The balls go out as the speed falls: it cannot hold a speed." | The three speed curves on one scale |
 
 **8. Visualization policy.** `2d-only`. The governor is symmetric about its spindle; a front view shows every length the model uses. No activity has a motion to play; activity 3's action draws the curve. (Set to 1284 N exactly, the preset would be very slightly stable, 450.107 to 450.122 rev/min.)
@@ -592,7 +592,7 @@ The throttle in activity 1 is illustrative only (YX1), and its loaded speeds are
 |---|---|---|
 | D11-W1 | Porter: balls 2.5 kg, sleeve 20 kg, arms 300 mm, pivots on the axis; ball radius 180 to 220 mm | h 240.0 and 204.0 mm; 19.18 and 20.80 rad/s; 183.1 and 198.6 rev/min; lift 72.08 mm; range 15.52 rev/min |
 | D11-W2 | The W1 governor with 30 N of friction at the sleeve, at r = 180 mm | Rises at 195.2, falls at 170.2 rev/min; dead band 24.96 rev/min (0.137 of the mean) |
-| D11-P1 | A Watt governor runs at 75 rev/min, then at 80 rev/min | h 158.98 and 139.73 mm; the balls fall 19.25 mm |
+| D11-P1 | A Watt governor runs at 75 rev/min, then at 80 rev/min | h 158.98 and 139.73 mm; the balls rise 19.25 mm |
 | D11-P2 | Hartnell: balls 1.8 kg, ball arm 100 mm, sleeve arm 60 mm, sleeve 4 kg. It is to run at 300 rev/min with the balls at 90 mm and at 315 rev/min at 120 mm. Find the spring forces, the stiffness and the lift | 493.7 N and 744.2 N; 13 916 N/m; lift 18.0 mm |
 
 **10. Assessment blueprint.** LO1: equilibrium speed at a radius; range over a travel. LO2: the two speeds with friction. LO3: spring stiffness for two stated speeds; classify a preload. LO4: choose the device (flywheel or governor) for two described problems.
@@ -618,7 +618,7 @@ The throttle in activity 1 is illustrative only (YX1), and its loaded speeds are
 
 **3. Wrong ideas addressed `[Memory]`.** (a) The couple acts about the spin axis. (b) The couple acts about the turn axis. (c) The frame feels the same couple as the rotor. (d) Spinning faster makes a gyroscope precess faster (it precesses slower). (e) A spin parallel to the turn gives a couple.
 
-**4. Science `[Memory]`.** H = I ω e; couple on the rotor M = Ω × H; reaction −Ω × H (YQ10). Steady precession of a wheel held at one end: Ω = m g d/(I ω). Bearing forces from a couple M with bearings a span s apart: M/s, one up and one down. Routes: the cross product, and the change of H over a short time when H is rotated about Ω by Rodrigues' formula (1.7 × 10⁻¹³); the bearing pair recombined into a couple (1.3 × 10⁻¹⁶).
+**4. Science `[Memory]`.** H = I ω e; couple on the rotor M = Ω × H; reaction −Ω × H (YQ10). Steady precession of a wheel held at one end: Ω = m g d/(I ω). Bearing forces from a couple M with bearings a span s apart: M/s at each bearing, in opposite directions (up and down when the ship turns, sideways when it pitches). Routes: the cross product, and the change of H over a short time when H is rotated about Ω by Rodrigues' formula (1.7 × 10⁻¹³); the bearing pair recombined into a couple (1.3 × 10⁻¹⁶).
 
 **5. Preset and reference numbers.** A demonstration wheel: 1.2 kg disc, radius 60 mm (I = m R²/2 = 0.00216 kg·m²), axle horizontal, its centre 100 mm from the pivot of a stand; spin along +x away from the stand.
 
@@ -735,6 +735,7 @@ No T2 work (code, tests, builds) is in this sequence. It is not authorised.
 | YD-14 | Add the link D08 → D09, so that D09 consumes D08's arm-weighted couple sum (as the D08 and D09 specifications propose) instead of writing Σ z e^{iα} inside YE4? Open; not adopted by this plan | Add it at the edge review: D08 is earlier in the queue and it keeps one owner for the sum (master P2) |
 | YD-15 | The lever rule for a couple on two bearings is used by D08 (rotating masses) and by D12 (gyroscopic couple). Keep two owners for two cases, or make one shared statics helper? | Keep both for the first releases; settle at consolidation (YB-2) |
 | YD-16 | Inertia symbol: I (this part and D01 to D06) or J (V01 to V05)? | I for rotor and link inertia; decide for the whole family |
+| YD-17 | D10: teach the single offset inertia force, the two-mass model of a link and its correction couple, or leave them out? The specification leaves them out and says so in the lesson | Owner decision; no recommendation here |
 
 ### 11.2 Faculty items
 
@@ -773,7 +774,7 @@ No T2 work (code, tests, builds) is in this sequence. It is not authorised.
 | CY-11 | Plant visit | DD-6 | VD-3 | YD-6 |
 | CY-12 | Experiment structure | DR7; the D01 to D06 specifications keep Guided and Explore | VN1, VD-2 (one mode) | YN1, YD-7 (one mode) |
 | CY-13 | Display precision | — | 3 significant figures | Agrees (YS5) |
-| CY-14 | Learner tolerance | FD-5, 0.5 % proposed | — | Agrees, pending FY-5. K05 uses 2 % for calculated answers, and the D10 specification proposes 1 % and 2 % |
+| CY-14 | Learner tolerance | FD-5, 0.5 % proposed | — | Agrees, pending FY-5. K05 uses 2 % for calculated answers, the D10 specification proposes 1 % and 2 %, and the D09 specification marks two answers at 0.1 % |
 | CY-15 | Run contract for consumed K models | X-1 | — | YM5, YD-13 |
 | CY-16 | Names of the two stops | FD-2 (extended and folded) | — | Uses extended and folded, pending FD-2 |
 | CY-17 | Flywheel against governor sentence | D11 owns it (section 9) | — | Accepted: D11 LO4 |
@@ -792,7 +793,7 @@ No T2 work (code, tests, builds) is in this sequence. It is not authorised.
 
 ## 13. Corrections in this draft
 
-**Change log.** Draft 1.1, 24 December 2026: corrected from the findings recorded in sections 5.5 and 7 of the D07 to D12 topic specifications (commits named in the header); no gate, approval or owner decision changes. Draft 1.0, 22 December 2026: first draft.
+**Change log.** Draft 1.2, 24 December 2026: compared with the six topic specifications after their audit (commits in the header) and corrected where the plan contradicted them; one value appended to the reference output (share of the shake left at 212°); no gate, approval or owner decision changes, and one question is added (YD-17). Draft 1.1, 24 December 2026: corrected from the findings recorded in sections 5.5 and 7 of the D07 to D12 topic specifications (commits named in the header); no gate, approval or owner decision changes. Draft 1.0, 22 December 2026: first draft.
 
 Each finding was checked against this plan and the reference output, with new values computed in the appended sections of the script where they were needed. "Changed" means the plan's text or numbers changed; "Stands" means the plan was left as it was, for the reason given. 91 rows changed the plan and 20 leave it; the last 7 rows group the findings that are only about a specification's own text or another topic's interface.
 
@@ -884,7 +885,7 @@ Each finding was checked against this plan and the reference output, with new va
 | D11 5.5-F26 | Changed | True for a four-stroke engine: the ripple repeats once a cycle. Section 1 table, 6.5 headings 3 and 11 now say "cycle" |
 | D11 1.3 (revision 0.4) | Stands | It says no topic covers the centrifugal clutch. The plan never mentions that clutch, so nothing to change |
 | D12 5.5-F1 | Changed | True: for a steady turn at right angles to the spin, or along it, M = Ω × H is the whole couple. YX1 D12 row rewritten |
-| D12 5.5-F2 | Changed | True that a released wheel dips and nods (14.5°, 3.82°, 0.957°). 6.6 table and activity 1. The specification's mean-precession shortfalls of 3.1, 0.13 and 0.054 % are averages over 20 s, not over whole nods; over whole nods they are 3.2, 0.22 and 0.014 %, and the plan gives these |
+| D12 5.5-F2 | Changed | True that a released wheel dips and nods (14.5°, 3.82°, 0.957°). 6.6 table and activity 1. The specification first gave 3.1, 0.13 and 0.054 %, which are averages over a fixed 20 s; it now gives the whole-nod figures, 3.2, 0.22 and 0.014 %, as the plan does |
 | D12 5.5-F3 | Changed | True: 1080 N sideways, 540 N a bearing, is left out. 6.6 W1 says the loads are downward ones |
 | D12 5.5-F4 | Changed | The directions are confirmed; the plan now defines the "front" bearing for the turntable (P2) |
 | D12 5.5-F5 | Changed | True: net 68.0 N upward on the front bearing. 6.6 P2 |
@@ -909,6 +910,22 @@ Each finding was checked against this plan and the reference output, with new va
 | D10 5.5-F20 to F32 | Stands | About the specification's own items, choices and corrections (F32 already agrees with section 7); no plan text involved |
 | D11 5.5-F23 to F25, F27 | Stands | About the specification's own models and values, and D03's sentence of contrast; no plan text involved |
 | D12 5.5-F16 to F19, F21 | Stands | About the specification's own scope and choices; no plan text involved |
+
+### Draft 1.2: compared with the audited specifications
+
+These rows are changes made after the table above, and where the two differ these stand.
+
+| Topic | Where | What changed |
+|---|---|---|
+| D07 | 6.1 activities 1 to 3, worked cases, assessment, take-away | The specification's sentences (both bearings together; 0.0714 N and 0.0266 % at 212°); four arrows solved by components; five placements, choose all that balance; "a stiff disc"; drag or arrow keys for the balance mass |
+| D07, D08 | Sections 1 to 5 | Closing side drawn back to the start; scale in drawing units; D08 opens with its polygon drawn; no unique solution for two planes in one place; "Not defined" is the screen's words for `underdetermined` |
+| D08 | 6.2 | The couple-sum total is U_z, the couple is in N·m; activity 3 starts with the masses in place and only turns them; exact balance angles in More |
+| D09 | 6.3, sections 2 to 4 | LO2 and LO3 as the specification has them; "Two waves"; P1 asks for both forces at 45° and marks them at 0.1 %, and the gap is a share of P; rod mass left out; candidate edges from D01 and D08 named; no two-speed run in D09 |
+| D10 | 6.4, section 1 | "At the same crank angle" for the speed-squared rule; LO3 and LO4; no free-body diagram is asked in the assessment; offset force, two-mass model and correction couple recorded as left out (YD-17) |
+| D11 | 6.5 | Concepts C2 and C3; activity 2 instruction and observation; D11-P1: the balls rise 19.25 mm (the reference output's label at L393 says "fall"; the value is right and the line is not changed); radius equal to the arm length is also refused |
+| D12 | 6.6, section 3 | Bearing forces are sideways when the ship pitches; entry stage is the vehicle or the stand |
+
+Seen while comparing, for the topics' owners: the D07 (activity 2), D08 (activity 3) and D09 (activity 1) specifications give drag and keys but no button for the drag, which Chapter 1 rule X9 asks for.
 
 ## Appendix A. Files read
 

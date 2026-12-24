@@ -1,8 +1,8 @@
 # Chapter 6 draft plan: Dynamics, engine forces and flywheels (D01 to D06)
 
-Draft 0.2 | 24 December 2026 | **DRAFT. Proposal for owner and faculty review. Non-normative. Not a chapter SSOT.** | Preview-only academic draft under [`docs/PARALLEL_AUTHORING.md`](../../docs/PARALLEL_AUTHORING.md) and the owner's direction of 22 December 2026
+Draft 0.3 | 24 December 2026 | **DRAFT. Proposal for owner and faculty review. Non-normative. Not a chapter SSOT.** | Preview-only academic draft under [`docs/PARALLEL_AUTHORING.md`](../../docs/PARALLEL_AUTHORING.md) and the owner's direction of 22 December 2026
 
-This document plans the first six Dynamics topics one by one: what each teaches, what the learner does in the Experiment, which numbers appear, how each number is checked, what the model of each topic would offer to the others, and the order of the build. It changes no SSOT, gate, approval, starter or code. Nothing in it authorises implementation; the master [`SSOT.md`](../../SSOT.md) and the gates in [`docs/STATUS.md`](../../docs/STATUS.md) prevail. Every topic stays `status: "draft"`. Baseline read: `integration/wave1-2026-12-22` at `2f8ea5d` (22 December 2026). Draft 0.2 also reads the six topic specifications on the local branches `claude/phase-b-engine` (`36ac4c0`: D01, D02, D03, D06) and `claude/phase-b-governors` (`16290c4`: D04, D05); section 14 lists what changed and what did not. The reference script and its output are unchanged.
+This document plans the first six Dynamics topics one by one: what each teaches, what the learner does in the Experiment, which numbers appear, how each number is checked, what the model of each topic would offer to the others, and the order of the build. It changes no SSOT, gate, approval, starter or code. Nothing in it authorises implementation; the master [`SSOT.md`](../../SSOT.md) and the gates in [`docs/STATUS.md`](../../docs/STATUS.md) prevail. Every topic stays `status: "draft"`. Baseline read: `integration/wave1-2026-12-22` at `2f8ea5d` (22 December 2026). Draft 0.2 also reads the six topic specifications on the local branches `claude/phase-b-engine` (`36ac4c0`: D01, D02, D03, D06) and `claude/phase-b-governors` (`16290c4`: D04, D05); section 14 lists what changed and what did not. Draft 0.3 compares the D02, D04, D05 and D06 parts with those specifications as they stand after their audit (`claude/phase-b-engine` `2387af0`: D02, D06; `claude/phase-b-governors` `485fe6d`: D04, D05); where the two differ, the specification is the topic authority. D01 and D03 were still being repaired and are not compared. The reference script and its output are unchanged.
 
 **Scope: D01 to D06 only.** D07 to D12 (balancing, link forces, governors, gyroscopes) and V01 to V05 (vibrations) are in the same family and are **not planned here**. Section 9 lists what this plan hands over to them.
 
@@ -41,7 +41,7 @@ This document plans the first six Dynamics topics one by one: what each teaches,
 | 5 | D04 Multi-cylinder torque | More cylinders, evenly spaced, do not add their fluctuations. They fill each other's gaps (for the curves used here) | A combined curve |
 | 6 | D06 Intermittent machines | In a press the motor works all the time at a small steady power and the flywheel does the punching | A duty cycle |
 
-**What the learner sees.** One slider-crank with a flywheel, drawn once and reused (the shared rig of section 7), and one plot pair used in every topic from D02 on: torque against crank angle above, stored energy below, on the same angle axis. D01 is diagram-first (force arrows on the mechanism). D02 to D06 are plot-first (master U2 layouts) `[New]`.
+**What the learner sees.** One slider-crank with a flywheel, drawn once and reused (the shared rig of section 7), and one plot pair used in every topic from D02 on: torque against crank angle above, stored energy below, on the same angle axis (the flywheel angle in D06). D01 is diagram-first (force arrows on the mechanism). D02 to D06 are plot-first (master U2 layouts) `[New]`.
 
 **What every topic's Experiment has in common `[New]`.** It opens paused on a valid preset with a useful picture (master U4). The learner predicts before the answer shows. One input is changed at a time. Every limiting or impossible state has a plain sentence and a named status, never a zero or a blank. The numbers on screen are fixtures of [`reference/fixtures.json`](reference/fixtures.json).
 
@@ -132,7 +132,7 @@ Master P2 gives every shared equation one owner topic. Other topics consume the 
 | Quantity | Owner | Export that supplies it | Form | Used by |
 |---|---|---|---|---|
 | Piston position x(θ), rod slant | M04 | `queryAt(input, q)` → `x`, `theta3`, with `input` from `rigInput(rMm, lMm)` of K02 (r, l in metres, no offset, open branch) | Exact closed form | D01 (drawing, rod slant) |
-| Piston velocity v(θ) | K02 | `velocitiesAt(rMm, lMm, theta, omega)` → `vB[0]` in m/s | Exact | D01 (virtual-work check, power), D02 (kinetic energy of the reciprocating parts in the engine curve), D03 (idealisation check) |
+| Piston velocity v(θ) | K02 | `velocitiesAt(rMm, lMm, theta, omega)` → `vB[0]` in m/s | Exact | D01 (virtual-work check, power), D03 (idealisation check) |
 | Piston acceleration a(θ) | K06 | `accelerationsAt(rMm, lMm, theta, omega)` → `aB[0]` in m/s², crank at steady speed | Exact | D01 (inertia force) |
 | Short forms of v and a | K02, K06 | `shortFormulaSpeed`, `shortFormulaAccel`, `worstShortFormulaError` | Approximate, first two harmonics | D01 (the "approximate" column only); D09 later |
 | Angle of fastest piston, zero acceleration | K02, K06 | `stationaryAngle`, `zeroAcceleration` | Exact, by bounded search | D01 (the angle of the longest torque arm is the same angle: 75.136° at the preset, `[Derived]` and `[Run]`) |
@@ -163,8 +163,8 @@ One row per equation set. "Reused by" means "consumes the owner's API".
 | E12 | Inertia from the fluctuation of energy, I = ΔE / (ω_mid² C_s); from the coefficient of energy, I = C_E W / (ω_mid² C_s) | D03 | D05, D06 |
 | E13 | Speed curve ω(θ) = √(ω_ref² + 2 [E(θ) − E(θ_ref)] / I) (exact); linearised form (approximate); stall where the bracket reaches zero | D03 | D06 |
 | E14 | Rim-type flywheel: I = m R²; m = ρ A 2πR; rim speed v = Rω; hoop stress σ = ρ v². **Optional**, not in the catalogue row | D03 | none |
-| E15 | The 720° cycle: Θ = 4π; stroke works; T_mean = W_net / 4π; power P = W_net × (N/2) / 60 = T_mean ω, N in rev/min | D05 | none |
-| E16 | Phase composition T_total(θ) = Σ T_single(θ − δ_i) on one cycle basis; firing angles from a firing order; cancellation of harmonics that are not multiples of the cylinder count | D04 | none in D01 to D06; D09 uses the same crank phase idea for forces and owns it there |
+| E15 | The 720° cycle: Θ = 4π; stroke works; T_mean = W_net / 4π; power P = W_net × (N/2) / 60 = T_mean ω, N in rev/min | D05 | D04 (the cycle only) |
+| E16 | Phase composition T_total(θ) = Σ T_single(θ − δ_i) on one cycle basis; firing delays from a firing order; cancellation of harmonics that are not multiples of the cylinder count | D04 | none in D01 to D06; D09 uses the same crank phase idea for forces and owns it there |
 | E17 | Punching: largest force F_max = τ π d t; energy per hole E_h = ½ F_max t; share of the cycle spent punching; motor power E_h / t_c; flywheel share ΔE = E_h (1 − f) | D06 | none |
 
 ### 4.3 Exact and approximate: what is taught where
@@ -188,7 +188,7 @@ Short, and `[New]` unless tagged. They would become the rule section of a chapte
 | DR2 | One owner per equation set (section 4). A topic that needs another's result calls that topic's declared model API (master A3) |
 | DR3 | Exact forms in every model and reported value. An approximate form is offered only next to the exact one and is labelled "approximate" in words |
 | DR4 | Every force arrow on a drawing is the force **on the named body**, and the label says so ("rod on crank pin"). A learner must never have to guess which of an action and reaction pair is drawn |
-| DR5 | Torque and energy are always plotted against crank angle in degrees with the cycle length stated on the axis (360° or 720°). Two curves with different cycle lengths are never drawn on one axis |
+| DR5 | Torque and energy are always plotted against crank angle in degrees with the cycle length stated on the axis (360° or 720°; D06 plots against flywheel angle, 3240° at the preset). Two curves with different cycle lengths are never drawn on one axis |
 | DR6 | A quantity that has no value shows "Not defined" with the reason in one plain sentence (master U5), and its model output is a `Numeric` with a `Failure` status, never zero |
 | DR7 | Each topic's Experiment has at most three activity groups (as Chapter 1 SSOT V8), opens paused on a valid preset, and asks for a prediction before the first reveal |
 | DR8 | Every number a guided activity asks the learner to find or predict is a fixture of the reference set. Values at other slider positions come from the same model and are shown, but are never graded until they too are fixtures |
@@ -211,11 +211,11 @@ type TorqueCurve =
   | { kind: 'polyline'; cycleSpanRad: number;
       vertices: [angleRad: number, torqueNm: number][] }                   // straight segments; a jump is two vertices at one angle
   | { kind: 'areas'; torqueScaleNmPerMm: number; angleScaleRadPerMm: number;
-      signedAreasMm2: number[] }                                           // a diagram problem: an energy ledger, no curve
+      signedAreasMm2: number[]; meanTorqueNm?: number; cycleSpanRad?: number } // a diagram problem: an energy ledger, no curve
   | { kind: 'engine'; engine: D01Params }                                  // from D01: its cycle angle, its work between two angles
   | { kind: 'sum'; cycleSpanRad: number;
       parts: { curve: TorqueCurve; delayRad: number }[] };                 // built by D04, evaluated by D02
-// Every kind: 0 < cycle angle ≤ 100π (50 turns; D06 needs 18π). Proposed in D02's specification.
+// Every kind: 0 < cycle angle ≤ 100π (50 turns; D06's preset needs 18π, its range reaches 100π). Proposed in D02's specification.
 ```
 
 ### 6.1 D01 Slider-crank forces and torque
@@ -394,7 +394,7 @@ type D01Run = { strokeM; cycleSpanRad;                              // 2π, or 4
 
 *What is shown.* Above: torque against crank angle, the load line, and the areas between them shaded in two tones with their signs. Below, on the same angle axis: stored energy, with a marker at each crossing and a bracket for the fluctuation. Four readouts: work per cycle, mean torque, fluctuation of energy, coefficient.
 
-*What the learner changes and predicts.* Before the energy curve is shown: "Where in the turn does the machine hold the most energy: at 45° where the torque is greatest, at about 81° where the torque falls back to the load, or at 90°?" In group B: "If this term is made larger, will the work per turn change? Will the fluctuation?"
+*What the learner changes and predicts.* Before the energy curve is shown: "Where in the turn does the shaft hold the most energy: at 45°, at about 81°, or at 90°?" In group B: "If this term is made larger, will the work per turn change? Will the fluctuation?"
 
 *Initial state.* Paused, preset, cursor at 0° (torque 850.000 N·m, stored energy 0), energy curve hidden until the first prediction is made.
 
@@ -403,7 +403,7 @@ type D01Run = { strokeM; cycleSpanRad;                              // 2π, or 4
 | State | Status | What the learner reads |
 |---|---|---|
 | Both terms zero: the torque never leaves its mean (in the Experiment a steady 1000 N·m; `D02-F6` is a steady 250 N·m) | `valid`, fluctuation 0, diagnostic `D02.no-fluctuation` | "The torque is steady. There is nothing for a flywheel to do." |
-| The work in over a cycle does not equal the work out (any load that is not the mean) | The run is `valid` for work and torque; fluctuation and coefficient are `infeasible`; diagnostic `D02.cycle-does-not-balance` (DR9) | "The load takes more work per cycle than the engine gives. The machine slows down every cycle, so there is no steady fluctuation." |
+| The work in over a cycle does not equal the work out (the load takes more or less work per cycle than the engine gives) | The run is `valid` for work and torque; fluctuation and coefficient are `infeasible`; diagnostic `D02.cycle-does-not-balance` (DR9) | "The load takes more work per cycle than the engine gives. The machine slows down every cycle, so there is no steady fluctuation." If the load takes less: "The engine gives more work per cycle than the load takes. The machine speeds up every cycle, so there is no steady fluctuation." |
 | A load above the largest torque: the curve never reaches it | As above, with no crossings (`D02-F7`: load 1600 N·m against a largest torque of 1550 N·m; −3769.911 J per cycle) | The same sentence |
 | The work per cycle is zero | Fluctuation `valid`; coefficient `singular` (`D02-F8`: the inertia torque of the engine rig alone, fluctuation 6.925490 J = ½ m_R v_max²) | "Not defined: the work per cycle is zero, so the ratio has no value." (DD-7) |
 | A balanced cycle whose work is negative | Fluctuation `valid`; coefficient `unsupported` | "Not defined: this cycle gives no work to compare the swing with." |
@@ -411,7 +411,7 @@ type D01Run = { strokeM; cycleSpanRad;                              // 2π, or 4
 | A straight-line curve that does not end at its starting torque, or a harmonic order that does not repeat over the cycle | `invalid-input` (proposed in the D02 specification) | The field's own message |
 | A ledger of areas that does not return to zero | `invalid-input`, `D02.areas-do-not-close` (`D02-F4x`, +30 mm² left over) | "These areas do not add up to zero. Check the last area, or the mean line." Closure tolerance for rounded data: FD-7 |
 | The curve touches the load line without crossing | `valid`; a touch is not a high or a low of energy | Nothing special |
-| A straight-line curve with angles out of order, or not spanning the cycle | `invalid-input` (code and fixture to be added at T1) | The field's own message |
+| A straight-line curve with angles out of order, or not spanning the cycle | `invalid-input`, `D02.vertices-out-of-order` or `D02.curve-does-not-span-the-cycle` (`D02-F10x`) | "The angles must go up from one corner to the next. Check the order of the points." or "The curve must cover the whole cycle, from 0° to the end of the cycle." |
 
 **7. Solved problems and assessment shape.**
 
@@ -421,9 +421,10 @@ type D01Run = { strokeM; cycleSpanRad;                              // 2π, or 4
 | Engine torque and load torque both vary | 1500 + 450 sin 3θ against 1500 + 180 sin θ N·m (`D02-F2`) | Crossings at 0, 53.729, 126.271, 180, 233.729, 306.271°. Highest +218.475 J at 53.729°, lowest −278.475 J at 126.271°. Fluctuation 496.951 J; coefficient 0.052728 |
 | Torque as straight lines | Corners (0, 0) (60, 900) (150, 400) (180, 0) (240, −300) (330, −100) (360, 0), degrees and N·m (`D02-F3`) | Work 1099.557 J, mean 175.000 N·m, crossings 11.667° and 166.875°, fluctuation 1085.058 J, coefficient 0.986814 |
 | Areas from a diagram | Group C | Group C |
-| The engine of the previous topic, gas load driving on both strokes (given to D01 as a load per half turn) | The engine rig at 100 rad/s (`D02-F5`) | Work per turn 192.000 J (four times crank radius times gas load), mean 30.558 N·m, fluctuation 28.153 J, coefficient 0.146629. Without the piston's mass: 27.203 J |
 
-Assessment: eight items, two per objective. Kinds: read a value from the plot (2); numeric with unit, tolerance 0.5 % proposed (3); mark the crossing where the energy is highest (1); a ledger to complete (1); "this load is never met: what happens?" (1).
+The engine of the previous topic (`D02-F5`) is shown in the Experiment's Explore choice, not as a solved problem: work per turn 192.000 J, mean 30.558 N·m, fluctuation 28.153 J, coefficient 0.146629.
+
+Assessment: eight items, two per objective. Kinds: read a value from the plot (2); numeric with unit, tolerance 0.5 % proposed, angles within 0.5° (3); mark the crossing where the energy is highest (1); a ledger to complete (1); "this load is never met: what happens?" (1).
 
 **8. Model API sketch.**
 
@@ -442,7 +443,7 @@ type D02Query = { torqueNm; loadTorqueNm; storedEnergyJ };            // each a 
 // Model<D02Params, D02Run, D02Query>, kind 'swept', coordinate: crank angle in radians over one cycle.
 ```
 
-- **Statuses:** `valid`, `invalid-input`; per-quantity `infeasible` (cycle does not balance) and `singular` (zero work).
+- **Statuses:** `valid`, `invalid-input`; per-quantity `infeasible` (cycle does not balance), `singular` (zero work) and `unsupported` (negative work; a ledger without a mean torque and cycle angle).
 - **Diagnostics:** `D02.no-fluctuation`, `D02.cycle-does-not-balance`, `D02.areas-do-not-close`.
 - **How the integral is taken, by kind of curve.**
 
@@ -451,8 +452,8 @@ type D02Query = { torqueNm; loadTorqueNm; storedEnergyJ };            // each a 
 | `harmonic` | Closed-form antiderivative | Sign changes on a grid of cells 0.1° wide, each refined by bisection (bounded) | Rounding only, once the crossings are found. A pair of crossings inside one cell would be missed; the energy between them is at most max\|T′\| h² / 4, with h the cell width. A cell-splitting rule with a bound and a fixture is needed at T1 |
 | `polyline` | Exact quadratic on each segment | Exact, one linear equation per segment | Rounding only |
 | `areas` | Running total | Given | None; the ledger must close |
-| `engine` | D01's work between two angles (closed form, owned by D01), less load × angle | As `harmonic` | As `harmonic` |
-| `sum` | Sum of the parts' energies | As `harmonic` | As `harmonic` |
+| `engine` | D01's work between two angles (closed form, owned by D01), less the load's own work up to that angle | As `harmonic` | As `harmonic` |
+| `sum` | Sum of the parts' energies | Exact on the merged corners if every part is straight lines; otherwise as `harmonic` | As its parts |
 
 - **Independent check, used only in tests:** Simpson's rule on the grid, with the triangle between the last node and the crossing added. On the preset it agrees with the closed form to 1.3 × 10⁻⁹ at 3600 cells and 9.7 × 10⁻¹¹ at 7200. (The energy read at the nearest node, without that triangle, misses one extreme by at most max\|T′\| h² / 8 and the fluctuation by at most max\|T′\| h² / 4; the latter is what the reference output prints.) A straight-line curve must not be integrated on a grid whose nodes miss its corners: the error is then 8.274 × 10⁻⁴ J at 1001 cells and 8.483 × 10⁻⁵ J at 2003, against 6.8 × 10⁻¹³ J when the corners are nodes (`D02-F3`).
 - **Tolerances (proposed):** closed-form outputs rtol 10⁻⁹ on the work per cycle; crossings 10⁻⁹ rad; grid comparisons 10⁻⁷.
@@ -613,7 +614,7 @@ Taught fourth, before D04 (section 0.5).
 | Net work negative (the engine is being driven) | `valid`, diagnostic `D05.net-work-not-positive`; power reported with its sign, never made positive (`D05-F3`: −20 J, −1.592 N·m, −250 W); coefficient of fluctuation of energy not defined | "This cycle takes in more work than it gives out. It cannot run by itself." |
 | Net work exactly zero | `valid`, the same diagnostic; torque and power zero; fluctuation still reported; coefficient `singular`, as in D02 | "Not defined: the work per cycle is zero." |
 | All four works zero | `valid`; zero torque; `D02.no-fluctuation` passed on | "Nothing happens in this cycle." |
-| Speed zero or negative | `invalid-input`, `D05.speed-not-positive` `[New]` (fixture at T1) | The field's own message |
+| Speed zero or negative | `invalid-input`, `D05.speed-not-positive` `[New]` (`D05-F7a`, `F7b`) | "Choose a speed above zero." |
 | A 360° cycle asked of this topic | `unsupported`, `D05.not-four-stroke` `[New]`. The two-stroke and steam cases belong to D02 and D04 | "This topic covers the four-stroke cycle." |
 
 **7. Solved problems and assessment shape.**
@@ -621,7 +622,7 @@ Taught fourth, before D04 (section 0.5).
 | Type `[Memory]` | Worked case `[Derived]` | Result |
 |---|---|---|
 | Stroke works given; find mean torque, power, fluctuation | The preset (`D05-F1`) | Groups A to C |
-| Stroke areas given in mm² with scales | To be authored at T1 with the ledger method of D02 | |
+| Stroke areas given in mm² with scales | Authored in the D05 specification (`D05-F14`, `D05-F15`) | Fluctuation of energy and flywheel |
 | A more faithful shape | A steady gas load in each stroke, −375, +2750, +13125 and +625 N toward the shaft, through the engine rig's crank (`D05-F2`) | Same net work and mean torque. Peak 546.128 N·m, about 75.14° after the stop. Fluctuation 869.890 J against the triangles' 870.871 J |
 | A cycle that does not pay | Expansion 280 J against 300 J of losses (`D05-F3`) | −20 J, −250 W |
 
@@ -641,7 +642,7 @@ type D05Run = {
   torqueCurve: TorqueCurve;                // 'polyline' for triangles, 'engine' with a load per half turn otherwise
   energy: D02Run;                          // work, mean and fluctuation come from D02, not recomputed here
 };
-// Model<D05Params, D05Run, D02Query>, kind 'swept', coordinate: crank angle over 720°.
+// Model<D05Params, D05Run, D05Query>, kind 'swept', coordinate: crank angle over 720°.
 ```
 
 - **Owns:** the stroke schedule on 720°, and the power relation. **Consumes:** D02 for every integral; D01's load per half turn for the optional shape (D05 builds the four values; D01 evaluates the torque).
@@ -658,14 +659,14 @@ type D05Run = {
 
 **1. The one idea.** "More cylinders, evenly spaced, do not add their fluctuations. Each fills the gaps the others leave, so the shaft gets more work and a smoother torque at the same time." This is said of the curves used here; it is not a rule for every curve (two cylinders 180° apart on the curve of 6.2 are no smoother on an equal basis).
 
-**2. The commonest wrong idea.** "Two cylinders give twice the fluctuation of one." With the four-stroke cylinder of the previous topic, one cylinder has a fluctuation of 870.871 J; two firing 360° apart give twice the work with 679.467 J; four give four times the work with 187.500 J (`D04-F2`). A second wrong idea: "the firing order changes the torque curve." The orders 1-3-4-2 and 1-2-4-3 use the same set of firing angles and give the same curve (`D04-F3`); firing order can matter for balance and bearing loads, which this topic does not cover (D09 treats the balance of a given crank arrangement; no topic yet treats the bearing loads).
+**2. The commonest wrong idea.** "Two cylinders give twice the fluctuation of one." With the four-stroke cylinder of the previous topic, one cylinder has a fluctuation of 870.871 J; two firing 360° apart give twice the work with 679.467 J; four give four times the work with 187.500 J (`D04-F2`). A second wrong idea: "the firing order changes the torque curve." The orders 1-3-4-2 and 1-2-4-3 use the same set of firing delays and give the same curve (`D04-F3`); firing order can matter for balance and bearing loads, which this topic does not cover (D09 treats the balance of a given crank arrangement; no topic yet treats the bearing loads).
 
 **3. Objectives.**
 
 | ID | The learner can |
 |---|---|
 | D04-O1 | Build the combined torque curve by shifting one cylinder's curve and adding, on one cycle length |
-| D04-O2 | Find the firing angles for evenly spaced cylinders (cycle length divided by the number of cylinders), and from a given firing order |
+| D04-O2 | Find the firing delays for evenly spaced cylinders (cycle length divided by the number of cylinders), and from a given firing order |
 | D04-O3 | Compare the fluctuation of energy of one and of several cylinders **on an equal basis**, the same work per cycle |
 | D04-O4 | Explain what uneven spacing costs |
 
@@ -687,10 +688,10 @@ type D05Run = {
 |---|---|---|---|---|---|
 | Crank angle (cursor) | degree | 0 to 720 | 1 | 0 | Guided |
 | Number of cylinders | count | 1, 2, 3, 4, 6 | | 1 | Guided |
-| Spacing | choice | even; uneven (group C); chosen firing angles | | even | Guided |
-| Firing angle of each cylinder | degree | 0 up to, not including, the cycle length | 10 | even | Explore |
+| Spacing | choice | even; uneven (group C); chosen firing delays | | even | Guided |
+| Firing delay of each cylinder | degree | 0 up to, not including, the cycle length | 10 | even | Explore |
 | Firing order | list | every cylinder once | | 1-3-4-2 for four | Explore |
-| One cylinder's curve | choice | the previous topic's preset (720°); a curve of D02 or the engine of D01 (360°) | | preset | Explore |
+| One cylinder's curve | choice | previous topic's preset (720°); the D02 preset curve (360°); the engine rig of D01 (360°), hidden until D01 and D02 are built | | preset | Explore |
 
 *What is shown.* Each cylinder's curve as a thin line, the sum as a heavy line, the mean line; the stored-energy curve below. Readouts: work per cycle, mean torque, fluctuation of energy, coefficient. One comparison line: "One cylinder doing the same work: … J".
 
@@ -703,12 +704,12 @@ type D05Run = {
 | State | Status | What the learner reads |
 |---|---|---|
 | A firing order that leaves a cylinder out or names one twice | `invalid-input`, `D04.firing-order-not-a-permutation` (`D04-F5a`) | "The firing order must name every cylinder once." |
-| Fewer or more firing angles than cylinders | `invalid-input`, `D04.delay-count-mismatch` (`D04-F5b`) | "Give one firing angle for each cylinder." |
-| A firing angle outside the cycle | `invalid-input`, `D04.delay-outside-cycle` (`D04-F5c`) | "A firing angle must lie from 0 up to, but not including, the cycle length." |
-| Curves of different cycle lengths | `unsupported`, `D04.mixed-cycle-basis` (`D04-F5d`) | "Cylinders on a 360° cycle and on a 720° cycle cannot be added on one axis." |
+| Fewer or more firing delays than cylinders | `invalid-input`, `D04.delay-count-mismatch` (`D04-F5b`) | "Give one firing delay for each cylinder." |
+| A firing delay outside the cycle | `invalid-input`, `D04.delay-outside-cycle` (`D04-F5c`) | "A firing delay must lie from 0 up to, but not including, the cycle angle (here 720°)." |
+| The single cylinder's curve does not match the declared cycle | `unsupported`, `D04.mixed-cycle-basis` (`D04-F5d`) | "Cylinders on a 360° cycle and on a 720° cycle cannot be added on one axis." |
 | One cylinder | `valid`; the single curve unchanged (`D04-F2-1`) | Nothing special |
-| Two cylinders at the same firing angle | `valid`, `D04.cylinders-coincide` `[New]` (fixture to be added at T1) | "The cylinders that fire together act as one larger cylinder." |
-| The combined torque is steady (two equal sine curves half a turn apart) | `valid`, `D02.no-fluctuation` passed on (`D04-F0`) | "The two curves cancel each other's rise and fall exactly." The equal-basis ratio has no value (`singular`) |
+| Two or more cylinders with the same firing delay | `valid`, `D04.cylinders-coincide` `[New]` with `D04.uneven-firing` (`D04-F6`, `F6b`) | "The cylinders that fire together act on the shaft like one larger cylinder." |
+| The combined torque is steady (two equal sine curves half a turn apart) | `valid`, `D02.no-fluctuation` passed on (`D04-F0`) | "The cylinders cancel each other's rise and fall exactly." The equal-basis ratio has no value (`singular`) |
 | Spacing that is not even, including spacing that would be even on the other cycle length | `valid`, `D04.uneven-firing` `[New]` | A sentence that the cylinders do not fire at equal intervals |
 
 **7. Solved problems and assessment shape.**
@@ -717,10 +718,10 @@ type D05Run = {
 |---|---|---|
 | Four-stroke, several cylinders | Groups A to C (`D04-F2`) | As above |
 | Torque given as a formula for one cylinder, three cylinders 120° apart on a 360° cycle | Each 400 + 250 sin θ − 90 cos 2θ + 60 sin 3θ + 25 cos 6θ N·m (`D04-F1`) | The sum is 1200 + 180 sin 3θ + 75 cos 6θ N·m: only the terms whose order is a multiple of three survive. Fluctuation 128.854 J against 550.615 J for one cylinder; on an equal basis 12.820 times smaller |
-| Two engines with cranks at right angles | Two engine rigs of D02 (`D04-F4`) | Fluctuation 18.031 J and coefficient 0.046957, against 28.153 J and 0.146629 for one; on an equal basis 3.123 times smaller |
-| Firing angles from a firing order | 1-3-4-2 and 1-2-4-3 (`D04-F3`) | Firing angles by cylinder 0, 540, 180, 360° and 0, 180, 540, 360°; the same combined curve |
+| Two engines with cranks at right angles | Two engine rigs of D02 (`D04-F4`; reference only until then) | Fluctuation 18.031 J and coefficient 0.046957, against 28.153 J and 0.146629 for one; on an equal basis 3.123 times smaller |
+| Firing delays from a firing order | 1-3-4-2 and 1-2-4-3 (`D04-F3`) | Firing delays by cylinder 0, 540, 180, 360° and 0, 180, 540, 360°; the same combined curve |
 
-Assessment: eight items, two per objective. Kinds: firing angles for a given count (2), build a sum at one angle from two readings (1), numeric with unit (2), equal-basis comparison as a ratio (1), "which spacing is smoother, and why?" (1), "does the firing order change this curve?" (1).
+Assessment: eight items, two per objective. Kinds: firing delays for a given count (1), build a sum at one angle from two readings (1), numeric with unit (3), equal-basis comparison as a ratio (1), "which spacing is smoother, and why?" (1), "does the firing order change this curve?", with the delays (1).
 
 **8. Model API sketch.**
 
@@ -746,7 +747,7 @@ type D04Run = {
 - **The equal basis:** the same cycle, the same work per cycle and the same curve shape, with the cylinder size free, so that ΔE_eq = n ΔE_1. For a real engine the shape does not scale exactly, so it is an idealisation and the lesson names it.
 - **Words for delays:** "firing delay", how far a cylinder's cycle runs behind cylinder 1's. It is not the angle at which the working stroke starts, which is 360° later on D05's curve.
 - **Statuses:** `valid`, `invalid-input`, `unsupported`.
-- **Diagnostics:** the four codes above.
+- **Diagnostics:** the six D04 codes above, plus `D04.cycle-not-declared` and `D04.cylinder-count`; `D02.no-fluctuation` is passed on.
 - **How the sum is represented:** a sum of shifted polylines is itself a polyline on the merged corners, so it is integrated exactly; a sum of shifted harmonic curves is a harmonic curve; a sum of engine curves has the sum of their closed-form energies. No sampling is involved.
 - **Independent check, used only in tests:** the summed curve integrated on a grid of 7200 cells against the exact polyline (agreement 5.1 × 10⁻¹³ or better); for four cylinders two hand forms, fluctuation = one cylinder's net work / 4 and peak = 2 × net work / π.
 - **Tolerances (proposed):** rtol 10⁻⁹ on the work per cycle; grid comparisons 10⁻⁶.
@@ -775,7 +776,7 @@ type D04Run = {
 | Group | What the learner does | What they find `[Derived]` |
 |---|---|---|
 | A. Who does the work? | Press punching a 20 mm hole in 12 mm plate, shear strength 300 MPa, 30 holes a minute. Predicts the motor's share | Largest force 226.19 kN. Energy per hole 1357.17 J. Punching takes 0.06 of the cycle. Motor 678.58 W. During the punch the motor gives 81.43 J and the flywheel 1275.74 J |
-| B. A thicker plate | 8, 12, 16 and 20 mm | Energy per hole 603.19, 1357.17, 2412.74 and 3769.91 J: twice the thickness, four times the energy. With the sized flywheel (15.958 kg·m², which the control's steps cannot set) the coefficient of fluctuation of speed is 0.04539, 0.10000, 0.17400 and 0.26596; the values at the control's 16 kg·m² need a reference run |
+| B. A thicker plate | 8, 12, 16 and 20 mm | Energy per hole 603.19, 1357.17, 2412.74 and 3769.91 J: twice the thickness, four times the energy. With the control's flywheel of 16 kg·m² the coefficient of fluctuation of speed is 0.04527, 0.09974, 0.17354 and 0.26526 (`d06_reference_output.txt` L410 to L413) |
 | C. A lighter flywheel | 16, 8, 4, 2 and 1 kg·m² at a mean of 270 rev/min | Coefficient 0.09974, 0.19947, 0.39895, 0.79790 and 1.59579; with 1 kg·m² the speed swings from 485.43 to 54.57 rev/min. Below 0.797897 kg·m² the flywheel cannot give the energy at this mean speed. A flywheel of 2.393690 kg·m² entering the punch at 28.274 rad/s stops three-quarters of the way through it (`D06-F3`) |
 
 **6. The Experiment.** Plot-first, with a small drawing of the press. The stall case is shown in group C's More view, with the speed before the punch stated (the controls have no speed statement of their own).
@@ -784,7 +785,7 @@ type D04Run = {
 
 | Input | Unit | Range | Step | Preset | Mode |
 |---|---|---|---|---|---|
-| Time in the cycle (cursor) | s | 0 to 2 | 0.01 | 0 | Guided |
+| Time in the cycle (cursor) | s | 0 to the cycle time (2 at the preset) | 0.01 | 0 | Guided |
 | Plate thickness | mm | 4 to 20 | 1 | 12 | Guided |
 | Flywheel inertia | kg·m² | 1 to 40 | 1 | 16 | Guided |
 | Hole diameter | mm | 10 to 30 | 1 | 20 | Explore |
@@ -796,7 +797,7 @@ Fixed in the preset: ram stroke 100 mm; flywheel at a mean of 270 rev/min, nine 
 
 *What is shown.* The press as a crank, ram and flywheel with its motor (a drawing; DR12). The torque asked of the flywheel shaft over one cycle: a pulse of 400.000 N·m for 194.40° of flywheel angle against a steady 24.000 N·m from the motor, over 3240°. Flywheel speed against time over the 2 s cycle. Three bars: energy per hole, from the motor during the punch, from the flywheel. Readouts: energy per hole, motor power, flywheel's share, speed before and after.
 
-*What the learner changes and predicts.* "During the punch, how much of the work comes from the motor: nearly all, about half, or very little?" (Group C has no prediction question yet.) In group B: "The plate is twice as thick. Twice the energy, or more?"
+*What the learner changes and predicts.* "During the punch, how much of the work comes from the motor: nearly all, about half, or very little?" In group C: "How light can the flywheel be before the press cannot punch at this speed?" In group B: "The plate is twice as thick. Twice the energy, or more?"
 
 *Initial state.* Paused, 12 mm plate, I = 16 kg·m²: coefficient 0.09974, speed 283.46 falling to 256.54 rev/min.
 
@@ -809,15 +810,15 @@ Fixed in the preset: ram stroke 100 mm; flywheel at a mean of 270 rev/min, nine 
 | The flywheel's energy runs out inside the operation | `event-limited`, `D06.stall`, with the stall angle and the smallest inertia that gets through (`D06-F3`: 145.80° of flywheel angle; 3.191587 kg·m²) | "The flywheel stops before the hole is through." |
 | Mean speed stated, flywheel so light the formula's coefficient is 2 or more | `infeasible`, `D03.no-running-speed` passed on | As in D03 |
 | Motor exactly balanced, large flywheel | `valid`; coefficient tends to zero | Nothing special |
-| Motor power above energy per cycle ÷ cycle time | `valid`, `D06.motor-idles` `[New]`: the motor works until the flywheel is full again and then gives nothing; the cycle time is then an output | "The motor has power to spare, so it rests for part of each cycle." |
-| Plate thicker than the punch's stroke | `invalid-input` (code at T1) | The field's own message |
+| Motor power above energy per cycle ÷ cycle time | `valid`, `D06.motor-idles` `[New]`: the motor works until the flywheel is full again and then gives nothing; for the press the cycle time is then an output | "The motor has power to spare. It refills the flywheel in [recharge time] and then idles until the next hole." |
+| Plate thicker than the ram's stroke | `invalid-input`, `D06.plate-too-thick` | "The plate is thicker than the ram's stroke, so the punch cannot go through it." |
 
 **7. Solved problems and assessment shape.**
 
 | Type `[Memory]` | Worked case `[Derived]` | Result |
 |---|---|---|
 | Punching press: motor power and flywheel | The preset, coefficient 0.10 (`D06-F1`) | I = 15.957936 kg·m²; speed 29.6881 falling to 26.8606 rad/s (283.500 to 256.500 rev/min) |
-| The same with a pulse that rises and falls | A triangular pulse of the same energy and angle, peak 800.000 N·m (`D06-F2`) | Fluctuation 1276.959 J against 1275.738 J, 0.096 % more |
+| The same with a pulse that rises and falls | A triangular pulse of the same energy and angle, peak 800.000 N·m (`D06-F2`) | Fluctuation 1276.959 J against 1275.738 J, 0.096 % more (a model check, not a solved problem in the specification) |
 | Riveting machine: speed after one rivet, and the rate of working | 2.2 kW motor; each rivet takes 8 kJ in 0.8 s; flywheel 30 kg·m² at 320 rev/min (`D06-F5`) | The flywheel gives 6240 J; speed falls to 253.90 rev/min; recharge 2.8364 s; at most 990 rivets an hour |
 | A motor too small; a flywheel too light | `D06-F4`, `D06-F3` | As above |
 
@@ -836,7 +837,7 @@ type D06Params = {
   inertiaKgM2: number;
   speed: { kind: 'from-rate' }                                    // midpoint speed = 2π × turns per cycle / cycle time
        | { kind: 'before-operation'; speedRadS: number };
-  motor: { kind: 'balanced' } | { kind: 'constant-torque'; powerW: number } | { kind: 'constant-power'; powerW: number };
+  motor: { kind: 'balanced' } | { kind: 'steady-torque'; powerW: number } | { kind: 'steady-power'; powerW: number };
   pulseShape: 'rectangle' | 'triangle';
 };
 type D06Run = {
@@ -844,15 +845,15 @@ type D06Run = {
   motorEnergyDuringOperationJ; flywheelEnergyJ;
   netEnergyPerCycleJ; fastestSteadyRatePerS: Numeric;
   torqueCurve: TorqueCurve;                // the pulse on the flywheel shaft, a 'polyline'
-  flywheel: D03Run;                        // speeds, coefficient, stall: from D03
+  flywheel: D03Run | { speedBeforeRadS: number; speedAfterRadS: number };  // D03's run; the second for 'timed'
 };
-// Model<D06Params, D06Run, D03Query>, kind 'swept', coordinate: flywheel angle over one cycle.
+// Model<D06Params, D06Run, D03Query>, kind 'swept', coordinate: flywheel angle over one cycle (time for a timed operation).
 ```
 
 - **Owns:** the load schedule of an intermittent machine. **Consumes:** D02 for the energy of pulse less motor, D03 for speeds and stall.
-- **Statuses:** `valid`, `event-limited`, `infeasible`, `invalid-input`.
-- **Diagnostics:** `D06.stall`, `D06.motor-too-small`, `D06.duty-fraction-out-of-range`.
-- **The speed follows the rate.** The cycle time, the turns per cycle and the midpoint speed are tied (t_c = 2π × turns / ω_mid, exact for a rectangular pulse against a steady torque), so changing the holes per minute changes the mean speed; the 270 rev/min above is the preset's. **Assumptions the lesson states, each a faculty item (FD-11).** (a) The punch force falls in a straight line from its largest value to zero as the punch goes through, so the energy is half the largest force times the thickness. (b) The punch moves at a uniform speed, so punching takes thickness ÷ (2 × stroke) of the cycle. (c) The motor gives a steady torque. With (c) and a rectangular pulse, the share of the time equals the share of the angle exactly: 0.060000 each by time stepping, and a cycle time of 2.000000 s. With a constant-power motor and an operation at a steady power (the riveter) the two shares are also equal, because both parts run between the same two speeds; they differ for a mixed schedule, or when a motor with power to spare idles.
+- **Statuses:** `valid`, `event-limited`, `infeasible`, `invalid-input`, `unsupported` (mixed schedules).
+- **Diagnostics:** `D06.stall`, `D06.motor-too-small`, `D06.duty-fraction-out-of-range`, `D06.mixed-schedule`, `D06.plate-too-thick`, `D06.motor-idles`.
+- **The speed follows the rate.** The cycle time, the turns per cycle and the midpoint speed are tied (t_c = 2π × turns / ω_mid, exact for a rectangular pulse against a just-enough steady torque), so changing the holes per minute changes the mean speed; the 270 rev/min above is the preset's. **Assumptions the lesson states, each a faculty item (FD-11).** (a) The punch force falls in a straight line from its largest value to zero as the punch goes through, so the energy is half the largest force times the thickness. (b) The punch moves at a uniform speed, so punching takes thickness ÷ (2 × stroke) of the cycle. (c) The motor gives a steady torque. With (c) at its just-enough value and a rectangular pulse, the share of the time equals the share of the angle exactly: 0.060000 each by time stepping, and a cycle time of 2.000000 s. With a steady-power motor and an operation at a steady power (the riveter) the two shares are also equal, because both parts run between the same two speeds; they differ for a mixed schedule, or when a motor with power to spare idles.
 - **Independent check, used only in tests:** time stepping through punch and recharge; speed after the punch agrees with the energy balance to 5.6 × 10⁻¹⁴, and the speed returns to its start to 9.6 × 10⁻¹³.
 - **Tolerances (proposed):** rtol 10⁻⁹ on the energy per operation; stall angle 10⁻⁹ rad.
 
@@ -870,14 +871,14 @@ The **engine rig** is the slider-crank rig of Chapter 2 (crank 40 mm, rod 140 mm
 | D02 | The "engine of the previous topic" curve (`D02-F5`) | Torque and energy plots |
 | D03 | The flywheel on the shaft; the idealisation check (`D03-F7`) | Speed plot |
 | D05 | The optional stroke shape (`D05-F2`) | 720° plot and stroke bars |
-| D04 | Two rigs with cranks at right angles (`D04-F4`) | Thin and heavy curves |
+| D04 | Two rigs with cranks at right angles (`D04-F4`; reference only until the engine rig can be used) | Thin and heavy curves |
 | D06 | The press is the same linkage driven the other way: the crank drives the ram | Pulse and speed plots; a drawing of the press |
 
 ### 7.2 Parts to build once
 
 | Part | First needed by | Reused by | Notes |
 |---|---|---|---|
-| Force arrows on the slider-crank | D01 | D05 (D06's press drawing has no arrows) | Built on the existing `SliderRig` and `ArrowKit` of `src/shared/kinematics`. Chapter 2 gives each kind of arrow a head, a line, a mark and a letter as well as a colour (KV1). Force needs a sixth kind that cannot be mistaken for velocity or acceleration: an owner and design decision (DD-10) |
+| Force arrows on the slider-crank | D01 | None yet: D05 draws no force arrows, and D06's press drawing has none | Built on the existing `SliderRig` and `ArrowKit` of `src/shared/kinematics`. Chapter 2 gives each kind of arrow a head, a line, a mark and a letter as well as a colour (KV1). Force needs a sixth kind that cannot be mistaken for velocity or acceleration: an owner and design decision (DD-10) |
 | Torque and energy plot pair | D02 (D01 uses the upper half) | D03, D04, D05, D06 | One angle axis shared by both plots, a load line, signed shading, markers at crossings, a cursor, exact values reachable by keyboard, gaps at invalid states (master U2 plot-first, U5). No shared plot part exists today |
 | The `TorqueCurve` type and its integrals | D02 | D03, D04, D05, D06 | A model API of D02, not a shared utility: D02 is the scientific owner (master A3) |
 | Stroke bars and energy bars | D05 | none yet | Small; topic-local. D06's three unsigned bars are its own |
@@ -920,7 +921,7 @@ Nothing here starts a build. Master Q4 allows one topic implementation at a time
 | 5 | D04 | Steps 2 and 4 (step 1 for the two-engine case) | The combined curve |
 | 6 | D06 | Steps 2 and 3 | Nothing inside D01 to D06 |
 
-The import graph is D01 → D02 → D03 → D06, D02 → D05 → D04, with optional edges D01 → D05 and D01 → D04. It has no cycle (master A3). Steps 4 to 6 are the R2 group; D06 depends on nothing in step 4 or 5 and could come before them if the owner prefers.
+The import graph is D01 → D02 → D03 → D06, D02 → D06, D02 → D05 → D04, D03 → D05, with optional edges D01 → D05 and D01 → D04. It has no cycle (master A3). Steps 4 to 6 are the R2 group; D06 depends on nothing in step 4 or 5 and could come before them if the owner prefers.
 
 **Authoring (T1) can run ahead of building (T2).** Under `docs/PARALLEL_AUTHORING.md` the six topic SSOTs could be drafted in parallel from this plan, each on its own branch, once the owner confirms the convention. Building cannot.
 
@@ -956,7 +957,7 @@ The starters are **not edited** by this plan. This table is what a T1 author wou
 | D02 | 2 | "Periodic imbalance explicit; refine extrema/segment joins" | The rule DR9 and the table of integration methods by kind of curve (6.2); the `singular` coefficient at zero work (DD-7) |
 | D03 | 2 | "Stall/negative radicand; midpoint versus time mean, approximation" | The two ways of stating the speed (midpoint; at an angle) and the status each can end in. Say whether rim sizing is in scope (FD-8) |
 | D04 | 1 | Prerequisites "D01,D02,D05" | Keep; mark D01 as needed only for the two-engine case |
-| D04 | 2 | "firing order not inferred" | Add: the combined curve depends on the set of firing angles, not on which cylinder has which (`D04-F3`); the four invalid and unsupported requests |
+| D04 | 2 | "firing order not inferred" | Add: the combined curve depends on the set of firing delays, not on which cylinder has which (`D04-F3`); the four invalid and unsupported requests |
 | D05 | 1 | Prerequisites "D01,D02" | Add D03 for the flywheel objective, or move that objective to D03's solved problems |
 | D05 | 2 | "No measured combustion claims; phase conventions" | Suction-first cycle start (FD-10); triangles as the default shape, the crank shape as an option |
 | D06 | 2 | "Time versus angle, negative stored energy, boundaries" | The three assumptions of 6.6 heading 8; the two failure states (motor too small; stall) |
@@ -1029,7 +1030,7 @@ The starters are **not edited** by this plan. This table is what a T1 author wou
 
 ## 14. Corrections in this draft
 
-**Change log.** Draft 0.2, 24 December 2026: text corrected from the findings recorded in sections 5.5 and 7 of the D01 to D06 topic specifications; no gate, approval or owner decision changes, and the reference script, its output and `fixtures.json` are unchanged. Draft 0.1, 22 December 2026: first draft.
+**Change log.** Draft 0.3, 24 December 2026: the D02, D04, D05 and D06 parts compared with their specifications after the audit and corrected where the plan contradicted them; no gate, approval or owner decision changes; the reference script and its output are unchanged. Draft 0.2, 24 December 2026: text corrected from the findings recorded in sections 5.5 and 7 of the D01 to D06 topic specifications; no gate, approval or owner decision changes, and the reference script, its output and `fixtures.json` are unchanged. Draft 0.1, 22 December 2026: first draft.
 
 Each finding was checked against this plan. "Changed" (75 rows): the plan's text or numbers changed. "Stands" (38 rows): the plan was left as it was, for the reason given. "Reference run" (3 rows): the text now says what is needed, and a new value waits for a run of this plan's script. A row may cover several findings that ask the same thing. Each specification's section 7 lists the working decisions it takes on DD-1 to DD-12; those decisions stay the owner's.
 
@@ -1151,6 +1152,21 @@ Each finding was checked against this plan. "Changed" (75 rows): the plan's text
 | D06 5.5-F19 | Changed | 6.6 states table: plate thicker than the stroke |
 | D06 5.5-F20 | Stands | The plan gives no stall formula for the triangular pulse, so there is nothing wrong to correct |
 | Across plans: inertia J or I | Stands | I here and in the D07 to D12 plan, J in the V01 to V05 plan. Recorded as open owner decision DD-14 |
+
+### Draft 0.3: D02, D04, D05 and D06 compared with the audited specifications
+
+These rows are changes made after the table above, and where the two differ these stand. They replace the rows D04 5.5-F15 ("Stands"), D06 5.5-F10 (group C now has a prediction question) and D06 5.5-F16, F17 ("Reference run": the four coefficients are now quoted from the D06 reference).
+
+| Topic | Where | What changed |
+|---|---|---|
+| D02 | 3, 6.2 | No kinematics of its own; the `'areas'` sketch has mean torque and cycle angle; the energy question; both unbalanced-load sentences; codes and sentences for a bad straight-line curve; the engine curve is not a solved problem; angle tolerance; `unsupported`; the load's work and the `sum` crossings |
+| D04 | 3, 6.5, 7, 8 | "Firing delay" throughout; the D02 preset curve, with the engine rig hidden until built; state sentences; the coinciding-cylinders fixtures; one firing-delay item and three numeric ones; the diagnostic codes |
+| D05 | 4, 6.4, 7 | `D05Query`; the areas problems are written (`D05-F14`, `F15`); the speed sentence; D04 takes the 720° cycle; no force arrows yet |
+| D06 | 2, 6.6, 8 | Coefficients at 16 kg·m²; cursor range; group C prediction; motor and plate sentences and codes; motor kind names, run shape, `unsupported` and diagnostics; "just-enough" torque; import edges D02 → D06 and D03 → D05 |
+
+Values quoted from a topic's reference that this plan's script does not print: the D06 coefficients 0.04527, 0.17354 and 0.26526 at 16 kg·m² (0.09974 is at L398). A reference run would let the plan cite its own output.
+
+Seen while comparing, for the topics' owners: the D05 specification says D05 draws no force arrows, but its figure brief D05-FIG1 asks for a gas-force arrow on the piston.
 
 ## Appendix A. Files read
 

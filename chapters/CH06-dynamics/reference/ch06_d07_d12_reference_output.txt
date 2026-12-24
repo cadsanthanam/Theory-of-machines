@@ -589,3 +589,11 @@ LARGEST DISAGREEMENT FOR THE ADDED QUANTITIES
   A D12 turn force on the ship rotor                         closed, closed   2.1e-16
 
   14 added quantities compared; largest 1.1e-07
+
+
+==============================================================================
+ADDITION FOR PLAN DRAFT 1.2 (24 December 2026)
+==============================================================================
+D07: preset, balance mass at 212 deg, 1200 rev/min
+  force left, share of the force with no balance mass % 0.0266
+  B D07 share of the shake left at 212 deg                   phasor, samples  5.3e-12

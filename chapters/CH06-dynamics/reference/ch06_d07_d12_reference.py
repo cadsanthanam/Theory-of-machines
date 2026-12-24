@@ -1341,3 +1341,25 @@ def addendum():
 
 if __name__ == "__main__":
     addendum()
+
+
+def addendum_12():
+    q = "B D07 share of the shake left at 212 deg"
+    print()
+    header("ADDITION FOR PLAN DRAFT 1.2 (24 December 2026)")
+    preset7 = [(0.20, 0.150, 0.0), (0.15, 0.120, 90.0), (0.10, 0.180, 210.0)]
+    w12 = 1200 * RPM
+    U = d07_unbalance(preset7)
+    mc = abs(U) / 0.160
+    before = abs(U) * w12 ** 2
+    left = abs(U + pz(mc * 0.160, 212.0)) * w12 ** 2
+    smp = max(math.hypot(*f) for f in d07_force_samples(preset7 + [(mc, 0.160, 212.0)], w12))
+    agree(q, "phasor, samples", 100 * left / before, 100 * smp / before, 100 * left / before)
+    print("D07: preset, balance mass at 212 deg, 1200 rev/min")
+    line("force left, share of the force with no balance mass %", sig(100 * left / before, 3))
+    d, routes = WORST[q]
+    print(f"  {q:<58s} {routes:<16s} {d:.1e}")
+
+
+if __name__ == "__main__":
+    addendum_12()
