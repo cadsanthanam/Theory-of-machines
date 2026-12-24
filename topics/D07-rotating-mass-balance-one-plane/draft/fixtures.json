@@ -1,0 +1,2543 @@
+{
+  "topic": "D07",
+  "title": "Rotating mass balance: one plane",
+  "ssotRevision": "0.3",
+  "status": "draft; T0 BLOCKED; not reviewed",
+  "modelId": "d07-one-plane-balance",
+  "modelVersion": "0.1.0",
+  "conventionId": "rotor-ccw-v1",
+  "units": "SI (kg, m, rad, rad/s, N, N m); angles in radians",
+  "generator": "reference/make_fixtures.py, from reference/d07_reference.py; values computed, never typed",
+  "sourceKey": "d07:Ln is line n of reference/d07_reference_output.txt",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, statuses and codes",
+  "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; 'base' names a fixture whose inputs are reused with the listed change",
+  "fixtures": [
+    {
+      "id": "D07-F0",
+      "purpose": "Starter hand-check kept: one mass, balance at 50 mm (plan HY-01)",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0
+          }
+        ],
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.05
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": 0.1,
+        "unbalanceY": 0.0,
+        "correctionMass": 2.0,
+        "correctionAngle": 3.141592653589793
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalanceX": "d07:L74",
+        "unbalanceY": "d07:L74",
+        "correctionMass": "d07:L81",
+        "correctionAngle": "d07:L82"
+      }
+    },
+    {
+      "id": "D07-F1",
+      "purpose": "Ordinary nominal case: the Experiment preset at 1200 rev/min, balance radius 160 mm",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.2,
+            "radiusM": 0.15,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.15,
+            "radiusM": 0.12,
+            "angleRad": 1.5707963267948966
+          },
+          {
+            "massKg": 0.1,
+            "radiusM": 0.18,
+            "angleRad": 3.6651914291880923
+          }
+        ],
+        "speedRadPerS": 125.66370614359172,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.16
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "massRadius": [
+          0.03,
+          0.018,
+          0.018
+        ],
+        "sumMassRadius": 0.066,
+        "unbalanceX": 0.014411542731880106,
+        "unbalanceY": 0.008999999999999998,
+        "unbalance": 0.01699095535609479,
+        "unbalanceAngle": 0.5582392628529775,
+        "rotatingForce": 268.3104124179615,
+        "correctionMass": 0.10619347097559244,
+        "correctionAngle": 3.6998319164427707,
+        "balanced": false
+      },
+      "tolerance": {
+        "massRadius": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "sumMassRadius": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "rotatingForce": {
+          "rtol": 1e-09,
+          "atol": 1.0422302247550364e-06
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 4.125000000000001e-10
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanced": "exact"
+      },
+      "source": {
+        "massRadius": [
+          "d07:L9",
+          "d07:L10",
+          "d07:L10"
+        ],
+        "sumMassRadius": "d07:L14",
+        "unbalanceX": "d07:L12",
+        "unbalanceY": "d07:L12",
+        "unbalance": "d07:L14",
+        "unbalanceAngle": "d07:L16",
+        "rotatingForce": "d07:L18",
+        "correctionMass": "d07:L19",
+        "correctionAngle": "d07:L20",
+        "balanced": "d07:L14"
+      }
+    },
+    {
+      "id": "D07-F2",
+      "purpose": "Property: the force goes with the square of the speed (LO3)",
+      "inputs": {
+        "base": "D07-F1",
+        "speedsRadPerS": [
+          62.83185307179586,
+          251.32741228718345
+        ]
+      },
+      "expected": {
+        "rotatingForce600": 67.07760310449038,
+        "rotatingForce2400": 1073.241649671846,
+        "ratio600To1200": 0.25,
+        "ratio2400To1200": 4.0
+      },
+      "tolerance": {
+        "rotatingForce600": {
+          "rtol": 1e-09,
+          "atol": 2.605575561887591e-07
+        },
+        "rotatingForce2400": {
+          "rtol": 1e-09,
+          "atol": 4.1689208990201455e-06
+        },
+        "ratio600To1200": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "ratio2400To1200": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "rotatingForce600": "d07:L23",
+        "rotatingForce2400": "d07:L25",
+        "ratio600To1200": "d07:L466",
+        "ratio2400To1200": "d07:L26"
+      }
+    },
+    {
+      "id": "D07-F3",
+      "purpose": "Activity A002: the exact balance mass placed at chosen angles; misconception M-a",
+      "inputs": {
+        "base": "D07-F1",
+        "trialMass": {
+          "massKg": 0.10619347097559244,
+          "radiusM": 0.16
+        },
+        "trialAnglesRad": [
+          0.0,
+          1.5707963267948966,
+          3.141592653589793,
+          3.6651914291880923,
+          3.6826447217080354,
+          3.7000980142279785,
+          3.717551306747922,
+          3.7524578917878086,
+          3.6998319164427707
+        ],
+        "trialAngleLabels": [
+          "0 deg",
+          "90 deg",
+          "180 deg",
+          "210 deg",
+          "211 deg",
+          "212 deg",
+          "213 deg",
+          "215 deg",
+          "exact angle"
+        ]
+      },
+      "expected": {
+        "trial0.residual": 0.03266675506023314,
+        "trial0.residualForce": 515.852719218856,
+        "trial0.residualShare": 1.922596721350063,
+        "trial0.residualClosed": false,
+        "trial1.residual": 0.029719056583870872,
+        "trial1.residualForce": 469.304530650233,
+        "trial1.residualShare": 1.7491103920304523,
+        "trial1.residualClosed": false,
+        "trial2.residual": 0.009362337821610481,
+        "trial2.residualForce": 147.84411290984346,
+        "trial2.residualShare": 0.5510189171471241,
+        "trial2.residualClosed": false,
+        "trial3.residual": 0.0005885455450490174,
+        "trial3.residualForce": 9.293938722651708,
+        "trial3.residualShare": 0.03463875530918286,
+        "trial3.residualClosed": false,
+        "trial4.residual": 0.00029202326408785676,
+        "trial4.residualForce": 4.6114465479391855,
+        "trial4.residualShare": 0.0171869831900362,
+        "trial4.residualClosed": false,
+        "trial5.residual": 4.5212555754808866e-06,
+        "trial5.residualForce": 0.07139680628194553,
+        "trial5.residualShare": 0.0002660977844226444,
+        "trial5.residualClosed": false,
+        "trial6.residual": 0.00030106543092770616,
+        "trial6.residualForce": 4.754234723359924,
+        "trial6.residualShare": 0.01771915849450523,
+        "trial6.residualClosed": false,
+        "trial7.residual": 0.0008940624184965208,
+        "trial7.residualForce": 14.118467808706972,
+        "trial7.residualShare": 0.052619902751719815,
+        "trial7.residualClosed": false,
+        "trial8.residual": {
+          "atMost": 8.299095535609479e-14,
+          "computed": 2.9348267966513157e-18
+        },
+        "trial8.residualClosed": true
+      },
+      "tolerance": {
+        "trial0.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial0.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial0.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial0.residualClosed": "exact",
+        "trial1.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial1.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial1.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial1.residualClosed": "exact",
+        "trial2.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial2.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial2.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial2.residualClosed": "exact",
+        "trial3.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial3.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial3.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial3.residualClosed": "exact",
+        "trial4.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial4.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial4.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial4.residualClosed": "exact",
+        "trial5.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial5.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial5.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial5.residualClosed": "exact",
+        "trial6.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial6.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial6.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial6.residualClosed": "exact",
+        "trial7.residual": {
+          "rtol": 1e-09,
+          "atol": 8.299095535609478e-11
+        },
+        "trial7.residualForce": {
+          "rtol": 1e-09,
+          "atol": 1.3105406371729977e-06
+        },
+        "trial7.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "trial7.residualClosed": "exact",
+        "trial8.residual": "zero rule (SSOT 2.3) with S' = S + m_t r_t",
+        "trial8.residualClosed": "exact"
+      },
+      "source": {
+        "trial0.residual": "d07:L28",
+        "trial0.residualForce": "d07:L28",
+        "trial0.residualShare": "d07:L28",
+        "trial0.residualClosed": "d07:L28",
+        "trial1.residual": "d07:L30",
+        "trial1.residualForce": "d07:L30",
+        "trial1.residualShare": "d07:L30",
+        "trial1.residualClosed": "d07:L30",
+        "trial2.residual": "d07:L31",
+        "trial2.residualForce": "d07:L31",
+        "trial2.residualShare": "d07:L31",
+        "trial2.residualClosed": "d07:L31",
+        "trial3.residual": "d07:L33",
+        "trial3.residualForce": "d07:L33",
+        "trial3.residualShare": "d07:L33",
+        "trial3.residualClosed": "d07:L33",
+        "trial4.residual": "d07:L34",
+        "trial4.residualForce": "d07:L34",
+        "trial4.residualShare": "d07:L34",
+        "trial4.residualClosed": "d07:L34",
+        "trial5.residual": "d07:L35",
+        "trial5.residualForce": "d07:L35",
+        "trial5.residualShare": "d07:L35",
+        "trial5.residualClosed": "d07:L35",
+        "trial6.residual": "d07:L37",
+        "trial6.residualForce": "d07:L37",
+        "trial6.residualShare": "d07:L37",
+        "trial6.residualClosed": "d07:L37",
+        "trial7.residual": "d07:L38",
+        "trial7.residualForce": "d07:L38",
+        "trial7.residualShare": "d07:L38",
+        "trial7.residualClosed": "d07:L38",
+        "trial8.residual": "d07:L39",
+        "trial8.residualClosed": "d07:L39"
+      }
+    },
+    {
+      "id": "D07-F4",
+      "purpose": "Activity A003: the preset on level knife edges, query at rotor angle 0 (LO4)",
+      "inputs": {
+        "base": "D07-F1",
+        "query": {
+          "phiRad": 0.0
+        }
+      },
+      "expected": {
+        "greatestWeightMoment": 0.16662435234284698,
+        "weightMoment": -0.14132895553159203,
+        "senseAtRelease": "clockwise",
+        "restRotorAngle": 4.154149717531713,
+        "turnToRestClockwise": 2.1290355896478736,
+        "unbalanceWorldAngleAtRest": 4.71238898038469
+      },
+      "tolerance": {
+        "greatestWeightMoment": {
+          "rtol": 1e-09,
+          "atol": 6.472389e-10
+        },
+        "weightMoment": {
+          "rtol": 1e-09,
+          "atol": 6.472389e-10
+        },
+        "senseAtRelease": "exact",
+        "restRotorAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "turnToRestClockwise": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "unbalanceWorldAngleAtRest": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "greatestWeightMoment": "d07:L41",
+        "weightMoment": "d07:L42",
+        "senseAtRelease": "d07:L43",
+        "restRotorAngle": "d07:L44",
+        "turnToRestClockwise": "d07:L45",
+        "unbalanceWorldAngleAtRest": "d07:L46"
+      }
+    },
+    {
+      "id": "D07-F5",
+      "purpose": "Neutral equilibrium: the preset with the exact balance mass, on knife edges",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.2,
+            "radiusM": 0.15,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.15,
+            "radiusM": 0.12,
+            "angleRad": 1.5707963267948966
+          },
+          {
+            "massKg": 0.1,
+            "radiusM": 0.18,
+            "angleRad": 3.6651914291880923
+          },
+          {
+            "massKg": 0.10619347097559244,
+            "radiusM": 0.16,
+            "angleRad": 3.6998319164427707
+          }
+        ],
+        "speedRadPerS": 125.66370614359172,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.16
+        },
+        "query": {
+          "phiRad": 0.0
+        },
+        "note": "the balance mass is the fourth entry, as the reference computes it; given instead as trialMass, the knife-edge outputs use U' (SSOT 2.5) and are the same"
+      },
+      "expected": {
+        "greatestWeightMoment": {
+          "atMost": 8.138632523428469e-13,
+          "computed": 2.878081920538062e-17
+        },
+        "weightMoment": {
+          "atMost": 8.138632523428469e-13,
+          "computed": 2.3214937671803358e-17
+        },
+        "balanced": true,
+        "restRotorAngle": {
+          "status": "underdetermined",
+          "reason": "balanced: the disc stays where it is put"
+        }
+      },
+      "tolerance": {
+        "greatestWeightMoment": "rounding only: at most 1e-12 g S",
+        "weightMoment": "rounding only: at most 1e-12 g S",
+        "balanced": "exact",
+        "restRotorAngle": "exact"
+      },
+      "source": {
+        "greatestWeightMoment": "d07:L47",
+        "weightMoment": "d07:L47",
+        "balanced": "d07:L48",
+        "restRotorAngle": "d07:L48"
+      }
+    },
+    {
+      "id": "D07-F6",
+      "purpose": "Query and the periodic seam: the preset run at rotor angles 0, pi/2 and 2 pi",
+      "inputs": {
+        "base": "D07-F1",
+        "queries": {
+          "phiRad": [
+            0.0,
+            1.5707963267948966,
+            6.283185307179586
+          ]
+        }
+      },
+      "expected": {
+        "phi0.forceOnBearingsX": 227.577960916882,
+        "phi0.forceOnBearingsY": 142.12230337568673,
+        "phi0.weightMoment": -0.14132895553159203,
+        "phi90.forceOnBearingsX": -142.1223033756867,
+        "phi90.forceOnBearingsY": 227.577960916882,
+        "phi90.weightMoment": 0.08825984999999996,
+        "phi360": "returns exactly the phi0 values (the query reduces 2 pi to 0)",
+        "directEvaluationDifferenceAt2Pi": 2.842170943040401e-14
+      },
+      "tolerance": {
+        "phi0.forceOnBearingsX": {
+          "rtol": 1e-09,
+          "atol": 1.0422302247550364e-06
+        },
+        "phi0.forceOnBearingsY": {
+          "rtol": 1e-09,
+          "atol": 1.0422302247550364e-06
+        },
+        "phi0.weightMoment": {
+          "rtol": 1e-09,
+          "atol": 6.472389e-10
+        },
+        "phi90.forceOnBearingsX": {
+          "rtol": 1e-09,
+          "atol": 1.0422302247550364e-06
+        },
+        "phi90.forceOnBearingsY": {
+          "rtol": 1e-09,
+          "atol": 1.0422302247550364e-06
+        },
+        "phi90.weightMoment": {
+          "rtol": 1e-09,
+          "atol": 6.472389e-10
+        },
+        "phi360": "exact",
+        "directEvaluationDifferenceAt2Pi": "information only (the model does not evaluate at 2 pi directly)"
+      },
+      "source": {
+        "phi0.forceOnBearingsX": "d07:L50",
+        "phi0.forceOnBearingsY": "d07:L50",
+        "phi0.weightMoment": "d07:L51",
+        "phi90.forceOnBearingsX": "d07:L53",
+        "phi90.forceOnBearingsY": "d07:L53",
+        "phi90.weightMoment": "d07:L54",
+        "phi360": "d07:L59",
+        "directEvaluationDifferenceAt2Pi": "d07:L59"
+      }
+    },
+    {
+      "id": "D07-F7",
+      "purpose": "The preset's arrow diagram at 10 units = 5 kg mm, and the graphical rule",
+      "inputs": {
+        "base": "D07-F1",
+        "scaleKgMPerUnit": 0.0005
+      },
+      "expected": {
+        "arrowLengthsUnits": [
+          60.0,
+          36.0,
+          36.0
+        ],
+        "headsUnits": [
+          [
+            60.0,
+            0.0
+          ],
+          [
+            60.0,
+            36.0
+          ],
+          [
+            28.82308546376021,
+            18.0
+          ]
+        ],
+        "closingSideUnits": 33.98191071218958,
+        "graphicalTolerance": 0.00207477388390237,
+        "worstDrawingError": 0.0017254366696515602,
+        "worstWithinTolerance": true
+      },
+      "tolerance": {
+        "arrowLengthsUnits": {
+          "rtol": 1e-09,
+          "atol": 1.3200000000000002e-07
+        },
+        "headsUnits": {
+          "rtol": 1e-09,
+          "atol": 1.3200000000000002e-07
+        },
+        "closingSideUnits": {
+          "rtol": 1e-09,
+          "atol": 1.3200000000000002e-07
+        },
+        "graphicalTolerance": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance",
+        "worstWithinTolerance": "exact"
+      },
+      "source": {
+        "arrowLengthsUnits": "d07:L62",
+        "headsUnits": "d07:L63",
+        "closingSideUnits": "d07:L65",
+        "graphicalTolerance": "d07:L67",
+        "worstDrawingError": "d07:L66",
+        "worstWithinTolerance": "d07:L68"
+      }
+    },
+    {
+      "id": "D07-F8",
+      "purpose": "Already balanced: three equal masses 120 degrees apart (zero resultant)",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 2.0943951023931953
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 4.1887902047863905
+          }
+        ],
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.16
+        },
+        "solverConfig": {},
+        "note": "angles 0, 120, 240 degrees times pi/180, as the reference computes them; the correction is the default of SSOT 2.2"
+      },
+      "expected": {
+        "unbalance": {
+          "atMost": 3.0000000000000003e-13,
+          "computed": 3.469446951953614e-17
+        },
+        "balanced": true,
+        "unbalanceAngle": {
+          "status": "underdetermined",
+          "reason": "there is no unbalance to point anywhere"
+        },
+        "correctionAngle": {
+          "status": "underdetermined",
+          "reason": "already balanced: nothing to correct"
+        },
+        "restRotorAngle": {
+          "status": "underdetermined",
+          "reason": "balanced: the disc stays where it is put"
+        },
+        "correctionMass": 0.0
+      },
+      "tolerance": {
+        "unbalance": "zero rule (SSOT 2.3)",
+        "balanced": "exact",
+        "unbalanceAngle": "exact",
+        "correctionAngle": "exact",
+        "restRotorAngle": "exact",
+        "correctionMass": "exact"
+      },
+      "source": {
+        "unbalance": "d07:L89",
+        "balanced": "d07:L90",
+        "unbalanceAngle": "by rule (SSOT 2.5, 2.6)",
+        "correctionAngle": "by rule (SSOT 2.5, 2.6)",
+        "restRotorAngle": "d07:L92",
+        "correctionMass": "by rule (SSOT 2.6, already balanced)"
+      }
+    },
+    {
+      "id": "D07-F9",
+      "purpose": "Disc at rest: the preset at omega = 0",
+      "inputs": {
+        "base": "D07-F1",
+        "speedRadPerS": 0.0
+      },
+      "expected": {
+        "rotatingForce": 0.0,
+        "correctionMass": "unchanged from D07-F1"
+      },
+      "tolerance": {
+        "rotatingForce": "exact",
+        "correctionMass": "exact"
+      },
+      "source": {
+        "rotatingForce": "d07:L94",
+        "correctionMass": "by rule (SSOT 2.4: the correction does not depend on the speed)"
+      }
+    },
+    {
+      "id": "D07-F10",
+      "purpose": "A mass on the axis adds nothing: the preset plus 0.5 kg at r = 0",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.2,
+            "radiusM": 0.15,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.15,
+            "radiusM": 0.12,
+            "angleRad": 1.5707963267948966
+          },
+          {
+            "massKg": 0.1,
+            "radiusM": 0.18,
+            "angleRad": 3.6651914291880923
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.0,
+            "angleRad": 0.7853981633974483
+          }
+        ],
+        "speedRadPerS": 125.66370614359172,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.16
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": 0.014411542731880106,
+        "unbalanceY": 0.008999999999999998,
+        "changeFromF1": 0.0
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "changeFromF1": "exact"
+      },
+      "source": {
+        "unbalanceX": "d07:L95",
+        "unbalanceY": "d07:L95",
+        "changeFromF1": "d07:L96"
+      }
+    },
+    {
+      "id": "D07-F11",
+      "purpose": "Property: the order of the masses does not change U (all six orders of the preset)",
+      "inputs": {
+        "base": "D07-F1",
+        "orders": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "unbalance": "equal to D07-F1 within the model tolerance for every order",
+        "largestChangeOverS": 5.256737805990324e-17
+      },
+      "tolerance": {
+        "unbalance": "exact",
+        "largestChangeOverS": "information only (the reference's largest change over both its routes); must be below 1e-9"
+      },
+      "source": {
+        "unbalance": "by rule (SSOT 2.4)",
+        "largestChangeOverS": "d07:L97"
+      }
+    },
+    {
+      "id": "D07-F12",
+      "purpose": "Property: the correction found from the force at any speed is the same (M-e)",
+      "inputs": {
+        "base": "D07-F1",
+        "speedsRadPerS": [
+          62.83185307179586,
+          251.32741228718345
+        ]
+      },
+      "expected": {
+        "correctionMassFromForce600": 0.10619347097559244,
+        "correctionMassFromForce2400": 0.10619347097559244
+      },
+      "tolerance": {
+        "correctionMassFromForce600": {
+          "rtol": 1e-09,
+          "atol": 4.125000000000001e-10
+        },
+        "correctionMassFromForce2400": {
+          "rtol": 1e-09,
+          "atol": 4.125000000000001e-10
+        }
+      },
+      "source": {
+        "correctionMassFromForce600": "d07:L98",
+        "correctionMassFromForce2400": "d07:L99"
+      }
+    },
+    {
+      "id": "D07-F13",
+      "purpose": "Property: any balance radius, the same m r",
+      "inputs": {
+        "base": "D07-F1",
+        "correctionRadiiM": [
+          0.08,
+          0.16,
+          0.32
+        ]
+      },
+      "expected": {
+        "correctionMass0": 0.21238694195118488,
+        "correctionMassRadius0": 0.01699095535609479,
+        "correctionMass1": 0.10619347097559244,
+        "correctionMassRadius1": 0.01699095535609479,
+        "correctionMass2": 0.05309673548779622,
+        "correctionMassRadius2": 0.01699095535609479
+      },
+      "tolerance": {
+        "correctionMass0": {
+          "rtol": 1e-09,
+          "atol": 8.250000000000001e-10
+        },
+        "correctionMassRadius0": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "correctionMass1": {
+          "rtol": 1e-09,
+          "atol": 4.125000000000001e-10
+        },
+        "correctionMassRadius1": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        },
+        "correctionMass2": {
+          "rtol": 1e-09,
+          "atol": 2.0625000000000004e-10
+        },
+        "correctionMassRadius2": {
+          "rtol": 1e-09,
+          "atol": 6.6e-11
+        }
+      },
+      "source": {
+        "correctionMass0": "d07:L100",
+        "correctionMassRadius0": "d07:L100",
+        "correctionMass1": "d07:L101",
+        "correctionMassRadius1": "d07:L101",
+        "correctionMass2": "d07:L102",
+        "correctionMassRadius2": "d07:L102"
+      }
+    },
+    {
+      "id": "D07-F14",
+      "purpose": "Balance radius out of reach (given mass too light) and its neighbour",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 3.0,
+            "radiusM": 0.12,
+            "angleRad": 0.6981317007977318
+          },
+          {
+            "massKg": 2.0,
+            "radiusM": 0.15,
+            "angleRad": 2.792526803190927
+          }
+        ],
+        "correctionCases": [
+          {
+            "kind": "add",
+            "given": "mass",
+            "massKg": 0.1
+          },
+          {
+            "kind": "add",
+            "given": "mass",
+            "massKg": 0.25
+          }
+        ]
+      },
+      "expected": {
+        "case0.radiusNeeded": 3.3406586176980135,
+        "case0.correctionRadius": {
+          "status": "infeasible",
+          "code": "d07.correction-out-of-reach"
+        },
+        "case1.correctionRadius": 1.3362634470792054
+      },
+      "tolerance": {
+        "case0.radiusNeeded": {
+          "rtol": 1e-09,
+          "atol": 6.5999999999999995e-09
+        },
+        "case0.correctionRadius": "exact",
+        "case1.correctionRadius": {
+          "rtol": 1e-09,
+          "atol": 2.64e-09
+        }
+      },
+      "source": {
+        "case0.radiusNeeded": "d07:L103",
+        "case0.correctionRadius": "d07:L103",
+        "case1.correctionRadius": "d07:L104"
+      }
+    },
+    {
+      "id": "D07-F15",
+      "purpose": "Upper end of the domain: the preset plus 100 kg at 2 m",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.2,
+            "radiusM": 0.15,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.15,
+            "radiusM": 0.12,
+            "angleRad": 1.5707963267948966
+          },
+          {
+            "massKg": 0.1,
+            "radiusM": 0.18,
+            "angleRad": 3.6651914291880923
+          },
+          {
+            "massKg": 100.0,
+            "radiusM": 2.0,
+            "angleRad": 6.281439977927592
+          }
+        ],
+        "speedRadPerS": 125.66370614359172,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.16
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 200.01439601644475,
+        "status": "valid"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.00066e-07
+        },
+        "status": "exact"
+      },
+      "source": {
+        "unbalance": "d07:L105",
+        "status": "by rule (SSOT 2.2: every value inside its range)"
+      }
+    },
+    {
+      "id": "D07-F16",
+      "purpose": "Invalid mass: zero, then negative",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "masses[0].massKg",
+            "value": 0.0
+          },
+          {
+            "change": "masses[0].massKg",
+            "value": -0.1
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.mass-not-positive"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.mass-not-positive"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F17",
+      "purpose": "Radius domain: below 0 and above 2 m",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "masses[0].radiusM",
+            "value": -0.01
+          },
+          {
+            "change": "masses[0].radiusM",
+            "value": 2.001
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F18",
+      "purpose": "Zero correction radius; zero correction mass",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "correction",
+            "value": {
+              "kind": "add",
+              "given": "radius",
+              "radiusM": 0.0
+            }
+          },
+          {
+            "change": "correction",
+            "value": {
+              "kind": "add",
+              "given": "mass",
+              "massKg": 0.0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.correction-radius-zero"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.correction-mass-zero"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F19",
+      "purpose": "Angle domain: 2 pi is outside [0, 2 pi); a negative angle",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "masses[0].angleRad",
+            "value": 6.283185307179586
+          },
+          {
+            "change": "masses[0].angleRad",
+            "value": -0.001
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.out-of-range"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F20",
+      "purpose": "Speed domain: negative; above 1000 rad/s",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "speedRadPerS",
+            "value": -1.0
+          },
+          {
+            "change": "speedRadPerS",
+            "value": 1000.001
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.speed-negative"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.out-of-range"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F21",
+      "purpose": "Mass count: none; seven",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "masses",
+            "value": []
+          },
+          {
+            "change": "masses",
+            "value": [
+              {
+                "massKg": 0.2,
+                "radiusM": 0.15,
+                "angleRad": 0.0
+              },
+              {
+                "massKg": 0.15,
+                "radiusM": 0.12,
+                "angleRad": 1.5707963267948966
+              },
+              {
+                "massKg": 0.1,
+                "radiusM": 0.18,
+                "angleRad": 3.6651914291880923
+              },
+              {
+                "massKg": 0.2,
+                "radiusM": 0.15,
+                "angleRad": 0.0
+              },
+              {
+                "massKg": 0.15,
+                "radiusM": 0.12,
+                "angleRad": 1.5707963267948966
+              },
+              {
+                "massKg": 0.1,
+                "radiusM": 0.18,
+                "angleRad": 3.6651914291880923
+              },
+              {
+                "massKg": 0.2,
+                "radiusM": 0.15,
+                "angleRad": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.mass-count"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.mass-count"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F22",
+      "purpose": "Non-finite value, unknown key, correction stated twice (master S2)",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "change": "masses[0].massKg",
+            "value": "NaN"
+          },
+          {
+            "change": "add key",
+            "key": "phase",
+            "value": 0.0
+          },
+          {
+            "change": "correction",
+            "value": {
+              "kind": "add",
+              "given": "radius",
+              "radiusM": 0.16,
+              "massKg": 0.1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "invalid-input",
+            "code": "d07.not-valid"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.not-valid"
+          },
+          {
+            "status": "invalid-input",
+            "code": "d07.correction-spec"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F23",
+      "purpose": "Query domain: just outside the turn on either side; 2 pi itself is valid (D07-F6)",
+      "inputs": {
+        "base": "D07-F1",
+        "cases": [
+          {
+            "query": {
+              "phiRad": -0.01
+            }
+          },
+          {
+            "query": {
+              "phiRad": 6.293185307179586
+            }
+          },
+          {
+            "query": {
+              "phiRad": 6.283185307179586
+            }
+          }
+        ]
+      },
+      "expected": {
+        "cases": [
+          {
+            "status": "unsupported",
+            "code": "d07.rotor-angle-out-of-range"
+          },
+          {
+            "status": "unsupported",
+            "code": "d07.rotor-angle-out-of-range"
+          },
+          {
+            "status": "valid",
+            "equals": "the phi = 0 query of D07-F6"
+          }
+        ]
+      },
+      "tolerance": "exact",
+      "source": "by rule (SSOT 2.6)"
+    },
+    {
+      "id": "D07-F24",
+      "purpose": "Worked problem P001 (plan W1): four masses, by components",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.5235987755982988
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.14,
+            "angleRad": 1.7453292519943295
+          },
+          {
+            "massKg": 1.5,
+            "radiusM": 0.09,
+            "angleRad": 3.490658503988659
+          },
+          {
+            "massKg": 0.6,
+            "radiusM": 0.12,
+            "angleRad": 5.235987755982989
+          }
+        ],
+        "speedRadPerS": 47.12388980384689,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.15
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": -0.006384051250661198,
+        "unbalanceY": 0.06177191991592245,
+        "unbalance": 0.062100935584499896,
+        "unbalanceAngle": 1.6737794709414688,
+        "rotatingForce": 137.90512511022303,
+        "correctionMass": 0.4140062372299993,
+        "correctionAngle": 4.815372124531262
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 4.3900000000000003e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 4.3900000000000003e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 4.3900000000000003e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "rotatingForce": {
+          "rtol": 1e-09,
+          "atol": 9.748701747176012e-07
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2.926666666666667e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalanceX": "d07:L115",
+        "unbalanceY": "d07:L115",
+        "unbalance": "d07:L117",
+        "unbalanceAngle": "d07:L119",
+        "rotatingForce": "d07:L121",
+        "correctionMass": "d07:L122",
+        "correctionAngle": "d07:L123"
+      }
+    },
+    {
+      "id": "D07-F25",
+      "purpose": "Worked problem P002: three masses, graphical",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.5,
+            "radiusM": 0.08,
+            "angleRad": 0.3490658503988659
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.09,
+            "angleRad": 1.3089969389957472
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.1,
+            "angleRad": 2.792526803190927
+          }
+        ],
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.12
+        },
+        "solverConfig": {},
+        "constructionScaleKgMPerUnit": 0.002
+      },
+      "expected": {
+        "unbalanceX": 0.06088141889066319,
+        "unbalanceY": 0.1553373530311499,
+        "unbalance": 0.166841962386159,
+        "unbalanceAngle": 1.1972658667738871,
+        "correctionMass": 1.3903496865513252,
+        "correctionAngle": 4.33885852036368,
+        "graphicalTolerance": 0.011421049059653977,
+        "worstDrawingError": 0.00922339443745574
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 2.9000000000000003e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 2.9000000000000003e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.9000000000000003e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2.4166666666666672e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "graphicalTolerance": {
+          "rtol": 1e-09,
+          "atol": 2.9000000000000003e-10
+        },
+        "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
+      },
+      "source": {
+        "unbalanceX": "d07:L131",
+        "unbalanceY": "d07:L131",
+        "unbalance": "d07:L133",
+        "unbalanceAngle": "d07:L135",
+        "correctionMass": "d07:L136",
+        "correctionAngle": "d07:L137",
+        "graphicalTolerance": "d07:L145",
+        "worstDrawingError": "d07:L144"
+      }
+    },
+    {
+      "id": "D07-F26",
+      "purpose": "Worked problem P003 (plan W2): remove or add, and the knife-edge moment",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.0024,
+            "angleRad": 1.3089969389957472
+          }
+        ],
+        "speedRadPerS": 314.1592653589793,
+        "correctionCases": [
+          {
+            "kind": "remove",
+            "given": "radius",
+            "radiusM": 0.09
+          },
+          {
+            "kind": "add",
+            "given": "radius",
+            "radiusM": 0.12
+          }
+        ],
+        "note": "one effective mass with m r = 0.0024 kg m at 75 degrees, as the reference computes it"
+      },
+      "expected": {
+        "remove.correctionMass": 0.026666666666666665,
+        "remove.correctionAngle": 1.3089969389957472,
+        "add.correctionMass": 0.02,
+        "add.correctionAngle": 4.4505895925855405,
+        "rotatingForce": 236.8705056261446,
+        "greatestWeightMoment": 0.023535959999999998
+      },
+      "tolerance": {
+        "remove.correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2.6666666666666665e-11
+        },
+        "remove.correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "add.correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2.0000000000000002e-11
+        },
+        "add.correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "rotatingForce": {
+          "rtol": 1e-09,
+          "atol": 2.368705056261446e-07
+        },
+        "greatestWeightMoment": {
+          "rtol": 1e-09,
+          "atol": 2.353596e-11
+        }
+      },
+      "source": {
+        "remove.correctionMass": "d07:L151",
+        "remove.correctionAngle": "d07:L151",
+        "add.correctionMass": "d07:L152",
+        "add.correctionAngle": "d07:L152",
+        "rotatingForce": "d07:L153",
+        "greatestWeightMoment": "d07:L154"
+      }
+    },
+    {
+      "id": "D07-F27",
+      "purpose": "Worked problem P004: a new speed from the square of the speed ratio",
+      "inputs": {
+        "knownForceN": 45.0,
+        "knownSpeedRadPerS": 94.24777960769379,
+        "newSpeedsRadPerS": [
+          188.49555921538757,
+          62.83185307179586
+        ],
+        "targetForceN": 125.0,
+        "note": "lesson calculation, not a model input set; as a model run it is one effective mass with m r = unbalance"
+      },
+      "expected": {
+        "force1800": 180.0,
+        "force600": 20.0,
+        "speedForTargetForceRadPerS": 157.07963267948966,
+        "unbalance": 0.00506605918211689
+      },
+      "tolerance": {
+        "force1800": {
+          "rtol": 1e-09,
+          "atol": 1.8000000000000002e-07
+        },
+        "force600": {
+          "rtol": 1e-09,
+          "atol": 4.5000000000000006e-08
+        },
+        "speedForTargetForceRadPerS": {
+          "rtol": 1e-09,
+          "atol": 1.5707963267948966e-07
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 5.06605918211689e-12
+        }
+      },
+      "source": {
+        "force1800": "d07:L158",
+        "force600": "d07:L159",
+        "speedForTargetForceRadPerS": "d07:L160",
+        "unbalance": "d07:L161"
+      }
+    },
+    {
+      "id": "D07-F28",
+      "purpose": "Practice problem P005 (plan P1): three masses, by components",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.5,
+            "radiusM": 0.2,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.7,
+            "radiusM": 0.15,
+            "angleRad": 2.356194490192345
+          },
+          {
+            "massKg": 0.4,
+            "radiusM": 0.25,
+            "angleRad": 4.363323129985824
+          }
+        ],
+        "speedRadPerS": 94.24777960769379,
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.18
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": -0.00844822635715433,
+        "unbalanceY": -0.019723050054003363,
+        "unbalance": 0.021456263235112474,
+        "unbalanceAngle": 4.307690367274693,
+        "rotatingForce": 190.58834705057802,
+        "correctionMass": 0.11920146241729153,
+        "correctionAngle": 1.1660977136849002
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 3.0500000000000003e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 3.0500000000000003e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.0500000000000003e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "rotatingForce": {
+          "rtol": 1e-09,
+          "atol": 2.709206408099028e-06
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 1.6944444444444445e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalanceX": "d07:L167",
+        "unbalanceY": "d07:L167",
+        "unbalance": "d07:L169",
+        "unbalanceAngle": "d07:L171",
+        "rotatingForce": "d07:L173",
+        "correctionMass": "d07:L174",
+        "correctionAngle": "d07:L175"
+      }
+    },
+    {
+      "id": "D07-F29",
+      "purpose": "Practice problem P006: three masses, graphical",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.07,
+            "angleRad": 5.235987755982989
+          },
+          {
+            "massKg": 0.9,
+            "radiusM": 0.1,
+            "angleRad": 0.17453292519943295
+          },
+          {
+            "massKg": 0.6,
+            "radiusM": 0.15,
+            "angleRad": 1.7453292519943295
+          }
+        ],
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.1
+        },
+        "solverConfig": {},
+        "constructionScaleKgMPerUnit": 0.0015
+      },
+      "expected": {
+        "unbalanceX": 0.11500436178107502,
+        "unbalanceY": 0.03151489984322961,
+        "unbalance": 0.11924425412069624,
+        "unbalanceAngle": 0.2674662452453895,
+        "correctionMass": 1.1924425412069624,
+        "correctionAngle": 3.4090588988351826,
+        "graphicalTolerance": 0.009581106353017406,
+        "worstDrawingError": 0.007549790173756412
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 2.64e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 2.64e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.64e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 2.6400000000000004e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "graphicalTolerance": {
+          "rtol": 1e-09,
+          "atol": 2.64e-10
+        },
+        "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
+      },
+      "source": {
+        "unbalanceX": "d07:L183",
+        "unbalanceY": "d07:L183",
+        "unbalance": "d07:L185",
+        "unbalanceAngle": "d07:L187",
+        "correctionMass": "d07:L188",
+        "correctionAngle": "d07:L189",
+        "graphicalTolerance": "d07:L197",
+        "worstDrawingError": "d07:L196"
+      }
+    },
+    {
+      "id": "D07-F30",
+      "purpose": "Practice problem P007 (plan P2): the balance mass given, the radius found",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 3.0,
+            "radiusM": 0.12,
+            "angleRad": 0.6981317007977318
+          },
+          {
+            "massKg": 2.0,
+            "radiusM": 0.15,
+            "angleRad": 2.792526803190927
+          }
+        ],
+        "correctionCases": [
+          {
+            "kind": "add",
+            "given": "mass",
+            "massKg": 2.5
+          },
+          {
+            "kind": "add",
+            "given": "radius",
+            "radiusM": 0.1
+          }
+        ]
+      },
+      "expected": {
+        "unbalance": 0.33406586176980135,
+        "unbalanceAngle": 1.5891523810158323,
+        "givenMass.correctionRadius": 0.13362634470792054,
+        "givenMass.correctionAngle": 4.730745034605626,
+        "givenRadius.correctionMass": 3.3406586176980135,
+        "greatestWeightMoment": 3.276066983324822
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 6.6e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "givenMass.correctionRadius": {
+          "rtol": 1e-09,
+          "atol": 2.6399999999999997e-10
+        },
+        "givenMass.correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "givenRadius.correctionMass": {
+          "rtol": 1e-09,
+          "atol": 6.5999999999999995e-09
+        },
+        "greatestWeightMoment": {
+          "rtol": 1e-09,
+          "atol": 6.472388999999999e-09
+        }
+      },
+      "source": {
+        "unbalance": "d07:L206",
+        "unbalanceAngle": "d07:L208",
+        "givenMass.correctionRadius": "d07:L209",
+        "givenMass.correctionAngle": "d07:L210",
+        "givenRadius.correctionMass": "d07:L211",
+        "greatestWeightMoment": "d07:L212"
+      }
+    },
+    {
+      "id": "D07-F31",
+      "purpose": "Practice problem P008: a grinding wheel at two speeds, and the speed limit for 50 N",
+      "inputs": {
+        "unbalanceKgM": 0.00085,
+        "speedsRadPerS": [
+          314.1592653589793,
+          376.99111843077515
+        ],
+        "forceLimitN": 50.0,
+        "note": "lesson calculation; as a model run it is one effective mass with m r = 0.00085 kg m"
+      },
+      "expected": {
+        "force3000": 83.89163740925954,
+        "force3600": 120.8039578693337,
+        "ratio": 1.4399999999999995,
+        "speedLimitRadPerS": 242.535625036333,
+        "speedLimitRevPerMin": 2316.0446160248907
+      },
+      "tolerance": {
+        "force3000": {
+          "rtol": 1e-09,
+          "atol": 8.389163740925955e-08
+        },
+        "force3600": {
+          "rtol": 1e-09,
+          "atol": 1.2080395786933371e-07
+        },
+        "ratio": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "speedLimitRadPerS": {
+          "rtol": 1e-09,
+          "atol": 2.42535625036333e-07
+        },
+        "speedLimitRevPerMin": {
+          "rtol": 1e-09,
+          "atol": 2.316044616024891e-06
+        }
+      },
+      "source": {
+        "force3000": "d07:L216",
+        "force3600": "d07:L217",
+        "ratio": "d07:L217",
+        "speedLimitRadPerS": "d07:L218",
+        "speedLimitRevPerMin": "d07:L218"
+      }
+    },
+    {
+      "id": "D07-F32",
+      "purpose": "Assessment P101: the unbalance of three masses",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.6,
+            "radiusM": 0.11,
+            "angleRad": 0.4363323129985824
+          },
+          {
+            "massKg": 0.45,
+            "radiusM": 0.14,
+            "angleRad": 2.6179938779914944
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.075,
+            "angleRad": 5.061454830783556
+          }
+        ],
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": 0.02577792210553939,
+        "unbalanceY": 0.0030112480277316687,
+        "unbalance": 0.02595320563560067,
+        "unbalanceAngle": 0.11628796802428736
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 1.8900000000000002e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 1.8900000000000002e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 1.8900000000000002e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalanceX": "d07:L227",
+        "unbalanceY": "d07:L227",
+        "unbalance": "d07:L229",
+        "unbalanceAngle": "d07:L231"
+      }
+    },
+    {
+      "id": "D07-F33",
+      "purpose": "Assessment P102: the polygon built to scale",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.08,
+            "angleRad": 0.6981317007977318
+          },
+          {
+            "massKg": 1.2,
+            "radiusM": 0.06,
+            "angleRad": 2.2689280275926285
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.14,
+            "angleRad": 3.7524578917878086
+          }
+        ],
+        "solverConfig": {},
+        "constructionScaleKgMPerUnit": 0.001
+      },
+      "expected": {
+        "unbalanceX": -0.042337795548142015,
+        "unbalanceY": 0.0664278581349163,
+        "unbalance": 0.07877276984002048,
+        "unbalanceAngle": 2.138227291287209,
+        "graphicalTolerance": 0.0075193192460005125,
+        "worstDrawingError": 0.0058998393476062585
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 2.22e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 2.22e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.22e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "graphicalTolerance": {
+          "rtol": 1e-09,
+          "atol": 2.22e-10
+        },
+        "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
+      },
+      "source": {
+        "unbalanceX": "d07:L238",
+        "unbalanceY": "d07:L238",
+        "unbalance": "d07:L240",
+        "unbalanceAngle": "d07:L242",
+        "graphicalTolerance": "d07:L249",
+        "worstDrawingError": "d07:L248"
+      }
+    },
+    {
+      "id": "D07-F34",
+      "purpose": "Assessment P103: the balance mass at 140 mm",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 2.5,
+            "radiusM": 0.09,
+            "angleRad": 1.2217304763960306
+          },
+          {
+            "massKg": 1.8,
+            "radiusM": 0.11,
+            "angleRad": 3.490658503988659
+          }
+        ],
+        "correction": {
+          "kind": "add",
+          "given": "radius",
+          "radiusM": 0.14
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": -0.1091046066673344,
+        "unbalanceY": 0.14371085129834696,
+        "unbalance": 0.18043454208363027,
+        "unbalanceAngle": 2.2201565166226094,
+        "correctionMass": 1.288818157740216,
+        "correctionAngle": 5.361749170212402
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 4.2300000000000004e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 4.2300000000000004e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 4.2300000000000004e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMass": {
+          "rtol": 1e-09,
+          "atol": 3.021428571428571e-09
+        },
+        "correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalanceX": "d07:L257",
+        "unbalanceY": "d07:L257",
+        "unbalance": "d07:L259",
+        "unbalanceAngle": "d07:L261",
+        "correctionMass": "d07:L262",
+        "correctionAngle": "d07:L263"
+      }
+    },
+    {
+      "id": "D07-F35",
+      "purpose": "Assessment P104: which placements balance (options as trial masses)",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.4,
+            "radiusM": 0.15,
+            "angleRad": 0.0
+          },
+          {
+            "massKg": 0.3,
+            "radiusM": 0.2,
+            "angleRad": 1.5707963267948966
+          }
+        ],
+        "trialOptions": {
+          "a": {
+            "massKg": 0.566,
+            "radiusM": 0.15,
+            "angleRad": 3.9269908169872414
+          },
+          "b": {
+            "massKg": 0.566,
+            "radiusM": 0.15,
+            "angleRad": 0.7853981633974483
+          },
+          "c": {
+            "massKg": 0.7,
+            "radiusM": 0.15,
+            "angleRad": 3.9269908169872414
+          },
+          "d": {
+            "massKg": 0.566,
+            "radiusM": 0.15,
+            "angleRad": 3.141592653589793
+          },
+          "e": {
+            "massKg": 0.283,
+            "radiusM": 0.3,
+            "angleRad": 3.9269908169872414
+          }
+        }
+      },
+      "expected": {
+        "unbalance": 0.08485281374238571,
+        "unbalanceAngle": 0.7853981633974483,
+        "option_a.residualShare": 0.0005560953789647011,
+        "option_b.residualShare": 2.0005560953789643,
+        "option_c.residualShare": 0.23743686707645817,
+        "option_d.residualShare": 0.7655798456072364,
+        "option_e.residualShare": 0.0005560953789647011,
+        "balancingSet": [
+          "a",
+          "e"
+        ],
+        "option_a_exactMass.residualClosed": true,
+        "option_e_exactMass.residualClosed": true
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 1.2e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "option_a.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "option_b.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "option_c.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "option_d.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "option_e.residualShare": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "balancingSet": "exact",
+        "option_a_exactMass.residualClosed": "exact",
+        "option_e_exactMass.residualClosed": "exact"
+      },
+      "source": {
+        "unbalance": "d07:L272",
+        "unbalanceAngle": "d07:L273",
+        "option_a.residualShare": "d07:L276",
+        "option_b.residualShare": "d07:L277",
+        "option_c.residualShare": "d07:L278",
+        "option_d.residualShare": "d07:L279",
+        "option_e.residualShare": "d07:L280",
+        "balancingSet": "d07:L281",
+        "option_a_exactMass.residualClosed": "d07:L282",
+        "option_e_exactMass.residualClosed": "d07:L283"
+      }
+    },
+    {
+      "id": "D07-F36",
+      "purpose": "Assessment P105: 96 N at 1500 rev/min, at two new speeds",
+      "inputs": {
+        "knownForceN": 96.0,
+        "knownSpeedRadPerS": 157.07963267948966,
+        "newSpeedsRadPerS": [
+          235.61944901923448,
+          78.53981633974483
+        ],
+        "note": "lesson calculation"
+      },
+      "expected": {
+        "force2250": 216.0,
+        "force750": 24.0
+      },
+      "tolerance": {
+        "force2250": {
+          "rtol": 1e-09,
+          "atol": 2.16e-07
+        },
+        "force750": {
+          "rtol": 1e-09,
+          "atol": 9.600000000000001e-08
+        }
+      },
+      "source": {
+        "force2250": "d07:L286",
+        "force750": "d07:L287"
+      }
+    },
+    {
+      "id": "D07-F37",
+      "purpose": "Assessment P106: the highest speed for a bearing force of 200 N",
+      "inputs": {
+        "unbalanceKgM": 0.018,
+        "forceLimitN": 200.0,
+        "note": "lesson calculation"
+      },
+      "expected": {
+        "speedLimitRadPerS": 105.40925533894598,
+        "speedLimitRevPerMin": 1006.5842420897409
+      },
+      "tolerance": {
+        "speedLimitRadPerS": {
+          "rtol": 1e-09,
+          "atol": 1.0540925533894599e-07
+        },
+        "speedLimitRevPerMin": {
+          "rtol": 1e-09,
+          "atol": 1.0065842420897409e-06
+        }
+      },
+      "source": {
+        "speedLimitRadPerS": "d07:L290",
+        "speedLimitRevPerMin": "d07:L290"
+      }
+    },
+    {
+      "id": "D07-F38",
+      "purpose": "Assessment P107: two discs on knife edges (one balanced, one not)",
+      "inputs": {
+        "discA": {
+          "masses": [
+            {
+              "massKg": 0.3,
+              "radiusM": 0.1,
+              "angleRad": 0.0
+            },
+            {
+              "massKg": 0.2,
+              "radiusM": 0.15,
+              "angleRad": 3.141592653589793
+            }
+          ]
+        },
+        "discB": {
+          "masses": [
+            {
+              "massKg": 0.3,
+              "radiusM": 0.1,
+              "angleRad": 0.0
+            },
+            {
+              "massKg": 0.2,
+              "radiusM": 0.1,
+              "angleRad": 3.141592653589793
+            }
+          ],
+          "query": {
+            "phiRad": 0.0
+          }
+        }
+      },
+      "expected": {
+        "discA.unbalance": {
+          "atMost": 6e-14,
+          "computed": 3.673940397442059e-18
+        },
+        "discA.balanced": true,
+        "discB.unbalance": 0.009999999999999995,
+        "discB.unbalanceAngle": 2.449293598294708e-16,
+        "discB.restRotorAngle": 4.71238898038469,
+        "discB.weightMoment": -0.09806649999999995
+      },
+      "tolerance": {
+        "discA.unbalance": "zero rule (SSOT 2.3)",
+        "discA.balanced": "exact",
+        "discB.unbalance": {
+          "rtol": 1e-09,
+          "atol": 5.000000000000001e-11
+        },
+        "discB.unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "discB.restRotorAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "discB.weightMoment": {
+          "rtol": 1e-09,
+          "atol": 4.903325000000001e-10
+        }
+      },
+      "source": {
+        "discA.unbalance": "d07:L294",
+        "discA.balanced": "d07:L294",
+        "discB.unbalance": "d07:L295",
+        "discB.unbalanceAngle": "d07:L295",
+        "discB.restRotorAngle": "d07:L296",
+        "discB.weightMoment": "d07:L297"
+      }
+    },
+    {
+      "id": "D07-F39",
+      "purpose": "Assessment P108: the knife-edge moment with the heavy side level, before and after balancing",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.012,
+            "angleRad": 0.0
+          }
+        ],
+        "query": {
+          "phiRad": 0.0
+        },
+        "note": "one effective mass with m r = 0.012 kg m at 0 degrees"
+      },
+      "expected": {
+        "weightMoment": -0.1176798,
+        "senseAtRelease": "clockwise",
+        "weightMomentAfterExactCorrection": "rounding only (zero rule on U', any balance radius)"
+      },
+      "tolerance": {
+        "weightMoment": {
+          "rtol": 1e-09,
+          "atol": 1.1767980000000001e-10
+        },
+        "senseAtRelease": "exact",
+        "weightMomentAfterExactCorrection": "exact"
+      },
+      "source": {
+        "weightMoment": "d07:L300",
+        "senseAtRelease": "d07:L300",
+        "weightMomentAfterExactCorrection": "by rule (SSOT 2.4 (5))"
+      }
+    },
+    {
+      "id": "D07-F40",
+      "purpose": "The answer rule of SSOT 3.6 and the reading rule of 3.7 against the printed answers and the slips",
+      "inputs": {
+        "rule": "|answer - expected| <= atol + rtol |expected|; angles within atol on the circle",
+        "rtol": 0.005
+      },
+      "expected": {
+        "check00": {
+          "item": "P101",
+          "case": "printed answer 26.0 kg mm at 6.7 deg accepted",
+          "accepted": true
+        },
+        "check01": {
+          "item": "P101",
+          "case": "masses added as numbers, 189 kg mm",
+          "accepted": false
+        },
+        "check02": {
+          "item": "P101",
+          "case": "masses alone as arrows (angle)",
+          "accepted": false
+        },
+        "check03": {
+          "item": "P101",
+          "case": "angle reported 180 deg out (atan quadrant slip)",
+          "accepted": false
+        },
+        "check04": {
+          "item": "P102",
+          "case": "a reading at the edge of the construction tolerance accepted",
+          "accepted": true
+        },
+        "check05": {
+          "item": "P102",
+          "case": "third arrow drawn at 145 deg (angle measured clockwise from 360)",
+          "accepted": false
+        },
+        "check06": {
+          "item": "P102",
+          "case": "arrows drawn from the centre, not head to tail: the largest arrow read as U",
+          "accepted": false
+        },
+        "check07": {
+          "item": "P103",
+          "case": "printed answer 1.29 kg at 307.2 deg accepted",
+          "accepted": true
+        },
+        "check08": {
+          "item": "P103",
+          "case": "balance mass put at the angle of U (127.2 deg)",
+          "accepted": false
+        },
+        "check09": {
+          "item": "P103",
+          "case": "balance mass put opposite the heaviest mass (250 deg)",
+          "accepted": false
+        },
+        "check10": {
+          "item": "P103",
+          "case": "multiplied by the radius instead of dividing (kg)",
+          "accepted": false
+        },
+        "check11": {
+          "item": "P105",
+          "case": "printed answers 216 N and 24.0 N accepted",
+          "accepted": true
+        },
+        "check12": {
+          "item": "P105",
+          "case": "force in proportion to speed: 144 N",
+          "accepted": false
+        },
+        "check13": {
+          "item": "P105",
+          "case": "force in proportion to speed: 48 N",
+          "accepted": false
+        },
+        "check14": {
+          "item": "P106",
+          "case": "printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005)",
+          "accepted": true
+        },
+        "check15": {
+          "item": "P106",
+          "case": "omega in rad/s given as rev/min (105 rev/min)",
+          "accepted": false
+        },
+        "check16": {
+          "item": "P106",
+          "case": "force taken as omega |U| (no square)",
+          "accepted": false
+        },
+        "check17": {
+          "item": "P106",
+          "case": "|U| kept in kg mm (rev/min)",
+          "accepted": false
+        },
+        "check18": {
+          "item": "P108",
+          "case": "printed answer 0.118 N m accepted",
+          "accepted": true
+        },
+        "check19": {
+          "item": "P108",
+          "case": "g = 9.81 accepted (0.11772 N m)",
+          "accepted": true
+        },
+        "check20": {
+          "item": "P108",
+          "case": "|U| kept in kg mm (117.7 N m)",
+          "accepted": false
+        },
+        "check21": {
+          "item": "P108",
+          "case": "g left out (0.012)",
+          "accepted": false
+        },
+        "behavingAsIntended": "22 of 22"
+      },
+      "tolerance": {
+        "check00": "exact",
+        "check01": "exact",
+        "check02": "exact",
+        "check03": "exact",
+        "check04": "exact",
+        "check05": "exact",
+        "check06": "exact",
+        "check07": "exact",
+        "check08": "exact",
+        "check09": "exact",
+        "check10": "exact",
+        "check11": "exact",
+        "check12": "exact",
+        "check13": "exact",
+        "check14": "exact",
+        "check15": "exact",
+        "check16": "exact",
+        "check17": "exact",
+        "check18": "exact",
+        "check19": "exact",
+        "check20": "exact",
+        "check21": "exact",
+        "behavingAsIntended": "exact"
+      },
+      "source": {
+        "check00": "d07:L325",
+        "check01": "d07:L326",
+        "check02": "d07:L327",
+        "check03": "d07:L328",
+        "check04": "d07:L329",
+        "check05": "d07:L330",
+        "check06": "d07:L331",
+        "check07": "d07:L332",
+        "check08": "d07:L333",
+        "check09": "d07:L334",
+        "check10": "d07:L335",
+        "check11": "d07:L336",
+        "check12": "d07:L337",
+        "check13": "d07:L338",
+        "check14": "d07:L339",
+        "check15": "d07:L340",
+        "check16": "d07:L341",
+        "check17": "d07:L342",
+        "check18": "d07:L343",
+        "check19": "d07:L344",
+        "check20": "d07:L345",
+        "check21": "d07:L346",
+        "behavingAsIntended": "d07:L347"
+      }
+    }
+  ]
+}
