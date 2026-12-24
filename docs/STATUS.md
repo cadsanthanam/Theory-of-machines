@@ -2,6 +2,55 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 24 December 2026 · Lesson manuscripts for Chapters 4 to 7 (Phase B drafts)
+
+On 24 December 2026 the owner asked for the 22 December documents-only work to be finished and pushed. This run read that as the go-ahead to draft Phase B of [PARALLEL_AUTHORING.md](PARALLEL_AUTHORING.md) for the 30 topics C01–C05, F01–F08, V01–V05 and D01–D12. That protocol asks for the scope of each topic specification to be accepted before Phase B; no topic's scope was accepted one by one, so the owner should confirm or withdraw that reading. The run lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and no runtime code, `topic.ts`, registry entry or test was added.
+
+| Ref | State after the run |
+|---|---|
+| Local and remote `integration/wave1-2026-12-22` | `1c8649b` plus this record, built on `eed47aa` (see `git log eed47aa..integration/wave1-2026-12-22`). `1c8649b` is the commit the checks below ran on |
+| Local and remote `development` | Fast-forwarded to the integration head and pushed after this entry was committed. The push triggers no workflow |
+| Remote `main`, review site, GitHub Pages | Unchanged. No pull request opened, no workflow dispatched |
+| Registry | Unchanged from the entry below: preview 22 draft topics, production 0 |
+
+**What changed** (221 files, all under `topics/<ID>/` or `chapters/CH04` to `CH06`)
+
+- **Thirty lesson manuscripts.** Each of the 30 topics gained `draft/content.md` (the six sections as learner text, with block markers) and `draft/fixtures.json` (expected values as data, each citing a line of the topic's reference output). Every number a learner reads was printed by the topic's stdlib reference script. Topic specifications moved to revision 0.3 or 0.4 to record what the manuscripts settled.
+- **Independent audit and repair.** Worker sessions ran on Claude Sonnet 5.6. Auditors on Claude Fable 5.2 then solved every problem again from the givens without the reference scripts, 474 problems in all, and read each manuscript against its specification and the master. Printed answers reproduced almost everywhere; the errors found were of other kinds: tolerances that accepted an item's own listed slip or rejected its printed answer, statements true only under an unstated condition, a few wrong directions or figures, methods assessed but not taught, internal identifiers and status wording in learner text, and displayed arithmetic that did not reproduce from the figures shown. The worker sessions repaired them and recorded the repairs in each topic's `SSOT.md`. The repaired text has had no second audit.
+- **Chapter plans.** The plans were corrected from the findings the topic specifications recorded against them, then compared again with the repaired topics: Cams draft 1.2, Friction and drives draft 1.2, Vibrations (V01–V05) draft 1.2, Dynamics D07–D12 draft 1.2 and Dynamics D01–D06 draft 0.4. Chapter reference outputs only gained lines at the end; topic scripts that cite them by line number still reproduce.
+
+**Checks** (Windows 11, Node 24.23.0, npm 11.21.3, Python 3.11 standard library; run on `1c8649b`, the head before this record)
+
+| Check | Result |
+|---|---|
+| The 30 topic reference scripts, re-run from the committed files in a scratch copy | PASS: each reproduces its committed output byte for byte (line endings ignored) |
+| The five chapter reference scripts of Chapters 4 to 6 | PASS, same test |
+| Fixture generation (`make_fixtures.py`, or `--check` and `--fixtures` in D01–D03, D06, D10) | PASS: each leaves `draft/fixtures.json` unchanged; all 30 files parse as JSON |
+| Changed paths | PASS: only `SSOT.md`, `draft/content.md`, `draft/fixtures.json` and `reference/` files of the 30 topics, and plan and reference files of the three chapter folders |
+| Scan of the changed files for e-mail addresses, local paths and session identifiers | PASS: none found |
+| `npm run check` (production) | PASS |
+| `npm run test` (production) | PASS, 4,575 tests in 194 files |
+| `npm run build` with `verify-dist` (production) | PASS, 0 eligible topics, build `50dd576cf9f6…` |
+| Preview-mode check, test and build; browser suite; `scripts/verify-test-reports.mjs`; `scripts/qualify-local.sh`; CI | NA: not run. This run changed no file the application or its tests import |
+
+Limits of this evidence:
+
+- The fixtures are written by the same scripts whose output they cite, so agreement between them is by construction. The independent evidence is the auditors' recomputation, which is recorded in session reports, not in the repository.
+- No manuscript has been rendered: nothing parses `draft/content.md` yet, so what reaches a learner depends on a port that does not exist. Lab links in the manuscripts are untried.
+- No source was opened. Every teaching statement is recalled and checked numerically only; statements about engineering practice are marked for faculty in each specification.
+
+**Blocked or open**
+
+- Source intake (T0), source checks and faculty review for all 30 topics: BLOCKED, as before. Every readiness gate T0 to T4 stays unmet.
+- Owner decisions listed in the chapter plans and topic specifications (the CD, FD, VD, YD and DD series) are all undecided. Three run across chapters: g as 9.80665 or 9.81 m/s²; J or I for moment of inertia; one Experiment mode or Guided and Explore.
+- Study time in the Overview: F01–F06 show none (master U2: do not invent a duration); the other families show the planning figure of their specification, marked as an estimate. One rule is needed.
+- Assessment hints in D01–D03: the specifications said hints appear only in the review after submission; they now say hints follow a wrong Check with retry, to agree with the master's Assessment row. The owner should confirm that reading.
+- Nine values in the D01–D06 plan are quoted from the D03 and D06 topic references because `ch06_reference.py` does not print them (D03 group C at 90 rev/min; D06 coefficients at 16 kg·m²). They need a run of the chapter script by its owner.
+- D08 has no practice problem on sharing pulls between bearings away from the balance planes; D01's double-acting load is worked but not practised.
+- Seen in passing and not touched: the implemented topic K01 says "At rest" although its model rejects zero speed.
+
+**Next permissible action:** owner review of the pushed integration branch, of the reading of the 24 December instruction above, and of the open decisions; then source intake and faculty review topic by topic. M01 reconciliation and qualification under Q3/Q4 remain the next implementation gate, as before.
+
 ## 22 December 2026 · Integration run under the owner's standing delegation
 
 On 22 December 2026 the owner authorised an unattended run and delegated the choices in it. This entry records what that run did; it ended in the early hours of 23 December, India time. It lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and nothing was pushed, proposed as a pull request, dispatched or published. Decisions taken in the run are provisional working decisions for the owner and faculty to ratify; they are listed in [docs/decisions/WORKING-DECISIONS.md](decisions/WORKING-DECISIONS.md), [PROPOSED-AMENDMENTS.md](decisions/PROPOSED-AMENDMENTS.md) (PA-01 to PA-29, none in force) and [OPEN-QUESTIONS-2026-12-22.md](decisions/OPEN-QUESTIONS-2026-12-22.md).
