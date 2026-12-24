@@ -519,9 +519,9 @@ Topic-level findings (not about the plan):
 
 ## 6. Implementation and readiness
 
-**Runtime wave 1 (24 December 2026):** draft-labelled, preview-only build on the owner's instruction "now start the runtime implementation for these topics", as the coordinator reads it. `model.ts` and `tests/model.test.ts` exist. It approves nothing and qualifies nothing; T0 and every readiness gate stay BLOCKED. The model imports M03's, K01's and K05's, so `topic.ts` must list them in `modelDependencies` before `npm run generate` passes.
+**Runtime wave 1 (24 December 2026):** draft-labelled, preview-only build on the owner's instruction "now start the runtime implementation for these topics", as the coordinator reads it. `model.ts` and `tests/model.test.ts` exist. It approves nothing and qualifies nothing; T0 and every readiness gate stay BLOCKED. `topic.ts` (draft) lists M03, K01 and K05 in `modelDependencies`; `Lab.tsx` is a placeholder that draws nothing, and the topic is in no build. The search synonyms in `topic.ts` are `[New]` (1.1 and 1.2 list none).
 
-Later files: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (written in wave 1), `Lab.tsx`, original assets D10-FIG1 to D10-FIG8 in `assets/`, `tests/reference.json` cut from the two reference outputs, content, sentence and browser tests. Shared parts likely needed (plan section 5, none built, none approved): the four-bar drawing of K01, a force-arrow kit (CY-10), a curve-over-a-turn plot.
+Later files: `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (written in wave 1), the real `Lab.tsx` (no Plant visit), original assets D10-FIG1 to D10-FIG8 in `assets/`, `tests/reference.json` cut from the two reference outputs, content, sentence and browser tests. Shared parts likely needed (plan section 5, none built, none approved): the four-bar drawing of K01, a force-arrow kit (CY-10), a curve-over-a-turn plot.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
