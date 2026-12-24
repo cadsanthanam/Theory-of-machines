@@ -217,6 +217,10 @@ export interface Drawing {
   readonly lineXMm: number;
   /** The guide's lower and upper ends, above the highest the follower reaches. */
   readonly guideMm: readonly [number, number];
+  /** The top of the follower's rod: the rod keeps one length as it moves. */
+  readonly rodTopMm: number;
+  /** A mark on the rim of the disc that turns with it, for the hand to hold. */
+  readonly handleMm: Vec;
 }
 const rod = 14; // drawing choice: the clear length between the highest trace point and the guide
 export function drawing(s: Settings, thetaDeg: number): Drawing {
@@ -234,13 +238,23 @@ export function drawing(s: Settings, thetaDeg: number): Drawing {
     ...(s.tip === 'roller' ? { rollerMm: s.rollerMm } : {}),
     ...(s.tip === 'flat' ? { faceMm: [[s.lineMm - half, trace[1]], [s.lineMm + half, trace[1]]] as const } : {}),
     guideMm: [bottom, bottom + rod],
+    rodTopMm: bottom + rod + 2 + toMm(p.displacement),
+    handleMm: [centre[0] + s.discMm * Math.cos(thetaDeg * DEG), centre[1] + s.discMm * Math.sin(thetaDeg * DEG)],
   };
 }
 /** A box that holds the drawing at every cam angle, so that the scale stays the same while the cam turns. */
 export function frame(s: Settings): { readonly left: number; readonly right: number; readonly bottom: number; readonly top: number } {
-  const swept = s.discMm + s.offCentreMm, top = drawing(s, 0).guideMm[1] + 6, half = s.offCentreMm + Math.abs(s.lineMm) + 6;
+  // The pitch curve of a roller reaches one roller radius beyond the disc, so it is inside the box too.
+  const swept = s.discMm + s.offCentreMm + (s.tip === 'roller' ? s.rollerMm : 0), top = drawing(s, 0).guideMm[1] + toMm(discOf(s).lift) + 6, half = s.offCentreMm + Math.abs(s.lineMm) + 6;
   const side = Math.max(swept, s.tip === 'flat' ? Math.abs(s.lineMm) + half : Math.abs(s.lineMm) + s.rollerMm) + 6;
   return { left: -side, right: side, bottom: -swept - 6, top };
+}
+/** The followers this cam and line can carry without losing contact. */
+export const possibleTips = (s: Settings): readonly Tip[] => TIPS.filter((tip) => solve(inputOf({ ...s, tip })).status === 'valid');
+/** Why these settings cannot be drawn, in the model's words; empty when they can. */
+export function why(s: Settings): string {
+  const r = solve(inputOf(s));
+  return r.status === 'valid' ? '' : (r.diagnostics[0]?.message ?? r.status);
 }
 /** A round length for the scale bar, about a quarter of the stage's width or less. */
 export function scaleBarMm(widthMm: number): number {
@@ -251,4 +265,11 @@ export function scaleBarMm(widthMm: number): number {
 export function lineLabelText(s: Settings): string {
   const label = discOf(s).lineLabel;
   return label.kind === 'in-line' ? 'in line' : `${plain(toMm(label.size_m))} mm to the ${label.side}`;
+}
+
+/** What a reader who cannot see the drawing is told about it. */
+export function stageText(s: Settings, thetaDeg: number): string {
+  const line = discOf(s).lineLabel;
+  const where = line.kind === 'in-line' ? 'in line' : `offset ${plain(toMm(line.size_m))} mm to the ${line.side}`;
+  return `Disc cam turned ${plain(thetaDeg, 1)}°. The ${TIP_NAME[s.tip]} follower, ${where}, is ${fig(liftAt(s, thetaDeg), 2)} mm above its lowest position.`;
 }
