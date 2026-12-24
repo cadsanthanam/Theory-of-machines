@@ -40,6 +40,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.2,
+          "unit": "1",
           "line": "d03:L11",
           "tolerance": {
             "rtol": 1e-09,
@@ -155,6 +156,7 @@
         },
         "coefficientAtHalfInertia": {
           "value": 0.04000000000000001,
+          "unit": "1",
           "line": "d03:L34",
           "tolerance": {
             "rtol": 1e-09,
@@ -164,6 +166,7 @@
         },
         "coefficientAtDoubleInertia": {
           "value": 0.010000000000000002,
+          "unit": "1",
           "line": "d03:L35",
           "tolerance": {
             "rtol": 1e-09,
@@ -187,6 +190,7 @@
             "status": "valid",
             "coefficientOfFluctuationOfSpeed": {
               "value": 0.21505981942388525,
+              "unit": "1",
               "line": "d03:L37",
               "tolerance": {
                 "rtol": 1e-09,
@@ -220,6 +224,7 @@
             "status": "valid",
             "coefficientOfFluctuationOfSpeed": {
               "value": 0.08602392776955409,
+              "unit": "1",
               "line": "d03:L38",
               "tolerance": {
                 "rtol": 1e-09,
@@ -253,6 +258,7 @@
             "status": "valid",
             "coefficientOfFluctuationOfSpeed": {
               "value": 0.043011963884777044,
+              "unit": "1",
               "line": "d03:L39",
               "tolerance": {
                 "rtol": 1e-09,
@@ -286,6 +292,7 @@
             "status": "valid",
             "coefficientOfFluctuationOfSpeed": {
               "value": 0.021505981942388522,
+              "unit": "1",
               "line": "d03:L40",
               "tolerance": {
                 "rtol": 1e-09,
@@ -319,6 +326,7 @@
             "status": "valid",
             "coefficientOfFluctuationOfSpeed": {
               "value": 0.010752990971194261,
+              "unit": "1",
               "line": "d03:L41",
               "tolerance": {
                 "rtol": 1e-09,
@@ -442,6 +450,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.020000000000000004,
+          "unit": "1",
           "line": "d03:L56",
           "tolerance": {
             "rtol": 1e-09,
@@ -481,10 +490,11 @@
         },
         "timeMeanLessMidpointShare": {
           "value": -1.89310600315065e-05,
+          "unit": "1",
           "line": "d03:L66",
           "tolerance": {
             "rtol": 1e-09,
-            "atol": 1e-09,
+            "atol": 2e-08,
             "scale": 1.0
           }
         }
@@ -566,6 +576,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.4000000000000001,
+          "unit": "1",
           "line": "d03:L73",
           "tolerance": {
             "rtol": 1e-09,
@@ -605,10 +616,11 @@
         },
         "timeMeanLessMidpointShare": {
           "value": -0.0077230444377621695,
+          "unit": "1",
           "line": "d03:L83",
           "tolerance": {
             "rtol": 1e-09,
-            "atol": 1e-09,
+            "atol": 2e-08,
             "scale": 1.0
           }
         }
@@ -691,6 +703,7 @@
         },
         "linearisedErrorAtMaxShare": {
           "value": 0.04159501896362896,
+          "unit": "1",
           "line": "d03:L93",
           "tolerance": {
             "rtol": 1e-09,
@@ -700,6 +713,7 @@
         },
         "linearisedErrorAtMinShare": {
           "value": 6.825109747791197e-05,
+          "unit": "1",
           "line": "d03:L93",
           "tolerance": {
             "rtol": 1e-09,
@@ -709,6 +723,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.29690918933690064,
+          "unit": "1",
           "line": "d03:L94",
           "tolerance": {
             "rtol": 1e-09,
@@ -937,6 +952,7 @@
         },
         "formulaCoefficient": {
           "value": 2.2222222222222223,
+          "unit": "1",
           "line": "d03:L120",
           "tolerance": {
             "rtol": 1e-09,
@@ -1106,6 +1122,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.056305394360738975,
+          "unit": "1",
           "line": "d03:L143",
           "tolerance": {
             "rtol": 1e-09,
@@ -1145,6 +1162,7 @@
         },
         "referenceOnlyWithMovingMassCoefficient": {
           "value": 0.05569268944927074,
+          "unit": "1",
           "line": "d03:L147",
           "tolerance": {
             "rtol": 1e-07,
@@ -1154,6 +1172,7 @@
         },
         "referenceOnlyUsualExcessShare": {
           "value": 0.01100153211358795,
+          "unit": "1",
           "line": "d03:L148",
           "tolerance": {
             "rtol": 1e-09,
@@ -1372,6 +1391,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.047204656234009955,
+          "unit": "1",
           "line": "d03:L179",
           "tolerance": {
             "rtol": 1e-09,
@@ -1458,6 +1478,7 @@
         },
         "linearisedErrorAtMaxShare": {
           "value": 0.042342964255728324,
+          "unit": "1",
           "line": "d03:L187",
           "tolerance": {
             "rtol": 1e-09,
@@ -1503,6 +1524,7 @@
       "expected": {
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.21505981942388525,
+          "unit": "1",
           "line": "d03:L191",
           "tolerance": {
             "rtol": 1e-09,
@@ -1552,10 +1574,11 @@
         },
         "timeMeanLessMidpointShare": {
           "value": -0.002201283931855475,
+          "unit": "1",
           "line": "d03:L195",
           "tolerance": {
             "rtol": 1e-09,
-            "atol": 1e-09,
+            "atol": 2e-08,
             "scale": 1.0
           }
         }
@@ -1755,6 +1778,7 @@
       "expected": {
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.027973129620154046,
+          "unit": "1",
           "line": "d03:L211",
           "tolerance": {
             "rtol": 1e-09,
@@ -1764,6 +1788,7 @@
         },
         "slipRevPerMinAsRadPerS": {
           "value": 0.0003067596924570171,
+          "unit": "1",
           "line": "d03:L212",
           "tolerance": {
             "rtol": 1e-09,
@@ -1922,6 +1947,7 @@
         },
         "coefficientOfFluctuationOfSpeed": {
           "value": 0.19490536976477713,
+          "unit": "1",
           "line": "d03:L219",
           "tolerance": {
             "rtol": 1e-09,
@@ -1985,6 +2011,16 @@
             "scale": 1.0
           }
         },
+        "secondSpeedMinAngleRad": {
+          "value": 5.943348397725465,
+          "unit": "rad",
+          "line": "d03:L654",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
         "largestNetTorqueAngleRad": {
           "value": 0.679837913203376,
           "unit": "rad",
@@ -2034,44 +2070,45 @@
         "speed": {
           "kind": "at-angle",
           "angleRad": 0.0,
-          "speedRadS": 30.0
+          "speedRadS": 20.0
         }
       },
       "status": "valid",
       "expected": {
         "speedMaxRadS": {
-          "value": 33.44361450098036,
+          "value": 24.86916466008024,
           "unit": "rad/s",
-          "line": "d03:L229",
+          "line": "d03:L668",
           "tolerance": {
             "rtol": 1e-09,
             "atol": 0.0,
-            "scale": 33.44361450098036
+            "scale": 24.86916466008024
           }
         },
         "speedMinRadS": {
-          "value": 24.930396088105304,
+          "value": 11.023821892148664,
           "unit": "rad/s",
-          "line": "d03:L232",
+          "line": "d03:L674",
           "tolerance": {
             "rtol": 1e-09,
             "atol": 0.0,
-            "scale": 24.930396088105304
+            "scale": 11.023821892148664
           }
         },
         "speedLinearisedAtMaxRadS": {
-          "value": 33.641255848169735,
+          "value": 25.461883772254595,
           "unit": "rad/s",
-          "line": "d03:L230",
+          "line": "d03:L670",
           "tolerance": {
             "rtol": 1e-09,
             "atol": 0.0,
-            "scale": 33.641255848169735
+            "scale": 25.461883772254595
           }
         },
         "linearisedErrorAtMaxShare": {
-          "value": 0.005909688594920904,
-          "line": "d03:L231",
+          "value": 0.02383349502389123,
+          "unit": "1",
+          "line": "d03:L672",
           "tolerance": {
             "rtol": 1e-09,
             "atol": 1e-09,
@@ -2082,7 +2119,7 @@
     },
     {
       "id": "D03-F19",
-      "purpose": "Stall beyond one turn",
+      "purpose": "Stall late in the turn",
       "inputs": {
         "energy": {
           "curve": {
@@ -3128,10 +3165,11 @@
         },
         "timeMeanLessMidpointShare": {
           "value": 0.03681410911743338,
+          "unit": "1",
           "line": "d03:L498",
           "tolerance": {
             "rtol": 1e-09,
-            "atol": 1e-09,
+            "atol": 2e-08,
             "scale": 1.0
           }
         }
@@ -3193,6 +3231,172 @@
       ],
       "expected": {
         "line": "d03:L591"
+      }
+    },
+    {
+      "id": "D03-F28",
+      "purpose": "Heavier and slower: the factor in the coefficient",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "harmonic",
+            "cycleSpanRad": 6.283185307179586,
+            "meanTorqueNm": 1000.0,
+            "harmonics": [
+              {
+                "order": 2,
+                "cosNm": 0.0,
+                "sinNm": 400.0
+              },
+              {
+                "order": 4,
+                "cosNm": -150.0,
+                "sinNm": 0.0
+              }
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 31.41592653589793
+        },
+        "inertiaKgM2": 21.505981942388523,
+        "changed": {
+          "inertiaKgM2": 64.51794582716556,
+          "speed": {
+            "kind": "midpoint",
+            "speedRadS": 15.707963267948966
+          }
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.020000000000000004,
+          "unit": "1",
+          "line": "d03:L680",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.020000000000000004
+          }
+        },
+        "changedCoefficientOfFluctuationOfSpeed": {
+          "value": 0.026666666666666672,
+          "unit": "1",
+          "line": "d03:L681",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.026666666666666672
+          }
+        },
+        "coefficientRatio": {
+          "value": 1.3333333333333333,
+          "unit": "1",
+          "line": "d03:L682",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 1.3333333333333333
+          }
+        }
+      }
+    },
+    {
+      "id": "D03-F29",
+      "purpose": "Time mean against the midpoint on a straight-line curve",
+      "inputs": {
+        "energy": {
+          "curve": {
+            "kind": "polyline",
+            "cycleSpanRad": 6.283185307179586,
+            "vertices": [
+              [
+                0.0,
+                0
+              ],
+              [
+                1.0471975511965976,
+                900
+              ],
+              [
+                2.6179938779914944,
+                400
+              ],
+              [
+                3.141592653589793,
+                0
+              ],
+              [
+                4.1887902047863905,
+                -300
+              ],
+              [
+                5.759586531581287,
+                -100
+              ],
+              [
+                6.283185307179586,
+                0
+              ]
+            ]
+          },
+          "load": {
+            "kind": "mean"
+          }
+        },
+        "inertiaKgM2": 4.0,
+        "speed": {
+          "kind": "midpoint",
+          "speedRadS": 20.94395102393195
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "coefficientOfFluctuationOfSpeed": {
+          "value": 0.6184091725964875,
+          "unit": "1",
+          "line": "d03:L689",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 0.6184091725964875
+          }
+        },
+        "cycleTimeS": {
+          "value": 0.30483498460624325,
+          "unit": "s",
+          "line": "d03:L691",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 0.30483498460624325
+          }
+        },
+        "timeMeanSpeedRadS": {
+          "value": 20.61175922867123,
+          "unit": "rad/s",
+          "line": "d03:L692",
+          "tolerance": {
+            "rtol": 1e-08,
+            "atol": 0.0,
+            "scale": 20.61175922867123
+          }
+        },
+        "timeMeanLessMidpointShare": {
+          "value": -0.015860989881094474,
+          "unit": "1",
+          "line": "d03:L693",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 2e-08,
+            "scale": 1.0
+          }
+        }
       }
     }
   ]

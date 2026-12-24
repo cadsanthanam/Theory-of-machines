@@ -25,6 +25,8 @@ Routes, written separately here:
      midpoint, fourth-order Runge-Kutta time stepping of I dw/dt = T - T_L, Runge-Kutta in
      angle for the engine with a moving mass, a force balance on half a rim by quadrature.
 
+Sections 27 to 33 (audit repair of 0.3) are appended after section 26.
+
 Sections 15 to 26 (revision 0.3) are appended after section 14, so the earlier line numbers do not
 move. They take the list of breakpoints that D02 revision 0.3 declares (built here again), integrate
 dtheta / w piece by piece between them by a Gauss rule on parts that halve towards both ends, walk them to find a stall, and give the
@@ -656,7 +658,7 @@ def revision_03():
     keep("F25.stall", a1)
     line("  stall angle by the 36000-cell scan", "none found" if a0 is None else f"{a0 / DEG:.4f} deg")
     line("  net torque there (zero, so no finite time)", f"{wrap_net(pre, a1 - 1e-9):.1e} N m")
-    line("  time to the stall", "no finite value" if time_to_stall(pre, bp, Imin4, tH, w4, a1) is None else "finite")
+    line("  time to the stall", "no finite value (singular)" if time_to_stall(pre, bp, Imin4, tH, w4, a1) is None else "finite")
 
     # ------------------------------------------------------------ 19 near the limit
     header("19. Close to the limit: fixed 20000-cell Simpson against graded pieces and time stepping")
@@ -770,7 +772,7 @@ def revision_03():
     line("P102: w_mid^2 C_s", (360 * RPM) ** 2 * 0.03, "rad2/s2")
     line("P103: I w_mid^2 and half the spread",
          f"{4.0 * (250 * RPM) ** 2:.6f} J, {250 * RPM * (e13h - e13l) / (4.0 * (250 * RPM) ** 2) / 2.0:.6f} rad/s")
-    line("P105: w_ref^2 + 2 E_high / I and E_high / (I w_ref)",
+    line("P105 first data: w_ref^2 + 2E/I and E/(I w_ref)",
          f"{900.0 + e2h:.6f} rad2/s2, {e2h / 60.0:.6f} rad/s")
     line("A003 (90 rev/min): lowest speed, I 12 and I 10",
          f"{math.sqrt(w4b ** 2 - 2 * dE / 12.0):.6f} and {math.sqrt(w4b ** 2 - 2 * dE / 10.0):.6f} rad/s")
@@ -838,7 +840,184 @@ def revision_03():
     line("stored energy of the preset at 45 deg",
          200.0 * (1.0 - math.cos(2 * a45)) - 37.5 * math.sin(4 * a45), "J")
     line("steady part of the P006 curve", 600.0, "N m")
-    line("P105: the square of 30 rad/s", 30.0 ** 2, "rad2/s2")
+    line("P105 first data: the square of 30 rad/s", 30.0 ** 2, "rad2/s2")
+
+
+def audit_repair():
+    """Sections 27 to 33, appended after section 26 by the audit repair of 24 December 2026."""
+    before = set(WORST)
+    pre = Harm([(2, 0.0, 400.0), (4, -150.0, 0.0)])
+    F2c = Harm([(3, 0.0, 450.0), (1, 0.0, -180.0)])
+    F3c = Poly([(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)])
+    F12c = Harm([(1, 200.0, 0.0), (2, 0.0, 300.0)])
+    bp, b2, b3 = breakpoints(pre), breakpoints(F2c), breakpoints(F3c)
+    (tH, eH), (tL, eL) = extremes(pre)
+    dE = eH - eL
+    wm = 300 * RPM
+
+    # ------------------------------------------------------------ 27 the two forms of the estimate
+    header("27. The straight-line estimate: with the middle speed, and with the speed at the starting point")
+    for tag, C in (("sized", 0.02), ("light", 0.4)):
+        I = dE / (wm * wm * C)
+        _, a, b = band_mid(dE, I, wm)
+        we = w_exact(pre, I, tL, a)
+        mid_form = lambda t: a + (pre.E(t) - eL) / (I * wm)
+        td, dd = search_max(lambda t: we(t) - mid_form(t), 0.0, TWO_PI, 3600)
+        low = min(we(TWO_PI * i / 3600) - mid_form(TWO_PI * i / 3600) for i in range(3601))
+        agree(f"largest gap, middle-speed form, {tag}", "search round the turn / w_mid C_s^2 / 8", dd, wm * C * C / 8, wm, 1e-9)
+        top_low = a + (eH - eL) / (I * a) - b
+        agree(f"gap at the top, slowest-speed form, {tag}", "estimate less exact / w_mid C_s^2 / (2 - C_s)",
+              top_low, wm * C * C / (2 - C), wm, 1e-12)
+        w0 = we(0.0)
+        top_0 = w0 + eH / (I * w0) - b
+        emit(f"  {tag}: coefficient {C}")
+        line("  middle-speed form: largest gap, share of w_mid", f"{100 * dd / wm:.4f} %")
+        line("  middle-speed form: smallest exact less estimate", f"{max(0.0, low):.1e} rad/s")
+        line("  slowest-speed form: gap at the top, share of w_mid", f"{100 * top_low / wm:.4f} %")
+        line("  form from 0 deg: gap at the top, share of w_mid", f"{100 * top_0 / wm:.4f} %")
+        line("  middle-speed form: largest gap", dd, "rad/s")
+
+    # ------------------------------------------------------------ 28 second extremes
+    header("28. Extremes and lows that occur twice")
+    (h12, e12h), (l12, e12l) = extremes(F12c)
+    second = bisect(F12c.net, 300 * DEG, 359 * DEG)
+    agree("second lowest point, D02-F12", "sign change of the net torque / 360 deg + asin(-1/3)",
+          second, TWO_PI + math.asin(-1.0 / 3.0), 1.0, 1e-12)
+    agree("stored energy at both lows, D02-F12", "E at the second low / E at the first", F12c.E(second), e12l,
+          abs(e12l), 1e-12)
+    line("D02-F12: the second lowest point", second / DEG, "deg")
+    keep("F17.tmin2", second)
+    (h2, e2h), (l2, e2l) = extremes(F2c)
+    s65 = math.asin(math.sqrt(0.65))
+    agree("highest point, D02-F2", "crossing / asin(sqrt 0.65)", h2, s65, 1.0, 1e-9)
+    agree("energy at the second high, D02-F2", "E at 360 deg - asin(sqrt 0.65) / E at the first", F2c.E(TWO_PI - s65),
+          e2h, e2h, 1e-12)
+    agree("energy at the second low, D02-F2", "E at 180 deg + asin(sqrt 0.65) / E at the first", F2c.E(math.pi + s65),
+          e2l, abs(e2l), 1e-12)
+    line("D02-F2: the second highest point", (TWO_PI - s65) / DEG, "deg")
+    line("D02-F2: the second lowest point", (math.pi + s65) / DEG, "deg")
+
+    # ------------------------------------------------------------ 29 P105
+    header("29. D03-F18, P105 O3 (data of the audit repair): D02-F2 curve, 20 rad/s at 0 deg, I = 2 kg m2")
+    w0 = 20.0
+    we = w_exact(F2c, 2.0, 0.0, w0)
+    ex, est = we(h2), w0 + F2c.E(h2) / (2.0 * w0)
+    r = rk4(F2c, 2.0, 0.0, w0, 2e-5, h2)
+    agree("highest speed, P105", "energy balance / time stepping 2e-5 s", ex, r["w_end"], w0, 1e-8)
+    estB = w0 + simpson(F2c.net, 0.0, h2, 4000) / (2.0 * w0)
+    agree("estimate, P105", "closed-form energy / Simpson of the net torque", est, estB, w0, 1e-10)
+    line("speed at 0 deg, its square", w0 * w0, "rad2/s2")
+    line("w_ref^2 + 2 E_high / I", w0 * w0 + F2c.E(h2), "rad2/s2")
+    line("exact highest speed", ex, "rad/s")
+    keep("F18.wmax", ex)
+    line("straight-line term E_high / (I w_ref)", F2c.E(h2) / (2.0 * w0), "rad/s")
+    line("linearised highest speed", est, "rad/s")
+    keep("F18.lmax", est)
+    line("linearised less exact", est - ex, "rad/s")
+    line("linearised error at the top", f"{100 * (est - ex) / ex:+.4f} %")
+    keep("F18.err", (est - ex) / ex)
+    line("slip: divided by the estimate", f"{100 * (est - ex) / est:.4f} %")
+    line("exact lowest speed", we(l2), "rad/s")
+    keep("F18.wmin", we(l2))
+
+    # ------------------------------------------------------------ 30 P106
+    header("30. D03-F28, P106 O1: the flywheel three times as heavy at half the middle speed")
+    I1 = dE / (wm * wm * 0.02)
+    C_before = band_mid(dE, I1, wm)[0]
+    C_after = band_mid(dE, 3.0 * I1, wm / 2.0)[0]
+    a0, b0 = band_mid_B(dE, I1, wm)
+    a1, b1 = band_mid_B(dE, 3.0 * I1, wm / 2.0)
+    ratioB = ((b1 - a1) / (wm / 2.0)) / ((b0 - a0) / wm)
+    agree("coefficient ratio, P106", "midpoint identity / bisection of both bands", C_after / C_before, ratioB, 1.0, 1e-9)
+    line("coefficient before (21.506 kg m2, 300 rev/min)", C_before)
+    keep("F28.before", C_before)
+    line("coefficient after (64.518 kg m2, 150 rev/min)", C_after)
+    keep("F28.after", C_after)
+    line("after divided by before", C_after / C_before)
+    keep("F28.ratio", C_after / C_before)
+    line("flywheel three times as heavy", 3.0 * I1, "kg m2")
+
+    # ------------------------------------------------------------ 31 P109
+    header("31. D03-F29, P109 O3: D02-F3 curve, I = 4 kg m2, middle speed 200 rev/min")
+    (h3, e3h), (l3, e3l) = extremes(F3c)
+    dE3 = e3h - e3l
+    w = 200 * RPM
+    C, a, b = band_mid(dE3, 4.0, w)
+    wf = speed_from(F3c, 4.0, l3, a)
+    TA = time_between(F3c, b3, wf, 0.0, TWO_PI)
+    r = rk4(F3c, 4.0, 0.0, wf(0.0), 2e-5, TWO_PI)
+    agree("cycle time, P109", "pieces between breakpoints / time stepping 2e-5 s", TA, r["t"], TA, 1e-8)
+    line("coefficient", C)
+    keep("F29.C", C)
+    keep("F29.w", w)
+    line("speed band", f"{a:.6f} to {b:.6f} rad/s")
+    line("cycle time", TA, "s")
+    keep("F29.tc", TA)
+    line("time-mean speed", TWO_PI / TA, "rad/s")
+    keep("F29.tmean", TWO_PI / TA)
+    line("time-mean less midpoint, share of midpoint", f"{100 * (TWO_PI / TA - w) / w:+.4f} %")
+    keep("F29.share", (TWO_PI / TA - w) / w)
+    line("from the given time 0.30483 s: time-mean speed", TWO_PI / 0.30483, "rad/s")
+    line("  middle speed less it", w - TWO_PI / 0.30483, "rad/s")
+    line("  as a share of the middle speed", f"{100 * (w - TWO_PI / 0.30483) / w:.4f} %")
+    line("slip: the gap divided by the time average", f"{100 * (w - TA ** -1 * TWO_PI) * TA / TWO_PI:.4f} %")
+    line("slip: degrees per turn divided by the given time", 360.0 / 0.30483)
+    line("slip: rev/min used as rad/s in C_s", dE3 / (4.0 * 200.0 ** 2))
+    line("I w_mid^2", 4.0 * w * w, "J")
+
+    # ------------------------------------------------------------ 32 lesson values
+    header("32. Values the repaired lesson text quotes")
+    W = 1000.0 * TWO_PI
+    agree("work per turn of the preset", "mean torque x 2 pi / Simpson of the torque", W,
+          simpson(lambda t: 1000.0 + pre.net(t), 0.0, TWO_PI, 4000), W, 1e-12)
+    line("C3: work per turn of the preset", W, "J")
+    line("C3: coefficient of fluctuation of energy dE / W", dE / W)
+    for C in (0.01, 0.04):
+        I = dE / (wm * wm * C)
+        IB = bisect(lambda x: band_mid(dE, x, wm)[0] - C, 1.0, 200.0)
+        agree(f"inertia for coefficient {C}", "dE / (w^2 C_s) / bisection on C_s", I, IB, I, 1e-12)
+        line(f"A001: flywheel for {100 * C:.0f} % in total", I, "kg m2")
+    for N, C in ((300, 0.01),):
+        line("figure 2: band of the twice heavier flywheel",
+             f"{N * (1 - C / 2):.1f} to {N * (1 + C / 2):.1f} rev/min")
+    line("figure 2: C_s x middle speed, sized flywheel", 0.02 * 300, "rev/min")
+    line("C6: the speed at the fastest point, 60 rev/min", 60 * RPM, "rad/s")
+    line("P001 check: highest and lowest speeds", f"{wm * 1.01:.4f} and {wm * 0.99:.4f} rad/s")
+    line("P007: middle speed less time average", wm - TWO_PI / 0.2015566, "rad/s")
+    line("P007: 2 pi / 0.2015566", TWO_PI / 0.2015566, "rad/s")
+    line("P008: 2 pi / 0.200441", TWO_PI / 0.200441, "rad/s")
+    line("P008: middle speed less it", wm - TWO_PI / 0.200441, "rad/s")
+    line("P008: as a share of the middle speed", f"{100 * (wm - TWO_PI / 0.200441) / wm:.4f} %")
+    I4 = 0.8 * 2.0 * dE / (60 * RPM) ** 2
+    held = 0.5 * I4 * (60 * RPM) ** 2
+    Ex = pre.E(tH) - held
+    t9 = 160.0 + 5.0 * (pre.E(160 * DEG) - Ex) / (pre.E(160 * DEG) - pre.E(165 * DEG))
+    line("P009: stored energy at the stall, E(81.116) - energy held", Ex, "J")
+    line("P009: straight line between 160 and 165 deg", t9, "deg")
+    line("P009: stored energy at 162.2 and 162.3 deg", f"{pre.E(162.2 * DEG):+.3f}, {pre.E(162.3 * DEG):+.3f} J")
+    Ex = F2c.E(h2) - 0.5 * 6.0 * (100 * RPM) ** 2
+    t10 = 97.0 + 3.0 * (F2c.E(97 * DEG) - Ex) / (F2c.E(97 * DEG) - F2c.E(100 * DEG))
+    line("P010: straight line between 97 and 100 deg", t10, "deg")
+    line("P010: stored energy at 97.46 deg", f"{F2c.E(97.46 * DEG):+.3f} J")
+    line("P005: exact and estimate as printed", f"{math.sqrt(wm ** 2 + 2 * eH / (dE / (wm * wm * 0.4))):.5f}, "
+         f"{wm + eH / (dE / (wm * wm * 0.4) * wm):.5f} rad/s")
+    we5 = math.sqrt(wm ** 2 + 2 * eH / (dE / (wm * wm * 0.4)))
+    line("P005: estimate less exact", wm + eH / (dE / (wm * wm * 0.4) * wm) - we5, "rad/s")
+    line("P006: estimate less exact", f"{29.175 - math.sqrt((200 * RPM) ** 2 + 344.781379):.5f} rad/s")
+    line("P006: linearised highest speed", f"{29.175000:.5f} rad/s")
+    line("P011: section from the rounded mass and length", 106.20 / (7200.0 * 2.8274) * 1e6, "mm2")
+    line("A002: estimate, light flywheel: top and bottom", f"{wm * 1.2:.6f} and {wm * 0.8:.6f} rad/s")
+
+    line("P004: half the spread from the printed figures 41.888 x 0.04720 / 2", 41.888 * 0.04720 / 2.0, "rad/s")
+    line("P005: 2 x 412.26 / 1.0753 from the printed figures", 2.0 * 412.26 / 1.0753, "rad2/s2")
+    line("P005: 986.96 + 766.78", 986.96 + 766.78, "rad2/s2")
+
+    header("33. LARGEST DISAGREEMENT, SECTIONS 27 TO 32")
+    for q in sorted(set(WORST) - before):
+        rel, tol = WORST[q]
+        emit(f"  {q:<60} {rel:.1e}  (tolerance {tol:.0e})")
+    emit("")
+    emit(f"  route pairs that differ beyond tolerance, all sections: {len(FAILS)}")
 
 
 # ---------------------------------------------------------------- chapter values
@@ -939,7 +1118,7 @@ def main():
     for Ii, ln in ((2.0, 243), (5.0, 244), (10.0, 245), (20.0, 246), (40.0, 247), (0.2, 248), (0.1, 249)):
         Ci, a, b = band_mid(dE, Ii, wm)
         if a is None:
-            emit(f"    I = {Ii:5.1f} kg m2: coefficient would be {Ci:.6f} (2 or more): no running speed")
+            emit(f"    I = {Ii:5.1f} kg m2: coefficient would be {Ci:.6f} (2 or more): no running speed (D03.no-running-speed)")
             keep(f"F1.table.{Ii}", (Ci, None, None))
             cite(ln, f"{Ci:.3f}", Ci, ".3f")
         else:
@@ -1393,7 +1572,7 @@ def main():
     keep('F17.torque', search_max(F12c.net, 0.0, TWO_PI, 3600)[0])
 
     emit("")
-    emit("  D03-F18, P105 O3: D02-F2 curve, 30 rad/s at 0 deg, I = 2 kg m2")
+    emit("  D03-F18, first data (30 rad/s at 0 deg, I = 2 kg m2); section 29 has the data P105 now uses")
     w = 30.0
     we = w_exact(F2c, 2.0, 0.0, w)
     wl = lambda t: w + F2c.E(t) / (2.0 * w)
@@ -1419,7 +1598,7 @@ def main():
     keep("F19.th", hF3[0])
     line("energy of the flywheel at the stated point", 0.5 * 10.0 * w * w, "J")
     keep("F19.held", 0.5 * 10.0 * w * w)
-    line("stall angle (beyond 360 deg means the next turn)", s_ / DEG, "deg")
+    line("stall angle (forward from the reference, same turn)", s_ / DEG, "deg")
     keep("F19.stall", s_)
 
     emit("")
@@ -1460,6 +1639,7 @@ def main():
     line("F4: 60 rev/min in rad/s, squared", w4 * w4, "rad2/s2")
 
     revision_03()
+    audit_repair()
     emit("END")
 
 
@@ -1473,6 +1653,9 @@ def fx(key, unit=None, rtol=1e-9, atol=0.0, pick=None, times=1.0, scale=None, li
     if isinstance(value, (int, float)):
         value = value * times
     out = {"value": value}
+    if not unit and (isinstance(value, (int, float)) or
+                     (isinstance(value, list) and value and isinstance(value[0], (int, float)))):
+        unit = "1"                              # dimensionless
     if unit:
         out["unit"] = unit
     out["line"] = f"d03:L{line_of or ln}"
@@ -1532,6 +1715,9 @@ def fixtures():
     def share(key):
         return fx(key, None, atol=1e-9, scale=1.0)
 
+    def mean_share(key):
+        return fx(key, None, atol=2e-8, scale=1.0)     # as loose as its parent's rtol 1e-8
+
     w300, w60, w90 = 300 * RPM, 60 * RPM, 90 * RPM
     I1, I2b, I4 = KEPT["F1.I"][0], KEPT["F2b.I"][0], KEPT["F4.I"][0]
     out = []
@@ -1582,7 +1768,7 @@ def fixtures():
         e["largestLinearisedDifferenceRadS"] = fx(tag + ".dd", "rad/s", rtol=1e-6)
         e["cycleTimeS"] = secs(tag + ".tc")
         e["timeMeanSpeedRadS"] = fx(tag + ".tmean", "rad/s", rtol=1e-8)
-        e["timeMeanLessMidpointShare"] = share(tag + ".share")
+        e["timeMeanLessMidpointShare"] = mean_share(tag + ".share")
         add("D03-" + tag, "The speed curve, midpoint stated", params(pre, I, mid(w300)), e)
 
     add("D03-F3", "Speed stated at an angle", params(pre, I2b, at(0.0, w300)),
@@ -1647,7 +1833,7 @@ def fixtures():
         {"coefficientOfFluctuationOfSpeed": fx("F11.C"), "speedMinRadS": fx("F11.wmin", "rad/s"),
          "speedMaxRadS": fx("F11.wmax", "rad/s"), "cycleTimeS": secs("F11.tc"),
          "timeMeanSpeedRadS": fx("F11.tmean", "rad/s", rtol=1e-8),
-         "timeMeanLessMidpointShare": share("F11.share")})
+         "timeMeanLessMidpointShare": mean_share("F11.share")})
 
     add("D03-F12", "Stall with a changing load", params(f2, 6.0, at(KEPT["F12.th"][0], KEPT["F12.w"][0])),
         {"smallestInertiaKgM2": fx("F12.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F12.held", "J"),
@@ -1673,13 +1859,14 @@ def fixtures():
 
     add("D03-F17", "Where the fastest and slowest points are (any flywheel)", params(f12, 20.0, mid(w300)),
         {"speedMaxAngleRad": angle("F17.tmax"), "speedMinAngleRad": angle("F17.tmin"),
+         "secondSpeedMinAngleRad": angle("F17.tmin2"),
          "largestNetTorqueAngleRad": fx("F17.torque", "rad", rtol=0.0, atol=1e-6, scale=1.0)})
 
-    add("D03-F18", "Exact and linearised, moderate change", params(f2, 2.0, at(0.0, 30.0)),
+    add("D03-F18", "Exact and linearised, moderate change", params(f2, 2.0, at(0.0, 20.0)),
         {"speedMaxRadS": fx("F18.wmax", "rad/s"), "speedMinRadS": fx("F18.wmin", "rad/s"),
          "speedLinearisedAtMaxRadS": fx("F18.lmax", "rad/s"), "linearisedErrorAtMaxShare": share("F18.err")})
 
-    add("D03-F19", "Stall beyond one turn", params(f3, 10.0, at(KEPT["F19.th"][0], KEPT["F19.w"][0])),
+    add("D03-F19", "Stall late in the turn", params(f3, 10.0, at(KEPT["F19.th"][0], KEPT["F19.w"][0])),
         {"smallestInertiaKgM2": fx("F19.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F19.held", "J"),
          "stallAngleRad": stall("F19.stall")}, "event-limited", ["D03.stall"])
 
@@ -1739,13 +1926,24 @@ def fixtures():
         {"fluctuationOfEnergyJ": fx("F26.dE", "J"), "inertiaKgM2": fx("F26.I", "kg m2"),
          "speedMinRadS": fx("F26.wmin", "rad/s"), "speedMaxRadS": fx("F26.wmax", "rad/s"),
          "cycleTimeS": secs("F26.tc"), "timeMeanSpeedRadS": fx("F26.tmean", "rad/s", rtol=1e-8),
-         "timeMeanLessMidpointShare": share("F26.share")})
+         "timeMeanLessMidpointShare": mean_share("F26.share")})
 
     refused = ({"inertiaKgM2": 0.0}, {"speedRadS": 0.0}, {"helper": "inertiaFor", "coefficient": 2.0},
                {"angleRad": span, "cycleSpanRad": span})
     for n, inputs in enumerate(refused, 1):
         codes, ln = KEPT[f"F27-{n}"]
         add(f"D03-F27-{n}", "Refused input", inputs, {"line": f"d03:L{ln}"}, "invalid-input", codes)
+
+    add("D03-F28", "Heavier and slower: the factor in the coefficient",
+        {"energy": pre, "speed": mid(w300), "inertiaKgM2": I1,
+         "changed": {"inertiaKgM2": 3.0 * I1, "speed": mid(w300 / 2.0)}},
+        {"coefficientOfFluctuationOfSpeed": fx("F28.before"),
+         "changedCoefficientOfFluctuationOfSpeed": fx("F28.after"), "coefficientRatio": fx("F28.ratio")})
+
+    add("D03-F29", "Time mean against the midpoint on a straight-line curve", params(f3, 4.0, mid(KEPT["F29.w"][0])),
+        {"coefficientOfFluctuationOfSpeed": fx("F29.C"), "cycleTimeS": secs("F29.tc"),
+         "timeMeanSpeedRadS": fx("F29.tmean", "rad/s", rtol=1e-8),
+         "timeMeanLessMidpointShare": mean_share("F29.share")})
 
     return {"topic": "D03", "title": "Flywheel sizing and speed", "ssotRevision": "0.3",
             "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
