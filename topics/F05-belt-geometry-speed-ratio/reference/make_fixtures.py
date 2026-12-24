@@ -189,7 +189,9 @@ def queries(drive):
     path = R.b_build(drive, 0.2, 0.5, 1.2)
     L = R.a_geometry(drive, 0.2, 0.5, 1.2)[4]
     v = 900.0 * RPM * 0.1
-    ls = [0.0, 0.5, path["span1"], path["span1"] + 0.1, L / 2, L - 0.1, L]
+    j2 = R.seg_len(path["segs"][0]) + R.seg_len(path["segs"][1])
+    j3 = j2 + R.seg_len(path["segs"][2])
+    ls = [0.0, 0.5, path["span1"], path["span1"] + 0.1, j2, L / 2, j3, L - 0.1, L]
     out = []
     for ell in ls:
         piece, (x, y), (tx, ty) = R.b_query(path, ell)
@@ -333,8 +335,8 @@ FX.append(fixture("F05-F30", "Single-field domains", [
     rule_case("s = -0.01", inputs(s=-0.01), "f05.out-of-range", "slip"),
     rule_case("t = -0.001", inputs(t=-0.001), "f05.out-of-range", "beltThicknessM"),
     rule_case("speed 2200 rad/s", inputs(w=2200.0), "f05.out-of-range", "driverSpeedRadPerS"),
-    rule_case("d2 is not a number (the string \"NaN\" stands for a NaN double)", inputs(d2="NaN"),
-              "f05.not-valid", "drivenDiameterM"),
+    dict(rule_case("d2 is not a number", inputs(d2=None), "f05.not-valid", "drivenDiameterM"),
+         nonFinite={"drivenDiameterM": "NaN"}),
     rule_case("extra key radius", extra, "f05.not-valid", "radius")]))
 
 both_keys = inputs()
@@ -351,11 +353,16 @@ FX.append(fixture("F05-F31", "Mode schema", [
     rule_case("drive quarter-turn", quarter, "f05.not-valid", "drive"),
     rule_case("given pulley-size", size, "f05.not-valid", "given")]))
 
-FX.append(fixture("F05-F32", "Query domain", [
-    rule_case("l = -0.01", inputs(**BOTH), "f05.position-out-of-range", status="unsupported",
-              source="rule (SSOT 2.6, 2.8)", query=[-0.01]),
-    rule_case("l = L + 0.01", inputs(**BOTH), "f05.position-out-of-range", status="unsupported",
-              source="rule (SSOT 2.6, 2.8)", query=[Lo + 0.01])]))
+
+
+def outside(label, ell):
+    """A query off the belt: the run stays valid and the queried output is unsupported (as in F4 and F25)."""
+    return case(label, inputs(**BOTH),
+                [{"output": "piece", "status": "unsupported", "code": "f05.position-out-of-range",
+                  "source": "rule (SSOT 2.6, 2.8)"}], query=[ell])
+
+
+FX.append(fixture("F05-F32", "Query domain", [outside("l = -0.01", -0.01), outside("l = L + 0.01", Lo + 0.01)]))
 
 # F33: the geometry entry beltGeometry on F08's pitch circles (SSOT 2.7)
 p = 0.015875
@@ -381,11 +388,41 @@ f33.append(case("tangent points at F08's chain centre distance", entry(e1, e2, C
 g1, g2 = p / math.sin(PI / 7), p / math.sin(PI / 12)
 g_min = R.a_centre_for("open", g1, g2, 16 * p)[1]
 f33.append(case("7 and 12 teeth, 16 links: the chain goes round, the belt does not", entry(g1, g2, L=16 * p),
-                [item("shortestBeltM", g_min, "m", src("belt limit %s pitches" % F(R.touch_belt(7, 12))))],
+                [item("shortestBeltM", g_min, "m", src("shortest open belt %s m" % F(g_min)))],
                 st=("infeasible", "f05.belt-too-short"), source="rule (SSOT 2.6)"))
 f33.append(rule_case("driver diameter 5.5 m", entry(5.5, 0.5, C=10.0), "f05.out-of-range", "driverDiameterM",
                      source="rule (SSOT 2.7)"))
 FX.append(fixture("F05-F33", "Geometry entry beltGeometry on F08's pitch circles", f33, entry="beltGeometry"))
+
+RTOL = 1e-9
+ATOL = {"rad": 1e-12, "m": 1e-12, "1": 1e-12, "m/s": 1e-9, "s": 1e-12}
+
+
+def is_number(v):
+    if isinstance(v, list):
+        return all(is_number(x) for x in v)
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def toleranced(e, inp):
+    """Numeric entries get their own atol and rtol (SSOT 5.1), in the order output, value, unit, atol, rtol, source."""
+    if "value" not in e or not is_number(e["value"]):
+        return e
+    unit = e.get("unit", "m")          # the one value without a unit key is F05-F2's difference of lengths, in m
+    atol = 1e-9 * abs(inp["driverSpeedRadPerS"]) if unit == "rad/s" else ATOL[unit]
+    out = {}
+    for k, v in e.items():
+        if k == "source":
+            out["atol"], out["rtol"] = atol, RTOL
+        out[k] = v
+    return out
+
+
+for fx in FX:
+    for c in [fx] + fx.get("variants", []):
+        c["expected"] = [toleranced(e, c["inputs"]) for e in c["expected"]]
+    if "properties" in fx:
+        fx["properties"] = [toleranced(pr, fx["inputs"]) for pr in fx["properties"]]
 
 DOC = {
     "topicId": "F05",
@@ -398,10 +435,10 @@ DOC = {
         "frame": "F-xy-ccw-v1: driver centre (0, 0), driven centre (C, 0), anticlockwise positive",
         "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of distances along the belt in m, and a queried output carries atLengthM",
         "expected": "the outputs listed are checked; an item with a status is not valid and has a code; an empty list checks the status only",
+        "nonFinite": "a key listed in a case's nonFinite is set to that non-finite double by the test before the call; its JSON value is null",
         "source": "f05:Ln is line n of the reference output, where the value's %.15g string is printed (rad or degrees for an angle, mm for a short-formula difference)"},
-    "tolerance": {"rtol": 1e-9,
-                  "atol": {"rad": 1e-12, "m": 1e-12, "1": 1e-12, "rad/s": "1e-9 * |driverSpeedRadPerS|",
-                           "m/s": 1e-9, "s": 1e-12},
+    "tolerance": {"rtol": RTOL,
+                  "form": "|actual - expected| <= atol + rtol * |expected|; every numeric value carries its own atol and rtol, applied to each component of a list",
                   "exact": "pieces, senses, pulleys, diagnostics, statuses and codes"},
     "fixtures": FX,
 }

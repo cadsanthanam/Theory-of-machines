@@ -565,6 +565,35 @@ def si_section():
           % (tag, F(w), F(ra * w), F(abs(w) * d1 / 2), F(abs(w) * (d1 + t) / 2)))
 
 
+def repair_section():
+    head("14. AUDIT REPAIR (24 December 2026): the shortest open belt by parts, the other two joints, one F08 limit in metres")
+    R, r = 0.25, 0.1
+    C = R + r
+    g = math.asin((R - r) / C)
+    span = C * math.cos(g)
+    arcs, extra = PI * (R + r), 2 * g * (R - r)
+    total = 2 * span + arcs + extra
+    P("  preset open, pulleys touching: centres %s mm; sin gamma %s; gamma %s rad = %s deg; each straight part %s mm "
+      "(2 sqrt(R r) %s mm); pi (R + r) %s mm; 2 gamma (R - r) %s mm; shortest open belt %s mm"
+      % (F(C * 1000), F((R - r) / C), F(g), F(deg(g)), F(span * 1000), F(2 * math.sqrt(R * r) * 1000),
+         F(arcs * 1000), F(extra * 1000), F(total * 1000)))
+    agree("shortest open belt: parts / bisection bracket length", "preset", total, a_centre_for("open", 0.2, 0.5, 3.2)[1])
+    for drive in ("open", "crossed"):
+        path = b_build(drive, 0.2, 0.5, 1.2)
+        v = 900.0 * RPM * 0.1
+        j2 = seg_len(path["segs"][0]) + seg_len(path["segs"][1])
+        for s in (j2, j2 + seg_len(path["segs"][2])):
+            sgn, (x, y), (tx, ty) = b_query(path, s)
+            P("  [%s] s %s m: %s; point (%s, %s) m; running direction (%s, %s); time from s = 0 %s s; "
+              "driver turned %s rad, driven %s rad (thin belt, no slip)"
+              % (drive, F(s), sgn, F(x), F(y), F(tx), F(ty), F(s / v), F(s / 0.1),
+                 F((1 if drive == "open" else -1) * s / 0.25 + 0.0)))
+    p = 0.015875
+    g1, g2 = p / math.sin(PI / 7), p / math.sin(PI / 12)
+    P("  F08 pitch circles, 7 and 12 teeth: shortest open belt %s m = %s pitches; 16 links are %s m"
+      % (F(a_centre_for("open", g1, g2, 16 * p)[1]), F(a_centre_for("open", g1, g2, 16 * p)[1] / p), F(16 * p)))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -770,6 +799,10 @@ if __name__ == "__main__":
     slip_section()
     si_section()
     head("13. ROUTE AGREEMENT for the cases of sections 9 to 12")
+    for k, (d, case) in AGREE.items():
+        P("  %-75s %.2e  (%s)" % (k, d, case))
+    AGREE.clear()
+    repair_section()
     for k, (d, case) in AGREE.items():
         P("  %-75s %.2e  (%s)" % (k, d, case))
     sys.stdout.write("\n".join(OUT) + "\n")

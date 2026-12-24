@@ -494,3 +494,12 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
   length: closed form (A) / construction (B)                                  1.78e-16  (F08 0.4)
   centre distance for a length: bisection on A / secant on B                  5.55e-16  (F08 104 links)
   length at the centre distance found: A / target                             1.52e-16  (F08 92 links)
+
+==== 14. AUDIT REPAIR (24 December 2026): the shortest open belt by parts, the other two joints, one F08 limit in metres
+  preset open, pulleys touching: centres 350 mm; sin gamma 0.428571428571429; gamma 0.442911044073639 rad = 25.3769335251523 deg; each straight part 316.227766016838 mm (2 sqrt(R r) 316.227766016838 mm); pi (R + r) 1099.55742875643 mm; 2 gamma (R - r) 132.873313222092 mm; shortest open belt 1864.88627401219 mm
+  [open] s 1.47968178910443 m: arc-driver; point (-0.0124999999999999, -0.0992156741649222) m; running direction (0.992156741649222, -0.124999999999999); time from s = 0 0.156999113959353 s; driver turned 14.7968178910443 rad, driven 5.91872715641773 rad (thin belt, no slip)
+  [open] s 2.6702698790835 m: span-2; point (1.16875, -0.248039185412305) m; running direction (0.992156741649221, -0.125); time from s = 0 0.283324433763691 s; driver turned 26.702698790835 rad, driven 10.681079516334 rad (thin belt, no slip)
+  [crossed] s 1.52117705435567 m: arc-driver; point (0.0291666666666667, -0.0956520023604083) m; running direction (0.956520023604083, 0.291666666666667); time from s = 0 0.161401898345782 s; driver turned 15.2117705435567 rad, driven -6.08470821742266 rad (thin belt, no slip)
+  [crossed] s 2.66900108268057 m: span-2; point (1.12708333333333, 0.239130005901021) m; running direction (0.956520023604083, 0.291666666666667); time from s = 0 0.283189810284155 s; driver turned 26.6900108268057 rad, driven -10.6760043307223 rad (thin belt, no slip)
+  F08 pitch circles, 7 and 12 teeth: shortest open belt 0.254888006822271 m = 16.0559374376234 pitches; 16 links are 0.254 m
+  shortest open belt: parts / bisection bracket length                        0.00e+00  (preset)
