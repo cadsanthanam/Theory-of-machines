@@ -561,28 +561,28 @@
     "joins": [
      {
       "angle": 0.0,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.869604401089358,
       "dj": 0.0
      },
      {
       "angle": 2.0943951023931953,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.869604401089358,
       "dj": 0.0
      },
      {
       "angle": 3.141592653589793,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -17.54596337971441,
       "dj": 0.0
      },
      {
       "angle": 4.71238898038469,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -17.54596337971441,
       "dj": 0.0
@@ -756,28 +756,28 @@
      "joins": [
       {
        "angle": 0.0,
-       "class": "velocity-steps",
+       "class": "velocity-step",
        "dv": 0.19999999999999998,
        "da": 0.0,
        "dj": 0.0
       },
       {
        "angle": 2.0943951023931953,
-       "class": "velocity-steps",
+       "class": "velocity-step",
        "dv": -0.19999999999999998,
        "da": 0.0,
        "dj": 0.0
       },
       {
        "angle": 3.141592653589793,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
       },
       {
        "angle": 4.71238898038469,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
@@ -826,28 +826,28 @@
      "joins": [
       {
        "angle": 0.0,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": 9.869604401089358,
        "dj": 0.0
       },
       {
        "angle": 2.0943951023931953,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": 9.869604401089358,
        "dj": 0.0
       },
       {
        "angle": 3.141592653589793,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
       },
       {
        "angle": 4.71238898038469,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
@@ -896,35 +896,35 @@
      "joins": [
       {
        "angle": 0.0,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": 7.999999999999999,
        "dj": 0.0
       },
       {
        "angle": 1.0471975511965976,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -15.999999999999998,
        "dj": 0.0
       },
       {
        "angle": 2.0943951023931953,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": 7.999999999999999,
        "dj": 0.0
       },
       {
        "angle": 3.141592653589793,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
       },
       {
        "angle": 4.71238898038469,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
@@ -979,28 +979,28 @@
      "joins": [
       {
        "angle": 0.0,
-       "class": "jerk-steps-by-a-finite-amount",
+       "class": "jerk-step",
        "dv": 0.0,
        "da": 0.0,
        "dj": 789.5683520871486
       },
       {
        "angle": 2.0943951023931953,
-       "class": "jerk-steps-by-a-finite-amount",
+       "class": "jerk-step",
        "dv": 0.0,
        "da": 0.0,
        "dj": -789.5683520871486
       },
       {
        "angle": 3.141592653589793,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
       },
       {
        "angle": 4.71238898038469,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
@@ -1049,28 +1049,28 @@
      "joins": [
       {
        "angle": 0.0,
-       "class": "jerk-steps-by-a-finite-amount",
+       "class": "jerk-step",
        "dv": 0.0,
        "da": 0.0,
        "dj": 1199.9999999999998
       },
       {
        "angle": 2.0943951023931953,
-       "class": "jerk-steps-by-a-finite-amount",
+       "class": "jerk-step",
        "dv": 0.0,
        "da": 0.0,
        "dj": -1199.9999999999998
       },
       {
        "angle": 3.141592653589793,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
       },
       {
        "angle": 4.71238898038469,
-       "class": "acceleration-steps",
+       "class": "acceleration-step",
        "dv": 0.0,
        "da": -17.54596337971441,
        "dj": 0.0
@@ -1392,28 +1392,28 @@
     "simpleHarmonic": [
      {
       "angle": 0.0,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.869604401089358,
       "dj": 0.0
      },
      {
       "angle": 2.0943951023931953,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.869604401089358,
       "dj": 0.0
      },
      {
       "angle": 3.141592653589793,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -17.54596337971441,
       "dj": 0.0
      },
      {
       "angle": 4.71238898038469,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -17.54596337971441,
       "dj": 0.0
@@ -1422,28 +1422,28 @@
     "cycloidal": [
      {
       "angle": 0.0,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": 789.5683520871486
      },
      {
       "angle": 2.0943951023931953,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": -789.5683520871486
      },
      {
       "angle": 3.141592653589793,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": -1871.569427169537
      },
      {
       "angle": 4.71238898038469,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": 1871.569427169537
@@ -1476,28 +1476,28 @@
     "joins": [
      {
       "angle": 0.0,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.848419050035233,
       "dj": 0.0
      },
      {
       "angle": 0.6981317007977318,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -19.696838100070465,
       "dj": 0.0
      },
      {
       "angle": 1.3962634015954636,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": 9.848419050035233,
       "dj": -412.5296124941931
      },
      {
       "angle": 3.4906585039886586,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": 412.5296124941931
@@ -1752,28 +1752,28 @@
     "joins": [
      {
       "angle": 0.0,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": 2121.874619614733
      },
      {
       "angle": 1.7453292519943295,
-      "class": "jerk-steps-by-a-finite-amount",
+      "class": "jerk-step",
       "dv": 0.0,
       "da": 0.0,
       "dj": -2121.874619614733
      },
      {
       "angle": 2.792526803190927,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -12.79100730381181,
       "dj": 0.0
      },
      {
       "angle": 4.886921905584122,
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "dv": 0.0,
       "da": -12.79100730381181,
       "dj": 0.0
@@ -1810,14 +1810,14 @@
     "joinsUVStroke": [
      {
       "angle": 0.0,
-      "class": "velocity-steps",
+      "class": "velocity-step",
       "dv": 0.30000000000000004,
       "da": 0.0,
       "dj": 0.0
      },
      {
       "angle": 1.0471975511965976,
-      "class": "velocity-steps",
+      "class": "velocity-step",
       "dv": -0.30000000000000004,
       "da": 0.0,
       "dj": 0.0
@@ -1953,7 +1953,7 @@
       "rise": 2.0943951023931953,
       "return": 2.0943951023931953,
       "law": "simple-harmonic",
-      "class": "smooth-to-third-order",
+      "class": "smooth",
       "da": 0.0,
       "dv": 0.0
      },
@@ -1961,7 +1961,7 @@
       "rise": 2.0943951023931953,
       "return": 1.5707963267948966,
       "law": "simple-harmonic",
-      "class": "acceleration-steps",
+      "class": "acceleration-step",
       "da": -7.6763589786250535,
       "dv": 0.0
      },
@@ -1969,7 +1969,7 @@
       "rise": 2.0943951023931953,
       "return": 1.5707963267948966,
       "law": "uniform-velocity",
-      "class": "velocity-steps",
+      "class": "velocity-step",
       "da": 0.0,
       "dv": -0.4666666666666667
      }
@@ -2001,7 +2001,7 @@
    "expected": {
     "aBefore": 9.869604401089354,
     "aAfter": 0.0,
-    "class": "acceleration-steps"
+    "class": "acceleration-step"
    },
    "tolerance": {
     "rtol": 1e-09,

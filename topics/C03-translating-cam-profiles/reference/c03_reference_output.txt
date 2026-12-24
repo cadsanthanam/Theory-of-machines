@@ -132,8 +132,8 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
      300.0  0.0                  0.0                        35.0                             (-30.31088913245535, 17.500000000000004) 35.0
      330.0  0.0                  0.0                        35.0                             (-17.500000000000014, 30.310889132455344) 35.0
     contact 18.33464944418634 mm right at 50.000000000000995 deg, 13.09090909090909 mm left at 205.00000000000108 deg; least face width 31.425558535095433 mm
-    least s + s'' = -18.56239141186472 mm at 73.64999999999999 deg; least profile radius 16.437608588135284 mm
-    least travel rate along the cam 16.437608588135284 mm/rad at 73.64999999999999 deg
+    least s + s'' = -18.5624102169721 mm at 73.66771763979746 deg; least profile radius 16.437589783027903 mm
+    least travel rate along the cam 16.43758978302791 mm/rad at 73.66771763980937 deg
     the cam nowhere turns back on itself
   [C03-P007] lift 25 mm; rise 90 SHM, dwell 30, return 90 SHM, dwell 150; flat face, base 20 mm
     cam deg  s mm                 contact offset s' - e mm   profile radius Rb + s + s'' mm   contact point in the cam frame (x, y) mm and its distance from O
@@ -157,7 +157,7 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
     least s + s'' = -25.0 mm at 90.0 deg; the base must exceed 25.0 mm
     least travel rate along the cam -5.000000000000004 mm/rad at 90.0 deg
     the cam turns back on itself: 75.03678256669288 to 90.0 deg; 119.99999999999999 to 134.96321743330708 deg
-    drop test on the drawn curve: face held off the program by 0.07019112572550362 mm at 80 deg, 0.027615131715993946 mm at 85 deg, 0.08428300593504162 mm at 90 deg, 0.0 mm at 105 deg, 0.08428300593504162 mm at 120 deg, 0.027615131715993946 mm at 125 deg, 0.07019112572550362 mm at 130 deg
+    drop test on the drawn curve: face held off the program by 0.07019112572550362 mm at 80 deg, 0.02761526874005965 mm at 85 deg, 0.08428321036713787 mm at 90 deg, 6.938893903907228e-15 mm at 105 deg, 0.08428321036713787 mm at 120 deg, 0.027615268740052712 mm at 125 deg, 0.07019112572551056 mm at 130 deg
     with base 26 mm the cam can be followed (drop test recovers the program to 3.468986035926047e-10 m)
     least travel rate along the cam 1.0000000000000009 mm/rad at 90.0 deg
     the cam nowhere turns back on itself
@@ -192,7 +192,7 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
     least s + s'' = -37.770751333489926 mm at 29.999999999999996 deg; the base must exceed 37.770751333489926 mm
     least travel rate along the cam -12.770751333489926 mm/rad at 29.999999999999996 deg
     the cam turns back on itself: 29.999999999999996 to 59.99999999999999 deg
-    drop test on the drawn curve: face held off the program by 0.7000547870227164 mm at 35 deg, 0.3753961917533355 mm at 45 deg, 0.9479051619617068 mm at 55 deg
+    drop test on the drawn curve: face held off the program by 0.7000547870227164 mm at 35 deg, 0.37539619175332856 mm at 45 deg, 0.9479051619616998 mm at 55 deg
 ====================================================================================================
 5. Activity 2 More and the named states: the chapter cam with a smaller base circle
   flat face, base 30.0 mm: least Rb + s + s'' = 9.999999999999998 mm at 180.0 deg
@@ -204,7 +204,7 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
   flat face, base 15.0 mm: least Rb + s + s'' = -5.000000000000001 mm at 180.0 deg
     least travel rate along the cam -4.999999999999997 mm/rad at 180.0 deg
     the cam turns back on itself: 180.0 to 196.77865488096035 deg
-    drop test on the drawn curve: held off by 0.10566059825692364 mm at 180 deg, 0.040129783938969155 mm at 185 deg, 0.07134514756820115 mm at 190 deg, 0.1471498822730108 mm at 195 deg, 0.22879729631702234 mm at 200 deg
+    drop test on the drawn curve: held off by 0.10566061773238655 mm at 180 deg, 0.04012979770982167 mm at 185 deg, 0.07134514756820115 mm at 190 deg, 0.1471498822730108 mm at 195 deg, 0.22879729631702234 mm at 200 deg
   flat face, base 19.999 mm: least travel rate -0.001000000000001 mm/rad; turns back: yes
   flat face, base 20.001 mm: least travel rate 0.001000000000001 mm/rad; turns back: no
   roller 10.0 mm, base 30, in line, lift 20 mm; rise 120 SHM, dwell 60, return 30 SHM, dwell 150:
@@ -213,7 +213,7 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
   roller 8.0 mm, base 30, in line, lift 20 mm; rise 120 SHM, dwell 60, return 30 SHM, dwell 150:
     least travel rate along the cam 0.3448275862069361 mm/rad at 180.0 deg
     the cam nowhere turns back on itself
-    drop test of the 10 mm roller on the drawn curve: held off by 0.044585951650216726 mm at 180 deg, 0.034641541706105505 mm at 182 deg, 0.1500192542650547 mm at 185 deg, 0.0 mm at 190 deg
+    drop test of the 10 mm roller on the drawn curve: held off by 0.044586118590650425 mm at 180 deg, 0.034641541706105505 mm at 182 deg, 0.1500192542650547 mm at 185 deg, 0.0 mm at 190 deg
   check against the chapter's C05-W2 (brief cam, flat face, base 30): held off 3.5410196624968484 mm at 216 deg
     least travel rate along the cam -40.00000000000005 mm/rad at 180.0 deg
     the cam turns back on itself: 180.0 to 200.00000000000003 deg
@@ -250,11 +250,11 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
     furthest left on the return mm               31.51267873219528 (accept +/- 0.33512678732195283); slips rejected: all
     least face width mm                          49.512678732195276 (accept +/- 0.5151267873219527); slips rejected: all
     at 55.00000000000111 deg and 200.0000000000008 deg
-    least Rb + s + s'' 4.0069848135812425 mm at 180.67999999999998 deg
-    least travel rate along the cam 4.006984813581235 mm/rad at 180.67999999999998 deg
+    least Rb + s + s'' 4.006915450069016 mm at 180.66172098825675 deg
+    least travel rate along the cam 4.006915450069023 mm/rad at 180.66172098826982 deg
     the cam nowhere turns back on itself
     with base 40 mm instead:
-    least travel rate along the cam -10.993015186418758 mm/rad at 180.67999999999998 deg
+    least travel rate along the cam -10.993084549930975 mm/rad at 180.66172098826982 deg
     the cam turns back on itself: 173.3201287695036 to 188.08050897502974 deg
   C03-P108 lift 18 mm; rise 120 SHM, dwell 30, return 60 SHM, dwell 150; flat face, base 25 mm; just after 150 deg: s 18.0 mm, s'' -80.99999999999999 mm
     Rb + s + s'' just after the return starts mm -37.999999999999986 (accept +/- 0.3999999999999999); slips rejected: all
@@ -297,7 +297,7 @@ C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, an
   roller without a roller radius               -> missing-key
   extremes:
     lift 100 mm, rise 10 SHM, return 340 CYC, knife edge base 5 mm, line 4.9 mm right: largest pressure angle rise 89.34392529467328 deg, return 79.42407947710096 deg (finite, below 90)
-    lift 1 mm, rise 340 CYC, return 10 P345, roller base 200, roller 100 mm: least travel rate 137.9797373367117 mm/rad; turns back: no
+    lift 1 mm, rise 340 CYC, return 10 P345, roller base 200, roller 100 mm: least travel rate 137.97972703844897 mm/rad; turns back: no
 ====================================================================================================
 9. Largest disagreement between methods, per quantity (lengths relative to Rp + h; angles in rad)
   3.18e-07  cam angle of the largest pressure angle, rad (A vs B1)

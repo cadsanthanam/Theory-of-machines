@@ -101,7 +101,7 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
     A largest pressure angle on the rise   30.726434184742008 deg at cam angle 44.79150888667798 deg (signed 30.726434184742008)
     A largest pressure angle on the return 26.350009334297965 deg at cam angle 206.25018933598648 deg (signed -26.350009334297965)
     B1 30.72643418474282 and 26.350009334289208 deg
-    least base radius for 30 deg: 29.385049126653485 mm (prime 38.385049126653485 mm; B1 29.385049126631433 mm); search found, 1 crossing; whole mm 30; then the return is 25.693380904498625 deg
+    least base radius for 30 deg: 29.385049126653485 mm (prime 38.385049126653485 mm; B1 29.385049126631433 mm); search found, 1 crossing; whole mm 30; then the return is 25.411821474538886 deg
     smallest convex pitch radius on the rise 32.745660163447965 mm at 73.13743714818418 deg; over the whole cam 32.745660163447965 mm at 73.13743714818418 deg; cam 23.745660163447965 mm; follows
   [C05-P005] the brief cam with the return in 30 deg (dwell 150), roller 10, in line; limit 30 deg
     base 30: smallest convex pitch radius 8.571428571428578 mm at 180.0 deg, largest return pressure angle 50.76847951640772 deg, turns-back
@@ -114,7 +114,7 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
       base 40: smallest pitch radius 11.395348837209314 mm, cam follows, return 45.403504746535546 deg
       base 60: smallest pitch radius 18.00000000000001 mm, cam follows, return 37.08668993406381 deg
       base 61: smallest pitch radius 18.361419068736154 mm, cam follows, return 36.73954124162195 deg
-    B2 drop test, base 30: roller centre held above the program by 0.05169459708989632 mm at 179.7 deg, 0.034156846087887716 mm at 180.3 deg, 0.015890907741858418 mm at 181.0 deg, 0.034300040637938456 mm at 182.0 deg, 0.14910056010489225 mm at 185.0 deg, -9.588765004231448e-06 mm at 200.0 deg
+    B2 drop test, base 30, on the cam as cut (loop removed at its corner): roller centre below the program by 0.0 mm at 179.7 deg, 0.011225688390660571 mm at 180.3 deg, 0.021986043273157507 mm at 181.0 deg, 0.02398052522603611 mm at 182.0 deg, 0.0 mm at 185.0 deg, 0.0 mm at 200.0 deg; largest 0.024864292544723998 mm at 181.62945697023378 deg; the loop-free polygon agrees to 9.588765004231448e-06 mm
     B2 drop test at the least base radius: largest difference from the program 1.0634681406329616e-05 mm over 49 angles
   [C05-P006] the C05-P003 follower (roller 9) with the return in 50 deg CYC (dwell 170); limit 30 deg
     base 28: largest pressure angle on the rise   30.726434184742008 deg at cam angle 44.79150888667798 deg (signed 30.726434184742008)
@@ -200,7 +200,7 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
     brief cam, 30 deg, base 5 to 200 mm            -> found at 32.91502622129201 mm
     brief cam, 12 deg, base 5 to 200 mm            -> found at 121.49272073258771 mm
     brief cam, 30 deg, base 40 to 200 mm           -> already-meets at 40.0 mm
-    brief cam, 5 deg, base 5 to 200 mm             -> not-in-range
+    brief cam, 10 deg, base 5 to 100 mm            -> not-in-range
     chapter cam, no undercutting, base 5 to 200    -> already-meets at 5.0 mm
 ====================================================================================================
 9. Properties
@@ -238,7 +238,7 @@ C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angl
   base 30, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180; flat face
     end of the rise: s 12.0 mm, s'' -24.0 mm, s + s'' -12.0 mm
     start of the return: s 12.0 mm, s'' -53.999999999999986 mm, s + s'' -41.99999999999998 mm
-    least Rb + s + s'' -11.99999999999999 mm at 119.99999999999999 deg; base must exceed 41.999999999999986 mm; negative from 120.0 to 133.8 deg
+    least Rb + s + s'' -11.99999999999999 mm at 119.99999999999999 deg; base must exceed 41.999999999999986 mm; negative from 119.99999999999997 to 133.80320736975693 deg
     touching point 12.0 mm right and 18.0 mm left; face at least 30.0 mm
     hand formula h (1 - pi^2 / (2 beta^2)): rise -12.0 mm, return -42.000000000000014 mm
     least base 41.999999999999986 mm; slips s'' alone 53.999999999999986, the end of the rise 12.0; slips rejected: all
