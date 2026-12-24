@@ -181,9 +181,9 @@ C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angl
   roller 0.5 mm                                                  -> roller-range
   domain corners:
     swing 60 deg, rise 10 SHM, return 340 CYC, pivot 300, arm 60, base 200, roller 50 -> valid
-    swing 60 deg, rise 10 SHM, return 340 CYC, pivot 300, arm 60, base 200, roller 50: largest pressure angle 71.84625799779212 deg and 52.812961130197635 deg; least travel rate -1437.8115877216667 mm/rad; turns back: yes
+    swing 60 deg, rise 10 SHM, return 340 CYC, pivot 300, arm 60, base 200, roller 50: largest pressure angle 71.84625799779212 deg and 52.812961130197635 deg; least travel rate -1437.8130678699267 mm/rad; turns back: yes
     swing 0.5 deg, rise 340 CYC, return 10 P345, pivot 85, arm 75, base 30, roller 10 -> valid
-    swing 0.5 deg, rise 340 CYC, return 10 P345, pivot 85, arm 75, base 30, roller 10: largest pressure angle 0.49597526428052546 deg and 10.133118037754976 deg; least travel rate 0.35738311729863886 mm/rad; turns back: no
+    swing 0.5 deg, rise 340 CYC, return 10 P345, pivot 85, arm 75, base 30, roller 10: largest pressure angle 0.49597526428052546 deg and 10.133118037754976 deg; least travel rate 0.3573805059766885 mm/rad; turns back: no
 ====================================================================================================
 10. Largest disagreement between methods, per quantity (lengths relative to Rp + L x swing; angles in rad)
   9.21e-06  cam angle of the largest pressure angle, rad (A vs B1)
