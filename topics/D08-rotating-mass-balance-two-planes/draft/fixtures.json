@@ -1,0 +1,3907 @@
+{
+  "topic": "D08",
+  "title": "Rotating mass balance: two planes",
+  "ssotRevision": "0.3",
+  "status": "draft; T0 BLOCKED; not reviewed",
+  "modelId": "d08-two-plane-balance",
+  "modelVersion": "0.1.0",
+  "conventionId": "rotor-ccw-v1",
+  "units": "SI (kg, m, rad, rad/s, N, N m, kg m, kg m^2); angles in radians unless a key ends in Deg or Units",
+  "generator": "reference/make_fixtures.py, from reference/d08_reference.py; values computed, never typed",
+  "sourceKey": "d08:Ln is line n of reference/d08_reference_output.txt; d08x:Ln of reference/d08_extra_output.txt",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, states, statuses and codes; an expected {atMost} is an upper bound on a size that is zero in exact arithmetic",
+  "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; 'base' names a fixture whose inputs are reused with the listed change",
+  "defaults": "where SSOT 5.1 states no planes, radii, bearings or speed for a case, the preset values of SSOT 2.2 are used",
+  "fixtures": [
+    {
+      "id": "D08-F0",
+      "purpose": "Starter hand-check kept: one mass with m r = 0.1 kg m at z = 0.5 m, planes 0 and 1 m (plan HY-01)",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 1.0
+        },
+        "correctionRadii": {
+          "lM": 1.0,
+          "mM": 1.0
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 1.0
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "correctionL": 0.05,
+        "correctionMassL": 0.05,
+        "correctionAngleL": 3.141592653589793,
+        "correctionM": 0.05,
+        "correctionMassM": 0.05,
+        "correctionAngleM": 3.141592653589793
+      },
+      "tolerance": {
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.0000000000000002e-10
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "correctionL": "d08:L150",
+        "correctionMassL": "d08:L150",
+        "correctionAngleL": "d08:L154",
+        "correctionM": "d08:L150",
+        "correctionMassM": "d08:L150",
+        "correctionAngleM": "d08:L154"
+      }
+    },
+    {
+      "id": "D08-F1",
+      "purpose": "Ordinary nominal case: the preset",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalanceX": 0.018957582800919803,
+        "unbalanceY": -0.00884006604017637,
+        "unbalance": 0.02091737825943801,
+        "unbalanceAngle": 5.846852994181005,
+        "couple": 0.03658754596533069,
+        "coupleAngle": 3.901543547269661,
+        "coupleX": -0.026521208599540106,
+        "coupleY": -0.02520464271091471,
+        "correctionL": 0.07133883348814749,
+        "correctionMassL": 0.5707106679051799,
+        "correctionAngleL": 3.625149907444911,
+        "correctionM": 0.060979243275551154,
+        "correctionMassM": 0.48783394620440923,
+        "correctionAngleM": 0.7599508936798679,
+        "bearingForceA": 489.67912917933324,
+        "bearingForceAAngle": 0.44581653553345085,
+        "bearingForceB": 398.3333556512291,
+        "bearingForceBAngle": 3.955834732261153,
+        "balanceState": "unbalanced",
+        "bearingForceAfterCorrection": {
+          "atMost": 3.197751825952951e-06,
+          "computed": 3.0824781963877773e-13
+        }
+      },
+      "tolerance": {
+        "unbalanceX": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "unbalanceY": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 3.24e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "coupleX": {
+          "rtol": 1e-09,
+          "atol": 3.24e-10
+        },
+        "coupleY": {
+          "rtol": 1e-09,
+          "atol": 3.24e-10
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "bearingForceAAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "bearingForceBAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "bearingForceAfterCorrection": "upper bound (zero rule of SSOT 2.3 or rounding)"
+      },
+      "source": {
+        "unbalanceX": "d08:L12",
+        "unbalanceY": "d08:L12",
+        "unbalance": "d08:L14",
+        "unbalanceAngle": "d08:L14",
+        "couple": "d08:L17",
+        "coupleAngle": "d08:L17",
+        "coupleX": "d08:L16",
+        "coupleY": "d08:L16",
+        "correctionL": "d08:L20",
+        "correctionMassL": "d08:L21",
+        "correctionAngleL": "d08:L20",
+        "correctionM": "d08:L23",
+        "correctionMassM": "d08:L24",
+        "correctionAngleM": "d08:L23",
+        "bearingForceA": "d08:L28",
+        "bearingForceAAngle": "d08:L28",
+        "bearingForceB": "d08:L29",
+        "bearingForceBAngle": "d08:L29",
+        "balanceState": "d08:L25",
+        "bearingForceAfterCorrection": "d08:L30"
+      }
+    },
+    {
+      "id": "D08-F2",
+      "purpose": "Reference-plane invariance: the corrections do not depend on referenceM (misconception M-d)",
+      "inputs": {
+        "base": "D08-F1",
+        "referencesM": [
+          0.0,
+          0.7,
+          0.4,
+          -0.35,
+          1.5
+        ]
+      },
+      "expected": {
+        "reference0.couple": 0.03587520629227276,
+        "reference0.correctionL": 0.07133883348814749,
+        "reference0.correctionM": 0.060979243275551154,
+        "reference1.couple": 0.042803300092888484,
+        "reference1.correctionL": 0.07133883348814749,
+        "reference1.correctionM": 0.060979243275551154,
+        "reference2.couple": 0.03931929812587159,
+        "reference2.correctionL": 0.07133883348814749,
+        "reference2.correctionM": 0.060979243275551154,
+        "reference3.couple": 0.03428234432572469,
+        "reference3.correctionL": 0.07133883348814749,
+        "reference3.correctionM": 0.060979243275551154,
+        "reference4.couple": 0.05459055708742732,
+        "reference4.correctionL": 0.07133883348814749,
+        "reference4.correctionM": 0.060979243275551154
+      },
+      "tolerance": {
+        "reference0.couple": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference0.correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference0.correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference1.couple": {
+          "rtol": 1e-09,
+          "atol": 3.2399999999999997e-10
+        },
+        "reference1.correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference1.correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference2.couple": {
+          "rtol": 1e-09,
+          "atol": 2.64e-10
+        },
+        "reference2.correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference2.correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference3.couple": {
+          "rtol": 1e-09,
+          "atol": 4.86e-10
+        },
+        "reference3.correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference3.correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference4.couple": {
+          "rtol": 1e-09,
+          "atol": 6.120000000000001e-10
+        },
+        "reference4.correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "reference4.correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        }
+      },
+      "source": {
+        "reference0.couple": "d08:L33",
+        "reference0.correctionL": "d08:L20",
+        "reference0.correctionM": "d08:L23",
+        "reference1.couple": "d08:L34",
+        "reference1.correctionL": "d08:L20",
+        "reference1.correctionM": "d08:L23",
+        "reference2.couple": "d08:L35",
+        "reference2.correctionL": "d08:L20",
+        "reference2.correctionM": "d08:L23",
+        "reference3.couple": "d08:L36",
+        "reference3.correctionL": "d08:L20",
+        "reference3.correctionM": "d08:L23",
+        "reference4.couple": "d08:L37",
+        "reference4.correctionL": "d08:L20",
+        "reference4.correctionM": "d08:L23"
+      }
+    },
+    {
+      "id": "D08-F3",
+      "purpose": "Datum invariance: every z (masses, planes, bearings) shifted by +0.25 m",
+      "inputs": {
+        "base": "D08-F1",
+        "shiftM": 0.25
+      },
+      "expected": {
+        "correctionMassL": 0.5707106679051799,
+        "correctionMassM": 0.48783394620440923,
+        "bearingForceA": 489.67912917933324,
+        "bearingForceB": 398.3333556512291
+      },
+      "tolerance": {
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        }
+      },
+      "source": {
+        "correctionMassL": "d08:L21",
+        "correctionMassM": "d08:L24",
+        "bearingForceA": "d08:L28",
+        "bearingForceB": "d08:L29"
+      }
+    },
+    {
+      "id": "D08-F4",
+      "purpose": "Property: bearing loads go with the square of the speed",
+      "inputs": {
+        "base": "D08-F1",
+        "speedsRadPerS": [
+          47.12388980384689,
+          188.49555921538757
+        ]
+      },
+      "expected": {
+        "bearingForceA450": 122.41978229483331,
+        "bearingForceB450": 99.58333891280728,
+        "bearingForceA1800": 1958.716516717333,
+        "bearingForceB1800": 1593.3334226049164,
+        "ratio1800To900": 4.0
+      },
+      "tolerance": {
+        "bearingForceA450": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882378e-07
+        },
+        "bearingForceB450": {
+          "rtol": 1e-09,
+          "atol": 7.994379564882378e-07
+        },
+        "bearingForceA1800": {
+          "rtol": 1e-09,
+          "atol": 1.2791007303811805e-05
+        },
+        "bearingForceB1800": {
+          "rtol": 1e-09,
+          "atol": 1.2791007303811805e-05
+        },
+        "ratio1800To900": {
+          "rtol": 1e-09,
+          "atol": 4e-09
+        }
+      },
+      "source": {
+        "bearingForceA450": "d08:L43",
+        "bearingForceB450": "d08:L43",
+        "bearingForceA1800": "d08:L44",
+        "bearingForceB1800": "d08:L44",
+        "ratio1800To900": "d08:L45"
+      }
+    },
+    {
+      "id": "D08-F5",
+      "purpose": "Activity A001: two equal masses opposite, balanced at rest only",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 3.141592653589793,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": {
+          "atMost": 2e-13,
+          "computed": 1.2246467991473533e-17
+        },
+        "unbalanceAngle": {
+          "status": "underdetermined"
+        },
+        "couple": 0.04,
+        "coupleAngle": 3.141592653589793,
+        "balanceState": "balanced-at-rest-only",
+        "coupleMoment": 355.3057584392168,
+        "bearingForceA": 444.132198049021,
+        "bearingForceB": 444.1321980490209,
+        "bearingForceAAngle": 6.123233995736769e-17,
+        "bearingForceBAngle": 3.141592653589793,
+        "correctionMassL": 0.5333333333333333,
+        "correctionAngleL": 3.141592653589793,
+        "correctionMassM": 0.5333333333333333,
+        "correctionAngleM": 0.0
+      },
+      "tolerance": {
+        "unbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "unbalanceAngle": "exact",
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 1.8e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 1.5988759129764756e-06
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 1.7765287921960842e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 1.7765287921960842e-06
+        },
+        "bearingForceAAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceBAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.6000000000000003e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.6000000000000003e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "unbalance": "d08:L52",
+        "unbalanceAngle": "by rule (SSOT 2.3)",
+        "couple": "d08:L55",
+        "coupleAngle": "d08:L50",
+        "balanceState": "d08:L47",
+        "coupleMoment": "d08:L69",
+        "bearingForceA": "d08:L66",
+        "bearingForceB": "d08:L66",
+        "bearingForceAAngle": "d08:L66",
+        "bearingForceBAngle": "d08:L50",
+        "correctionMassL": "d08:L59",
+        "correctionAngleL": "d08:L50",
+        "correctionMassM": "d08:L59",
+        "correctionAngleM": "d08:L49"
+      }
+    },
+    {
+      "id": "D08-F6",
+      "purpose": "Activity A002: one plane is not enough",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "trial": {
+          "l": {
+            "massKg": 0.16733902607550408,
+            "angleRad": 2.705260340591211
+          }
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "residualUnbalance": {
+          "atMost": 3.80917378259438e-13,
+          "computed": 2.1942709178604383e-17
+        },
+        "residualForceBalanced": true,
+        "residualCouple": 0.03658754596533069,
+        "residualCoupleAngle": 3.901543547269661,
+        "residualCoupleBalanced": false,
+        "coupleMoment": 324.9941442160382,
+        "residualBearingForceA": 406.24268027004797,
+        "residualBearingForceB": 406.2426802700475
+      },
+      "tolerance": {
+        "residualUnbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "residualForceBalanced": "exact",
+        "residualCouple": {
+          "rtol": 1e-09,
+          "atol": 3.365504269556628e-10
+        },
+        "residualCoupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "residualCoupleBalanced": "exact",
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 2.9894576175631e-06
+        },
+        "residualBearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.3835534496286917e-06
+        },
+        "residualBearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.3835534496286917e-06
+        }
+      },
+      "source": {
+        "residualUnbalance": "d08:L83",
+        "residualForceBalanced": "d08:L94",
+        "residualCouple": "d08:L86",
+        "residualCoupleAngle": "d08:L86",
+        "residualCoupleBalanced": "d08:L94",
+        "coupleMoment": "d08:L100",
+        "residualBearingForceA": "d08:L97",
+        "residualBearingForceB": "d08:L97"
+      }
+    },
+    {
+      "id": "D08-F7",
+      "purpose": "Activity A003: both balance masses placed at chosen angles",
+      "inputs": {
+        "base": "D08-F1",
+        "trialMasses": {
+          "lKg": 0.5707106679051799,
+          "mKg": 0.48783394620440923
+        },
+        "trialAngleSetsRad": {
+          "at208_44": [
+            3.6302848441482056,
+            0.767944870877505
+          ],
+          "at0_0": [
+            0.0,
+            0.0
+          ],
+          "exact": [
+            3.625149907444911,
+            0.7599508936798679
+          ]
+        }
+      },
+      "expected": {
+        "at208_44.residualBearingForceA": 2.3313910720233086,
+        "at208_44.residualBearingForceB": 3.399424706204369,
+        "at0_0.residualBearingForceA": 1084.7407781019679,
+        "at0_0.residualBearingForceB": 402.691994933257,
+        "couplePlaneM43.residualCouple": 0.000346091843825829,
+        "couplePlaneM44.residualCouple": 0.00029247922939221015,
+        "exact.residualForceBalanced": true,
+        "exact.residualCoupleBalanced": true
+      },
+      "tolerance": {
+        "at208_44.residualBearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "at208_44.residualBearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "at0_0.residualBearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "at0_0.residualBearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "couplePlaneM43.residualCouple": {
+          "rtol": 1e-09,
+          "atol": 3.24e-10
+        },
+        "couplePlaneM44.residualCouple": {
+          "rtol": 1e-09,
+          "atol": 3.24e-10
+        },
+        "exact.residualForceBalanced": "exact",
+        "exact.residualCoupleBalanced": "exact"
+      },
+      "source": {
+        "at208_44.residualBearingForceA": "d08:L122",
+        "at208_44.residualBearingForceB": "d08:L122",
+        "at0_0.residualBearingForceA": "d08:L129",
+        "at0_0.residualBearingForceB": "d08:L129",
+        "couplePlaneM43.residualCouple": "d08:L110",
+        "couplePlaneM44.residualCouple": "d08:L111",
+        "exact.residualForceBalanced": "d08:L105",
+        "exact.residualCoupleBalanced": "d08:L105"
+      }
+    },
+    {
+      "id": "D08-F8",
+      "purpose": "Diagram scales of the Experiment (drawing units)",
+      "inputs": {
+        "base": "D08-F1",
+        "forceScaleKgMPerUnit": 0.002,
+        "coupleScaleKgM2PerUnit": 0.001
+      },
+      "expected": {
+        "coupleArrow1Units": 12.0,
+        "coupleArrow2Units": 36.0,
+        "coupleArrow3Units": 60.0,
+        "closingCoupleUnits": 36.58754596533069,
+        "forceArrow1Units": 60.0,
+        "forceArrow2Units": 60.0,
+        "forceArrow3Units": 60.0,
+        "forceArrowMUnits": 30.489621637775578,
+        "closingForceUnits": 35.66941674407374
+      },
+      "tolerance": {
+        "coupleArrow1Units": {
+          "rtol": 1e-09,
+          "atol": 1.2000000000000002e-08
+        },
+        "coupleArrow2Units": {
+          "rtol": 1e-09,
+          "atol": 3.6000000000000005e-08
+        },
+        "coupleArrow3Units": {
+          "rtol": 1e-09,
+          "atol": 6.000000000000001e-08
+        },
+        "closingCoupleUnits": {
+          "rtol": 1e-09,
+          "atol": 3.6587545965330694e-08
+        },
+        "forceArrow1Units": {
+          "rtol": 1e-09,
+          "atol": 6.000000000000001e-08
+        },
+        "forceArrow2Units": {
+          "rtol": 1e-09,
+          "atol": 6.000000000000001e-08
+        },
+        "forceArrow3Units": {
+          "rtol": 1e-09,
+          "atol": 6.000000000000001e-08
+        },
+        "forceArrowMUnits": {
+          "rtol": 1e-09,
+          "atol": 3.048962163777558e-08
+        },
+        "closingForceUnits": {
+          "rtol": 1e-09,
+          "atol": 3.5669416744073744e-08
+        }
+      },
+      "source": {
+        "coupleArrow1Units": "d08:L132",
+        "coupleArrow2Units": "d08:L132",
+        "coupleArrow3Units": "d08:L132",
+        "closingCoupleUnits": "d08:L134",
+        "forceArrow1Units": "d08:L135",
+        "forceArrow2Units": "d08:L135",
+        "forceArrow3Units": "d08:L135",
+        "forceArrowMUnits": "d08:L135",
+        "closingForceUnits": "d08:L137"
+      }
+    },
+    {
+      "id": "D08-F9",
+      "purpose": "Activity A003: closed markers over whole degrees",
+      "inputs": {
+        "base": "D08-F1",
+        "trialMasses": {
+          "lKg": 0.5707106679051799,
+          "mKg": 0.48783394620440923
+        },
+        "mOnlyAnglesDeg": [
+          0,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46,
+          50
+        ],
+        "lAnglesDegWithMAt44": [
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "coupleClosedBelowKgM2": 0.0005,
+        "forceClosedBelowKgM": 0.001
+      },
+      "expected": {
+        "m0.coupleClosed": false,
+        "m40.coupleClosed": false,
+        "m42.coupleClosed": false,
+        "m43.coupleClosed": true,
+        "m44.coupleClosed": true,
+        "m45.coupleClosed": false,
+        "m46.coupleClosed": false,
+        "m50.coupleClosed": false,
+        "l205.forceClosed": false,
+        "l206.forceClosed": false,
+        "l207.forceClosed": false,
+        "l208.forceClosed": true,
+        "l209.forceClosed": false,
+        "l210.forceClosed": false
+      },
+      "tolerance": {
+        "m0.coupleClosed": "exact",
+        "m40.coupleClosed": "exact",
+        "m42.coupleClosed": "exact",
+        "m43.coupleClosed": "exact",
+        "m44.coupleClosed": "exact",
+        "m45.coupleClosed": "exact",
+        "m46.coupleClosed": "exact",
+        "m50.coupleClosed": "exact",
+        "l205.forceClosed": "exact",
+        "l206.forceClosed": "exact",
+        "l207.forceClosed": "exact",
+        "l208.forceClosed": "exact",
+        "l209.forceClosed": "exact",
+        "l210.forceClosed": "exact"
+      },
+      "source": {
+        "m0.coupleClosed": "d08:L107",
+        "m40.coupleClosed": "d08:L108",
+        "m42.coupleClosed": "d08:L109",
+        "m43.coupleClosed": "d08:L110",
+        "m44.coupleClosed": "d08:L111",
+        "m45.coupleClosed": "d08:L112",
+        "m46.coupleClosed": "d08:L113",
+        "m50.coupleClosed": "d08:L114",
+        "l205.forceClosed": "d08:L116",
+        "l206.forceClosed": "d08:L117",
+        "l207.forceClosed": "d08:L118",
+        "l208.forceClosed": "d08:L119",
+        "l209.forceClosed": "d08:L120",
+        "l210.forceClosed": "d08:L121"
+      }
+    },
+    {
+      "id": "D08-F10",
+      "purpose": "Coincident correction planes",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.4,
+          "mM": 0.4
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "correctionL": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "correctionM": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "correctionMassL": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "correctionMassM": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "correctionAngleL": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "correctionAngleM": {
+          "status": "singular",
+          "code": "d08.planes-coincide"
+        },
+        "unbalance": 0.02091737825943801,
+        "bearingForceA": 489.67912917933324,
+        "bearingForceB": 398.3333556512291,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "correctionL": "exact",
+        "correctionM": "exact",
+        "correctionMassL": "exact",
+        "correctionMassM": "exact",
+        "correctionAngleL": "exact",
+        "correctionAngleM": "exact",
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.6e-10
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "correctionL": "d08:L168",
+        "correctionM": "d08:L168",
+        "correctionMassL": "d08:L168",
+        "correctionMassM": "d08:L168",
+        "correctionAngleL": "d08:L168",
+        "correctionAngleM": "d08:L168",
+        "unbalance": "d08:L14",
+        "bearingForceA": "d08:L28",
+        "bearingForceB": "d08:L29",
+        "balanceState": "d08:L25"
+      }
+    },
+    {
+      "id": "D08-F11",
+      "purpose": "Close planes: heavier masses, then infeasible",
+      "inputs": {
+        "base": "D08-F1",
+        "planesCentreM": 0.4,
+        "planeGapsM": [
+          0.6,
+          0.1,
+          0.01,
+          0.001,
+          0.0001
+        ]
+      },
+      "expected": {
+        "gap0.correctionMassL": 0.5707106679051799,
+        "gap0.correctionMassM": 0.4878339462044093,
+        "gap1.correctionMassL": 3.1882021300880057,
+        "gap1.correctionMassM": 3.1045548115549892,
+        "gap2.correctionMassL": 31.497356604647024,
+        "gap2.correctionMassM": 31.413687313602917,
+        "gap3.correctionMassL": {
+          "status": "infeasible",
+          "code": "d08.correction-too-heavy"
+        },
+        "gap3.correctionMassM": {
+          "status": "infeasible",
+          "code": "d08.correction-too-heavy"
+        },
+        "gap4.correctionMassL": {
+          "status": "infeasible",
+          "code": "d08.correction-too-heavy"
+        },
+        "gap4.correctionMassM": {
+          "status": "infeasible",
+          "code": "d08.correction-too-heavy"
+        }
+      },
+      "tolerance": {
+        "gap0.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "gap0.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "gap1.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 8.640000000000002e-09
+        },
+        "gap1.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 8.640000000000002e-09
+        },
+        "gap2.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 7.775999999999992e-08
+        },
+        "gap2.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 7.775999999999992e-08
+        },
+        "gap3.correctionMassL": "exact",
+        "gap3.correctionMassM": "exact",
+        "gap4.correctionMassL": "exact",
+        "gap4.correctionMassM": "exact"
+      },
+      "source": {
+        "gap0.correctionMassL": "d08:L171",
+        "gap0.correctionMassM": "d08:L171",
+        "gap1.correctionMassL": "d08:L172",
+        "gap1.correctionMassM": "d08:L172",
+        "gap2.correctionMassL": "d08:L173",
+        "gap2.correctionMassM": "d08:L173",
+        "gap3.correctionMassL": "d08:L174",
+        "gap3.correctionMassM": "d08:L174",
+        "gap4.correctionMassL": "d08:L175",
+        "gap4.correctionMassM": "d08:L175"
+      }
+    },
+    {
+      "id": "D08-F12",
+      "purpose": "Every mass in plane L: zero couple arm",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 0.5235987755982988,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 0.4,
+            "radiusM": 0.15,
+            "angleRad": 2.792526803190927,
+            "axialM": 0.1
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "couple": {
+          "atMost": 6.6e-14,
+          "computed": 0.0
+        },
+        "coupleAngle": {
+          "status": "underdetermined"
+        },
+        "correctionMassM": {
+          "atMost": 1.1e-12,
+          "computed": 0.0
+        },
+        "correctionAngleM": {
+          "status": "underdetermined"
+        },
+        "correctionMassL": 0.473632171825433,
+        "correctionAngleL": 4.992195536719789
+      },
+      "tolerance": {
+        "couple": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "coupleAngle": "exact",
+        "correctionMassM": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "correctionAngleM": "exact",
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.1e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "couple": "d08:L184",
+        "coupleAngle": "by rule (SSOT 2.3)",
+        "correctionMassM": "d08:L187",
+        "correctionAngleM": "by rule (SSOT 2.3)",
+        "correctionMassL": "d08:L187",
+        "correctionAngleL": "d08:L186"
+      }
+    },
+    {
+      "id": "D08-F13",
+      "purpose": "One mass in plane M: no correction needed in L",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 0.5235987755982988,
+            "axialM": 0.7
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "correctionMassL": {
+          "atMost": 5e-13,
+          "computed": 6.938893903907228e-17
+        },
+        "correctionAngleL": {
+          "status": "underdetermined"
+        },
+        "correctionMassM": 0.49999999999999994,
+        "correctionAngleM": 3.6651914291880923
+      },
+      "tolerance": {
+        "correctionMassL": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "correctionAngleL": "exact",
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 5e-10
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "correctionMassL": "d08:L205",
+        "correctionAngleL": "by rule (SSOT 2.3)",
+        "correctionMassM": "d08:L196",
+        "correctionAngleM": "d08:L208"
+      }
+    },
+    {
+      "id": "D08-F14",
+      "purpose": "Already balanced",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.4,
+            "radiusM": 0.15,
+            "angleRad": 1.0471975511965976,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 0.6,
+            "radiusM": 0.1,
+            "angleRad": 4.1887902047863905,
+            "axialM": 0.2
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.6
+        },
+        "speedRadPerS": 157.07963267948966,
+        "solverConfig": {}
+      },
+      "expected": {
+        "balanceState": "fully-balanced",
+        "unbalance": {
+          "atMost": 1.2e-13,
+          "computed": 2.1942709178604383e-17
+        },
+        "couple": {
+          "atMost": 9.6e-14,
+          "computed": 3.878959614448864e-18
+        },
+        "unbalanceAngle": {
+          "status": "underdetermined"
+        },
+        "coupleAngle": {
+          "status": "underdetermined"
+        },
+        "correctionAngleL": {
+          "status": "underdetermined"
+        },
+        "correctionAngleM": {
+          "status": "underdetermined"
+        },
+        "correctionMassL": {
+          "atMost": 1.2e-12,
+          "computed": 1.5569619688233896e-16
+        },
+        "correctionMassM": {
+          "atMost": 1.2e-12,
+          "computed": 6.464932690748107e-17
+        },
+        "bearingForceA": {
+          "atMost": 2.9608813203268076e-06,
+          "computed": 4.582862941503293e-13
+        },
+        "bearingForceB": {
+          "atMost": 2.9608813203268076e-06,
+          "computed": 1.7053025658242404e-13
+        }
+      },
+      "tolerance": {
+        "balanceState": "exact",
+        "unbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "couple": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "unbalanceAngle": "exact",
+        "coupleAngle": "exact",
+        "correctionAngleL": "exact",
+        "correctionAngleM": "exact",
+        "correctionMassL": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "correctionMassM": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "bearingForceA": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "bearingForceB": "upper bound (zero rule of SSOT 2.3 or rounding)"
+      },
+      "source": {
+        "balanceState": "d08:L227",
+        "unbalance": "d08:L217",
+        "couple": "d08:L220",
+        "unbalanceAngle": "by rule (SSOT 2.3)",
+        "coupleAngle": "by rule (SSOT 2.3)",
+        "correctionAngleL": "by rule (SSOT 2.3)",
+        "correctionAngleM": "by rule (SSOT 2.3)",
+        "correctionMassL": "d08:L223",
+        "correctionMassM": "d08:L223",
+        "bearingForceA": "d08:L230",
+        "bearingForceB": "d08:L231"
+      }
+    },
+    {
+      "id": "D08-F15",
+      "purpose": "Coincident bearings",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.3,
+          "bM": 0.3
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "bearingForceA": {
+          "status": "singular",
+          "code": "d08.bearings-coincide"
+        },
+        "bearingForceB": {
+          "status": "singular",
+          "code": "d08.bearings-coincide"
+        },
+        "correctionMassL": 0.5707106679051799,
+        "correctionMassM": 0.48783394620440923
+      },
+      "tolerance": {
+        "bearingForceA": "exact",
+        "bearingForceB": "exact",
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        }
+      },
+      "source": {
+        "bearingForceA": "d08:L235",
+        "bearingForceB": "d08:L235",
+        "correctionMassL": "d08:L21",
+        "correctionMassM": "d08:L24"
+      }
+    },
+    {
+      "id": "D08-F16",
+      "purpose": "Property: the order of the masses does not matter",
+      "inputs": {
+        "base": "D08-F1",
+        "massOrders": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "correctionMassL": 0.5707106679051799,
+        "correctionMassM": 0.48783394620440923,
+        "largestChangeOfCorrectionsKgM": {
+          "atMost": 3.6e-10
+        }
+      },
+      "tolerance": {
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.88e-09
+        },
+        "largestChangeOfCorrectionsKgM": "upper bound (zero rule of SSOT 2.3 or rounding)"
+      },
+      "source": {
+        "correctionMassL": "d08:L21",
+        "correctionMassM": "d08:L24",
+        "largestChangeOfCorrectionsKgM": "d08:L236"
+      }
+    },
+    {
+      "id": "D08-F17",
+      "purpose": "Preset at rest, with export",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.125,
+          "mM": 0.125
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 0.0,
+        "solverConfig": {}
+      },
+      "expected": {
+        "bearingForceA": 0.0,
+        "bearingForceB": 0.0,
+        "coupleMoment": 0.0
+      },
+      "tolerance": {
+        "bearingForceA": "exact",
+        "bearingForceB": "exact",
+        "coupleMoment": "exact"
+      },
+      "source": {
+        "bearingForceA": "d08:L237",
+        "bearingForceB": "d08:L237",
+        "coupleMoment": "by rule (SSOT 2.4 (1))"
+      }
+    },
+    {
+      "id": "D08-F18",
+      "purpose": "Upper domain and the infeasible edge",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 4.363323129985824,
+            "axialM": 0.6
+          },
+          {
+            "massKg": 100.0,
+            "radiusM": 2.0,
+            "angleRad": 6.281439977927592,
+            "axialM": 3.0
+          }
+        ],
+        "planes": {
+          "lM": -3.0,
+          "mM": 3.0
+        },
+        "correctionRadii": {
+          "lM": 2.0,
+          "mM": 2.0
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "correctionMassL": 0.006791611773453794,
+        "correctionMassM": {
+          "status": "infeasible",
+          "code": "d08.correction-too-heavy"
+        }
+      },
+      "tolerance": {
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.0018000000000001e-07
+        },
+        "correctionMassM": "exact"
+      },
+      "source": {
+        "correctionMassL": "d08:L238",
+        "correctionMassM": "d08:L238"
+      }
+    },
+    {
+      "id": "D08-F19",
+      "purpose": "A mass outside the planes: lever shares 1.2 (L) and -0.2 (M)",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": -0.1
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.5
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "shareL": 1.2,
+        "shareM": -0.2,
+        "correctionMassL": 1.2,
+        "correctionAngleL": 3.141592653589793,
+        "correctionMassM": 0.20000000000000004,
+        "correctionAngleM": 0.0
+      },
+      "tolerance": {
+        "shareL": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "shareM": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.3999999999999997e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.3999999999999997e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "shareL": "d08:L239",
+        "shareM": "d08:L239",
+        "correctionMassL": "d08x:L55",
+        "correctionAngleL": "d08x:L56",
+        "correctionMassM": "d08x:L55",
+        "correctionAngleM": "d08x:L56"
+      }
+    },
+    {
+      "id": "D08-F20",
+      "purpose": "Invalid mass and mass count",
+      "inputs": {
+        "base": "D08-F1",
+        "cases": [
+          {
+            "name": "massZero",
+            "change": {
+              "masses[0].massKg": 0.0
+            }
+          },
+          {
+            "name": "massNegative",
+            "change": {
+              "masses[0].massKg": -0.1
+            }
+          },
+          {
+            "name": "noMasses",
+            "change": {
+              "masses": []
+            }
+          },
+          {
+            "name": "sevenMasses",
+            "change": {
+              "masses": [
+                {
+                  "massKg": 1.2,
+                  "radiusM": 0.1,
+                  "angleRad": 0.0,
+                  "axialM": 0.2
+                },
+                {
+                  "massKg": 1.0,
+                  "radiusM": 0.12,
+                  "angleRad": 2.0943951023931953,
+                  "axialM": 0.4
+                },
+                {
+                  "massKg": 0.8,
+                  "radiusM": 0.15,
+                  "angleRad": 4.363323129985824,
+                  "axialM": 0.6
+                },
+                {
+                  "massKg": 1.2,
+                  "radiusM": 0.1,
+                  "angleRad": 0.0,
+                  "axialM": 0.2
+                },
+                {
+                  "massKg": 1.0,
+                  "radiusM": 0.12,
+                  "angleRad": 2.0943951023931953,
+                  "axialM": 0.4
+                },
+                {
+                  "massKg": 0.8,
+                  "radiusM": 0.15,
+                  "angleRad": 4.363323129985824,
+                  "axialM": 0.6
+                },
+                {
+                  "massKg": 1.2,
+                  "radiusM": 0.1,
+                  "angleRad": 0.0,
+                  "axialM": 0.2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "massZero": {
+          "status": "invalid-input",
+          "code": "d08.mass-not-positive"
+        },
+        "massNegative": {
+          "status": "invalid-input",
+          "code": "d08.mass-not-positive"
+        },
+        "noMasses": {
+          "status": "invalid-input",
+          "code": "d08.mass-count"
+        },
+        "sevenMasses": {
+          "status": "invalid-input",
+          "code": "d08.mass-count"
+        }
+      },
+      "tolerance": {
+        "massZero": "exact",
+        "massNegative": "exact",
+        "noMasses": "exact",
+        "sevenMasses": "exact"
+      },
+      "source": {
+        "massZero": "by rule (SSOT 2.6)",
+        "massNegative": "by rule (SSOT 2.6)",
+        "noMasses": "by rule (SSOT 2.6)",
+        "sevenMasses": "by rule (SSOT 2.6)"
+      }
+    },
+    {
+      "id": "D08-F21",
+      "purpose": "Values outside the domains of SSOT 2.2",
+      "inputs": {
+        "base": "D08-F1",
+        "cases": [
+          {
+            "name": "radiusNegative",
+            "change": {
+              "masses[0].radiusM": -0.01
+            }
+          },
+          {
+            "name": "radiusTooLarge",
+            "change": {
+              "masses[0].radiusM": 2.001
+            }
+          },
+          {
+            "name": "angleFullTurn",
+            "change": {
+              "masses[0].angleRad": 6.283185307179586
+            }
+          },
+          {
+            "name": "axialTooLarge",
+            "change": {
+              "masses[0].axialM": 3.001
+            }
+          },
+          {
+            "name": "speedNegative",
+            "change": {
+              "speedRadPerS": -1.0
+            }
+          },
+          {
+            "name": "speedTooLarge",
+            "change": {
+              "speedRadPerS": 1000.001
+            }
+          }
+        ]
+      },
+      "expected": {
+        "radiusNegative": {
+          "status": "invalid-input",
+          "code": "d08.out-of-range"
+        },
+        "radiusTooLarge": {
+          "status": "invalid-input",
+          "code": "d08.out-of-range"
+        },
+        "angleFullTurn": {
+          "status": "invalid-input",
+          "code": "d08.out-of-range"
+        },
+        "axialTooLarge": {
+          "status": "invalid-input",
+          "code": "d08.out-of-range"
+        },
+        "speedNegative": {
+          "status": "invalid-input",
+          "code": "d08.speed-negative"
+        },
+        "speedTooLarge": {
+          "status": "invalid-input",
+          "code": "d08.out-of-range"
+        }
+      },
+      "tolerance": {
+        "radiusNegative": "exact",
+        "radiusTooLarge": "exact",
+        "angleFullTurn": "exact",
+        "axialTooLarge": "exact",
+        "speedNegative": "exact",
+        "speedTooLarge": "exact"
+      },
+      "source": {
+        "radiusNegative": "by rule (SSOT 2.6)",
+        "radiusTooLarge": "by rule (SSOT 2.6)",
+        "angleFullTurn": "by rule (SSOT 2.6)",
+        "axialTooLarge": "by rule (SSOT 2.6)",
+        "speedNegative": "by rule (SSOT 2.6)",
+        "speedTooLarge": "by rule (SSOT 2.6)"
+      }
+    },
+    {
+      "id": "D08-F22",
+      "purpose": "Cross-field rules and a zero correction radius",
+      "inputs": {
+        "base": "D08-F1",
+        "cases": [
+          {
+            "name": "planeOrder",
+            "change": {
+              "planes.lM": 0.7,
+              "planes.mM": 0.1
+            }
+          },
+          {
+            "name": "bearingOrder",
+            "change": {
+              "bearings.aM": 0.8,
+              "bearings.bM": 0.0
+            }
+          },
+          {
+            "name": "zeroRadiusL",
+            "change": {
+              "correctionRadii.lM": 0.0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "planeOrder": {
+          "status": "invalid-input",
+          "code": "d08.plane-order"
+        },
+        "bearingOrder": {
+          "status": "invalid-input",
+          "code": "d08.bearing-order"
+        },
+        "zeroRadiusL": {
+          "status": "invalid-input",
+          "code": "d08.correction-radius-zero"
+        }
+      },
+      "tolerance": {
+        "planeOrder": "exact",
+        "bearingOrder": "exact",
+        "zeroRadiusL": "exact"
+      },
+      "source": {
+        "planeOrder": "by rule (SSOT 2.6)",
+        "bearingOrder": "by rule (SSOT 2.6)",
+        "zeroRadiusL": "by rule (SSOT 2.6)"
+      }
+    },
+    {
+      "id": "D08-F23",
+      "purpose": "Non-finite value, unknown key, rotor angle outside the turn",
+      "inputs": {
+        "base": "D08-F1",
+        "cases": [
+          {
+            "name": "massNaN",
+            "change": {
+              "masses[0].massKg": "NaN"
+            }
+          },
+          {
+            "name": "extraKey",
+            "change": {
+              "phase": 0.0
+            }
+          },
+          {
+            "name": "queryBelow",
+            "change": {
+              "query.phiRad": -0.01
+            }
+          },
+          {
+            "name": "queryAbove",
+            "change": {
+              "query.phiRad": 6.293185307179586
+            }
+          }
+        ]
+      },
+      "expected": {
+        "massNaN": {
+          "status": "invalid-input",
+          "code": "d08.not-valid"
+        },
+        "extraKey": {
+          "status": "invalid-input",
+          "code": "d08.not-valid"
+        },
+        "queryBelow": {
+          "status": "unsupported",
+          "code": "d08.rotor-angle-out-of-range"
+        },
+        "queryAbove": {
+          "status": "unsupported",
+          "code": "d08.rotor-angle-out-of-range"
+        }
+      },
+      "tolerance": {
+        "massNaN": "exact",
+        "extraKey": "exact",
+        "queryBelow": "exact",
+        "queryAbove": "exact"
+      },
+      "source": {
+        "massNaN": "by rule (SSOT 2.6)",
+        "extraKey": "by rule (SSOT 2.6)",
+        "queryBelow": "by rule (SSOT 2.6)",
+        "queryAbove": "by rule (SSOT 2.6)"
+      }
+    },
+    {
+      "id": "D08-F24",
+      "purpose": "Worked problem P001",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 2.0,
+            "radiusM": 0.12,
+            "angleRad": 0.0,
+            "axialM": 0.15
+          },
+          {
+            "massKg": 1.5,
+            "radiusM": 0.1,
+            "angleRad": 1.5707963267948966,
+            "axialM": 0.3
+          },
+          {
+            "massKg": 1.8,
+            "radiusM": 0.08,
+            "angleRad": 3.490658503988659,
+            "axialM": 0.45
+          },
+          {
+            "massKg": 1.0,
+            "radiusM": 0.14,
+            "angleRad": 5.235987755982989,
+            "axialM": 0.6
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.75
+        },
+        "correctionRadii": {
+          "lM": 0.15,
+          "mM": 0.15
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.75
+        },
+        "speedRadPerS": 62.83185307179586,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 0.17588238791059232,
+        "unbalanceAngle": 6.166396348195681,
+        "couple": 0.052759767423884066,
+        "coupleAngle": 5.042619057082351,
+        "correctionL": 0.15870195428365844,
+        "correctionMassL": 1.058013028557723,
+        "correctionAngleL": 3.435999647271881,
+        "correctionM": 0.07034635656517876,
+        "correctionMassM": 0.46897571043452513,
+        "correctionAngleM": 1.9010264034925584,
+        "bearingForceA": 626.5302025837909,
+        "bearingForceB": 277.71628414251575,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 6.74e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 7.353000000000001e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 6.74e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 4.493333333333334e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 6.74e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 4.493333333333334e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 2.6608453465336913e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 2.6608453465336913e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L251",
+        "unbalanceAngle": "d08:L251",
+        "couple": "d08:L254",
+        "coupleAngle": "d08:L254",
+        "correctionL": "d08:L257",
+        "correctionMassL": "d08:L258",
+        "correctionAngleL": "d08:L257",
+        "correctionM": "d08:L260",
+        "correctionMassM": "d08:L261",
+        "correctionAngleM": "d08:L260",
+        "bearingForceA": "d08:L265",
+        "bearingForceB": "d08:L266",
+        "balanceState": "d08:L262"
+      }
+    },
+    {
+      "id": "D08-F25",
+      "purpose": "Worked problem P002, by drawing",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.12,
+            "angleRad": 0.5235987755982988,
+            "axialM": 0.15
+          },
+          {
+            "massKg": 1.5,
+            "radiusM": 0.1,
+            "angleRad": 2.6179938779914944,
+            "axialM": 0.3
+          },
+          {
+            "massKg": 1.2,
+            "radiusM": 0.09,
+            "angleRad": 4.537856055185257,
+            "axialM": 0.45
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {},
+        "constructionForceKgMPerUnit": 0.002,
+        "constructionCoupleKgM2PerUnit": 0.001
+      },
+      "expected": {
+        "unbalance": 0.053117723155018934,
+        "unbalanceAngle": 2.5721127629565763,
+        "couple": 0.03578187657440504,
+        "coupleAngle": 3.6165055711801886,
+        "correctionL": 0.05652318671531587,
+        "correctionMassL": 0.5652318671531587,
+        "correctionAngleL": 4.564980050683739,
+        "correctionM": 0.059636460957341736,
+        "correctionMassM": 0.5963646095734173,
+        "correctionAngleM": 0.47491291759039556,
+        "balanceState": "unbalanced",
+        "worstDrawingErrorM": 0.005182532572789559,
+        "boundM": 0.006140911523933544,
+        "worstDrawingErrorL": 0.014699313078332051,
+        "boundL": 0.018494902715749984
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.7800000000000004e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 3.3840000000000004e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.7800000000000004e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 3.78e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.7800000000000004e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 3.78e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "worstDrawingErrorM": "calibration value (seeded sampling); check the worst error <= its bound",
+        "boundM": {
+          "rtol": 1e-09,
+          "atol": 6.140911523933544e-12
+        },
+        "worstDrawingErrorL": "calibration value (seeded sampling); check the worst error <= its bound",
+        "boundL": {
+          "rtol": 1e-09,
+          "atol": 1.8494902715749986e-11
+        }
+      },
+      "source": {
+        "unbalance": "d08:L275",
+        "unbalanceAngle": "d08:L275",
+        "couple": "d08:L278",
+        "coupleAngle": "d08:L278",
+        "correctionL": "d08:L281",
+        "correctionMassL": "d08:L282",
+        "correctionAngleL": "d08:L281",
+        "correctionM": "d08:L284",
+        "correctionMassM": "d08:L285",
+        "correctionAngleM": "d08:L284",
+        "balanceState": "d08:L286",
+        "worstDrawingErrorM": "d08:L299",
+        "boundM": "d08:L299",
+        "worstDrawingErrorL": "d08:L300",
+        "boundL": "d08:L300"
+      }
+    },
+    {
+      "id": "D08-F26",
+      "purpose": "Worked problem P003: an overhung mass",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": -0.1
+          },
+          {
+            "massKg": 1.5,
+            "radiusM": 0.12,
+            "angleRad": 2.6179938779914944,
+            "axialM": 0.25
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.5
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.5
+        },
+        "speedRadPerS": 104.71975511965977,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 0.10593906486164678,
+        "unbalanceAngle": 2.1264705437445164,
+        "couple": 0.05389269768165252,
+        "coupleAngle": 2.7109044412172527,
+        "correctionL": 0.06159424711980921,
+        "correctionMassL": 0.6159424711980921,
+        "correctionAngleL": 3.960774920928959,
+        "correctionM": 0.10778539536330504,
+        "correctionMassM": 1.0778539536330505,
+        "correctionAngleM": 5.852497094807045,
+        "bearingForceA": 675.4565027282827,
+        "bearingForceB": 1181.9991249453685,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.8000000000000007e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 1.9500000000000002e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.2e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 3.1999999999999993e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.2e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 3.1999999999999993e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.070543591450022e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.070543591450022e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L308",
+        "unbalanceAngle": "d08:L308",
+        "couple": "d08:L311",
+        "coupleAngle": "d08:L311",
+        "correctionL": "d08:L314",
+        "correctionMassL": "d08:L315",
+        "correctionAngleL": "d08:L314",
+        "correctionM": "d08:L317",
+        "correctionMassM": "d08:L318",
+        "correctionAngleM": "d08:L317",
+        "bearingForceA": "d08:L322",
+        "bearingForceB": "d08:L323",
+        "balanceState": "d08:L319"
+      }
+    },
+    {
+      "id": "D08-F27",
+      "purpose": "Worked problem P004: balanced at rest only",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.6,
+            "radiusM": 0.125,
+            "angleRad": 0.6981317007977318,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.15,
+            "angleRad": 3.839724354387525,
+            "axialM": 0.4
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.5
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.5
+        },
+        "speedRadPerS": 157.07963267948966,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": {
+          "atMost": 1.5e-13,
+          "computed": 0.0
+        },
+        "unbalanceAngle": {
+          "status": "underdetermined"
+        },
+        "couple": 0.022499999999999996,
+        "coupleAngle": 3.839724354387525,
+        "correctionL": 0.04499999999999999,
+        "correctionMassL": 0.4499999999999999,
+        "correctionAngleL": 3.839724354387525,
+        "correctionM": 0.04499999999999999,
+        "correctionMassM": 0.4499999999999999,
+        "correctionAngleM": 0.6981317007977318,
+        "bearingForceA": 1110.330495122553,
+        "bearingForceB": 1110.330495122553,
+        "coupleMoment": 555.1652475612764,
+        "balanceState": "balanced-at-rest-only"
+      },
+      "tolerance": {
+        "unbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "unbalanceAngle": "exact",
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 1.125e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 1.5e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.4999999999999998e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 1.5e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.4999999999999998e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.7011016504085095e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.7011016504085095e-06
+        },
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 2.775826237806382e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L330",
+        "unbalanceAngle": "by rule (SSOT 2.3)",
+        "couple": "d08:L333",
+        "coupleAngle": "d08:L328",
+        "correctionL": "d08:L336",
+        "correctionMassL": "d08:L337",
+        "correctionAngleL": "d08:L328",
+        "correctionM": "d08:L336",
+        "correctionMassM": "d08:L337",
+        "correctionAngleM": "d08:L327",
+        "bearingForceA": "d08:L344",
+        "bearingForceB": "d08:L344",
+        "coupleMoment": "d08:L347",
+        "balanceState": "d08:L341"
+      }
+    },
+    {
+      "id": "D08-F28",
+      "purpose": "Practice problem P005",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.9,
+            "radiusM": 0.15,
+            "angleRad": 0.7853981633974483,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 1.2,
+            "radiusM": 0.11,
+            "angleRad": 2.792526803190927,
+            "axialM": 0.35
+          },
+          {
+            "massKg": 0.7,
+            "radiusM": 0.13,
+            "angleRad": 4.886921905584122,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.12,
+          "mM": 0.12
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.6
+        },
+        "speedRadPerS": 78.53981633974483,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 0.052565312806224916,
+        "unbalanceAngle": 1.8163449852294828,
+        "couple": 0.03245038255933806,
+        "coupleAngle": 3.784756792705103,
+        "correctionL": 0.0888249994822517,
+        "correctionMassL": 0.7402083290187642,
+        "correctionAngleL": 4.361883357128053,
+        "correctionM": 0.0540839709322301,
+        "correctionMassM": 0.4506997577685842,
+        "correctionAngleM": 0.6431641391153103,
+        "bearingForceA": 547.9172536354947,
+        "bearingForceB": 333.61712346320445,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.58e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 3.2000000000000003e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.58e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.9833333333333336e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.58e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.9833333333333336e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 2.208323984743744e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 2.208323984743744e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L355",
+        "unbalanceAngle": "d08:L355",
+        "couple": "d08:L358",
+        "coupleAngle": "d08:L358",
+        "correctionL": "d08:L361",
+        "correctionMassL": "d08:L362",
+        "correctionAngleL": "d08:L361",
+        "correctionM": "d08:L364",
+        "correctionMassM": "d08:L365",
+        "correctionAngleM": "d08:L364",
+        "bearingForceA": "d08:L369",
+        "bearingForceB": "d08:L370",
+        "balanceState": "d08:L366"
+      }
+    },
+    {
+      "id": "D08-F29",
+      "purpose": "Practice problem P006, by drawing",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 1.2217304763960306,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 1.1,
+            "radiusM": 0.1,
+            "angleRad": 3.3161255787892263,
+            "axialM": 0.35
+          },
+          {
+            "massKg": 0.9,
+            "radiusM": 0.12,
+            "angleRad": 5.410520681182422,
+            "axialM": 0.55
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.7
+        },
+        "correctionRadii": {
+          "lM": 0.12,
+          "mM": 0.12
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {},
+        "constructionForceKgMPerUnit": 0.002,
+        "constructionCoupleKgM2PerUnit": 0.001
+      },
+      "expected": {
+        "unbalance": 0.011135528725660001,
+        "unbalanceAngle": 1.3779073473745282,
+        "couple": 0.041144987544049653,
+        "coupleAngle": 4.818817238314121,
+        "correctionL": 0.06949658632050987,
+        "correctionMassL": 0.5791382193375822,
+        "correctionAngleL": 4.771552578879391,
+        "correctionM": 0.05877855363435665,
+        "correctionMassM": 0.4898212802863054,
+        "correctionAngleM": 1.6772245847243272,
+        "balanceState": "unbalanced",
+        "worstDrawingErrorM": 0.004852595633491752,
+        "boundM": 0.005394463840858917,
+        "worstDrawingErrorL": 0.013877892476700732,
+        "boundL": 0.01705134233973058
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.38e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 3.4650000000000004e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.38e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.816666666666667e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.38e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.816666666666667e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "worstDrawingErrorM": "calibration value (seeded sampling); check the worst error <= its bound",
+        "boundM": {
+          "rtol": 1e-09,
+          "atol": 5.394463840858917e-12
+        },
+        "worstDrawingErrorL": "calibration value (seeded sampling); check the worst error <= its bound",
+        "boundL": {
+          "rtol": 1e-09,
+          "atol": 1.705134233973058e-11
+        }
+      },
+      "source": {
+        "unbalance": "d08:L379",
+        "unbalanceAngle": "d08:L379",
+        "couple": "d08:L382",
+        "coupleAngle": "d08:L382",
+        "correctionL": "d08:L385",
+        "correctionMassL": "d08:L386",
+        "correctionAngleL": "d08:L385",
+        "correctionM": "d08:L388",
+        "correctionMassM": "d08:L389",
+        "correctionAngleM": "d08:L388",
+        "balanceState": "d08:L390",
+        "worstDrawingErrorM": "d08:L403",
+        "boundM": "d08:L403",
+        "worstDrawingErrorL": "d08:L404",
+        "boundL": "d08:L404"
+      }
+    },
+    {
+      "id": "D08-F30",
+      "purpose": "Practice problem P007: moments about plane M",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 0.3490658503988659,
+            "axialM": 0.15
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.15,
+            "angleRad": 1.9198621771937625,
+            "axialM": 0.4
+          },
+          {
+            "massKg": 0.6,
+            "radiusM": 0.12,
+            "angleRad": 4.1887902047863905,
+            "axialM": 0.7
+          }
+        ],
+        "planes": {
+          "lM": 0.05,
+          "mM": 0.55
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "referenceM": 0.55,
+        "solverConfig": {},
+        "referencesM": [
+          0.55,
+          0.05
+        ]
+      },
+      "expected": {
+        "unbalance": 0.09818035509978898,
+        "unbalanceAngle": 1.198422774938825,
+        "couple": 0.061553153463262,
+        "coupleAngle": 3.9078697425737285,
+        "correctionL": 0.123106306926524,
+        "correctionMassL": 1.2310630692652398,
+        "correctionAngleL": 3.9078697425737285,
+        "correctionM": 0.05332512467079815,
+        "correctionMassM": 0.5332512467079814,
+        "correctionAngleM": 6.168868566857407,
+        "balanceState": "unbalanced",
+        "largestChangeBetweenReferencesKgM": {
+          "atMost": 3.5519999999999997e-10
+        }
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.12e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 2.3280000000000001e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.5519999999999997e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 3.5519999999999997e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.5519999999999997e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 3.5519999999999997e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "largestChangeBetweenReferencesKgM": "upper bound (zero rule of SSOT 2.3 or rounding)"
+      },
+      "source": {
+        "unbalance": "d08:L413",
+        "unbalanceAngle": "d08:L413",
+        "couple": "d08:L416",
+        "coupleAngle": "d08:L416",
+        "correctionL": "d08:L419",
+        "correctionMassL": "d08:L420",
+        "correctionAngleL": "d08:L416",
+        "correctionM": "d08:L422",
+        "correctionMassM": "d08:L423",
+        "correctionAngleM": "d08:L422",
+        "balanceState": "d08:L424",
+        "largestChangeBetweenReferencesKgM": "d08:L427"
+      }
+    },
+    {
+      "id": "D08-F31",
+      "purpose": "Practice problem P008: three equal m r",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 2.0943951023931953,
+            "axialM": 0.3
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 4.1887902047863905,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.6
+        },
+        "speedRadPerS": 125.66370614359172,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": {
+          "atMost": 1.5000000000000002e-13,
+          "computed": 1.734723475976807e-17
+        },
+        "unbalanceAngle": {
+          "status": "underdetermined"
+        },
+        "couple": 0.017320508075688777,
+        "coupleAngle": 3.6651914291880914,
+        "correctionL": 0.028867513459481294,
+        "correctionMassL": 0.2886751345948129,
+        "correctionAngleL": 3.6651914291880927,
+        "correctionM": 0.028867513459481294,
+        "correctionMassM": 0.2886751345948129,
+        "correctionAngleM": 0.5235987755982985,
+        "bearingForceA": 455.85750062112453,
+        "bearingForceB": 455.85750062112453,
+        "coupleMoment": 273.5145003726748,
+        "balanceState": "balanced-at-rest-only"
+      },
+      "tolerance": {
+        "unbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "unbalanceAngle": "exact",
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 1.3500000000000002e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 1.5000000000000002e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.5000000000000004e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 1.5000000000000002e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.5000000000000004e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 2.3687050562614465e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 2.3687050562614465e-06
+        },
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 2.1318345506353016e-06
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L434",
+        "unbalanceAngle": "by rule (SSOT 2.3)",
+        "couple": "d08:L437",
+        "coupleAngle": "d08:L437",
+        "correctionL": "d08:L440",
+        "correctionMassL": "d08:L441",
+        "correctionAngleL": "d08:L437",
+        "correctionM": "d08:L440",
+        "correctionMassM": "d08:L441",
+        "correctionAngleM": "d08:L443",
+        "bearingForceA": "d08:L448",
+        "bearingForceB": "d08:L448",
+        "coupleMoment": "d08:L451",
+        "balanceState": "d08:L445"
+      }
+    },
+    {
+      "id": "D08-F32",
+      "purpose": "Assessment P101: three shafts",
+      "inputs": {
+        "shafts": {
+          "A": {
+            "masses": [
+              {
+                "massKg": 0.4,
+                "radiusM": 0.15,
+                "angleRad": 1.0471975511965976,
+                "axialM": 0.2
+              },
+              {
+                "massKg": 0.6,
+                "radiusM": 0.1,
+                "angleRad": 4.1887902047863905,
+                "axialM": 0.2
+              }
+            ],
+            "planes": {
+              "lM": 0.0,
+              "mM": 0.5
+            },
+            "correctionRadii": {
+              "lM": 0.1,
+              "mM": 0.1
+            },
+            "bearings": {
+              "aM": 0.0,
+              "bM": 0.8
+            },
+            "speedRadPerS": 94.24777960769379,
+            "solverConfig": {}
+          },
+          "B": {
+            "masses": [
+              {
+                "massKg": 0.5,
+                "radiusM": 0.12,
+                "angleRad": 0.0,
+                "axialM": 0.1
+              },
+              {
+                "massKg": 0.3,
+                "radiusM": 0.2,
+                "angleRad": 3.141592653589793,
+                "axialM": 0.4
+              }
+            ],
+            "planes": {
+              "lM": 0.0,
+              "mM": 0.5
+            },
+            "correctionRadii": {
+              "lM": 0.1,
+              "mM": 0.1
+            },
+            "bearings": {
+              "aM": 0.0,
+              "bM": 0.8
+            },
+            "speedRadPerS": 94.24777960769379,
+            "solverConfig": {}
+          },
+          "C": {
+            "masses": [
+              {
+                "massKg": 0.5,
+                "radiusM": 0.1,
+                "angleRad": 0.0,
+                "axialM": 0.3
+              },
+              {
+                "massKg": 0.5,
+                "radiusM": 0.14,
+                "angleRad": 3.141592653589793,
+                "axialM": 0.3
+              }
+            ],
+            "planes": {
+              "lM": 0.0,
+              "mM": 0.5
+            },
+            "correctionRadii": {
+              "lM": 0.1,
+              "mM": 0.1
+            },
+            "bearings": {
+              "aM": 0.0,
+              "bM": 0.8
+            },
+            "speedRadPerS": 94.24777960769379,
+            "solverConfig": {}
+          }
+        }
+      },
+      "expected": {
+        "A.balanceState": "fully-balanced",
+        "B.balanceState": "balanced-at-rest-only",
+        "B.couple": 0.018000000000000002,
+        "B.coupleAngle": 3.141592653589793,
+        "C.balanceState": "unbalanced",
+        "C.unbalance": 0.020000000000000004,
+        "C.unbalanceAngle": 3.1415926535897927
+      },
+      "tolerance": {
+        "A.balanceState": "exact",
+        "B.balanceState": "exact",
+        "B.couple": {
+          "rtol": 1e-09,
+          "atol": 9e-11
+        },
+        "B.coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "C.balanceState": "exact",
+        "C.unbalance": {
+          "rtol": 1e-09,
+          "atol": 1.2000000000000003e-10
+        },
+        "C.unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        }
+      },
+      "source": {
+        "A.balanceState": "d08:L471",
+        "B.balanceState": "d08:L489",
+        "B.couple": "d08:L481",
+        "B.coupleAngle": "d08:L476",
+        "C.balanceState": "d08:L508",
+        "C.unbalance": "d08:L496",
+        "C.unbalanceAngle": "d08:L494"
+      }
+    },
+    {
+      "id": "D08-F33",
+      "purpose": "Assessment P102: build both polygons",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.9,
+            "radiusM": 0.1,
+            "angleRad": 0.5235987755982988,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 0.6,
+            "radiusM": 0.15,
+            "angleRad": 2.6179938779914944,
+            "axialM": 0.25
+          },
+          {
+            "massKg": 0.75,
+            "radiusM": 0.12,
+            "angleRad": 4.71238898038469,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "referenceM": 0.0,
+        "constructionForceKgMPerUnit": 0.0015,
+        "constructionCoupleKgM2PerUnit": 0.0005,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": {
+          "atMost": 2.7e-13,
+          "computed": 7.429466747365002e-18
+        },
+        "forceBalanced": true,
+        "couple": 0.03150000000000001,
+        "coupleAngle": 4.332137773691756,
+        "balanceState": "balanced-at-rest-only",
+        "coupleReadingBound": 0.0027000000000000006,
+        "worstCoupleReading": 0.0022730252214430784
+      },
+      "tolerance": {
+        "unbalance": "upper bound (zero rule of SSOT 2.3 or rounding)",
+        "forceBalanced": "exact",
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 2.385e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact",
+        "coupleReadingBound": {
+          "rtol": 1e-09,
+          "atol": 2.7000000000000006e-12
+        },
+        "worstCoupleReading": "calibration value (seeded sampling); check worstCoupleReading <= coupleReadingBound"
+      },
+      "source": {
+        "unbalance": "d08:L516",
+        "forceBalanced": "d08:L527",
+        "couple": "d08:L519",
+        "coupleAngle": "d08:L519",
+        "balanceState": "d08:L527",
+        "coupleReadingBound": "d08:L539",
+        "worstCoupleReading": "d08:L539"
+      }
+    },
+    {
+      "id": "D08-F34",
+      "purpose": "Assessment P103: two balance masses",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.4,
+            "radiusM": 0.09,
+            "angleRad": 0.2617993877991494,
+            "axialM": 0.12
+          },
+          {
+            "massKg": 0.9,
+            "radiusM": 0.13,
+            "angleRad": 2.356194490192345,
+            "axialM": 0.38
+          },
+          {
+            "massKg": 1.1,
+            "radiusM": 0.11,
+            "angleRad": 4.276056667386108,
+            "axialM": 0.52
+          }
+        ],
+        "planes": {
+          "lM": 0.05,
+          "mM": 0.65
+        },
+        "correctionRadii": {
+          "lM": 0.12,
+          "mM": 0.12
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 0.01342243894808455,
+        "unbalanceAngle": 2.7046944531215824,
+        "couple": 0.048118221252619435,
+        "coupleAngle": 3.615453370595705,
+        "correctionL": 0.07274404413357237,
+        "correctionMassL": 0.6062003677797697,
+        "correctionAngleL": 3.7617364877672035,
+        "correctionM": 0.08019703542103239,
+        "correctionMassM": 0.6683086285086033,
+        "correctionAngleM": 0.47386071700591165,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 3.6400000000000004e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 3.227e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 3.640000000000001e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 3.033333333333334e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 3.640000000000001e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 3.033333333333334e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L549",
+        "unbalanceAngle": "d08:L549",
+        "couple": "d08:L552",
+        "coupleAngle": "d08:L552",
+        "correctionL": "d08:L555",
+        "correctionMassL": "d08:L556",
+        "correctionAngleL": "d08:L555",
+        "correctionM": "d08:L558",
+        "correctionMassM": "d08:L559",
+        "correctionAngleM": "d08:L558",
+        "balanceState": "d08:L560"
+      }
+    },
+    {
+      "id": "D08-F35",
+      "purpose": "Assessment P104: a mass beyond plane M, moments about M",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.8,
+            "radiusM": 0.12,
+            "angleRad": 1.2217304763960306,
+            "axialM": 0.7
+          },
+          {
+            "massKg": 1.2,
+            "radiusM": 0.1,
+            "angleRad": 3.490658503988659,
+            "axialM": 0.25
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.8
+        },
+        "speedRadPerS": 94.24777960769379,
+        "referenceM": 0.6,
+        "solverConfig": {}
+      },
+      "expected": {
+        "unbalance": 0.09384121414827352,
+        "unbalanceAngle": 2.5901111383688895,
+        "couple": 0.04872888187154744,
+        "coupleAngle": 0.5005618895976203,
+        "correctionL": 0.08121480311924574,
+        "correctionMassL": 0.8121480311924574,
+        "correctionAngleL": 0.5005618895976203,
+        "correctionM": 0.08857075573523554,
+        "correctionMassM": 0.8857075573523554,
+        "correctionAngleM": 4.81052883983764,
+        "balanceState": "unbalanced"
+      },
+      "tolerance": {
+        "unbalance": {
+          "rtol": 1e-09,
+          "atol": 2.16e-10
+        },
+        "unbalanceAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "couple": {
+          "rtol": 1e-09,
+          "atol": 1.8119999999999998e-10
+        },
+        "coupleAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionL": {
+          "rtol": 1e-09,
+          "atol": 2.48e-10
+        },
+        "correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.48e-09
+        },
+        "correctionAngleL": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "correctionM": {
+          "rtol": 1e-09,
+          "atol": 2.48e-10
+        },
+        "correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.48e-09
+        },
+        "correctionAngleM": {
+          "rtol": 0.0,
+          "atol": 1e-09
+        },
+        "balanceState": "exact"
+      },
+      "source": {
+        "unbalance": "d08:L570",
+        "unbalanceAngle": "d08:L570",
+        "couple": "d08:L573",
+        "coupleAngle": "d08:L573",
+        "correctionL": "d08:L576",
+        "correctionMassL": "d08:L577",
+        "correctionAngleL": "d08:L573",
+        "correctionM": "d08:L579",
+        "correctionMassM": "d08:L580",
+        "correctionAngleM": "d08:L579",
+        "balanceState": "d08:L581"
+      }
+    },
+    {
+      "id": "D08-F36",
+      "purpose": "Assessment P105: bearing loads",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.6,
+            "radiusM": 0.15,
+            "angleRad": 0.0,
+            "axialM": 0.15
+          },
+          {
+            "massKg": 0.9,
+            "radiusM": 0.1,
+            "angleRad": 1.7453292519943295,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.6
+        },
+        "speedRadPerS": 157.07963267948966,
+        "solverConfig": {}
+      },
+      "expected": {
+        "bearingForceA": 1642.1870353190104,
+        "bearingForceB": 1837.3752751609516
+      },
+      "tolerance": {
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 4.441321980490212e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 4.441321980490212e-06
+        }
+      },
+      "source": {
+        "bearingForceA": "d08:L604",
+        "bearingForceB": "d08:L605"
+      }
+    },
+    {
+      "id": "D08-F37",
+      "purpose": "Assessment P106: a pure couple",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.25,
+            "radiusM": 0.16,
+            "angleRad": 0.0,
+            "axialM": 0.1
+          },
+          {
+            "massKg": 0.25,
+            "radiusM": 0.16,
+            "angleRad": 3.141592653589793,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.0,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.6
+        },
+        "speedRadPerS": 188.49555921538757,
+        "solverConfig": {}
+      },
+      "expected": {
+        "bearingForceA": 947.4820225045785,
+        "bearingForceB": 947.4820225045784,
+        "coupleMoment": 568.4892135027469,
+        "bearingForceDirections": "opposite"
+      },
+      "tolerance": {
+        "bearingForceA": {
+          "rtol": 1e-09,
+          "atol": 2.8424460675137344e-06
+        },
+        "bearingForceB": {
+          "rtol": 1e-09,
+          "atol": 2.8424460675137344e-06
+        },
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 2.5582014607623615e-06
+        },
+        "bearingForceDirections": "exact"
+      },
+      "source": {
+        "bearingForceA": "d08:L628",
+        "bearingForceB": "d08:L628",
+        "coupleMoment": "d08:L631",
+        "bearingForceDirections": "d08:L629"
+      }
+    },
+    {
+      "id": "D08-F38",
+      "purpose": "Assessment P107: after a one-plane correction",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 1.0,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 0.8,
+            "radiusM": 0.125,
+            "angleRad": 1.5707963267948966,
+            "axialM": 0.5
+          }
+        ],
+        "planes": {
+          "lM": 0.1,
+          "mM": 0.6
+        },
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "bearings": {
+          "aM": 0.0,
+          "bM": 0.7
+        },
+        "speedRadPerS": 104.71975511965977,
+        "trial": {
+          "l": {
+            "massKg": 1.414213562373095,
+            "angleRad": 3.9269908169872414
+          }
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "residualForceBalanced": true,
+        "coupleMoment": 452.1491269861373,
+        "residualBearingForceA": 645.9273242659104,
+        "residualBearingForceB": 645.9273242659104,
+        "bearingForceDirections": "opposite"
+      },
+      "tolerance": {
+        "residualForceBalanced": "exact",
+        "coupleMoment": {
+          "rtol": 1e-09,
+          "atol": 2.4203634223636573e-06
+        },
+        "residualBearingForceA": {
+          "rtol": 1e-09,
+          "atol": 3.7441041334951635e-06
+        },
+        "residualBearingForceB": {
+          "rtol": 1e-09,
+          "atol": 3.7441041334951635e-06
+        },
+        "bearingForceDirections": "exact"
+      },
+      "source": {
+        "residualForceBalanced": "d08:L652",
+        "coupleMoment": "d08:L658",
+        "residualBearingForceA": "d08:L655",
+        "residualBearingForceB": "d08:L655",
+        "bearingForceDirections": "d08:L656"
+      }
+    },
+    {
+      "id": "D08-F39",
+      "purpose": "Assessment P108: planes close together",
+      "inputs": {
+        "masses": [
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 0.0,
+            "axialM": 0.2
+          },
+          {
+            "massKg": 0.5,
+            "radiusM": 0.1,
+            "angleRad": 3.141592653589793,
+            "axialM": 0.4
+          }
+        ],
+        "planePairs": [
+          {
+            "lM": 0.0,
+            "mM": 0.6
+          },
+          {
+            "lM": 0.25,
+            "mM": 0.35
+          },
+          {
+            "lM": 0.2995,
+            "mM": 0.3005
+          }
+        ],
+        "correctionRadii": {
+          "lM": 0.1,
+          "mM": 0.1
+        },
+        "solverConfig": {}
+      },
+      "expected": {
+        "pair0.correctionMassL": 0.16666666666666669,
+        "pair0.correctionMassM": 0.16666666666666669,
+        "pair1.correctionMassL": 1.0000000000000004,
+        "pair1.correctionMassM": 1.0000000000000004,
+        "pair2.correctionMassL": 99.99999999999993,
+        "pair2.correctionMassM": 99.99999999999993,
+        "ratioGap100ToGap600": 6.000000000000002
+      },
+      "tolerance": {
+        "pair0.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pair0.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1e-09
+        },
+        "pair1.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 2.0000000000000005e-09
+        },
+        "pair1.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 2.0000000000000005e-09
+        },
+        "pair2.correctionMassL": {
+          "rtol": 1e-09,
+          "atol": 1.9999999999999986e-07
+        },
+        "pair2.correctionMassM": {
+          "rtol": 1e-09,
+          "atol": 1.9999999999999986e-07
+        },
+        "ratioGap100ToGap600": {
+          "rtol": 1e-09,
+          "atol": 6.000000000000001e-09
+        }
+      },
+      "source": {
+        "pair0.correctionMassL": "d08:L671",
+        "pair0.correctionMassM": "d08:L671",
+        "pair1.correctionMassL": "d08:L661",
+        "pair1.correctionMassM": "d08:L661",
+        "pair2.correctionMassL": "d08:L660",
+        "pair2.correctionMassM": "d08:L660",
+        "ratioGap100ToGap600": "d08:L665"
+      }
+    },
+    {
+      "id": "D08-F40",
+      "purpose": "The answer rule of SSOT 3.6 and the reading rule of 3.7 against the printed answers and the slips",
+      "inputs": {
+        "rule": "|answer - expected| <= atol + rtol |expected|; angles within atol on the circle",
+        "rtol": 0.005
+      },
+      "expected": {
+        "check00": {
+          "case": "P101: shaft A fully, B at rest only, C unbalanced (exact set)",
+          "behavesAsIntended": true
+        },
+        "check01": {
+          "case": "P101: shaft C taken as balanced (equal masses opposite)",
+          "behavesAsIntended": true
+        },
+        "check02": {
+          "case": "P103: printed answers accepted (masses 3 s.f., angles 1 decimal)",
+          "behavesAsIntended": true
+        },
+        "check03": {
+          "case": "P103: arms from the shaft end (mass in M)",
+          "behavesAsIntended": true
+        },
+        "check04": {
+          "case": "P103: C_M left out of the force polygon (mass in L)",
+          "behavesAsIntended": true
+        },
+        "check05": {
+          "case": "P104: printed answers accepted",
+          "behavesAsIntended": true
+        },
+        "check06": {
+          "case": "P104: every arm positive from M (mass in L)",
+          "behavesAsIntended": true
+        },
+        "check07": {
+          "case": "P105: printed loads accepted",
+          "behavesAsIntended": true
+        },
+        "check08": {
+          "case": "P105: bearings swapped",
+          "behavesAsIntended": true
+        },
+        "check09": {
+          "case": "P105: total split equally (bearing A)",
+          "behavesAsIntended": true
+        },
+        "check10": {
+          "case": "P106: printed load accepted",
+          "behavesAsIntended": true
+        },
+        "check11": {
+          "case": "P106: speed left in rev/min",
+          "behavesAsIntended": true
+        },
+        "check12": {
+          "case": "P106: couple arm taken as the bearing span",
+          "behavesAsIntended": true
+        },
+        "check13": {
+          "case": "P107: printed couple and loads accepted",
+          "behavesAsIntended": true
+        },
+        "check14": {
+          "case": "P107: nothing left (0 N m)",
+          "behavesAsIntended": true
+        },
+        "check15": {
+          "case": "P108: printed mass at 100 mm gap accepted",
+          "behavesAsIntended": true
+        },
+        "check16": {
+          "case": "P108: mass unchanged as the planes close (0.167 kg)",
+          "behavesAsIntended": true
+        },
+        "check17": {
+          "case": "P002, P006, P102: every drawing within the geometry marking is accepted",
+          "behavesAsIntended": true
+        },
+        "check18": {
+          "case": "P102: third couple arrow turned 180 deg",
+          "behavesAsIntended": true
+        },
+        "behavingAsIntended": "19 of 19"
+      },
+      "tolerance": {
+        "check00": "exact",
+        "check01": "exact",
+        "check02": "exact",
+        "check03": "exact",
+        "check04": "exact",
+        "check05": "exact",
+        "check06": "exact",
+        "check07": "exact",
+        "check08": "exact",
+        "check09": "exact",
+        "check10": "exact",
+        "check11": "exact",
+        "check12": "exact",
+        "check13": "exact",
+        "check14": "exact",
+        "check15": "exact",
+        "check16": "exact",
+        "check17": "exact",
+        "check18": "exact",
+        "behavingAsIntended": "exact"
+      },
+      "source": {
+        "check00": "d08:L750",
+        "check01": "d08:L751",
+        "check02": "d08:L752",
+        "check03": "d08:L753",
+        "check04": "d08:L754",
+        "check05": "d08:L755",
+        "check06": "d08:L756",
+        "check07": "d08:L757",
+        "check08": "d08:L758",
+        "check09": "d08:L759",
+        "check10": "d08:L760",
+        "check11": "d08:L761",
+        "check12": "d08:L762",
+        "check13": "d08:L763",
+        "check14": "d08:L764",
+        "check15": "d08:L765",
+        "check16": "d08:L766",
+        "check17": "d08:L767",
+        "check18": "d08:L769",
+        "behavingAsIntended": "d08:L770"
+      }
+    },
+    {
+      "id": "D08-F41",
+      "purpose": "Query of the preset run at rotor angles; seam; the couple vector leads U_z by 90 deg",
+      "inputs": {
+        "base": "D08-F1",
+        "query": {
+          "phiRad": [
+            0.0,
+            1.5707963267948966,
+            6.283185307179586
+          ]
+        }
+      },
+      "expected": {
+        "phi0.bearingForceAX": 441.81734283946315,
+        "phi0.bearingForceAY": 211.14706988283407,
+        "phi0.bearingForceBX": -273.4238844580865,
+        "phi0.bearingForceBY": -289.6702291092745,
+        "phi0.totalForceX": 168.39345838137658,
+        "phi0.totalForceY": -78.52315922644073,
+        "phi0.coupleVectorX": 223.8838673647757,
+        "phi0.coupleVectorY": -235.5784534046069,
+        "phi1.bearingForceAX": -211.14706988283405,
+        "phi1.bearingForceAY": 441.81734283946315,
+        "phi1.bearingForceBX": 289.6702291092745,
+        "phi1.bearingForceBY": -273.4238844580865,
+        "phi1.totalForceX": 78.52315922644074,
+        "phi1.totalForceY": 168.39345838137658,
+        "phi1.coupleVectorX": 235.5784534046069,
+        "phi1.coupleVectorY": 223.88386736477568,
+        "phi2.bearingForceAX": 441.81734283946315,
+        "phi2.bearingForceAY": 211.14706988283407,
+        "phi2.bearingForceBX": -273.4238844580865,
+        "phi2.bearingForceBY": -289.6702291092745,
+        "phi2.totalForceX": 168.39345838137658,
+        "phi2.totalForceY": -78.52315922644073,
+        "phi2.coupleVectorX": 223.8838673647757,
+        "phi2.coupleVectorY": -235.5784534046069
+      },
+      "tolerance": {
+        "phi0.bearingForceAX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.bearingForceAY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.bearingForceBX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.bearingForceBY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.totalForceX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.totalForceY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi0.coupleVectorX": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        },
+        "phi0.coupleVectorY": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        },
+        "phi1.bearingForceAX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.bearingForceAY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.bearingForceBX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.bearingForceBY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.totalForceX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.totalForceY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi1.coupleVectorX": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        },
+        "phi1.coupleVectorY": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        },
+        "phi2.bearingForceAX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.bearingForceAY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.bearingForceBX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.bearingForceBY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.totalForceX": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.totalForceY": {
+          "rtol": 1e-09,
+          "atol": 3.197751825952951e-06
+        },
+        "phi2.coupleVectorX": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        },
+        "phi2.coupleVectorY": {
+          "rtol": 1e-09,
+          "atol": 2.877976643357656e-06
+        }
+      },
+      "source": {
+        "phi0.bearingForceAX": "d08:L873",
+        "phi0.bearingForceAY": "d08:L873",
+        "phi0.bearingForceBX": "d08:L874",
+        "phi0.bearingForceBY": "d08:L874",
+        "phi0.totalForceX": "d08:L875",
+        "phi0.totalForceY": "d08:L875",
+        "phi0.coupleVectorX": "d08:L876",
+        "phi0.coupleVectorY": "d08:L876",
+        "phi1.bearingForceAX": "d08:L877",
+        "phi1.bearingForceAY": "d08:L877",
+        "phi1.bearingForceBX": "d08:L878",
+        "phi1.bearingForceBY": "d08:L878",
+        "phi1.totalForceX": "d08:L879",
+        "phi1.totalForceY": "d08:L879",
+        "phi1.coupleVectorX": "d08:L880",
+        "phi1.coupleVectorY": "d08:L880",
+        "phi2.bearingForceAX": "d08:L881",
+        "phi2.bearingForceAY": "d08:L881",
+        "phi2.bearingForceBX": "d08:L882",
+        "phi2.bearingForceBY": "d08:L882",
+        "phi2.totalForceX": "d08:L883",
+        "phi2.totalForceY": "d08:L883",
+        "phi2.coupleVectorX": "d08:L884",
+        "phi2.coupleVectorY": "d08:L884"
+      }
+    }
+  ]
+}
