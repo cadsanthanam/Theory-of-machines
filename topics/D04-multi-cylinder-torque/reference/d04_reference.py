@@ -187,6 +187,14 @@ def survivors(single, n):
                 [(k, n * a, n * b) for k, (a, b) in sorted(single.terms.items()) if k % n == 0])
 
 
+def first_extreme(pts, sign):
+    """Highest (sign 1) or lowest (sign -1) of (angle, value) pairs in angle order. Where several
+    are equal within 1e-9 of the largest size, the first in the cycle is named, as D02 names it."""
+    tol = 1e-9 * max(abs(p[1]) for p in pts)
+    best = max(sign * p[1] for p in pts)
+    return next(p for p in pts if sign * p[1] >= best - tol)
+
+
 def harm_energy(h):
     """Crossings of T with its mean by a grid of 7200 cells and bisection; extremes of E there."""
     f = lambda t: h.T(t) - h.mean
@@ -204,8 +212,8 @@ def harm_energy(h):
     cands = [(0.0, 0.0)] + [(x, h.E(x)) for x in xs]
     if not h.terms:
         return {"xs": [], "dE": 0.0, "emax": (0.0, 0.0), "emin": (0.0, 0.0), "W": h.mean * h.span}
-    hi = max(cands, key=lambda p: p[1])
-    lo = min(cands, key=lambda p: p[1])
+    hi = first_extreme(cands, 1)
+    lo = first_extreme(cands, -1)
     return {"xs": xs, "dE": hi[1] - lo[1], "emax": hi, "emin": lo, "W": h.mean * h.span}
 
 
@@ -288,8 +296,8 @@ def pl_energy(v):
             xs.append(a + u)
         E += 0.5 * (y0 + y1) * h
         pts.append((b, E))
-    hi = max(pts, key=lambda p: p[1])
-    lo = min(pts, key=lambda p: p[1])
+    hi = first_extreme(pts, 1)
+    lo = first_extreme(pts, -1)
     return {"W": W, "mean": m, "dE": hi[1] - lo[1], "emax": hi, "emin": lo, "xs": xs, "end": E}
 
 

@@ -161,6 +161,7 @@ Nothing else is consumed. The power relation and the stroke schedule are D05's o
 | Not a number, too large | A work not finite (F7e) or above 10⁶ J in size (F7f) | `invalid-input`, `D05.not-finite`, `D05.out-of-range` | "This value is outside what the model accepts here." with the limit named |
 | A 360° cycle asked of this topic | Θ given and not 4π (F7g) | `unsupported`, `D05.not-four-stroke` (5.5-F6) | "This topic covers the four-stroke cycle." (plan) |
 | Steady-load shape outside D01's domain | Rod not longer than the crank (F7h), crank outside 20 to 120 mm (F7i) | `invalid-input`; D01's code passed on (`D01.rod-not-longer-than-crank`, `D01.crank-out-of-range`) | D01's sentence |
+| An input the model does not take, or no known shape `[New]` | A key not in 2.2; a shape other than the two of 2.2 | `invalid-input`, `D05.unknown-field`, `D05.shape-unknown` (5.5-F24) | "This input is not one the model takes."; "Choose the shape of the strokes." |
 | A stroke with an unusual sign | E.g. suction +20 J (a pressure-charged intake `[Memory]`; d05:L235) | `valid` (WD-7); the hand form of 2.4.8 does not apply, D02's exact route does | — |
 
 The last valid result stays on screen, marked as the previous one (master U5, 4).
@@ -453,6 +454,7 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F21 | Revision 0.2 asks model tests to compare crossing angles at 1e-9 rad (5.1), but the reference prints them to 0.0001°, so its fixtures can hold them only to 8.7e-7 rad. A tighter test needs the reference to print more decimals. Left as it is, so that the committed output is unchanged | 5.1 |
 | 5.5-F22 | Revision 0.2 asked for one worked and one practice case per method (master L2) and named two methods under O3, but the cycle that does not pay (P007) had no practice case. P012 is added from F5m's values, so no reference value changed | 3.4, 5.3 |
 | 5.5-F23 | Correction (revision 0.3). The consumer table of 2.7 named D04 as a user of the power relation E15. The D04 draft has no speed input and shows no power, so no consumer of E15 is proposed | 2.7 |
+| 5.5-F24 | Found in building the model (wave 1, draft and preview only). (a) D01, D02 and D03 are now built, so the condition of WD-8 and the "not built" notes of 2.3 and 5.5-F10 are met: the model runs the steady-load shape through D01 and D02, and F2 and F9 are model tests at the fixtures' tolerances. Whether the Experiment shows the shape choice is wave 2's. (b) 2.6 gave no code for an input the model does not take or for an unknown shape: `D05.unknown-field` and `D05.shape-unknown` added. (c) The manifest names D01, D02 and D03 as model dependencies | 2.2, 2.3, 2.6; WD-8, WD-9 |
 
 ## 6. Implementation and readiness
 
