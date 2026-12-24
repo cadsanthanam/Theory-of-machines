@@ -285,6 +285,8 @@ export interface QueryData {
   readonly chainSpeedMPerS: number;
   /** A size: how far the carrying pin is from the line of centres towards the strand. */
   readonly carryingPinHeightM: number;
+  /** The place in pinPositionsM of the driver's pin that carries the straight part of the chain. */
+  readonly carryingPinIndex: number;
   /** The z1 pins of the driver, from its centre, then the next STRAND_PIN_COUNT pins of the strand towards the driven sprocket. */
   readonly pinPositionsM: readonly Point[];
 }
@@ -316,6 +318,8 @@ export function query(run: Run<Params, RunData>, chiRad: number): Outcome<QueryD
     strandDisplacementM: teethTurned * pitchM + r * (Math.sin(psi) + Math.sin(half)),
     chainSpeedMPerS: Math.abs(driverSpeedRadS) * r * Math.cos(psi),
     carryingPinHeightM: height,
+    // each tooth turned hands the strand to the pin one place back
+    carryingPinIndex: (z1 - (teethTurned % z1)) % z1,
     pinPositionsM: [...sprocket, ...strand],
   };
   return { status: 'valid', data, diagnostics: [] };

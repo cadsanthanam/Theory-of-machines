@@ -1,7 +1,7 @@
 {
   "topic": "F08",
   "title": "Chain drives",
-  "ssotRevision": "0.5",
+  "ssotRevision": "0.6",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "f08-chain-drive",
   "modelVersion": "0.1.0",
@@ -5190,5 +5190,112 @@
       ],
       "source": "by rule (SSOT 2.2, 2.6, 2.8); answerRule: f08:L184-L205, f08:L315-L334, f08x:L58"
     }
-  ]
+  ],
+  "written": {
+    "p001 half angles and sines": {
+      "value": [
+        10.588235294117647,
+        4.7368421052631575,
+        0.18374951781657034,
+        0.08257934547233232
+      ]
+    },
+    "p001 driven speed from the diameters": {
+      "value": 134.82377497409476
+    },
+    "p002 parts of the length formula": {
+      "value": [
+        27.5,
+        62.99212598425197,
+        11.170660496567741,
+        0.03175,
+        0.3546684707660258
+      ]
+    },
+    "p002 distance for the links": {
+      "value": [
+        64.5,
+        89.36528397254193,
+        63.80348514013524,
+        9.204456649911776
+      ]
+    },
+    "p005 limit and checks": {
+      "value": [
+        0.98,
+        11.478340954533579,
+        15,
+        2.185239926619431,
+        11.25
+      ]
+    },
+    "p003 half angles and sines": {
+      "value": [
+        8.571428571428571,
+        3.1578947368421053,
+        0.14904226617617444,
+        0.05508776035586544
+      ]
+    },
+    "p003 parts of the length formula": {
+      "value": [
+        39.0,
+        79.79002624671915,
+        32.82806350011744,
+        0.02506578947368421,
+        81.0,
+        262.6245080009395
+      ]
+    },
+    "p003 pitch circles touching": {
+      "value": [
+        24.862358852280767,
+        2.6407843033048275
+      ]
+    },
+    "p004 half angles and sines": {
+      "value": [
+        16.363636363636363,
+        7.2,
+        0.28173255684142967,
+        0.12533323356430426
+      ]
+    },
+    "p006 limit and angles": {
+      "value": [
+        0.995,
+        5.731967965197727,
+        0.5130676608104845,
+        5.625,
+        11.25
+      ]
+    },
+    "p105 cosine": {
+      "value": 0.985
+    },
+    "p108 parts": {
+      "value": [
+        38.0,
+        72.0
+      ]
+    },
+    "lesson pitches along the sides and the circle (mm)": {
+      "value": [
+        269.875,
+        271.4172204006757
+      ]
+    },
+    "lesson double pitch (mm)": {
+      "value": [
+        31.75,
+        172.78956906811985
+      ]
+    },
+    "lesson nearest even links": {
+      "value": [
+        90,
+        493.23998604497405
+      ]
+    }
+  }
 }
