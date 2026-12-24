@@ -1,0 +1,34 @@
+/* C04 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.c04-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.c04-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.c04-stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.c04-stage>div{min-width:0}
+.c04-cam-side{max-width:460px;width:100%;margin:0 auto}
+.c04-try .c04-cam{cursor:grab;touch-action:none}.c04-try .c04-cam:active{cursor:grabbing}
+.c04-try .c04-construct .c04-cam{cursor:default;touch-action:auto}
+.c04-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;padding:0;list-style:none;font-size:13px}
+.c04-key li{display:flex;align-items:center;gap:5px}
+.c04-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0;padding:0}
+.c04-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.c04-tiles dt{font-size:12px;color:var(--muted)}.c04-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.c04-figure{max-width:560px}
+.c04-figure .vel-stage{max-width:380px;margin:0 auto}
+.c04-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:600px){.c04-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c04-three{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.c04-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c04-three p{margin:4px 0 0;font-size:13px;text-align:center}
+.c04-letters{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
+.c04-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c04-field input,.c04-field select{min-height:44px;max-width:280px;font-weight:400}
+.c04-form{display:grid;gap:8px;margin:0;align-content:start}.c04-form h3{margin:0;font-size:15px}.c04-form>button{justify-self:start}
+.c04-construct h3{margin:0;font-size:15px}
+.c04-construct-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.c04-construct-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.c04-construct-grid>.vel-stage{max-width:460px;width:100%;margin:0 auto}
+.c04-marks{margin:4px 0;padding-left:18px;font-size:13px;font-variant-numeric:tabular-nums}
+.c04-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.c04-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.c04-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.c04-key li[data-tone=ground]{color:var(--ground)}.c04-key li[data-tone=moving]{color:var(--moving)}
+.c04-two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.c04-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c04-two p{margin:4px 0 0;font-size:13px;text-align:center}
+.c04-bars{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}
+.c04-bars li{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;align-items:center;gap:8px}
+.c04-bar{display:block;height:14px;border-radius:3px;background:var(--moving)}

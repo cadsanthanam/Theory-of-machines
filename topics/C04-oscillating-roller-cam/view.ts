@@ -220,3 +220,42 @@ export function read(texts: Texts, choices: Pick<Settings, 'riseLaw' | 'returnLa
   const checked = validate(inputOf(settings));
   return checked.ok ? { settings, errors, message: '' } : { settings: null, errors, message: checked.diagnostics[0]!.message };
 }
+
+// What the drawing needs beyond the curves.
+const unit = ([x, y]: Point): Point => { const n = Math.hypot(x, y) || 1; return [x / n, y / n]; };
+/** Where the roller touches, and the directions of the cam's push and of the way the roller's centre can move, in the fixed axes. */
+export function pushAt(s: Settings, thetaDeg: number): { readonly contact: Point; readonly centre: Point; readonly push: Point; readonly travel: Point } {
+  const { pivot, centre } = armAt(s, thetaDeg), contact = ground(toPoint(pointAt(s, thetaDeg).profilePoint), thetaDeg, s);
+  return { contact, centre, push: unit([centre[0] - contact[0], centre[1] - contact[1]]), travel: unit([pivot[1] - centre[1], centre[0] - pivot[0]]) };
+}
+/** The pivot's own circle and everything inside it, with room for the arm's ring and the roller. */
+export const reachOf = (s: Settings): number => Math.max(s.pivotMm, ...curves(s, 6).pitch.map(([x, y]) => Math.hypot(x, y)) ) + s.rollerMm + 6;
+/** The plot's range for the pressure angle: forty degrees where that holds both directions, else the next ten above the largest size. */
+export function pressureRange(s: Settings): number {
+  const largest = Math.max(...(['clockwise', 'counter-clockwise'] as const).flatMap((direction) => pressureCurve({ ...s, direction }, 2).map((p) => Math.abs(p[1]))));
+  return largest <= 40 ? 40 : Math.ceil(largest / 10) * 10;
+}
+/** A smooth closed curve through points taken in order round the centre, for the learner's own pitch curve. */
+export function throughPoints(points: readonly Point[], perSpan = 8): readonly Point[] {
+  const n = points.length;
+  if (n < 3) return points;
+  const out: Point[] = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
+    for (let k = 0; k < perSpan; k++) {
+      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
+      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
+      out.push([at(0), at(1)]);
+    }
+  }
+  out.push(out[0]!);
+  return out;
+}
+/** A point from its distance from the cam centre and its direction anticlockwise from the line to the pivot's starting place. */
+export const fromStart = (distanceMm: number, directionDeg: number): Point => [-distanceMm * Math.cos(directionDeg * DEG), -distanceMm * Math.sin(directionDeg * DEG)];
+/** What the drawing shows, in words. */
+export function drawingText(s: Settings, thetaDeg: number): string {
+  const p = pointAt(s, thetaDeg);
+  return `A cam with a roller on a swinging arm, the cam turned ${plain(thetaDeg, 1)}° ${directionText(s.direction)}. Pivot ${s.pivotMm} mm from the cam centre, arm ${s.armMm} mm. The arm has swung ${fig(p.swing / DEG, 2)}° of ${s.swingDeg}°.`;
+}
+
