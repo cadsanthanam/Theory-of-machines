@@ -185,6 +185,20 @@ def to_ground(p, th):
     return (x * c - y * s, x * s + y * c)
 
 
+def refine_min(f, lo, hi, h=1e-5):
+    """The angle of a minimum inside (lo, hi), by bisection on a central difference; None if it has none there."""
+    x0, x1 = lo + h, hi - h
+    if not (x0 < x1 and f(x0 + h) - f(x0 - h) < 0 < f(x1 + h) - f(x1 - h)):
+        return None
+    for _ in range(60):
+        xm = 0.5 * (x0 + x1)
+        if f(xm + h) - f(xm - h) < 0:
+            x0 = xm
+        else:
+            x1 = xm
+    return 0.5 * (x0 + x1)
+
+
 # ---------------------------------------------------------------------------------------------------- cam
 class Cam:
     def __init__(self, prog, kind, Rb_mm, Rr_mm=0.0, e_mm=0.0, label=""):
@@ -392,6 +406,9 @@ class Cam:
             for t, sgm in seq:
                 if sgm < least[0]:
                     least = (sgm, t)
+                    at = refine_min(lambda x: self.A(x)["sigma"], max(lo, t - (hi - lo) / n), min(hi, t + (hi - lo) / n))
+                    if at is not None and self.A(at)["sigma"] < sgm:
+                        least = (self.A(at)["sigma"], at)
             marks.append(seq)
         intervals = []
         for seq in marks:
@@ -472,13 +489,19 @@ class Cam:
 
     def least_s_plus_s2(self):
         least = (float("inf"), None)
+        def value(t, sd="after"):
+            q = self.A(t, sd)
+            return q["s"] + q["s2"]
         for lo, hi in self.pieces():
             for j in range(0, 2001):
                 t = lo + (hi - lo) * j / 2000
                 sd = "after" if j == 0 else ("before" if j == 2000 else "after")
-                q = self.A(t, sd)
-                if q["s"] + q["s2"] < least[0]:
-                    least = (q["s"] + q["s2"], t)
+                v = value(t, sd)
+                if v < least[0]:
+                    least = (v, t)
+                    at = refine_min(value, max(lo, t - (hi - lo) / 2000), min(hi, t + (hi - lo) / 2000))
+                    if at is not None and value(at) < v:
+                        least = (value(at), at)
         return least
 
     # ------------------------------------------------------------- method B2: drop test on the A cam
@@ -631,11 +654,36 @@ def print_turnback(cam):
 
 
 def hold_off(cam, angles_deg, poly_n=14400):
-    poly = cam.polygon(poly_n)
+    """How far a roller or flat face is held above its intended place: the highest push of any point of the cam,
+    found by a scan and a golden-section refinement about each nearly highest sample."""
+    step = TAU / poly_n
+    pts = [cam.A(step * j, "after")["profile_c"] for j in range(poly_n)]
     out = []
     for dgr in angles_deg:
         th = dgr * DEG
-        out.append((dgr, cam.drop(poly, th) - cam.trace_height(th)))
+        c, sn = math.cos(th), math.sin(th)
+
+        def push(p):
+            x, y = p[0] * c - p[1] * sn, p[0] * sn + p[1] * c
+            if cam.kind == "flat-face":
+                return y
+            w = cam.Rr ** 2 - (x - cam.e) ** 2
+            return y + math.sqrt(w) if w >= 0 else -1.0
+
+        high = [push(p) for p in pts]
+        best = max(high)
+        for j, v in enumerate(high):
+            if v < best - 1e-6 or v < high[j - 1] or v < high[(j + 1) % poly_n]:
+                continue
+            lo, hi, gr = step * (j - 1), step * (j + 1), 0.5 * (math.sqrt(5.0) - 1.0)
+            for _ in range(70):
+                a, b = hi - gr * (hi - lo), lo + gr * (hi - lo)
+                if push(cam.A(a % TAU)["profile_c"]) < push(cam.A(b % TAU)["profile_c"]):
+                    lo = a
+                else:
+                    hi = b
+            best = max(best, push(cam.A((0.5 * (lo + hi)) % TAU)["profile_c"]))
+        out.append((dgr, best - cam.trace_height(th)))
     return out
 
 

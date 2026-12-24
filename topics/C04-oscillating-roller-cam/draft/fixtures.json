@@ -1820,14 +1820,14 @@
       "status": "valid",
       "largestRise_rad": 1.2539537572987813,
       "largestReturn_rad": 0.9217600594497344,
-      "leastTravelRate_m": -1.4378115877216666,
+      "leastTravelRate_m": -1.4378130678699268,
       "turnsBack": true
      },
      {
       "status": "valid",
       "largestRise_rad": 0.008656401370144194,
       "largestReturn_rad": 0.1768562732520514,
-      "leastTravelRate_m": 0.00035738311729863886,
+      "leastTravelRate_m": 0.0003573805059766885,
       "turnsBack": false
      }
     ]

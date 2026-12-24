@@ -164,7 +164,9 @@ Swept model `v03-forced-harmonic` (query t, 0 ≤ t ≤ 60 s):
 | Output | Definition | Unit | Applies when |
 |---|---|---|---|
 | every static output | as above | | as above |
-| `freePartStart` xs, vs | 2.3 (6) | m, m/s | not (c = 0 and r = 1) |
+| `freePartStart` xs, vs | 2.3 (6); with them their size √(xs² + (vs/ωn)²) | m, m/s | not (c = 0 and r = 1) |
+| `startShortFormErrorPercent` | (short form − searched time)/searched time | % | both times exist and the searched time is above 0 |
+| `swingLimitTimeS` | the last time at which the bound of 2.2 (5) is within 1 m | s | c = 0 and r = 1, and the bound is within 1 m at t = 0 |
 | `startDiedAwayTimeS` | V02's band time for the free part with b = 0.05 X | s (3 s.f.) | c > 0, 0.05 X ≥ 1 × 10⁻⁶ m (V02's smallest band), result ≤ 60 s |
 | `startDiedAwayShortFormS` | ln(20)/(ζωn), labelled "Short form" | s (3 s.f.) | 0 < ζ < 1 |
 | `firstReach95S` | first t with \|x(t)\| ≥ 0.95 X | s (3 s.f.) | x0 = v0 = 0, r = 1 exactly and c > 0; More only |
@@ -194,6 +196,10 @@ An output that does not apply is omitted from the run, with an applicability rec
 | Not a number, missing or unknown key | non-finite, absent or extra key | `invalid-input`, `v03.not-valid` | "Enter a number for {quantity}." |
 | No peak | ζ ≥ 1/√2 | peak outputs and half-power points not applicable | "There is no peak: with this much damping the swing is largest for the slowest forcing and gets smaller as the speed rises." |
 | No damper (c = 0, r ≠ 1) | c = 0 | MF, X, φ valid (φ = 0 or 180°); peak, half-power, start-died-away times not applicable | Start-died-away: "With no damper the starting swing never dies away: it beats with the steady swing." Peak: "With no damper the curve has no top: it rises without limit towards the natural frequency." |
+| No lower half-power point | 1 − 2ζ² ≤ 2ζ√(1 − ζ²), that is ζ ≥ sin(π/8) = 0.383 | `halfPowerRatio1` and the short form not applicable; r2 is still given | "There is no lower half-power point: the curve starts above that height." |
+| Search did not finish | the 200-halving cap of 2.7, or more than 200 000 scan steps | `nonconverged`; the start-died-away time has `v03.start-time-not-converged` | "The time for the start to die away could not be found." For 95 %: "The time to reach 95 % could not be found." |
+| 95 % not reached in time | the first time is later than 60 s | `firstReach95S` `unsupported` | "The swing has not reached 95 % after 60 s." |
+| Unknown snapshot | another model, version, convention, setting or consumed model | `unsupported`, `v03.not-valid` | "This case was not made for this version of the model." |
 | Not from rest at r = 1 | `firstReach95S` outside its case | not applicable | "Only used for a start from rest at the matching speed: elsewhere the swing can pass 95 % while the start is still large." |
 | Steady swing too small to time | 0.05 X < 1 × 10⁻⁶ m | `startDiedAwayTimeS` not applicable | "The steady swing is less than 0.02 mm, too small to time its start." |
 | Start-died-away time beyond the domain | later than 60 s | `unsupported`, `v03.start-time-out-of-range` | "The start is still more than 5 % of the steady swing after 60 s." |
@@ -496,7 +502,7 @@ Expected values come from the independent scripts named in the header, never fro
 | V03-F13 | Preset with c = 0 at r = 1 − 10⁻⁹ and 1 + 10⁻⁹ (static model) | φ = 0 and 180°; MF finite and within 1 × 10⁻⁶ (relative) of 1/(2 × 10⁻⁹) = 5 × 10⁸; X omitted, `v03.swing-beyond-limit`. Exact values are not fixtures: MF is ill-conditioned here (rounding of r alone moves it by about 1 × 10⁻⁷; 5.5-F20) | v03:L164, L165, L369, L370 | Continuity either side of the named state |
 | V03-F14 | Preset at r = 1 with ζ = 0.001 and 10⁻⁶ (static model) | MF = 500 and 500000; φ = 90°; X omitted (10 m and 10 000 m), `v03.swing-beyond-limit` | v03:L162, L163 | Only c = 0 exactly is singular |
 | V03-F15 | Preset at ω = 20 with F0 = 199 and 201 (swept); preset c = 0, F0 = 20 at ω = 19.9 (swept) | F0 = 199: valid, X = 0.995; F0 = 201 (X = 1.005): `invalid-input`, `v03.swing-too-large`; ω = 19.9: `v03.swing-too-large` (X = 2.00501253132829) | v03:L156 to L159; rule (2.2) | Swing limit and its boundary |
-| V03-F16 | Preset at ω = 0, 1, …, 60 (static model, the A001 steps) | largest X on the grid 0.1 at ω = 20; X(18) to X(22) = 0.076416071990087, 0.0936521633295972, 0.1, 0.0855872001075523, 0.0657595949221429 | v03:L40 to L45 | Hold mark on the learner's grid |
+| V03-F16 | Preset at ω = 1, 2, …, 60 (static model, the A001 steps; the step at 0 is the limit of the curve, not a run, 5.5-F25) | largest X on the grid 0.1 at ω = 20; X(18) to X(22) = 0.076416071990087, 0.0936521633295972, 0.1, 0.0855872001075523, 0.0657595949221429 | v03:L40 to L45 | Hold mark on the learner's grid |
 | V03-F17 | Response-curve grid, ζ = 0.1 and 0.05 | 602 points; chord error below 3.2 × 10⁻⁴ and 1.3 × 10⁻³ of MF_max | v03:L46, L47 | Sampling bound (display only) |
 | V03-F18 | ζ for which MF_max = 6 | ζ = 0.0836262602796832 | v03:L36 | VP2 cut threshold |
 | V03-F19 | P001: m = 10, k = 4000, c = 40, F0 = 50, ω = 15 | ωn = 20; cc = 400; ζ = 0.1; r = 0.75; X0 = 0.0125; MF = 2.16216216216216; X = 0.027027027027027; φ = 0.330297354829254 rad (18.9246444160512°) | ch:L149 to L151; v03:L80 to L83 | Worked case |
@@ -595,6 +601,11 @@ Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V
 | 5.5-F22 | The V04 row should say V04 takes amplitude and lag and forms its own cycle, and hands V03 F0 := kY in base mode within V03's F0 range | V04 5.5-F18 | **Adopted** (2.6 row V04). V04's own cross-field rule keeps kY in range; V03 unchanged |
 | 5.5-F23 | V05 consumes item 1 for the machine without the absorber; this file said V05 takes nothing | V05 2.6, 5.5-F2, F3 | **Adopted** (2.6 row V05) as a candidate edge needing approval. Stale: V05 5.5-F3 ("V03 not edited") and its section 7 row |
 | 5.5-F24 | V01 must list that item 2 reaches this file only through V02 | 5.5-F14; V01 5.5-F17 | **Done** in V01 revision 0.3. 5.5-F14 is resolved |
+| 5.5-F25 | F16 listed ω = 0 among the static model's cases, but 2.2 requires ω > 0 (5.5-F6). No expected value used it | Model, 24 December 2026 | **Corrected** to 1 to 60 rad/s. A001 starts at speed 0 with the rig at rest: wave 2 must show that step without running the model |
+| 5.5-F26 | 2.3 gives both half-power points for every 0 < ζ < 1/√2, but the lower one has no real value from ζ = 0.383 | Model | **Added** to 2.5: not applicable, with its sentence |
+| 5.5-F27 | 2.4 did not name three values the fixtures or the query rule need: the size of the free part (F40), the error of the start short form (F44) and the time limit of the growing swing (F11) | Model | **Added** to 2.4 |
+| 5.5-F28 | 2.5 and 2.7 gave no code or sentence for a search that stops at its cap, a 95 % time after 60 s, or an unknown snapshot | Model | **Added** to 2.5 as `[New]` |
+| 5.5-F29 | 2.4 asks for a reason sentence with every omitted output, but none is written for: ωd and the start short form at ζ ≥ 1, MF at the natural frequency at ζ = 0, and the growth and beat values outside their case. The model omits them without a sentence | Model | Open. None is shown in an activity; wave 2 decides whether More needs a sentence |
 
 No other error was found on re-reading revision 0.2.
 
@@ -654,3 +665,5 @@ Proposals of this file that are not plan decisions and await the owner or facult
 **Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F19 to F24): VS4 whole-degree lags in sentences (5.5-F10 withdrawn), F13 changed to a bound, the V04 and V05 consumer rows corrected, the V01 and V02 follow-ups recorded as done. No model change. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended section 13 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED.
 
 **Revision 0.3, corrected 24 December 2026** after an independent audit of the lesson manuscript: the lag is written with tan⁻¹ and the add-180° rule instead of atan2 in learner text; the rig's damper is stated in C1 and FIG1; C2 and the recap take-away no longer overstate in-step and opposite motion; P009 describes its system in words; P103 asks about the size of the swing, since no curve is shown; P106 has options; P002 and P105 use a tighter answer rule for three nearly equal values (3.6); "matching speed" is defined; C5 and C6 give the reason for the two formulas. In the fixtures, floating-point noise around zero (F9, F12) is stored as 0. No model change.
+
+**Revision 0.3, model written 24 December 2026:** `model.ts` and its fixture tests (draft, preview only). Sentences added to 2.5, three values to 2.4, F16 reworded, findings 5.5-F25 to F29. No equation, range or expected number changed. No approval.

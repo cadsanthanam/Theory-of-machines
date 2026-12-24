@@ -201,6 +201,20 @@ def norm(v):
     return math.hypot(v[0], v[1])
 
 
+def refine_min(f, lo, hi, h=1e-5):
+    """The angle of a minimum inside (lo, hi), by bisection on a central difference; None if it has none there."""
+    x0, x1 = lo + h, hi - h
+    if not (x0 < x1 and f(x0 + h) - f(x0 - h) < 0 < f(x1 + h) - f(x1 - h)):
+        return None
+    for _ in range(60):
+        xm = 0.5 * (x0 + x1)
+        if f(xm + h) - f(xm - h) < 0:
+            x0 = xm
+        else:
+            x1 = xm
+    return 0.5 * (x0 + x1)
+
+
 # ---------------------------------------------------------------- the swinging roller follower
 
 class Swing:
@@ -436,6 +450,9 @@ class Swing:
             for i, v in enumerate(vals):
                 if v < least[0]:
                     least = (v, pts[i])
+                    at = refine_min(lambda x: self.A(x)["sigma"], max(p0, pts[i] - (p1 - p0) / n), min(p1, pts[i] + (p1 - p0) / n))
+                    if at is not None and self.A(at)["sigma"] < v:
+                        least = (self.A(at)["sigma"], at)
             start = p0 if vals[0] < 0 else None
             for i in range(n):
                 if (vals[i] < 0) != (vals[i + 1] < 0):

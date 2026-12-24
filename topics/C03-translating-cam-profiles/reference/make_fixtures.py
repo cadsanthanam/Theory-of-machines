@@ -97,9 +97,20 @@ def turnback(cam):
     return {"intervals": [[clean(a), b] for a, b in iv], "leastTravelRate": clean(least[0])}
 
 
+def motion(laws, lift, rise, top, ret, bottom):
+    """The program as C02's parametersSI (C02 SSOT 2.6), which is what SSOT 2.6 names. Angles in degrees here."""
+    return {"lift": lift, "riseAngle": rise * DEG, "topDwell": top * DEG, "returnAngle": ret * DEG,
+            "bottomDwell": bottom * DEG, "riseLaw": laws[0], "returnLaw": laws[1], "camSpeed": 200 * TAU / 60}
+
+
+def program_of(prog):
+    span = {k: (b - a) / DEG for k, a, b, law in prog.segs}
+    angles = [round(span.get(k, 0.0), 9) for k in ("rise", "top", "return", "bottom")]
+    return motion(prog.laws, prog.h, *angles)
+
+
 def inputs(prog, kind, Rb, Rr=None, e=0.0, **more):
-    d = {"program": {"lift": prog.h, "laws": list(prog.laws),
-                     "segments": [[k, a, b] for k, a, b, law in prog.segs]},
+    d = {"program": program_of(prog),
          "follower": kind, "baseRadius": Rb * MM, "offset": e * MM}
     if Rr is not None:
         d["rollerRadius"] = Rr * MM
@@ -212,7 +223,7 @@ def build(LINES):
     add(17, "Flat face base 15 turns back", inputs(chap, "flat-face", 15),
         {"leastRadius": c15.Rb + c15.least_s_plus_s2()[0], "turnBack": turnback(c15)["intervals"],
          "heldOff": {str(d): x for d, x in ref.hold_off(c15, (180, 185, 190, 195, 200))}}, [(204, 207)])
-    add(18, "Flat face base 19.999 and 20.001 mm", {"program": "chapter", "baseRadius": [0.019999, 0.020001]},
+    add(18, "Flat face base 19.999 and 20.001 mm", {"program": program_of(chap), "baseRadius": [0.019999, 0.020001]},
         {k: {"leastTravelRate": turnback(C(chap, "flat-face", float(k)))["leastTravelRate"],
              "turnsBack": bool(turnback(C(chap, "flat-face", float(k)))["intervals"])} for k in ("19.999", "20.001")},
         [(208, 209)])
@@ -273,7 +284,8 @@ def build(LINES):
     add(30, "Seam: the profile at 0 and 360 degrees", inputs(chap, "roller", 30, 10, theta=[0.0, TAU]),
         {"profileAt0": pt(preset.A(0.0)["profile_c"]), "profileAt360": pt(preset.A(TAU, "before")["profile_c"])},
         [(268, 268)])
-    add(31, "Dwell pressure angle with the line 5 mm either side", {"program": "chapter", "offset": [0.005, -0.005]},
+    add(31, "Dwell pressure angle with the line 5 mm either side",
+        {"program": program_of(chap), "follower": "roller", "baseRadius": 0.03, "rollerRadius": 0.01, "offset": [0.005, -0.005]},
         {"lowDwell": [C(chap, "roller", 30, 10, 5).A(300 * DEG)["phi"],
                       C(chap, "roller", 30, 10, -5).A(300 * DEG)["phi"]]}, [(269, 270)])
     near = {}
@@ -289,6 +301,10 @@ def build(LINES):
     add(33, "Flat face base 30 joins: cam radius on each side", inputs(chap, "flat-face", 30), near, [(275, 278)])
     base = {"program": (SHM, SHM), "follower": "roller", "baseRadius": 0.03, "rollerRadius": 0.01, "offset": 0.0}
     uvp = (UV, SHM)
+
+    def full(laws):
+        return motion(laws, 0.02, 120, 60, 90, 90)
+
     cases = []
     for label, ch, drop_roller in (("preset", {}, False), ("knife edge with a roller radius", {"follower": "knife-edge"}, False),
                                    ("follower 'mushroom'", {"follower": "mushroom"}, True),
@@ -303,7 +319,7 @@ def build(LINES):
         raw.update(ch)
         if drop_roller:
             raw.pop("rollerRadius")
-        show = {k: (list(v) if k == "program" else "NaN" if isinstance(v, float) and v != v else v)
+        show = {k: (full(v) if k == "program" else "NaN" if isinstance(v, float) and v != v else v)
                 for k, v in raw.items()}
         cases.append({"label": label, "inputs": show, "code": ref.validate(raw)})
     extra = [("knife edge with a uniform-velocity rise",
@@ -316,14 +332,14 @@ def build(LINES):
     r2.pop("rollerRadius")
     extra.append(("roller without a roller radius", r2))
     for label, raw in extra:
-        show = {k: (list(v) if k == "program" else v) for k, v in raw.items()}
+        show = {k: (full(v) if k == "program" else v) for k, v in raw.items()}
         cases.append({"label": label, "inputs": show, "code": ref.validate(raw)})
     add(34, "Invalid and boundary inputs", {"cases": len(cases)}, {"cases": cases}, [(281, 297)], check=False)
     pe = P(100, 10, 0, 340, 10, SHM, CYC)
     ce = C(pe, "knife-edge", 5, 0, 4.9)
     ce2 = C(P(1, 340, 10, 10, 0, CYC, P345), "roller", 200, 100, 0)
-    add(35, "Domain extremes", {"slow": "lift 100, rise 10 SHM, return 340 CYC, knife base 5, line 4.9 right",
-                                "fast": "lift 1, rise 340 CYC, return 10 P345, roller base 200, roller 100"},
+    add(35, "Domain extremes", {"slow": inputs(pe, "knife-edge", 5, e=4.9),
+                                "fast": inputs(P(1, 340, 10, 10, 0, CYC, P345), "roller", 200, 100)},
         {"knifeRisePeak": pk_size(ce, 0), "knifeReturnPeak": pk_size(ce, 1),
          "rollerLeastTravelRate": ce2.turnback_A()[1][0]}, [(298, 300)])
     add(36, "Drawing chord error of the preset roller cam at 1 degree", inputs(chap, "roller", 30, 10),
@@ -339,7 +355,10 @@ def build(LINES):
                       ("cycloidalKnife", C(P(20, 120, 60, 90, 90, CYC, CYC), "knife-edge", 40))):
         r, th = ref.least_convex_radius(cam)
         shape[name] = {"radius": r, "camAngle": th, "camRadiusThere": r - cam.Rr}
-    add(39, "Smallest convex radius of the pitch curve", {"cases": "see c03 L318 to L355"}, shape, [(318, 355)])
+    add(39, "Smallest convex radius of the pitch curve",
+        {"preset": inputs(chap, "roller", 30, 10), "brief": inputs(brief, "roller", 30, 10),
+         "P003": inputs(p3, "roller", 25, 8, 8), "cycloidalKnife": inputs(P(20, 120, 60, 90, 90, CYC, CYC), "knife-edge", 40)},
+        shape, [(318, 355)])
     add(40, "Preset roller cam at every whole degree, cam frame", inputs(chap, "roller", 30, 10),
         {"points": [pt(preset.A(d * DEG)["profile_c"]) for d in range(360)]}, [(357, 416)])
     # C03-P009: a roller's touching point from s and s' (base 35, roller 10, in line, 40 deg).
