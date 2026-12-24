@@ -9,6 +9,9 @@ Only cleared public links/permitted locators. Private originals, extracted pages
 py -3.11 -B d01_reference.py            # print the report
 py -3.11 -B d01_reference.py --write    # also write d01_reference_output.txt
 py -3.11 -B d01_reference.py --check    # exit 1 unless the file on disk is identical
+py -3.11 -B d01_reference.py --fixtures # also write ../draft/fixtures.json (pure data)
 ```
+
+Section 20, appended in the audit repair of 24 December 2026, holds the replaced cases of P105, P106 and P108 and the values the repaired manuscript quotes.
 
 `d01_reference_output.txt` is the committed output. The specification cites its lines as `d01:Ln`. The numbers are newly authored; none comes from lecture notes or a textbook, and none is approved.
