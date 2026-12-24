@@ -54,7 +54,7 @@ describe('learner-facing text carries no internal identifier', () => {
     const problems = files.flatMap((file) => learnerText(file, readFileSync(join(ROOT, file), 'utf8')).flatMap(({ line, text }) => { read += 1; return internalIds(text, whereOf(file)).map((id) => `${file}:${line} | ${id} | ${text.slice(0, 160)}`); }));
     expect(read).toBeGreaterThan(3000);
     expect(problems.join('\n')).toBe('');
-  });
+  }, 60_000); // reads every source file: about 3 s alone with 30 more topics, and it shares the machine with the other suites
   it('finds each kind of identifier', () => {
     for (const text of ['(chapter SSOT OI-04)', 'see OW-3', 'card C1-2', 'plan item P2-2', 'audit C-03', 'the M07 model', 'fixture K03-F19', 'G01-L8', 'problem M07-P013', 'activity W2', 'master U4', 'gate Q3',
       'objective LO1', 'section 4.2', '§3', 'built from 12f33e1', 'branch integration/wave1', 'see docs/STATUS.md', 'model.ts']) expect(internalIds(text), text).not.toEqual([]);
