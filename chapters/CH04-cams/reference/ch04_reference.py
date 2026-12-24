@@ -7,8 +7,9 @@ Every quantity is found by two methods that share no formula, and the two must a
   method B  numerical work on positions only: central differences, Simpson integration, three-point circles,
             and a "drop test" that lowers a follower onto the sampled cam profile until it touches.
 Run:  py -3.11 -B ch04_reference.py > ch04_reference_output.txt      (any Python 3.8+ works)
-The printed blocks are quoted in ../MASTER_PLAN.md (appendix B). The last block lists the largest
-disagreement between the two methods for each quantity.
+The printed blocks are quoted in ../MASTER_PLAN.md (appendix B). The block headed "Largest disagreement"
+lists the largest disagreement between the two methods for each quantity; the block added after it for plan
+draft 1.1 lists its own. Lines already printed must not change or move: the topic specifications cite them.
 
 Convention C-xy-ccw-v1 (a proposal of the plan): cam centre O at the origin, x right, y up, angles and
 angular rates counter-clockwise positive, SI units inside. The cam turns counter-clockwise through the
@@ -1096,6 +1097,141 @@ def block_summary():
     print("  overall largest: %.2e" % max(WORST.values()))
 
 
+# ------------------------------------------------------------------------------------------------
+# Added 24 December 2026 for draft 1.1 of the plan. Everything above, and every line it prints, is unchanged:
+# the topic specifications cite those lines by number. This block prints only after them.
+# ------------------------------------------------------------------------------------------------
+def smooth_pieces(m):
+    """Open intervals of the turn on which the program is smooth: segments, with a parabolic stroke cut in half."""
+    out = []
+    for lo, hi, _, key, _ in m.bounds:
+        cuts = [lo, 0.5 * (lo + hi), hi] if key == "PAR" else [lo, hi]
+        out.extend((a, b) for a, b in zip(cuts[:-1], cuts[1:]) if b - a > 1e-9)
+    return out
+
+
+def least_radius(m, Rp, e=0.0, d=3.0e-4):
+    """Smallest convex radius of a translating pitch curve, each smooth piece searched right up to its ends.
+    Returns (method A radius, angle, method B radius)."""
+    best_a, best_x, best_b = -1.0e9, 0.0, -1.0e9
+    for lo, hi in smooth_pieces(m):
+        x, v = peak(lambda th: tr_kappa(m, Rp, e, th), lo + 1e-9, hi - 1e-9)
+        if v > best_a:
+            best_a, best_x = v, x
+        kb = lambda th: tr_kappa_numeric(m, Rp, e, th, d)
+        _, inner = peak(kb, lo + d, hi - d)
+        ends = (2.0 * kb(lo + d) - kb(lo + 2.0 * d), 2.0 * kb(hi - d) - kb(hi - 2.0 * d))
+        best_b = max(best_b, inner, *ends)
+    return 1.0 / best_a, best_x, 1.0 / best_b
+
+
+def block_corrections():
+    start = len(ORDER)
+    rule("Added for plan draft 1.1: values that correct or complete the blocks above (the lines above are unchanged)")
+
+    print("  smallest convex pitch radius, each smooth piece searched to its ends (base 30, roller 10, in line):")
+    print("    law     same law on both strokes (chapter angles)    that law on the 60 deg return (rise SHM)")
+    for key in ("SHM", "PAR", "CYC", "P345"):
+        row = []
+        chapter = program(20 * MM, ("rise", 120, key), ("dwell", 60, None), ("return", 90, key), ("dwell", 90, None))
+        for m in (chapter, with_return(60, key)):
+            ra, x, rb = least_radius(m, 40 * MM)
+            note("draft 1.1: smallest convex pitch radius (closed form vs circle through three points)",
+                 ra, rb, ra)
+            row.append((ra / MM, x / DEG))
+        print("    %-5s   %9.4f mm at %7.3f deg                      %9.4f mm at %7.3f deg"
+              % (key, row[0][0], row[0][1], row[1][0], row[1][1]))
+
+    def turn_peaks(m, Rp, e):
+        out = []
+        for kind, x, v in phi_peaks(lambda th: tr_phi(m, Rp, e, th), m):
+            note("draft 1.1: largest pressure angle (formula vs numeric normal of the pitch curve), rad",
+                 v, abs(tr_phi_numeric(m, Rp, e, x)), 1.0)
+            out.append((kind, x, v))
+        return out
+
+    p1 = program(25 * MM, ("rise", 100, "CYC"), ("dwell", 40, None), ("return", 120, "CYC"), ("dwell", 100, None))
+    print("  C05-P1 completed as a whole turn: cycloidal rise 25 mm in 100 deg, dwell 40, cycloidal return in 120,"
+          " dwell 100")
+    for label, Rp in (("base 28.0000 mm", 37 * MM), ("base 29.3850 mm", 38.3850 * MM)):
+        print("    %s, roller 9: %s" % (label, ", ".join(
+            "%s %.3f deg at %.2f deg" % (k, v / DEG, x / DEG) for k, x, v in turn_peaks(p1, Rp, 0.0))))
+
+    print("  design brief, rounded answers:")
+    for Rb in (32.9150, 33.0):
+        v = [v for k, _, v in turn_peaks(BRIEF, (Rb + 10) * MM, 0.0) if k == "return"][0]
+        print("    base %.4f mm: largest return pressure angle %.4f deg" % (Rb, v / DEG))
+    ra, _, rb = least_radius(with_return(33), 40 * MM)
+    note("draft 1.1: smallest convex pitch radius (closed form vs circle through three points)", ra, rb, ra)
+    print("    return in 33 deg: smallest convex pitch radius %.4f mm, leaving %.4f mm for the profile"
+          % (ra / MM, ra / MM - 10.0))
+
+    w = 200.0 * TAU / 60.0
+    print("  plot ranges over the whole turn at 200 rev/min, lift 20 mm; the rise law changes, the return stays SHM:")
+    print("    rise law   largest |v| m/s   largest |a| m/s2   largest finite |j| m/s3")
+    for key in ("UV", "SHM", "PAR", "CYC"):
+        m = program(20 * MM, ("rise", 120, key), ("dwell", 60, None), ("return", 90, "SHM"), ("dwell", 90, None))
+        best = [0.0, 0.0, 0.0]
+        for kind, beta, law, lo in (("rise", 120 * DEG, key, 0.0), ("return", 90 * DEG, "SHM", 180 * DEG)):
+            T = beta / w
+            a_vals = [PEAKS[law][i] * m.h / T ** (i + 1) for i in range(3)]
+            for i in range(3):
+                num = 0.0
+                for a, b in smooth_pieces(m):
+                    if a >= lo - 1e-9 and b <= lo + beta + 1e-9:
+                        f = lambda th, j=i: abs(m.at(th + 1e-6)[j] - m.at(th - 1e-6)[j]) / 2e-6
+                        num = max(num, peak(f, a + 2e-6, b - 2e-6)[1])
+                num *= w ** (i + 1)
+                note("draft 1.1: largest v, a, j over a stroke (closed-form peak vs central differences)",
+                     a_vals[i], num, max(a_vals[i], m.h / T ** (i + 1)))
+                best[i] = max(best[i], a_vals[i])
+        print("    %-8s   %15.4f   %16.4f   %23.2f" % (key, best[0], best[1], best[2]))
+
+    print("  preset swinging follower with a larger swing, cam counter-clockwise:")
+    P, L = (-85 * MM, 0.0), 75 * MM
+    psi0 = osc_start(85 * MM, L, 40 * MM)
+    for deg in (15, 20, 25):
+        m = program(deg * DEG, ("rise", 120, "SHM"), ("dwell", 60, None), ("return", 90, "SHM"), ("dwell", 90, None))
+        dwell = osc_state(m, P, L, psi0, 1, 150 * DEG)["phi"]
+        x, v = peak(lambda th: abs(osc_state(m, P, L, psi0, 1, th)["phi"]), 1e-9, 120 * DEG - 1e-9)
+        note("draft 1.1: swinging pressure angle (vector formula vs numeric normal), rad",
+             abs(dwell), abs(osc_phi_numeric(m, P, L, psi0, 1, 150 * DEG)), 1.0)
+        print("    swing %2d deg: largest on the rise %.3f deg at %.2f deg; on the top dwell %.3f deg"
+              % (deg, v / DEG, x / DEG, abs(dwell) / DEG))
+
+    print("  swinging follower, one formula for both directions of turning (d = +1 counter-clockwise, -1 clockwise):")
+    print("    phi = atan2(L - c cos(psi) - d L lambda', c sin(psi))")
+    m = program(15 * DEG, ("rise", 120, "SHM"), ("dwell", 60, None), ("return", 90, "SHM"), ("dwell", 90, None))
+    c = 85 * MM
+    for delta, name in ((1, "counter-clockwise"), (-1, "clockwise")):
+        form = lambda th: math.atan2(L - c * math.cos(psi0 + m.at(th)[0]) - delta * L * m.at(th)[1],
+                                     c * math.sin(psi0 + m.at(th)[0]))
+        for th in check_angles():
+            h = 1.0e-5
+            pc = lambda t: rot(add(P, mul(L, (math.cos(psi0 + m.at(t)[0]), math.sin(psi0 + m.at(t)[0])))),
+                               -delta * t)
+            t = rot(mul(1.0 / (2.0 * h), sub(pc(th + h), pc(th - h))), delta * th)
+            psi = psi0 + m.at(th)[0]
+            a = (math.cos(psi), math.sin(psi))
+            n_out = unit((-t[1], t[0]))
+            if dot(n_out, add(P, mul(L, a))) < 0.0:
+                n_out = mul(-1.0, n_out)
+            note("draft 1.1: swinging pressure angle (vector formula vs numeric normal), rad",
+                 form(th), math.atan2(dot(n_out, a), dot(n_out, kx(a))), 1.0)
+        vals = [(k, v) for k, _, v in phi_peaks(form, m)]
+        print("    %-18s %s" % (name, ", ".join("%s %.3f deg" % (k, v / DEG) for k, v in vals)))
+
+    R, q, pitch = 40 * MM, 10 * MM, 50 * MM
+    gap = lambda al: math.sqrt(pitch ** 2 - (q * math.sin(al)) ** 2) - math.sqrt(R ** 2 - (q * math.sin(al)) ** 2)
+    print("  C01 disc cam: gap between the pitch circle and the disc along a line from the turning centre, "
+          "%.4f to %.4f mm" % (min(gap(a * DEG) for a in range(361)) / MM,
+                               max(gap(a * DEG) for a in range(361)) / MM))
+
+    print("  largest disagreement between method A and method B for the values of this block:")
+    for quantity in ORDER[start:]:
+        print("    %.2e  %s" % (WORST[quantity], quantity))
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="ascii", newline="\n")
@@ -1110,6 +1246,7 @@ def main():
     block_c04()
     block_c05()
     block_summary()
+    block_corrections()
 
 
 if __name__ == "__main__":

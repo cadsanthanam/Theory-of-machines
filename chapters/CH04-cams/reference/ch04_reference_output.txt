@@ -384,3 +384,38 @@ Largest disagreement between method A and method B, per quantity (relative to it
   3.08e-16  C04 roller-centre radius (cosine rule vs coordinates)
   1.73e-16  C05 nose radius of the pitch curve (hand formula vs general curvature)
   overall largest: 1.21e-06
+====================================================================================================
+Added for plan draft 1.1: values that correct or complete the blocks above (the lines above are unchanged)
+  smallest convex pitch radius, each smooth piece searched to its ends (base 30, roller 10, in line):
+    law     same law on both strokes (chapter angles)    that law on the 60 deg return (rise SHM)
+    SHM       36.0000 mm at 180.000 deg                        24.0000 mm at 180.000 deg
+    PAR       32.6064 mm at 225.000 deg                        27.0242 mm at 194.958 deg
+    CYC       31.6108 mm at 203.798 deg                        21.2104 mm at 193.974 deg
+    P345      32.9783 mm at 200.545 deg                        22.1372 mm at 191.948 deg
+  C05-P1 completed as a whole turn: cycloidal rise 25 mm in 100 deg, dwell 40, cycloidal return in 120, dwell 100
+    base 28.0000 mm, roller 9: rise 30.726 deg at 44.79 deg, return 26.350 deg at 206.25 deg
+    base 29.3850 mm, roller 9: rise 30.000 deg at 44.94 deg, return 25.693 deg at 206.07 deg
+  design brief, rounded answers:
+    base 32.9150 mm: largest return pressure angle 30.0000 deg
+    base 33.0000 mm: largest return pressure angle 29.9587 deg
+    return in 33 deg: smallest convex pitch radius 10.0693 mm, leaving 0.0693 mm for the profile
+  plot ranges over the whole turn at 200 rev/min, lift 20 mm; the rise law changes, the return stays SHM:
+    rise law   largest |v| m/s   largest |a| m/s2   largest finite |j| m/s3
+    UV                  0.4189            17.5460                    734.96
+    SHM                 0.4189            17.5460                    734.96
+    PAR                 0.4189            17.5460                    734.96
+    CYC                 0.4189            17.5460                    789.57
+  preset swinging follower with a larger swing, cam counter-clockwise:
+    swing 15 deg: largest on the rise 12.556 deg at 41.00 deg; on the top dwell 12.537 deg
+    swing 20 deg: largest on the rise 16.059 deg at 120.00 deg; on the top dwell 16.059 deg
+    swing 25 deg: largest on the rise 19.402 deg at 120.00 deg; on the top dwell 19.402 deg
+  swinging follower, one formula for both directions of turning (d = +1 counter-clockwise, -1 clockwise):
+    phi = atan2(L - c cos(psi) - d L lambda', c sin(psi))
+    counter-clockwise  rise 12.556 deg, return 27.359 deg
+    clockwise          rise 22.867 deg, return 17.729 deg
+  C01 disc cam: gap between the pitch circle and the disc along a line from the turning centre, 10.0000 to 10.2600 mm
+  largest disagreement between method A and method B for the values of this block:
+    6.02e-06  draft 1.1: smallest convex pitch radius (closed form vs circle through three points)
+    9.48e-11  draft 1.1: largest pressure angle (formula vs numeric normal of the pitch curve), rad
+    1.91e-06  draft 1.1: largest v, a, j over a stroke (closed-form peak vs central differences)
+    5.05e-11  draft 1.1: swinging pressure angle (vector formula vs numeric normal), rad
