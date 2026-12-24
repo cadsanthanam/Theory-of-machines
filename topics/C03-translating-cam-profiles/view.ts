@@ -220,3 +220,67 @@ export function read(texts: Texts, choices: Pick<Settings, 'tip' | 'riseLaw' | '
   const checked = validate(inputOf(settings));
   return checked.ok ? { settings, errors, message: '' } : { settings: null, errors, message: checked.diagnostics[0]!.message };
 }
+
+// What the drawing needs beyond the curves.
+/** The direction of the cam’s push at the touching point, in the fixed axes (x right, y up). A positive pressure angle leans left. */
+export function pushDirection(s: Settings, thetaDeg: number): Point {
+  const phi = pointAt(s, thetaDeg).pressureAngle;
+  return [-Math.sin(phi), Math.cos(phi)];
+}
+/** The follower at one cam angle, in the fixed axes: its trace point, and for a flat face the point where the cam touches it. */
+export function followerAt(s: Settings, thetaDeg: number): { readonly trace: Point; readonly contact: Point } {
+  const p = pointAt(s, thetaDeg);
+  const trace = toPoint(p.tracePoint);
+  return { trace, contact: ground(toPoint(p.profilePoint), thetaDeg) };
+}
+/** How far the flat face reaches to each side of the follower’s line, in millimetres, with a little margin. */
+export function faceReach(s: Settings): { readonly left: number; readonly right: number } {
+  if (s.tip !== 'flat-face') return { left: 0, right: 0 };
+  const face = solutionOf(s).data.flatFace!;
+  return { left: Math.abs(mm(face.furthestLeft.offset)) + 3, right: Math.abs(mm(face.furthestRight.offset)) + 3 };
+}
+/** The pressure angle in degrees against the cam angle, with null where it jumps. */
+export function pressurePoints(s: Settings, stepDeg = 1): readonly (Point | null)[] {
+  const cam = camOf(s), joins = cam.joins.map((j) => j / DEG), out: (Point | null)[] = [];
+  joins.forEach((from, i) => {
+    const to = i + 1 === joins.length ? 360 : joins[i + 1]!;
+    const angle = (deg: number, side: 'before' | 'after') => cam.at(wrapDeg(deg) * DEG, side).pressureAngle / DEG;
+    const piece: Point[] = [[from, angle(from, 'after')]];
+    for (let a = Math.floor(from / stepDeg + 1e-9) * stepDeg + stepDeg; a < to - 1e-6; a += stepDeg) piece.push([a, angle(a, 'after')]);
+    piece.push([to, angle(to, 'before')]);
+    const last = out.at(-1);
+    if (last && Math.abs(last[1] - piece[0]![1]) > 1e-6) out.push(null);
+    out.push(...piece);
+  });
+  return out;
+}
+/** The plot’s range for the pressure angle: fixed for the three follower lines of the preset, else the next ten degrees above the largest size. */
+export function pressureRange(s: Settings): number {
+  const largest = Math.max(0, ...pressurePoints(s, 2).flatMap((p) => (p ? [Math.abs(p[1])] : [])));
+  return largest <= 40 ? 40 : Math.ceil(largest / 10) * 10;
+}
+/** A smooth closed curve through points taken in order round the centre, for the learner’s own pitch curve. */
+export function throughPoints(points: readonly Point[], perSpan = 8): readonly Point[] {
+  const n = points.length;
+  if (n < 3) return points;
+  const out: Point[] = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
+    for (let k = 0; k < perSpan; k++) {
+      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
+      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
+      out.push([at(0), at(1)]);
+    }
+  }
+  out.push(out[0]!);
+  return out;
+}
+/** A point given by its distance from the centre and its direction clockwise from the start line, in millimetres. */
+export const fromPolar = (distanceMm: number, directionDeg: number): Point => [distanceMm * Math.sin(directionDeg * DEG), distanceMm * Math.cos(directionDeg * DEG)];
+/** What the drawing shows, in words. */
+export function drawingText(s: Settings, thetaDeg: number): string {
+  const p = pointAt(s, thetaDeg);
+  const tip = TIP_CHOICES.find((c) => c.tip === s.tip)!.label.toLowerCase();
+  return `A cam with a ${tip} follower, the cam turned ${plain(thetaDeg, 1)}°. Base circle ${s.baseMm} mm, follower line ${s.offsetMm ? lineText(s.offsetMm) : 'through the centre'}. The follower has risen ${fig(mm(p.s), 2)} mm of ${s.liftMm} mm.`;
+}
+
