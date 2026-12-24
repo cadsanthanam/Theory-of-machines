@@ -2,6 +2,22 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: started
+
+After the entry below was pushed, the owner said on 24 December 2026: "now start the runtime implementation for these topics" (C01–C05, F01–F08, V01–V05, D01–D12). This run reads that as scope approval for draft-labelled, preview-only builds of those 30 topics, of the kind allowed for M02 to M06 on 16 December. It lifts `AGENTS.md` rule 4 for preview builds only. It approves no content, source or right, qualifies no topic and permits no production release; the owner should confirm or narrow this reading, including whether these topics may join the preview's review list.
+
+| Item | State |
+|---|---|
+| Baseline | `integration/wave1-2026-12-22` at `3493403`; master `SSOT.md` as on that commit |
+| Wave 1, in progress | The science of each topic as a pure `model.ts`, written from section 2 of its specification and tested against every case of its `draft/fixtures.json`. Six sessions, one topic at a time, on local branches `claude/runtime-*`. No manifest, screen or registry entry yet |
+| Wave 2, not started | Manifest, run adapter, Experiment, the six sections from the manuscripts, unit and browser tests, one pilot topic first |
+| Registry | Unchanged: preview 22 draft topics, production 0 |
+| Remote | Nothing of this work is pushed |
+
+Every gate stays as the entry below records it: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED, owner decisions undecided.
+
+**Next permissible action:** finish and merge wave 1 topic by topic with its checks recorded here; then the pilot of wave 2.
+
 ## 24 December 2026 · Lesson manuscripts for Chapters 4 to 7 (Phase B drafts)
 
 On 24 December 2026 the owner asked for the 22 December documents-only work to be finished and pushed. This run read that as the go-ahead to draft Phase B of [PARALLEL_AUTHORING.md](PARALLEL_AUTHORING.md) for the 30 topics C01–C05, F01–F08, V01–V05 and D01–D12. That protocol asks for the scope of each topic specification to be accepted before Phase B; no topic's scope was accepted one by one, so the owner should confirm or withdraw that reading. The run lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and no runtime code, `topic.ts`, registry entry or test was added.
