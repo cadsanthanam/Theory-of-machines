@@ -1245,3 +1245,9 @@ if __name__ == "__main__":
         X1, X2, _ = tdof_forced_cramer((20.0, 4.0, 8000.0 + k2, -k2, k2), 40.0, 20.0)
         P("    k2=%4.0f N/m: X1=%+.4f mm  X2=%+.4f mm  spring force on the machine %+.4f N"
           % (k2, nz(X1 * MM), X2 * MM, k2 * (X2 - X1)))
+
+    P("-- V02 short form read the other way (plan draft 1.2): zeta ~ delta/(2 pi) is high")
+    for z in (0.05, 0.1, 0.2, 0.3):
+        d = 2.0 * math.pi * z / math.sqrt(1.0 - z * z)
+        P("    z=%.2f: delta/(2 pi)=%.6f, high by %.3f %% (delta=2 pi z is low by %.3f %%)"
+          % (z, d / (2.0 * math.pi), 100.0 * (d / (2.0 * math.pi) / z - 1.0), 100.0 * (1.0 - 2.0 * math.pi * z / d)))

@@ -412,3 +412,8 @@ PLAN CORRECTIONS (plan draft 1.1): values behind the corrected statements
     k2=1000 N/m: X1=+15.0000 mm  X2=-25.0000 mm  spring force on the machine -40.0000 N
     k2=1600 N/m: X1=+0.0000 mm  X2=-25.0000 mm  spring force on the machine -40.0000 N
     k2=2200 N/m: X1=-6.8182 mm  X2=-25.0000 mm  spring force on the machine -40.0000 N
+-- V02 short form read the other way (plan draft 1.2): zeta ~ delta/(2 pi) is high
+    z=0.05: delta/(2 pi)=0.050063, high by 0.125 % (delta=2 pi z is low by 0.125 %)
+    z=0.10: delta/(2 pi)=0.100504, high by 0.504 % (delta=2 pi z is low by 0.501 %)
+    z=0.20: delta/(2 pi)=0.204124, high by 2.062 % (delta=2 pi z is low by 2.020 %)
+    z=0.30: delta/(2 pi)=0.314485, high by 4.828 % (delta=2 pi z is low by 4.606 %)
