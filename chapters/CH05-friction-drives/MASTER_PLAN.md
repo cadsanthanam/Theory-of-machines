@@ -1,8 +1,8 @@
 # Friction and drives: chapter master plan (F01 to F08)
 
-Draft 1.1 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
+Draft 1.2 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
 
-**Change log.** Draft 1.0, 22 December 2026: first draft. Draft 1.1, 24 December 2026: corrected from the findings of the topic specifications F01 to F08, one row per finding in appendix C; values appended to the reference output; no owner decision taken and no gate changed. The findings were read from `claude/phase-b-friction` at `abe009b` (F01 to F06) and `claude/phase-b-balancing` at `e504a1d` (F07 and F08).
+**Change log.** Draft 1.0, 22 December 2026: first draft. Draft 1.1, 24 December 2026: corrected from the findings of the topic specifications F01 to F08, one row per finding in appendix C; values appended to the reference output; no owner decision taken and no gate changed. The findings were read from `claude/phase-b-friction` at `abe009b` (F01 to F06) and `claude/phase-b-balancing` at `e504a1d` (F07 and F08). Draft 1.2, 24 December 2026: compared with the eight specifications after their independent audits (`claude/phase-b-friction` at `d7851c6`, `claude/phase-b-balancing` at `29300b2`). Where the plan said otherwise, it now follows them: the quoted learner sentences and questions of sections 1 and 6, the conditions on the F04 powers, the F04 slip heat, the F06 powers at other speeds and the F07 reversal, the F05 rim and middle-line speeds, the F02 and F08 driving questions, the F03 percentage, the estimated effort and the owner of P = M ω. Two values are appended to the reference output. No owner decision is taken and no gate changes.
 
 This document plans the Friction and drives family topic by topic: what each topic teaches, what the learner does in the Experiment, which numbers appear, how each number was checked, and the order of the document work. It changes no SSOT, gate, approval, queue or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: commit `2f8ea5d` on the local branch `integration/wave1-2026-12-22` (local `development` plus the unreviewed wave-one fixes of 22 December 2026; not pushed).
 
@@ -39,7 +39,7 @@ This document plans the Friction and drives family topic by topic: what each top
 | ID | Title `[Repo]` | The learner's question `[New]` | Device in the Experiment `[New]` | The one idea | The wrong idea it removes `[Memory]` |
 |---|---|---|---|---|---|
 | F01 | Friction and inclined plane | A crate sits on a loading ramp. Will it stay, and how hard must you push to move it up? | A crate on a ramp | Friction is only as large as it needs to be, up to μN | "The friction force is always μN" |
-| F02 | Power screws and screw jack | You stop turning the jack handle. Why does the car not come back down, and what does that safety cost? | A screw jack | A thread is a ramp wrapped round a cylinder; it holds the load when the ramp is flatter than the friction angle | "A good screw should be efficient and also hold its load" |
+| F02 | Power screws and screw jack | You stop turning the handle of a screw jack that is holding up a beam. Why does the load not come back down, and what does that cost? | A screw jack | A thread is a ramp wrapped round a cylinder; it holds the load when the ramp is flatter than the friction angle | "A good screw should be efficient and also hold its load" |
 | F03 | Pivot and collar bearings | A shaft presses on a ring and turns. Why do two engineers get two friction torques from the same dimensions? | A thrust collar | Torque = μ × load × friction radius, and the friction radius depends on the pressure assumption | "There is one correct radius, the mean radius" |
 | F04 | Friction clutches | The engine is spinning and the car is still. How much torque can the clutch carry, and where does the energy go while it slips? | A single-plate clutch, then a cone | Every pair of rubbing faces carries the full axial force | "More plates share the spring force between them" |
 | F05 | Belt geometry and speed ratio | Two shafts are 1.2 m apart. How long a belt do you order, how fast does the second shaft turn, and which way? | Two pulleys, open and crossed | Belt length and wrap follow from two tangent lines | "The belt length is two centre distances plus half of each rim" |
@@ -62,7 +62,7 @@ Display numbers for the topics are not assigned in this draft; they follow FD-1.
 
 ## 2. What exists today, and what is missing
 
-This section describes the repository at the baseline. Since then the eight topics have draft specifications at revision 0.3 on the branches named in the change log; appendix C says what they changed here.
+This section describes the repository at the baseline. Since then the eight topics have draft specifications (F01 to F06 at revision 0.3, F07 and F08 at revision 0.4) on the branches named in the change log; appendix C says what they changed here.
 
 ### 2.1 Audit of the repository `[Repo]`
 
@@ -297,7 +297,7 @@ A fourth outcome is not a friction state: **contact lost**, when balance would n
 
 Downstream, the D11 starter proposes F01 as a prerequisite. The graph of these proposals is acyclic.
 
-P = M ω is general mechanics. F03 and F04 do not claim it, and F07 states the heat rate as its own item for now. Whether one topic should own it is for consolidation (FW-11).
+P = M ω is general mechanics. F03, F04 and F07 do not claim it; F07 applies it to its own torques. Whether one topic should own it is for consolidation (FW-11).
 
 **FM2. Closed form in the application.** Every quantity of section 6 has a closed form. The integrations, searches, time stepping and element sums of the reference script exist to check those forms; none would run in the application. The two extremes a learner looks for have closed forms too, the least pull at θ = φ and the most power at √(T_max/(3m)), so no search runs for them; the hold mark keeps the extreme the learner has reached. One quantity added by the F05 specification has no closed form, the centre distance for a given belt length, and needs a bounded bisection (FD-15).
 
@@ -317,7 +317,7 @@ P = M ω is general mechanics. F03 and F04 do not claim it, and F07 states the h
 | Solid face with uniform wear | `valid`; the centre pressure alone is reported `singular`, since master S2 has no "not defined" value | Torque shown; pressure curve leaves its scale (FP4) |
 | Push aimed so steeply into the surface (θ at or below φ − 90°) that pressing harder adds more friction than push | `singular` | "No push in this direction can start it. Pushing harder only presses it down harder." |
 
-**FM4. Rounding in learner text** `[New]`. Forces in N to one decimal below 1000 N and to the whole newton from 1000 N. Torques in N·m to two decimals below 100 N·m and to one decimal from 100 N·m. Power in W to the whole watt below 1000 W and in kW to two decimals from 1000 W. Pressure in MPa to three decimals. Angles to one decimal of a degree in sentences and two decimals in tables. Sizes in mm to one decimal (two in tables where a comparison needs it); belt and chain lengths in m to three decimals. Shaft speeds in rev/min to one decimal; belt speed in m/s to two decimals; chain speed in m/s to three decimals. Tension ratios to three decimals; efficiencies in percent to one decimal; a speed ripple in percent to two decimals. Energy in J to the whole joule, except where a ratio of two shown energies sits beside a percentage (F02), when it is to 0.1 J: from whole joules the preset's 31.7 % would read as 31.8 %. Friction coefficients and effective coefficients to three decimals; percentage errors and slip to 0.1; the unrounded number of belts and a speed ratio to three decimals; a difference of two lengths in mm to two decimals, and parts that a learner adds likewise; times to 0.001 s and angular speeds to 0.1 rad/s; accelerations and speeds of a sliding body to two decimals; a count of pitches to two decimals; a rise and fall below 10 mm to 0.01 mm; a ripple rate to 0.1 per second; a chain length that is a whole number of pitches to 0.1 mm, exactly. Every displayed number would be formatted from the model's value at display time; no sentence would contain a typed-in result.
+**FM4. Rounding in learner text** `[New]`. Forces in N to one decimal below 1000 N and to the whole newton from 1000 N. Torques in N·m to two decimals below 100 N·m and to one decimal from 100 N·m. Power in W to the whole watt below 1000 W and in kW to two decimals from 1000 W. Pressure in MPa to three decimals. Angles to one decimal of a degree in sentences and two decimals in tables. Sizes in mm to one decimal (two in tables where a comparison needs it); belt and chain lengths in m to three decimals. Shaft speeds in rev/min to one decimal; belt speed in m/s to two decimals; chain speed in m/s to three decimals. Tension ratios to three decimals; efficiencies in percent to one decimal; a speed ripple in percent to two decimals. Energy in J to the whole joule, except where a ratio of two shown energies sits beside a percentage (F02), when it is to 0.1 J: from whole joules the preset's 31.7 % would read as 31.8 %. Friction coefficients and effective coefficients to three decimals; percentage errors and slip to 0.1; the percentage by which one bearing torque exceeds the other, where a learner calculates it, to two decimals (F03); the unrounded number of belts and a speed ratio to three decimals; a difference of two lengths in mm to two decimals, and parts that a learner adds likewise; times to 0.001 s and angular speeds to 0.1 rad/s; accelerations and speeds of a sliding body to two decimals; a count of pitches to two decimals; a rise and fall below 10 mm to 0.01 mm; a ripple rate to 0.1 per second; a chain length that is a whole number of pitches to 0.1 mm, exactly. Every displayed number would be formatted from the model's value at display time; no sentence would contain a typed-in result.
 
 ### 4.9 Force arrows and the entry screen
 
@@ -355,7 +355,7 @@ Common to all eight:
 - **Solved problems.** W is worked in full in the lesson; P is practice with hints and a check. Each worked case is solved by two routes where two exist.
 - **Case labels.** W1, P1 and so on are this plan's own labels. The topic specifications number problems as master L4 requires (F01-P001) and map the two in their section 3.4. Where a specification added a case so that a method has practice (master L2), its numbers live there and in its reference output, not here.
 - **Assessment size.** Two unseen items per objective, free retry, feedback per item. The items are **not written in this plan**; they are written with each topic SSOT (section 8) from new parameter sets run through the reference script.
-- **Difficulty and time.** Not estimated. No measured figure exists.
+- **Difficulty and time.** This plan estimates neither, and no measured figure exists. The F07 and F08 specifications show "About 45 minutes (an estimate)" `[New]`; F01 to F06 show none. One rule for the family is for the owner.
 
 ---
 
@@ -405,7 +405,7 @@ Common to all eight:
 |---|---|---|---|---|---|
 | 1 | Tilt the ramp | "Raise the end of the ramp and watch the friction arrow." | Ramp end; Reset this | "Up to 16.7° friction grows only as much as it must. Beyond that it has reached its limit and the crate slides." | N, friction needed and limit as a table; tan φ = μ |
 | 2 | Push it up | "Push along the ramp, a little harder each time." | Push arrow; steps of 10 N | "Friction first helps you hold the crate, then turns round and resists you. The crate starts up at 244.8 N." | The two equations; the three states |
-| 3 | Find the easiest pull | "Swing the rope and find the direction that needs the least force." | Rope direction; at each direction the model sets the pull to its starting value, so the crate is about to move up; a hold mark keeps the least found | "The least pull is 234.5 N, with the rope 16.7° above the ramp. That angle is the friction angle." | F = W sin(α + φ)/cos(θ − φ); the horizontal case |
+| 3 | Find the easiest pull | "Swing the rope and find the direction that needs the least force." | Rope direction; at each direction the model sets the pull to its starting value, so the crate is about to move up; a hold mark keeps the least found | "The least pull is 234.5 N, with the rope 16.7° above the ramp, between the 16° and 17° steps. That angle is the friction angle." | F = W sin(α + φ)/cos(θ − φ); the horizontal case |
 
 A released slide ends after a stated length of ramp, an input of the topic specification. F01-W2 uses a second crate, so it has no Experiment link unless FD-2 allows a second preset.
 
@@ -436,7 +436,7 @@ A released slide ends after a stated length of ramp, an input of the topic speci
 | LO2 | Calculate the torque to raise and to lower a load on a square thread, with and without collar friction |
 | LO3 | Decide whether a screw holds its load, and calculate its efficiency |
 
-**3. Driving question and application.** "You stop turning the handle of a car jack. Why does the car not come back down, and what does that safety cost in effort?" Application: the screw jack; the same reasoning covers a vice and a press screw.
+**3. Driving question and application.** "You stop turning the handle of a screw jack that is holding up a beam. Why does the load not come back down, and what does that cost you in effort?" Application: the screw jack; the same reasoning covers a vice and a press screw.
 
 **4. Wrong ideas addressed `[Memory]`.** (a) Pitch and lead are the same thing. (b) Lowering a load needs no torque. (c) A screw can be both highly efficient and self-holding. (d) Collar friction is small enough to leave out. (e) A coarser thread is always harder to turn and so always safer.
 
@@ -463,8 +463,8 @@ For μ = 0.15 the best possible thread efficiency is 74.2 %, at a lead angle of 
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Unwrap the thread | "Press Unwrap and watch one turn of the thread." | Action button Unwrap | "One turn of the thread is a ramp that rises 6 mm over a base of 84.8 mm: a slope of 4.0°." | tan λ = L/(π d_m); pitch and lead |
-| 2 | Raise and lower | "Turn the handle to raise the load, then to lower it." | Handle; Play | "Raising needs 24.10 N·m at the thread. Lowering still needs 8.47 N·m, because friction holds the load." | The force arrows on the ramp for both directions; the collar's share; the handle force as a number only, being tens of newtons beside kilonewtons (FA1) |
+| 1 | Unwrap the thread | "Press Unwrap and watch one turn of the thread." | Action button Unwrap | "One turn of the thread is a ramp that rises 6 mm over a run of 84.8 mm: a slope of 4.0°." | tan λ = L/(π d_m); pitch and lead |
+| 2 | Raise and lower | "Turn the handle to raise the load, then turn it the other way to lower it." | Handle; Play | "Raising needs 24.10 N·m at the thread. Lowering still needs 8.47 N·m, because friction holds the load." | The force arrows on the ramp for both directions; the collar's share; the handle force as a number only, being tens of newtons beside kilonewtons (FA1) |
 | 3 | Will it run back? | "Choose one, two or three starts and let go of the handle." | Three choices; action button Let go | "With three starts the slope (12.0°) is steeper than the friction angle (8.5°). The thread no longer holds the load by itself." | Efficiency against lead angle, with the holding edge marked; the collar note above. The screen says only whether the load stays or runs down; the descent is not animated, since the model has no inertia |
 
 **8. Solved problems (new numbers).**
@@ -526,8 +526,8 @@ Uniform pressure gives 3.7 % more torque than uniform wear for the collar, 33.3 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
 | 1 | See the pressure | "Switch between new faces and run-in faces." | Two choices: Uniform pressure, Uniform wear | "New faces press evenly. Run-in faces press hardest at the inner edge, twice as hard there as at the outer edge." | The pressure strip with values; p r = constant, so in general r_o/r_i times as hard |
-| 2 | Where does the torque come from? | "Slide the thin ring from the inner edge to the outer edge." | A thin ring that the learner moves | "Of two rings of the same width, the outer one gives more torque: at least as much force on a longer arm. All the rings together act at the friction radius." | The ring's share of load and torque per millimetre of radius; the two friction radii, 46.67 and 45.00 mm |
-| 3 | Change the hole | "Make the hole larger, then close it." | Inner radius | "As the ring narrows, the two answers meet. With no hole they are a third apart." | The table above; the centre pressure note (FP4) |
+| 2 | Where does the torque come from? | "Slide the thin ring from the inner edge to the outer edge." | A thin ring that the learner moves | "A ring near the outside gives more torque: it has a longer arm, and under uniform pressure more area. All the rings together act at the friction radius." | The ring's share of load and torque per millimetre of radius; the two friction radii, 46.67 and 45.00 mm |
+| 3 | Change the hole | "Make the hole larger, then close it." | Inner radius | "As the ring narrows, the two answers meet. With no hole, uniform pressure gives a third more torque than uniform wear." | The table above; the centre pressure note (FP4) |
 
 **8. Solved problems (new numbers).**
 
@@ -536,7 +536,7 @@ Uniform pressure gives 3.7 % more torque than uniform wear for the collar, 33.3 
 | F03-W1 | The preset collar | Uniform pressure 28.00 N·m, 704 W. Uniform wear 27.00 N·m, 679 W |
 | F03-W2 | Solid flat pivot under a 100 mm shaft: W 20 kN, μ 0.06, 150 rev/min | Uniform pressure: friction radius 33.33 mm, 40.00 N·m, 628 W, 2.546 MPa. Uniform wear: 25.00 mm, 30.00 N·m, 471 W |
 | F03-P1 | W 30 kN, radii 40 and 70 mm, μ 0.04, 120 rev/min; the pressure is not to exceed 0.4 MPa (uniform pressure) | One collar has 10 367 mm² and may take 4147 N, so 7.23 collars are needed: use 8, at 0.362 MPa. Torque 67.64 N·m and 850 W (uniform pressure), 66.00 N·m and 829 W (uniform wear), the same for any number of collars |
-| F03-P2 | W 9 kN, radii 45 and 75 mm, μ 0.05, 300 rev/min | Uniform pressure: 61.25 mm, 27.56 N·m, 866 W. Uniform wear: 60.00 mm, 27.00 N·m, 848 W. Uniform pressure is 2.1 % higher |
+| F03-P2 | W 9 kN, radii 45 and 75 mm, μ 0.05, 300 rev/min | Uniform pressure: 61.25 mm, 27.56 N·m, 866 W. Uniform wear: 60.00 mm, 27.00 N·m, 848 W. Uniform pressure gives 2.08 % more torque than uniform wear |
 
 **9. Assessment blueprint and recap.** LO1: match two pressure curves to the two names; say which face is new. LO2: torque and power for a new ring under a named assumption. LO3: without calculating, order three rings by how far apart the two answers are. Take-away (draft): "Friction torque is μ times the load times the friction radius. Say which assumption gave the radius."
 
@@ -567,7 +567,7 @@ Uniform pressure gives 3.7 % more torque than uniform wear for the collar, 33.3 
 - Against a demanded torque the clutch is disengaged, engaged without slip, on the point of slipping or slipping (the F04 specification's four names).
 - Pressure limit under uniform wear: the greatest pressure is at the inner edge, so W = 2π p_max r_i (r_o − r_i), and M = n_p μ π p_max r_i (r_o² − r_i²). Sizing is worked under uniform wear only; the uniform-pressure form is for faculty (FF-6).
 - Cone clutch of half-angle β, engaged: the faces press with a total normal force W/sin β, so M = μ W R_f / sin β, with the cone's end radii in R_f. The face width is (r_o − r_i)/sin β. The force needed to push the cone in, and whether it releases by itself, are not modelled (O-08, FF-14).
-- Slip with a constant friction torque M between a rotor of inertia I₁ at ω₁ and one of inertia I₂ at ω₂, with no other torque: they meet at ω_c = (I₁ω₁ + I₂ω₂)/(I₁ + I₂) after t = I₁I₂(ω₁ − ω₂)/((I₁ + I₂)M), and the heat is ½ (I₁I₂/(I₁ + I₂))(ω₁ − ω₂)². If an engine holds the driving side at ω₁ while a load of inertia I₂ starts from rest, the heat equals the energy given to the load, ½ I₂ω₁²: half the work put in. The driving side is not slower than the driven side; equal speeds need no slip, and with no friction torque the two never meet.
+- Slip with a constant friction torque M between a rotor of inertia I₁ at ω₁ and one of inertia I₂ at ω₂, with no other torque: they meet at ω_c = (I₁ω₁ + I₂ω₂)/(I₁ + I₂) after t = I₁I₂(ω₁ − ω₂)/((I₁ + I₂)M), and the heat is ½ (I₁I₂/(I₁ + I₂))(ω₁ − ω₂)². If an engine holds the driving side at ω₁ while a load of inertia I₂ starts from rest and nothing else resists it, the heat equals the energy given to the load, ½ I₂ω₁²: half the work put in. The driving side is not slower than the driven side; equal speeds need no slip, and with no friction torque the two never meet.
 - Checked `[Derived]`: plate and cone torques against integration over the faces (3.2 × 10⁻¹⁴, 1.2 × 10⁻¹⁴); the sizing radius by bisection against the cube root (no difference); slip time, common speed and heat by time stepping against the closed forms and against the kinetic energy lost (at most 3.7 × 10⁻¹²).
 
 **6. Preset and reference numbers.** Single-plate clutch `[New]`: two pairs of rubbing faces, radii 80 and 120 mm, spring force W = 3.2 kN, μ = 0.30.
@@ -577,30 +577,30 @@ Uniform pressure gives 3.7 % more torque than uniform wear for the collar, 33.3 
 | Friction radius (mm) | 100.00 | 101.33 |
 | Torque it can carry (N·m) | 192.0 | 194.6 |
 | Pressure (MPa) | 0.159 at the inner edge, 0.106 at the outer | 0.127 everywhere |
-| Power at 2400 rev/min (kW) | 48.25 | 48.90 |
+| Most power it can pass at 2400 rev/min (kW) | 48.25 | 48.90 |
 
-One pair of faces alone would carry 96.00 N·m; doubling the spring force gives 384.0 N·m (both by uniform wear). Slip case `[New]`: a 0.5 kg·m² rotor at 150 rad/s is joined to a 1.5 kg·m² rotor at rest by a friction torque of 120 N·m, which is what the preset faces carry when pushed with 2000 N instead of 3.2 kN (a slipping clutch passes what it can carry). They meet at 37.5 rad/s after 0.469 s. The kinetic energy falls from 5625 J to 1406 J; 4219 J, 75.0 % of the starting energy, becomes heat. If an engine holds the first rotor at 150 rad/s instead, the slip lasts 1.875 s, the engine puts in 33 750 J, the second rotor gains 16 875 J and 16 875 J becomes heat.
+One pair of faces alone would carry 96.00 N·m; doubling the spring force gives 384.0 N·m (both by uniform wear). Slip case `[New]`: a 0.5 kg·m² rotor at 150 rad/s is joined to a 1.5 kg·m² rotor at rest by a friction torque of 120 N·m, which is what the preset faces carry when held engaged by 2000 N instead of 3.2 kN, under uniform wear (a slipping clutch passes what it can carry). They meet at 37.5 rad/s after 0.469 s. The kinetic energy falls from 5625 J to 1406 J; 4219 J, 75.0 % of the starting energy, becomes heat. If an engine holds the first rotor at 150 rad/s instead, the slip lasts 1.875 s, the engine puts in 33 750 J, the second rotor gains 16 875 J and 16 875 J becomes heat.
 
 **7. Experiment.** Entry: a side view of the plate between the flywheel and the pressure plate, springs drawn, nothing turning, no numbers.
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Count the rubbing pairs | "Add a plate and count the pairs of faces that rub." | Add plate, Remove plate: one pair at a time, from (1, 1) to (4, 3) discs, as the F04 specification lists | "Each pair of rubbing faces carries the full spring force. Two pairs: 192.0 N·m." | M = n_p μ W R_f; the force path through the pack |
-| 2 | Flat or cone | "Make the faces steeper and watch the normal force." | Half-angle β, from 90° (flat) down to 10° | "A cone presses its faces together harder than the push that closes it. At 12.5° the gain is 4.62." | W/sin β; the comparison in F04-P2; β and the friction angle side by side, with no claim about whether the cone lets go (FF-14) |
-| 3 | Let the clutch slip | "Press Play and watch the two speeds meet." | Play; the preset faces pushed with 2000 N, so they carry 120.0 N·m | "The speeds meet at 37.5 rad/s after 0.47 s. Three quarters of the starting energy became heat." | The two speed lines; the energy bar; the held-engine case |
+| 1 | Count the rubbing pairs | "Add a plate and count the pairs of faces that rub." | Add plate, Remove plate: one pair at a time, from (1, 1) to (4, 3) discs, as the F04 specification lists | "Each pair of rubbing faces carries the full spring force. Two pairs: 192.0 N·m (uniform wear)." | M = n_p μ W R_f; the force path through the pack |
+| 2 | Flat or cone | "Tilt the faces closer to the shaft (make β smaller) and watch the normal force." | Half-angle β, from 90° (flat) down to 10° | "A cone presses its faces together harder than the force along the shaft that holds it engaged. At 12.5° the gain is 4.62." | W/sin β; the comparison in F04-P2; β and the friction angle side by side, with no claim about whether the cone lets go (FF-14) |
+| 3 | Let the clutch slip | "Press Play and watch the two speeds meet." | Play; the preset faces held engaged by 2000 N, so they carry 120.0 N·m (uniform wear) | "The speeds meet at 37.5 rad/s after 0.469 s. Three quarters of the starting energy became heat." | The two speed lines; the energy bar; the held-engine case |
 
 **8. Solved problems (new numbers).**
 
 | ID | Given | Answers |
 |---|---|---|
-| F04-W1 | The preset plate clutch | Uniform wear 192.0 N·m, 48.25 kW at 2400 rev/min, greatest pressure 0.159 MPa. Uniform pressure 194.6 N·m |
+| F04-W1 | The preset plate clutch | Uniform wear 192.0 N·m, at most 48.25 kW at 2400 rev/min, greatest pressure 0.159 MPa. Uniform pressure 194.6 N·m |
 | F04-W2 | Size a clutch: 120 N·m, two pairs, μ 0.30, pressure limit 0.1 MPa (uniform wear), outer radius 1.5 times the inner | Inner radius 79.9 mm, outer 119.8 mm, axial force 2004 N. Rounded to 80 and 120 mm: 2011 N at the pressure limit, 120.6 N·m |
 | F04-W3 | The preset slip case | 37.5 rad/s, 0.469 s, heat 4219 J (75.0 %) |
 | F04-P1 | Multi-plate: three discs on one shaft and two on the other; radii 60 and 90 mm; μ 0.10; W 1.5 kN. Then: what axial force gives 60 N·m? | Four pairs. Uniform wear 45.00 N·m (inner-edge pressure 0.133 MPa); uniform pressure 45.60 N·m. For 60 N·m: 2000 N, inner-edge pressure 0.177 MPa |
 | F04-P2 | Cone clutch: half-angle 12.5°, mean radius 100 mm, face width 50 mm, μ 0.25, W 600 N | Radii 94.6 and 105.4 mm. Normal force 2772 N. Uniform wear 69.30 N·m; uniform pressure 69.37 N·m. A flat pair with the same W and mean radius (uniform wear): 15.00 N·m. Gain 4.62 |
 | F04-P3 | A 0.8 kg·m² rotor at 120 rad/s joined to a 2.4 kg·m² rotor at 30 rad/s, same direction, friction torque 90 N·m | 52.5 rad/s after 0.600 s; kinetic energy 6840 J to 4410 J; heat 2430 J |
 
-**9. Assessment blueprint and recap.** LO1: count pairs in a drawn pack; say what one spring force does to each pair. LO2: capacity of a new clutch; one sizing item. LO3: torque of a new cone; compare with a flat pair. LO4: meeting speed, slip time and heat for new rotors. Take-away (draft): "Every pair of rubbing faces in a clutch carries μ × W × the friction radius. While it slips, the missing energy is heat."
+**9. Assessment blueprint and recap.** LO1: count pairs in a drawn pack; say what one spring force does to each pair. LO2: capacity of a new clutch; one sizing item. LO3: torque of a new cone; compare with a flat pair. LO4: meeting speed, slip time and heat for new rotors. Take-away (draft): "A clutch carries n_p × μ × W × the friction radius. While it slips, the missing energy is heat."
 
 **10. Visualization policy, tests and open items.** `2d-only`: a section through the axis shows the faces, the force path and the cone angle; the slip is two speed lines against time. Tests: the tables and six cases as fixtures, starter check F04-F0; property tests (torque proportional to n_p and to W; cone torque tends to the flat value as β tends to 90°; heat plus final kinetic energy equals starting kinetic energy). Open: FF-6 (uniform wear as the default for a clutch); FF-14 (cone half-angle against the friction angle, 12.5° against 14.04° in F04-P2); FF-1 (centrifugal clutch); FF-3, FF-4, FF-5.
 
@@ -646,7 +646,7 @@ One pair of faces alone would carry 96.00 N·m; doubling the spring force gives 
 | Short formula falls short by | 0.02 mm | 0.74 mm |
 | Direction of the driven pulley | Same as the driver | Opposite |
 
-The crossed belt is 84.1 mm longer than the open one and wraps the small pulley 48.3° more. Driven speed: 360.0 rev/min for a thin belt with no slip; 365.3 with a 5 mm thick belt; 349.2 with 3 % slip; 354.4 with both. Belt speed 9.42 m/s.
+The crossed belt is 84.1 mm longer than the open one and wraps the small pulley 48.3° more. Driven speed: 360.0 rev/min for a thin belt with no slip; 365.3 with a 5 mm thick belt; 349.2 with 3 % slip; 354.4 with both. Rim speed of the driver 9.42 m/s (the belt speed if the belt were thin).
 
 Moving the shafts closer (open drive): at centres of 600 mm the small pulley's wrap is 151.0° and the belt 2.337 m; at 400 mm, 136.0° and 1.956 m (short formula 0.69 mm short); at 360 mm, 130.8° and 1.883 m. A crossed belt at 400 mm wraps 302.1°, is 2.233 m long, and the short formula is 26.9 mm short. Below 350 mm the pulleys would touch and the model gives no belt.
 
@@ -655,7 +655,7 @@ Moving the shafts closer (open drive): at centres of 600 mm the small pulley's w
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
 | 1 | Open or crossed | "Switch the belt between open and crossed, then press Play." | Two choices; Play | "Open: both pulleys turn the same way, and the small one is wrapped 165.6°. Crossed: they turn opposite ways, and both are wrapped 213.9°." | The angle γ and the two wrap formulas; speeds |
-| 2 | Measure the belt | "Press Unroll and read the belt against the ruler." | Action button Unroll: the two spans and two arcs are laid out in a line | "Two straight spans of 1.191 m and two arcs make 3.518 m of belt." | The exact formula term by term; the short formula and its error |
+| 2 | Measure the belt | "Press Unroll and read the belt against the ruler." | Action button Unroll: the two spans and two arcs are laid out in a line | "Two straight parts of 1.191 m and two curved parts make 3.518 m of belt." | The exact formula term by term; the short formula and its error |
 | 3 | Move the shafts closer | "Slide the large pulley toward the small one." | Centre distance | "The closer the shafts, the less the belt wraps the small pulley. At 400 mm it wraps only 136.0°." | The table of centre distances; the touching limit |
 
 **8. Solved problems (new numbers).**
@@ -664,7 +664,7 @@ Moving the shafts closer (open drive): at centres of 600 mm the small pulley's w
 |---|---|---|
 | F05-W1 | The preset, open | γ 7.18°; wraps 165.6° and 194.4°; length 3.518 m; 360.0 rev/min, same direction; 354.4 rev/min with a 5 mm belt and 3 % slip |
 | F05-W2 | The preset, crossed | γ 16.96°; wrap 213.9° on both; length 3.602 m, 84.1 mm more than open; opposite direction |
-| F05-P1 | Open; pulleys 150 and 450 mm; centres 900 mm; driver at 1440 rev/min; belt 6 mm thick; 2 % slip | γ 9.59°; wraps 160.8° and 199.2°; length 2.768 m. Speed 480.0 rev/min thin and no slip; 492.6 with thickness; 470.4 with slip; 482.8 with both. Belt speed 11.31 m/s |
+| F05-P1 | Open; pulleys 150 and 450 mm; centres 900 mm; driver at 1440 rev/min; belt 6 mm thick; 2 % slip | γ 9.59°; wraps 160.8° and 199.2°; length 2.768 m. Speed 480.0 rev/min thin and no slip; 492.6 with thickness; 470.4 with slip; 482.8 with both. Rim speed of the driver 11.31 m/s; the middle line of the 6 mm belt moves at 11.76 m/s |
 | F05-P2 | Crossed; pulleys 300 and 600 mm; centres 1.5 m; driver at 240 rev/min; belt 8 mm thick; 4 % slip. Compare with an open belt on the same pulleys | γ 17.46°; wrap 214.9°; length 4.550 m; opposite direction. Open: wraps 168.5° and 191.5°, 4.429 m. Speed 120.0 rev/min ideal; 121.6 with thickness; 115.2 with slip; 116.7 with both |
 
 **9. Assessment blueprint and recap.** LO1: driven speed and direction for a new drive, one item with thickness and slip. LO2: wrap on the small pulley, open and crossed. LO3: exact length; one item asks whether the short formula is good enough at a short centre distance. Take-away (draft): "Two tangent lines fix the belt: its length, its wrap and its direction. The small pulley of an open drive has the least wrap."
@@ -718,15 +718,17 @@ Moving the shafts closer (open drive): at centres of 600 mm the small pulley's w
 
 The whole tensions at the limit, 900.0 N and 396.1 N, stand in the ratio 2.272; the 2.380 is the ratio of the gripping tensions. The belt speed is F05's thin-belt one; taken on the centre line of the 5 mm belt it would be a little higher, and so would the centrifugal tension and the power (FF-4).
 
+The powers at other speeds, the most power included, are with the tight side kept at 900 N at every speed, which means setting the initial tension again: 648.1 N at 9.42 m/s and 726.0 N at 29.28 m/s.
+
 This answers the driving question: a 3 kW load runs without slip on the belt at 648.1 N of initial tension, and slips on the same belt slackened to 400 N.
 
 **7. Experiment.** Entry: the small pulley with the belt wrapped on it, tight and slack spans labelled, no numbers. Justified value on entry (FA4): none.
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Follow the tension round the pulley | "Move the marker along the belt from the slack side to the tight side." | A marker on the wrapped belt | "Each bit of wrap adds grip. Over 165.6° the gripping tension can grow 2.38 times, and no more." | The short belt piece and its three forces; e^(μθ); V-belt on request |
-| 2 | Load the belt | "Raise the load until the belt slips. Then slacken the belt and try again." | Load; initial tension (two settings: 648 N and 400 N) | "At 648 N of initial tension the belt slips at 4.75 kW. Slackened to 400 N it slips at 2.84 kW." | Tight and slack tensions as the load rises; the ratio against its limit |
-| 3 | Run it faster | "Raise the belt speed and find where the belt carries the most power." | Belt speed; a hold mark keeps the greatest power found | "The belt carries most, 10.19 kW, at 29.3 m/s. Faster than that, its own mass uses up the tension." | Power against speed; T_c = T_max/3 at the peak; zero at 50.7 m/s |
+| 1 | Follow the tension round the pulley | "Move the marker along the belt from the slack side to the tight side." | A marker on the wrapped belt | "Each bit of wrap multiplies the grip. Over 165.6° the gripping tension can grow 2.38 times, and no more." | The short belt piece and its three forces; e^(μθ); V-belt on request |
+| 2 | Load the belt | "Raise the load until the belt slips. Then slacken the belt and try again." | Load; initial tension (two settings: 648 N and 400 N) | "At 648.1 N of initial tension the belt slips at 4.75 kW. Slackened to 400 N it slips at 2.84 kW." | Tight and slack tensions as the load rises; the ratio against its limit |
+| 3 | Run it faster | "Raise the belt speed and find where the belt carries the most power." | Belt speed; a hold mark keeps the greatest power found | "With its tight side kept at 900 N, the belt carries most, 10.19 kW, at 29.28 m/s. Faster than that, its own mass uses up the tension." | Power against speed; T_c = T_max/3 at the peak; zero at 50.7 m/s |
 
 **8. Solved problems (new numbers).**
 
@@ -737,7 +739,7 @@ This answers the driving question: a 3 kW load runs without slip on the belt at 
 | F06-P1 | A flat belt must carry 7.5 kW at 15 m/s; μ 0.25; wrap 160°; 0.5 kg/m. Find the least tensions | Ratio 2.010; T_c 112.5 N; rim pull 500.0 N; slack side 607.6 N; tight side 1108 N; initial tension 857.6 N |
 | F06-P2 | V-belt: groove angle 38°, μ 0.28, wrap 150°, 0.40 kg/m, 20 m/s, tension limit 1.2 kN. How many belts for 40 kW? Then: best speed for one belt | Effective coefficient 0.860; ratio 9.503; T_c 160.0 N; slack side 269.4 N; 18.61 kW per belt; 2.15, so 3 belts. Most power per belt 22.64 kW at 31.62 m/s |
 
-**9. Assessment blueprint and recap.** LO1: say whether a given pair of tensions is at the limit, below it, or impossible, with numbers chosen so that comparing the whole tensions gives the wrong verdict. LO2: power from a tension limit, with centrifugal tension. LO3: slip or no slip at a given load and initial tension; best speed. LO4: ratio for a V-belt against a flat belt on the same wrap. Take-away (draft): "Wrap multiplies grip: the ratio of the gripping tensions can reach e^(μθ) and no further. That limit, not the motor, decides what the belt can carry."
+**9. Assessment blueprint and recap.** LO1: say whether a given pair of tensions is at the limit, below it, or impossible, with numbers chosen so that comparing the whole tensions gives the wrong verdict. LO2: power from a tension limit, with centrifugal tension. LO3: slip or no slip at a given load and initial tension; best speed. LO4: ratio for a V-belt against a flat belt on the same wrap. Take-away (draft): "Wrap multiplies grip: the ratio of the gripping tensions can reach the limiting ratio e^(μθ) and no further. That limit, not the motor, decides what the belt can carry."
 
 **10. Visualization policy, tests and open items.** `2d-only`: one pulley in its plane, with the belt's thickness showing tension, and one plot of power against speed. Tests: the table and four cases as fixtures, starter check F06-F0; property tests (the ratio is 1 at zero wrap and rises with wrap; power is zero at v = 0 and at √(T_max/m); a tension pair below the limit is never reported as slipping). Open: FF-2 (the T_1, T_2 convention of FB3); FF-11 (initial tension); FF-1 (rope drives, creep); FF-3, FF-4, FF-5.
 
@@ -756,7 +758,7 @@ This answers the driving question: a 3 kW load runs without slip on the belt at 
 | LO3 | For a simple band brake, find the tight side from the direction of rotation and calculate the braking torque and the pull on the lever |
 | LO4 | Calculate the power absorbed by a rope brake from its two readings |
 
-**3. Driving question and application.** "The same band brake lever stops the drum easily when it turns one way and needs more than two and a half times the pull the other way. Why does the direction of rotation matter?" Activity 2 answers it; activity 1, the block brake, whose two torques differ only 1.124 times, is the way in. Application: a hoist or winch brake; measuring an engine's power on a test bed.
+**3. Driving question and application.** "The same band brake stops the drum easily when it turns one way and needs more than two and a half times the pull when it turns the other way. Why does the direction of rotation matter?" Activity 2 answers it; activity 1, the block brake, whose two torques differ only 1.124 times, is the way in. Application: a hoist or winch brake; measuring an engine's power on a test bed.
 
 **4. Wrong ideas addressed `[Memory]`.** (a) A brake works equally well in both directions. (b) Friction on the block acts against the drum's rotation (that is the friction on the drum). (c) A brake that helps itself is always better. (d) The tight side of a band is the side fixed to the lever. (e) A dynamometer measures power directly.
 
@@ -791,11 +793,11 @@ This answers the driving question: a 3 kW load runs without slip on the belt at 
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Which way does friction push the lever? | "Reverse the drum and watch the friction arrow on the block." | Action button Reverse the drum; face-height steps in More, one past the self-grip limit | "Turning toward the pivot, the drum drags the block and presses it on harder: 26.76 N·m. Turning away, it lifts it a little: 23.81 N·m." | The lever with its three forces; moments about the pivot; the height c and the self-grip limit |
+| 1 | Which way does friction push the lever? | "Reverse the drum and watch the friction arrow on the block." | Action button Reverse the drum; face-height steps in More, one past the self-grip limit | "With the top of the drum moving toward the pivot, the drum drags the block that way and presses it on harder: 26.76 N·m. Moving away from the pivot, it eases it off a little: 23.81 N·m." | The lever with its three forces; moments about the pivot; the height c and the self-grip limit |
 | 2 | Wrap a band | "Reverse the drum and see which end of the band goes tight." | Action button Reverse the drum | "The band is tight where the drum runs in under it. With the slack end on the lever the brake gives 200.3 N·m; reversed, only 75.04 N·m." | The band tensions round the wrap (the wrap view of F06); the lever balance |
-| 3 | Measure the power | "Hang the weight, read the spring balance, and work out the power." | Weight on the rope; the spring reading follows from the belt relation with the preset readings' μθ | "The rope takes 365.0 N more on one side than on the other. At 250 rev/min that is 5.83 kW." | M = (W − S)(D + d)/2; the effect of leaving out the rope's thickness |
+| 3 | Measure the power | "Hang the weight, read the spring balance, and work out the power." | Weight on the rope; the spring reading follows from the belt relation with the preset readings' μθ | "The rope takes 365.0 N more on the weight side. At 250 rev/min the drum gives up 5.83 kW to the rope, all of it as heat." | M = (W − S)(D + d)/2; the effect of leaving out the rope's thickness |
 
-No activity has Play: the model is a static balance with no time, and the drum's turning is a curved arrow. "Lifts it a little" holds at the preset face height.
+No activity has Play: the model is a static balance with no time, and the drum's turning is a curved arrow. "Eases it off a little" holds at the preset face height.
 
 Justified value on entry for activity 3 (FA4): the two readings, 400 N and 35 N, because the task is to compute from them.
 
@@ -812,7 +814,7 @@ Justified value on entry for activity 3 (FA4): the two readings, 400 N and 35 N,
 
 **9. Assessment blueprint and recap.** LO1: draw or choose the friction arrow on the block and on the drum for a stated rotation; braking torque. LO2: say for a drawn brake whether friction helps the lever; find c at which it grips by itself. LO3: name the tight end for a stated rotation; torque and pull. LO4: power from two readings. Take-away (draft): "Find which way the drum's surface moves. Friction drags the block or the band that way. Whether that helps the lever or fights it decides how hard you must pull."
 
-**10. Visualization policy, tests and open items.** `2d-only`: lever, block, drum and band all lie in one plane. Tests: the table and six cases as fixtures, starter check F07-F0; property tests (the two block-brake torques are equal when c = 0; reversing the drum swaps the band's tight and slack ends and divides the torque by e^(μθ); the friction on the drum always opposes its rotation). Open: FD-5 (edges); FF-10 (short shoe limit, other brake types); FF-1 and FF-16 (which dynamometers are in the syllabus); FF-3, FF-4, FF-5.
+**10. Visualization policy, tests and open items.** `2d-only`: lever, block, drum and band all lie in one plane. Tests: the table and six cases as fixtures, starter check F07-F0; property tests (the two block-brake torques are equal when c = 0; reversing the drum swaps the band's tight and slack ends; going from the sense that leaves the lever end slack to the one that makes it tight divides the torque by e^(μθ), and going back multiplies it by the same; the friction on the drum always opposes its rotation). Open: FD-5 (edges); FF-10 (short shoe limit, other brake types); FF-1 and FF-16 (which dynamometers are in the syllabus); FF-3, FF-4, FF-5.
 
 ---
 
@@ -828,7 +830,7 @@ Justified value on entry for activity 3 (FA4): the two readings, 400 N and 35 N,
 | LO2 | Explain why the chain's speed ripples even though the sprocket turns steadily, and calculate the greatest, least and mean chain speed |
 | LO3 | Compare the ripple for different numbers of teeth, and estimate a chain's length in whole pitches |
 
-**3. Driving question and application.** "A chain cannot slip, so is the speed it delivers perfectly steady? Why do small sprockets run rough?" Application: the chain of a bicycle or motorcycle; a conveyor drive.
+**3. Driving question and application.** "A chain cannot slip, so is the speed it delivers perfectly steady? Why do sprockets with few teeth run rough?" Application: the chain of a bicycle or motorcycle; a conveyor drive.
 
 **4. Wrong ideas addressed `[Memory]`.** (a) No slip means perfectly steady speed. (b) The speed ratio is the ratio of pitch-circle diameters. (c) The pitch is measured along the arc. (d) A chain may have any length. (e) A sprocket's size alone, not its tooth number, sets how smoothly it runs.
 
@@ -869,7 +871,7 @@ The ripple is 1.02 % with 22 teeth and first falls below 1 % with 23.
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | A chain on a polygon | "Turn the sprocket slowly and watch the straight part of the chain." | Sprocket; Play | "The chain rides on the corners of a polygon. Its straight part rises and falls 0.74 mm and its speed changes between 1.334 and 1.357 m/s." | ω R cos ψ; the speed against sprocket angle. A magnified height gauge and a speed axis from 90 % to 100 %, both labelled, since neither change can be seen at true scale |
+| 1 | A chain on a polygon | "Turn the sprocket slowly and watch the straight part of the chain." | Sprocket; Play | "The chain rides on the corners of a polygon. Its straight part rises and falls 0.74 mm and its speed changes between 1.334 and 1.357 m/s, 85 times a second." | ω R cos ψ; the speed against sprocket angle. A magnified height gauge and a speed axis from 90 % to 100 %, both labelled, since neither change can be seen at true scale |
 | 2 | Fewer teeth, rougher drive | "Choose 9, 17 or 25 teeth and compare." | Three choices; Play | "With 9 teeth the speed ripples by 6.03 %. With 17 it is 1.70 %, and with 25 it is 0.79 %." | The table of ripple against teeth; 1 − cos(π/z). The plot shows speed as a share of its greatest value, because the mean speed changes with the teeth; mean speeds are listed beside it |
 | 3 | Count teeth, not diameters | "Count the teeth on both sprockets and find the driven speed." | Tap a sprocket to count its teeth | "17 teeth drive 38, so the driven sprocket makes 134.2 rev/min, turning the same way." | The pitch diameters, 86.4 and 192.2 mm, and why their ratio is not the speed ratio; chain length in links for a chosen centre distance. The picture stays still, since the driven sprocket's own ripple is not modelled |
 
@@ -919,7 +921,7 @@ Asked of G01's owner: name F05 and F08 as learning dependents when FD-7 is decid
 |---|---|---|
 | The ramp and the friction angle | F01 preset | F02: one turn of the thread unwrapped is a ramp of slope λ, and the F01 result with a horizontal effort gives the thread torque |
 | The friction radius | F03 preset | F02 takes it as a given for the collar (O-05); F04 uses it for the plate and the cone |
-| The open belt drive, 200 and 500 mm pulleys at 1200 mm centres | F05 preset | F06 loads the same drive: the wrap of 165.64° on the small pulley and the belt speed of 9.425 m/s come from F05 |
+| The open belt drive, 200 and 500 mm pulleys at 1200 mm centres | F05 preset | F06 loads the same drive: the wrap of 165.64° on the small pulley and the thin-belt speed of 9.425 m/s come from F05 |
 | The belt element on a rim | F06 | F07: the band of a band brake is the same element with the rim turning under it |
 | A ratio from counting | G01 (draft) | F08 |
 
@@ -1089,7 +1091,7 @@ cd chapters/CH05-friction-drives/reference
 py -3.11 -B ch05_reference.py > ch05_reference_output.txt
 ```
 
-`[Run]` 22 December 2026, Python 3.11.9 on Windows 11, standard library only. Exit code 0; the run takes about one second; a second run gives a byte-identical file of 331 lines. The first 297 are those of draft 1.0, byte for byte, because the topic specifications cite them by number; lines from 298 are the corrections appended on 24 December 2026. The chapter output prints two to six decimals; the topic reference scripts print full precision for fixtures. The script imports nothing from the application and no third-party package. It sets its own output to UTF-8 with LF line ends, so the redirected file does not depend on the console.
+`[Run]` 22 December 2026, Python 3.11.9 on Windows 11, standard library only. Exit code 0; the run takes about one second; a second run gives a byte-identical file of 335 lines. The first 297 are those of draft 1.0, byte for byte, because the topic specifications cite them by number; lines from 298 are the corrections and, from 332, the two audit additions, both appended on 24 December 2026. The chapter output prints two to six decimals; the topic reference scripts print full precision for fixtures. The script imports nothing from the application and no third-party package. It sets its own output to UTF-8 with LF line ends, so the redirected file does not depend on the console.
 
 **Largest relative disagreement between the two methods, per quantity** (copied from the summary block of the output):
 

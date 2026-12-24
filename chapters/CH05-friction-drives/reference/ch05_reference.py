@@ -890,3 +890,22 @@ def corrections():
 
 if __name__ == "__main__":
     corrections()
+
+
+def audit_additions():
+    """Two values the audited F05 and F06 specifications state and the lines above do not."""
+    rule("Additions of 24 December 2026 after the topic audits (appended; the lines above are unchanged)")
+    v_mid = math.pi * (0.150 + 0.006) * 1440.0 / 60.0
+    print("[F05-P1 speed] driver's rim speed %.3f m/s; middle line of the 6 mm belt %.3f m/s"
+          % (math.pi * 0.150 * 1440.0 / 60.0, v_mid))
+    wrap = math.pi - 2.0 * math.asin((0.250 - 0.100) / 1.2)
+    ratio = math.exp(0.30 * wrap)
+    v_best = math.sqrt(900.0 / (3.0 * 0.35))
+    t_c = 0.35 * v_best * v_best
+    t2 = t_c + (900.0 - t_c) / ratio
+    print("[F06 best speed] tight side kept at 900 N at %.2f m/s: slack side %.1f N, initial tension %.1f N"
+          % (v_best, t2, (900.0 + t2) / 2.0))
+
+
+if __name__ == "__main__":
+    audit_additions()

@@ -329,3 +329,7 @@ Corrections of 24 December 2026 (appended; the lines above are unchanged)
 -- F07-W3: the coefficient from one and a half turns, to three decimals
     mu = 0.258480 (by bisection 0.258480), which is 0.258 to three decimals (the plan had 0.259)
     leaving out the rope's thickness gives 5733.41 W against 5828.96 W, 1.6 % low
+====================================================================================================
+Additions of 24 December 2026 after the topic audits (appended; the lines above are unchanged)
+[F05-P1 speed] driver's rim speed 11.310 m/s; middle line of the 6 mm belt 11.762 m/s
+[F06 best speed] tight side kept at 900 N at 29.28 m/s: slack side 552.1 N, initial tension 726.0 N
