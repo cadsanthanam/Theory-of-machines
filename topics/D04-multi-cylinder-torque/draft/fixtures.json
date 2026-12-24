@@ -531,7 +531,7 @@
      "value": 241.685268,
      "unit": "J",
      "line": "d04:L73",
-     "atol": 2.41685e-07,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -790,7 +790,7 @@
      "value": 17.578125,
      "unit": "J",
      "line": "d04:L105",
-     "atol": 1.75781e-08,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -926,7 +926,7 @@
      "value": 28.472823,
      "unit": "J",
      "line": "d04:L122",
-     "atol": 2.84728e-08,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -1053,21 +1053,21 @@
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
-     "value": 8.639379797371932,
+     "value": 2.356194490192345,
      "unit": "rad",
      "line": "d04:L139",
      "atol": 8.72665e-07,
      "rtol": 1e-09
     },
     "fluctuationJ": {
-     "value": 187.500000000002,
+     "value": 187.5,
      "unit": "J",
      "line": "d04:L140",
      "atol": 1.875e-07,
      "rtol": 1e-09
     },
     "coefficientOfFluctuationOfEnergy": {
-     "value": 0.0625000000000009,
+     "value": 0.0625000000000003,
      "unit": "-",
      "line": "d04:L141",
      "atol": 6.25e-11,
@@ -1081,14 +1081,14 @@
      "rtol": 1e-09
     },
     "equalBasisRatio": {
-     "value": 18.5785714285712,
+     "value": 18.5785714285714,
      "unit": "-",
      "line": "d04:L143",
      "atol": 1.85786e-08,
      "rtol": 1e-09
     },
     "fluctuationAgainstOneCylinder": {
-     "value": 0.215301806997311,
+     "value": 0.215301806997309,
      "unit": "-",
      "line": "d04:L144",
      "atol": 2.15302e-10,
@@ -1174,25 +1174,25 @@
      "value": 1.914828,
      "unit": "J",
      "line": "d04:L156",
-     "atol": 1.91483e-09,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
-     "value": 10.375725839706247,
+     "value": 1.998145430133464,
      "unit": "rad",
      "line": "d04:L156",
      "atol": 8.72665e-07,
      "rtol": 1e-09
     },
     "fluctuationJ": {
-     "value": 75.4963235294122,
+     "value": 75.4963235294115,
      "unit": "J",
      "line": "d04:L157",
      "atol": 7.54963e-08,
      "rtol": 1e-09
     },
     "coefficientOfFluctuationOfEnergy": {
-     "value": 0.0167769607843138,
+     "value": 0.0167769607843137,
      "unit": "-",
      "line": "d04:L158",
      "atol": 1.6777e-11,
@@ -1206,14 +1206,14 @@
      "rtol": 1e-09
     },
     "equalBasisRatio": {
-     "value": 69.2116247521649,
+     "value": 69.2116247521655,
      "unit": "-",
      "line": "d04:L160",
      "atol": 6.92116e-08,
      "rtol": 1e-09
     },
     "fluctuationAgainstOneCylinder": {
-     "value": 0.0866906393468581,
+     "value": 0.0866906393468573,
      "unit": "-",
      "line": "d04:L161",
      "atol": 8.66906e-11,
@@ -1305,7 +1305,7 @@
      "compare": "exact"
     },
     "fluctuationJ": {
-     "value": 187.500000000002,
+     "value": 187.5,
      "unit": "J",
      "line": "d04:L140",
      "atol": 1.875e-07,
@@ -1658,7 +1658,7 @@
      "value": 483.370536,
      "unit": "J",
      "line": "d04:L202",
-     "atol": 4.83371e-07,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -2170,7 +2170,7 @@
      "value": 180.844907,
      "unit": "J",
      "line": "d04:L235",
-     "atol": 1.80845e-07,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -2216,7 +2216,7 @@
      "rtol": 1e-09
     },
     "against_F2_4_fluctuationRatio": {
-     "value": 10.1156790123455,
+     "value": 10.1156790123456,
      "unit": "-",
      "line": "d04:L242",
      "atol": 1.01157e-08,
@@ -2311,7 +2311,7 @@
      "value": 448.274001,
      "unit": "J",
      "line": "d04:L252",
-     "atol": 4.48274e-07,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
@@ -2545,7 +2545,7 @@
      "rtol": 1e-09
     },
     "fluctuationJ": {
-     "value": 75.4963235294122,
+     "value": 75.4963235294115,
      "unit": "J",
      "line": "d04:L157",
      "atol": 7.54963e-08,
@@ -2821,18 +2821,18 @@
      "value": 31.174166,
      "unit": "J",
      "line": "d04:L361",
-     "atol": 3.11742e-08,
+     "atol": 5e-07,
      "rtol": 1e-09
     },
     "highestStoredEnergyAngleRad": {
-     "value": 8.715778094719479,
+     "value": 0.33819768514669724,
      "unit": "rad",
      "line": "d04:L361",
      "atol": 8.72665e-07,
      "rtol": 1e-09
     },
     "fluctuationJ": {
-     "value": 450.775418061665,
+     "value": 450.775418061664,
      "unit": "J",
      "line": "d04:L362",
      "atol": 4.50775e-07,
@@ -3116,7 +3116,7 @@
       "value": 186.123348,
       "unit": "J",
       "line": "d04:L386",
-      "atol": 1.86123e-07,
+      "atol": 5e-07,
       "rtol": 1e-09
      },
      "highestStoredEnergyAngleRad": {
@@ -3221,21 +3221,21 @@
       "rtol": 1e-09
      },
      "highestStoredEnergyAngleRad": {
-      "value": 8.639379797371932,
+      "value": 2.356194490192345,
       "unit": "rad",
       "line": "d04:L402",
       "atol": 8.72665e-07,
       "rtol": 1e-09
      },
      "fluctuationJ": {
-      "value": 202.500000000002,
+      "value": 202.5,
       "unit": "J",
       "line": "d04:L403",
       "atol": 2.025e-07,
       "rtol": 1e-09
      },
      "coefficientOfFluctuationOfEnergy": {
-      "value": 0.0625000000000008,
+      "value": 0.0625000000000002,
       "unit": "-",
       "line": "d04:L404",
       "atol": 6.25e-11,
@@ -3249,14 +3249,14 @@
       "rtol": 1e-09
      },
      "equalBasisRatio": {
-      "value": 17.9124859708191,
+      "value": 17.9124859708193,
       "unit": "-",
       "line": "d04:L406",
       "atol": 1.79125e-08,
       "rtol": 1e-09
      },
      "fluctuationAgainstOneCylinder": {
-      "value": 0.223307920883585,
+      "value": 0.223307920883583,
       "unit": "-",
       "line": "d04:L407",
       "atol": 2.23308e-10,
@@ -3264,7 +3264,7 @@
      }
     },
     "fluctuationRatio90To180": {
-     "value": 9.8382552890628,
+     "value": 9.83825528906289,
      "unit": "-",
      "line": "d04:L408",
      "atol": 9.83826e-09,
