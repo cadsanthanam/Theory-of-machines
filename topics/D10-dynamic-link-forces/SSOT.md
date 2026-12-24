@@ -449,7 +449,7 @@ Coverage of the template's categories: nominal F2, F9, F10, F19 to F21; zero and
 
 **Browser scenarios** (shared tests referenced, not reprinted, master Q1): entry state (paused, only the linkage drawing); A001 Turn slowly and its sentence; A002 two speeds and the speed-squared sentence; A003 one full turn and the curve at its fixed scale; cursor at a rocker stop; keyboard-only route (arrow keys, Shift + arrow, Space, the selector); mobile route at 320 and 390 px; reduced motion; save, reload and export reparse (JSON and CSV); a Solved problem with hint, retry and reveal; an Assessment item answered wrong (slip feedback) and right; an imported file with an invalid inertia rejected with its sentence.
 
-**Revision 0.3** (24 December 2026, `py -3.11 -B`): `--write` and then `--check`, identical. The script gained `--write`, `--check` and `--fixtures`, section 18 (values for the lesson manuscript) and section 19 (the invalid inputs of F25 to F31, by the rules of 2.2 and 2.6); the output is now committed with LF line endings. No model or computed value changed: lines 2 to 656 are unchanged, so earlier citations stand.
+**Revision 0.3** (24 December 2026, `py -3.11 -B`): `--write` and then `--check`, identical. The script gained `--write`, `--check` and `--fixtures`, section 18 (values for the lesson manuscript) and section 19 (the invalid inputs of F25 to F31, by the rules of 2.2 and 2.6) and section 20 (given values of the manuscript and six crank angles of F6 in radians); `--fixtures` wrote `draft/fixtures.json`, byte-identical on a second run; the output is now committed with LF line endings. No model or computed value changed: lines 2 to 656 are unchanged, so earlier citations stand.
 
 ### 5.3 Objective → activity → assessment → fixture traceability
 
@@ -515,6 +515,7 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and YD-13: `to
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
+| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; `draft/fixtures.json` parses; answers and slip values 76 of 76 found in the reference output, the 40 answers on their cited lines; solution-step numbers 320 of 320 found; 43 fixtures with 236 values, each on its cited line; 266 line citations of this file in range |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation or the scripts (FY-12) |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, FY-1); FY-5, FY-6, FY-7, FY-14; every `[Memory]` statement |
 | Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
