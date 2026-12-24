@@ -52,6 +52,8 @@ TWO_PI = 2.0 * math.pi
 RPM = TWO_PI / 60.0
 ROWS = []
 ZMIN, ZMAX = 7, 150
+BAND = 1e-9    # band used at every whole-number step: the handover, the least tooth count, whole links
+TOUCH = 1e-12  # relative band of the touching test of the two pitch circles
 
 
 def P(text=""):
@@ -96,7 +98,7 @@ def a_query(p, z, w, phi):
     """Strand displacement (m), speed (m/s) and height of the carrying pin (m) at driver angle phi."""
     R = a_radius(p, z)
     step = TWO_PI / z
-    k = math.floor(phi / step)
+    k = math.floor(phi / step + BAND)  # a whole number of teeth belongs to the pin that takes over
     psi = phi - k * step - math.pi / z
     s = k * p + R * (math.sin(psi) + math.sin(math.pi / z))
     return {"psi": psi, "s": s, "v": abs(w) * R * math.cos(psi), "y": R * math.cos(psi), "k": k}
@@ -117,7 +119,7 @@ def a_C_for_K(p, z1, z2, K):
 
 def a_least_teeth(r):
     x = math.pi / math.acos(1.0 - r)
-    z = math.floor(x) + 1
+    z = math.floor(x + BAND) + 1
     return z, x
 
 
@@ -128,7 +130,7 @@ def a_belt(R1, R2, C):
 
 
 def even_up(K):
-    n = math.ceil(K - 1e-9)
+    n = math.ceil(K - BAND)
     return n if n % 2 == 0 else n + 1
 
 
@@ -142,7 +144,7 @@ def chain_state(p, z1, z2, C=None, K=None):
     if min(z1, z2) < ZMIN:
         return "unsupported", "f08.too-few-teeth"
     Cmin = a_radius(p, z1) + a_radius(p, z2)
-    if C is not None and C <= Cmin:
+    if C is not None and C <= Cmin * (1.0 + TOUCH):
         return "infeasible", "f08.sprockets-overlap"
     if K is not None:
         if K != int(K):
@@ -529,7 +531,8 @@ if __name__ == "__main__":
 
     head("8. ANSWER RULE (SSOT 3.6): |answer - expected| <= atol + rtol |expected|")
     TOL = {"length": (0.05, 0.002), "speed": (0.0005, 0.001), "shaft": (0.05, 0.002),
-           "ripple": (0.005, 0.002), "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0)}
+           "ripple": (0.005, 0.002), "ratio": (0.0005, 0.002), "rate": (0.05, 0.002), "count": (0.0, 0.0),
+           "rise": (0.005, 0.002)}
     checks = [
         ("P101 driven speed 291.1", "shaft", 291.1, n1q, True),
         ("P101 driven speed from diameters", "shaft", 720 * a_radius(0.0127, 19) / a_radius(0.0127, 47), n1q, False),
@@ -547,7 +550,7 @@ if __name__ == "__main__":
         ("P105 teeth 18", "count", 18, z105, False),
         ("P106 links %d" % L106["n"], "count", L106["n"], L106["n"], True),
         ("P106 links rounded down", "count", math.floor(L106["K"]), L106["n"], False),
-        ("P107 rise 1.83 mm", "length", 1.83, q7["rise"] * 1e3, True),
+        ("P107 rise 1.83 mm", "rise", 1.83, q7["rise"] * 1e3, True),
         ("P107 ripples per second 27.5", "rate", 27.5, q7["rate"], True),
         ("P107 turns per second", "rate", 2.5, q7["rate"], False),
         ("P108 centres %.1f mm" % (C8 * 1e3), "length", round(C8 * 1e3, 1), C8 * 1e3, True),

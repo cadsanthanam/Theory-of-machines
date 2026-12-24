@@ -197,7 +197,7 @@ Driver counter-clockwise unless stated; speeds of the chain are sizes. psi from 
     P105 teeth 18                            answer 18           expected 19                 count -> reject (intended reject)
     P106 links 102                           answer 102          expected 102                count -> accept (intended accept)
     P106 links rounded down                  answer 101          expected 102                count -> reject (intended reject)
-    P107 rise 1.83 mm                        answer 1.83         expected 1.82598433373616   length -> accept (intended accept)
+    P107 rise 1.83 mm                        answer 1.83         expected 1.82598433373616   rise -> accept (intended accept)
     P107 ripples per second 27.5             answer 27.5         expected 27.5               rate -> accept (intended accept)
     P107 turns per second                    answer 2.5          expected 27.5               rate -> reject (intended reject)
     P108 centres 563.3 mm                    answer 563.3        expected 563.318156284981   length -> accept (intended accept)
