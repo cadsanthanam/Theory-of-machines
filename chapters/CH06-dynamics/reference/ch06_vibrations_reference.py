@@ -1128,3 +1128,120 @@ if __name__ == "__main__":
     P("The largest figure is the position of the response peak found by a search: the top of a smooth peak is")
     P("flat, so a search fixes its position only to about the square root of the rounding error, while the")
     P("height of the same peak agrees to rounding error. Every other quantity agrees to 2e-09 or better.")
+
+    # --------------------------------------------------------------------------------------
+    # Added 24 December 2026 (plan draft 1.1). Everything above this line prints exactly what
+    # draft 1.0 cited, line for line; new values are only ever added below it.
+    head("PLAN CORRECTIONS (plan draft 1.1): values behind the corrected statements")
+
+    P("-- V02 band time against damping: preset m=2.5 kg, k=1000 N/m, released from 20 mm, band 1 mm")
+
+    def band_time(c):
+        f = lambda t: free_closed(2.5, c, 1000.0, 0.020, 0.0, t)[0]
+        ta = last_outside(f, 0.001, 3.0)
+        tc = last_outside_rk4(2.5, c, 1000.0, 0.020, 0.0, 0.001, 3.0)
+        return ta, tc
+
+    zstar = math.log(20.0) / math.sqrt(math.pi ** 2 + math.log(20.0) ** 2)
+    P("    the first swing past the centre is exactly 1 mm at z=ln20/sqrt(pi^2+ln^2 20)=%.6f (c=%.4f N.s/m)"
+      % (zstar, zstar * 100.0))
+    for lab, z in (("z=0.69", 0.69), ("just above that z", zstar + 1e-6), ("z=0.70", 0.70), ("z=1 (critical)", 1.0)):
+        ta, tc = band_time(z * 100.0)
+        P("    %-18s last time 1 mm or more from rest: %.6f s (time run %.6f s)" % (lab, ta, tc))
+
+    P("-- V02 the curve through the tops is not a bound (z=0.1)")
+    zz, wn = 0.1, 20.0
+    f = lambda t: abs(free_closed(2.5, 10.0, 1000.0, 0.020, 0.0, t)[0]) / (0.020 * math.exp(-zz * wn * t))
+    _, top = golden_max(f, 0.0, 0.08)
+    P("    largest |x| over x0 exp(-z wn t): %.6f (search); 1/sqrt(1-z^2)=%.6f" % (top, 1.0 / math.sqrt(1 - zz * zz)))
+
+    P("-- V02 the two forms just above critical damping (z=1+1e-14, x0=20 mm, t=0.1 s)")
+    zz = 1.0 + 1e-14
+    q = math.sqrt(zz * zz - 1.0)
+    s1, s2 = -20.0 * (zz - q), -20.0 * (zz + q)
+    xo = (-s2 * 0.020 * math.exp(s1 * 0.1) + s1 * 0.020 * math.exp(s2 * 0.1)) / (s1 - s2)
+    xc = 0.020 * (1.0 + 20.0 * 0.1) * math.exp(-2.0)
+    P("    over-damped two-root form %.9f m, critical form %.9f m; they differ by more than 1e-12 of x0: %s"
+      % (xo, xc, "yes (digits lost to cancellation)" if abs(xo - xc) / 0.020 > 1e-12 else "no"))
+
+    P("-- V03 / V04 where a response curve leaves a top value of 6 (formula, checked by bisection)")
+    zm = math.sqrt((1.0 - math.sqrt(1.0 - 4.0 / 144.0)) / 2.0)
+    zm2 = bisect(lambda z: 1.0 / (2 * z * math.sqrt(1 - z * z)) - 6.0, 0.02, 0.3)
+    P("    MF: largest value is 6 at z=%.6f (bisection %.6f)" % (zm, zm2))
+
+    def tr_peak(z):
+        r = math.sqrt((math.sqrt(1.0 + 8.0 * z * z) - 1.0) / (4.0 * z * z))
+        return r, tr_formula(r, z)
+
+    zt = bisect(lambda z: tr_peak(z)[1] - 6.0, 0.02, 0.3)
+    P("    TR: largest value is 6 at z=%.6f" % zt)
+
+    P("-- V04 largest TR from the closed form r^2=(sqrt(1+8 z^2)-1)/(4 z^2), against a search")
+    for z in (0.05, 0.1, 0.2, 0.5):
+        r, tr = tr_peak(z)
+        rs, ts = golden_max(lambda u: tr_formula(u, z), 0.3, 1.2)
+        P("    z=%.2f: largest TR %.6f at r=%.6f (%.3f rev/min on the preset); search %.6f at r=%.6f"
+          % (z, tr, r, rpm(20.0 * r), ts, rs))
+    for n in (190.0, 600.0):
+        r = TAU * n / 60.0 / 20.0
+        P("    preset machine at %.0f rev/min: r=%.6f TR=%.6f force on the floor %.4f N" % (n, r, tr_formula(r, 0.1), 200.0 * tr_formula(r, 0.1)))
+
+    P("-- V04 mounts for a wanted TR at a stated damping ratio: T^2 u^2 - 2 B u - (1 - T^2) = 0, u = r^2,")
+    P("   B = T^2 + 2 z^2 (1 - T^2); TR = 0.1 for the V04-W2 machine, m=80 kg at 1500 rev/min")
+    for z in (0.05, 0.10):
+        T = 0.1
+        B = T * T + 2 * z * z * (1 - T * T)
+        r = math.sqrt((B + math.sqrt(B * B + T * T * (1 - T * T))) / (T * T))
+        rb = bisect(lambda u: tr_formula(u, z) - T, 2.0, 8.0)
+        wn = TAU * 1500.0 / 60.0 / r
+        P("    z=%.2f: r=%.6f (bisection %.6f)  wn=%.5f rad/s  k=%.2f N/m  static deflection %.4f mm"
+          % (z, r, rb, wn, 80.0 * wn * wn, G0 / (wn * wn) * MM))
+
+    P("-- V03 starting from rest: reaching 95 % of X is not the start having died away (preset)")
+    for r in (0.5, 1.0):
+        w = 20.0 * r
+        X = 0.020 * mf_formula(r, 0.1)
+        ph = lag_formula(r, 0.1)
+        xs, vs = X * math.sin(ph), -w * X * math.cos(ph)
+        free = lambda t: total_closed(2.5, 10.0, 1000.0, 20.0, w, 0.0, 0.0, t) - X * math.sin(w * t - ph)
+        ta = last_outside(free, 0.05 * X, 3.0)
+        tc = last_outside_rk4(2.5, 10.0, 1000.0, xs, vs, 0.05 * X, 3.0)
+        t95, t95c = time_to_95(2.5, 10.0, 1000.0, 20.0, w)
+        P("    r=%.1f: swing first reaches 95 %% of X=%.3f mm at %.6f s (time run %.6f s); the starting motion is"
+          % (r, X * MM, t95, t95c))
+        P("           within 5 %% of X for good from %.6f s (free response %.6f s)" % (ta, tc))
+
+    P("-- V03 no damper, forced at wn from rest: when the swing first passes 125 mm")
+    nd = lambda t: 0.010 * (math.sin(20.0 * t) - 20.0 * t * math.cos(20.0 * t))
+    i = 0
+    while abs(nd(i * 1e-4)) < 0.125:
+        i += 1
+    ta = bisect(lambda t: abs(nd(t)) - 0.125, (i - 1) * 1e-4, i * 1e-4)
+    xr, _ = rk4_to(2.5, 0.0, 1000.0, lambda t: 20.0 * math.sin(20.0 * t), 0.0, 0.0, ta)
+    P("    at t=%.6f s (the time run there gives %.4f mm)" % (ta, abs(xr) * MM))
+
+    P("-- V05 tuned absorber (m1=20, k1=8000, m2=4, k2=1600, 40 N at 20 rad/s): the start from rest")
+    sysm = (20.0, 4.0, 9600.0, -1600.0, 1600.0)
+    modes = tdof_closed(*sysm)
+    (l1, p1), (l2, p2) = modes[0], modes[1]
+    w1, w2 = math.sqrt(l1), math.sqrt(l2)
+    b = 0.025 * 20.0 / (p1 - p2)          # x2 starts with velocity +0.5 m/s once the steady part is removed
+    x1m = lambda t: b / w1 * math.sin(w1 * t) - b / w2 * math.sin(w2 * t)
+    end = 10.0 * TAU / 20.0
+    h = end / 40000
+    y = (0.0, 0.0, 0.0, 0.0)
+    big_c = big_a = 0.0
+    for i in range(40000):
+        y = tdof_step(*sysm, lambda t: 40.0 * math.sin(20.0 * t), i * h, y, h)
+        big_c = max(big_c, abs(y[0]))
+        big_a = max(big_a, abs(x1m((i + 1) * h)))
+    P("    largest machine swing in 10 forcing periods: %.4f mm (sum of the two modes); %.4f mm (time run)"
+      % (big_a * MM, big_c * MM))
+    P("    hand-over test (w1+w2)/(w2-w1) on the symmetric pairs: %.6f (kc=500) and %.6f (kc=41); odd whole numbers"
+      % ((20.0 + 30.0) / (30.0 - 20.0), (20.0 + 21.0) / (21.0 - 20.0)))
+
+    P("-- V05 tuned speed, other absorber springs: the absorber swing is F/(m2 w^2) at every spring")
+    for k2 in (1000.0, 1600.0, 2200.0):
+        X1, X2, _ = tdof_forced_cramer((20.0, 4.0, 8000.0 + k2, -k2, k2), 40.0, 20.0)
+        P("    k2=%4.0f N/m: X1=%+.4f mm  X2=%+.4f mm  spring force on the machine %+.4f N"
+          % (k2, nz(X1 * MM), X2 * MM, k2 * (X2 - X1)))
