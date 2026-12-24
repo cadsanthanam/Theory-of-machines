@@ -470,8 +470,8 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 1. Only the expansion triangle rises above the mean line. The part above the line is a smaller triangle of the same shape. Its height is (1 − T_m / T_peak) = 1 − 0.08929 of the whole.
 2. The area of a similar shape goes with the square of that: ΔE = 1050 × 0.8294 = 870.9 J.
 3. The energy is lowest where the torque first reaches the mean: 360° + 90° × 0.08929 = 368.0°. It is highest where the torque falls back to the mean: 532.0°.
-4. ω = 1500π/30 = 157.1 rad/s, so ω² = 24670.
-5. I = 870.9 / (24670 × 0.04) = 0.8824 kg·m².
+4. ω = 1500π/30 = 157.1 rad/s, so ω² = 24674.
+5. I = 870.9 / (24674 × 0.04) = 0.8824 kg·m².
 6. The speed stays between 1470 and 1530 rev/min.
 
 This short way works only when the mean torque is positive and lies below the expansion peak, and the other three strokes do no positive work. In other cases, add up the areas stroke by stroke.
