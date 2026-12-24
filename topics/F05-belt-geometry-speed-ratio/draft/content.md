@@ -1,4 +1,4 @@
-# Belt geometry and speed ratio (lesson manuscript, draft)
+# Belt geometry and speed ratio
 
 <!-- meta: topic F05; SSOT revision 0.3; content version 0.1-draft; status draft, faculty review pending; T0 BLOCKED -->
 
