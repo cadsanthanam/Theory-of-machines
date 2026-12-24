@@ -192,9 +192,13 @@ D06 owns equation set E17 of plan 4.2 and the load schedule of an intermittent m
 
 ### 3.1 Overview (route `intro`)
 
+Content blocks (`draft/content.md`): `D06-overview`, `D06-scope`, `D06-symbols`.
+
 Application and driving question of 1.3; the three-line refresher (work = force × distance; power = energy per second; 270 rev/min = 28.274 rad/s); the one idea; the four objectives in plain words; the preset, paused, with the three energy bars hidden until the first prediction.
 
 ### 3.2 Concepts (route `concepts`), in dependency order
+
+Content blocks: `D06-C1` to `D06-C6`.
 
 | Block | Idea `[Memory]` | Figure | Numbers |
 |---|---|---|---|
@@ -207,6 +211,8 @@ Application and driving question of 1.3; the three-line refresher (work = force 
 
 ### 3.3 Experiment (route `experiment`)
 
+Content blocks: `D06-A001`, `D06-A002`, `D06-A003`.
+
 Plot-first (plan 6.6 heading 6, master U2): the torque asked of the flywheel shaft over one cycle (a pulse of 400 N·m for 194.40° against a steady 24 N·m, over 3240°) above its stored energy; the flywheel speed against time over the 2 s cycle; a small drawing of the press as a crank, ram and flywheel with its motor (display only, DR12, master U4). Three bars: energy per hole, from the motor during the punch, from the flywheel. Four readouts: energy per hole, motor power, flywheel's share, speed before and after. Initial state: paused, 12 mm plate, I = 16 kg·m²: coefficient 0.099737, speed 283.4645 falling to 256.5355 rev/min (d06:L58; ch:L398; plan 6.6 heading 6). Three activities (DR7), each with an unmarked prediction first (master L1).
 
 | ID | Activity | Mode | Instruction | Prediction (unmarked) | Handle and action | Observation sentence | More |
@@ -218,6 +224,8 @@ Plot-first (plan 6.6 heading 6, master U2): the torque asked of the flywheel sha
 Task contract (each activity): starts from its own valid paused preset; one handle changes one thing; the observation sentence appears after the first action and reads its numbers from the model; Reset this restores the activity's start; the learner may save a written observation with the run (E1). Explore exposes every control of 2.2's control table.
 
 ### 3.4 Solved problems (route `solve`)
+
+Content blocks: `D06-P001` to `D06-P012`.
 
 One worked and one practice case per objective and per method (master L1; O3 and O4 have two methods each). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). The slip values of the practice problems are d06:L418 to L436 (revision 0.3); the content blocks give the words.
 
@@ -287,6 +295,8 @@ Check: time stepping at steady power gives the same speed after the rivet to 5.9
 
 ### 3.5 Assessment (route `assessment`)
 
+Content blocks: `D06-P101` to `D06-P108`.
+
 Eight items, two per objective (plan 6.6 heading 7 kinds: numeric with unit 4, "who supplies the energy during the punch?" as shares 1, thickness scaling 1, "will it get through?" with a reason 1, spot the error 1). Numbers are new; wording `[New]`.
 
 | ID | Objective | Kind | Wording | Answer | Slip feedback |
@@ -302,9 +312,13 @@ Eight items, two per objective (plan 6.6 heading 7 kinds: numeric with unit 4, "
 
 ### 3.6 Answer rule and tolerances (Solved problems and Assessment)
 
-A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.5 J for energies, 0.5 W for powers, 0.005 kg·m² for inertias, 0.05 rev/min or 0.005 rad/s for speeds, 0.05° for angles, 0.005 s for times, 0.0005 for shares and factors, 0.05 kN for forces `[New]`. Every slip of 3.5 lies far outside 0.5 % of its expected answer.
+Content blocks: each field of `D06-P001` to `D06-P108` states its expected value, tolerance and reference line.
+
+A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.5 J for energies, 0.5 W for powers, 0.005 kg·m² for inertias, 0.05 rev/min or 0.005 rad/s for speeds, 0.05° for angles, 0.005 s for times, 0.0005 for shares and factors, 0.05 kN for forces, 0.5 for a number of operations an hour (revision 0.3) `[New]`. Every slip of 3.5 lies far outside 0.5 % of its expected answer.
 
 ### 3.7 Recap (route `summary`)
+
+Content blocks: `D06-recap`.
 
 Take-away (draft `[New]`): "The motor of a press supplies the energy of one hole over the whole cycle; the flywheel stores it and gives it out during the hole. Size the motor from the energy per cycle and the flywheel from its share of the energy."
 
@@ -378,7 +392,7 @@ Every fixture is independent of the eventual model: its numbers come from the tw
 | D06-F28 | Triangular pulse, speed stated before it, 270 rev/min | Stored energy +0.610726 / −1276.348670 J; smallest 3.193115 kg·m² | d06:L400 to L404 | The smallest inertia is not 2ΔE/ω² (2.4.10) |
 | D06-F29 | Plate 30 mm, stroke 10 mm | `invalid-input`, `D06.plate-too-thick` | d06:L405 | Plate thicker than the stroke |
 
-Model tests compare at rtol 1e-9 for energies, powers, inertias and speeds, and 1e-9 rad for stall angles (plan 6.6 heading 8).
+Model tests compare at rtol 1e-9 for energies, powers, inertias and speeds, and 1e-9 rad for stall angles (plan 6.6 heading 8). The fixtures are written as pure data in `draft/fixtures.json` by `reference/d06_reference.py --fixtures`, each value with the line that prints it; F26 has three cases there (F26-1 to F26-3).
 
 ### 5.2 Reference execution, properties and browser scenarios
 
@@ -445,6 +459,7 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `top
 | Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
 | Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8 and on the D02 and D03 drafts |
+| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; answers and slip values 86 of 86 found in the reference output; solution-step numbers 233 of 233 found; 34 fixtures with 172 values, each matching its cited line at the precision printed there; 274 line citations of this file in range |
 
 Record of this revision: baseline `8a9f556`, branch `claude/content-d06` cut from the D03 draft head `3b31f0e`, master revision 0.11. Revision 0.3 and the Phase B draft files were made on branch `claude/phase-b-engine` over `eff1bde`. No reviewer, lock, CI run, artifact or URL exists for D06.
 
