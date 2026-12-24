@@ -4,14 +4,14 @@
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { CASES } from './content';
-import { D06_PRESET, d06Punch } from './model';
+import { D06_PRESET, d06During, d06FallingForceExtraShare, d06Punch } from './model';
 import type { D06Params, D06Run, PunchOperation } from './model';
 import { metadata } from './topic';
-import { PRESETS, STALL_SPEED_REV_MIN, fig, paramsOf, rpm, sig, slowdownRows, solved, solve, stallInertia, stallParams, WEAK_MOTOR_W } from './view';
+import { PRESETS, STALL_SPEED_REV_MIN, fig, paramsOf, rpm, sig, slowdownRows, solved, solve, stallInertia, stallParams, tenPercentInertia, WEAK_MOTOR_W } from './view';
 import type { Activity } from './view';
 
 /**
- * Numbers about two assumptions, quoted from the reference and not computed by this model, which does not drive the ram with
+ * Stated as data, since nobody is asked to work them out: numbers about two assumptions, quoted from the reference and not computed by this model, which does not drive the ram with
  * a crank and draws the punch load as a flat pulse (topic limits). tests/content.test.ts compares them with the reference.
  */
 export const REFERENCE_ASSUMPTIONS = {
@@ -40,24 +40,23 @@ const E8 = punchOf({ plateThicknessM: 0.008 }).energyPerOperationJ, E16 = punchO
 const area = Math.PI * punch.holeDiameterM * punch.plateThicknessM;
 const motor = press.motorPowerW, fromMotor = press.motorEnergyDuringOperationJ, flywheel = press.flywheelEnergyJ;
 const punchTime = numberOf(press.operationTimeS), cycle = numberOf(press.cycleTimeS);
-const punchPower = energy / punchTime;
+const punchPower = numberOf(d06During(press).operationPowerW);
 const sizedRevMin = { before: rpm(numberOf(press.speedBeforeRadS)), after: rpm(numberOf(press.speedAfterRadS)) };
 const punchDeg = numberOf(press.operationAngleRad) / DEG, cycleDeg = numberOf(press.cycleAngleRad) / DEG;
 const turns = D06_PRESET.flywheelTurnsPerCycle!;
 const weak = run(CASES.P011b), short = -weak.netEnergyPerCycleJ, weakRate = 60 * numberOf(weak.fastestSteadyRatePerS);
 const stall = run(stallParams()), stallDeg = numberOf(stall.stallAngleRad) / DEG;
 const sizedInertia = D06_PRESET.inertiaKgM2!;
-/** The flywheel that keeps the preset press within 10 % in total at 270 rev/min. */
-const tenPercent = stallInertia() / 0.15;
+const tenPercent = tenPercentInertia();
 const speeds10 = run({ ...D06_PRESET, inertiaKgM2: tenPercent });
 const before10 = rpm(numberOf(speeds10.speedBeforeRadS)), after10 = rpm(numberOf(speeds10.speedAfterRadS));
 const small = run({ operation: { kind: 'energy', energyPerOperationJ: 1000, share: 0.1 }, cycleTimeS: 2, flywheelTurnsPerCycle: 9 });
 const checkPower = run({ operation: { kind: 'energy', energyPerOperationJ: 600, share: 0.1 }, cycleTimeS: 2, flywheelTurnsPerCycle: 9 }).motorPowerW;
 const w270 = STALL_SPEED_REV_MIN * RPM;
 const slow = slowdownRows(paramsOf({ ...PRESETS[1], motorW: WEAK_MOTOR_W }))!;
-const triangle = run({ ...D06_PRESET, pulseShape: 'triangle', inertiaKgM2: tenPercent });
-const flatShare = speeds10.flywheelEnergyJ;
-const fallingExcess = (100 * (triangle.flywheelEnergyJ - flatShare)) / flatShare;
+const fallingShare = d06FallingForceExtraShare({ ...D06_PRESET, inertiaKgM2: tenPercent });
+if (fallingShare.status !== 'valid') throw new Error('D06 lesson: no falling-force share');
+const fallingExcess = 100 * fallingShare.data!.extraShare;
 
 export const lesson: LessonData = {
   topicId: metadata.id,

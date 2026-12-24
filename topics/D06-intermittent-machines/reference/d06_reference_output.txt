@@ -691,4 +691,6 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
     slowdownStoppingSpeed                                    +10.9725862857356 rad/s
     slowdownTriangleHoles                                    +17
     fallingForceStallDeg                                     +94.1488185589389 deg
+    fallingForceExtraShare                                   +0.000957446808510731
+    p011MotorPerCycle                                        +1000 J
 END

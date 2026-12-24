@@ -3127,6 +3127,16 @@
       "value": 94.14881855893894,
       "unit": "deg",
       "line": "d06:L693"
+    },
+    "fallingForceExtraShare": {
+      "value": 0.0009574468085107313,
+      "unit": "1",
+      "line": "d06:L694"
+    },
+    "p011MotorPerCycle": {
+      "value": 1000.0,
+      "unit": "J",
+      "line": "d06:L695"
     }
   }
 }

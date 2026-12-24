@@ -1355,6 +1355,10 @@ def written_values():
     k, A = Tpk / (2 * f1 * span), Tpk - E1 / span
     put("fallingForceStallDeg", (A - math.sqrt(A * A - 4 * k * held3)) / (2 * k) / DEG, "deg")
 
+    # Results a page states that the model works out: the falling force's extra share, and the small motor's energy in one cycle of F4.
+    put("fallingForceExtraShare", KEPT["F2.dE"][0] / KEPT["F1.dE"][0] - 1)
+    put("p011MotorPerCycle", 500.0 * 2.0, "J")
+
 
 # ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
 

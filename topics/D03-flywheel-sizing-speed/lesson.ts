@@ -13,7 +13,7 @@ import { ENGINE_RIG, FASTEST_DEG, PRESETS, SIZED_INERTIA, SLOW_REV_MIN, complete
 import type { Activity } from './view';
 
 /**
- * Two numbers of the usual method's small fault, quoted from the reference and not computed by this model, which does not
+ * Stated as data, since nobody is asked to work them out: two numbers of the usual method's small fault, quoted from the reference and not computed by this model, which does not
  * let the piston follow the changing speed (topic limits). tests/content.test.ts compares them with the reference.
  */
 export const REFERENCE_WITH_MOVING_MASS = { coefficient: 0.05569, excessShare: 0.011 } as const;

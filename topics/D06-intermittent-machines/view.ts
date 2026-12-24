@@ -8,7 +8,7 @@ import { d02Query, d02Run } from '../D02-turning-moment-energy/model';
 import type { D02CurveRun, D02Query, PolylineCurve } from '../D02-turning-moment-energy/model';
 import { inertiaFor } from '../D03-flywheel-sizing-speed/model';
 import type { D03Query } from '../D03-flywheel-sizing-speed/model';
-import { D06_PRESET, d06AtTime, d06Query, d06Run, d06Slowdown } from './model';
+import { D06_PRESET, d06AtTime, d06During, d06Query, d06Run, d06Slowdown } from './model';
 import type { D06Params, D06Run, PunchOperation } from './model';
 
 export type Activity = 1 | 2 | 3;
@@ -38,11 +38,11 @@ export const paramsOf = (s: Settings): D06Params => ({
 
 // ---- The stall case of the written pages and of the third activity: the speed stated before the punch.
 export const STALL_SPEED_REV_MIN = 270;
-/** 0.15 of the flywheel that keeps the preset press within 10 % in total. */
-export const stallInertia = (): number => {
-  const flywheel = solved(D06_PRESET).flywheelEnergyJ;
-  return 0.15 * (inertiaFor(flywheel, STALL_SPEED_REV_MIN * RPM, 0.1).data as { inertiaKgM2: number }).inertiaKgM2;
-};
+/** The flywheel that keeps the preset press within 10 % in total at the stall case's speed. */
+export const tenPercentInertia = (): number =>
+  (inertiaFor(solved(D06_PRESET).flywheelEnergyJ, STALL_SPEED_REV_MIN * RPM, 0.1).data as { inertiaKgM2: number }).inertiaKgM2;
+// The too-light flywheel of the stall case is stated as data: 0.15 of that one.
+export const stallInertia = (): number => 0.15 * tenPercentInertia();
 export const stallParams = (): D06Params => ({ ...D06_PRESET, inertiaKgM2: stallInertia(), speed: { kind: 'before-operation', speedRadS: STALL_SPEED_REV_MIN * RPM } });
 export const WEAK_MOTOR_W = 500;
 export const STRONG_MOTOR_W = 1000;
@@ -355,7 +355,7 @@ export function moreObservation(activity: Activity): string {
   const preset = at({});
   if (activity === 1) {
     const weak = slowdownRows(paramsOf({ ...BASE, motorW: WEAK_MOTOR_W }))!, strong = at({ motorW: STRONG_MOTOR_W });
-    return `The motor’s power, ${sig(preset.motorPowerW)} W, is its average over one cycle. While the punch lasts, it takes energy at ${sig(preset.energyPerOperationJ / need(preset.operationTimeS) / 1000)} kW on average. `
+    return `The motor’s power, ${sig(preset.motorPowerW)} W, is its average over one cycle. While the punch lasts, it takes energy at ${sig(need(d06During(preset).operationPowerW) / 1000)} kW on average. `
       + `Try a motor of ${WEAK_MOTOR_W} W with a steady torque: it gives less energy per cycle than one hole takes, and the flywheel slows down at every hole. Starting at ${fig(rpm(need(preset.speedBeforeRadS)), 1)} rev/min with ${BASE.inertiaKgM2} kg·m², the press punches ${weak.holes} holes and then stops. `
       + `Try a motor of ${STRONG_MOTOR_W} W, again with a steady torque: it gives the flywheel its speed back at ${fig(need(strong.motorStopsAtAngleRad) / DEG, 0)}° of ${fig(need(strong.cycleAngleRad) / DEG, 0)}°, then runs light for ${fig(need(strong.idleTimeS), 3)} s. The whole cycle takes ${fig(need(strong.cycleTimeS), 3)} s instead of ${fig(need(preset.cycleTimeS), 0)} s, because the flywheel keeps its fastest speed while the motor runs light.`;
   }
@@ -364,5 +364,5 @@ export function moreObservation(activity: Activity): string {
     return `The largest force goes from ${fig(need(thin.largestForceN) / 1000, 1)} kN at 8 mm to ${fig(need(thick.largestForceN) / 1000, 1)} kN at 20 mm. The motor grows from ${sig(thin.motorPowerW)} W to ${sig(thick.motorPowerW)} W.`;
   }
   const stall = solved(stallParams());
-  return `Now suppose the motor is just big enough and the speed just before the punch is fixed at ${STALL_SPEED_REV_MIN} rev/min. A flywheel of ${sig(stallInertia())} kg·m² then holds too little energy. With the flat pulse it stops at ${fig(need(stall.stallAngleRad) / DEG, 1)}° of flywheel angle, ${fig((100 * need(stall.stallAngleRad)) / need(stall.operationAngleRad), 0)} % of the way through the punch.`;
+  return `Now suppose the motor is just big enough and the speed just before the punch is fixed at ${STALL_SPEED_REV_MIN} rev/min. A flywheel of ${sig(stallInertia())} kg·m² then holds too little energy. With the flat pulse it stops at ${fig(need(stall.stallAngleRad) / DEG, 1)}° of flywheel angle, ${fig(100 * need(d06During(stall).stallShare), 0)} % of the way through the punch.`;
 }

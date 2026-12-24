@@ -5,9 +5,9 @@ import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { DEG, RPM, choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
 import { inertiaFor, speedAfter } from '../D03-flywheel-sizing-speed/model';
-import { D06_PRESET, d06Punch } from './model';
+import { D06_PRESET, d06During, d06Punch } from './model';
 import type { D06Params, D06Run, Motor, PunchOperation } from './model';
-import { decimalsFor, fig, rpm, sig, solve, stallInertia } from './view';
+import { decimalsFor, fig, rpm, sig, solve, stallInertia, tenPercentInertia } from './view';
 
 // ---- The model's answers.
 const punchOf = (holeMm: number, thicknessMm: number, strengthMPa: number, strokeMm: number): PunchOperation =>
@@ -67,7 +67,7 @@ export const CASES = {
   P009: timed(8000, 0.8, { motor: steadyPower(2200), inertiaKgM2: 30, speed: before(320) }),
   P010: timed(5000, 0.5, { motor: steadyPower(1500), inertiaKgM2: 20, speed: before(300) }),
   P011a: { ...press, inertiaKgM2: stallInertia(), speed: before(270) },
-  P011b: { ...press, inertiaKgM2: stallInertia() / 0.15, motor: { kind: 'steady-torque', powerW: 500 } },
+  P011b: { ...press, inertiaKgM2: tenPercentInertia(), motor: { kind: 'steady-torque', powerW: 500 } },
   P012: { ...P006_PARAMS, inertiaKgM2: 0.1 * P006_INERTIA, speed: before(300) },
   P101: { operation: punchOf(16, 8, 400, 60), cycleTimeS: 2, flywheelTurnsPerCycle: 9 },
   P102: timed(1200, 0.1, { cycleTimeS: 60 / 45 }),
@@ -136,9 +136,9 @@ const run8 = run(CASES.P008), from8 = w(300), to8 = w(285), inertia8 = inertiaBe
 const run9 = run(CASES.P009), before9 = w(320), after9 = value(run9.speedAfterRadS), rate9 = 3600 * value(run9.fastestSteadyRatePerS);
 const run10 = run(CASES.P010), before10 = w(300), after10 = value(run10.speedAfterRadS), recharge10 = value(run10.rechargeTimeS), rate10 = 3600 * value(run10.fastestSteadyRatePerS);
 const stall = run(CASES.P011a), weak = run(CASES.P011b);
-const short11 = -weak.netEnergyPerCycleJ, rate11 = 60 * value(weak.fastestSteadyRatePerS), stallNet = value(stall.pulseTorqueNm) - value(stall.motorTorqueNm);
+const short11 = -weak.netEnergyPerCycleJ, rate11 = 60 * value(weak.fastestSteadyRatePerS), stallNet = value(d06During(stall).netTorqueNm);
 const run12 = run(CASES.P012), inertia12 = CASES.P012.inertiaKgM2!;
-const held12 = value(run12.energyHeldJ), net12 = value(run12.pulseTorqueNm) - value(run12.motorTorqueNm), stall12 = value(run12.stallAngleRad), smallest12 = value(run12.smallestInertiaKgM2);
+const held12 = value(run12.energyHeldJ), net12 = value(d06During(run12).netTorqueNm), stall12 = value(run12.stallAngleRad), smallest12 = value(run12.smallestInertiaKgM2);
 const p101 = force(CASES.P101.operation as PunchOperation), area101 = Math.PI * 0.016 * 0.008;
 const power102 = run(CASES.P102).motorPowerW;
 const run103 = run(CASES.P103), run104 = run(CASES.P104), mid104 = w(220);
@@ -227,10 +227,10 @@ export const worked: readonly GearProblem[] = [
       `During the punch the net braking torque on the shaft is ${fig(value(stall.pulseTorqueNm), 0)} − ${fig(value(stall.motorTorqueNm), 0)} = ${fig(stallNet, 0)} N·m.`,
       `The energy runs out after ${sig(value(stall.energyHeldJ))} / ${fig(stallNet, 0)} rad, that is ${sig(value(stall.stallAngleRad) / DEG)}° of flywheel angle.`,
       `From ½ I ω₁² > ΔE, the inertia must be more than 2 × ${fig(run1.flywheelEnergyJ, 1)} / ${fig(squared(w(270)), 2)} = ${sig(value(stall.smallestInertiaKgM2))} kg·m².`,
-      `With 500 W the motor gives 500 × 2 = ${fig(500 * value(weak.cycleTimeS), 0)} J a cycle.`,
+      `With 500 W the motor gives 500 × 2 = ${fig(d06During(weak).motorEnergyPerCycleJ, 0)} J a cycle.`,
       `A hole takes ${fig(run1.energyPerOperationJ, 1)} J, so every cycle is short by ${sig(short11)} J.`,
       `With a steady torque the press slows at every hole until it stops. A motor that kept giving 500 W at a lower speed could keep up with at most ${sig(rate11)} holes a minute.`,
-      `Check. The press stops at ${fig((100 * value(stall.stallAngleRad)) / value(stall.operationAngleRad), 0)} % of the punch’s ${fig(value(stall.operationAngleRad) / DEG, 1)}°.`,
+      `Check. The press stops at ${fig(100 * value(d06During(stall).stallShare), 0)} % of the punch’s ${fig(value(stall.operationAngleRad) / DEG, 1)}°.`,
     ]), slip: '', explanation: '' },
 ];
 
@@ -347,7 +347,7 @@ export const practice: readonly GearProblem[] = [
       `The net braking torque is ${fig(value(run12.pulseTorqueNm), 2)} − ${fig(value(run12.motorTorqueNm), 2)} = ${fig(net12, 2)} N·m.`,
       `It stops after ${fig(held12, 2)} / ${fig(net12, 2)} = ${fig(stall12, 3)} rad, that is ${sig(stall12 / DEG)}°.`,
       `From ½ I ω₁² > ΔE, the inertia must be more than 2 × ${fig(run12.flywheelEnergyJ, 1)} / ${fig(squared(w(300)), 2)} = ${sig(smallest12)} kg·m².`,
-    ]), explanation: `It stops after ${fig((100 * stall12) / value(run12.operationAngleRad), 2)} % of the punch, so the hole is left unfinished.` },
+    ]), explanation: `It stops after ${fig(100 * value(d06During(run12).stallShare), 2)} % of the punch, so the hole is left unfinished.` },
 ];
 
 export const items: readonly GearProblem[] = [

@@ -291,6 +291,20 @@ describe('the entries for the screen', () => {
   const own = (key: string): number => (file as unknown as { written: Record<string, { value: number }> }).written[key]!.value;
   const punchTime = 0.12, mid = (270 * Math.PI) / 30;
 
+  it('states the results a page prints, as the reference does', () => {
+    const balanced = model.d06During(call(press));
+    expect(value(balanced.operationPowerW) / 1000).toBeCloseTo(own('sharedPunchPowerKW'), 9);
+    expect(balanced.stallShare.status).not.toBe('valid');
+    const stalled = model.d06During(call({ ...press, inertiaKgM2: fixture('D06-F3').inputs.inertiaKgM2 as number, speed: { kind: 'before-operation', speedRadS: mid } }, 'event-limited'));
+    expect(value(stalled.netTorqueNm)).toBeCloseTo(own('p011Net'), 9);
+    expect(100 * value(stalled.stallShare)).toBeCloseTo(own('p011Percent'), 9);
+    const weak = model.d06Run({ ...press, motor: { kind: 'steady-torque', powerW: 500 } });
+    expect(model.d06During((weak as { data: D06Run }).data).motorEnergyPerCycleJ).toBeCloseTo(own('p011MotorPerCycle'), 9);
+  });
+  it('finds how much more a pulse that rises and falls in straight lines asks of the flywheel', () => {
+    const share = model.d06FallingForceExtraShare(press);
+    expect((share as unknown as { data: { extraShare: number } }).data.extraShare).toBeCloseTo(own('fallingForceExtraShare'), 9);
+  });
   it('finds the flywheel at a time of the cycle', () => {
     const run = call(press);
     const at = (t: number) => {

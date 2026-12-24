@@ -387,6 +387,42 @@ export function d06AtTime(run: D06Run, timeS: number): Outcome<D03Query & { read
   return { status: 'valid', data: { ...at(low), angleRad: low }, diagnostics: [] };
 }
 
+/** What a page states about one run, each worked out from the run's own values. */
+export interface D06During {
+  /** The mean power the operation takes while it lasts: its energy over its time. */
+  readonly operationPowerW: Numeric;
+  /** What brakes the shaft during a flat pulse: the pulse less the motor. For a falling force this is the value at the peak. */
+  readonly netTorqueNm: Numeric;
+  /** How much of the operation is done when a flywheel too light stops. */
+  readonly stallShare: Numeric;
+  /** The motor's energy in one asked cycle: the operation's, with what is left over or short. */
+  readonly motorEnergyPerCycleJ: number;
+}
+export function d06During(run: D06Run): D06During {
+  // A run of a motor too small carries only the bookkeeping, so an entry may be missing altogether.
+  const why = (n: Numeric | undefined) => (n && n.status !== 'valid' ? n.reason : undefined);
+  const from = (a: Numeric | undefined, b: Numeric | undefined, unit: string, of: (x: number, y: number) => number): Numeric =>
+    a?.status === 'valid' && b?.status === 'valid' ? valid(of(a.valueSI!, b.valueSI!), unit) : none(unit, why(a) ?? why(b) ?? SENTENCES.notFinite);
+  const energy = valid(run.energyPerOperationJ, 'J');
+  return {
+    operationPowerW: from(energy, run.operationTimeS, 'W', (e, seconds) => e / seconds),
+    netTorqueNm: from(run.pulseTorqueNm, run.motorTorqueNm, 'N m', (pulse, motor) => pulse - motor),
+    stallShare: from(run.stallAngleRad, run.operationAngleRad, '1', (stop, whole) => stop / whole),
+    motorEnergyPerCycleJ: run.energyPerOperationJ + run.netEnergyPerCycleJ,
+  };
+}
+
+/**
+ * How much more energy the flywheel must give with a triangular pulse than with the flat pulse of the same energy and angle, as a share of the flat
+ * one. A force that only falls in a straight line gives the same share: the area above the motor's torque does not depend on where the peak is.
+ */
+export function d06FallingForceExtraShare(params: D06Params): Outcome<{ extraShare: number }> {
+  const flat = d06Run({ ...params, pulseShape: 'rectangle' }), falling = d06Run({ ...params, pulseShape: 'triangle' });
+  for (const r of [flat, falling]) if (r.status !== 'valid' && r.status !== 'event-limited') return { status: r.status, diagnostics: r.diagnostics };
+  const base = (flat.data as D06Run).flywheelEnergyJ;
+  return { status: 'valid', data: { extraShare: ((falling.data as D06Run).flywheelEnergyJ - base) / base }, diagnostics: [] };
+}
+
 /** A list of speeds longer than this is cut; the count of operations is not. */
 const SLOWDOWN_LIST = 100;
 /**
