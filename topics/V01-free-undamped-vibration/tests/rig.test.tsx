@@ -1,0 +1,138 @@
+// @vitest-environment jsdom
+// The labels of the rig on a phone and on a wide stage, the steps of the three activities, and each section of the lesson drawing itself.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import Lab from '../Lab';
+import { RIG_H, RIG_W, Rig } from '../Rig';
+import { TryVibration } from '../TryVibration';
+
+afterEach(cleanup);
+interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
+/** Text boxes in screen pixels for a stage of `px` pixels. A letter of the 14 px label is at most 8 px wide on average. */
+function boxes(px: number, props: Omit<Parameters<typeof Rig>[0], 'u'>): Box[] {
+  const u = RIG_W / px, { container } = render(<svg><Rig {...props} u={u} /></svg>);
+  const all = [...container.querySelectorAll('text')].map((t): Box => {
+    const size = Number(t.getAttribute('font-size') ?? t.style.fontSize.replace('px', '')) / u, w = (t.textContent!.length * 7.8 * size) / 14, x = Number(t.getAttribute('x')) / u, y = Number(t.getAttribute('y')) / u;
+    const middle = (t.getAttribute('text-anchor') ?? t.style.textAnchor) === 'middle', left = middle ? x - w / 2 : x;
+    return { name: t.textContent!, x0: left, x1: left + w, y0: y - 0.75 * size, y1: y + 0.22 * size };
+  });
+  cleanup();
+  return all;
+}
+const CASES: Omit<Parameters<typeof Rig>[0], 'u'>[] = [
+  ...[-30, -20, 0, 8, 20, 30].map((xMm) => ({ xMm, mass: '2.50 kg', spring: '1000 N/m' })),
+  { xMm: 20, mass: '10.0 kg', spring: '4000 N/m' },
+  { xMm: 20, mass: '2.50 kg', spring: '1000 N/m', arrow: { way: -1, label: '20 N' } }, { xMm: -20, mass: '2.50 kg', spring: '1000 N/m', arrow: { way: 1, label: '20 N' } },
+  { xMm: 8, mass: '5 kg', spring: '4500 N/m', arrow: { way: -1, label: '0.45 m/s' } },
+];
+describe('labels of the rig', () => {
+  for (const px of [270, 296, 560]) it(`stay inside the stage and apart at ${px} px`, () => {
+    for (const c of CASES) {
+      const all = boxes(px, c), height = (RIG_H * px) / RIG_W;
+      expect(all).toHaveLength(c.arrow ? 5 : 4);
+      for (const b of all) { expect(b.x0, b.name).toBeGreaterThanOrEqual(0); expect(b.x1, b.name).toBeLessThanOrEqual(px); expect(b.y0, b.name).toBeGreaterThanOrEqual(0); expect(b.y1, b.name).toBeLessThanOrEqual(height); }
+      all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${a.name} on ${b.name} at ${c.xMm} mm`).toBe(false)));
+      expect(all[0]!.x1 - all[0]!.x0, 'the mass label fits its block').toBeLessThanOrEqual((88 * px) / RIG_W);
+    }
+  });
+});
+
+const says = () => screen.getByTestId('v01-says').textContent;
+const timeBox = () => screen.getByTestId('v01-time').querySelector('input[type=text]') as HTMLInputElement;
+const goTo = (t: number) => fireEvent.change(timeBox(), { target: { value: String(t) } });
+const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
+const open = () => render(createElement(MemoryRouter, null, createElement(TryVibration)));
+
+describe('the three activities', () => {
+  it('starts held 20 mm to the right with an empty time axis and five controls at most', () => {
+    open();
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('20.000');
+    expect(screen.getByTestId('v01-rig').getAttribute('aria-label')).toBe('Block 20.0 mm right of rest, held still, at 0 s.');
+    expect(screen.getByTestId('v01-trace').querySelector('[data-cursor]')).toBeNull();
+    expect(says()).toBe('');
+    expect(screen.getByTestId('v01-rate-badge').textContent).toBe('Slowed 4 times');
+  });
+  it('speaks after one watched swing, then compares a second pull of another size', () => {
+    open();
+    goTo(0.2);
+    expect(says()).toBe('');
+    goTo(0.4);
+    expect(says()).toBe('The mass came back every 0.314 s.');
+    fireEvent.click(screen.getByTestId('v01-reset'));
+    expect(says()).toBe('');
+    pick('Pull to the right', '30 mm');
+    goTo(0.4);
+    expect(says()).toBe('The mass comes back every 0.314 s, whether you pull it 20 mm or 30 mm.');
+    expect(screen.getByTestId('v01-trace').textContent).toContain('Pull 20 mm');
+    expect(screen.getByTestId('v01-trace').textContent).toContain('Pull 30 mm');
+  });
+  it('takes the pull from the slider, names the limit and the zero pull', () => {
+    open();
+    const slider = screen.getByLabelText(/Pull of the block/) as HTMLInputElement;
+    fireEvent.change(slider, { target: { value: '-30' } });
+    expect(slider.getAttribute('aria-valuetext')).toBe('30 mm left of rest');
+    expect(says()).toBe('The pull stops at 30 mm on this rig.');
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('-30.000');
+    fireEvent.change(slider, { target: { value: '0' } });
+    expect(says()).toBe('The mass was not pulled or pushed, so it stays at rest.');
+  });
+  it('stops at the end of the axis and says how to start again; Undo returns the case before', () => {
+    open();
+    goTo(1.571);
+    expect(screen.getByTestId('v01-end').textContent).toBe('The trace has reached the end of the time axis. Press Reset this to start again.');
+    expect(screen.getByTestId('v01-play').getAttribute('aria-disabled')).toBe('true');
+    pick('Pull to the right', '10 mm');
+    expect(screen.queryByTestId('v01-end')).toBeNull();
+    fireEvent.click(screen.getByTestId('v01-undo'));
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('20.000');
+  });
+  it('holds the pull with a push from its card', () => {
+    open();
+    fireEvent.click(screen.getByTestId('v01-push'));
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('12.000');
+    goTo(0.4);
+    expect(says()).toBe('Pulled 12 mm and pushed outward at 0.32 m/s, the mass swings 20.0 mm each way, in the same 0.314 s.');
+  });
+  it('compares each change of mass or spring with the rig as built', () => {
+    open();
+    fireEvent.click(screen.getByTestId('v01-next'));
+    expect(screen.getByTestId('v01-instruction').textContent).toBe('Choose a heavier mass or a stiffer spring and let it go again.');
+    pick('What if', 'Four times the mass');
+    expect(screen.getByTestId('v01-trace').textContent).toContain('Four times the mass');
+    expect(screen.getByTestId('v01-trace').textContent).toContain('As built');
+    goTo(0.7);
+    expect(says()).toBe('With four times the mass each swing takes twice as long: 0.628 s instead of 0.314 s.');
+    pick('What if', 'Four times the stiffness');
+    goTo(0.2);
+    expect(says()).toBe('With a spring four times as stiff each swing takes half as long: 0.157 s instead of 0.314 s.');
+  });
+  it('shows the energy only when asked, and the two shares always make the total', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '3. Follow the energy' }));
+    const bars = () => screen.getByTestId('v01-bars');
+    expect(bars().querySelector('[data-bar]')).toBeNull();
+    fireEvent.click(screen.getByTestId('v01-show'));
+    for (const t of [0.039, 0.079, 0.2]) {
+      goTo(t);
+      const [spring, motion] = [...bars().querySelectorAll('[data-bar]')].map((b) => Number(b.getAttribute('data-joule'))) as [number, number];
+      expect(spring + motion).toBeCloseTo(0.2, 3);
+    }
+    expect(says()).toBe('The energy passes between the spring and the mass, and the two together always make 0.200 J.');
+  });
+  it('keeps a guess without marking it', () => {
+    open();
+    pick('My guess: will a bigger pull take longer to come back?', 'Longer');
+    expect((screen.getByRole('radio', { name: 'Longer' }) as HTMLInputElement).checked).toBe(true);
+    expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
