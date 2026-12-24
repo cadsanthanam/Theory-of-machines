@@ -1213,6 +1213,13 @@ def section_invalid():
         KEPT[name] = ((status, "d10.angle-out-of-range", th), ln)
 
 
+def section_givens():
+    header("20. GIVEN VALUES OF THE MANUSCRIPT (kept here so that every number a learner reads is printed)")
+    line("P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)", "0.30; 90; (-40, 25); -1500")
+    line("P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)", "0.25; 100; (5, -120); 800")
+    line("quick-check choices for the torque at ten times the speed", "10, 100, 1000")
+
+
 def main():
     emit("D10 Dynamic link forces: topic-local reference (revision 0.3 of the topic specification)")
     emit("Python standard library only; g = 9.80665 m/s^2; SI units unless a label says otherwise")
@@ -1235,6 +1242,7 @@ def main():
     section_worst()
     section_phase_b()
     section_invalid()
+    section_givens()
 
 
 if __name__ == "__main__":

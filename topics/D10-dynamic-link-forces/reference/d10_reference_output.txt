@@ -813,3 +813,10 @@ P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
   F30 crankM = 0.008                                         invalid-input; K01
   F31-1 query crank angle -0.1 rad                           unsupported; d10.angle-out-of-range
   F31-2 query crank angle 7.0 rad                            unsupported; d10.angle-out-of-range
+
+==============================================================================
+20. GIVEN VALUES OF THE MANUSCRIPT (kept here so that every number a learner reads is printed)
+==============================================================================
+  P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.30; 90; (-40, 25); -1500
+  P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.25; 100; (5, -120); 800
+  quick-check choices for the torque at ten times the speed  10, 100, 1000
