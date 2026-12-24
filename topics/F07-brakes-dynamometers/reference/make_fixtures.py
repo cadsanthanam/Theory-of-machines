@@ -536,11 +536,24 @@ def answer_cases():
     return out, lines
 
 
+def written():
+    """The working numbers the written sections print, from section 10 of f07_extra_output.txt."""
+    out = {}
+    for k, line in enumerate(LINES["f07x"], 1):
+        m = re.match(r"^  E10 (\S+) \((.*?)\)\s+(\S.*)$", line)
+        if m:
+            values = [float(v) for v in m.group(3).split(", ")]
+            out[m.group(1)] = {"value": values[0] if len(values) == 1 else values, "unit": m.group(2), "source": "f07x:L%d" % k}
+    if not out:
+        sys.exit("f07_extra_output.txt has no section 10")
+    return out
+
+
 def main():
     data = {
         "topic": "F07",
         "title": "Brakes and dynamometers",
-        "ssotRevision": "0.5",
+        "ssotRevision": "0.6",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f07-brake-dynamometer",
         "modelVersion": "0.1.0",
@@ -555,6 +568,7 @@ def main():
         "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; "
                     "noValue lists outputs that must be empty with the run's status and code",
         "fixtures": build(),
+        "written": written(),
     }
     ids = [f["id"] for f in data["fixtures"]]
     if ids != ["F07-F%d" % k for k in range(37)]:

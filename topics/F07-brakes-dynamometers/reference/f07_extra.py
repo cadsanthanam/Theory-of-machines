@@ -248,6 +248,37 @@ def accept(label, expected, printed, atol, rtol):
     return ok
 
 
+def written_numbers():
+    """(key, unit, values) for each working number of the written sections that no line above prints for them."""
+    n3 = 180.0 * 0.6 / (0.24 - 0.35 * 0.04)  # the preset block brake, friction helping
+    return [
+        ("p001PullMoment", "N m", [180.0 * 0.6]),
+        ("p001TorqueCcwOverCw", "1", [(0.24 + 0.35 * 0.04) / (0.24 - 0.35 * 0.04)]),
+        ("p001MuC", "m", [0.35 * 0.04]),
+        ("p002TensionDifference", "N", [150.0 / 0.2]),
+        ("p003NetPullAndRadius", "N, m", [400.0 - 35.0, (1.2 + 0.020) / 2.0]),
+        ("p003DrumRadiusAndThinShortfall", "m, per cent", [1.2 / 2.0, 100.0 * 0.020 / (1.2 + 0.020)]),
+        ("p003MiddleDiameterAndTurnsPerSecond", "m, 1/s", [1.2 + 0.020, 250.0 / 60.0]),
+        ("p003ThetaAndRatio", "rad, 1", [2.0 * math.pi * 1.5, 400.0 / 35.0]),
+        ("p004MuC", "m", [0.30 * 0.05]),
+        ("p005TensionDifference", "N", [400.0 / 0.25]),
+        ("p006NetPullAndRadius", "N, m", [650.0 - 48.0, (1.5 + 0.025) / 2.0]),
+        ("p006DrumRadius", "m", [1.5 / 2.0]),
+        ("p006SlipDiameterThinKW", "kW", [(650.0 - 48.0) * 1.5 * 180.0 * RPM / 1000.0]),
+        ("p007PullMoment", "N m", [100.0 * 0.7]),
+        ("p007MuCLowered", "m", [0.40 * 0.600]),
+        ("p101PullMomentAndMuC", "N m, m", [200.0 * 0.8, 0.30 * 0.06]),
+        ("p102MuC", "m", [0.35 * 0.05]),
+        ("p103PullMomentAndRatio", "N m, 1", [80.0 * 0.5, (0.15 + 0.40 * 0.10) / (0.15 - 0.40 * 0.10)]),
+        ("p103MuCNewLining", "m", [0.60 * 0.10]),
+        ("p104PullMomentAndMuC", "N m, m", [120.0 * 0.6, 0.30 * 0.08]),
+        ("p106TensionDifference", "N", [300.0 / 0.3]),
+        ("p107NetPullAndRadius", "N, m", [500.0 - 60.0, (0.9 + 0.018) / 2.0]),
+        ("p108RatioTurnsNetPullRadius", "1, rad, N, m", [300.0 / 40.0, 2.0 * math.pi * 2.0, 300.0 - 40.0, (0.5 + 0.010) / 2.0]),
+        ("c3LeverMoments", "N m", [180.0 * 0.6, n3 * 0.24, 0.35 * n3 * 0.04]),
+    ]
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(newline="\n", encoding="utf-8")
     P("F07 working values for draft/content.md. Ideal models with teaching values of mu.")
@@ -359,3 +390,8 @@ if __name__ == "__main__":
            "as intended" if got == want else "NOT AS INTENDED"))
     P("  %d of %d as intended" % (good, len(cases)))
     P("end of section 9")
+
+    P("10. NUMBERS THE WRITTEN SECTIONS PRINT IN THEIR WORKING (revision 0.6); appended, the lines above are unchanged")
+    for key, unit, values in written_numbers():
+        P("  E10 %s (%s)  %s" % (key, unit, ", ".join("%.15g" % v for v in values)))
+    P("end of section 10")
