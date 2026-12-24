@@ -401,7 +401,7 @@ FX.append(fx("D11-F36", "Property: size of the idealisation of SSOT 2.7 (not a m
                         for r, n in ((0.1, 75), (0.12, 76), (0.14, 77))]},
              "d11:L74 to L77"))
 
-doc = {"topic": "D11", "ssot": "topics/D11-governors/SSOT.md revision 0.3",
+doc = {"topic": "D11", "ssot": "topics/D11-governors/SSOT.md revision 0.4",
        "generator": "topics/D11-governors/reference/make_fixtures.py",
        "referenceOutput": "topics/D11-governors/reference/d11_reference_output.txt (263 lines)",
        "units": "SI; rev/min only where a unit or a key says so; g = 9.80665 m/s2 except D11-F0",

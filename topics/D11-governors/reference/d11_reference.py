@@ -716,5 +716,11 @@ def main():
       f" P106 isochronous speed {f(math.sqrt(15000.0 * 0.08 ** 2 / (2 * 0.1 ** 2 * 1.6)) / RPM)} rev/min")
 
 
+    # ------------------------------------------------------------------ 18
+    bar("18. WATT HEIGHT AT HIGH SPEED (added for the D11-P004 interpretation)")
+    h3, h32 = (1000.0 * G0 / (n * RPM) ** 2 for n in (300.0, 320.0))
+    P(f"  Watt height at 300 rev/min {f(h3)} mm, at 320 rev/min {f(h32)} mm: change {f(h3 - h32)} mm")
+
+
 if __name__ == "__main__":
     main()

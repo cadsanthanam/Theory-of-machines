@@ -1,7 +1,7 @@
 # D11 Governors: lesson manuscript
 
-<!-- manuscript: D11 | SSOT: topics/D11-governors/SSOT.md revision 0.3 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
-<!-- Reader's note (not learner text). Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/d11_reference.py or the chapter reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). g = 9.80665 m/s² everywhere. -->
+<!-- manuscript: D11 | SSOT: topics/D11-governors/SSOT.md revision 0.4 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
+<!-- Reader's note (not learner text). In answer tables the first column is the internal field key and is never rendered. Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/d11_reference.py or the chapter reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). g = 9.80665 m/s² everywhere. -->
 
 ## Overview
 
@@ -33,7 +33,7 @@ You will also need:
 
 **Time.** About 50 minutes.
 
-**What this lesson leaves out.** These are the speeds at which the governor balances. It does not show how the engine gets there. The arms have no mass, and the engine's torque is not modelled. Draft content, faculty review pending.
+**What this lesson leaves out.** These are the speeds at which the governor balances. It does not show how the engine gets there. The arms have no mass, and the engine's torque is not modelled.
 
 **Symbols.**
 
@@ -43,7 +43,8 @@ You will also need:
 | m_s | Mass of the sleeve and what it carries | kg |
 | L | Length of each arm | mm |
 | r | Distance of a ball from the spindle | mm |
-| h | Height of the top pivot above the balls, h = √(L² − r²) | mm |
+| h | Height of the top pivot above the balls, h = √(L² − r²), when the arms are pinned on the spindle axis | mm |
+| r_low | Distance of the balls from the spindle at the inner stop | mm |
 | a, b | Ball arm and sleeve arm of a bell crank | mm |
 | r_f | Distance of a bell crank's fulcrum from the spindle | mm |
 | ω, N | Spindle speed | rad/s, rev/min |
@@ -100,7 +101,7 @@ In a **Watt** governor there are only arms and balls. Its speed depends on the h
 
 A **Porter** governor hangs a heavy sleeve on a second pair of arms. Now the arms must also hold the sleeve up. So at the same height it needs more speed.
 
-**Equations.** Watt: ω² = g/h. Porter: ω² = (m + m_s) g / (m h). Here h = √(L² − r²).
+**Equations.** Watt: ω² = g/h. Porter: ω² = (m + m_s) g / (m h). Here h = √(L² − r²), in metres in these formulas. The Porter formula holds when all four arms are the same length and their top and bottom pivots are on the spindle axis.
 
 **Example.** A governor with 1.5 kg balls, a 12 kg sleeve and 250 mm arms runs at 200.6 rev/min with its balls 150 mm out. A Watt governor with the same arms runs at only 66.9 rev/min there: three times slower.
 
@@ -138,7 +139,7 @@ Friction at the sleeve acts against the way the sleeve moves, or is about to mov
 
 So there are two speeds, and between them nothing moves. This gap is the **dead band**.
 
-**Equations.** Porter: ω² = (m g + m_s g ± F) / (m h), + for rising and − for falling.
+**Equations.** Porter: ω² = (m g + m_s g ± F) / (m h), + for rising and − for falling. h is in metres, and all four arms are equal and pinned on the spindle axis.
 
 **Check yourself.** The governor is balanced and friction at the sleeve is 20 N. You raise the speed very slightly. Does the sleeve move?
 - Yes, at once. *Reply:* Friction holds it until the speed passes the rising speed.
@@ -158,7 +159,7 @@ As the balls go out, the sleeve rises and squeezes the spring harder.
 
 **Equations.** m ω² r a = ½ (m_s g + S) b. S = S₁ + k (b/a)(r − r_low), where S₁ is the spring force with the balls at the inner stop.
 
-The balls' own weight is left out. In this example it changes the speeds by less than half a percent.
+The balls' own weight is left out. For the governor of Activity 3 it changes the speeds by less than half a percent.
 
 **Check yourself.** You squeeze the spring harder at the start. With the balls at the same place, is the speed higher or lower?
 - Higher. *Reply:* Right. A bigger S needs a bigger pull from the balls, so more speed.
@@ -284,7 +285,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | h1 | Height at 180 mm | mm | 240.0 | 1 % + 0.1 mm |
 | h2 | Height at 220 mm | mm | 204.0 | 1 % + 0.1 mm |
@@ -299,8 +300,8 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 1. Heights: h = √(L² − r²). At 180 mm: √(300² − 180²) = 240.0 mm. At 220 mm: √(300² − 220²) = 204.0 mm.
 2. Porter at 180 mm: ω² = (m + m_s) g / (m h) = 22.5 × 9.80665 / (2.5 × 0.240) = 367.7, so ω = 19.18 rad/s = 183.1 rev/min.
 3. At 220 mm: ω² = 22.5 × 9.80665 / (2.5 × 0.2040) = 432.7, so ω = 20.80 rad/s = 198.6 rev/min.
-4. The sleeve hangs 2h below the top pivot, so it rises 2 × (240.0 − 204.0) = 72.1 mm.
-5. Range = 198.6 − 183.1 = 15.5 rev/min. Average = 190.9 rev/min. Sensitiveness = 15.5 / 190.9 = 0.0813.
+4. The sleeve hangs 2h below the top pivot, so it rises 2 × (240.00 − 203.96) = 72.1 mm.
+5. Range = 198.6 − 183.1 = 15.5 rev/min. Average = 190.9 rev/min. Sensitiveness = range / average = 0.0813 (from the unrounded speeds).
 6. Watt at 180 mm: ω² = g/h = 9.80665 / 0.240, ω = 6.392 rad/s = 61.0 rev/min. That is one third of the Porter speed, because √(22.5/2.5) = 3: the heavy sleeve makes the governor run faster.
 
 **What it means.** The balls move out only 40 mm while the speed changes by about 8 %.
@@ -315,7 +316,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Nr | Speed at which it starts to rise | rev/min | 195.2 | 1 % + 0.1 rev/min |
 | Nf | Speed at which it starts to fall | rev/min | 170.2 | 1 % + 0.1 rev/min |
@@ -340,7 +341,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | S1 | Spring force at 120 mm | N | 715 | 1 % + 1 N |
 | S2 | Spring force at 150 mm | N | 1051 | 1 % + 1 N |
@@ -352,7 +353,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 1. One crank: m ω² r a = ½ (m_s g + S) b, so S = 2 a m ω² r / b − m_s g.
 2. At 120 mm: ω = 280 × π/30 = 29.32 rad/s, and m ω² r = 2.5 × 29.32² × 0.120 = 257.9 N. So S₁ = 2 × 0.150 × 257.9 / 0.100 − 6 × 9.80665 = 773.8 − 58.8 = 715 N.
 3. At 150 mm: ω = 31.42 rad/s, m ω² r = 370.1 N, so S₂ = 3 × 370.1 − 58.8 = 1051 N.
-4. Lift = (b/a)(r₂ − r₁) = (100/150) × 30 = 20.0 mm. Stiffness k = (1051.5 − 714.9) / 0.0200 = 16 828 N/m.
+4. Lift = (b/a)(r₂ − r₁) = (100/150) × 30 = 20.0 mm. Stiffness k = change of spring force / lift = 16 828 N/m (using the unrounded forces).
 5. The speed rises as the balls go out (280 to 300 rev/min), so it is stable. Check: S₁* = k (b/a) r₁ − m_s g = 1287 N, and S₁ = 715 N is below it.
 
 **What it means.** The same spring gives 291.3 rev/min with the balls at 135 mm, between the two.
@@ -367,7 +368,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | h75 | Height at 75 rev/min | mm | 159.0 | 1 % + 0.1 mm |
 | r75 | Ball position at 75 rev/min | mm | 254.4 | 1 % + 0.1 mm |
@@ -376,7 +377,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 | rise | Rise of the balls | mm | 19.25 | 1 % + 0.1 mm |
 
 **Hints.**
-1. For a Watt governor ω² = g/h, with ω in rad/s.
+1. For a Watt governor ω² = g/h, with ω in rad/s and h in metres.
 2. Then r = √(L² − h²).
 
 **If your answer is …**
@@ -388,21 +389,21 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 **Full solution.**
 1. 75 rev/min = 7.854 rad/s, so h = 9.80665 / 7.854² = 0.1590 m = 159.0 mm, and r = √(300² − 159.0²) = 254.4 mm.
 2. 80 rev/min = 8.378 rad/s, so h = 139.7 mm and r = 265.5 mm.
-3. The height falls by 19.25 mm, so the balls rise 19.25 mm.
+3. The height falls by 19.25 mm (from the unrounded heights), so the balls rise 19.25 mm.
 
-**What it means.** A small change of speed moves the balls only a little at these slow speeds. That is why a Watt governor suits only slow engines.
+**What it means.** At these slow speeds 5 rev/min more lifts the balls 19.25 mm, which is easy to use. The movement shrinks quickly as the speed rises: from 300 to 320 rev/min the height h changes only from 9.94 mm to 8.73 mm, about 1 mm. At high speed a Watt governor hardly moves at all, and that is why it suits only slow engines.
 
 <!-- block: D11-P005 | kind: practice | objective: LO2 | method: M2 | fixture: D11-F23 -->
 
 ### Practice problem 2: Friction on a bigger governor
 
-**Problem.** A Porter governor has balls of 4 kg, a sleeve of 30 kg and arms of 350 mm, all pinned on the axis. With the balls 200 mm out there is 40 N of friction at the sleeve. Find the speeds at which the sleeve starts to rise and to fall, and the dead band.
+**Problem.** A Porter governor has balls of 4 kg, a sleeve of 30 kg and arms of 350 mm, all pinned on the axis. With the balls 200 mm out there is 40 N of friction at the sleeve. Find the height h, the speeds at which the sleeve starts to rise and to fall, the dead band and its share of the average speed.
 
 **Given.** m = 4 kg, m_s = 30 kg, L = 350 mm, r = 200 mm, F = 40 N.
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | h | Height | mm | 287.2 | 1 % + 0.1 mm |
 | Nr | Speed at which it starts to rise | rev/min | 172.2 | 1 % + 0.1 rev/min |
@@ -424,7 +425,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 1. h = √(350² − 200²) = 287.2 mm.
 2. Rising: ω² = (34 × 9.80665 + 40) / (4 × 0.2872) = 325.0, ω = 18.03 rad/s = 172.2 rev/min.
 3. Falling: ω² = (333.4 − 40) / 1.149 = 255.4, ω = 15.98 rad/s = 152.6 rev/min.
-4. Dead band 19.55 rev/min, 0.120 of the average.
+4. Dead band 19.55 rev/min (from the unrounded speeds), 0.120 of the average.
 
 **What it means.** Without friction it would run at 162.7 rev/min, inside the band.
 
@@ -438,7 +439,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | S1 | Spring force at 90 mm | N | 493.7 | 1 % + 1 N |
 | S2 | Spring force at 120 mm | N | 744.2 | 1 % + 1 N |
@@ -457,9 +458,9 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 | About 153 N for a spring force | The arms are the wrong way round: the ball arm a goes with m ω² r, the sleeve arm b with the sleeve load. |
 
 **Full solution.**
-1. 300 rev/min = 31.42 rad/s: S₁ = 2 × 0.100 × 1.8 × 31.42² × 0.090 / 0.060 − 4 × 9.80665 = 533.0 − 39.2 = 493.7 N.
+1. 300 rev/min = 31.42 rad/s: S₁ = 2 × 0.100 × 1.8 × 31.42² × 0.090 / 0.060 − 4 × 9.80665 = 533.0 − 39.2 = 493.7 N (from unrounded values).
 2. 315 rev/min = 32.99 rad/s: S₂ = 744.2 N.
-3. Lift = (60/100) × 30 = 18.0 mm. k = 250.5 / 0.0180 = 13 916 N/m.
+3. Lift = (60/100) × 30 = 18.0 mm. k = change of force / lift = 13 916 N/m (using the unrounded forces).
 4. The speed rises as the balls go out, so it is stable. The isochronous setting would be 712.2 N, and S₁ is below it.
 
 <!-- block: D11-P007 | kind: worked | objective: LO4 | method: M4 -->
@@ -470,7 +471,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | ripple | Which evens out the speed inside each cycle | choice | flywheel | exact |
 | mean | Which brings back the average speed | choice | governor | exact |
@@ -478,7 +479,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 **Solution.**
 1. In each cycle the engine pushes in one stroke, but the generator takes power all the time. So the speed rises and falls once each cycle. A flywheel stores energy when the engine pushes and gives it back between pushes, so the rise and fall get smaller.
 2. The welding machine raises the load for minutes. The average speed falls and stays down. No flywheel can bring it back: it only lends energy and takes it back inside a cycle.
-3. A governor feels the lower average speed. Its balls move in, and through the sleeve it opens the throttle, so the engine settles near its old speed.
+3. A governor feels the lower average speed. Its balls move in, and through the sleeve it gives the engine more fuel, so the engine settles near its old speed.
 
 **What it means.** A generator set needs both.
 
@@ -490,7 +491,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | mean | Keeps the speed after the second hose opens | choice | governor | exact |
 | ripple | Makes the ripple smaller | choice | flywheel | exact |
@@ -515,7 +516,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A Watt governor's arms are 200 mm long, pinned on the spindle axis. The balls run 120 mm from the axis. At what speed, in rev/min? (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | N | Speed | rev/min | 74.8 | 1 % + 0.1 rev/min |
 
@@ -532,7 +533,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A Porter governor has balls of 3 kg, a sleeve of 25 kg and four arms of 250 mm pinned on the axis. The balls move from 150 mm to 180 mm. Find the speeds at the two stops, the range and the sensitiveness. (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | N1 | Speed at 150 mm | rev/min | 204.3 | 1 % + 0.1 rev/min |
 | N2 | Speed at 180 mm | rev/min | 219.3 | 1 % + 0.1 rev/min |
@@ -545,13 +546,13 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 |---|---|
 | 66.9 and 71.8 | That is the Watt speed. The sleeve's weight must be held up too: multiply by √((m + m_s)/m). |
 
-**After a right answer.** 204.3 and 219.3 rev/min; range 15.1; average 211.8; sensitiveness 0.0711.
+**After a right answer.** 204.3 and 219.3 rev/min; range 15.1, taken from the unrounded speeds; average 211.8; sensitiveness 0.0711.
 
 <!-- block: D11-P103 | kind: item | objective: LO2 | fixture: D11-F27 -->
 
 **Question.** A Porter governor has balls of 2 kg, a sleeve of 18 kg and arms of 300 mm pinned on the axis. With the balls 200 mm out there is 25 N of friction at the sleeve. At what speeds does the sleeve start to rise and to fall? (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Nr | Starts to rise at | rev/min | 212.3 | 1 % + 0.1 rev/min |
 | Nf | Starts to fall at | rev/min | 186.8 | 1 % + 0.1 rev/min |
@@ -569,7 +570,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A Hartnell governor has balls of 1.5 kg, a ball arm of 100 mm and a sleeve arm of 70 mm; the sleeve is 3 kg. With the balls 100 mm out the spring pushes the sleeve down with 600 N, and there is 15 N of friction at the sleeve. At what speeds does the sleeve start to rise and to fall? (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Nr | Starts to rise at | rev/min | 370.3 | 1 % + 0.1 rev/min |
 | Nf | Starts to fall at | rev/min | 361.6 | 1 % + 0.1 rev/min |
@@ -587,7 +588,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A Hartnell governor has balls of 2 kg, a ball arm of 120 mm, a sleeve arm of 90 mm and a sleeve of 8 kg. It must run at 360 rev/min with the balls 100 mm out, and at 380 rev/min with them 130 mm out. Find the two spring forces and the stiffness. (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | S1 | Spring force at 100 mm | N | 680 | 1 % + 1 N |
 | S2 | Spring force at 130 mm | N | 1019 | 1 % + 1 N |
@@ -600,13 +601,13 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 | 11 331 N/m | The spring moves with the sleeve: divide by the lift (b/a)(r₂ − r₁) = 22.5 mm. |
 | 758 and 1098 N | The sleeve's own weight does part of the work: take away m_s g. |
 
-**After a right answer.** S₁ = 680 N, S₂ = 1019 N, lift 22.5 mm, k = 15 108 N/m.
+**After a right answer.** S₁ = 680 N, S₂ = 1019 N, lift 22.5 mm, k = 15 108 N/m (using the unrounded forces).
 
 <!-- block: D11-P106 | kind: item | objective: LO3 | fixture: D11-F30 -->
 
 **Question.** A Hartnell governor has balls of 1.6 kg, a ball arm of 100 mm, a sleeve arm of 80 mm, a sleeve of 4 kg and a spring of 15 000 N/m. The balls' inner stop is 90 mm out. Find the spring force at the inner stop that makes it isochronous. Then say whether it is stable, isochronous or unstable with a spring force of (a) 900 N, (b) 1200 N at the inner stop. (g = 9.80665 m/s²)
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Siso | Isochronous spring force | N | 1041 | 1 % + 1 N |
 | a | With 900 N | choice | stable | exact |
@@ -625,7 +626,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A punching press is driven by a small motor. Each punch takes a large burst of energy once every two seconds; the speed dips during the punch and recovers before the next. Which keeps this dip small: (a) a heavier flywheel, (b) a governor, (c) both equally?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | dev | Keeps the dip small | choice | a heavier flywheel | exact |
 
@@ -642,7 +643,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Question.** A hostel's generator: in the evening the load rises from 20 % to 90 % over a few minutes, and the engine's average speed falls by 8 % unless something opens the throttle. Which brings the average speed back: (a) a heavier flywheel, (b) a governor, (c) both? And can a heavier flywheel alone bring it back: yes or no?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | dev | Brings the average speed back | choice | a governor | exact |
 | fly | A heavier flywheel alone can | choice | no | exact |
@@ -686,7 +687,7 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 
 **Recall.** (1) Why does a Porter governor run faster than a Watt governor at the same height? (2) Why can an isochronous governor not be used on its own?
 
-**Next.** Gyroscopic effects (D12).
+**Next.** Gyroscopic effects (not yet available).
 
 ## Figure briefs
 

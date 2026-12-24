@@ -1,6 +1,6 @@
 {
  "topic": "D11",
- "ssot": "topics/D11-governors/SSOT.md revision 0.3",
+ "ssot": "topics/D11-governors/SSOT.md revision 0.4",
  "generator": "topics/D11-governors/reference/make_fixtures.py",
  "referenceOutput": "topics/D11-governors/reference/d11_reference_output.txt (263 lines)",
  "units": "SI; rev/min only where a unit or a key says so; g = 9.80665 m/s2 except D11-F0",
