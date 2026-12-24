@@ -1,8 +1,104 @@
 # Dynamics and vibrations, vibration part: plan for V01 to V05
 
-Draft 1.0 | 22 December 2026 | Proposal for owner and faculty review | Non-normative
+Draft 1.1 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
 
 This document plans the five vibration topics, V01 to V05, topic by topic: what each topic teaches, what the learner does in the Experiment tab, which numbers appear, how each number was checked, and the order of the document work. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` (revision 0.11) and the gates in `docs/STATUS.md` prevail. Baseline read: local branch `integration/wave1-2026-12-22` at `2f8ea5d` (22 December 2026), which is local `development` plus that day's wave 1 integration merges; none of it is pushed.
+
+## Change log
+
+| Draft | Date | Change |
+|---|---|---|
+| 1.0 | 22 December 2026 | First draft |
+| 1.1 | 24 December 2026 | Corrected from the findings the five topic drafts (revision 0.3) recorded against draft 1.0; new values added at the end of the reference output. No decision taken, no gate lifted |
+
+## Corrections in this draft
+
+Sources: section 5.5 of the V01 to V04 specifications on the local branch `claude/phase-b-vibrations` (at `7a596fd`) and of V05 on `claude/phase-b-governors`; their section 7 proposals trace to the same IDs. Numbers marked (R) were recomputed in the block "PLAN CORRECTIONS" at the end of `reference/ch06_vibrations_reference_output.txt`. "Stands" means draft 1.0 is unchanged.
+
+| Finding | Subject | What changed, or why the plan stands |
+|---|---|---|
+| V01 F1 | Sentences rounded to two figures | Changed: observation sentences and headline numbers now follow VS4 (0.314 s, 0.628 s, 0.157 s, 0.200 J) |
+| V01 F2 | Case labels W, P against master L4 IDs | Changed (section 6, common): W and P are labels of this plan only |
+| V01 F3 | A method without a worked or a practice case | Changed (section 6, common): the shortfall is stated; the drafts add the cases |
+| V01 F4 | Output digits too few for VM4 | Changed (VM4, VB-5 to VB-9): fixtures come from each topic's own reference script |
+| V01 F5 | Pull buttons, drag range, zero pull | Stands: controls and ranges belong to the topic SSOT (master P2) |
+| V01 F6 | Energy bars and trace together | Changed (6.1 activity 3): the bars replace the trace |
+| V01 F7 | Second start in no activity | Changed (6.1 activity 1, More) |
+| V01 F8 | Range of the phase angle and first peak | Changed (6.1 heading 4) |
+| V01 F9 | Owner of the static deflection relation | Changed (VM1): V01, both directions |
+| V01 F10 | J and Jp easily confused | Stands: Jp is named in words; FV-2 |
+| V01 F11 | No model domain | Stands: domains belong to the topic SSOT; each draft proposes one |
+| V01 F12 | No marking tolerance | Stands: FV-8 is open |
+| V01 F15 | Effort and slow-motion factor unmeasured | Stands; the durations the drafts use are noted |
+| V01 F16, F17 | V02 calls V01 when c = 0; V03 reaches it through V02 | Changed (VM1), as candidate edges |
+| V01 F18 | V04 uses V01's static relations | Changed (VM1), as a candidate edge |
+| V01 F20 | V05 uses V01 | Changed (VM1), as a candidate edge |
+| V01 F21 | g: 9.80665 here, 9.81 elsewhere | Left open (11.3, CX-5) |
+| V01 F22 | J here, I elsewhere | Left open (11.3, CX-3) |
+| V02 F1 | Critical damping is not the fastest way into a band | Changed (section 1; 6.2 question, LO4, numbers, activity 2, recap). (R): 0.143 s just above ζ = 0.690 against 0.237 s at critical |
+| V02 F2 | The "envelope" is not a bound | Changed (VP6, 6.2): called the curve through the tops; the bound is 1.005 times it at ζ = 0.1 (R) |
+| V02 F3 | Two-figure sentences | Changed: 0.237 s, 0.573 s |
+| V02 F4 | How a tap becomes a measurement | Changed (6.2 activity 3): marks snap to the model's tops |
+| V02 F5 | "To rest" without naming the band | Changed: the sentences say "within 1 mm of rest for good" |
+| V02 F6 | Case labels | As V01 F2 |
+| V02 F7 | Methods without a worked case | As V01 F3 |
+| V02 F8 | A band time has no closed form | Changed (VM2): a bounded search is allowed for derived times |
+| V02 F9 | Output digits | As V01 F4 |
+| V02 F10 | No domain | As V01 F11 |
+| V02 F11 | Which outputs exist in which regime | Changed (VM3) |
+| V02 F12 | Cancellation just above critical damping | Changed (6.2 heading 4). Confirmed (R): the two-root form loses digits at ζ = 1 + 10⁻¹⁴ |
+| V02 F13 | Who evaluates c = 0 | Changed (VM1): handed back to V01 |
+| V02 F15 | Starter hand-check correct but not a preset | Stands: already GV-04 |
+| V03 F1 | Sine force and lag settle GV-05 | Stands: VQ4 already fixes both |
+| V03 F2 | MF leaves a top of 6 below ζ about 0.084 | Stands, confirmed (R): 0.0836 |
+| V03 F3 | Peak position must not come from a search | Changed (6.3 headings 5, 12): closed form only |
+| V03 F4 | "First reaches 95 %" is not "the start has died away" | Changed (VE2; 6.3 numbers, activity 3, P3). (R): 1.45 s against 1.56 s at r = 1; 1.07 s against 0.16 s at r = 0.5 |
+| V03 F5 | "13.5 % of the starting motion" is the decay factor | Changed (6.3 heading 5) |
+| V03 F6 | ω = 0 is a limit, not a state | Changed (6.3 heading 4) |
+| V03 F7 | Two query coordinates | Changed (VM5): the draft uses two models; no master change |
+| V03 F8 | A fixed scale cannot hold a growing swing | Changed (VP1). (R): ±125 mm is passed at 0.623 s |
+| V03 F9 | Case labels and missing cases | As V01 F2, F3 |
+| V03 F10 | Lags in whole degrees | Stands: withdrawn by V03; VS4 already says so |
+| V03 F11 | The 1 rad/s steps show 100 mm, not 100.5 mm | Stands: the sentence is true on the grid and More gives the true peak |
+| V03 F12 | No domain | As V01 F11 |
+| V03 F15 | "Singular" must not hide the growing motion | Changed (VM3) |
+| V04 F1 | Starter check correct | Stands: GV-01 |
+| V04 F2 | Two-figure forces and lengths | Changed (section 1, 6.4): 26.6 N, 70.1 N, 19.1 N, 39.2 mm |
+| V04 F3 | 191 rev/min is not a step of 10 rev/min | Changed (6.4 heading 5, activity 1): the sentence uses 190 rev/min, 1020 N, 5.12 times (R) |
+| V04 F4 | LO4 had no activity | Changed (6.4 activity 1 More; QD5): a moving-floor view |
+| V04 F5 | Who owns F0 = mu e ω² | Changed (6.4 heading 4): an arithmetic step of V04-W1 only; VD-7 and CX-12 stay open |
+| V04 F6 | Mount choice has a closed form for a stated ζ; c or ζ held | Changed (6.4 heading 4, W2, activity 3 More). (R): r = 3.40, k = 171 kN/m at ζ = 0.05 |
+| V04 F7 | V04 needs V01's δst and k | Changed (VM1), as a candidate edge |
+| V04 F8 | Force in the mounts is mω²X | Stands: it is the force on the mass, which equals the sum in the mounts |
+| V04 F9 | Largest TR from the formula, not a search | Changed (VQ6, 6.4 heading 5). (R): 5.12 at r = 0.990 |
+| V04 F10 | A TR curve can leave the top | Changed (VP3): cut below ζ about 0.085 (R) |
+| V04 F11 | Nothing said for r = √2 itself | Changed (VQ7) |
+| V04 F12 | Case labels and missing cases | As V01 F2, F3 |
+| V04 F13 | The catalogue names a frequency band | Stands: GV-08 and FV-4 already raise it |
+| V04 F14 | Run-up forces are steady values | Changed (6.4 heading 6, C5) |
+| V04 F15 | No domain | As V01 F11 |
+| V04 F16 | Whole-degree lags are right | Stands |
+| V05 F1 | Starter check correct; GV-07 | Stands: the draft adopts VD-6, which is still undecided |
+| V05 F2 | V05 uses V01's frequency and shaft stiffness | Changed (VM1), as a candidate edge |
+| V05 F3 | V05 uses V03's undamped steady response | Changed (VM1), as a candidate edge |
+| V05 F4 | Nothing from V02 | Stands |
+| V05 F5 | J against I | Left open (11.3, CX-3) |
+| V05 F6 | No coupling spring: shape undetermined only if the two sides match | Changed (VM3) |
+| V05 F7 | Zero frequency also without end springs | Changed (VM3) |
+| V05 F8 | The absorber swings 25.0 mm at every spring | Changed (6.5 headings 4, 5, activity 3). Confirmed (R) |
+| V05 F9 | The machine stands still in the steady motion only | Changed (section 1, VE2, 6.5). (R): 11.2 mm from rest in ten periods |
+| V05 F10 | The swing passes wholly only in a symmetric pair | Changed (6.5 heading 6, C6) |
+| V05 F11 | No test for forcing at a natural frequency | Stands: the tolerance belongs to the topic SSOT |
+| V05 F12 | Case labels; two rotors lack a worked case | As V01 F2, F3 |
+| V05 F13 | Free motion only from rest | Stands: every case here starts from rest; the draft states the limit |
+| V05 F14 | The weak-spring what-if needs its own time axis | Changed (VP1) |
+| V05 F15, F16 | No range for the absorber spring or the pull | Stands: ranges belong to the topic SSOT |
+| V05 F17 | Marking the node on a drawing needs a scoring rule | Changed (6.5 heading 10) |
+| V05 F18 | The r² formula is exact, not a short form | Changed (appendix B wording) |
+| V05 F19 | No domain | As V01 F11 |
+| V05 F20 | All 91 cited values reproduced | Stands |
+
+Not about this plan, so not listed: V01 F13, F14, F19; V02 F14, F16 to F21; V03 F13, F14, F16 to F24; V04 F17 to F24; V05 F21 to F24. They concern the topic files or one another.
 
 ## 0. How to read this plan
 
@@ -38,20 +134,20 @@ Every formula in this plan is `[Memory]`: it was written from recall and then ch
 | No. | ID | Title `[Repo]` | The learner's question `[New]` | The one idea | The wrong idea it removes `[Memory]` |
 |---|---|---|---|---|---|
 | 1 | V01 | Free undamped vibration | Pull the mass a little, or a lot, and let go. Which takes longer to come back? | The time of one swing depends on the mass and the spring, not on how far you pull | "A bigger pull takes longer" |
-| 2 | V02 | Free damped vibration | How much damping stops the mass soonest? | Each swing is a fixed fraction of the one before; one damping value stops the motion soonest without a swing | "More damping always stops it sooner" |
+| 2 | V02 | Free damped vibration | How much damping brings the mass back soonest without a swing past the centre? | Each swing is a fixed fraction of the one before; critical damping is the least that stops the swing past the centre, and a little less gets close to rest sooner | "More damping always stops it sooner" |
 | 3 | V03 | Forced vibration and resonance | A small force pushes steadily, again and again. At what rate does the swing become large? | Near the system's own frequency a small force gives a large swing, and the motion falls behind the force | "Resonance means the swing is infinite" and "the mass always follows the force" |
 | 4 | V04 | Vibration isolation | Do spring mounts always keep a machine's shaking away from the floor? | Mounts help only above 1.41 times the natural frequency; below that they make it worse | "Any soft mount isolates" and "more damping always helps" |
-| 5 | V05 | Two-DOF vibration | Two masses joined by a spring: how many ways can they swing? | Two masses have two natural frequencies, each with its own shape; a tuned small mass can hold a machine still | "Each mass has its own frequency" and "the absorber soaks up the vibration" |
+| 5 | V05 | Two-DOF vibration | Two masses joined by a spring: how many ways can they swing? | Two masses have two natural frequencies, each with its own shape; a tuned small mass can hold a machine still in steady running | "Each mass has its own frequency" and "the absorber soaks up the vibration" |
 
 Display numbers 1 to 5 are placeholders; the chapter's own numbering waits on VD-1. Stable IDs stay V01 to V05.
 
 **Headline numbers the learner will discover** (all `[Derived]`; section 6 gives the cases).
 
-- The rig swings once every 0.31 s (3.18 Hz) whether it is pulled 10 mm or 30 mm. Four times the mass doubles that time.
-- With a light damper each swing reaches 0.53 of the one before. The critical damper (100 N·s/m) brings the mass within 1 mm of rest in 0.24 s; a damper twice as strong takes 0.57 s.
+- The rig swings once every 0.314 s (3.18 Hz) whether it is pulled 10 mm or 30 mm. Four times the mass doubles that time.
+- With a light damper each swing reaches 0.53 of the one before. The critical damper (100 N·s/m) has the mass within 1 mm of rest for good in 0.237 s with no swing past the centre; twice as strong takes 0.573 s; a damper of ζ = 0.7 takes only 0.145 s, with a swing past the centre of less than 1 mm.
 - A 20 N force moves the mass 20 mm when applied slowly and 100 mm at 20 rad/s. At that speed the mass is a quarter of a cycle behind the force. With no damper the swing would grow by 200 mm every second.
-- A 100 kg machine shaking with 200 N passes 1020 N to the floor at 191 rev/min and 27 N at 600 rev/min. A heavier damper lowers the first figure to 283 N and raises the second to 70 N.
-- Two 2 kg masses swing together at 20 rad/s and opposite at 30 rad/s. Pull one alone and the swing passes wholly to the other in 0.31 s. A 4 kg mass on a 1600 N/m spring holds a 20 kg machine still at its own resonance.
+- A 100 kg machine shaking with 200 N passes 1020 N to the floor at 191 rev/min and 26.6 N at 600 rev/min. A heavier damper lowers the first figure to 283 N and raises the second to 70.1 N.
+- Two 2 kg masses swing together at 20 rad/s and opposite at 30 rad/s. Pull one alone and the swing passes wholly to the other in 0.314 s. A 4 kg mass on a 1600 N/m spring holds a 20 kg machine still in steady running at its own resonance; started from rest it still moves, because nothing damps the start.
 
 ## 2. What exists today, and what is missing
 
@@ -59,7 +155,7 @@ Display numbers 1 to 5 are placeholders; the chapter's own numbering waits on VD
 
 | Item | State at `2f8ea5d` |
 |---|---|
-| Topic SSOTs | Five starters, `topics/V01-*` to `topics/V05-*`, each 3.7 to 3.8 KB, revision 0.1-authoring, "draft (substantive T1 starter, incomplete)", written against master v0.9. Each has six short sections that mostly instruct a future author |
+| Topic SSOTs (as read for draft 1.0; by 24 December 2026 each has a revision 0.3 draft on a local branch) | Five starters, `topics/V01-*` to `topics/V05-*`, each 3.7 to 3.8 KB, revision 0.1-authoring, "draft (substantive T1 starter, incomplete)", written against master v0.9. Each has six short sections that mostly instruct a future author |
 | Topic code | None. No `topic.ts`, model, lesson or test in any V folder; `assets/`, `reference/` and `tests/` hold a README each |
 | Authoring prompts | `topics/V0x-*/draft/PROMPT.md`, one per topic, for the parallel-authoring protocol of 4 December 2026 |
 | Chapter SSOT or plan | None for Dynamics and vibrations. `chapters/` holds Chapter 1 and Chapter 2 only |
@@ -176,9 +272,9 @@ These are proposals. They become rules only if the owner approves them and they 
 
 **VQ5. Magnification factor.** MF = X / X0 = 1 / √((1 − r²)² + (2ζr)²), where X0 = F0/k. X0 is called "the slow-push displacement" in plain words; it is a displacement the force would cause if applied slowly, not the static deflection δst under the weight.
 
-**VQ6. Transmissibility.** TR = FT / F0 = √(1 + (2ζr)²) / √((1 − r²)² + (2ζr)²). The force passed to the support is the sum of the spring force and the damper force, which are a quarter of a cycle apart; it is not k X. The same expression gives X/Y, the absolute motion of the mass over the motion of a moving support. The relative motion is a different quantity: Z/Y = r² / √((1 − r²)² + (2ζr)²).
+**VQ6. Transmissibility.** TR = FT / F0 = √(1 + (2ζr)²) / √((1 − r²)² + (2ζr)²). The force passed to the support is the sum of the spring force and the damper force, which are a quarter of a cycle apart; it is not k X. The same expression gives X/Y, the absolute motion of the mass over the motion of a moving support. The relative motion is a different quantity: Z/Y = r² / √((1 − r²)² + (2ζr)²). For ζ > 0, TR is largest at r² = (√(1 + 8ζ²) − 1)/(4ζ²), a little below r = 1 (5.12 at r = 0.990 for ζ = 0.1); this value is taken from the formula, never from a search.
 
-**VQ7. Isolation.** The mounts isolate when TR < 1, which happens for r > √2 and for no smaller r, at every damping ratio. "Isolation of 87 %" means TR = 0.13. The percentage is shown only for r > √2; below that the sentence says how many times the force is multiplied.
+**VQ7. Isolation.** The mounts isolate when TR < 1, which happens for r > √2 and for no smaller r, at every damping ratio. "Isolation of 87 %" means TR = 0.13. The percentage is shown only for r > √2; below that the sentence says how many times the force is multiplied. At r = √2 itself TR = 1: the sentence says the floor feels the same force as the machine makes, with neither a percentage nor a multiple.
 
 **VQ8. Resonance and peak are two words.** "Resonance" means forcing at ω = ωn (r = 1). The "peak" is where the steady amplitude is largest: r = √(1 − 2ζ²), a little below 1, with MF = 1 / (2ζ √(1 − ζ²)). For ζ of 1/√2 or more there is no peak. The two are named separately on screen because their difference is one of the wrong ideas of V03.
 
@@ -186,19 +282,19 @@ These are proposals. They become rules only if the owner approves them and they 
 
 ### 4.5 Plots: axes and scaling
 
-**VP1. Time traces.** Horizontal axis: time in seconds, from 0, covering a stated whole number of natural periods of the preset (five for V01 and V02; the longer starts of V03 and V05 state their own span). Vertical axis: displacement in mm, symmetric about zero. Each activity has **one fixed displacement scale**, chosen so that the largest value over every case offered in that activity is 80 percent of the half-height. It does not change when the learner picks a what-if; that is how "half the swing" is seen as half. The scale is printed.
+**VP1. Time traces.** Horizontal axis: time in seconds, from 0, covering a stated whole number of natural periods of the preset (five for V01 and V02; the longer starts of V03 and V05 state their own span). Vertical axis: displacement in mm, symmetric about zero. Each activity has **one fixed displacement scale**, chosen so that the largest value over every case offered in that activity is 80 percent of the half-height. It does not change when the learner picks a what-if; that is how "half the swing" is seen as half. The scale is printed. Two cases need their own treatment: a swing that grows without limit (V03 with no damper) stops where it leaves the scale set by the damped case, with a sentence giving its growth per second (on ±125 mm, at 0.623 s); a what-if that needs a much longer time span (V05 with the weak spring) has its own stated time axis and playback rate.
 
 **VP2. Response curves (V03).** Horizontal axis: frequency ratio r, linear, 0 to 3, with a second row of labels in rad/s for the preset. Vertical axis: magnification factor MF, linear, 0 to 6. A curve that leaves the top (ζ below about 0.084) is cut at the top edge with a mark that gives its peak value; the axis is not stretched. The vertical line r = 1 is drawn. Curves for other damping ratios appear only on request, one at a time, against the first.
 
-**VP3. Transmissibility curves (V04).** Horizontal axis: r, linear, 0 to 4, with machine speed in rev/min as a second row for the preset. Vertical axis: TR, linear, 0 to 6. Two reference lines are always drawn and labelled: TR = 1, and r = √2 where every curve crosses it. The region r > √2 below TR = 1 is shaded and named "isolation". Because the isolation values are small on a linear axis, More offers the same curve on logarithmic axes (TR from 0.01 to 10, r from 0.1 to 10); the first view stays linear so that "five times worse at resonance" is seen at its true size.
+**VP3. Transmissibility curves (V04).** Horizontal axis: r, linear, 0 to 4, with machine speed in rev/min as a second row for the preset. Vertical axis: TR, linear, 0 to 6. Two reference lines are always drawn and labelled: TR = 1, and r = √2 where every curve crosses it. The region r > √2 below TR = 1 is shaded and named "isolation". A curve that leaves the top (ζ below about 0.085) is cut with a mark giving its largest value, as in VP2. Because the isolation values are small on a linear axis, More offers the same curve on logarithmic axes (TR from 0.01 to 10, r from 0.1 to 10); the first view stays linear so that "five times worse at resonance" is seen at its true size.
 
 **VP4. Phase curves.** φ from 0 to 180°, linear, on the same r axis as VP2, with the 90° line. Shown on request under the response curve, sharing its cursor.
 
 **VP5. Where no value exists.** ζ = 0 at r = 1: the curve has a gap and the label "No steady value: the swing keeps growing" (master U5: never an invented number). The same for the forced two-mass system at either of its natural frequencies.
 
-**VP6. Marks.** Peaks of a trace carry a dot. The decay envelope ±x0 e^(−ζ ωn t) is drawn on request in V02. A hold mark keeps the largest steady amplitude found so far in a sweep and says "largest so far" until the sweep has passed the peak (as the hold mark of the Chapter 2 plan).
+**VP6. Marks.** Peaks of a trace carry a dot. The curve through the tops, ±x0 e^(−ζ ωn t), is drawn on request in V02 and called that. It is not a bound: the trace rises above it just after each top, and the bound is larger by 1/√(1 − ζ²) (1.005 at ζ = 0.1). A hold mark keeps the largest steady amplitude found so far in a sweep and says "largest so far" until the sweep has passed the peak (as the hold mark of the Chapter 2 plan).
 
-**VP7. Time on screen is slowed, and says so.** A swing of 0.31 s is too quick to follow. Play runs at a stated slow-motion factor and a badge names it ("Slowed 4 times") `[New]; the factor is a proposal, not measured`. The time axis and every number are in the model's seconds, never the screen's (master U4: physical speed is distinct from playback speed).
+**VP7. Time on screen is slowed, and says so.** A swing of 0.314 s is too quick to follow. Play runs at a stated slow-motion factor and a badge names it ("Slowed 4 times") `[New]; the factor is a proposal, not measured`. The time axis and every number are in the model's seconds, never the screen's (master U4: physical speed is distinct from playback speed).
 
 **VP8. Every plot has its table.** The values behind a trace or curve are available as a table with units in the headers (master U5, U6).
 
@@ -212,13 +308,13 @@ These are proposals. They become rules only if the owner approves them and they 
 |---|---|---|
 | ωn, fn, Tn, cc, ζ, ωd, Td; the free response in all three regimes; δ = 2πζ/√(1 − ζ²) | Exact for this model | |
 | MF, φ, TR, Z/Y; r at the peak and MF at the peak | Exact for this model | |
-| The two natural frequencies and shapes of two masses; the absorber's tuned condition | Exact for this model | |
+| The two natural frequencies and shapes of two masses; the absorber's tuned condition | Exact for this model | The machine stands still in the steady motion only |
 | δ ≈ 2πζ, and ζ ≈ δ/2π | Short form | Low by 0.13 % at ζ = 0.05, 0.50 % at 0.1, 2.0 % at 0.2, 4.6 % at 0.3 |
 | ωd ≈ ωn | Short form | ωd is lower by the same percentages |
 | "The peak is at resonance", MF at the peak ≈ 1/(2ζ) | Short form | 1/(2ζ) is exact at r = 1; it is lower than the true peak by 0.13 %, 0.50 %, 2.0 %, 4.6 % at the same four ζ |
 | ζ ≈ (r2 − r1)/2 from the half-power points | Short form | 1.0 % high at ζ = 0.1 |
 | TR = 1/(r² − 1) for choosing mounts | Short form (damping neglected) | With ζ = 0.05 the true TR is 0.105 where the short form gives 0.100; with ζ = 0.1, 0.120 |
-| "The start-up swing has died away after ln(20)/(ζ ωn)" | Short form (envelope only) | Preset: 1.50 s by the short form; the full response first reaches 95 % at 1.56 s |
+| "The start-up swing has died away after ln(20)/(ζ ωn)" | Short form (decay factor only), used for a start from rest at r = 1 | Preset: 1.50 s by the short form; the start is within 5 % of X for good from 1.45 s. First reaching 95 % of the swing (1.56 s) is a different event |
 | A spring with no mass, a damper whose force is proportional to speed, a rigid mass, a rigid floor, motion along one line, no friction, a force that is a pure sine | Idealised `[Memory]` | Every number in this plan is a property of that model, not a measurement |
 | The force on the floor while a machine runs up through resonance | Idealised | The steady value at each speed is shown. A real run-up passes through quickly and reaches less; the model does not compute that |
 
@@ -230,21 +326,21 @@ These are proposals. They become rules only if the owner approves them and they 
 
 | Proposed owner | Owns | Proposed prerequisite edges (starters) | May consume, if approved |
 |---|---|---|---|
-| V01 | Free response of one mass on one spring, no damping; the torsional equivalent | M01 | Nothing |
-| V02 | Free response with viscous damping in the three regimes; the logarithmic decrement | V01 | V01's natural frequency |
-| V03 | Steady and starting response to a harmonic force; magnification and phase | V01, V02 | The free response of V01 and V02 for the starting transient |
-| V04 | Transmissibility of force and of absolute base motion; relative base motion | V03 | V03's steady response |
-| V05 | Two coupled masses with no damping: frequencies, shapes, free response, forced response, the tuned absorber | V01, V02, V03 | Nothing is required; the edges are learning prerequisites |
+| V01 | Free response of one mass on one spring, no damping; the torsional equivalent; the static deflection δst = m g/k and its inverse | M01 | Nothing |
+| V02 | Free response with viscous damping in the three regimes; the logarithmic decrement | V01 | V01's natural frequency; V01's undamped response when c = 0 |
+| V03 | Steady and starting response to a harmonic force; magnification and phase | V01, V02 | The free response of V02 for the starting transient, and V01's only through V02 |
+| V04 | Transmissibility of force and of absolute base motion; relative base motion | V03 | V03's steady response; V01's static deflection relations |
+| V05 | Two coupled masses with no damping: frequencies, shapes, free response, forced response, the tuned absorber | V01, V02, V03 | V01's single-mass frequency and solid shaft stiffness; V03's undamped steady amplitude of the machine alone; nothing from V02 |
 
-The graph is acyclic. No other edge is proposed.
+The consuming edges lie inside the prerequisite chain, so the graph stays acyclic. Prerequisite edges are unchanged. Every consuming edge is a candidate proposed by a topic draft and needs approval.
 
-**VM2. Closed form only in the application** `[New]`. Every response at a time t and every steady amplitude is an explicit formula, so a cursor or a scrub lands on an exact value and no result depends on a frame rate (master S4: "no refresh-rate-dependent physics"). No time stepping runs in the application. The time integration of the reference script exists only to check the formulas independently.
+**VM2. Closed form only in the application** `[New]`. Every response at a time t and every steady amplitude is an explicit formula, so a cursor or a scrub lands on an exact value and no result depends on a frame rate (master S4: "no refresh-rate-dependent physics"). No time stepping runs in the application. A derived time (the last time a swing is outside a band, the first time it reaches a value) has no closed form and needs a bounded search with a stated cap and tolerance (master S1). The time integration of the reference script exists only to check the formulas independently.
 
-**VM3. States that are not ordinary results.** m ≤ 0 or k ≤ 0 or c < 0: `invalid-input`, each with its own sentence (zero stiffness, "nothing pulls the mass back, so it does not vibrate", is not the same message as negative stiffness, "the mass runs away"). ζ = 0 with r = 1, and the forced two-mass system at a natural frequency: `singular`, no steady amplitude. δ for ζ ≥ 1: not defined. Two masses with no coupling spring: the two frequencies coincide and the shape is `underdetermined`. Two rotors on a free shaft: one frequency is zero, reported as "turning together, not a vibration".
+**VM3. States that are not ordinary results.** m ≤ 0 or k ≤ 0 or c < 0: `invalid-input`, each with its own sentence (zero stiffness, "nothing pulls the mass back, so it does not vibrate", is not the same message as negative stiffness, "the mass runs away"). ζ = 0 with r = 1, and the forced two-mass system at a natural frequency: `singular`, no steady amplitude. δ, ωd, Td, the tops and the curve through them for ζ ≥ 1: not defined; the two real roots for ζ < 1: not defined. `singular` covers the steady quantities only: the growing motion is still returned. Two masses with no coupling spring: each swings alone at its own frequency; only when the two are equal is the shape `underdetermined`. A free pair with nothing holding it to the ground (two rotors on a free shaft, or two masses with no end springs): one frequency is zero, reported as "moving together, not a vibration"; a mass held by nothing is an invalid input.
 
-**VM4. Fixtures.** Each topic's fixtures are cut from `reference/ch06_vibrations_reference_output.txt`, produced without the application's code (master S4: never from the production model). Proposed tolerance for closed-form quantities: 1 x 10⁻⁹ relative to the natural scale (X0 or x0 for displacements, ωn for frequencies), the master's initial target for well-conditioned analytic cases.
+**VM4. Fixtures.** Each topic's fixtures come from that topic's own independent reference script at full precision (the chapter output prints too few figures for the tolerance), which checks the chapter values it cites at their printed digits; none comes from the application's code (master S4: never from the production model). Proposed tolerance for closed-form quantities: 1 x 10⁻⁹ relative to the natural scale (X0 or x0 for displacements, ωn for frequencies), the master's initial target for well-conditioned analytic cases.
 
-**VM5. One query coordinate is not enough for V03.** The master's swept model (S2) has one query coordinate. V03 has two natural ones: time, for the starting motion, and forcing frequency, for the response curve. How the topic model presents both is left to the V03 topic SSOT and is not decided here.
+**VM5. One query coordinate is not enough for V03.** The master's swept model (S2) has one query coordinate. V03 has two natural ones: time, for the starting motion, and forcing frequency, for the response curve. The V03 draft answers this with two models, a swept one in time and a static one for each forcing frequency, which needs no master change. It is not decided here.
 
 ## 5. Shared parts to build once (proposal only)
 
@@ -271,8 +367,9 @@ Common to all five:
 - **Sections.** Overview, Concepts, Experiment, Solved problems, Assessment, Recap (VN1). No Plant visit (VN4).
 - **Visualization policy.** `2d-only` on the one experiential surface, as every starter proposes. The motion is along one line; a third dimension would add nothing to any objective.
 - **Controls in the Experiment.** Play, Reset this, one activity action, More, Next (Chapter 1 SSOT V2: five at most). Every drag has buttons and keys (X9): the pull distance and the forcing speed can be set in steps.
-- **Difficulty and time.** `intermediate`; 45 minutes estimated `[New]`, to be replaced by a measured figure from a student test (section 9).
+- **Difficulty and time.** `intermediate`; 45 minutes estimated `[New]` (the V03 to V05 drafts use 50), to be replaced by a measured figure from a student test (section 9).
 - **Assessment size.** Two unseen items per objective, free retry, feedback per item. The items themselves are **not written in this plan**; they are written with the topic SSOT (slice a) from new parameter sets run through the reference script.
+- **Case labels and coverage.** W and P are labels of this plan only: master L4 reserves `<topicId>-Pnnn`, and each topic draft maps them to such IDs. Some methods below have no worked or no practice case, which master L2 requires; the drafts add them (40 cases against the 27 here).
 - **Solved problems.** W is worked, P is practice. Each practice case has an empty first answer, a check, hints and a full solution on request (master U8).
 
 ---
@@ -292,7 +389,7 @@ Common to all five:
 
 **3. Wrong ideas addressed `[Memory]`.** (a) A bigger pull takes longer to come back. (b) A heavier mass swings faster. (c) Gravity changes the frequency of a mass hanging on a spring. (d) The mass is fastest at the ends of its swing. (e) A frequency in Hz can be put straight into a formula written for rad/s.
 
-**4. Science `[Memory]`.** m x″ + k x = 0, so x″ = −ωn² x with ωn = √(k/m); fn = ωn/2π; Tn = 2π/ωn. From x(0) = x0 and x′(0) = v0: x = x0 cos ωn t + (v0/ωn) sin ωn t = X cos(ωn t − ψ), with X = √(x0² + (v0/ωn)²) and ψ = atan2(v0/ωn, x0). Greatest speed ωn X at the centre; greatest acceleration ωn² X at the ends. Energy ½ k x² + ½ m x′² = ½ k X², constant. Hanging mass: δst = m g / k and ωn = √(g/δst). Disc on a shaft: J θ″ + kt θ = 0, ωn = √(kt/J), and for a solid round shaft kt = G Jp / L with Jp = π d⁴/32. Outside the model: k = 0 (the mass drifts, no period) and k < 0 (the displacement grows as cosh; from the preset values it doubles in 0.066 s) are two different invalid states (VM3).
+**4. Science `[Memory]`.** m x″ + k x = 0, so x″ = −ωn² x with ωn = √(k/m); fn = ωn/2π; Tn = 2π/ωn. From x(0) = x0 and x′(0) = v0: x = x0 cos ωn t + (v0/ωn) sin ωn t = X cos(ωn t − ψ), with X = √(x0² + (v0/ωn)²) and ψ = atan2(v0/ωn, x0). ψ is taken in (−180°, 180°]; the first peak after the start is at ψ/ωn, or at (ψ + 2π)/ωn when ψ < 0. Greatest speed ωn X at the centre; greatest acceleration ωn² X at the ends. Energy ½ k x² + ½ m x′² = ½ k X², constant. Hanging mass: δst = m g / k and ωn = √(g/δst). Disc on a shaft: J θ″ + kt θ = 0, ωn = √(kt/J), and for a solid round shaft kt = G Jp / L with Jp = π d⁴/32. Outside the model: k = 0 (the mass drifts, no period) and k < 0 (the displacement grows as cosh; from the preset values it doubles in 0.066 s) are two different invalid states (VM3).
 
 **5. Preset and reference numbers.** The rig: m = 2.5 kg, k = 1000 N/m, drawn horizontally, released from 20 mm at rest.
 
@@ -314,9 +411,9 @@ Common to all five:
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Pull and let go | "Pull the mass to one side and let it go." | The mass (drag, or the buttons 10, 20, 30 mm); Play | "The mass comes back every 0.31 s, whether you pull it 10 mm or 30 mm." | ωn = √(k/m) = 20.0 rad/s = 3.18 Hz; the table of the trace; "Why does the pull not matter?" |
-| 2 | Change the mass or the spring | "Choose a heavier mass or a stiffer spring and let it go again." | What-if choice: four times the mass, four times the stiffness | "With four times the mass each swing takes twice as long: 0.63 s instead of 0.31 s." / "With a spring four times as stiff each swing takes half as long: 0.16 s." | Both cases side by side on the fixed scale; twice and half the mass |
-| 3 | Follow the energy | "Let the mass go and watch the two bars." | Action button Show energy | "The energy passes between the spring and the mass, and the two together always make 0.20 J." | Fastest at the centre, 0.40 m/s = ωn X; equal shares at one eighth of a period |
+| 1 | Pull and let go | "Pull the mass to one side and let it go." | The mass (drag, or the buttons 10, 20, 30 mm); Play | "The mass comes back every 0.314 s, whether you pull it 10 mm or 30 mm." | ωn = √(k/m) = 20.0 rad/s = 3.18 Hz; the table of the trace; the second start (12 mm with a push of 0.32 m/s); "Why does the pull not matter?" |
+| 2 | Change the mass or the spring | "Choose a heavier mass or a stiffer spring and let it go again." | What-if choice: four times the mass, four times the stiffness | "With four times the mass each swing takes twice as long: 0.628 s instead of 0.314 s." / "With a spring four times as stiff each swing takes half as long: 0.157 s." | Both cases side by side on the fixed scale; twice and half the mass |
+| 3 | Follow the energy | "Let the mass go and watch the two bars." | Action button Show energy | "The energy passes between the spring and the mass, and the two together always make 0.200 J." (The two bars take the place of the trace, which stays in More.) | Fastest at the centre, 0.40 m/s = ωn X; equal shares at one eighth of a period |
 
 **8. Visualization policy.** `2d-only`. Workspace pattern simulation-first (master U2): the rig with its trace beside it (VN5). No Plant visit.
 
@@ -342,7 +439,7 @@ W1 teaches the starting velocity and its sign. W2 and P3 teach the static-deflec
 
 ### 6.2 V02 Free damped vibration
 
-**1. Identity.** Proposed prerequisite: V01 (starter). Proposed owner of the damped free response in its three regimes (VM1). **Driving question:** "How much damping stops the mass soonest?" Application for the Overview `[New]`: the pointer of a spring scale has to settle quickly so that it can be read.
+**1. Identity.** Proposed prerequisite: V01 (starter). Proposed owner of the damped free response in its three regimes (VM1). **Driving question:** "How much damping brings the mass back soonest without a swing past the centre?" Application for the Overview `[New]`: the pointer of a spring scale has to settle quickly so that it can be read.
 
 **2. Objectives.**
 
@@ -351,11 +448,11 @@ W1 teaches the starting velocity and its sign. W2 and P3 teach the static-deflec
 | LO1 | Find the critical damping coefficient and the damping ratio, say which of the three regimes a system is in, and find the damped frequency and period |
 | LO2 | Find the logarithmic decrement from two measured peaks, and from it the damping ratio and the damping coefficient |
 | LO3 | Predict the peaks of an under-damped motion: the ratio of one to the next, and the number of swings to fall to a stated fraction |
-| LO4 | Compare how the three regimes return to rest, and explain why critical damping returns soonest without a swing |
+| LO4 | Compare how the three regimes return to rest, and state that critical damping is the least damping that returns the mass without a swing past the centre, although a little less brings it close to rest sooner |
 
 **3. Wrong ideas addressed `[Memory]`.** (a) More damping always brings the mass to rest sooner. (b) Each swing is smaller than the last by the same number of millimetres. (c) Damping changes the frequency a great deal (at ζ = 0.1 it is 0.5 % lower). (d) The logarithmic decrement can be used for any damping. (e) Critical damping means the mass does not move.
 
-**4. Science `[Memory]`.** m x″ + c x′ + k x = 0; cc = 2√(k m) = 2 m ωn; ζ = c/cc. Under-damped (ζ < 1): x = e^(−ζ ωn t) [x0 cos ωd t + ((v0 + ζ ωn x0)/ωd) sin ωd t], ωd = ωn √(1 − ζ²). Critically damped (ζ = 1): x = [x0 + (v0 + ωn x0) t] e^(−ωn t). Over-damped (ζ > 1): x = C1 e^(s1 t) + C2 e^(s2 t), with s1, s2 = −ωn (ζ ∓ √(ζ² − 1)), C1 = (v0 − s2 x0)/(s1 − s2), C2 = (s1 x0 − v0)/(s1 − s2). Released at rest, the peaks on the starting side fall at t = n Td and are x0 e^(−n δ). δ and its use: VQ3. A critically damped mass crosses its rest position at most once, and only if it is thrown hard enough toward it: with the preset and v0 = −1.0 m/s it crosses at 0.033 s; released at rest it never does.
+**4. Science `[Memory]`.** m x″ + c x′ + k x = 0; cc = 2√(k m) = 2 m ωn; ζ = c/cc. Under-damped (ζ < 1): x = e^(−ζ ωn t) [x0 cos ωd t + ((v0 + ζ ωn x0)/ωd) sin ωd t], ωd = ωn √(1 − ζ²). Critically damped (ζ = 1): x = [x0 + (v0 + ωn x0) t] e^(−ωn t). Over-damped (ζ > 1): x = C1 e^(s1 t) + C2 e^(s2 t), with s1, s2 = −ωn (ζ ∓ √(ζ² − 1)), C1 = (v0 − s2 x0)/(s1 − s2), C2 = (s1 x0 − v0)/(s1 − s2). Released at rest, the peaks on the starting side fall at t = n Td and are x0 e^(−n δ). Close to ζ = 1 the two-root form loses digits to cancellation, so the application needs one form that stays accurate there, with the critical branch only at exact equality. δ and its use: VQ3. A critically damped mass crosses its rest position at most once, and only if it is thrown hard enough toward it: with the preset and v0 = −1.0 m/s it crosses at 0.033 s; released at rest it never does.
 
 **5. Preset and reference numbers.** The V01 rig with a damper: m = 2.5 kg, k = 1000 N/m, so cc = 100 N·s/m; released from 20 mm at rest.
 
@@ -366,6 +463,8 @@ W1 teaches the starting velocity and its sign. W2 and P3 teach the static-deflec
 | 100 (critical) | 1.00 | Critically damped | Repeated root −20.0 s⁻¹; x = 8.12 mm at 0.10 s, 1.83 mm at 0.20 s | 0.237 s |
 | 200 (heavy) | 2.00 | Over-damped | Roots −5.36 and −74.6 s⁻¹; x = 12.6 mm at 0.10 s, 7.38 mm at 0.20 s | 0.573 s |
 
+Critical damping is not the quickest way inside the 1 mm band. Just above ζ = 0.690 (c = 69.0 N·s/m), where the first swing past the centre is exactly 1 mm, the mass is within 1 mm for good from 0.143 s, the shortest of any damper; at ζ = 0.70 from 0.145 s.
+
 The short form δ ≈ 2πζ is 0.50 % low at ζ = 0.1, 1.3 % at 0.16, 2.0 % at 0.2 and 4.6 % at 0.3 (VE2).
 
 **6. Overview and Concepts (blocks to write, in order).** Overview: the spring scale, one question. Concepts: C1 what a damper does (a force against the motion, larger the faster the mass moves); C2 light damping: the swing dies away, each peak a fixed fraction of the last; C3 the damping ratio and critical damping; C4 the three regimes side by side; C5 the damped frequency, and how little it differs; C6 the logarithmic decrement, and measuring damping from two peaks; C7 where the decrement cannot be used.
@@ -374,9 +473,9 @@ The short form δ ≈ 2πζ is 0.50 % low at ζ = 0.1, 1.3 % at 0.16, 2.0 % at 0
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Watch it die away | "Let the mass go and watch the top of each swing." | The mass; Play | "Each swing reaches just over half the height of the one before." | Peaks 20.0, 10.6, 5.66, 3.01 mm; ratio 0.532; δ = 0.631; the envelope; "Is the fall the same number of millimetres each time?" |
-| 2 | Try three dampers | "Fit each damper in turn and let the mass go." | What-if choice: light, critical, heavy | "The middle damper brings the mass to rest soonest, in 0.24 s, and the mass never swings past the centre." | The three traces on one fixed scale; 1.45 s, 0.24 s, 0.57 s to stay within 1 mm; ζ = 0.1, 1, 2 |
-| 3 | Measure the damping | "Mark two tops of the trace and work out the damping ratio." | Two marks on the trace (tap, or choose peaks from a list); action button Compare | "Your two peaks give a damping ratio of {measured}; the model's value is 0.16." | δ = ln(20.0/7.22) = 1.018; ζ = δ/√(4π² + δ²) = 0.160; the short form δ/2π gives 0.162 |
+| 1 | Watch it die away | "Let the mass go and watch the top of each swing." | The mass; Play | "Each swing reaches just over half the height of the one before." | Peaks 20.0, 10.6, 5.66, 3.01 mm; ratio 0.532; δ = 0.631; the curve through the tops; "Is the fall the same number of millimetres each time?" |
+| 2 | Try three dampers | "Fit each damper in turn and let the mass go." | What-if choice: light, critical, heavy | "Of these three, the middle damper has the mass within 1 mm of rest for good soonest, in 0.237 s, and it never swings past the centre." | The three traces on one fixed scale; 1.45 s, 0.237 s, 0.573 s to stay within 1 mm; ζ = 0.1, 1, 2; a card "just under critical": ζ = 0.7 takes 0.145 s, with a small swing past the centre |
+| 3 | Measure the damping | "Mark two tops of the trace and work out the damping ratio." | Two marks on the trace, which snap to the model's tops (tap, or choose peaks from a list); action button Compare | "Your two peaks give a damping ratio of {measured}; the model's value is 0.16." | δ = ln(20.0/7.22) = 1.018; ζ = δ/√(4π² + δ²) = 0.160; the short form δ/2π gives 0.162 |
 
 **8. Visualization policy.** `2d-only`. Simulation-first: the rig with a dashpot, and its trace beside it. No Plant visit.
 
@@ -387,12 +486,12 @@ The short form δ ≈ 2πζ is 0.50 % low at ζ = 0.1, 1.3 % at 0.16, 2.0 % at 0
 | V02-W1 | m = 4 kg, k = 2500 N/m, c = 40 N·s/m; released from 10 mm at rest. Find cc, ζ, the regime, ωd, Td, δ, and the displacement after one and two damped periods and at 0.10 s | ωn 25.0 rad/s; cc 200 N·s/m; ζ 0.200, under-damped; ωd 24.5 rad/s; Td 0.257 s; δ 1.283; peak ratio 3.61; x(Td) = 2.77 mm; x(2Td) = 0.769 mm; x(0.10 s) = −3.88 mm |
 | V02-W2 | On a trace, a peak of 12.0 mm is followed four whole cycles later by a peak of 3.0 mm. The damped period is 0.25 s and the mass is 3 kg. Find δ, ζ, k and c | δ = ln(4)/4 = 0.347; ζ = 0.0551 (short form 0.0552); ωd 25.1 rad/s; ωn 25.2 rad/s; k = 1901 N/m; c = 8.32 N·s/m; cc 151 N·s/m. Checked backward: a time run with these k and c gives a fourth peak of 3.000 mm and a period of 0.2500 s |
 | V02-P1 | m = 10 kg, k = 9000 N/m, c = 90 N·s/m. Find ζ, ωd, Td, δ and the number of whole cycles for the peaks to fall below one tenth of the first | ωn 30.0 rad/s; cc 600 N·s/m; ζ 0.150; ωd 29.7 rad/s; Td 0.212 s; δ 0.953; peak ratio 2.59; ln(10)/δ = 2.42, so 3 whole cycles (the third peak is 0.0573 of the first) |
-| V02-P2 | m = 2 kg, k = 50 N/m; pushed 50 mm and released at rest. For dampers of 8, 20 and 52 N·s/m, name the regime and find the displacement after 0.5 s. Which returns to within 2.5 mm soonest? | ωn 5.00 rad/s, cc 20.0 N·s/m. c = 8: ζ 0.40, under-damped, x(0.5 s) = −6.10 mm, within 2.5 mm from 1.52 s. c = 20: critical, x(0.5 s) = +14.4 mm, from 0.949 s. c = 52: ζ 2.60, over-damped, roots −1.00 and −25.0 s⁻¹, x(0.5 s) = +31.6 mm, from 3.04 s. The critical damper is soonest |
+| V02-P2 | m = 2 kg, k = 50 N/m; pushed 50 mm and released at rest. For dampers of 8, 20 and 52 N·s/m, name the regime and find the displacement after 0.5 s. Which returns to within 2.5 mm soonest? | ωn 5.00 rad/s, cc 20.0 N·s/m. c = 8: ζ 0.40, under-damped, x(0.5 s) = −6.10 mm, within 2.5 mm from 1.52 s. c = 20: critical, x(0.5 s) = +14.4 mm, from 0.949 s. c = 52: ζ 2.60, over-damped, roots −1.00 and −25.0 s⁻¹, x(0.5 s) = +31.6 mm, from 3.04 s. Of these three, the critical damper is soonest |
 | V02-P3 | Peaks of 9.0 mm and 2.0 mm are three whole cycles apart; m = 1.2 kg, k = 3000 N/m. Find δ, ζ, c and the damped period | δ = 0.501; ζ = 0.0795 (short form 0.0798); ωn 50.0 rad/s; cc 120 N·s/m; c = 9.54 N·s/m; ωd 49.8 rad/s; Td 0.126 s |
 
 **10. Assessment blueprint.** LO1: classify a system from m, k, c; find the damper that makes a given system critical. LO2: ζ from two peaks several cycles apart; c from ζ. LO3: the height of the n-th peak; the number of swings to fall to a stated fraction. LO4: choose, from three traces, the one that is critically damped; say which of two dampers returns sooner and why.
 
-**11. Recap.** Take-away (draft): "With light damping each swing is a fixed fraction of the one before. Critical damping returns the mass to rest soonest without a swing; more damping than that is slower." Formula sheet: cc = 2√(k m), ζ = c/cc, ωd = ωn √(1 − ζ²), δ = (1/n) ln(x_0/x_n) = 2πζ/√(1 − ζ²).
+**11. Recap.** Take-away (draft): "With light damping each swing is a fixed fraction of the one before. Critical damping brings the mass back soonest without a swing past the centre; more damping than that is slower. A little less than critical gets close to rest sooner, with a small swing past the centre." Formula sheet: cc = 2√(k m), ζ = c/cc, ωd = ωn √(1 − ζ²), δ = (1/n) ln(x_0/x_n) = 2πζ/√(1 − ζ²).
 
 **12. Tests and open items.** Proposed fixtures: the table of heading 5, the five cases, the starter check V02-F0. Property tests: peaks at t = n Td are x0 e^(−n δ); the critical case never changes sign when released at rest; the three regimes meet continuously at ζ = 1. Open: FV-1, FV-2, FV-8 (when the short form is accepted in an answer), FV-13 (names of the regimes), FV-4 (dry friction damping is not planned), FV-6.
 
@@ -413,7 +512,7 @@ The short form δ ≈ 2πζ is 0.50 % low at ζ = 0.1, 1.3 % at 0.16, 2.0 % at 0
 
 **3. Wrong ideas addressed `[Memory]`.** (a) At resonance the swing is infinite. (b) The amplitude is largest exactly at the natural frequency whatever the damping. (c) The mass always moves the way the force pushes. (d) A larger force moves the resonance to a different frequency. (e) The steady swing depends on how the motion was started.
 
-**4. Science `[Memory]`.** m x″ + c x′ + k x = F0 sin ωt. Steady part: x = X sin(ωt − φ), X = X0 · MF (VQ5), φ as VQ4. Peak: r = √(1 − 2ζ²), MF = 1/(2ζ √(1 − ζ²)), for ζ < 1/√2 (VQ8). Whole motion from x0, v0 (ζ < 1): x = X sin(ωt − φ) + e^(−ζ ωn t) [A cos ωd t + B sin ωd t], A = x0 + X sin φ, B = (v0 − ω X cos φ + ζ ωn A)/ωd. No damper and r ≠ 1, from rest: x = (X0/(1 − r²)) (sin ωt − r sin ωn t). No damper and r = 1, from rest: x = (X0/2)(sin ωn t − ωn t cos ωn t): no steady state exists, and the swing grows by X0 ωn / 2 in every second (VM3, VP5).
+**4. Science `[Memory]`.** m x″ + c x′ + k x = F0 sin ωt. The model requires ω > 0: slow forcing is a limit, and the point r = 0 of a curve is labelled as that limit. Steady part: x = X sin(ωt − φ), X = X0 · MF (VQ5), φ as VQ4. Peak: r = √(1 − 2ζ²), MF = 1/(2ζ √(1 − ζ²)), for ζ < 1/√2 (VQ8). Whole motion from x0, v0 (ζ < 1): x = X sin(ωt − φ) + e^(−ζ ωn t) [A cos ωd t + B sin ωd t], A = x0 + X sin φ, B = (v0 − ω X cos φ + ζ ωn A)/ωd. No damper and r ≠ 1, from rest: x = (X0/(1 − r²)) (sin ωt − r sin ωn t). No damper and r = 1, from rest: x = (X0/2)(sin ωn t − ωn t cos ωn t): no steady state exists, and the swing grows by X0 ωn / 2 in every second (VM3, VP5).
 
 **5. Preset and reference numbers.** The V02 rig with a force: m = 2.5 kg, k = 1000 N/m, c = 10 N·s/m (ζ = 0.1), F0 = 20 N, so X0 = 20.0 mm.
 
@@ -432,10 +531,10 @@ The short form δ ≈ 2πζ is 0.50 % low at ζ = 0.1, 1.3 % at 0.16, 2.0 % at 0
 
 The rows r = 0.5, 1 and 2 were also found by integrating the equation of motion in time; they agree to 2.4 x 10⁻¹⁰.
 
-- **Peak.** r = 0.990 (19.8 rad/s), MF = 5.03, X = 100.5 mm, against exactly 100 mm at r = 1. For ζ = 0.05, 0.2, 0.3, 0.5 the peak MF is 10.0, 2.55, 1.75, 1.15 at r = 0.997, 0.959, 0.906, 0.707. From ζ = 0.707 up there is no peak.
+- **Peak.** r = 0.990 (19.8 rad/s), MF = 5.03, X = 100.5 mm, against exactly 100 mm at r = 1. The peak's position and height come from the closed form (VQ8), never from a search: a search misses the position by 4 x 10⁻⁷ because the top is flat. For ζ = 0.05, 0.2, 0.3, 0.5 the peak MF is 10.0, 2.55, 1.75, 1.15 at r = 0.997, 0.959, 0.906, 0.707. From ζ = 0.707 up there is no peak.
 - **Half-power points** for the preset: r = 0.884 and 1.086.
 - **Twice the force** (40 N): 200 mm at r = 1; the peak stays at 19.8 rad/s.
-- **Starting from rest at r = 1.** x = +15.8 mm at 0.10 s, +50.2 mm at 0.50 s, +94.99 mm at 3.00 s. The swing first reaches 95 mm at 1.56 s. Of the starting motion, 13.5 % is left after 1 s, 1.8 % after 2 s and 0.25 % after 3 s.
+- **Starting from rest at r = 1.** x = +15.8 mm at 0.10 s, +50.2 mm at 0.50 s, +94.99 mm at 3.00 s. The decay factor e^(−ζωn t) of the starting motion is 13.5 % after 1 s, 1.8 % after 2 s and 0.25 % after 3 s. The starting motion is within 5 mm of the steady swing for good from 1.45 s; the swing first reaches 95 mm at 1.56 s. These are different events: at r = 0.5 the swing first reaches 95 % of its steady 26.4 mm at 0.16 s, but the start dies away only at 1.07 s.
 - **No damper, forced at 20 rad/s from rest.** x = +78.5 mm at 0.5 s, +274 mm at 2.0 s, +568 mm at 3.0 s: the swing grows by 200 mm every second and never settles.
 - **No damper, forced at 18 rad/s from rest (More only).** The swing swells and fades every 3.14 s, reaching up to 200 mm, about a steady part of 105 mm.
 
@@ -447,7 +546,7 @@ The rows r = 0.5, 1 and 2 were also found by integrating the equation of motion 
 |---|---|---|---|---|---|
 | 1 | Sweep the forcing speed | "Raise the forcing speed step by step and watch how far the mass swings." | Speed control (steps of 1 rad/s, slider or keys); the hold mark keeps the largest swing so far | "The swing is largest near 20 rad/s: 100 mm, five times what the same force does when it is applied slowly." | The table of heading 5; the peak at 19.8 rad/s, 100.5 mm; a second curve for a heavier damper |
 | 2 | Watch the lag | "Choose a slow, a matching and a fast forcing speed, and compare the force arrow with the mass." | What-if choice: 10, 20, 40 rad/s | "At the matching speed the mass is a quarter of a cycle behind the force." (slow: "The mass moves almost in step with the force, 8° behind." fast: "The mass moves almost opposite to the force, 172° behind.") | The phase curve under the response curve; force and displacement traces on one time axis |
-| 3 | Start from rest | "Switch the force on at 20 rad/s and watch the swing grow." | Action button Switch on; what-if: remove the damper | "The swing grows for about a second and a half and then stays at 100 mm." (no damper: "With no damper the swing never settles: it grows by 200 mm every second.") | 95 mm is first reached at 1.56 s; how much of the start is left after 1, 2 and 3 s |
+| 3 | Start from rest | "Switch the force on at 20 rad/s and watch the swing grow." | Action button Switch on; what-if: remove the damper | "The swing grows for about a second and a half and then stays at 100 mm." (no damper: "With no damper the swing never settles: it grows by 200 mm every second.") | The start has died away by 1.45 s; for this case 95 mm is first reached at 1.56 s; the decay factor after 1, 2 and 3 s |
 
 **8. Visualization policy.** `2d-only`. Activity 1 is plot-first (master U2): the response curve, built point by point, with the rig as the supporting view. Activities 2 and 3 are simulation-first. No Plant visit.
 
@@ -459,7 +558,7 @@ The rows r = 0.5, 1 and 2 were also found by integrating the equation of motion 
 | V03-W2 | The same system. Find the amplitude and lag at ω = ωn, and the forcing frequency and amplitude at the peak | At 20 rad/s: MF 5.00, X = 62.5 mm, φ = 90.0°. Peak at r = 0.990, 19.8 rad/s (3.15 Hz): MF 5.03, X = 62.8 mm, φ = 84.2° |
 | V03-P1 | m = 20 kg, k = 18 000 N/m, c = 240 N·s/m; force 90 N at 6 Hz. Find the steady amplitude and the lag | ω 37.7 rad/s; ωn 30.0 rad/s; cc 1200 N·s/m; ζ 0.200; r 1.257; X0 5.00 mm; MF 1.30; X = 6.52 mm; φ = 139.0° (the forcing is above the natural frequency, so the lag is more than 90°) |
 | V03-P2 | m = 5 kg, k = 2000 N/m. A force of 10 N at the natural frequency gives a measured swing of 40 mm. Find ζ and c | X0 5.00 mm; MF 8.00; ζ = 1/(2 MF) = 0.0625; cc 200 N·s/m; c = 12.5 N·s/m. Checked forward: these values give 40.0 mm at 90.0° |
-| V03-P3 | The system of V03-W1 is at rest when the 50 N force is switched on at 20 rad/s. About how long until the swing is within 5 % of its steady 62.5 mm? | Short form ln(20)/(ζ ωn) = 1.50 s. The full response first reaches 95 % at 1.56 s |
+| V03-P3 | The system of V03-W1 is at rest when the 50 N force is switched on at 20 rad/s. About how long until the starting motion has died away to within 5 % of the steady 62.5 mm? | Short form ln(20)/(ζ ωn) = 1.50 s; by the model 1.45 s (estimates between the two are accepted in the V03 draft). The swing first reaches 95 % at 1.56 s, which is a different question |
 
 P1 teaches the conversion from Hz and the second quadrant of the lag. P2 is the usual way damping is measured from a resonance test `[Memory]`.
 
@@ -467,7 +566,7 @@ P1 teaches the conversion from Hz and the second quadrant of the lag. P2 is the 
 
 **11. Recap.** Take-away (draft): "Forced near its own frequency, a system swings far more than the force would move it slowly, and only the damping limits the swing. Below that frequency the mass keeps in step with the force; above it, the mass moves opposite." Formula sheet: r = ω/ωn, X0 = F0/k, MF, φ, peak at r = √(1 − 2ζ²).
 
-**12. Tests and open items.** Proposed fixtures: the table and list of heading 5, the five cases, the starter check V03-F0. Property tests: φ = 90° at r = 1 for every ζ; X is proportional to F0; MF tends to 1 as r tends to 0; the no-damper case at r = 1 returns `singular`. Open: FV-1, FV-2 (sine or cosine force; the name "magnification factor"), FV-4 (the response to a rotating unbalance, whose curve rises with r², is not planned), FV-5 (V03 is tagged E), VM5.
+**12. Tests and open items.** Proposed fixtures: the table and list of heading 5 (peak values from the closed form only), the five cases, the starter check V03-F0. Property tests: φ = 90° at r = 1 for every ζ; X is proportional to F0; MF tends to 1 as r tends to 0; the no-damper case at r = 1 returns `singular`. Open: FV-1, FV-2 (sine or cosine force; the name "magnification factor"), FV-4 (the response to a rotating unbalance, whose curve rises with r², is not planned), FV-5 (V03 is tagged E), VM5.
 
 ---
 
@@ -486,7 +585,7 @@ P1 teaches the conversion from Hz and the second quadrant of the lag. P2 is the 
 
 **3. Wrong ideas addressed `[Memory]`.** (a) Any spring mount reduces the force on the floor. (b) More damping always helps. (c) Stiffer mounts hold the machine more firmly, so they pass less shaking. (d) If the mounted mass hardly moves, the mount hardly stretches. (e) The force on the floor is the spring force alone.
 
-**4. Science `[Memory]`.** The machine is the V03 system. The floor feels the spring force and the damper force together: FT = √((k X)² + (c ω X)²), so TR = FT/F0 as VQ6. TR = 1 at r = √2 for every ζ; for r > √2, TR < 1 and it rises with ζ. With no damping and r > √2, TR = 1/(r² − 1), so a required TR needs r = √(1 + 1/TR), that is ωn = ω/r, k = m ωn², δst = g/ωn². A rotating out-of-balance of mass mu at radius e gives F0 = mu e ω². Moving support y = Y sin ωt: m x″ + c(x′ − y′) + k(x − y) = 0; X/Y = TR; Z/Y = r² · MF (VQ6); the force in the mounts has amplitude m ω² X.
+**4. Science `[Memory]`.** The machine is the V03 system. The floor feels the spring force and the damper force together: FT = √((k X)² + (c ω X)²), so TR = FT/F0 as VQ6. TR = 1 at r = √2 for every ζ; for r > √2, TR < 1 and it rises with ζ. With no damping and r > √2, TR = 1/(r² − 1), so a required TR needs r = √(1 + 1/TR), that is ωn = ω/r, k = m ωn², δst = g/ωn². A rotating out-of-balance of mass mu at radius e gives F0 = mu e ω²; this is an arithmetic step of V04-W1 only, not a V04 model (VD-7, CX-12). With a stated damping ratio ζ and a wanted TR = T, the mounts follow in closed form from u = r²: T² u² − 2B u − (1 − T²) = 0, B = T² + 2ζ²(1 − T²). Holding c fixed instead, as activity 3 does, changes ζ from mount to mount. Moving support y = Y sin ωt: m x″ + c(x′ − y′) + k(x − y) = 0; X/Y = TR; Z/Y = r² · MF (VQ6); the force in the mounts has amplitude m ω² X.
 
 **5. Preset and reference numbers.** Machine m = 100 kg on mounts with total k = 40 000 N/m and c = 400 N·s/m: ωn = 20.0 rad/s (191 rev/min), ζ = 0.10, δst = 24.5 mm. Shaking force 200 N, the same at every speed `[New: a simplification; a real out-of-balance force grows with the square of the speed, as V04-W1 shows]`. Running speed 600 rev/min (62.8 rad/s), so r = 3.14. That r is close to π only because 600 rev/min is 20π rad/s; it has no meaning.
 
@@ -509,19 +608,21 @@ Transmissibility for the plot of the lesson:
 | 0.2 | 1.31 | 2.69 | 1.00 | 0.412 | 0.193 | 0.125 |
 | 0.5 | 1.24 | 1.41 | 1.00 | 0.620 | 0.370 | 0.266 |
 
+The speed control of activity 1 steps by 10 rev/min, so 191 rev/min is not one of its steps: at 190 rev/min the floor force is 1020 N (TR 5.12). The largest TR for ζ = 0.1 is 5.12, at r = 0.990 (189 rev/min).
+
 The crossing TR = 1 was also found by bisection for ζ = 0.05, 0.1, 0.2, 0.5 and 1: r = 1.414213562 in each. To choose mounts with damping neglected: TR of 0.5, 0.2, 0.1, 0.05 needs r = 1.73, 2.45, 3.32, 4.58.
 
 **Moving support (More, and cases W3 and P3).** An instrument of 2 kg on k = 800 N/m, c = 16 N·s/m (ωn 20.0 rad/s, ζ 0.20), on a base that moves 2 mm at 50 rad/s (r = 2.5): X/Y = 0.265, so the instrument moves 0.529 mm; Z/Y = 1.17, so the mount stretches 2.34 mm, more than the base moves. For ζ = 0.2 the relative motion Z/Y is 0.322, 2.50, 1.74, 1.29, 1.06 at r = 0.5, 1, √2, 2, 4: it tends to 1, not to 0.
 
-**6. Overview and Concepts (blocks to write, in order).** Overview: the machine on its mounts, one question. Concepts: C1 two paths to the floor, the spring and the damper; C2 transmissibility, and the curve; C3 the three regions: below resonance (the floor feels a little more than the shaking force), near resonance (much more), above √2 (less); C4 why every curve crosses at √2; C5 the price of damping: it helps on the way through resonance and hurts at running speed; C6 choosing mounts, and why soft mounts mean a large static deflection; C7 the other way round: protecting an instrument from a moving floor; C8 the stretch of the mount is a separate question.
+**6. Overview and Concepts (blocks to write, in order).** Overview: the machine on its mounts, one question. Concepts: C1 two paths to the floor, the spring and the damper; C2 transmissibility, and the curve; C3 the three regions: below resonance (the floor feels a little more than the shaking force), near resonance (much more), above √2 (less); C4 why every curve crosses at √2; C5 the price of damping: it lowers the steady force near resonance (a real run-up passes through quickly and reaches less) and raises it at running speed; C6 choosing mounts, and why soft mounts mean a large static deflection; C7 the other way round: protecting an instrument from a moving floor; C8 the stretch of the mount is a separate question.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Run the machine up | "Raise the machine's speed and watch the force on the floor." | Speed control (steps of 10 rev/min, slider or keys); the hold mark keeps the largest force so far | "At 600 rev/min the floor feels 27 N of the machine's 200 N shaking force." (at 191 rev/min: "At 191 rev/min the floor feels 1020 N, five times the shaking force.") | The transmissibility curve with TR = 1 and r = √2 marked; isolation begins above 270 rev/min; the logarithmic view |
-| 2 | Add damping | "Fit the heavier damper and compare the two speeds." | What-if choice: light damper, heavy damper | "The heavier damper cuts the force at 191 rev/min from 1020 N to 283 N, and raises it at 600 rev/min from 27 N to 70 N." | Both curves on the fixed axes; they cross at r = √2 |
-| 3 | Choose the mounts | "Pick the mounts that keep the floor force under 20 N at 600 rev/min." | What-if choice: stiff, medium, soft | "The soft mounts pass 19 N, and the machine sits 39 mm lower on them." (stiff: "These mounts pass 137 N: the machine runs too close to their own frequency." medium: "These mounts pass 27 N, not yet under 20 N.") | The table of heading 5; static deflection against isolation; the short form r = √(1 + 1/TR) |
+| 1 | Run the machine up | "Raise the machine's speed and watch the force on the floor." | Speed control (steps of 10 rev/min, slider or keys); the hold mark keeps the largest force so far | "At 600 rev/min the floor feels 26.6 N of the machine's 200 N shaking force." (at 190 rev/min: "At 190 rev/min the floor feels 1020 N, 5.12 times the shaking force.") | The transmissibility curve with TR = 1 and r = √2 marked; isolation begins above 270 rev/min; the logarithmic view; a moving-floor view with three what-if speeds of the support (LO4) |
+| 2 | Add damping | "Fit the heavier damper and compare the two speeds." | What-if choice: light damper, heavy damper | "The heavier damper cuts the force at 191 rev/min from 1020 N to 283 N, and raises it at 600 rev/min from 26.6 N to 70.1 N." | Both curves on the fixed axes; they cross at r = √2 |
+| 3 | Choose the mounts | "Pick the mounts that keep the floor force under 20 N at 600 rev/min." | What-if choice: stiff, medium, soft | "The soft mounts pass 19.1 N, and the machine sits 39.2 mm lower on them." (stiff: "These mounts pass 137 N: the machine runs too close to their own frequency." medium: "These mounts pass 26.6 N, not yet under 20 N.") | The table of heading 5; static deflection against isolation; the short form r = √(1 + 1/TR) |
 
 **8. Visualization policy.** `2d-only`. Plot-first for activity 1 (the transmissibility curve, with the machine on its mounts as the supporting view); simulation-first for 2 and 3. The force arrows on the machine and on the floor are a new kind of arrow for the platform (section 5, CX-11). No Plant visit.
 
@@ -530,7 +631,7 @@ The crossing TR = 1 was also found by bisection for ζ = 0.05, 0.1, 0.2, 0.5 and
 | ID | Given | Answers |
 |---|---|---|
 | V04-W1 | A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min with an out-of-balance of 0.02 kg·m. Find the shaking force, the transmissibility and the force on the floor | ω 157.1 rad/s; F0 = mu e ω² = 493 N; ωn 40.0 rad/s; cc 16 000 N·s/m; ζ 0.050; r 3.93; TR 0.0745; FT = 36.7 N; isolation 93 %; the machine swings 0.107 mm |
-| V04-W2 | A machine of 80 kg runs at 1500 rev/min. No more than one tenth of its shaking force may reach the floor. Neglecting damping, find the total mount stiffness and the static deflection. Then check with ζ = 0.05 | r = √11 = 3.32; ωn 47.4 rad/s (7.54 Hz); k = 179 kN/m (179 447 N/m); δst 4.37 mm. With ζ = 0.05: TR = 0.105, a little over the target |
+| V04-W2 | A machine of 80 kg runs at 1500 rev/min. No more than one tenth of its shaking force may reach the floor. Neglecting damping, find the total mount stiffness and the static deflection. Then check with ζ = 0.05 | r = √11 = 3.32; ωn 47.4 rad/s (7.54 Hz); k = 179 kN/m (179 447 N/m); δst 4.37 mm. With ζ = 0.05: TR = 0.105, a little over the target. The exact choice for ζ = 0.05: r = 3.40, ωn 46.2 rad/s, k = 171 kN/m, δst 4.59 mm |
 | V04-W3 | An instrument of 2 kg stands on mounts with k = 800 N/m and c = 16 N·s/m. Its bench moves up and down 2 mm at 50 rad/s. Find the motion of the instrument and the stretch of the mounts | ωn 20.0 rad/s; ζ 0.200; r 2.50; X/Y 0.265, X = 0.529 mm; Z/Y 1.17, Z = 2.34 mm; force in the mounts 2.65 N |
 | V04-P1 | A machine of 50 kg on mounts with k = 180 kN/m and c = 600 N·s/m runs at 1440 rev/min with a shaking force of 300 N. Find TR and the force on the floor | ω 150.8 rad/s; ωn 60.0 rad/s; cc 6000 N·s/m; ζ 0.100; r 2.51; TR 0.210; FT = 62.9 N; isolation 79 % |
 | V04-P2 | The same machine is run at 720 rev/min, with the same 300 N. Do the mounts help? | r 1.26, below √2. TR 1.63; FT = 490 N. The mounts make it worse: the floor feels 1.63 times the shaking force |
@@ -546,7 +647,7 @@ The crossing TR = 1 was also found by bisection for ζ = 0.05, 0.1, 0.2, 0.5 and
 
 ### 6.5 V05 Two-DOF vibration
 
-**1. Identity.** Proposed prerequisites: V01, V02, V03 (starter). Proposed owner of the two-mass model and the absorber (VM1). **Driving question:** "Two masses joined by a spring: how many ways can they swing, and can one small mass hold a large one still?" Application for the Overview `[New]`: a machine that must run at a speed where it shakes badly, quietened by a small mass on a spring fixed to it.
+**1. Identity.** Proposed prerequisites: V01, V02, V03 (starter). Proposed owner of the two-mass model and the absorber (VM1). **Driving question:** "Two masses joined by a spring: how many ways can they swing, and can one small mass hold a large one still while it runs?" Application for the Overview `[New]`: a machine that must run at a speed where it shakes badly, quietened by a small mass on a spring fixed to it.
 
 **2. Objectives.**
 
@@ -555,11 +656,11 @@ The crossing TR = 1 was also found by bisection for ζ = 0.05, 0.1, 0.2, 0.5 and
 | LO1 | Write the two equations of motion of two masses joined by springs, and find the two natural frequencies from the frequency equation |
 | LO2 | Find the shape that goes with each frequency, say which is in step and which opposite, and locate the node |
 | LO3 | Write a free motion as the sum of the two modes, and explain the passing of the swing from one mass to the other |
-| LO4 | Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the two new resonances it brings |
+| LO4 | Explain how a tuned absorber holds a machine still in steady running at one speed, find its spring and mass, and name the two new resonances it brings |
 
 **3. Wrong ideas addressed `[Memory]`.** (a) Each mass has its own natural frequency, √(k1/m1) and √(k2/m2). (b) The system always swings in one of its modes. (c) A mode's shape gives the actual sizes of the swings. (d) An absorber soaks up the vibration. (e) An absorber works at every speed.
 
-**4. Science `[Memory]`.** Chain wall, k1, m1, k2, m2: m1 x1″ + (k1 + k2) x1 − k2 x2 = F1(t), m2 x2″ − k2 x1 + k2 x2 = 0. With stiffnesses k11, k12, k22 in general, the frequency equation is m1 m2 ω⁴ − (m1 k22 + m2 k11) ω² + (k11 k22 − k12²) = 0, and the shape is X2/X1 = −(k11 − m1 ω²)/k12. The two shapes satisfy m1 + m2 (X2/X1)₁ (X2/X1)₂ = 0. A free motion from rest is the sum of the two modes, each with the share fixed by the start. Force F1 sin ωt on mass 1: X1 = F1 (k22 − m2 ω²)/Δ, X2 = −k12 F1/Δ, Δ = (k11 − m1 ω²)(k22 − m2 ω²) − k12². With k22 = k2 and k2/m2 = ω²: X1 = 0 and X2 = −F1/k2: the absorber's spring pushes back on the machine with a force equal and opposite to the applied force. Nothing is dissipated. Tuned to the machine's own frequency, with μ = m2/m1, the two new natural frequencies are at r² = 1 + μ/2 ∓ √(μ + μ²/4). Two rotors J1, J2 on a free shaft of stiffness kt: one frequency is zero (both turn together), the other is ω = √(kt (J1 + J2)/(J1 J2)), with the node at J2/(J1 + J2) of the length from rotor 1. Boundaries: VM3.
+**4. Science `[Memory]`.** Chain wall, k1, m1, k2, m2: m1 x1″ + (k1 + k2) x1 − k2 x2 = F1(t), m2 x2″ − k2 x1 + k2 x2 = 0. With stiffnesses k11, k12, k22 in general, the frequency equation is m1 m2 ω⁴ − (m1 k22 + m2 k11) ω² + (k11 k22 − k12²) = 0, and the shape is X2/X1 = −(k11 − m1 ω²)/k12. The two shapes satisfy m1 + m2 (X2/X1)₁ (X2/X1)₂ = 0. A free motion from rest is the sum of the two modes, each with the share fixed by the start. Force F1 sin ωt on mass 1: X1 = F1 (k22 − m2 ω²)/Δ, X2 = −k12 F1/Δ, Δ = (k11 − m1 ω²)(k22 − m2 ω²) − k12². With k22 = k2 and k2/m2 = ω²: X1 = 0 and X2 = −F1/k2: the absorber's spring pushes back on the machine with a force equal and opposite to the applied force. This is the steady motion; nothing is dissipated, so a start from rest never dies away. At the machine's own resonance X2 = −F1/(m2 ω²) and the spring force on the machine is −F1 at every absorber spring. Tuned to the machine's own frequency, with μ = m2/m1, the two new natural frequencies are at r² = 1 + μ/2 ∓ √(μ + μ²/4). Two rotors J1, J2 on a free shaft of stiffness kt: one frequency is zero (both turn together), the other is ω = √(kt (J1 + J2)/(J1 J2)), with the node at J2/(J1 + J2) of the length from rotor 1. Boundaries: VM3.
 
 **5. Preset and reference numbers.**
 
@@ -587,17 +688,17 @@ The two periods were also timed from a fixed-step run started in each shape: the
 | 1800 | 2.78 | 25.0 |
 | 2000 | 5.00 | 25.0 |
 
-With the tuned absorber the pair has natural frequencies 16.0 and 25.0 rad/s (153 and 238 rev/min). If the speed drifts to 21 rad/s the machine swings 2.44 mm, against 48.8 mm without the absorber; at 19 rad/s, 2.85 mm against 51.3 mm. A fixed-step run of ten periods started on the tuned solution moves the machine by less than 10⁻¹⁰ mm.
+With the tuned absorber the pair has natural frequencies 16.0 and 25.0 rad/s (153 and 238 rev/min). If the speed drifts to 21 rad/s the machine swings 2.44 mm, against 48.8 mm without the absorber; at 19 rad/s, 2.85 mm against 51.3 mm. A fixed-step run of ten periods started on the tuned solution moves the machine by less than 10⁻¹⁰ mm. Started from rest instead, the tuned machine swings up to 11.2 mm in the first ten forcing periods. The absorber swings 25.0 mm at every spring setting; what the setting changes is how much the machine swings.
 
-**6. Overview and Concepts (blocks to write, in order).** Overview: the machine and its small mass, one question. Concepts: C1 two masses, two coordinates, two equations; C2 swinging in step and swinging opposite, and which spring works in each; C3 the frequency equation; C4 the shape and the node; C5 any free motion is a mix of the two; C6 the hand-over of the swing when the coupling is weak; C7 forcing two masses: two resonances and, between them, a speed where the first mass stands still; C8 the tuned absorber and what it costs.
+**6. Overview and Concepts (blocks to write, in order).** Overview: the machine and its small mass, one question. Concepts: C1 two masses, two coordinates, two equations; C2 swinging in step and swinging opposite, and which spring works in each; C3 the frequency equation; C4 the shape and the node; C5 any free motion is a mix of the two; C6 the hand-over of the swing between two equal masses on equal springs (only then can it pass wholly across), slow when the coupling is weak; C7 forcing two masses: two resonances and, between them, a speed where the steady swing of the first mass is zero; C8 the tuned absorber, what it does in steady running and what it costs.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
 | 1 | Find the two ways it swings | "Start the two masses together, then start them opposite." | What-if choice: Together, Opposite; Play | "Together they swing 3.18 times a second; opposite, with the middle spring working, 4.77 times a second." | The frequency equation; the shapes (1, 1) and (1, −1); the node at the middle of the coupling spring |
-| 2 | Pull one mass only | "Pull the left mass, hold the right one, and let both go." | The left mass (drag or buttons); what-if: weak middle spring | "The swing passes to the other mass and back: after 0.31 s the first is still and the second swings the full 10 mm." (weak spring: "With a weak middle spring the hand-over takes ten times as long, 3.1 s.") | The motion as the sum of the two modes; both traces on one time axis |
-| 3 | Tune the absorber | "Change the small spring until the machine stands still." | Stiffness control for the small spring (steps of 100 N/m, slider or keys) | "With the 1600 N/m spring the machine stands still, and the small mass swings 25 mm instead." (at 1400: "The machine still swings 3.6 mm.") | The table of heading 5; the two new resonances at 153 and 238 rev/min; what happens at 19 and 21 rad/s |
+| 2 | Pull one mass only | "Pull the left mass, hold the right one, and let both go." | The left mass (drag or buttons); what-if: weak middle spring | "The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full 10 mm." (weak spring: "With a weak middle spring the hand-over takes ten times as long, 3.14 s.") | The motion as the sum of the two modes; both traces on one time axis |
+| 3 | Tune the absorber | "Change the small spring until the machine stands still." | Stiffness control for the small spring (steps of 100 N/m, slider or keys) | "With the 1600 N/m spring the machine's steady swing is zero; the small mass swings 25.0 mm, as it does at every setting." (at 1400: "The machine still swings 3.57 mm.") | The table of heading 5; the two new resonances at 153 and 238 rev/min; what happens at 19 and 21 rad/s; this is the steady motion, and from a start at rest the machine still moves |
 
 **8. Visualization policy.** `2d-only`. Simulation-first for activities 1 and 2 (two masses on one line, two traces on one time axis); activity 3 shows the machine and its absorber with one curve of X1 against the small spring's stiffness. No Plant visit.
 
@@ -612,9 +713,9 @@ With the tuned absorber the pair has natural frequencies 16.0 and 25.0 rad/s (15
 | V05-P2 | Two rotors, J1 = 0.4 and J2 = 0.6 kg·m², are joined by a shaft of torsional stiffness 2160 N·m/rad, free to turn in its bearings. Find the natural frequency of torsional vibration and the position of the node | One frequency is zero: both rotors turning together. The other: ω² = 9000, 94.9 rad/s, 15.1 Hz (906 rev/min); the rotors turn opposite ways in the ratio θ2/θ1 = −0.667; node at 0.600 of the shaft length from rotor 1 |
 | V05-P3 | A machine of 60 kg on mounts of 96 kN/m is shaken by 120 N at 40 rad/s. An absorber mass of 6 kg is fitted. Find its spring, its swing, the two new natural frequencies, and the machine's swing if the speed rises to 42 rad/s | k2 = 9600 N/m; X2 = 12.5 mm; new natural frequencies 34.2 and 46.8 rad/s (326 and 447 rev/min). At 42 rad/s the machine swings 1.28 mm, against 12.2 mm without the absorber |
 
-**10. Assessment blueprint.** LO1: the two frequencies of a new chain; choose the correct pair of equations of motion from four. LO2: the shape for a given frequency; mark the node on a drawing. LO3: the shares of the two modes for a given start; say what start gives a pure mode. LO4: the absorber spring for a given mass and speed; say what happens to the machine at each of three speeds (tuned, slightly off, at a new resonance).
+**10. Assessment blueprint.** LO1: the two frequencies of a new chain; choose the correct pair of equations of motion from four. LO2: the shape for a given frequency; give the position of the node as a fraction of the spring (a drawn mark would need a scoring rule). LO3: the shares of the two modes for a given start; say what start gives a pure mode. LO4: the absorber spring for a given mass and speed; say what happens to the machine at each of three speeds (tuned, slightly off, at a new resonance).
 
-**11. Recap.** Take-away (draft): "Two masses joined by springs have two natural frequencies, each with its own shape. A small mass tuned to the running speed can hold a machine still at that one speed, and it brings a new resonance on each side." Formula sheet: the frequency equation; X2/X1; the tuned condition k2/m2 = ω²; X2 = F0/k2.
+**11. Recap.** Take-away (draft): "Two masses joined by springs have two natural frequencies, each with its own shape. A small mass tuned to the running speed can hold a machine still in steady running at that one speed, and it brings a new resonance on each side." Formula sheet: the frequency equation; X2/X1; the tuned condition k2/m2 = ω²; X2 = F0/k2.
 
 **12. Tests and open items.** Proposed fixtures: the tables of heading 5, the six cases, the starter check V05-F0. Property tests: the two shapes satisfy m1 + m2 (X2/X1)₁ (X2/X1)₂ = 0; a start in a pure shape keeps that shape; the forced amplitudes by the direct solution and by the sum over modes agree; at the tuned speed X1 = 0. Open: FV-1, FV-2, FV-4 (multi-rotor and geared torsional systems are not planned), FV-5 (V05 is tagged E), FV-14 (the absorber at this level), VD-6 (no damped two-mass model).
 
@@ -626,7 +727,7 @@ With the tuned absorber the pair has natural frequencies 16.0 and 25.0 rad/s (15
 
 **7.3 Links out of this part, named and not designed.** The out-of-balance force that V04 isolates is the subject of the balancing topics D07 to D09, which are in neither part of the chapter plan yet. No edge to them is proposed here (CX-12).
 
-**7.4 Counts.** Five topics; 20 objectives, four per topic, which is the upper limit of master L1; 15 Experiment activities, three per topic; 27 solved and practice cases (12 worked, 15 practice), five starter checks. No assessment item is written.
+**7.4 Counts.** Five topics; 20 objectives, four per topic, which is the upper limit of master L1; 15 Experiment activities, three per topic; 27 solved and practice cases (12 worked, 15 practice; the topic drafts carry 40), five starter checks. No assessment item is written.
 
 ## 8. Build sequence (documents only)
 
@@ -639,9 +740,11 @@ No effort estimates in time are given; none can be supported. Nothing after VB-9
 | VB-2 | Consolidation with the D01 to D06 part: one plan for the family, with the conventions of 11.3 agreed | VB-1; the other part | Line-by-line comparison of the two rule sections |
 | VB-3 | Source intake (T0) for V01 to V05 | **BLOCKED**: the owner must supply the cleared lecture notes | Source locator, rights and answer disposition per master L4; nothing can be recorded until the notes are available |
 | VB-4 | Chapter SSOT for the family, from section 4 here and the other part's rules | VB-1, VB-2 | Document review; stays a draft until the owner approves it |
-| VB-5 to VB-9 | Topic SSOT of V01, V02, V03, V04, V05 rewritten to `topics/TOPIC_TEMPLATE.md` (slice a), each on its own `content/v0x` branch (`docs/PARALLEL_AUTHORING.md`), with fixtures cut from the reference output, two unseen assessment items per objective from new parameter sets, and a record of the executed starter check | VB-1; VB-3 for any statement about the notes; FV-1, FV-2 for learner numbers and notation | Every expected value traced to a line of the reference output; reviewer reads the derivation |
+| VB-5 to VB-9 | Topic SSOT of V01, V02, V03, V04, V05 rewritten to `topics/TOPIC_TEMPLATE.md` (slice a), each on its own `content/v0x` branch (`docs/PARALLEL_AUTHORING.md`), with fixtures from the topic's own reference script, two unseen assessment items per objective from new parameter sets, and a record of the executed starter check | VB-1; VB-3 for any statement about the notes; FV-1, FV-2 for learner numbers and notation | Every expected value traced to a line of the reference output; reviewer reads the derivation |
 | VB-10 | Phase B drafts (`draft/content.md`) | Explicit scope acceptance of each topic SSOT (`docs/PARALLEL_AUTHORING.md`) | Not authorised here |
 | VB-11 | Any implementation (model, Experiment, sections) | Master Q3 and Q4: V01 to V03 follow D09 in the queue, V04 and V05 are last; each needs its predecessor's gate and an owner go-ahead | Not authorised here |
+
+**State on 24 December 2026.** VB-5 to VB-10 exist as drafts on local branches (revision 0.3, lesson manuscripts and fixtures), written on the owner's instruction of that date. That instruction is not a scope review, source check or approval; T0 and every gate stay BLOCKED. VB-1 to VB-4 are still open.
 
 **What can start without faculty.** VB-1, VB-2 and VB-4 contain no learner science beyond the conventions. Slice a (VB-5 to VB-9) can be drafted now as candidate material, as the protocol allows when T0 is blocked, and stays "draft" until the faculty items close.
 
@@ -655,7 +758,7 @@ No effort estimates in time are given; none can be supported. Nothing after VB-9
 | QD2 | Every number was found by two routes, or says why only one exists | The last block of the reference output |
 | QD3 | Every teaching statement carries `[Memory]` or `[New]`; no source, edition or page is cited | Reading of the document |
 | QD4 | Every case has complete givens, units, a sign convention and answers | Tables of heading 9 |
-| QD5 | Every objective has an activity, a solved case and an assessment line | Headings 2, 7, 9, 10 of each topic |
+| QD5 | Every objective has an activity or a More view of one (V04 LO4), a solved case and an assessment line | Headings 2, 7, 9, 10 of each topic |
 | QD6 | No gate is claimed as passed | Section 0 and section 8 |
 
 **For a V topic, later** (proposed; it mirrors the Chapter 2 bar, and nothing here is executed):
@@ -694,20 +797,22 @@ No effort estimates in time are given; none can be supported. Nothing after VB-9
 
 ### 11.1 Owner decisions, with a recommendation each
 
-| ID | Decision | Recommendation |
-|---|---|---|
-| VD-1 | Is Dynamics and vibrations one chapter with a dynamics part and a vibration part? What are its number, name and directory? (`chapters/CH06-dynamics/` is another session's proposal.) | One chapter, because master P2 allows one chapter SSOT per family and the catalogue has D and V as one family. The number and the directory name are the owner's to choose; this file moves with them |
-| VD-2 | Adopt the Chapter 1 and 2 structure for the V topics (one mode, an optional unmarked guess, the clutter budget X1), with the one exception of VN5: a single live trace or curve on the stage? | Yes. It keeps the site consistent, and a vibration lesson cannot work without one trace. It takes effect only through the chapter SSOT |
-| VD-3 | A Plant visit for the V topics? | Not now. The tab stays absent (VN4). Decide after the first V Experiments have been reviewed; a station would be new design work and is not started here |
-| VD-4 | Adopt convention `V-x-eq-v1` as the draft: displacement from static equilibrium; right or up positive; force F0 sin ωt; phase as a lag (VC1 to VC7, VQ4)? | Yes, as a draft, pending FV-2 and FV-3 |
-| VD-5 | Units on screen: rad/s in formulas, Hz beside every headline frequency, rev/min for machine speeds (VS2)? | Yes |
-| VD-6 | Limit V05 to two masses with no damping and the undamped absorber? | Yes. The starter's damped matrix equation stays out of the learner scope until faculty ask for it (FV-14) |
-| VD-7 | Keep the response to a rotating unbalance, whirling of shafts, multi-rotor and geared torsional systems, dry friction and vibration instruments out of this plan until faculty say which are in the course? | Yes (FV-4). None is designed here |
-| VD-8 | Draw the default rig of V01 to V03 horizontally, and the machine of V04 vertically (VC3)? | Yes: gravity then enters once, in V01 Concepts, where it is explained |
-| VD-9 | Leave the master queue as it is (V01 to V03 after D09; V04 and V05 last)? | Yes for now. Document work is covered by the standing direction of 4 December; any implementation start needs its own decision |
-| VD-10 | One rig through the part (2.5 kg, 1000 N/m, 20 rad/s) and the presets of section 6, as drafts? | Yes, pending FV-1. Every value is new and can be replaced by rerunning the reference script |
-| VD-11 | A five-student test per topic as part of "done" (row Q9), with at least two students who find the subject hard, as Chapter 2 decided (KD-5)? | Yes |
-| VD-12 | Supply the cleared lecture notes so that source intake (T0) for V01 to V05 can begin? | This is the one blocker that only the owner can remove |
+None is decided. The topic drafts proceed on the recommendations, on the owner's direction of 22 December 2026 as each draft records it, to be ratified; none departs from one.
+
+| ID | Decision | Recommendation | Topic drafts, revision 0.3 |
+|---|---|---|---|
+| VD-1 | Is Dynamics and vibrations one chapter with a dynamics part and a vibration part? What are its number, name and directory? (`chapters/CH06-dynamics/` is another session's proposal.) | One chapter, because master P2 allows one chapter SSOT per family and the catalogue has D and V as one family. The number and the directory name are the owner's to choose; this file moves with them | All five adopt it |
+| VD-2 | Adopt the Chapter 1 and 2 structure for the V topics (one mode, an optional unmarked guess, the clutter budget X1), with the one exception of VN5: a single live trace or curve on the stage? | Yes. It keeps the site consistent, and a vibration lesson cannot work without one trace. It takes effect only through the chapter SSOT | All five adopt it. V04 puts the moving floor in a More view, not a fourth activity; V01 counts its three pull buttons as one selector |
+| VD-3 | A Plant visit for the V topics? | Not now. The tab stays absent (VN4). Decide after the first V Experiments have been reviewed; a station would be new design work and is not started here | All five adopt it |
+| VD-4 | Adopt convention `V-x-eq-v1` as the draft: displacement from static equilibrium; right or up positive; force F0 sin ωt; phase as a lag (VC1 to VC7, VQ4)? | Yes, as a draft, pending FV-2 and FV-3 | All five adopt it; V04 takes upward as positive for its vertical machine; V05 extends it to two masses |
+| VD-5 | Units on screen: rad/s in formulas, Hz beside every headline frequency, rev/min for machine speeds (VS2)? | Yes | All five adopt it |
+| VD-6 | Limit V05 to two masses with no damping and the undamped absorber? | Yes. The starter's damped matrix equation stays out of the learner scope until faculty ask for it (FV-14) | V05 adopts it |
+| VD-7 | Keep the response to a rotating unbalance, whirling of shafts, multi-rotor and geared torsional systems, dry friction and vibration instruments out of this plan until faculty say which are in the course? | Yes (FV-4). None is designed here | All five adopt it; V04 uses the out-of-balance force only as arithmetic in one case |
+| VD-8 | Draw the default rig of V01 to V03 horizontally, and the machine of V04 vertically (VC3)? | Yes: gravity then enters once, in V01 Concepts, where it is explained | V01 to V03 and, by extension, V05 horizontal; V04 vertical |
+| VD-9 | Leave the master queue as it is (V01 to V03 after D09; V04 and V05 last)? | Yes for now. Document work is covered by the standing direction of 4 December; any implementation start needs its own decision | All five adopt it |
+| VD-10 | One rig through the part (2.5 kg, 1000 N/m, 20 rad/s) and the presets of section 6, as drafts? | Yes, pending FV-1. Every value is new and can be replaced by rerunning the reference script | All five use these presets |
+| VD-11 | A five-student test per topic as part of "done" (row Q9), with at least two students who find the subject hard, as Chapter 2 decided (KD-5)? | Yes | All five assume it |
+| VD-12 | Supply the cleared lecture notes so that source intake (T0) for V01 to V05 can begin? | This is the one blocker that only the owner can remove | No draft can take it; still the blocker |
 
 ### 11.2 Faculty items
 
@@ -718,7 +823,7 @@ No effort estimates in time are given; none can be supported. Nothing after VB-9
 | FV-3 | Positive direction for a hanging mass (upward here; downward in many books), and the letter for base motion | V01, V04 |
 | FV-4 | Scope against the syllabus. **Not planned here:** springs in series and parallel and other equivalent stiffness; the energy method; pendulums; transverse vibration of beams and shafts; whirling and critical speed; the response to rotating or reciprocating unbalance; dry friction damping; vibration measuring instruments; three or more rotors and geared torsional systems; a frequency band in V04. Say which belong to the course and to which topic | Scope of every topic SSOT |
 | FV-5 | Are V03, V04 and V05 (tagged E, extension) in the syllabus? | V03, V04, V05 |
-| FV-6 | Compare the 27 solved and practice cases with the notes' problems; say which notes problems must appear, subject to rights | Solved problems |
+| FV-6 | Compare the solved and practice cases (27 here, 40 in the topic drafts) with the notes' problems; say which notes problems must appear, subject to rights | Solved problems |
 | FV-7 | Every `[Memory]` statement, every formula of the Science headings, and every draft sentence in section 6 | Release of any V topic |
 | FV-8 | When a short form (δ ≈ 2πζ, peak at r = 1, TR = 1/(r² − 1)) is accepted in an answer, and the marking tolerances for calculated answers | Assessment |
 | FV-9 | The applications named in the five Overviews (machine on mounts, spring scale, machine with one bad speed, machine on a workshop floor, machine with an absorber) | Overviews |
@@ -730,7 +835,7 @@ No effort estimates in time are given; none can be supported. Nothing after VB-9
 
 ### 11.3 Conventions to agree with the D01 to D06 part at consolidation
 
-These are open. This plan does not know what the other part says and does not guess. Each line states only what this part uses.
+These are open. The table states what this part uses. Draft 1.0 was written without sight of the other parts; the conflicts seen since are listed under the table and are not resolved here.
 
 | ID | Item | What this part uses |
 |---|---|---|
@@ -749,18 +854,25 @@ These are open. This plan does not know what the other part says and does not gu
 | CX-13 | The reference scripts: naming, and one way of stating agreement between routes | `reference/ch06_vibrations_reference.py`; relative disagreement per quantity |
 | CX-14 | The order of the family in the master queue | Unchanged (VD-9) |
 
+**Conflicts seen on 24 December 2026, all left open.**
+
+- **g** (CX-5): this part, and the other two chapter parts, use 9.80665 m/s²; the D11 starter and the friction plan use 9.81 m/s².
+- **Inertia symbol** (CX-3): J here; I in the D01 to D06 and D07 to D12 parts.
+- **Modes of the Experiment** (CX-10): this part proposes one mode with an optional, unmarked guess; the D01 to D06 part marks inputs Guided or Explore and asks for a prediction before the first reveal (its DR7).
+
 ## 12. Honest limits
 
 - No lecture notes and no textbook were read for this plan. Every statement about usual teaching, and every formula, is `[Memory]`. Source intake (T0) is BLOCKED for all five topics.
 - The numbers are correct for the stated ideal linear models, to the agreement stated in appendix B. They are not measurements of any machine, mount, shaft or absorber.
 - The two routes check the arithmetic and the formulas against the equation of motion. They do not check that the equation of motion is the right model for a lesson, that the notation is the course's, or that the cases are the right ones to teach.
-- The 27 solved and practice cases are new. They are not taken from any book and have not been compared with the notes.
+- The 27 solved and practice cases here (40 in the topic drafts) are new. They are not taken from any book and have not been compared with the notes.
 - Assessment items are specified by type and count, not written.
 - Nothing was built or rendered, so no claim is made about legibility of a trace on a phone, frame rate, code size, the slow-motion factor, or whether students learn more this way.
 - No `npm` command, build, unit test or browser test was run for this plan; the machine's memory did not allow it and the task did not need it. The only thing executed is the reference script.
 - The design positions of section 3 and the rules of section 4 are untested with students.
-- The five starters were read and their hand-checks executed, but the starters themselves are unchanged: this task may edit `chapters/CH06-dynamics/` only.
-- This part was written without sight of the D01 to D06 part. Any agreement between them is not yet established.
+- The five starters were read and their hand-checks executed for draft 1.0; this plan edits no topic file.
+- Draft 1.0 was written without sight of the D01 to D06 part; draft 1.1 searched the other two parts for the conflicts of 11.3 only. Agreement between them is not established.
+- Draft 1.1 checked the findings against this plan. It did not review the topic drafts' own content, fixtures or manuscripts.
 
 ## Appendix A. Files read
 
@@ -768,7 +880,9 @@ Read in full: `AGENTS.md`; `SSOT.md` (revision 0.11); `docs/PARALLEL_AUTHORING.m
 
 Read in part: `docs/STATUS.md` (from the top through the entry "Deferred final experiential-learning phase": the 22 December and 20 December entries, the verified baseline, "Open requirements", "Open proposals", "Next permissible work" and the F01 to F04 and parallel-authoring entries; the dated history after that was not read); `chapters/CH02-kinematics/MASTER_PLAN.md` (sections 0 to 5, topic 6.1 in full, sections 7 to 12 and the appendices; topics 6.2 to 6.7 and section 13 were not read); `chapters/CH02-kinematics/SSOT.md` (the headings and section 0); `chapters/CH02-kinematics/reference/ch02_reference.py` (the first 90 lines and the list of functions), `ch02_reference_output.txt` (the first and last lines) and `shaper_fixtures.py` (the first lines); `chapters/CH01-mechanisms-machines/SSOT.md` (sections 0 to 5, for X1 to X10, V1 to V8 and PV1 to PV15); `src/shared/catalogue.ts` (the first 25 lines); `.gitignore`; the file listings of `src/shared/`, `chapters/` and the five V topic folders.
 
-Not read: any file outside this repository; the application's models, views and tests; the other chapter plans being written on 22 December.
+For draft 1.1: sections 5.5 and 7 of the five topic specifications at revision 0.3; the open-item tables of the other two chapter parts, found by search; the V01 to V04 topic reference scripts were run, not reviewed; the session's shared notes folder.
+
+Not read: any file outside this repository apart from those notes; the application's models, views and tests; the other chapter plans being written on 22 December.
 
 ## Appendix B. Reproducing the numbers
 
@@ -780,6 +894,8 @@ py -3.11 -B ch06_vibrations_reference.py > ch06_vibrations_reference_output.txt
 On a machine where Python is `python3`, use `python3 -B` in place of `py -3.11 -B`. Python standard library only; the script writes plain ASCII with the same line ends on every platform. `[Run]` on 22 December 2026 with Python 3.11.9 on Windows 11: about two seconds, and two successive runs gave identical output.
 
 **The routes.** A: the closed form for the stated linear model. B: a second algebraic route (phasor algebra for the forced response; one Jacobi rotation of the mass-normalised stiffness matrix, the second equation of motion, and the sum over modes for two masses). C: classical fourth-order Runge-Kutta integration of the equation of motion at a fixed step (0.1 ms for the free and starting motions; 1/800 of a forcing period for the steady state), with periods read from timed zero crossings and steady amplitudes from a one-period Fourier sum after the starting motion has decayed below 10⁻¹⁰.
+
+**Added for draft 1.1.** The block "PLAN CORRECTIONS" at the end of the output (from line 375) holds the values behind the corrected statements. The 374 lines above it are unchanged from draft 1.0, because the topic specifications cite them by line number. The table below covers those 374 lines; the added block prints its two routes side by side.
 
 **Largest disagreement between routes, per quantity** `[Run]`, relative to the natural scale of each quantity, as printed in the last block of the output.
 
@@ -823,9 +939,9 @@ On a machine where Python is `python3`, use `python3 -B` in place of `py -3.11 -
 | V05 shape kept over five periods of the time run | A, C | 1.4 x 10⁻¹⁴ |
 | V05 free response: sum of the two modes against the time run | A, C | 7.9 x 10⁻¹² |
 | V05 free response: sum of the two modes against the product (beat) form | A, A | 8.7 x 10⁻¹⁷ |
-| V05 two-rotor frequency: short form against the frequency equation | A, A | 0 |
+| V05 two-rotor frequency: closed form against the frequency equation | A, A | 0 |
 | V05 forced amplitudes: direct solution against the sum over the modes | A, B | 2.8 x 10⁻¹⁶ |
-| V05 absorber: the two new natural frequencies, short form against the frequency equation | A, A | 1.5 x 10⁻¹⁶ |
+| V05 absorber: the two new natural frequencies, closed form (tuned to the machine's own frequency) against the frequency equation | A, A | 1.5 x 10⁻¹⁶ |
 | V05 absorber: machine stays still in a ten-period time run | A, C | 3.5 x 10⁻¹² |
 | V05 absorber: absorber swing in the time run against the direct solution | A, C | 4.2 x 10⁻¹² |
 
