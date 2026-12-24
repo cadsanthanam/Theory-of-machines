@@ -499,4 +499,33 @@ if __name__ == "__main__":
              ("percent of the larger torque", 100 * (A["up"]["M"] - A["uw"]["M"]) / A["up"]["M"])])
     step("P106 slips", [("percent of the larger torque", 100 * (q6["up"]["M"] - q6["uw"]["M"]) / q6["up"]["M"])])
 
+    head("11. ADDED BY THE AUDIT REPAIR OF 24 DECEMBER 2026 (the lines above are unchanged)")
+    P("  F03-P105, new data. It replaces the three bearings of section 4 and of the P105 lines of section 10.")
+    for ri in (0.012, 0.032, 0.044):
+        A = bearing("P105 ri %s mm" % F(ri * 1e3), 12000.0, ri, 0.080, 0.05, 0.0)
+        up, uw = A["up"]["M"], A["uw"]["M"]
+        step("P105 ri %s mm, ro 80 mm" % F(ri * 1e3), [("ri/ro", ri / 0.080), ("percent more than uniform wear", 100 * (up - uw) / uw),
+             ("percent of the larger torque", 100 * (up - uw) / up)])
+    P("  F03-P103, the part with three collars sharing the same load")
+    t = bearing("P103 with 3 collars", 18000.0, 0.035, 0.065, 0.06, 360.0, collars=3)
+    step("P103 three collars", [("total torque uw N.m", t["uw"]["M"]), ("one collar torque uw N.m", t["uw"]["M"] / 3),
+                                ("slip, each collar taking the whole load N.m", 3 * t["uw"]["M"])])
+    step("P104 slip", [("uniform wear without sin(beta) N.m", flat104["uw"]["M"]),
+                       ("its power W", flat104["uw"]["M"] * 180 * RPM)])
+    P("  F03-P005 and F03-P007: percent more than uniform wear, printed to two decimals in the lesson")
+    step("percent", [("P005", 100 * (p5["ratio"] - 1)), ("P007", 100 * (p7["ratio"] - 1))])
+    P("  Pressure times radius in N/mm (load in N, radii in mm)")
+    step("p x r N/mm", [("preset", 12000 / (2 * math.pi * 30.0)), ("P002", 20000 / (2 * math.pi * 50.0)),
+                        ("P004, one of 8 collars", 3750 / (2 * math.pi * 30.0)), ("P005", 9000 / (2 * math.pi * 30.0)),
+                        ("P101", 16000 / (2 * math.pi * 40.0)), ("P102", 10000 / (2 * math.pi * 50.0)),
+                        ("P106", 5000 / (2 * math.pi * 80.0))])
+    P("  F03-F25: the preset collar at rest")
+    bearing("preset collar at rest", 12000.0, 0.030, 0.060, 0.05, 0.0)
+    P("  F03-F26: the preset collar as a cone of half-angle 90 deg, which is the flat face")
+    flat90 = bearing("preset collar, half-angle 90 deg", 12000.0, 0.030, 0.060, 0.05, 240.0)
+    P("      total normal force W/sin(beta) = %s N; face width along the cone %s mm"
+      % (F(flat90["N"]), F(flat90["width"] * 1e3)))
+    P("  F03-F29: the preset collar at twice the load")
+    bearing("preset collar, 2 W", 24000.0, 0.030, 0.060, 0.05, 240.0)
+
     P("end of output")

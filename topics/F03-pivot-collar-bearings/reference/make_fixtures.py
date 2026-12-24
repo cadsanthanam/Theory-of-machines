@@ -7,6 +7,8 @@ committed output f03_reference_output.txt: "source" names the line on which its 
 (%.15g) appears beside the words for that quantity. The output prints radii in mm, pressures in MPa,
 areas in mm2 and, on two lines, a load per millimetre; the data hold SI. A value that is not printed
 there stops the script. Rule-based cases (invalid inputs, query domain) carry "rule (SSOT ...)".
+Every expected number carries its own atol and rtol, the SSOT 5.1 formulas evaluated for that case
+(counts are exact: both 0).
 
 Run from this folder:  py -3.11 -B make_fixtures.py
 A second run writes a byte-identical file (json.dumps, indent 2, ensure_ascii False, final newline,
@@ -210,15 +212,17 @@ FX.append(fixture("F03-F18", "Assessment item P102; singular query", [
     properties=[{"property": "load inside 10 mm radius, N", "value": 2000.0,
                  "source": src("load inside 10 mm 2000 N", (140, 140))}]))
 
-FX.append(fixture("F03-F19", "Assessment item P103", [run("P103", inputs(W=18000.0, ri=0.035, ro=0.065, mu=0.06, n=360.0), (143, 148))]))
+FX.append(fixture("F03-F19", "Assessment item P103", [
+    run("P103", inputs(W=18000.0, ri=0.035, ro=0.065, mu=0.06, n=360.0), (143, 148)),
+    run("P103 with 3 collars", inputs(W=18000.0, ri=0.035, ro=0.065, mu=0.06, n=360.0, collars=3), (392, 398))]))
 FX.append(fixture("F03-F20", "Assessment item P104", [
     run("P104", inputs(W=10000.0, ri=0.03, ro=0.06, mu=0.07, n=180.0, beta=75.0), (151, 157), 75.0)]))
 
 cs = []
-for ri, ln in ((0.0, 34), (0.030, 40), (0.050, 44)):
-    ratio = R.a_bearing(12000.0, ri, 0.060, 0.05, 240.0 * RPM)["ratio"]
-    cs.append(case("inner radius %d mm" % round(ri * 1e3), inputs(ri=ri),
-                   [item("torqueRatio", ratio, "1", src("up/uw %s (" % F(ratio), (ln, ln)))]))
+for ri, rng in ((0.012, (370, 376)), (0.032, (377, 383)), (0.044, (384, 390))):
+    ratio = R.a_bearing(12000.0, ri, 0.080, 0.05, 0.0)["ratio"]
+    cs.append(case("inner radius %d mm" % round(ri * 1e3), inputs(ri=ri, ro=0.080, n=0.0),
+                   [item("torqueRatio", ratio, "1", src("uniform wear torque = %s (" % F(ratio), rng))]))
 FX.append(fixture("F03-F21", "Assessment item P105", cs))
 FX.append(fixture("F03-F22", "Assessment item P106", [run("P106", inputs(W=5000.0, ri=0.02, ro=0.1, mu=0.1, n=0.0), (164, 169))]))
 FX.append(fixture("F03-F23", "Narrow limit; cancellation guard", [
@@ -234,17 +238,18 @@ e24.append({"output": "torqueRatio", "status": "unsupported", "code": "f03.no-fr
 FX.append(fixture("F03-F24", "Zero friction", [case("mu = 0", inputs(mu=0.0), e24)]))
 
 still = R.a_bearing(12000.0, 0.030, 0.060, 0.05, 0.0)
-e25 = []
+e25 = [item("angularSpeedRadPerS", 0.0, "rad/s", src("(0 rad/s)", (405, 405)))]
 for asn, key, prefix in ASN:
+    e25.append(item("frictionRadiusM." + key, still[asn]["Rf"], "m",
+                    src("friction radius %s mm;" % F(still[asn]["Rf"] * 1e3), (406, 410), prefix)))
     e25.append(item("frictionTorqueNm." + key, still[asn]["M"], "N.m",
                     src("torque %s N.m;" % F(still[asn]["M"]), (6, 11), prefix)))
     e25.append(item("powerLostW." + key, still[asn]["P"], "W", src("power 0", (190, 190))))
 FX.append(fixture("F03-F25", "Shaft at rest", [case("n = 0", inputs(n=0.0), e25)]))
 
 # F26: at 90 degrees the cone is the flat face; 10 degrees is the lower end of the domain
-flat = [e for e in bearing(inputs(), (6, 11)) if e["output"].startswith(("frictionRadiusM", "frictionTorqueNm", "powerLostW"))]
 FX.append(fixture("F03-F26", "Cone limits", [
-    case("half-angle 90 deg", inputs(beta=90.0), flat),
+    run("half-angle 90 deg", inputs(beta=90.0), (412, 418), 90.0),
     run("half-angle 10 deg", inputs(beta=10.0), (192, 198), 10.0)],
     properties=[{"property": "every output at 90 degrees equals the flat face (difference 0)",
                  "source": src("cone at 90 deg / flat face, torque", (226, 226))}]))
@@ -270,6 +275,9 @@ FX.append(fixture("F03-F28", "Comparison property", [run("preset collar (k = 0.5
 
 dbl = R.a_bearing(24000.0, 0.030, 0.060, 0.05, 240.0 * RPM)
 FX.append(fixture("F03-F29", "Scaling with the load", [case("W = 24000 N", inputs(W=24000.0), [
+    item("frictionRadiusM." + key, dbl[asn]["Rf"], "m",
+         src("friction radius %s mm;" % F(dbl[asn]["Rf"] * 1e3), (421, 425), prefix))
+    for asn, key, prefix in ASN] + [
     item("frictionTorqueNm.uniformPressure", dbl["up"]["M"], "N.m", src("torques %s and" % F(dbl["up"]["M"]), (207, 207))),
     item("frictionTorqueNm.uniformWear", dbl["uw"]["M"], "N.m", src("and %s N.m;" % F(dbl["uw"]["M"]), (207, 207))),
     item("torqueRatio", dbl["ratio"], "1", src("ratio %s" % F(dbl["ratio"]), (207, 207)))])]))
@@ -342,6 +350,41 @@ FX.append(fixture("F03-F33", "Consumption contract: onePair for F04 (SSOT 2.7)",
     {"property": "two pairs of the flat case give F04's capacities 192 and 194.56 N.m; of the solid case 115.2 and 153.6",
      "source": "rule (SSOT 5.1; f04 reference output lines 7, 9 and 150)"}]))
 
+ORDER = ("output", "property", "value", "unit", "atol", "rtol", "source")
+
+
+def tolerance_of(unit, inp, count=False):
+    """(atol, rtol) of one expected number: SSOT 5.1 evaluated for the inputs of its case."""
+    if count:
+        return 0, 0
+    W, ro, mu = inp["loadN"], inp["outerRadiusM"], inp["mu"]
+    omega = inp.get("speedRevPerMin", 0.0) * RPM
+    atol = {"N.m": lambda: 1e-9 * mu * W * ro, "W": lambda: 1e-9 * mu * W * ro * omega,
+            "m": lambda: 1e-12, "Pa": lambda: 1e-9 * W / ro ** 2, "1": lambda: 1e-12,
+            "N": lambda: 1e-9 * W, "N/m": lambda: 1e-9 * W / ro, "N.m/m": lambda: 1e-9 * mu * W,
+            "rad/s": lambda: 1e-12, "m2": lambda: 1e-12}[unit]()
+    return atol, 1e-9
+
+
+def with_tolerance(e, unit, inp):
+    v = e.get("value")
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return e
+    atol, rtol = tolerance_of(unit, inp, count=e.get("output") == "collarsNeeded")
+    d = dict(e, unit=unit, atol=atol, rtol=rtol)
+    ordered = {k: d[k] for k in ORDER if k in d}
+    ordered.update({k: d[k] for k in d if k not in ORDER})
+    return ordered
+
+
+PROPERTY_UNITS = {"F03-F18": "N", "F03-F28": "1"}
+
+for f in FX:
+    for part in [f] + f.get("variants", []):
+        part["expected"] = [with_tolerance(e, e.get("unit"), part["inputs"]) for e in part["expected"]]
+    if "properties" in f:
+        f["properties"] = [with_tolerance(e, PROPERTY_UNITS.get(f["id"]), f["inputs"]) for e in f["properties"]]
+
 DOC = {
     "topicId": "F03",
     "ssotRevision": "0.3",
@@ -353,10 +396,9 @@ DOC = {
                     "defaults": "W = 12000 N, radii 30 and 60 mm, mu 0.05, 240 rev/min, flat, one collar unless the inputs say otherwise",
                     "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of radii in m",
                     "source": "f03:Ln is line n of the reference output, where the value's %.15g string is printed (mm for a radius, MPa for a pressure, mm2 for an area)"},
-    "tolerance": {"rtol": 1e-9,
-                  "atol": {"N.m": "1e-9 * mu * loadN * outerRadiusM", "W": "1e-9 * mu * loadN * outerRadiusM * omega",
-                           "m": 1e-12, "Pa": "1e-9 * loadN / outerRadiusM^2", "1": 1e-12},
-                  "exact": "states, statuses and codes"},
+    "tolerance": {"rule": "each numeric expected entry and numeric property carries its own atol and rtol, "
+                          "|actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
+                  "exact": "counts (atol and rtol 0), states, statuses and codes"},
     "fixtures": FX,
 }
 
