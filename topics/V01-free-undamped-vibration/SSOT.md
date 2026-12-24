@@ -96,7 +96,7 @@ Only the keys of the chosen variant are allowed; a key of the other variant is a
 
 | Helper | Inputs (SI), inclusive ranges `[New]` | Output |
 |---|---|---|
-| Static deflection | m (as 2.2); δst, `staticDeflectionM`, 1 × 10⁻⁵ ≤ δst ≤ 1 m | k = m g/δst (N/m); ωn = √(g/δst) (rad/s), which needs no mass |
+| Static deflection | m (as 2.2), may be left out; δst, `staticDeflectionM`, 1 × 10⁻⁵ ≤ δst ≤ 1 m | ωn = √(g/δst) (rad/s), fn and Tn, which need no mass; k = m g/δst (N/m) when m is given |
 | Solid round shaft | G, `shearModulusPa`, 1 × 10⁹ ≤ G ≤ 3 × 10¹¹; d, `diameterM`, 0.001 ≤ d ≤ 1; L, `lengthM`, 0.01 ≤ L ≤ 10 | Jp = π d⁴/32 (m⁴); kt = G Jp/L (N·m/rad) |
 | Static deflection for a wanted natural frequency (revision 0.3, for V04; finding 5.5-F19) | m (as 2.2); ωn, `naturalFrequencyRadPerS`, 1 × 10⁻⁵ ≤ ωn ≤ 1 × 10⁵ `[New]` | k = m ωn² (N/m); δst = g/ωn² (m). The same relation as the static-deflection helper, turned round; it checks its inputs only, and a consumer applies its own limits to k and δst (v01:L251 to L256) |
 
@@ -164,6 +164,18 @@ Signed values appear only in More and in Solved problems; learner sentences give
 | Drag at the rig's limit | the Experiment's pull reaches ±30 mm | not a model state (display limit of V01-A001) | "The pull stops at 30 mm on this rig." |
 | End of the time axis | playback reaches the end of the axis | not a model state | "The trace has reached the end of the time axis. Press Reset this to start again." |
 
+Sentences and code added with the model (24 December 2026, findings 5.5-F23, F25; draft `[New]`):
+
+| State | Status and code | Sentence |
+|---|---|---|
+| kt = 0 | `invalid-input`, `v01.stiffness-zero` | "With no shaft stiffness, nothing turns the disc back, so it does not swing. It keeps turning at its starting speed." |
+| kt < 0 | `invalid-input`, `v01.stiffness-negative` | "A shaft that pushes the disc further round makes it run off. There is no swing and no period." |
+| Θ > π/6 rad | `invalid-input`, `v01.swing-too-large` | "This start would twist the disc more than 30°. Choose a smaller twist or a slower start." |
+| Disc at rest (zero swing) | reason of ψ and first peak | "the disc does not move" |
+| `variant` missing or not one of the two | `invalid-input`, `v01.not-valid` | "Choose translational or torsional." |
+| Range of the twist at release | `invalid-input`, `v01.out-of-range` | told in degrees: "Choose a starting twist from −30 to 30 degrees." |
+| Snapshot of another topic, model, version or convention, an extra key, or a solver setting | `unsupported`, `v01.unsupported-snapshot` | "This case was not made for this version of the model." (not reachable by a learner) |
+
 There are **no events** (no stop, impact, contact or limit in the model), **no branches** (the solution is unique) and **no singular state** inside the valid domain. The motion is periodic with period Tn; the query has no seam because it is evaluated directly at every t. With an invalid input the previous run is labelled "Previous result" and grading and export of the current case are disabled (master U4, S3).
 
 ### 2.7 What V01 owns, and who may consume it (candidate, not frozen)
@@ -195,7 +207,7 @@ V01 does **not** own: damping, critical damping or ζ (V02); forcing, X0 = F0/k,
 |---|---|
 | Query coordinate | Time t in seconds since release; 0 ≤ t ≤ 60 s inclusive; every displayed or exported value at a time is an exact closed-form query |
 | Time axis of the Experiment | 0 to 5 Tn of the preset rig = 1.5708 s (VP1; v01:L165), fixed for every case of an activity |
-| Trace samples | Equal steps from t = 0 to the end of the axis, both endpoints included; number of intervals N = 200 × ⌈axis / Tn of the run shown⌉, so at least 200 samples per period: preset 1000 intervals (step 1.571 ms), four times the mass 600 (2.618 ms), four times the stiffness 2000 (0.785 ms) (v01:L166 to L168) |
+| Trace samples | Equal steps from t = 0 to the end of the axis, both endpoints included; number of intervals N = 200 × ⌈axis / Tn of the run shown⌉, so at least 200 samples per period (a ratio within 1 × 10⁻⁹ of a whole number counts as that number, so that rounding cannot add a period; finding 5.5-F24): preset 1000 intervals (step 1.571 ms), four times the mass 600 (2.618 ms), four times the stiffness 2000 (0.785 ms) (v01:L166 to L168) |
 | Interpolation | The drawn trace joins samples with straight lines; that is display only, and its largest error is 1 − cos(π/200) = 1.23 × 10⁻⁴ of the amplitude (v01:L164). The cursor, metrics, tables, sentences, grading and export never interpolate: they query the model at the exact t |
 | Cursor | The cursor is not a parameter (master S3). It follows playback, the scrubber in More and the step buttons; a new committed case keeps the cursor time if it is on the axis, otherwise resets it to 0. No tie or branch rule is needed (unique solution) |
 | Export grid | The same samples as the trace, plus the cursor row; the grid is recorded in the export (E2) |
@@ -508,6 +520,11 @@ Topic-level findings (not about the plan):
 | 5.5-F13 | LO1 has three routes (m and k; static deflection; disc and shaft) but two assessment items: P101 assesses the torsional route, P102 the static deflection; the m-and-k route is assessed inside P103, P104 and P107 | Accepted; faculty may add an item (FV-8) |
 | 5.5-F14 | The Experiment has no torsional rig; the torsional route is taught in C7 and Solved problems only | Accepted (VN1 allows at most three activities); for faculty review |
 | 5.5-F15 | The plan's 45-minute effort and the slow-motion factor 4 are unmeasured proposals | Kept as `[New]`; VD-11 |
+| 5.5-F23 | Master S2 asks a model to refuse unknown versions and solver settings; 2.2 says "unsupported" but 2.6 gave no code | Code `v01.unsupported-snapshot` added in 2.6 |
+| 5.5-F24 | ⌈axis / Tn⌉ in 2.8, taken literally, gives 6 periods and not 5 for the preset axis in floating point (1.5707963267949 s is 3 × 10⁻¹⁵ s more than 5 Tn) | Rounding guard of 1 × 10⁻⁹ added in 2.8; the F32 values are unchanged |
+| 5.5-F25 | 2.6 gave no torsional sentences for a zero or negative shaft stiffness, only part of the torsional swing sentence, and nothing for a missing variant | Added in 2.6; wording for faculty review |
+| 5.5-F26 | The static-deflection helper's table listed k and ωn only, while F17, F23 and F25 also expect fn and Tn, and F23 has no mass | 2.3 now says so |
+| 5.5-F27 | The F10 doubling time (0.0658 s) is a number for a side note about a case the model refuses, so no model test can check it | The other 172 expected values are checked against the model |
 
 ## 6. Implementation and readiness
 
@@ -555,3 +572,5 @@ VD-6 (V05 scope) is not used by V01. Proposals of this file that are not plan de
 **Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F16 to F22): V02's run-time hand-back at c = 0, V03's route through V02 and V05's items 1 and 5 adopted in 2.7; V04's need met by a third static helper, the static deflection for a wanted natural frequency (2.3, 2.7, F34); the course-wide g and the J/I symbol left to the owner and faculty, with reasons. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended sections 11 and 12 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED. Corrected the same day, during V04's reconciliation: the range of `staticDeflectionForFrequency` widened to cover every V04 mount design (5.5-F19); no number or fixture changes.
 
 **Revision 0.3, corrected 24 December 2026** after an independent audit of the lesson manuscript: C2 and M-e now say that √(k/m) gives ωn in rad/s (the old example did not show the mistake); the undefined phase ψ and atan2 are removed from the P001 and P005 solutions (the model output is unchanged); the velocity formula is stated in C4; C6 states that the static-sinking rule needs ideal springs. In the fixtures, values that are only floating-point noise around zero (F1) are stored as 0.
+
+**Revision 0.3, model written 24 December 2026:** `model.ts` implements section 2 and `tests/model.test.ts` checks it against every fixture. Sections 2.3, 2.6 and 2.8 gained what the specification left unsaid (5.5-F23 to F27). No input range, equation, number or fixture changed. The build is a draft preview: nothing is approved and every readiness gate stays BLOCKED.
