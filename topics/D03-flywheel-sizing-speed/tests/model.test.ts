@@ -3,7 +3,7 @@
 // the reference's own comparison with a moving mass, which this model does not compute (SSOT 2.4.11); they are not compared.
 import { describe, expect, it } from 'vitest';
 import { d02Query, d02Run } from '../../D02-turning-moment-energy/model';
-import type { D02CurveRun, D02Params, D02Query } from '../../D02-turning-moment-energy/model';
+import type { D02CurveRun, D02Params, D02Query, D02Run } from '../../D02-turning-moment-energy/model';
 import file from '../draft/fixtures.json';
 import * as model from '../model';
 import type { D03Params, D03Query, D03Run, SpeedStatement } from '../model';
@@ -356,5 +356,28 @@ describe('states and input rules', () => {
     expect(r.validIntervalRad).toEqual([(r.params.speed as { angleRad: number }).angleRad, r.stallAngleRad]);
     const whole = run(base), copy = JSON.parse(JSON.stringify(whole)) as D03Run;
     expect(value(query(copy, 2).timeFromRefS)).toBeCloseTo(value(query(whole, 2).timeFromRefS), 12);
+  });
+});
+
+describe('further readings of a run', () => {
+  const leaf = (id: string, key: string) => (fixture(id).expected![key] as Leaf).value as number;
+  it('finds where the net torque is largest, which is not where the energy is highest (F17)', () => {
+    const r = run(fixture('D03-F17').inputs as unknown as D03Params), peak = model.largestNetTorque(r.energyRun).data as { angleRad: number };
+    expect(peak.angleRad).toBeCloseTo(leaf('D03-F17', 'largestNetTorqueAngleRad'), 6);
+    expect(Math.abs(peak.angleRad - value(r.speedMaxAngleRad))).toBeGreaterThan(0.5);
+    const ledger = d02Run({ curve: { kind: 'areas', signedAreasMm2: [100, -100], torqueScaleNmPerMm: 1, angleScaleRadPerMm: 1 } }).data as D02Run;
+    expect(model.largestNetTorque(ledger).status).toBe('unsupported');
+  });
+  it('gives the largest gap of the estimate about the middle speed (F2a, F2b)', () => {
+    for (const id of ['D03-F2a', 'D03-F2b']) {
+      const r = run(fixture(id).inputs as unknown as D03Params);
+      expect(value(model.largestEstimateGapRadS(r))).toBeCloseTo(leaf(id, 'largestLinearisedDifferenceRadS'), 9);
+    }
+    expect(model.largestEstimateGapRadS(run(fixture('D03-F3').inputs as unknown as D03Params)).status).toBe('unsupported');
+  });
+  it('gives the rim speed at a hoop stress (F6)', () => {
+    const density = fixture('D03-F6').inputs.densityKgM3 as number;
+    expect(value(model.rimSpeedAtStress(6e6, density))).toBeCloseTo(leaf('D03-F6', 'rimSpeedAt6MPaMS'), 9);
+    for (const [stress, rho] of [[0, density], [Number.NaN, density], [6e6, 10]] as const) expect(model.rimSpeedAtStress(stress, rho).status).toBe('invalid-input');
   });
 });

@@ -1040,6 +1040,152 @@ def rpm(w):
     return w / RPM
 
 
+WRITTEN = {}
+
+
+def written_values():
+    """Section 34 (runtime wave 2): slip answers and quoted values of the written sections that no fixture
+    holds. Each is worked out here without the application model and stored in the "written" block of
+    draft/fixtures.json. Appended at the end so that no earlier line moves."""
+    header("34. Runtime wave 2: numbers of the written sections that no fixture holds")
+
+    def put(key, value, unit=""):
+        line(f"  {key}", value, unit)
+        WRITTEN[key] = {"value": value, "unit": unit or "1", "line": f"d03:L{len(OUT)}"}
+
+    pre = Harm([(2, 0.0, 400.0), (4, -150.0, 0.0)])
+    lines = Poly([(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)])
+    varying = Harm([(3, 0.0, 450.0), (1, 0.0, -180.0)])
+    six = Harm([(1, 0.0, 250.0), (2, -100.0, 0.0)])
+
+    def swing(curve):
+        (_, hi), (_, lo) = extremes(curve)
+        return hi - lo
+
+    def top(curve):
+        return extremes(curve)[0][1]
+
+    dE, dEl, dEv, dEs = swing(pre), swing(lines), swing(varying), swing(six)
+    w100, w120, w150, w200, w240, w250, w300, w400 = (n * RPM for n in (100, 120, 150, 200, 240, 250, 300, 400))
+    put("p002SlipRevMin", dEl / (240.0 ** 2 * 0.03), "kg m2")
+    put("p002SlipPercent", dEl / (w240 ** 2 * 3.0), "kg m2")
+    put("p002SlipHalfBand", dEl / (w240 ** 2 * 0.015), "kg m2")
+    put("p002SlipLowest", 240.0 * (1.0 - 0.03), "rev/min")
+    put("p002SlipHighest", 240.0 * (1.0 + 0.03), "rev/min")
+    put("p004SlipRevMin", dEv / (6.0 * 400.0 ** 2))
+    put("p004SlipHighest", w400 + dEv / (6.0 * w400), "rad/s")
+    put("p004SlipLowest", w400 - dEv / (6.0 * w400), "rad/s")
+    e6 = top(six)
+    exact6 = math.sqrt(w200 ** 2 + 2.0 * e6 / 3.0)
+    estimate6 = w200 + e6 / (3.0 * w200)
+    put("p006SlipNoRoot", exact6 ** 2, "rad2/s2")
+    put("p006SlipNoTwo", math.sqrt(w200 ** 2 + e6 / 3.0), "rad/s")
+    put("p006SlipOverEstimate", 100.0 * (estimate6 - exact6) / estimate6, "%")
+    put("p008SlipRevMin", dE / (2.0 * 300.0 ** 2))
+    put("p008SlipLowest", w300 - dE / (2.0 * w300), "rad/s")
+    put("p008SlipHighest", w300 + dE / (2.0 * w300), "rad/s")
+    put("p008SlipDegrees", 360.0 / KEPT["F11.tc"][0], "rad/s")
+    put("p010SlipRevMin", 2.0 * dEv / 100.0 ** 2, "kg m2")
+    put("p012SlipOneRadius", 10.0 / 0.3, "kg")
+    put("p012SlipRimSpeed", 0.3 * 500.0, "m/s")
+    put("p012SlipStress", 7850.0 * (0.3 * 500.0) ** 2 / 1e6, "MPa")
+    put("p103SlipWholeHigh", w250 + dEs / (4.0 * w250), "rad/s")
+    put("p103SlipWholeLow", w250 - dEs / (4.0 * w250), "rad/s")
+    exact105 = math.sqrt(400.0 + 2.0 * top(varying) / 2.0)
+    estimate105 = 20.0 + top(varying) / (2.0 * 20.0)
+    put("p105SlipOverEstimate", 100.0 * (estimate105 - exact105) / estimate105, "%")
+    put("p107SlipHalf", dEl / w120 ** 2, "kg m2")
+    put("p108SlipFour", dE / (4.0 * w150 ** 2), "kg m2")
+    put("p109SlipRevMin", dEl / (4.0 * 200.0 ** 2))
+    put("p109Mid", w200, "rad/s")
+    t109 = KEPT["F29.tc"][0]
+    put("p109SlipDegrees", 360.0 / t109, "rad/s")
+    put("p109SlipOverAverage", 100.0 * (w200 - TWO_PI / t109) / (TWO_PI / t109), "%")
+
+    # Quoted values: the givens and steps of the written sections.
+    (tH, eH), (tL, eL) = extremes(pre)
+    (tHv, eHv), (tLv, eLv) = extremes(varying)
+    I_sized = dE / (w300 ** 2 * 0.02)
+    I_light = dE / (w300 ** 2 * 0.4)
+    put("sharedPreSpeedSquared", w300 ** 2, "rad2/s2")
+    put("sharedPreHighest", eH, "J")
+    put("sharedPreLowest", eL, "J")
+    put("sharedPreHighDegAgain", tH / DEG % 180.0 + 180.0, "deg")
+    put("sharedPreLowDegAgain", tL / DEG % 180.0 + 180.0, "deg")
+    put("sharedLinesSwing", dEl, "J")
+    put("sharedVaryingSwing", dEv, "J")
+    put("sharedVaryingHighest", eHv, "J")
+    put("sharedVaryingHighDegAgain", 360.0 - min(tHv, TWO_PI - tHv) / DEG, "deg")
+    put("sharedVaryingLowDegAgain", 360.0 - min(tLv, TWO_PI - tLv) / DEG, "deg")
+    put("sharedSixSwing", dEs, "J")
+    put("sharedSixHighest", top(six), "J")
+    put("p001Product", w300 ** 2 * 0.02, "rad2/s2")
+    put("p001Spread", w300 * 0.02, "rad/s")
+    put("p002SpeedSquared", w240 ** 2, "rad2/s2")
+    put("p002Product", w240 ** 2 * 0.03, "rad2/s2")
+    put("p002HalfPercent", 3.0 / 2.0, "%")
+    put("p004InertiaSpeedSquared", 6.0 * w400 ** 2, "J")
+    put("p004HalfSpread", dEv / (2.0 * 6.0 * w400), "rad/s")
+    put("p005TwiceEnergy", 2.0 * eH / I_light, "rad2/s2")
+    put("p005Sum", w300 ** 2 + 2.0 * eH / I_light, "rad2/s2")
+    put("p005Term", eH / (I_light * w300), "rad/s")
+    put("p006SpeedSquared", w200 ** 2, "rad2/s2")
+    put("p006TwiceEnergy", 2.0 * e6 / 3.0, "rad2/s2")
+    put("p006Term", e6 / (3.0 * w200), "rad/s")
+    put("p007Gap", w300 - TWO_PI / KEPT["F2b.tc"][0] if "F2b.tc" in KEPT else w300 - TWO_PI / cycle_time(pre, w_exact(pre, I_light, tL, w300 - dE / (2.0 * I_light * w300))), "rad/s")
+    put("p008HalfSpread", dE / (2.0 * 2.0 * w300), "rad/s")
+    put("p008GapGivenTime", w300 - TWO_PI / 0.200441, "rad/s")
+    w60 = 60 * RPM
+    held9 = 0.5 * (0.8 * 2.0 * dE / w60 ** 2) * w60 ** 2
+    put("p009FormulaDouble", 400.0 / 2.0, "J")
+    put("p009FormulaQuadruple", 150.0 / 4.0, "J")
+    put("p009SpeedSquared", w60 ** 2, "rad2/s2")
+    put("p009EnergyAtStall", eH - held9, "J")
+    for name, deg in (("p009E160", 160.0), ("p009E165", 165.0), ("p009E1622", 162.2), ("p009E1623", 162.3)):
+        put(name, pre.E(deg * DEG), "J")
+    put("p009StraightLine", 160.0 + (eH - held9 - pre.E(160 * DEG)) / (pre.E(165 * DEG) - pre.E(160 * DEG)) * 5.0, "deg")
+    held10 = 0.5 * 6.0 * w100 ** 2
+    stop10 = eHv - held10
+    put("p010FormulaThree", 450.0 / 3.0, "J")
+    put("p010SpeedSquared", w100 ** 2, "rad2/s2")
+    put("p010EnergyAtStall", stop10, "J")
+    put("p010E97", varying.E(97 * DEG), "J")
+    put("p010E100", varying.E(100 * DEG), "J")
+    put("p010StraightLine", 97.0 + (stop10 - varying.E(97 * DEG)) / (varying.E(100 * DEG) - varying.E(97 * DEG)) * 3.0, "deg")
+    put("p010EFormulaAtStall", varying.E(97.46 * DEG), "J")
+    put("p011RimLength", TWO_PI * 0.45, "m")
+    put("p012RimLength", TWO_PI * 0.3, "m")
+    put("p101SpeedSquared", (450 * RPM) ** 2, "rad2/s2")
+    put("p101Product", 8.0 * (450 * RPM) ** 2, "J")
+    put("p102HalfPercent", 3.0 / 2.0, "%")
+    put("p102SpeedSquared", (360 * RPM) ** 2, "rad2/s2")
+    put("p102Product", (360 * RPM) ** 2 * 0.03, "rad2/s2")
+    put("p103InertiaSpeedSquared", 4.0 * w250 ** 2, "J")
+    put("p103HalfSpread", dEs / (8.0 * w250), "rad/s")
+    mark = Harm([(1, 200.0, 0.0), (2, 0.0, 300.0)])
+    put("p104FormulaTwo", 300.0 / 2.0, "J")
+    put("p104HighestEnergy", extremes(mark)[0][1], "J")
+    put("p105SpeedSquared", 20.0 ** 2, "rad2/s2")
+    put("p105Sum", 20.0 ** 2 + 2.0 * eHv / 2.0, "rad2/s2")
+    put("p105Term", eHv / (2.0 * 20.0), "rad/s")
+    put("p107SpeedSquared", w120 ** 2, "rad2/s2")
+    put("p108SpeedSquared", w150 ** 2, "rad2/s2")
+    put("p109InertiaSpeedSquared", 4.0 * w200 ** 2, "J")
+    put("p109GivenTimeMean", TWO_PI / 0.30483, "rad/s")
+    put("p109GivenTimeGap", w200 - TWO_PI / 0.30483, "rad/s")
+    put("p109GivenTimeShare", 100.0 * (w200 - TWO_PI / 0.30483) / w200, "%")
+    put("c2QuickSwing", 0.5 * 2.0 * (31.0 ** 2 - 29.0 ** 2), "J")
+    put("c2QuickCoefficient", 2.0 / 30.0)
+    put("c3Work", TWO_PI * 1000.0, "J")
+    put("c3CoefficientOfEnergy", dE / (TWO_PI * 1000.0))
+    put("c4GreatestTorque", 1000.0 + pre.net(45 * DEG), "N m")
+    put("c4EnergyThere", pre.E(45 * DEG), "J")
+    put("c7WideRimMass", I_sized / 0.9 ** 2, "kg")
+    half = dE / (2.0 * 2.0 * I_sized * w300)
+    put("c3NarrowLow", (w300 - half) / RPM, "rev/min")
+    put("c3NarrowHigh", (w300 + half) / RPM, "rev/min")
+
+
 def main():
     emit("D03 Flywheel sizing and speed: independent reference (DRAFT, newly authored numbers)")
     emit("Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inertia in kg m2, speeds in rad/s.")
@@ -1640,6 +1786,7 @@ def main():
 
     revision_03()
     audit_repair()
+    written_values()
     emit("END")
 
 
@@ -1954,7 +2101,8 @@ def fixtures():
             "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale (lists value "
                              "by value). Statuses and codes are exact. A line may print degrees or rev/min where "
                              "the data is in rad or rad/s",
-            "fixtures": out}
+            "fixtures": out,
+            "written": WRITTEN}
 
 
 if __name__ == "__main__":

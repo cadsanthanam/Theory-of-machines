@@ -754,4 +754,109 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
   work per turn of the preset                                  7.2e-16  (tolerance 1e-12)
 
   route pairs that differ beyond tolerance, all sections: 0
+
+================================================================================================
+34. Runtime wave 2: numbers of the written sections that no fixture holds
+================================================================================================
+    p002SlipRevMin                                           +0.627927355095918 kg m2
+    p002SlipPercent                                          +0.572601085737488 kg m2
+    p002SlipHalfBand                                         +114.520217147498 kg m2
+    p002SlipLowest                                           +232.8 rev/min
+    p002SlipHighest                                          +247.2 rev/min
+    p004SlipRevMin                                           +0.000517656981021216
+    p004SlipHighest                                          +43.8652060643972 rad/s
+    p004SlipLowest                                           +39.9105980313306 rad/s
+    p006SlipNoRoot                                           +783.430463680489 rad2/s2
+    p006SlipNoTwo                                            +24.7192187191803 rad/s
+    p006SlipOverEstimate                                     +4.06228714614702 %
+    p008SlipRevMin                                           +0.00235839482253718
+    p008SlipLowest                                           +24.6596230480537 rad/s
+    p008SlipHighest                                          +38.1722300237422 rad/s
+    p008SlipDegrees                                          +1796.03768892266 rad/s
+    p010SlipRevMin                                           +0.0993901403560735 kg m2
+    p012SlipOneRadius                                        +33.3333333333333 kg
+    p012SlipRimSpeed                                         +150 m/s
+    p012SlipStress                                           +176.625 MPa
+    p103SlipWholeHigh                                        +31.2825494282335 rad/s
+    p103SlipWholeLow                                         +21.0773281315964 rad/s
+    p105SlipOverEstimate                                     +2.32786826566317 %
+    p107SlipHalf                                             +6.87121302884986 kg m2
+    p108SlipFour                                             +0.43011963884777 kg m2
+    p109SlipRevMin                                           +0.00678161543503591
+    p109Mid                                                  +20.943951023932 rad/s
+    p109SlipDegrees                                          +1180.96681214269 rad/s
+    p109SlipOverAverage                                      +1.6116615354144 %
+    sharedPreSpeedSquared                                    +986.960440108936 rad2/s2
+    sharedPreHighest                                         +412.255534028346 J
+    sharedPreLowest                                          -12.255534028346 J
+    sharedPreHighDegAgain                                    +261.116145564813 deg
+    sharedPreLowDegAgain                                     +188.883854435187 deg
+    sharedLinesSwing                                         +1085.05846960575 J
+    sharedVaryingSwing                                       +496.950701780368 J
+    sharedVaryingHighest                                     +218.475350890184 J
+    sharedVaryingHighDegAgain                                +306.271198438139 deg
+    sharedVaryingLowDegAgain                                 +233.728801561861 deg
+    sharedSixSwing                                           +534.344137562887 J
+    sharedSixHighest                                         +517.172068781443 J
+    p001Product                                              +19.7392088021787 rad2/s2
+    p001Spread                                               +0.628318530717959 rad/s
+    p002SpeedSquared                                         +631.654681669719 rad2/s2
+    p002Product                                              +18.9496404500916 rad2/s2
+    p002HalfPercent                                          +1.5 %
+    p004InertiaSpeedSquared                                  +10527.5780278286 J
+    p004HalfSpread                                           +0.988652008266649 rad/s
+    p005TwiceEnergy                                          +766.773700699127 rad2/s2
+    p005Sum                                                  +1753.73414080806 rad2/s2
+    p005Term                                                 +12.2035824699132 rad/s
+    p006SpeedSquared                                         +438.64908449286 rad2/s2
+    p006TwiceEnergy                                          +344.781379187629 rad2/s2
+    p006Term                                                 +8.23104911756284 rad/s
+    p007Gap                                                  +0.242626596690211 rad/s
+    p008HalfSpread                                           +3.37815174392213 rad/s
+    p008GapGivenTime                                         +0.0691197090531936 rad/s
+    p009FormulaDouble                                        +200 J
+    p009FormulaQuadruple                                     +37.5 J
+    p009SpeedSquared                                         +39.4784176043574 rad2/s2
+    p009EnergyAtStall                                        +72.6466795829924 J
+    p009E160                                                 +83.7214021141622 J
+    p009E165                                                 +59.2708718850288 J
+    p009E1622                                                +72.8791950449332 J
+    p009E1623                                                +72.3885547381947 J
+    p009StraightLine                                         +162.264720320456 deg
+    p010FormulaThree                                         +150 J
+    p010SpeedSquared                                         +109.662271123215 rad2/s2
+    p010EnergyAtStall                                        -110.511462479461 J
+    p010E97                                                  -105.691674244722 J
+    p010E100                                                 -136.256671980047 J
+    p010StraightLine                                         +97.4730693857539 deg
+    p010EFormulaAtStall                                      -110.482264102479 J
+    p011RimLength                                            +2.82743338823081 m
+    p012RimLength                                            +1.88495559215388 m
+    p101SpeedSquared                                         +2220.66099024511 rad2/s2
+    p101Product                                              +17765.2879219608 J
+    p102HalfPercent                                          +1.5 %
+    p102SpeedSquared                                         +1421.22303375687 rad2/s2
+    p102Product                                              +42.636691012706 rad2/s2
+    p103InertiaSpeedSquared                                  +2741.55677808038 J
+    p103HalfSpread                                           +2.55130532415927 rad/s
+    p104FormulaTwo                                           +150 J
+    p104HighestEnergy                                        +500 J
+    p105SpeedSquared                                         +400 rad2/s2
+    p105Sum                                                  +618.475350890184 rad2/s2
+    p105Term                                                 +5.4618837722546 rad/s
+    p107SpeedSquared                                         +157.91367041743 rad2/s2
+    p108SpeedSquared                                         +246.740110027234 rad2/s2
+    p109InertiaSpeedSquared                                  +1754.59633797144 J
+    p109GivenTimeMean                                        +20.6120962739218 rad/s
+    p109GivenTimeGap                                         +0.331854750010137 rad/s
+    p109GivenTimeShare                                       +1.58448971557916 %
+    c2QuickSwing                                             +120 J
+    c2QuickCoefficient                                       +0.0666666666666667
+    c3Work                                                   +6283.18530717959 J
+    c3CoefficientOfEnergy                                    +0.0675630348784425
+    c4GreatestTorque                                         +1550 N m
+    c4EnergyThere                                            +200 J
+    c7WideRimMass                                            +26.5505949906031 kg
+    c3NarrowLow                                              +298.5 rev/min
+    c3NarrowHigh                                             +301.5 rev/min
 END
