@@ -115,6 +115,7 @@ const flatValues = (f: Fixture, input: CamInput) => {
   length(f, face.faceWidth, f.expected.width, 'width');
   length(f, face.leastRadius - input.baseRadius, f.expected.leastSPlusS2, 'least s + s"');
   length(f, face.leastRadius, f.expected.leastRadius, 'least radius');
+  if (f.expected.leastAt !== undefined) angle(f, face.leastRadiusAt, f.expected.leastAt, 'least radius at');
   expect(data.profileVerdict.verdict).toBe(f.expected.verdict);
 };
 
@@ -198,6 +199,15 @@ const checks: Record<string, (f: Fixture) => void> = {
     angle(f, from, f.expected.heldOffFrom, 'from');
     angle(f, to, f.expected.heldOffTo, 'to');
     angle(f, bisect(off, rad(105), rad(120)), f.expected.mirroredFrom, 'mirrored from');
+    // The model's own entry for the same figures, which the worked problem prints.
+    const [first, second] = model.flatFaceHeldOff(camOf(input));
+    angle(f, first!.from, f.expected.heldOffFrom, 'held from');
+    angle(f, first!.to, f.expected.heldOffTo, 'held to');
+    angle(f, second!.from, f.expected.mirroredFrom, 'held mirrored from');
+    angle(f, second!.to, f.expected.mirroredTo, 'held mirrored to');
+    for (const part of [first!, second!]) length(f, part.largest, f.expected.largestHeldOff, 'model largest held off');
+    expect(first!.at).toBeCloseTo(f.expected.largestAt as number, 6);
+    expect(model.flatFaceHeldOff(camOf(larger))).toEqual([]);
     angle(f, bisect(off, rad(150), rad(165)), f.expected.mirroredTo, 'mirrored to');
     const top = bisect((t) => drop.rate(t) > 0, from + 1e-3, to - 1e-3);
     angle(f, top, f.expected.largestAt, 'largest at');

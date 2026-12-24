@@ -1316,6 +1316,7 @@
     "width": 0.03142555853509543,
     "leastSPlusS2": -0.0185624102169721,
     "leastRadius": 0.016437589783027902,
+    "leastAt": 1.2857442252439717,
     "verdict": "follows"
    },
    "tolerance": {
