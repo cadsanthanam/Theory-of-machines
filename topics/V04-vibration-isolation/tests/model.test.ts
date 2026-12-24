@@ -305,14 +305,16 @@ function values(f: Fixture): Got {
 
 /** Fixtures that hold states, refusals and sentences only, checked one by one below. */
 const STATES_ONLY = ['V04-F7', 'V04-F38', 'V04-F41', 'V04-F42', 'V04-F43', 'V04-F44'];
+/** Parts of worked steps, inputs in rev/min and values of named slips that the written sections print; tests/content.test.ts reads them. */
+const PRINTED = ['V04-F45', 'V04-F46'];
 
 describe('every fixture of this topic', () => {
-  it('is here: 45 fixtures with unique names, and the state-only ones hold no expected value', () => {
-    expect(fixtures).toHaveLength(45);
-    expect(new Set(fixtures.map((f) => f.id)).size).toBe(45);
+  it('is here: 47 fixtures with unique names, and the state-only ones hold no expected value', () => {
+    expect(fixtures).toHaveLength(47);
+    expect(new Set(fixtures.map((f) => f.id)).size).toBe(47);
     expect(fixtures.filter((f) => STATES_ONLY.includes(f.id)).flatMap((f) => f.expected ?? [])).toEqual([]);
   });
-  for (const f of fixtures.filter((x) => !STATES_ONLY.includes(x.id))) it(f.id, () => {
+  for (const f of fixtures.filter((x) => !STATES_ONLY.includes(x.id) && !PRINTED.includes(x.id))) it(f.id, () => {
     const got = values(f);
     expect(f.expected!.length).toBeGreaterThan(0);
     for (const e of f.expected!) {

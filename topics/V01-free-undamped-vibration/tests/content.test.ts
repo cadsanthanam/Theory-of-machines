@@ -163,6 +163,10 @@ describe('marking and feedback', () => {
       expect(mark(f.expected + 1.05 * tol + 1e-9), `${p.id} ${f.id}`).toBe('wrong');
     }
   });
+  it('prints each given in the unit the statement uses', () => {
+    const quantities = (s: string) => [...s.matchAll(/(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s?(kg·m²|N·m\/rad|rad\/s|m\/s|N\/m|rev\/min|GPa|MPa|Pa|kN|mm|kg|Hz|J|N|m|s|°)(?![\p{L}·²/])/gu)].map((m) => `${m[1]} ${m[2]}`);
+    for (const p of all) for (const given of p.given ?? []) for (const q of quantities(given)) expect(quantities(p.prompt), `${p.id}: ${given}`).toContain(q);
+  });
   it('signed answers say which direction is positive', () => {
     for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.expected < 0) expect(f.label, `${p.id} ${f.id}`).toContain('positive');
     for (const p of all) for (const f of p.fields) if (/Position|Velocity|Angle at/.test(f.label)) expect(f.label).toContain('positive');

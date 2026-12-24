@@ -24,6 +24,29 @@ const at = (p: DampedParameters, t: number): DampedQuery => ok(model.query({ inp
 const codes = (p: unknown) => { const r = model.validate(p); return r.ok ? [] : r.diagnostics.map((d) => d.code); };
 const band = (p: DampedParameters): number => { const b = solved(p).bandTimeS!; if (b.status !== 'valid') throw new Error(b.status); return b.valueSI; };
 
+describe('the turning point after a throw, and the cycles to a fraction', () => {
+  const value = (id: string, quantity: string) => byId(id).expected!.find((e) => e.quantity === quantity)!.value;
+  it('gives the furthest point of the thrown cases of F10 and F17', () => {
+    for (const [p, id, t, x] of [[rig({ dampingNsPerM: 100, v0MPerS: -1 }), 'V02-F10', 'furthestPointTimeS', 'furthestPointDisplacement'], [rig({ massKg: 8, stiffnessNPerM: 800, dampingNsPerM: 160, x0M: 0.03, v0MPerS: -0.9, bandM: 0.0015 }), 'V02-F17', '', 'furthestPointDisplacement(thrown)']] as const) {
+      const at_ = ok(model.turningPoint(p))!;
+      expect(at_.displacementM).toBeCloseTo(value(id, x), 9);
+      if (t) expect(at_.timeS).toBeCloseTo(value(id, t), 9);
+      expect(Math.abs(at(p, at_.timeS).velocity)).toBeLessThan(1e-12);
+    }
+  });
+  it('gives none for a release from rest, below critical damping or at rest', () => {
+    for (const p of [rig({ dampingNsPerM: 100 }), rig(), rig({ dampingNsPerM: 0 }), rig({ dampingNsPerM: 100, x0M: 0 })]) expect(ok(model.turningPoint(p))).toBeNull();
+    expect(model.turningPoint(rig({ massKg: 0 })).status).toBe('invalid-input');
+  });
+  it('counts whole cycles until the tops are below a fraction', () => {
+    expect(ok(model.wholeCyclesBelow(value('V02-F27', 'logDecrement'), 0.05)).cycles).toBe((byId('V02-F27').expectedState as { wholeCycles: number }).wholeCycles);
+    const five = value('V02-F16', 'logDecrement'), n = ok(model.wholeCyclesBelow(five, 0.2)).cycles;
+    expect([n, value('V02-F16', 'topHeight[5]') > 0.005, value('V02-F16', 'topHeight[6]') < 0.005]).toEqual([6, true, true]);
+    expect(ok(model.wholeCyclesBelow(value('V02-F18', 'logDecrement'), 0.1)).cycles).toBe(3);
+    for (const bad of [[0, 0.5], [1, 0], [1, 1], [NaN, 0.5]] as const) expect(model.wholeCyclesBelow(bad[0], bad[1]).status).toBe('invalid-input');
+  });
+});
+
 /** The furthest point after the crossing: the time at which the model's velocity returns to zero, found by halving. */
 function furthest(p: DampedParameters): { timeS: number; x: number } {
   let low = solved(p).crossingTimeS!, high = low + 1;
@@ -172,16 +195,18 @@ function values(f: Fixture): Got {
 
 /** Fixtures whose whole content is a refusal. */
 const REFUSALS = ['V02-F30', 'V02-F31', 'V02-F32', 'V02-F37', 'V02-F38'];
+/** Figures the written sections print, worked from the closed forms. They are not one run of the model; content.test.ts reads them. */
+const PRINTED = ['V02-F39', 'V02-F40'];
 
 describe('every fixture of this topic', () => {
-  it('is here: 39 fixtures with unique names and 241 expected values, none of them in a refusal', () => {
-    expect(fixtures).toHaveLength(39);
-    expect(new Set(fixtures.map((f) => f.id)).size).toBe(39);
-    expect(fixtures.reduce((n, f) => n + (f.expected?.length ?? 0), 0)).toBe(241);
+  it('is here: 41 fixtures with unique names and 289 expected values, none of them in a refusal', () => {
+    expect(fixtures).toHaveLength(41);
+    expect(new Set(fixtures.map((f) => f.id)).size).toBe(41);
+    expect(fixtures.reduce((n, f) => n + (f.expected?.length ?? 0), 0)).toBe(289);
     expect(fixtures.filter((f) => REFUSALS.includes(f.id)).flatMap((f) => f.expected ?? [])).toEqual([]);
     expect(file.conventionId).toBe(model.CONVENTION_ID);
   });
-  for (const f of fixtures.filter((x) => !REFUSALS.includes(x.id))) it(f.id, () => {
+  for (const f of fixtures.filter((x) => !REFUSALS.includes(x.id) && !PRINTED.includes(x.id))) it(f.id, () => {
     const got = values(f);
     for (const e of f.expected ?? []) {
       // One value of F3 names a property of the whole run, checked below.

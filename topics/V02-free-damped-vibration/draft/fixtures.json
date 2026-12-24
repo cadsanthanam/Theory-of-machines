@@ -2966,6 +2966,454 @@
     ],
     "source": "SSOT 2.6 (by rule)"
    }
+  },
+  {
+   "id": "V02-F39",
+   "purpose": "Figures of the Overview, the concepts and the worked examples",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "fallFirstToSecond",
+     "unit": "m",
+     "value": 0.009363958341114807,
+     "rtol": 1e-09,
+     "atol": 9.363958341114808e-12,
+     "atolScale": "fallFirstToSecond",
+     "source": "closed form"
+    },
+    {
+     "quantity": "fallSecondToThird",
+     "unit": "m",
+     "value": 0.004979772550408128,
+     "rtol": 1e-09,
+     "atol": 4.9797725504081286e-12,
+     "atolScale": "fallSecondToThird",
+     "source": "closed form"
+    },
+    {
+     "quantity": "fallThirdToFourth",
+     "unit": "m",
+     "value": 0.0026482534148956913,
+     "rtol": 1e-09,
+     "atol": 2.6482534148956917e-12,
+     "atolScale": "fallThirdToFourth",
+     "source": "closed form"
+    },
+    {
+     "quantity": "shortFormTooHighPercent(z=0.3)",
+     "unit": "",
+     "value": 4.828483672191819,
+     "rtol": 1e-09,
+     "atol": 4.82848367219182e-09,
+     "atolScale": "shortFormTooHighPercent(z=0.3)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 oneLessZetaSquared",
+     "unit": "",
+     "value": 0.96,
+     "rtol": 1e-09,
+     "atol": 9.6e-10,
+     "atolScale": "P001 oneLessZetaSquared",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 sqrtOneLessZetaSquared",
+     "unit": "",
+     "value": 0.9797958971132712,
+     "rtol": 1e-09,
+     "atol": 9.797958971132712e-10,
+     "atolScale": "P001 sqrtOneLessZetaSquared",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 twoPiZeta",
+     "unit": "",
+     "value": 1.2566370614359172,
+     "rtol": 1e-09,
+     "atol": 1.2566370614359174e-09,
+     "atolScale": "P001 twoPiZeta",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 topRatio",
+     "unit": "",
+     "value": 3.6058222479840882,
+     "rtol": 1e-09,
+     "atol": 3.6058222479840886e-09,
+     "atolScale": "P001 topRatio",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 decay@t=0.1",
+     "unit": "",
+     "value": 0.6065306597126334,
+     "rtol": 1e-09,
+     "atol": 6.065306597126334e-10,
+     "atolScale": "P001 decay@t=0.1",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 wdt@t=0.1",
+     "unit": "rad",
+     "value": 2.4494897427831783,
+     "rtol": 1e-09,
+     "atol": 2.4494897427831783e-09,
+     "atolScale": "P001 wdt@t=0.1",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 cos",
+     "unit": "",
+     "value": -0.7699057297498931,
+     "rtol": 1e-09,
+     "atol": 7.699057297498931e-10,
+     "atolScale": "P001 cos",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 sin",
+     "unit": "",
+     "value": 0.6381576351484675,
+     "rtol": 1e-09,
+     "atol": 6.381576351484675e-10,
+     "atolScale": "P001 sin",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P001 sineCoefficient",
+     "unit": "m",
+     "value": 0.0020412414523193153,
+     "rtol": 1e-09,
+     "atol": 2.0412414523193154e-12,
+     "atolScale": "P001 sineCoefficient",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P002 root",
+     "unit": "",
+     "value": 6.2927363569306625,
+     "rtol": 1e-09,
+     "atol": 6.292736356930663e-09,
+     "atolScale": "P002 root",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P003 nextTopFraction",
+     "unit": "",
+     "value": 0.7301153801794058,
+     "rtol": 1e-09,
+     "atol": 7.301153801794058e-10,
+     "atolScale": "P003 nextTopFraction",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P003 ln5OverDelta",
+     "unit": "",
+     "value": 5.116592229929176,
+     "rtol": 1e-09,
+     "atol": 5.116592229929177e-09,
+     "atolScale": "P003 ln5OverDelta",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P003 wholeCycles",
+     "unit": "",
+     "value": 6.0,
+     "rtol": 1e-09,
+     "atol": 6.000000000000001e-09,
+     "atolScale": "P003 wholeCycles",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 ratio@0.4",
+     "unit": "",
+     "value": 0.0915781944436709,
+     "rtol": 1e-09,
+     "atol": 9.15781944436709e-11,
+     "atolScale": "P004 ratio@0.4",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 ratio@0.5",
+     "unit": "",
+     "value": 0.0404276819945128,
+     "rtol": 1e-09,
+     "atol": 4.04276819945128e-11,
+     "atolScale": "P004 ratio@0.5",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 ratio@0.47",
+     "unit": "",
+     "value": 0.05184307947966615,
+     "rtol": 1e-09,
+     "atol": 5.184307947966615e-11,
+     "atolScale": "P004 ratio@0.47",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 ratio@0.474",
+     "unit": "",
+     "value": 0.050159829104616686,
+     "rtol": 1e-09,
+     "atol": 5.015982910461669e-11,
+     "atolScale": "P004 ratio@0.474",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 rootOfZetaSquaredLessOne",
+     "unit": "",
+     "value": 2.29128784747792,
+     "rtol": 1e-09,
+     "atol": 2.29128784747792e-09,
+     "atolScale": "P004 rootOfZetaSquaredLessOne",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 C1",
+     "unit": "m",
+     "value": 0.031366341767699424,
+     "rtol": 1e-09,
+     "atol": 3.136634176769942e-11,
+     "atolScale": "P004 C1",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 C2",
+     "unit": "m",
+     "value": -0.0013663417676994293,
+     "rtol": 1e-09,
+     "atol": 1.3663417676994294e-12,
+     "atolScale": "P004 C2",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P004 C1OverBand",
+     "unit": "",
+     "value": 20.910894511799615,
+     "rtol": 1e-09,
+     "atol": 2.0910894511799618e-08,
+     "atolScale": "P004 C1OverBand",
+     "source": "closed form"
+    }
+   ]
+  },
+  {
+   "id": "V02-F40",
+   "purpose": "Figures of the practice problems and the assessment replies",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P005 topRatio",
+     "unit": "",
+     "value": 2.594160654344645,
+     "rtol": 1e-09,
+     "atol": 2.5941606543446453e-09,
+     "atolScale": "P005 topRatio",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P005 topAfter2CyclesAsFraction",
+     "unit": "",
+     "value": 0.1485957073996422,
+     "rtol": 1e-09,
+     "atol": 1.485957073996422e-10,
+     "atolScale": "P005 topAfter2CyclesAsFraction",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P005 ln10OverDelta",
+     "unit": "",
+     "value": 2.41547721022941,
+     "rtol": 1e-09,
+     "atol": 2.41547721022941e-09,
+     "atolScale": "P005 ln10OverDelta",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P005 wholeCycles",
+     "unit": "",
+     "value": 3.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-09,
+     "atolScale": "P005 wholeCycles",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P006 topRatio",
+     "unit": "",
+     "value": 4.5,
+     "rtol": 1e-09,
+     "atol": 4.500000000000001e-09,
+     "atolScale": "P006 topRatio",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P006 zetaShortForm",
+     "unit": "",
+     "value": 0.07979378416324467,
+     "rtol": 1e-09,
+     "atol": 7.979378416324468e-11,
+     "atolScale": "P006 zetaShortForm",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 wd(c=8)",
+     "unit": "rad/s",
+     "value": 4.58257569495584,
+     "rtol": 1e-09,
+     "atol": 4.58257569495584e-09,
+     "atolScale": "P007 wd(c=8)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 zeta(c=52)",
+     "unit": "",
+     "value": 2.6,
+     "rtol": 1e-09,
+     "atol": 2.6e-09,
+     "atolScale": "P007 zeta(c=52)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 C1(c=52)",
+     "unit": "m",
+     "value": 0.052083333333333336,
+     "rtol": 1e-09,
+     "atol": 5.208333333333334e-11,
+     "atolScale": "P007 C1(c=52)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 criticalWnT",
+     "unit": "",
+     "value": 4.743864518390578,
+     "rtol": 1e-09,
+     "atol": 4.743864518390578e-09,
+     "atolScale": "P007 criticalWnT",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfSwing1",
+     "unit": "m",
+     "value": 0.012691336099005435,
+     "rtol": 1e-09,
+     "atol": 1.2691336099005436e-11,
+     "atolScale": "P007 halfSwing1",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfSwing2",
+     "unit": "m",
+     "value": 0.00322140023955837,
+     "rtol": 1e-09,
+     "atol": 3.22140023955837e-12,
+     "atolScale": "P007 halfSwing2",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfSwing3",
+     "unit": "m",
+     "value": 0.0008176774629930381,
+     "rtol": 1e-09,
+     "atol": 8.176774629930381e-13,
+     "atolScale": "P007 halfSwing3",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfPeriod1",
+     "unit": "s",
+     "value": 0.6855517208472576,
+     "rtol": 1e-09,
+     "atol": 6.855517208472576e-10,
+     "atolScale": "P007 halfPeriod1",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfPeriod2",
+     "unit": "s",
+     "value": 1.3711034416945151,
+     "rtol": 1e-09,
+     "atol": 1.3711034416945152e-09,
+     "atolScale": "P007 halfPeriod2",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P007 halfPeriod3",
+     "unit": "s",
+     "value": 2.0566551625417726,
+     "rtol": 1e-09,
+     "atol": 2.0566551625417727e-09,
+     "atolScale": "P007 halfPeriod3",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P101 criticalDamping",
+     "unit": "N*s/m",
+     "value": 360.0,
+     "rtol": 1e-09,
+     "atol": 3.6000000000000005e-07,
+     "atolScale": "P101 criticalDamping",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P101 sqrtKM",
+     "unit": "N*s/m",
+     "value": 180.0,
+     "rtol": 1e-09,
+     "atol": 1.8000000000000002e-07,
+     "atolScale": "P101 sqrtKM",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P105 logDecrement",
+     "unit": "",
+     "value": 0.37767154013468696,
+     "rtol": 1e-09,
+     "atol": 3.7767154013468696e-10,
+     "atolScale": "P105 logDecrement",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P106 topAfter13CyclesAsFraction",
+     "unit": "",
+     "value": 0.054975581388800036,
+     "rtol": 1e-09,
+     "atol": 5.497558138880004e-11,
+     "atolScale": "P106 topAfter13CyclesAsFraction",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P108 halfPeriod(P)",
+     "unit": "s",
+     "value": 0.3627598728468436,
+     "rtol": 1e-09,
+     "atol": 3.627598728468436e-10,
+     "atolScale": "P108 halfPeriod(P)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P108 C1(Q)",
+     "unit": "m",
+     "value": 0.04309401076758504,
+     "rtol": 1e-09,
+     "atol": 4.309401076758504e-11,
+     "atolScale": "P108 C1(Q)",
+     "source": "closed form"
+    },
+    {
+     "quantity": "P108 slowRoot(Q)",
+     "unit": "1/s",
+     "value": 2.679491924311228,
+     "rtol": 1e-09,
+     "atol": 2.6794919243112282e-09,
+     "atolScale": "P108 slowRoot(Q)",
+     "source": "closed form"
+    }
+   ]
   }
  ]
 }

@@ -3074,6 +3074,175 @@
    "expectedState": {
     "firstReach95S": "not applicable"
    }
+  },
+  {
+   "id": "V03-F45",
+   "purpose": "Printed values of the overview, concepts and worked examples",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P001 oneLessRSquared",
+     "unit": "",
+     "value": 0.4375,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P001 oneLessRSquared",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P001 root",
+     "unit": "",
+     "value": 0.4625,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P001 root",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P002 dampedFrequencyRadPerS",
+     "unit": "",
+     "value": 19.8997487421324,
+     "rtol": 1e-09,
+     "atol": 1.98997487421324e-08,
+     "atolScale": "P002 dampedFrequencyRadPerS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P003 slipZeta",
+     "unit": "",
+     "value": 0.08333333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P003 slipZeta",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 criticalDampingNsPerM",
+     "unit": "",
+     "value": 160.0,
+     "rtol": 1e-09,
+     "atol": 1.6e-07,
+     "atolScale": "P004 criticalDampingNsPerM",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 estimateAcceptedFromS",
+     "unit": "",
+     "value": 0.9695324688885097,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P004 estimateAcceptedFromS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 estimateAcceptedToS",
+     "unit": "",
+     "value": 1.008663198763177,
+     "rtol": 1e-09,
+     "atol": 1.008663198763177e-09,
+     "atolScale": "P004 estimateAcceptedToS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P005 sin20",
+     "unit": "",
+     "value": 0.9129452507276277,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P005 sin20",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P005 cos20",
+     "unit": "",
+     "value": 0.40808206181339196,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P005 cos20",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P005 frequencyRatio",
+     "unit": "",
+     "value": 0.9,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P005 frequencyRatio",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "heavier peakRadPerS",
+     "unit": "",
+     "value": 19.183326093250876,
+     "rtol": 1e-09,
+     "atol": 1.9183326093250878e-08,
+     "atolScale": "heavier peakRadPerS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "heavier peakMm",
+     "unit": "",
+     "value": 51.03103630798288,
+     "rtol": 1e-09,
+     "atol": 5.103103630798288e-08,
+     "atolScale": "heavier peakMm",
+     "source": "make_fixtures.py (closed form)"
+    }
+   ]
+  },
+  {
+   "id": "V03-F46",
+   "purpose": "Printed values of the practice problems and questions",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P009 estimateAcceptedFromS",
+     "unit": "",
+     "value": 1.4338087698082895,
+     "rtol": 1e-09,
+     "atol": 1.4338087698082897e-09,
+     "atolScale": "P009 estimateAcceptedFromS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P009 estimateAcceptedToS",
+     "unit": "",
+     "value": 1.5129447981447655,
+     "rtol": 1e-09,
+     "atol": 1.5129447981447656e-09,
+     "atolScale": "P009 estimateAcceptedToS",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P010 frequencyRatio",
+     "unit": "",
+     "value": 0.9,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P010 frequencyRatio",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P102 frequencyRatio",
+     "unit": "",
+     "value": 1.413716694115407,
+     "rtol": 1e-09,
+     "atol": 1.413716694115407e-09,
+     "atolScale": "P102 frequencyRatio",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P106 oneLessTwoZetaSquared",
+     "unit": "",
+     "value": 0.28000000000000025,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P106 oneLessTwoZetaSquared",
+     "source": "make_fixtures.py (closed form)"
+    }
+   ]
   }
  ]
 }

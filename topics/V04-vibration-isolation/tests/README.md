@@ -1,2 +1,6 @@
 # V04 qualification
-No executable tests yet. Independent candidate data may be drafted in draft/fixtures.json; T2/T3 testing only after approval. Never claim unexecuted PASS.
+
+`model.test.ts` checks the model against `../draft/fixtures.json`. `run.test.ts`, `view.test.ts`, `content.test.ts` and `rig.test.tsx` check the
+run adapter, the wording and rounding, every printed number against the fixtures, and the drawings and the Experiment. `e2e/` holds the browser
+specs, which run only against a preview build that admits this topic. The topic is a draft and no gate is passed by these tests. Never claim an
+unexecuted PASS.

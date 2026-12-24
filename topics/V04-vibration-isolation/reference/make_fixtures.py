@@ -375,6 +375,32 @@ F.append(case("V04-F44", "Sentences (display rounding)", {"from": ["V04-F1", "V0
                      "A002": ["from about 1020 N to 283 N", "from 26.6 N to 70.1 N"], "A003": ["19.1 N", "39.2 mm", "137 N", "382 rev/min", "26.6 N"],
                      "movingFloor": ["0.529 mm", "2.34 mm"]}, model="sentence"))
 
+def printed(fid, purpose, values):
+    """Numbers the written sections print that are parts of a worked step, an input in rev/min or the value of a named slip.
+    They are not model outputs: each is worked out here from the closed form, independently of the application, and compared
+    only with the printed text."""
+    expected = [{"quantity": name, "unit": "", "value": x, "rtol": RTOL, "atol": 1e-9 * max(abs(x), 1.0), "atolScale": name,
+                 "source": "make_fixtures.py (closed form)"} for name, x in values]
+    return {"id": fid, "purpose": purpose, "model": "printed values", "inputsSI": {}, "expected": expected}
+
+
+G_STANDARD = 9.80665
+R600 = 62.8318530717959 / 20.0
+X600 = 200.0 / 40000.0 / math.hypot(1 - R600 ** 2, 0.2 * R600)
+R1 = 157.07963267949 / 40.0
+F.append(printed("V04-F45", "Printed values of the concepts and the worked examples", [
+    ("weightN", 100 * G_STANDARD), ("sumOfTheSizesN@600", 40000 * X600 + 400 * 62.8318530717959 * X600),
+    ("shortFormFloorForceN(k=160000)", 200.0 / ((62.8318530717959 / 40.0) ** 2 - 1)),
+    ("P001 rSquaredLessOne", R1 ** 2 - 1), ("P001 numerator", math.hypot(1, 0.1 * R1)), ("P001 denominator", math.hypot(1 - R1 ** 2, 0.1 * R1)),
+    ("P001 slowPushMm", 1000 * 493.480220054468 / 320000.0), ("P002 frequencyRatio@150", 15.707963267949 / 20.0),
+    ("standardGravity", G_STANDARD), ("P003 twoZetaR", 2 * 0.05 * math.sqrt(11.0)),
+    ("P003 slipStiffnessKNPerM(r=1/TR)", 80 * (157.07963267949 / 10.0) ** 2 / 1000),
+    ("P004 rSquared", 2.5 ** 2), ("P004 rSquaredLessOne", 2.5 ** 2 - 1), ("P004 denominator", math.hypot(1 - 2.5 ** 2, 2 * 0.2 * 2.5))]))
+F.append(printed("V04-F46", "Printed values of the practice problems", [
+    ("P005 speedRevPerMin", 150.79644737231 * 60 / (2 * math.pi)), ("P006 speedRevPerMin", 75.398223686155 * 60 / (2 * math.pi)),
+    ("P007 speedRevPerMin", 100.530964914873 * 60 / (2 * math.pi)), ("P007 slipShareStopped", 1 - 0.15)]))
+
+
 doc = {"topicId": "V04", "contentVersion": "0.3-draft",
        "status": "draft Phase B data; no model or test reads it yet",
        "generatedBy": "reference/make_fixtures.py from reference/v04_reference_output.txt (which it first reproduces)",

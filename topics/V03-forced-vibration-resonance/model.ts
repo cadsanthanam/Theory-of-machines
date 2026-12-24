@@ -383,4 +383,41 @@ export function query(run: { readonly input: ForcedSnapshot }, tSI: number): Out
   return { status: 'valid', data, diagnostics: [] };
 }
 
+export interface SteadyInstant {
+  readonly timeS: number;
+  readonly force: number;
+  readonly displacement: number;
+  readonly velocity: number;
+}
+/** The force and the steady swing alone at time t of the cycle, x = X sin(ωt − φ): the start part is left out. */
+export function steadyMotion(rawSI: unknown, tSI: number): Outcome<SteadyInstant> {
+  const found = evaluate(rawSI);
+  if (found.status !== 'valid') return { status: found.status, diagnostics: found.diagnostics } as Outcome<SteadyInstant>;
+  if (!Number.isFinite(tSI) || tSI < 0) return invalid([note('v03.not-valid', 'Enter a number for time.', 'timeS')]);
+  const { steadyAmplitudeM: size, lagRad } = found.data;
+  if (size === undefined || lagRad === undefined) return { status: 'unsupported', diagnostics: found.diagnostics };
+  const p = rawSI as SteadyParameters, w = p.forcingRadPerS, angle = w * tSI - lagRad;
+  return { status: 'valid', diagnostics: [], data: { timeS: tSI, force: p.forceAmplitudeN * Math.sin(w * tSI), displacement: size * Math.sin(angle) + 0, velocity: size * w * Math.cos(angle) + 0 } };
+}
+
+/** The first time the whole motion reaches a distance from rest, on either side: a scan, then halving. */
+export function firstReachLevel(parametersSI: ForcedParameters, levelM: number): Outcome<{ readonly timeS: number }> {
+  const checked = validate(parametersSI);
+  if (!checked.ok) return invalid([...checked.diagnostics]);
+  if (!Number.isFinite(levelM) || levelM <= 0 || levelM > v01.SWING_MAX_M) return invalid([note('v03.not-valid', 'Enter a number for the distance.', 'levelM')]);
+  const p = checked.value, k = parts(p), at = motion(p, k), step = Math.min((2 * Math.PI) / k.wn, (2 * Math.PI) / p.forcingRadPerS) / 400;
+  if (Math.abs(p.x0M) >= levelM) return { status: 'valid', diagnostics: [], data: { timeS: 0 } };
+  let low = 0, high = 0;
+  for (let i = 1; Math.abs(at(high).x) < levelM; i++) {
+    low = high; high = i * step;
+    if (i > SCAN_STEPS_MAX || high > TIME_MAX_S) return { status: 'unsupported', diagnostics: [note('v03.time-out-of-range', 'The swing does not reach that distance in the time covered.', 'levelM')] };
+  }
+  for (let i = 0; i < HALVINGS_MAX; i++) {
+    const middle = (low + high) / 2;
+    if (high - low <= 1e-12 || middle <= low || middle >= high) break;
+    if (Math.abs(at(middle).x) < levelM) low = middle; else high = middle;
+  }
+  return { status: 'valid', diagnostics: [], data: { timeS: (low + high) / 2 } };
+}
+
 export const v03Model = Object.freeze({ kind: 'swept', validate, solve, query } as const);

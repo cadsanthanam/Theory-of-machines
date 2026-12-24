@@ -249,6 +249,37 @@ F.append(case("V03-F44", "The short form is only for r = 1 from rest", rig(None,
                E("shortFormErrorPercent@w=10", "%", 350, "short form ln(20)/(z wn)=", 100.0, 1), E("shortFormErrorPercent@w=40", "%", 351, "short form ln(20)/(z wn)=", 100.0, 1)],
               model=SW, state={"firstReach95S": "not applicable"}))
 
+def printed(fid, purpose, values):
+    """Numbers the written sections print that are parts of a worked step or the value of a named slip. They are not model outputs:
+    each is worked out here from the closed form, independently of the application, and compared only with the printed text."""
+    expected = [{"quantity": name, "unit": "", "value": x, "rtol": RTOL, "atol": 1e-9 * max(abs(x), 1.0), "atolScale": name,
+                 "source": "make_fixtures.py (closed form)"} for name, x in values]
+    return {"id": fid, "purpose": purpose, "model": "printed values", "inputsSI": {}, "expected": expected}
+
+
+def peak(z, wn=20.0, x0=0.02):
+    return wn * math.sqrt(1 - 2 * z * z), x0 / (2 * z * math.sqrt(1 - z * z))
+
+
+def accepted(zeta, wn, exact_line):
+    """The interval of an estimate: from the exact time to the quick one, each widened by 0.0001 s and 1 %."""
+    exact, quick = val(exact_line, "for good after "), math.log(20) / (zeta * wn)
+    lo, hi = min(exact, quick), max(exact, quick)
+    return lo - (0.0001 + 0.01 * lo), hi + (0.0001 + 0.01 * hi)
+
+
+F.append(printed("V03-F45", "Printed values of the overview, concepts and worked examples", [
+    ("P001 oneLessRSquared", 1 - 0.75 ** 2), ("P001 root", math.hypot(1 - 0.75 ** 2, 2 * 0.1 * 0.75)),
+    ("P002 dampedFrequencyRadPerS", 20 * math.sqrt(1 - 0.1 ** 2)),
+    ("P003 slipZeta", 1 / 12.0), ("P004 criticalDampingNsPerM", 2 * math.sqrt(1600 * 4)),
+    ("P004 estimateAcceptedFromS", accepted(0.15, 20.0, 352)[0]), ("P004 estimateAcceptedToS", accepted(0.15, 20.0, 352)[1]),
+    ("P005 sin20", math.sin(20.0)), ("P005 cos20", math.cos(20.0)), ("P005 frequencyRatio", 18 / 20),
+    ("heavier peakRadPerS", peak(0.2)[0]), ("heavier peakMm", 1000 * peak(0.2)[1])]))
+F.append(printed("V03-F46", "Printed values of the practice problems and questions", [
+    ("P009 estimateAcceptedFromS", accepted(0.1, 20.0, 353)[0]), ("P009 estimateAcceptedToS", accepted(0.1, 20.0, 353)[1]),
+    ("P010 frequencyRatio", 27 / 30), ("P102 frequencyRatio", 18 * math.pi / 40), ("P106 oneLessTwoZetaSquared", 2 * 0.8 ** 2 - 1)]))
+
+
 doc = {"topicId": "V03", "contentVersion": "0.3", "status": "draft, Phase B, not reviewed",
        "generatedBy": "reference/make_fixtures.py from reference/v03_reference_output.txt (which it first reproduces)",
        "tolerance": "pass when |actual - expected| <= atol + rtol |expected| (SSOT 5.1)",

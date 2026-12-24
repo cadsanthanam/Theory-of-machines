@@ -1,0 +1,12 @@
+/* V02 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.v02-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.v02-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.v02-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.v02-stage>div{min-width:0}
+.vel-stage .v02-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .v02-hit:active{cursor:grabbing}
+.v02-card{padding:8px 10px;border:1px solid var(--border);border-radius:8px}.v02-card p{margin:0}
+.v02-why>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.v02-check{width:fit-content;max-width:100%;margin:4px 0}
+.v02-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.v02-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.v02-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

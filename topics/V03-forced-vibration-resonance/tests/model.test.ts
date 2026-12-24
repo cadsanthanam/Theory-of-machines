@@ -242,15 +242,44 @@ function values(f: Fixture): Got {
 /** Fixtures that hold states and refusals only, checked one by one below. */
 const STATES_ONLY = ['V03-F37', 'V03-F38', 'V03-F39', 'V03-F42', 'V03-F43'];
 
+describe('the steady swing alone, and the time a distance is reached', () => {
+  const want = (id: string, quantity: string) => byId(id).expected!.find((e) => e.quantity === quantity)!;
+  it('gives the steady part of V03-F36 and the lags of the response table', () => {
+    const p = still({ massKg: 1, stiffnessNPerM: 400, dampingNsPerM: 8, forceAmplitudeN: 8, forcingRadPerS: 30 });
+    const e = want('V03-F36', 'steadyPart@t=2'), q = ok(model.steadyMotion(p, 2));
+    expect(Math.abs(q.displacement - e.value)).toBeLessThanOrEqual(e.atol + e.rtol * Math.abs(e.value));
+    expect(q.force).toBeCloseTo(8 * Math.sin(60), 12);
+    expect(q.displacement).toBeCloseTo(at(rig({ massKg: 1, stiffnessNPerM: 400, dampingNsPerM: 8, forceAmplitudeN: 8, forcingRadPerS: 30 }), 2).steadyPart!, 12);
+  });
+  it('is the whole motion once the start has died away', () => {
+    for (const t of [20, 20.01, 20.05]) {
+      expect(ok(model.steadyMotion(still(), t)).displacement).toBeCloseTo(at(rig(), t).displacement, 12);
+      expect(ok(model.steadyMotion(still(), t)).velocity).toBeCloseTo(at(rig(), t).velocity, 10);
+    }
+  });
+  it('has nothing to give with no damper at the matching speed', () => {
+    expect(model.steadyMotion(still({ dampingNsPerM: 0 }), 1).status).toBe('unsupported');
+    expect(model.steadyMotion(still(), -1).status).toBe('invalid-input');
+  });
+  it('finds the time of V03-F11 at which the undamped swing first reaches 125 mm', () => {
+    const e = want('V03-F11', 'firstReachLevelS'), got = ok(model.firstReachLevel(rig({ dampingNsPerM: 0 }), 0.125)).timeS;
+    expect(Math.abs(got - e.value)).toBeLessThanOrEqual(e.atol + e.rtol * e.value);
+    expect(model.firstReachLevel(rig(), 0.5).status).toBe('unsupported');
+    expect(model.firstReachLevel(rig(), 0).status).toBe('invalid-input');
+  });
+});
+
+/** Parts of worked steps and values of named slips that the written sections print; tests/content.test.ts reads them. */
+const PRINTED = ['V03-F45', 'V03-F46'];
 describe('every fixture of this topic', () => {
-  it('is here: 45 fixtures with unique names, and the state-only ones hold no expected value', () => {
-    expect(fixtures).toHaveLength(45);
-    expect(new Set(fixtures.map((f) => f.id)).size).toBe(45);
+  it('is here: 47 fixtures with unique names, and the state-only ones hold no expected value', () => {
+    expect(fixtures).toHaveLength(47);
+    expect(new Set(fixtures.map((f) => f.id)).size).toBe(47);
     expect(fixtures.filter((f) => STATES_ONLY.includes(f.id)).flatMap((f) => f.expected ?? [])).toEqual([]);
     expect(file.conventionId).toBe(model.CONVENTION_ID);
     expect(file.phaseConventionId).toBe(model.PHASE_CONVENTION_ID);
   });
-  for (const f of fixtures.filter((x) => !STATES_ONLY.includes(x.id))) it(f.id, () => {
+  for (const f of fixtures.filter((x) => !STATES_ONLY.includes(x.id) && !PRINTED.includes(x.id))) it(f.id, () => {
     const got = values(f);
     expect(f.expected!.length).toBeGreaterThan(0);
     for (const e of f.expected!) {
