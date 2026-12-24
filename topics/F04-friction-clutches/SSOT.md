@@ -271,7 +271,7 @@ The learner wording of this section is written out in `draft/content.md` (Phase 
 - **Application and question.** The car clutch and the driving question (1.3). Figure F04-FIG1 (original, procedural): a section through a single-plate clutch: flywheel, friction plate, pressure plate, springs, the release bearing and the gearbox shaft; labels "engine side", "gearbox side", "spring force".
 - **Prerequisite refresher.** Two sentences and one link: "In Pivot and collar bearings you found the friction torque of one pair of rubbing faces: μ times the load times the friction radius, under uniform pressure or uniform wear. A clutch is a set of such pairs, made to grip."
 - **Guess.** "While the clutch is let in, the faces slide on each other. Where does the energy that the load does not get end up?" Options: stored in the springs / heat at the rubbing faces / back into the engine (unmarked; answered in C7).
-- **Outcomes.** The four objectives of 1.2 in learner words. **Effort.** Not shown until a measured figure exists (1.1).
+- **Outcomes.** The four objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
 - **Teaching values.** The sentences of 1.3.
 - **Primary action.** Start experiment; secondary link: Concepts.
 
@@ -657,3 +657,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Planning figure, 24 December 2026 (revision unchanged):** `estimatedMinutes` 45 replaces the placeholder 1 (1.1, 5.5-F32). Still draft; no approval; every gate as before.
 
 **Revision 0.3, runtime wave 2 stage A, 24 December 2026:** run, view, content and lesson drafts, preview-only; no approval. Findings 5.5-F33 to 5.5-F35; section 12 of the reference output and the `lesson` block of the fixtures added; 5.2 and section 6 brought up to date. Status still draft; T0 and every gate BLOCKED.
+
+**Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.

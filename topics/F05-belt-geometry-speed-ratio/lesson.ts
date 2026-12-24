@@ -193,7 +193,7 @@ export const lesson: LessonData = {
         options: [`${MOVE_MM} mm`, `${2 * MOVE_MM} mm`, 'Nothing'], answer: 1,
         replies: [
           'There are two straight parts, and each grows.',
-          `Right: ${mmFine(moved)} mm, close to 2 cos γ × ${MOVE_MM} mm.`,
+          `Right: ${mm(moved)} mm, close to 2 cos γ × ${MOVE_MM} mm.`,
           'The straight parts grow, so the belt must grow too.',
         ],
       },

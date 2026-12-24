@@ -289,7 +289,7 @@ Every number in the manuscript is printed by `reference/f01_reference.py` (secti
 - **Prerequisite refresher.** One sentence and a link: "In Links, joints and constrained motion you met the sliding pair: a block on a guide can move along it but not into it. Here the guide is a ramp, and we ask what holds the block still."
 - **Running example.** The opening paragraphs state the crate that the topic follows (40 kg, μs = 0.30, μk = 0.25) before any block uses it.
 - **Guess.** "The crate rests on a gentle ramp and does not move. Is there a friction force on it at all?" Options: Yes, No; not marked.
-- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Not shown until a measured figure exists (1.1).
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
 - **Teaching values.** The sentence of 1.3.
 - **Primary action.** Start experiment; secondary link: Concepts.
 
@@ -648,3 +648,5 @@ FD-5, FD-6, FD-7, FD-8 and FD-11 are not used by F01. Proposals of this file tha
 **Planning figure, 24 December 2026 (revision unchanged):** `estimatedMinutes` 45 replaces the placeholder 1 (1.1, 5.5-F31). Still draft; no approval; every gate as before.
 
 **Revision 0.3, runtime wave 2 stage A, 24 December 2026:** run, view, content and lesson drafts, preview-only; no approval. Findings 5.5-F32 to 5.5-F34; reference section 12 and the `lesson` block of `draft/fixtures.json` added. Status still draft; T0 and every gate BLOCKED.
+
+**Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.

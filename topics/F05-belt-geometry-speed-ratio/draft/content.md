@@ -291,7 +291,7 @@ To find that shortest belt, put C = R + r into the exact length. A crossed belt 
 
 Answer: B.
 - Reply to A: "There are two straight parts, and each grows."
-- Reply to B: "Right: 19.84 mm, close to 2 cos γ × 10 mm."
+- Reply to B: "Right: 19.8 mm, close to 2 cos γ × 10 mm."
 - Reply to C: "The straight parts grow, so the belt must grow too."
 <!-- src: f05:L452 -->
 

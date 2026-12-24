@@ -267,7 +267,7 @@ Every number in the manuscript is printed by `reference/f03_reference.py` (secti
 
 - **Application and question.** The thrust collar and the driving question (1.3). Figure F03-FIG1 (original, procedural): a vertical shaft whose collar presses on a fixed ring, in two views: a section through the axis with the load arrow W, the turning arrow and the ring from 30 to 60 mm marked, and the same face seen along the shaft as a ring with friction arrows round it (5.5-F26).
 - **Prerequisite refresher.** Two sentences and one link: "In Friction and inclined plane you met the rule that friction is at most μ times the normal force and acts against the sliding. Here that rule is used on every small piece of a turning face."
-- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Not shown until a measured figure exists (1.1).
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
 - **Teaching values.** The sentences of 1.3.
 - **Guess first** (optional, unmarked; added in revision 0.3, WD-7): "Two engineers use the same collar, the same load and the same coefficient of friction. What could still make their torques different?" Options: "How they take the load to be spread over the face" / "How fast they take the shaft to turn" / "Nothing: the two torques must be equal". The note answers it: they assume different pressure laws; 28.00 N·m (uniform pressure) and 27.00 N·m (uniform wear) (f03:L7, L9). The paragraphs before it introduce new faces, run-in faces and the lesson's collar (12 kN, 30 to 60 mm, μ 0.05, 240 rev/min), which is used from C1 on.
 - **Primary action.** Start experiment; secondary link: Concepts.
@@ -639,3 +639,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Planning figure, 24 December 2026 (revision unchanged):** `estimatedMinutes` 45 replaces the placeholder 1 (1.1, 5.5-F35). Still draft; no approval; every gate as before.
 
 **Revision 0.3, runtime wave 2 stage A, 24 December 2026:** run, view, content and lesson drafts, preview-only; no approval. Findings 5.5-F36 to 5.5-F38; section 12 of the reference output and the `lesson` block of the fixtures added; 5.2 and section 6 brought up to date. Status still draft; T0 and every gate BLOCKED.
+
+**Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.
