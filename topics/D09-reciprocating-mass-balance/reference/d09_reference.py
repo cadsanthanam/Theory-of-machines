@@ -142,12 +142,33 @@ def golden_max(f, a, b, it=200):
     return t, f(t)
 
 
-def turn_max(f, n=3600):
-    """Largest of f over a turn: grid of n points, then golden-section refinement."""
-    best = max(range(n), key=lambda i: f(2 * math.pi * i / n))
+def turn_max(f, scale=None, n=3600):
+    """Largest of f over a turn: grid of n points, then golden-section refinement.
+
+    With a scale, the angle follows the tie rule of SSOT 2.5: of the angles in
+    [0, 2 pi) whose value is within 1e-9 * scale of the largest, the smallest
+    (0 when f does not vary by more than that). Without a scale only the value
+    is meant to be used.
+    """
     h = 2 * math.pi / n
-    t, v = golden_max(f, (best - 1) * h, (best + 1) * h)
-    return t % (2 * math.pi), v
+    g = [f(2 * math.pi * i / n) for i in range(n)]
+    top = max(g)
+    if scale is None:
+        best = g.index(top)
+        t, v = golden_max(f, (best - 1) * h, (best + 1) * h)
+        return t % (2 * math.pi), v
+    tie = 1e-9 * scale
+    if top - min(g) <= tie:
+        return 0.0, top
+    near = top - 1e-3 * max(abs(top), scale)
+    found = []
+    for i in range(n):
+        if g[i] >= near and g[i] >= g[i - 1] and g[i] >= g[(i + 1) % n]:
+            t, v = golden_max(f, (i - 1) * h, (i + 1) * h)
+            t %= 2 * math.pi
+            found.append((0.0 if t < 1e-6 or t > 2 * math.pi - 1e-6 else t, v))
+    best = max(v for _, v in found)
+    return min(t for t, v in found if v >= best - tie), best
 
 
 # ---------------------------------------------------------------------------
@@ -171,7 +192,7 @@ def cylinder(name, m, r, l, w, angles=(), c=None, rc=None, quiet=False):
         dis("exact force at the stops", key, F0, P * (1 + 1 / n), P)
         dis("exact force at the stops", key, F180, -P * (1 - 1 / n), P)
     gap = lambda t: abs(force_exact(m, r, l, w, t) - P * math.cos(t) - S * math.cos(2 * t))
-    tg, vg = turn_max(gap)
+    tg, vg = turn_max(gap, P)
     if not quiet:
         print(name)
         out("r, l mm; n = l / r; m_R kg", f"{r*1000:g}, {l*1000:g}; {n:.6g}; {m:g}")
@@ -222,9 +243,9 @@ def counterweight(key, m, r, l, w, c, rc, angles, quiet):
     sany = turn_max(lambda t: math.hypot((1 - c) * P * math.cos(t), c * P * math.sin(t)))[1]
     for a, b in ((pa, sa), (pc, sc), (pany, sany)):
         dis("largest primary residual with a counterweight", key, a, b, P if P else 1)
-    ea_t, ea = turn_max(lambda t: abs(along(t)))
-    ey_t, ey = turn_max(lambda t: abs(across(t)))
-    en_t, en = turn_max(lambda t: math.hypot(along(t), across(t)))
+    ea_t, ea = turn_max(lambda t: abs(along(t)), P)
+    ey_t, ey = turn_max(lambda t: abs(across(t)), P)
+    en_t, en = turn_max(lambda t: math.hypot(along(t), across(t)), P)
     res = dict(c=c, mcrc=c * m * r, pa=pa, pc=pc, pany=pany, ea=ea, eaang=ea_t / RAD, ey=ey,
                en=en, enang=en_t / RAD, cw={})
     if not quiet:
@@ -315,8 +336,8 @@ def engine(name, m, r, l, w, alphas, zs, quiet=False):
     # exact: harmonic amplitudes of the engine and the largest exact force and couple over a turn
     EF = lambda t: math.fsum(force_exact(m, r, l, w, t + a * RAD) for a in alphas)
     EC = lambda t: math.fsum(z * force_exact(m, r, l, w, t + a * RAD) for a, z in zip(alphas, zs))
-    ef_t, ef = turn_max(lambda t: abs(EF(t)))
-    ec_t, ec = turn_max(lambda t: abs(EC(t)))
+    ef_t, ef = turn_max(lambda t: abs(EF(t)), P)
+    ec_t, ec = turn_max(lambda t: abs(EC(t)), P * Zs if Zs else P)
     # second route for the exact largest: harmonic sum to the 8th order
     if not quiet or key != "sweep":
         H40 = harmonics_series(m, r, l, w, kmax=40)

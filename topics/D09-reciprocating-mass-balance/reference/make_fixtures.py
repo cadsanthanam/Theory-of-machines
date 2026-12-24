@@ -171,8 +171,8 @@ def largest(fx, e, m, r, l, w, alphas, zs):
     F = lambda t: math.fsum(R.force_exact(m, r, l, w, t + a * RAD) for a in alphas)
     v, t = smallest_argmax(F, e["N"] * e["P"])
     fx.put("exactLargestForce", v, tol(e["P"]))
-    # the angle follows the tie rule of SSOT 2.5 (the smallest), which the output does not apply
-    fx.put("exactLargestForceAngleRad", t, EXTREME_ANGLE, printed=False)
+    # the angle follows the tie rule of SSOT 2.5 (the smallest), as the reference output does
+    fx.put("exactLargestForceAngleRad", t, EXTREME_ANGLE, factor=1 / RAD)
 
 
 def motion(m, w):

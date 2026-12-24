@@ -107,7 +107,7 @@ A003-three cylinders
   secondary couple amplitude N m (full; 6 s.f.)               15.83589309777259; 15.8359
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.142771, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         55.4256, 16.1721, 0.344223, 0, 0.000194952
-  largest exact force over a turn N; at deg                   0.142773; 90
+  largest exact force over a turn N; at deg                   0.142773; 30
   largest exact couple over a turn N m; at deg                62.3127; 126.5
   state                                                       neither order fully balanced
 
@@ -137,7 +137,7 @@ A003-six cylinders
   secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.285542, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
-  largest exact force over a turn N; at deg                   0.285545; 90
+  largest exact force over a turn N; at deg                   0.285545; 30
   largest exact couple over a turn N m; at deg                0
   state                                                       primary and secondary fully balanced
 
@@ -164,7 +164,7 @@ F0 starter: m 2 kg, r 50 mm, l 200 mm, 10 rad/s
   exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           10, 2.54025, -0.0409811, 0.00074379, -1.33329e-05
   exact 2nd harmonic (full) against S                         2.5402504230697525 against 2.5
   odd harmonics 3, 5, 7 (trapezoid, N)                        -9.5e-16, -9.4e-16, -9.2e-16
-  largest |exact - (P cos + S cos 2)| N; at deg; % of P       0.0819889; 270; 0.819889
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       0.0819889; 90; 0.819889
   at 0 deg: exact; primary; secondary; P + S sum, N           12.5; 10; 2.5; 12.5
   at 0 deg: exact (full); short form misses, % of P           12.5; 0
   at 90 deg: exact; primary; secondary; P + S sum, N          -2.58199; 6.12323e-16; -2.5; -2.5
@@ -316,7 +316,7 @@ P004: cranks 0, 120, 240 deg, pitch 150 mm, 1.0 kg, r 40, l 160 mm, 2000 rev/min
   secondary couple amplitude N m (full; 6 s.f.)               113.96437515528106; 113.964
   exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.391516, 0
   exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         455.858, 115.799, 1.86815, 0, 0.000607791
-  largest exact force over a turn N; at deg                   0.391518; 90
+  largest exact force over a turn N; at deg                   0.391518; 30
   largest exact couple over a turn N m; at deg                501.251; 128.4
   state                                                       neither order fully balanced
 

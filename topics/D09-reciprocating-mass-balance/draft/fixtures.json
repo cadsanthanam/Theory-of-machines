@@ -1277,8 +1277,8 @@
         "primaryAmplitude": 960.0,
         "secondaryAmplitude": 768.0,
         "exactSecondHarmonic": 952.4402294822064,
-        "shortFormLargestError": 512.0,
-        "shortFormLargestErrorPercentOfP": 53.333333333333336,
+        "shortFormLargestError": 512.0000000000002,
+        "shortFormLargestErrorPercentOfP": 53.33333333333336,
         "diagnostics": [
           "d09.short-form-poor"
         ]
