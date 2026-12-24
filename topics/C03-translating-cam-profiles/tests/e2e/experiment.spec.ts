@@ -123,7 +123,7 @@ test('C03 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
     await page.setViewportSize({ width, height: 720 });
     await page.goto('about:blank'); // a fresh page for each width
     await open(page);
-    await activity(page, 2);
+    await activity(page, width === 320 ? 3 : 2); // the pressure plot on the narrowest screen, the construction on the other
     await more(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);

@@ -82,7 +82,7 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
 export function scaleBar(box: Box, u: number) {
   const x = box.x0 + 4 * u, y = -(box.y0 + 8 * u);
   return <g data-scale="true"><line x1={x} x2={x + 20} y1={y} y2={y} stroke="var(--ground)" strokeWidth={2 * u} />
-    <text x={x + 10} y={y - 4 * u} fontSize={11 * u} textAnchor="middle" data-label="scale">20 mm</text></g>;
+    <text x={x + Math.max(10, 18 * u)} y={y - 4 * u} fontSize={11 * u} textAnchor="middle" data-label="scale">20 mm</text></g>;
 }
 export function CamDrawing({ testId, box, label, children, onPointer }: { testId?: string; box: Box; label: string; children: (u: number) => ReactNode; onPointer?: React.SVGProps<SVGSVGElement> }) {
   const { svg, u } = useStageScale(box.w);

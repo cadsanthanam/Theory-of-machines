@@ -147,8 +147,9 @@ export function TryProfile() {
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {key === 'profile' && flat ? <Choice name="c03-flat-base" legend="Base circle for the flat face" options={FLAT_BASES.map((v) => [String(v), `${v} mm`] as const)} value={String(s.baseMm)} onPick={(v) => apply({ ...s, baseMm: Number(v) })} /> : null}
       {key === 'angle' && more ? <LinePlot testId="c03-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
-        y={{ name: 'Pressure angle (push leans left above 0, right below)', unit: 'degrees', min: -range, max: range }} series={[{ name: 'Pressure angle', points: pressure }]}
+        y={{ name: 'Pressure angle', unit: 'degrees', min: -range, max: range }} series={[{ name: 'Pressure angle', points: pressure }]}
         lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary="The pressure angle against the cam angle." /> : null}
+      {key === 'angle' && more ? <p className="vel-note">Above 0 the push leans left; below 0 it leans right.</p> : null}
       <p>The path of the trace point is the pitch curve. In line it is prime radius plus displacement from the centre; the pressure angle is given by tan φ = (s′ − e)/(d + s), where d is the start height.</p>
       {key === 'profile' && more ? <Construct key={`${s.baseMm}-${s.offsetMm}-${s.liftMm}-${s.riseDeg}-${s.returnDeg}`} s={s} /> : null}
       {more ? <PlotTable testId="c03-table" caption="At every 30 degrees" columns={['Cam angle', 's (mm)', 'Trace point from centre (mm)', 'Pressure angle (°)', 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
