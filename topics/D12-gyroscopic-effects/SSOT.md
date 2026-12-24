@@ -570,6 +570,7 @@ Topic-level findings (not about the plan):
 | 5.5-F22 | Wave 1 (model). 2.9 gives three reasons for a zero couple but no order when two hold at once (no spin and no turn; no spin while rolling) | The model takes the order of the 2.9 table: not spinning, then not turned, then turning about itself. No fixture or equation changed |
 | 5.5-F23 | Wave 1 (model). 2.11 makes the export grid one turn round the stand, but inside the 2.4 ranges a heavy, fast wheel on a short arm takes longer than the 60 s of the time axis, where a query is `unsupported` | The grid then runs over 0 to 60 s in the same 72 intervals. No lesson case is affected (the longest turn is 8.05 s) |
 | 5.5-F24 | Wave 1 (model). `draft/fixtures.json` writes the inputs with short names (`m`, `k`, `omega`, `sense`, `Omega`, `axis`, `span`, `d`), not with the keys of 2.3 and 2.4. F29 checks the reference alone and has no model input or output | The model uses the keys of 2.3 to 2.5 and the model test maps the names. Wave 2 should keep the keys when it cuts `tests/reference.json` |
+| 5.5-F25 | Wave 1 (manifest). 4.1 and YD-5 give `2d-primary`, but the catalogue generator then requires a 3D loader (`load3D`), and wave 1 builds no view. The 3D view is neither built nor approved | `topic.ts` says `2d-only` for now. Set `2d-primary` and add the loader only when a 3D view is approved and built. Nothing an objective or assessment uses depends on it (4.1) |
 
 ## 6. Implementation and readiness
 
