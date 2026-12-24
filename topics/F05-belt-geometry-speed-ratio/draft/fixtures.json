@@ -1,0 +1,4862 @@
+{
+  "topicId": "F05",
+  "ssotRevision": "0.3",
+  "generatedBy": "reference/make_fixtures.py",
+  "referenceOutput": "reference/f05_reference_output.txt",
+  "status": "draft; T0 BLOCKED; not approved",
+  "conventions": {
+    "inputs": "SI; the keys of SSOT 2.2 (F05-F33 uses the keys of the geometry entry of SSOT 2.7, without thickness, slip or speed)",
+    "frame": "F-xy-ccw-v1: driver centre (0, 0), driven centre (C, 0), anticlockwise positive",
+    "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of distances along the belt in m, and a queried output carries atLengthM",
+    "expected": "the outputs listed are checked; an item with a status is not valid and has a code; an empty list checks the status only",
+    "source": "f05:Ln is line n of the reference output, where the value's %.15g string is printed (rad or degrees for an angle, mm for a short-formula difference)"
+  },
+  "tolerance": {
+    "rtol": 1e-09,
+    "atol": {
+      "rad": 1e-12,
+      "m": 1e-12,
+      "1": 1e-12,
+      "rad/s": "1e-9 * |driverSpeedRadPerS|",
+      "m/s": 1e-09,
+      "s": 1e-12
+    },
+    "exact": "pieces, senses, pulleys, diagnostics, statuses and codes"
+  },
+  "fixtures": [
+    {
+      "id": "F05-F0",
+      "purpose": "Starter hand-check: equal pulleys, open",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.2,
+        "given": "centre-distance",
+        "centreDistanceM": 0.5,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 62.83185307179586
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.0,
+          "unit": "rad",
+          "source": "f05:L200"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.141592653589793,
+          "unit": "rad",
+          "source": "f05:L201"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.141592653589793,
+          "unit": "rad",
+          "source": "f05:L201"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.141592653589793,
+          "unit": "rad",
+          "source": "f05:L201"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.5,
+          "unit": "m",
+          "source": "f05:L202"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.3141592653589793,
+          "unit": "m",
+          "source": "f05:L202"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.3141592653589793,
+          "unit": "m",
+          "source": "f05:L202"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 1.6283185307179586,
+          "unit": "m",
+          "source": "f05:L203"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.5,
+          "unit": "m",
+          "source": "f05:L199"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 1.6283185307179586,
+          "unit": "m",
+          "source": "f05:L203"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0,
+          "unit": "m",
+          "source": "f05:L203"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 1.6283185307179586,
+          "unit": "m",
+          "source": "f05:L203"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": 1.0,
+          "unit": "1",
+          "source": "f05:L205"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": 1.0,
+          "unit": "1",
+          "source": "f05:L205"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": 1.0,
+          "unit": "1",
+          "source": "f05:L205"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 1.0,
+          "unit": "1",
+          "source": "f05:L205"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 62.83185307179586,
+          "unit": "rad/s",
+          "source": "f05:L486"
+        },
+        {
+          "output": "drivenSense",
+          "value": "same",
+          "source": "f05:L207"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 6.283185307179586,
+          "unit": "m/s",
+          "source": "f05:L486"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 6.283185307179586,
+          "unit": "m/s",
+          "source": "f05:L486"
+        },
+        {
+          "output": "diagnostics",
+          "value": [
+            "f05.equal-pulleys"
+          ],
+          "source": "rule (SSOT 2.5, 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "starter"
+    },
+    {
+      "id": "F05-F1",
+      "purpose": "Ordinary nominal case, open (the preset)",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.1253278311680654,
+          "unit": "rad",
+          "source": "f05:L7"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L8"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.392248315925924,
+          "unit": "rad",
+          "source": "f05:L8"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L8"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.1905880899790657,
+          "unit": "m",
+          "source": "f05:L9"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.28909369912536625,
+          "unit": "m",
+          "source": "f05:L9"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.848062078981481,
+          "unit": "m",
+          "source": "f05:L9"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.518331958064979,
+          "unit": "m",
+          "source": "f05:L10"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.2,
+          "unit": "m",
+          "source": "f05:L6"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.5183074287564273,
+          "unit": "m",
+          "source": "f05:L10"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 2.4529308551457518e-05,
+          "unit": "m",
+          "source": "f05:L10"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.5340399213329277,
+          "unit": "m",
+          "source": "f05:L11"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": 0.4,
+          "unit": "1",
+          "source": "f05:L13"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": 0.40594059405940597,
+          "unit": "1",
+          "source": "f05:L13"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": 0.388,
+          "unit": "1",
+          "source": "f05:L13"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 0.3937623762376238,
+          "unit": "1",
+          "source": "f05:L13"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 37.11122965344536,
+          "unit": "rad/s",
+          "source": "f05:L482"
+        },
+        {
+          "output": "drivenSense",
+          "value": "same",
+          "source": "f05:L15"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 9.42477796076938,
+          "unit": "m/s",
+          "source": "f05:L482"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 9.660397409788613,
+          "unit": "m/s",
+          "source": "f05:L482"
+        },
+        {
+          "output": "tangentPoints",
+          "value": [
+            [
+              1.16875,
+              0.24803918541230538
+            ],
+            [
+              -0.012499999999999999,
+              0.09921567416492216
+            ],
+            [
+              -0.012499999999999999,
+              -0.09921567416492216
+            ],
+            [
+              1.16875,
+              -0.24803918541230538
+            ]
+          ],
+          "unit": "m",
+          "source": "f05:L437"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset open"
+    },
+    {
+      "id": "F05-F2",
+      "purpose": "Crossed nominal case",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.29596880335893133,
+          "unit": "rad",
+          "source": "f05:L17"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.733530260307656,
+          "unit": "rad",
+          "source": "f05:L18"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.733530260307656,
+          "unit": "rad",
+          "source": "f05:L18"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.733530260307656,
+          "unit": "rad",
+          "source": "f05:L18"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.1478240283248997,
+          "unit": "m",
+          "source": "f05:L19"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.3733530260307656,
+          "unit": "m",
+          "source": "f05:L19"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.933382565076914,
+          "unit": "m",
+          "source": "f05:L19"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.602383647757479,
+          "unit": "m",
+          "source": "f05:L20"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.2,
+          "unit": "m",
+          "source": "f05:L16"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.601640762089761,
+          "unit": "m",
+          "source": "f05:L20"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.000742885667718074,
+          "unit": "m",
+          "source": "f05:L20"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.621073089088669,
+          "unit": "m",
+          "source": "f05:L21"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": -0.4,
+          "unit": "1",
+          "source": "f05:L23"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": -0.40594059405940597,
+          "unit": "1",
+          "source": "f05:L23"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": -0.388,
+          "unit": "1",
+          "source": "f05:L23"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": -0.3937623762376238,
+          "unit": "1",
+          "source": "f05:L23"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": -37.11122965344536,
+          "unit": "rad/s",
+          "source": "f05:L483"
+        },
+        {
+          "output": "drivenSense",
+          "value": "opposite",
+          "source": "f05:L25"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 9.42477796076938,
+          "unit": "m/s",
+          "source": "f05:L483"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 9.660397409788613,
+          "unit": "m/s",
+          "source": "f05:L483"
+        },
+        {
+          "output": "tangentPoints",
+          "value": [
+            [
+              1.1270833333333332,
+              -0.23913000590102076
+            ],
+            [
+              0.029166666666666664,
+              0.09565200236040831
+            ],
+            [
+              0.029166666666666664,
+              -0.09565200236040831
+            ],
+            [
+              1.1270833333333332,
+              0.23913000590102076
+            ]
+          ],
+          "unit": "m",
+          "source": "f05:L438"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset crossed",
+      "properties": [
+        {
+          "property": "crossed minus open length, m",
+          "value": 0.0840516896925001,
+          "source": "f05:L26"
+        }
+      ]
+    },
+    {
+      "id": "F05-F3",
+      "purpose": "Activity A003: centre distance steps",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.9,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.16744807921968932,
+          "unit": "rad",
+          "source": "f05:L42"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.8066964951504145,
+          "unit": "rad",
+          "source": "f05:L43"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.4764888120291717,
+          "unit": "rad",
+          "source": "f05:L43"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.8066964951504145,
+          "unit": "rad",
+          "source": "f05:L43"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.8874119674649424,
+          "unit": "m",
+          "source": "f05:L44"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.2806696495150415,
+          "unit": "m",
+          "source": "f05:L44"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.8691222030072929,
+          "unit": "m",
+          "source": "f05:L44"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.9246157874522196,
+          "unit": "m",
+          "source": "f05:L45"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.9,
+          "unit": "m",
+          "source": "f05:L41"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.9245574287564273,
+          "unit": "m",
+          "source": "f05:L45"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 5.835869579229325e-05,
+          "unit": "m",
+          "source": "f05:L45"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "centres 0.9 m",
+      "variants": [
+        {
+          "label": "centres 0.6 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.6,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.25268025514207865,
+              "unit": "rad",
+              "source": "f05:L47"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.636232143305636,
+              "unit": "rad",
+              "source": "f05:L48"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.6469531638739503,
+              "unit": "rad",
+              "source": "f05:L48"
+            },
+            {
+              "output": "wrapSmallerRad",
+              "value": 2.636232143305636,
+              "unit": "rad",
+              "source": "f05:L48"
+            },
+            {
+              "output": "smallerWrapPulley",
+              "value": "driver",
+              "source": "rule (SSOT 2.5)"
+            },
+            {
+              "output": "spanLengthM",
+              "value": 0.5809475019311126,
+              "unit": "m",
+              "source": "f05:L49"
+            },
+            {
+              "output": "arcDriverM",
+              "value": 0.2636232143305636,
+              "unit": "m",
+              "source": "f05:L49"
+            },
+            {
+              "output": "arcDrivenM",
+              "value": 0.9117382909684876,
+              "unit": "m",
+              "source": "f05:L49"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 2.3372565091612763,
+              "unit": "m",
+              "source": "f05:L50"
+            },
+            {
+              "output": "centreDistanceM",
+              "value": 0.6,
+              "unit": "m",
+              "source": "f05:L46"
+            },
+            {
+              "output": "shortFormulaLengthM",
+              "value": 2.337057428756428,
+              "unit": "m",
+              "source": "f05:L50"
+            },
+            {
+              "output": "shortFormulaShortfallM",
+              "value": 0.00019908040484839518,
+              "unit": "m",
+              "source": "f05:L50"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "centres 0.4 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.4,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.384396774495639,
+              "unit": "rad",
+              "source": "f05:L52"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.3727991045985153,
+              "unit": "rad",
+              "source": "f05:L53"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.910386202581071,
+              "unit": "rad",
+              "source": "f05:L53"
+            },
+            {
+              "output": "wrapSmallerRad",
+              "value": 2.3727991045985153,
+              "unit": "rad",
+              "source": "f05:L53"
+            },
+            {
+              "output": "smallerWrapPulley",
+              "value": "driver",
+              "source": "rule (SSOT 2.5)"
+            },
+            {
+              "output": "spanLengthM",
+              "value": 0.37080992435478316,
+              "unit": "m",
+              "source": "f05:L54"
+            },
+            {
+              "output": "arcDriverM",
+              "value": 0.23727991045985153,
+              "unit": "m",
+              "source": "f05:L54"
+            },
+            {
+              "output": "arcDrivenM",
+              "value": 0.9775965506452677,
+              "unit": "m",
+              "source": "f05:L54"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 1.9564963098146855,
+              "unit": "m",
+              "source": "f05:L55"
+            },
+            {
+              "output": "centreDistanceM",
+              "value": 0.4,
+              "unit": "m",
+              "source": "f05:L51"
+            },
+            {
+              "output": "shortFormulaLengthM",
+              "value": 1.9558074287564275,
+              "unit": "m",
+              "source": "f05:L55"
+            },
+            {
+              "output": "shortFormulaShortfallM",
+              "value": 0.0006888810582579286,
+              "unit": "m",
+              "source": "f05:L55"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "centres 0.36 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.36,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.4297754313045277,
+              "unit": "rad",
+              "source": "f05:L57"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.282041790980738,
+              "unit": "rad",
+              "source": "f05:L58"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 4.001143516198849,
+              "unit": "rad",
+              "source": "f05:L58"
+            },
+            {
+              "output": "wrapSmallerRad",
+              "value": 2.282041790980738,
+              "unit": "rad",
+              "source": "f05:L58"
+            },
+            {
+              "output": "smallerWrapPulley",
+              "value": "driver",
+              "source": "rule (SSOT 2.5)"
+            },
+            {
+              "output": "spanLengthM",
+              "value": 0.3272613634390714,
+              "unit": "m",
+              "source": "f05:L59"
+            },
+            {
+              "output": "arcDriverM",
+              "value": 0.22820417909807378,
+              "unit": "m",
+              "source": "f05:L59"
+            },
+            {
+              "output": "arcDrivenM",
+              "value": 1.0002858790497122,
+              "unit": "m",
+              "source": "f05:L59"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 1.8830127850259286,
+              "unit": "m",
+              "source": "f05:L60"
+            },
+            {
+              "output": "centreDistanceM",
+              "value": 0.36,
+              "unit": "m",
+              "source": "f05:L56"
+            },
+            {
+              "output": "shortFormulaLengthM",
+              "value": 1.8820574287564276,
+              "unit": "m",
+              "source": "f05:L60"
+            },
+            {
+              "output": "shortFormulaShortfallM",
+              "value": 0.0009553562695010509,
+              "unit": "m",
+              "source": "f05:L60"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F4",
+      "purpose": "Touching boundary and beyond",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.35,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": [
+        0.0
+      ],
+      "expected": [
+        {
+          "output": "piece",
+          "status": "unsupported",
+          "code": "f05.no-belt",
+          "source": "rule (SSOT 2.8)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f05.pulleys-overlap",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "centres 0.35 m",
+      "variants": [
+        {
+          "label": "centres 0.34 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.34,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": [
+            0.0
+          ],
+          "expected": [
+            {
+              "output": "piece",
+              "status": "unsupported",
+              "code": "f05.no-belt",
+              "source": "rule (SSOT 2.8)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f05.pulleys-overlap",
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "open, centres 0.1 m, inside R - r",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.1,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": [
+            0.0
+          ],
+          "expected": [
+            {
+              "output": "piece",
+              "status": "unsupported",
+              "code": "f05.no-belt",
+              "source": "rule (SSOT 2.8)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f05.pulleys-overlap",
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F5",
+      "purpose": "Short formula far off at close centres",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.4,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 1.0654358165107392,
+          "unit": "rad",
+          "source": "f05:L64"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 5.272464286611271,
+          "unit": "rad",
+          "source": "f05:L65"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 5.272464286611271,
+          "unit": "rad",
+          "source": "f05:L65"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 5.272464286611271,
+          "unit": "rad",
+          "source": "f05:L65"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.1936491673103709,
+          "unit": "m",
+          "source": "f05:L66"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.5272464286611271,
+          "unit": "m",
+          "source": "f05:L66"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.3181160716528177,
+          "unit": "m",
+          "source": "f05:L66"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.2326608349346864,
+          "unit": "m",
+          "source": "f05:L67"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.4,
+          "unit": "m",
+          "source": "f05:L63"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.2058074287564278,
+          "unit": "m",
+          "source": "f05:L67"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0268534061782586,
+          "unit": "m",
+          "source": "f05:L67"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "crossed at 0.4 m"
+    },
+    {
+      "id": "F05-F6",
+      "purpose": "A003 More: fit a 3.000 m belt",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "belt-length",
+        "beltLengthM": 3.0,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centreDistanceM",
+          "value": 0.9382045566676969,
+          "unit": "m",
+          "source": "f05:L71"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.0,
+          "unit": "m",
+          "source": "f05:L69"
+        },
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.16056893196827132,
+          "unit": "rad",
+          "source": "f05:L74"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.8204547896532506,
+          "unit": "rad",
+          "source": "f05:L74"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.4627305175263356,
+          "unit": "rad",
+          "source": "f05:L74"
+        },
+        {
+          "output": "shortFormulaCentreDistanceM",
+          "value": 0.9382306304082544,
+          "unit": "m",
+          "source": "f05:L72"
+        },
+        {
+          "output": "shortFormulaCentreExcessM",
+          "value": 2.6073740557519542e-05,
+          "unit": "m",
+          "source": "f05:L72"
+        },
+        {
+          "output": "shortestBeltM",
+          "value": 1.864886274012195,
+          "unit": "m",
+          "source": "f05:L70"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "belt 3 m"
+    },
+    {
+      "id": "F05-F7",
+      "purpose": "Practice open case P003",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.15,
+        "drivenDiameterM": 0.45,
+        "given": "centre-distance",
+        "centreDistanceM": 0.9,
+        "beltThicknessM": 0.006,
+        "slip": 0.02,
+        "driverSpeedRadPerS": 150.79644737231007
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.16744807921968935,
+          "unit": "rad",
+          "source": "f05:L80"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.8066964951504145,
+          "unit": "rad",
+          "source": "f05:L81"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.4764888120291717,
+          "unit": "rad",
+          "source": "f05:L81"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.8066964951504145,
+          "unit": "rad",
+          "source": "f05:L81"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.8874119674649424,
+          "unit": "m",
+          "source": "f05:L82"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.21050223713628108,
+          "unit": "m",
+          "source": "f05:L82"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.7822099827065636,
+          "unit": "m",
+          "source": "f05:L82"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.76753615477273,
+          "unit": "m",
+          "source": "f05:L83"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.9,
+          "unit": "m",
+          "source": "f05:L79"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.7674777960769377,
+          "unit": "m",
+          "source": "f05:L83"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 5.835869579229325e-05,
+          "unit": "m",
+          "source": "f05:L83"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 2.7863857106942684,
+          "unit": "m",
+          "source": "f05:L84"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": 0.3333333333333333,
+          "unit": "1",
+          "source": "f05:L86"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": 0.34210526315789475,
+          "unit": "1",
+          "source": "f05:L86"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": 0.32666666666666666,
+          "unit": "1",
+          "source": "f05:L86"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 0.3352631578947368,
+          "unit": "1",
+          "source": "f05:L86"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 50.55649314534816,
+          "unit": "rad/s",
+          "source": "f05:L484"
+        },
+        {
+          "output": "drivenSense",
+          "value": "same",
+          "source": "f05:L88"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 11.309733552923255,
+          "unit": "m/s",
+          "source": "f05:L484"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 11.762122895040186,
+          "unit": "m/s",
+          "source": "f05:L484"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P003"
+    },
+    {
+      "id": "F05-F8",
+      "purpose": "Practice crossed case P004, and the open belt beside it",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.3,
+        "drivenDiameterM": 0.6,
+        "given": "centre-distance",
+        "centreDistanceM": 1.5,
+        "beltThicknessM": 0.008,
+        "slip": 0.04,
+        "driverSpeedRadPerS": 25.132741228718345
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.3046926540153975,
+          "unit": "rad",
+          "source": "f05:L91"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.7509779616205883,
+          "unit": "rad",
+          "source": "f05:L92"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.7509779616205883,
+          "unit": "rad",
+          "source": "f05:L92"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.7509779616205883,
+          "unit": "rad",
+          "source": "f05:L92"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.4309088021254186,
+          "unit": "m",
+          "source": "f05:L93"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.5626466942430882,
+          "unit": "m",
+          "source": "f05:L93"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.1252933884861764,
+          "unit": "m",
+          "source": "f05:L93"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 4.549757686980102,
+          "unit": "m",
+          "source": "f05:L94"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.5,
+          "unit": "m",
+          "source": "f05:L90"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 4.548716694115407,
+          "unit": "m",
+          "source": "f05:L94"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0010409928646950561,
+          "unit": "m",
+          "source": "f05:L94"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 4.579810263857791,
+          "unit": "m",
+          "source": "f05:L95"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": -0.5,
+          "unit": "1",
+          "source": "f05:L97"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": -0.506578947368421,
+          "unit": "1",
+          "source": "f05:L97"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": -0.48,
+          "unit": "1",
+          "source": "f05:L97"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": -0.48631578947368415,
+          "unit": "1",
+          "source": "f05:L97"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": -12.222448892281973,
+          "unit": "rad/s",
+          "source": "f05:L485"
+        },
+        {
+          "output": "drivenSense",
+          "value": "opposite",
+          "source": "f05:L99"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 3.7699111843077517,
+          "unit": "m/s",
+          "source": "f05:L485"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 3.870442149222625,
+          "unit": "m/s",
+          "source": "f05:L485"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004 crossed",
+      "variants": [
+        {
+          "label": "P004 open",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.3,
+            "drivenDiameterM": 0.6,
+            "given": "centre-distance",
+            "centreDistanceM": 1.5,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 25.132741228718345
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.10016742116155979,
+              "unit": "rad",
+              "source": "f05:L101"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.9412578112666736,
+              "unit": "rad",
+              "source": "f05:L102"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.3419274959129126,
+              "unit": "rad",
+              "source": "f05:L102"
+            },
+            {
+              "output": "wrapSmallerRad",
+              "value": 2.9412578112666736,
+              "unit": "rad",
+              "source": "f05:L102"
+            },
+            {
+              "output": "smallerWrapPulley",
+              "value": "driver",
+              "source": "rule (SSOT 2.5)"
+            },
+            {
+              "output": "spanLengthM",
+              "value": 1.49248115565993,
+              "unit": "m",
+              "source": "f05:L103"
+            },
+            {
+              "output": "arcDriverM",
+              "value": 0.44118867169000103,
+              "unit": "m",
+              "source": "f05:L103"
+            },
+            {
+              "output": "arcDrivenM",
+              "value": 1.0025782487738737,
+              "unit": "m",
+              "source": "f05:L103"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 4.428729231783735,
+              "unit": "m",
+              "source": "f05:L104"
+            },
+            {
+              "output": "centreDistanceM",
+              "value": 1.5,
+              "unit": "m",
+              "source": "f05:L100"
+            },
+            {
+              "output": "shortFormulaLengthM",
+              "value": 4.428716694115407,
+              "unit": "m",
+              "source": "f05:L104"
+            },
+            {
+              "output": "shortFormulaShortfallM",
+              "value": 1.2537668328427287e-05,
+              "unit": "m",
+              "source": "f05:L104"
+            },
+            {
+              "output": "centreLineLengthM",
+              "value": 4.428729231783735,
+              "unit": "m",
+              "source": "f05:L104"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F9",
+      "purpose": "Worked centre distance P005",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "belt-length",
+        "beltLengthM": 3.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centreDistanceM",
+          "value": 1.0393786063878023,
+          "unit": "m",
+          "source": "f05:L108"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.2,
+          "unit": "m",
+          "source": "f05:L106"
+        },
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.14482270980995493,
+          "unit": "rad",
+          "source": "f05:L111"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.8519472339698835,
+          "unit": "rad",
+          "source": "f05:L111"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.4312380732097028,
+          "unit": "rad",
+          "source": "f05:L111"
+        },
+        {
+          "output": "shortFormulaCentreDistanceM",
+          "value": 1.0393977097232057,
+          "unit": "m",
+          "source": "f05:L109"
+        },
+        {
+          "output": "shortFormulaCentreExcessM",
+          "value": 1.910333540333653e-05,
+          "unit": "m",
+          "source": "f05:L109"
+        },
+        {
+          "output": "shortestBeltM",
+          "value": 1.864886274012195,
+          "unit": "m",
+          "source": "f05:L107"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "open",
+      "variants": [
+        {
+          "label": "crossed",
+          "inputs": {
+            "drive": "crossed",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "belt-length",
+            "beltLengthM": 3.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centreDistanceM",
+              "value": 0.9875221572402162,
+              "unit": "m",
+              "source": "f05:L114"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 3.2,
+              "unit": "m",
+              "source": "f05:L112"
+            },
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.36229632654892774,
+              "unit": "rad",
+              "source": "f05:L117"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 3.8661853066876484,
+              "unit": "rad",
+              "source": "f05:L117"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.8661853066876484,
+              "unit": "rad",
+              "source": "f05:L117"
+            },
+            {
+              "output": "shortFormulaCentreDistanceM",
+              "value": 0.9882425756262296,
+              "unit": "m",
+              "source": "f05:L115"
+            },
+            {
+              "output": "shortFormulaCentreExcessM",
+              "value": 0.0007204183860134439,
+              "unit": "m",
+              "source": "f05:L115"
+            },
+            {
+              "output": "shortestBeltM",
+              "value": 2.199114857512855,
+              "unit": "m",
+              "source": "f05:L113"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F10",
+      "purpose": "Practice centre distance P006",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.25,
+        "drivenDiameterM": 0.35,
+        "given": "belt-length",
+        "beltLengthM": 3.0,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centreDistanceM",
+          "value": 0.9825980078386343,
+          "unit": "m",
+          "source": "f05:L121"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.0,
+          "unit": "m",
+          "source": "f05:L119"
+        },
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.31026716462748105,
+          "unit": "rad",
+          "source": "f05:L124"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.762126982844755,
+          "unit": "rad",
+          "source": "f05:L124"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.762126982844755,
+          "unit": "rad",
+          "source": "f05:L124"
+        },
+        {
+          "output": "shortFormulaCentreDistanceM",
+          "value": 0.9829820354291995,
+          "unit": "m",
+          "source": "f05:L122"
+        },
+        {
+          "output": "shortFormulaCentreExcessM",
+          "value": 0.00038402759056521685,
+          "unit": "m",
+          "source": "f05:L122"
+        },
+        {
+          "output": "shortestBeltM",
+          "value": 1.8849555921538759,
+          "unit": "m",
+          "source": "f05:L120"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P006"
+    },
+    {
+      "id": "F05-F11",
+      "purpose": "Assessment item P101",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.12,
+        "drivenDiameterM": 0.36,
+        "given": "centre-distance",
+        "centreDistanceM": 1.0,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 151.84364492350667
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.12028988239478806,
+          "unit": "rad",
+          "source": "f05:L128"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.901012888800217,
+          "unit": "rad",
+          "source": "f05:L129"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.382172418379369,
+          "unit": "rad",
+          "source": "f05:L129"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.901012888800217,
+          "unit": "rad",
+          "source": "f05:L129"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.9927738916792685,
+          "unit": "m",
+          "source": "f05:L130"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.174060773328013,
+          "unit": "m",
+          "source": "f05:L130"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.6087910353082864,
+          "unit": "m",
+          "source": "f05:L130"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.7683995919948363,
+          "unit": "m",
+          "source": "f05:L131"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.0,
+          "unit": "m",
+          "source": "f05:L127"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.7683822368615507,
+          "unit": "m",
+          "source": "f05:L131"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 1.7355133285601454e-05,
+          "unit": "m",
+          "source": "f05:L131"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 2.7683995919948363,
+          "unit": "m",
+          "source": "f05:L131"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": 0.3333333333333333,
+          "unit": "1",
+          "source": "f05:L133"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": 0.3333333333333333,
+          "unit": "1",
+          "source": "f05:L133"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": 0.3333333333333333,
+          "unit": "1",
+          "source": "f05:L133"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 0.3333333333333333,
+          "unit": "1",
+          "source": "f05:L133"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 50.614548307835555,
+          "unit": "rad/s",
+          "source": "f05:L489"
+        },
+        {
+          "output": "drivenSense",
+          "value": "same",
+          "source": "f05:L135"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 9.1106186954104,
+          "unit": "m/s",
+          "source": "f05:L489"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 9.1106186954104,
+          "unit": "m/s",
+          "source": "f05:L489"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P101"
+    },
+    {
+      "id": "F05-F12",
+      "purpose": "Assessment item P102",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.25,
+        "drivenDiameterM": 0.4,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.006,
+        "slip": 0.02,
+        "driverSpeedRadPerS": 62.83185307179586
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.2742586134886301,
+          "unit": "rad",
+          "source": "f05:L138"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.6901098805670536,
+          "unit": "rad",
+          "source": "f05:L139"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.6901098805670536,
+          "unit": "rad",
+          "source": "f05:L139"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.6901098805670536,
+          "unit": "rad",
+          "source": "f05:L139"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.155151505214792,
+          "unit": "m",
+          "source": "f05:L140"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.4612637350708817,
+          "unit": "m",
+          "source": "f05:L140"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.7380219761134108,
+          "unit": "m",
+          "source": "f05:L140"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.5095887216138766,
+          "unit": "m",
+          "source": "f05:L141"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.2,
+          "unit": "m",
+          "source": "f05:L137"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.509038445750016,
+          "unit": "m",
+          "source": "f05:L141"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0005502758638606942,
+          "unit": "m",
+          "source": "f05:L141"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.5317605609083307,
+          "unit": "m",
+          "source": "f05:L142"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": -0.625,
+          "unit": "1",
+          "source": "f05:L144"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": -0.6305418719211823,
+          "unit": "1",
+          "source": "f05:L144"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": -0.6125,
+          "unit": "1",
+          "source": "f05:L144"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": -0.6179310344827587,
+          "unit": "1",
+          "source": "f05:L144"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": -38.825751967123516,
+          "unit": "rad/s",
+          "source": "f05:L490"
+        },
+        {
+          "output": "drivenSense",
+          "value": "opposite",
+          "source": "f05:L146"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 7.853981633974483,
+          "unit": "m/s",
+          "source": "f05:L490"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 8.042477193189871,
+          "unit": "m/s",
+          "source": "f05:L490"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P102"
+    },
+    {
+      "id": "F05-F13",
+      "purpose": "Assessment item P103",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.18,
+        "drivenDiameterM": 0.54,
+        "given": "centre-distance",
+        "centreDistanceM": 1.0,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.18098645124654772,
+          "unit": "rad",
+          "source": "f05:L149"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.7796197510966976,
+          "unit": "rad",
+          "source": "f05:L150"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.5035655560828887,
+          "unit": "rad",
+          "source": "f05:L150"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.7796197510966976,
+          "unit": "rad",
+          "source": "f05:L150"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.983666610188635,
+          "unit": "m",
+          "source": "f05:L151"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.2501657775987028,
+          "unit": "m",
+          "source": "f05:L151"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.94596270014238,
+          "unit": "m",
+          "source": "f05:L151"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.1634616981183528,
+          "unit": "m",
+          "source": "f05:L152"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.0,
+          "unit": "m",
+          "source": "f05:L148"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.1633733552923253,
+          "unit": "m",
+          "source": "f05:L152"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 8.834282602743215e-05,
+          "unit": "m",
+          "source": "f05:L152"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.1634616981183528,
+          "unit": "m",
+          "source": "f05:L152"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P103"
+    },
+    {
+      "id": "F05-F14",
+      "purpose": "Assessment item P104",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.16,
+        "drivenDiameterM": 0.4,
+        "given": "centre-distance",
+        "centreDistanceM": 0.8,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.3575711036455103,
+          "unit": "rad",
+          "source": "f05:L155"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.8567348608808136,
+          "unit": "rad",
+          "source": "f05:L156"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.8567348608808136,
+          "unit": "rad",
+          "source": "f05:L156"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.8567348608808136,
+          "unit": "rad",
+          "source": "f05:L156"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.7493997598078078,
+          "unit": "m",
+          "source": "f05:L157"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.3085387888704651,
+          "unit": "m",
+          "source": "f05:L157"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.7713469721761628,
+          "unit": "m",
+          "source": "f05:L157"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.578685280662244,
+          "unit": "m",
+          "source": "f05:L158"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.8,
+          "unit": "m",
+          "source": "f05:L154"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.577645943005142,
+          "unit": "m",
+          "source": "f05:L158"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0010393376571018464,
+          "unit": "m",
+          "source": "f05:L158"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 2.578685280662244,
+          "unit": "m",
+          "source": "f05:L158"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P104"
+    },
+    {
+      "id": "F05-F15",
+      "purpose": "Assessment item P105",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.24,
+        "drivenDiameterM": 0.6,
+        "given": "centre-distance",
+        "centreDistanceM": 1.5,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.12028988239478806,
+          "unit": "rad",
+          "source": "f05:L161"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.901012888800217,
+          "unit": "rad",
+          "source": "f05:L162"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.382172418379369,
+          "unit": "rad",
+          "source": "f05:L162"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.901012888800217,
+          "unit": "rad",
+          "source": "f05:L162"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.4891608375189027,
+          "unit": "m",
+          "source": "f05:L163"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.348121546656026,
+          "unit": "m",
+          "source": "f05:L163"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.0146517255138108,
+          "unit": "m",
+          "source": "f05:L163"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 4.341094947207642,
+          "unit": "m",
+          "source": "f05:L164"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.5,
+          "unit": "m",
+          "source": "f05:L160"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 4.341068914507713,
+          "unit": "m",
+          "source": "f05:L164"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 2.6032699929068315e-05,
+          "unit": "m",
+          "source": "f05:L164"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 4.341094947207642,
+          "unit": "m",
+          "source": "f05:L164"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P105"
+    },
+    {
+      "id": "F05-F16",
+      "purpose": "Assessment item P106",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.3,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.5,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.9272952180016123,
+          "unit": "rad",
+          "source": "f05:L167"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 4.996183089593018,
+          "unit": "rad",
+          "source": "f05:L168"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 4.996183089593018,
+          "unit": "rad",
+          "source": "f05:L168"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 4.996183089593018,
+          "unit": "rad",
+          "source": "f05:L168"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.3,
+          "unit": "m",
+          "source": "f05:L169"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.7494274634389526,
+          "unit": "m",
+          "source": "f05:L169"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.2490457723982544,
+          "unit": "m",
+          "source": "f05:L169"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.5984732358372074,
+          "unit": "m",
+          "source": "f05:L170"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.5,
+          "unit": "m",
+          "source": "f05:L166"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.5766370614359175,
+          "unit": "m",
+          "source": "f05:L170"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.02183617440128982,
+          "unit": "m",
+          "source": "f05:L170"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 2.5984732358372074,
+          "unit": "m",
+          "source": "f05:L170"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P106"
+    },
+    {
+      "id": "F05-F17",
+      "purpose": "Assessment item P107",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.4,
+        "given": "belt-length",
+        "beltLengthM": 3.0,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "centreDistanceM",
+          "value": 1.0238737944900835,
+          "unit": "m",
+          "source": "f05:L179"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.0,
+          "unit": "m",
+          "source": "f05:L177"
+        },
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.0978242355676588,
+          "unit": "rad",
+          "source": "f05:L182"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.9459441824544754,
+          "unit": "rad",
+          "source": "f05:L182"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.337241124725111,
+          "unit": "rad",
+          "source": "f05:L182"
+        },
+        {
+          "output": "shortFormulaCentreDistanceM",
+          "value": 1.0238777062498365,
+          "unit": "m",
+          "source": "f05:L180"
+        },
+        {
+          "output": "shortFormulaCentreExcessM",
+          "value": 3.911759753005839e-06,
+          "unit": "m",
+          "source": "f05:L180"
+        },
+        {
+          "output": "shortestBeltM",
+          "value": 1.5761306029170006,
+          "unit": "m",
+          "source": "f05:L178"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P107"
+    },
+    {
+      "id": "F05-F18",
+      "purpose": "Assessment item P108: too short, then a fit",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.3,
+        "given": "belt-length",
+        "beltLengthM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "shortestBeltM",
+          "value": 1.5707963267948966,
+          "unit": "m",
+          "source": "f05:L185"
+        }
+      ],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f05.belt-too-short",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "belt 1.2 m",
+      "variants": [
+        {
+          "label": "belt 2.4 m",
+          "inputs": {
+            "drive": "crossed",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.3,
+            "given": "belt-length",
+            "beltLengthM": 2.4,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centreDistanceM",
+              "value": 0.7661378351668953,
+              "unit": "m",
+              "source": "f05:L189"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 2.4,
+              "unit": "m",
+              "source": "f05:L187"
+            },
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.3323994134064765,
+              "unit": "rad",
+              "source": "f05:L192"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 3.806391480402746,
+              "unit": "rad",
+              "source": "f05:L192"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.806391480402746,
+              "unit": "rad",
+              "source": "f05:L192"
+            },
+            {
+              "output": "shortFormulaCentreDistanceM",
+              "value": 0.7665329376096024,
+              "unit": "m",
+              "source": "f05:L190"
+            },
+            {
+              "output": "shortFormulaCentreExcessM",
+              "value": 0.00039510244270712924,
+              "unit": "m",
+              "source": "f05:L190"
+            },
+            {
+              "output": "shortestBeltM",
+              "value": 1.5707963267948966,
+              "unit": "m",
+              "source": "f05:L188"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F19",
+      "purpose": "The short formula would give a false answer",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.3,
+        "given": "belt-length",
+        "beltLengthM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "shortestBeltM",
+          "value": 1.2954319040331168,
+          "unit": "m",
+          "source": "f05:L194"
+        }
+      ],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f05.belt-too-short",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "open 1.2 m belt"
+    },
+    {
+      "id": "F05-F20",
+      "purpose": "Equal pulleys, crossed",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.2,
+        "given": "centre-distance",
+        "centreDistanceM": 0.5,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 62.83185307179586
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.41151684606748806,
+          "unit": "rad",
+          "source": "f05:L211"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.9646263457247692,
+          "unit": "rad",
+          "source": "f05:L212"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.9646263457247692,
+          "unit": "rad",
+          "source": "f05:L212"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 3.9646263457247692,
+          "unit": "rad",
+          "source": "f05:L212"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.458257569495584,
+          "unit": "m",
+          "source": "f05:L213"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.39646263457247694,
+          "unit": "m",
+          "source": "f05:L213"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.39646263457247694,
+          "unit": "m",
+          "source": "f05:L213"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 1.7094404081361219,
+          "unit": "m",
+          "source": "f05:L214"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.5,
+          "unit": "m",
+          "source": "f05:L210"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 1.7083185307179587,
+          "unit": "m",
+          "source": "f05:L214"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0011218774181631641,
+          "unit": "m",
+          "source": "f05:L214"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 1.7094404081361219,
+          "unit": "m",
+          "source": "f05:L214"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": -1.0,
+          "unit": "1",
+          "source": "f05:L216"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": -1.0,
+          "unit": "1",
+          "source": "f05:L216"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": -1.0,
+          "unit": "1",
+          "source": "f05:L216"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": -1.0,
+          "unit": "1",
+          "source": "f05:L216"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": -62.83185307179586,
+          "unit": "rad/s",
+          "source": "f05:L487"
+        },
+        {
+          "output": "drivenSense",
+          "value": "opposite",
+          "source": "f05:L218"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 6.283185307179586,
+          "unit": "m/s",
+          "source": "f05:L487"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 6.283185307179586,
+          "unit": "m/s",
+          "source": "f05:L487"
+        },
+        {
+          "output": "diagnostics",
+          "value": [
+            "f05.equal-pulleys"
+          ],
+          "source": "rule (SSOT 2.5, 2.6)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "equal crossed"
+    },
+    {
+      "id": "F05-F21",
+      "purpose": "Speed-up drive: the driver is the large pulley",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.5,
+        "drivenDiameterM": 0.2,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 37.69911184307752
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.1253278311680654,
+          "unit": "rad",
+          "source": "f05:L220"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 3.392248315925924,
+          "unit": "rad",
+          "source": "f05:L221"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L221"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L221"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driven",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.1905880899790657,
+          "unit": "m",
+          "source": "f05:L222"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.848062078981481,
+          "unit": "m",
+          "source": "f05:L222"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.28909369912536625,
+          "unit": "m",
+          "source": "f05:L222"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.518331958064979,
+          "unit": "m",
+          "source": "f05:L223"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.2,
+          "unit": "m",
+          "source": "f05:L219"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.5183074287564273,
+          "unit": "m",
+          "source": "f05:L223"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 2.4529308551457518e-05,
+          "unit": "m",
+          "source": "f05:L223"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.518331958064979,
+          "unit": "m",
+          "source": "f05:L223"
+        },
+        {
+          "output": "velocityRatio.thinNoSlip",
+          "value": 2.5,
+          "unit": "1",
+          "source": "f05:L225"
+        },
+        {
+          "output": "velocityRatio.withThickness",
+          "value": 2.5,
+          "unit": "1",
+          "source": "f05:L225"
+        },
+        {
+          "output": "velocityRatio.withSlip",
+          "value": 2.5,
+          "unit": "1",
+          "source": "f05:L225"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 2.5,
+          "unit": "1",
+          "source": "f05:L225"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 94.24777960769379,
+          "unit": "rad/s",
+          "source": "f05:L488"
+        },
+        {
+          "output": "drivenSense",
+          "value": "same",
+          "source": "f05:L227"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 9.42477796076938,
+          "unit": "m/s",
+          "source": "f05:L488"
+        },
+        {
+          "output": "beltSpeedCentreLineMPerS",
+          "value": 9.42477796076938,
+          "unit": "m/s",
+          "source": "f05:L488"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "speed-up"
+    },
+    {
+      "id": "F05-F22",
+      "purpose": "Crossed belt just beyond touching",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.35000034999999996,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 1.569382113821822,
+          "unit": "rad",
+          "source": "f05:L229"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 6.280356881233438,
+          "unit": "rad",
+          "source": "f05:L230"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 6.280356881233438,
+          "unit": "rad",
+          "source": "f05:L230"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 6.280356881233438,
+          "unit": "rad",
+          "source": "f05:L230"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "equal",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.0004949748705591249,
+          "unit": "m",
+          "source": "f05:L231"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.6280356881233438,
+          "unit": "m",
+          "source": "f05:L231"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.5700892203083594,
+          "unit": "m",
+          "source": "f05:L231"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 2.1991148581728215,
+          "unit": "m",
+          "source": "f05:L232"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.35000034999999996,
+          "unit": "m",
+          "source": "f05:L228"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 2.1495577787567774,
+          "unit": "m",
+          "source": "f05:L232"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.049557079416044036,
+          "unit": "m",
+          "source": "f05:L232"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 2.1991148581728215,
+          "unit": "m",
+          "source": "f05:L232"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "crossed, R + r times 1 + 1e-6"
+    },
+    {
+      "id": "F05-F23",
+      "purpose": "Open belt just beyond touching",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.35000034999999996,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.44291056973251763,
+          "unit": "rad",
+          "source": "f05:L234"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.255771514124758,
+          "unit": "rad",
+          "source": "f05:L235"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 4.027413793054828,
+          "unit": "rad",
+          "source": "f05:L235"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.255771514124758,
+          "unit": "rad",
+          "source": "f05:L235"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 0.3162281533958077,
+          "unit": "m",
+          "source": "f05:L236"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.2255771514124758,
+          "unit": "m",
+          "source": "f05:L236"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 1.006853448263707,
+          "unit": "m",
+          "source": "f05:L236"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 1.8648869064677982,
+          "unit": "m",
+          "source": "f05:L237"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 0.35000034999999996,
+          "unit": "m",
+          "source": "f05:L233"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 1.8638437787564919,
+          "unit": "m",
+          "source": "f05:L237"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 0.0010431277113063242,
+          "unit": "m",
+          "source": "f05:L237"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 1.8648869064677982,
+          "unit": "m",
+          "source": "f05:L237"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "open, R + r times 1 + 1e-6"
+    },
+    {
+      "id": "F05-F24",
+      "purpose": "The touching band, both sides",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 0.3499999999999,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f05.pulleys-overlap",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "R + r - 1e-13",
+      "variants": [
+        {
+          "label": "R + r + 1e-13",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.35000000000009995,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f05.pulleys-overlap",
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "R + r times 1 + 1e-9",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 0.35000000035,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F25",
+      "purpose": "Driver at rest",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 0.0
+      },
+      "query": [
+        0.5
+      ],
+      "expected": [
+        {
+          "output": "beltLineAngleRad",
+          "value": 0.1253278311680654,
+          "unit": "rad",
+          "source": "f05:L241"
+        },
+        {
+          "output": "wrapDriverRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L242"
+        },
+        {
+          "output": "wrapDrivenRad",
+          "value": 3.392248315925924,
+          "unit": "rad",
+          "source": "f05:L242"
+        },
+        {
+          "output": "wrapSmallerRad",
+          "value": 2.890936991253662,
+          "unit": "rad",
+          "source": "f05:L242"
+        },
+        {
+          "output": "smallerWrapPulley",
+          "value": "driver",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "spanLengthM",
+          "value": 1.1905880899790657,
+          "unit": "m",
+          "source": "f05:L243"
+        },
+        {
+          "output": "arcDriverM",
+          "value": 0.28909369912536625,
+          "unit": "m",
+          "source": "f05:L243"
+        },
+        {
+          "output": "arcDrivenM",
+          "value": 0.848062078981481,
+          "unit": "m",
+          "source": "f05:L243"
+        },
+        {
+          "output": "beltLengthM",
+          "value": 3.518331958064979,
+          "unit": "m",
+          "source": "f05:L244"
+        },
+        {
+          "output": "centreDistanceM",
+          "value": 1.2,
+          "unit": "m",
+          "source": "f05:L240"
+        },
+        {
+          "output": "shortFormulaLengthM",
+          "value": 3.5183074287564273,
+          "unit": "m",
+          "source": "f05:L244"
+        },
+        {
+          "output": "shortFormulaShortfallM",
+          "value": 2.4529308551457518e-05,
+          "unit": "m",
+          "source": "f05:L244"
+        },
+        {
+          "output": "centreLineLengthM",
+          "value": 3.518331958064979,
+          "unit": "m",
+          "source": "f05:L244"
+        },
+        {
+          "output": "velocityRatio.withBoth",
+          "value": 0.4,
+          "unit": "1",
+          "source": "f05:L246"
+        },
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 0.0,
+          "unit": "rad/s",
+          "source": "f05:L247"
+        },
+        {
+          "output": "drivenSense",
+          "value": "at-rest",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 0.0,
+          "unit": "m/s",
+          "source": "f05:L248"
+        },
+        {
+          "output": "timeS",
+          "status": "unsupported",
+          "code": "f05.at-rest",
+          "source": "rule (SSOT 2.6, 2.8)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "driver at rest"
+    },
+    {
+      "id": "F05-F26",
+      "purpose": "Sense with a clockwise driver",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": -94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "drivenSpeedRadPerS",
+          "value": 37.69911184307752,
+          "unit": "rad/s",
+          "source": "f05:L491"
+        },
+        {
+          "output": "drivenSense",
+          "value": "opposite",
+          "source": "f05:L249"
+        },
+        {
+          "output": "beltSpeedMPerS",
+          "value": 9.42477796076938,
+          "unit": "m/s",
+          "source": "f05:L491"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "crossed, driver clockwise"
+    },
+    {
+      "id": "F05-F27",
+      "purpose": "Crossed belt too short",
+      "inputs": {
+        "drive": "crossed",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "belt-length",
+        "beltLengthM": 1.9,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "shortestBeltM",
+          "value": 2.199114857512855,
+          "unit": "m",
+          "source": "f05:L252"
+        }
+      ],
+      "expectedStatus": {
+        "status": "infeasible",
+        "code": "f05.belt-too-short",
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "belt 1.9 m"
+    },
+    {
+      "id": "F05-F28",
+      "purpose": "Properties over 140 drives",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset; the properties below",
+      "properties": [
+        {
+          "property": "open wraps add to 2 pi",
+          "source": "f05:L256"
+        },
+        {
+          "property": "crossed belt longer than open",
+          "source": "f05:L257"
+        },
+        {
+          "property": "short formula never longer than exact, open",
+          "source": "f05:L258"
+        },
+        {
+          "property": "short formula shorter than exact, crossed",
+          "source": "f05:L259"
+        },
+        {
+          "property": "dL/dC = 2 cos gamma",
+          "source": "f05:L261"
+        },
+        {
+          "property": "crossed length depends on R + r only",
+          "source": "f05:L262"
+        },
+        {
+          "property": "open centre-line length exceeds the length by pi t",
+          "source": "f05:L263"
+        }
+      ]
+    },
+    {
+      "id": "F05-F29",
+      "purpose": "Queries along the belt, joints and closing",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": [
+        0.0,
+        0.5,
+        1.1905880899790657,
+        1.2905880899790658,
+        1.7591659790324894,
+        3.4183319580649787,
+        3.518331958064979
+      ],
+      "expected": [
+        {
+          "output": "piece",
+          "value": "span-1",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "pointM",
+          "value": [
+            1.16875,
+            0.24803918541230538
+          ],
+          "unit": "m",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.9921567416492214,
+            -0.125
+          ],
+          "unit": "1",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "timeS",
+          "value": 0.0,
+          "unit": "s",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 0.0,
+          "unit": "rad",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 0.0,
+          "unit": "rad",
+          "source": "f05:L266",
+          "atLengthM": 0.0
+        },
+        {
+          "output": "piece",
+          "value": "span-1",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "pointM",
+          "value": [
+            0.6726716291753893,
+            0.18553918541230538
+          ],
+          "unit": "m",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.9921567416492214,
+            -0.125
+          ],
+          "unit": "1",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "timeS",
+          "value": 0.05305164769729845,
+          "unit": "s",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 5.0,
+          "unit": "rad",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 2.0,
+          "unit": "rad",
+          "source": "f05:L267",
+          "atLengthM": 0.5
+        },
+        {
+          "output": "piece",
+          "value": "span-1",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "pointM",
+          "value": [
+            -0.012499999999999956,
+            0.09921567416492216
+          ],
+          "unit": "m",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.9921567416492214,
+            -0.125
+          ],
+          "unit": "1",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "timeS",
+          "value": 0.12632531980433773,
+          "unit": "s",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 11.905880899790656,
+          "unit": "rad",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 4.762352359916263,
+          "unit": "rad",
+          "source": "f05:L268",
+          "atLengthM": 1.1905880899790657
+        },
+        {
+          "output": "piece",
+          "value": "arc-driver",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "pointM",
+          "value": [
+            -0.0902408898712882,
+            0.04308807021947067
+          ],
+          "unit": "m",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.4308807021947067,
+            -0.902408898712882
+          ],
+          "unit": "1",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "timeS",
+          "value": 0.13693564934379743,
+          "unit": "s",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 12.905880899790658,
+          "unit": "rad",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 5.162352359916263,
+          "unit": "rad",
+          "source": "f05:L269",
+          "atLengthM": 1.2905880899790658
+        },
+        {
+          "output": "piece",
+          "value": "span-2",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "pointM",
+          "value": [
+            0.26479212322149354,
+            -0.13415119790592933
+          ],
+          "unit": "m",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            0.9921567416492214,
+            -0.125
+          ],
+          "unit": "1",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "timeS",
+          "value": 0.18665330752140946,
+          "unit": "s",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 17.591659790324893,
+          "unit": "rad",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 7.036663916129958,
+          "unit": "rad",
+          "source": "f05:L270",
+          "atLengthM": 1.7591659790324894
+        },
+        {
+          "output": "piece",
+          "value": "arc-driven",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "pointM",
+          "value": [
+            1.2678078523482579,
+            0.2406285418646692
+          ],
+          "unit": "m",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.9625141674586768,
+            0.27123140939303153
+          ],
+          "unit": "1",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "timeS",
+          "value": 0.36269628550335925,
+          "unit": "s",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 34.18331958064979,
+          "unit": "rad",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 13.673327832259915,
+          "unit": "rad",
+          "source": "f05:L271",
+          "atLengthM": 3.4183319580649787
+        },
+        {
+          "output": "piece",
+          "value": "arc-driven",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        },
+        {
+          "output": "pointM",
+          "value": [
+            1.16875,
+            0.24803918541230538
+          ],
+          "unit": "m",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        },
+        {
+          "output": "runningDirection",
+          "value": [
+            -0.9921567416492215,
+            -0.12499999999999999
+          ],
+          "unit": "1",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        },
+        {
+          "output": "timeS",
+          "value": 0.3733066150428189,
+          "unit": "s",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        },
+        {
+          "output": "driverTurnRad",
+          "value": 35.18331958064979,
+          "unit": "rad",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        },
+        {
+          "output": "drivenTurnRad",
+          "value": 14.073327832259915,
+          "unit": "rad",
+          "source": "f05:L272",
+          "atLengthM": 3.518331958064979
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.8)"
+      },
+      "label": "open",
+      "variants": [
+        {
+          "label": "crossed",
+          "inputs": {
+            "drive": "crossed",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": [
+            0.0,
+            0.5,
+            1.1478240283248997,
+            1.2478240283248998,
+            1.8011918238787394,
+            3.502383647757479,
+            3.602383647757479
+          ],
+          "expected": [
+            {
+              "output": "piece",
+              "value": "span-1",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "pointM",
+              "value": [
+                1.1270833333333332,
+                -0.23913000590102076
+              ],
+              "unit": "m",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.956520023604083,
+                0.29166666666666663
+              ],
+              "unit": "1",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "timeS",
+              "value": 0.0,
+              "unit": "s",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 0.0,
+              "unit": "rad",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": 0.0,
+              "unit": "rad",
+              "source": "f05:L274",
+              "atLengthM": 0.0
+            },
+            {
+              "output": "piece",
+              "value": "span-1",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "pointM",
+              "value": [
+                0.6488233215312917,
+                -0.09329667256768745
+              ],
+              "unit": "m",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.956520023604083,
+                0.29166666666666663
+              ],
+              "unit": "1",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "timeS",
+              "value": 0.05305164769729845,
+              "unit": "s",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 5.0,
+              "unit": "rad",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -2.0,
+              "unit": "rad",
+              "source": "f05:L275",
+              "atLengthM": 0.5
+            },
+            {
+              "output": "piece",
+              "value": "span-1",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "pointM",
+              "value": [
+                0.029166666666666563,
+                0.0956520023604083
+              ],
+              "unit": "m",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.956520023604083,
+                0.29166666666666663
+              ],
+              "unit": "1",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "timeS",
+              "value": 0.12178791193837299,
+              "unit": "s",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 11.478240283248997,
+              "unit": "rad",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -4.591296113299599,
+              "unit": "rad",
+              "source": "f05:L276",
+              "atLengthM": 1.1478240283248997
+            },
+            {
+              "output": "piece",
+              "value": "arc-driver",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "pointM",
+              "value": [
+                -0.06472956737057269,
+                0.07622390115979694
+              ],
+              "unit": "m",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.7622390115979694,
+                -0.6472956737057268
+              ],
+              "unit": "1",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "timeS",
+              "value": 0.1323982414778327,
+              "unit": "s",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 12.478240283248997,
+              "unit": "rad",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -4.991296113299599,
+              "unit": "rad",
+              "source": "f05:L277",
+              "atLengthM": 1.2478240283248998
+            },
+            {
+              "output": "piece",
+              "value": "span-2",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "pointM",
+              "value": [
+                0.29700640062036937,
+                -0.013981027916178362
+              ],
+              "unit": "m",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                0.956520023604083,
+                0.29166666666666663
+              ],
+              "unit": "1",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "timeS",
+              "value": 0.19111238815133863,
+              "unit": "s",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 18.011918238787395,
+              "unit": "rad",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -7.204767295514958,
+              "unit": "rad",
+              "source": "f05:L278",
+              "atLengthM": 1.8011918238787394
+            },
+            {
+              "output": "piece",
+              "value": "arc-driven",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "pointM",
+              "value": [
+                1.2259609130148568,
+                -0.24864840839111568
+              ],
+              "unit": "m",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.9945936335644627,
+                -0.10384365205942696
+              ],
+              "unit": "1",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "timeS",
+              "value": 0.3716144467632176,
+              "unit": "s",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 35.02383647757478,
+              "unit": "rad",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -14.009534591029915,
+              "unit": "rad",
+              "source": "f05:L279",
+              "atLengthM": 3.502383647757479
+            },
+            {
+              "output": "piece",
+              "value": "arc-driven",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            },
+            {
+              "output": "pointM",
+              "value": [
+                1.1270833333333337,
+                -0.23913000590102088
+              ],
+              "unit": "m",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            },
+            {
+              "output": "runningDirection",
+              "value": [
+                -0.9565200236040835,
+                0.29166666666666524
+              ],
+              "unit": "1",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            },
+            {
+              "output": "timeS",
+              "value": 0.38222477630267726,
+              "unit": "s",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            },
+            {
+              "output": "driverTurnRad",
+              "value": 36.02383647757479,
+              "unit": "rad",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            },
+            {
+              "output": "drivenTurnRad",
+              "value": -14.409534591029916,
+              "unit": "rad",
+              "source": "f05:L280",
+              "atLengthM": 3.602383647757479
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F30",
+      "purpose": "Single-field domains",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.0,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f05.size-not-positive",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "driverDiameterM"
+      },
+      "label": "d1 = 0",
+      "variants": [
+        {
+          "label": "C = -1",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": -1.0,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.size-not-positive",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "centreDistanceM"
+          }
+        },
+        {
+          "label": "s = 0.25",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.25,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "slip"
+          }
+        },
+        {
+          "label": "s = -0.01",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": -0.01,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "slip"
+          }
+        },
+        {
+          "label": "t = -0.001",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": -0.001,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "beltThicknessM"
+          }
+        },
+        {
+          "label": "speed 2200 rad/s",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 2200.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "driverSpeedRadPerS"
+          }
+        },
+        {
+          "label": "d2 is not a number (the string \"NaN\" stands for a NaN double)",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": "NaN",
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "drivenDiameterM"
+          }
+        },
+        {
+          "label": "extra key radius",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379,
+            "radius": 0.1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "radius"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F31",
+      "purpose": "Mode schema",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.0,
+        "slip": 0.0,
+        "driverSpeedRadPerS": 94.24777960769379,
+        "beltLengthM": 3.0
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f05.not-valid",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "beltLengthM"
+      },
+      "label": "centre-distance with beltLengthM also present",
+      "variants": [
+        {
+          "label": "belt-length with no beltLengthM",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "belt-length",
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "beltLengthM"
+          }
+        },
+        {
+          "label": "drive quarter-turn",
+          "inputs": {
+            "drive": "quarter-turn",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "drive"
+          }
+        },
+        {
+          "label": "given pulley-size",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "pulley-size",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.0,
+            "slip": 0.0,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "given"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F32",
+      "purpose": "Query domain",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.2,
+        "drivenDiameterM": 0.5,
+        "given": "centre-distance",
+        "centreDistanceM": 1.2,
+        "beltThicknessM": 0.005,
+        "slip": 0.03,
+        "driverSpeedRadPerS": 94.24777960769379
+      },
+      "query": [
+        -0.01
+      ],
+      "expected": [],
+      "expectedStatus": {
+        "status": "unsupported",
+        "code": "f05.position-out-of-range",
+        "source": "rule (SSOT 2.6, 2.8)"
+      },
+      "label": "l = -0.01",
+      "variants": [
+        {
+          "label": "l = L + 0.01",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.2,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 1.2,
+            "beltThicknessM": 0.005,
+            "slip": 0.03,
+            "driverSpeedRadPerS": 94.24777960769379
+          },
+          "query": [
+            3.5283319580649786
+          ],
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f05.position-out-of-range",
+            "source": "rule (SSOT 2.6, 2.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05-F33",
+      "purpose": "Geometry entry beltGeometry on F08's pitch circles",
+      "inputs": {
+        "drive": "open",
+        "driverDiameterM": 0.08639478453405992,
+        "drivenDiameterM": 0.19223935366887615,
+        "given": "centre-distance",
+        "centreDistanceM": 0.5
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "beltLengthM",
+          "value": 1.4432842644160249,
+          "unit": "m",
+          "source": "f05:L404"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "centres 0.5 m",
+      "variants": [
+        {
+          "label": "92 links of 15.875 mm",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "belt-length",
+            "beltLengthM": 1.4605000000000001
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centreDistanceM",
+              "value": 0.5086556596820113,
+              "unit": "m",
+              "source": "f05:L407"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 1.4605000000000001,
+              "unit": "m",
+              "source": "f05:L405"
+            },
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.10423207260581924,
+              "unit": "rad",
+              "source": "f05:L410"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.9331285083781546,
+              "unit": "rad",
+              "source": "f05:L410"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.3500567988014316,
+              "unit": "rad",
+              "source": "f05:L410"
+            },
+            {
+              "output": "shortFormulaCentreDistanceM",
+              "value": 0.5086581648876152,
+              "unit": "m",
+              "source": "f05:L408"
+            },
+            {
+              "output": "shortFormulaCentreExcessM",
+              "value": 2.5052056038532555e-06,
+              "unit": "m",
+              "source": "f05:L408"
+            },
+            {
+              "output": "shortestBeltM",
+              "value": 0.73666811691436,
+              "unit": "m",
+              "source": "f05:L406"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "centres 0.4 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "centre-distance",
+            "centreDistanceM": 0.4
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLengthM",
+              "value": 1.2446896693150789,
+              "unit": "m",
+              "source": "f05:L413"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "80 links of 15.875 mm",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "belt-length",
+            "beltLengthM": 1.27
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centreDistanceM",
+              "value": 0.41276388866804803,
+              "unit": "m",
+              "source": "f05:L416"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 1.27,
+              "unit": "m",
+              "source": "f05:L414"
+            },
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.12856833400775164,
+              "unit": "rad",
+              "source": "f05:L419"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.8844559855742897,
+              "unit": "rad",
+              "source": "f05:L419"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.3987293216052965,
+              "unit": "rad",
+              "source": "f05:L419"
+            },
+            {
+              "output": "shortFormulaCentreDistanceM",
+              "value": 0.4127685981670359,
+              "unit": "m",
+              "source": "f05:L417"
+            },
+            {
+              "output": "shortFormulaCentreExcessM",
+              "value": 4.709498987898186e-06,
+              "unit": "m",
+              "source": "f05:L417"
+            },
+            {
+              "output": "shortestBeltM",
+              "value": 0.73666811691436,
+              "unit": "m",
+              "source": "f05:L415"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "centres 0.6 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "centre-distance",
+            "centreDistanceM": 0.6
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "beltLengthM",
+              "value": 1.642348461254569,
+              "unit": "m",
+              "source": "f05:L422"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "104 links of 15.875 mm",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "belt-length",
+            "beltLengthM": 1.651
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "centreDistanceM",
+              "value": 0.6043425729183416,
+              "unit": "m",
+              "source": "f05:L425"
+            },
+            {
+              "output": "beltLengthM",
+              "value": 1.651,
+              "unit": "m",
+              "source": "f05:L423"
+            },
+            {
+              "output": "beltLineAngleRad",
+              "value": 0.08768231888849279,
+              "unit": "rad",
+              "source": "f05:L428"
+            },
+            {
+              "output": "wrapDriverRad",
+              "value": 2.9662280158128076,
+              "unit": "rad",
+              "source": "f05:L428"
+            },
+            {
+              "output": "wrapDrivenRad",
+              "value": 3.3169572913667786,
+              "unit": "rad",
+              "source": "f05:L428"
+            },
+            {
+              "output": "shortFormulaCentreDistanceM",
+              "value": 0.604344062839588,
+              "unit": "m",
+              "source": "f05:L426"
+            },
+            {
+              "output": "shortFormulaCentreExcessM",
+              "value": 1.4899212463781453e-06,
+              "unit": "m",
+              "source": "f05:L426"
+            },
+            {
+              "output": "shortestBeltM",
+              "value": 0.73666811691436,
+              "unit": "m",
+              "source": "f05:L424"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "tangent points at F08's chain centre distance",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.08639478453405992,
+            "drivenDiameterM": 0.19223935366887615,
+            "given": "centre-distance",
+            "centreDistanceM": 0.509204456649912
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "tangentPoints",
+              "value": [
+                [
+                  0.4992146130349792,
+                  0.09559913859081574
+                ],
+                [
+                  -0.004489561425220321,
+                  0.042963455830284804
+                ],
+                [
+                  -0.004489561425220321,
+                  -0.042963455830284804
+                ],
+                [
+                  0.4992146130349792,
+                  -0.09559913859081574
+                ]
+              ],
+              "unit": "m",
+              "source": "f05:L434"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "7 and 12 teeth, 16 links: the chain goes round, the belt does not",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 0.036588142326529474,
+            "drivenDiameterM": 0.06133628996935584,
+            "given": "belt-length",
+            "beltLengthM": 0.254
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "shortestBeltM",
+              "value": 0.2548880068222713,
+              "unit": "m",
+              "source": "f05:L442"
+            }
+          ],
+          "expectedStatus": {
+            "status": "infeasible",
+            "code": "f05.belt-too-short",
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "driver diameter 5.5 m",
+          "inputs": {
+            "drive": "open",
+            "driverDiameterM": 5.5,
+            "drivenDiameterM": 0.5,
+            "given": "centre-distance",
+            "centreDistanceM": 10.0
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f05.out-of-range",
+            "source": "rule (SSOT 2.7)",
+            "field": "driverDiameterM"
+          }
+        }
+      ],
+      "entry": "beltGeometry"
+    }
+  ]
+}
