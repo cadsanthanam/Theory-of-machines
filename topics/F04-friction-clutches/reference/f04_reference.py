@@ -609,5 +609,7 @@ if __name__ == "__main__":
     P("    P105: sin 20 deg = %s; slips: W sin(beta) = %s N; cos used %s N" % (F(math.sin(20 * DEG)), F(500 * math.sin(20 * DEG)), F(500 / math.cos(20 * DEG))))
     P("    P107: momentum %s kg.m2/s; inertia sum %s kg.m2; slip time with the mean speed %s s" % (F(0.4 * 200 + 1.2 * 40), F(1.6), F(0.4 * (200 - 120.0) / 100)))
     P("    P108: load acceleration %s rad/s2; work %s J; energy to the load %s J" % (F(150 / 2.0), F(150 * 150 * 2.0), F(0.5 * 2 * 150 ** 2)))
+    P("  Fixtures")
+    P("    P003 held: work by the engine so far at t = 1 s: %s J; from the meeting time on: %s J" % (F(120 * 150 * 1.0), F(120 * 150 * 1.875)))
 
     P("end of output")

@@ -286,4 +286,6 @@ Both assumptions are always shown: uniform wear (run-in faces) and uniform press
     P105: sin 20 deg = 0.342020143325669; slips: W sin(beta) = 171.010071662834 N; cos used 532.088886237956 N
     P107: momentum 128 kg.m2/s; inertia sum 1.6 kg.m2; slip time with the mean speed 0.32 s
     P108: load acceleration 75 rad/s2; work 45000 J; energy to the load 22500 J
+  Fixtures
+    P003 held: work by the engine so far at t = 1 s: 18000 J; from the meeting time on: 33750 J
 end of output
