@@ -28,7 +28,7 @@ describe('C04 runs', () => {
     const a = await swingRun.run(preset), b = await swingRun.run(Object.fromEntries(Object.entries(preset).reverse()) as unknown as SwingCamInput);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: 'C04', modelId: 'swinging-roller-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: preset });
+    expect(a.input).toMatchObject({ topicId: 'C04', modelId: 'c04-swinging-roller-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: preset });
     expect(a.input.solverConfig).toMatchObject({ modelC02: metadata.modelDependencies[0]!.apiVersion });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });

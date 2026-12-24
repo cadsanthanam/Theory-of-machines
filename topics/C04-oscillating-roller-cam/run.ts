@@ -2,13 +2,13 @@
 // The swing program is a set of values of its own and the direction of turning is a word, so the parameters are read by the model's own
 // check and recorded as it returns them.
 import { defineStructuredSweptRun } from '../../src/shared/plant/bench/runAdapter';
-import { CONVENTION_ID, query, solve, validate } from './model';
+import { CONVENTION_ID, MODEL_ID, query, solve, validate } from './model';
 import type { SwingCamInput } from './model';
 import { metadata } from './topic';
 
 export const swingRun = defineStructuredSweptRun({
   topicId: metadata.id,
-  modelId: 'swinging-roller-cam',
+  modelId: MODEL_ID,
   modelVersion: metadata.modelApiVersion,
   upstream: metadata.modelDependencies,
   conventionId: CONVENTION_ID,

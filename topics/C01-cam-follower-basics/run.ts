@@ -2,13 +2,13 @@
 // The tip of the follower is a word, not a number, so the parameters are read by the model's own check and recorded as it returns them.
 // The word sorting of followers (classifyFollower) has no cam and no position, so it has no run.
 import { defineStructuredSweptRun } from '../../src/shared/plant/bench/runAdapter';
-import { CONVENTION_ID, query, solve, validate } from './model';
+import { CONVENTION_ID, MODEL_ID, query, solve, validate } from './model';
 import type { DiscCamInput } from './model';
 import { metadata } from './topic';
 
 export const discCamRun = defineStructuredSweptRun({
   topicId: metadata.id,
-  modelId: 'disc-cam',
+  modelId: MODEL_ID,
   modelVersion: metadata.modelApiVersion,
   upstream: metadata.modelDependencies,
   conventionId: CONVENTION_ID,

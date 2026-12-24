@@ -26,7 +26,7 @@ describe('C02 runs', () => {
     const a = await motionRun.run(PRESET), b = await motionRun.run(Object.fromEntries(Object.entries(PRESET).reverse()) as unknown as MotionInput);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: 'C02', modelId: 'motion-program', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: PRESET });
+    expect(a.input).toMatchObject({ topicId: 'C02', modelId: 'c02-motion-program', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: PRESET });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with every input', async () => {

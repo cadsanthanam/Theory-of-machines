@@ -25,7 +25,7 @@ describe('C01 runs', () => {
     const a = await discCamRun.run(PRESET), b = await discCamRun.run(Object.fromEntries(Object.entries(PRESET).reverse()) as unknown as DiscCamInput);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: 'C01', modelId: 'disc-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: PRESET });
+    expect(a.input).toMatchObject({ topicId: 'C01', modelId: 'c01-disc-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: PRESET });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with every input', async () => {

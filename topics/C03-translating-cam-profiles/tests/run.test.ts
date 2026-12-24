@@ -28,7 +28,7 @@ describe('C03 runs', () => {
     const a = await camRun.run(preset), b = await camRun.run(Object.fromEntries(Object.entries(preset).reverse()) as unknown as CamInput);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: 'C03', modelId: 'translating-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: preset });
+    expect(a.input).toMatchObject({ topicId: 'C03', modelId: 'c03-translating-cam', modelVersion: metadata.modelApiVersion, conventionId: 'C-xy-ccw-v1', parametersSI: preset });
     expect(a.input.solverConfig).toMatchObject({ modelC02: metadata.modelDependencies[0]!.apiVersion });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
