@@ -119,9 +119,10 @@ def build(LINES):
         missing = [v for v in numbers(expected) if abs(v) >= 1e-12 and not printed(v, pool)] if check else []
         if not check:
             unchecked.append("C02-F%d" % n)
-        F.append(({"id": "C02-F%d" % n, "title": title, "inputsSI": inputs, "expected": expected,
+        F.append(({"id": "C02-F%d" % n, "title": title, "inputs": inputs, "expected": expected,
                    "tolerance": tolerance,
-                   "source": ["c02 L%d" % a if a == b else "c02 L%d-L%d" % (a, b) for a, b in lines]}, missing))
+                   "source": ["c02 L%d" % a if a == b else "c02 L%d-L%d" % (a, b) for a, b in lines],
+                   "checkedOnCitedLines": check}, missing))
 
     w200 = 200 * RPM
     preset = prog(20, 120, 60, 90, 90, SHM, SHM, w200)

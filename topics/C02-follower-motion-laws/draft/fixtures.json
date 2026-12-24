@@ -8,7 +8,7 @@
   {
    "id": "C02-F0",
    "title": "Starter hand-check: simple harmonic, u = 0.5",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 3.141592653589793,
     "topDwell": 0.0,
@@ -31,12 +31,13 @@
    },
    "source": [
     "c02 L257-L259"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F1",
    "title": "The five unit laws at u = 0, 1/4, 1/2, 3/4, 1",
-   "inputsSI": {
+   "inputs": {
     "u": [
      0.0,
      0.25,
@@ -213,12 +214,13 @@
    },
    "source": [
     "c02 L4-L29"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F2",
    "title": "Uniform acceleration at u = 1/2, before and after",
-   "inputsSI": {
+   "inputs": {
     "u": 0.5,
     "law": "uniform-acceleration"
    },
@@ -242,12 +244,13 @@
    },
    "source": [
     "c02 L30"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F3",
    "title": "End values of the five laws",
-   "inputsSI": {},
+   "inputs": {},
    "expected": {
     "uniform-velocity": {
      "u0": [
@@ -316,12 +319,13 @@
    },
    "source": [
     "c02 L31-L36"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F4",
    "title": "Shape factors (largest |f'|, |f''|, finite |f'''|)",
-   "inputsSI": {},
+   "inputs": {},
    "expected": {
     "uniform-velocity": [
      1.0,
@@ -355,12 +359,13 @@
    },
    "source": [
     "c02 L37-L43"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F5",
    "title": "Symmetry f(u) + f(1 - u) = 1, f' even, f'' odd about 1/2",
-   "inputsSI": {
+   "inputs": {
     "points": 101
    },
    "expected": {
@@ -372,12 +377,13 @@
    },
    "source": [
     "c02 L44-L49"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F6",
    "title": "Preset times and stroke scales",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -411,12 +417,13 @@
    },
    "source": [
     "c02 L52-L58"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F7",
    "title": "Preset values every 30 degrees and at 52.5 and 225",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -534,12 +541,13 @@
    },
    "source": [
     "c02 L59-L75"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F8",
    "title": "Preset joins",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -588,12 +596,13 @@
    },
    "source": [
     "c02 L76-L84"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F9",
    "title": "Preset stroke peaks",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -630,12 +639,13 @@
    "source": [
     "c02 L85-L87",
     "c02 L260"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F10",
    "title": "Preset at 400 rev/min, 30 degrees: ratios to 200 rev/min",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -658,12 +668,13 @@
    },
    "source": [
     "c02 L88-L89"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F11",
    "title": "Preset: largest error of straight lines between 1-degree samples",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -686,12 +697,13 @@
    },
    "source": [
     "c02 L90-L94"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F12",
    "title": "Preset with each law on the rise (return simple harmonic)",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -1073,12 +1085,13 @@
    "source": [
     "c02 L52-L58",
     "c02 L96-L138"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F13",
    "title": "Chapter program with each law on both strokes: return peaks",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -1137,12 +1150,13 @@
    "source": [
     "c02 L52-L58",
     "c02 L139-L144"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F14",
    "title": "C02-P001",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.03,
     "riseAngle": 2.6179938779914944,
     "topDwell": 0.5235987755982988,
@@ -1176,12 +1190,13 @@
    },
    "source": [
     "c02 L147-L149"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F15",
    "title": "C02-P002",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.036000000000000004,
     "riseAngle": 1.5707963267948966,
     "topDwell": 1.5707963267948966,
@@ -1229,12 +1244,13 @@
    },
    "source": [
     "c02 L150-L155"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F16",
    "title": "C02-P003",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.025,
     "riseAngle": 1.7453292519943295,
     "topDwell": 1.3962634015954636,
@@ -1278,12 +1294,13 @@
    },
    "source": [
     "c02 L156-L159"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F17",
    "title": "C02-P004",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.016,
     "riseAngle": 1.5707963267948966,
     "topDwell": 0.7853981633974483,
@@ -1355,12 +1372,13 @@
    },
    "source": [
     "c02 L160-L166"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F18",
    "title": "C02-P005: preset joins, then cycloidal on both strokes",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -1438,12 +1456,13 @@
    },
    "source": [
     "c02 L167-L175"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F19",
    "title": "C02-P006: a stroke meeting a stroke",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.012,
     "riseAngle": 1.3962634015954636,
     "topDwell": 0.0,
@@ -1492,12 +1511,13 @@
    },
    "source": [
     "c02 L176-L184"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F20",
    "title": "C02-P007: four laws, 20 mm in 120 degrees at 200 rev/min",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "strokeAngle": 2.0943951023931953,
     "camSpeed": 20.94395102393195
@@ -1542,12 +1562,13 @@
    },
    "source": [
     "c02 L185-L189"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F21",
    "title": "C02-P008: four laws, 12 mm in 60 degrees at 500 rev/min",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.012,
     "strokeAngle": 1.0471975511965976,
     "camSpeed": 52.35987755982988
@@ -1593,12 +1614,13 @@
    },
    "source": [
     "c02 L190-L195"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F22",
    "title": "C02-P101",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.024,
     "riseAngle": 2.6179938779914944,
     "topDwell": 0.5235987755982988,
@@ -1620,12 +1642,13 @@
    },
    "source": [
     "c02 L198-L201"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F23",
    "title": "C02-P102",
-   "inputsSI": {
+   "inputs": {
     "riseAngle": 1.5707963267948966,
     "riseTime": 0.05
    },
@@ -1640,12 +1663,13 @@
    },
    "source": [
     "c02 L202-L204"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F24",
    "title": "C02-P103",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.022,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.3962634015954636,
@@ -1675,12 +1699,13 @@
    },
    "source": [
     "c02 L205-L209"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F25",
    "title": "C02-P104",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.028,
     "riseAngle": 2.443460952792061,
     "topDwell": 0.6981317007977318,
@@ -1707,12 +1732,13 @@
    },
    "source": [
     "c02 L210-L215"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F26",
    "title": "C02-P105",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.018000000000000002,
     "riseAngle": 1.7453292519943295,
     "topDwell": 1.0471975511965976,
@@ -1764,12 +1790,13 @@
    },
    "source": [
     "c02 L216-L223"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F27",
    "title": "C02-P106",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 1.0471975511965976,
     "topDwell": 2.0943951023931953,
@@ -1803,12 +1830,13 @@
    },
    "source": [
     "c02 L224-L227"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F28",
    "title": "C02-P107",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.015,
     "strokeAngle": 1.3089969389957472,
     "camSpeed": 41.8879020478639
@@ -1827,12 +1855,13 @@
    },
    "source": [
     "c02 L228-L233"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F29",
    "title": "C02-P108",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "camSpeed": 31.41592653589793,
     "designA": {
@@ -1855,12 +1884,13 @@
    },
    "source": [
     "c02 L234-L237"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F30",
    "title": "A return is the rise turned over",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 1.5707963267948966,
     "topDwell": 1.5707963267948966,
@@ -1881,12 +1911,13 @@
    },
    "source": [
     "c02 L241"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F31",
    "title": "Simple harmonic half turns equal C01's flat face on R 40, q 10 mm",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 3.141592653589793,
     "topDwell": 0.0,
@@ -1906,12 +1937,13 @@
    },
    "source": [
     "c02 L242-L244"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F32",
    "title": "A stroke meeting a stroke",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "camSpeed": 20.94395102393195
    },
@@ -1949,12 +1981,13 @@
    },
    "source": [
     "c02 L245-L247"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F33",
    "title": "The seam as a join",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 3.141592653589793,
     "topDwell": 1.0471975511965976,
@@ -1976,12 +2009,13 @@
    },
    "source": [
     "c02 L248"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F34",
    "title": "Preset at 0 and at 2 pi",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -2009,12 +2043,13 @@
    },
    "source": [
     "c02 L249"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F35",
    "title": "Preset 1e-9 rad either side of each join",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -2077,12 +2112,13 @@
    },
    "source": [
     "c02 L250-L254"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F36",
    "title": "Invalid and boundary inputs",
-   "inputsSI": {
+   "inputs": {
     "cases": 21
    },
    "expected": {
@@ -2368,12 +2404,13 @@
    },
    "source": [
     "c02 L262-L283"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C02-F37",
    "title": "Query domain",
-   "inputsSI": {},
+   "inputs": {},
    "expected": {
     "queries": [
      {
@@ -2414,12 +2451,13 @@
    },
    "source": [
     "c02 L284-L289"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F38",
    "title": "Domain extremes",
-   "inputsSI": {
+   "inputs": {
     "slow": {
      "lift": 0.02,
      "riseAngle": 0.17453292519943295,
@@ -2453,12 +2491,13 @@
    },
    "source": [
     "c02 L290-L291"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C02-F39",
    "title": "Preset output shape: s/h, s'/h, s''/h, s'''/h",
-   "inputsSI": {
+   "inputs": {
     "lift": 0.02,
     "riseAngle": 2.0943951023931953,
     "topDwell": 1.0471975511965976,
@@ -2506,7 +2545,8 @@
    },
    "source": [
     "c02 L317-L321"
-   ]
+   ],
+   "checkedOnCitedLines": true
   }
  ]
 }

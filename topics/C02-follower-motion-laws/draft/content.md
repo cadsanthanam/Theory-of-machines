@@ -43,9 +43,12 @@ That choice is called the motion law. In this topic you will compare four of the
 
 <!-- block: C02-SC kind: scope -->
 
-This topic is about the motion of the follower along its line, not about the shape of the cam that gives it. The cam turns at one steady speed and the follower always touches it. Nothing here shows springs, forces or wear. Draft content, faculty review pending.
+This topic is about the motion of the follower along its line, not about the shape of the cam that gives it. The cam turns at one steady speed and the follower always touches it. Nothing here shows springs, forces or wear.
+<!-- status: draft content, faculty review pending -->
 
 One turn of the cam has four parts, in this order: a rise, a wait at the top, a return and a wait at the bottom. A wait is called a dwell.
+
+A cam angle where one piece of the motion ends and the next begins is called a join. Uniform acceleration and retardation also has a join half way through each of its strokes. At a join, the values shown are those of the piece that starts there. On a motion that rises over 120° and waits to 180°, the values shown at exactly 180° are those of the return, not of the wait.
 
 | Symbol | Meaning | Unit |
 |---|---|---|
@@ -79,13 +82,13 @@ One turn of the cam has four parts, in this order: a rise, a wait at the top, a 
 
 **Text alternative.** The curve climbs from 0 to 20 mm between 0° and 120°, stays at 20 mm to 180°, comes down between 180° and 270°, and stays at 0 until 360°.
 
-**Check (unmarked).** Where on this picture is the follower moving fastest?
-- Options: At the start of the rise. / Half way up the rise. / During the wait at the top.
+**Check (unmarked).** Where on the rise is the follower moving fastest?
+- Options: At the start of the rise. / Half way up the rise. / At the top of the rise.
 - Answer: half way up.
 - Replies:
   - At the start: "The curve is flat at the start, so the follower is only just beginning to move."
   - Half way: "Right. The curve is steepest there."
-  - Wait at the top: "During a wait the curve is level: the follower is not moving."
+  - At the top: "The curve has levelled off there: the follower is just coming to rest."
 
 <!-- block: C02-C2 kind: concept -->
 
@@ -124,7 +127,7 @@ One turn of the cam has four parts, in this order: a rise, a wait at the top, a 
 **Body.**
 - u is the fraction of the stroke already done: u = (θ − θ0)/β, where θ0 is the cam angle where the stroke starts.
 - A rise is s = h f(u). A return is s = h(1 − f(u)): the same law, turned upside down.
-- Velocity v = (h/T) f′(u). Acceleration a = (h/T²) f″(u). Jerk j = (h/T³) f‴(u). On a return all three change sign.
+- Velocity v = (h/T) f′(u). Acceleration a = (h/T²) f″(u). Jerk j = (h/T³) f‴(u). On a return all three change sign. Here f′(u) is the slope of f against u, f″(u) is the slope of f′, and f‴(u) is the slope of f″.
 - Up is positive, so the velocity on the way back down is negative.
 
 **Figure brief.** One stroke with u marked 0, 1/4, 1/2, 3/4 and 1 along the bottom.
@@ -226,6 +229,8 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 
 **Figure brief.** Four small acceleration plots on one fixed scale.
 
+**Text alternative.** Four plots of the acceleration over one rise, on the same scale. Uniform velocity: zero all the way, with a "not finite" mark at each end. Simple harmonic: starts high, falls smoothly, crosses zero half way and ends the same size below zero. Uniform acceleration and retardation: a level positive value for the first half, then the same level below zero, lower in size than simple harmonic's peak. Cycloidal: starts at zero, peaks a quarter of the way, crosses zero half way, dips as far below at three quarters and returns to zero; its peak is the highest.
+
 **Check (unmarked).** A follower can rise with cycloidal motion over 120°, or simple harmonic motion over 90°. Which needs the smaller largest acceleration?
 - Options: cycloidal over 120°. / simple harmonic over 90°.
 - Answer: cycloidal over 120°.
@@ -257,7 +262,7 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 
 **Figure brief.** Cam and follower beside the diagram. Fixed ranges in activities 1 to 3: s 0 to 25 mm, v −0.5 to 0.5 m/s, a −20 to 20 m/s², j −1000 to 1000 m/s³. Jumps: two end dots joined by a dotted line. Not finite: an arrow leaving the plot with the words "not finite".
 
-**Text alternative.** The table in More gives θ, t, s, v, a and j every 30°, at every join and at every peak.
+**Text alternative.** A cam turns with its follower above it, and beside it is a graph of one quantity against the cam angle, with a dot that moves with the cam. At the start, the displacement graph climbs to 20 mm over the first 120°, stays level to 180°, comes down by 270° and stays at zero to 360°. The velocity, acceleration and jerk graphs show each jump as two dots joined by a dotted step, and mark values that are not finite. The table in More gives θ, t, s, v, a and j every 30°, at every join and at every peak.
 
 <!-- block: C02-A001 kind: activity -->
 
@@ -331,7 +336,7 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 
 Worked problems show one step at a time. Practice problems start empty: check each answer, ask for hints one at a time, and see the solution only when you ask.
 
-**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin (0.02 mm, 0.002 m/s, 0.02 m/s², 1 m/s³, 0.0002 s, 0.5 rev/min), and a cam angle within 0.5°. A signed box needs the right sign. The value printed in the solution is always accepted.
+**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin (0.02 mm, 0.002 m/s, 0.02 m/s², 1 m/s³, 0.0002 s, 0.5 rev/min), and a cam angle within 0.5°. A box for a "largest" value or a "size" takes the number with no sign. Every other velocity, acceleration and jump box takes the sign. The value printed in the solution is always accepted.
 
 <!-- block: C02-P001 kind: worked -->
 
@@ -342,6 +347,8 @@ Worked problems show one step at a time. Practice problems start empty: check ea
 **Find.** The cam speed and stroke time; the displacement, velocity and acceleration at a cam angle of 50°; the largest velocity and acceleration.
 
 **Figure brief.** The stroke with u = 1/3 marked.
+
+**Text alternative.** A simple harmonic rise from 0 to 30 mm over 150° of cam turn, flat at both ends, with a mark one third of the way along (50°), where the follower is 7.50 mm up.
 
 **Steps.**
 1. Cam speed: ω = 2π × 240/60 = 25.13 rad/s.
@@ -437,8 +444,8 @@ Worked problems show one step at a time. Practice problems start empty: check ea
   - slip: 0.109. "On the way back down the velocity is negative."
   - slip: 1.66. "In the first half of the return the follower speeds up downward, so the acceleration is downward too."
 - at 240°: s answer: 1.58 mm; v answer: −0.0724 m/s; a answer: 1.66 m/s²
-- rise: largest v answer: 0.192 m/s; largest a answer: 4.61 m/s²
-- return: largest v answer: 0.163 m/s; largest a answer: 1.66 m/s²
+- rise (size, no sign): largest v answer: 0.192 m/s; largest a answer: 4.61 m/s²
+- return (size, no sign): largest v answer: 0.163 m/s; largest a answer: 1.66 m/s²
 
 **Hints, one at a time.**
 1. "The return starts at 90° + 45° = 135°."
@@ -484,15 +491,15 @@ Worked problems show one step at a time. Practice problems start empty: check ea
 
 **Given.** Lift 12 mm at 20 rad/s: a rise of 80° with uniform acceleration and retardation, then straight into a cycloidal return of 120° with no wait at the top, then a wait of 160°.
 
-**Find.** List the joins, say what jumps at each, and give the jumps.
+**Find.** The joins in order of cam angle: where each one is, which quantity jumps there and by how much (the value just after minus the value just before, with its sign).
 
-**Fields.**
-- at 0°: jump in acceleration: answer: 9.85 m/s²
-- at 40°: jump in acceleration: answer: −19.7 m/s²
-- at 80°: jump in acceleration: answer: 9.85 m/s²
-- at 200°: jump in jerk: answer: 413 m/s³
-- velocity at 40°: answer: 0.344 m/s
-- slip: "nothing jumps at 80°". "The rise ends with an acceleration of −9.85 m/s², and the cycloidal return starts with 0: that is a jump."
+**Fields.** Four rows, one for each join. The unit of the jump box follows the quantity chosen.
+- join 1: cam angle answer: 0°; quantity that jumps (velocity, acceleration or jerk) answer: acceleration; jump answer: 9.85 m/s²
+- join 2: cam angle answer: 40°; quantity answer: acceleration; jump answer: −19.7 m/s²
+- join 3: cam angle answer: 80°; quantity answer: acceleration; jump answer: 9.85 m/s²
+- join 4: cam angle answer: 200°; quantity answer: jerk; jump answer: 413 m/s³
+- largest velocity on the rise (size, no sign): answer: 0.344 m/s
+- slip: join 3 left out. "The rise ends with an acceleration of −9.85 m/s², and the cycloidal return starts with 0: that is a jump."
 
 **Hints, one at a time.**
 1. "Uniform acceleration and retardation has a join half way, at 40°."
@@ -536,14 +543,14 @@ Worked problems show one step at a time. Practice problems start empty: check ea
 
 **Given.** A lift of 12 mm over 60° of cam turn at 500 rev/min.
 
-**Find.** Rank the four laws by largest velocity and by largest acceleration. Then give the cycloidal acceleration at 250 rev/min.
+**Find.** Rank the four laws by largest velocity and by largest acceleration. Then give the largest cycloidal acceleration at 250 rev/min.
 
 **Fields.**
 - h/T: answer: 0.600 m/s
 - h/T²: answer: 30.0 m/s²
 - largest velocity (m/s): uniform velocity answer: 0.600; simple harmonic answer: 0.942; uniform acceleration answer: 1.20; cycloidal answer: 1.20
 - largest acceleration (m/s²): uniform acceleration answer: 120; simple harmonic answer: 148; cycloidal answer: 188
-- cycloidal at 250 rev/min: answer: 47.1 m/s²
+- largest cycloidal acceleration at 250 rev/min: answer: 47.1 m/s²
   - slip: 94.2. "Half the speed gives a quarter of the acceleration, not a half."
 
 **Hint.** "Work out h/T and h/T² once. Each law only multiplies them by its number."
@@ -564,6 +571,8 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Question.** A follower rises 24 mm over the first 150° of cam turn, stays up for 30°, comes back over 120° and rests for the last 60°. The cam turns at 180 rev/min.
 (a) How long does the rise take? (b) How long does the return take? (c) At what cam angle is the follower back at its lowest?
+
+**Figure brief.** The displacement diagram of this motion, with the lift marked and no times shown.
 
 **Text alternative.** A displacement diagram: a curve rising to 24 mm at 150°, level to 180°, falling to 0 at 300°, then level to 360°.
 
@@ -649,7 +658,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 ### Where the jerk is not finite
 
 **Question.** A motion: lift 18 mm; cycloidal rise from 0° to 100°; wait to 160°; simple harmonic return from 160° to 280°; wait to 360°; 240 rev/min.
-(a) At which of these cam angles is the jerk not a finite number: 0°, 50°, 100°, 160°, 220°, 280°? (b) How big is the jump in acceleration at 160°?
+(a) At which of these cam angles is the jerk not a finite number: 0°, 50°, 100°, 160°, 220°, 280°? (b) How big is the jump in acceleration at 160° (size, no sign)?
 
 **Fields.**
 - (a), choose all that apply: answer: 160° and 280° only
@@ -752,7 +761,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **The four laws.** Uniform velocity f = u. Simple harmonic f = (1 − cos πu)/2. Uniform acceleration and retardation f = 2u², then 1 − 2(1 − u)². Cycloidal f = u − sin(2πu)/(2π).
 
-**Largest values.** Velocity ÷ (h/T): 1, π/2, 2, 2. Acceleration ÷ (h/T²): 0, π²/2, 4, 2π.
+**Largest values.** Velocity ÷ (h/T): 1, π/2, 2, 2. Acceleration ÷ (h/T²): 0 inside the stroke for uniform velocity (not finite at its ends), π²/2, 4, 2π.
 
 **Jumps where a stroke meets a wait.** Uniform velocity: the velocity jumps, so the acceleration is not finite. Simple harmonic: the acceleration jumps, so the jerk is not finite. Uniform acceleration and retardation: the acceleration jumps at both ends and half way. Cycloidal: only the jerk jumps, by a finite amount.
 
