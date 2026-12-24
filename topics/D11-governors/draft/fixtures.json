@@ -1,0 +1,3543 @@
+{
+ "topic": "D11",
+ "ssot": "topics/D11-governors/SSOT.md revision 0.3",
+ "generator": "topics/D11-governors/reference/make_fixtures.py",
+ "referenceOutput": "topics/D11-governors/reference/d11_reference_output.txt (263 lines)",
+ "units": "SI; rev/min only where a unit or a key says so; g = 9.80665 m/s2 except D11-F0",
+ "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the case's natural scale; words, classes, states, statuses and codes exact",
+ "status": "Phase B draft, 24 December 2026; not reviewed; T0 and all gates BLOCKED",
+ "fixtures": [
+  {
+   "id": "D11-F0",
+   "purpose": "Starter hand-check, executed and correct; g stated",
+   "model": "d11-governor (hand-check)",
+   "inputs": {
+    "governorType": "watt",
+    "heightM": 0.25,
+    "armLengthM": 0.5,
+    "radiusM": 0.433012701892219,
+    "gStated": 9.81
+   },
+   "expected": {
+    "status": "valid",
+    "at_g_9_81": {
+     "omega": {
+      "value": 6.26418390534633,
+      "unit": "rad/s",
+      "line": "d11:L185",
+      "atol": 6.26418e-09,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 59.8185499783537,
+      "unit": "rev/min",
+      "line": "d11:L185",
+      "atol": 5.98185e-08,
+      "rtol": 1e-09
+     }
+    },
+    "at_g_9_80665": {
+     "omega": {
+      "value": 6.26311424133394,
+      "unit": "rad/s",
+      "line": "d11:L186",
+      "atol": 6.26311e-09,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 59.8083354394525,
+      "unit": "rev/min",
+      "line": "d11:L186",
+      "atol": 5.98083e-08,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "source": "d11:L185 to L187"
+  },
+  {
+   "id": "D11-F1",
+   "purpose": "Experiment preset; force-balance route",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "queries": [
+     {
+      "radiusM": 0.15,
+      "heightM": {
+       "value": 0.2,
+       "unit": "m",
+       "line": "d11:L5",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 21.0071237917046,
+       "unit": "rad/s",
+       "line": "d11:L5",
+       "atol": 2.10071e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 200.603255495588,
+       "unit": "rev/min",
+       "line": "d11:L5",
+       "atol": 2.00603e-07,
+       "rtol": 1e-09
+      },
+      "upperArmTensionN": {
+       "value": 91.93734375,
+       "unit": "N",
+       "line": "d11:L6",
+       "atol": 9.19373e-08,
+       "rtol": 1e-09
+      },
+      "lowerArmTensionN": {
+       "value": 73.549875,
+       "unit": "N",
+       "line": "d11:L6",
+       "atol": 7.35499e-08,
+       "rtol": 1e-09
+      },
+      "controllingForceN": {
+       "value": 99.29233125,
+       "unit": "N",
+       "line": "d11:L6",
+       "atol": 9.92923e-08,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.175,
+      "heightM": {
+       "value": 0.178535710713571,
+       "unit": "m",
+       "line": "d11:L8",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 22.234073866415,
+       "unit": "rad/s",
+       "line": "d11:L8",
+       "atol": 2.22341e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 212.319765654617,
+       "unit": "rev/min",
+       "line": "d11:L8",
+       "atol": 2.1232e-07,
+       "rtol": 1e-09
+      },
+      "upperArmTensionN": {
+       "value": 102.99042514525,
+       "unit": "N",
+       "line": "d11:L9",
+       "atol": 1.0299e-07,
+       "rtol": 1e-09
+      },
+      "lowerArmTensionN": {
+       "value": 82.3923401161997,
+       "unit": "N",
+       "line": "d11:L9",
+       "atol": 8.23923e-08,
+       "rtol": 1e-09
+      },
+      "controllingForceN": {
+       "value": 129.767935683014,
+       "unit": "N",
+       "line": "d11:L9",
+       "atol": 1.29768e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.2,
+      "heightM": {
+       "value": 0.15,
+       "unit": "m",
+       "line": "d11:L11",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 24.2569371520808,
+       "unit": "rad/s",
+       "line": "d11:L11",
+       "atol": 2.42569e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 231.636687121387,
+       "unit": "rev/min",
+       "line": "d11:L11",
+       "atol": 2.31637e-07,
+       "rtol": 1e-09
+      },
+      "upperArmTensionN": {
+       "value": 122.583125,
+       "unit": "N",
+       "line": "d11:L12",
+       "atol": 1.22583e-07,
+       "rtol": 1e-09
+      },
+      "lowerArmTensionN": {
+       "value": 98.0665,
+       "unit": "N",
+       "line": "d11:L12",
+       "atol": 9.80665e-08,
+       "rtol": 1e-09
+      },
+      "controllingForceN": {
+       "value": 176.5197,
+       "unit": "N",
+       "line": "d11:L12",
+       "atol": 1.7652e-07,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L5 to L13"
+  },
+  {
+   "id": "D11-F2",
+   "purpose": "Range, sensitiveness, class",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "sleeveLiftM": {
+     "value": 0.1,
+     "unit": "m",
+     "line": "d11:L14",
+     "atol": 2.5e-10,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": 31.0334316257981,
+     "unit": "rev/min",
+     "line": "d11:L14",
+     "atol": 3.10334e-08,
+     "rtol": 1e-09
+    },
+    "speedMean": {
+     "value": 216.119971308487,
+     "unit": "rev/min",
+     "line": "d11:L14",
+     "atol": 2.1612e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "value": 0.143593539448982,
+     "unit": "1",
+     "line": "d11:L14",
+     "atol": 1.43594e-10,
+     "rtol": 1e-09
+    },
+    "slopes": {
+     "value": [
+      39.388357109446,
+      61.0347125744725,
+      107.808609564804
+     ],
+     "unit": "rad/s per m",
+     "line": "d11:L16",
+     "atol": 1.07809e-07,
+     "rtol": 1e-09
+    },
+    "stabilityClass": {
+     "value": "stable",
+     "line": "d11:L16",
+     "compare": "exact"
+    }
+   },
+   "source": "d11:L14, L16"
+  },
+  {
+   "id": "D11-F3",
+   "purpose": "Watt; ratio property sqrt((m + ms)/m)",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "watt",
+    "ballMassKg": 1.5,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2
+   },
+   "expected": {
+    "status": "valid",
+    "queries": [
+     {
+      "radiusM": 0.15,
+      "omega": {
+       "value": 7.00237459723486,
+       "unit": "rad/s",
+       "line": "d11:L7",
+       "atol": 7.00237e-09,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 66.8677518318628,
+       "unit": "rev/min",
+       "line": "d11:L7",
+       "atol": 6.68678e-08,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.175,
+      "omega": {
+       "value": 7.41135795547166,
+       "unit": "rad/s",
+       "line": "d11:L10",
+       "atol": 7.41136e-09,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 70.7732552182055,
+       "unit": "rev/min",
+       "line": "d11:L10",
+       "atol": 7.07733e-08,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.2,
+      "omega": {
+       "value": 8.08564571736028,
+       "unit": "rad/s",
+       "line": "d11:L13",
+       "atol": 8.08565e-09,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 77.2122290404622,
+       "unit": "rev/min",
+       "line": "d11:L13",
+       "atol": 7.72122e-08,
+       "rtol": 1e-09
+      }
+     }
+    ],
+    "porterOverWatt": {
+     "value": 3.0,
+     "unit": "1",
+     "line": "d11:L15",
+     "atol": 3e-09,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L7, L10, L13, L15"
+  },
+  {
+   "id": "D11-F4",
+   "purpose": "Activity A001 (illustrative throttle)",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "loads": [
+     {
+      "loadPercent": 100,
+      "liftM": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "d11:L18",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "radiusM": {
+       "value": 0.15,
+       "unit": "m",
+       "line": "d11:L18",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 21.0071237917046,
+       "unit": "rad/s",
+       "line": "d11:L18",
+       "atol": 2.10071e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 200.603255495588,
+       "unit": "rev/min",
+       "line": "d11:L18",
+       "atol": 2.00603e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "loadPercent": 50,
+      "liftM": {
+       "value": 0.05,
+       "unit": "m",
+       "line": "d11:L19",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "radiusM": {
+       "value": 0.178535710713571,
+       "unit": "m",
+       "line": "d11:L19",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 22.457559974316,
+       "unit": "rad/s",
+       "line": "d11:L19",
+       "atol": 2.24576e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 214.453900781705,
+       "unit": "rev/min",
+       "line": "d11:L19",
+       "atol": 2.14454e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "loadPercent": 0,
+      "liftM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L20",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "radiusM": {
+       "value": 0.2,
+       "unit": "m",
+       "line": "d11:L20",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "omega": {
+       "value": 24.2569371520808,
+       "unit": "rad/s",
+       "line": "d11:L20",
+       "atol": 2.42569e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 231.636687121387,
+       "unit": "rev/min",
+       "line": "d11:L20",
+       "atol": 2.31637e-07,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L18 to L20"
+  },
+  {
+   "id": "D11-F5",
+   "purpose": "Plan's friction case; omega-squared symmetry",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 20,
+    "queryRadiusM": 0.15
+   },
+   "expected": {
+    "status": "valid",
+    "noFriction": {
+     "omega": {
+      "value": 21.0071237917046,
+      "unit": "rad/s",
+      "line": "d11:L24",
+      "atol": 2.10071e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 200.603255495588,
+      "unit": "rev/min",
+      "line": "d11:L24",
+      "atol": 2.00603e-07,
+      "rtol": 1e-09
+     }
+    },
+    "rise": {
+     "omega": {
+      "value": 22.5380992247941,
+      "unit": "rad/s",
+      "line": "d11:L25",
+      "atol": 2.25381e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 215.222993971296,
+      "unit": "rev/min",
+      "line": "d11:L25",
+      "atol": 2.15223e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fall": {
+     "omega": {
+      "value": 19.3554277486532,
+      "unit": "rad/s",
+      "line": "d11:L26",
+      "atol": 1.93554e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 184.830720111371,
+      "unit": "rev/min",
+      "line": "d11:L26",
+      "atol": 1.84831e-07,
+      "rtol": 1e-09
+     }
+    },
+    "deadBand": {
+     "value": 30.3922738599249,
+     "unit": "rev/min",
+     "line": "d11:L27",
+     "atol": 3.03923e-08,
+     "rtol": 1e-09
+    },
+    "deadBandShare": {
+     "value": 0.151940965875621,
+     "unit": "1",
+     "line": "d11:L27",
+     "atol": 1.51941e-10,
+     "rtol": 1e-09
+    },
+    "aboveNoFriction": {
+     "value": 14.6197384757078,
+     "unit": "rev/min",
+     "line": "d11:L28",
+     "atol": 1.46197e-08,
+     "rtol": 1e-09
+    },
+    "belowNoFriction": {
+     "value": 15.7725353842172,
+     "unit": "rev/min",
+     "line": "d11:L28",
+     "atol": 1.57725e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredAbove": {
+     "value": 66.6666666666666,
+     "unit": "rad2/s2",
+     "line": "d11:L28",
+     "atol": 6.66667e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredBelow": {
+     "value": 66.6666666666667,
+     "unit": "rad2/s2",
+     "line": "d11:L28",
+     "atol": 6.66667e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L23 to L28"
+  },
+  {
+   "id": "D11-F6",
+   "purpose": "A002 start",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 20,
+    "queryRadiusM": 0.175
+   },
+   "expected": {
+    "status": "valid",
+    "noFriction": {
+     "omega": {
+      "value": 22.234073866415,
+      "unit": "rad/s",
+      "line": "d11:L30",
+      "atol": 2.22341e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 212.319765654617,
+      "unit": "rev/min",
+      "line": "d11:L30",
+      "atol": 2.1232e-07,
+      "rtol": 1e-09
+     }
+    },
+    "rise": {
+     "omega": {
+      "value": 23.8544680338651,
+      "unit": "rad/s",
+      "line": "d11:L31",
+      "atol": 2.38545e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 227.793390145034,
+      "unit": "rev/min",
+      "line": "d11:L31",
+      "atol": 2.27793e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fall": {
+     "omega": {
+      "value": 20.4859082350699,
+      "unit": "rad/s",
+      "line": "d11:L32",
+      "atol": 2.04859e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 195.6260135603,
+      "unit": "rev/min",
+      "line": "d11:L32",
+      "atol": 1.95626e-07,
+      "rtol": 1e-09
+     }
+    },
+    "deadBand": {
+     "value": 32.1673765847339,
+     "unit": "rev/min",
+     "line": "d11:L33",
+     "atol": 3.21674e-08,
+     "rtol": 1e-09
+    },
+    "deadBandShare": {
+     "value": 0.151940965875621,
+     "unit": "1",
+     "line": "d11:L33",
+     "atol": 1.51941e-10,
+     "rtol": 1e-09
+    },
+    "aboveNoFriction": {
+     "value": 15.4736244904177,
+     "unit": "rev/min",
+     "line": "d11:L34",
+     "atol": 1.54736e-08,
+     "rtol": 1e-09
+    },
+    "belowNoFriction": {
+     "value": 16.6937520943162,
+     "unit": "rev/min",
+     "line": "d11:L34",
+     "atol": 1.66938e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredAbove": {
+     "value": 74.6816044814939,
+     "unit": "rad2/s2",
+     "line": "d11:L34",
+     "atol": 7.46816e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredBelow": {
+     "value": 74.6816044814939,
+     "unit": "rad2/s2",
+     "line": "d11:L34",
+     "atol": 7.46816e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L29 to L34"
+  },
+  {
+   "id": "D11-F7",
+   "purpose": "Property: the share is the same at every radius",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 20,
+    "queryRadiusM": 0.2
+   },
+   "expected": {
+    "status": "valid",
+    "noFriction": {
+     "omega": {
+      "value": 24.2569371520808,
+      "unit": "rad/s",
+      "line": "d11:L36",
+      "atol": 2.42569e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 231.636687121387,
+      "unit": "rev/min",
+      "line": "d11:L36",
+      "atol": 2.31637e-07,
+      "rtol": 1e-09
+     }
+    },
+    "rise": {
+     "omega": {
+      "value": 26.0247553089148,
+      "unit": "rad/s",
+      "line": "d11:L37",
+      "atol": 2.60248e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 248.51810701025,
+      "unit": "rev/min",
+      "line": "d11:L37",
+      "atol": 2.48518e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fall": {
+     "omega": {
+      "value": 22.3497228419305,
+      "unit": "rad/s",
+      "line": "d11:L38",
+      "atol": 2.23497e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 213.424132021625,
+      "unit": "rev/min",
+      "line": "d11:L38",
+      "atol": 2.13424e-07,
+      "rtol": 1e-09
+     }
+    },
+    "deadBand": {
+     "value": 35.093974988625,
+     "unit": "rev/min",
+     "line": "d11:L39",
+     "atol": 3.5094e-08,
+     "rtol": 1e-09
+    },
+    "deadBandShare": {
+     "value": 0.151940965875621,
+     "unit": "1",
+     "line": "d11:L39",
+     "atol": 1.51941e-10,
+     "rtol": 1e-09
+    },
+    "aboveNoFriction": {
+     "value": 16.8814198888636,
+     "unit": "rev/min",
+     "line": "d11:L40",
+     "atol": 1.68814e-08,
+     "rtol": 1e-09
+    },
+    "belowNoFriction": {
+     "value": 18.2125550997614,
+     "unit": "rev/min",
+     "line": "d11:L40",
+     "atol": 1.82126e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredAbove": {
+     "value": 88.8888888888889,
+     "unit": "rad2/s2",
+     "line": "d11:L40",
+     "atol": 8.88889e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredBelow": {
+     "value": 88.888888888889,
+     "unit": "rad2/s2",
+     "line": "d11:L40",
+     "atol": 8.88889e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L35 to L40"
+  },
+  {
+   "id": "D11-F8",
+   "purpose": "A002 path; hysteresis; stops",
+   "model": "d11-sleeve-response",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 20,
+    "startRadiusM": 0.175,
+    "note": "each step starts at the previous radius"
+   },
+   "expected": {
+    "status": "valid",
+    "steps": [
+     {
+      "speedRevPerMin": 212.0,
+      "speedRadPerS": 22.2005880853679,
+      "state": {
+       "value": "held-by-friction",
+       "line": "d11:L42",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.175,
+       "unit": "m",
+       "line": "d11:L42",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0429285785728575,
+       "unit": "m",
+       "line": "d11:L42",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 227.793390145034,
+       "unit": "rev/min",
+       "line": "d11:L42",
+       "atol": 2.27793e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 195.6260135603,
+       "unit": "rev/min",
+       "line": "d11:L42",
+       "atol": 1.95626e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 227.0,
+      "speedRadPerS": 23.7713844121628,
+      "state": {
+       "value": "held-by-friction",
+       "line": "d11:L43",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.175,
+       "unit": "m",
+       "line": "d11:L43",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0429285785728575,
+       "unit": "m",
+       "line": "d11:L43",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 227.793390145034,
+       "unit": "rev/min",
+       "line": "d11:L43",
+       "atol": 2.27793e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 195.6260135603,
+       "unit": "rev/min",
+       "line": "d11:L43",
+       "atol": 1.95626e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 228.0,
+      "speedRadPerS": 23.8761041672824,
+      "state": {
+       "value": "rose",
+       "line": "d11:L44",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.17532935137074,
+       "unit": "m",
+       "line": "d11:L44",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0435754298709711,
+       "unit": "m",
+       "line": "d11:L44",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 228.0,
+       "unit": "rev/min",
+       "line": "d11:L44",
+       "atol": 2.28e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 195.803447428173,
+       "unit": "rev/min",
+       "line": "d11:L44",
+       "atol": 1.95803e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 240.0,
+      "speedRadPerS": 25.1327412287183,
+      "state": {
+       "value": "rose",
+       "line": "d11:L45",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.191393814411821,
+       "unit": "m",
+       "line": "d11:L45",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0783268254585514,
+       "unit": "m",
+       "line": "d11:L45",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 240.0,
+       "unit": "rev/min",
+       "line": "d11:L45",
+       "atol": 2.4e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 206.108892029656,
+       "unit": "rev/min",
+       "line": "d11:L45",
+       "atol": 2.06109e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 249.0,
+      "speedRadPerS": 26.0752190247953,
+      "state": {
+       "value": "at-upper-stop",
+       "line": "d11:L46",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.2,
+       "unit": "m",
+       "line": "d11:L46",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L46",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 248.51810701025,
+       "unit": "rev/min",
+       "line": "d11:L46",
+       "atol": 2.48518e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 213.424132021625,
+       "unit": "rev/min",
+       "line": "d11:L46",
+       "atol": 2.13424e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 220.0,
+      "speedRadPerS": 23.0383461263251,
+      "state": {
+       "value": "held-by-friction",
+       "line": "d11:L47",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.2,
+       "unit": "m",
+       "line": "d11:L47",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L47",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 248.51810701025,
+       "unit": "rev/min",
+       "line": "d11:L47",
+       "atol": 2.48518e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 213.424132021625,
+       "unit": "rev/min",
+       "line": "d11:L47",
+       "atol": 2.13424e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 197.0,
+      "speedRadPerS": 20.629791758573,
+      "state": {
+       "value": "fell",
+       "line": "d11:L48",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.177496465125818,
+       "unit": "m",
+       "line": "d11:L48",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.04789203435401,
+       "unit": "m",
+       "line": "d11:L48",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 229.393305327153,
+       "unit": "rev/min",
+       "line": "d11:L48",
+       "atol": 2.29393e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 197.0,
+       "unit": "rev/min",
+       "line": "d11:L48",
+       "atol": 1.97e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 196.0,
+      "speedRadPerS": 20.5250720034533,
+      "state": {
+       "value": "fell",
+       "line": "d11:L49",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.175691737350209,
+       "unit": "m",
+       "line": "d11:L49",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0442899302698035,
+       "unit": "m",
+       "line": "d11:L49",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 228.228872305188,
+       "unit": "rev/min",
+       "line": "d11:L49",
+       "atol": 2.28229e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 196.0,
+       "unit": "rev/min",
+       "line": "d11:L49",
+       "atol": 1.96e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 190.0,
+      "speedRadPerS": 19.8967534727354,
+      "state": {
+       "value": "fell",
+       "line": "d11:L50",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.163335937569628,
+       "unit": "m",
+       "line": "d11:L50",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0214693064056724,
+       "unit": "m",
+       "line": "d11:L50",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 221.242274173396,
+       "unit": "rev/min",
+       "line": "d11:L50",
+       "atol": 2.21242e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 190.0,
+       "unit": "rev/min",
+       "line": "d11:L50",
+       "atol": 1.9e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 184.0,
+      "speedRadPerS": 19.2684349420174,
+      "state": {
+       "value": "at-lower-stop",
+       "line": "d11:L51",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.15,
+       "unit": "m",
+       "line": "d11:L51",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "d11:L51",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 215.222993971296,
+       "unit": "rev/min",
+       "line": "d11:L51",
+       "atol": 2.15223e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 184.830720111371,
+       "unit": "rev/min",
+       "line": "d11:L51",
+       "atol": 1.84831e-07,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 212.0,
+      "speedRadPerS": 22.2005880853679,
+      "state": {
+       "value": "held-by-friction",
+       "line": "d11:L52",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.15,
+       "unit": "m",
+       "line": "d11:L52",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "liftM": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "d11:L52",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      },
+      "riseSpeed": {
+       "value": 215.222993971296,
+       "unit": "rev/min",
+       "line": "d11:L52",
+       "atol": 2.15223e-07,
+       "rtol": 1e-09
+      },
+      "fallSpeed": {
+       "value": 184.830720111371,
+       "unit": "rev/min",
+       "line": "d11:L52",
+       "atol": 1.84831e-07,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L42 to L52"
+  },
+  {
+   "id": "D11-F9",
+   "purpose": "Friction off; stops without friction",
+   "model": "d11-sleeve-response",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 0,
+    "currentRadiusM": 0.175
+   },
+   "expected": {
+    "status": "valid",
+    "cases": [
+     {
+      "speedRevPerMin": 212,
+      "speedRadPerS": 22.2005880853679,
+      "state": {
+       "value": "fell",
+       "line": "d11:L54",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.174448423801134,
+       "unit": "m",
+       "line": "d11:L54",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 190,
+      "speedRadPerS": 19.8967534727354,
+      "state": {
+       "value": "at-lower-stop",
+       "line": "d11:L261",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.15,
+       "unit": "m",
+       "line": "d11:L261",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 240,
+      "speedRadPerS": 25.1327412287183,
+      "state": {
+       "value": "at-upper-stop",
+       "line": "d11:L262",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.2,
+       "unit": "m",
+       "line": "d11:L262",
+       "atol": 2.5e-10,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L53, L54, L261, L262"
+  },
+  {
+   "id": "D11-F10",
+   "purpose": "Friction too large",
+   "model": "d11-governor and d11-sleeve-response",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 140,
+    "queryRadiusM": 0.175,
+    "responseSpeedRadPerS": 0
+   },
+   "expected": {
+    "status": "valid",
+    "rise": {
+     "omega": {
+      "value": 31.8924014785286,
+      "unit": "rad/s",
+      "line": "d11:L58",
+      "atol": 3.18924e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 304.550000542746,
+      "unit": "rev/min",
+      "line": "d11:L58",
+      "atol": 3.0455e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fallSpeed": {
+     "status": "infeasible",
+     "code": "d11.friction-holds-sleeve",
+     "line": "d11:L59"
+    },
+    "weightLimitN": {
+     "value": 132.389775,
+     "unit": "N",
+     "line": "d11:L60",
+     "atol": 1.3239e-07,
+     "rtol": 1e-09
+    },
+    "responseAtRest": {
+     "state": {
+      "value": "held-by-friction",
+      "line": "d11:L260",
+      "compare": "exact"
+     },
+     "newRadiusM": {
+      "value": 0.175,
+      "unit": "m",
+      "line": "d11:L260",
+      "atol": 2.5e-10,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "source": "d11:L55 to L60, L260"
+  },
+  {
+   "id": "D11-F11",
+   "purpose": "Isochronous setting and lift",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": "see cases"
+   },
+   "expected": {
+    "status": "valid",
+    "isochronousSpringForceN": {
+     "value": 1284.30008333333,
+     "unit": "N",
+     "line": "d11:L63",
+     "atol": 1.2843e-06,
+     "rtol": 1e-09
+    },
+    "sleeveLiftM": {
+     "value": 0.0266666666666667,
+     "unit": "m",
+     "line": "d11:L64",
+     "atol": 1.2e-10,
+     "rtol": 1e-09
+    },
+    "springForceRiseN": {
+     "value": 533.333333333333,
+     "unit": "N",
+     "line": "d11:L64",
+     "atol": 5.33333e-07,
+     "rtol": 1e-09
+    },
+    "isochronous": {
+     "omega": {
+      "value": 47.1404520791032,
+      "unit": "rad/s",
+      "line": "d11:L79",
+      "atol": 4.71405e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 450.158158078553,
+      "unit": "rev/min",
+      "line": "d11:L79",
+      "atol": 4.50158e-07,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "source": "d11:L63, L64, L79"
+  },
+  {
+   "id": "D11-F12",
+   "purpose": "Stable setting; moment and virtual-work routes",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1000
+   },
+   "expected": {
+    "status": "valid",
+    "speed": {
+     "value": [
+      399.291792872396,
+      408.209922825854,
+      414.462545928996
+     ],
+     "unit": "rev/min",
+     "line": "d11:L65",
+     "atol": 4.14463e-07,
+     "rtol": 1e-09
+    },
+    "omega": {
+     "value": [
+      41.8137387708873,
+      42.7476431557387,
+      43.4024163159552
+     ],
+     "unit": "rad/s",
+     "line": "d11:L66",
+     "atol": 4.34024e-08,
+     "rtol": 1e-09
+    },
+    "stabilityClass": {
+     "value": "stable",
+     "line": "d11:L66",
+     "compare": "exact"
+    },
+    "springForceAtTopN": {
+     "value": 1533.33333333333,
+     "unit": "N",
+     "line": "d11:L67",
+     "atol": 1.53333e-06,
+     "rtol": 1e-09
+    },
+    "controllingForceN": {
+     "value": [
+      349.67775,
+      527.455527777778
+     ],
+     "unit": "N",
+     "line": "d11:L67",
+     "atol": 5.27456e-07,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": 15.1707530565994,
+     "unit": "rev/min",
+     "line": "d11:L67",
+     "atol": 4.5e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "value": 0.0372858302149146,
+     "unit": "1",
+     "line": "d11:L67",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "C": {
+     "value": -284.300083333334,
+     "unit": "N",
+     "line": "d11:L66",
+     "atol": 1.2843e-06,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L65 to L67"
+  },
+  {
+   "id": "D11-F13",
+   "purpose": "Isochronous state",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1284.30008333333
+   },
+   "expected": {
+    "status": "valid",
+    "speed": {
+     "value": [
+      450.158158078553,
+      450.158158078553,
+      450.158158078553
+     ],
+     "unit": "rev/min",
+     "line": "d11:L68",
+     "atol": 4.50158e-07,
+     "rtol": 1e-09
+    },
+    "omega": {
+     "value": [
+      47.1404520791032,
+      47.1404520791032,
+      47.1404520791032
+     ],
+     "unit": "rad/s",
+     "line": "d11:L69",
+     "atol": 4.71405e-08,
+     "rtol": 1e-09
+    },
+    "stabilityClass": {
+     "value": "isochronous",
+     "line": "d11:L69",
+     "compare": "exact"
+    },
+    "springForceAtTopN": {
+     "value": 1817.63341666667,
+     "unit": "N",
+     "line": "d11:L70",
+     "atol": 1.81763e-06,
+     "rtol": 1e-09
+    },
+    "controllingForceN": {
+     "value": [
+      444.444444444444,
+      622.222222222222
+     ],
+     "unit": "N",
+     "line": "d11:L70",
+     "atol": 6.22222e-07,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": 0.0,
+     "unit": "rev/min",
+     "line": "d11:L70",
+     "atol": 4.5e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "value": 0.0,
+     "unit": "1",
+     "line": "d11:L70",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "C": {
+     "value": 0.0,
+     "unit": "N",
+     "line": "d11:L69",
+     "atol": 1.2843e-06,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L68 to L70"
+  },
+  {
+   "id": "D11-F14",
+   "purpose": "Unstable state",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1500
+   },
+   "expected": {
+    "status": "valid",
+    "speed": {
+     "value": [
+      485.205959966493,
+      479.542574616635,
+      475.455999542151
+     ],
+     "unit": "rev/min",
+     "line": "d11:L71",
+     "atol": 4.85206e-07,
+     "rtol": 1e-09
+    },
+    "omega": {
+     "value": [
+      50.8106493102906,
+      50.2175809833052,
+      49.7896358422271
+     ],
+     "unit": "rad/s",
+     "line": "d11:L72",
+     "atol": 5.08106e-08,
+     "rtol": 1e-09
+    },
+    "stabilityClass": {
+     "value": "unstable",
+     "line": "d11:L72",
+     "compare": "exact"
+    },
+    "springForceAtTopN": {
+     "value": 2033.33333333333,
+     "unit": "N",
+     "line": "d11:L73",
+     "atol": 2.03333e-06,
+     "rtol": 1e-09
+    },
+    "controllingForceN": {
+     "value": [
+      516.344416666667,
+      694.122194444444
+     ],
+     "unit": "N",
+     "line": "d11:L73",
+     "atol": 6.94122e-07,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": -9.74996042434202,
+     "unit": "rev/min",
+     "line": "d11:L73",
+     "atol": 4.5e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "status": "omitted",
+     "applicability": "unstable: no working band",
+     "rule": "SSOT 2.8"
+    },
+    "C": {
+     "value": 215.699916666666,
+     "unit": "N",
+     "line": "d11:L72",
+     "atol": 1.2843e-06,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L71 to L73"
+  },
+  {
+   "id": "D11-F15",
+   "purpose": "Isochronous response states",
+   "model": "d11-sleeve-response",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1284.30008333333,
+    "currentRadiusM": 0.12
+   },
+   "expected": {
+    "status": "valid",
+    "cases": [
+     {
+      "speedRevPerMin": 450.158158078553,
+      "speedRadPerS": 47.1404520791032,
+      "state": {
+       "value": "neutral-balance",
+       "line": "d11:L82",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.12,
+       "unit": "m",
+       "line": "d11:L82",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 451.158158078553,
+      "speedRadPerS": 47.2451718342228,
+      "state": {
+       "value": "at-upper-stop",
+       "line": "d11:L83",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.14,
+       "unit": "m",
+       "line": "d11:L83",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 449.158158078553,
+      "speedRadPerS": 47.0357323239835,
+      "state": {
+       "value": "at-lower-stop",
+       "line": "d11:L84",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L84",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     }
+    ],
+    "equilibriumRadiusAtIsoSpeed": {
+     "value": "underdetermined",
+     "line": "d11:L82",
+     "compare": "exact"
+    }
+   },
+   "source": "d11:L82 to L84"
+  },
+  {
+   "id": "D11-F16",
+   "purpose": "Unstable response states",
+   "model": "d11-sleeve-response",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1500,
+    "currentRadiusM": 0.12
+   },
+   "expected": {
+    "status": "valid",
+    "cases": [
+     {
+      "speedRevPerMin": 479.542574616635,
+      "speedRadPerS": 50.2175809833052,
+      "state": {
+       "value": "unstable-balance",
+       "line": "d11:L85",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.12,
+       "unit": "m",
+       "line": "d11:L85",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 480.542574616635,
+      "speedRadPerS": 50.3223007384249,
+      "state": {
+       "value": "at-upper-stop",
+       "line": "d11:L86",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.14,
+       "unit": "m",
+       "line": "d11:L86",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 478.542574616635,
+      "speedRadPerS": 50.1128612281855,
+      "state": {
+       "value": "at-lower-stop",
+       "line": "d11:L87",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L87",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L85 to L87"
+  },
+  {
+   "id": "D11-F17",
+   "purpose": "Stable response; inverse against bisection",
+   "model": "d11-sleeve-response",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1000,
+    "currentRadiusM": 0.12
+   },
+   "expected": {
+    "status": "valid",
+    "cases": [
+     {
+      "speedRevPerMin": 408.209922825854,
+      "speedRadPerS": 42.7476431557386,
+      "state": {
+       "value": "in-balance",
+       "line": "d11:L88",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.12,
+       "unit": "m",
+       "line": "d11:L88",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 409.209922825854,
+      "speedRadPerS": 42.8523629108583,
+      "state": {
+       "value": "rose",
+       "line": "d11:L89",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.12278748163634,
+       "unit": "m",
+       "line": "d11:L89",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 407.209922825854,
+      "speedRadPerS": 42.642923400619,
+      "state": {
+       "value": "fell",
+       "line": "d11:L90",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.117342643088395,
+       "unit": "m",
+       "line": "d11:L90",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 380.0,
+      "speedRadPerS": 39.7935069454707,
+      "state": {
+       "value": "at-lower-stop",
+       "line": "d11:L91",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.1,
+       "unit": "m",
+       "line": "d11:L91",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 405.0,
+      "speedRadPerS": 42.4115008234622,
+      "state": {
+       "value": "fell",
+       "line": "d11:L92",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.11188859952804,
+       "unit": "m",
+       "line": "d11:L92",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedRevPerMin": 430.0,
+      "speedRadPerS": 45.0294947014537,
+      "state": {
+       "value": "at-upper-stop",
+       "line": "d11:L93",
+       "compare": "exact"
+      },
+      "newRadiusM": {
+       "value": 0.14,
+       "unit": "m",
+       "line": "d11:L93",
+       "atol": 1.2e-10,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L88 to L93"
+  },
+  {
+   "id": "D11-F18",
+   "purpose": "Friction changes the class",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 10,
+    "springForceLowN": 1284.30008333333
+   },
+   "expected": {
+    "status": "valid",
+    "C": {
+     "value": 0.0,
+     "unit": "N",
+     "line": "d11:L95",
+     "atol": 1.2843e-06,
+     "rtol": 1e-09
+    },
+    "CplusF": {
+     "value": 10.0,
+     "unit": "N",
+     "line": "d11:L95",
+     "atol": 1e-08,
+     "rtol": 1e-09
+    },
+    "CminusF": {
+     "value": -10.0,
+     "unit": "N",
+     "line": "d11:L95",
+     "atol": 1e-08,
+     "rtol": 1e-09
+    },
+    "riseClass": {
+     "value": "unstable",
+     "line": "d11:L95",
+     "compare": "exact"
+    },
+    "fallClass": {
+     "value": "stable",
+     "line": "d11:L95",
+     "compare": "exact"
+    },
+    "riseSpeeds_100_140": {
+     "value": [
+      451.843097810856,
+      451.362328285303
+     ],
+     "unit": "rev/min",
+     "line": "d11:L259",
+     "atol": 4.51843e-07,
+     "rtol": 1e-09
+    },
+    "fallSpeeds_100_140": {
+     "value": [
+      448.466887885873,
+      448.950758072889
+     ],
+     "unit": "rev/min",
+     "line": "d11:L259",
+     "atol": 4.48951e-07,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L94, L95, L259"
+  },
+  {
+   "id": "D11-F19",
+   "purpose": "Worked case P001",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 2.5,
+    "sleeveMassKg": 20,
+    "armLengthM": 0.3,
+    "radiusLowM": 0.18,
+    "radiusHighM": 0.22,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "low": {
+     "heightM": {
+      "value": 0.24,
+      "unit": "m",
+      "line": "d11:L98",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     },
+     "omega": {
+      "value": 19.1767926150334,
+      "unit": "rad/s",
+      "line": "d11:L98",
+      "atol": 1.91768e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 183.124880239843,
+      "unit": "rev/min",
+      "line": "d11:L98",
+      "atol": 1.83125e-07,
+      "rtol": 1e-09
+     }
+    },
+    "high": {
+     "heightM": {
+      "value": 0.203960780543711,
+      "unit": "m",
+      "line": "d11:L101",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     },
+     "omega": {
+      "value": 20.8021517335803,
+      "unit": "rad/s",
+      "line": "d11:L101",
+      "atol": 2.08022e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 198.645916520816,
+      "unit": "rev/min",
+      "line": "d11:L101",
+      "atol": 1.98646e-07,
+      "rtol": 1e-09
+     }
+    },
+    "sleeveLiftM": {
+     "value": 0.0720784389125772,
+     "unit": "m",
+     "line": "d11:L104",
+     "atol": 3e-10,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": 15.521036280973,
+     "unit": "rev/min",
+     "line": "d11:L104",
+     "atol": 1.5521e-08,
+     "rtol": 1e-09
+    },
+    "speedMean": {
+     "value": 190.88539838033,
+     "unit": "rev/min",
+     "line": "d11:L104",
+     "atol": 1.90885e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "value": 0.0813107572012822,
+     "unit": "1",
+     "line": "d11:L104",
+     "atol": 8.13108e-11,
+     "rtol": 1e-09
+    },
+    "wattSpeedAtLow": {
+     "value": 61.0416267466144,
+     "unit": "rev/min",
+     "line": "d11:L100",
+     "atol": 6.10416e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L98 to L105"
+  },
+  {
+   "id": "D11-F20",
+   "purpose": "Worked case P002",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 2.5,
+    "sleeveMassKg": 20,
+    "armLengthM": 0.3,
+    "radiusLowM": 0.18,
+    "radiusHighM": 0.22,
+    "sleeveFrictionN": 30
+   },
+   "expected": {
+    "status": "valid",
+    "at_0_18": {
+     "status": "valid",
+     "noFriction": {
+      "omega": {
+       "value": 19.1767926150334,
+       "unit": "rad/s",
+       "line": "d11:L109",
+       "atol": 1.91768e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 183.124880239843,
+       "unit": "rev/min",
+       "line": "d11:L109",
+       "atol": 1.83125e-07,
+       "rtol": 1e-09
+      }
+     },
+     "rise": {
+      "omega": {
+       "value": 20.4389181465165,
+       "unit": "rad/s",
+       "line": "d11:L110",
+       "atol": 2.04389e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 195.177291268124,
+       "unit": "rev/min",
+       "line": "d11:L110",
+       "atol": 1.95177e-07,
+       "rtol": 1e-09
+      }
+     },
+     "fall": {
+      "omega": {
+       "value": 17.825525938945,
+       "unit": "rad/s",
+       "line": "d11:L111",
+       "atol": 1.78255e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 170.221233983753,
+       "unit": "rev/min",
+       "line": "d11:L111",
+       "atol": 1.70221e-07,
+       "rtol": 1e-09
+      }
+     },
+     "deadBand": {
+      "value": 24.9560572843706,
+      "unit": "rev/min",
+      "line": "d11:L112",
+      "atol": 2.49561e-08,
+      "rtol": 1e-09
+     },
+     "deadBandShare": {
+      "value": 0.136596376611908,
+      "unit": "1",
+      "line": "d11:L112",
+      "atol": 1.36596e-10,
+      "rtol": 1e-09
+     },
+     "aboveNoFriction": {
+      "value": 12.0524110282808,
+      "unit": "rev/min",
+      "line": "d11:L113",
+      "atol": 1.20524e-08,
+      "rtol": 1e-09
+     },
+     "belowNoFriction": {
+      "value": 12.9036462560898,
+      "unit": "rev/min",
+      "line": "d11:L113",
+      "atol": 1.29036e-08,
+      "rtol": 1e-09
+     },
+     "omegaSquaredAbove": {
+      "value": 50.0000000000001,
+      "unit": "rad2/s2",
+      "line": "d11:L113",
+      "atol": 5e-08,
+      "rtol": 1e-09
+     },
+     "omegaSquaredBelow": {
+      "value": 49.9999999999999,
+      "unit": "rad2/s2",
+      "line": "d11:L113",
+      "atol": 5e-08,
+      "rtol": 1e-09
+     }
+    },
+    "at_0_22": {
+     "status": "valid",
+     "noFriction": {
+      "omega": {
+       "value": 20.8021517335803,
+       "unit": "rad/s",
+       "line": "d11:L115",
+       "atol": 2.08022e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 198.645916520816,
+       "unit": "rev/min",
+       "line": "d11:L115",
+       "atol": 1.98646e-07,
+       "rtol": 1e-09
+      }
+     },
+     "rise": {
+      "omega": {
+       "value": 22.171250692921,
+       "unit": "rad/s",
+       "line": "d11:L116",
+       "atol": 2.21713e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 211.71984853848,
+       "unit": "rev/min",
+       "line": "d11:L116",
+       "atol": 2.1172e-07,
+       "rtol": 1e-09
+      }
+     },
+     "fall": {
+      "omega": {
+       "value": 19.3363563321904,
+       "unit": "rad/s",
+       "line": "d11:L117",
+       "atol": 1.93364e-08,
+       "rtol": 1e-09
+      },
+      "speed": {
+       "value": 184.648601499263,
+       "unit": "rev/min",
+       "line": "d11:L117",
+       "atol": 1.84649e-07,
+       "rtol": 1e-09
+      }
+     },
+     "deadBand": {
+      "value": 27.0712470392168,
+      "unit": "rev/min",
+      "line": "d11:L118",
+      "atol": 2.70712e-08,
+      "rtol": 1e-09
+     },
+     "deadBandShare": {
+      "value": 0.136596376611908,
+      "unit": "1",
+      "line": "d11:L118",
+      "atol": 1.36596e-10,
+      "rtol": 1e-09
+     },
+     "aboveNoFriction": {
+      "value": 13.0739320176633,
+      "unit": "rev/min",
+      "line": "d11:L119",
+      "atol": 1.30739e-08,
+      "rtol": 1e-09
+     },
+     "belowNoFriction": {
+      "value": 13.9973150215536,
+      "unit": "rev/min",
+      "line": "d11:L119",
+      "atol": 1.39973e-08,
+      "rtol": 1e-09
+     },
+     "omegaSquaredAbove": {
+      "value": 58.8348405414553,
+      "unit": "rad2/s2",
+      "line": "d11:L119",
+      "atol": 5.88348e-08,
+      "rtol": 1e-09
+     },
+     "omegaSquaredBelow": {
+      "value": 58.8348405414552,
+      "unit": "rad2/s2",
+      "line": "d11:L119",
+      "atol": 5.88348e-08,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "source": "d11:L108 to L119"
+  },
+  {
+   "id": "D11-F21",
+   "purpose": "Worked case P003, new",
+   "model": "d11-hartnell-design",
+   "inputs": {
+    "ballMassKg": 2.5,
+    "sleeveMassKg": 6,
+    "ballArmM": 0.15,
+    "sleeveArmM": 0.1,
+    "radiusLowM": 0.12,
+    "speedLowRadPerS": 29.3215314335047,
+    "radiusHighM": 0.15,
+    "speedHighRadPerS": 31.4159265358979,
+    "fulcrumRadiusM": 0.135
+   },
+   "expected": {
+    "status": "valid",
+    "springForceLowN": {
+     "value": 714.937085045406,
+     "unit": "N",
+     "line": "d11:L123",
+     "atol": 7.14937e-07,
+     "rtol": 1e-09
+    },
+    "springForceHighN": {
+     "value": 1051.49059512255,
+     "unit": "N",
+     "line": "d11:L123",
+     "atol": 1.05149e-06,
+     "rtol": 1e-09
+    },
+    "liftM": {
+     "value": 0.02,
+     "unit": "m",
+     "line": "d11:L123",
+     "atol": 1.5e-10,
+     "rtol": 1e-09
+    },
+    "springStiffnessNPerM": {
+     "value": 16827.6755038574,
+     "unit": "N/m",
+     "line": "d11:L123",
+     "atol": 1.68277e-05,
+     "rtol": 1e-09
+    },
+    "speedAt0_135": {
+     "value": 291.28069699938,
+     "unit": "rev/min",
+     "line": "d11:L124",
+     "atol": 2.91281e-07,
+     "rtol": 1e-09
+    },
+    "isochronousSpringForceN": {
+     "value": 1287.37414030859,
+     "unit": "N",
+     "line": "d11:L124",
+     "atol": 1.28737e-06,
+     "rtol": 1e-09
+    },
+    "designClass": {
+     "value": "stable",
+     "line": "d11:L124",
+     "compare": "exact"
+    }
+   },
+   "source": "d11:L122 to L125"
+  },
+  {
+   "id": "D11-F22",
+   "purpose": "Practice case P004; Watt inverse by bisection",
+   "model": "d11-governor (inverse)",
+   "inputs": {
+    "governorType": "watt",
+    "armLengthM": 0.3,
+    "speedsRadPerS": [
+     7.85398163397448,
+     8.37758040957278
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "at75": {
+     "heightM": {
+      "value": 0.158979421690581,
+      "unit": "m",
+      "line": "d11:L128",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     },
+     "radiusM": {
+      "value": 0.254412152773661,
+      "unit": "m",
+      "line": "d11:L128",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     }
+    },
+    "at80": {
+     "heightM": {
+      "value": 0.139728007345237,
+      "unit": "m",
+      "line": "d11:L129",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     },
+     "radiusM": {
+      "value": 0.26547332062437,
+      "unit": "m",
+      "line": "d11:L129",
+      "atol": 3e-10,
+      "rtol": 1e-09
+     }
+    },
+    "riseM": {
+     "value": 0.0192514143453438,
+     "unit": "m",
+     "line": "d11:L130",
+     "atol": 3e-10,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L128 to L130"
+  },
+  {
+   "id": "D11-F23",
+   "purpose": "Practice case P005, new",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 4,
+    "sleeveMassKg": 30,
+    "armLengthM": 0.35,
+    "queryRadiusM": 0.2,
+    "sleeveFrictionN": 40
+   },
+   "expected": {
+    "status": "valid",
+    "heightM": {
+     "value": 0.287228132326901,
+     "unit": "m",
+     "line": "d11:L135",
+     "atol": 3.5e-10,
+     "rtol": 1e-09
+    },
+    "noFriction": {
+     "omega": {
+      "value": 17.0355560405949,
+      "unit": "rad/s",
+      "line": "d11:L136",
+      "atol": 1.70356e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 162.677577130781,
+      "unit": "rev/min",
+      "line": "d11:L136",
+      "atol": 1.62678e-07,
+      "rtol": 1e-09
+     }
+    },
+    "rise": {
+     "omega": {
+      "value": 18.0284691752625,
+      "unit": "rad/s",
+      "line": "d11:L137",
+      "atol": 1.80285e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 172.159199137374,
+      "unit": "rev/min",
+      "line": "d11:L137",
+      "atol": 1.72159e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fall": {
+     "omega": {
+      "value": 15.981071253865,
+      "unit": "rad/s",
+      "line": "d11:L138",
+      "atol": 1.59811e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 152.607989157385,
+      "unit": "rev/min",
+      "line": "d11:L138",
+      "atol": 1.52608e-07,
+      "rtol": 1e-09
+     }
+    },
+    "deadBand": {
+     "value": 19.5512099799888,
+     "unit": "rev/min",
+     "line": "d11:L139",
+     "atol": 1.95512e-08,
+     "rtol": 1e-09
+    },
+    "deadBandShare": {
+     "value": 0.120401387114539,
+     "unit": "1",
+     "line": "d11:L139",
+     "atol": 1.20401e-10,
+     "rtol": 1e-09
+    },
+    "aboveNoFriction": {
+     "value": 9.48162200659273,
+     "unit": "rev/min",
+     "line": "d11:L140",
+     "atol": 9.48162e-09,
+     "rtol": 1e-09
+    },
+    "belowNoFriction": {
+     "value": 10.0695879733961,
+     "unit": "rev/min",
+     "line": "d11:L140",
+     "atol": 1.00696e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredAbove": {
+     "value": 34.8155311911397,
+     "unit": "rad2/s2",
+     "line": "d11:L140",
+     "atol": 3.48155e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredBelow": {
+     "value": 34.8155311911395,
+     "unit": "rad2/s2",
+     "line": "d11:L140",
+     "atol": 3.48155e-08,
+     "rtol": 1e-09
+    },
+    "closedShare": {
+     "value": 0.120401387114539,
+     "unit": "1",
+     "line": "d11:L141",
+     "atol": 1.20401e-10,
+     "rtol": 1e-09
+    },
+    "slipTwiceRise": {
+     "value": 18.9632440131855,
+     "unit": "rev/min",
+     "line": "d11:L142",
+     "atol": 1.89632e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L133 to L142"
+  },
+  {
+   "id": "D11-F24",
+   "purpose": "Practice case P006",
+   "model": "d11-hartnell-design",
+   "inputs": {
+    "ballMassKg": 1.8,
+    "sleeveMassKg": 4,
+    "ballArmM": 0.1,
+    "sleeveArmM": 0.06,
+    "radiusLowM": 0.09,
+    "speedLowRadPerS": 31.4159265358979,
+    "radiusHighM": 0.12,
+    "speedHighRadPerS": 32.9867228626928,
+    "fulcrumRadiusM": 0.105
+   },
+   "expected": {
+    "status": "valid",
+    "springForceLowN": {
+     "value": 493.732037658825,
+     "unit": "N",
+     "line": "d11:L145",
+     "atol": 4.93732e-07,
+     "rtol": 1e-09
+    },
+    "springForceHighN": {
+     "value": 744.222597358473,
+     "unit": "N",
+     "line": "d11:L145",
+     "atol": 7.44223e-07,
+     "rtol": 1e-09
+    },
+    "springStiffnessNPerM": {
+     "value": 13916.142205536,
+     "unit": "N/m",
+     "line": "d11:L145",
+     "atol": 1.39161e-05,
+     "rtol": 1e-09
+    },
+    "liftM": {
+     "value": 0.018,
+     "unit": "m",
+     "line": "d11:L145",
+     "atol": 1.2e-10,
+     "rtol": 1e-09
+    },
+    "isochronousSpringForceN": {
+     "value": 712.245079098944,
+     "unit": "N",
+     "line": "d11:L145",
+     "atol": 7.12245e-07,
+     "rtol": 1e-09
+    },
+    "designClass": {
+     "value": "stable",
+     "line": "d11:L145",
+     "compare": "exact"
+    }
+   },
+   "source": "d11:L145, L146"
+  },
+  {
+   "id": "D11-F25",
+   "purpose": "Assessment answer P101",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "watt",
+    "armLengthM": 0.2,
+    "queryRadiusM": 0.12
+   },
+   "expected": {
+    "status": "valid",
+    "heightM": {
+     "value": 0.16,
+     "unit": "m",
+     "line": "d11:L149",
+     "atol": 2e-10,
+     "rtol": 1e-09
+    },
+    "omega": {
+     "value": 7.82889280166742,
+     "unit": "rad/s",
+     "line": "d11:L149",
+     "atol": 7.82889e-09,
+     "rtol": 1e-09
+    },
+    "speed": {
+     "value": 74.7604192993157,
+     "unit": "rev/min",
+     "line": "d11:L149",
+     "atol": 7.47604e-08,
+     "rtol": 1e-09
+    },
+    "slipArmAsHeight": {
+     "value": 66.8677518318628,
+     "unit": "rev/min",
+     "line": "d11:L149",
+     "atol": 6.68678e-08,
+     "rtol": 1e-09
+    },
+    "slipRadiusAsHeight": {
+     "value": 86.3258964143784,
+     "unit": "rev/min",
+     "line": "d11:L149",
+     "atol": 8.63259e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L149"
+  },
+  {
+   "id": "D11-F26",
+   "purpose": "Assessment answer P102",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 3,
+    "sleeveMassKg": 25,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.18,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "low": {
+     "omega": {
+      "value": 21.3926077575098,
+      "unit": "rad/s",
+      "line": "d11:L150",
+      "atol": 2.13926e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 204.284356214022,
+      "unit": "rev/min",
+      "line": "d11:L150",
+      "atol": 2.04284e-07,
+      "rtol": 1e-09
+     }
+    },
+    "high": {
+     "omega": {
+      "value": 22.9687363252617,
+      "unit": "rad/s",
+      "line": "d11:L152",
+      "atol": 2.29687e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 219.335275364386,
+      "unit": "rev/min",
+      "line": "d11:L152",
+      "atol": 2.19335e-07,
+      "rtol": 1e-09
+     }
+    },
+    "speedRange": {
+     "value": 15.0509191503641,
+     "unit": "rev/min",
+     "line": "d11:L154",
+     "atol": 1.50509e-08,
+     "rtol": 1e-09
+    },
+    "speedMean": {
+     "value": 211.809815789204,
+     "unit": "rev/min",
+     "line": "d11:L154",
+     "atol": 2.1181e-07,
+     "rtol": 1e-09
+    },
+    "sensitiveness": {
+     "value": 0.0710586480342484,
+     "unit": "1",
+     "line": "d11:L154",
+     "atol": 7.10586e-11,
+     "rtol": 1e-09
+    },
+    "slipWattSpeeds": {
+     "value": [
+      66.8677518318628,
+      71.7943215665202
+     ],
+     "unit": "rev/min",
+     "line": "d11:L154",
+     "atol": 7.17943e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L150 to L154"
+  },
+  {
+   "id": "D11-F27",
+   "purpose": "Assessment answer P103",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 2,
+    "sleeveMassKg": 18,
+    "armLengthM": 0.3,
+    "queryRadiusM": 0.2,
+    "sleeveFrictionN": 25
+   },
+   "expected": {
+    "status": "valid",
+    "noFriction": {
+     "omega": {
+      "value": 20.9419846392592,
+      "unit": "rad/s",
+      "line": "d11:L156",
+      "atol": 2.0942e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 199.981222409558,
+      "unit": "rev/min",
+      "line": "d11:L156",
+      "atol": 1.99981e-07,
+      "rtol": 1e-09
+     }
+    },
+    "rise": {
+     "omega": {
+      "value": 22.2366458817075,
+      "unit": "rad/s",
+      "line": "d11:L157",
+      "atol": 2.22366e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 212.344326591468,
+      "unit": "rev/min",
+      "line": "d11:L157",
+      "atol": 2.12344e-07,
+      "rtol": 1e-09
+     }
+    },
+    "fall": {
+     "omega": {
+      "value": 19.561825609934,
+      "unit": "rad/s",
+      "line": "d11:L158",
+      "atol": 1.95618e-08,
+      "rtol": 1e-09
+     },
+     "speed": {
+      "value": 186.801674503358,
+      "unit": "rev/min",
+      "line": "d11:L158",
+      "atol": 1.86802e-07,
+      "rtol": 1e-09
+     }
+    },
+    "deadBand": {
+     "value": 25.5426520881096,
+     "unit": "rev/min",
+     "line": "d11:L159",
+     "atol": 2.55427e-08,
+     "rtol": 1e-09
+    },
+    "deadBandShare": {
+     "value": 0.127986511291849,
+     "unit": "1",
+     "line": "d11:L159",
+     "atol": 1.27987e-10,
+     "rtol": 1e-09
+    },
+    "aboveNoFriction": {
+     "value": 12.3631041819094,
+     "unit": "rev/min",
+     "line": "d11:L160",
+     "atol": 1.23631e-08,
+     "rtol": 1e-09
+    },
+    "belowNoFriction": {
+     "value": 13.1795479062002,
+     "unit": "rev/min",
+     "line": "d11:L160",
+     "atol": 1.31795e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredAbove": {
+     "value": 55.9016994374948,
+     "unit": "rad2/s2",
+     "line": "d11:L160",
+     "atol": 5.59017e-08,
+     "rtol": 1e-09
+    },
+    "omegaSquaredBelow": {
+     "value": 55.9016994374948,
+     "unit": "rad2/s2",
+     "line": "d11:L160",
+     "atol": 5.59017e-08,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L155 to L160"
+  },
+  {
+   "id": "D11-F28",
+   "purpose": "Assessment answer P104",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 3,
+    "ballArmM": 0.1,
+    "sleeveArmM": 0.07,
+    "fulcrumRadiusM": 0.1,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.12,
+    "springStiffnessNPerM": 0,
+    "springForceLowN": 600,
+    "sleeveFrictionN": 15,
+    "queryRadiusM": 0.1
+   },
+   "expected": {
+    "status": "valid",
+    "noFriction": {
+     "value": 365.956973042477,
+     "unit": "rev/min",
+     "line": "d11:L162",
+     "atol": 3.65957e-07,
+     "rtol": 1e-09
+    },
+    "riseSpeed": {
+     "value": 370.291943475882,
+     "unit": "rev/min",
+     "line": "d11:L162",
+     "atol": 3.70292e-07,
+     "rtol": 1e-09
+    },
+    "fallSpeed": {
+     "value": 361.57003309688,
+     "unit": "rev/min",
+     "line": "d11:L162",
+     "atol": 3.6157e-07,
+     "rtol": 1e-09
+    },
+    "slipArmsInverted": {
+     "value": 528.988490679832,
+     "unit": "rev/min",
+     "line": "d11:L163",
+     "atol": 5.28988e-07,
+     "rtol": 1e-09
+    },
+    "slipLoadNotHalved": {
+     "value": 523.671888501084,
+     "unit": "rev/min",
+     "line": "d11:L163",
+     "atol": 5.23672e-07,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L161 to L163"
+  },
+  {
+   "id": "D11-F29",
+   "purpose": "Assessment answer P105",
+   "model": "d11-hartnell-design",
+   "inputs": {
+    "ballMassKg": 2,
+    "sleeveMassKg": 8,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.09,
+    "radiusLowM": 0.1,
+    "speedLowRadPerS": 37.6991118430775,
+    "radiusHighM": 0.13,
+    "speedHighRadPerS": 39.7935069454707
+   },
+   "expected": {
+    "status": "valid",
+    "springForceLowN": {
+     "value": 679.532418003663,
+     "unit": "N",
+     "line": "d11:L165",
+     "atol": 6.79532e-07,
+     "rtol": 1e-09
+    },
+    "springForceHighN": {
+     "value": 1019.45621521333,
+     "unit": "N",
+     "line": "d11:L165",
+     "atol": 1.01946e-06,
+     "rtol": 1e-09
+    },
+    "springStiffnessNPerM": {
+     "value": 15107.7243204297,
+     "unit": "N/m",
+     "line": "d11:L165",
+     "atol": 1.51077e-05,
+     "rtol": 1e-09
+    },
+    "liftM": {
+     "value": 0.0225,
+     "unit": "m",
+     "line": "d11:L165",
+     "atol": 1.2e-10,
+     "rtol": 1e-09
+    },
+    "slipLiftAsRadius": {
+     "value": 11330.7932403222,
+     "unit": "N/m",
+     "line": "d11:L165",
+     "atol": 1.13308e-05,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L164, L165"
+  },
+  {
+   "id": "D11-F30",
+   "purpose": "Assessment answer P106, classes",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 1.6,
+    "sleeveMassKg": 4,
+    "ballArmM": 0.1,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.1,
+    "radiusLowM": 0.09,
+    "radiusHighM": 0.11,
+    "springStiffnessNPerM": 15000,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "status": "valid",
+    "isochronousSpringForceN": {
+     "value": 1040.7734,
+     "unit": "N",
+     "line": "d11:L166",
+     "atol": 1.04077e-06,
+     "rtol": 1e-09
+    },
+    "cases": [
+     {
+      "springForceLowN": 900,
+      "speed_0_09": {
+       "value": 487.759035847539,
+       "unit": "rev/min",
+       "line": "d11:L167",
+       "atol": 4.87759e-07,
+       "rtol": 1e-09
+      },
+      "speed_0_11": {
+       "value": 494.360402680889,
+       "unit": "rev/min",
+       "line": "d11:L167",
+       "atol": 4.9436e-07,
+       "rtol": 1e-09
+      },
+      "stabilityClass": {
+       "value": "stable",
+       "line": "d11:L167",
+       "compare": "exact"
+      }
+     },
+     {
+      "springForceLowN": 1040.7734,
+      "speed_0_09": {
+       "value": 523.036514819292,
+       "unit": "rev/min",
+       "line": "d11:L168",
+       "atol": 5.23037e-07,
+       "rtol": 1e-09
+      },
+      "speed_0_11": {
+       "value": 523.036514819292,
+       "unit": "rev/min",
+       "line": "d11:L168",
+       "atol": 5.23037e-07,
+       "rtol": 1e-09
+      },
+      "stabilityClass": {
+       "value": "isochronous",
+       "line": "d11:L168",
+       "compare": "exact"
+      }
+     },
+     {
+      "springForceLowN": 1200,
+      "speed_0_09": {
+       "value": 560.267583198131,
+       "unit": "rev/min",
+       "line": "d11:L169",
+       "atol": 5.60268e-07,
+       "rtol": 1e-09
+      },
+      "speed_0_11": {
+       "value": 553.684540535878,
+       "unit": "rev/min",
+       "line": "d11:L169",
+       "atol": 5.53685e-07,
+       "rtol": 1e-09
+      },
+      "stabilityClass": {
+       "value": "unstable",
+       "line": "d11:L169",
+       "compare": "exact"
+      }
+     }
+    ],
+    "isochronousSpeed": {
+     "value": 523.036514819293,
+     "unit": "rev/min",
+     "line": "d11:L263",
+     "atol": 5.23037e-07,
+     "rtol": 1e-09
+    }
+   },
+   "source": "d11:L166 to L169, L263"
+  },
+  {
+   "id": "D11-F31",
+   "purpose": "Arms at their limits",
+   "model": "d11-governor",
+   "inputs": {
+    "porter": {
+     "governorType": "porter",
+     "ballMassKg": 1.5,
+     "sleeveMassKg": 12,
+     "armLengthM": 0.25,
+     "radiusLowM": 0.15,
+     "radiusHighM": 0.25,
+     "sleeveFrictionN": 0
+    },
+    "hartnell": {
+     "governorType": "hartnell",
+     "ballMassKg": 2,
+     "sleeveMassKg": 5,
+     "ballArmM": 0.12,
+     "sleeveArmM": 0.08,
+     "fulcrumRadiusM": 0.12,
+     "springStiffnessNPerM": 20000,
+     "radiusLowM": 0.1,
+     "radiusHighM": 0.25,
+     "sleeveFrictionN": 0,
+     "springForceLowN": 1000
+    }
+   },
+   "expected": {
+    "porter": {
+     "status": "infeasible",
+     "code": "d11.arm-too-short",
+     "line": "d11:L172"
+    },
+    "hartnell": {
+     "status": "infeasible",
+     "code": "d11.crank-too-short",
+     "crankRatio": {
+      "value": 1.08333333333333,
+      "unit": "1",
+      "line": "d11:L173",
+      "atol": 1.08333e-09,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "source": "d11:L172, L173"
+  },
+  {
+   "id": "D11-F32",
+   "purpose": "Design states",
+   "model": "d11-hartnell-design",
+   "inputs": {
+    "ballMassKg": 1.8,
+    "sleeveMassKg": 4,
+    "ballArmM": 0.1,
+    "sleeveArmM": 0.06,
+    "radiusLowM": 0.09,
+    "radiusHighM": 0.12
+   },
+   "expected": {
+    "cases": [
+     {
+      "speedsRevPerMin": [
+       300,
+       250
+      ],
+      "speedsRadPerS": [
+       31.4159265358979,
+       26.1799387799149
+      ],
+      "status": "infeasible",
+      "springForcesN": {
+       "value": [
+        493.732037658825,
+        454.253620054468
+       ],
+       "unit": "N",
+       "line": "d11:L174",
+       "atol": 4.93732e-07,
+       "rtol": 1e-09
+      },
+      "code": "d11.design-stiffness-negative",
+      "springStiffnessNPerM": {
+       "value": -2193.24542246431,
+       "unit": "N/m",
+       "line": "d11:L174",
+       "atol": 2.19325e-06,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedsRevPerMin": [
+       300,
+       260
+      ],
+      "speedsRadPerS": [
+       31.4159265358979,
+       27.2271363311115
+      ],
+      "status": "valid",
+      "springForcesN": {
+       "value": [
+        493.732037658825,
+        494.521606010912
+       ],
+       "unit": "N",
+       "line": "d11:L175",
+       "atol": 4.94522e-07,
+       "rtol": 1e-09
+      },
+      "designClass": {
+       "value": "unstable",
+       "line": "d11:L175",
+       "compare": "exact"
+      },
+      "springStiffnessNPerM": {
+       "value": 43.8649084492795,
+       "unit": "N/m",
+       "line": "d11:L175",
+       "atol": 4.38649e-08,
+       "rtol": 1e-09
+      },
+      "isochronousSpringForceN": {
+       "value": -36.8578949437389,
+       "unit": "N",
+       "line": "d11:L175",
+       "atol": 3.68579e-08,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "speedsRevPerMin": [
+       300,
+       300
+      ],
+      "speedsRadPerS": [
+       31.4159265358979,
+       31.4159265358979
+      ],
+      "status": "valid",
+      "springForcesN": {
+       "value": [
+        493.732037658825,
+        671.384916878434
+       ],
+       "unit": "N",
+       "line": "d11:L176",
+       "atol": 6.71385e-07,
+       "rtol": 1e-09
+      },
+      "designClass": {
+       "value": "isochronous",
+       "line": "d11:L176",
+       "compare": "exact"
+      }
+     },
+     {
+      "speedsRevPerMin": [
+       80,
+       100
+      ],
+      "speedsRadPerS": [
+       8.37758040957278,
+       10.471975511966
+      ],
+      "status": "infeasible",
+      "springForcesN": {
+       "value": [
+        -1.32731909981687,
+        39.7302352087149
+       ],
+       "unit": "N",
+       "line": "d11:L257",
+       "atol": 3.97302e-08,
+       "rtol": 1e-09
+      },
+      "code": "d11.design-spring-pulls"
+     }
+    ]
+   },
+   "source": "d11:L174 to L176, L257"
+  },
+  {
+   "id": "D11-F33",
+   "purpose": "The A003 button must carry S1* exactly (finding 5.5-F17)",
+   "model": "d11-governor",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1284
+   },
+   "expected": {
+    "status": "valid",
+    "speed": {
+     "value": [
+      450.107498367766,
+      450.115942048846,
+      450.121973152642
+     ],
+     "unit": "rev/min",
+     "line": "d11:L256",
+     "atol": 4.50122e-07,
+     "rtol": 1e-09
+    },
+    "speedRange": {
+     "value": 0.0144747848759721,
+     "unit": "rev/min",
+     "line": "d11:L256",
+     "atol": 4.5e-07,
+     "rtol": 1e-09
+    },
+    "stabilityClass": {
+     "value": "stable",
+     "line": "d11:L256",
+     "compare": "exact"
+    }
+   },
+   "source": "d11:L256"
+  },
+  {
+   "id": "D11-F34",
+   "purpose": "Sampling rule",
+   "model": "drawing sampling (SSOT 2.11)",
+   "inputs": {
+    "intervals": [
+     25,
+     50,
+     100
+    ]
+   },
+   "expected": {
+    "cases": [
+     {
+      "case": "porter preset",
+      "gapsAt_25_50_100": {
+       "value": [
+        0.0134065397154295,
+        0.00342597411292413,
+        0.00086604922421264
+       ],
+       "unit": "rev/min",
+       "line": "d11:L179",
+       "atol": 1.34065e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "case": "watt, arms 0.25 m",
+      "gapsAt_25_50_100": {
+       "value": [
+        0.00446884657180983,
+        0.00114199137098036,
+        0.000288683074720584
+       ],
+       "unit": "rev/min",
+       "line": "d11:L180",
+       "atol": 4.46885e-12,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "case": "hartnell 1000 N",
+      "gapsAt_25_50_100": {
+       "value": [
+        0.00360416563870916,
+        0.00091258203479928,
+        0.000229609779978663
+       ],
+       "unit": "rev/min",
+       "line": "d11:L181",
+       "atol": 3.60417e-12,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "case": "hartnell 1500 N",
+      "gapsAt_25_50_100": {
+       "value": [
+        0.00203924059189324,
+        0.000515699616580448,
+        0.000129671041273241
+       ],
+       "unit": "rev/min",
+       "line": "d11:L182",
+       "atol": 2.03924e-12,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L179 to L182"
+  },
+  {
+   "id": "D11-F35",
+   "purpose": "Invalid single-field and cross-field inputs",
+   "model": "d11-governor and d11-sleeve-response",
+   "inputs": {
+    "governorType": "porter",
+    "ballMassKg": 1.5,
+    "sleeveMassKg": 12,
+    "armLengthM": 0.25,
+    "radiusLowM": 0.15,
+    "radiusHighM": 0.2,
+    "sleeveFrictionN": 0
+   },
+   "expected": {
+    "cases": [
+     {
+      "change": {
+       "ballMassKg": 0
+      },
+      "status": "invalid-input",
+      "code": "d11.mass-not-positive"
+     },
+     {
+      "change": {
+       "armLengthM": -0.25
+      },
+      "status": "invalid-input",
+      "code": "d11.length-not-positive"
+     },
+     {
+      "change": {
+       "radiusLowM": 0.2,
+       "radiusHighM": 0.15
+      },
+      "status": "invalid-input",
+      "code": "d11.travel-order"
+     },
+     {
+      "change": {
+       "sleeveFrictionN": -1
+      },
+      "status": "invalid-input",
+      "code": "d11.value-negative"
+     },
+     {
+      "change": {
+       "governorType": "proell"
+      },
+      "status": "invalid-input",
+      "code": "d11.not-valid"
+     },
+     {
+      "change": {
+       "springStiffnessNPerM": 20000
+      },
+      "status": "invalid-input",
+      "code": "d11.not-valid"
+     },
+     {
+      "change": {
+       "ballMassKg": "NaN"
+      },
+      "status": "invalid-input",
+      "code": "d11.not-valid"
+     },
+     {
+      "change": {
+       "model": "d11-sleeve-response",
+       "currentRadiusM": 0.21
+      },
+      "status": "invalid-input",
+      "code": "d11.radius-outside-travel"
+     },
+     {
+      "change": {
+       "model": "d11-sleeve-response",
+       "speedRadPerS": -1
+      },
+      "status": "invalid-input",
+      "code": "d11.rate-negative"
+     }
+    ],
+    "rule": "SSOT 2.3, 2.4, 2.9",
+    "compare": "exact"
+   },
+   "source": "by rule (SSOT 2.3, 2.4, 2.9)"
+  },
+  {
+   "id": "D11-F36",
+   "purpose": "Property: size of the idealisation of SSOT 2.7 (not a model output)",
+   "model": "reference route B only",
+   "inputs": {
+    "governorType": "hartnell",
+    "ballMassKg": 2,
+    "sleeveMassKg": 5,
+    "ballArmM": 0.12,
+    "sleeveArmM": 0.08,
+    "fulcrumRadiusM": 0.12,
+    "springStiffnessNPerM": 20000,
+    "radiusLowM": 0.1,
+    "radiusHighM": 0.14,
+    "sleeveFrictionN": 0,
+    "springForceLowN": 1000
+   },
+   "expected": {
+    "cases": [
+     {
+      "radiusM": 0.1,
+      "speedWithBallWeight": {
+       "value": 401.180146405743,
+       "unit": "rev/min",
+       "line": "d11:L75",
+       "atol": 4.0118e-07,
+       "rtol": 1e-09
+      },
+      "changePercent": {
+       "value": 0.472925706727523,
+       "unit": "%",
+       "line": "d11:L75",
+       "atol": 1e-09,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.12,
+      "speedWithBallWeight": {
+       "value": 408.209922825854,
+       "unit": "rev/min",
+       "line": "d11:L76",
+       "atol": 4.0821e-07,
+       "rtol": 1e-09
+      },
+      "changePercent": {
+       "value": 0.0,
+       "unit": "%",
+       "line": "d11:L76",
+       "atol": 1e-09,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "radiusM": 0.14,
+      "speedWithBallWeight": {
+       "value": 413.157967674629,
+       "unit": "rev/min",
+       "line": "d11:L77",
+       "atol": 4.13158e-07,
+       "rtol": 1e-09
+      },
+      "changePercent": {
+       "value": -0.314763847102828,
+       "unit": "%",
+       "line": "d11:L77",
+       "atol": 1e-09,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "source": "d11:L74 to L77"
+  }
+ ]
+}
