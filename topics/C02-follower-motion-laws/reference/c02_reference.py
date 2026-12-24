@@ -1031,6 +1031,95 @@ def main():
     block_invalid()
     block_worst()
     block_chapter_digits()
+    block_shape()
+    block_lesson_slips()
+
+
+def block_shape():
+    """SSOT revision 0.3, output `shape` (adopted from C04's alternative E2): the program divided by its lift.
+    Every law is linear in h, so s/h and its slopes depend on the angles and laws only."""
+    rule("11. Program shape s/h, s'/h, s''/h, s'''/h (revision 0.3): independent of the lift, equal to the unit laws")
+    worst = 0.0
+    for laws in (("simple-harmonic", "simple-harmonic"), ("cycloidal", "uniform-acceleration"), ("polynomial-345", "cycloidal")):
+        pa = P(20, 120, 60, 90, 90, laws[0], laws[1], 200 * RPM)
+        pb = P(50, 120, 60, 90, 90, laws[0], laws[1], 200 * RPM)
+        for d in range(0, 360, 5):
+            xa = [x / pa.h for x in pa.a_at(d * DEG)]
+            xb = [x / pb.h for x in pb.a_at(d * DEG)]
+            worst = max(worst, max(abs(p - q) for p, q in zip(xa, xb)))
+    print("  chapter angles, three law pairs, lifts 20 and 50 mm, 72 angles: largest difference of the shape %.2e" % worst)
+    pa = P(20, 120, 60, 90, 90, "simple-harmonic", "simple-harmonic", 200 * RPM)
+    for d in (30, 60, 200, 225):
+        sh = [x / pa.h for x in pa.a_at(d * DEG)]
+        if d < 120:
+            u, b, sign, base = d / 120.0, 120 * DEG, 1.0, 0.0
+        else:
+            u, b, sign, base = (d - 180) / 90.0, 90 * DEG, -1.0, 1.0
+        f = a_law("simple-harmonic", u)
+        direct = [base + sign * f[0], sign * f[1] / b, sign * f[2] / b ** 2, sign * f[3] / b ** 3]
+        diff = max(abs(p - q) for p, q in zip(sh, direct))
+        print("  preset at %3d deg: shape %s, %s, %s, %s (per rad^n); unit law directly: difference %.1e"
+              % (d, g(sh[0]), g(sh[1]), g(sh[2]), g(sh[3]), diff))
+        assert diff < 1e-12
+    print("  a consumer with another amplitude (C04: a swing in rad) multiplies the shape by it; no lift enters")
+
+
+def block_lesson_slips():
+    """SSOT revision 0.3: the numbers named in the feedback of draft/content.md, printed so that every number of the
+    lesson can be found in this output, each checked against the answer rule of SSOT 3.6."""
+    rule("12. Lesson feedback numbers (draft/content.md): every slip named, with its answer and the rule of 3.6")
+    rows = []
+    w = 180 * RPM
+    rows += [("C02-P101 rise time: the 30 deg dwell", 30 * DEG / w, 150 * DEG / w, 0.0002, 0.01),
+             ("C02-P101 return time: one turn", TAU / w, 120 * DEG / w, 0.0002, 0.01),
+             ("C02-P101 lowest again: start of the return", 180.0, 300.0, 0.5, 0.0)]
+    wn = 90 * DEG / 0.05
+    rows += [("C02-P102 speed given in rad/s", wn, wn / RPM, 0.5, 0.01),
+             ("C02-P102 speed four times too large", 1200.0, wn / RPM, 0.5, 0.01),
+             ("C02-P102 dwell given the rise time", 0.05, 45 * DEG / wn, 0.0002, 0.01)]
+    p = P(22, 120, 80, 100, 60, "cycloidal", "simple-harmonic", 150 * RPM)
+    s, v, a, j = p.a_rates(240 * DEG)
+    rows += [("C02-P103 s by the rise formula h f(u)", 22 * a_law("simple-harmonic", 0.4)[0], s / MM, 0.02, 0.01),
+             ("C02-P103 v with its sign lost", -v, v, 0.002, 0.01),
+             ("C02-P103 a with its sign lost", -a, a, 0.02, 0.01),
+             ("C02-P103 v with the angle left in degrees", v * DEG, v, 0.002, 0.01)]
+    p = P(28, 140, 40, 140, 40, "uniform-acceleration", "uniform-acceleration", 250 * RPM)
+    pk = peaks_of(p)[0]
+    T = pk[2]
+    rows += [("C02-P104 largest v given as h/T", 0.028 / T, pk[3], 0.002, 0.01),
+             ("C02-P104 a given as 2h/T^2", 2 * 0.028 / T ** 2, pk[4], 0.02, 0.01),
+             ("C02-P104 s(105) by the first-half formula", 2 * 0.75 ** 2 * 28, p.a_at(105 * DEG)[0] / MM, 0.02, 0.01),
+             ("C02-P104 angle of largest v: end of rise", 140.0, 70.0, 0.5, 0.0)]
+    p = P(18, 100, 60, 120, 80, "cycloidal", "simple-harmonic", 240 * RPM)
+    rows += [("C02-P105 jump given the cycloidal largest a", TAU * 0.018 / (100 * DEG / (240 * RPM)) ** 2,
+              abs(classify(p, 160 * DEG)[2][1]), 0.02, 0.01)]
+    w = 150 * RPM
+    rows += [("C02-P106 jump with the angle left in degrees", 0.02 / 60 * w, 0.02 / (60 * DEG) * w, 0.002, 0.01)]
+    T = 75 * DEG / (400 * RPM)
+    rows += [("C02-P107 cycloidal given the SHM value", PI ** 2 / 2 * 0.015 / T ** 2, TAU * 0.015 / T ** 2, 0.02, 0.01),
+             ("C02-P107 cycloidal given the UAR value", 4 * 0.015 / T ** 2, TAU * 0.015 / T ** 2, 0.02, 0.01)]
+    TA, TB = 90 * DEG / (300 * RPM), 120 * DEG / (300 * RPM)
+    aB = TAU * 0.02 / TB ** 2
+    rows += [("C02-P108 B at 450 rev/min scaled by 1.5", aB * 1.5, aB * 2.25, 0.02, 0.01),
+             ("C02-P108 B taken over 90 deg", TAU * 0.02 / TA ** 2, aB, 0.02, 0.01)]
+    p = P(25, 100, 80, 100, 80, "cycloidal", "cycloidal", 300 * RPM)
+    s, v, a, j = p.a_rates(25 * DEG)
+    rows += [("C02-P003 v at 25 deg given the value at 50 deg", p.a_rates(50 * DEG)[1], v, 0.002, 0.01),
+             ("C02-P003 a at 25 deg given the value at 50 deg", 0.0, a, 0.02, 0.01)]
+    p = P(16, 90, 45, 135, 90, "simple-harmonic", "uniform-acceleration", 12.0)
+    s, v, a, j = p.a_rates(180 * DEG)
+    rows += [("C02-P004 v at 180 deg with its sign lost", -v, v, 0.002, 0.01),
+             ("C02-P004 a at 180 deg with its sign lost", -a, a, 0.02, 0.01)]
+    p = P(12, 60, 0, 60, 240, "cycloidal", "cycloidal", 250 * RPM)
+    a250 = peaks_of(p)[0][4]
+    rows += [("C02-P008 cycloidal at 250 rev/min halved, not quartered", 2 * a250, a250, 0.02, 0.01)]
+    bad = 0
+    for name, slip, ans, atol, rtol in rows:
+        ok = abs(slip - ans) > atol + rtol * abs(ans)
+        bad += 0 if ok else 1
+        print("  %-55s slip %-22s answer %-22s rejected: %s" % (name, g(slip), g(ans), "yes" if ok else "NO"))
+    assert bad == 0
+    print("  every slip named in the lesson is rejected by the answer rule: yes (%d slips)" % len(rows))
 
 
 if __name__ == "__main__":
