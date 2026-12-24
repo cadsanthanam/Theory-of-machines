@@ -539,14 +539,17 @@ if __name__ == "__main__":
       (F(bdcw["M"]), F(bdccw["M"]), F(bdcw["M"] / bdccw["M"])))
     P("  Property: friction on the drum always opposes its rotation: sign of the signed torque times s")
     worst = 0.0
+    ncases = 0
     for s in (+1, -1):
         for cm in (-300, -40, 0, 40, 300):
             A = a_block(180.0, 0.6, 0.24, cm / 1000.0, 0.16, 0.35, s, 0)
             if A["N"] is not None:
                 B = b_block(180.0, 0.6, 0.24, cm / 1000.0, 0.16, 0.35, s, 0)
                 worst = max(worst, B["signed"] * s)
+                ncases += 1
         worst = max(worst, a_band(120.0, 0.5, 0.1, 0.2, 0.25, th, s, 0)["signed"] * s)
-    P("    largest value of (signed torque x s) over 22 cases: %s (never positive)" % F(worst))
+        ncases += 1
+    P("    largest value of (signed torque x s) over %d cases: %s (never positive)" % (ncases, F(worst)))
     P("  Very small wrap: band preset with wrap 1e-6 deg: ratio %s, torque %s N.m" %
       (F(a_band(120.0, 0.5, 0.1, 0.2, 0.25, 1e-6 * DEG, -1, 0)["ratio"]), F(a_band(120.0, 0.5, 0.1, 0.2, 0.25, 1e-6 * DEG, -1, 0)["M"])))
     P("  Upper domain: block F 5000 N, a 3 m, b 0.01 m, c 0, r 1 m, mu 1, 500 rad/s")
