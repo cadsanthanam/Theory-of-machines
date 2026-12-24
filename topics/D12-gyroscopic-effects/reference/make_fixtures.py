@@ -395,7 +395,7 @@ FX.append({"id": "D12-F32", "purpose": "Invalid and cross-field wheel inputs", "
                         "slowestSupported_rpm": entry(take(398, "rad/s ="), "rev/min")},
            "source": "by rule (SSOT 2.4, 2.9); ratios d12:L393 to L398"})
 
-doc = {"topic": "D12", "ssot": "topics/D12-gyroscopic-effects/SSOT.md revision 0.3",
+doc = {"topic": "D12", "ssot": "topics/D12-gyroscopic-effects/SSOT.md revision 0.4",
        "generator": "topics/D12-gyroscopic-effects/reference/make_fixtures.py",
        "referenceOutput": "topics/D12-gyroscopic-effects/reference/d12_reference_output.txt (400 lines)",
        "units": "SI; rev/min and degrees only where a unit says so",

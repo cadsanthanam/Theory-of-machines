@@ -1,13 +1,15 @@
 # D12 Gyroscopic effects: lesson manuscript
 
-<!-- manuscript: D12 | SSOT: topics/D12-gyroscopic-effects/SSOT.md revision 0.3 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
-<!-- Reader's note (not learner text). Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every number is computed by reference/d12_reference.py (output reference/d12_reference_output.txt); none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). Axes for the whole lesson: x forward, y to port (left), z up. -->
+<!-- manuscript: D12 | SSOT: topics/D12-gyroscopic-effects/SSOT.md revision 0.4 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
+<!-- Reader's note (not learner text). In answer tables the first column is the internal field key and is never rendered. Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every number is computed by reference/d12_reference.py (output reference/d12_reference_output.txt); none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). Axes for the whole lesson: x forward, y to port (left), z up. -->
 
 ## Overview
 
 <!-- block: D12-intro | kind: overview | figure: D12-FIG1 -->
 
-**Question.** Why does the bow of a ship rise when the ship turns to port?
+**Ship words.** The **bow** is the front of a ship and the **stern** is the back. Facing the bow, **port** is on your left and **starboard** is on your right.
+
+**Question.** A ship's turbine spins clockwise when you look at it from the stern. Why does the bow rise when the ship turns to port?
 
 A ship's turbine spins thousands of times a minute. When the ship turns, the turbine pushes on its bearings, and the bow lifts or dips. The same thing happens to an aircraft with a heavy propeller, and to a bicycle wheel you hold by one end of its axle.
 
@@ -30,13 +32,15 @@ You will also need:
 
 **Time.** About 50 minutes.
 
-**What this lesson leaves out.** The spin axis is always along the turning axis or at right angles to it, never at a slant. Turns are steady, except that a pitching ship is looked at only at the moment it pitches fastest. The lesson gives the direction the vehicle is pushed, not how the vehicle then moves. Draft content, faculty review pending.
+**What this lesson leaves out.** The spin axis is always along the turning axis or at right angles to it, never at a slant. Turns are steady, except that a pitching ship is looked at only at the moment it pitches fastest. The lesson gives the direction the vehicle is pushed, not how the vehicle then moves.
 
 **Symbols.**
 
 | Symbol | Meaning | Unit |
 |---|---|---|
 | x, y, z | Axes of the vehicle: x forward, y to port (left), z up | — |
+| x̂, ŷ, ẑ | Arrows of length one along x, y and z | — |
+| a | Radius of a plain disc | m |
 | m | Mass of the rotor | kg |
 | k | Radius of gyration of the rotor about its spin axis | m |
 | I | Moment of inertia of the rotor about its spin axis, I = m k² | kg·m² |
@@ -76,7 +80,7 @@ Always say where you are looking from. "Clockwise" alone does not fix the arrow:
 
 I = m k², where k is the radius of gyration. A heavier rotor, a bigger one or a faster one has more H. The unit is kg·m² × rad/s, which is N·m·s.
 
-For a plain disc of radius R, k = R/√2, so I = ½ m R².
+For a plain disc of radius a, k = a/√2, so I = ½ m a².
 
 **Equations.** I = m k². H = I ω, with ω in rad/s.
 
@@ -190,7 +194,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Equations.** Gyroscopic force on each bearing: M / s. Weight on each bearing: m g / 2.
 
-**Check yourself.** The ship turns to port. Does the front bearing carry more or less than before?
+**Check yourself.** The turbine spins clockwise seen from the stern. The ship turns to port. Does the front bearing carry more or less than before?
 - More. *Reply:* Turning to port, the bow rises: the rotor lifts on its front bearing.
 - Less. *Reply:* Right. The rotor lifts on the front bearing and presses harder on the back one.
 - The same. *Reply:* The couple needs one bearing to push down and the other up, so the loads change.
@@ -278,7 +282,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | I | Moment of inertia | kg·m² | 220.5 | 1 % |
 | H | Angular momentum | N·m·s | 83127 | 1 % |
@@ -313,10 +317,12 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 - Engine and propeller together: mass 40 kg, radius of gyration 0.25 m.
 - 2400 rev/min, clockwise seen from the cockpit.
 - The aircraft turns right at 60 m/s on a 150 m radius.
+- The aircraft is taken as turning flat. The bank of a real turn is left out.
+- Axes: x toward the nose, y to the left wing, z up.
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | I | Moment of inertia | kg·m² | 2.5 | 1 % |
 | H | Angular momentum | N·m·s | 628.3 | 1 % |
@@ -347,7 +353,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | I | Moment of inertia | kg·m² | 0.198 | 1 % |
 | H | Angular momentum | N·m·s | 4.976 | 1 % |
@@ -371,7 +377,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 ### Practice problem 1: The ship pitches
 
-**Problem.** The ship of Worked problem 1 pitches. At the moment the bow is rising fastest, the ship turns at 0.03 rad/s. Find the gyroscopic couple, what it does to the ship, and the extra force on each bearing with its direction.
+**Problem.** The ship of Worked problem 1 pitches. At the moment the bow is rising fastest, it is pitching at 0.03 rad/s. Find the gyroscopic couple, what it does to the ship, and the extra force on each bearing with its direction.
 
 **Given.**
 - H = 83 127 N·m·s along +x (from Worked problem 1).
@@ -380,7 +386,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | M | Size of the couple | N·m | 2494 | 1 % |
 | axisRotor | Axis of the couple on the rotor | choice | +z | exact |
@@ -418,10 +424,11 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 - Looking along the axle from the back bearing to the front bearing, the disc turns clockwise.
 - Bearings 300 mm apart, the disc midway.
 - The turntable turns at 30 rev/min, anticlockwise seen from above.
+- Axes: x along the axle from the back bearing to the front bearing, z up, y level at right angles to the axle (x, y, z right-handed).
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | I | Moment of inertia | kg·m² | 0.05625 | 1 % |
 | H | Angular momentum | N·m·s | 8.836 | 1 % |
@@ -430,11 +437,11 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 | axisDisc | Axis of the couple on the disc | choice | +y | exact |
 | F | Gyroscopic force on each bearing | N | 92.53 | 1 % |
 | share | Half the weight | N | 24.52 | 1 % |
-| front | Net upward push of the axle on the front bearing | N | 68.01 | 1 % |
-| back | Net downward push of the axle on the back bearing | N | 117.04 | 1 % |
+| front | Net vertical push of the axle on the front bearing (up positive) | N | 68.01 | 1 % |
+| back | Net vertical push of the axle on the back bearing (up positive) | N | -117.04 | 1 % |
 
 **Hints.**
-1. For a uniform disc I = ½ m R². The spin arrow points from the back bearing to the front one.
+1. For a uniform disc I = ½ m a², where a is its radius. The spin arrow points from the back bearing to the front one.
 2. Work out M = Ω × H. Then the force on each bearing is M / s, and each bearing also carries half the weight.
 
 **If your answer is …**
@@ -442,7 +449,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 | Slip | Feedback |
 |---|---|
 | A downward load of 117.04 N at the front and an upward push at the back | The front and back are swapped. The couple on the disc is about +y, so the front bearing pushes the disc down and the disc lifts on that bearing. |
-| I twice the answer | A uniform disc has I = ½ m R², not m R². |
+| I twice the answer | A uniform disc has I = ½ m a², not m a². |
 | M far too large | Change the turntable speed to rad/s first: 30 rev/min is 3.142 rad/s. |
 
 **Full solution.**
@@ -465,10 +472,11 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 - Rotor mass 0.15 kg; radius of gyration 25 mm.
 - The rotor's centre is 40 mm from the pivot.
 - It goes round at 0.5 rev/s, clockwise seen from above.
+- Axes: x along the axle from the pivot to the rotor, z up, y level at right angles to the axle (x, y, z right-handed).
 
 **Answers.**
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | I | Moment of inertia | kg·m² | 0.00009375 | 1 % |
 | Om | Rate of going round | rad/s | 3.142 | 1 % |
@@ -503,7 +511,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Question.** A ship's generator rotor of 600 kg has a radius of gyration of 0.25 m and runs at 1500 rev/min. The ship turns at a steady 0.02 rad/s. Find the size of the gyroscopic couple.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | M | Size of the couple | N·m | 117.8 | 1 % + 0.001 N·m |
 
@@ -520,7 +528,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Question.** A wheel of 2.5 kg with a radius of gyration of 0.12 m spins at 1200 rev/min. Its axle is level, one end on a pivot, with the wheel's centre 0.15 m from the pivot. How fast does it go round the pivot, in rev/min? How fast if it spins at 600 rev/min instead?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | N1200 | Rate round the pivot at 1200 rev/min | rev/min | 7.76 | 1 % + 0.001 rev/min |
 | N600 | Rate round the pivot at 600 rev/min | rev/min | 15.53 | 1 % + 0.001 rev/min |
@@ -539,7 +547,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Question.** A rotor's angular momentum is 40 N·m·s along +x. Its frame turns it at 0.5 rad/s about +y. Give the size of the couple on the rotor and its axis, and the axis of the couple on the frame.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | M | Size of the couple | N·m | 20 | 1 % + 0.001 N·m |
 | axisRotor | Axis of the couple on the rotor | choice | −z | exact |
@@ -558,7 +566,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Question.** A rotor spins about +x and is turned about +z, so the couple on it is about +y. Which way is the couple on the rotor when (a) only the spin is reversed, (b) only the turn is reversed, (c) both are reversed?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | a | Spin reversed | choice | −y | exact |
 | b | Turn reversed | choice | −y | exact |
@@ -579,7 +587,7 @@ Marked part by part.
 
 **Question.** A ship's turbine spins anticlockwise when seen from the stern. The ship turns to starboard. What does the turbine make the bow do?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | bow | What the bow does: rise, fall, swing to port, swing to starboard, nothing | choice | rise | exact |
 
@@ -596,7 +604,7 @@ Marked part by part.
 
 **Question.** An aircraft's propeller turns clockwise when seen from the pilot's seat. The pilot pulls the nose up. What does the propeller make the nose do?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | nose | What the nose does: rise, drop, swing left, swing right, nothing | choice | swing right | exact |
 
@@ -613,7 +621,7 @@ Marked part by part.
 
 **Question.** A ship's rotor of 250 kg, radius of gyration 0.20 m, runs at 3000 rev/min clockwise when seen from the stern, in two bearings 0.8 m apart with the rotor midway. The ship turns to port at 0.04 rad/s. Find the downward load on the front bearing and on the back bearing.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | front | Downward load on the front bearing | N | 1068.8 | 1 % + 0.01 N |
 | back | Downward load on the back bearing | N | 1382.9 | 1 % + 0.01 N |
@@ -631,7 +639,7 @@ Marked part by part.
 
 **Question.** A pump rotor of 24 kg, radius of gyration 0.25 m, runs at 6000 rev/min clockwise when seen from the stern, in bearings 0.5 m apart. At the moment the boat's bow is rising fastest, at 0.1 rad/s, find the extra force on each bearing and say which way the rotor pushes the front bearing.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | F | Extra force on each bearing | N | 188.5 | 1 % + 0.01 N |
 | frontWay | Which way the rotor pushes the front bearing: up, down, to port, to starboard | choice | to starboard | exact |
@@ -686,7 +694,7 @@ Reverse the spin or the manoeuvre and the effect reverses.
 
 **Recall.** (1) Why does turning a ship to port lift the bow when the turbine spins clockwise seen from the stern? (2) Why does a faster wheel go round its stand more slowly?
 
-**Next.** Free undamped vibration (V01).
+**Next.** Free undamped vibration (not yet available).
 
 ## Figure briefs
 
@@ -695,7 +703,7 @@ Reverse the spin or the manoeuvre and the effect reverses.
 <!-- block: D12-FIG1 | kind: figure-brief | used in: D12-intro, D12-C6, D12-C7 -->
 **Draw.** A ship in two views: from above (bow to the right) and from the starboard side (bow to the right). The turbine lies along the ship between two bearings. A curved arrow in the top view shows a turn to port. Small panels show the three manoeuvres: turning, pitching, rolling. An aircraft in the same two views for C7.
 **Label.** "x forward", "y to port", "z up" on both views; "bow", "stern", "front bearing", "back bearing"; "turn to port".
-**Text alternative.** A ship seen from above and from the side. Its turbine runs along its length between two bearings. The axes are x forward, y to port and z up. A curved arrow shows the ship turning to port.
+**Text alternative.** A ship seen from above and from the side. Its turbine runs along its length between two bearings. The axes are x forward, y to port and z up. A curved arrow shows the ship turning to port. Three small panels show the three motions: turning (about the vertical), pitching (the bow moving up and down, about the side-to-side axis) and rolling (about the ship's own length). An aircraft is drawn in the same two views, with x toward the nose, y to the left wing and z up.
 
 <!-- block: D12-FIG2 | kind: figure-brief | used in: D12-C1, D12-C2 -->
 **Draw.** A rotor with a right hand curled round its axis, the thumb along the axis; the spin arrow along +x. Beside it, the same rotor turning the other way with the arrow along −x. Part 2: the arrow H drawn along the spin arrow.
