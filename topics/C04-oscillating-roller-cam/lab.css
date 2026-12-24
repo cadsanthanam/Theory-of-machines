@@ -18,15 +18,15 @@
 .c04-three p{margin:4px 0 0;font-size:13px;text-align:center}
 .c04-letters{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
 .c04-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c04-field input,.c04-field select{min-height:44px;max-width:280px;font-weight:400}
-.c04-form{display:grid;gap:8px;margin:0;align-content:start}.c04-form h3{margin:0;font-size:15px}.c04-form>button{justify-self:start}
-.c04-construct h3{margin:0;font-size:15px}
+.c04-form{display:grid;gap:8px;margin:0;align-content:start}.c04-form h2{margin:0;font-size:15px}.c04-form>button{justify-self:start}
+.c04-construct h2{margin:0;font-size:15px}
 .c04-construct-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.c04-construct-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 .c04-construct-grid>.vel-stage{max-width:460px;width:100%;margin:0 auto}
 .c04-marks{margin:4px 0;padding-left:18px;font-size:13px;font-variant-numeric:tabular-nums}
 .c04-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .c04-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .c04-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
-.c04-key li[data-tone=ground]{color:var(--ground)}.c04-key li[data-tone=moving]{color:var(--moving)}
+.c04-key li[data-tone=ground] svg{color:var(--ground)}.c04-key li[data-tone=moving] svg{color:var(--moving)}
 .c04-two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.c04-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .c04-two p{margin:4px 0 0;font-size:13px;text-align:center}
 .c04-bars{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}

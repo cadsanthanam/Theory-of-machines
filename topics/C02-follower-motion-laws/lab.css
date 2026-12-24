@@ -14,10 +14,10 @@
 @media(min-width:600px){.c02-pair{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}}
 .c02-pair .vel-stage{max-width:220px;margin:0 auto}
 .c02-four{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.c02-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.c02-four h4{margin:0 0 4px;font-size:14px}
+.c02-four h3{margin:0 0 4px;font-size:14px}
 .c02-times{width:100%;margin-top:6px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.c02-times :is(th,td){padding:2px 4px;border-bottom:1px solid var(--border);text-align:right}.c02-times th{text-align:left;font-weight:600}
 .c02-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c02-field input,.c02-field select{min-height:44px;max-width:280px;font-weight:400}
-.c02-program{display:grid;gap:8px;margin:0}.c02-program h3{margin:0;font-size:15px}.c02-program button{justify-self:start}
+.c02-program{display:grid;gap:8px;margin:0}.c02-program h2{margin:0;font-size:15px}.c02-program button{justify-self:start}
 .c02-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .c02-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .c02-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

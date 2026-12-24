@@ -31,7 +31,7 @@ export function Construct({ s }: { s: Settings }) {
   const own = curve && ordered.length >= FEWEST ? throughPoints(ordered.map((m) => m.point)) : null, box = stationFrame(s);
 
   return <div className="c03-construct" data-testid="c03-construct">
-    <h3>Place your own points</h3>
+    <h2>Place your own points</h2>
     <p className="vel-note">For each station, work out how far from the centre the trace point is, and mark it. The curve can be drawn once six points are marked. The cam is held still and the start line points up.</p>
     <div className="c03-construct-grid">
       <CamDrawing box={box} label={`Station lines every 30 degrees with ${marks.length} of your points placed.`} testId="c03-construct-drawing">{(u) => <>

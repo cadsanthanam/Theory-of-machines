@@ -44,7 +44,7 @@ const jump = <Fig name="jump"><LinePlot height={200} x={rateAxis} y={rateY('a')}
   series={[{ name: 'Acceleration', points: onRiseOnly(plotPoints(START, 'a')), dots: marks(START, 'a').filter((p) => p[0] <= START.riseDeg) }, { name: 'Jump', points: onRiseOnly(jumpLines(START, 'a')) }]} summary={FIGURES.jump.text} /></Fig>;
 const accelerations = <Fig name="accelerations"><div className="c02-four">{EXPERIMENT_LAWS.map((riseLaw) => {
   const s = { ...START, riseLaw }, bad = motionOf(s).joins.some((j) => j.class === 'velocity-step' && j.angle < 1e-9);
-  return <div key={riseLaw}><h4>{capital(LAW_NAME[riseLaw])}{bad ? ': not finite at both ends' : ''}</h4>
+  return <div key={riseLaw}><h3>{capital(LAW_NAME[riseLaw])}{bad ? ': not finite at both ends' : ''}</h3>
     <LinePlot height={180} x={rateAxis} y={rateY('a')} series={[{ name: 'Acceleration', points: onRiseOnly(plotPoints(s, 'a')) }]}
       lines={bad ? [{ axis: 'x', at: 0 }, { axis: 'x', at: s.riseDeg }] : []} summary={`${capital(LAW_NAME[riseLaw])}: acceleration over one rise. ${FIGURES.accelerations.text}`} /></div>;
 })}</div></Fig>;

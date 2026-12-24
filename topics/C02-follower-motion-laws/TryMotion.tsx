@@ -165,7 +165,7 @@ export function TryMotion() {
       <label className="c02-field">Quantity on the diagram<select value={q} onChange={(e) => setQ(e.target.value as Quantity)} data-testid="c02-quantity">{(['s', 'v', 'a', 'j'] as const).map((k) => <option key={k} value={k}>{QUANTITY_NAME[k]}</option>)}</select></label>
 
       <form className="c02-program" aria-label="Change the program" onSubmit={(e) => { e.preventDefault(); commit(); }}>
-        <h3>Change the program</h3>
+        <h2>Change the program</h2>
         {FIELDS.map(([f, label]) => <label key={f} className="c02-field">{label}
           <input type="text" inputMode="numeric" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c02-field-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}

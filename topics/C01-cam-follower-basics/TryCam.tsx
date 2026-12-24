@@ -165,7 +165,7 @@ export function TryCam() {
       {key !== 'swap' ? <Choice name="c01-tip-more" legend="Follower" options={TIPS.map((t) => [t, capital(TIP_NAME[t])] as const)} value={s.tip} onPick={pickTip} /> : null}
 
       <form className="c01-sizes" aria-label="Change the sizes" onSubmit={(e) => { e.preventDefault(); commit(); }}>
-        <h3>Change the sizes</h3>
+        <h2>Change the sizes</h2>
         {FIELDS.filter(([f]) => f !== 'roller' || s.tip === 'roller').map(([f, label]) => <label key={f} className="c01-field">{label} (mm)
           <input type="text" inputMode="numeric" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c01-size-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}

@@ -169,7 +169,7 @@ export function TryDesign() {
       <div className="vel-controls">{[-SPEEDS.pageDeg, -SPEEDS.stepDeg, SPEEDS.stepDeg, SPEEDS.pageDeg].map((by) => <Button key={by} onClick={() => step(by)} data-testid={`c05-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}</div>
 
       <form className="c05-form" aria-label="Change the cam" onSubmit={(e) => { e.preventDefault(); commit(texts); }}>
-        <h3>Change the cam</h3>
+        <h2>Change the cam</h2>
         {FIELDS.map((f) => <label key={f} className="c05-field">{RANGE[f].quantity.replace(/^The /, '').replace(/^./, (c) => c.toUpperCase())} ({RANGE[f].unit})
           <input type="text" inputMode="decimal" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={() => { if (texts[f] !== textsOf(base)[f] || bad) commit(texts); }} data-testid={`c05-field-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}

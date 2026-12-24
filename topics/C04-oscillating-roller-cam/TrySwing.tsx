@@ -164,7 +164,7 @@ export function TrySwing() {
       <div className="vel-controls">{[-SPEEDS.pageDeg, -SPEEDS.stepDeg, SPEEDS.stepDeg, SPEEDS.pageDeg].map((by) => <Button key={by} disabled={held} onClick={() => step(by)} data-testid={`c04-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}</div>
 
       <form className="c04-form" aria-label="Change the follower" onSubmit={(e) => { e.preventDefault(); commit(texts, s); }}>
-        <h3>Change the follower</h3>
+        <h2>Change the follower</h2>
         {FIELDS.map(([f, label]) => <label key={f} className="c04-field">{label}
           <input type="text" inputMode="decimal" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={() => { if (texts[f] !== shownTexts(s)[f] || bad) commit(texts, s); }} data-testid={`c04-field-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}

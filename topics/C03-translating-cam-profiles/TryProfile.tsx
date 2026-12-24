@@ -158,7 +158,7 @@ export function TryProfile() {
       <div className="vel-controls">{[-SPEEDS.pageDeg, -SPEEDS.stepDeg, SPEEDS.stepDeg, SPEEDS.pageDeg].map((by) => <Button key={by} disabled={held} onClick={() => step(by)} data-testid={`c03-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}</div>
 
       <form className="c03-form" aria-label="Change the cam" onSubmit={(e) => { e.preventDefault(); commit(texts, s); }}>
-        <h3>Change the cam</h3>
+        <h2>Change the cam</h2>
         <label className="c03-field">The follower’s tip<select value={s.tip} onChange={(e) => commit(texts, { ...s, tip: e.target.value as Settings['tip'] })} data-testid="c03-tip-select">{TIP_CHOICES.map((c) => <option key={c.tip} value={c.tip}>{c.label}</option>)}</select></label>
         {FIELDS.filter(([f]) => f !== 'roller' || s.tip === 'roller').map(([f, label]) => <label key={f} className="c03-field">{label}
           <input type="text" inputMode="decimal" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={() => commit(texts, s)} data-testid={`c03-field-${f}`} />
