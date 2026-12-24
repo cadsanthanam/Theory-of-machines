@@ -10,6 +10,7 @@ import type { Settings } from './view';
 
 /** A problem with its hints in order. The shared cards show `hint`, which holds them all; a screen may show them one at a time. */
 export interface CamProblem extends GearProblem { readonly hints?: readonly string[] }
+const withHint = (p: CamProblem): CamProblem => (p.hints ? { ...p, hint: p.hints.join(' ') } : p);
 
 const disc = (discMm: number, offCentreMm: number, rollerMm: number, lineMm = 0): Settings => ({ tip: 'roller', discMm, offCentreMm, rollerMm, lineMm });
 /** Every cam used in the text. The test compares each with its fixture. */
@@ -98,7 +99,7 @@ const pre60 = at(CASES.preset, 60), pre90 = at(CASES.preset, 90), pre120 = at(CA
 const p3k90 = at(knife(CASES.P003), 90), p3r90 = at(CASES.P003, 90), p3f120 = at(flat(CASES.P003), 120);
 const nearP4 = p4.base, farP4 = p4.R + p4.q, sq = (x: number) => fig(x * x, 0);
 
-export const solved: readonly CamProblem[] = [
+export const solved: readonly CamProblem[] = ([
   { id: 'C01-P001', kind: 'worked', prompt: 'Circles and heights of a roller follower. Find the base circle, the prime circle, the pitch curve and the lift, and the roller’s displacement at three cam angles.',
     given: [`Disc radius R = ${mm(pre.R)}, turned about a point q = ${mm(pre.q)} from its centre`, `Roller radius Rr = ${mm(pre.Rr)}, in line`], figure: 'preset-curves',
     fields: [len('base', 'Base circle radius', pre.base), len('prime', 'Prime circle radius', pre.prime), len('pitch', 'Pitch circle radius, about the disc centre', pre.pitch), len('lift', 'Lift', pre.lift), len('s60', 's at 60°', pre60.s), len('s90', 's at 90°', pre90.s), len('s120', 's at 120°', pre120.s)],
@@ -198,7 +199,7 @@ export const solved: readonly CamProblem[] = [
       `Rise = ${d3(p4.highAt)} − ${d3(p4.lowAt)} + 360° = ${d3(p4.rise)}, about ${d1(p4.rise)}. Return = 360° − ${d1(p4.rise)} = ${d1(p4.fall)}.`,
       `A flat face lifts 2 × ${p4.q} = ${mm2(p4.flatLift)} on any line.`,
     ] }], slip: '', explanation: 'With the line off centre the rise takes longer than the return.' },
-];
+] as readonly CamProblem[]).map(withHint);
 
 const p103 = show(CASES.P103), p104 = show(CASES.P104), p105 = show(CASES.P105), p106 = show(CASES.P106), p106k = show(knife(CASES.P106)), p106f = show(flat(CASES.P106));
 const p105k = at(knife(CASES.P105), 60), p105f = at(flat(CASES.P105), 60), p105r = at(CASES.P105, 60);

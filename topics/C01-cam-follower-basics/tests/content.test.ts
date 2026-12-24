@@ -156,6 +156,12 @@ describe('questions and feedback', () => {
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
   });
+  it('every problem with hints hands them, in order, to the card that shows them', () => {
+    const hinted = all.filter((p) => p.hints);
+    expect(hinted.length).toBeGreaterThan(8);
+    for (const p of hinted.filter((x) => x.kind === 'practice')) expect(p.hint).toBe(p.hints!.join(' '));
+    for (const p of solved.filter((x) => x.kind === 'practice')) expect(p.hint?.length, p.id).toBeGreaterThan(10);
+  });
   const asked = all.filter((p) => p.kind !== 'worked');
   it.each(asked.map((p) => [p.id, p] as const))('%s: the printed answers are right, and every slip is wrong and is named by its own reply', (_, p) => {
     const good = answers(p); expect(markAll(good, p.fields).allRight).toBe(true);
