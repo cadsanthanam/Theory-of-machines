@@ -617,4 +617,12 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energies in J, inert
   time to the stall, F4                                        1.8e-13  (tolerance 1e-07)
 
   route pairs that differ beyond tolerance, all sections: 0
+
+================================================================================================
+26. FURTHER VALUES QUOTED IN THE LESSON
+================================================================================================
+  torque of the preset at 45 deg                             +1550 N m
+  stored energy of the preset at 45 deg                      +200 J
+  steady part of the P006 curve                              +600 N m
+  P105: the square of 30 rad/s                               +900 rad2/s2
 END

@@ -25,7 +25,7 @@ Routes, written separately here:
      midpoint, fourth-order Runge-Kutta time stepping of I dw/dt = T - T_L, Runge-Kutta in
      angle for the engine with a moving mass, a force balance on half a rim by quadrature.
 
-Sections 15 to 25 (revision 0.3) are appended after section 14, so the earlier line numbers do not
+Sections 15 to 26 (revision 0.3) are appended after section 14, so the earlier line numbers do not
 move. They take the list of breakpoints that D02 revision 0.3 declares (built here again), integrate
 dtheta / w piece by piece between them by a Gauss rule on parts that halve towards both ends, walk them to find a stall, and give the
 two helpers asked of D03 (the speed after a given energy, the time from the reference angle).
@@ -830,6 +830,15 @@ def revision_03():
         emit(f"  {q:<60} {rel:.1e}  (tolerance {tol:.0e})")
     emit("")
     emit(f"  route pairs that differ beyond tolerance, all sections: {len(FAILS)}")
+
+    # ------------------------------------------------------------ 26 further lesson values
+    header("26. FURTHER VALUES QUOTED IN THE LESSON")
+    a45 = math.pi / 4.0
+    line("torque of the preset at 45 deg", 1000.0 + 400.0 * math.sin(2 * a45) - 150.0 * math.cos(4 * a45), "N m")
+    line("stored energy of the preset at 45 deg",
+         200.0 * (1.0 - math.cos(2 * a45)) - 37.5 * math.sin(4 * a45), "J")
+    line("steady part of the P006 curve", 600.0, "N m")
+    line("P105: the square of 30 rad/s", 30.0 ** 2, "rad2/s2")
 
 
 # ---------------------------------------------------------------- chapter values
