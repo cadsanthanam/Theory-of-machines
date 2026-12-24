@@ -798,3 +798,95 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# Corrections of 24 December 2026, from the findings of the topic specifications F01 to F08.
+# Everything below is printed after the summary above, so that no earlier output line moves: the
+# topic specifications cite those lines by number.
+
+def f01_state_three(W, al, mus, muk, P, th, band=1e-12):
+    """The three named states of rule FR3, with a classification band b = band (W + |P|).
+    Replaces the two-way test of f01_state at the exact boundary."""
+    N = W * math.cos(al) - P * math.sin(th)
+    if N < -band * (W + abs(P)):
+        return "contact lost"
+    need = W * math.sin(al) - P * math.cos(th)
+    margin = mus * N - abs(need)
+    if margin > band * (W + abs(P)):
+        return "held"
+    if margin >= -band * (W + abs(P)):
+        return "on the point of slipping"
+    return "sliding down" if need > 0 else "sliding up"
+
+
+def corrections():
+    rule("Corrections of 24 December 2026 (appended; the lines above are unchanged)")
+    W, al, mu = 40.0 * G, 20.0 * DEG, 0.30
+    ph = math.atan(mu)
+    print("-- F01 preset: where the start-up formula stops meaning a force that starts the crate (contact is needed)")
+    for th_deg in (69.0, 70.0, 71.0, 90.0):
+        th = th_deg * DEG
+        P = f01_effort_closed(W, al, mu, th, +1)
+        N_direct = W * math.cos(al) - P * math.sin(th)
+        N_closed = W * math.cos(ph) * math.cos(al + th) / math.cos(th - ph)
+        print(f"    angle {th_deg:.0f} deg: formula {P:.2f} N, normal force at that force {N_direct + 0.0:.2f} N (closed form {N_closed + 0.0:.2f} N)")
+    print(f"    start-up formula valid for an angle below 90 - 20 = {90 - 20:.0f} deg; straight up, contact is lost at {W * math.cos(al):.2f} N")
+    print(f"    holding formula valid for an angle below the smaller of 90 - alpha = {90 - 20:.0f} deg and 90 - phi = {90 - ph / DEG:.2f} deg")
+    print("-- F01: the three states at and beside the boundary (mu_s 0.30, mu_k 0.25, no applied force)")
+    for tag, a in (("15 deg", 15.0 * DEG), ("just below the friction angle", ph - 1e-6),
+                   ("at the friction angle", ph), ("just above the friction angle", ph + 1e-6), ("20 deg", al)):
+        print(f"    {tag}: {f01_state_three(W, a, mu, 0.25, 0.0, 0.0)}")
+
+    print("-- F02 preset, three starts: overall efficiency to one decimal")
+    lam, phs, Tr, Tl = f02_closed(8000.0, 0.027, 0.018, 0.15)
+    Rc_torque = 0.12 * 8000.0 * 0.020
+    overall = 100.0 * 8000.0 * 0.018 / (TAU * (Tr + Rc_torque))
+    print(f"    overall efficiency {overall:.4f} %, which rounds to {overall:.1f} % (the plan's table had 38.4 %)")
+    print("-- F02 preset, one start: one turn of the thread")
+    lam, phs, Tr, Tl = f02_closed(8000.0, 0.027, 0.006, 0.15)
+    Tr_balance, _, Tr_work, _ = f02_balance(8000.0, 0.027, 0.006, 0.15)
+    base = math.pi * 27.0
+    print(f"    ramp: rise 6 mm, base {base:.3f} mm, length along the slope {math.hypot(base, 6.0):.3f} mm")
+    work_in, to_load = Tr * TAU, 8000.0 * 0.006
+    print(f"    work put in {work_in:.2f} J (by the work balance {Tr_work * TAU:.2f} J), to the load {to_load:.2f} J, to friction {work_in - to_load:.2f} J")
+    print(f"    ratio {100 * to_load / work_in:.2f} %; from the work in whole joules {100 * to_load / round(work_in):.2f} %")
+
+    print("-- F04: the preset faces pushed with 2000 N (two pairs, radii 80 and 120 mm, mu 0.30, uniform wear)")
+    cap = 2 * 0.30 * 2000.0 * reff_wear(0.080, 0.120)
+    cap_num = 2 * annulus_numeric(2000.0, 0.30, 0.080, 0.120, "w")[0]
+    print(f"    torque the faces can carry {cap:.3f} N.m (by integration of the pressure {cap_num:.3f} N.m)")
+
+    print("-- F05 open preset: the short formula's error, and the belt's centre line for a 5 mm belt")
+    r, R, C = 0.100, 0.250, 1.200
+    exact = belt_closed(r, R, C, False)[3]
+    short = 2 * C + math.pi * (R + r) + (R - r) ** 2 / C
+    centre = belt_closed(r + 0.0025, R + 0.0025, C, False)[3]
+    print(f"    short formula falls short by {(exact - short) * 1e3:.4f} mm, which is {(exact - short) * 1e3:.2f} mm to two decimals (the plan had 0.03 mm)")
+    print(f"    centre line longer than the belt on the pulley radii by {(centre - exact) * 1e3:.3f} mm (pi t = {math.pi * 5.0:.3f} mm)")
+
+    print("-- F06 preset: whole tensions against gripping tensions, and two readings of the initial tension")
+    mu_b, m, v = 0.30, 0.35, math.pi * 0.200 * 900.0 / 60.0
+    theta = belt_closed(0.100, 0.250, 1.200, False)[1]
+    k = math.exp(mu_b * theta)
+    Tc = m * v * v
+    T1 = 900.0
+    T2 = Tc + (T1 - Tc) / k
+    print(f"    at the limit: gripping tensions in the ratio {(T1 - Tc) / (T2 - Tc):.5f}; whole tensions {T1:.1f} N and {T2:.3f} N, ratio {T1 / T2:.5f}")
+    T0_whole = 0.5 * (T1 + T2)
+    print(f"    initial tension with the whole tensions {T0_whole:.3f} N; with the gripping tensions {T0_whole - Tc:.3f} N")
+    for tag, grip in (("whole tensions", 400.0 - Tc), ("gripping tensions", 400.0)):
+        a, b = solve2(1.0, 1.0, 1.0, -k, 2.0 * grip, 0.0)
+        print(f"    400 N of initial tension read with the {tag}: the belt slips at {(a - b) * v:.2f} W")
+
+    print("-- F07-W3: the coefficient from one and a half turns, to three decimals")
+    mu_r = math.log(400.0 / 35.0) / (1.5 * TAU)
+    mu_b2 = bisect(lambda x: math.exp(x * 1.5 * TAU) - 400.0 / 35.0, 0.0, 1.0)
+    print(f"    mu = {mu_r:.6f} (by bisection {mu_b2:.6f}), which is {mu_r:.3f} to three decimals (the plan had 0.259)")
+    with_rope = (400.0 - 35.0) * 0.5 * (1.2 + 0.020) * rpm(250.0)
+    without = (400.0 - 35.0) * 0.5 * 1.2 * rpm(250.0)
+    print(f"    leaving out the rope's thickness gives {without:.2f} W against {with_rope:.2f} W, {100 * (1 - without / with_rope):.1f} % low")
+
+
+if __name__ == "__main__":
+    corrections()
