@@ -39,7 +39,10 @@ A swinging arm on a cam rocks a gripper, a valve lever or a feeder finger throug
 
 <!-- block: C04-SC kind: scope -->
 
-The arm turns about a fixed pivot; its roller rests on the cam. The parts are perfect and always touch. Nothing here shows forces, springs or wear, or whether the arm itself clears the cam. Draft content, faculty review pending.
+The arm turns about a fixed pivot; its roller rests on the cam. The parts are perfect and always touch. Nothing here shows forces, springs or wear, or whether the arm itself clears the cam.
+<!-- status: draft content, faculty review pending -->
+
+The line from the cam centre to the pivot is called the line of centres. Every formula in this topic is for the layout drawn here: the pivot to the left of the cam centre, the roller above the line of centres, and the arm turning anticlockwise as it lifts. With the pivot on the other side, or the roller below that line, the signs change.
 
 | Symbol | Meaning | Unit |
 |---|---|---|
@@ -71,7 +74,7 @@ The arm turns about a fixed pivot; its roller rests on the cam. The parts are pe
 
 cos ψ0 = (c² + L² − Rp²) / (2cL).
 
-On the preset, 40, 75 and 85 mm make a right triangle, so the arm starts square to the line from the cam centre.
+On the preset, 40, 75 and 85 mm make a right triangle, so the arm starts square to the line from the cam centre to the roller's centre.
 
 **Figure brief.** The layout with the triangle of cam centre, pivot and roller centre marked.
 
@@ -161,7 +164,7 @@ On the preset, 40, 75 and 85 mm make a right triangle, so the arm starts square 
 - Cam turning anticlockwise: tan φ = (L − c cos ψ − Lλ′) / (c sin ψ).
 - Cam turning clockwise: tan φ = (L − c cos ψ + Lλ′) / (c sin ψ).
 
-On the preset rise the largest is 12.6°, on the quicker return 27.4°. Turn the cam the other way and they become 22.9° and 17.7°. While the follower waits the arm does not move, yet the push still leans unless the arm is square to the line from the cam centre: 12.5° on the top wait here.
+On the preset rise the largest is 12.6°, on the quicker return 27.4°. Turn the cam the other way and they become 22.9° and 17.7°. While the follower waits the arm does not move, yet the push still leans unless the arm is square to the line from the cam centre to the roller's centre: 12.5° on the top wait here.
 
 **Figure brief.** The push, the arm and the angle at a cam angle of 41°.
 
@@ -220,7 +223,7 @@ On the preset rise the largest is 12.6°, on the quicker return 27.4°. Turn the
 
 **Figure brief.** Base circle thin solid, prime circle short dashes, pitch curve long dash and dot, cam thick solid, pivot circle thin dotted; the pivot as a ring, the arm as a thick line, the roller as a circle. A part of a cam that turns back is dotted in the warning colour and labelled "cannot be followed".
 
-**Text alternative.** The table in More gives, every 30°, the swing, the arm's angle, the roller centre's distance, the pressure angle and the cam point.
+**Text alternative.** An arm pivoted to the left of the cam, with its roller resting on the cam, swings as the cam turns, beside a graph of the swing against the cam angle with a dot that moves with the cam. The base circle, prime circle, pitch curve and cam outline are drawn round the cam centre, each in its own line style, with the pivot's circle dotted. A part of a cam that cannot be followed is dotted and labelled. The table in More gives, every 30°, the swing, the arm's angle, the roller centre's distance, the pressure angle and the cam point.
 
 <!-- block: C04-A001 kind: activity -->
 
@@ -285,7 +288,7 @@ On the preset rise the largest is 12.6°, on the quicker return 27.4°. Turn the
 
 Stations are 30° apart and the cam turns anticlockwise unless a problem says otherwise. Worked problems show one step at a time. Practice problems start empty: check each answer, ask for hints one at a time, and see the solution only when you ask.
 
-**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for an angle. The value printed in the solution is always accepted.
+**Answer rule.** An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for an angle, unless the question gives its own. A "largest" pressure angle, and any box marked size, takes no sign; other pressure angles take a sign, positive leaning away from the pivot. The value printed in the solution is always accepted.
 
 <!-- block: C04-P001 kind: worked -->
 
@@ -297,25 +300,27 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 **Figure brief.** Cam centre, pivot circle of 85 mm, prime circle of 40 mm, the arm.
 
+**Text alternative.** The cam centre with the pivot 85 mm to its left on the pivot circle, the prime circle of 40 mm round the cam centre, and the 75 mm arm reaching from the pivot to the roller's centre, which sits on the prime circle above the line of centres.
+
 **Steps.**
 1. Prime radius Rp = 40 mm. cos ψ0 = (85² + 75² − 40²)/(2 × 85 × 75) = 0.8824, so ψ0 = 28.07°. Check: 40² + 75² = 85², so the angle at the roller's centre is a right angle.
 2. Station 60°: half way through the rise, so the swing is 7.50° and ψ = 35.57°. Distance from the cam centre: r² = 85² + 75² − 2 × 85 × 75 cos 35.57°, r = 49.79 mm.
 3. Hold the cam: the pivot is carried 60° clockwise round its circle. From there the arm points 35.57° up from the line to the cam centre; its end is the pitch point. Stations: 40.00, 42.87, 49.79, 56.65, 59.47, 59.47, 59.47, 54.65, 44.91, 40.00, 40.00, 40.00 mm.
 4. How fast it swings at 60°: λ′ = (π/2)(15/120) = 0.196 rad per rad, so Lλ′ = 14.73 mm.
 5. Pressure angle at 60°: L − c cos ψ = 5.86 mm, c sin ψ = 49.44 mm, tan φ = (5.86 − 14.73)/49.44, φ = −10.2°: the push leans toward the pivot.
-6. In the top wait λ′ = 0 and ψ = 43.07°: tan φ = (75 − 62.09)/58.05, φ = 12.5°. It is not zero: only in the low wait, where the arm is square to the line from the cam centre, is it zero.
+6. In the top wait λ′ = 0 and ψ = 43.07°: tan φ = (75 − 62.09)/58.05, φ = 12.5°. It is not zero: only in the low wait, where the arm is square to the line from the cam centre to the roller's centre, is it zero.
 7. Largest: 12.6° at 41.0° on the rise and 27.4° at 222.2° on the quicker return.
 8. Full swing: ψ = 43.07°, r = 59.47 mm, a gain of 19.47 mm; the arc is 75 × 15° in radians = 19.63 mm.
-9. The cam: at 30° the roller's centre is 42.87 mm from the cam centre and the cam touches the roller 33.25 mm from it, along the normal, not at 32.87 mm along the radius.
+9. The cam at 30°. The roller's centre is 42.87 mm from the cam centre, and φ there is 11.6° toward the pivot. At the roller's centre, the angle γ between the arm and the line to the cam centre follows from cos γ = (75² + 42.87² − 85²)/(2 × 75 × 42.87), so γ = 87.9°. The way the centre can move, square to the arm, is therefore 90° − 87.9° = 2.1° off the line outward from the cam centre, on the pivot side. The push leans a further 11.6° toward the pivot: 13.8° in all. The touching point is 10 mm back along the push, so its distance from the cam centre is √(42.87² + 10² − 2 × 42.87 × 10 × cos 13.8°) = 33.25 mm, keeping all the decimal places. It is not 42.87 − 10 = 32.87 mm along the radius.
 10. The pitch curve's tightest convex radius is 36.16 mm, at the start of the return; the cam's is 26.16 mm, above zero, so the roller follows.
 
 **Results.**
 - ψ0: answer: 28.07°
 - distances at 30°, 60°, 90°: answer: 42.87 mm; answer: 49.79 mm; answer: 56.65 mm
 - φ at 60° (with sign, positive leans away from the pivot): answer: −10.2°
-- φ in the top wait: answer: 12.5°
-- largest on the rise: answer: 12.6° at answer: 41.0°
-- largest on the return: answer: 27.4° at answer: 222.2°
+- φ in the top wait (with sign): answer: 12.5°
+- largest on the rise (size): answer: 12.6° at answer: 41.0°
+- largest on the return (size): answer: 27.4° at answer: 222.2°
 - gain in distance: answer: 19.47 mm; arc: answer: 19.63 mm
 - cam distance at 30°: answer: 33.25 mm
 - tightest pitch radius: answer: 36.16 mm; cam radius there: answer: 26.16 mm
@@ -326,14 +331,14 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 ### Rates at a cam speed
 
-**Given.** The same follower, cam at 200 rev/min.
+**Given.** A swinging roller follower: pivot 85 mm to the left of the cam centre, arm 75 mm, base circle 30 mm, roller 10 mm, swing 15°; rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°; cam at 200 rev/min.
 
 **Find.** The stroke times, the arm's largest angular velocity and acceleration, and the roller centre's speed along its arc.
 
 **Steps.**
 1. 200 rev/min = 20.94 rad/s. The rise takes 0.100 s, the return 0.075 s.
 2. The largest swing slope is (π/2)(Λ/β) = 0.196 rad per rad on the rise. Angular velocity 20.94 × 0.196 = 4.11 rad/s. Largest angular acceleration 129 rad/s².
-3. The roller's centre: 0.075 × 4.11 = 0.308 m/s and 0.075 × 129 = 9.69 m/s² along its arc.
+3. The roller's centre, along its arc: arm 0.075 m × 4.11 rad/s = 0.308 m/s, and 0.075 m × 129 rad/s² = 9.69 m/s².
 4. Return: 5.48 rad/s, 230 rad/s², 0.411 m/s, 17.2 m/s².
 5. At 60°: the swing is 7.50°, the angular velocity is at its largest, 4.11 rad/s, and the angular acceleration is zero.
 
@@ -360,11 +365,11 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 - arc travel: answer: 34.91 mm
 - gain in distance: answer: 34.69 mm
   - slip: 34.91. "That is the arc; the gain in distance from the centre is 34.69 mm."
-- φ in the low wait: answer: −13.5°
-  - slip: 0. "The arm is not square to the line from the cam centre here: 120² is not 100² + 47²."
-- φ in the high wait: answer: 8.0°
-- largest φ on the rise: answer: 27.6° at answer: 54.4°
-- largest φ on the return: answer: 26.5° at answer: 238.1°
+- φ in the low wait (with sign): answer: −13.5°
+  - slip: 0. "The arm is not square to the line from the cam centre to the roller's centre here: 120² is not 100² + 47²."
+- φ in the high wait (with sign): answer: 8.0°
+- largest φ on the rise (size): answer: 27.6° at answer: 54.4°
+- largest φ on the return (size): answer: 26.5° at answer: 238.1°
 - rise: angular velocity answer: 5.59 rad/s; acceleration answer: 140 rad/s²
 - return: angular velocity answer: 6.98 rad/s; acceleration answer: 219 rad/s²
 
@@ -409,7 +414,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 ### Turn the cam the other way
 
-**Given.** The follower of the first problem, turned anticlockwise and then clockwise.
+**Given.** A swinging roller follower: pivot 85 mm to the left of the cam centre, arm 75 mm, base circle 30 mm, roller 10 mm, swing 15°; rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°. The cam is turned anticlockwise and then clockwise.
 
 **Find.** The pressure angle at 60°, at 210° and in the top wait.
 
@@ -421,9 +426,9 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 5. Largest: anticlockwise 12.6° and 27.4°; clockwise 22.9° and 17.7°. With this layout an anticlockwise cam is kinder to the rise and a clockwise one to the return.
 
 **Results.**
-- at 60°: anticlockwise answer: −10.2°; clockwise answer: 22.6°
-- at 210°: anticlockwise answer: 26.0°; clockwise answer: −8.2°
-- top wait: answer: 12.5°
+- at 60° (with sign): anticlockwise answer: −10.2°; clockwise answer: 22.6°
+- at 210° (with sign): anticlockwise answer: 26.0°; clockwise answer: −8.2°
+- top wait (with sign): answer: 12.5°
 
 <!-- source: c04 L78 to L81 -->
 
@@ -431,13 +436,13 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 ### Which direction keeps both below the limit?
 
-**Given.** The follower of the third problem, with the cam turning clockwise.
+**Given.** A swinging roller follower: pivot 120 mm to the left of the cam centre, arm 100 mm, base circle 35 mm, roller 12 mm, swing 20°; rise 150° cycloidal, dwell 30°, return 120° cycloidal, dwell 60°. The cam turns clockwise.
 
 **Find.** The largest pressure angle on each stroke, and which direction keeps both strokes below 30°.
 
 **Fields.**
-- largest on the rise: answer: 21.7° at answer: 80.4°
-- largest on the return: answer: 32.0° at answer: 254.8°
+- largest on the rise (size): answer: 21.7° at answer: 80.4°
+- largest on the return (size): answer: 32.0° at answer: 254.8°
 - direction that keeps both below 30°: answer: anticlockwise
   - slip: clockwise. "Clockwise the return reaches 32.0°."
 
@@ -453,7 +458,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 ### The shortest return for a limit
 
-**Given.** The first follower; rise 120° simple harmonic, dwell 60°; the return (simple harmonic) must keep the pressure angle at or below 25°. Try returns of 90°, 105° and 120°.
+**Given.** A swinging roller follower: pivot 85 mm to the left of the cam centre, arm 75 mm, base circle 30 mm, roller 10 mm, swing 15°; the cam turns anticlockwise. Rise 120° simple harmonic, dwell 60°; the return (simple harmonic) must keep the pressure angle at or below 25°. Try returns of 90°, 105° and 120°.
 
 **Steps.**
 1. Return 90°: 27.4°, too large.
@@ -461,7 +466,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 3. The shortest that meets the limit is 105°; the bottom wait becomes 360 − 120 − 60 − 105 = 75°. The rise is unchanged at 12.6°.
 
 **Results.**
-- at 90°: answer: 27.4°; at 105°: answer: 24.8°; at 120°: answer: 22.9°
+- largest (size) at 90°: answer: 27.4°; at 105°: answer: 24.8°; at 120°: answer: 22.9°
 - shortest return: answer: 105°
 - bottom wait: answer: 75°
 
@@ -471,13 +476,13 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 ### The shortest rise for a limit
 
-**Given.** The third follower, swing 20°, cycloidal both ways, top wait 30°, return 120°. Both strokes must keep the pressure angle at or below 27°. Try rises of 150°, 165° and 180°.
+**Given.** A swinging roller follower: pivot 120 mm to the left of the cam centre, arm 100 mm, base circle 35 mm, roller 12 mm, swing 20°; the cam turns anticlockwise. Cycloidal rise, top wait 30°, cycloidal return of 120°, then a wait for the rest of the turn. Both strokes must keep the pressure angle at or below 27°. Try rises of 150°, 165° and 180°.
 
 **Fields.**
-- rise 150°: answer: 27.6°
-- rise 165°: answer: 26.0°
-- rise 180°: answer: 24.6°
-- return: answer: 26.5°
+- rise 150°, largest (size): answer: 27.6°
+- rise 165°, largest (size): answer: 26.0°
+- rise 180°, largest (size): answer: 24.6°
+- return, largest (size): answer: 26.5°
 - shortest rise: answer: 165°
   - slip: 150. "Its rise reaches 27.6°."
   - slip: 180. "That meets it, but 165° is the shortest that does."
@@ -501,7 +506,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Start and full swing
 
-**Question.** A swinging roller follower: pivot 100 mm from the cam centre, arm 80 mm, base circle 32 mm, roller 10 mm. The arm swings 18°.
+**Question.** A swinging roller follower: pivot 100 mm to the left of the cam centre, roller above the line of centres, arm 80 mm, base circle 32 mm, roller 10 mm. The arm swings 18°.
 (a) At what angle above the line of centres does the arm start? (b) How far is the roller's centre from the cam centre at full swing?
 
 **Fields.**
@@ -543,7 +548,9 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Place two points
 
-**Question.** Pivot 90 mm from the cam centre, arm 70 mm, base circle 28 mm, roller 10 mm. The arm swings 16° with simple harmonic motion over 120°, waits 30°, comes back over 120° and waits 90°. The cam turns anticlockwise. Ten station points are drawn. Place the points for the stations at 60° and 240°.
+**Question.** Pivot 90 mm to the left of the cam centre, roller above the line of centres, arm 70 mm, base circle 28 mm, roller 10 mm. The arm swings 16° with simple harmonic motion over 120°, waits 30°, comes back with simple harmonic motion over 120° and waits 90°. The cam turns anticlockwise. Ten station points are drawn. Place the points for the stations at 60° and 240°.
+
+**Figure brief.** The start line, the pivot circle with its twelve stations and ten placed points, with the stations at 60° and 240° left empty.
 
 **Text alternative.** A part-built pitch curve with the start line, the pivot circle, twelve pivot stations and ten placed points.
 
@@ -566,17 +573,18 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### The cam and the roller
 
-**Question.** On the preset follower at 30°, the roller's centre is 42.87 mm from the cam centre and the push leans 11.6° from the way it can move.
-(a) How far from the cam centre does the cam touch the 10 mm roller? (b) Another cam's pitch curve has a tightest convex radius of 8.74 mm. Can a roller of 10 mm follow it: yes, no or only just?
+**Question.** A swinging roller follower: pivot 85 mm to the left of the cam centre, roller above the line of centres, arm 75 mm, roller 10 mm. The cam turns anticlockwise. At a cam angle of 30° the roller's centre is 42.87 mm from the cam centre, and the push leans 11.6° toward the pivot from the way the roller's centre can move.
+(a) How far from the cam centre does the cam touch the roller (answer within 0.1 mm)? (b) Another cam's pitch curve has a tightest convex radius of 8.74 mm. Can a roller of 10 mm follow it: yes, no or only just?
 
 **Fields.**
 - (a): answer: 33.25 mm
   - slip: 32.87. "That is 10 mm straight in along the radius."
+  - slip: 33.05. "That leans the push away from the pivot; it leans toward it."
 - (b): answer: no, the cam would turn back on itself
   - slip: only just. "That is when the two are equal; 10 mm is larger than 8.74 mm."
 
 **Hints.**
-1. "The roller touches the cam along the line at right angles to the pitch curve, not along the radius."
+1. "The roller touches the cam along the line of the push, not along the radius. First find the angle between the way the centre can move and the line from the cam centre."
 2. "A roller can follow only where the pitch curve's convex radius is larger than the roller."
 
 <!-- source: c04 L127 to L129, L102 to L104 -->
@@ -585,7 +593,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Pressure angle, rise and return
 
-**Question.** The follower of the first question moves on rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°; the cam turns anticlockwise. Find the size of the pressure angle at (a) 60° and (b) 210°.
+**Question.** A swinging roller follower: pivot 100 mm to the left of the cam centre, roller above the line of centres, arm 80 mm, base circle 32 mm, roller 10 mm, swing 18°. It moves on rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°; the cam turns anticlockwise. Find the size of the pressure angle at (a) 60° and (b) 210°.
 
 **Fields.**
 - (a): answer: 22.9°
@@ -607,14 +615,14 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Direction and dwell
 
-**Question.** The same follower.
+**Question.** A swinging roller follower: pivot 100 mm to the left of the cam centre, roller above the line of centres, arm 80 mm, base circle 32 mm, roller 10 mm, swing 18°. It moves on rise 120° simple harmonic, dwell 60°, return 90° simple harmonic, dwell 90°.
 (a) Which way should the cam turn to give the smaller largest pressure angle on the rise? (b) What is the size of the pressure angle in the top wait?
 
 **Fields.**
 - (a): answer: clockwise
   - slip: anticlockwise. "Anticlockwise the rise reaches 27.4°; clockwise 15.9°."
 - (b): answer: 4.7°
-  - slip: 0. "The arm is still, but the push leans unless the arm is square to the line from the cam centre."
+  - slip: 0. "The arm is still, but the push leans unless the arm is square to the line from the cam centre to the roller's centre."
   - slip: 15.9. "That is the low wait; in the top wait ψ = ψ0 + 18°."
 
 **Hints.**
@@ -628,7 +636,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 ### Choose a swing
 
 **Question.** An arm of 80 mm: the roller's centre must travel at least 20 mm along its arc.
-(a) Which is the smaller swing that does it, 14° or 16°? (b) With that swing on the layout of the first question, what is the pressure angle in the top wait?
+(a) Which of these swings does it: 14° or 16°? (b) With that swing, on a follower with its pivot 100 mm to the left of the cam centre, roller above the line of centres, arm 80 mm, base circle 32 mm and roller 10 mm, what is the pressure angle in the top wait (size)?
 
 **Fields.**
 - (a): answer: 16°
@@ -647,8 +655,8 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### Choose a return angle
 
-**Question.** The preset follower with a swing of 20°: rise 120° simple harmonic, dwell 60°, return simple harmonic. The pressure angle must stay at or below 30° on the return.
-(a) Return of 90° or 120°? (b) The largest pressure angle on that return.
+**Question.** A swinging roller follower: pivot 85 mm to the left of the cam centre, roller above the line of centres, arm 75 mm, base circle 30 mm, roller 10 mm, swing 20°; the cam turns anticlockwise. Rise 120° simple harmonic, dwell 60°, return simple harmonic, then a wait for the rest of the turn. The pressure angle must stay at or below 30° on the return.
+(a) Return of 90° or 120°? (b) The largest pressure angle on that return (size).
 
 **Fields.**
 - (a): answer: 120°
@@ -703,7 +711,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Cam.** The curve touching every roller circle from inside, along the normal; it can be made only where the pitch curve's convex radius is larger than the roller.
 
-**Pressure angle.** Measured from the line at right angles to the arm; tan φ = (L − c cos ψ ∓ Lλ′)/(c sin ψ), minus for an anticlockwise cam, plus for clockwise; not zero in a wait unless the arm is square to the line from the cam centre.
+**Pressure angle.** Measured from the line at right angles to the arm; tan φ = (L − c cos ψ ∓ Lλ′)/(c sin ψ), minus for an anticlockwise cam, plus for clockwise; not zero in a wait unless the arm is square to the line from the cam centre to the roller's centre.
 
 **Setting out.** A slower stroke or a smaller swing lowers the pressure angle; check the largest value of each stroke.
 

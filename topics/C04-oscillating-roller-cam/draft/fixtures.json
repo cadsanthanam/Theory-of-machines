@@ -7,6 +7,7 @@
  "fixtures": [
   {
    "id": "C04-F0",
+   "title": "Starter hand-check: P = (0.08, 0) m, L = 0.03 m, ψ = π, θ = 0",
    "inputs": {
     "pivot_m": [
      0.08,
@@ -25,12 +26,15 @@
    "tolerance": {
     "atolLength_m": 1e-12
    },
-   "source": "c04 L4",
+   "source": [
+    "c04 L4"
+   ],
    "checkedOnCitedLines": true,
    "note": "starter formula check; this layout is outside the model domain (SSOT C04-R1)"
   },
   {
    "id": "C04-F1",
+   "title": "Preset station table, 0° to 330° every 30°, plus 41° and 222°",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -168,11 +172,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L12-L25",
+   "source": [
+    "c04 L12-L25"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F2",
+   "title": "Preset, largest pressure angle per stroke",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -209,11 +216,14 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L27-L28",
+   "source": [
+    "c04 L27-L28"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F3",
+   "title": "Preset at 30°: cam point against \"roller centre less Rr along the radius\"",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -240,11 +250,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L34",
+   "source": [
+    "c04 L34"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F4",
+   "title": "Full swing and the right triangle",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -272,11 +285,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L29-L30",
+   "source": [
+    "c04 L29-L30"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F5",
+   "title": "Preset smallest convex pitch radius",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -307,11 +323,14 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L31-L33",
+   "source": [
+    "c04 L31-L33"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F6",
+   "title": "Rates at 200 rev/min",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -355,11 +374,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L42-L47",
+   "source": [
+    "c04 L42-L47"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F7",
+   "title": "Rates at 60°",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -388,12 +410,15 @@
     "atolAngle_rad": 1e-09,
     "atolRate": 1e-12
    },
-   "source": "c04 L48",
+   "source": [
+    "c04 L48"
+   ],
    "checkedOnCitedLines": true,
    "note": "the angular acceleration is zero: absolute tolerance only"
   },
   {
    "id": "C04-F8",
+   "title": "Preset turned clockwise",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -433,11 +458,14 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L35-L40",
+   "source": [
+    "c04 L35-L40"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F9",
+   "title": "Start layout",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -468,11 +496,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L10",
+   "source": [
+    "c04 L10"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F10",
+   "title": "C04-P003 (plan P1)",
    "inputs": {
     "program": {
      "swing_rad": 0.3490658503988659,
@@ -543,12 +574,15 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L51-L72",
+   "source": [
+    "c04 L51-L72"
+   ],
    "checkedOnCitedLines": true,
    "note": "the least pitch radius is held over the whole low dwell (SSOT C04-R16)"
   },
   {
    "id": "C04-F11",
+   "title": "C04-P003 rates at 200 rev/min",
    "inputs": {
     "program": {
      "swing_rad": 0.3490658503988659,
@@ -585,11 +619,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L73-L74",
+   "source": [
+    "c04 L73-L74"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F12",
+   "title": "C04-P004 (plan P2)",
    "inputs": {
     "armLength_m": 0.09,
     "pivotDistance_m": 0.11,
@@ -607,11 +644,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L75-L77",
+   "source": [
+    "c04 L75-L77"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F13",
+   "title": "C04-P005",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -649,11 +689,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L78-L81",
+   "source": [
+    "c04 L78-L81"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F14",
+   "title": "C04-P006",
    "inputs": {
     "program": {
      "swing_rad": 0.3490658503988659,
@@ -690,11 +733,14 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L82-L84",
+   "source": [
+    "c04 L82-L84"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F15",
+   "title": "C04-P007",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -746,12 +792,15 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L86-L90",
+   "source": [
+    "c04 L86-L90"
+   ],
    "checkedOnCitedLines": true,
    "note": "the chosen return angle is stated in SSOT 3.4; the angles are offered inputs"
   },
   {
    "id": "C04-F16",
+   "title": "C04-P008",
    "inputs": {
     "program": {
      "swing_rad": 0.3490658503988659,
@@ -803,12 +852,15 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L91-L94",
+   "source": [
+    "c04 L91-L94"
+   ],
    "checkedOnCitedLines": true,
    "note": "the rise angles are offered inputs"
   },
   {
    "id": "C04-F17",
+   "title": "Preset with a 40° return",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -837,11 +889,14 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L107-L110",
+   "source": [
+    "c04 L107-L110"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F18",
+   "title": "Same pitch curve (prime 40), 30° return, roller 8, 8.742953386842652, 8.741953…, 8.743953… mm",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -887,12 +942,15 @@
     "rtol": 1e-09,
     "atolTravelRate_m": 1e-12
    },
-   "source": "c04 L111-L114",
+   "source": [
+    "c04 L111-L114"
+   ],
    "checkedOnCitedLines": true,
    "note": "the roller radius is varied with the base radius so that the prime circle stays 40 mm"
   },
   {
    "id": "C04-F19",
+   "title": "Preset with a 30° return (roller 10)",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -943,12 +1001,15 @@
     "atolLength_m": 6e-11,
     "atolDropTest_m": 1e-09
    },
-   "source": "c04 L102-L106",
+   "source": [
+    "c04 L102-L106"
+   ],
    "checkedOnCitedLines": true,
    "note": "the drop test is independent of the formulas; hold-off values under 1e-12 m are zero"
   },
   {
    "id": "C04-F20",
+   "title": "Property: the cam is Rr from the pitch curve at every degree",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -974,11 +1035,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L148",
+   "source": [
+    "c04 L148"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F21",
+   "title": "Swing 10°, 15°, 20°, 25° on the preset angles",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1031,12 +1095,15 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L95-L99",
+   "source": [
+    "c04 L95-L99"
+   ],
    "checkedOnCitedLines": true,
    "note": "largest sizes; with 20 and 25 degrees the rise value is the dwell value"
   },
   {
    "id": "C04-F22",
+   "title": "C04-P101",
    "inputs": {
     "program": {
      "swing_rad": 0.3141592653589793,
@@ -1061,12 +1128,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L117-L119",
+   "source": [
+    "c04 L117-L119"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: 16.05 deg, 50.31 deg, 34.40 mm, 60 mm"
   },
   {
    "id": "C04-F23",
+   "title": "C04-P102",
    "inputs": {
     "armLength_m": 0.06,
     "pivotDistance_m": 0.1,
@@ -1082,12 +1152,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L120-L123",
+   "source": [
+    "c04 L120-L123"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: 0.23 deg, 17.83 deg, 59 mm, 43.88 mm"
   },
   {
    "id": "C04-F24",
+   "title": "C04-P103",
    "inputs": {
     "program": {
      "swing_rad": 0.2792526803190927,
@@ -1128,12 +1201,15 @@
    "tolerance": {
     "directionBand_rad": 0.03490658503988659
    },
-   "source": "c04 L124-L126",
+   "source": [
+    "c04 L124-L126"
+   ],
    "checkedOnCitedLines": true,
    "note": "construction marking: direction within 2 deg, distance within the band"
   },
   {
    "id": "C04-F25",
+   "title": "C04-P104",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1155,15 +1231,19 @@
     "profileRadius_m": 0.03324705790073908
    },
    "tolerance": {
-    "rtol": 0.01,
-    "atolLength_m": 2e-05
+    "rtol": 0.0,
+    "atolLength_m": 0.0001
    },
-   "source": "c04 L127-L129",
+   "source": [
+    "c04 L127-L129",
+    "c04 L208-L210"
+   ],
    "checkedOnCitedLines": true,
-   "note": "slips rejected by the answer rule: 32.87 mm"
+   "note": "slips rejected by the answer rule: 32.87 mm (along the radius), 33.05 mm (push leaning the wrong way)"
   },
   {
    "id": "C04-F26",
+   "title": "C04-P105",
    "inputs": {
     "program": {
      "swing_rad": 0.3141592653589793,
@@ -1188,12 +1268,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L130-L132",
+   "source": [
+    "c04 L130-L132"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: measured from the arm, slope per degree, clockwise value"
   },
   {
    "id": "C04-F27",
+   "title": "C04-P106",
    "inputs": {
     "program": {
      "swing_rad": 0.3141592653589793,
@@ -1220,12 +1303,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L133-L136",
+   "source": [
+    "c04 L133-L136"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: 0 deg, 15.9 deg (low dwell)"
   },
   {
    "id": "C04-F28",
+   "title": "C04-P107",
    "inputs": {
     "program": {
      "swing_rad": 0.2792526803190927,
@@ -1253,12 +1339,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L137-L140",
+   "source": [
+    "c04 L137-L140"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: 0 deg, 14 degree swing"
   },
   {
    "id": "C04-F29",
+   "title": "C04-P108",
    "inputs": {
     "program": {
      "swing_rad": 0.3490658503988659,
@@ -1285,12 +1374,15 @@
     "rtol": 0.01,
     "atolAngle_rad": 0.003490658503988659
    },
-   "source": "c04 L141-L144",
+   "source": [
+    "c04 L141-L144"
+   ],
    "checkedOnCitedLines": true,
    "note": "slips rejected by the answer rule: 33.2 deg (90 degree return), 16.1 deg (rise)"
   },
   {
    "id": "C04-F30",
+   "title": "Seam: the cam point at 0° and 360°",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1322,11 +1414,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L149",
+   "source": [
+    "c04 L149"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F31",
+   "title": "No zero tangent",
    "inputs": {
     "cams": "preset counter-clockwise and clockwise, C04-P101, C04-P003",
     "sweep": "3600 cam angles each"
@@ -1337,12 +1432,15 @@
    "tolerance": {
     "atLeast": 0.999999999
    },
-   "source": "c04 L150",
+   "source": [
+    "c04 L150"
+   ],
    "checkedOnCitedLines": true,
    "note": "|V| >= c sin psi > 0 while 0 < psi < 180 deg, so no zero tangent"
   },
   {
    "id": "C04-F32",
+   "title": "Start of the rise on three layouts",
    "inputs": {
     "layouts": "preset, C04-P003, C04-P101"
    },
@@ -1376,11 +1474,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L151-L153",
+   "source": [
+    "c04 L151-L153"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F33",
+   "title": "Dwells in both directions",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1416,11 +1517,14 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L154-L155",
+   "source": [
+    "c04 L154-L155"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F34",
+   "title": "Joins of the preset, 1e-9 rad either side",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1482,12 +1586,15 @@
     "rtol": 1e-06,
     "atolAngle_rad": 1e-08
    },
-   "source": "c04 L156-L159",
+   "source": [
+    "c04 L156-L159"
+   ],
    "checkedOnCitedLines": true,
    "note": "values 1e-9 rad either side of each join"
   },
   {
    "id": "C04-F35",
+   "title": "Invalid and boundary inputs (20 cases)",
    "inputs": {
     "base": {
      "program": {
@@ -1662,12 +1769,15 @@
     "atolLength_m": 6e-11,
     "atolAngle_rad": 1e-09
    },
-   "source": "c04 L161-L181",
+   "source": [
+    "c04 L161-L181"
+   ],
    "checkedOnCitedLines": false,
    "note": "each status was checked against the printed lines; inputs are the preset with the listed changes"
   },
   {
    "id": "C04-F36",
+   "title": "Domain corners: swing 60°, rise 10° SHM, return 340° CYC, pivot 300, arm 60, base 200, roller 50; swing 0.5°, rise 340° CYC, return 10° P345, preset layout",
    "inputs": {
     "cases": [
      {
@@ -1728,12 +1838,15 @@
     "atolAngle_rad": 1e-09,
     "atolPeakCamAngle_rad": 2e-05
    },
-   "source": "c04 L182-L186",
+   "source": [
+    "c04 L182-L186"
+   ],
    "checkedOnCitedLines": true,
    "note": "two corners of the model domain"
   },
   {
    "id": "C04-F37",
+   "title": "Frame: inversion",
    "inputs": {
     "program": {
      "swing_rad": 0.2617993877991494,
@@ -1757,11 +1870,14 @@
    "tolerance": {
     "atolLength_m": 1e-12
    },
-   "source": "c04 L6",
+   "source": [
+    "c04 L6"
+   ],
    "checkedOnCitedLines": true
   },
   {
    "id": "C04-F38",
+   "title": "Two-method agreement and chapter digits",
    "inputs": {
     "run": "c04_reference.py"
    },
@@ -1771,7 +1887,9 @@
    "tolerance": {
     "atol": 0
    },
-   "source": "c04 L203",
+   "source": [
+    "c04 L203"
+   ],
    "checkedOnCitedLines": true,
    "note": "evidence of the chapter agreement; not a model output"
   }

@@ -117,6 +117,9 @@ def station(cam, deg, side="after"):
             "profileRadius_m": ref.norm(a["profile_c"])}
 
 
+TITLES = {}
+
+
 def build(LINES):
     built = []
 
@@ -126,9 +129,9 @@ def build(LINES):
             for i in range(a, b + 1):
                 pool.extend(float(m) for m in NUMBER.findall(LINES[i - 1]))
         miss = [v for v in numbers(expected) if not printed(v, pool)] if check else []
-        f = {"id": "C04-F%d" % fid, "inputs": cam_inputs, "expected": expected,
+        f = {"id": "C04-F%d" % fid, "title": TITLES["C04-F%d" % fid], "inputs": cam_inputs, "expected": expected,
              "tolerance": tol or EXACT,
-             "source": ", ".join("c04 L%d" % a if a == b else "c04 L%d-L%d" % (a, b) for a, b in lines),
+             "source": ["c04 L%d" % a if a == b else "c04 L%d-L%d" % (a, b) for a, b in lines],
              "checkedOnCitedLines": check}
         if note:
             f["note"] = note
@@ -312,8 +315,9 @@ def build(LINES):
         tol={"directionBand_rad": 2 * DEG}, note="construction marking: direction within 2 deg, distance within the band")
 
     a = pre.A(30 * DEG)
-    item(25, inputs(pre, camAngle_rad=30 * DEG), {"profileRadius_m": ref.norm(a["profile_c"])}, [(127, 129)],
-         ["32.87 mm"], "atolLength_m", 0.02 * MM)
+    add(25, inputs(pre, camAngle_rad=30 * DEG), {"profileRadius_m": ref.norm(a["profile_c"])}, [(127, 129), (208, 210)],
+        tol={"rtol": 0.0, "atolLength_m": 0.1 * MM},
+        note="slips rejected by the answer rule: 32.87 mm (along the radius), 33.05 mm (push leaning the wrong way)")
 
     item(26, inputs(ci), {"pressureAngle60_rad": abs(ci.A(60 * DEG)["phi"]),
                           "pressureAngle210_rad": abs(ci.A(210 * DEG)["phi"])}, [(130, 132)],
@@ -427,7 +431,15 @@ def build(LINES):
     return built
 
 
+def case_titles():
+    """The case names of SSOT.md 5.1, one per fixture, used as fixture titles."""
+    with open(os.path.join(HERE, "..", "SSOT.md"), encoding="utf-8") as f:
+        rows = re.findall(r"^\| (C04-F\d+) \| (.*?) \| ", f.read(), re.M)
+    return dict(rows)
+
+
 def main():
+    TITLES.update(case_titles())
     LINES = run_reference()
     built = build(LINES)
     bad = [(f["id"], miss[:5]) for f, miss in built if miss]
