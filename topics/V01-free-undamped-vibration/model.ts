@@ -262,6 +262,21 @@ export function staticDeflectionForFrequency(input: FrequencyDesignInput): Outco
   return { status: 'valid', diagnostics: [], data: { stiffnessNPerM: m * wn * wn, staticDeflectionM: GRAVITY_M_S2 / (wn * wn) } };
 }
 
+export interface RunAwayInput { readonly massKg: number; readonly stiffnessNPerM: number }
+/**
+ * For the side note on a spring that pushes away (k < 0), which is not a vibration and which validate() refuses: a block let go at rest then moves
+ * as x0 cosh(√(−k/m) t), and its distance from the centre has doubled after acosh(2)/√(−k/m) seconds, whatever x0 is.
+ */
+export function runAwayDoublingTime(input: RunAwayInput): Outcome<{ readonly doublingTimeS: number }> {
+  if (!isRecord(input)) return invalid([note('v01.not-valid', 'Enter a number for each value.')]);
+  const bad: Diagnostic[] = [];
+  checkNumber(bad, input.massKg, 'massKg');
+  const k = input.stiffnessNPerM, [low, high] = LIMITS.stiffnessNPerM;
+  if (!(typeof k === 'number' && -k >= low && -k <= high)) bad.push(note('v01.out-of-range', `Choose a spring stiffness from −${high} to −${low} N/m.`, 'stiffnessNPerM'));
+  if (bad.length) return invalid(bad);
+  return { status: 'valid', diagnostics: [], data: { doublingTimeS: Math.acosh(2) / naturalFrequency(-k, input.massKg) } };
+}
+
 export interface ShaftInput { readonly shearModulusPa: number; readonly diameterM: number; readonly lengthM: number }
 export interface ShaftOutput { readonly polarSecondMomentM4: number; readonly torsionalStiffnessNmPerRad: number }
 /** A solid round shaft held at one end: kt = G Jp/L with Jp = π d⁴/32. */

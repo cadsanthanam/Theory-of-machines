@@ -194,7 +194,7 @@ def build(LINES):
     lq6 = c6.least_s_plus_s2()
     add(13, "C03-P006: flat face base 35", inputs(p6, "flat-face", 35),
         {"right": r6, "rightAt": ra6, "left": l6, "leftAt": la6, "width": r6 - l6, "leastSPlusS2": lq6[0],
-         "leastRadius": c6.Rb + lq6[0], "verdict": "follows"}, [(120, 137)])
+         "leastRadius": c6.Rb + lq6[0], "leastAt": lq6[1], "verdict": "follows"}, [(120, 137)])
     p7 = P(25, 90, 30, 90, 150, SHM, SHM)
     c7, c7b = C(p7, "flat-face", 20), C(p7, "flat-face", 26)
     lq7 = c7.least_s_plus_s2()

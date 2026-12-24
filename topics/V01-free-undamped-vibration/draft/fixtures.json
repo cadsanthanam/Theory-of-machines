@@ -2166,6 +2166,355 @@
      "source": "v01:L254"
     }
    ]
+  },
+  {
+   "id": "V01-F35",
+   "purpose": "Parts printed in the worked steps and solutions",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P001 cos",
+     "unit": "",
+     "value": 0.0707372016677029,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L240"
+    },
+    {
+     "quantity": "P001 sin",
+     "unit": "",
+     "value": 0.997494986604054,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L240"
+    },
+    {
+     "quantity": "P005 cos",
+     "unit": "",
+     "value": -0.801143615546934,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L241"
+    },
+    {
+     "quantity": "P005 sin",
+     "unit": "",
+     "value": 0.598472144103956,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L241"
+    },
+    {
+     "quantity": "P003 wn t at 0.005 s",
+     "unit": "",
+     "value": 0.336299472983876,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L242"
+    },
+    {
+     "quantity": "P003 cos at 0.005 s",
+     "unit": "",
+     "value": 0.943982285719003,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L242"
+    },
+    {
+     "quantity": "P003 wn t at 0.010 s",
+     "unit": "",
+     "value": 0.672598945967752,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L243"
+    },
+    {
+     "quantity": "P003 cos at 0.010 s",
+     "unit": "",
+     "value": 0.782205111502548,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L243"
+    },
+    {
+     "quantity": "P006 wn t",
+     "unit": "",
+     "value": 1.0026513098524,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L244"
+    },
+    {
+     "quantity": "P006 cos",
+     "unit": "",
+     "value": 0.53806940915812,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L244"
+    },
+    {
+     "quantity": "P001 -x0 wn sin",
+     "unit": "",
+     "value": -0.239398796784973,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L247"
+    },
+    {
+     "quantity": "P001 v0 cos",
+     "unit": "",
+     "value": -0.0318317407504663,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L247"
+    },
+    {
+     "quantity": "P005 -x0 wn sin",
+     "unit": "",
+     "value": 0.104732625218192,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L248"
+    },
+    {
+     "quantity": "P005 v0 cos",
+     "unit": "",
+     "value": -0.48068616932816,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L248"
+    },
+    {
+     "quantity": "P001 spring energy at start",
+     "unit": "",
+     "value": 0.144,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L249"
+    },
+    {
+     "quantity": "P001 motion energy at start",
+     "unit": "",
+     "value": 0.50625,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L249"
+    },
+    {
+     "quantity": "P001 8 cos",
+     "unit": "",
+     "value": 0.565897613341623,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L259"
+    },
+    {
+     "quantity": "P001 -15 sin",
+     "unit": "",
+     "value": -14.9624247990608,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L259"
+    },
+    {
+     "quantity": "P005 -7 cos",
+     "unit": "",
+     "value": 5.60800530882854,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L260"
+    },
+    {
+     "quantity": "P005 24 sin",
+     "unit": "",
+     "value": 14.363331458495,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L260"
+    },
+    {
+     "quantity": "P103 5 cos",
+     "unit": "",
+     "value": -3.68696857770623,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L261"
+    },
+    {
+     "quantity": "P103 12 sin",
+     "unit": "",
+     "value": 8.10555816661381,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L261"
+    },
+    {
+     "quantity": "P001 sum of squares",
+     "unit": "",
+     "value": 289.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L269"
+    },
+    {
+     "quantity": "P005 sum of squares",
+     "unit": "",
+     "value": 625.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L269"
+    },
+    {
+     "quantity": "P103 sum of squares",
+     "unit": "",
+     "value": 169.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L269"
+    }
+   ]
+  },
+  {
+   "id": "V01-F36",
+   "purpose": "Values of the slips and quick checks named in the written sections",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P005 slip, X as a sum",
+     "unit": "",
+     "value": 31.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L262"
+    },
+    {
+     "quantity": "P105 slip, mass factor",
+     "unit": "",
+     "value": 0.675,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L130"
+    },
+    {
+     "quantity": "P105 slip, divided",
+     "unit": "",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L130"
+    },
+    {
+     "quantity": "P004 slip, period times 1.5",
+     "unit": "",
+     "value": 0.6,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L80"
+    },
+    {
+     "quantity": "C1 force at 30 mm",
+     "unit": "",
+     "value": 30.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C1 one and a half times",
+     "unit": "",
+     "value": 45.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C2 one third",
+     "unit": "",
+     "value": 0.333333333333333,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C2 divided by 2 pi too",
+     "unit": "",
+     "value": 0.0530516476972984,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C6 factor for millimetres",
+     "unit": "",
+     "value": 31.6227766016838,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C5 equal share position",
+     "unit": "",
+     "value": 0.707106781186547,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L267"
+    },
+    {
+     "quantity": "C7 thicker shaft factor",
+     "unit": "",
+     "value": 16.0,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L268"
+    },
+    {
+     "quantity": "P108 spring share at half amplitude",
+     "unit": "",
+     "value": 0.2025,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": 1.0,
+     "source": "v01:L147"
+    }
+   ]
   }
  ]
 }
