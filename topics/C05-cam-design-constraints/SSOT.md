@@ -1,6 +1,6 @@
 # C05 — Cam design constraints
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: topic specification complete for scope review; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) | Chapter: no chapter SSOT exists for the Cams family; the companion is `chapters/CH04-cams/MASTER_PLAN.md` draft 1.0 (22 December 2026, non-normative) | Upstream: `topics/C02-follower-motion-laws/SSOT.md`, `topics/C03-translating-cam-profiles/SSOT.md`, `topics/C04-oscillating-roller-cam/SSOT.md`, each revision 0.2 (draft); pattern C04 | Baseline: branch `claude/content-c05` cut from `claude/content-c04` at `c9ee764` | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: topic specification complete for scope review; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) | Chapter: no chapter SSOT exists for the Cams family; the companion is `chapters/CH04-cams/MASTER_PLAN.md` draft 1.0 (22 December 2026, non-normative) | Upstream: `topics/C02-follower-motion-laws/SSOT.md`, `topics/C03-translating-cam-profiles/SSOT.md`, `topics/C04-oscillating-roller-cam/SSOT.md`, each revision 0.2 (draft); pattern C04 | Baseline: branch `claude/content-c05` cut from `claude/content-c04` at `c9ee764` | Reviewer: pending
 
 Sole topic SSOT for C05. It replaces the starter (revision 0.1-authoring, which cited master v0.9). The title and scope are those of the starter and of `TOPICS.md` (C05 Cam design constraints, E/R3: "Curvature/undercut, pressure angle, jerk and smoother motion laws"; driving task "Modify design to reduce peak pressure angle"). Master rules are referred to by ID (P, A, L, U, S, E, D, Q) and are not copied. Chapter-plan rules (CN, CC, CF, CP, CG, CM, CV), owner decisions (CD) and faculty items (FC) are those of `chapters/CH04-cams/MASTER_PLAN.md`; they are proposals until a chapter SSOT is written (plan step CB-2), and the ones this file relies on are listed in section 7. C02's, C03's and C04's rules and IDs are those of their SSOTs, revision 0.2.
 
@@ -24,7 +24,7 @@ No lecture notes or textbook were available; source intake (T0) is **BLOCKED** (
 | Duration | Not stated. Master U2 forbids an invented duration; a figure is recorded only after a student test (plan section 6) |
 | Status in the syllabus | Catalogue E/R3 (`TOPICS.md`), provisional; FC-8 |
 | Difficulty | Advanced |
-| Stable IDs | Concepts blocks C05-C1 to C05-C7; activities C05-A001 to C05-A003; solved problems C05-P001 to C05-P009; assessment items C05-P101 to C05-P108; fixtures C05-F0 to C05-F38; findings C05-R1 to C05-R13. The chapter plan's case names are kept as aliases (3.4) |
+| Stable IDs | Concepts blocks C05-C1 to C05-C7; activities C05-A001 to C05-A003; solved problems C05-P001 to C05-P010; assessment items C05-P101 to C05-P108; fixtures C05-F0 to C05-F39; findings C05-R1 to C05-R13. The chapter plan's case names are kept as aliases (3.4) |
 
 ### 1.2 Objectives
 
@@ -151,17 +151,9 @@ In the reference run the base-radius and roller searches used this grid; every o
 
 **Results that may be fixtures.** A search value is a fixture when its run reports `found` with one crossing and two independent methods agree (A: grid and bisection on the closed-form peaks; B1: regula falsi on position-only peaks). Agreement found: 1.4e-12 relative for the pressure-angle limit, 3.2e-8 for no undercutting, 1.3e-13 for the offset, 3.9e-13 for the stroke angle (c05 L220, L221, L224, L229); the nose quadratic of 2.5 gives the same no-undercut base to 1.9e-14 where it applies (c05 L222). A least whole millimetre is a fixture exactly. Not fixtures: grid-only values, the location of a tie on a dwell, a `non-monotone` result.
 
-### 2.5 Curvature ownership (proposal for the chapter SSOT)
+### 2.5 Curvature ownership (settled in the family drafts at revision 0.3)
 
-Plan CM1 gives C05 "curvature of a pitch curve". C03 neither teaches nor exports the pitch curve's curvature (C03 SSOT finding C03-R2); C04 exports its own swinging pitch curve's radius (C04 SSOT 2.10 item 4, finding C04-R3). C05 needs both and may re-derive neither (master P2). Three ways to settle it, without editing C03 or C04 here:
-
-| Option | Who computes the pitch curve's convex radius | Change needed elsewhere | Assessment |
-|---|---|---|---|
-| **K1 (recommended)** | The owner of each pitch curve exports it as an output: C04 as it stands; C03 adds `pitchRadius` from the |V| and dφ/dθ it already computes for σ (one quotient, (1)) | C03 revision: one query output and one run output (the smallest convex radius and its angle) | Keeps each curve's geometry with its owner; no shared code; C05 consumes, never derives. C05 still owns curvature **as a taught quantity and a design rule** (2.2, 2.3) |
-| K2 | Each owner exports the pitch point's first and second derivatives; C05 owns the curvature formula for both | C03 and C04 revisions; C04 drops its radius output | One formula in one place, but C05 then computes a geometric quantity from another owner's derivatives, and C04 has to change |
-| K3 | C05 computes the translating curvature from C02's s, s′, s″ and C03's d and e by (1) | None | Re-derives C03's pitch geometry in C05: two owners of one curve (master P2); rejected |
-
-Until a chapter SSOT chooses, this file assumes K1 (section 7). Under K1 the translating case is blocked on a C03 revision for the curvature only; every pressure-angle, verdict and flat-face quantity C05 needs is already in C03 SSOT 2.7.
+Plan CM1 gives C05 "curvature of a pitch curve". The geometry of each pitch curve stays with its owner, and each owner exports the radius of curvature where the curve is convex: C03 as `pitchCurveRadius` and, per turn, `leastPitchCurveRadius` (C03 SSOT 2.7, its revision 0.3), C04 under the same two names (C04 SSOT 2.7). This is the option K1 of this file's revision 0.2 (finding C05-R2). C05 consumes them and never derives them; it still owns curvature **as a taught quantity and a design rule** (2.2, 2.3). Formula (1) of 2.2 is what the lab explains, and c05 L207 shows it agrees with the owners' form. A chapter SSOT may still choose otherwise (section 7); the two other options (each owner exporting derivatives, or C05 re-deriving C03's curve) were rejected because the first moves a geometric formula away from its curve and the second gives one curve two owners (master P2).
 
 ### 2.6 Inputs, controls and valid domain
 
@@ -184,7 +176,7 @@ Run outputs, SI:
 | Output | Definition | Display (CC6) |
 |---|---|---|
 | `limitCheck` | Per stroke: the owner's largest |φ|, its cam angle, `meets` or `over`, and the margin | degrees, one decimal |
-| `curvature` | The smallest convex pitch radius and its angle (consumed, K1), the cam's radius ρ − Rr there, the owner's verdict with C05's name (2.3); flat face: C03's `flatFaceBaseLimit` and face width | mm, two decimals |
+| `curvature` | The smallest convex pitch radius and its angle (the owner's `leastPitchCurveRadius`), the cam's radius ρ − Rr there, the owner's verdict with C05's name (2.3); flat face: C03's `flatFaceBaseLimit` and face width | mm, two decimals |
 | `sweep` | For the chosen change, the rows of a fixed table (for example base 20, 30, 40, 50, 60 mm): each row's largest |φ| per stroke, smallest convex ρ, cam radius, verdict | as above |
 | `search` | State (`found`, `already-meets`, `not-in-range`, `non-monotone`), value, least whole unit, grid size and crossings; for the base circle both rules and the combined value | mm two decimals and whole mm; degrees one decimal |
 | `costs` | For the change found: the other stroke's largest |φ|, the change in cam size, the dwell lost, the cam radius left, C02's peaks for a law | sentences of 3.3 |
@@ -230,11 +222,13 @@ C05 owns, and is the only place that defines:
 
 Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`. Snapshot: topicId `C05`, modelId `c05-cam-design`, modelVersion `0.1.0`, schemaVersion 1, conventionId `C-xy-ccw-v1`, solverConfig `{}` (the grid steps of 2.4 are fixed, not configurable).
 
-Candidate edges (plan CM1; each needs approval at the start of C05's cycle, master Q3): C05 → C02 (`strokePeaks`, `joins`, s″), C05 → C03 (`pressurePeaks`, `profileVerdict`, `turnBackIntervals`, least `travelRate`, `flatFace`, and `pitchRadius` under K1), C05 → C04 (`pressurePeaks`, `pitchRadius`, `profileVerdict`, least `travelRate`). No topic consumes C05 in the family.
+Candidate edges (plan CM1; each needs approval at the start of C05's cycle, master Q3): C05 → C02 (`strokePeaks`, `joins`, s″), C05 → C03 (`pressurePeaks`, `profileVerdict`, `turnBackIntervals`, least `travelRate`, `flatFace`, `leastPitchCurveRadius`, `pitchCurveRadius`), C05 → C04 (`pressurePeaks`, `leastPitchCurveRadius`, `pitchCurveRadius`, `profileVerdict`, least `travelRate`). No topic consumes C05 in the family.
 
 C05 does **not** own: the laws, their peaks or joins (C02); the pitch curves, profiles, pressure angles, travel rates, verdicts or flat-face quantities (C03, C04).
 
 ## 3. Teaching content and experiment design
+
+Lesson blocks of `draft/content.md` carry the stable IDs of this file, plus C05-OV (Overview), C05-SC (scope and symbols), C05-EX (Experiment stage) and C05-RC (Recap).
 
 Six sections (master L1, U1): Overview, Concepts, Experiment, Solved problems, Assessment, Recap. Chapter rules X1 to X10 and V1 to V8 of the Chapter 1 SSOT are applied as proposed by plan CN1 (CD-2). No Plant visit (CD-8).
 
@@ -279,7 +273,7 @@ Task contract:
 
 Each opens its exact case in the lab. All numbers are new (disposition **replaced**, 1.5). Cams turn counter-clockwise; followers are in line unless stated; "base" is the base circle radius. Worked problems reveal steps one at a time; practice problems check each answer and give hints on request (master U8). Answer checks use 3.6.
 
-**Plan case names and IDs here:** C05-W1 = C05-P001; C05-W2 = C05-P002; C05-P1 = C05-P003; C05-P2 = C05-P004; C05-P005 to C05-P009 are new (finding C05-R3 for the completed P1 program).
+**Plan case names and IDs here:** C05-W1 = C05-P001; C05-W2 = C05-P002; C05-P1 = C05-P003; C05-P2 = C05-P004; C05-P005 to C05-P010 are new (finding C05-R3 for the completed P1 program; C05-P010 gives the flat-face rule its practice case, finding C05-R11).
 
 | ID | Type | Method | Given | Answer | Fixture |
 |---|---|---|---|---|---|
@@ -292,6 +286,7 @@ Each opens its exact case in the lab. All numbers are new (disposition **replace
 | C05-P007 | Worked | Limit check for a swinging follower; offered changes | The C04 preset swinging follower (pivot 85, arm 75, base 30, roller 10, swing 15°) with the return in 60°; limit 30° given in the problem | Return 35.5° (over), rise 12.6°; smallest convex pitch radius 24.27 mm, not undercut. Offered: base 35 with pivot 90, 31.1°; return 75°, 30.8°; return 80°, 29.5°. The 80° return meets it, and costs 20° of bottom dwell | C05-F22, C05-F23 |
 | C05-P008 | Practice | Roller size with the base kept | The brief cam, base 30; limit 30° | Rollers 5, 10, 15, 20, 30 mm give 34.4°, 31.5°, 29.0°, 26.9°, 23.4° on the return and leave 15.86, 14.00, 12.26, 10.62, 7.65 mm for the cam. Least roller 12.92 mm, so 13 mm (30.0° to one decimal, 29.96°; cam 12.94 mm) | C05-F9 |
 | C05-P009 | Worked | Laws compared on one rise | The chapter rise, lift 20 mm in 0.100 s (200 rev/min); base 30, roller 10 | SHM 0.314 m/s, 9.87 m/s², 310 m/s³, step 9.87 m/s², 17.0°, 36.00 mm; uniform acceleration 0.400, 8.00, jerk zero between joins and not finite at them, step 8.00, 20.9°, 32.61 mm; cycloidal 0.400, 12.6, 790, no step, 21.2°, 31.61 mm; 3-4-5 0.375, 11.5, 1200, no step, 20.0°, 32.98 mm | C05-F16 |
+| C05-P010 | Practice | Flat-face rule on a new program | Base 30 mm, flat face; lift 12 mm, SHM rise 90°, dwell 30°, SHM return 60°, dwell 180° | With base 30 the least Rb + s + s″ is −12.00 mm at 120°: the cam turns back from 120° to 133.8°; the base must exceed 42 mm; the face at least 30.00 mm (12 mm right, 18 mm left) | C05-F39 |
 
 **C05-P001 (worked)** (c05 L10 to L51; ch04 L261 to L301).
 
@@ -343,6 +338,11 @@ Feedback: nose formula used at the tip: "Here s″ is zero at the tip, so the fo
 Hints: "A larger roller enlarges the prime circle." "Check the cam's radius left: pitch radius less roller."
 Solution (c05 L52 to L61): least roller 12.92 mm, so 13 mm: return 29.96°, cam radius left 12.94 mm (against 14.00 mm with the 10 mm roller).
 Feedback: "12 mm": "12 mm still gives 30.5°."
+
+**C05-P010 (practice).** A flat-faced follower on a 30 mm base circle: lift 12 mm, simple harmonic rise over 90°, dwell 30°, simple harmonic return over 60°, dwell 180°. Does the cam turn back on itself? What base circle does the face need, and how long must it be?
+Hints: "A flat face needs Rb + s + s″ to stay positive; look where s is large and s″ most negative." "s″ = −h π²/(2β²) at the start of the return, s″ on the rise end is the same formula with the rise angle."
+Solution (c05 L236 to L244): at the end of the rise s + s″ = 12 − 24 = −12 mm; at the start of the return 12 − 54 = −42 mm; so Rb + s + s″ = −12 mm and the cam turns back from 120° to 133.8°. The base must exceed 42 mm. The touching point goes 12 mm right and 18 mm left, so the face is at least 30 mm.
+Feedback: "54": "That is s″ alone; add the lift already reached." "12": "That is the end of the rise; the start of the return is lower."
 
 **C05-P009 (worked)** (c05 L88 to L93; ch04 L346 to L351).
 
@@ -410,7 +410,7 @@ The common shell and tokens apply (master U1 to U7). Only differences and conten
 
 **JSON run backup:** `topicId` "C05"; `modelId` "c05-cam-design"; `modelVersion`; `schemaVersion` 1; `contentVersion`; `conventionId`; `parametersSI` (every key of 2.6, with the upstream cam snapshot in full); `solverConfig` `{}`; `assumptions`; `runId` (SHA-256 of the canonical snapshot); `upstream` (each owner's `modelId`, `modelVersion` and `runId` for the case, and the number of owner runs a search made); `status`; `outputs` (every run output of 2.7, with the search state and grid crossings); `learnerNote`; `createdAt`. No personal data, no score.
 
-**CSV:** one row per sweep or grid point: `row,change,value_si,value_display,unit,phi_rise_rad,phi_rise_deg,phi_return_rad,phi_return_deg,meets_limit,pitch_radius_min_m,pitch_radius_status,cam_radius_m,verdict`; `pitch_radius_min_m` empty with status `not-finite` or `concave-only` where the owner gives no convex radius; full precision; UTF-8; RFC 4180; formula-like text cells prefixed with an apostrophe. A second CSV is the owner's sample table for the case (C03 SSOT 4.1, C04 SSOT 4.1).
+**CSV:** one row per sweep or grid point: `row,change,value_si,value_display,unit,phi_rise_rad,phi_rise_deg,phi_return_rad,phi_return_deg,meets_limit,pitch_curve_radius_min_m,pitch_curve_radius_status,cam_radius_m,verdict`; `pitch_curve_radius_min_m` empty with status `not-convex` where the owner gives no convex radius; full precision; UTF-8; RFC 4180; formula-like text cells prefixed with an apostrophe. A second CSV is the owner's sample table for the case (C03 SSOT 4.1, C04 SSOT 4.1).
 
 **Print record:** objective, the cam and its limit, the pressure-angle plot with the line, the change made and its search state, the costs, assumptions (C05-C7), conclusion (the activity's observation sentence).
 
@@ -463,6 +463,7 @@ Expected values come from the two reference scripts, never from an application m
 | C05-F36 | Prime circle kept at 40 mm | The pressure angle does not depend on the roller (rollers 5 and 15, offsets −10, 0, +10 mm); pitch radius 24.0 mm both; cam 19.0 and 9.0 mm | c05 L209, L210 | Misconception (b) |
 | C05-F37 | Dwell curvature and the join | 25 and 16.666666666666668 m⁻¹; at 180°: 16.666666666666668 before, 41.66666666666668 after | c05 L211, L212 | Sign and joins |
 | C05-F38 | Two-method agreement and chapter digits | The seventeen figures of c05 L215 to L231; 257 of 258 chapter values agree, the one difference named | c05 L214 to L235 | Evidence of 2.9 |
+| C05-F39 | C05-P010: base 30, flat face, lift 12 mm, rise 90 SHM, dwell 30, return 60 SHM, dwell 180 | s + s″ −12 mm at the rise end, −42 mm at the return start; least Rb + s + s″ −12 mm at 120°; base must exceed 42 mm; negative from 120.0° to 133.8°; face at least 30 mm (12 right, 18 left) | c05 L236 to L244 (A scan against the hand formula) | Flat-face practice (C05-R11) |
 
 Coverage: nominal C05-F1 to C05-F5; limits and zero C05-F11, C05-F31; invalid C05-F33; singular and event C05-F10, C05-F11, C05-F19, C05-F37; search states C05-F34; properties C05-F35 to C05-F37; named states C05-F10, C05-F14, C05-F19, C05-F20; exact against approximate C05-F12, C05-F19, C05-F20, C05-F38; branch: none.
 
@@ -479,11 +480,21 @@ None recorded: no source was opened (1.5).
 | Objective | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|
 | LO1 | C05-C1, C05-C2 | C05-A001 | C05-P001, C05-P007; C05-P008, C05-P003 | C05-P101, C05-P102 | C05-F1 to C05-F9, C05-F18, C05-F22, C05-F23, C05-F25, C05-F26 |
-| LO2 | C05-C3, C05-C4 | C05-A002 | C05-P002; C05-P003 | C05-P103, C05-P104 | C05-F0, C05-F3, C05-F10 to C05-F15, C05-F27, C05-F28, C05-F35 to C05-F37 |
+| LO2 | C05-C3, C05-C4 | C05-A002 | C05-P002; C05-P003, C05-P010 | C05-P103, C05-P104 | C05-F0, C05-F3, C05-F10 to C05-F15, C05-F27, C05-F28, C05-F35 to C05-F37, C05-F39 |
 | LO3 | C05-C5 | C05-A002 (More) | C05-P005; C05-P006, C05-P003 | C05-P105, C05-P106 | C05-F5, C05-F19 to C05-F21, C05-F24, C05-F29, C05-F30, C05-F34 |
 | LO4 | C05-C6 | C05-A003 | C05-P009; C05-P004 | C05-P107, C05-P108 | C05-F8, C05-F16, C05-F17, C05-F31, C05-F32 |
 
-Distinct methods and their cases (master L2): limit check and changes, worked C05-P001 (sliding) and C05-P007 (swinging), practice C05-P008 and C05-P003; undercut test and nose formula, worked C05-P002, practice C05-P003 (and item C05-P103); flat-face rule, worked C05-P002 step 5, practice item C05-P104 (there is no practice problem; finding C05-R11); least base for both rules, worked C05-P005, practice C05-P006; laws, worked C05-P009, practice C05-P004.
+Distinct methods and their cases (master L2): limit check and changes, worked C05-P001 (sliding) and C05-P007 (swinging), practice C05-P008 and C05-P003; undercut test and nose formula, worked C05-P002, practice C05-P003 (and item C05-P103); flat-face rule, worked C05-P002 step 5, practice C05-P010 (and item C05-P104); least base for both rules, worked C05-P005, practice C05-P006; laws, worked C05-P009, practice C05-P004.
+
+### 5.5 Reconciliation with the other specifications (revision 0.3)
+
+| ID | From | Asks of C05 | Verdict | Where |
+|---|---|---|---|---|
+| C05-Q1 | C03-Q1 (C03 revision 0.3) | C03 exports the pitch curve's convex radius, so the curvature case is no longer blocked | Adopted | 2.5, 2.7, 2.10 |
+| C05-Q2 | C04-Q2 (C04 revision 0.3) | C04 uses the same two names | Adopted | 2.5, 2.10 |
+| C05-Q3 | C02-Q5 | Uniform velocity not offered with a roller is the follower owner's rule | No change | C05-R13 stands |
+| C05-Q4 | C02 2.10 (items 1 to 3) | Consume laws, peaks, joins; non-whole return angles | No change needed | 2.6, 2.7 |
+| C05-Q5 | C05-R11 (this file) | A practice problem for the flat face | Adopted | C05-P010, C05-F39, c05 L236 to L244 |
 
 ## 6. Findings
 
@@ -492,7 +503,7 @@ Found while writing this file. None changes a number of C01 to C04; none of them
 | ID | Against | Finding | Disposition here |
 |---|---|---|---|
 | C05-R1 | Starter section 5 hand-check ("circular pitch radius 40 mm, inward roller offset 5 mm gives 35 mm, κ = 25 m⁻¹"); plan H-02 | 35 mm is right for the cam. 25 m⁻¹ is the curvature of the 40 mm **pitch** circle; the 35 mm cam circle has 28.571429 m⁻¹ (c05 L4 to L7; ch04 L8, L9) | C05-F0 states that the check's κ belongs to the pitch circle and records both values |
-| C05-R2 | Plan CM1 ("C05: curvature of a pitch curve") against C03 SSOT C03-R2 (C03 shows none) and C04 SSOT C04-R3 (C04 exports its own) | C05 needs both curves' radii and may re-derive neither | Proposal K1 (2.5): each pitch curve's owner exports its radius; C03 needs a revision adding `pitchRadius`; C05 owns curvature as a taught quantity and design rule. For the chapter SSOT to settle |
+| C05-R2 | Plan CM1 ("C05: curvature of a pitch curve") against C03 SSOT C03-R2 (C03 shows none) and C04 SSOT C04-R3 (C04 exports its own) | C05 needs both curves' radii and may re-derive neither | Settled in the family drafts at revision 0.3: C03 and C04 each export `pitchCurveRadius` and `leastPitchCurveRadius`; C05 owns curvature as a taught quantity and design rule (2.5). A chapter SSOT may still change it |
 | C05-R3 | Plan 6.5 heading 8, C05-P1 ("cycloidal rise of 25 mm in 100°") and the chapter script (rise 100°, dwell 260°) | A rise with no return is not a C02 program (C02 SSOT 2.6: the return is 10° to 340°) | Completed as rise 100° CYC, dwell 40°, return 120° CYC, dwell 100°; the rise's values are unchanged and match ch04 L354, L355; the return (26.4°) does not set the limit (C05-F18) |
 | C05-R4 | Plan 6.5 heading 6 laws table and ch04 L349 ("uniform acceleration … 32.64 mm") | The smallest convex pitch radius for uniform acceleration lies just before the inner join of the return, 32.606 mm; the chapter's search stops short of the join (32.630 mm at 224.9°) | C05-F16 uses 32.606 mm (A and B1 agree to 3.3e-8 relative); the chapter script's search should include one-sided values at inner joins |
 | C05-R5 | Plan 6.5 heading 5 (30° for a sliding follower, `[Memory]`), FC-4, CD-10 | No figure is proposed for a swinging follower | The limit is an input; 30° is the sliding default labelled as a guide figure; swinging cases state their limit (C05-P007) |
@@ -501,7 +512,7 @@ Found while writing this file. None changes a number of C01 to C04; none of them
 | C05-R8 | Plan 6.5 heading 7, activity 1 ("A base circle of 33 mm brings the return down to 30.0°") | 33 mm is the least whole millimetre; the value that gives exactly 30.0° is 32.92 mm, and 33 mm gives slightly less | Observation sentences are templates filled from the model (3.3) |
 | C05-R9 | Plan 6.5 heading 6 ("largest finite jerk: none" for uniform acceleration) and ch04 L349 ("0.00") | Its jerk is zero between the joins and not finite at them; neither "none" nor "0.00" says that | C05-P009 and C05-C6 say it in words (CC7) |
 | C05-R10 | Plan 6.5 heading 9, LO2 blueprint ("decide from a table of s and s″") | A table at stations can miss the least s + s″: in a first draft of C05-P104 with a cycloidal return the least value fell between the table's rows, so the table gave the wrong answer (that draft's numbers are not in the committed output) | C05-P104 uses simple harmonic motion, whose least s + s″ is at the start of the return, a table row (C05-F28) |
-| C05-R11 | Master L2 (worked and practice per method) | The flat-face rule has a worked case (C05-P002 step 5) and an assessment item, but no practice problem | Recorded; a practice problem can be added at Phase B |
+| C05-R11 | Master L2 (worked and practice per method) | The flat-face rule has a worked case (C05-P002 step 5) and an assessment item, but no practice problem | Practice problem C05-P010 added at revision 0.3 |
 | C05-R12 | Starter section 2 ("signed curvature κ = (x′y″ − y′x″)/…"; "signed offset side") | The pitch curve is traced clockwise, so the starter's formula is negative where the pitch curve is convex; the roller is offset to the inside | Convex positive throughout (2.2); the cam's curvature κ/(1 − Rrκ) |
 | C05-R13 | Plan 6.5 heading 6, "another law on the return: uniform velocity gives 25.5°", against C03 SSOT 2.6 and C04 SSOT 2.6 (`unsupported` with a roller or flat face) | The plan's figure comes from a pitch curve with corners, which the owners refuse | Uniform velocity is not offered with a roller or flat face in C05 (3.3, C05-F8) |
 
@@ -520,7 +531,7 @@ The owner's direction of 22 December 2026 is to proceed on the plan's recommenda
 | CD-8 (no Plant visit) | Not now | 4 | Add a station |
 | CD-9 (displacement diagram on entry) | **Not followed in C05**: the pressure-angle plot takes its place on entry; the displacement diagram is in More | 3.3, 4 | Show it on entry as a third panel, at the cost of the clutter budget |
 | **CD-10** (limit line in C05 only, labelled as a guide figure, after FC-4) | Yes, labelled "guide figure" pending FC-4 | 3.3, 4, C05-C1 | Remove the line; the limit stays in the problem text |
-| **Curvature ownership** (not a plan decision) | Proposal K1 (2.5, C05-R2) | 2.2, 2.5, 2.7, 2.10 | K2: C03 and C04 export derivatives; C05 computes curvature |
+| **Curvature ownership** (not a plan decision) | Each pitch curve's owner exports its radius; C05 consumes it (2.5, C05-R2, C05-Q1) | 2.2, 2.5, 2.7, 2.10 | Owners export derivatives and C05 computes curvature |
 | **Search policy** (not a plan decision) | 2.4 (C05-R6) | 2.4, 2.8, 2.9, fixtures C05-F5, C05-F9, C05-F19, C05-F21, C05-F29, C05-F34 | Edit 2.4; re-run block 2 to 8 |
 | Chapter rules CC1 to CC8, CF1 to CF3, CP2, CP4, CP5, CP7, CM1, CM3, CM4, CV1 | Adopted as proposed, except CM2 (C05-R6) and CG1 (no construction, 3.7) | 2, 3, 4 | Edit the clause that cites the rule |
 | Model scope of this file: the keys and codes of 2.6; uniform velocity not offered with a roller (C05-R13); the answer rule of 3.6 | Proposed here | 2.6, 2.8, 3.6 | Edit those rows; re-run block 8 |
@@ -537,7 +548,7 @@ Later approved T2 files only, in this directory: `topic.ts`, `lesson.ts`, `model
 |---|---|---|
 | Topic SSOT and independent science review | BLOCKED | This file is a draft for scope review; no independent reviewer has read it |
 | Source/rights and faculty content review | BLOCKED | T0 BLOCKED (1.5); FC items of section 7 |
-| Upstream | BLOCKED | C02, C03 and C04 are drafts with no model; K1 needs a C03 revision (C05-R2); C05 is last in the family (master Q3) |
+| Upstream | BLOCKED | C02, C03 and C04 are drafts with no model; C05 is last in the family (master Q3) |
 | Scientific and content tests | BLOCKED | Not executed: no model or test exists |
 | Integrated browser/UX/accessibility | BLOCKED | Not executed |
 | Performance/security/export | BLOCKED | Not executed. A search makes up to 196 owner runs; its time is to be measured at T2 |
@@ -545,4 +556,8 @@ Later approved T2 files only, in this directory: `topic.ts`, `lesson.ts`, `model
 
 Executed for this file `[Run]`, 22 December 2026, Windows 11, Python 3.11.9: `py -3.11 -B c05_reference.py > c05_reference_output.txt` in `reference/`, exit code 0, about 30 s; a second run gave a byte-identical file (line-feed endings); 257 of 258 cited chapter values print the same digits and the one difference is explained (c05 L234, L235); every slip of 3.5 lies outside its answer rule (c05 L185). The chapter output was read, not re-run. Not run: `npm ci`, `npm test`, any build, any browser test, any GitHub Action.
 
-**Change log.** Revision 0.1-authoring: starter. Revision 0.2 (22 December 2026): rewritten to the topic template from the chapter plan draft 1.0, section 6.5, and the C02, C03 and C04 SSOTs revision 0.2, with C04 as the pattern. Replaced: sections 1 to 6 of the starter. Kept: the title and scope of `TOPICS.md`, prerequisites C02, C03 and C04, the `2d-only` proposal, the ownership "own design evaluation; consume profile/law" (2.10), the core "signed curvature; offset regularity and pressure-angle peaks" (2.2, 2.3), the critical boundaries (signed offset side as the convex-positive sign, C05-R12; refined extrema with no smoothing, 2.4 and C05-R4), the driving task as LO1, the starter's hand-check as C05-F0, the stable ID patterns. New: four objectives; the design model, its searches and states; the curvature-ownership proposal; three activities; nine solved problems and eight assessment items with their slips; 39 fixtures; 13 findings; `reference/c05_reference.py` and its output.
+**Phase B** (`docs/PARALLEL_AUTHORING.md`): the lesson manuscript `draft/content.md` and the data `draft/fixtures.json` (made by `reference/make_fixtures.py`) were drafted on 24 December 2026 on the owner's instruction "resume the task and finish fully", given after being told that Phase B waited on acceptance of the specifications. That instruction is not an item-by-item scope review, a source check or a faculty approval: T0 and every gate above stay BLOCKED.
+
+Executed for revision 0.3 `[Run]`, 24 December 2026, `py -3.11 -B`: the reference run keeps lines 1 to 235 byte-identical and adds block 12 (L236 to L244); of the manuscript's 87 numeric answers and 26 numeric slips all answers and 25 slips are printed in the reference outputs (the other is the rounding slip "29 mm" of C05-P003); 39 of 40 fixtures have every expected number on their cited lines (C05-F33 is a table of status codes, each checked against the printed lines); `make_fixtures.py` run twice gives identical files. Not run: any application test or build.
+
+**Change log.** Revision 0.3 (24 December 2026): curvature outputs as C03 and C04 export them (2.5); practice problem C05-P010 and fixture C05-F39; 5.5 added; Phase B manuscript and data drafted. Revision 0.1-authoring: starter. Revision 0.2 (22 December 2026): rewritten to the topic template from the chapter plan draft 1.0, section 6.5, and the C02, C03 and C04 SSOTs revision 0.2, with C04 as the pattern. Replaced: sections 1 to 6 of the starter. Kept: the title and scope of `TOPICS.md`, prerequisites C02, C03 and C04, the `2d-only` proposal, the ownership "own design evaluation; consume profile/law" (2.10), the core "signed curvature; offset regularity and pressure-angle peaks" (2.2, 2.3), the critical boundaries (signed offset side as the convex-positive sign, C05-R12; refined extrema with no smoothing, 2.4 and C05-R4), the driving task as LO1, the starter's hand-check as C05-F0, the stable ID patterns. New: four objectives; the design model, its searches and states; the curvature-ownership proposal; three activities; nine solved problems and eight assessment items with their slips; 39 fixtures; 13 findings; `reference/c05_reference.py` and its output.
