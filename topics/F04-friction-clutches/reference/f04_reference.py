@@ -13,7 +13,10 @@ It does three things:
      F04-P006, the eight assessment items F04-P101 to F04-P108 with the values of their common slips,
      and the boundary and property cases;
   3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
-     as this script, by formatting this script's value with the chapter's format.
+     as this script, by formatting this script's value with the chapter's format; and that F03's
+     printed contract lines for one pair of faces (its entry onePair) hold the same torques;
+  4. prints the intermediate steps of the lesson and the values of the common slips that the
+     manuscript draft/content.md quotes (section 10).
 
 Routes (no route shares a formula with another for the same quantity):
   A  closed forms: pairs n = n1 + n2 - 1; capacity n mu W R_f / sin(beta) with R_f written here
@@ -525,4 +528,86 @@ if __name__ == "__main__":
     ]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    head("9. CONTRACT WITH F03 (SSOT 2.7): one pair of faces under the full force, against F03's onePair lines")
+    f03_path = os.path.join(here, "..", "..", "F03-pivot-collar-bearings", "reference", "f03_reference_output.txt")
+    with open(f03_path, encoding="utf-8") as fh:
+        f03 = fh.read().split("\n")
+    contract = (
+        (309, "torque %s N.m", "flat pair, uniform pressure", a_capacity(1, 0.3, 3200.0, 0.08, 0.12, "up")),
+        (310, "torque %s N.m", "flat pair, uniform wear", a_capacity(1, 0.3, 3200.0, 0.08, 0.12, "uw")),
+        (314, "torque %s N.m", "solid pair, uniform pressure", a_capacity(1, 0.3, 3200.0, 0.0, 0.12, "up")),
+        (315, "torque %s N.m", "solid pair, uniform wear", a_capacity(1, 0.3, 3200.0, 0.0, 0.12, "uw")),
+        (319, "torque %s N.m", "cone 20 deg, uniform pressure", a_capacity(1, 0.3, 3200.0, 0.08, 0.12, "up", 20 * DEG)),
+        (320, "torque %s N.m", "cone 20 deg, uniform wear", a_capacity(1, 0.3, 3200.0, 0.08, 0.12, "uw", 20 * DEG)),
+    )
+    good = 0
+    for ln, fmt, what, val in contract:
+        ok = (fmt % F(val)) in f03[ln - 1]
+        good += 1 if ok else 0
+        P("    %s: %s N.m; F03 output line %d prints it: %s" % (what, F(val), ln, "yes" if ok else "NO"))
+    P("    %d of %d single-pair torques agree with F03's printed contract" % (good, len(contract)))
+
+    head("10. INTERMEDIATE STEPS OF THE LESSON AND THE VALUES OF THE COMMON SLIPS (draft/content.md)")
+    cap = a_capacity
+    P("  Concepts and Experiment")
+    P("    one pair of the preset: %s N.m run in; 2 pairs: %s N.m" % (F(cap(1, 0.3, 3200.0, 0.08, 0.12, "uw")), F(cap(2, 0.3, 3200.0, 0.08, 0.12, "uw"))))
+    P("    power at capacity (192 N.m) at 2000 rev/min %s W; at 4000 rev/min %s W" % (F(192.0 * 2000 * RPM), F(192.0 * 4000 * RPM)))
+    for M in (120.0, 240.0):
+        ri, ro, W = a_size(M, 2, 0.3, 1.0e5, 1.5)
+        P("    size for %s N.m (2 pairs, mu 0.3, 0.1 MPa, ro = 1.5 ri): ri %s mm, ro %s mm, W %s N" % (F(M), F(ri * 1e3), F(ro * 1e3), F(W)))
+    P("    radius ratio for twice the torque at the same pressure: cube root of 2 = %s" % F(2.0 ** (1.0 / 3.0)))
+    a3 = cap(2, 0.3, 2000.0, 0.08, 0.12, "uw")
+    P("  A003 clutch: preset faces with a 2000 N push: capacity %s N.m (uniform wear); inner-edge pressure %s MPa"
+      % (F(a3), F(a_inner_pressure(2000.0, 0.08, 0.12, "uw") / 1e6)))
+    for Ms in (60.0, 240.0):
+        g = a_slip(0.5, 150.0, 1.5, 0.0, Ms)
+        h = a_slip(0.5, 150.0, 1.5, 0.0, Ms, held=True)
+        P("    P003 rotors with %s N.m: free: slip %s s, heat %s J; held: slip %s s, heat %s J" % (F(Ms), F(g["t"]), F(g["heat"]), F(h["t"]), F(h["heat"])))
+    P("    angular acceleration with 120 N.m: engine side %s rad/s2 (slowing), gearbox side %s rad/s2" % (F(120.0 / 0.5), F(120.0 / 1.5)))
+
+    P("  P001")
+    P("    ro^3 - ri^3 = %s mm3; ro^2 - ri^2 = %s mm2; speed %s rad/s" % (F(120 ** 3 - 80 ** 3), F(120 ** 2 - 80 ** 2), F(2400 * RPM)))
+    P("  P002")
+    den = 2 * 0.3 * math.pi * 1.0e5 * 1.25
+    ri, ro, W = a_size(120.0, 2, 0.3, 1.0e5, 1.5)
+    P("    k^2 - 1 = 1.25; denominator %s; ri^3 = %s m3; ri = %s m; ro - ri = %s m" % (F(den), F(120.0 / den), F(ri), F(ro - ri)))
+    P("    rounded: 2 x 0.3 x %s x 0.1 = %s N.m" % (F(2 * math.pi * 1.0e5 * 0.08 * 0.04), F(cap(2, 0.3, 2 * math.pi * 1.0e5 * 0.08 * 0.04, 0.08, 0.12, "uw"))))
+    P("  P003")
+    P("    momentum %s kg.m2/s; inertia sum %s kg.m2; engine-side start energy %s J" % (F(0.5 * 150.0), F(2.0), F(0.5 * 0.5 * 150.0 ** 2)))
+    P("  P004 slips")
+    P("    spring force shared between 4 pairs %s N, torque then %s N.m; 5 pairs counted %s N.m"
+      % (F(1500 / 4), F(cap(4, 0.1, 375.0, 0.06, 0.09, "uw")), F(cap(5, 0.1, 1500.0, 0.06, 0.09, "uw"))))
+    P("    one pair only for 60 N.m: spring force %s N; outer-edge pressure %s MPa"
+      % (F(a_axial_for(60.0, 1, 0.1, 0.06, 0.09, "uw")), F(1500 / (2 * math.pi * 0.03 * 0.09) / 1e6)))
+    P("  P005")
+    s5 = math.sin(12.5 * DEG)
+    c5_ = math.cos(12.5 * DEG)
+    P("    sin 12.5 deg = %s; (b/2) sin(beta) = %s mm" % (F(s5), F(25.0 * s5)))
+    P("    slips: b/2 without sin: radii %s and %s mm; W sin(beta) = %s N" % (F(75.0), F(125.0), F(600 * s5)))
+    ri5, ro5 = 0.100 - 0.025 * s5, 0.100 + 0.025 * s5
+    flat_uw = cap(1, 0.25, 600.0, ri5, ro5, "uw")
+    P("    slips: sin left out %s N.m; times sin %s N.m; cos used %s N.m; flat pair uniform pressure %s N.m"
+      % (F(flat_uw), F(flat_uw * s5), F(flat_uw / c5_), F(cap(1, 0.25, 600.0, ri5, ro5, "up"))))
+    P("  P006")
+    P("    momentum %s kg.m2/s; inertia sum %s kg.m2; rotor 2 acceleration %s rad/s2" % (F(0.8 * 120 + 2.4 * 30), F(3.2), F(90 / 2.4)))
+    P("    slips: mean speed %s rad/s; time with the mean speed %s s" % (F(75.0), F(0.8 * (120 - 75.0) / 90)))
+    P("    slips held: rotor 2 taken from rest: time %s s, gain %s J, heat %s J" % (F(2.4 * 120 / 90), F(0.5 * 2.4 * 120 ** 2), F(25920.0 - 0.5 * 2.4 * 120 ** 2)))
+    P("  P007")
+    P("    sin 15 deg = %s; normal force %s N; flat friction torque %s N.m; speed %s rad/s"
+      % (F(math.sin(15 * DEG)), F(400 / math.sin(15 * DEG)), F(0.3 * 400 * 0.08), F(1500 * RPM)))
+    P("    40 N.m needs %s N run in" % F(a_axial_for(40.0, 1, 0.3, 0.07, 0.09, "uw", 15 * DEG)))
+    P("  P008")
+    den8 = 2 * 0.35 * math.pi * 1.5e5 * 0.96
+    ri, ro, W = a_size(300.0, 2, 0.35, 1.5e5, 1.4)
+    P("    k^2 - 1 = %s; denominator %s; ri^3 = %s m3; ri = %s m; ro - ri = %s m" % (F(0.96), F(den8), F(300.0 / den8), F(ri), F(ro - ri)))
+    one = a_size(300.0, 1, 0.35, 1.5e5, 1.4)
+    P("    slips: one pair: ri %s mm, ro %s mm, W %s N; uniform-pressure force on the sized ring %s N"
+      % (F(one[0] * 1e3), F(one[1] * 1e3), F(one[2]), F(1.5e5 * math.pi * (ro * ro - ri * ri))))
+    P("  Assessment")
+    P("    P103: friction radius 125 mm; speed %s rad/s; slip rev/min not converted: 250 x 3000 = %s W"
+      % (F(3000 * RPM), F(250.0 * 3000)))
+    P("    P105: sin 20 deg = %s; slips: W sin(beta) = %s N; cos used %s N" % (F(math.sin(20 * DEG)), F(500 * math.sin(20 * DEG)), F(500 / math.cos(20 * DEG))))
+    P("    P107: momentum %s kg.m2/s; inertia sum %s kg.m2; slip time with the mean speed %s s" % (F(0.4 * 200 + 1.2 * 40), F(1.6), F(0.4 * (200 - 120.0) / 100)))
+    P("    P108: load acceleration %s rad/s2; work %s J; energy to the load %s J" % (F(150 / 2.0), F(150 * 150 * 2.0), F(0.5 * 2 * 150 ** 2)))
+
     P("end of output")

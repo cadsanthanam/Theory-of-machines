@@ -236,4 +236,54 @@ Both assumptions are always shown: uniform wear (run-in faces) and uniform press
     chapter output line 131 prints 2430.00    yes
     chapter output line 133 prints 30.000000  yes
     50 of 50 cited values print the same digits in the chapter output
+====================================================================================================
+9. CONTRACT WITH F03 (SSOT 2.7): one pair of faces under the full force, against F03's onePair lines
+    flat pair, uniform pressure: 97.28 N.m; F03 output line 309 prints it: yes
+    flat pair, uniform wear: 96 N.m; F03 output line 310 prints it: yes
+    solid pair, uniform pressure: 76.8 N.m; F03 output line 314 prints it: yes
+    solid pair, uniform wear: 57.6 N.m; F03 output line 315 prints it: yes
+    cone 20 deg, uniform pressure: 284.427692047865 N.m; F03 output line 319 prints it: yes
+    cone 20 deg, uniform wear: 280.685222415656 N.m; F03 output line 320 prints it: yes
+    6 of 6 single-pair torques agree with F03's printed contract
+====================================================================================================
+10. INTERMEDIATE STEPS OF THE LESSON AND THE VALUES OF THE COMMON SLIPS (draft/content.md)
+  Concepts and Experiment
+    one pair of the preset: 96 N.m run in; 2 pairs: 192 N.m
+    power at capacity (192 N.m) at 2000 rev/min 40212.3859659494 W; at 4000 rev/min 80424.7719318987 W
+    size for 120 N.m (2 pairs, mu 0.3, 0.1 MPa, ro = 1.5 ri): ri 79.8589084931016 mm, ro 119.788362739652 mm, W 2003.53351954242 N
+    size for 240 N.m (2 pairs, mu 0.3, 0.1 MPa, ro = 1.5 ri): ri 100.615919832087 mm, ro 150.923879748131 mm, W 3180.41121657519 N
+    radius ratio for twice the torque at the same pressure: cube root of 2 = 1.25992104989487
+  A003 clutch: preset faces with a 2000 N push: capacity 120 N.m (uniform wear); inner-edge pressure 0.0994718394324346 MPa
+    P003 rotors with 60 N.m: free: slip 0.9375 s, heat 4218.75 J; held: slip 3.75 s, heat 16875 J
+    P003 rotors with 240 N.m: free: slip 0.234375 s, heat 4218.75 J; held: slip 0.9375 s, heat 16875 J
+    angular acceleration with 120 N.m: engine side 240 rad/s2 (slowing), gearbox side 80 rad/s2
+  P001
+    ro^3 - ri^3 = 1216000 mm3; ro^2 - ri^2 = 8000 mm2; speed 251.327412287183 rad/s
+  P002
+    k^2 - 1 = 1.25; denominator 235619.449019234; ri^3 = 0.000509295817894065 m3; ri = 0.0798589084931016 m; ro - ri = 0.0399294542465508 m
+    rounded: 2 x 0.3 x 2010.61929829747 x 0.1 = 120.637157897848 N.m
+  P003
+    momentum 75 kg.m2/s; inertia sum 2 kg.m2; engine-side start energy 5625 J
+  P004 slips
+    spring force shared between 4 pairs 375 N, torque then 11.25 N.m; 5 pairs counted 56.25 N.m
+    one pair only for 60 N.m: spring force 8000 N; outer-edge pressure 0.0884194128288308 MPa
+  P005
+    sin 12.5 deg = 0.216439613938103; (b/2) sin(beta) = 5.41099034845257 mm
+    slips: b/2 without sin: radii 75 and 125 mm; W sin(beta) = 129.863768362862 N
+    slips: sin left out 15 N.m; times sin 3.24659420907154 N.m; cos used 15.3641927147176 N.m; flat pair uniform pressure 15.0146394082755 N.m
+  P006
+    momentum 168 kg.m2/s; inertia sum 3.2 kg.m2; rotor 2 acceleration 37.5 rad/s2
+    slips: mean speed 75 rad/s; time with the mean speed 0.4 s
+    slips held: rotor 2 taken from rest: time 3.2 s, gain 17280 J, heat 8640 J
+  P007
+    sin 15 deg = 0.258819045102521; normal force 1545.48132206251 N; flat friction torque 9.6 N.m; speed 157.07963267949 rad/s
+    40 N.m needs 431.365075170868 N run in
+  P008
+    k^2 - 1 = 0.96; denominator 316672.539481851; ri^3 = 0.000947350851737472 m3; ri = 0.098213295381342 m; ro - ri = 0.0392853181525368 m
+    slips: one pair: ri 123.740998230496 mm, ro 173.237397522694 mm, W 5772.42566732164 N; uniform-pressure force on the sized ring 4363.68036432719 N
+  Assessment
+    P103: friction radius 125 mm; speed 314.159265358979 rad/s; slip rev/min not converted: 250 x 3000 = 750000 W
+    P105: sin 20 deg = 0.342020143325669; slips: W sin(beta) = 171.010071662834 N; cos used 532.088886237956 N
+    P107: momentum 128 kg.m2/s; inertia sum 1.6 kg.m2; slip time with the mean speed 0.32 s
+    P108: load acceleration 75 rad/s2; work 45000 J; energy to the load 22500 J
 end of output
