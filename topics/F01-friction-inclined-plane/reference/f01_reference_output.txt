@@ -409,4 +409,17 @@ Signs: up the slope positive; theta from the up-slope direction, positive away f
     P103: W=490.5 N; mu_s W cos(alpha)=84.9570921112534 N
     P104: alpha+phi=41.6992442339936 deg, alpha-phi=8.30075576600638 deg
     P105: W=441.45 N; alpha+phi_s=34.7988763545249 deg; sin(alpha+phi_s)=0.570697463760388
+====================================================================================================
+11. VALUES ADDED BY THE AUDIT REPAIR OF 24 DECEMBER 2026 (draft/content.md, SSOT 3 and 5.1)
+    C1: preset 20 deg, rope 240 N at 30 deg: N=248.73538439639 N
+    [figure 2: 20 deg, rope 100 N at 25 deg] m=40 kg, alpha=20 deg, mu_s=0.3, mu_k=0.25, F=100 N at theta=25 deg
+        W=392.4 N  N=326.473558222321 N  need=43.5779255373274 N  limit=97.9420674666962 N  -> held (both routes)
+        friction on block=43.5779255373274 N (up-slope +); on ramp=-43.5779255373274 N; reaction=329.36912395135 N tilted 7.6029403248085 deg from the normal
+    [figure 5 badge: 20 deg, pull straight off 400 N] m=40 kg, alpha=20 deg, F=400 N at theta=90 deg: N=-31.2646156036095 N -> contact-lost (both routes)
+    A003 guess: rope at 15 deg needs 234.607125834593 N (along the ramp 244.82931955991 N); equal to along the ramp again at 2 phi_s=33.3984884679872 deg
+    P105 rope at 35 deg: theta - phi_s=15.2011236454751 deg; slip with N = W cos alpha: 326.87769443148 N
+    [P101 (b) level floor, push 98.1 N] m=20 kg, alpha=0 deg, mu_s=0.5, mu_k=0.45, F=98.1 N at theta=0 deg
+        W=196.2 N  N=196.2 N  need=-98.1 N  limit=98.1 N  -> impending-up (both routes)
+        friction on block=-98.1 N (up-slope +); on ramp=98.1 N; reaction=219.358268592729 N tilted 26.565051177078 deg from the normal
+    P002 push down the ramp with phi rounded to 0.1 deg: 21.1707041500964 N
 end of output

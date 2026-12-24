@@ -193,8 +193,8 @@ def rule_case(label, d, st, code, field=None):
     return {"label": label, "inputs": d, "query": None, "expected": [], "expectedStatus": s}
 
 
-def prop(name, value, rng):
-    return {"property": name, "value": value, "source": src(value, rng)}
+def prop(name, value, rng, unit):
+    return {"property": name, "value": value, "unit": unit, "source": src(value, rng)}
 
 
 ST = ["state", "normalForceN", "frictionNeededN", "frictionLimitN", "frictionN"]
@@ -216,7 +216,7 @@ FX.append(fixture("F01-F2", "Efforts along the plane", [case("preset, theta = 0"
 FX.append(fixture("F01-F3", "Least and horizontal efforts", [case("preset", inputs(), ["leastEffortStartUpN", "leastEffortAngleRad",
     "normalAtLeastEffortN", "horizontalStartUpN", "horizontalLimitDownN"], (15, 16))]))
 FX.append(fixture("F01-F4", "Contact boundary, both sides", [
-    case("pull straight off with W cos(alpha)", inputs(Fa=W40 * math.cos(20 * DEG), th=90 * DEG), ["normalForceN"], (17, 18),
+    case("pull straight off with W cos(alpha)", inputs(Fa=W40 * math.cos(20 * DEG), th=90 * DEG), [], (17, 18),
          st_src=line_with("contact-lost", (17, 17))),
     case("pull straight off with W cos(alpha) - 1e-6 N", inputs(Fa=W40 * math.cos(20 * DEG) - 1e-6, th=90 * DEG), ["state", "normalForceN"], (282, 282))]))
 FX.append(fixture("F01-F5", "Pull straight off; misconception M-d", [
@@ -256,8 +256,8 @@ a003 = [case("A003 rope %d deg" % i, inputs(mode="start-up", th=i * DEG), ["stat
         for k, i in enumerate((0, 10, 16, 17, 18, 25, 30, 40, 50))]
 FX.append(fixture("F01-F13", "Activity A003, hold mark", a003, sweep={"vary": "effortAngleRad", "fromDeg": 0, "toDeg": 50, "stepDeg": 1,
     "expect": "every effortStartUpN valid; the least of the 51 at 17 deg; falls to it and rises after it", "source": line_with("least of the 51")},
-    properties=[prop("least effortStartUpN of the 51 rope angles (at 17 deg)", R.a_up(W40, 20 * DEG, 0.30, 17 * DEG)[0], (99, 99)),
-                prop("that least minus leastEffortStartUpN", R.a_up(W40, 20 * DEG, 0.30, 17 * DEG)[0] - fm0, (109, 109))]))
+    properties=[prop("least effortStartUpN of the 51 rope angles (at 17 deg)", R.a_up(W40, 20 * DEG, 0.30, 17 * DEG)[0], (99, 99), "N"),
+                prop("that least minus leastEffortStartUpN", R.a_up(W40, 20 * DEG, 0.30, 17 * DEG)[0] - fm0, (109, 109), "N")]))
 FX.append(fixture("F01-F14", "Worked case P001 (= F1 and F2)", [
     case("P001", inputs(), ST + ["accelerationMPerS2", "timeToRunEndS", "speedAtRunEndMPerS"] + EFF_ALONG, (112, 121))]))
 FX.append(fixture("F01-F15", "Worked case P002", [
@@ -271,7 +271,7 @@ FX.append(fixture("F01-F16", "Worked case P003; mass independence", [
     case("16 kg at 15 deg", inputs(16.0, 15 * DEG, mu3, mu3), ["state", "frictionN", "frictionLimitN"], (139, 141)),
     case("8 kg at 25 deg", inputs(8.0, 25 * DEG, mu3, mu3), ["state", "frictionN"], (142, 144)),
     case("16 kg at 25 deg", inputs(16.0, 25 * DEG, mu3, mu3), ["state", "frictionN"], (145, 147))],
-    properties=[prop("frictionN / frictionLimitN at 15 deg", R.a_state(8.0, 15 * DEG, mu3, mu3, 0.0, 0.0)["Ff"] / R.a_state(8.0, 15 * DEG, mu3, mu3, 0.0, 0.0)["lim"], (148, 148))]))
+    properties=[prop("frictionN / frictionLimitN at 15 deg", R.a_state(8.0, 15 * DEG, mu3, mu3, 0.0, 0.0)["Ff"] / R.a_state(8.0, 15 * DEG, mu3, mu3, 0.0, 0.0)["lim"], (148, 148), "1")]))
 FX.append(fixture("F01-F17", "Practice case P004", [
     case("P004", inputs(25.0, 35 * DEG, 0.40, 0.40), ["weightN", "frictionAngleRad", "effortStartUpN", "normalAtStartUpN", "effortLimitDownN",
          "horizontalStartUpN", "horizontalLimitDownN", "state", "accelerationMPerS2"], (149, 157))]))
@@ -288,28 +288,29 @@ FX.append(fixture("F01-F20", "Practice case P007", [
     case("P007", inputs(2.5, 30 * DEG, 0.62, 0.62), ["frictionAngleRad"] + ST, (180, 184))]))
 
 
-def slips(*pairs):
-    return [{"slip": name, "value": v, "source": src(v, rng)} for name, v, rng in pairs]
+def slips(*items):
+    return [{"slip": name, "value": v, "unit": unit, "source": src(v, rng)} for name, v, unit, rng in items]
 
 
 r101 = R.a_state(30.0, 25 * DEG, 0.55, 0.45, 50.0, 0.0)
 FX.append(fixture("F01-F21", "Assessment answer P101", [
-    case("P101", inputs(30.0, 25 * DEG, 0.55, 0.45, Fa=50.0), ST, (187, 191))],
-    slips=slips(("mu_k N", 0.45 * r101["N"], (191, 191)), ("W sin(alpha)", 30.0 * G * math.sin(25 * DEG), (191, 191)))))
+    case("P101", inputs(30.0, 25 * DEG, 0.55, 0.45, Fa=50.0), ST, (187, 191)),
+    case("P101 (b), level floor", inputs(20.0, 0.0, 0.50, 0.45, Fa=98.1), ST, (421, 423))],
+    slips=slips(("mu_k N", 0.45 * r101["N"], "N", (191, 191)), ("W sin(alpha)", 30.0 * G * math.sin(25 * DEG), "N", (191, 191)))))
 Wb = 12.0 * G
 Nw = Wb * math.cos(8 * DEG)
 r102 = R.a_state(12.0, 8 * DEG, 0.40, 0.32, 80.0, 30 * DEG)
 FX.append(fixture("F01-F22", "Assessment answer P102", [
     case("P102", inputs(12.0, 8 * DEG, 0.40, 0.32, Fa=80.0, th=30 * DEG), ST + ["accelerationMPerS2"], (192, 198))],
-    slips=slips(("friction with N taken as W cos(alpha)", 0.32 * Nw, (197, 197)),
-                ("acceleration with N taken as W cos(alpha)", (80 * math.cos(30 * DEG) - Wb * math.sin(8 * DEG) - 0.32 * Nw) / 12.0, (197, 197)),
-                ("acceleration with mu_s N", (80 * math.cos(30 * DEG) - Wb * math.sin(8 * DEG) - r102["lim"]) / 12.0, (197, 197)))))
+    slips=slips(("friction with N taken as W cos(alpha)", 0.32 * Nw, "N", (197, 197)),
+                ("acceleration with N taken as W cos(alpha)", (80 * math.cos(30 * DEG) - Wb * math.sin(8 * DEG) - 0.32 * Nw) / 12.0, "m/s2", (197, 197)),
+                ("acceleration with mu_s N", (80 * math.cos(30 * DEG) - Wb * math.sin(8 * DEG) - r102["lim"]) / 12.0, "m/s2", (197, 197)))))
 FX.append(fixture("F01-F23", "Assessment answer P103", [
     case("P103", inputs(50.0, 30 * DEG, 0.20, 0.20), ["effortStartUpN", "effortLimitDownN", "normalAtStartUpN"], (199, 202))]))
 W5 = 20.0 * G
 FX.append(fixture("F01-F24", "Assessment answer P104", [
     case("P104", inputs(20.0, 25 * DEG, 0.30, 0.30), ["horizontalStartUpN", "horizontalLimitDownN", "effortStartUpN", "effortLimitDownN"], (203, 207))],
-    slips=slips(("W (tan(alpha) + mu_s)", W5 * (math.tan(25 * DEG) + 0.3), (207, 207)), ("W (tan(alpha) - mu_s)", W5 * (math.tan(25 * DEG) - 0.3), (207, 207)))))
+    slips=slips(("W (tan(alpha) + mu_s)", W5 * (math.tan(25 * DEG) + 0.3), "N", (207, 207)), ("W (tan(alpha) - mu_s)", W5 * (math.tan(25 * DEG) - 0.3), "N", (207, 207)))))
 FX.append(fixture("F01-F25", "Assessment answer P105", [
     case("P105, along the ramp", inputs(45.0, 15 * DEG, 0.36, 0.36), ["effortStartUpN", "leastEffortStartUpN", "leastEffortAngleRad"], (208, 213)),
     case("P105, rope at 20 deg", inputs(45.0, 15 * DEG, 0.36, 0.36, th=20 * DEG), ["effortStartUpN"], (210, 210)),
@@ -327,9 +328,9 @@ FX.append(fixture("F01-F28", "Infeasible and unsupported efforts; vertical-pull 
     case("preset, theta = 80 deg", inputs(th=80 * DEG), ["effortStartUpN", "effortLimitDownN"], (242, 243)),
     case("preset, theta = 75 deg", inputs(th=75 * DEG), ["effortStartUpN", "effortLimitDownN"], (246, 247))],
     properties=[{"property": "start-up formula at theta = 80 deg (not an output: the status is infeasible), N",
-                 "value": R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[0], "source": src(R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[0], (242, 242))},
+                 "value": R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[0], "unit": "N", "source": src(R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[0], (242, 242))},
                 {"property": "normal force that formula would need (negative: the crate lifts off), N",
-                 "value": R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[1], "source": src(R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[1], (242, 242))},
+                 "value": R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[1], "unit": "N", "source": src(R.a_up(W40, 20 * DEG, 0.30, 80 * DEG)[1], (242, 242))},
                 {"property": "pull direction from which the start-up effort lifts the crate: 90 deg - alpha = 70 deg",
                     "value": 70.0, "unit": "deg", "source": line_with("lifts the crate for pulls at or above")}]))
 FX.append(fixture("F01-F29", "Least-effort domain boundary", [
@@ -345,12 +346,12 @@ FX.append(fixture("F01-F30", "Zero friction; smooth sentence", [
 FX[-1]["variants"][1]["expected"][0]["source"] = "rule (SSOT 2.4 smooth ramp, 2.6)"
 FX.append(fixture("F01-F31", "Symmetry property", [
     case("level floor, preset coefficients", inputs(al=0.0), ["effortStartUpN", "effortLimitDownN"], (264, 267))],
-    properties=[{"property": "effortStartUpN + effortLimitDownN", "value": 0.0, "source": line_with("F_u + F_d = 0 N")}]))
+    properties=[{"property": "effortStartUpN + effortLimitDownN", "value": 0.0, "unit": "N", "source": line_with("F_u + F_d = 0 N")}]))
 FX.append(fixture("F01-F32", "Mass independence property", [
     case("m = 0.1 kg at 15 deg", inputs(0.1, 15 * DEG), ["state"], (269, 269)),
     case("m = 40 kg at 15 deg", inputs(40.0, 15 * DEG), ["state"], (270, 270)),
     case("m = 1000 kg at 15 deg", inputs(1000.0, 15 * DEG), ["state"], (271, 271))],
-    properties=[prop("frictionN / frictionLimitN, the same for the three masses", R.a_state(40.0, 15 * DEG, 0.3, 0.25, 0.0, 0.0)["Ff"] / R.a_state(40.0, 15 * DEG, 0.3, 0.25, 0.0, 0.0)["lim"], (269, 271))]))
+    properties=[prop("frictionN / frictionLimitN, the same for the three masses", R.a_state(40.0, 15 * DEG, 0.3, 0.25, 0.0, 0.0)["Ff"] / R.a_state(40.0, 15 * DEG, 0.3, 0.25, 0.0, 0.0)["lim"], (269, 271), "1")]))
 FX[-1]["expected"][0]["source"] = "f01:L269"
 FX[-1]["variants"][0]["expected"][0]["source"] = "f01:L270"
 FX[-1]["variants"][1]["expected"][0]["source"] = "f01:L271"
@@ -368,16 +369,16 @@ pre = solve(inputs())
 tL = pre["timeToRunEndS"]
 FX.append(fixture("F01-F35", "Query domain", [
     {"label": "preset run", "inputs": inputs(), "query": [-0.01, tL, tL + 0.001],
-     "expected": [{"query": -0.01, "status": "unsupported", "code": "f01.time-out-of-range", "source": "rule (SSOT 2.6, 2.8)"},
-                  {"query": tL, "status": "valid", "output": "displacementM", "value": 0.5 * pre["accelerationMPerS2"] * tL * tL + 0.0,
+     "expected": [{"atTimeS": -0.01, "status": "unsupported", "code": "f01.time-out-of-range", "source": "rule (SSOT 2.6, 2.8)"},
+                  {"atTimeS": tL, "status": "valid", "output": "displacementM", "value": 0.5 * pre["accelerationMPerS2"] * tL * tL + 0.0,
                    "unit": "m", "source": src(0.5 * pre["accelerationMPerS2"] * tL * tL + 0.0, (296, 296))},
-                  {"query": tL + 0.001, "status": "unsupported", "code": "f01.time-out-of-range", "source": src(tL + 0.001, (297, 297))}],
+                  {"atTimeS": tL + 0.001, "status": "unsupported", "code": "f01.time-out-of-range", "source": src(tL + 0.001, (297, 297))}],
      "expectedStatus": {"status": "event-limited", "code": None, "source": "rule (SSOT 2.6)"}},
     {"label": "entry run (held)", "inputs": inputs(al=15 * DEG), "query": [10.0, 60.0, 60.001],
-     "expected": [{"query": 10.0, "status": "valid", "output": "displacementM", "value": 0.0, "unit": "m", "source": line_with("at t=10 s: s=0 m")},
-                  {"query": 10.0, "status": "valid", "output": "velocityMPerS", "value": 0.0, "unit": "m/s", "source": line_with("at t=10 s: s=0 m")},
-                  {"query": 60.0, "status": "valid", "output": "displacementM", "value": 0.0, "unit": "m", "source": "rule (SSOT 2.8)"},
-                  {"query": 60.001, "status": "unsupported", "code": "f01.time-out-of-range", "source": "rule (SSOT 2.8)"}],
+     "expected": [{"atTimeS": 10.0, "status": "valid", "output": "displacementM", "value": 0.0, "unit": "m", "source": line_with("at t=10 s: s=0 m")},
+                  {"atTimeS": 10.0, "status": "valid", "output": "velocityMPerS", "value": 0.0, "unit": "m/s", "source": line_with("at t=10 s: s=0 m")},
+                  {"atTimeS": 60.0, "status": "valid", "output": "displacementM", "value": 0.0, "unit": "m", "source": "rule (SSOT 2.8)"},
+                  {"atTimeS": 60.001, "status": "unsupported", "code": "f01.time-out-of-range", "source": "rule (SSOT 2.8)"}],
      "expectedStatus": {"status": "valid", "code": None, "source": "rule (SSOT 2.6)"}}]))
 FX.append(fixture("F01-F36", "Cross-field constraint", [rule_case("preset with mu_k = 0.35", inputs(muk=0.35), "invalid-input", "f01.kinetic-above-static")]))
 bad = [("m = 0", dict(massKg=0.0), "f01.mass-not-positive", None), ("m = -1", dict(massKg=-1.0), "f01.mass-not-positive", None),
@@ -406,7 +407,7 @@ FX.append(fixture("F01-F39", "Effort status carried to the run", [
 s17 = solve(inputs(al=17 * DEG))
 FX.append(fixture("F01-F40", "Sampling policy", [
     case("A001 at 17 deg, the slowest slide of the presets", inputs(al=17 * DEG), ["accelerationMPerS2", "timeToRunEndS"], (288, 289))],
-    properties=[{"property": "export grid step of the preset run (t_L / 100), s", "value": tL / 100.0, "source": src(tL / 100.0, (297, 297))}]))
+    properties=[{"property": "export grid step of the preset run (t_L / 100), s", "value": tL / 100.0, "unit": "s", "source": src(tL / 100.0, (297, 297))}]))
 
 
 def per_weight_case(label, al, mus, rng):
@@ -435,9 +436,39 @@ FX.append(fixture("F01-F41", "Consumption contract offered to F02: perWeight (SS
     per_weight_case("30 deg, mu_s 0.15", 30 * DEG, 0.15, (397, 397)),
     per_weight_case("60 deg, mu_s 1.5", 60 * DEG, 1.5, (398, 398))],
     properties=[{"property": "108 N.m (W d_m/2 of F02's preset) times horizontalStartUpPerWeight of the first case, N.m",
-                 "value": 108.0 * R.a_per_weight(lam, 0.15, -lam)["hu"], "source": src(108.0 * R.a_per_weight(lam, 0.15, -lam)["hu"], (393, 393))},
+                 "value": 108.0 * R.a_per_weight(lam, 0.15, -lam)["hu"], "unit": "N.m", "source": src(108.0 * R.a_per_weight(lam, 0.15, -lam)["hu"], (393, 393))},
                 {"property": "108 N.m times horizontalLimitDownPerWeight of the first case, N.m",
-                 "value": 108.0 * R.a_per_weight(lam, 0.15, -lam)["hd"], "source": src(108.0 * R.a_per_weight(lam, 0.15, -lam)["hd"], (393, 393))}]))
+                 "value": 108.0 * R.a_per_weight(lam, 0.15, -lam)["hd"], "unit": "N.m", "source": src(108.0 * R.a_per_weight(lam, 0.15, -lam)["hd"], (393, 393))}]))
+
+ORDER = ("output", "value", "unit", "atol", "rtol", "source")
+
+
+def tolerance_of(e, inp):
+    """(atol, rtol) of one numeric expected entry: the formulas of SSOT 5.1, evaluated for the case."""
+    g = inp.get("gravityMPerS2", G)
+    atol = {"N": lambda: 1e-9 * inp["massKg"] * g, "m/s2": lambda: 1e-9 * g, "rad": lambda: 1e-12,
+            "s": lambda: 1e-9, "m": lambda: 1e-9, "m/s": lambda: 1e-9, "1": lambda: 1e-9}[e["unit"]]()
+    return atol, 1e-9
+
+
+def with_tolerances(part):
+    out = []
+    for e in part.get("expected", []):
+        v = e.get("value")
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            out.append(e)
+            continue
+        atol, rtol = tolerance_of(e, part["inputs"])
+        d = dict(e, atol=atol, rtol=rtol)
+        ordered = {k: d[k] for k in ORDER}
+        ordered.update({k: d[k] for k in d if k not in ORDER})
+        out.append(ordered)
+    part["expected"] = out
+
+
+for fx in FX:
+    for part in [fx] + fx.get("variants", []):
+        with_tolerances(part)
 
 DOC = {
     "topicId": "F01",
@@ -450,8 +481,8 @@ DOC = {
                     "defaults": "g = 9.81, L = 2, mode given, theta = 0, F = 0 unless the inputs say otherwise",
                     "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys",
                     "source": "f01:Ln is line n of the reference output, where the value's %.15g string (degrees for an angle in rad) is printed"},
-    "tolerance": {"rtol": 1e-9, "atol": {"N": "1e-9 * weightN of the case", "m/s2": "1e-9 * gravityMPerS2", "rad": 1e-12, "s": 1e-9,
-                                         "m": 1e-9, "m/s": 1e-9, "1": 1e-9},
+    "tolerance": {"rule": "each numeric expected entry carries its own atol and rtol, |actual - expected| <= "
+                          "atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
                   "exact": "states, statuses, codes and events"},
     "fixtures": FX,
 }
@@ -468,7 +499,7 @@ def clean(o):
 if __name__ == "__main__":
     ids = [f["id"] for f in FX]
     assert ids == ["F01-F%d" % i for i in range(42)], ids
-    text = json.dumps(clean(DOC), indent=2, ensure_ascii=False) + "\n"
+    text = json.dumps(clean(DOC), indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     with open(os.path.join(HERE, "..", "draft", "fixtures.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote draft/fixtures.json: %d fixtures, %d bytes" % (len(FX), len(text.encode("utf-8"))))

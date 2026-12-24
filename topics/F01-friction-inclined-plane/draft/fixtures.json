@@ -12,16 +12,7 @@
     "source": "f01:Ln is line n of the reference output, where the value's %.15g string (degrees for an angle in rad) is printed"
   },
   "tolerance": {
-    "rtol": 1e-09,
-    "atol": {
-      "N": "1e-9 * weightN of the case",
-      "m/s2": "1e-9 * gravityMPerS2",
-      "rad": 1e-12,
-      "s": 1e-09,
-      "m": 1e-09,
-      "m/s": 1e-09,
-      "1": 1e-09
-    },
+    "rule": "each numeric expected entry carries its own atol and rtol, |actual - expected| <= atol + rtol*|expected|; the atol formulas are SSOT 5.1, evaluated for that case",
     "exact": "states, statuses, codes and events"
   },
   "fixtures": [
@@ -45,6 +36,8 @@
           "output": "weightN",
           "value": 98.10000000000001,
           "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L225"
         },
         {
@@ -56,24 +49,32 @@
           "output": "normalForceN",
           "value": 84.95709211125344,
           "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L225"
         },
         {
           "output": "frictionNeededN",
           "value": 49.05,
           "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L225"
         },
         {
           "output": "frictionLimitN",
           "value": 49.050000000000004,
           "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L225"
         },
         {
           "output": "frictionN",
           "value": 49.050000000000004,
           "unit": "N",
+          "atol": 9.810000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L225"
         }
       ],
@@ -108,30 +109,40 @@
               "output": "normalForceN",
               "value": 84.95709211125344,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L229"
             },
             {
               "output": "frictionNeededN",
               "value": 49.05,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L229"
             },
             {
               "output": "frictionLimitN",
               "value": 42.47854605562672,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L229"
             },
             {
               "output": "frictionN",
               "value": 42.47854605562672,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L229"
             },
             {
               "output": "accelerationMPerS2",
               "value": -0.6571453944373274,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L231"
             }
           ],
@@ -165,24 +176,32 @@
               "output": "normalForceN",
               "value": 84.95709211125344,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L234"
             },
             {
               "output": "frictionNeededN",
               "value": 49.05,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L234"
             },
             {
               "output": "frictionLimitN",
               "value": 50.97425526675207,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L234"
             },
             {
               "output": "frictionN",
               "value": 49.05,
               "unit": "N",
+              "atol": 9.810000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L234"
             }
           ],
@@ -218,12 +237,16 @@
           "output": "weightN",
           "value": 392.40000000000003,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L6"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L6"
         },
         {
@@ -235,103 +258,135 @@
           "output": "normalForceN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L9"
         },
         {
           "output": "frictionNeededN",
           "value": 134.2087042409924,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L9"
         },
         {
           "output": "frictionLimitN",
           "value": 110.62061531891715,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L9"
         },
         {
           "output": "frictionN",
           "value": 92.18384609909762,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L10"
         },
         {
           "output": "frictionOnRampN",
           "value": -92.18384609909762,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L10"
         },
         {
           "output": "reactionN",
           "value": 380.083734442262,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L10"
         },
         {
           "output": "reactionTiltRad",
           "value": 0.24497866312686414,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L7"
         },
         {
           "output": "accelerationMPerS2",
           "value": -1.0506214535473695,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L11"
         },
         {
           "output": "timeToRunEndS",
           "value": 1.9512228054372829,
           "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L12"
         },
         {
           "output": "speedAtRunEndMPerS",
           "value": -2.0499965400432942,
           "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L12"
         },
         {
           "output": "displacementM",
-          "atTimeS": 0.5,
           "value": -0.13132768169342118,
           "unit": "m",
-          "source": "f01:L294"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 0.5
         },
         {
           "output": "velocityMPerS",
-          "atTimeS": 0.5,
           "value": -0.5253107267736847,
           "unit": "m/s",
-          "source": "f01:L294"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 0.5
         },
         {
           "output": "displacementM",
-          "atTimeS": 1.0,
           "value": -0.5253107267736847,
           "unit": "m",
-          "source": "f01:L294"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L294",
+          "atTimeS": 1.0
         },
         {
           "output": "velocityMPerS",
-          "atTimeS": 1.0,
           "value": -1.0506214535473695,
           "unit": "m/s",
-          "source": "f01:L292"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L292",
+          "atTimeS": 1.0
         },
         {
           "output": "displacementM",
-          "atTimeS": 1.9512228054372829,
           "value": -2.0,
           "unit": "m",
-          "source": "f01:L296"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L296",
+          "atTimeS": 1.9512228054372829
         },
         {
           "output": "velocityMPerS",
-          "atTimeS": 1.9512228054372829,
           "value": -2.0499965400432942,
           "unit": "m/s",
-          "source": "f01:L292"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L292",
+          "atTimeS": 1.9512228054372829
         }
       ],
       "expectedStatus": {
@@ -368,18 +423,24 @@
           "output": "effortStartUpN",
           "value": 244.82931955990952,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L13"
         },
         {
           "output": "normalAtStartUpN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L13"
         },
         {
           "output": "effortLimitDownN",
           "value": 23.588088922075265,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L14"
         }
       ],
@@ -410,30 +471,40 @@
           "output": "leastEffortStartUpN",
           "value": 234.50395766729034,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L15"
         },
         {
           "output": "leastEffortAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L15"
         },
         {
           "output": "normalAtLeastEffortN",
           "value": 301.3511680037548,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L15"
         },
         {
           "output": "horizontalStartUpN",
           "value": 292.4778942302597,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L16"
         },
         {
           "output": "horizontalLimitDownN",
           "value": 22.630834847709615,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L16"
         }
       ],
@@ -459,14 +530,7 @@
         "runLengthM": 2.0
       },
       "query": null,
-      "expected": [
-        {
-          "output": "normalForceN",
-          "value": 0.0,
-          "unit": "N",
-          "source": "f01:L17"
-        }
-      ],
+      "expected": [],
       "expectedStatus": {
         "status": "infeasible",
         "code": "f01.contact-lost",
@@ -498,6 +562,8 @@
               "output": "normalForceN",
               "value": 9.999999974752427e-07,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L282"
             }
           ],
@@ -534,42 +600,56 @@
           "output": "normalForceN",
           "value": 68.73538439639049,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L20"
         },
         {
           "output": "frictionNeededN",
           "value": 134.20870424099238,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L20"
         },
         {
           "output": "frictionLimitN",
           "value": 20.620615318917146,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L20"
         },
         {
           "output": "frictionN",
           "value": 17.18384609909762,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L21"
         },
         {
           "output": "accelerationMPerS2",
           "value": -2.925621453547369,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L22"
         },
         {
           "output": "timeToRunEndS",
           "value": 1.1692864840947343,
           "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L23"
         },
         {
           "output": "speedAtRunEndMPerS",
           "value": -3.4208896232105293,
           "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L23"
         },
         {
@@ -624,48 +704,64 @@
           "output": "normalForceN",
           "value": 379.02929423583043,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L27"
         },
         {
           "output": "frictionNeededN",
           "value": 101.56059329822915,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L27"
         },
         {
           "output": "frictionLimitN",
           "value": 113.70878827074912,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L27"
         },
         {
           "output": "frictionN",
           "value": 101.56059329822915,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L27"
         },
         {
           "output": "reactionN",
           "value": 392.40000000000003,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L27"
         },
         {
           "output": "reactionTiltRad",
           "value": 0.2617993877991494,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L26"
         },
         {
           "output": "effortStartUpN",
           "value": 215.2693815689783,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L29"
         },
         {
           "output": "effortLimitDownN",
           "value": -12.148194972519986,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L30"
         }
       ],
@@ -701,24 +797,32 @@
           "output": "normalForceN",
           "value": 386.43856228199047,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L32"
         },
         {
           "output": "frictionNeededN",
           "value": 68.13954491650347,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L32"
         },
         {
           "output": "frictionLimitN",
           "value": 115.93156868459714,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L32"
         },
         {
           "output": "frictionN",
           "value": 68.13954491650347,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L32"
         }
       ],
@@ -758,12 +862,16 @@
               "output": "frictionN",
               "value": 0.0,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L34"
             },
             {
               "output": "frictionLimitN",
               "value": 117.72,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L35"
             }
           ],
@@ -800,30 +908,40 @@
           "output": "normalForceN",
           "value": 375.85103432077983,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L38"
         },
         {
           "output": "frictionNeededN",
           "value": 112.75531029623396,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L38"
         },
         {
           "output": "frictionLimitN",
           "value": 112.75531029623394,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L38"
         },
         {
           "output": "frictionN",
           "value": 112.75531029623394,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L38"
         },
         {
           "output": "reactionTiltRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L37"
         }
       ],
@@ -864,6 +982,8 @@
           "output": "normalForceN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L41"
         }
       ],
@@ -899,6 +1019,8 @@
           "output": "frictionN",
           "value": -110.62061531891715,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L44"
         }
       ],
@@ -933,6 +1055,8 @@
               "output": "frictionN",
               "value": 110.62061531891715,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L47"
             }
           ],
@@ -966,12 +1090,16 @@
               "output": "normalForceN",
               "value": 301.3511680037548,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L50"
             },
             {
               "output": "frictionN",
               "value": -90.40535040112644,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L50"
             }
           ],
@@ -1004,12 +1132,16 @@
               "output": "appliedForceN",
               "value": 244.82931955990952,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L43"
             },
             {
               "output": "frictionN",
               "value": -110.62061531891715,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L44"
             }
           ],
@@ -1042,12 +1174,16 @@
               "output": "appliedForceN",
               "value": 23.588088922075265,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L46"
             },
             {
               "output": "frictionN",
               "value": 110.62061531891715,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L47"
             }
           ],
@@ -1192,24 +1328,32 @@
           "output": "normalForceN",
           "value": 392.40000000000003,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L56"
         },
         {
           "output": "frictionNeededN",
           "value": 0.0,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L56"
         },
         {
           "output": "frictionLimitN",
           "value": 117.72,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L56"
         },
         {
           "output": "frictionN",
           "value": 0.0,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L56"
         }
       ],
@@ -1244,24 +1388,32 @@
               "output": "normalForceN",
               "value": 390.906799531201,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L57"
             },
             {
               "output": "frictionNeededN",
               "value": 34.199913454181065,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L57"
             },
             {
               "output": "frictionLimitN",
               "value": 117.27203985936029,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L57"
             },
             {
               "output": "frictionN",
               "value": 34.199913454181065,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L57"
             }
           ],
@@ -1295,24 +1447,32 @@
               "output": "normalForceN",
               "value": 386.43856228199047,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L58"
             },
             {
               "output": "frictionNeededN",
               "value": 68.13954491650347,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L58"
             },
             {
               "output": "frictionLimitN",
               "value": 115.93156868459714,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L58"
             },
             {
               "output": "frictionN",
               "value": 68.13954491650347,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L58"
             }
           ],
@@ -1346,24 +1506,32 @@
               "output": "normalForceN",
               "value": 379.02929423583043,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L59"
             },
             {
               "output": "frictionNeededN",
               "value": 101.56059329822915,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L59"
             },
             {
               "output": "frictionLimitN",
               "value": 113.70878827074912,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L59"
             },
             {
               "output": "frictionN",
               "value": 101.56059329822915,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L59"
             }
           ],
@@ -1397,24 +1565,32 @@
               "output": "normalForceN",
               "value": 376.240863962279,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L60"
             },
             {
               "output": "frictionNeededN",
               "value": 111.44762126181925,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L60"
             },
             {
               "output": "frictionLimitN",
               "value": 112.87225918868369,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L60"
             },
             {
               "output": "frictionN",
               "value": 111.44762126181925,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L60"
             }
           ],
@@ -1448,36 +1624,48 @@
               "output": "normalForceN",
               "value": 375.25398623989514,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L61"
             },
             {
               "output": "frictionNeededN",
               "value": 114.72665693320192,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L61"
             },
             {
               "output": "frictionLimitN",
               "value": 112.57619587196854,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L61"
             },
             {
               "output": "frictionN",
               "value": 93.81349655997379,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L61"
             },
             {
               "output": "accelerationMPerS2",
               "value": -0.5228290093307034,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L61"
             },
             {
               "output": "timeToRunEndS",
               "value": 2.7659871450662594,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L61"
             }
           ],
@@ -1518,36 +1706,48 @@
               "output": "normalForceN",
               "value": 368.7353843963905,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L62"
             },
             {
               "output": "frictionNeededN",
               "value": 134.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L62"
             },
             {
               "output": "frictionLimitN",
               "value": 110.62061531891715,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L62"
             },
             {
               "output": "frictionN",
               "value": 92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L62"
             },
             {
               "output": "accelerationMPerS2",
               "value": -1.0506214535473695,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L62"
             },
             {
               "output": "timeToRunEndS",
               "value": 1.9512228054372829,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L62"
             }
           ],
@@ -1588,36 +1788,48 @@
               "output": "normalForceN",
               "value": 355.63517563318146,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L63"
             },
             {
               "output": "frictionNeededN",
               "value": 165.83540590705047,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L63"
             },
             {
               "output": "frictionLimitN",
               "value": 106.69055268995443,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L63"
             },
             {
               "output": "frictionN",
               "value": 88.90879390829537,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L63"
             },
             {
               "output": "accelerationMPerS2",
               "value": -1.9231652999688778,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L63"
             },
             {
               "output": "timeToRunEndS",
               "value": 1.442187371996552,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L63"
             }
           ],
@@ -1658,36 +1870,48 @@
               "output": "normalForceN",
               "value": 339.8283684450138,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L64"
             },
             {
               "output": "frictionNeededN",
               "value": 196.2,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L64"
             },
             {
               "output": "frictionLimitN",
               "value": 101.94851053350413,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L64"
             },
             {
               "output": "frictionN",
               "value": 84.95709211125344,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L64"
             },
             {
               "output": "accelerationMPerS2",
               "value": -2.7810726972186637,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L64"
             },
             {
               "output": "timeToRunEndS",
               "value": 1.1992889299263005,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L64"
             }
           ],
@@ -1739,18 +1963,24 @@
           "output": "frictionNeededN",
           "value": 134.2087042409924,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L66"
         },
         {
           "output": "frictionN",
           "value": 92.18384609909762,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L66"
         },
         {
           "output": "accelerationMPerS2",
           "value": -1.0506214535473695,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L66"
         }
       ],
@@ -1785,18 +2015,24 @@
               "output": "frictionNeededN",
               "value": 124.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L67"
             },
             {
               "output": "frictionN",
               "value": 92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L67"
             },
             {
               "output": "accelerationMPerS2",
               "value": -0.8006214535473696,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L67"
             }
           ],
@@ -1830,18 +2066,24 @@
               "output": "frictionNeededN",
               "value": 114.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L68"
             },
             {
               "output": "frictionN",
               "value": 92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L68"
             },
             {
               "output": "accelerationMPerS2",
               "value": -0.5506214535473696,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L68"
             }
           ],
@@ -1875,18 +2117,24 @@
               "output": "frictionNeededN",
               "value": 104.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L69"
             },
             {
               "output": "frictionN",
               "value": 104.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L69"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L69"
             }
           ],
@@ -1920,18 +2168,24 @@
               "output": "frictionNeededN",
               "value": 94.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L70"
             },
             {
               "output": "frictionN",
               "value": 94.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L70"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L70"
             }
           ],
@@ -1965,18 +2219,24 @@
               "output": "frictionNeededN",
               "value": 84.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L71"
             },
             {
               "output": "frictionN",
               "value": 84.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L71"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L71"
             }
           ],
@@ -2010,18 +2270,24 @@
               "output": "frictionNeededN",
               "value": 74.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L72"
             },
             {
               "output": "frictionN",
               "value": 74.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L72"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L72"
             }
           ],
@@ -2055,18 +2321,24 @@
               "output": "frictionNeededN",
               "value": 64.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L73"
             },
             {
               "output": "frictionN",
               "value": 64.2087042409924,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L73"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L73"
             }
           ],
@@ -2100,18 +2372,24 @@
               "output": "frictionNeededN",
               "value": 54.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L74"
             },
             {
               "output": "frictionN",
               "value": 54.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L74"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L74"
             }
           ],
@@ -2145,18 +2423,24 @@
               "output": "frictionNeededN",
               "value": 44.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L75"
             },
             {
               "output": "frictionN",
               "value": 44.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L75"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L75"
             }
           ],
@@ -2190,18 +2474,24 @@
               "output": "frictionNeededN",
               "value": 34.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L76"
             },
             {
               "output": "frictionN",
               "value": 34.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L76"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L76"
             }
           ],
@@ -2235,18 +2525,24 @@
               "output": "frictionNeededN",
               "value": 24.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L77"
             },
             {
               "output": "frictionN",
               "value": 24.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L77"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L77"
             }
           ],
@@ -2280,18 +2576,24 @@
               "output": "frictionNeededN",
               "value": 14.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L78"
             },
             {
               "output": "frictionN",
               "value": 14.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L78"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L78"
             }
           ],
@@ -2325,18 +2627,24 @@
               "output": "frictionNeededN",
               "value": 4.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L79"
             },
             {
               "output": "frictionN",
               "value": 4.208704240992404,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L79"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L79"
             }
           ],
@@ -2370,18 +2678,24 @@
               "output": "frictionNeededN",
               "value": -5.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L80"
             },
             {
               "output": "frictionN",
               "value": -5.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L80"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L80"
             }
           ],
@@ -2415,18 +2729,24 @@
               "output": "frictionNeededN",
               "value": -15.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L81"
             },
             {
               "output": "frictionN",
               "value": -15.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L81"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L81"
             }
           ],
@@ -2460,18 +2780,24 @@
               "output": "frictionNeededN",
               "value": -25.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L82"
             },
             {
               "output": "frictionN",
               "value": -25.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L82"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L82"
             }
           ],
@@ -2505,18 +2831,24 @@
               "output": "frictionNeededN",
               "value": -35.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L83"
             },
             {
               "output": "frictionN",
               "value": -35.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L83"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L83"
             }
           ],
@@ -2550,18 +2882,24 @@
               "output": "frictionNeededN",
               "value": -45.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L84"
             },
             {
               "output": "frictionN",
               "value": -45.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L84"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L84"
             }
           ],
@@ -2595,18 +2933,24 @@
               "output": "frictionNeededN",
               "value": -55.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L85"
             },
             {
               "output": "frictionN",
               "value": -55.791295759007596,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L85"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L85"
             }
           ],
@@ -2640,18 +2984,24 @@
               "output": "frictionNeededN",
               "value": -65.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L86"
             },
             {
               "output": "frictionN",
               "value": -65.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L86"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L86"
             }
           ],
@@ -2685,18 +3035,24 @@
               "output": "frictionNeededN",
               "value": -75.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L87"
             },
             {
               "output": "frictionN",
               "value": -75.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L87"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L87"
             }
           ],
@@ -2730,18 +3086,24 @@
               "output": "frictionNeededN",
               "value": -85.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L88"
             },
             {
               "output": "frictionN",
               "value": -85.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L88"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L88"
             }
           ],
@@ -2775,18 +3137,24 @@
               "output": "frictionNeededN",
               "value": -95.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L89"
             },
             {
               "output": "frictionN",
               "value": -95.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L89"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L89"
             }
           ],
@@ -2820,18 +3188,24 @@
               "output": "frictionNeededN",
               "value": -105.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L90"
             },
             {
               "output": "frictionN",
               "value": -105.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L90"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.0,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L90"
             }
           ],
@@ -2865,18 +3239,24 @@
               "output": "frictionNeededN",
               "value": -115.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L91"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L91"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.5901862414977493,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L91"
             }
           ],
@@ -2910,18 +3290,24 @@
               "output": "frictionNeededN",
               "value": -125.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L92"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L92"
             },
             {
               "output": "accelerationMPerS2",
               "value": 0.8401862414977493,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L92"
             }
           ],
@@ -2955,18 +3341,24 @@
               "output": "frictionNeededN",
               "value": -135.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L93"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L93"
             },
             {
               "output": "accelerationMPerS2",
               "value": 1.0901862414977495,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L93"
             }
           ],
@@ -3000,18 +3392,24 @@
               "output": "frictionNeededN",
               "value": -145.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L94"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L94"
             },
             {
               "output": "accelerationMPerS2",
               "value": 1.3401862414977495,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L94"
             }
           ],
@@ -3045,18 +3443,24 @@
               "output": "frictionNeededN",
               "value": -155.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L95"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L95"
             },
             {
               "output": "accelerationMPerS2",
               "value": 1.5901862414977495,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L95"
             }
           ],
@@ -3090,18 +3494,24 @@
               "output": "frictionNeededN",
               "value": -165.7912957590076,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L96"
             },
             {
               "output": "frictionN",
               "value": -92.18384609909762,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L96"
             },
             {
               "output": "accelerationMPerS2",
               "value": 1.8401862414977495,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L96"
             }
           ],
@@ -3137,12 +3547,16 @@
           "output": "appliedForceN",
           "value": 244.82931955990952,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L100"
         },
         {
           "output": "normalAtStartUpN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L100"
         }
       ],
@@ -3176,12 +3590,16 @@
               "output": "appliedForceN",
               "value": 236.11611400716174,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L101"
             },
             {
               "output": "normalAtStartUpN",
               "value": 327.73425148124966,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L101"
             }
           ],
@@ -3214,12 +3632,16 @@
               "output": "appliedForceN",
               "value": 234.5214223080279,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L102"
             },
             {
               "output": "normalAtStartUpN",
               "value": 304.09251966896386,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L102"
             }
           ],
@@ -3252,12 +3674,16 @@
               "output": "appliedForceN",
               "value": 234.50718845057082,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L103"
             },
             {
               "output": "normalAtStartUpN",
               "value": 300.172117939361,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L103"
             }
           ],
@@ -3290,12 +3716,16 @@
               "output": "appliedForceN",
               "value": 234.56440257380393,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L104"
             },
             {
               "output": "normalAtStartUpN",
               "value": 296.2509977256784,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L104"
             }
           ],
@@ -3328,12 +3758,16 @@
               "output": "appliedForceN",
               "value": 236.98665717994706,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L105"
             },
             {
               "output": "normalAtStartUpN",
               "value": 268.5804952832622,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L105"
             }
           ],
@@ -3366,12 +3800,16 @@
               "output": "appliedForceN",
               "value": 240.9677146338881,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L106"
             },
             {
               "output": "normalAtStartUpN",
               "value": 248.25152707944645,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L106"
             }
           ],
@@ -3404,12 +3842,16 @@
               "output": "appliedForceN",
               "value": 255.32823104585137,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L107"
             },
             {
               "output": "normalAtStartUpN",
               "value": 204.61356107693527,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L107"
             }
           ],
@@ -3442,12 +3884,16 @@
               "output": "appliedForceN",
               "value": 280.5742093564312,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L108"
             },
             {
               "output": "normalAtStartUpN",
               "value": 153.8030704363956,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L108"
             }
           ],
@@ -3470,11 +3916,13 @@
         {
           "property": "least effortStartUpN of the 51 rope angles (at 17 deg)",
           "value": 234.50718845057082,
+          "unit": "N",
           "source": "f01:L99"
         },
         {
           "property": "that least minus leastEffortStartUpN",
           "value": 0.0032307832804860936,
+          "unit": "N",
           "source": "f01:L109"
         }
       ]
@@ -3504,60 +3952,80 @@
           "output": "normalForceN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L114"
         },
         {
           "output": "frictionNeededN",
           "value": 134.2087042409924,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L114"
         },
         {
           "output": "frictionLimitN",
           "value": 110.62061531891715,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L114"
         },
         {
           "output": "frictionN",
           "value": 92.18384609909762,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L115"
         },
         {
           "output": "accelerationMPerS2",
           "value": -1.0506214535473695,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L116"
         },
         {
           "output": "timeToRunEndS",
           "value": 1.9512228054372829,
           "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L117"
         },
         {
           "output": "speedAtRunEndMPerS",
           "value": -2.0499965400432942,
           "unit": "m/s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L117"
         },
         {
           "output": "effortStartUpN",
           "value": 244.82931955990952,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L119"
         },
         {
           "output": "normalAtStartUpN",
           "value": 368.7353843963905,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L114"
         },
         {
           "output": "effortLimitDownN",
           "value": 23.588088922075265,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L120"
         }
       ],
@@ -3595,12 +4063,16 @@
           "output": "weightN",
           "value": 588.6,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L123"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.24497866312686414,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L123"
         },
         {
@@ -3612,60 +4084,80 @@
           "output": "normalForceN",
           "value": 575.737677791918,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L123"
         },
         {
           "output": "frictionNeededN",
           "value": 122.37682121533315,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L123"
         },
         {
           "output": "frictionLimitN",
           "value": 143.9344194479795,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L125"
         },
         {
           "output": "frictionN",
           "value": 122.37682121533315,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L123"
         },
         {
           "output": "effortStartUpN",
           "value": 266.3112406633127,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L129"
         },
         {
           "output": "effortLimitDownN",
           "value": -21.557598232646342,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L130"
         },
         {
           "output": "leastEffortStartUpN",
           "value": 258.3598528339113,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L131"
         },
         {
           "output": "normalAtLeastEffortN",
           "value": 513.0762094005503,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L131"
         },
         {
           "output": "horizontalStartUpN",
           "value": 287.5404442412212,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L132"
         },
         {
           "output": "horizontalLimitDownN",
           "value": -20.927156683482263,
           "unit": "N",
+          "atol": 5.886000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L132"
         }
       ],
@@ -3695,24 +4187,32 @@
               "output": "effortStartUpN",
               "value": 263.16318982896877,
               "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L127"
             },
             {
               "output": "normalAtStartUpN",
               "value": 464.5201079522615,
               "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L127"
             },
             {
               "output": "effortLimitDownN",
               "value": -26.925012790839215,
               "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L128"
             },
             {
               "output": "normalAtLimitDownN",
               "value": 587.1166798949286,
               "unit": "N",
+              "atol": 5.886000000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L128"
             }
           ],
@@ -3749,24 +4249,32 @@
           "output": "normalForceN",
           "value": 75.80585884716608,
           "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L137"
         },
         {
           "output": "frictionNeededN",
           "value": 20.31211865964583,
           "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L137"
         },
         {
           "output": "frictionLimitN",
           "value": 35.348852513450396,
           "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L137"
         },
         {
           "output": "frictionN",
           "value": 20.31211865964583,
           "unit": "N",
+          "atol": 7.848000000000001e-08,
+          "rtol": 1e-09,
           "source": "f01:L137"
         }
       ],
@@ -3801,12 +4309,16 @@
               "output": "frictionN",
               "value": 40.62423731929166,
               "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
               "source": "f01:L140"
             },
             {
               "output": "frictionLimitN",
               "value": 70.69770502690079,
               "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
               "source": "f01:L140"
             }
           ],
@@ -3840,6 +4352,8 @@
               "output": "frictionN",
               "value": 33.16708118141009,
               "unit": "N",
+              "atol": 7.848000000000001e-08,
+              "rtol": 1e-09,
               "source": "f01:L143"
             }
           ],
@@ -3873,6 +4387,8 @@
               "output": "frictionN",
               "value": 66.33416236282018,
               "unit": "N",
+              "atol": 1.5696000000000002e-07,
+              "rtol": 1e-09,
               "source": "f01:L146"
             }
           ],
@@ -3887,6 +4403,7 @@
         {
           "property": "frictionN / frictionLimitN at 15 deg",
           "value": 0.57461889751349,
+          "unit": "1",
           "source": "f01:L148"
         }
       ]
@@ -3911,42 +4428,56 @@
           "output": "weightN",
           "value": 245.25,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L150"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.3805063771123649,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L150"
         },
         {
           "output": "effortStartUpN",
           "value": 221.02843655984415,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L151"
         },
         {
           "output": "normalAtStartUpN",
           "value": 200.89703886187525,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L151"
         },
         {
           "output": "effortLimitDownN",
           "value": 60.310805470343944,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L152"
         },
         {
           "output": "horizontalStartUpN",
           "value": 374.80140693212206,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L153"
         },
         {
           "output": "horizontalLimitDownN",
           "value": 57.51650312273169,
           "unit": "N",
+          "atol": 2.4525000000000006e-07,
+          "rtol": 1e-09,
           "source": "f01:L153"
         },
         {
@@ -3958,6 +4489,8 @@
           "output": "accelerationMPerS2",
           "value": -2.4124322188137572,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L157"
         }
       ],
@@ -3993,36 +4526,48 @@
           "output": "normalForceN",
           "value": 144.91446085574643,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L160"
         },
         {
           "output": "frictionNeededN",
           "value": 25.5523293436888,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L160"
         },
         {
           "output": "frictionLimitN",
           "value": 50.720061299511244,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L160"
         },
         {
           "output": "frictionN",
           "value": 25.5523293436888,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L160"
         },
         {
           "output": "effortStartUpN",
           "value": 76.27239064320005,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L170"
         },
         {
           "output": "effortLimitDownN",
           "value": -25.16773195582244,
           "unit": "N",
+          "atol": 1.4715000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L171"
         }
       ],
@@ -4057,6 +4602,8 @@
               "output": "frictionN",
               "value": 5.5523293436888,
               "unit": "N",
+              "atol": 1.4715000000000002e-07,
+              "rtol": 1e-09,
               "source": "f01:L163"
             }
           ],
@@ -4090,24 +4637,32 @@
               "output": "frictionN",
               "value": -43.474338256723925,
               "unit": "N",
+              "atol": 1.4715000000000002e-07,
+              "rtol": 1e-09,
               "source": "f01:L167"
             },
             {
               "output": "accelerationMPerS2",
               "value": 1.3982221599724851,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L168"
             },
             {
               "output": "timeToRunEndS",
               "value": 1.4647804567780436,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L169"
             },
             {
               "output": "speedAtRunEndMPerS",
               "value": 2.0480884941616795,
               "unit": "m/s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L169"
             }
           ],
@@ -4146,42 +4701,56 @@
           "output": "weightN",
           "value": 343.35,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L173"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.14888994760949725,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L173"
         },
         {
           "output": "effortStartUpN",
           "value": 117.25736909726186,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L174"
         },
         {
           "output": "normalAtStartUpN",
           "value": 279.50505744811073,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L174"
         },
         {
           "output": "effortLimitDownN",
           "value": 11.253798499820581,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L175"
         },
         {
           "output": "leastEffortStartUpN",
           "value": 109.12137634514858,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L178"
         },
         {
           "output": "normalAtLeastEffortN",
           "value": 321.9466276053306,
           "unit": "N",
+          "atol": 3.4335000000000007e-07,
+          "rtol": 1e-09,
           "source": "f01:L178"
         }
       ],
@@ -4211,12 +4780,16 @@
               "output": "effortStartUpN",
               "value": 110.3421631014518,
               "unit": "N",
+              "atol": 3.4335000000000007e-07,
+              "rtol": 1e-09,
               "source": "f01:L176"
             },
             {
               "output": "effortLimitDownN",
               "value": 8.902040502429285,
               "unit": "N",
+              "atol": 3.4335000000000007e-07,
+              "rtol": 1e-09,
               "source": "f01:L177"
             }
           ],
@@ -4248,6 +4821,8 @@
           "output": "frictionAngleRad",
           "value": 0.5549957273385867,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L181"
         },
         {
@@ -4259,24 +4834,32 @@
           "output": "normalForceN",
           "value": 21.23927302781336,
           "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
           "source": "f01:L183"
         },
         {
           "output": "frictionNeededN",
           "value": 12.2625,
           "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
           "source": "f01:L183"
         },
         {
           "output": "frictionLimitN",
           "value": 13.168349277244284,
           "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
           "source": "f01:L183"
         },
         {
           "output": "frictionN",
           "value": 12.2625,
           "unit": "N",
+          "atol": 2.4525000000000003e-08,
+          "rtol": 1e-09,
           "source": "f01:L183"
         }
       ],
@@ -4312,24 +4895,32 @@
           "output": "normalForceN",
           "value": 266.7263817248861,
           "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
           "source": "f01:L189"
         },
         {
           "output": "frictionNeededN",
           "value": 74.37655443028785,
           "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
           "source": "f01:L189"
         },
         {
           "output": "frictionLimitN",
           "value": 146.69950994868736,
           "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
           "source": "f01:L189"
         },
         {
           "output": "frictionN",
           "value": 74.37655443028785,
           "unit": "N",
+          "atol": 2.9430000000000003e-07,
+          "rtol": 1e-09,
           "source": "f01:L189"
         }
       ],
@@ -4339,15 +4930,78 @@
         "source": "rule (SSOT 2.6)"
       },
       "label": "P101",
+      "variants": [
+        {
+          "label": "P101 (b), level floor",
+          "inputs": {
+            "massKg": 20.0,
+            "slopeRad": 0.0,
+            "muStatic": 0.5,
+            "muKinetic": 0.45,
+            "effortMode": "given",
+            "effortN": 98.1,
+            "effortAngleRad": 0.0,
+            "gravityMPerS2": 9.81,
+            "runLengthM": 2.0
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "state",
+              "value": "impending-up",
+              "source": "f01:L422"
+            },
+            {
+              "output": "normalForceN",
+              "value": 196.20000000000002,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            },
+            {
+              "output": "frictionNeededN",
+              "value": -98.1,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            },
+            {
+              "output": "frictionLimitN",
+              "value": 98.10000000000001,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L421"
+            },
+            {
+              "output": "frictionN",
+              "value": -98.10000000000001,
+              "unit": "N",
+              "atol": 1.9620000000000002e-07,
+              "rtol": 1e-09,
+              "source": "f01:L422"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
       "slips": [
         {
           "slip": "mu_k N",
           "value": 120.02687177619875,
+          "unit": "N",
           "source": "f01:L191"
         },
         {
           "slip": "W sin(alpha)",
           "value": 124.37655443028785,
+          "unit": "N",
           "source": "f01:L191"
         }
       ]
@@ -4377,30 +5031,40 @@
           "output": "normalForceN",
           "value": 76.57435705225768,
           "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L194"
         },
         {
           "output": "frictionNeededN",
           "value": -52.89857485773619,
           "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L194"
         },
         {
           "output": "frictionLimitN",
           "value": 30.629742820903076,
           "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L194"
         },
         {
           "output": "frictionN",
           "value": -24.503794256722458,
           "unit": "N",
+          "atol": 1.1772000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L195"
         },
         {
           "output": "accelerationMPerS2",
           "value": 2.3662317167511446,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L196"
         }
       ],
@@ -4414,16 +5078,19 @@
         {
           "slip": "friction with N taken as W cos(alpha)",
           "value": 37.303794256722455,
+          "unit": "N",
           "source": "f01:L197"
         },
         {
           "slip": "acceleration with N taken as W cos(alpha)",
           "value": 1.2995650500844782,
+          "unit": "m/s2",
           "source": "f01:L197"
         },
         {
           "slip": "acceleration with mu_s N",
           "value": 1.8557360030694265,
+          "unit": "m/s2",
           "source": "f01:L197"
         }
       ]
@@ -4448,18 +5115,24 @@
           "output": "effortStartUpN",
           "value": 330.2070921112534,
           "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L200"
         },
         {
           "output": "effortLimitDownN",
           "value": 160.29290788874656,
           "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L201"
         },
         {
           "output": "normalAtStartUpN",
           "value": 424.7854605562672,
           "unit": "N",
+          "atol": 4.905000000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L200"
         }
       ],
@@ -4490,24 +5163,32 @@
           "output": "horizontalStartUpN",
           "value": 174.8031811407464,
           "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L204"
         },
         {
           "output": "horizontalLimitDownN",
           "value": 28.625127657327802,
           "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L204"
         },
         {
           "output": "effortStartUpN",
           "value": 136.26297929850244,
           "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L205"
         },
         {
           "output": "effortLimitDownN",
           "value": 29.57242660854801,
           "unit": "N",
+          "atol": 1.9620000000000002e-07,
+          "rtol": 1e-09,
           "source": "f01:L206"
         }
       ],
@@ -4521,11 +5202,13 @@
         {
           "slip": "W (tan(alpha) + mu_s)",
           "value": 150.34956253001073,
+          "unit": "N",
           "source": "f01:L207"
         },
         {
           "slip": "W (tan(alpha) - mu_s)",
           "value": 32.62956253001073,
+          "unit": "N",
           "source": "f01:L207"
         }
       ]
@@ -4550,18 +5233,24 @@
           "output": "effortStartUpN",
           "value": 267.76253162601915,
           "unit": "N",
+          "atol": 4.414500000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L209"
         },
         {
           "output": "leastEffortStartUpN",
           "value": 251.93439537702326,
           "unit": "N",
+          "atol": 4.414500000000001e-07,
+          "rtol": 1e-09,
           "source": "f01:L213"
         },
         {
           "output": "leastEffortAngleRad",
           "value": 0.34555558058171215,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L213"
         }
       ],
@@ -4591,6 +5280,8 @@
               "output": "effortStartUpN",
               "value": 251.93594755207033,
               "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L210"
             }
           ],
@@ -4619,6 +5310,8 @@
               "output": "effortStartUpN",
               "value": 261.06884105265334,
               "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L211"
             }
           ],
@@ -4647,6 +5340,8 @@
               "output": "effortStartUpN",
               "value": 306.8029034788882,
               "unit": "N",
+              "atol": 4.414500000000001e-07,
+              "rtol": 1e-09,
               "source": "f01:L212"
             }
           ],
@@ -4678,6 +5373,8 @@
           "output": "frictionAngleRad",
           "value": 0.4228539261329407,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L215"
         },
         {
@@ -4689,6 +5386,8 @@
           "output": "accelerationMPerS2",
           "value": -0.33269463261317656,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L219"
         }
       ],
@@ -4725,12 +5424,16 @@
           "output": "effortLimitDownN",
           "value": 50.28472915680232,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L238"
         },
         {
           "output": "normalAtLimitDownN",
           "value": 418.25617552812844,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L238"
         }
       ],
@@ -4760,6 +5463,8 @@
               "output": "effortStartUpN",
               "value": 134360.93874896664,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L239"
             }
           ],
@@ -4854,11 +5559,13 @@
         {
           "property": "start-up formula at theta = 80 deg (not an output: the status is infeasible), N",
           "value": 521.9234192471039,
+          "unit": "N",
           "source": "f01:L242"
         },
         {
           "property": "normal force that formula would need (negative: the crate lifts off), N",
           "value": -145.25884535679847,
+          "unit": "N",
           "source": "f01:L242"
         },
         {
@@ -4958,6 +5665,8 @@
               "output": "leastEffortStartUpN",
               "value": 392.39940234077415,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L251"
             }
           ],
@@ -5027,36 +5736,48 @@
               "output": "frictionN",
               "value": 0.0,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L256"
             },
             {
               "output": "accelerationMPerS2",
               "value": -1.7034886229125867,
               "unit": "m/s2",
+              "atol": 9.810000000000001e-09,
+              "rtol": 1e-09,
               "source": "f01:L259"
             },
             {
               "output": "timeToRunEndS",
               "value": 1.5323584832406167,
               "unit": "s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L260"
             },
             {
               "output": "speedAtRunEndMPerS",
               "value": -2.6103552424239784,
               "unit": "m/s",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L260"
             },
             {
               "output": "effortStartUpN",
               "value": 68.13954491650347,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L257"
             },
             {
               "output": "effortLimitDownN",
               "value": 68.13954491650347,
               "unit": "N",
+              "atol": 3.9240000000000005e-07,
+              "rtol": 1e-09,
               "source": "f01:L257"
             }
           ],
@@ -5122,12 +5843,16 @@
           "output": "effortStartUpN",
           "value": 117.72000000000001,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L265"
         },
         {
           "output": "effortLimitDownN",
           "value": -117.72000000000001,
           "unit": "N",
+          "atol": 3.9240000000000005e-07,
+          "rtol": 1e-09,
           "source": "f01:L266"
         }
       ],
@@ -5141,6 +5866,7 @@
         {
           "property": "effortStartUpN + effortLimitDownN",
           "value": 0.0,
+          "unit": "N",
           "source": "f01:L267"
         }
       ]
@@ -5233,6 +5959,7 @@
         {
           "property": "frictionN / frictionLimitN, the same for the three masses",
           "value": 0.893163974770409,
+          "unit": "1",
           "source": "f01:L269"
         }
       ]
@@ -5262,12 +5989,16 @@
           "output": "normalForceN",
           "value": 367.6077532514474,
           "unit": "N",
+          "atol": 3.912e-07,
+          "rtol": 1e-09,
           "source": "f01:L273"
         },
         {
           "output": "accelerationMPerS2",
           "value": -1.0474085439034941,
           "unit": "m/s2",
+          "atol": 9.78e-09,
+          "rtol": 1e-09,
           "source": "f01:L273"
         }
       ],
@@ -5302,12 +6033,16 @@
               "output": "normalForceN",
               "value": 369.8630155413336,
               "unit": "N",
+              "atol": 3.936e-07,
+              "rtol": 1e-09,
               "source": "f01:L274"
             },
             {
               "output": "accelerationMPerS2",
               "value": -1.053834363191245,
               "unit": "m/s2",
+              "atol": 9.84e-09,
+              "rtol": 1e-09,
               "source": "f01:L274"
             }
           ],
@@ -5339,12 +6074,16 @@
           "output": "reactionTiltRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L287"
         },
         {
           "output": "frictionAngleRad",
           "value": 0.2914567944778671,
           "unit": "rad",
+          "atol": 1e-12,
+          "rtol": 1e-09,
           "source": "f01:L287"
         }
       ],
@@ -5384,21 +6123,23 @@
       ],
       "expected": [
         {
-          "query": -0.01,
+          "atTimeS": -0.01,
           "status": "unsupported",
           "code": "f01.time-out-of-range",
           "source": "rule (SSOT 2.6, 2.8)"
         },
         {
-          "query": 1.9512228054372829,
-          "status": "valid",
           "output": "displacementM",
           "value": -2.0,
           "unit": "m",
-          "source": "f01:L296"
+          "atol": 1e-09,
+          "rtol": 1e-09,
+          "source": "f01:L296",
+          "atTimeS": 1.9512228054372829,
+          "status": "valid"
         },
         {
-          "query": 1.9522228054372828,
+          "atTimeS": 1.9522228054372828,
           "status": "unsupported",
           "code": "f01.time-out-of-range",
           "source": "f01:L297"
@@ -5431,31 +6172,37 @@
           ],
           "expected": [
             {
-              "query": 10.0,
-              "status": "valid",
               "output": "displacementM",
               "value": 0.0,
               "unit": "m",
-              "source": "f01:L304"
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L304",
+              "atTimeS": 10.0,
+              "status": "valid"
             },
             {
-              "query": 10.0,
-              "status": "valid",
               "output": "velocityMPerS",
               "value": 0.0,
               "unit": "m/s",
-              "source": "f01:L304"
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "f01:L304",
+              "atTimeS": 10.0,
+              "status": "valid"
             },
             {
-              "query": 60.0,
-              "status": "valid",
               "output": "displacementM",
               "value": 0.0,
               "unit": "m",
-              "source": "rule (SSOT 2.8)"
+              "atol": 1e-09,
+              "rtol": 1e-09,
+              "source": "rule (SSOT 2.8)",
+              "atTimeS": 60.0,
+              "status": "valid"
             },
             {
-              "query": 60.001,
+              "atTimeS": 60.001,
               "status": "unsupported",
               "code": "f01.time-out-of-range",
               "source": "rule (SSOT 2.8)"
@@ -5889,12 +6636,16 @@
           "output": "accelerationMPerS2",
           "value": -0.5228290093307034,
           "unit": "m/s2",
+          "atol": 9.810000000000001e-09,
+          "rtol": 1e-09,
           "source": "f01:L61"
         },
         {
           "output": "timeToRunEndS",
           "value": 2.7659871450662594,
           "unit": "s",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L289"
         }
       ],
@@ -5915,6 +6666,7 @@
         {
           "property": "export grid step of the preset run (t_L / 100), s",
           "value": 0.01951222805437283,
+          "unit": "s",
           "source": "f01:L297"
         }
       ]
@@ -5933,18 +6685,24 @@
           "output": "horizontalStartUpPerWeight",
           "value": 0.22310272368248682,
           "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L386"
         },
         {
           "output": "horizontalLimitDownPerWeight",
           "value": -0.0784322774269056,
           "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L386"
         },
         {
           "output": "leastEffortPerWeight",
           "value": 0.21774931396546784,
           "unit": "1",
+          "atol": 1e-09,
+          "rtol": 1e-09,
           "source": "f01:L387"
         },
         {
@@ -5978,18 +6736,24 @@
               "output": "horizontalStartUpPerWeight",
               "value": 0.7453565092514264,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L390"
             },
             {
               "output": "horizontalLimitDownPerWeight",
               "value": 0.05767287168121716,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L390"
             },
             {
               "output": "leastEffortPerWeight",
               "value": 0.5976145710175594,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L391"
             },
             {
@@ -6022,12 +6786,16 @@
               "output": "horizontalStartUpPerWeight",
               "value": 0.15,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L395"
             },
             {
               "output": "horizontalLimitDownPerWeight",
               "value": -0.15,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L395"
             },
             {
@@ -6060,12 +6828,16 @@
               "output": "horizontalStartUpPerWeight",
               "value": 0.3069053708439898,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L396"
             },
             {
               "output": "horizontalLimitDownPerWeight",
               "value": 0.0,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L396"
             },
             {
@@ -6098,12 +6870,16 @@
               "output": "horizontalStartUpPerWeight",
               "value": 0.7963129977293625,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L397"
             },
             {
               "output": "horizontalLimitDownPerWeight",
               "value": 0.3932903277041736,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L397"
             },
             {
@@ -6142,6 +6918,8 @@
               "output": "horizontalLimitDownPerWeight",
               "value": 0.06449302180889534,
               "unit": "1",
+              "atol": 1e-09,
+              "rtol": 1e-09,
               "source": "f01:L398"
             },
             {
@@ -6166,11 +6944,13 @@
         {
           "property": "108 N.m (W d_m/2 of F02's preset) times horizontalStartUpPerWeight of the first case, N.m",
           "value": 24.095094157708576,
+          "unit": "N.m",
           "source": "f01:L393"
         },
         {
           "property": "108 N.m times horizontalLimitDownPerWeight of the first case, N.m",
           "value": -8.470685962105804,
+          "unit": "N.m",
           "source": "f01:L393"
         }
       ]

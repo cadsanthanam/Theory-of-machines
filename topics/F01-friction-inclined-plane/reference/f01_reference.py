@@ -16,8 +16,9 @@ It does three things (sections 1 to 8), and since SSOT revision 0.3 two more (se
      as this script, by formatting this script's value with the chapter's format;
   4. prints the efforts and the no-push state per unit weight, the candidate entry of SSOT 2.7 for F02
      (section 9, fixture F01-F41);
-  5. prints the intermediate and slip values that draft/content.md shows a learner (section 10).
-Sections 9 and 10 are appended after section 8, so the line numbers of sections 1 to 8 are unchanged.
+  5. prints the intermediate and slip values that draft/content.md shows a learner (section 10);
+  6. prints the values added by the audit repair of 24 December 2026 (section 11).
+Sections 9 to 11 are appended after section 8, so the line numbers of sections 1 to 8 are unchanged.
 
 Routes (no route shares a formula with another for the same quantity):
   A  scalar equations on the plane's own axes, efforts by the friction-angle closed forms
@@ -855,4 +856,22 @@ if __name__ == "__main__":
     P("    P104: alpha+phi=%s deg, alpha-phi=%s deg" % (F((25 * DEG + ph3) / DEG), F((25 * DEG - ph3) / DEG)))
     ph7 = math.atan(0.36)
     P("    P105: W=%s N; alpha+phi_s=%s deg; sin(alpha+phi_s)=%s" % (F(45.0 * G), F((15 * DEG + ph7) / DEG), F(math.sin(15 * DEG + ph7))))
+
+    # -----------------------------------------------------------------------------------------
+    # Added by the audit repair of 24 December 2026. Sections 1 to 10 are unchanged.
+    head("11. VALUES ADDED BY THE AUDIT REPAIR OF 24 DECEMBER 2026 (draft/content.md, SSOT 3 and 5.1)")
+    W, a20, ph = 40.0 * G, 20 * DEG, math.atan(0.30)
+    P("    C1: preset 20 deg, rope 240 N at 30 deg: N=%s N" % F(W * math.cos(a20) - 240.0 * math.sin(30 * DEG)))
+    state_case("figure 2: 20 deg, rope 100 N at 25 deg", 40.0, 20.0, 0.30, 0.25, 100.0, 25.0)
+    state_case("figure 5 badge: 20 deg, pull straight off 400 N", 40.0, 20.0, 0.30, 0.25, 400.0, 90.0)
+    P("    A003 guess: rope at 15 deg needs %s N (along the ramp %s N); equal to along the ramp again at 2 phi_s=%s deg"
+      % (F(a_up(W, a20, 0.30, 15 * DEG)[0]), F(a_up(W, a20, 0.30, 0.0)[0]), F(2.0 * ph / DEG)))
+    w7, a15, ph7 = 45.0 * G, 15 * DEG, math.atan(0.36)
+    P("    P105 rope at 35 deg: theta - phi_s=%s deg; slip with N = W cos alpha: %s N"
+      % (F(35.0 - ph7 / DEG), F((w7 * math.sin(a15) + 0.36 * w7 * math.cos(a15)) / math.cos(35 * DEG))))
+    state_case("P101 (b) level floor, push 98.1 N", 20.0, 0.0, 0.50, 0.45, 98.1, 0.0)
+    w2 = 60.0 * G
+    ph2r = round(math.atan(0.25) / DEG, 1) * DEG
+    P("    P002 push down the ramp with phi rounded to 0.1 deg: %s N"
+      % F(-w2 * math.sin(12 * DEG - ph2r) / math.cos(ph2r)))
     P("end of output")
