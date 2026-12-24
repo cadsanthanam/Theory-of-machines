@@ -1463,6 +1463,302 @@ def main():
     emit("END")
 
 
+# ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
+
+def fx(key, unit=None, rtol=1e-9, atol=0.0, pick=None, times=1.0, scale=None, line_of=None):
+    """One expected value, taken from what the run kept, with the output line that printed it."""
+    value, ln = KEPT[key]
+    if pick is not None:
+        value = pick(value)
+    if isinstance(value, (int, float)):
+        value = value * times
+    out = {"value": value}
+    if unit:
+        out["unit"] = unit
+    out["line"] = f"d03:L{line_of or ln}"
+    if not isinstance(value, str) and not (isinstance(value, list) and value and isinstance(value[0], str)):
+        if scale is None:
+            scale = 1.0 if isinstance(value, list) else (abs(value) or 1.0)
+        out["tolerance"] = {"rtol": rtol, "atol": atol, "scale": scale}
+    return out
+
+
+def fixtures():
+    span = TWO_PI
+    tH, tL = KEPT["pre.tH"][0], KEPT["pre.tL"][0]
+
+    def harm(mean, terms):
+        return {"kind": "harmonic", "cycleSpanRad": span, "meanTorqueNm": mean,
+                "harmonics": [{"order": k, "cosNm": c, "sinNm": sn} for k, c, sn in terms]}
+
+    by_mean = {"kind": "mean"}
+    pre = {"curve": harm(1000.0, [(2, 0.0, 400.0), (4, -150.0, 0.0)]), "load": by_mean}
+    f2 = {"curve": harm(1500.0, [(3, 0.0, 450.0)]),
+          "load": {"kind": "curve", "curve": harm(1500.0, [(1, 0.0, 180.0)])}}
+    verts = [(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)]
+    f3 = {"curve": {"kind": "polyline", "cycleSpanRad": span, "vertices": [[a * DEG, t] for a, t in verts]},
+          "load": by_mean}
+    f12 = {"curve": harm(800.0, [(1, 200.0, 0.0), (2, 0.0, 300.0)]), "load": by_mean}
+    f13 = {"curve": harm(600.0, [(1, 0.0, 250.0), (2, -100.0, 0.0)]), "load": by_mean}
+    f26 = {"curve": harm(1000.0, [(1, 0.0, -400.0), (2, 0.0, 200.0)]), "load": by_mean}
+    rig = {"curve": {"kind": "engine", "engine": {
+        "crankRadiusM": 0.04, "rodLengthM": 0.14, "reciprocatingMassKg": 0.8, "crankSpeedRadS": 100.0,
+        "strokeElevationDeg": 0, "gasLoad": {"kind": "per-half-turn", "towardShaftN": [1200.0, -1200.0]}}},
+        "load": by_mean}
+    big = 18.0 * math.pi
+    on = 0.06 * big
+    press = {"curve": {"kind": "polyline", "cycleSpanRad": big, "vertices": [[0.0, 24.0], [big, 24.0]]},
+             "load": {"kind": "curve", "curve": {"kind": "polyline", "cycleSpanRad": big, "vertices": [
+                 [0.0, 0.0], [0.0, 400.0], [on, 400.0], [on, 0.0], [big, 0.0]]}}}
+
+    def mid(w):
+        return {"kind": "midpoint", "speedRadS": w}
+
+    def at(angle, w):
+        return {"kind": "at-angle", "angleRad": angle, "speedRadS": w}
+
+    def params(energy, I, speed):
+        return {"energy": energy, "inertiaKgM2": I, "speed": speed}
+
+    def angle(key):
+        return fx(key, "rad", atol=1e-9, scale=1.0)
+
+    def stall(key):
+        return fx(key, "rad", rtol=0.0, atol=1e-6, scale=1.0)
+
+    def secs(key, rtol=1e-8):
+        return fx(key, "s", rtol=rtol)
+
+    def share(key):
+        return fx(key, None, atol=1e-9, scale=1.0)
+
+    w300, w60, w90 = 300 * RPM, 60 * RPM, 90 * RPM
+    I1, I2b, I4 = KEPT["F1.I"][0], KEPT["F2b.I"][0], KEPT["F4.I"][0]
+    out = []
+
+    def add(fid, purpose, inputs, expected, status="valid", codes=None):
+        item = {"id": fid, "purpose": purpose, "inputs": inputs, "status": status}
+        if codes:
+            item["codes"] = codes
+        item["expected"] = expected
+        out.append(item)
+
+    def speeds(tag, angles=True):
+        e = {"speedMaxRadS": fx(tag + ".wmax", "rad/s"), "speedMinRadS": fx(tag + ".wmin", "rad/s")}
+        if angles:
+            e["speedMaxAngleRad"] = angle(tag + ".tmax")
+            e["speedMinAngleRad"] = angle(tag + ".tmin")
+        return e
+
+    add("D03-F0", "Starter hand-check: two speeds of one flywheel",
+        {"inertiaKgM2": 2.0, "speedMinRadS": 9.0, "speedMaxRadS": 11.0},
+        {"fluctuationOfEnergyJ": fx("F0.dE", "J"), "speedMidRadS": fx("F0.wm", "rad/s"),
+         "coefficientOfFluctuationOfSpeed": fx("F0.C")})
+
+    table = []
+    for I in (2.0, 5.0, 10.0, 20.0, 40.0, 0.2, 0.1):
+        key = f"F1.table.{I}"
+        row = {"inertiaKgM2": I, "status": "valid" if KEPT[key][0][1] is not None else "infeasible"}
+        if row["status"] == "valid":
+            row["coefficientOfFluctuationOfSpeed"] = fx(key, pick=lambda t: t[0])
+            row["speedMinRadS"] = fx(key, "rad/s", pick=lambda t: t[1])
+            row["speedMaxRadS"] = fx(key, "rad/s", pick=lambda t: t[2])
+        else:
+            row["codes"] = ["D03.no-running-speed"]
+            row["line"] = f"d03:L{KEPT[key][1]}"
+        table.append(row)
+    add("D03-F1", "Size the flywheel of the preset; what-if table",
+        {"energy": pre, "speed": mid(w300), "allowedCoefficient": 0.02},
+        {"fluctuationOfEnergyJ": fx("F1.dE", "J"), "speedMidRadS": fx("F1.wm", "rad/s"),
+         "inertiaKgM2": fx("F1.I", "kg m2"), "speedMaxRadS": fx("F1.wmax", "rad/s"),
+         "speedMinRadS": fx("F1.wmin", "rad/s"), "flywheelEnergyAtMidJ": fx("F1.Ek", "J"),
+         "inertiaAtCoefficient004KgM2": fx("F1.Ipm", "kg m2"),
+         "coefficientAtHalfInertia": fx("F1.C.0.5"), "coefficientAtDoubleInertia": fx("F1.C.2.0"),
+         "smallestInertiaKgM2": fx("F1.Ilim", "kg m2"), "whatIf": table})
+
+    for tag, I in (("F2a", I1), ("F2b", I2b)):
+        e = speeds(tag)
+        e["coefficientOfFluctuationOfSpeed"] = fx(tag + ".C")
+        e["largestLinearisedDifferenceRadS"] = fx(tag + ".dd", "rad/s", rtol=1e-6)
+        e["cycleTimeS"] = secs(tag + ".tc")
+        e["timeMeanSpeedRadS"] = fx(tag + ".tmean", "rad/s", rtol=1e-8)
+        e["timeMeanLessMidpointShare"] = share(tag + ".share")
+        add("D03-" + tag, "The speed curve, midpoint stated", params(pre, I, mid(w300)), e)
+
+    add("D03-F3", "Speed stated at an angle", params(pre, I2b, at(0.0, w300)),
+        {"speedMaxRadS": fx("F3.wmax", "rad/s"), "speedMinRadS": fx("F3.wmin", "rad/s"),
+         "speedLinearisedAtMaxRadS": fx("F3.lmax", "rad/s"), "speedLinearisedAtMinRadS": fx("F3.lmin", "rad/s"),
+         "linearisedErrorAtMaxShare": share("F3.errTop"), "linearisedErrorAtMinShare": share("F3.errBottom"),
+         "coefficientOfFluctuationOfSpeed": fx("F3.C"), "speedMidRadS": fx("F3.mid", "rad/s")})
+
+    add("D03-F4", "Stall from the fastest point", params(pre, I4, at(tH, w60)),
+        {"smallestInertiaKgM2": fx("F4.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F4.held", "J"),
+         "stallAngleRad": stall("F4.stall"), "timeToStallS": secs("F23.F4.stallTime", 1e-7)},
+        "event-limited", ["D03.stall"])
+
+    add("D03-F4b", "Stall, a preset that breaks the equal inertias", params(pre, 8.0, at(tH, w90)),
+        {"smallestInertiaKgM2": fx("F4b.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F4b.held", "J"),
+         "stallAngleRad": stall("F4b.stall"),
+         "stallAngleAtFourFifthsOfSmallestRad": stall("F4b.ratio")},
+        "event-limited", ["D03.stall"])
+
+    add("D03-F5", "No running speed", params(pre, KEPT["F5.I"][0], mid(w60)),
+        {"mostEnergyBetweenTheBandEndsJ": fx("F5.most", "J"),
+         "formulaCoefficient": fx("F5.C"), "formulaLowestSpeedRadS": fx("F5.wmin", "rad/s")},
+        "infeasible", [KEPT["F5.status"][0]])
+
+    add("D03-F6", "Cast-iron rim (optional)",
+        {"inertiaKgM2": I1, "meanRadiusM": 0.45, "densityKgM3": 7200.0, "widthToThicknessRatio": 2.0,
+         "speedRadS": KEPT["F1.wmax"][0]},
+        {"massKg": fx("F6.m", "kg"), "sectionM2": fx("F6.A", "m2"), "thicknessM": fx("F6.t", "m"),
+         "widthM": fx("F6.t", "m", times=2.0), "rimSpeedMS": fx("F6.v", "m/s"),
+         "hoopStressPa": fx("F6.sig", "Pa"), "rimSpeedAt6MPaMS": fx("F6.v6", "m/s")})
+
+    add("D03-F7", "The size of the usual idealisation on the engine rig", params(rig, 0.05, mid(100.0)),
+        {"fluctuationOfEnergyJ": fx("F7.dE", "J"), "speedMinRadS": fx("F7.lo", "rad/s"),
+         "speedMaxRadS": fx("F7.hi", "rad/s"), "coefficientOfFluctuationOfSpeed": fx("F7.C"),
+         "referenceOnlyWorkPerTurnJ": fx("F7.W", "J"),
+         "referenceOnlyWithMovingMassMinRadS": fx("F7.lom", "rad/s", rtol=1e-8),
+         "referenceOnlyWithMovingMassMaxRadS": fx("F7.him", "rad/s", rtol=1e-8),
+         "referenceOnlyWithMovingMassCoefficient": fx("F7.Cm", rtol=1e-7),
+         "referenceOnlyUsualExcessShare": fx("F7.share", atol=1e-6, scale=1.0)})
+
+    add("D03-F7b", "The inertia D05 cites",
+        {"helper": "inertiaFor", "fluctuationOfEnergyJ": KEPT["F7b.dE"][0], "speedMidRadS": KEPT["F7b.w"][0],
+         "coefficient": 0.04},
+        {"inertiaKgM2": fx("F7b.I", "kg m2"), "speedMinRadS": fx("F7b.wmin", "rad/s"),
+         "speedMaxRadS": fx("F7b.wmax", "rad/s")})
+
+    add("D03-F8", "Size a flywheel on a straight-line curve",
+        {"energy": f3, "speed": mid(KEPT["F8.w"][0]), "allowedCoefficient": 0.03},
+        {"inertiaKgM2": fx("F8.I", "kg m2"), "speedMinRadS": fx("F8.wmin", "rad/s"),
+         "speedMaxRadS": fx("F8.wmax", "rad/s")})
+
+    e = speeds("F9")
+    e["coefficientOfFluctuationOfSpeed"] = fx("F9.C")
+    add("D03-F9", "Speeds with a changing load", params(f2, 6.0, mid(KEPT["F9.w"][0])), e)
+
+    add("D03-F10", "Exact and linearised", params(f13, 3.0, at(0.0, KEPT["F10.w"][0])),
+        {"speedMaxRadS": fx("F10.wmax", "rad/s"), "speedMinRadS": fx("F10.wmin", "rad/s"),
+         "speedLinearisedAtMaxRadS": fx("F10.lmax", "rad/s"),
+         "speedLinearisedAtMinRadS": fx("F10.lmin", "rad/s"), "linearisedErrorAtMaxShare": share("F10.err")})
+
+    add("D03-F11", "Cycle time and time mean", params(pre, 2.0, mid(KEPT["F11.w"][0])),
+        {"coefficientOfFluctuationOfSpeed": fx("F11.C"), "speedMinRadS": fx("F11.wmin", "rad/s"),
+         "speedMaxRadS": fx("F11.wmax", "rad/s"), "cycleTimeS": secs("F11.tc"),
+         "timeMeanSpeedRadS": fx("F11.tmean", "rad/s", rtol=1e-8),
+         "timeMeanLessMidpointShare": share("F11.share")})
+
+    add("D03-F12", "Stall with a changing load", params(f2, 6.0, at(KEPT["F12.th"][0], KEPT["F12.w"][0])),
+        {"smallestInertiaKgM2": fx("F12.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F12.held", "J"),
+         "stallAngleRad": stall("F12.stall")}, "event-limited", ["D03.stall"])
+
+    add("D03-F13", "Steel rim (optional)",
+        {"inertiaKgM2": 10.0, "meanRadiusM": 0.3, "densityKgM3": 7850.0, "widthToThicknessRatio": 2.0,
+         "speedRadS": KEPT["F13.w"][0]},
+        {"massKg": fx("F13.m", "kg"), "sectionM2": fx("F13.A", "m2"), "thicknessM": fx("F13.t", "m"),
+         "widthM": fx("F13.t", "m", times=2.0), "rimSpeedMS": fx("F13.v", "m/s"),
+         "hoopStressPa": fx("F13.sig", "Pa")})
+
+    add("D03-F14", "Coefficient from a flywheel", params(f2, 8.0, mid(KEPT["F14.w"][0])),
+        {"coefficientOfFluctuationOfSpeed": fx("F14.C"), "slipRevPerMinAsRadPerS": fx("F14.slip")})
+
+    add("D03-F15", "Above-and-below wording", {"energy": f3, "speed": mid(KEPT["F15.w"][0]),
+                                              "allowedCoefficient": 0.03},
+        {"inertiaKgM2": fx("F15.I", "kg m2"), "slipHalfSpreadInertiaKgM2": fx("F15.slip", "kg m2")})
+
+    e = speeds("F16")
+    e["coefficientOfFluctuationOfSpeed"] = fx("F16.C")
+    add("D03-F16", "Highest and lowest speeds", params(f13, 4.0, mid(KEPT["F16.w"][0])), e)
+
+    add("D03-F17", "Where the fastest and slowest points are (any flywheel)", params(f12, 20.0, mid(w300)),
+        {"speedMaxAngleRad": angle("F17.tmax"), "speedMinAngleRad": angle("F17.tmin"),
+         "largestNetTorqueAngleRad": fx("F17.torque", "rad", rtol=0.0, atol=1e-6, scale=1.0)})
+
+    add("D03-F18", "Exact and linearised, moderate change", params(f2, 2.0, at(0.0, 30.0)),
+        {"speedMaxRadS": fx("F18.wmax", "rad/s"), "speedMinRadS": fx("F18.wmin", "rad/s"),
+         "speedLinearisedAtMaxRadS": fx("F18.lmax", "rad/s"), "linearisedErrorAtMaxShare": share("F18.err")})
+
+    add("D03-F19", "Stall beyond one turn", params(f3, 10.0, at(KEPT["F19.th"][0], KEPT["F19.w"][0])),
+        {"smallestInertiaKgM2": fx("F19.Imin", "kg m2"), "flywheelEnergyAtReferenceJ": fx("F19.held", "J"),
+         "stallAngleRad": stall("F19.stall")}, "event-limited", ["D03.stall"])
+
+    add("D03-F20", "The lightest flywheel that can run", params(pre, 20.0, mid(KEPT["F20.w"][0])),
+        {"smallestInertiaKgM2": fx("F20.Ilim", "kg m2"), "slipCoefficientOneKgM2": fx("F20.slip", "kg m2")})
+
+    e = {"breakpointsRad": fx("F21.breakpoints", "rad", atol=1e-9)}
+    for tag in ("sized", "light"):
+        k = "F21." + tag
+        e[tag] = {"inertiaKgM2": fx(k + ".I", "kg m2"), "speedMinRadS": fx(k + ".wmin", "rad/s"),
+                  "speedMaxRadS": fx(k + ".wmax", "rad/s"), "cycleTimeS": secs(k + ".tc"),
+                  "timeMeanSpeedRadS": fx(k + ".tmean", "rad/s", rtol=1e-8)}
+    add("D03-F21", "Cycle time on a straight-line curve",
+        {"energy": f3, "speed": mid(240 * RPM), "allowedCoefficients": {"sized": 0.03, "light": 0.4}}, e)
+
+    add("D03-F22", "A press stroke with jumps",
+        {"energy": press, "speed": mid(270 * RPM), "allowedCoefficient": 0.1,
+         "punchEndAngleRad": on,
+         "second": {"inertiaKgM2": KEPT["F22.Is"][0], "speed": at(0.0, 270 * RPM), "status": "event-limited",
+                    "codes": ["D03.stall"]}},
+        {"fluctuationOfEnergyJ": fx("F22.dE", "J"), "inertiaKgM2": fx("F22.I", "kg m2"),
+         "speedMinRadS": fx("F22.wmin", "rad/s"), "speedMaxRadS": fx("F22.wmax", "rad/s"),
+         "cycleTimeS": secs("F22.tc"), "timeFromRefAtPunchEndS": secs("F22.punch"),
+         "second": {"inertiaKgM2": fx("F22.Is", "kg m2"), "smallestInertiaKgM2": fx("F22.Imin", "kg m2"),
+                    "stallAngleRad": stall("F22.stall"), "timeToStallS": secs("F22.stallTime", 1e-7)}})
+
+    cases = []
+    for tag, I, speed in (("F2a", I1, mid(w300)), ("F2b", I2b, mid(w300))):
+        cases.append({"inputs": params(pre, I, speed), "speedAtZeroRadS": fx(f"F23.{tag}.w0", "rad/s"),
+                      "queries": [{"thetaRad": d * DEG, "timeFromRefS": secs(f"F23.{tag}.{d}")}
+                                  for d in (90, 180, 360)]})
+    cases.append({"inputs": params(pre, I2b, at(0.0, w300)),
+                  "queries": [{"thetaRad": math.pi, "timeFromRefS": secs("F23.F3.180")}]})
+    cases.append({"inputs": params(pre, I4, at(tH, w60)), "status": "event-limited", "codes": ["D03.stall"],
+                  "queries": [{"thetaRad": 120 * DEG, "timeFromRefS": secs("F23.F4.120")}]})
+    cases.append({"inputs": params(pre, 12.0, at(tH, w90)),
+                  "queries": [{"thetaRad": 0.0, "timeFromRefS": secs("F23.wrap")}]})
+    add("D03-F23", "Time from the reference angle", {"query": "d03Query"}, {"cases": cases})
+
+    add("D03-F24", "speedAfter",
+        {"helper": "speedAfter", "inertiaKgM2": 30.0, "speedBeforeRadS": 320 * RPM},
+        {"speedBeforeRadS": fx("F24.w1", "rad/s"), "energyHeldJ": fx("F24.held", "J"),
+         "calls": [
+             {"speedBeforeRadS": 320 * RPM, "energyGivenJ": 6240.0, "speedRadS": fx("F24.w2", "rad/s")},
+             {"speedBeforeRadS": KEPT["F24.w2"][0], "energyGivenJ": -6240.0, "speedRadS": fx("F24.w3", "rad/s")},
+             {"speedBeforeRadS": 320 * RPM, "energyGivenJ": 17000.0, "status": "event-limited",
+              "codes": [KEPT["F24.over"][0]], "line": f"d03:L{KEPT['F24.over'][1]}"},
+             {"speedBeforeRadS": 320 * RPM, "energyGivenJ": KEPT["F24.held"][0], "status": "event-limited",
+              "codes": [KEPT["F24.all"][0]], "line": f"d03:L{KEPT['F24.all'][1]}"}]})
+
+    add("D03-F25", "Exactly at the limit", params(pre, KEPT["F25.I"][0], at(tH, w60)),
+        {"stallAngleRad": stall("F25.stall"),
+         "timeFromRefAtStall": {"status": "singular", "line": f"d03:L{KEPT['F25.stall'][1] + 3}"}},
+        "event-limited", ["D03.stall"])
+
+    add("D03-F26", "Time mean above the midpoint", params(f26, KEPT["F26.I"][0], mid(w300)),
+        {"fluctuationOfEnergyJ": fx("F26.dE", "J"), "inertiaKgM2": fx("F26.I", "kg m2"),
+         "speedMinRadS": fx("F26.wmin", "rad/s"), "speedMaxRadS": fx("F26.wmax", "rad/s"),
+         "cycleTimeS": secs("F26.tc"), "timeMeanSpeedRadS": fx("F26.tmean", "rad/s", rtol=1e-8),
+         "timeMeanLessMidpointShare": share("F26.share")})
+
+    refused = ({"inertiaKgM2": 0.0}, {"speedRadS": 0.0}, {"helper": "inertiaFor", "coefficient": 2.0},
+               {"angleRad": span, "cycleSpanRad": span})
+    for n, inputs in enumerate(refused, 1):
+        codes, ln = KEPT[f"F27-{n}"]
+        add(f"D03-F27-{n}", "Refused input", inputs, {"line": f"d03:L{ln}"}, "invalid-input", codes)
+
+    return {"topic": "D03", "title": "Flywheel sizing and speed", "ssotRevision": "0.3",
+            "status": "draft: Phase B, written on the owner's instruction of 24 December 2026; not a scope review, "
+                      "source check or faculty approval",
+            "generatedBy": "reference/d03_reference.py --fixtures (pure data; do not edit by hand)",
+            "lineSource": "reference/d03_reference_output.txt; 'd03:Ln' is line n, the line that prints the value",
+            "convention": "D-xy-ccw-v1; SI; angles in rad; shares and coefficients as fractions",
+            "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale (lists value "
+                             "by value). Statuses and codes are exact. A line may print degrees or rev/min where "
+                             "the data is in rad or rad/s",
+            "fixtures": out}
+
+
 if __name__ == "__main__":
     main()
     text = "\n".join(OUT) + "\n"
@@ -1471,6 +1767,10 @@ if __name__ == "__main__":
             ok = fh.read() == text
         print("output file identical" if ok else "output file DIFFERS")
         sys.exit(0 if ok and not FAILS else 1)
+    if "--fixtures" in sys.argv and not FAILS:
+        os.makedirs(os.path.dirname(FIXFILE), exist_ok=True)
+        with open(FIXFILE, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(fixtures(), indent=2, ensure_ascii=False) + "\n")
     sys.stdout.write(text)
     if "--write" in sys.argv:
         with open(OUTFILE, "w", encoding="utf-8", newline="\n") as fh:
