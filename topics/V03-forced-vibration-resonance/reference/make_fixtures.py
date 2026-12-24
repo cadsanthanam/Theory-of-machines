@@ -29,7 +29,7 @@ RTOL = 1e-9
 run = subprocess.run([sys.executable, "-B", SCRIPT], capture_output=True, cwd=HERE)
 committed = open(OUTPUT, "rb").read().replace(b"\r\n", b"\n")
 if run.returncode != 0 or run.stdout.replace(b"\r\n", b"\n") != committed:
-    sys.exit("v02_reference.py does not reproduce v02_reference_output.txt; fixtures not written")
+    sys.exit("v03_reference.py does not reproduce v03_reference_output.txt; fixtures not written")
 LINES = committed.decode("ascii").split("\n")
 
 
@@ -59,7 +59,7 @@ def case(fid, purpose, inputs, rows=(), queries=None, state=None, model="v03-ste
     for name, unit, x, line, scale in rows:
         s = abs(x) if scale == "self" else SCALES[scale] if isinstance(scale, str) else float(scale)
         expected.append({"quantity": name, "unit": unit, "value": x, "rtol": RTOL, "atol": 1e-9 * s if s else 1e-15,
-                         "atolScale": scale if scale != "self" else name, "source": "v02:L%d" % line})
+                         "atolScale": scale if scale != "self" else name, "source": "v03:L%d" % line})
     rec = {"id": fid, "purpose": purpose, "model": model, "inputsSI": inputs}
     if queries is not None:
         rec["queriesSI"] = queries
@@ -70,12 +70,6 @@ def case(fid, purpose, inputs, rows=(), queries=None, state=None, model="v03-ste
     if note:
         rec["note"] = note
     return rec
-
-
-def rig(c, x0=0.02, v0=0.0, m=2.5, k=1000.0, **extra):
-    d = {"massKg": m, "stiffnessNPerM": k, "dampingNsPerM": c, "x0M": x0, "v0MPerS": v0}
-    d.update(extra)
-    return d
 
 
 # natural scales: wn, Tn and X0 of the preset rig (SSOT 5.1 header), 1 for ratios, 180 deg for lags

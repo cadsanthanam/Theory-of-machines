@@ -26,7 +26,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L168"
+     "source": "v03:L168"
     },
     {
      "quantity": "lagRad",
@@ -35,7 +35,7 @@
      "rtol": 1e-09,
      "atol": 3.141592653589793e-09,
      "atolScale": 3.141592653589793,
-     "source": "v02:L168"
+     "source": "v03:L168"
     }
    ]
   },
@@ -71,7 +71,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L6"
+     "source": "v03:L6"
     },
     {
      "quantity": "steadyAmplitudeM@w=5",
@@ -80,7 +80,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L6"
+     "source": "v03:L6"
     },
     {
      "quantity": "lagDeg@w=5",
@@ -89,7 +89,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L6"
+     "source": "v03:L6"
     },
     {
      "quantity": "magnificationFactor@w=10",
@@ -98,7 +98,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L7"
+     "source": "v03:L7"
     },
     {
      "quantity": "steadyAmplitudeM@w=10",
@@ -107,7 +107,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L7"
+     "source": "v03:L7"
     },
     {
      "quantity": "lagDeg@w=10",
@@ -116,7 +116,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L7"
+     "source": "v03:L7"
     },
     {
      "quantity": "magnificationFactor@w=15",
@@ -125,7 +125,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L8"
+     "source": "v03:L8"
     },
     {
      "quantity": "steadyAmplitudeM@w=15",
@@ -134,7 +134,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L8"
+     "source": "v03:L8"
     },
     {
      "quantity": "lagDeg@w=15",
@@ -143,7 +143,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L8"
+     "source": "v03:L8"
     },
     {
      "quantity": "magnificationFactor@w=18",
@@ -152,7 +152,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L9"
+     "source": "v03:L9"
     },
     {
      "quantity": "steadyAmplitudeM@w=18",
@@ -161,7 +161,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L9"
+     "source": "v03:L9"
     },
     {
      "quantity": "lagDeg@w=18",
@@ -170,7 +170,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L9"
+     "source": "v03:L9"
     },
     {
      "quantity": "magnificationFactor@w=19",
@@ -179,7 +179,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L10"
+     "source": "v03:L10"
     },
     {
      "quantity": "steadyAmplitudeM@w=19",
@@ -188,7 +188,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L10"
+     "source": "v03:L10"
     },
     {
      "quantity": "lagDeg@w=19",
@@ -197,7 +197,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L10"
+     "source": "v03:L10"
     },
     {
      "quantity": "magnificationFactor@w=20",
@@ -206,7 +206,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L11"
+     "source": "v03:L11"
     },
     {
      "quantity": "steadyAmplitudeM@w=20",
@@ -215,7 +215,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L11"
+     "source": "v03:L11"
     },
     {
      "quantity": "lagDeg@w=20",
@@ -224,7 +224,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L11"
+     "source": "v03:L11"
     },
     {
      "quantity": "magnificationFactor@w=21",
@@ -233,7 +233,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L12"
+     "source": "v03:L12"
     },
     {
      "quantity": "steadyAmplitudeM@w=21",
@@ -242,7 +242,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L12"
+     "source": "v03:L12"
     },
     {
      "quantity": "lagDeg@w=21",
@@ -251,7 +251,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L12"
+     "source": "v03:L12"
     },
     {
      "quantity": "magnificationFactor@w=22",
@@ -260,7 +260,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L13"
+     "source": "v03:L13"
     },
     {
      "quantity": "steadyAmplitudeM@w=22",
@@ -269,7 +269,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L13"
+     "source": "v03:L13"
     },
     {
      "quantity": "lagDeg@w=22",
@@ -278,7 +278,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L13"
+     "source": "v03:L13"
     },
     {
      "quantity": "magnificationFactor@w=25",
@@ -287,7 +287,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L14"
+     "source": "v03:L14"
     },
     {
      "quantity": "steadyAmplitudeM@w=25",
@@ -296,7 +296,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L14"
+     "source": "v03:L14"
     },
     {
      "quantity": "lagDeg@w=25",
@@ -305,7 +305,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L14"
+     "source": "v03:L14"
     },
     {
      "quantity": "magnificationFactor@w=30",
@@ -314,7 +314,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L15"
+     "source": "v03:L15"
     },
     {
      "quantity": "steadyAmplitudeM@w=30",
@@ -323,7 +323,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L15"
+     "source": "v03:L15"
     },
     {
      "quantity": "lagDeg@w=30",
@@ -332,7 +332,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L15"
+     "source": "v03:L15"
     },
     {
      "quantity": "magnificationFactor@w=40",
@@ -341,7 +341,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L16"
+     "source": "v03:L16"
     },
     {
      "quantity": "steadyAmplitudeM@w=40",
@@ -350,7 +350,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L16"
+     "source": "v03:L16"
     },
     {
      "quantity": "lagDeg@w=40",
@@ -359,7 +359,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L16"
+     "source": "v03:L16"
     },
     {
      "quantity": "magnificationFactor@w=60",
@@ -368,7 +368,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L17"
+     "source": "v03:L17"
     },
     {
      "quantity": "steadyAmplitudeM@w=60",
@@ -377,7 +377,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L17"
+     "source": "v03:L17"
     },
     {
      "quantity": "lagDeg@w=60",
@@ -386,7 +386,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L17"
+     "source": "v03:L17"
     }
    ]
   },
@@ -413,7 +413,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L18"
+     "source": "v03:L18"
     },
     {
      "quantity": "steadyAmplitudeM@limit r->0",
@@ -422,7 +422,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L18"
+     "source": "v03:L18"
     },
     {
      "quantity": "magnificationFactor@r=5",
@@ -431,7 +431,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L19"
+     "source": "v03:L19"
     },
     {
      "quantity": "lagDeg@r=5",
@@ -440,7 +440,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L19"
+     "source": "v03:L19"
     },
     {
      "quantity": "magnificationFactor@r=10",
@@ -449,7 +449,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L20"
+     "source": "v03:L20"
     },
     {
      "quantity": "lagDeg@r=10",
@@ -458,7 +458,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L20"
+     "source": "v03:L20"
     }
    ]
   },
@@ -485,7 +485,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L23"
+     "source": "v03:L23"
     },
     {
      "quantity": "peakMagnification(z=0.05)",
@@ -494,7 +494,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L23"
+     "source": "v03:L23"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.05)",
@@ -503,7 +503,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L23"
+     "source": "v03:L23"
     },
     {
      "quantity": "peakRatio(z=0.10)",
@@ -512,7 +512,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L24"
+     "source": "v03:L24"
     },
     {
      "quantity": "peakMagnification(z=0.10)",
@@ -521,7 +521,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L24"
+     "source": "v03:L24"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.10)",
@@ -530,7 +530,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L24"
+     "source": "v03:L24"
     },
     {
      "quantity": "peakRatio(z=0.15)",
@@ -539,7 +539,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L25"
+     "source": "v03:L25"
     },
     {
      "quantity": "peakMagnification(z=0.15)",
@@ -548,7 +548,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L25"
+     "source": "v03:L25"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.15)",
@@ -557,7 +557,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L25"
+     "source": "v03:L25"
     },
     {
      "quantity": "peakRatio(z=0.20)",
@@ -566,7 +566,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L26"
+     "source": "v03:L26"
     },
     {
      "quantity": "peakMagnification(z=0.20)",
@@ -575,7 +575,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L26"
+     "source": "v03:L26"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.20)",
@@ -584,7 +584,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L26"
+     "source": "v03:L26"
     },
     {
      "quantity": "peakRatio(z=0.30)",
@@ -593,7 +593,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L27"
+     "source": "v03:L27"
     },
     {
      "quantity": "peakMagnification(z=0.30)",
@@ -602,7 +602,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L27"
+     "source": "v03:L27"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.30)",
@@ -611,7 +611,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L27"
+     "source": "v03:L27"
     },
     {
      "quantity": "peakRatio(z=0.50)",
@@ -620,7 +620,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L28"
+     "source": "v03:L28"
     },
     {
      "quantity": "peakMagnification(z=0.50)",
@@ -629,7 +629,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L28"
+     "source": "v03:L28"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.50)",
@@ -638,7 +638,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L28"
+     "source": "v03:L28"
     },
     {
      "quantity": "peakRatio(z=0.70)",
@@ -647,7 +647,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L29"
+     "source": "v03:L29"
     },
     {
      "quantity": "peakMagnification(z=0.70)",
@@ -656,7 +656,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L29"
+     "source": "v03:L29"
     },
     {
      "quantity": "shortFormErrorPercent(z=0.70)",
@@ -665,7 +665,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L29"
+     "source": "v03:L29"
     }
    ]
   },
@@ -687,7 +687,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L31"
+     "source": "v03:L31"
     },
     {
      "quantity": "magnificationFactor(z=0.75,r=0.5)",
@@ -696,7 +696,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L31"
+     "source": "v03:L31"
     },
     {
      "quantity": "magnificationFactor(z=0.75,r=1)",
@@ -705,7 +705,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L31"
+     "source": "v03:L31"
     },
     {
      "quantity": "magnificationFactor(z=0.8,r=0)",
@@ -714,7 +714,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L32"
+     "source": "v03:L32"
     },
     {
      "quantity": "magnificationFactor(z=0.8,r=0.5)",
@@ -723,7 +723,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L32"
+     "source": "v03:L32"
     },
     {
      "quantity": "magnificationFactor(z=0.8,r=1)",
@@ -732,7 +732,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L32"
+     "source": "v03:L32"
     },
     {
      "quantity": "magnificationFactor(z=0.8,r=2)",
@@ -741,7 +741,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L32"
+     "source": "v03:L32"
     }
    ],
    "expectedState": {
@@ -763,7 +763,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L33"
+     "source": "v03:L33"
     },
     {
      "quantity": "halfPowerRatio2",
@@ -772,7 +772,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L33"
+     "source": "v03:L33"
     },
     {
      "quantity": "halfPowerShortForm",
@@ -781,7 +781,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L33"
+     "source": "v03:L33"
     },
     {
      "quantity": "halfPowerShortFormErrorPercent",
@@ -790,7 +790,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L33"
+     "source": "v03:L33"
     }
    ]
   },
@@ -812,7 +812,7 @@
      "rtol": 1e-09,
      "atol": 2e-08,
      "atolScale": 20.0,
-     "source": "v02:L34"
+     "source": "v03:L34"
     },
     {
      "quantity": "peakAmplitudeM",
@@ -821,7 +821,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L34"
+     "source": "v03:L34"
     },
     {
      "quantity": "dampedFrequencyRadPerS",
@@ -830,7 +830,7 @@
      "rtol": 1e-09,
      "atol": 2e-08,
      "atolScale": 20.0,
-     "source": "v02:L34"
+     "source": "v03:L34"
     },
     {
      "quantity": "steadyAmplitudeM@wd",
@@ -839,7 +839,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L34"
+     "source": "v03:L34"
     },
     {
      "quantity": "steadyAmplitudeM@wn",
@@ -848,7 +848,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L34"
+     "source": "v03:L34"
     }
    ]
   },
@@ -870,7 +870,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L35"
+     "source": "v03:L35"
     },
     {
      "quantity": "peakFrequencyRadPerS",
@@ -879,7 +879,7 @@
      "rtol": 1e-09,
      "atol": 2e-08,
      "atolScale": 20.0,
-     "source": "v02:L35"
+     "source": "v03:L35"
     }
    ]
   },
@@ -912,7 +912,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L51"
+     "source": "v03:L51"
     },
     {
      "quantity": "startShareLeft@t=0.1",
@@ -921,7 +921,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L51"
+     "source": "v03:L51"
     },
     {
      "quantity": "displacement@t=0.25",
@@ -930,7 +930,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L52"
+     "source": "v03:L52"
     },
     {
      "quantity": "startShareLeft@t=0.25",
@@ -939,7 +939,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L52"
+     "source": "v03:L52"
     },
     {
      "quantity": "displacement@t=0.5",
@@ -948,7 +948,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L53"
+     "source": "v03:L53"
     },
     {
      "quantity": "startShareLeft@t=0.5",
@@ -957,7 +957,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L53"
+     "source": "v03:L53"
     },
     {
      "quantity": "displacement@t=1.0",
@@ -966,7 +966,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L54"
+     "source": "v03:L54"
     },
     {
      "quantity": "startShareLeft@t=1.0",
@@ -975,7 +975,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L54"
+     "source": "v03:L54"
     },
     {
      "quantity": "displacement@t=2.0",
@@ -984,7 +984,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L55"
+     "source": "v03:L55"
     },
     {
      "quantity": "startShareLeft@t=2.0",
@@ -993,7 +993,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L55"
+     "source": "v03:L55"
     },
     {
      "quantity": "displacement@t=3.0",
@@ -1002,7 +1002,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L56"
+     "source": "v03:L56"
     },
     {
      "quantity": "startShareLeft@t=3.0",
@@ -1011,7 +1011,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L56"
+     "source": "v03:L56"
     }
    ]
   },
@@ -1036,7 +1036,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L349"
+     "source": "v03:L349"
     },
     {
      "quantity": "startDiedAwayShortFormS",
@@ -1045,7 +1045,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L349"
+     "source": "v03:L349"
     },
     {
      "quantity": "firstReach95S",
@@ -1054,7 +1054,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L349"
+     "source": "v03:L349"
     },
     {
      "quantity": "freePartStartDisplacementM",
@@ -1063,7 +1063,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L151"
+     "source": "v03:L151"
     },
     {
      "quantity": "freePartStartVelocityMPerS",
@@ -1072,7 +1072,7 @@
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
-     "source": "v02:L151"
+     "source": "v03:L151"
     }
    ]
   },
@@ -1103,7 +1103,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L61"
+     "source": "v03:L61"
     },
     {
      "quantity": "displacement@t=1.0",
@@ -1112,7 +1112,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L62"
+     "source": "v03:L62"
     },
     {
      "quantity": "displacement@t=2.0",
@@ -1121,7 +1121,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L63"
+     "source": "v03:L63"
     },
     {
      "quantity": "displacement@t=3.0",
@@ -1130,7 +1130,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L64"
+     "source": "v03:L64"
     },
     {
      "quantity": "growthPerSecondM",
@@ -1139,7 +1139,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000003e-10,
      "atolScale": 0.2,
-     "source": "v02:L65"
+     "source": "v03:L65"
     }
    ],
    "expectedState": {
@@ -1179,7 +1179,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L66"
+     "source": "v03:L66"
     },
     {
      "quantity": "firstReachLevelS",
@@ -1188,7 +1188,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L67"
+     "source": "v03:L67"
     }
    ],
    "expectedState": {
@@ -1228,7 +1228,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L72"
+     "source": "v03:L72"
     },
     {
      "quantity": "beatPeriodS",
@@ -1237,7 +1237,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L72"
+     "source": "v03:L72"
     },
     {
      "quantity": "beatLargestM",
@@ -1246,7 +1246,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L72"
+     "source": "v03:L72"
     },
     {
      "quantity": "displacement@t=0.5",
@@ -1255,7 +1255,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L68"
+     "source": "v03:L68"
     },
     {
      "quantity": "displacement@t=1",
@@ -1264,7 +1264,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L69"
+     "source": "v03:L69"
     },
     {
      "quantity": "displacement@t=pi/2",
@@ -1273,7 +1273,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L70"
+     "source": "v03:L70"
     },
     {
      "quantity": "displacement@t=2",
@@ -1282,7 +1282,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L71"
+     "source": "v03:L71"
     }
    ],
    "expectedState": {
@@ -1311,7 +1311,7 @@
      "rtol": 1e-06,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L369"
+     "source": "v03:L369"
     },
     {
      "quantity": "magnificationFactor@r=1+1e-9",
@@ -1320,7 +1320,7 @@
      "rtol": 1e-06,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L370"
+     "source": "v03:L370"
     }
    ],
    "expectedState": {
@@ -1354,7 +1354,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L162"
+     "source": "v03:L162"
     },
     {
      "quantity": "magnificationFactor(z=1e-6)",
@@ -1363,7 +1363,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L163"
+     "source": "v03:L163"
     }
    ],
    "expectedState": {
@@ -1396,7 +1396,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L157"
+     "source": "v03:L157"
     },
     {
      "quantity": "steadyAmplitudeM@c=0,w=19.9",
@@ -1405,7 +1405,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L158"
+     "source": "v03:L158"
     }
    ],
    "expectedState": {
@@ -1442,7 +1442,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L40"
+     "source": "v03:L40"
     },
     {
      "quantity": "steadyAmplitudeM@w=19",
@@ -1451,7 +1451,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L41"
+     "source": "v03:L41"
     },
     {
      "quantity": "steadyAmplitudeM@w=20",
@@ -1460,7 +1460,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L42"
+     "source": "v03:L42"
     },
     {
      "quantity": "steadyAmplitudeM@w=21",
@@ -1469,7 +1469,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L43"
+     "source": "v03:L43"
     },
     {
      "quantity": "steadyAmplitudeM@w=22",
@@ -1478,7 +1478,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L44"
+     "source": "v03:L44"
     },
     {
      "quantity": "largestOnGridM",
@@ -1487,7 +1487,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L45"
+     "source": "v03:L45"
     }
    ],
    "expectedState": {
@@ -1517,7 +1517,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L46"
+     "source": "v03:L46"
     },
     {
      "quantity": "largestChordError(z=0.05)",
@@ -1526,7 +1526,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L47"
+     "source": "v03:L47"
     }
    ],
    "expectedState": {
@@ -1548,7 +1548,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L36"
+     "source": "v03:L36"
     }
    ]
   },
@@ -1571,7 +1571,7 @@
      "rtol": 1e-09,
      "atol": 1.2500000000000002e-11,
      "atolScale": 0.0125,
-     "source": "v02:L81"
+     "source": "v03:L81"
     },
     {
      "quantity": "magnificationFactor",
@@ -1580,7 +1580,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L82"
+     "source": "v03:L82"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -1589,7 +1589,7 @@
      "rtol": 1e-09,
      "atol": 1.2500000000000002e-11,
      "atolScale": 0.0125,
-     "source": "v02:L82"
+     "source": "v03:L82"
     },
     {
      "quantity": "lagDeg",
@@ -1598,7 +1598,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L82"
+     "source": "v03:L82"
     },
     {
      "quantity": "lagRad",
@@ -1607,7 +1607,7 @@
      "rtol": 1e-09,
      "atol": 3.141592653589793e-09,
      "atolScale": 3.141592653589793,
-     "source": "v02:L82"
+     "source": "v03:L82"
     }
    ]
   },
@@ -1629,7 +1629,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L86"
+     "source": "v03:L86"
     },
     {
      "quantity": "steadyAmplitudeM@wn",
@@ -1638,7 +1638,7 @@
      "rtol": 1e-09,
      "atol": 1.2500000000000002e-11,
      "atolScale": 0.0125,
-     "source": "v02:L86"
+     "source": "v03:L86"
     },
     {
      "quantity": "lagDeg@wn",
@@ -1647,7 +1647,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L86"
+     "source": "v03:L86"
     },
     {
      "quantity": "peakRatio",
@@ -1656,7 +1656,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L90"
+     "source": "v03:L90"
     },
     {
      "quantity": "peakFrequencyRadPerS",
@@ -1665,7 +1665,7 @@
      "rtol": 1e-09,
      "atol": 2e-08,
      "atolScale": 20.0,
-     "source": "v02:L90"
+     "source": "v03:L90"
     },
     {
      "quantity": "peakFrequencyHz",
@@ -1674,7 +1674,7 @@
      "rtol": 1e-09,
      "atol": 3.0000000000000004e-09,
      "atolScale": 3.0,
-     "source": "v02:L90"
+     "source": "v03:L90"
     },
     {
      "quantity": "magnificationFactor@peak",
@@ -1683,7 +1683,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L89"
+     "source": "v03:L89"
     },
     {
      "quantity": "steadyAmplitudeM@peak",
@@ -1692,7 +1692,7 @@
      "rtol": 1e-09,
      "atol": 1.2500000000000002e-11,
      "atolScale": 0.0125,
-     "source": "v02:L89"
+     "source": "v03:L89"
     },
     {
      "quantity": "lagDeg@peak",
@@ -1701,7 +1701,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L89"
+     "source": "v03:L89"
     }
    ]
   },
@@ -1725,7 +1725,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L91"
+     "source": "v03:L91"
     },
     {
      "quantity": "criticalDampingNsPerM",
@@ -1734,7 +1734,7 @@
      "rtol": 1e-09,
      "atol": 4.800000000000001e-07,
      "atolScale": 480.0,
-     "source": "v02:L91"
+     "source": "v03:L91"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -1743,7 +1743,7 @@
      "rtol": 1e-09,
      "atol": 3e-11,
      "atolScale": 0.03,
-     "source": "v02:L92"
+     "source": "v03:L92"
     },
     {
      "quantity": "lagDeg",
@@ -1752,7 +1752,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L92"
+     "source": "v03:L92"
     }
    ]
   },
@@ -1780,7 +1780,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L95"
+     "source": "v03:L95"
     },
     {
      "quantity": "displacement@t=0.5",
@@ -1789,7 +1789,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L96"
+     "source": "v03:L96"
     },
     {
      "quantity": "startDiedAwayTimeS",
@@ -1798,7 +1798,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L352"
+     "source": "v03:L352"
     },
     {
      "quantity": "startDiedAwayShortFormS",
@@ -1807,7 +1807,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L352"
+     "source": "v03:L352"
     },
     {
      "quantity": "firstReach95S",
@@ -1816,7 +1816,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L352"
+     "source": "v03:L352"
     },
     {
      "quantity": "startShareLeft@t=0.5",
@@ -1825,7 +1825,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L96"
+     "source": "v03:L96"
     }
    ]
   },
@@ -1856,7 +1856,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000002e-10,
      "atolScale": 0.1,
-     "source": "v02:L97"
+     "source": "v03:L97"
     },
     {
      "quantity": "displacement@t=1,w=20",
@@ -1865,7 +1865,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L97"
+     "source": "v03:L97"
     },
     {
      "quantity": "steadyAmplitudeM@w=18",
@@ -1874,7 +1874,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L98"
+     "source": "v03:L98"
     },
     {
      "quantity": "beatPeriodS@w=18",
@@ -1883,7 +1883,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L98"
+     "source": "v03:L98"
     },
     {
      "quantity": "beatLargestM@w=18",
@@ -1892,7 +1892,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L98"
+     "source": "v03:L98"
     }
    ]
   },
@@ -1915,7 +1915,7 @@
      "rtol": 1e-09,
      "atol": 3.0000000000000004e-08,
      "atolScale": 30.0,
-     "source": "v02:L100"
+     "source": "v03:L100"
     },
     {
      "quantity": "frequencyRatio",
@@ -1924,7 +1924,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L101"
+     "source": "v03:L101"
     },
     {
      "quantity": "magnificationFactor",
@@ -1933,7 +1933,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L102"
+     "source": "v03:L102"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -1942,7 +1942,7 @@
      "rtol": 1e-09,
      "atol": 5.0000000000000005e-12,
      "atolScale": 0.005,
-     "source": "v02:L102"
+     "source": "v03:L102"
     },
     {
      "quantity": "lagDeg",
@@ -1951,7 +1951,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L102"
+     "source": "v03:L102"
     }
    ]
   },
@@ -1973,7 +1973,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L105"
+     "source": "v03:L105"
     },
     {
      "quantity": "peakFrequencyRadPerS",
@@ -1982,7 +1982,7 @@
      "rtol": 1e-09,
      "atol": 4e-08,
      "atolScale": 40.0,
-     "source": "v02:L105"
+     "source": "v03:L105"
     },
     {
      "quantity": "peakMagnification",
@@ -1991,7 +1991,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L105"
+     "source": "v03:L105"
     },
     {
      "quantity": "peakAmplitudeM",
@@ -2000,7 +2000,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L105"
+     "source": "v03:L105"
     },
     {
      "quantity": "steadyAmplitudeM@wn",
@@ -2009,7 +2009,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L105"
+     "source": "v03:L105"
     },
     {
      "quantity": "dampedFrequencyRadPerS",
@@ -2018,7 +2018,7 @@
      "rtol": 1e-09,
      "atol": 4e-08,
      "atolScale": 40.0,
-     "source": "v02:L105"
+     "source": "v03:L105"
     }
    ]
   },
@@ -2042,7 +2042,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L106"
+     "source": "v03:L106"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -2051,7 +2051,7 @@
      "rtol": 1e-09,
      "atol": 5.0000000000000005e-12,
      "atolScale": 0.005,
-     "source": "v02:L106"
+     "source": "v03:L106"
     },
     {
      "quantity": "lagDeg",
@@ -2060,7 +2060,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L106"
+     "source": "v03:L106"
     }
    ]
   },
@@ -2085,7 +2085,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L353"
+     "source": "v03:L353"
     },
     {
      "quantity": "startDiedAwayShortFormS",
@@ -2094,7 +2094,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L353"
+     "source": "v03:L353"
     },
     {
      "quantity": "firstReach95S",
@@ -2103,7 +2103,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L353"
+     "source": "v03:L353"
     }
    ]
   },
@@ -2134,7 +2134,7 @@
      "rtol": 1e-09,
      "atol": 1.5e-10,
      "atolScale": 0.15,
-     "source": "v02:L108"
+     "source": "v03:L108"
     },
     {
      "quantity": "displacement@t=0.5,w=30",
@@ -2143,7 +2143,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L108"
+     "source": "v03:L108"
     },
     {
      "quantity": "steadyAmplitudeM@w=27",
@@ -2152,7 +2152,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L108"
+     "source": "v03:L108"
     },
     {
      "quantity": "beatPeriodS@w=27",
@@ -2161,7 +2161,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L108"
+     "source": "v03:L108"
     },
     {
      "quantity": "beatLargestM@w=27",
@@ -2170,7 +2170,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L108"
+     "source": "v03:L108"
     }
    ]
   },
@@ -2193,7 +2193,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L114"
+     "source": "v03:L114"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -2202,7 +2202,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L114"
+     "source": "v03:L114"
     },
     {
      "quantity": "lagDeg",
@@ -2211,7 +2211,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L114"
+     "source": "v03:L114"
     },
     {
      "quantity": "slipNoDampingAmplitudeM",
@@ -2220,7 +2220,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-11,
      "atolScale": 0.01,
-     "source": "v02:L115"
+     "source": "v03:L115"
     }
    ]
   },
@@ -2243,7 +2243,7 @@
      "rtol": 1e-09,
      "atol": 4e-08,
      "atolScale": 40.0,
-     "source": "v02:L116"
+     "source": "v03:L116"
     },
     {
      "quantity": "magnificationFactor",
@@ -2252,7 +2252,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L118"
+     "source": "v03:L118"
     },
     {
      "quantity": "steadyAmplitudeM",
@@ -2261,7 +2261,7 @@
      "rtol": 1e-09,
      "atol": 1.5e-11,
      "atolScale": 0.015,
-     "source": "v02:L118"
+     "source": "v03:L118"
     },
     {
      "quantity": "lagDeg",
@@ -2270,7 +2270,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L118"
+     "source": "v03:L118"
     },
     {
      "quantity": "slipHzAsRadPerSAmplitudeM",
@@ -2279,7 +2279,7 @@
      "rtol": 1e-09,
      "atol": 1.5e-11,
      "atolScale": 0.015,
-     "source": "v02:L119"
+     "source": "v03:L119"
     },
     {
      "quantity": "slipNoQuadrantLagDeg",
@@ -2288,7 +2288,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L120"
+     "source": "v03:L120"
     }
    ]
   },
@@ -2312,7 +2312,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L122"
+     "source": "v03:L122"
     },
     {
      "quantity": "lagDeg@r=0.25",
@@ -2321,7 +2321,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L122"
+     "source": "v03:L122"
     },
     {
      "quantity": "magnificationFactor@r=1",
@@ -2330,7 +2330,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L123"
+     "source": "v03:L123"
     },
     {
      "quantity": "lagDeg@r=1",
@@ -2339,7 +2339,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L123"
+     "source": "v03:L123"
     },
     {
      "quantity": "magnificationFactor@r=3",
@@ -2348,7 +2348,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L124"
+     "source": "v03:L124"
     },
     {
      "quantity": "lagDeg@r=3",
@@ -2357,7 +2357,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L124"
+     "source": "v03:L124"
     }
    ]
   },
@@ -2381,7 +2381,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L126"
+     "source": "v03:L126"
     },
     {
      "quantity": "lagDeg@r=0.5",
@@ -2390,7 +2390,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L126"
+     "source": "v03:L126"
     },
     {
      "quantity": "magnificationFactor@r=1",
@@ -2399,7 +2399,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L127"
+     "source": "v03:L127"
     },
     {
      "quantity": "lagDeg@r=1",
@@ -2408,7 +2408,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L127"
+     "source": "v03:L127"
     },
     {
      "quantity": "magnificationFactor@r=2",
@@ -2417,7 +2417,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L128"
+     "source": "v03:L128"
     },
     {
      "quantity": "lagDeg@r=2",
@@ -2426,7 +2426,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L128"
+     "source": "v03:L128"
     }
    ]
   },
@@ -2448,7 +2448,7 @@
      "rtol": 1e-09,
      "atol": 4e-08,
      "atolScale": 40.0,
-     "source": "v02:L129"
+     "source": "v03:L129"
     },
     {
      "quantity": "peakAmplitudeM",
@@ -2457,7 +2457,7 @@
      "rtol": 1e-09,
      "atol": 5.0000000000000005e-12,
      "atolScale": 0.005,
-     "source": "v02:L129"
+     "source": "v03:L129"
     },
     {
      "quantity": "steadyAmplitudeM@wn",
@@ -2466,7 +2466,7 @@
      "rtol": 1e-09,
      "atol": 5.0000000000000005e-12,
      "atolScale": 0.005,
-     "source": "v02:L129"
+     "source": "v03:L129"
     },
     {
      "quantity": "dampedFrequencyRadPerS",
@@ -2475,7 +2475,7 @@
      "rtol": 1e-09,
      "atol": 4e-08,
      "atolScale": 40.0,
-     "source": "v02:L129"
+     "source": "v03:L129"
     },
     {
      "quantity": "steadyAmplitudeM@wd",
@@ -2484,7 +2484,7 @@
      "rtol": 1e-09,
      "atol": 5.0000000000000005e-12,
      "atolScale": 0.005,
-     "source": "v02:L129"
+     "source": "v03:L129"
     }
    ]
   },
@@ -2503,7 +2503,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L131"
+     "source": "v03:L131"
     },
     {
      "quantity": "magnificationFactor@r=0.5",
@@ -2512,7 +2512,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L131"
+     "source": "v03:L131"
     },
     {
      "quantity": "magnificationFactor@r=1",
@@ -2521,7 +2521,7 @@
      "rtol": 1e-09,
      "atol": 1e-09,
      "atolScale": 1.0,
-     "source": "v02:L131"
+     "source": "v03:L131"
     }
    ],
    "expectedState": {
@@ -2550,7 +2550,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L354"
+     "source": "v03:L354"
     },
     {
      "quantity": "startDiedAwayShortFormS",
@@ -2559,7 +2559,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L354"
+     "source": "v03:L354"
     },
     {
      "quantity": "firstReach95S",
@@ -2568,7 +2568,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L354"
+     "source": "v03:L354"
     },
     {
      "quantity": "estimateAcceptedFromS",
@@ -2577,7 +2577,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L366"
+     "source": "v03:L366"
     },
     {
      "quantity": "estimateAcceptedToS",
@@ -2586,7 +2586,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L366"
+     "source": "v03:L366"
     }
    ]
   },
@@ -2617,7 +2617,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L137"
+     "source": "v03:L137"
     },
     {
      "quantity": "lagDeg",
@@ -2626,7 +2626,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L137"
+     "source": "v03:L137"
     },
     {
      "quantity": "displacement@t=2,x0=0",
@@ -2635,7 +2635,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L138"
+     "source": "v03:L138"
     },
     {
      "quantity": "displacement@t=2,x0=0.03",
@@ -2644,7 +2644,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L139"
+     "source": "v03:L139"
     },
     {
      "quantity": "steadyPart@t=2",
@@ -2653,7 +2653,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L138"
+     "source": "v03:L138"
     }
    ]
   },
@@ -2794,7 +2794,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L152"
+     "source": "v03:L152"
     },
     {
      "quantity": "freePartStartVelocityMPerS@r=0.5",
@@ -2803,7 +2803,7 @@
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
-     "source": "v02:L152"
+     "source": "v03:L152"
     },
     {
      "quantity": "freePartSwingM@r=0.5",
@@ -2812,7 +2812,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L152"
+     "source": "v03:L152"
     },
     {
      "quantity": "freePartStartDisplacementM@r=2",
@@ -2821,7 +2821,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L153"
+     "source": "v03:L153"
     },
     {
      "quantity": "freePartStartVelocityMPerS@r=2",
@@ -2830,7 +2830,7 @@
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
-     "source": "v02:L153"
+     "source": "v03:L153"
     },
     {
      "quantity": "freePartSwingM@r=2",
@@ -2839,7 +2839,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L153"
+     "source": "v03:L153"
     },
     {
      "quantity": "freePartStartDisplacementM@c=0,r=0.9",
@@ -2848,7 +2848,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L154"
+     "source": "v03:L154"
     },
     {
      "quantity": "freePartStartVelocityMPerS@c=0,r=0.9",
@@ -2857,7 +2857,7 @@
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
-     "source": "v02:L154"
+     "source": "v03:L154"
     },
     {
      "quantity": "freePartSwingM@c=0,r=0.9",
@@ -2866,7 +2866,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L154"
+     "source": "v03:L154"
     },
     {
      "quantity": "freePartStartDisplacementM@P108,x0=0.03",
@@ -2875,7 +2875,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L155"
+     "source": "v03:L155"
     },
     {
      "quantity": "freePartStartVelocityMPerS@P108,x0=0.03",
@@ -2884,7 +2884,7 @@
      "rtol": 1e-09,
      "atol": 4.0000000000000007e-10,
      "atolScale": 0.4,
-     "source": "v02:L155"
+     "source": "v03:L155"
     },
     {
      "quantity": "freePartSwingM@P108,x0=0.03",
@@ -2893,7 +2893,7 @@
      "rtol": 1e-09,
      "atol": 2.0000000000000002e-11,
      "atolScale": 0.02,
-     "source": "v02:L155"
+     "source": "v03:L155"
     }
    ]
   },
@@ -2920,7 +2920,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L7"
+     "source": "v03:L7"
     },
     {
      "quantity": "lagDeg@w=20",
@@ -2929,7 +2929,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L11"
+     "source": "v03:L11"
     },
     {
      "quantity": "lagDeg@w=40",
@@ -2938,7 +2938,7 @@
      "rtol": 1e-09,
      "atol": 1.8000000000000002e-07,
      "atolScale": 180.0,
-     "source": "v02:L16"
+     "source": "v03:L16"
     },
     {
      "quantity": "lagTimeS@w=10",
@@ -2947,7 +2947,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L145"
+     "source": "v03:L145"
     },
     {
      "quantity": "lagTimeS@w=20",
@@ -2956,7 +2956,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L145"
+     "source": "v03:L145"
     },
     {
      "quantity": "lagTimeS@w=40",
@@ -2965,7 +2965,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L145"
+     "source": "v03:L145"
     }
    ]
   },
@@ -3041,7 +3041,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L350"
+     "source": "v03:L350"
     },
     {
      "quantity": "startDiedAwayTimeS@w=40",
@@ -3050,7 +3050,7 @@
      "rtol": 1e-09,
      "atol": 3.1415926535897934e-10,
      "atolScale": 0.3141592653589793,
-     "source": "v02:L351"
+     "source": "v03:L351"
     },
     {
      "quantity": "shortFormErrorPercent@w=10",
@@ -3059,7 +3059,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L350"
+     "source": "v03:L350"
     },
     {
      "quantity": "shortFormErrorPercent@w=40",
@@ -3068,7 +3068,7 @@
      "rtol": 1e-09,
      "atol": 1.0000000000000001e-07,
      "atolScale": 100.0,
-     "source": "v02:L351"
+     "source": "v03:L351"
     }
    ],
    "expectedState": {
