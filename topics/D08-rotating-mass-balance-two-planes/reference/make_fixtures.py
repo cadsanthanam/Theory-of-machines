@@ -5,8 +5,10 @@ Python 3.11 standard library only. It imports the topic's own reference script d
 (nothing else of the repository), with that script's printing captured, checks that the captured text
 is the committed d08_reference_output.txt, and computes every value with the script's own functions
 and constants. Each number's source line (d08:Ln of d08_reference_output.txt, or d08x:Ln of
-d08_extra_output.txt) is found mechanically: the value must be printed, in full or rounded to three or
-more figures, on a line inside the window that SSOT 5.1 cites for the fixture, or the run stops.
+d08_extra_output.txt) is found mechanically: the value must be printed IN FULL (in SI or in the
+display unit) on a line inside the window that SSOT 5.1 cites for the fixture, or on the line of
+section E8 of d08_extra_output.txt that carries the fixture's identifier and key, or the run stops.
+Every numeric expected value has its SI unit in the fixture's "units" map.
 Rule cases (invalid inputs) carry their expected status and code, "by rule (SSOT 2.6)".
 
 Run from this folder:  py -3.11 -B make_fixtures.py
@@ -42,26 +44,66 @@ FACTOR = {"si": 1.0, "mm": 1e3, "mm2": 1e6, "deg": 1.0 / RAD}
 
 
 # ------------------------------------------------------------------------------------ sources
-def renderings(x):
-    return {R.full(x), R.s6(x)} | {R.sf(x, n) for n in (3, 4, 5, 6)}
+def prints(line, values):
+    """True when the line prints one of the values in full (to rounding of a unit conversion)."""
+    for t in TOKEN.findall(line):
+        x = float(t)
+        for y in values:
+            if x == y or (y != 0 and math.isclose(x, y, rel_tol=1e-12)):
+                return True
+    return False
 
 
-def find(v, window, unit="si", book="d08"):
+def about(key, book, k):
+    """True when line k of the book is about the quantity of this key (its plane, bearing or phasor)."""
+    name = key.split(".")[-1] if key else ""
+    line = LINES[book][k - 1]
+    if name.startswith(("correctionL", "correctionM", "correctionMass", "correctionAngle")):
+        side = name[-1]
+        for i in range(k, 0, -1):                       # the plane block the line stands in
+            head = LINES[book][i - 1]
+            if head.startswith("  plane "):
+                return head.startswith(f"  plane {side}")
+            if head.startswith(("  state", "  angle of", "  |U", "  couple phasor")):
+                return False
+        return False
+    if name.startswith("unbalance"):
+        return "|U|" in line or "angle of U (" in line or "force phasor" in line
+    if name.startswith("couple"):
+        return "U_z" in line or "couple" in line
+    if name.startswith("bearingForceA"):
+        return "bearing A" in line
+    if name.startswith("bearingForceB"):
+        return "bearing B" in line
+    return True
+
+
+def find(v, window, unit="si", book="d08", label=None):
     lo, hi = window
     x = v * FACTOR[unit]
-    wanted = [x]
+    wanted = [v, x]
     if unit == "deg":
-        wanted = [R.wrap_deg(x), x]
-    for y in wanted:
-        forms = renderings(y)
+        wanted = [v, R.wrap_deg(x), x]
+    # lines about the same quantity are tried first; among them, a line that prints the very digits of
+    # the full value before one that prints it to rounding of the unit conversion; a line describing an
+    # input mass is never a source
+    digits = {R.full(y) for y in wanted}
+    key = label.split(" ", 1)[1] if label else ""
+    for same_quantity, exact_digits in ((True, True), (True, False), (False, True), (False, False)):
         for k in range(lo, hi + 1):
-            toks = TOKEN.findall(LINES[book][k - 1])
-            if forms & set(toks):
+            line = LINES[book][k - 1]
+            if line.startswith("  mass ") or (same_quantity and not about(key, book, k)):
+                continue
+            # a zero is taken only from a line of computed results, never from a description
+            if v == 0 and "full" not in line and "F19" not in line:
+                continue
+            if (digits & set(TOKEN.findall(line))) if exact_digits else prints(line, wanted):
                 return f"{book}:L{k}"
-            # a value printed in full in another unit differs from the conversion only by rounding of the conversion
-            if y != 0 and any(math.isclose(float(t), y, rel_tol=1e-12) for t in toks):
-                return f"{book}:L{k}"
-    raise SystemExit(f"value {v!r} ({unit}) not printed on {book}:L{lo} to L{hi}")
+    if label is not None:
+        for k, line in enumerate(LINES["d08x"], 1):
+            if line.startswith(f"  {label} (") and prints(line, wanted):
+                return f"d08x:L{k}"
+    raise SystemExit(f"value {v!r} ({unit}, {label}) not printed in full on {book}:L{lo} to L{hi} or in section E8")
 
 
 def line_with(text, window, book="d08"):
@@ -92,34 +134,62 @@ def trial(m, tdeg):
     return {"massKg": m, "angleRad": tdeg * RAD}
 
 
+def unit_of(key):
+    """SI unit of a numeric expected value, from its key."""
+    k = key.split(".")[-1]
+    if k.endswith("Units"):
+        return "drawing unit"
+    if "Angle" in k:
+        return "rad"
+    if k.startswith(("ratio", "share")):
+        return "1"
+    if k.startswith(("coupleMoment", "coupleVector")):
+        return "N m"
+    if k.startswith(("bearingForce", "residualBearingForce", "totalForce")):
+        return "N"
+    if k.startswith("correctionMass"):
+        return "kg"
+    if k.startswith(("unbalance", "correction", "worstDrawingError", "bound", "residualUnbalance")) or k.endswith("KgM"):
+        return "kg m"
+    if k.startswith(("couple", "residualCouple", "worstCoupleReading")):
+        return "kg m^2"
+    raise SystemExit(f"no unit rule for the key {key!r}")
+
+
 class Fx:
     def __init__(self, fid, purpose, inputs, window):
-        self.d = {"id": fid, "purpose": purpose, "inputs": inputs, "expected": {}, "tolerance": {}, "source": {}}
+        self.d = {"id": fid, "purpose": purpose, "inputs": inputs, "expected": {}, "units": {}, "tolerance": {}, "source": {}}
         self.window = window
 
     def num(self, key, v, scale, unit="si", window=None, book="d08", tol=None):
         """scale: the natural scale of SSOT 5.1, or 'angle' for 1e-9 rad."""
         self.d["expected"][key] = v
+        self.d["units"][key] = unit_of(key)
         if tol is not None:
             self.d["tolerance"][key] = tol
         elif scale == "angle":
             self.d["tolerance"][key] = {"rtol": 0.0, "atol": 1e-9}
         else:
             self.d["tolerance"][key] = {"rtol": RTOL, "atol": 1e-9 * scale}
-        self.d["source"][key] = find(v, window or self.window, unit, book)
+        self.d["source"][key] = find(v, window or self.window, unit, book, f"{self.d['id']} {key}")
 
     def limit(self, key, at_most, source, computed=None):
         """A quantity that is zero in exact arithmetic: only an upper bound on its size is expected."""
         self.d["expected"][key] = {"atMost": at_most} if computed is None else {"atMost": at_most, "computed": computed}
+        self.d["units"][key] = unit_of(key)
         self.d["tolerance"][key] = "upper bound (zero rule of SSOT 2.3 or rounding)"
         self.d["source"][key] = source
 
     def exact(self, key, v, source):
         self.d["expected"][key] = v
+        if isinstance(v, float):
+            self.d["units"][key] = unit_of(key)
         self.d["tolerance"][key] = "exact"
         self.d["source"][key] = source
 
     def done(self):
+        if not self.d["units"]:
+            del self.d["units"]
         return self.d
 
 
@@ -211,9 +281,9 @@ p.corrections(f, (8, 30))
 p.bearings(f, (8, 30))
 state(f, p, line_with("unbalanced", (8, 30)))
 corr = PRE + [(p.r["mL"], 0.125, p.r["Lang"], 0.1), (p.r["mM"], 0.125, p.r["Mang"], 0.7)]
-a, b = R.lever_bearings(corr, 0.0, 0.8, p.w)
-f.limit("bearingForceAfterCorrection", RTOL * p.FS, line_with("largest bearing load after both corrections", (8, 30)),
-        max(abs(a), abs(b)))
+a, b, _ = R.samples_bearings(corr, 0.0, 0.8, p.w)
+f.limit("bearingForceAfterCorrection", RTOL * p.FS, find(max(a, b), (8, 30), label="D08-F1 bearingForceAfterCorrection"),
+        max(a, b))
 FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F2
@@ -254,7 +324,7 @@ f.limit("unbalance", R.ZERO * c.S, line_with("|U| (kg m, full)", (47, 73)), c.r[
 f.exact("unbalanceAngle", UNDET, "by rule (SSOT 2.3)")
 f.num("couple", c.r["Uz"], c.Sz, "si")
 f.num("coupleAngle", c.r["Uzang"] * RAD, "angle", "deg")
-state(f, c, line_with("balanced at rest only", (47, 73)))
+state(f, c, line_with("state of the shaft", (47, 73)))
 f.num("coupleMoment", c.w ** 2 * c.r["Uz"], c.w ** 2 * c.Sz)
 f.num("bearingForceA", abs(c.fa), c.FS)
 f.num("bearingForceB", abs(c.fb), c.FS)
@@ -297,8 +367,8 @@ for key, tL, tM, ln in (("at208_44", 208.0, 44.0, (122, 122)), ("at0_0", 0.0, 0.
 for tM, ln in ((43.0, (110, 110)), (44.0, (111, 111))):
     left = abs(complex(p.r["cx"], p.r["cy"]) + cmath.rect(p.r["CM"] * 0.6, tM * RAD))
     f.num(f"couplePlaneM{int(tM)}.residualCouple", left, p.Sz, "mm2", ln)
-f.exact("exact.residualForceBalanced", True, line_with("exact angles", (104, 129)))
-f.exact("exact.residualCoupleBalanced", True, line_with("exact angles", (104, 129)))
+f.exact("exact.residualForceBalanced", True, line_with("exact angles: loads", (104, 129)))
+f.exact("exact.residualCoupleBalanced", True, line_with("exact angles: loads", (104, 129)))
 FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F8
@@ -362,7 +432,7 @@ c = Case(R.ARM0, 0.1, 0.7, 0.1, 0.1)
 f = Fx("D08-F12", "Every mass in plane L: zero couple arm", model(R.ARM0, (0.1, 0.7), (0.1, 0.1)), (176, 194))
 f.limit("couple", R.ZERO * c.Sz, line_with("|U_z| (kg m^2, full)", (176, 194)), c.r["Uz"])
 f.exact("coupleAngle", UNDET, "by rule (SSOT 2.3)")
-f.limit("correctionMassM", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (185, 194)), c.r["mM"])
+f.limit("correctionMassM", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (189, 194)), c.r["mM"])
 f.exact("correctionAngleM", UNDET, "by rule (SSOT 2.3)")
 f.num("correctionMassL", c.r["mL"], c.Sc / 0.1)
 f.num("correctionAngleL", c.r["Lang"] * RAD, "angle", "deg")
@@ -372,7 +442,7 @@ FIX.append(f.done())
 ONEM = [(0.5, 0.1, 30.0, 0.7)]
 c = Case(ONEM, 0.1, 0.7, 0.1, 0.1)
 f = Fx("D08-F13", "One mass in plane M: no correction needed in L", model(ONEM, (0.1, 0.7), (0.1, 0.1)), (195, 210))
-f.limit("correctionMassL", R.ZERO * c.Sc / 0.1, line_with("zero rule", (200, 210)), c.r["mL"])
+f.limit("correctionMassL", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (204, 206)), c.r["mL"])
 f.exact("correctionAngleL", UNDET, "by rule (SSOT 2.3)")
 f.num("correctionMassM", c.r["mM"], c.Sc / 0.1)
 f.num("correctionAngleM", c.r["Mang"] * RAD, "angle", "deg")
@@ -387,7 +457,7 @@ f.limit("couple", R.ZERO * c.Sz, line_with("|U_z| (kg m^2, full)", (213, 233)), 
 for k in ("unbalanceAngle", "coupleAngle", "correctionAngleL", "correctionAngleM"):
     f.exact(k, UNDET, "by rule (SSOT 2.3)")
 f.limit("correctionMassL", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (213, 233)), c.r["mL"])
-f.limit("correctionMassM", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (213, 233)), c.r["mM"])
+f.limit("correctionMassM", R.ZERO * c.Sc / 0.1, line_with("mass at 100 mm", (224, 233)), c.r["mM"])
 f.limit("bearingForceA", RTOL * c.FS, line_with("bearing A", (213, 233)), abs(c.fa))
 f.limit("bearingForceB", RTOL * c.FS, line_with("bearing B", (213, 233)), abs(c.fb))
 FIX.append(f.done())
@@ -525,8 +595,9 @@ FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F32
 shafts = {"A": R.SA, "B": R.SB, "C": R.SC}
-f = Fx("D08-F32", "Assessment P101: three shafts",
-       {"shafts": {k: model(v, (0.0, 0.5), (0.1, 0.1), (0.0, 0.8), 900.0) for k, v in shafts.items()}}, (457, 509))
+SHAFT = {"A": "P", "B": "Q", "C": "R"}      # the names the learner sees
+f = Fx("D08-F32", "Assessment P101: three shafts P, Q, R (printed as A, B, C in the reference output)",
+       {"shafts": {SHAFT[k]: model(v, (0.0, 0.5), (0.1, 0.1), (0.0, 0.8), 900.0) for k, v in shafts.items()}}, (457, 509))
 wins = {"A": (457, 472), "B": (475, 490), "C": (492, 509)}
 for k, ms in shafts.items():
     first = next(i for i in range(457, 510) if LINES["d08"][i - 1].startswith(f"P101 shaft {k}"))
@@ -534,13 +605,13 @@ for k, ms in shafts.items():
     w = (first, first + 17)
     name = {"fully balanced (at rest and running)": "fully-balanced", "balanced at rest only": "balanced-at-rest-only",
             "unbalanced (rolls on knife edges)": "unbalanced"}[R.state_of(ms, 0.0, 0.5, 0.0)]
-    f.exact(f"{k}.balanceState", name, line_with("state of the shaft", w))
+    f.exact(f"{SHAFT[k]}.balanceState", name, line_with("state of the shaft", w))
     if k == "B":
-        f.num("B.couple", q.r["Uz"], q.Sz, "si", w)
-        f.num("B.coupleAngle", q.r["Uzang"] * RAD, "angle", "deg", w)
+        f.num("Q.couple", q.r["Uz"], q.Sz, "si", w)
+        f.num("Q.coupleAngle", q.r["Uzang"] * RAD, "angle", "deg", w)
     if k == "C":
-        f.num("C.unbalance", q.r["U"], q.S, "si", w)
-        f.num("C.unbalanceAngle", q.r["Uang"] * RAD, "angle", "deg", w)
+        f.num("R.unbalance", q.r["U"], q.S, "si", w)
+        f.num("R.unbalanceAngle", q.r["Uang"] * RAD, "angle", "deg", w)
 FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F33
@@ -573,6 +644,9 @@ for fid, purpose, ms, rpm, win in (("D08-F36", "Assessment P105: bearing loads",
     f = Fx(fid, purpose, model(ms, (0.0, 0.6), (0.1, 0.1), (0.0, 0.6), rpm), win)
     f.num("bearingForceA", abs(c.fa), c.FS)
     f.num("bearingForceB", abs(c.fb), c.FS)
+    if fid == "D08-F36":
+        f.exact("bearingForcesAfterTwoPlaneBalancing", "zero",
+                line_with("largest bearing load after both corrections", win))
     if fid == "D08-F37":
         f.num("coupleMoment", c.w ** 2 * c.r["Uz"], c.w ** 2 * c.Sz)
         f.exact("bearingForceDirections", "opposite", line_with("bearing B", win))
@@ -603,12 +677,46 @@ f.num("ratioGap100ToGap600", R.r108b["mM"] / R.r108a["mM"], 6.0)
 FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F40
-f = Fx("D08-F40", "The answer rule of SSOT 3.6 and the reading rule of 3.7 against the printed answers and the slips",
+f = Fx("D08-F40", "The answer rule of SSOT 3.6 and the reading rule of 3.7 against the printed answers and the slips, assessment and practice",
        {"rule": "|answer - expected| <= atol + rtol |expected|; angles within atol on the circle", "rtol": R.RT}, (748, 771))
 for i, (label, ok) in enumerate(R.CHECKS):
     f.exact(f"check{i:02d}", {"case": label, "behavesAsIntended": ok}, line_with(label, (750, 771)))
 good = sum(1 for _, ok in R.CHECKS if ok)
 f.exact("behavingAsIntended", f"{good} of {len(R.CHECKS)}", line_with("items behaving as intended", (750, 771)))
+
+
+def printed_ok(q):
+    return (R.accept(float(R.sf(q["mL"], 3)), q["mL"], 0.0005) and R.accept(float(R.sf(q["mM"], 3)), q["mM"], 0.0005)
+            and R.accept_ang(round(q["Lang"], 1), q["Lang"]) and R.accept_ang(round(q["Mang"], 1), q["Mang"]))
+
+
+q5 = Case(R.P005, 0.0, 0.6, 0.12, 0.12, (0.0, 0.6), 750.0)
+q6 = Case(R.P006, 0.0, 0.7, 0.12, 0.12)
+q7 = Case(R.P007, 0.05, 0.55, 0.1, 0.1, zref=0.55)
+q8 = Case(R.P008, 0.0, 0.6, 0.1, 0.1, (0.0, 0.6), 1200.0)
+cm500 = -complex(q5.r["cx"], q5.r["cy"]) / 0.5              # P005: divided by 500 mm, not the 600 mm gap
+u5 = complex(q5.r["ux"], q5.r["uy"])
+z_as_arm = math.hypot(*R.comp_couple(R.P007, 0.0)) / 0.5 / 0.1     # P007: z used as the arm about M
+PRACTICE = [
+    ("P005: printed answers and loads accepted", True,
+     printed_ok(q5.r) and all(R.accept(float(R.sf(abs(v), 3)), abs(v), 0.05) for v in (q5.fa, q5.fb))),
+    ("P005: couple divided by 500 mm (mass in M)", False, R.accept(abs(cm500) / 0.12, q5.r["mM"], 0.0005)),
+    ("P005: couple divided by 500 mm (mass in L)", False, R.accept(abs(-u5 - cm500) / 0.12, q5.r["mL"], 0.0005)),
+    ("P005: M mass left out of the force sum (mass in L)", False, R.accept(abs(u5) / 0.12, q5.r["mL"], 0.0005)),
+    ("P006: printed answers accepted", True, printed_ok(q6.r)),
+    ("P007: printed answers accepted", True, printed_ok(q7.r)),
+    ("P007: L mass placed along the closing side (angle)", False,
+     R.accept_ang(R.wrap_deg(q7.r["Lang"] + 180.0), q7.r["Lang"])),
+    ("P007: z used as the arm (mass in L)", False, R.accept(z_as_arm, q7.r["mL"], 0.0005)),
+    ("P008: printed load and masses accepted", True,
+     printed_ok(q8.r) and R.accept(float(R.sf(abs(q8.fa), 3)), abs(q8.fa), 0.05)),
+]
+for i, (label, wanted, got) in enumerate(PRACTICE):
+    f.exact(f"practiceCheck{i:02d}", {"case": label, "behavesAsIntended": got == wanted},
+            line_with(label, (1, len(LINES["d08x"])), "d08x"))
+good = sum(1 for _, wanted, got in PRACTICE if got == wanted)
+f.exact("practiceBehavingAsIntended", f"{good} of {len(PRACTICE)}",
+        line_with("practice items behaving as intended", (1, len(LINES["d08x"])), "d08x"))
 FIX.append(f.done())
 
 # ---------------------------------------------------------------------------------- F41
@@ -632,15 +740,15 @@ FIX.append(f.done())
 doc = {
     "topic": "D08",
     "title": "Rotating mass balance: two planes",
-    "ssotRevision": "0.3",
+    "ssotRevision": "0.4",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d08-two-plane-balance",
     "modelVersion": "0.1.0",
     "conventionId": "rotor-ccw-v1",
-    "units": "SI (kg, m, rad, rad/s, N, N m, kg m, kg m^2); angles in radians unless a key ends in Deg or Units",
+    "units": "SI; each fixture's \"units\" map gives the unit of every numeric expected value (drawing unit = one unit of the drawing surface; 1 = a pure ratio); input keys are those of SSOT 2.2, which name their unit; angles in radians unless an input key ends in Deg",
     "generator": "reference/make_fixtures.py, from reference/d08_reference.py; values computed, never typed",
     "sourceKey": "d08:Ln is line n of reference/d08_reference_output.txt; d08x:Ln of reference/d08_extra_output.txt",
-    "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, states, statuses and codes; an expected {atMost} is an upper bound on a size that is zero in exact arithmetic",
+    "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, states, statuses and codes; an expected {atMost} is an upper bound on a size that is zero in exact arithmetic; angles (unit rad) are compared modulo 2 pi: the difference is first brought into -pi to pi, so a result of 2 pi - 1e-12 agrees with 0",
     "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; 'base' names a fixture whose inputs are reused with the listed change",
     "defaults": "where SSOT 5.1 states no planes, radii, bearings or speed for a case, the preset values of SSOT 2.2 are used",
     "fixtures": FIX,

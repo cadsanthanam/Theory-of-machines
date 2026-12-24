@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D08 Rotating mass balance: two planes. Topic-local independent reference numbers.
 
-Topic specification: topics/D08-rotating-mass-balance-two-planes/SSOT.md (revision 0.2, draft).
+Topic specification: topics/D08-rotating-mass-balance-two-planes/SSOT.md (revision 0.4, draft).
 Chapter plan: chapters/CH06-dynamics/MASTER_PLAN_D07-D12.md (draft 1.0), section 6.2.
 
 Python 3.11 standard library only. This file imports, copies and calls nothing from the
@@ -569,7 +569,7 @@ def check(label, ok_wanted, ok):
 
 # ========================================================================================
 print("D08 ROTATING MASS BALANCE: TWO PLANES - topic-local reference (d08_reference.py)")
-print("Topic SSOT revision 0.2 (draft). Values in SI unless a unit is printed.")
+print("Topic SSOT revision 0.4 (draft). Values in SI unless a unit is printed.")
 print("Python", sys.version.split()[0])
 
 head("1. PRESET OF THE EXPERIMENT (fixtures D08-F1 to D08-F9)")

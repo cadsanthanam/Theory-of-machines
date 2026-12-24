@@ -1,5 +1,5 @@
 D08 ROTATING MASS BALANCE: TWO PLANES - topic-local reference (d08_reference.py)
-Topic SSOT revision 0.2 (draft). Values in SI unless a unit is printed.
+Topic SSOT revision 0.4 (draft). Values in SI unless a unit is printed.
 Python 3.11.9
 
 ------------------------------------------------------------------------------
