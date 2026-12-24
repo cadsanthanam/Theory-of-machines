@@ -1,0 +1,3538 @@
+{
+ "topic": "V05",
+ "ssot": "topics/V05-two-dof-vibration/SSOT.md revision 0.3",
+ "generator": "topics/V05-two-dof-vibration/reference/make_fixtures.py",
+ "referenceOutput": "topics/V05-two-dof-vibration/reference/v05_reference_output.txt (344 lines)",
+ "units": "SI; angles in radians; displacements in m",
+ "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the case's natural scale; rtol 1e-9; words, states, statuses and codes exact",
+ "status": "Phase B draft, 24 December 2026; not reviewed; T0 and all gates BLOCKED",
+ "fixtures": [
+  {
+   "id": "V05-F0",
+   "name": "Starter hand-check, K = [[200, -100], [-100, 200]], M = I",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 1.0,
+    "mass2Kg": 1.0,
+    "springLeftNPerM": 100.0,
+    "springMiddleNPerM": 100.0,
+    "springRightNPerM": 100.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 100.0,
+      "unit": "rad2/s2",
+      "line": "v05:L223",
+      "atol": 3e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 10.0,
+      "unit": "rad/s",
+      "line": "v05:L223",
+      "atol": 1.73205e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 1.59154943091895,
+      "unit": "Hz",
+      "line": "v05:L223",
+      "atol": 1.59155e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.628318530717959,
+      "unit": "s",
+      "line": "v05:L223",
+      "atol": 6.28319e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 95.4929658551372,
+      "unit": "rev/min",
+      "line": "v05:L223",
+      "atol": 9.5493e-08,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L223",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 300.0,
+      "unit": "rad2/s2",
+      "line": "v05:L224",
+      "atol": 3e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 17.3205080756888,
+      "unit": "rad/s",
+      "line": "v05:L224",
+      "atol": 1.73205e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 2.75664447710896,
+      "unit": "Hz",
+      "line": "v05:L224",
+      "atol": 2.75664e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.362759872846844,
+      "unit": "s",
+      "line": "v05:L224",
+      "atol": 3.6276e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 165.398668626538,
+      "unit": "rev/min",
+      "line": "v05:L224",
+      "atol": 1.65399e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.0,
+      "unit": "-",
+      "line": "v05:L224",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.5,
+     "unit": "-",
+     "line": "v05:L225",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L221 to L227"
+  },
+  {
+   "id": "V05-F1",
+   "name": "Preset A",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 500.0,
+    "springRightNPerM": 800.0
+   },
+   "expected": {
+    "frequencyEquation": {
+     "value": [
+      4.0,
+      -5200.0,
+      1440000.0
+     ],
+     "unit": "SI (a, b, c)",
+     "line": "v05:L6",
+     "atol": 0.00144,
+     "rtol": 1e-09
+    },
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 400.0,
+      "unit": "rad2/s2",
+      "line": "v05:L7",
+      "atol": 9e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 20.0,
+      "unit": "rad/s",
+      "line": "v05:L7",
+      "atol": 3e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.18309886183791,
+      "unit": "Hz",
+      "line": "v05:L7",
+      "atol": 3.1831e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.314159265358979,
+      "unit": "s",
+      "line": "v05:L7",
+      "atol": 3.14159e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 190.985931710274,
+      "unit": "rev/min",
+      "line": "v05:L7",
+      "atol": 1.90986e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L7",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 900.0,
+      "unit": "rad2/s2",
+      "line": "v05:L8",
+      "atol": 9e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 30.0,
+      "unit": "rad/s",
+      "line": "v05:L8",
+      "atol": 3e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 4.77464829275686,
+      "unit": "Hz",
+      "line": "v05:L8",
+      "atol": 4.77465e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.20943951023932,
+      "unit": "s",
+      "line": "v05:L8",
+      "atol": 2.0944e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 286.478897565412,
+      "unit": "rev/min",
+      "line": "v05:L8",
+      "atol": 2.86479e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.0,
+      "unit": "-",
+      "line": "v05:L8",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.5,
+     "unit": "-",
+     "line": "v05:L9",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L5 to L10"
+  },
+  {
+   "id": "V05-F2",
+   "name": "Single-mass frequencies for preset A (V01 candidate edge)",
+   "model": "consumed: v01-free-undamped",
+   "inputsSI": {
+    "massKg": 2.0,
+    "stiffnessesNPerM": [
+     800.0,
+     1300.0
+    ]
+   },
+   "expected": {
+    "naturalFrequenciesRadPerS": {
+     "value": [
+      20.0,
+      25.4950975679639
+     ],
+     "unit": "rad/s",
+     "line": "v05:L11",
+     "atol": 2.54951e-08,
+     "rtol": 1e-09
+    },
+    "secondIsNotAPairFrequency": {
+     "value": true,
+     "line": "v05:L11",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L11"
+  },
+  {
+   "id": "V05-F3",
+   "name": "Preset A started together and opposite",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "cases": [
+     {
+      "variant": "translational",
+      "mass1Kg": 2.0,
+      "mass2Kg": 2.0,
+      "springLeftNPerM": 800.0,
+      "springMiddleNPerM": 500.0,
+      "springRightNPerM": 800.0,
+      "x10M": 0.01,
+      "x20M": 0.01,
+      "queryTimeS": 0.1
+     },
+     {
+      "variant": "translational",
+      "mass1Kg": 2.0,
+      "mass2Kg": 2.0,
+      "springLeftNPerM": 800.0,
+      "springMiddleNPerM": 500.0,
+      "springRightNPerM": 800.0,
+      "x10M": 0.01,
+      "x20M": -0.01,
+      "queryTimeS": 0.1
+     }
+    ]
+   },
+   "expected": {
+    "together": {
+     "modeSharesM": {
+      "value": [
+       0.01,
+       0.0
+      ],
+      "unit": "m",
+      "line": "v05:L13",
+      "atol": 1e-11,
+      "rtol": 1e-09
+     },
+     "at": {
+      "tS": 0.1,
+      "x1M": {
+       "value": -0.00416146836547142,
+       "unit": "m",
+       "line": "v05:L14",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": -0.00416146836547142,
+       "unit": "m",
+       "line": "v05:L14",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     }
+    },
+    "opposite": {
+     "modeSharesM": {
+      "value": [
+       0.0,
+       0.01
+      ],
+      "unit": "m",
+      "line": "v05:L16",
+      "atol": 1e-11,
+      "rtol": 1e-09
+     },
+     "at": {
+      "tS": 0.1,
+      "x1M": {
+       "value": -0.009899924966004451,
+       "unit": "m",
+       "line": "v05:L17",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.009899924966004451,
+       "unit": "m",
+       "line": "v05:L17",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     }
+    }
+   },
+   "sourceLines": "v05:L13 to L17"
+  },
+  {
+   "id": "V05-F4",
+   "name": "Preset A, mass 1 pulled 10 mm",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 500.0,
+    "springRightNPerM": 800.0,
+    "x10M": 0.01,
+    "x20M": 0.0
+   },
+   "expected": {
+    "modeSharesM": {
+     "value": [
+      0.005,
+      0.005
+     ],
+     "unit": "m",
+     "line": "v05:L19",
+     "atol": 1e-11,
+     "rtol": 1e-09
+    },
+    "queries": [
+     {
+      "tS": 0.05,
+      "x1M": {
+       "value": 0.00305519753767921,
+       "unit": "m",
+       "line": "v05:L20",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.0023478255210021798,
+       "unit": "m",
+       "line": "v05:L20",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.1,
+      "x1M": {
+       "value": -0.00703069666573794,
+       "unit": "m",
+       "line": "v05:L21",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.00286922830026652,
+       "unit": "m",
+       "line": "v05:L21",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.2,
+      "x1M": {
+       "value": 0.00153263332893377,
+       "unit": "m",
+       "line": "v05:L22",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": -0.00806906953756989,
+       "unit": "m",
+       "line": "v05:L22",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.314159265358979,
+      "x1M": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "v05:L23",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.01,
+       "unit": "m",
+       "line": "v05:L23",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.5,
+      "x1M": {
+       "value": -0.00799379720967637,
+       "unit": "m",
+       "line": "v05:L24",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": -0.000396918081088156,
+       "unit": "m",
+       "line": "v05:L24",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.628318530717959,
+      "x1M": {
+       "value": 0.01,
+       "unit": "m",
+       "line": "v05:L25",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "v05:L25",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L19 to L25"
+  },
+  {
+   "id": "V05-F5",
+   "name": "Hand-over time and product form of F4",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 500.0,
+    "springRightNPerM": 800.0,
+    "x10M": 0.01,
+    "x20M": 0.0
+   },
+   "expected": {
+    "handOverTimeS": {
+     "value": 0.314159265358979,
+     "unit": "s",
+     "line": "v05:L26",
+     "atol": 3.14159e-10,
+     "rtol": 1e-09
+    },
+    "backAtMass1S": {
+     "value": 0.628318530717959,
+     "unit": "s",
+     "line": "v05:L26",
+     "atol": 6.28319e-10,
+     "rtol": 1e-09
+    },
+    "productForm": {
+     "value": "x1 = x10 cos(5t) cos(25t), x2 = x10 sin(5t) sin(25t)",
+     "line": "v05:L26",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L26"
+  },
+  {
+   "id": "V05-F6",
+   "name": "Weak middle spring 41 N/m",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 41.0,
+    "springRightNPerM": 800.0,
+    "x10M": 0.01,
+    "x20M": 0.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 400.0,
+      "unit": "rad2/s2",
+      "line": "v05:L31",
+      "atol": 4.41e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 20.0,
+      "unit": "rad/s",
+      "line": "v05:L31",
+      "atol": 2.1e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.18309886183791,
+      "unit": "Hz",
+      "line": "v05:L31",
+      "atol": 3.1831e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.314159265358979,
+      "unit": "s",
+      "line": "v05:L31",
+      "atol": 3.14159e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 190.985931710274,
+      "unit": "rev/min",
+      "line": "v05:L31",
+      "atol": 1.90986e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L31",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 441.0,
+      "unit": "rad2/s2",
+      "line": "v05:L32",
+      "atol": 4.41e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 21.0,
+      "unit": "rad/s",
+      "line": "v05:L32",
+      "atol": 2.1e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.3422538049298,
+      "unit": "Hz",
+      "line": "v05:L32",
+      "atol": 3.34225e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.299199300341885,
+      "unit": "s",
+      "line": "v05:L32",
+      "atol": 2.99199e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 200.535228295788,
+      "unit": "rev/min",
+      "line": "v05:L32",
+      "atol": 2.00535e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.0,
+      "unit": "-",
+      "line": "v05:L32",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "handOverTimeS": {
+     "value": 3.14159265358979,
+     "unit": "s",
+     "line": "v05:L38",
+     "atol": 3.14159e-09,
+     "rtol": 1e-09
+    },
+    "queries": [
+     {
+      "tS": 3.14159265358979,
+      "x1M": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "v05:L36",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.01,
+       "unit": "m",
+       "line": "v05:L36",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 6.28318530717959,
+      "x1M": {
+       "value": 0.01,
+       "unit": "m",
+       "line": "v05:L37",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "v05:L37",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L29 to L38"
+  },
+  {
+   "id": "V05-F7",
+   "name": "No middle spring, equal sides",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 0.0,
+    "springRightNPerM": 800.0
+   },
+   "expected": {
+    "state": {
+     "value": "uncoupled-equal",
+     "line": "v05:L41",
+     "compare": "exact"
+    },
+    "doubleRootSquared": {
+     "value": 400.0,
+     "unit": "rad2/s2",
+     "line": "v05:L41",
+     "atol": 4e-07,
+     "rtol": 1e-09
+    },
+    "shapeStatus": {
+     "value": "underdetermined",
+     "line": "v05:L41",
+     "compare": "exact"
+    },
+    "diagnostics": {
+     "value": [
+      "v05.shape-underdetermined"
+     ],
+     "line": "by rule (SSOT 2.5)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L41"
+  },
+  {
+   "id": "V05-F8",
+   "name": "No middle spring, unequal sides",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 0.0,
+    "springRightNPerM": 1250.0
+   },
+   "expected": {
+    "state": {
+     "value": "uncoupled",
+     "line": "v05:L42",
+     "compare": "exact"
+    },
+    "naturalFrequenciesRadPerS": {
+     "value": [
+      20.0,
+      25.0
+     ],
+     "unit": "rad/s",
+     "line": "v05:L42",
+     "atol": 2.5e-08,
+     "rtol": 1e-09
+    },
+    "mode1ShapeRatio": {
+     "value": 0.0,
+     "unit": "-",
+     "line": "v05:L42",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "mode2Shape": {
+     "value": "omitted: only mass 2 moves",
+     "line": "v05:L42",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L42"
+  },
+  {
+   "id": "V05-F9",
+   "name": "A mass held by no spring",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "cases": [
+     {
+      "variant": "translational",
+      "mass1Kg": 2.0,
+      "mass2Kg": 2.0,
+      "springLeftNPerM": 800.0,
+      "springMiddleNPerM": 0.0,
+      "springRightNPerM": 0.0
+     },
+     {
+      "variant": "translational",
+      "mass1Kg": 2.0,
+      "mass2Kg": 2.0,
+      "springLeftNPerM": 0.0,
+      "springMiddleNPerM": 0.0,
+      "springRightNPerM": 800.0
+     }
+    ]
+   },
+   "expected": {
+    "status": {
+     "value": "invalid-input",
+     "line": "by rule",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "v05.mass-unrestrained"
+     ],
+     "line": "by rule",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "by rule (SSOT 2.2, 2.5)"
+  },
+  {
+   "id": "V05-F10",
+   "name": "Rigid mode, no end springs",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 1.0,
+    "mass2Kg": 3.0,
+    "springLeftNPerM": 0.0,
+    "springMiddleNPerM": 300.0,
+    "springRightNPerM": 0.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 0.0,
+      "unit": "rad2/s2",
+      "line": "v05:L45",
+      "atol": 1e-12,
+      "rtol": 1e-09
+     },
+     "modeKind": {
+      "value": "rigid",
+      "line": "v05:L45",
+      "compare": "exact"
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L45",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": "omitted",
+      "line": "v05:L45",
+      "compare": "exact"
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 400.0,
+      "unit": "rad2/s2",
+      "line": "v05:L46",
+      "atol": 4e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 20.0,
+      "unit": "rad/s",
+      "line": "v05:L46",
+      "atol": 2e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.18309886183791,
+      "unit": "Hz",
+      "line": "v05:L46",
+      "atol": 3.1831e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.314159265358979,
+      "unit": "s",
+      "line": "v05:L46",
+      "atol": 3.14159e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 190.985931710274,
+      "unit": "rev/min",
+      "line": "v05:L46",
+      "atol": 1.90986e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -0.333333333333333,
+      "unit": "-",
+      "line": "v05:L46",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.75,
+     "unit": "-",
+     "line": "v05:L47",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L43 to L49"
+  },
+  {
+   "id": "V05-F11",
+   "name": "Swing limit reached by the motion",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "cases": [
+     {
+      "variant": "translational",
+      "mass1Kg": 3.0,
+      "mass2Kg": 1.5,
+      "springLeftNPerM": 2400.0,
+      "springMiddleNPerM": 1200.0,
+      "springRightNPerM": 0.0,
+      "x10M": 1.0,
+      "x20M": 0.0
+     },
+     {
+      "variant": "translational",
+      "mass1Kg": 3.0,
+      "mass2Kg": 1.5,
+      "springLeftNPerM": 2400.0,
+      "springMiddleNPerM": 1200.0,
+      "springRightNPerM": 0.0,
+      "x10M": 0.75,
+      "x20M": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "over": {
+     "boundsM": {
+      "value": [
+       1.0,
+       1.33333333333333
+      ],
+      "unit": "m",
+      "line": "v05:L56",
+      "atol": 1.33333e-09,
+      "rtol": 1e-09
+     },
+     "x2AtPiOver20M": {
+      "value": -1.33333333333333,
+      "unit": "m",
+      "line": "v05:L56",
+      "atol": 1.33333e-09,
+      "rtol": 1e-09
+     },
+     "status": {
+      "value": "invalid-input",
+      "line": "v05:L56",
+      "compare": "exact"
+     },
+     "codes": {
+      "value": [
+       "v05.swing-too-large"
+      ],
+      "line": "v05:L56",
+      "compare": "exact"
+     }
+    },
+    "within": {
+     "boundsM": {
+      "value": [
+       0.75,
+       1.0
+      ],
+      "unit": "m",
+      "line": "v05:L57",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "x2AtPiOver20M": {
+      "value": -1.0,
+      "unit": "m",
+      "line": "v05:L57",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "status": {
+      "value": "valid",
+      "line": "v05:L57",
+      "compare": "exact"
+     }
+    }
+   },
+   "sourceLines": "v05:L56, L57"
+  },
+  {
+   "id": "V05-F12",
+   "name": "P001 chain",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 3.0,
+    "mass2Kg": 1.5,
+    "springLeftNPerM": 2400.0,
+    "springMiddleNPerM": 1200.0,
+    "springRightNPerM": 0.0
+   },
+   "expected": {
+    "frequencyEquation": {
+     "value": [
+      4.5,
+      -9000.0,
+      2880000.0
+     ],
+     "unit": "SI (a, b, c)",
+     "line": "v05:L51",
+     "atol": 0.00288,
+     "rtol": 1e-09
+    },
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 400.0,
+      "unit": "rad2/s2",
+      "line": "v05:L52",
+      "atol": 1.6e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 20.0,
+      "unit": "rad/s",
+      "line": "v05:L52",
+      "atol": 4e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.18309886183791,
+      "unit": "Hz",
+      "line": "v05:L52",
+      "atol": 3.1831e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.314159265358979,
+      "unit": "s",
+      "line": "v05:L52",
+      "atol": 3.14159e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 190.985931710274,
+      "unit": "rev/min",
+      "line": "v05:L52",
+      "atol": 1.90986e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 2.0,
+      "unit": "-",
+      "line": "v05:L52",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 1600.0,
+      "unit": "rad2/s2",
+      "line": "v05:L53",
+      "atol": 1.6e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 40.0,
+      "unit": "rad/s",
+      "line": "v05:L53",
+      "atol": 4e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 6.36619772367581,
+      "unit": "Hz",
+      "line": "v05:L53",
+      "atol": 6.3662e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.15707963267949,
+      "unit": "s",
+      "line": "v05:L53",
+      "atol": 1.5708e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 381.971863420549,
+      "unit": "rev/min",
+      "line": "v05:L53",
+      "atol": 3.81972e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.0,
+      "unit": "-",
+      "line": "v05:L53",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.5,
+     "unit": "-",
+     "line": "v05:L54",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L50 to L55"
+  },
+  {
+   "id": "V05-F13",
+   "name": "P002: P001 chain, mass 1 pulled 6 mm",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 3.0,
+    "mass2Kg": 1.5,
+    "springLeftNPerM": 2400.0,
+    "springMiddleNPerM": 1200.0,
+    "springRightNPerM": 0.0,
+    "x10M": 0.006,
+    "x20M": 0.0
+   },
+   "expected": {
+    "modeSharesM": {
+     "value": [
+      0.002,
+      0.004
+     ],
+     "unit": "m",
+     "line": "v05:L62",
+     "atol": 6e-12,
+     "rtol": 1e-09
+    },
+    "queries": [
+     {
+      "tS": 0.05,
+      "x1M": {
+       "value": -0.00058398273445229,
+       "unit": "m",
+       "line": "v05:L63",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.0038257965696611297,
+       "unit": "m",
+       "line": "v05:L63",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.1,
+      "x1M": {
+       "value": -0.0034468681565487298,
+       "unit": "m",
+       "line": "v05:L64",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.000949987137265878,
+       "unit": "m",
+       "line": "v05:L64",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.25,
+      "x1M": {
+       "value": -0.00278896174537936,
+       "unit": "m",
+       "line": "v05:L65",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.00449093485815871,
+       "unit": "m",
+       "line": "v05:L65",
+       "atol": 6e-12,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L62 to L65"
+  },
+  {
+   "id": "V05-F14",
+   "name": "P003: two rotors on a solid shaft",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "shaftHelper": {
+     "shearModulusPa": 80000000000.0,
+     "diameterM": 0.05,
+     "lengthM": 1.2
+    },
+    "rotors": {
+     "inertia1KgM2": 2.0,
+     "inertia2KgM2": 6.0
+    }
+   },
+   "expected": {
+    "polarSecondMomentM4": {
+     "value": 6.13592315154257e-07,
+     "unit": "m^4",
+     "line": "v05:L85",
+     "atol": 6.13592e-16,
+     "rtol": 1e-09
+    },
+    "shaftStiffnessNmPerRad": {
+     "value": 40906.1543436171,
+     "unit": "N m/rad",
+     "line": "v05:L85",
+     "atol": 4.09062e-05,
+     "rtol": 1e-09
+    },
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 0.0,
+      "unit": "rad2/s2",
+      "line": "v05:L88",
+      "atol": 1e-12,
+      "rtol": 1e-09
+     },
+     "modeKind": {
+      "value": "rigid",
+      "line": "v05:L88",
+      "compare": "exact"
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L88",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": "omitted",
+      "line": "v05:L88",
+      "compare": "exact"
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 27270.7695624114,
+      "unit": "rad2/s2",
+      "line": "v05:L89",
+      "atol": 2.72708e-05,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 165.13863740025,
+      "unit": "rad/s",
+      "line": "v05:L89",
+      "atol": 1.65139e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 26.28263043771,
+      "unit": "Hz",
+      "line": "v05:L89",
+      "atol": 2.62826e-08,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.0380479420570177,
+      "unit": "s",
+      "line": "v05:L89",
+      "atol": 3.80479e-11,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 1576.9578262626,
+      "unit": "rev/min",
+      "line": "v05:L89",
+      "atol": 1.57696e-06,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -0.333333333333333,
+      "unit": "-",
+      "line": "v05:L89",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.75,
+     "unit": "-",
+     "line": "v05:L90",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "nodeFromRotor1M": {
+     "value": 0.9,
+     "unit": "m",
+     "line": "v05:L92",
+     "atol": 9e-10,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L84 to L92"
+  },
+  {
+   "id": "V05-F15",
+   "name": "P005 chain, mass 2 pulled 10 mm",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 5.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 4000.0,
+    "springMiddleNPerM": 1500.0,
+    "springRightNPerM": 0.0,
+    "x10M": 0.0,
+    "x20M": 0.01
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 419.406289596083,
+      "unit": "rad2/s2",
+      "line": "v05:L69",
+      "atol": 1.43059e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 20.4794113586324,
+      "unit": "rad/s",
+      "line": "v05:L69",
+      "atol": 3.78232e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.25939954933866,
+      "unit": "Hz",
+      "line": "v05:L69",
+      "atol": 3.2594e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.306804975843757,
+      "unit": "s",
+      "line": "v05:L69",
+      "atol": 3.06805e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 195.56397296032,
+      "unit": "rev/min",
+      "line": "v05:L69",
+      "atol": 1.95564e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 2.26864570134639,
+      "unit": "-",
+      "line": "v05:L69",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 1430.59371040392,
+      "unit": "rad2/s2",
+      "line": "v05:L70",
+      "atol": 1.43059e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 37.8231901140546,
+      "unit": "rad/s",
+      "line": "v05:L70",
+      "atol": 3.78232e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 6.0197476701563,
+      "unit": "Hz",
+      "line": "v05:L70",
+      "atol": 6.01975e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.166119919769666,
+      "unit": "s",
+      "line": "v05:L70",
+      "atol": 1.6612e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 361.184860209378,
+      "unit": "rev/min",
+      "line": "v05:L70",
+      "atol": 3.61185e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.10197903467972,
+      "unit": "-",
+      "line": "v05:L70",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.475742138004896,
+     "unit": "-",
+     "line": "v05:L71",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "modeSharesM": {
+     "value": [
+      0.00296680905860489,
+      -0.00296680905860489
+     ],
+     "unit": "m",
+     "line": "v05:L73",
+     "atol": 1e-11,
+     "rtol": 1e-09
+    },
+    "queries": [
+     {
+      "tS": 0.05,
+      "x1M": {
+       "value": 0.00247695851467368,
+       "unit": "m",
+       "line": "v05:L74",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.0024702284652731803,
+       "unit": "m",
+       "line": "v05:L74",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "tS": 0.1,
+      "x1M": {
+       "value": 0.00101588589263571,
+       "unit": "m",
+       "line": "v05:L75",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": -0.0057119325241635896,
+       "unit": "m",
+       "line": "v05:L75",
+       "atol": 1e-11,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L67 to L75"
+  },
+  {
+   "id": "V05-F16",
+   "name": "P006: two rotors",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "torsional",
+    "inertia1KgM2": 0.4,
+    "inertia2KgM2": 0.6,
+    "shaftStiffnessNmPerRad": 2160.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 0.0,
+      "unit": "rad2/s2",
+      "line": "v05:L79",
+      "atol": 1e-12,
+      "rtol": 1e-09
+     },
+     "modeKind": {
+      "value": "rigid",
+      "line": "v05:L79",
+      "compare": "exact"
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L79",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": "omitted",
+      "line": "v05:L79",
+      "compare": "exact"
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 9000.0,
+      "unit": "rad2/s2",
+      "line": "v05:L80",
+      "atol": 9e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 94.8683298050514,
+      "unit": "rad/s",
+      "line": "v05:L80",
+      "atol": 9.48683e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 15.0987636313461,
+      "unit": "Hz",
+      "line": "v05:L80",
+      "atol": 1.50988e-08,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.0662305884386407,
+      "unit": "s",
+      "line": "v05:L80",
+      "atol": 6.62306e-11,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 905.925817880767,
+      "unit": "rev/min",
+      "line": "v05:L80",
+      "atol": 9.05926e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -0.666666666666667,
+      "unit": "-",
+      "line": "v05:L80",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.6,
+     "unit": "-",
+     "line": "v05:L81",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L77 to L83"
+  },
+  {
+   "id": "V05-F17",
+   "name": "Preset B machine alone (V03 candidate edge)",
+   "model": "consumed: v03-steady-response",
+   "inputsSI": {
+    "massKg": 20.0,
+    "stiffnessNPerM": 8000.0,
+    "dampingNsPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": 20.0
+   },
+   "expected": {
+    "state": {
+     "value": "no-steady-swing",
+     "line": "v05:L95",
+     "compare": "exact"
+    },
+    "staticDeflectionM": {
+     "value": 0.005,
+     "unit": "m",
+     "line": "v05:L95",
+     "atol": 5e-12,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L95"
+  },
+  {
+   "id": "V05-F18",
+   "name": "Preset B forced, absorber spring 1000 to 2200 N/m",
+   "model": "v05-two-mass-forced",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": [
+     1000.0,
+     1100.0,
+     1200.0,
+     1300.0,
+     1400.0,
+     1500.0,
+     1600.0,
+     1700.0,
+     1800.0,
+     1900.0,
+     2000.0,
+     2100.0,
+     2200.0
+    ],
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": 20.0
+   },
+   "expected": {
+    "points": [
+     {
+      "k2NPerM": 1000.0,
+      "amplitude1M": {
+       "value": 0.015,
+       "unit": "m",
+       "line": "v05:L96",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L96",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L96",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L96",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1100.0,
+      "amplitude1M": {
+       "value": 0.0113636363636364,
+       "unit": "m",
+       "line": "v05:L97",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L97",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L97",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L97",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1200.0,
+      "amplitude1M": {
+       "value": 0.00833333333333333,
+       "unit": "m",
+       "line": "v05:L98",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L98",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L98",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L98",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1300.0,
+      "amplitude1M": {
+       "value": 0.00576923076923077,
+       "unit": "m",
+       "line": "v05:L99",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L99",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L99",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L99",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1400.0,
+      "amplitude1M": {
+       "value": 0.00357142857142857,
+       "unit": "m",
+       "line": "v05:L100",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L100",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L100",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L100",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1500.0,
+      "amplitude1M": {
+       "value": 0.00166666666666667,
+       "unit": "m",
+       "line": "v05:L101",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L101",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L101",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L101",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1600.0,
+      "amplitude1M": {
+       "value": 0.0,
+       "unit": "m",
+       "line": "v05:L102",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L102",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L102",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "machine-still",
+       "line": "v05:L102",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1700.0,
+      "amplitude1M": {
+       "value": -0.00147058823529412,
+       "unit": "m",
+       "line": "v05:L104",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L104",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L104",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L104",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1800.0,
+      "amplitude1M": {
+       "value": -0.00277777777777778,
+       "unit": "m",
+       "line": "v05:L105",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L105",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L105",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L105",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 1900.0,
+      "amplitude1M": {
+       "value": -0.00394736842105263,
+       "unit": "m",
+       "line": "v05:L106",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L106",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L106",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L106",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 2000.0,
+      "amplitude1M": {
+       "value": -0.005,
+       "unit": "m",
+       "line": "v05:L107",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L107",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L107",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L107",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 2100.0,
+      "amplitude1M": {
+       "value": -0.00595238095238095,
+       "unit": "m",
+       "line": "v05:L108",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L108",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L108",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L108",
+       "compare": "exact"
+      }
+     },
+     {
+      "k2NPerM": 2200.0,
+      "amplitude1M": {
+       "value": -0.0068181818181818205,
+       "unit": "m",
+       "line": "v05:L109",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.025,
+       "unit": "m",
+       "line": "v05:L109",
+       "atol": 2.5e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -40.0,
+       "unit": "N",
+       "line": "v05:L109",
+       "atol": 4e-08,
+       "rtol": 1e-09
+      },
+      "state": {
+       "value": "steady",
+       "line": "v05:L109",
+       "compare": "exact"
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L96 to L109"
+  },
+  {
+   "id": "V05-F19",
+   "name": "Tuned pair: the two new natural frequencies",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 256.696972201766,
+      "unit": "rad2/s2",
+      "line": "v05:L112",
+      "atol": 6.23303e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 16.0217655769196,
+      "unit": "rad/s",
+      "line": "v05:L112",
+      "atol": 2.4966e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 2.54994318862633,
+      "unit": "Hz",
+      "line": "v05:L112",
+      "atol": 2.54994e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.392165599790757,
+      "unit": "s",
+      "line": "v05:L112",
+      "atol": 3.92166e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 152.99659131758,
+      "unit": "rev/min",
+      "line": "v05:L112",
+      "atol": 1.52997e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 2.79128784747792,
+      "unit": "-",
+      "line": "v05:L112",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 623.303027798234,
+      "unit": "rad2/s2",
+      "line": "v05:L113",
+      "atol": 6.23303e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 24.9660374869188,
+      "unit": "rad/s",
+      "line": "v05:L113",
+      "atol": 2.4966e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.97346827546068,
+      "unit": "Hz",
+      "line": "v05:L113",
+      "atol": 3.97347e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.251669305169943,
+      "unit": "s",
+      "line": "v05:L113",
+      "atol": 2.51669e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 238.408096527641,
+      "unit": "rev/min",
+      "line": "v05:L113",
+      "atol": 2.38408e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.79128784747792,
+      "unit": "-",
+      "line": "v05:L113",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "ratiosToMachine": {
+     "value": [
+      0.801088278845981,
+      1.24830187434594
+     ],
+     "unit": "-",
+     "line": "v05:L116",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L110 to L116"
+  },
+  {
+   "id": "V05-F20",
+   "name": "Tuned pair, steady solution held over ten forcing periods (reference only)",
+   "model": "reference only",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": 20.0
+   },
+   "expected": {
+    "mass1DepartureBoundM": {
+     "value": 1e-15,
+     "unit": "m",
+     "line": "v05:L103",
+     "compare": "upper bound",
+     "printed": "8.43e-13 mm"
+    },
+    "largestX2M": {
+     "value": 0.0250000000000011,
+     "unit": "m",
+     "line": "v05:L103",
+     "atol": 2.5e-11,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L103"
+  },
+  {
+   "id": "V05-F21",
+   "name": "Tuned pair at 19 and 21 rad/s, and the machine alone",
+   "model": "v05-two-mass-forced",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": [
+     19.0,
+     21.0
+    ]
+   },
+   "expected": {
+    "points": [
+     {
+      "forcingRadPerS": 19.0,
+      "amplitude1M": {
+       "value": -0.00285098139551884,
+       "unit": "m",
+       "line": "v05:L117",
+       "atol": 2.92408e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.0292408348258343,
+       "unit": "m",
+       "line": "v05:L117",
+       "atol": 2.92408e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -42.2237654885047,
+       "unit": "N",
+       "line": "v05:L117",
+       "atol": 4.22238e-08,
+       "rtol": 1e-09
+      },
+      "machineAloneAmplitudeM": {
+       "value": 0.0512820512820513,
+       "unit": "m",
+       "line": "v05:L118",
+       "atol": 5.12821e-11,
+       "rtol": 1e-09
+      }
+     },
+     {
+      "forcingRadPerS": 21.0,
+      "amplitude1M": {
+       "value": 0.00244054882585791,
+       "unit": "m",
+       "line": "v05:L119",
+       "atol": 2.38102e-11,
+       "rtol": 1e-09
+      },
+      "amplitude2M": {
+       "value": -0.0238102324473943,
+       "unit": "m",
+       "line": "v05:L119",
+       "atol": 2.38102e-11,
+       "rtol": 1e-09
+      },
+      "springForceN": {
+       "value": -42.0012500372035,
+       "unit": "N",
+       "line": "v05:L119",
+       "atol": 4.20013e-08,
+       "rtol": 1e-09
+      },
+      "machineAloneAmplitudeM": {
+       "value": -0.048780487804878,
+       "unit": "m",
+       "line": "v05:L120",
+       "atol": 4.87805e-11,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L117 to L120"
+  },
+  {
+   "id": "V05-F22",
+   "name": "Forcing at each new natural frequency",
+   "model": "v05-two-mass-forced",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": [
+     16.0217655769196,
+     24.9660374869188
+    ]
+   },
+   "expected": {
+    "state": {
+     "value": "no-steady-swing",
+     "line": "v05:L123",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "v05.no-steady-swing"
+     ],
+     "line": "v05:L124",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L123, L124"
+  },
+  {
+   "id": "V05-F23",
+   "name": "Just off the lower new frequency: swings over 1 m",
+   "model": "v05-two-mass-forced",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": 16.0377873424965
+   },
+   "expected": {
+    "computedAmplitudesM": {
+     "value": [
+      -1.5186837330693,
+      -4.2543325373595
+     ],
+     "unit": "m",
+     "line": "v05:L125",
+     "atol": 4.25433e-09,
+     "rtol": 1e-09
+    },
+    "amplitudesOmitted": {
+     "value": true,
+     "line": "by rule (SSOT 2.5)",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "v05.swing-beyond-limit"
+     ],
+     "line": "by rule (SSOT 2.5)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L125"
+  },
+  {
+   "id": "V05-F24",
+   "name": "Tuned pair started from rest (reference only)",
+   "model": "reference only",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 20.0,
+    "mass2Kg": 4.0,
+    "springLeftNPerM": 8000.0,
+    "springMiddleNPerM": 1600.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 40.0,
+    "forcingRadPerS": 20.0
+   },
+   "expected": {
+    "largestMachineSwingTenPeriodsM": {
+     "value": 0.0111752727307295,
+     "unit": "m",
+     "line": "v05:L122",
+     "atol": 1.11753e-11,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L122"
+  },
+  {
+   "id": "V05-F25",
+   "name": "P004 absorber design",
+   "model": "v05-absorber-design",
+   "inputsSI": {
+    "machineMassKg": 150.0,
+    "machineStiffnessNPerM": 540000.0,
+    "forceAmplitudeN": 180.0,
+    "forcingRadPerS": 60.0,
+    "absorberSwingM": 0.004
+   },
+   "expected": {
+    "absorberStiffnessNPerM": {
+     "value": 45000.0,
+     "unit": "N/m",
+     "line": "v05:L129",
+     "atol": 4.5e-05,
+     "rtol": 1e-09
+    },
+    "absorberMassKg": {
+     "value": 12.5,
+     "unit": "kg",
+     "line": "v05:L129",
+     "atol": 1.25e-08,
+     "rtol": 1e-09
+    },
+    "massRatio": {
+     "value": 0.0833333333333333,
+     "unit": "-",
+     "line": "v05:L129",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "machineNaturalFrequencyRadPerS": {
+     "value": 60.0,
+     "unit": "rad/s",
+     "line": "v05:L129",
+     "atol": 6e-08,
+     "rtol": 1e-09
+    },
+    "newNaturalFrequenciesRadPerS": {
+     "value": [
+      51.9615242270663,
+      69.2820323027551
+     ],
+     "unit": "rad/s",
+     "line": "v05:L138",
+     "atol": 6.9282e-08,
+     "rtol": 1e-09
+    },
+    "ratiosToMachine": {
+     "value": [
+      0.866025403784439,
+      1.15470053837925
+     ],
+     "unit": "-",
+     "line": "v05:L138",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "tunedToMachine": {
+     "value": true,
+     "line": "by rule (SSOT 2.4)",
+     "compare": "exact"
+    },
+    "amplitude1M": {
+     "value": 0.0,
+     "unit": "m",
+     "line": "v05:L130",
+     "atol": 4e-12,
+     "rtol": 1e-09
+    },
+    "amplitude2M": {
+     "value": -0.004,
+     "unit": "m",
+     "line": "v05:L130",
+     "atol": 4e-12,
+     "rtol": 1e-09
+    },
+    "springForceN": {
+     "value": -180.0,
+     "unit": "N",
+     "line": "v05:L130",
+     "atol": 1.8e-07,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L128 to L138"
+  },
+  {
+   "id": "V05-F26",
+   "name": "P007 absorber design and off-tune speed",
+   "model": "v05-absorber-design",
+   "inputsSI": {
+    "machineMassKg": 60.0,
+    "machineStiffnessNPerM": 96000.0,
+    "forceAmplitudeN": 120.0,
+    "forcingRadPerS": 40.0,
+    "absorberMassKg": 6.0,
+    "offTuneForcingRadPerS": 42.0
+   },
+   "expected": {
+    "absorberStiffnessNPerM": {
+     "value": 9600.0,
+     "unit": "N/m",
+     "line": "v05:L148",
+     "atol": 9.6e-06,
+     "rtol": 1e-09
+    },
+    "absorberSwingM": {
+     "value": 0.0125,
+     "unit": "m",
+     "line": "v05:L148",
+     "atol": 1.25e-11,
+     "rtol": 1e-09
+    },
+    "newNaturalFrequenciesRadPerS": {
+     "value": [
+      34.1723581422964,
+      46.8214687829699
+     ],
+     "unit": "rad/s",
+     "line": "v05:L148",
+     "atol": 4.68215e-08,
+     "rtol": 1e-09
+    },
+    "offTune": {
+     "amplitude1M": {
+      "value": 0.0012845416379472401,
+      "unit": "m",
+      "line": "v05:L149",
+      "atol": 1.25321e-11,
+      "rtol": 1e-09
+     },
+     "amplitude2M": {
+      "value": -0.0125321135409487,
+      "unit": "m",
+      "line": "v05:L149",
+      "atol": 1.25321e-11,
+      "rtol": 1e-09
+     },
+     "springForceN": {
+      "value": -132.639889717401,
+      "unit": "N",
+      "line": "v05:L149",
+      "atol": 1.3264e-07,
+      "rtol": 1e-09
+     },
+     "machineAloneAmplitudeM": {
+      "value": -0.0121951219512195,
+      "unit": "m",
+      "line": "v05:L150",
+      "atol": 1.21951e-11,
+      "rtol": 1e-09
+     }
+    }
+   },
+   "sourceLines": "v05:L140 to L150"
+  },
+  {
+   "id": "V05-F27",
+   "name": "P101 chain",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 6.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 9000.0,
+    "springMiddleNPerM": 3000.0,
+    "springRightNPerM": 0.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 848.612181134003,
+      "unit": "rad2/s2",
+      "line": "v05:L156",
+      "atol": 2.65139e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 29.1309488539938,
+      "unit": "rad/s",
+      "line": "v05:L156",
+      "atol": 5.14916e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 4.6363345070703,
+      "unit": "Hz",
+      "line": "v05:L156",
+      "atol": 4.63633e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.215687629629619,
+      "unit": "s",
+      "line": "v05:L156",
+      "atol": 2.15688e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 278.180070424218,
+      "unit": "rev/min",
+      "line": "v05:L156",
+      "atol": 2.7818e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 2.30277563773199,
+      "unit": "-",
+      "line": "v05:L156",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 2651.387818866,
+      "unit": "rad2/s2",
+      "line": "v05:L157",
+      "atol": 2.65139e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 51.4916286289917,
+      "unit": "rad/s",
+      "line": "v05:L157",
+      "atol": 5.14916e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 8.19514722415618,
+      "unit": "Hz",
+      "line": "v05:L157",
+      "atol": 8.19515e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.122023433215743,
+      "unit": "s",
+      "line": "v05:L157",
+      "atol": 1.22023e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 491.708833449371,
+      "unit": "rev/min",
+      "line": "v05:L157",
+      "atol": 4.91709e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.30277563773199,
+      "unit": "-",
+      "line": "v05:L157",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "slipsRadPerS": {
+     "value": [
+      38.7298334620742,
+      44.7213595499958
+     ],
+     "unit": "rad/s",
+     "line": "v05:L160",
+     "atol": 4.47214e-08,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L153 to L160"
+  },
+  {
+   "id": "V05-F28",
+   "name": "P103 between walls",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 3.0,
+    "mass2Kg": 1.0,
+    "springLeftNPerM": 900.0,
+    "springMiddleNPerM": 300.0,
+    "springRightNPerM": 600.0
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 345.861873485089,
+      "unit": "rad2/s2",
+      "line": "v05:L165",
+      "atol": 9.54138e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 18.5973620033888,
+      "unit": "rad/s",
+      "line": "v05:L165",
+      "atol": 3.08891e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 2.95986209130872,
+      "unit": "Hz",
+      "line": "v05:L165",
+      "atol": 2.95986e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.337853578697595,
+      "unit": "s",
+      "line": "v05:L165",
+      "atol": 3.37854e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 177.591725478523,
+      "unit": "rev/min",
+      "line": "v05:L165",
+      "atol": 1.77592e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 0.54138126514911,
+      "unit": "-",
+      "line": "v05:L165",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 954.138126514911,
+      "unit": "rad2/s2",
+      "line": "v05:L166",
+      "atol": 9.54138e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 30.8891263475501,
+      "unit": "rad/s",
+      "line": "v05:L166",
+      "atol": 3.08891e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 4.91615714600269,
+      "unit": "Hz",
+      "line": "v05:L166",
+      "atol": 4.91616e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.203410910249908,
+      "unit": "s",
+      "line": "v05:L166",
+      "atol": 2.03411e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 294.969428760162,
+      "unit": "rev/min",
+      "line": "v05:L166",
+      "atol": 2.94969e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -5.54138126514911,
+      "unit": "-",
+      "line": "v05:L166",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFraction": {
+     "value": 0.152872911616963,
+     "unit": "-",
+     "line": "v05:L167",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    },
+    "slipNodeFraction": {
+     "value": 0.847127088383037,
+     "unit": "-",
+     "line": "v05:L169",
+     "atol": 1e-09,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L162 to L169"
+  },
+  {
+   "id": "V05-F29",
+   "name": "P104 shaft and rotors",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "shaftHelper": {
+     "shearModulusPa": 80000000000.0,
+     "diameterM": 0.04,
+     "lengthM": 0.9
+    },
+    "rotors": {
+     "inertia1KgM2": 1.5,
+     "inertia2KgM2": 4.5
+    }
+   },
+   "expected": {
+    "shaftStiffnessNmPerRad": {
+     "value": 22340.2144255274,
+     "unit": "N m/rad",
+     "line": "v05:L177",
+     "atol": 2.23402e-05,
+     "rtol": 1e-09
+    },
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 0.0,
+      "unit": "rad2/s2",
+      "line": "v05:L173",
+      "atol": 1e-12,
+      "rtol": 1e-09
+     },
+     "modeKind": {
+      "value": "rigid",
+      "line": "v05:L173",
+      "compare": "exact"
+     },
+     "shapeRatio": {
+      "value": 1.0,
+      "unit": "-",
+      "line": "v05:L173",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": "omitted",
+      "line": "v05:L173",
+      "compare": "exact"
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 19857.9683782466,
+      "unit": "rad2/s2",
+      "line": "v05:L174",
+      "atol": 1.9858e-05,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 140.91830391488,
+      "unit": "rad/s",
+      "line": "v05:L174",
+      "atol": 1.40918e-07,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 22.4278446401792,
+      "unit": "Hz",
+      "line": "v05:L174",
+      "atol": 2.24278e-08,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.0445874320980676,
+      "unit": "s",
+      "line": "v05:L174",
+      "atol": 4.45874e-11,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 1345.67067841075,
+      "unit": "rev/min",
+      "line": "v05:L174",
+      "atol": 1.34567e-06,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -0.333333333333333,
+      "unit": "-",
+      "line": "v05:L174",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "nodeFromRotor1M": {
+     "value": 0.675,
+     "unit": "m",
+     "line": "v05:L177",
+     "atol": 6.75e-10,
+     "rtol": 1e-09
+    },
+    "slipNodeFromRotor1M": {
+     "value": 0.225,
+     "unit": "m",
+     "line": "v05:L177",
+     "atol": 2.25e-10,
+     "rtol": 1e-09
+    },
+    "slipFrequencyRadPerS": {
+     "value": 99.6442882915187,
+     "unit": "rad/s",
+     "line": "v05:L177",
+     "atol": 9.96443e-08,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L170 to L177"
+  },
+  {
+   "id": "V05-F30",
+   "name": "P105 start from (9 mm, 3 mm)",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 4.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 4000.0,
+    "springMiddleNPerM": 2000.0,
+    "springRightNPerM": 0.0,
+    "x10M": 0.009,
+    "x20M": 0.003
+   },
+   "expected": {
+    "mode1": {
+     "naturalFrequencySquared": {
+      "value": 500.0,
+      "unit": "rad2/s2",
+      "line": "v05:L181",
+      "atol": 2e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 22.3606797749979,
+      "unit": "rad/s",
+      "line": "v05:L181",
+      "atol": 4.47214e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 3.55881271708589,
+      "unit": "Hz",
+      "line": "v05:L181",
+      "atol": 3.55881e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.280992589241629,
+      "unit": "s",
+      "line": "v05:L181",
+      "atol": 2.80993e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 213.528763025153,
+      "unit": "rev/min",
+      "line": "v05:L181",
+      "atol": 2.13529e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": 2.0,
+      "unit": "-",
+      "line": "v05:L181",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "mode2": {
+     "naturalFrequencySquared": {
+      "value": 2000.0,
+      "unit": "rad2/s2",
+      "line": "v05:L182",
+      "atol": 2e-06,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyRadPerS": {
+      "value": 44.7213595499958,
+      "unit": "rad/s",
+      "line": "v05:L182",
+      "atol": 4.47214e-08,
+      "rtol": 1e-09
+     },
+     "naturalFrequencyHz": {
+      "value": 7.11762543417177,
+      "unit": "Hz",
+      "line": "v05:L182",
+      "atol": 7.11763e-09,
+      "rtol": 1e-09
+     },
+     "periodS": {
+      "value": 0.140496294620815,
+      "unit": "s",
+      "line": "v05:L182",
+      "atol": 1.40496e-10,
+      "rtol": 1e-09
+     },
+     "revPerMin": {
+      "value": 427.057526050306,
+      "unit": "rev/min",
+      "line": "v05:L182",
+      "atol": 4.27058e-07,
+      "rtol": 1e-09
+     },
+     "shapeRatio": {
+      "value": -1.0,
+      "unit": "-",
+      "line": "v05:L182",
+      "atol": 1e-09,
+      "rtol": 1e-09
+     }
+    },
+    "modeSharesM": {
+     "value": [
+      0.004,
+      0.005
+     ],
+     "unit": "m",
+     "line": "v05:L185",
+     "atol": 9e-12,
+     "rtol": 1e-09
+    },
+    "queries": [
+     {
+      "tS": 0.05,
+      "x1M": {
+       "value": -0.00133655953935544,
+       "unit": "m",
+       "line": "v05:L186",
+       "atol": 9e-12,
+       "rtol": 1e-09
+      },
+      "x2M": {
+       "value": 0.00658597406814663,
+       "unit": "m",
+       "line": "v05:L186",
+       "atol": 9e-12,
+       "rtol": 1e-09
+      }
+     }
+    ]
+   },
+   "sourceLines": "v05:L178 to L187"
+  },
+  {
+   "id": "V05-F31",
+   "name": "P106 pure-mode starts",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 6.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 9000.0,
+    "springMiddleNPerM": 3000.0,
+    "springRightNPerM": 0.0,
+    "x10M": 0.005
+   },
+   "expected": {
+    "x20ForLowerModeM": {
+     "value": 0.01151387818866,
+     "unit": "m",
+     "line": "v05:L189",
+     "atol": 1.15139e-11,
+     "rtol": 1e-09
+    },
+    "x20ForHigherModeM": {
+     "value": -0.00651387818865997,
+     "unit": "m",
+     "line": "v05:L189",
+     "atol": 6.51388e-12,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L188, L189"
+  },
+  {
+   "id": "V05-F32",
+   "name": "P107 absorber design",
+   "model": "v05-absorber-design",
+   "inputsSI": {
+    "machineMassKg": 80.0,
+    "machineStiffnessNPerM": 320000.0,
+    "forceAmplitudeN": 160.0,
+    "forcingRadPerS": 50.0,
+    "absorberSwingM": 0.005
+   },
+   "expected": {
+    "absorberStiffnessNPerM": {
+     "value": 32000.0,
+     "unit": "N/m",
+     "line": "v05:L191",
+     "atol": 3.2e-05,
+     "rtol": 1e-09
+    },
+    "absorberMassKg": {
+     "value": 12.8,
+     "unit": "kg",
+     "line": "v05:L191",
+     "atol": 1.28e-08,
+     "rtol": 1e-09
+    },
+    "machineNaturalFrequencyRadPerS": {
+     "value": 63.2455532033676,
+     "unit": "rad/s",
+     "line": "v05:L191",
+     "atol": 6.32456e-08,
+     "rtol": 1e-09
+    },
+    "slipMassKg": {
+     "value": 8.0,
+     "unit": "kg",
+     "line": "v05:L191",
+     "atol": 8e-09,
+     "rtol": 1e-09
+    },
+    "newNaturalFrequenciesRadPerS": {
+     "value": [
+      45.5048192786943,
+      69.4932473152131
+     ],
+     "unit": "rad/s",
+     "line": "v05:L195, L196",
+     "atol": 6.94932e-08,
+     "rtol": 1e-09
+    },
+    "tunedToMachine": {
+     "value": false,
+     "line": "by rule (SSOT 2.4)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "v05:L190 to L198"
+  },
+  {
+   "id": "V05-F33",
+   "name": "P108 at, above and between the resonances",
+   "model": "v05-two-mass-forced",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 200.0,
+    "mass2Kg": 10.0,
+    "springLeftNPerM": 800000.0,
+    "springMiddleNPerM": 40000.0,
+    "springRightNPerM": 0.0,
+    "forceAmplitudeN": 200.0,
+    "forcingRadPerS": [
+     63.2455532033676,
+     66.0
+    ]
+   },
+   "expected": {
+    "atTunedSpeed": {
+     "amplitude1M": {
+      "value": 0.0,
+      "unit": "m",
+      "line": "v05:L207",
+      "atol": 5e-12,
+      "rtol": 1e-09
+     },
+     "amplitude2M": {
+      "value": -0.005,
+      "unit": "m",
+      "line": "v05:L207",
+      "atol": 5e-12,
+      "rtol": 1e-09
+     },
+     "springForceN": {
+      "value": -200.0,
+      "unit": "N",
+      "line": "v05:L207",
+      "atol": 2e-07,
+      "rtol": 1e-09
+     },
+     "state": {
+      "value": "machine-still",
+      "line": "v05:L207",
+      "compare": "exact"
+     }
+    },
+    "at66": {
+     "amplitude1M": {
+      "value": 0.000478196393646973,
+      "unit": "m",
+      "line": "v05:L208",
+      "atol": 5.37299e-12,
+      "rtol": 1e-09
+     },
+     "amplitude2M": {
+      "value": -0.005372993187044641,
+      "unit": "m",
+      "line": "v05:L208",
+      "atol": 5.37299e-12,
+      "rtol": 1e-09
+     },
+     "springForceN": {
+      "value": -234.047583227664,
+      "unit": "N",
+      "line": "v05:L208",
+      "atol": 2.34048e-07,
+      "rtol": 1e-09
+     },
+     "state": {
+      "value": "steady",
+      "line": "v05:L208",
+      "compare": "exact"
+     },
+     "machineAloneAmplitudeM": {
+      "value": -0.0028089887640449403,
+      "unit": "m",
+      "line": "v05:L209",
+      "atol": 2.80899e-12,
+      "rtol": 1e-09
+     }
+    },
+    "newNaturalFrequenciesRadPerS": {
+     "value": [
+      56.5685424949238,
+      70.7106781186548
+     ],
+     "unit": "rad/s",
+     "line": "v05:L206",
+     "atol": 7.07107e-08,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L199 to L209"
+  },
+  {
+   "id": "V05-F34",
+   "name": "Sampling of the time axes and of the A003 curve",
+   "model": "sampling rule (SSOT 2.7)",
+   "inputsSI": {
+    "preset": "F4",
+    "weakPreset": "F6"
+   },
+   "expected": {
+    "axisEndS": {
+     "value": 1.25663706143592,
+     "unit": "s",
+     "line": "v05:L212",
+     "atol": 1.25664e-09,
+     "rtol": 1e-09
+    },
+    "intervals": {
+     "value": 1200,
+     "line": "v05:L213",
+     "compare": "exact"
+    },
+    "chordGaps": {
+     "600": {
+      "value": 3.56232288506106e-06,
+      "unit": "m",
+      "line": "v05:L214",
+      "atol": 1e-11,
+      "rtol": 1e-09
+     },
+     "1200": {
+      "value": 8.90899634422432e-07,
+      "unit": "m",
+      "line": "v05:L215",
+      "atol": 1e-11,
+      "rtol": 1e-09
+     },
+     "2400": {
+      "value": 2.22744843150074e-07,
+      "unit": "m",
+      "line": "v05:L216",
+      "atol": 1e-11,
+      "rtol": 1e-09
+     }
+    },
+    "weakAxisEndS": {
+     "value": 6.28318530717959,
+     "unit": "s",
+     "line": "v05:L217",
+     "atol": 6.28319e-09,
+     "rtol": 1e-09
+    },
+    "weakIntervals": {
+     "value": 4200,
+     "line": "v05:L217",
+     "compare": "exact"
+    },
+    "a003PolylineGapM": {
+     "value": 8.66292212745329e-05,
+     "unit": "m",
+     "line": "v05:L121",
+     "atol": 2e-11,
+     "rtol": 1e-09
+    }
+   },
+   "sourceLines": "v05:L121, L212 to L217"
+  },
+  {
+   "id": "V05-F35",
+   "name": "Invalid and unsupported inputs",
+   "model": "all three entries",
+   "inputsSI": {
+    "cases": [
+     {
+      "label": "m1 = 0",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 0.0,
+       "mass2Kg": 2.0,
+       "springLeftNPerM": 800.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0
+      }
+     },
+     {
+      "label": "kA = -1",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 2.0,
+       "mass2Kg": 2.0,
+       "springLeftNPerM": -1.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0
+      }
+     },
+     {
+      "label": "x10 = 1.5 m",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 2.0,
+       "mass2Kg": 2.0,
+       "springLeftNPerM": 800.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0,
+       "x10M": 1.5,
+       "x20M": 0.0
+      }
+     },
+     {
+      "label": "torsional with mass1Kg",
+      "inputs": {
+       "variant": "torsional",
+       "mass1Kg": 2.0,
+       "mass2Kg": 2.0,
+       "springLeftNPerM": 800.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0
+      }
+     },
+     {
+      "label": "m1 = NaN",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": "NaN",
+       "mass2Kg": 2.0,
+       "springLeftNPerM": 800.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0
+      }
+     },
+     {
+      "label": "forced with kc = 0",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 20.0,
+       "mass2Kg": 4.0,
+       "springLeftNPerM": 8000.0,
+       "springMiddleNPerM": 0.0,
+       "springRightNPerM": 0.0,
+       "forceAmplitudeN": 40.0,
+       "forcingRadPerS": 20.0
+      }
+     },
+     {
+      "label": "forced with F0 = 0",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 20.0,
+       "mass2Kg": 4.0,
+       "springLeftNPerM": 8000.0,
+       "springMiddleNPerM": 1600.0,
+       "springRightNPerM": 0.0,
+       "forceAmplitudeN": 0.0,
+       "forcingRadPerS": 20.0
+      }
+     },
+     {
+      "label": "forced with w = 0",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 20.0,
+       "mass2Kg": 4.0,
+       "springLeftNPerM": 8000.0,
+       "springMiddleNPerM": 1600.0,
+       "springRightNPerM": 0.0,
+       "forceAmplitudeN": 40.0,
+       "forcingRadPerS": 0.0
+      }
+     },
+     {
+      "label": "helper with both m2 and X2",
+      "inputs": {
+       "machineMassKg": 150.0,
+       "machineStiffnessNPerM": 540000.0,
+       "forceAmplitudeN": 180.0,
+       "forcingRadPerS": 60.0,
+       "absorberMassKg": 12.5,
+       "absorberSwingM": 0.004
+      }
+     },
+     {
+      "label": "solver configuration with steps",
+      "inputs": {
+       "variant": "translational",
+       "mass1Kg": 2.0,
+       "mass2Kg": 2.0,
+       "springLeftNPerM": 800.0,
+       "springMiddleNPerM": 500.0,
+       "springRightNPerM": 800.0,
+       "solverConfig": {
+        "steps": 1
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "cases": [
+     {
+      "label": "m1 = 0",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.mass-not-positive"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "kA = -1",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.stiffness-negative"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "x10 = 1.5 m",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.out-of-range"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "torsional with mass1Kg",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.not-valid"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "m1 = NaN",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.not-valid"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "forced with kc = 0",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.no-absorber-spring"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "forced with F0 = 0",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.out-of-range"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "forced with w = 0",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.out-of-range"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "helper with both m2 and X2",
+      "status": {
+       "value": "invalid-input",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [
+        "v05.design-choice"
+       ],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     },
+     {
+      "label": "solver configuration with steps",
+      "status": {
+       "value": "unsupported",
+       "line": "by rule",
+       "compare": "exact"
+      },
+      "codes": {
+       "value": [],
+       "line": "by rule",
+       "compare": "exact"
+      }
+     }
+    ]
+   },
+   "sourceLines": "by rule (SSOT 2.2, 2.5)"
+  },
+  {
+   "id": "V05-F36",
+   "name": "Query time range",
+   "model": "v05-two-mass-free",
+   "inputsSI": {
+    "variant": "translational",
+    "mass1Kg": 2.0,
+    "mass2Kg": 2.0,
+    "springLeftNPerM": 800.0,
+    "springMiddleNPerM": 500.0,
+    "springRightNPerM": 800.0,
+    "x10M": 0.01,
+    "x20M": 0.0,
+    "queryTimesS": [
+     -0.01,
+     60.0,
+     60.001
+    ]
+   },
+   "expected": {
+    "statuses": {
+     "value": [
+      "unsupported",
+      "valid",
+      "unsupported"
+     ],
+     "line": "by rule (SSOT 2.7)",
+     "compare": "exact"
+    },
+    "codes": {
+     "value": [
+      "v05.time-out-of-range"
+     ],
+     "line": "by rule (SSOT 2.7)",
+     "compare": "exact"
+    }
+   },
+   "sourceLines": "by rule (SSOT 2.7)"
+  }
+ ]
+}
