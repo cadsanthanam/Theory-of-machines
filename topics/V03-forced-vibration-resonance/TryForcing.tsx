@@ -182,7 +182,7 @@ export function TryForcing() {
 
     <div className="gear-controls">
       {step === 2 ? <Choice name="v03-lag" legend="Forcing speed" options={LAG_SPEEDS.map((w) => [w, `${w} rad/s`] as const)} value={lagW} onPick={(w) => { if (w !== lagW) { commit({ lagW: w }); hold(); } }} /> : null}
-      {step === 3 ? <label className="v03-check"><input type="checkbox" checked={noDamper} onChange={(e) => { commit({ noDamper: e.target.checked }); hold(); }} data-testid="v03-no-damper" />Remove the damper</label> : null}
+      {step === 3 ? <label className={noDamper ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={noDamper} onChange={(e) => { commit({ noDamper: e.target.checked }); hold(); }} data-testid="v03-no-damper" /><span className="gear-dot" aria-hidden="true" />Remove the damper</label> : null}
       <Choice name="v03-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
     </div>
 
@@ -191,7 +191,7 @@ export function TryForcing() {
         <p data-testid="v03-peak">{peakSentence()}</p>
         <p data-testid="v03-heavier">{heavierSentence()}</p>
         <p data-testid="v03-twice">{twiceForceSentence()}</p>
-        <label className="v03-check"><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v03-whole" />Show the whole curve</label>
+        <label className={whole ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v03-whole" /><span className="gear-dot" aria-hidden="true" />Show the whole curve</label>
         {full ? <>
           <LinePlot testId="v03-full" height={260} x={SPEED_X} y={FACTOR_Y} series={[{ name: 'ζ = 0.1', points: full[0]!.factor }, { name: 'ζ = 0.2', points: full[1]!.factor }]}
             lines={[{ axis: 'x', at: solved(RIG).naturalFrequencyRadPerS, label: 'natural frequency' }]} summary="The whole response curve for the rig’s damper and for one twice as strong. The stronger damper gives a lower top, a little further to the left." />
@@ -207,7 +207,7 @@ export function TryForcing() {
           lines={[{ axis: 'y', at: 90, label: '90°' }]} summary={`The phase curve of the rig with the three speeds marked: ${LAG_SPEEDS.map((w) => `${fig(response(withCase({ forcingRadPerS: w })).lagDeg, 1)}° at ${w} rad/s`).join(', ')}.`} /> : null}
       </> : null}
       {step === 3 ? <>
-        <label className="v03-check"><input type="checkbox" checked={parts} disabled={noDamper} onChange={(e) => setParts(e.target.checked)} data-testid="v03-parts" />Show the steady part and the start part</label>
+        <label className={parts ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={parts} disabled={noDamper} onChange={(e) => setParts(e.target.checked)} data-testid="v03-parts" /><span className="gear-dot" aria-hidden="true" />Show the steady part and the start part</label>
         <p data-testid="v03-died">{diedSentence()}</p>
         <p>{leftSentence()}</p>
         <p data-testid="v03-undamped">{undampedSentence()}</p>
