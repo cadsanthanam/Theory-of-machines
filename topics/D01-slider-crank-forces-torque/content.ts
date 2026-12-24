@@ -173,7 +173,7 @@ export const worked: readonly GearProblem[] = [
     ] }], slip: '', explanation: '' },
 ];
 
-/** Hints in order; a page may offer them one at a time. Problems without an entry have none. */
+/** Hints in order; the page offers them one at a time (Hints.tsx), for a question only after a wrong check. Problems without an entry have none. */
 export const HINTS: Readonly<Record<string, readonly string[]>> = {
   'D01-P002': ['Past about 77° the piston is slowing down as it nears the folded end. Which way is its acceleration?', 'The acceleration points away from the shaft, so the inertia force points toward it.', 'Here the inertia force adds to the gas load.'],
   'D01-P004': ['Find the rod slant φ from sin φ = (r / l) sin θ.', 'The rod force and the side thrust come from F_P and φ only.', 'Check the sign of cos(θ + φ) before you name the direction of the radial force.'],
@@ -189,14 +189,13 @@ export const HINTS: Readonly<Record<string, readonly string[]>> = {
   'D01-P108': ['A reversal speed exists only where the piston accelerates toward the shaft.', 'That is near the extended stop. The change comes where the piston is fastest, a little past 75° and a little before 285°.'],
 };
 const solution = (steps: readonly string[]) => [{ name: 'Solution', steps }];
-const hintOf = (id: string) => HINTS[id]!.map((x, i) => `${i + 1}. ${x}`).join(' ');
 
 export const practice: readonly GearProblem[] = [
   { id: 'D01-P002', kind: 'practice',
     prompt: `A horizontal engine runs at ${rpmText(h)}. Find the inertia force and the piston effort when the crank is at ${CASES.P002.angleDeg}°. Use the exact acceleration.`,
     given: [radius(h), rodLength(h), mass(h), `crank speed ${rpmText(h)}`, `crank angle θ = ${CASES.P002.angleDeg}°`, pressureGiven(h)],
     fields: [field('inertiaForce', INERTIA, 'N', h1.inertiaForceAwayFromShaftN, FORCE), field('pistonEffort', EFFORT, 'N', h1.pistonEffortTowardShaftN, FORCE)],
-    hint: hintOf('D01-P002'), slip: '',
+    figure: 'hints-D01-P002', slip: '',
     advice: {
       inertiaForce: wrong('Find the acceleration first, then multiply by −m_R. Keep the sign. ' + EXACT_FORM, [-h1.inertiaForceAwayFromShaftN, 'The size is right but the sign is not. The piston accelerates away from the shaft here, so the inertia force points toward it.']),
       pistonEffort: wrong('Start from the gas load, add the weight along the stroke (none here), then subtract the inertia force with its sign. ' + EXACT_FORM, [h1.gasLoadTowardShaftN + h1.inertiaForceAwayFromShaftN, 'The inertia force was taken away from the gas load. Here it points toward the shaft, so it adds.']),
@@ -214,7 +213,7 @@ export const practice: readonly GearProblem[] = [
     prompt: `A horizontal engine has a crank of ${fig(h.crankRadiusM, 3)} m and a rod of ${fig(h.rodLengthM, 3)} m. At a crank angle of ${CASES.P004.angleDeg}° its piston effort is ${sig(h1.pistonEffortTowardShaftN)} N toward the shaft. Find the rod force, the side thrust, the crank-pin effort and the radial force. Say which way the radial force points.`,
     given: [radius(h), rodLength(h), `crank angle θ = ${CASES.P004.angleDeg}°`, `piston effort F_P = ${sig(h1.pistonEffortTowardShaftN)} N toward the shaft`],
     fields: [field('rodForce', ROD, 'N', h1.rodForceCompressionN, FORCE), field('sideThrust', SIDE, 'N', h1.wallForceOnPistonYN, FORCE), field('crankPinEffort', PIN, 'N', h1.crankPinEffortN, FORCE), field('radialForce', RADIAL, 'N', h1.crankRadialForceTowardShaftN, FORCE)],
-    hint: hintOf('D01-P004'), slip: '',
+    figure: 'hints-D01-P004', slip: '',
     advice: {
       rodForce: wrong('Divide the piston effort by cos φ, where φ is the rod slant.'),
       sideThrust: wrong('Multiply the piston effort by tan φ, using the rod slant.', [h1.pistonEffortTowardShaftN * Math.tan(CASES.P004.angleDeg * DEG), `This used the crank angle, ${CASES.P004.angleDeg}°, instead of the rod slant. Use φ = ${f(hSlant, 3)}°.`]),
@@ -236,7 +235,7 @@ export const practice: readonly GearProblem[] = [
     given: [radius(b), rodLength(b), mass(b), `crank speed ${rpmText(b)}; crank angle θ = ${CASES.P006.angleDeg}°`, `gas load F_L = ${gasForce(b)} N toward the shaft`],
     fields: [field('torque', TORQUE_LABEL, 'N·m', b1.crankTorqueNm, TORQUE, 0.002),
       choice('driving', 'Is the gas driving the crank here?', ['yes, the gas is driving the crank and the torque is counter-clockwise', 'no, the crank is driving the piston and the torque is clockwise'], 1)],
-    hint: hintOf('D01-P006'), slip: '',
+    figure: 'hints-D01-P006', slip: '',
     advice: {
       torque: wrong('Find the piston effort with the weight and the inertia force, then multiply by the torque arm with its sign. ' + EXACT_FORM,
         [-b1.crankTorqueNm, 'The size is right but the sign is not. On the second half turn the torque arm is negative.'],
@@ -261,7 +260,7 @@ export const practice: readonly GearProblem[] = [
     fields: [field('reversalSpeed', `Reversal speed at ${CASES.P008.angleDeg}°`, 'rad/s', wq, SPEED), field('reversalRpm', 'The same in rev/min', 'rev/min', rpmOf(wq), NONE),
       field('pistonEffort', `Piston effort at ${P008_RPM} rev/min, toward the shaft positive`, 'N', qFast.pistonEffortTowardShaftN, FORCE),
       field('rodForce', `Rod force at ${P008_RPM} rev/min, compression positive`, 'N', qFast.rodForceCompressionN, FORCE, 0.002)],
-    hint: hintOf('D01-P008'), slip: '',
+    figure: 'hints-D01-P008', slip: '',
     advice: {
       reversalSpeed: wrong(`Solve ${qGas} + m_R × (d²x/dθ²) × ω² = 0 for ω. ` + EXACT_FORM, [qCrankOnly, 'This used −r cos θ for d²x/dθ². The exact value has a rod part as well.']),
       reversalRpm: wrong(TO_RPM),
@@ -291,7 +290,7 @@ const ROD_PART = 'At the extended stop the piston’s acceleration is r ω² (1 
 const d2Product = (p: D01Params, d: D01Forces) => p.reciprocatingMassKg * d.d2xDtheta2M;
 
 export const items: readonly GearProblem[] = [
-  { id: 'D01-P101', kind: 'item', lo: 'LO1',
+  { id: 'D01-P101', kind: 'item', lo: 'LO1', figure: 'hints-D01-P101',
     prompt: `A horizontal engine runs at ${rpmText(s1)} with a gas load of ${gasForce(s1)} N toward the shaft. Find the inertia force and the piston effort at the extended stop, with their directions.`,
     given: [`${radius(s1)}; ${rodLength(s1)}`, mass(s1), `crank speed ${rpmText(s1)}; crank angle 0° (extended stop)`, `gas load F_L = ${gasForce(s1)} N toward the shaft`],
     fields: [field('inertiaForce', INERTIA, 'N', t1.inertiaForceAwayFromShaftN, FORCE), field('pistonEffort', EFFORT, 'N', t1.pistonEffortTowardShaftN, FORCE)],
@@ -307,7 +306,7 @@ export const items: readonly GearProblem[] = [
       `Inertia force: F_I = −${s1.reciprocatingMassKg} × (${f(t1.pistonAccelerationMS2, 1)}) = ${plus(t1.inertiaForceAwayFromShaftN, 1)} N, away from the shaft.`,
       `Piston effort: F_P = ${gasForce(s1)} − ${f(t1.inertiaForceAwayFromShaftN, 1)} = ${f(t1.pistonEffortTowardShaftN, 1)} N: the rod is pulled.`,
     ]) },
-  { id: 'D01-P102', kind: 'item', lo: 'LO1',
+  { id: 'D01-P102', kind: 'item', lo: 'LO1', figure: 'hints-D01-P102',
     prompt: `An upright engine has its cylinder above the shaft. There is no gas load. The crank is ${CASES.P102.angleDeg}° from the extended stop (top dead centre in this engine). Which way does the inertia force act on the piston? Find the piston effort. Use the exact acceleration.`,
     given: [`${radius(s2)}; ${rodLength(s2)}`, mass(s2), `crank speed ${rpmText(s2)}; crank angle θ = ${CASES.P102.angleDeg}°`, `gas load F_L = ${gasForce(s2)}`],
     fields: [choice('direction', 'Direction of the inertia force on the piston', ['toward the shaft', 'away from the shaft'], 0), field('pistonEffort', EFFORT, 'N', t2.pistonEffortTowardShaftN, FORCE)],
@@ -323,7 +322,7 @@ export const items: readonly GearProblem[] = [
       `Weight along the stroke: W = ${s2.reciprocatingMassKg.toFixed(1)} × 9.80665 = ${sig(t2.weightTowardShaftN)} N toward the shaft.`,
       `Piston effort: F_P = 0 + ${sig(t2.weightTowardShaftN)} + ${f(-t2.inertiaForceAwayFromShaftN, 1)} = ${sig(t2.pistonEffortTowardShaftN)} N toward the shaft.`,
     ]) },
-  { id: 'D01-P103', kind: 'item', lo: 'LO2',
+  { id: 'D01-P103', kind: 'item', lo: 'LO2', figure: 'hints-D01-P103',
     prompt: 'An engine is at rest with a gas load on the piston. Find the rod force and the side thrust. Which body does the side thrust act on, and which way does it point?',
     given: [`${radius(s3)}; ${rodLength(s3)}`, `at rest; crank angle θ = ${CASES.P103.angleDeg}°`, `gas load F_L = ${gasForce(s3)} N toward the shaft`],
     fields: [field('rodForce', ROD, 'N', t3.rodForceCompressionN, FORCE), field('sideThrust', 'Side thrust F_N', 'N', t3.wallForceOnPistonYN, FORCE),
@@ -341,7 +340,7 @@ export const items: readonly GearProblem[] = [
       `Side thrust: F_N = ${gasForce(s3)} × tan φ = ${gasForce(s3)} × ${f(Math.sin(t3.rodSlantRad), 5)} / ${f(Math.cos(t3.rodSlantRad), 5)} = ${sig(t3.wallForceOnPistonYN)} N.`,
       'The cylinder wall pushes on the piston, at right angles to the stroke, toward the crank pin’s side.',
     ]) },
-  { id: 'D01-P104', kind: 'item', lo: 'LO2',
+  { id: 'D01-P104', kind: 'item', lo: 'LO2', figure: 'hints-D01-P104',
     prompt: 'An engine is at rest with a gas load on the piston. Find the crank-pin effort and the radial force on the crank pin, and say which way the radial force points.',
     given: [`${radius(s4)}; ${rodLength(s4)}`, `at rest; crank angle θ = ${CASES.P104.angleDeg}°`, `gas load F_L = ${gasForce(s4)} N toward the shaft`],
     fields: [field('crankPinEffort', PIN, 'N', t4.crankPinEffortN, FORCE), field('radialForce', 'Radial force F_R, positive toward the shaft', 'N', t4.crankRadialForceTowardShaftN, FORCE)],
@@ -357,7 +356,7 @@ export const items: readonly GearProblem[] = [
       `F_T = ${sig(t4.rodForceCompressionN, 5)} × sin ${f(CASES.P104.angleDeg + deg(t4.rodSlantRad), 2)}° = ${sig(t4.crankPinEffortN)} N across the crank.`,
       `F_R = ${sig(t4.rodForceCompressionN, 5)} × cos ${f(CASES.P104.angleDeg + deg(t4.rodSlantRad), 2)}° = ${sig(t4.crankRadialForceTowardShaftN)} N: ${sig(-t4.crankRadialForceTowardShaftN)} N away from the shaft.`,
     ]) },
-  { id: 'D01-P105', kind: 'item', lo: 'LO3',
+  { id: 'D01-P105', kind: 'item', lo: 'LO3', figure: 'hints-D01-P105',
     prompt: 'An engine is at rest with a gas load on the piston. Find the crank torque as F_T × r and as F_P × torque arm.',
     given: [`${radius(s5)}; ${rodLength(s5)}`, `at rest; crank angle θ = ${CASES.P105.angleDeg}°`, `gas load F_L = ${gasForce(s5)} N toward the shaft`],
     fields: [field('torque', TORQUE_LABEL, 'N·m', t5.crankTorqueNm, TORQUE), field('torqueArm', 'Torque arm', 'm', t5.torqueArmM, NONE)],
@@ -374,7 +373,7 @@ export const items: readonly GearProblem[] = [
       `Route 2: the torque arm is ${fig(s5.crankRadiusM, 3)} × sin ${f(CASES.P105.angleDeg + deg(t5.rodSlantRad), 3)}° / cos ${f(deg(t5.rodSlantRad), 3)}° = ${sig(t5.torqueArmM)} m.`,
       `T = ${gasForce(s5)} × ${sig(t5.torqueArmM)} = ${sig(t5.crankTorqueNm)} N·m.`,
     ]) },
-  { id: 'D01-P106', kind: 'item', lo: 'LO3',
+  { id: 'D01-P106', kind: 'item', lo: 'LO3', figure: 'hints-D01-P106',
     prompt: `A horizontal engine runs at ${rpmText(s6)} with a gas load of ${gasForce(s6)} N toward the shaft. Find the crank torque when the crank is ${CASES.P106.angleDeg}° from the extended stop, and say whether the torque is driving the crank or resisting it. Use the exact acceleration.`,
     given: [`${radius(s6)}; ${rodLength(s6)}`, mass(s6), `crank speed ${rpmText(s6)}; crank angle θ = ${CASES.P106.angleDeg}°`, `gas load F_L = ${gasForce(s6)} N toward the shaft`],
     fields: [field('torque', TORQUE_LABEL, 'N·m', t6.crankTorqueNm, TORQUE), choice('driving', 'What is the torque doing to the crank?', ['driving it: the torque is counter-clockwise', 'resisting it: the torque is clockwise'], 1)],
@@ -395,7 +394,7 @@ export const items: readonly GearProblem[] = [
       `T = ${f(t6.pistonEffortTowardShaftN, 1)} × ${sig(t6.torqueArmM, 5)} = ${sig(t6.crankTorqueNm)} N·m, clockwise.`,
       'The torque resists the crank: here the crank has to drag the piston.',
     ]) },
-  { id: 'D01-P107', kind: 'item', lo: 'LO4',
+  { id: 'D01-P107', kind: 'item', lo: 'LO4', figure: 'hints-D01-P107',
     prompt: `A horizontal engine has a gas load of ${gasForce(s7)} N. At what speed does the piston effort reverse at the extended stop? Give rad/s and rev/min.`,
     given: [`${radius(s7)}; ${rodLength(s7)}`, mass(s7), `gas load F_L = ${gasForce(s7)} N toward the shaft`],
     fields: [field('reversalSpeed', 'Reversal speed', 'rad/s', w7, SPEED), field('reversalRpm', 'The same in rev/min', 'rev/min', rpmOf(w7), NONE)],
@@ -410,7 +409,7 @@ export const items: readonly GearProblem[] = [
       `ω_rev = √(${gasForce(s7)} / ${f(-d2Product(s7, t7), 5)}) = ${f(w7, 2)} rad/s.`,
       `In rev/min: ${f(w7, 2)} × 60 / 2π = ${sig(rpmOf(w7))} rev/min.`,
     ]) },
-  { id: 'D01-P108', kind: 'item', lo: 'LO4',
+  { id: 'D01-P108', kind: 'item', lo: 'LO4', figure: 'hints-D01-P108',
     prompt: `A horizontal engine has a gas load of ${gasForce(s8)} N. At which of 40°, 100° and ${CASES.P108.angleDeg}° is there a speed at which the piston effort reverses? Find it at ${CASES.P108.angleDeg}°. Use the exact acceleration.`,
     given: [`${radius(s8)}; ${rodLength(s8)}`, mass(s8), `gas load F_L = ${gasForce(s8)} N toward the shaft`],
     fields: [choice('angles', 'The angles with a reversal speed', ['40° and 320°', '100° only', 'all three'], 0), field('reversalSpeed', `Reversal speed at ${CASES.P108.angleDeg}°`, 'rad/s', w8, SPEED)],

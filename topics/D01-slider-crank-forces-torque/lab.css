@@ -1,0 +1,30 @@
+/* D01. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d01-.
+   The Experiment is one grid: on a phone engine, plot, instruction, what is seen, controls, More; from 800 px the engine and the plot side by side. */
+.d01-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "engine" "side" "task" "said" "buttons" "handle" "more"}
+@media(min-width:800px){.d01-try{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"nav nav" "task task" "engine side" "said said" "buttons buttons" "handle handle" "more more";column-gap:16px}}
+.d01-try>*{min-width:0}
+.d01-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.d01-task{grid-area:task}.d01-task .vel-note{margin-top:8px}
+.d01-engine{grid-area:engine;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d01-side{grid-area:side;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d01-said{grid-area:said}.d01-said p:empty{min-height:0;margin:0}
+.d01-buttons{grid-area:buttons}.d01-buttons .vel-badge{margin:0}
+.d01-handle{grid-area:handle;display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.d01-more{grid-area:more}
+.d01-engine .vel-note,.d01-try .vel-handle{margin:0}
+/* An upright engine is tall: keep it narrow, so that it does not fill the screen twice over. */
+.vel-stage.d01-tall,.gear-figure svg.d01-tall{max-width:280px;margin-inline:auto}
+.d01-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.d01-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px}.d01-readouts .d01-wide{grid-column:1/-1}
+.d01-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
+.d01-readouts dd{margin:2px 0 0;font-size:18px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.d01-readouts .d01-wide dd{font-size:15px;line-height:21px}
+.d01-invalid{margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
+.d01-sub>summary,.d01-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d01-inspector{margin:0;padding:0;border:0;min-width:0}.d01-inspector legend{padding:0;font-weight:600}
+/* The key of the force arrows. Said twice over so that a figure's own rule for every svg does not stretch the line samples. */
+.d01-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px 14px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:19px}
+.d01-key li{display:flex;align-items:flex-start;gap:6px}
+.gear-lesson .d01-key svg.d01-sample{flex:none;display:block;width:28px;height:10px;margin-top:5px;border:0;border-radius:0;background:none}
+.d01-hints:empty{display:none}
+.d01-hints ol{margin:0 0 8px;padding-left:22px}.d01-hints li{margin-bottom:4px}

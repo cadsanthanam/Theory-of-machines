@@ -164,7 +164,8 @@ describe('questions and feedback', () => {
     expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) { expect(p.methods![0]!.steps.at(-1)).toMatch(/^Check\./); expect(FIGURES).toHaveProperty(p.figure!); }
     for (const p of [...practice, ...items]) expect(p.methods![0]!.steps.length).toBeGreaterThan(2);
-    for (const p of practice) for (const hint of HINTS[p.id]!) expect(p.hint).toContain(hint);
+    // The page offers the hints one at a time from HINTS, so no card carries them behind its own hint button.
+    for (const p of [...practice, ...items]) expect([p.figure, p.hint]).toEqual(['hints-' + p.id, undefined]);
     expect(Object.keys(HINTS).sort()).toEqual([...practice, ...items].map((p) => p.id).sort());
   });
   it.each([...practice, ...items].map((p) => [p.id, p] as const))('%s: the printed answers are right, and every slip is wrong and is named by its own reply', (_, p) => {

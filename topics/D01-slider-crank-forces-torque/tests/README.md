@@ -8,5 +8,5 @@ Expected values come from `../draft/fixtures.json`, written by `../reference/d01
 - `run.test.ts`: the run adapter: the model's own numbers, a stable identity and refusals.
 - `view.test.ts`: what the screens will print and draw: rounding, typed values, geometry and sentences.
 - `content.test.ts`: every marked answer and printed number of the written sections against the fixtures, the wrong methods they refuse, and the wording rules.
-
-There are no screen or browser tests yet: the screens are not built.
+- `rig.test.tsx`: the labels of the engine drawing at phone and wide widths, the three activities, the hints of a problem and each section drawing itself.
+- `e2e/experiment.spec.ts`, `e2e/sections.spec.ts`: the lesson in a browser. They need a preview build that admits this draft topic; in a production build they check only that the route is not offered.
