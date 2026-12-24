@@ -398,3 +398,20 @@ Vehicle frame D12-vehicle-xyz-v1: x forward, y to port, z up. Stand frame D12-st
     slowest supported spin for the preset wheel: w = sqrt(m g d/(0.05 I)) = 104.385237355566 rad/s = 996.805590657543 rev/min
   P107 slip M/(s/2) = 314.159265358979 N: loads front 911.671984641021 N, back 1539.99051535898 N
   P107 check: downward loads add to the weight 2451.6625 = m g 2451.6625
+====================================================================================================
+12. WHEEL LET GO: MEAN PRECESSION OVER WHOLE NODS, AGAINST THE FIXED-TIME AVERAGES ABOVE (appended)
+  A run of fixed length ends part of the way through a nod, so its average depends on the length chosen.
+  The average over whole nods (whole nutation periods) does not. Two routes: Q, quadrature of the energy
+  equation over one nod; R, the Runge-Kutta run of section 1 cut where its last whole nod ends.
+    disc 1500 rev/min: nod period 0.23093419045128 s; 86.60 nods in 20 s; greatest dip 14.5143 deg
+      over whole nods, route Q: 3.35852850789926 rad/s; route R over 86 nods: 3.35852850789931 rad/s; relative difference 1.4e-14
+      below steady: over whole nods 3.168 %; over the fixed 20 s 3.053 %
+    disc 3000 rev/min: nod period 0.120709047274687 s; 165.69 nods in 20 s; greatest dip 3.81635 deg
+      over whole nods, route Q: 1.73035304193619 rad/s; route R over 165 nods: 1.73035304193623 rad/s; relative difference 2.4e-14
+      below steady: over whole nods 0.2216 %; over the fixed 20 s 0.1328 %
+    disc 6000 rev/min: nod period 0.0605428762683927 s; 330.34 nods in 20 s; greatest dip 0.957401 deg
+      over whole nods, route Q: 0.866977187331083 rad/s; route R over 330 nods: 0.866977187331206 rad/s; relative difference 1.4e-13
+      below steady: over whole nods 0.01396 %; over the fixed 20 s 0.05391 %
+    P003 bicycle wheel 240 rev/min: nod period 0.214542910259552 s; 186.44 nods in 40 s; greatest dip 3.05277 deg
+      over whole nods, route Q: 0.779281361315738 rad/s; route R over 186 nods: 0.779281361315795 rad/s; relative difference 7.4e-14
+      below steady: over whole nods 0.1419 %; over the fixed 40 s 0.1719 %

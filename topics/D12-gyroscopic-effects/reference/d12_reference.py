@@ -32,7 +32,8 @@ Routes (no route shares a formula with another for the same quantity):
      equals the weight couple m g d;
   R  wheel on a stand released from rest with the axle level: fourth-order Runge-Kutta integration
      of the heavy symmetric top (Lagrange's equations in Euler angles), giving the mean precession
-     rate and the greatest dip of the axle. This is an idealisation check, not a fixture.
+     rate and the greatest dip of the axle. This is an idealisation check, not a fixture. Section 1
+     averages over a fixed run time; section 12 averages over whole nods, also by quadrature (Q).
 
 Run (Windows, this machine):  py -3.11 -B d12_reference.py > d12_reference_output.txt
 Run (elsewhere):              python3 -B d12_reference.py > d12_reference_output.txt
@@ -344,15 +345,43 @@ def release(m, k, kt, d, w, T, dt, g=G0):
     y = (0.5 * math.pi, 0.0, 0.0)
     n = int(round(T / dt))
     dip = 0.0
-    for _ in range(n):
+    nods, t_nods, ph_nods = 0, 0.0, 0.0      # the last whole nod that ends inside T
+    for step in range(n):
+        before = y
         k1 = deriv(y)
         k2 = deriv(tuple(y[i] + 0.5 * dt * k1[i] for i in range(3)))
         k3 = deriv(tuple(y[i] + 0.5 * dt * k2[i] for i in range(3)))
         k4 = deriv(tuple(y[i] + dt * k3[i] for i in range(3)))
         y = tuple(y[i] + dt * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6.0 for i in range(3))
         dip = max(dip, y[0] - 0.5 * math.pi)
+        if before[1] < 0.0 <= y[1]:           # the axle is level again: one whole nod has ended
+            part = before[1] / (before[1] - y[1])
+            nods += 1
+            t_nods = (step + part) * dt
+            ph_nods = before[2] + part * (y[2] - before[2])
     return {"mean": y[2] / (n * dt), "dip": dip, "I1": I1,
+            "nods": nods, "nodMean": ph_nods / t_nods,
             "estimate": 2.0 * mgd * I1 / (L3 * L3), "nutation": L3 / I1}
+
+
+def nod_quadrature(m, k, kt, d, w, n=4000, g=G0):
+    """Route Q: one whole nod of the released top from its energy equation. With u = cos(theta),
+    udot^2 = a (-u) (u - u1) (u2 - u); u = u1 (1 - cos chi) / 2 removes both end singularities."""
+    L3 = m * k * k * w
+    I1 = m * kt * kt + m * d * d
+    a = 2.0 * m * g * d / I1
+    b = (L3 / I1) ** 2
+    root = math.sqrt(b * b + 4.0 * a * a)
+    u1 = -2.0 * a / (b + root)
+    u2 = (b + root) / (2.0 * a)
+    h = math.pi / n
+    half = turned = 0.0
+    for i in range(n):
+        u = 0.5 * u1 * (1.0 - math.cos((i + 0.5) * h))
+        step = h / math.sqrt(a * (u2 - u))
+        half += step
+        turned += -L3 * u / (I1 * (1.0 - u * u)) * step
+    return {"period": 2.0 * half, "mean": turned / half, "dip": math.asin(-u1)}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -673,6 +702,25 @@ def main():
     Mq, sq, Wq = a7["size"], 0.8, 0.5 * 250.0 * G0
     P(f"  P107 slip M/(s/2) = {f(2 * Mq / sq)} N: loads front {f(Wq - 2 * Mq / sq)} N, back {f(Wq + 2 * Mq / sq)} N")
     P(f"  P107 check: downward loads add to the weight {f(-a7['rotorOnFront'][2] - a7['rotorOnBack'][2])} = m g {f(250.0 * G0)}")
+
+    # ------------------------------------------------------------------ 12. whole nods
+    bar("12. WHEEL LET GO: MEAN PRECESSION OVER WHOLE NODS, AGAINST THE FIXED-TIME AVERAGES ABOVE (appended)")
+    P("  A run of fixed length ends part of the way through a nod, so its average depends on the length chosen.")
+    P("  The average over whole nods (whole nutation periods) does not. Two routes: Q, quadrature of the energy")
+    P("  equation over one nod; R, the Runge-Kutta run of section 1 cut where its last whole nod ends.")
+    cases = [(f"disc {n:.0f} rev/min", 1.2, 0.060 / math.sqrt(2.0), 0.030, 0.100, n * RPM, 20.0, 1e-4)
+             for n in (1500.0, 3000.0, 6000.0)]
+    cases.append(("P003 bicycle wheel 240 rev/min", 2.2, 0.30, 0.30 / math.sqrt(2.0), 0.18, 240 * RPM, 40.0, 2e-4))
+    for tag, m, k, kt, d, w, T, dt in cases:
+        q = nod_quadrature(m, k, kt, d, w)
+        rel = release(m, k, kt, d, w, T=T, dt=dt)
+        steady = m * G0 * d / (m * k * k * w)
+        P(f"    {tag}: nod period {f(q['period'])} s; {T / q['period']:.2f} nods in {T:.0f} s;"
+          f" greatest dip {math.degrees(q['dip']):.6g} deg")
+        P(f"      over whole nods, route Q: {f(q['mean'])} rad/s; route R over {rel['nods']} nods:"
+          f" {f(rel['nodMean'])} rad/s; relative difference {abs(q['mean'] - rel['nodMean']) / q['mean']:.1e}")
+        P(f"      below steady: over whole nods {100.0 * (1.0 - q['mean'] / steady):.4g} %;"
+          f" over the fixed {T:.0f} s {100.0 * (1.0 - rel['mean'] / steady):.4g} %")
 
 
 if __name__ == "__main__":

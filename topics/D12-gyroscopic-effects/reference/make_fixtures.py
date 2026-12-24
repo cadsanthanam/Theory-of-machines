@@ -397,7 +397,7 @@ FX.append({"id": "D12-F32", "purpose": "Invalid and cross-field wheel inputs", "
 
 doc = {"topic": "D12", "ssot": "topics/D12-gyroscopic-effects/SSOT.md revision 0.4",
        "generator": "topics/D12-gyroscopic-effects/reference/make_fixtures.py",
-       "referenceOutput": "topics/D12-gyroscopic-effects/reference/d12_reference_output.txt (400 lines)",
+       "referenceOutput": "topics/D12-gyroscopic-effects/reference/d12_reference_output.txt (417 lines)",
        "units": "SI; rev/min and degrees only where a unit says so",
        "tolerance": "|actual - expected| <= atol + rtol*|expected| per component (SSOT 5.1); atol = 1e-9 x the "
                     "case's natural scale, 1e-12 where that scale is zero; words, statuses and codes exact",
