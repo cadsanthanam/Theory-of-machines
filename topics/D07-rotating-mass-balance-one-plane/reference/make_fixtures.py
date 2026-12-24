@@ -565,7 +565,7 @@ for d in FIX:
 doc = {
     "topic": "D07",
     "title": "Rotating mass balance: one plane",
-    "ssotRevision": "0.4",
+    "ssotRevision": "0.5",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d07-one-plane-balance",
     "modelVersion": "0.1.0",
