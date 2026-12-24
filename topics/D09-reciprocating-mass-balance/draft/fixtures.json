@@ -1,7 +1,7 @@
 {
   "topic": "D09",
   "title": "Reciprocating mass balance",
-  "ssotRevision": "0.5",
+  "ssotRevision": "0.6",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "d09-reciprocating-balance",
   "modelVersion": "0.1.0",
@@ -3756,5 +3756,552 @@
       },
       "source": "d09:L658, d09:L659, d09:L660, d09:L748, d09:L750"
     }
-  ]
+  ],
+  "written": {
+    "p001PrimaryAt30N": {
+      "value": 492.32610067081436,
+      "unit": "N",
+      "source": "d09x:L27"
+    },
+    "p001SecondaryAt30N": {
+      "value": 71.06115168784338,
+      "unit": "N",
+      "source": "d09x:L28"
+    },
+    "p001ExactParts": {
+      "value": [
+        8.062500000000002,
+        62.50587472390095,
+        0.1289878757094982
+      ],
+      "unit": "1",
+      "source": "d09x:L29"
+    },
+    "p001ShortFormLowPercent": {
+      "value": 0.40078617961025126,
+      "unit": "%",
+      "source": "d09x:L30"
+    },
+    "p001StopForcesN": {
+      "value": [
+        710.6115168784337,
+        -426.3669101270603
+      ],
+      "unit": "N",
+      "source": "d09x:L31"
+    },
+    "p001MassRadiusKgMm": {
+      "value": 95.99999999999999,
+      "unit": "kg mm",
+      "source": "d09x:L32"
+    },
+    "p001LargestAlongAcrossN": {
+      "value": [
+        189.49640450091565,
+        378.99280900183123
+      ],
+      "unit": "N",
+      "source": "d09x:L33"
+    },
+    "p001TogetherAt30N": {
+      "value": 250.68018032516176,
+      "unit": "N",
+      "source": "d09x:L34"
+    },
+    "p002SecondaryN": {
+      "value": 493.4802200544681,
+      "unit": "N",
+      "source": "d09x:L35"
+    },
+    "p002MassRadiusKgMm": {
+      "value": 48.0,
+      "unit": "kg mm",
+      "source": "d09x:L36"
+    },
+    "p002CosSin45": {
+      "value": [
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "unit": "1",
+      "source": "d09x:L37"
+    },
+    "p002Shares": {
+      "value": [
+        0.4,
+        0.6
+      ],
+      "unit": "1",
+      "source": "d09x:L38"
+    },
+    "p002TogetherAt45N": {
+      "value": 1006.5061086519178,
+      "unit": "N",
+      "source": "d09x:L39"
+    },
+    "p002LargestAlongN": {
+      "value": 789.5683520871489,
+      "unit": "N",
+      "source": "d09x:L40"
+    },
+    "p002BareWithSecondaryN": {
+      "value": 2467.4011002723405,
+      "unit": "N",
+      "source": "d09x:L41"
+    },
+    "p002LargestExactAlongAcrossN": {
+      "value": [
+        1283.048572141617,
+        1184.3525281307232
+      ],
+      "unit": "N",
+      "source": "d09x:L42"
+    },
+    "p003PN": {
+      "value": 1184.3525281307232,
+      "unit": "N",
+      "source": "d09x:L43"
+    },
+    "p003SN": {
+      "value": 296.0881320326808,
+      "unit": "N",
+      "source": "d09x:L44"
+    },
+    "p003OnceCos": {
+      "value": [
+        1.0,
+        6.123233995736766e-17
+      ],
+      "unit": "1",
+      "source": "d09x:L45"
+    },
+    "p003OnceSin": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "unit": "1",
+      "source": "d09x:L46"
+    },
+    "p003OnceZCosMm": {
+      "value": [
+        -60.0,
+        3.67394039744206e-15
+      ],
+      "unit": "mm",
+      "source": "d09x:L47"
+    },
+    "p003OnceZSinMm": {
+      "value": [
+        -0.0,
+        60.0
+      ],
+      "unit": "mm",
+      "source": "d09x:L48"
+    },
+    "p003OnceArrows": {
+      "value": [
+        1.4142135623730951,
+        45.0
+      ],
+      "unit": "1, deg",
+      "source": "d09x:L49"
+    },
+    "p003OnceArmsMm": {
+      "value": [
+        -59.99999999999999,
+        60.0,
+        84.85281374238569,
+        135.0
+      ],
+      "unit": "mm, mm, mm, deg",
+      "source": "d09x:L50"
+    },
+    "p003OnceArmsM": {
+      "value": 0.0848528137423857,
+      "unit": "m",
+      "source": "d09x:L51"
+    },
+    "p003TwiceCos": {
+      "value": [
+        1.0,
+        -1.0
+      ],
+      "unit": "1",
+      "source": "d09x:L52"
+    },
+    "p003TwiceSin": {
+      "value": [
+        0.0,
+        1.2246467991473532e-16
+      ],
+      "unit": "1",
+      "source": "d09x:L53"
+    },
+    "p003TwiceZCosMm": {
+      "value": [
+        -60.0,
+        -60.0
+      ],
+      "unit": "mm",
+      "source": "d09x:L54"
+    },
+    "p003TwiceZSinMm": {
+      "value": [
+        -0.0,
+        7.34788079488412e-15
+      ],
+      "unit": "mm",
+      "source": "d09x:L55"
+    },
+    "p003TwiceArrows": {
+      "value": [
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "unit": "1, deg",
+      "source": "d09x:L56"
+    },
+    "p003TwiceArmsMm": {
+      "value": [
+        -120.0,
+        7.347880794884118e-15,
+        120.0,
+        180.0
+      ],
+      "unit": "mm, mm, mm, deg",
+      "source": "d09x:L57"
+    },
+    "p003TwiceArmsM": {
+      "value": 0.12,
+      "unit": "m",
+      "source": "d09x:L58"
+    },
+    "p003ExactLargest": {
+      "value": [
+        1684.6314673640147,
+        118.77035301869378
+      ],
+      "unit": "N, N m",
+      "source": "d09x:L59"
+    },
+    "p004PN": {
+      "value": 1754.5963379714412,
+      "unit": "N",
+      "source": "d09x:L60"
+    },
+    "p004SN": {
+      "value": 438.64908449286025,
+      "unit": "N",
+      "source": "d09x:L61"
+    },
+    "p004OnceCos": {
+      "value": [
+        1.0,
+        -0.4999999999999998,
+        -0.5000000000000004
+      ],
+      "unit": "1",
+      "source": "d09x:L62"
+    },
+    "p004OnceSin": {
+      "value": [
+        0.0,
+        0.8660254037844387,
+        -0.8660254037844385
+      ],
+      "unit": "1",
+      "source": "d09x:L63"
+    },
+    "p004OnceZCosMm": {
+      "value": [
+        -150.0,
+        -0.0,
+        -75.00000000000007
+      ],
+      "unit": "mm",
+      "source": "d09x:L64"
+    },
+    "p004OnceZSinMm": {
+      "value": [
+        -0.0,
+        0.0,
+        -129.90381056766577
+      ],
+      "unit": "mm",
+      "source": "d09x:L65"
+    },
+    "p004OnceArrows": {
+      "value": [
+        3.1401849173675503e-16,
+        0.0
+      ],
+      "unit": "1, deg",
+      "source": "d09x:L66"
+    },
+    "p004OnceArmsMm": {
+      "value": [
+        -225.00000000000006,
+        -129.90381056766574,
+        259.8076211353316,
+        209.99999999999997
+      ],
+      "unit": "mm, mm, mm, deg",
+      "source": "d09x:L67"
+    },
+    "p004OnceArmsM": {
+      "value": 0.2598076211353316,
+      "unit": "m",
+      "source": "d09x:L68"
+    },
+    "p004TwiceCos": {
+      "value": [
+        1.0,
+        -0.5000000000000004,
+        -0.4999999999999992
+      ],
+      "unit": "1",
+      "source": "d09x:L69"
+    },
+    "p004TwiceSin": {
+      "value": [
+        0.0,
+        -0.8660254037844385,
+        0.8660254037844392
+      ],
+      "unit": "1",
+      "source": "d09x:L70"
+    },
+    "p004TwiceZCosMm": {
+      "value": [
+        -150.0,
+        -0.0,
+        -74.99999999999989
+      ],
+      "unit": "mm",
+      "source": "d09x:L71"
+    },
+    "p004TwiceZSinMm": {
+      "value": [
+        -0.0,
+        -0.0,
+        129.9038105676659
+      ],
+      "unit": "mm",
+      "source": "d09x:L72"
+    },
+    "p004TwiceArrows": {
+      "value": [
+        7.447602459741819e-16,
+        0.0
+      ],
+      "unit": "1, deg",
+      "source": "d09x:L73"
+    },
+    "p004TwiceArmsMm": {
+      "value": [
+        -224.99999999999986,
+        129.90381056766586,
+        259.8076211353315,
+        149.99999999999997
+      ],
+      "unit": "mm, mm, mm, deg",
+      "source": "d09x:L74"
+    },
+    "p004TwiceArmsM": {
+      "value": 0.2598076211353315,
+      "unit": "m",
+      "source": "d09x:L75"
+    },
+    "p004ExactLargest": {
+      "value": [
+        0.39151769346068477,
+        501.2514269549588
+      ],
+      "unit": "N, N m",
+      "source": "d09x:L76"
+    },
+    "p005Ratio": {
+      "value": 4.5,
+      "unit": "1",
+      "source": "d09x:L77"
+    },
+    "p005Cos45": {
+      "value": 0.7071067811865476,
+      "unit": "1",
+      "source": "d09x:L78"
+    },
+    "p005ExactParts": {
+      "value": [
+        0.2500000000000013,
+        87.77091987099143
+      ],
+      "unit": "1",
+      "source": "d09x:L79"
+    },
+    "p005ExactLessShortN": {
+      "value": 2.277058157939109,
+      "unit": "N",
+      "source": "d09x:L80"
+    },
+    "p006CosSin120": {
+      "value": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "unit": "1",
+      "source": "d09x:L81"
+    },
+    "p006SecondaryAt120N": {
+      "value": -177.65287921960862,
+      "unit": "N",
+      "source": "d09x:L82"
+    },
+    "p006ShortAlongAt120N": {
+      "value": -532.9586376588254,
+      "unit": "N",
+      "source": "d09x:L83"
+    },
+    "p006ExactLargestAnyN": {
+      "value": 1065.9172753176506,
+      "unit": "N",
+      "source": "d09x:L84"
+    },
+    "p007PN": {
+      "value": 5329.586376588253,
+      "unit": "N",
+      "source": "d09x:L85"
+    },
+    "p007SN": {
+      "value": 1498.9461684154462,
+      "unit": "N",
+      "source": "d09x:L86"
+    },
+    "p007OtherArms": {
+      "value": [
+        -220.00000000000003,
+        0.22000000000000003
+      ],
+      "unit": "mm, m",
+      "source": "d09x:L87"
+    },
+    "p007ExactLargestN": {
+      "value": 6247.98760945966,
+      "unit": "N",
+      "source": "d09x:L88"
+    },
+    "p008PN": {
+      "value": 1421.2230337568674,
+      "unit": "N",
+      "source": "d09x:L89"
+    },
+    "p008SN": {
+      "value": 378.9928090018313,
+      "unit": "N",
+      "source": "d09x:L90"
+    },
+    "p008OnceArms": {
+      "value": [
+        -300.00000000000006,
+        -99.99999999999999,
+        316.22776601683796,
+        198.434948822922,
+        0.31622776601683794
+      ],
+      "unit": "mm, mm, mm, deg, m",
+      "source": "d09x:L91"
+    },
+    "p101ExactForceN": {
+      "value": 339.3685883301964,
+      "unit": "N",
+      "source": "d09x:L92"
+    },
+    "p101SlipSTimesN": {
+      "value": 3618.8549470660982,
+      "unit": "N",
+      "source": "d09x:L93"
+    },
+    "p102PN": {
+      "value": 986.9604401089358,
+      "unit": "N",
+      "source": "d09x:L94"
+    },
+    "p102ExactParts": {
+      "value": [
+        -8.0,
+        22.627416997969522,
+        -0.35355339059327373
+      ],
+      "unit": "1",
+      "source": "d09x:L95"
+    },
+    "p103PN": {
+      "value": 710.6115168784338,
+      "unit": "N",
+      "source": "d09x:L96"
+    },
+    "p103CosSin60": {
+      "value": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "unit": "1",
+      "source": "d09x:L97"
+    },
+    "p104PN": {
+      "value": 1579.1367041742972,
+      "unit": "N",
+      "source": "d09x:L98"
+    },
+    "p105PN": {
+      "value": 2842.446067513735,
+      "unit": "N",
+      "source": "d09x:L99"
+    },
+    "p105SN": {
+      "value": 852.7338202541206,
+      "unit": "N",
+      "source": "d09x:L100"
+    },
+    "p106PN": {
+      "value": 4737.410112522893,
+      "unit": "N",
+      "source": "d09x:L101"
+    },
+    "p106Arrows": {
+      "value": [
+        1.0000000000000002,
+        59.99999999999999
+      ],
+      "unit": "1, deg",
+      "source": "d09x:L102"
+    },
+    "p106ArmsSize": {
+      "value": [
+        86.60254037844386,
+        0.08660254037844387
+      ],
+      "unit": "mm, m",
+      "source": "d09x:L103"
+    },
+    "c3RodRatios": {
+      "value": [
+        5.0,
+        3.5000000000000004,
+        2.5
+      ],
+      "unit": "1",
+      "source": "d09x:L104"
+    },
+    "c6AlternateArmsMm": {
+      "value": 200.00000000000003,
+      "unit": "mm",
+      "source": "d09x:L105"
+    },
+    "c6AlternateCoupleNm": {
+      "value": 64.00000000000001,
+      "unit": "N m",
+      "source": "d09x:L106"
+    }
+  }
 }

@@ -18,6 +18,7 @@ import io
 import json
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -775,7 +776,7 @@ assert used == set(UNITS), (sorted(used - set(UNITS)), sorted(set(UNITS) - used)
 doc = {
     "topic": "D09",
     "title": "Reciprocating mass balance",
-    "ssotRevision": "0.5",
+    "ssotRevision": "0.6",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d09-reciprocating-balance",
     "modelVersion": "0.1.0",
@@ -792,6 +793,22 @@ doc = {
                 "exact arithmetic is written 0.0",
     "fixtures": FIXTURES,
 }
+# Numbers of the written lesson pages that no fixture holds: section 5 of d09_extra_output.txt, printed in full there. That
+# output must be current: d09_extra.py is run again (it cannot be imported, as it captures d09_reference's printing itself).
+EXTRA = (HERE / "d09_extra_output.txt").read_text(encoding="utf-8").splitlines()
+_run = subprocess.run([sys.executable, "-B", str(HERE / "d09_extra.py")], capture_output=True, check=True)
+if _run.stdout.decode("utf-8").splitlines() != EXTRA:
+    sys.exit("d09_extra_output.txt is not the current output of d09_extra.py: re-run it first")
+WRITTEN_LINE = re.compile(r"^  W (\S+) \((.*?)\)\s+(\S.*)$")
+written = {}
+for k, line in enumerate(EXTRA, 1):
+    m = WRITTEN_LINE.match(line)
+    if m:
+        values = [float(v) for v in m.group(3).split(", ")]
+        assert m.group(1) not in written, m.group(1)
+        written[m.group(1)] = {"value": values if len(values) > 1 else values[0], "unit": m.group(2), "source": f"d09x:L{k}"}
+assert written, "section 5 of d09_extra_output.txt is missing"
+doc["written"] = written
 OUT_PATH = HERE.parent / "draft" / "fixtures.json"
 OUT_PATH.write_text(json.dumps(doc, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
-print(f"wrote {OUT_PATH.name}: {len(FIXTURES)} fixtures, {OUT_PATH.stat().st_size} bytes")
+print(f"wrote {OUT_PATH.name}: {len(FIXTURES)} fixtures, {len(written)} written values, {OUT_PATH.stat().st_size} bytes")
