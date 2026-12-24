@@ -192,6 +192,18 @@ An output that does not apply is omitted from the run, with an applicability rec
 | Drag at the rig's limit | the Experiment's pull reaches ±20 mm | not a model state | "The pull stops at 20 mm on this rig." |
 | End of the time axis | playback reaches the end of the axis | not a model state | "The trace has reached the end of the time axis. Press Reset this to start again." |
 
+Sentences and codes added with the model (24 December 2026, findings 5.5-F23 to F25; draft `[New]`):
+
+| State | Status and code | Sentence |
+|---|---|---|
+| Critically damped: the two roots s1, s2 | not applicable | "Not used: at critical damping the two roots are one repeated root." |
+| Over-damped: the repeated root | not applicable | "Not used: above critical damping there are two different roots." |
+| Zero swing: tops, curve through them, crossing time | not applicable | "The mass was not pulled or pushed, so it stays at rest." |
+| So close below critical that e^δ is too large for a number (ζ within about 10⁻¹⁴ of 1) | top ratio and next-top fraction not applicable | "Not shown: each top is too small to compare with the one before." |
+| Band-time search reaches its cap (not expected) | `bandTimeS` `nonconverged`, `v02.band-time-not-converged` | "The band time could not be found." |
+| Helper given one rig value, or the stiffness and the period | `invalid-input`, `v02.not-valid` | "Give the mass with either the spring stiffness or the damped period." |
+| Snapshot of another topic, model, version, convention or V01 version, an extra key, or a solver setting | `unsupported`, `v02.unsupported-snapshot` | "This case was not made for this version of the model." |
+
 There are **no events** (no stop, impact or contact), **no singular state** inside the valid domain, and the branch between regimes is not a discontinuity: the response is continuous in ζ through 1 (v02:L102 to L116). With an invalid input the previous run is labelled "Previous result" and grading and export of the current case are disabled (master U4, S3).
 
 ### 2.7 What V02 owns, what it consumes, and who may consume it (candidate, not frozen)
@@ -452,7 +464,7 @@ Expected values come from the independent scripts named in the header, never fro
 | V02-F10 | Preset, c = 100, x0 = 0.02, v0 = −1.0 | crossingTime = 0.0333333333333333; furthest point at 0.0833333333333333 s, x = −0.00566626808512685 | ch:L77, L78; v02:L99, L100 | Critical crosses at most once |
 | V02-F11 | Preset, x0 = 0.02, v0 = 0, c = cc (1 + ε) for ε = −1e−6, −1e−9, −1e−14, 0, 1e−14, 1e−9, 1e−6; query t = 0.10 | x(0.10) = 0.00812010977631066, 0.00812011698697888, 0.00812011699419669, 0.00812011699419676, 0.00812011699419683, 0.00812011700141465, 0.0081201242120742 (form 6, route B within 1e−14) | v02:L102 to L116 | Continuity through ζ = 1; near-critical evaluation |
 | V02-F12 | Preset, c = 10, x0 = 0, v0 = 0.4 | tops at 0.0739018831187387 s (0.017252007393017 m), 0.389643824818566 s (0.00917465346657619 m), 0.705385766518394, 1.02112770821822; successive ratio 1.88039880262149 = e^δ; spacing Td | v02:L118 to L123 | Decrement for any start |
-| V02-F13 | Preset, b = 0.001, c = 10, 30, 50, 60, 65, 69, 70, 75, 80, 90, 100, 150, 200 | band times of v02:L126 to L138; the swing past the centre equals 1 mm at ζ = 0.690106730559822; just above it the band time is 0.142953733613862, less than critical's 0.237193225919529 | v02:L125 to L140 | Property: critical is not the shortest band time |
+| V02-F13 | Preset, b = 0.001, c = 10, 30, 50, 60, 65, 69, 70, 75, 80, 90, 100, 150, 200 | band times of v02:L126 to L138; the swing past the centre equals 1 mm at ζ = 0.690106730559822; 1 × 10⁻⁶ in ζ above that value the band time is 0.142953733613862, less than critical's 0.237193225919529. The band times keep falling as ζ falls towards that value, to a limit about 2 × 10⁻⁷ s lower which no damper reaches (5.5-F22) | v02:L125 to L140 | Property: critical is not the shortest band time |
 | V02-F14 | P001: m = 4, k = 2500, c = 40, x0 = 0.01; queries Td, 0.1, 2 Td | ωn = 25; cc = 200; ζ = 0.2; ωd = 24.4948974278318; Td = 0.256509966032373; δ = 1.28254983016186; x(Td) = 0.00277329255639007; x(0.1) = −0.00387962695283453; x(2Td) = 0.00076911516033286 | ch:L80 to L84; v02:L143 to L150 | Worked case |
 | V02-F15 | P002 helper: x_i = 0.012, x_(i+4) = 0.003, n = 4, m = 3, Td = 0.25 | δ = 0.346573590279973; ζ = 0.0550751804337496; short 0.0551589000381629; ωd = 25.1327412287183; ωn = 25.1709454277226; k = 1900.72948117617; cc = 151.025672566336; c = 8.31776616671934 | ch:L85 to L88; v02:L151 to L155 | Worked case, helper |
 | V02-F16 | P003: m = 0.5, k = 1250, c = 2.5, x0 = 0.025 | ζ = 0.05; δ = 0.3145527022888; Td = 0.12582108091552; tops 4, 5, 6: 0.00710404979937887, 0.00518677602008694, 0.0037869449458112 | v02:L156 to L163 | Worked case, new |
@@ -535,6 +547,10 @@ Topic-level findings (not about the plan):
 | 5.5-F16 | The helper's m-and-Td route computes k = m ωn², which is V01's relation used backward. V01 revision 0.3 now offers `staticDeflectionForFrequency` (k = m ωn², δst = g/ωn²), with ωn from 1 × 10⁻⁵ to 1 × 10⁵ rad/s | **Not adopted**: V02's helper domain (Td from 1 × 10⁻⁵ to 100 s, and ζ close to 1) reaches natural frequencies above that range, and the line is one algebraic step on V02's own result. An owner who wants one place for the relation can widen V01's range and let this helper call it |
 | 5.5-F17 | No assessment item asks for a displacement at a time (M5); M5 is taught in P001 and practised in P007 | Accepted; LO-level coverage is complete without it |
 | 5.5-F18 | The effort of 45 minutes and the slow-motion factor 4 are unmeasured proposals | Kept as `[New]`; VD-11 |
+| 5.5-F22 | F13 and the reference output called the band time at ζ = 0.690106730559822 + 10⁻⁶ (0.142953733613862 s) the shortest of any damper. It is not: times keep falling as ζ falls towards 0.690106730559822, to a limit about 2 × 10⁻⁷ s lower that no damper reaches. The model test failed on this value at the fixtures' tolerance | 5.1 F13, the label of one reference output line and the name of the expected value (`bandTimeS(z=zOneMm+1e-6)`) corrected; no number changed. 5.5-F1 ("0.143 s") stands |
+| 5.5-F23 | 2.7 asks the snapshot to carry the V01 model version, and the shared snapshot type has no field for it | The snapshot adds `consumedModels` (model ID to version), as master S2 allows an added typed field; codes `v02.unsupported-snapshot` and `v02.band-time-not-converged` added in 2.6 |
+| 5.5-F24 | Just below critical damping, e^δ overflows | The two ratios are left out with a reason (2.6) |
+| 5.5-F25 | 2.6 gave no reason sentence for several omitted quantities | Added in 2.6; wording for faculty review. With a rig so slow that no top falls within 60 s, the tops are an empty list and the query gives no curve through them |
 
 Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V02" topics/*/SSOT.md` on `integration/wave1-2026-12-22` and the chapter plan):
 
@@ -603,3 +619,5 @@ Proposals of this file that are not plan decisions and await the owner or facult
 **Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F14, F16, F19 to F21): the run-time hand-back at c = 0 is now listed by V01 0.3; V03's general free-part start adopted in 2.7; the inverse helper of V01 not adopted for the decrement helper, with the reason. No model change. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended section 14 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED.
 
 **Revision 0.3, corrected 24 December 2026** after an independent audit of the lesson manuscript: P108 asks only for the damper (its 0.529 s needs a root that no taught method reaches); C3 gives cc = 2 m ωn and C4 states the three position formulas; P004 and P007 show how the band times are found; tops are counted as whole cycles after release in P003 and P105, since the experiment numbers the release as top 1; F28's lowest displacement is now the exact trough (the earlier value was the lowest point of a 0.0005 s grid, outside the tolerance); section 15 appended to the reference script, earlier lines unchanged.
+
+**Revision 0.3, model written 24 December 2026:** `model.ts` implements section 2 and `tests/model.test.ts` checks it against every fixture. One fixture label was wrong (5.5-F22); 2.6 gained what was left unsaid (5.5-F23 to F25). No input range, equation or number changed. The build is a draft preview: nothing is approved and every readiness gate stays BLOCKED.

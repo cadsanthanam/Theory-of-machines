@@ -137,7 +137,7 @@ Ideal linear model m x'' + c x' + k x = 0. Not measurements. SI unless a unit is
     z=1.5   c=150    band time 0.412790257925509 s
     z=2     c=200    band time 0.572913994949625 s
     swing past the centre equals 1 mm when pi z/sqrt(1-z^2) = ln 20: z = 0.690106730559822 (c = 69.0106730559822 N.s/m)
-    just above that, z=0.690107730559822: band time 0.142953733613862 s (route C 0.142953733613853 s) = shortest band time of any damper
+    just above that, z=0.690107730559822: band time 0.142953733613862 s (route C 0.142953733613853 s), 2e-7 s above the least value, which is approached only as z falls to the value above
 ====================================================================================================
 7. SOLVED PROBLEMS V02-P001 TO V02-P007
 [V02-P001] m=4 kg k=2500 N/m c=40 N.s/m, x0=10 mm at rest

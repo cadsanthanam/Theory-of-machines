@@ -1432,7 +1432,7 @@
     "stiffnessNPerM": 1000.0,
     "dampingNsPerM": 10.0,
     "forceAmplitudeN": 20.0,
-    "forcingValuesRadPerS": "0, 1, ..., 60"
+    "forcingValuesRadPerS": "1, 2, ..., 60"
    },
    "expected": [
     {
