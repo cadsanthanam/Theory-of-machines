@@ -10,7 +10,7 @@ markers and the front matter), with a leading minus sign (ASCII or U+2212) kept,
 as one number. Digits inside words (D07, U_x) are not numerals; a superscript after a numeral is an
 operator (314.2² is read as 314.2).
 
-A number is FOUND when an output number on some line (sections 1 to 10) either
+A number is FOUND when an output number on some line (any section) either
   exact    prints the same digits (as a token: 268 in "268", 0.106 in "0.106"), or
   equal    prints the same value with its trailing zeros dropped (36 printed, 36.0 written), or
   rounding rounds to it: rounded to the manuscript number's significant figures, the output value

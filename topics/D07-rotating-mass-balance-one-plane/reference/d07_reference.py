@@ -2,8 +2,10 @@
 """D07 Rotating mass balance: one plane. Topic-local independent reference numbers.
 
 Topic specification: topics/D07-rotating-mass-balance-one-plane/SSOT.md (written for revision 0.2,
-draft; section 10 of the output was appended for revision 0.3, and every line above it is unchanged,
-so the d07:Ln citations of revision 0.2 still hold). The title line still names revision 0.2 for that reason.
+draft; section 10 of the output was appended for revision 0.3 and section 11 for revision 0.4, so no
+d07:Ln citation of an earlier revision has moved). Revision 0.4 also changed two printed lines that were
+wrong, in place: line 1 (the revision it names) and the P106 line of section 7 (the lesson prints
+1007 rev/min, not 1010).
 Chapter plan: chapters/CH06-dynamics/MASTER_PLAN_D07-D12.md (draft 1.0), section 6.1.
 make_fixtures.py imports this file (its printing captured) to write ../draft/fixtures.json.
 
@@ -34,6 +36,8 @@ Elsewhere:                        python3 -B d07_reference.py > d07_reference_ou
 Output is plain ASCII with line-feed endings and is deterministic.
 """
 import cmath
+import contextlib
+import io
 import itertools
 import math
 import random
@@ -325,7 +329,7 @@ def graphical(ms, scale_kgmm_per_unit, qty):
 
 
 # ==================================================================================
-print("D07 rotating mass balance, one plane: topic-local reference (SSOT revision 0.2)")
+print("D07 rotating mass balance, one plane: topic-local reference (SSOT revision 0.4)")
 print("Python standard library only; g = 9.80665 m/s^2; 1 rev/min = pi/30 rad/s")
 print("Full values are Python's shortest round-trip form; '6 s.f.' values match the chapter style")
 
@@ -616,7 +620,7 @@ N6 = w6 / RPM
 N6b = 1000.0 * math.sqrt(200.0 / ((1000 * RPM) ** 2 * 0.018))
 note("D07 P106 speed for a force", "cart, ratio", N6, N6b, N6)
 out("omega rad/s (full); rev/min (full; 4 s.f.)", f"{full(w6)}; {full(N6)}; {fig(N6, 4)}")
-slip("P106", "printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005)", accept(1010.0, N6, RT, 0.5))
+slip("P106", "printed answer 1007 rev/min accepted (atol 0.5, rtol 0.005)", accept(1007.0, N6, RT, 0.5))
 slip("P106", "omega in rad/s given as rev/min (105 rev/min)", accept(w6, N6, RT, 0.5))
 slip("P106", "force taken as omega |U| (no square)", accept((200.0 / 0.018) / RPM, N6, RT, 0.5))
 slip("P106", "|U| kept in kg mm (rev/min)", accept(math.sqrt(200.0 / 18.0) / RPM, N6, RT, 0.5))
@@ -753,3 +757,265 @@ for k, v in ATOL.items():
 out("construction: arrow direction deg; length percent; length units", "1; 1; 0.5")
 out("construction: reading of the drawn side, size percent or units; angle deg", "1; 0.5; 1")
 out("reading outer bound factor tau / (S + |U|); closed marker units", "0.025; 0.5")
+
+# ----------------------------------------------------------------------------------
+# Section 11 was appended for SSOT revision 0.4 (24 December 2026, audit repair). It only adds lines.
+head("11. VALUES ADDED BY THE REPAIR (SSOT revision 0.4)")
+
+
+def silent_graphical(ms, scale):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return graphical(ms, scale, "section 11")
+
+
+print("Parts of the m r arrows with one more figure, for the chained sums of the solutions (kg mm)")
+for name, ms, dp in (("P001", P001, 4), ("P002", P002, 3), ("P005", P005, 3), ("P007", P2M, 3),
+                     ("P101", P101, 3), ("P103", P103, 3)):
+    px = [m * r * math.cos(t * RAD) * 1000 for m, r, t in ms]
+    py = [m * r * math.sin(t * RAD) * 1000 for m, r, t in ms]
+    out(f"{name} x parts kg mm; sum", ", ".join(f"{v:.{dp}f}" for v in px) + f"; {math.fsum(px):.{dp}f}")
+    out(f"{name} y parts kg mm; sum", ", ".join(f"{v:.{dp}f}" for v in py) + f"; {math.fsum(py):.{dp}f}")
+ab = math.radians(ang360(r1["thc"]))
+out("P001 balance arrow m_c r_c kg mm; its x and y parts kg mm",
+    f"{r1['mc'] * 150:.2f}; {r1['mc'] * 150 * math.cos(ab):.2f}, {r1['mc'] * 150 * math.sin(ab):.2f}")
+out("P008 omega for 50 N (rad/s, 5 s.f.)", f"{math.sqrt(50.0 / U8):.2f}")
+out("P106 omega (rad/s, 5 s.f.); rev/min (5 s.f.)", f"{w6:.2f}; {N6:.1f}")
+
+print("P002: a careful drawing, arrows within 1 deg and 1 percent or 0.5 units, closing side read exactly")
+x2, y2 = u_cart(P002)
+u2, a2 = math.hypot(x2, y2), math.atan2(y2, x2)
+unit2 = 2.0e-3
+worst_v = worst_l = worst_a = 0.0
+for signs in itertools.product((-1, 0, 1), repeat=2 * len(P002)):
+    px = py = 0.0
+    for i, (m, r, t) in enumerate(P002):
+        ll = m * r
+        a = (t + signs[2 * i + 1]) * RAD
+        ll += signs[2 * i] * max(0.01 * ll, 0.5 * unit2)
+        px += ll * math.cos(a)
+        py += ll * math.sin(a)
+    worst_v = max(worst_v, math.hypot(px - x2, py - y2))
+    worst_l = max(worst_l, abs(math.hypot(px, py) - u2))
+    worst_a = max(worst_a, abs(math.atan2(py, px) - a2))
+out("largest error of the closing point kg mm (all corners)", fig(worst_v * 1000, 4))
+out("largest error in size percent; in angle deg", f"{fig(100 * worst_l / u2, 3)}; {fig(math.degrees(worst_a), 3)}")
+out("closed marker: 0.5 drawing units at 10 units = 5 kg mm, in kg mm", fig(0.5 * 0.5, 4))
+
+print("Worked problem P003, added parts: a 30 g mass instead, and the rest on knife edges")
+out("radius for a 30 g mass, mm; its angle deg", f"{fig(sizem / 0.030 * 1000, 6)}; 255")
+_, _, rest3, travel3 = knife_edge(ms_rm, "D07 P003")
+out("released with the 0 deg mark at the right: clockwise turn to rest, deg", fig(math.degrees(travel3), 6))
+out("world angle of the heavy side at rest, deg", fig(ang360(75 * RAD + rest3), 6))
+
+print("Practice problem P008, added part: drill material out at 100 mm, heavy side at 130 deg")
+m8r = U8 / 0.100
+out("mass removed g (full); angle deg", f"{full(m8r * 1000)}; 130")
+after8 = math.hypot(*u_cart([(1.0, U8, 130.0), (-m8r, 0.100, 130.0)]))
+out("check: unbalance after removing, kg m", f"{after8:.2e}")
+
+print("Further marking checks (SSOT 3.6): printed answers accepted, slips rejected")
+first_new = len(SLIPS)
+u5 = r5["size"] * 1000
+slip("P005", "printed answers 21.5 kg mm, 246.8 deg, 191 N, 0.119 kg, 66.8 deg accepted",
+     accept(21.5, u5, RT, 0.05) and accept_angle(246.8, ang360(r5["ang"]), 0.5) and accept(191.0, r5["F"], RT, 0.05)
+     and accept(0.119, r5["mc"], RT, 0.0005) and accept_angle(66.8, ang360(r5["thc"]), 0.5))
+slip("P005", "angle of U left at the calculator's value (66.8 deg)", accept_angle(66.81, ang360(r5["ang"]), 0.5))
+slip("P005", "|U| kept in kg mm (force 190600 N)", accept(r5["F"] * 1000, r5["F"], RT, 0.05))
+slip("P007", "printed answers 134 mm, 271.1 deg, 3.34 kg, 3.28 N m accepted",
+     accept(134.0, r7r * 1000, RT, 0.5) and accept_angle(271.1, ang360(th7), 0.5)
+     and accept(3.34, r7["size"] / 0.100, RT, 0.0005) and accept(3.28, G * r7["size"], RT, 0.0005))
+slip("P007", "|U| multiplied by the mass (radius 835 mm)", accept(r7["size"] * 2.5 * 1000, r7r * 1000, RT, 0.5))
+slip("P008", "printed answers 83.9 N, 121 N, 2316 rev/min, 8.5 g, 130 deg accepted",
+     accept(83.9, F8a, RT, 0.05) and accept(121.0, F8b, RT, 0.05) and accept(2316.0, N8, RT, 0.5)
+     and accept(8.5, m8r * 1000, RT, 0.5) and accept_angle(130.0, 130.0, 0.5))
+slip("P008", "force in proportion to speed (100.7 N)", accept(F8a * 1.2, F8b, RT, 0.05))
+slip("P008", "material drilled out on the light side (310 deg)", accept_angle(310.0, 130.0, 0.5))
+slip("P104", "the set a, e accepted", {"a", "e"} == set(right))
+for chosen in (("a", "b", "e"), ("a", "c", "e"), ("a", "d", "e"), ("a",)):
+    slip("P104", "the set " + ", ".join(chosen), set(chosen) == set(right))
+p107_key = ("disc A", "0 deg line", "clockwise")
+for label, given in (("disc A, 0 deg line, clockwise accepted", p107_key),
+                     ("disc B chosen to stay", ("disc B", "0 deg line", "clockwise")),
+                     ("the 180 deg line chosen for the bottom", ("disc A", "180 deg line", "clockwise")),
+                     ("counter-clockwise chosen", ("disc A", "0 deg line", "counter-clockwise"))):
+    slip("P107", label, given == p107_key)
+slip("P108", "counter-clockwise chosen", "counter-clockwise" == "clockwise")
+slip("P106", "answer to three figures, 1010 rev/min, accepted", accept(1010.0, N6, RT, 0.5))
+bad_all = 0
+for n, (item, desc, ok) in enumerate(SLIPS):
+    expect = desc.endswith("accepted") or "accepted (" in desc or desc.startswith("a reading")
+    good = ok if expect else not ok
+    bad_all += 0 if good else 1
+    if n >= first_new:
+        out(f"{item}: {desc}", ("accepted" if ok else "rejected") + ("" if good else "   <-- NOT AS INTENDED"))
+out("all marking checks behaving as intended", f"{len(SLIPS) - bad_all} of {len(SLIPS)}")
+
+
+# Every numeric value of the fixtures in full, in SI units (angles in radians), one labelled line each.
+print("Fixture values in full, SI units, angles in radians (cited by draft/fixtures.json)")
+
+
+def fx(fid, key, value):
+    if isinstance(value, (list, tuple)):
+        text = "; ".join(" ".join(full(a) for a in v) if isinstance(v, (list, tuple)) else full(v) for v in value)
+    else:
+        text = full(value)
+    out(f"{fid} {key}:", text)
+
+
+def u_all(ms):
+    x, y = u_cart(ms)
+    return x, y, math.hypot(x, y), math.atan2(y, x) % TWO_PI
+
+
+def fx_run(fid, ms, rc=None, n_rpm=None):
+    x, y, size, ang = u_all(ms)
+    fx(fid, "unbalanceX", x)
+    fx(fid, "unbalanceY", y)
+    fx(fid, "unbalance", size)
+    fx(fid, "unbalanceAngle", ang)
+    if n_rpm is not None:
+        fx(fid, "rotatingForce", (n_rpm * RPM) ** 2 * size)
+    if rc is not None:
+        fx(fid, "correctionMass", size / rc)
+        fx(fid, "correctionAngle", (ang + math.pi) % TWO_PI)
+
+
+def fx_drawing(fid, ms, scale):
+    worst, tau, _, _ = silent_graphical(ms, scale)
+    fx(fid, "graphicalTolerance", tau)
+    fx(fid, "worstDrawingError", worst)
+
+
+W = 1200 * RPM
+_, _, s0, a0 = u_all([(1.0, 0.1, 0.0)])
+x0f, y0f = u_cart([(1.0, 0.1, 0.0)])
+fx("F0", "unbalanceX", x0f)
+fx("F0", "unbalanceY", y0f)
+fx("F0", "correctionMass", s0 / 0.05)
+fx("F0", "correctionAngle", (a0 + math.pi) % TWO_PI)
+
+x, y, s1, a1f = u_all(PRESET)
+fx("F1", "massRadius", [m * r for m, r, t in PRESET])
+fx("F1", "sumMassRadius", scale_of(PRESET))
+fx_run("F1", PRESET, 0.160, 1200)
+
+f600, f2400 = (600 * RPM) ** 2 * s1, (2400 * RPM) ** 2 * s1
+fx("F2", "rotatingForce600", f600)
+fx("F2", "rotatingForce2400", f2400)
+fx("F2", "ratio600To1200", f600 / (W ** 2 * s1))
+fx("F2", "ratio2400To1200", f2400 / (W ** 2 * s1))
+
+mcf = s1 / 0.160
+for i, a in enumerate((0.0, 90.0, 180.0, 210.0, 211.0, 212.0, 213.0, 215.0, ang360((a1f + math.pi) % TWO_PI))):
+    left = math.hypot(*u_cart(PRESET + [(mcf, 0.160, a)]))
+    fx("F3", f"trial{i}.residual", left)
+    if i < 8:
+        fx("F3", f"trial{i}.residualForce", W ** 2 * left)
+        fx("F3", f"trial{i}.residualShare", left / s1)
+
+gm4, m4, rest4, travel4 = knife_edge(PRESET, "section 11")
+fx("F4", "greatestWeightMoment", gm4)
+fx("F4", "weightMoment", m4)
+fx("F4", "restRotorAngle", rest4)
+fx("F4", "turnToRestClockwise", travel4)
+fx("F4", "unbalanceWorldAngleAtRest", (a1f + rest4) % TWO_PI)
+
+gm5, m5, _, _ = knife_edge(PRESET + [(mcf, 0.160, ang360((a1f + math.pi) % TWO_PI))], "section 11")
+fx("F5", "greatestWeightMoment", gm5)
+fx("F5", "weightMoment", m5)
+
+for lab, ph in (("phi0", 0.0), ("phi90", 90.0 * RAD)):
+    fx("F6", f"{lab}.forceOnBearingsX", W ** 2 * (x * math.cos(ph) - y * math.sin(ph)))
+    fx("F6", f"{lab}.forceOnBearingsY", W ** 2 * (x * math.sin(ph) + y * math.cos(ph)))
+    fx("F6", f"{lab}.weightMoment", moment_closed(PRESET, ph))
+fx("F6", "directEvaluationDifferenceAt2Pi", abs(W ** 2 * (x * math.cos(TWO_PI) - y * math.sin(TWO_PI)) - W ** 2 * x))
+
+unit7 = 0.5e-3
+fx("F7", "arrowLengthsUnits", [m * r / unit7 for m, r, t in PRESET])
+hx = hy = 0.0
+heads7 = []
+for m, r, t in PRESET:
+    hx += m * r * math.cos(t * RAD) / unit7
+    hy += m * r * math.sin(t * RAD) / unit7
+    heads7.append([hx, hy])
+fx("F7", "headsUnits", heads7)
+fx("F7", "closingSideUnits", s1 / unit7)
+fx_drawing("F7", PRESET, 0.5)
+
+fx("F8", "unbalance", u_all(EQ)[2])
+fx("F10", "unbalanceX", x0_)
+fx("F10", "unbalanceY", y0_)
+fx("F10", "changeFromF1", math.hypot(x0_ - x, y0_ - y))
+fx("F11", "largestChangeOverS", worst_perm)
+for n in (600, 2400):
+    w = n * RPM
+    fx("F12", f"correctionMassFromForce{n}", (w * w * s1) / (w * w * 0.160))
+for i, rc in enumerate((0.080, 0.160, 0.320)):
+    fx("F13", f"correctionMass{i}", s1 / rc)
+    fx("F13", f"correctionMassRadius{i}", s1 / rc * rc)
+s7 = u_all(P2M)[2]
+fx("F14", "case0.radiusNeeded", s7 / 0.1)
+fx("F14", "case1.correctionRadius", s7 / 0.25)
+fx("F15", "unbalance", math.hypot(xb, yb))
+
+fx_run("F24", P001, 0.150, 450)
+fx_run("F25", P002, 0.120)
+fx_drawing("F25", P002, 2.0)
+
+_, _, s3, a3f = u_all(ms_rm)
+fx("F26", "remove.correctionMass", s3 / 0.090)
+fx("F26", "remove.correctionAngle", a3f)
+fx("F26", "add.correctionMass", s3 / 0.120)
+fx("F26", "add.correctionAngle", (a3f + math.pi) % TWO_PI)
+fx("F26", "rotatingForce", (3000 * RPM) ** 2 * s3)
+fx("F26", "greatestWeightMoment", G * s3)
+
+fx("F27", "force1800", 45.0 * (1800 / 900) ** 2)
+fx("F27", "force600", 45.0 * (600 / 900) ** 2)
+fx("F27", "speedForTargetForceRadPerS", N125 * RPM)
+fx("F27", "unbalance", U4)
+fx_run("F28", P005, 0.180, 900)
+fx_run("F29", P006, 0.100)
+fx_drawing("F29", P006, 1.5)
+
+_, _, _, a7f = u_all(P2M)
+fx("F30", "unbalance", s7)
+fx("F30", "unbalanceAngle", a7f)
+fx("F30", "givenMass.correctionRadius", s7 / 2.5)
+fx("F30", "givenMass.correctionAngle", (a7f + math.pi) % TWO_PI)
+fx("F30", "givenRadius.correctionMass", s7 / 0.100)
+fx("F30", "greatestWeightMoment", G * s7)
+
+fx("F31", "force3000", (3000 * RPM) ** 2 * U8)
+fx("F31", "force3600", (3600 * RPM) ** 2 * U8)
+fx("F31", "ratio", (3600 * RPM) ** 2 * U8 / ((3000 * RPM) ** 2 * U8))
+fx("F31", "speedLimitRadPerS", math.sqrt(50.0 / U8))
+fx("F31", "speedLimitRevPerMin", math.sqrt(50.0 / U8) / RPM)
+fx("F31", "remove.correctionMass", U8 / 0.100)
+fx("F31", "remove.correctionAngle", 130.0 * RAD)
+
+fx_run("F32", P101)
+fx_run("F33", P102)
+fx_drawing("F33", P102, 1.0)
+fx_run("F34", P103, 0.140)
+
+_, _, s4, a4f = u_all(P104)
+fx("F35", "unbalance", s4)
+fx("F35", "unbalanceAngle", a4f)
+for k, (m, r, t) in opts.items():
+    fx("F35", f"option_{k}.residualShare", math.hypot(*u_cart(P104 + [(m, r, t)])) / s4)
+
+fx("F36", "force2250", 96.0 * (2250 / 1500) ** 2)
+fx("F36", "force750", 96.0 * (750 / 1500) ** 2)
+fx("F37", "speedLimitRadPerS", math.sqrt(200.0 / 0.018))
+fx("F37", "speedLimitRevPerMin", math.sqrt(200.0 / 0.018) / RPM)
+fx("F38", "discA.unbalance", u_all(DA)[2])
+_, _, sdb, adb = u_all(DB)
+fx("F38", "discB.unbalance", sdb)
+fx("F38", "discB.unbalanceAngle", adb)
+_, m0db, restdb, _ = knife_edge(DB, "section 11")
+fx("F38", "discB.restRotorAngle", restdb)
+fx("F38", "discB.weightMoment", m0db)
+fx("F39", "weightMoment", moment_closed([(1.0, 0.012, 0.0)], 0.0))
+fx("F39", "sizeOfMoment", abs(moment_closed([(1.0, 0.012, 0.0)], 0.0)))

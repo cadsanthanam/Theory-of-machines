@@ -1,15 +1,15 @@
 {
   "topic": "D07",
   "title": "Rotating mass balance: one plane",
-  "ssotRevision": "0.3",
+  "ssotRevision": "0.4",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "d07-one-plane-balance",
   "modelVersion": "0.1.0",
   "conventionId": "rotor-ccw-v1",
-  "units": "SI (kg, m, rad, rad/s, N, N m); angles in radians",
+  "units": "each case's 'unit' map gives the unit of every expected key: SI (kg, kg m, m, rad, rad/s, N, N m) unless it says rev/min or drawing unit; 1 is a pure number; inputs are SI, as their key names say",
   "generator": "reference/make_fixtures.py, from reference/d07_reference.py; values computed, never typed",
   "sourceKey": "d07:Ln is line n of reference/d07_reference_output.txt",
-  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, statuses and codes",
+  "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1: rtol 1e-9, atol 1e-9 times the natural scale); 'exact' for booleans, statuses and codes; angles (unit rad) are compared modulo 2 pi: reduce actual - expected to (-pi, pi] before the test",
   "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; 'base' names a fixture whose inputs are reused with the listed change",
   "fixtures": [
     {
@@ -36,6 +36,12 @@
         "correctionMass": 2.0,
         "correctionAngle": 3.141592653589793
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "correctionMass": "kg",
+        "correctionAngle": "rad"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -55,10 +61,10 @@
         }
       },
       "source": {
-        "unbalanceX": "d07:L74",
-        "unbalanceY": "d07:L74",
-        "correctionMass": "d07:L81",
-        "correctionAngle": "d07:L82"
+        "unbalanceX": "d07:L563",
+        "unbalanceY": "d07:L564",
+        "correctionMass": "d07:L565",
+        "correctionAngle": "d07:L566"
       }
     },
     {
@@ -106,6 +112,18 @@
         "correctionAngle": 3.6998319164427707,
         "balanced": false
       },
+      "unit": {
+        "massRadius": "kg m",
+        "sumMassRadius": "kg m",
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "rotatingForce": "N",
+        "correctionMass": "kg",
+        "correctionAngle": "rad",
+        "balanced": "boolean"
+      },
       "tolerance": {
         "massRadius": {
           "rtol": 1e-09,
@@ -146,20 +164,16 @@
         "balanced": "exact"
       },
       "source": {
-        "massRadius": [
-          "d07:L9",
-          "d07:L10",
-          "d07:L10"
-        ],
-        "sumMassRadius": "d07:L14",
-        "unbalanceX": "d07:L12",
-        "unbalanceY": "d07:L12",
-        "unbalance": "d07:L14",
-        "unbalanceAngle": "d07:L16",
-        "rotatingForce": "d07:L18",
-        "correctionMass": "d07:L19",
-        "correctionAngle": "d07:L20",
-        "balanced": "d07:L14"
+        "massRadius": "d07:L567",
+        "sumMassRadius": "d07:L568",
+        "unbalanceX": "d07:L569",
+        "unbalanceY": "d07:L570",
+        "unbalance": "d07:L571",
+        "unbalanceAngle": "d07:L572",
+        "rotatingForce": "d07:L573",
+        "correctionMass": "d07:L574",
+        "correctionAngle": "d07:L575",
+        "balanced": "d07:L571"
       }
     },
     {
@@ -177,6 +191,12 @@
         "rotatingForce2400": 1073.241649671846,
         "ratio600To1200": 0.25,
         "ratio2400To1200": 4.0
+      },
+      "unit": {
+        "rotatingForce600": "N",
+        "rotatingForce2400": "N",
+        "ratio600To1200": "1",
+        "ratio2400To1200": "1"
       },
       "tolerance": {
         "rotatingForce600": {
@@ -197,10 +217,10 @@
         }
       },
       "source": {
-        "rotatingForce600": "d07:L23",
-        "rotatingForce2400": "d07:L25",
-        "ratio600To1200": "d07:L466",
-        "ratio2400To1200": "d07:L26"
+        "rotatingForce600": "d07:L576",
+        "rotatingForce2400": "d07:L577",
+        "ratio600To1200": "d07:L578",
+        "ratio2400To1200": "d07:L579"
       }
     },
     {
@@ -273,6 +293,42 @@
           "computed": 2.9348267966513157e-18
         },
         "trial8.residualClosed": true
+      },
+      "unit": {
+        "trial0.residual": "kg m",
+        "trial0.residualForce": "N",
+        "trial0.residualShare": "1",
+        "trial0.residualClosed": "boolean",
+        "trial1.residual": "kg m",
+        "trial1.residualForce": "N",
+        "trial1.residualShare": "1",
+        "trial1.residualClosed": "boolean",
+        "trial2.residual": "kg m",
+        "trial2.residualForce": "N",
+        "trial2.residualShare": "1",
+        "trial2.residualClosed": "boolean",
+        "trial3.residual": "kg m",
+        "trial3.residualForce": "N",
+        "trial3.residualShare": "1",
+        "trial3.residualClosed": "boolean",
+        "trial4.residual": "kg m",
+        "trial4.residualForce": "N",
+        "trial4.residualShare": "1",
+        "trial4.residualClosed": "boolean",
+        "trial5.residual": "kg m",
+        "trial5.residualForce": "N",
+        "trial5.residualShare": "1",
+        "trial5.residualClosed": "boolean",
+        "trial6.residual": "kg m",
+        "trial6.residualForce": "N",
+        "trial6.residualShare": "1",
+        "trial6.residualClosed": "boolean",
+        "trial7.residual": "kg m",
+        "trial7.residualForce": "N",
+        "trial7.residualShare": "1",
+        "trial7.residualClosed": "boolean",
+        "trial8.residual": "kg m",
+        "trial8.residualClosed": "boolean"
       },
       "tolerance": {
         "trial0.residual": {
@@ -383,39 +439,39 @@
         "trial8.residualClosed": "exact"
       },
       "source": {
-        "trial0.residual": "d07:L28",
-        "trial0.residualForce": "d07:L28",
-        "trial0.residualShare": "d07:L28",
-        "trial0.residualClosed": "d07:L28",
-        "trial1.residual": "d07:L30",
-        "trial1.residualForce": "d07:L30",
-        "trial1.residualShare": "d07:L30",
-        "trial1.residualClosed": "d07:L30",
-        "trial2.residual": "d07:L31",
-        "trial2.residualForce": "d07:L31",
-        "trial2.residualShare": "d07:L31",
-        "trial2.residualClosed": "d07:L31",
-        "trial3.residual": "d07:L33",
-        "trial3.residualForce": "d07:L33",
-        "trial3.residualShare": "d07:L33",
-        "trial3.residualClosed": "d07:L33",
-        "trial4.residual": "d07:L34",
-        "trial4.residualForce": "d07:L34",
-        "trial4.residualShare": "d07:L34",
-        "trial4.residualClosed": "d07:L34",
-        "trial5.residual": "d07:L35",
-        "trial5.residualForce": "d07:L35",
-        "trial5.residualShare": "d07:L35",
-        "trial5.residualClosed": "d07:L35",
-        "trial6.residual": "d07:L37",
-        "trial6.residualForce": "d07:L37",
-        "trial6.residualShare": "d07:L37",
-        "trial6.residualClosed": "d07:L37",
-        "trial7.residual": "d07:L38",
-        "trial7.residualForce": "d07:L38",
-        "trial7.residualShare": "d07:L38",
-        "trial7.residualClosed": "d07:L38",
-        "trial8.residual": "d07:L39",
+        "trial0.residual": "d07:L580",
+        "trial0.residualForce": "d07:L581",
+        "trial0.residualShare": "d07:L582",
+        "trial0.residualClosed": "d07:L580",
+        "trial1.residual": "d07:L583",
+        "trial1.residualForce": "d07:L584",
+        "trial1.residualShare": "d07:L585",
+        "trial1.residualClosed": "d07:L583",
+        "trial2.residual": "d07:L586",
+        "trial2.residualForce": "d07:L587",
+        "trial2.residualShare": "d07:L588",
+        "trial2.residualClosed": "d07:L586",
+        "trial3.residual": "d07:L589",
+        "trial3.residualForce": "d07:L590",
+        "trial3.residualShare": "d07:L591",
+        "trial3.residualClosed": "d07:L589",
+        "trial4.residual": "d07:L592",
+        "trial4.residualForce": "d07:L593",
+        "trial4.residualShare": "d07:L594",
+        "trial4.residualClosed": "d07:L592",
+        "trial5.residual": "d07:L595",
+        "trial5.residualForce": "d07:L596",
+        "trial5.residualShare": "d07:L597",
+        "trial5.residualClosed": "d07:L595",
+        "trial6.residual": "d07:L598",
+        "trial6.residualForce": "d07:L599",
+        "trial6.residualShare": "d07:L600",
+        "trial6.residualClosed": "d07:L598",
+        "trial7.residual": "d07:L601",
+        "trial7.residualForce": "d07:L602",
+        "trial7.residualShare": "d07:L603",
+        "trial7.residualClosed": "d07:L601",
+        "trial8.residual": "d07:L604",
         "trial8.residualClosed": "d07:L39"
       }
     },
@@ -435,6 +491,14 @@
         "restRotorAngle": 4.154149717531713,
         "turnToRestClockwise": 2.1290355896478736,
         "unbalanceWorldAngleAtRest": 4.71238898038469
+      },
+      "unit": {
+        "greatestWeightMoment": "N m",
+        "weightMoment": "N m",
+        "senseAtRelease": "text",
+        "restRotorAngle": "rad",
+        "turnToRestClockwise": "rad",
+        "unbalanceWorldAngleAtRest": "rad"
       },
       "tolerance": {
         "greatestWeightMoment": {
@@ -460,12 +524,12 @@
         }
       },
       "source": {
-        "greatestWeightMoment": "d07:L41",
-        "weightMoment": "d07:L42",
+        "greatestWeightMoment": "d07:L605",
+        "weightMoment": "d07:L606",
         "senseAtRelease": "d07:L43",
-        "restRotorAngle": "d07:L44",
-        "turnToRestClockwise": "d07:L45",
-        "unbalanceWorldAngleAtRest": "d07:L46"
+        "restRotorAngle": "d07:L607",
+        "turnToRestClockwise": "d07:L608",
+        "unbalanceWorldAngleAtRest": "d07:L609"
       }
     },
     {
@@ -520,6 +584,12 @@
           "reason": "balanced: the disc stays where it is put"
         }
       },
+      "unit": {
+        "greatestWeightMoment": "N m",
+        "weightMoment": "N m",
+        "balanced": "boolean",
+        "restRotorAngle": "status"
+      },
       "tolerance": {
         "greatestWeightMoment": "rounding only: at most 1e-12 g S",
         "weightMoment": "rounding only: at most 1e-12 g S",
@@ -527,8 +597,8 @@
         "restRotorAngle": "exact"
       },
       "source": {
-        "greatestWeightMoment": "d07:L47",
-        "weightMoment": "d07:L47",
+        "greatestWeightMoment": "d07:L610",
+        "weightMoment": "d07:L611",
         "balanced": "d07:L48",
         "restRotorAngle": "d07:L48"
       }
@@ -555,6 +625,16 @@
         "phi90.weightMoment": 0.08825984999999996,
         "phi360": "returns exactly the phi0 values (the query reduces 2 pi to 0)",
         "directEvaluationDifferenceAt2Pi": 2.842170943040401e-14
+      },
+      "unit": {
+        "phi0.forceOnBearingsX": "N",
+        "phi0.forceOnBearingsY": "N",
+        "phi0.weightMoment": "N m",
+        "phi90.forceOnBearingsX": "N",
+        "phi90.forceOnBearingsY": "N",
+        "phi90.weightMoment": "N m",
+        "phi360": "text",
+        "directEvaluationDifferenceAt2Pi": "N"
       },
       "tolerance": {
         "phi0.forceOnBearingsX": {
@@ -585,14 +665,14 @@
         "directEvaluationDifferenceAt2Pi": "information only (the model does not evaluate at 2 pi directly)"
       },
       "source": {
-        "phi0.forceOnBearingsX": "d07:L50",
-        "phi0.forceOnBearingsY": "d07:L50",
-        "phi0.weightMoment": "d07:L51",
-        "phi90.forceOnBearingsX": "d07:L53",
-        "phi90.forceOnBearingsY": "d07:L53",
-        "phi90.weightMoment": "d07:L54",
+        "phi0.forceOnBearingsX": "d07:L612",
+        "phi0.forceOnBearingsY": "d07:L613",
+        "phi0.weightMoment": "d07:L614",
+        "phi90.forceOnBearingsX": "d07:L615",
+        "phi90.forceOnBearingsY": "d07:L616",
+        "phi90.weightMoment": "d07:L617",
         "phi360": "d07:L59",
-        "directEvaluationDifferenceAt2Pi": "d07:L59"
+        "directEvaluationDifferenceAt2Pi": "d07:L618"
       }
     },
     {
@@ -627,6 +707,14 @@
         "worstDrawingError": 0.0017254366696515602,
         "worstWithinTolerance": true
       },
+      "unit": {
+        "arrowLengthsUnits": "drawing unit",
+        "headsUnits": "drawing unit",
+        "closingSideUnits": "drawing unit",
+        "graphicalTolerance": "kg m",
+        "worstDrawingError": "kg m",
+        "worstWithinTolerance": "boolean"
+      },
       "tolerance": {
         "arrowLengthsUnits": {
           "rtol": 1e-09,
@@ -648,11 +736,11 @@
         "worstWithinTolerance": "exact"
       },
       "source": {
-        "arrowLengthsUnits": "d07:L62",
-        "headsUnits": "d07:L63",
-        "closingSideUnits": "d07:L65",
-        "graphicalTolerance": "d07:L67",
-        "worstDrawingError": "d07:L66",
+        "arrowLengthsUnits": "d07:L619",
+        "headsUnits": "d07:L620",
+        "closingSideUnits": "d07:L621",
+        "graphicalTolerance": "d07:L622",
+        "worstDrawingError": "d07:L623",
         "worstWithinTolerance": "d07:L68"
       }
     },
@@ -705,6 +793,14 @@
         },
         "correctionMass": 0.0
       },
+      "unit": {
+        "unbalance": "kg m",
+        "balanced": "boolean",
+        "unbalanceAngle": "status",
+        "correctionAngle": "status",
+        "restRotorAngle": "status",
+        "correctionMass": "kg"
+      },
       "tolerance": {
         "unbalance": "zero rule (SSOT 2.3)",
         "balanced": "exact",
@@ -714,7 +810,7 @@
         "correctionMass": "exact"
       },
       "source": {
-        "unbalance": "d07:L89",
+        "unbalance": "d07:L624",
         "balanced": "d07:L90",
         "unbalanceAngle": "by rule (SSOT 2.5, 2.6)",
         "correctionAngle": "by rule (SSOT 2.5, 2.6)",
@@ -732,6 +828,10 @@
       "expected": {
         "rotatingForce": 0.0,
         "correctionMass": "unchanged from D07-F1"
+      },
+      "unit": {
+        "rotatingForce": "N",
+        "correctionMass": "text"
       },
       "tolerance": {
         "rotatingForce": "exact",
@@ -781,6 +881,11 @@
         "unbalanceY": 0.008999999999999998,
         "changeFromF1": 0.0
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "changeFromF1": "kg m"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -793,8 +898,8 @@
         "changeFromF1": "exact"
       },
       "source": {
-        "unbalanceX": "d07:L95",
-        "unbalanceY": "d07:L95",
+        "unbalanceX": "d07:L625",
+        "unbalanceY": "d07:L626",
         "changeFromF1": "d07:L96"
       }
     },
@@ -840,13 +945,17 @@
         "unbalance": "equal to D07-F1 within the model tolerance for every order",
         "largestChangeOverS": 5.256737805990324e-17
       },
+      "unit": {
+        "unbalance": "text",
+        "largestChangeOverS": "1"
+      },
       "tolerance": {
         "unbalance": "exact",
         "largestChangeOverS": "information only (the reference's largest change over both its routes); must be below 1e-9"
       },
       "source": {
         "unbalance": "by rule (SSOT 2.4)",
-        "largestChangeOverS": "d07:L97"
+        "largestChangeOverS": "d07:L628"
       }
     },
     {
@@ -863,6 +972,10 @@
         "correctionMassFromForce600": 0.10619347097559244,
         "correctionMassFromForce2400": 0.10619347097559244
       },
+      "unit": {
+        "correctionMassFromForce600": "kg",
+        "correctionMassFromForce2400": "kg"
+      },
       "tolerance": {
         "correctionMassFromForce600": {
           "rtol": 1e-09,
@@ -874,8 +987,8 @@
         }
       },
       "source": {
-        "correctionMassFromForce600": "d07:L98",
-        "correctionMassFromForce2400": "d07:L99"
+        "correctionMassFromForce600": "d07:L629",
+        "correctionMassFromForce2400": "d07:L630"
       }
     },
     {
@@ -896,6 +1009,14 @@
         "correctionMassRadius1": 0.01699095535609479,
         "correctionMass2": 0.05309673548779622,
         "correctionMassRadius2": 0.01699095535609479
+      },
+      "unit": {
+        "correctionMass0": "kg",
+        "correctionMassRadius0": "kg m",
+        "correctionMass1": "kg",
+        "correctionMassRadius1": "kg m",
+        "correctionMass2": "kg",
+        "correctionMassRadius2": "kg m"
       },
       "tolerance": {
         "correctionMass0": {
@@ -924,12 +1045,12 @@
         }
       },
       "source": {
-        "correctionMass0": "d07:L100",
-        "correctionMassRadius0": "d07:L100",
-        "correctionMass1": "d07:L101",
-        "correctionMassRadius1": "d07:L101",
-        "correctionMass2": "d07:L102",
-        "correctionMassRadius2": "d07:L102"
+        "correctionMass0": "d07:L631",
+        "correctionMassRadius0": "d07:L632",
+        "correctionMass1": "d07:L633",
+        "correctionMassRadius1": "d07:L634",
+        "correctionMass2": "d07:L635",
+        "correctionMassRadius2": "d07:L636"
       }
     },
     {
@@ -969,6 +1090,11 @@
         },
         "case1.correctionRadius": 1.3362634470792054
       },
+      "unit": {
+        "case0.radiusNeeded": "m",
+        "case0.correctionRadius": "status",
+        "case1.correctionRadius": "m"
+      },
       "tolerance": {
         "case0.radiusNeeded": {
           "rtol": 1e-09,
@@ -981,9 +1107,9 @@
         }
       },
       "source": {
-        "case0.radiusNeeded": "d07:L103",
+        "case0.radiusNeeded": "d07:L637",
         "case0.correctionRadius": "d07:L103",
-        "case1.correctionRadius": "d07:L104"
+        "case1.correctionRadius": "d07:L638"
       }
     },
     {
@@ -1024,6 +1150,10 @@
         "unbalance": 200.01439601644475,
         "status": "valid"
       },
+      "unit": {
+        "unbalance": "kg m",
+        "status": "text"
+      },
       "tolerance": {
         "unbalance": {
           "rtol": 1e-09,
@@ -1032,7 +1162,7 @@
         "status": "exact"
       },
       "source": {
-        "unbalance": "d07:L105",
+        "unbalance": "d07:L639",
         "status": "by rule (SSOT 2.2: every value inside its range)"
       }
     },
@@ -1064,6 +1194,9 @@
           }
         ]
       },
+      "unit": {
+        "cases": "status"
+      },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
     },
@@ -1094,6 +1227,9 @@
             "code": "d07.out-of-range"
           }
         ]
+      },
+      "unit": {
+        "cases": "status"
       },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
@@ -1134,6 +1270,9 @@
           }
         ]
       },
+      "unit": {
+        "cases": "status"
+      },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
     },
@@ -1165,6 +1304,9 @@
           }
         ]
       },
+      "unit": {
+        "cases": "status"
+      },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
     },
@@ -1195,6 +1337,9 @@
             "code": "d07.out-of-range"
           }
         ]
+      },
+      "unit": {
+        "cases": "status"
       },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
@@ -1263,6 +1408,9 @@
           }
         ]
       },
+      "unit": {
+        "cases": "status"
+      },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
     },
@@ -1308,6 +1456,9 @@
           }
         ]
       },
+      "unit": {
+        "cases": "status"
+      },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
     },
@@ -1349,6 +1500,9 @@
             "equals": "the phi = 0 query of D07-F6"
           }
         ]
+      },
+      "unit": {
+        "cases": "status"
       },
       "tolerance": "exact",
       "source": "by rule (SSOT 2.6)"
@@ -1396,6 +1550,15 @@
         "correctionMass": 0.4140062372299993,
         "correctionAngle": 4.815372124531262
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "rotatingForce": "N",
+        "correctionMass": "kg",
+        "correctionAngle": "rad"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -1427,13 +1590,13 @@
         }
       },
       "source": {
-        "unbalanceX": "d07:L115",
-        "unbalanceY": "d07:L115",
-        "unbalance": "d07:L117",
-        "unbalanceAngle": "d07:L119",
-        "rotatingForce": "d07:L121",
-        "correctionMass": "d07:L122",
-        "correctionAngle": "d07:L123"
+        "unbalanceX": "d07:L640",
+        "unbalanceY": "d07:L641",
+        "unbalance": "d07:L642",
+        "unbalanceAngle": "d07:L643",
+        "rotatingForce": "d07:L644",
+        "correctionMass": "d07:L645",
+        "correctionAngle": "d07:L646"
       }
     },
     {
@@ -1475,6 +1638,16 @@
         "graphicalTolerance": 0.011421049059653977,
         "worstDrawingError": 0.00922339443745574
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "correctionMass": "kg",
+        "correctionAngle": "rad",
+        "graphicalTolerance": "kg m",
+        "worstDrawingError": "kg m"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -1507,14 +1680,14 @@
         "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
       },
       "source": {
-        "unbalanceX": "d07:L131",
-        "unbalanceY": "d07:L131",
-        "unbalance": "d07:L133",
-        "unbalanceAngle": "d07:L135",
-        "correctionMass": "d07:L136",
-        "correctionAngle": "d07:L137",
-        "graphicalTolerance": "d07:L145",
-        "worstDrawingError": "d07:L144"
+        "unbalanceX": "d07:L647",
+        "unbalanceY": "d07:L648",
+        "unbalance": "d07:L649",
+        "unbalanceAngle": "d07:L650",
+        "correctionMass": "d07:L651",
+        "correctionAngle": "d07:L652",
+        "graphicalTolerance": "d07:L653",
+        "worstDrawingError": "d07:L654"
       }
     },
     {
@@ -1551,6 +1724,14 @@
         "rotatingForce": 236.8705056261446,
         "greatestWeightMoment": 0.023535959999999998
       },
+      "unit": {
+        "remove.correctionMass": "kg",
+        "remove.correctionAngle": "rad",
+        "add.correctionMass": "kg",
+        "add.correctionAngle": "rad",
+        "rotatingForce": "N",
+        "greatestWeightMoment": "N m"
+      },
       "tolerance": {
         "remove.correctionMass": {
           "rtol": 1e-09,
@@ -1578,12 +1759,12 @@
         }
       },
       "source": {
-        "remove.correctionMass": "d07:L151",
-        "remove.correctionAngle": "d07:L151",
-        "add.correctionMass": "d07:L152",
-        "add.correctionAngle": "d07:L152",
-        "rotatingForce": "d07:L153",
-        "greatestWeightMoment": "d07:L154"
+        "remove.correctionMass": "d07:L655",
+        "remove.correctionAngle": "d07:L656",
+        "add.correctionMass": "d07:L657",
+        "add.correctionAngle": "d07:L658",
+        "rotatingForce": "d07:L659",
+        "greatestWeightMoment": "d07:L660"
       }
     },
     {
@@ -1605,6 +1786,12 @@
         "speedForTargetForceRadPerS": 157.07963267948966,
         "unbalance": 0.00506605918211689
       },
+      "unit": {
+        "force1800": "N",
+        "force600": "N",
+        "speedForTargetForceRadPerS": "rad/s",
+        "unbalance": "kg m"
+      },
       "tolerance": {
         "force1800": {
           "rtol": 1e-09,
@@ -1624,10 +1811,10 @@
         }
       },
       "source": {
-        "force1800": "d07:L158",
-        "force600": "d07:L159",
-        "speedForTargetForceRadPerS": "d07:L160",
-        "unbalance": "d07:L161"
+        "force1800": "d07:L661",
+        "force600": "d07:L662",
+        "speedForTargetForceRadPerS": "d07:L663",
+        "unbalance": "d07:L664"
       }
     },
     {
@@ -1668,6 +1855,15 @@
         "correctionMass": 0.11920146241729153,
         "correctionAngle": 1.1660977136849002
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "rotatingForce": "N",
+        "correctionMass": "kg",
+        "correctionAngle": "rad"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -1699,13 +1895,13 @@
         }
       },
       "source": {
-        "unbalanceX": "d07:L167",
-        "unbalanceY": "d07:L167",
-        "unbalance": "d07:L169",
-        "unbalanceAngle": "d07:L171",
-        "rotatingForce": "d07:L173",
-        "correctionMass": "d07:L174",
-        "correctionAngle": "d07:L175"
+        "unbalanceX": "d07:L665",
+        "unbalanceY": "d07:L666",
+        "unbalance": "d07:L667",
+        "unbalanceAngle": "d07:L668",
+        "rotatingForce": "d07:L669",
+        "correctionMass": "d07:L670",
+        "correctionAngle": "d07:L671"
       }
     },
     {
@@ -1747,6 +1943,16 @@
         "graphicalTolerance": 0.009581106353017406,
         "worstDrawingError": 0.007549790173756412
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "correctionMass": "kg",
+        "correctionAngle": "rad",
+        "graphicalTolerance": "kg m",
+        "worstDrawingError": "kg m"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -1779,14 +1985,14 @@
         "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
       },
       "source": {
-        "unbalanceX": "d07:L183",
-        "unbalanceY": "d07:L183",
-        "unbalance": "d07:L185",
-        "unbalanceAngle": "d07:L187",
-        "correctionMass": "d07:L188",
-        "correctionAngle": "d07:L189",
-        "graphicalTolerance": "d07:L197",
-        "worstDrawingError": "d07:L196"
+        "unbalanceX": "d07:L672",
+        "unbalanceY": "d07:L673",
+        "unbalance": "d07:L674",
+        "unbalanceAngle": "d07:L675",
+        "correctionMass": "d07:L676",
+        "correctionAngle": "d07:L677",
+        "graphicalTolerance": "d07:L678",
+        "worstDrawingError": "d07:L679"
       }
     },
     {
@@ -1826,6 +2032,14 @@
         "givenRadius.correctionMass": 3.3406586176980135,
         "greatestWeightMoment": 3.276066983324822
       },
+      "unit": {
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "givenMass.correctionRadius": "m",
+        "givenMass.correctionAngle": "rad",
+        "givenRadius.correctionMass": "kg",
+        "greatestWeightMoment": "N m"
+      },
       "tolerance": {
         "unbalance": {
           "rtol": 1e-09,
@@ -1853,12 +2067,12 @@
         }
       },
       "source": {
-        "unbalance": "d07:L206",
-        "unbalanceAngle": "d07:L208",
-        "givenMass.correctionRadius": "d07:L209",
-        "givenMass.correctionAngle": "d07:L210",
-        "givenRadius.correctionMass": "d07:L211",
-        "greatestWeightMoment": "d07:L212"
+        "unbalance": "d07:L680",
+        "unbalanceAngle": "d07:L681",
+        "givenMass.correctionRadius": "d07:L682",
+        "givenMass.correctionAngle": "d07:L683",
+        "givenRadius.correctionMass": "d07:L684",
+        "greatestWeightMoment": "d07:L685"
       }
     },
     {
@@ -1871,14 +2085,33 @@
           376.99111843077515
         ],
         "forceLimitN": 50.0,
-        "note": "lesson calculation; as a model run it is one effective mass with m r = 0.00085 kg m"
+        "correctionCases": [
+          {
+            "kind": "remove",
+            "given": "radius",
+            "radiusM": 0.1
+          }
+        ],
+        "heavySideAngleRad": 2.2689280275926285,
+        "note": "lesson calculation; as a model run it is one effective mass with m r = 0.00085 kg m, at 130 degrees for the drilling part"
       },
       "expected": {
         "force3000": 83.89163740925954,
         "force3600": 120.8039578693337,
         "ratio": 1.4399999999999995,
         "speedLimitRadPerS": 242.535625036333,
-        "speedLimitRevPerMin": 2316.0446160248907
+        "speedLimitRevPerMin": 2316.0446160248907,
+        "remove.correctionMass": 0.008499999999999999,
+        "remove.correctionAngle": 2.2689280275926285
+      },
+      "unit": {
+        "force3000": "N",
+        "force3600": "N",
+        "ratio": "1",
+        "speedLimitRadPerS": "rad/s",
+        "speedLimitRevPerMin": "rev/min",
+        "remove.correctionMass": "kg",
+        "remove.correctionAngle": "rad"
       },
       "tolerance": {
         "force3000": {
@@ -1900,14 +2133,24 @@
         "speedLimitRevPerMin": {
           "rtol": 1e-09,
           "atol": 2.316044616024891e-06
+        },
+        "remove.correctionMass": {
+          "rtol": 1e-09,
+          "atol": 8.5e-12
+        },
+        "remove.correctionAngle": {
+          "rtol": 0.0,
+          "atol": 1e-09
         }
       },
       "source": {
-        "force3000": "d07:L216",
-        "force3600": "d07:L217",
-        "ratio": "d07:L217",
-        "speedLimitRadPerS": "d07:L218",
-        "speedLimitRevPerMin": "d07:L218"
+        "force3000": "d07:L686",
+        "force3600": "d07:L687",
+        "ratio": "d07:L688",
+        "speedLimitRadPerS": "d07:L689",
+        "speedLimitRevPerMin": "d07:L690",
+        "remove.correctionMass": "d07:L691",
+        "remove.correctionAngle": "d07:L692"
       }
     },
     {
@@ -1939,6 +2182,12 @@
         "unbalance": 0.02595320563560067,
         "unbalanceAngle": 0.11628796802428736
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -1958,10 +2207,10 @@
         }
       },
       "source": {
-        "unbalanceX": "d07:L227",
-        "unbalanceY": "d07:L227",
-        "unbalance": "d07:L229",
-        "unbalanceAngle": "d07:L231"
+        "unbalanceX": "d07:L693",
+        "unbalanceY": "d07:L694",
+        "unbalance": "d07:L695",
+        "unbalanceAngle": "d07:L696"
       }
     },
     {
@@ -1996,6 +2245,14 @@
         "graphicalTolerance": 0.0075193192460005125,
         "worstDrawingError": 0.0058998393476062585
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "graphicalTolerance": "kg m",
+        "worstDrawingError": "kg m"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -2020,12 +2277,12 @@
         "worstDrawingError": "calibration value (seeded sampling); check worstDrawingError <= graphicalTolerance"
       },
       "source": {
-        "unbalanceX": "d07:L238",
-        "unbalanceY": "d07:L238",
-        "unbalance": "d07:L240",
-        "unbalanceAngle": "d07:L242",
-        "graphicalTolerance": "d07:L249",
-        "worstDrawingError": "d07:L248"
+        "unbalanceX": "d07:L697",
+        "unbalanceY": "d07:L698",
+        "unbalance": "d07:L699",
+        "unbalanceAngle": "d07:L700",
+        "graphicalTolerance": "d07:L701",
+        "worstDrawingError": "d07:L702"
       }
     },
     {
@@ -2059,6 +2316,14 @@
         "correctionMass": 1.288818157740216,
         "correctionAngle": 5.361749170212402
       },
+      "unit": {
+        "unbalanceX": "kg m",
+        "unbalanceY": "kg m",
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "correctionMass": "kg",
+        "correctionAngle": "rad"
+      },
       "tolerance": {
         "unbalanceX": {
           "rtol": 1e-09,
@@ -2086,12 +2351,12 @@
         }
       },
       "source": {
-        "unbalanceX": "d07:L257",
-        "unbalanceY": "d07:L257",
-        "unbalance": "d07:L259",
-        "unbalanceAngle": "d07:L261",
-        "correctionMass": "d07:L262",
-        "correctionAngle": "d07:L263"
+        "unbalanceX": "d07:L703",
+        "unbalanceY": "d07:L704",
+        "unbalance": "d07:L705",
+        "unbalanceAngle": "d07:L706",
+        "correctionMass": "d07:L707",
+        "correctionAngle": "d07:L708"
       }
     },
     {
@@ -2153,6 +2418,18 @@
         "option_a_exactMass.residualClosed": true,
         "option_e_exactMass.residualClosed": true
       },
+      "unit": {
+        "unbalance": "kg m",
+        "unbalanceAngle": "rad",
+        "option_a.residualShare": "1",
+        "option_b.residualShare": "1",
+        "option_c.residualShare": "1",
+        "option_d.residualShare": "1",
+        "option_e.residualShare": "1",
+        "balancingSet": "option letters",
+        "option_a_exactMass.residualClosed": "boolean",
+        "option_e_exactMass.residualClosed": "boolean"
+      },
       "tolerance": {
         "unbalance": {
           "rtol": 1e-09,
@@ -2187,13 +2464,13 @@
         "option_e_exactMass.residualClosed": "exact"
       },
       "source": {
-        "unbalance": "d07:L272",
-        "unbalanceAngle": "d07:L273",
-        "option_a.residualShare": "d07:L276",
-        "option_b.residualShare": "d07:L277",
-        "option_c.residualShare": "d07:L278",
-        "option_d.residualShare": "d07:L279",
-        "option_e.residualShare": "d07:L280",
+        "unbalance": "d07:L709",
+        "unbalanceAngle": "d07:L710",
+        "option_a.residualShare": "d07:L711",
+        "option_b.residualShare": "d07:L712",
+        "option_c.residualShare": "d07:L713",
+        "option_d.residualShare": "d07:L714",
+        "option_e.residualShare": "d07:L715",
         "balancingSet": "d07:L281",
         "option_a_exactMass.residualClosed": "d07:L282",
         "option_e_exactMass.residualClosed": "d07:L283"
@@ -2215,6 +2492,10 @@
         "force2250": 216.0,
         "force750": 24.0
       },
+      "unit": {
+        "force2250": "N",
+        "force750": "N"
+      },
       "tolerance": {
         "force2250": {
           "rtol": 1e-09,
@@ -2226,8 +2507,8 @@
         }
       },
       "source": {
-        "force2250": "d07:L286",
-        "force750": "d07:L287"
+        "force2250": "d07:L716",
+        "force750": "d07:L717"
       }
     },
     {
@@ -2242,6 +2523,10 @@
         "speedLimitRadPerS": 105.40925533894598,
         "speedLimitRevPerMin": 1006.5842420897409
       },
+      "unit": {
+        "speedLimitRadPerS": "rad/s",
+        "speedLimitRevPerMin": "rev/min"
+      },
       "tolerance": {
         "speedLimitRadPerS": {
           "rtol": 1e-09,
@@ -2253,8 +2538,8 @@
         }
       },
       "source": {
-        "speedLimitRadPerS": "d07:L290",
-        "speedLimitRevPerMin": "d07:L290"
+        "speedLimitRadPerS": "d07:L718",
+        "speedLimitRevPerMin": "d07:L719"
       }
     },
     {
@@ -2304,6 +2589,14 @@
         "discB.restRotorAngle": 4.71238898038469,
         "discB.weightMoment": -0.09806649999999995
       },
+      "unit": {
+        "discA.unbalance": "kg m",
+        "discA.balanced": "boolean",
+        "discB.unbalance": "kg m",
+        "discB.unbalanceAngle": "rad",
+        "discB.restRotorAngle": "rad",
+        "discB.weightMoment": "N m"
+      },
       "tolerance": {
         "discA.unbalance": "zero rule (SSOT 2.3)",
         "discA.balanced": "exact",
@@ -2325,12 +2618,12 @@
         }
       },
       "source": {
-        "discA.unbalance": "d07:L294",
+        "discA.unbalance": "d07:L720",
         "discA.balanced": "d07:L294",
-        "discB.unbalance": "d07:L295",
-        "discB.unbalanceAngle": "d07:L295",
-        "discB.restRotorAngle": "d07:L296",
-        "discB.weightMoment": "d07:L297"
+        "discB.unbalance": "d07:L721",
+        "discB.unbalanceAngle": "d07:L722",
+        "discB.restRotorAngle": "d07:L723",
+        "discB.weightMoment": "d07:L724"
       }
     },
     {
@@ -2347,15 +2640,26 @@
         "query": {
           "phiRad": 0.0
         },
-        "note": "one effective mass with m r = 0.012 kg m at 0 degrees"
+        "note": "one effective mass with m r = 0.012 kg m at 0 degrees; sizeOfMoment is what the learner types, the sense is asked separately"
       },
       "expected": {
         "weightMoment": -0.1176798,
+        "sizeOfMoment": 0.1176798,
         "senseAtRelease": "clockwise",
         "weightMomentAfterExactCorrection": "rounding only (zero rule on U', any balance radius)"
       },
+      "unit": {
+        "weightMoment": "N m",
+        "sizeOfMoment": "N m",
+        "senseAtRelease": "text",
+        "weightMomentAfterExactCorrection": "text"
+      },
       "tolerance": {
         "weightMoment": {
+          "rtol": 1e-09,
+          "atol": 1.1767980000000001e-10
+        },
+        "sizeOfMoment": {
           "rtol": 1e-09,
           "atol": 1.1767980000000001e-10
         },
@@ -2363,7 +2667,8 @@
         "weightMomentAfterExactCorrection": "exact"
       },
       "source": {
-        "weightMoment": "d07:L300",
+        "weightMoment": "d07:L725",
+        "sizeOfMoment": "d07:L726",
         "senseAtRelease": "d07:L300",
         "weightMomentAfterExactCorrection": "by rule (SSOT 2.4 (5))"
       }
@@ -2372,7 +2677,7 @@
       "id": "D07-F40",
       "purpose": "The answer rule of SSOT 3.6 and the reading rule of 3.7 against the printed answers and the slips",
       "inputs": {
-        "rule": "|answer - expected| <= atol + rtol |expected|; angles within atol on the circle",
+        "rule": "|answer - expected| <= atol + rtol |expected|; angles within atol on the circle; choices on the exact set",
         "rtol": 0.005
       },
       "expected": {
@@ -2448,7 +2753,7 @@
         },
         "check14": {
           "item": "P106",
-          "case": "printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005)",
+          "case": "printed answer 1007 rev/min accepted (atol 0.5, rtol 0.005)",
           "accepted": true
         },
         "check15": {
@@ -2486,7 +2791,146 @@
           "case": "g left out (0.012)",
           "accepted": false
         },
-        "behavingAsIntended": "22 of 22"
+        "check22": {
+          "item": "P005",
+          "case": "printed answers 21.5 kg mm, 246.8 deg, 191 N, 0.119 kg, 66.8 deg accepted",
+          "accepted": true
+        },
+        "check23": {
+          "item": "P005",
+          "case": "angle of U left at the calculator's value (66.8 deg)",
+          "accepted": false
+        },
+        "check24": {
+          "item": "P005",
+          "case": "|U| kept in kg mm (force 190600 N)",
+          "accepted": false
+        },
+        "check25": {
+          "item": "P007",
+          "case": "printed answers 134 mm, 271.1 deg, 3.34 kg, 3.28 N m accepted",
+          "accepted": true
+        },
+        "check26": {
+          "item": "P007",
+          "case": "|U| multiplied by the mass (radius 835 mm)",
+          "accepted": false
+        },
+        "check27": {
+          "item": "P008",
+          "case": "printed answers 83.9 N, 121 N, 2316 rev/min, 8.5 g, 130 deg accepted",
+          "accepted": true
+        },
+        "check28": {
+          "item": "P008",
+          "case": "force in proportion to speed (100.7 N)",
+          "accepted": false
+        },
+        "check29": {
+          "item": "P008",
+          "case": "material drilled out on the light side (310 deg)",
+          "accepted": false
+        },
+        "check30": {
+          "item": "P104",
+          "case": "the set a, e accepted",
+          "accepted": true
+        },
+        "check31": {
+          "item": "P104",
+          "case": "the set a, b, e",
+          "accepted": false
+        },
+        "check32": {
+          "item": "P104",
+          "case": "the set a, c, e",
+          "accepted": false
+        },
+        "check33": {
+          "item": "P104",
+          "case": "the set a, d, e",
+          "accepted": false
+        },
+        "check34": {
+          "item": "P104",
+          "case": "the set a",
+          "accepted": false
+        },
+        "check35": {
+          "item": "P107",
+          "case": "disc A, 0 deg line, clockwise accepted",
+          "accepted": true
+        },
+        "check36": {
+          "item": "P107",
+          "case": "disc B chosen to stay",
+          "accepted": false
+        },
+        "check37": {
+          "item": "P107",
+          "case": "the 180 deg line chosen for the bottom",
+          "accepted": false
+        },
+        "check38": {
+          "item": "P107",
+          "case": "counter-clockwise chosen",
+          "accepted": false
+        },
+        "check39": {
+          "item": "P108",
+          "case": "counter-clockwise chosen",
+          "accepted": false
+        },
+        "check40": {
+          "item": "P106",
+          "case": "answer to three figures, 1010 rev/min, accepted",
+          "accepted": true
+        },
+        "behavingAsIntended": "41 of 41"
+      },
+      "unit": {
+        "check00": "marking result",
+        "check01": "marking result",
+        "check02": "marking result",
+        "check03": "marking result",
+        "check04": "marking result",
+        "check05": "marking result",
+        "check06": "marking result",
+        "check07": "marking result",
+        "check08": "marking result",
+        "check09": "marking result",
+        "check10": "marking result",
+        "check11": "marking result",
+        "check12": "marking result",
+        "check13": "marking result",
+        "check14": "marking result",
+        "check15": "marking result",
+        "check16": "marking result",
+        "check17": "marking result",
+        "check18": "marking result",
+        "check19": "marking result",
+        "check20": "marking result",
+        "check21": "marking result",
+        "check22": "marking result",
+        "check23": "marking result",
+        "check24": "marking result",
+        "check25": "marking result",
+        "check26": "marking result",
+        "check27": "marking result",
+        "check28": "marking result",
+        "check29": "marking result",
+        "check30": "marking result",
+        "check31": "marking result",
+        "check32": "marking result",
+        "check33": "marking result",
+        "check34": "marking result",
+        "check35": "marking result",
+        "check36": "marking result",
+        "check37": "marking result",
+        "check38": "marking result",
+        "check39": "marking result",
+        "check40": "marking result",
+        "behavingAsIntended": "text"
       },
       "tolerance": {
         "check00": "exact",
@@ -2511,6 +2955,25 @@
         "check19": "exact",
         "check20": "exact",
         "check21": "exact",
+        "check22": "exact",
+        "check23": "exact",
+        "check24": "exact",
+        "check25": "exact",
+        "check26": "exact",
+        "check27": "exact",
+        "check28": "exact",
+        "check29": "exact",
+        "check30": "exact",
+        "check31": "exact",
+        "check32": "exact",
+        "check33": "exact",
+        "check34": "exact",
+        "check35": "exact",
+        "check36": "exact",
+        "check37": "exact",
+        "check38": "exact",
+        "check39": "exact",
+        "check40": "exact",
         "behavingAsIntended": "exact"
       },
       "source": {
@@ -2536,7 +2999,26 @@
         "check19": "d07:L344",
         "check20": "d07:L345",
         "check21": "d07:L346",
-        "behavingAsIntended": "d07:L347"
+        "check22": "d07:L542",
+        "check23": "d07:L543",
+        "check24": "d07:L544",
+        "check25": "d07:L545",
+        "check26": "d07:L546",
+        "check27": "d07:L547",
+        "check28": "d07:L548",
+        "check29": "d07:L549",
+        "check30": "d07:L550",
+        "check31": "d07:L551",
+        "check32": "d07:L552",
+        "check33": "d07:L553",
+        "check34": "d07:L554",
+        "check35": "d07:L555",
+        "check36": "d07:L556",
+        "check37": "d07:L557",
+        "check38": "d07:L558",
+        "check39": "d07:L559",
+        "check40": "d07:L560",
+        "behavingAsIntended": "d07:L561"
       }
     }
   ]

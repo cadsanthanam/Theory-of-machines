@@ -1,4 +1,4 @@
-D07 rotating mass balance, one plane: topic-local reference (SSOT revision 0.2)
+D07 rotating mass balance, one plane: topic-local reference (SSOT revision 0.4)
 Python standard library only; g = 9.80665 m/s^2; 1 rev/min = pi/30 rad/s
 Full values are Python's shortest round-trip form; '6 s.f.' values match the chapter style
 
@@ -336,7 +336,7 @@ P108 (LO4): |U| = 12 kg mm, heavy side level with the axis at the right (3 o'clo
   P105: printed answers 216 N and 24.0 N accepted            accepted
   P105: force in proportion to speed: 144 N                  rejected
   P105: force in proportion to speed: 48 N                   rejected
-  P106: printed answer 1010 rev/min accepted (atol 0.5, rtol 0.005) accepted
+  P106: printed answer 1007 rev/min accepted (atol 0.5, rtol 0.005) accepted
   P106: omega in rad/s given as rev/min (105 rev/min)        rejected
   P106: force taken as omega |U| (no square)                 rejected
   P106: |U| kept in kg mm (rev/min)                          rejected
@@ -507,3 +507,220 @@ Marking constants of SSOT 3.6 and 3.7 (the values used in section 7)
   construction: arrow direction deg; length percent; length units 1; 1; 0.5
   construction: reading of the drawn side, size percent or units; angle deg 1; 0.5; 1
   reading outer bound factor tau / (S + |U|); closed marker units 0.025; 0.5
+
+------------------------------------------------------------------------------
+11. VALUES ADDED BY THE REPAIR (SSOT revision 0.4)
+------------------------------------------------------------------------------
+Parts of the m r arrows with one more figure, for the chained sums of the solutions (kg mm)
+  P001 x parts kg mm; sum                                    103.9230, -19.4486, -126.8585, 36.0000; -6.3841
+  P001 y parts kg mm; sum                                    60.0000, 110.2985, -46.1727, -62.3538; 61.7719
+  P002 x parts kg mm; sum                                    112.763, 23.294, -75.175; 60.881
+  P002 y parts kg mm; sum                                    41.042, 86.933, 27.362; 155.337
+  P005 x parts kg mm; sum                                    100.000, -74.246, -34.202; -8.448
+  P005 y parts kg mm; sum                                    0.000, 74.246, -93.969; -19.723
+  P007 x parts kg mm; sum                                    275.776, -281.908; -6.132
+  P007 y parts kg mm; sum                                    231.404, 102.606; 334.010
+  P101 x parts kg mm; sum                                    59.816, -54.560, 20.521; 25.778
+  P101 y parts kg mm; sum                                    27.893, 31.500, -56.382; 3.011
+  P103 x parts kg mm; sum                                    76.955, -186.059; -109.105
+  P103 y parts kg mm; sum                                    211.431, -67.720; 143.711
+  P001 balance arrow m_c r_c kg mm; its x and y parts kg mm  62.10; 6.38, -61.77
+  P008 omega for 50 N (rad/s, 5 s.f.)                        242.54
+  P106 omega (rad/s, 5 s.f.); rev/min (5 s.f.)               105.41; 1006.6
+P002: a careful drawing, arrows within 1 deg and 1 percent or 0.5 units, closing side read exactly
+  largest error of the closing point kg mm (all corners)     5.816
+  largest error in size percent; in angle deg                2.98; 1.74
+  closed marker: 0.5 drawing units at 10 units = 5 kg mm, in kg mm 0.25
+Worked problem P003, added parts: a 30 g mass instead, and the rest on knife edges
+  radius for a 30 g mass, mm; its angle deg                  80; 255
+  released with the 0 deg mark at the right: clockwise turn to rest, deg 165
+  world angle of the heavy side at rest, deg                 270
+Practice problem P008, added part: drill material out at 100 mm, heavy side at 130 deg
+  mass removed g (full); angle deg                           8.499999999999998; 130
+  check: unbalance after removing, kg m                      0.00e+00
+Further marking checks (SSOT 3.6): printed answers accepted, slips rejected
+  P005: printed answers 21.5 kg mm, 246.8 deg, 191 N, 0.119 kg, 66.8 deg accepted accepted
+  P005: angle of U left at the calculator's value (66.8 deg) rejected
+  P005: |U| kept in kg mm (force 190600 N)                   rejected
+  P007: printed answers 134 mm, 271.1 deg, 3.34 kg, 3.28 N m accepted accepted
+  P007: |U| multiplied by the mass (radius 835 mm)           rejected
+  P008: printed answers 83.9 N, 121 N, 2316 rev/min, 8.5 g, 130 deg accepted accepted
+  P008: force in proportion to speed (100.7 N)               rejected
+  P008: material drilled out on the light side (310 deg)     rejected
+  P104: the set a, e accepted                                accepted
+  P104: the set a, b, e                                      rejected
+  P104: the set a, c, e                                      rejected
+  P104: the set a, d, e                                      rejected
+  P104: the set a                                            rejected
+  P107: disc A, 0 deg line, clockwise accepted               accepted
+  P107: disc B chosen to stay                                rejected
+  P107: the 180 deg line chosen for the bottom               rejected
+  P107: counter-clockwise chosen                             rejected
+  P108: counter-clockwise chosen                             rejected
+  P106: answer to three figures, 1010 rev/min, accepted      accepted
+  all marking checks behaving as intended                    41 of 41
+Fixture values in full, SI units, angles in radians (cited by draft/fixtures.json)
+  F0 unbalanceX:                                             0.1
+  F0 unbalanceY:                                             0.0
+  F0 correctionMass:                                         2.0
+  F0 correctionAngle:                                        3.141592653589793
+  F1 massRadius:                                             0.03; 0.018; 0.018
+  F1 sumMassRadius:                                          0.066
+  F1 unbalanceX:                                             0.014411542731880106
+  F1 unbalanceY:                                             0.008999999999999998
+  F1 unbalance:                                              0.01699095535609479
+  F1 unbalanceAngle:                                         0.5582392628529775
+  F1 rotatingForce:                                          268.3104124179615
+  F1 correctionMass:                                         0.10619347097559244
+  F1 correctionAngle:                                        3.6998319164427707
+  F2 rotatingForce600:                                       67.07760310449038
+  F2 rotatingForce2400:                                      1073.241649671846
+  F2 ratio600To1200:                                         0.25
+  F2 ratio2400To1200:                                        4.0
+  F3 trial0.residual:                                        0.03266675506023314
+  F3 trial0.residualForce:                                   515.852719218856
+  F3 trial0.residualShare:                                   1.922596721350063
+  F3 trial1.residual:                                        0.029719056583870872
+  F3 trial1.residualForce:                                   469.304530650233
+  F3 trial1.residualShare:                                   1.7491103920304523
+  F3 trial2.residual:                                        0.009362337821610481
+  F3 trial2.residualForce:                                   147.84411290984346
+  F3 trial2.residualShare:                                   0.5510189171471241
+  F3 trial3.residual:                                        0.0005885455450490174
+  F3 trial3.residualForce:                                   9.293938722651708
+  F3 trial3.residualShare:                                   0.03463875530918286
+  F3 trial4.residual:                                        0.00029202326408785676
+  F3 trial4.residualForce:                                   4.6114465479391855
+  F3 trial4.residualShare:                                   0.0171869831900362
+  F3 trial5.residual:                                        4.5212555754808866e-06
+  F3 trial5.residualForce:                                   0.07139680628194553
+  F3 trial5.residualShare:                                   0.0002660977844226444
+  F3 trial6.residual:                                        0.00030106543092770616
+  F3 trial6.residualForce:                                   4.754234723359924
+  F3 trial6.residualShare:                                   0.01771915849450523
+  F3 trial7.residual:                                        0.0008940624184965208
+  F3 trial7.residualForce:                                   14.118467808706972
+  F3 trial7.residualShare:                                   0.052619902751719815
+  F3 trial8.residual:                                        2.9348267966513157e-18
+  F4 greatestWeightMoment:                                   0.16662435234284698
+  F4 weightMoment:                                           -0.14132895553159203
+  F4 restRotorAngle:                                         4.154149717531713
+  F4 turnToRestClockwise:                                    2.1290355896478736
+  F4 unbalanceWorldAngleAtRest:                              4.71238898038469
+  F5 greatestWeightMoment:                                   2.878081920538062e-17
+  F5 weightMoment:                                           2.3214937671803358e-17
+  F6 phi0.forceOnBearingsX:                                  227.577960916882
+  F6 phi0.forceOnBearingsY:                                  142.12230337568673
+  F6 phi0.weightMoment:                                      -0.14132895553159203
+  F6 phi90.forceOnBearingsX:                                 -142.1223033756867
+  F6 phi90.forceOnBearingsY:                                 227.577960916882
+  F6 phi90.weightMoment:                                     0.08825984999999996
+  F6 directEvaluationDifferenceAt2Pi:                        2.842170943040401e-14
+  F7 arrowLengthsUnits:                                      60.0; 36.0; 36.0
+  F7 headsUnits:                                             60.0 0.0; 60.0 36.0; 28.82308546376021 18.0
+  F7 closingSideUnits:                                       33.98191071218958
+  F7 graphicalTolerance:                                     0.00207477388390237
+  F7 worstDrawingError:                                      0.0017254366696515602
+  F8 unbalance:                                              3.469446951953614e-17
+  F10 unbalanceX:                                            0.014411542731880106
+  F10 unbalanceY:                                            0.008999999999999998
+  F10 changeFromF1:                                          0.0
+  F11 largestChangeOverS:                                    5.256737805990324e-17
+  F12 correctionMassFromForce600:                            0.10619347097559244
+  F12 correctionMassFromForce2400:                           0.10619347097559244
+  F13 correctionMass0:                                       0.21238694195118488
+  F13 correctionMassRadius0:                                 0.01699095535609479
+  F13 correctionMass1:                                       0.10619347097559244
+  F13 correctionMassRadius1:                                 0.01699095535609479
+  F13 correctionMass2:                                       0.05309673548779622
+  F13 correctionMassRadius2:                                 0.01699095535609479
+  F14 case0.radiusNeeded:                                    3.3406586176980135
+  F14 case1.correctionRadius:                                1.3362634470792054
+  F15 unbalance:                                             200.01439601644475
+  F24 unbalanceX:                                            -0.006384051250661198
+  F24 unbalanceY:                                            0.06177191991592245
+  F24 unbalance:                                             0.062100935584499896
+  F24 unbalanceAngle:                                        1.6737794709414688
+  F24 rotatingForce:                                         137.90512511022303
+  F24 correctionMass:                                        0.4140062372299993
+  F24 correctionAngle:                                       4.815372124531262
+  F25 unbalanceX:                                            0.06088141889066319
+  F25 unbalanceY:                                            0.1553373530311499
+  F25 unbalance:                                             0.166841962386159
+  F25 unbalanceAngle:                                        1.1972658667738871
+  F25 correctionMass:                                        1.3903496865513252
+  F25 correctionAngle:                                       4.33885852036368
+  F25 graphicalTolerance:                                    0.011421049059653977
+  F25 worstDrawingError:                                     0.00922339443745574
+  F26 remove.correctionMass:                                 0.026666666666666665
+  F26 remove.correctionAngle:                                1.3089969389957472
+  F26 add.correctionMass:                                    0.02
+  F26 add.correctionAngle:                                   4.4505895925855405
+  F26 rotatingForce:                                         236.8705056261446
+  F26 greatestWeightMoment:                                  0.023535959999999998
+  F27 force1800:                                             180.0
+  F27 force600:                                              20.0
+  F27 speedForTargetForceRadPerS:                            157.07963267948966
+  F27 unbalance:                                             0.00506605918211689
+  F28 unbalanceX:                                            -0.00844822635715433
+  F28 unbalanceY:                                            -0.019723050054003363
+  F28 unbalance:                                             0.021456263235112474
+  F28 unbalanceAngle:                                        4.307690367274693
+  F28 rotatingForce:                                         190.58834705057802
+  F28 correctionMass:                                        0.11920146241729153
+  F28 correctionAngle:                                       1.1660977136849002
+  F29 unbalanceX:                                            0.11500436178107502
+  F29 unbalanceY:                                            0.03151489984322961
+  F29 unbalance:                                             0.11924425412069624
+  F29 unbalanceAngle:                                        0.2674662452453895
+  F29 correctionMass:                                        1.1924425412069624
+  F29 correctionAngle:                                       3.4090588988351826
+  F29 graphicalTolerance:                                    0.009581106353017406
+  F29 worstDrawingError:                                     0.007549790173756412
+  F30 unbalance:                                             0.33406586176980135
+  F30 unbalanceAngle:                                        1.5891523810158323
+  F30 givenMass.correctionRadius:                            0.13362634470792054
+  F30 givenMass.correctionAngle:                             4.730745034605626
+  F30 givenRadius.correctionMass:                            3.3406586176980135
+  F30 greatestWeightMoment:                                  3.276066983324822
+  F31 force3000:                                             83.89163740925954
+  F31 force3600:                                             120.8039578693337
+  F31 ratio:                                                 1.4399999999999995
+  F31 speedLimitRadPerS:                                     242.535625036333
+  F31 speedLimitRevPerMin:                                   2316.0446160248907
+  F31 remove.correctionMass:                                 0.008499999999999999
+  F31 remove.correctionAngle:                                2.2689280275926285
+  F32 unbalanceX:                                            0.02577792210553939
+  F32 unbalanceY:                                            0.0030112480277316687
+  F32 unbalance:                                             0.02595320563560067
+  F32 unbalanceAngle:                                        0.11628796802428736
+  F33 unbalanceX:                                            -0.042337795548142015
+  F33 unbalanceY:                                            0.0664278581349163
+  F33 unbalance:                                             0.07877276984002048
+  F33 unbalanceAngle:                                        2.138227291287209
+  F33 graphicalTolerance:                                    0.0075193192460005125
+  F33 worstDrawingError:                                     0.0058998393476062585
+  F34 unbalanceX:                                            -0.1091046066673344
+  F34 unbalanceY:                                            0.14371085129834696
+  F34 unbalance:                                             0.18043454208363027
+  F34 unbalanceAngle:                                        2.2201565166226094
+  F34 correctionMass:                                        1.288818157740216
+  F34 correctionAngle:                                       5.361749170212402
+  F35 unbalance:                                             0.08485281374238571
+  F35 unbalanceAngle:                                        0.7853981633974483
+  F35 option_a.residualShare:                                0.0005560953789647011
+  F35 option_b.residualShare:                                2.0005560953789643
+  F35 option_c.residualShare:                                0.23743686707645817
+  F35 option_d.residualShare:                                0.7655798456072364
+  F35 option_e.residualShare:                                0.0005560953789647011
+  F36 force2250:                                             216.0
+  F36 force750:                                              24.0
+  F37 speedLimitRadPerS:                                     105.40925533894598
+  F37 speedLimitRevPerMin:                                   1006.5842420897409
+  F38 discA.unbalance:                                       3.673940397442059e-18
+  F38 discB.unbalance:                                       0.009999999999999995
+  F38 discB.unbalanceAngle:                                  2.449293598294708e-16
+  F38 discB.restRotorAngle:                                  4.71238898038469
+  F38 discB.weightMoment:                                    -0.09806649999999995
+  F39 weightMoment:                                          -0.1176798
+  F39 sizeOfMoment:                                          0.1176798
