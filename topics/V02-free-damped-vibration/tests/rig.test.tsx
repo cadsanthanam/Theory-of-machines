@@ -1,0 +1,148 @@
+// @vitest-environment jsdom
+// The labels of the rig on a phone and on a wide stage, the steps of the three activities, and each section of the lesson drawing itself.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import Lab from '../Lab';
+import { RIG_H, RIG_W, Rig } from '../Rig';
+import type { RigProps } from '../Rig';
+import { TryDamping } from '../TryDamping';
+
+afterEach(cleanup);
+interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
+/** Text boxes in screen pixels for a stage of `px` pixels. A letter of the 14 px label is at most 8 px wide on average. */
+function boxes(px: number, props: Omit<RigProps, 'u'>): Box[] {
+  const u = RIG_W / px, { container } = render(<svg><Rig {...props} u={u} /></svg>);
+  const all = [...container.querySelectorAll('text')].map((t): Box => {
+    const size = Number(t.getAttribute('font-size') ?? t.style.fontSize.replace('px', '')) / u, w = (t.textContent!.length * 7.8 * size) / 14, x = Number(t.getAttribute('x')) / u, y = Number(t.getAttribute('y')) / u;
+    const middle = (t.getAttribute('text-anchor') ?? t.style.textAnchor) === 'middle', left = middle ? x - w / 2 : x;
+    return { name: t.textContent!, x0: left, x1: left + w, y0: y - 0.75 * size, y1: y + 0.22 * size };
+  });
+  cleanup();
+  return all;
+}
+const CASES: Omit<RigProps, 'u'>[] = [
+  ...[-20, -10, 0, 10, 20].map((xMm) => ({ xMm, mass: '2.50 kg', spring: '1000 N/m' })),
+  { xMm: 10, mass: '4 kg', spring: '2500 N/m' },
+  { xMm: 0, mass: '2.50 kg', spring: '1000 N/m', arrows: [{ way: 1, label: 'v' }, { way: -1, label: 'damper force' }] },
+  { xMm: 0, mass: '2.50 kg', spring: '1000 N/m', arrows: [{ way: -1, label: 'v' }, { way: 1, label: 'damper force' }] },
+];
+describe('labels of the rig', () => {
+  for (const px of [270, 296, 560]) it(`stay inside the stage and apart at ${px} px`, () => {
+    for (const c of CASES) {
+      const all = boxes(px, c), height = (RIG_H * px) / RIG_W;
+      expect(all).toHaveLength(5 + (c.arrows?.length ?? 0));
+      for (const b of all) { expect(b.x0, b.name).toBeGreaterThanOrEqual(0); expect(b.x1, b.name).toBeLessThanOrEqual(px); expect(b.y0, b.name).toBeGreaterThanOrEqual(0); expect(b.y1, b.name).toBeLessThanOrEqual(height); }
+      all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${a.name} on ${b.name} at ${c.xMm} mm, ${px} px`).toBe(false)));
+      expect(all[0]!.x1 - all[0]!.x0, 'the mass label fits its block').toBeLessThanOrEqual((80 * px) / RIG_W);
+    }
+  });
+});
+
+const says = () => screen.getByTestId('v02-says').textContent;
+const goTo = (t: number) => fireEvent.change(screen.getByTestId('v02-time').querySelector('input[type=text]')!, { target: { value: String(t) } });
+const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
+const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const open = () => render(createElement(MemoryRouter, null, createElement(TryDamping)));
+const series = () => screen.getByTestId('v02-trace').querySelectorAll('[data-series]').length;
+
+describe('the three activities', () => {
+  it('starts held 20 mm to the right with the light damper and an empty time axis', () => {
+    open();
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('20.000');
+    expect(screen.getByTestId('v02-rig').getAttribute('aria-label')).toBe('Block 20.0 mm right of rest, held still, at 0 s; light damper.');
+    expect(screen.getByTestId('v02-trace').querySelector('[data-cursor]')).toBeNull();
+    expect(says()).toBe('');
+    expect(screen.getByTestId('v02-rate-badge').textContent).toBe('Slowed 4 times');
+  });
+  it('speaks once the fourth top has been seen', () => {
+    open();
+    goTo(0.8);
+    expect(says()).toBe('');
+    goTo(1);
+    expect(says()).toBe('Each top is 0.532 of the one before: just over half.');
+    fireEvent.click(screen.getByTestId('v02-reset'));
+    expect(says()).toBe('');
+  });
+  it('takes the pull from the slider and the choices, names the limit and the zero pull', () => {
+    open();
+    const slider = screen.getByLabelText(/Pull of the block/) as HTMLInputElement;
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    expect(says()).toBe('The pull stops at 20 mm on this rig.');
+    pick('Pull to the right', '10 mm');
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('10.000');
+    expect(says()).toBe('');
+    fireEvent.change(slider, { target: { value: '0' } });
+    expect(says()).toBe('The mass was not pulled or pushed, so it stays at rest.');
+  });
+  it('stops at the end of the axis; Undo returns the case before', () => {
+    open();
+    goTo(1.571);
+    expect(screen.getByTestId('v02-end').textContent).toBe('The trace has reached the end of the time axis. Press Reset this to start again.');
+    expect(screen.getByTestId('v02-play').getAttribute('aria-disabled')).toBe('true');
+    pick('Pull to the right', '10 mm');
+    expect(screen.queryByTestId('v02-end')).toBeNull();
+    fireEvent.click(screen.getByTestId('v02-undo'));
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('20.000');
+  });
+  it('keeps the earlier damper dashed and compares the three once all are played', () => {
+    open();
+    step('2. Try three dampers');
+    expect(series()).toBe(1);
+    goTo(1.5);
+    expect(says()).toContain('With the light damper');
+    pick('Damper', 'Critical, 100 N·s/m');
+    expect(series()).toBe(2);
+    goTo(0.3);
+    expect(says()).toBe('With the critical damper the mass comes back without swinging past the centre, and stays within 1 mm of rest after 0.237 s.');
+    expect(screen.queryByTestId('v02-compare')).toBeNull();
+    pick('Damper', 'Heavy, 200 N·s/m');
+    goTo(0.5);
+    expect(says()).toBe('');
+    goTo(0.6);
+    expect(says()).toContain('creeps back');
+    expect(screen.getByTestId('v02-compare').textContent).toBe('The critical damper brought the mass back soonest of the three: 0.237 s, against 1.45 s and 0.573 s.');
+    expect(screen.getByTestId('v02-trace').textContent).toContain('within 1 mm');
+  });
+  it('draws the whole trace and measures the damping from two marked tops', () => {
+    open();
+    step('3. Measure the damping');
+    expect(series()).toBe(1);
+    expect(screen.getByTestId('v02-trace').querySelectorAll('[data-dot]')).toHaveLength(4);
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toBe('Mark two tops.');
+    pick('First top', 'Top 1 (20.0 mm, 0 s)');
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toBe('Mark a second top.');
+    pick('Second top', 'Top 1 (20.0 mm, 0 s)');
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toBe('Choose two different tops.');
+    pick('Second top', 'Top 3 (2.61 mm, 0.637 s)');
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toBe('Tops 1 and 3 are 2 cycles apart: δ = ln(20.0/2.61)/2 = 1.02, so the damping ratio is 0.160, the model’s value.');
+  });
+  it('draws the curve through the tops only when asked', () => {
+    open();
+    goTo(1);
+    expect(series()).toBe(1);
+    fireEvent.click(screen.getByTestId('v02-through'));
+    expect(series()).toBe(2);
+    expect(screen.getByTestId('v02-trace').textContent).toContain('Curve through the tops');
+  });
+  it('keeps a guess without marking it', () => {
+    open();
+    pick('My guess: how does each top compare with the one before?', 'No pattern');
+    expect((screen.getByRole('radio', { name: 'No pattern' }) as HTMLInputElement).checked).toBe(true);
+    expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
