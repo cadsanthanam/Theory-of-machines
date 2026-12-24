@@ -1,6 +1,6 @@
 {
  "topic": "D05",
- "ssot": "topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.3",
+ "ssot": "topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.4",
  "generator": "topics/D05-four-stroke-idealized-torque/reference/make_fixtures.py",
  "referenceOutput": "topics/D05-four-stroke-idealized-torque/reference/d05_reference_output.txt (498 lines)",
  "units": "SI; angles in radians; rev/min only where a key says so; g is not used",

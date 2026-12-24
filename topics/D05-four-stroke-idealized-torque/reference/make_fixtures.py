@@ -389,7 +389,7 @@ FX.append(fx("D05-F20", "The preset curve handed to D04", "d05-four-stroke-torqu
               "twoCylinders360ApartWorkPerCycleJ": q(take(391, "per cycle"), "J")},
              "d05:L386 to L391"))
 
-doc = {"topic": "D05", "ssot": "topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.3",
+doc = {"topic": "D05", "ssot": "topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.4",
        "generator": "topics/D05-four-stroke-idealized-torque/reference/make_fixtures.py",
        "referenceOutput": "topics/D05-four-stroke-idealized-torque/reference/d05_reference_output.txt "
                           f"({len(LINES)} lines)",

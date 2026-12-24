@@ -1,7 +1,7 @@
 # D05 Four-stroke idealised torque: lesson manuscript
 
-<!-- manuscript: D05 | SSOT: topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.3 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
-<!-- Reader's note (not learner text). Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/d05_reference.py or the chapter reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). The flywheel parts wait on D03's sizing helper being built; the crank shape of the torque curve waits on D01 and D02 (SSOT 2.3). -->
+<!-- manuscript: D05 | SSOT: topics/D05-four-stroke-idealized-torque/SSOT.md revision 0.4 | Phase B draft, 24 December 2026 | not reviewed, not approved -->
+<!-- Reader's note (not learner text). In answer tables the first column is the internal field key and is never rendered. Each block starts with a marker `<!-- block: ID | kind: ... -->` that carries the SSOT's stable ID; only the text between markers is for the learner. Kinds follow the app's lesson data: overview, concept (title, gist, body, equations, check), activity (start, instruction, guess, observation, more), worked, practice and item (prompt, given, answer fields with tolerance, steps or hints, slips with feedback, explanation), recap, figure brief. Every answer number is computed by reference/d05_reference.py or the chapter reference script; none is copied from a source. Teaching statements are recalled and need faculty review (SSOT 1.4). The flywheel parts wait on D03's sizing helper being built; the crank shape of the torque curve waits on D01 and D02 (SSOT 2.3). -->
 
 ## Overview
 
@@ -30,13 +30,16 @@ In *Turning moment and energy* you met work from a torque curve, mean torque and
 
 **Time.** About 40 minutes.
 
-**What this lesson leaves out.** The work of each stroke is a given number. It is not worked out from burning fuel. The torque shape is a simple idealisation, not a measurement. Friction is not added separately. Draft content, faculty review pending.
+**What this lesson leaves out.** The work of each stroke is a given number. It is not worked out from burning fuel. The torque shape is a simple idealisation, not a measurement. Friction is not added separately.
+
+Results are shown to four figures. Each step is worked with the unrounded values, so the last figure can differ by one if you work from the rounded ones.
 
 **Symbols.**
 
 | Symbol | Meaning | Unit |
 |---|---|---|
 | θ | Crank angle from the start of suction | degrees or rad |
+| Θ | Crank angle of one whole cycle, two turns | degrees or rad |
 | W_k | Work done on the crank in stroke k | J |
 | W_net | Net work done on the crank in one cycle | J |
 | T, T_m | Torque on the crank, and its mean over the cycle | N·m |
@@ -62,7 +65,7 @@ The piston makes four strokes for each cycle of the gas inside the cylinder.
 3. **Expansion**, the working stroke: the burning gas drives the piston toward the shaft.
 4. **Exhaust:** the piston moves away from the shaft and pushes the burnt gas out.
 
-Each stroke takes half a turn. So one cycle takes two turns.
+Each stroke takes half a turn. So one cycle takes two turns. We write Θ for the crank angle of one whole cycle.
 
 In this lesson the cycle starts with suction, with the piston farthest from the shaft. For an upright engine that place is called top dead centre.
 
@@ -116,12 +119,12 @@ For an engine with stroke works −30, −220, +1050 and −50 J the peaks are:
 
 | Stroke | Work | Peak torque |
 |---|---|---|
-| Suction | −30 J | −19.099 N·m |
-| Compression | −220 J | −140.056 N·m |
-| Expansion | +1050 J | +668.451 N·m |
-| Exhaust | −50 J | −31.831 N·m |
+| Suction | −30 J | −19.10 N·m |
+| Compression | −220 J | −140.1 N·m |
+| Expansion | +1050 J | +668.5 N·m |
+| Exhaust | −50 J | −31.83 N·m |
 
-A real engine does not give exact triangles. If the same works come from a steady gas load in each stroke, acting through a real crank and rod, the expansion peak is 546.128 N·m, at 435.136°. The work of each stroke is the same. The swing of stored energy is nearly the same: 869.890 J against 870.871 J for the triangles.
+A real engine does not give exact triangles. If the same works come from a steady gas load in each stroke, acting through a crank of 40 mm and a rod of 140 mm, the expansion peak is 546.1 N·m, at 435.1°. The work of each stroke is the same. The swing of stored energy is nearly the same: 869.9 J against 870.9 J for the triangles.
 
 **Equations.** ½ × π × T_peak = W_k, so T_peak = 2 W_k / π.
 
@@ -142,9 +145,9 @@ W_net = −30 − 220 + 1050 − 50 = 750 J.
 
 The **mean torque** is the steady torque that would do the same work in one cycle. The cycle is two turns, so divide by 4π.
 
-T_m = 750 / 4π = 59.683 N·m.
+T_m = 750 / 4π = 59.68 N·m.
 
-The peak is 668.451 N·m. The mean is less than a tenth of the peak, 0.0893 of it. The reason is not only the shape of the pulse. Only one stroke in four drives, and the other three take work back.
+The peak is 668.5 N·m. The mean is less than a tenth of the peak, 0.0893 of it. The reason is not only the shape of the pulse. Only one stroke in four drives, and the other three take work back.
 
 **Equations.** W_net = W_1 + W_2 + W_3 + W_4. T_m = W_net / 4π.
 
@@ -169,7 +172,7 @@ The same answer comes from the mean torque: P = T_m × ω.
 
 A common mistake is to multiply the work by the turns per second, 25. That gives 18750 W, twice the true power.
 
-An engine that gave one working pulse of 1050 J in **every** turn would be a different machine. Its mean torque would be 167.113 N·m and its power 26250 W at 1500 rev/min. With one pulse in every two turns the figures are 83.556 N·m and 13125 W.
+An engine that gave one working pulse of 1050 J in **every** turn would be a different machine. Its mean torque would be 167.1 N·m and its power 26250 W at 1500 rev/min. With one pulse in every two turns the figures are 83.56 N·m and 13125 W.
 
 **Equations.** P = W_net × N / 120 = T_m × ω.
 
@@ -186,18 +189,18 @@ An engine that gave one working pulse of 1050 J in **every** turn would be a dif
 
 Think of a steady load that takes exactly the mean torque. When the engine's torque is above the mean, the extra energy goes into the flywheel and the shaft speeds up. When it is below, the flywheel gives energy back and the shaft slows.
 
-For our engine the stored energy is lowest, −629.185 J, at 368.036°. It is highest, +241.685 J, at 531.964°. The **fluctuation of energy** is the difference, ΔE = 870.871 J.
+For our engine the stored energy is lowest, −629.2 J, at 368.0°. It is highest, +241.7 J, at 532.0°. The **fluctuation of energy** is the difference, ΔE = 870.9 J.
 
 Both points are inside the working stroke. The energy is lowest just after that stroke starts, where the rising torque reaches the mean. It is highest where the falling torque drops back to the mean.
 
-A flywheel keeps the speed inside a band. For 4 % in total at 1500 rev/min, from 1470 to 1530 rev/min, it needs I = 0.882376 kg·m².
+A flywheel keeps the speed inside a band. For 4 % in total at 1500 rev/min, from 1470 to 1530 rev/min, it needs I = 0.8824 kg·m².
 
 **Equations.** ΔE = E_highest − E_lowest. I = ΔE / (ω² C_s), with ω the middle speed and C_s the total spread as a fraction.
 
 **Check yourself.** The same cycle now runs at twice the speed, with the same 4 % band. What flywheel does it need?
 - The same as before. *Reply:* The energy swing is the same, but a fast wheel stores it with a smaller inertia.
 - Half as much. *Reply:* The speed is squared in the formula.
-- A quarter as much. *Reply:* Right: 0.220594 kg·m² instead of 0.882376 kg·m².
+- A quarter as much. *Reply:* Right: 0.2206 kg·m² instead of 0.8824 kg·m².
 
 <!-- block: D05-C7 | kind: concept | objective: LO3, LO4 | figure: D05-FIG5 | corrects: M-f -->
 
@@ -207,7 +210,7 @@ A flywheel keeps the speed inside a band. For 4 % in total at 1500 rev/min, from
 
 **No net work.** Suppose the expansion stroke gives only 300 J, and the other three take 30, 220 and 50 J. The net work is zero. The mean torque is zero and the power is zero. The stored energy still swings, by 300 J: it is lowest, −250 J, at 360° and highest, +50 J, at 540°. A cycle with no net work still needs a flywheel to turn smoothly.
 
-**Motored.** Suppose expansion gives only 280 J. The net work is −20 J, the mean torque −1.592 N·m and the power −250 W. Something outside must drive the engine with 250 W. This happens in a motoring test, when an electric machine turns an engine to measure its losses.
+**Motored.** Suppose expansion gives only 280 J. The net work is −20 J and the mean torque −1.592 N·m. At 1500 rev/min the power is −250 W. Something outside must drive the engine with 250 W. This happens in a motoring test, when an electric machine turns an engine to measure its losses.
 
 Keep the sign. A negative power is power that must be supplied to the engine.
 
@@ -231,11 +234,11 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 **What to look for.** Which side of zero each stroke lies on, and the height of the mean line.
 
-**What you will read.** "Only the expansion stroke drives the crank: +1050 J. Suction, compression and exhaust take back 30, 220 and 50 J. That leaves 750 J per cycle, so the mean torque is 750 ÷ 4π = 59.683 N·m, less than a tenth of the 668.451 N·m peak."
+**What you will read.** "Only the expansion stroke drives the crank: +1050 J. Suction, compression and exhaust take back 30, 220 and 50 J. That leaves 750 J per cycle, so the mean torque is 750 ÷ 4π = 59.68 N·m, less than a tenth of the 668.5 N·m peak."
 
 **More.**
 - The bar for each stroke and for the net work.
-- The peak of each stroke: −19.099, −140.056, +668.451 and −31.831 N·m.
+- The peak of each stroke: −19.10, −140.1, +668.5 and −31.83 N·m.
 
 <!-- block: D05-A002 | kind: activity | objective: LO3 | fixtures: D05-F1, D05-F1b -->
 
@@ -253,7 +256,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 **More.**
 - At 600 rev/min the power is 3750 W.
-- At 3000 rev/min the flywheel for the same 4 % needs only a quarter of the inertia: 0.220594 kg·m².
+- At 3000 rev/min the flywheel for the same 4 % needs only a quarter of the inertia: 0.2206 kg·m².
 - The speed slider changes only how often the cycle happens. In a real engine the torque curve also changes with speed.
 - One pulse of 1050 J in every turn, instead of one in two turns, would double the power.
 
@@ -269,11 +272,11 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 **What to look for.** Where the energy is lowest and highest, and how the swing changes.
 
-**What you will read.** "The energy is lowest at 368.036°, just after the working stroke starts, and highest at 531.964°, just before it ends: a swing of 870.871 J, 1.161 times the work per cycle. With compression at −320 J the work falls to 650 J (8125 W) and the swing grows to 893.787 J. With expansion at +1250 J the work is 950 J (11875 W) and the swing 1023.781 J. To keep the preset within 4 % in total at 1500 rev/min the flywheel needs 0.882376 kg·m²."
+**What you will read.** "The energy is lowest at 368.0°, just after the working stroke starts, and highest at 532.0°, just before it ends: a swing of 870.9 J, 1.161 times the work per cycle. With compression at −320 J the work falls to 650 J (8125 W) and the swing grows to 893.8 J. With expansion at +1250 J the work is 950 J (11875 W) and the swing 1024 J. To keep the preset within 4 % in total at 1500 rev/min the flywheel needs 0.8824 kg·m²."
 
 **More.**
-- With expansion at 2000 J the work is 1700 J, the power 21250 W and the swing 1597.578 J.
-- With compression at −500 J the work is 470 J, the power 5875 W and the swing 935.787 J.
+- With expansion at 2000 J the work is 1700 J, the power 21250 W and the swing 1598 J.
+- With compression at −500 J the work is 470 J, the power 5875 W and the swing 935.8 J.
 - Set expansion to 300 J: "This cycle gives back exactly the work it takes. It can keep turning only if nothing is connected to it." The coefficient of fluctuation of energy reads "Not defined: the work per cycle is zero."
 - Set expansion to 250 J: "This cycle takes in more work than it gives out. It cannot run by itself: something must drive it." The coefficient reads "Not defined: this cycle gives no work to compare with."
 - With all four works at zero: "Nothing happens in this cycle."
@@ -285,7 +288,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 ### Stroke works from steady gas loads
 
-**Problem.** A single-cylinder four-stroke engine has a stroke of 80 mm. Treat the gas load as steady in each stroke: 375 N away from the shaft in suction, and 2750 N, 13125 N and 625 N toward the shaft in compression, expansion and exhaust. Find the work done on the crank in each stroke, with its sign.
+**Problem.** A single-cylinder four-stroke engine has a stroke of 80 mm. Treat the gas load as steady in each stroke: 375 N away from the shaft in suction, and 2750 N, 13125 N and 625 N toward the shaft in compression, expansion and exhaust. Find the work done on the crank in each stroke, with its sign, and the net work per cycle.
 
 **Solution.**
 1. In suction and expansion the piston moves toward the shaft. In compression and exhaust it moves away.
@@ -295,7 +298,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 5. Expansion: (+13125 N) × (+0.080 m) = +1050 J.
 6. Exhaust: (+625 N) × (−0.080 m) = −50 J.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | W1 | Suction work | J | -30 | 0.5 % + 0.5 J |
 | W2 | Compression work | J | -220 | 0.5 % + 0.5 J |
@@ -307,16 +310,18 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 <!-- block: D05-P002 | kind: practice | objective: LO1 | method: M1 | fixture: D05-F9 -->
 
+### Stroke works, net work and mean torque
+
 **Problem.** An engine has a crank of 50 mm, a rod of 200 mm and so a stroke of 100 mm. Treat each gas load as steady: 300 N away from the shaft in suction, and 3000, 12000 and 500 N toward the shaft in compression, expansion and exhaust. Find the work of each stroke, the net work and the mean torque.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | W1 | Suction work | J | -30 | 0.5 % + 0.5 J |
 | W2 | Compression work | J | -300 | 0.5 % + 0.5 J |
 | W3 | Expansion work | J | 1200 | 0.5 % + 0.5 J |
 | W4 | Exhaust work | J | -50 | 0.5 % + 0.5 J |
 | Wnet | Net work per cycle | J | 820 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 65.254 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 65.25 | 0.5 % + 0.05 N·m |
 
 **Hints.** (1) The stroke is twice the crank radius. (2) Decide first which way the piston moves in each stroke. (3) A load against the piston's movement takes work from the crank.
 
@@ -326,7 +331,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 | Compression given a plus sign | The piston moves away from the shaft while the gas pushes toward it. The work on the crank is negative. |
 | Mean torque twice as large | A cycle is two turns. Divide the net work by 4π. |
 
-**Solution.** The works are −30, −300, +1200 and −50 J, so the net work is 820 J. The mean torque is 820 / 4π = 65.254 N·m.
+**Solution.** The works are −30, −300, +1200 and −50 J, so the net work is 820 J. The mean torque is 820 / 4π = 65.25 N·m.
 
 <!-- block: D05-P003 | kind: worked | objective: LO2 | method: M2 | fixture: D05-F1 | lab: D05-A001 -->
 
@@ -336,29 +341,31 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 **Solution.**
 1. Net work = −30 − 220 + 1050 − 50 = 750 J.
-2. The cycle is 720° = 4π rad = 12.566 rad.
-3. Mean torque = 750 / 12.566 = 59.683 N·m.
-4. A triangle of base π and area W has height 2W/π: −19.099, −140.056, +668.451 and −31.831 N·m.
+2. The cycle is 720° = 4π rad = 12.57 rad.
+3. Mean torque = 750 / 12.57 = 59.68 N·m.
+4. A triangle of base π and area W has height 2W/π: −19.10, −140.1, +668.5 and −31.83 N·m.
 5. The mean is 0.0893 of the expansion peak: one stroke in four drives, and the other three take back 300 J of its 1050 J.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | 750 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 59.683 | 0.5 % + 0.05 N·m |
-| T1 | Suction peak | N·m | -19.099 | 0.5 % + 0.05 N·m |
-| T2 | Compression peak | N·m | -140.056 | 0.5 % + 0.05 N·m |
-| T3 | Expansion peak | N·m | 668.451 | 0.5 % + 0.05 N·m |
-| T4 | Exhaust peak | N·m | -31.831 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 59.68 | 0.5 % + 0.05 N·m |
+| T1 | Suction peak | N·m | -19.10 | 0.5 % + 0.05 N·m |
+| T2 | Compression peak | N·m | -140.1 | 0.5 % + 0.05 N·m |
+| T3 | Expansion peak | N·m | 668.5 | 0.5 % + 0.05 N·m |
+| T4 | Exhaust peak | N·m | -31.83 | 0.5 % + 0.05 N·m |
 
 <!-- block: D05-P004 | kind: practice | objective: LO2 | method: M2 | fixture: D05-F10 -->
 
+### Mean and peak torque of another engine
+
 **Problem.** The stroke works of an engine are −40, −260, +1300 and −60 J, each drawn as a triangle. Find the net work, the mean torque and the peak torque of the expansion stroke.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | 940 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 74.803 | 0.5 % + 0.05 N·m |
-| T3 | Expansion peak | N·m | 827.606 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 74.80 | 0.5 % + 0.05 N·m |
+| T3 | Expansion peak | N·m | 827.6 | 0.5 % + 0.05 N·m |
 
 **Hints.** (1) Add the four works with their signs. (2) Divide by 4π, not 2π. (3) The height of a triangle is twice its area divided by its base.
 
@@ -367,7 +374,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 | Mean torque twice as large | This cycle is two turns. Divide the net work by 4π. |
 | Peak half as large | The area of a triangle is half of base times height, so height = 2 × area ÷ base. |
 
-**Solution.** Net work = 940 J, mean torque = 940 / 4π = 74.803 N·m, expansion peak = 2 × 1300 / π = 827.606 N·m.
+**Solution.** Net work = 940 J, mean torque = 940 / 4π = 74.80 N·m, expansion peak = 2 × 1300 / π = 827.6 N·m.
 
 <!-- block: D05-P005 | kind: worked | objective: LO3 | method: M3 | fixture: D05-F1, D05-F11 | lab: D05-A002 -->
 
@@ -378,27 +385,29 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 **Solution.**
 1. (a) A cycle takes two turns, so at 1500 rev/min there are 1500/120 = 12.5 cycles a second.
 2. Power = 750 J × 12.5 per second = 9375 W.
-3. Check: ω = 1500π/30 = 157.080 rad/s and T_m ω = 59.683 × 157.080 = 9375 W.
+3. Check: ω = 1500π/30 = 157.1 rad/s and T_m ω = 59.68 × 157.1 = 9375 W.
 4. (b) 1800/120 = 15 cycles a second, so the work per cycle is 15000 / 15 = 1000 J.
-5. Mean torque = 1000 / 4π = 79.577 N·m, the same as P / ω.
+5. Mean torque = 1000 / 4π = 79.58 N·m, the same as P / ω.
 
 Check: dividing by the turns per second, 30, would give 500 J, half the true work.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Pa | Power (a) | W | 9375 | 0.5 % + 1 W |
 | Wb | Work per cycle (b) | J | 1000 | 0.5 % + 0.5 J |
-| Tb | Mean torque (b) | N·m | 79.577 | 0.5 % + 0.05 N·m |
+| Tb | Mean torque (b) | N·m | 79.58 | 0.5 % + 0.05 N·m |
 
 <!-- block: D05-P006 | kind: practice | objective: LO3 | method: M3 | fixture: D05-F12 | lab: D05-A002 -->
 
+### Work per cycle from the power
+
 **Problem.** A four-stroke engine gives 22 kW at 2400 rev/min. Find the number of cycles per second, the net work per cycle and the mean torque.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | f | Cycles per second | 1/s | 20 | 0.01 |
 | Wnet | Net work per cycle | J | 1100 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 87.535 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 87.54 | 0.5 % + 0.05 N·m |
 
 **Hints.** (1) Count cycles, not turns. (2) Work per cycle = power ÷ cycles per second. (3) Check with P = T_m ω.
 
@@ -406,7 +415,7 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 |---|---|
 | 550 | That is the work per turn. A cycle is two turns. |
 
-**Solution.** 2400/120 = 20 cycles a second; 22000/20 = 1100 J; 1100 / 4π = 87.535 N·m.
+**Solution.** 2400/120 = 20 cycles a second; 22000/20 = 1100 J; 1100 / 4π = 87.54 N·m.
 
 <!-- block: D05-P007 | kind: worked | objective: LO3 | method: M3 | fixture: D05-F3 | lab: D05-A003 -->
 
@@ -420,7 +429,7 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 3. Power = −20 × 12.5 = −250 W. Check: T_m ω gives −250 W too.
 4. The power is negative, so the engine takes in 250 W. It cannot run by itself. An outside motor must drive it with 250 W, as in a motoring test.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | -20 | 0.5 % + 0.5 J |
 | Tm | Mean torque | N·m | -1.592 | 0.5 % + 0.05 N·m |
@@ -431,9 +440,11 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 
 <!-- block: D05-P012 | kind: practice | objective: LO3 | method: M3 | fixture: D05-F5m | lab: D05-A002 -->
 
+### An engine turned by a motor
+
 **Problem.** An engine is turned with no fuel. Its expansion stroke gives back only 180 J, while suction, compression and exhaust take 30, 220 and 50 J. Find the net work per cycle, the mean torque and the power at 1500 rev/min, and the power an outside motor must supply.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | -120 | 0.5 % + 0.5 J |
 | Tm | Mean torque | N·m | -9.549 | 0.5 % + 0.05 N·m |
@@ -456,45 +467,47 @@ Check: dividing by the turns per second, 30, would give 500 J, half the true wor
 **Problem.** For the engine with stroke works −30, −220, +1050 and −50 J as triangles, find the fluctuation of energy against a steady load equal to the mean torque. Then find the flywheel that keeps the speed within 4 % in total at 1500 rev/min.
 
 **Solution.**
-1. Only the expansion triangle rises above the mean line. The part above the line is a smaller triangle of the same shape. Its height is (1 − T_m / T_peak) = 1 − 0.0892857 of the whole.
-2. The area of a similar shape goes with the square of that: ΔE = 1050 × 0.829401 = 870.871 J.
-3. The energy is lowest where the torque first reaches the mean: 360° + 90° × 0.0892857 = 368.036°. It is highest where the torque falls back to the mean: 531.964°.
-4. ω = 1500π/30 = 157.080 rad/s, so ω² = 24674.011.
-5. I = 870.871 / (24674.011 × 0.04) = 0.882376 kg·m².
+1. Only the expansion triangle rises above the mean line. The part above the line is a smaller triangle of the same shape. Its height is (1 − T_m / T_peak) = 1 − 0.08929 of the whole.
+2. The area of a similar shape goes with the square of that: ΔE = 1050 × 0.8294 = 870.9 J.
+3. The energy is lowest where the torque first reaches the mean: 360° + 90° × 0.08929 = 368.0°. It is highest where the torque falls back to the mean: 532.0°.
+4. ω = 1500π/30 = 157.1 rad/s, so ω² = 24670.
+5. I = 870.9 / (24670 × 0.04) = 0.8824 kg·m².
 6. The speed stays between 1470 and 1530 rev/min.
 
 This short way works only when the mean torque is positive and lies below the expansion peak, and the other three strokes do no positive work. In other cases, add up the areas stroke by stroke.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| th_lo | Angle of lowest energy | ° | 368.036 | 0.1° |
-| th_hi | Angle of highest energy | ° | 531.964 | 0.1° |
-| dE | Fluctuation of energy | J | 870.871 | 0.5 % + 0.5 J |
-| I | Flywheel inertia | kg·m² | 0.882376 | 0.5 % + 0.0005 kg·m² |
+| th_lo | Angle of lowest energy | ° | 368.0 | 0.1° |
+| th_hi | Angle of highest energy | ° | 532.0 | 0.1° |
+| dE | Fluctuation of energy | J | 870.9 | 0.5 % + 0.5 J |
+| I | Flywheel inertia | kg·m² | 0.8824 | 0.5 % + 0.0005 kg·m² |
 | N1 | Lowest speed | rev/min | 1470 | 1 rev/min |
 | N2 | Highest speed | rev/min | 1530 | 1 rev/min |
 
 <!-- block: D05-P009 | kind: practice | objective: LO4 | method: M4 | fixture: D05-F10, D05-F13 -->
 
-**Problem.** The cycle of P004 (stroke works −40, −260, +1300 and −60 J) runs at 2000 rev/min. Find the angles of lowest and highest stored energy, the fluctuation of energy, and the flywheel for 3 % in total, with the lowest and highest speeds.
+### A flywheel for another engine
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Problem.** An engine's stroke works are −40, −260, +1300 and −60 J, each drawn as a triangle on its half turn. It runs at 2000 rev/min. Find the angles of lowest and highest stored energy, the fluctuation of energy, and the flywheel for 3 % in total, with the lowest and highest speeds.
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| th_lo | Angle of lowest energy | ° | 368.135 | 0.1° |
-| th_hi | Angle of highest energy | ° | 531.865 | 0.1° |
-| dE | Fluctuation of energy | J | 1075.620 | 0.5 % + 0.5 J |
-| I | Flywheel inertia | kg·m² | 0.817373 | 0.5 % + 0.0005 kg·m² |
+| th_lo | Angle of lowest energy | ° | 368.1 | 0.1° |
+| th_hi | Angle of highest energy | ° | 531.9 | 0.1° |
+| dE | Fluctuation of energy | J | 1076 | 0.5 % + 0.5 J |
+| I | Flywheel inertia | kg·m² | 0.8174 | 0.5 % + 0.0005 kg·m² |
 | N1 | Lowest speed | rev/min | 1970 | 1 rev/min |
 | N2 | Highest speed | rev/min | 2030 | 1 rev/min |
 
-**Hints.** (1) Divide the mean torque 74.803 by the expansion peak 827.606. (2) The angle of lowest energy is 360° plus 90° times that ratio. (3) Take (1 − that ratio), square it and multiply by 1300 J. (4) I = ΔE / (ω² C_s) with C_s = 0.03.
+**Hints.** (1) Divide the mean torque 74.80 by the expansion peak 827.6. (2) The angle of lowest energy is 360° plus 90° times that ratio. (3) Take (1 − that ratio), square it and multiply by 1300 J. (4) I = ΔE / (ω² C_s) with C_s = 0.03.
 
 | Slip | Feedback |
 |---|---|
 | ΔE larger than the right answer, because 1 − T_m/T_peak was not squared | The part above the mean line is a smaller triangle of the same shape, so its area goes with the square. |
 | Flywheel half the right size | "3 % in total" is the whole band from slowest to fastest, so C_s = 0.03. |
 
-**Solution.** The lowest energy is at 368.135° and the highest at 531.865°. ΔE = 1075.620 J, I = 0.817373 kg·m², and the speed stays between 1970 and 2030 rev/min.
+**Solution.** The lowest energy is at 368.1° and the highest at 531.9°. ΔE = 1076 J, I = 0.8174 kg·m², and the speed stays between 1970 and 2030 rev/min.
 
 <!-- block: D05-P010 | kind: worked | objective: LO4 | method: M5 | fixture: D05-F14 -->
 
@@ -505,17 +518,17 @@ This short way works only when the mean torque is positive and lies below the ex
 **Solution.**
 1. Keep a running total of the areas: 0, −120, +740, +430, +670, 0 mm². It returns to zero, so the diagram closes.
 2. The highest total is +740 (after the second area) and the lowest −120 (after the first). They are 860 mm² apart.
-3. One mm² = 50 N·m × 6° × π/180 = 5.235988 J. So ΔE = 860 × 5.235988 = 4502.949 J.
-4. Work per cycle = 300 × 4π = 3769.911 J. Power = 3769.911 × 1200/120 = 37699 W.
+3. One mm² = 50 N·m × 6° × π/180 = 5.236 J. So ΔE = 860 × 5.236 = 4503 J.
+4. Work per cycle = 300 × 4π = 3770 J. Power = 3770 × 1200/120 = 37700 W.
 5. The coefficient of fluctuation of energy is ΔE ÷ work per cycle = 1.194.
-6. With ω = 1200π/30, I = 4502.949 / (ω² × 0.03) = 9.505 kg·m². The speed stays between 1182 and 1218 rev/min.
+6. With ω = 1200π/30, I = 4503 / (ω² × 0.03) = 9.505 kg·m². The speed stays between 1182 and 1218 rev/min.
 
 Check: the angle scale must be in radians. Leaving it in degrees gives 258000, which is not an amount of work.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| dE | Fluctuation of energy | J | 4502.949 | 0.5 % + 0.5 J |
-| P | Power | W | 37699 | 0.5 % + 1 W |
+| dE | Fluctuation of energy | J | 4503 | 0.5 % + 0.5 J |
+| P | Power | W | 37700 | 0.5 % + 1 W |
 | CE | Coefficient of fluctuation of energy | — | 1.194 | 0.005 |
 | I | Flywheel inertia | kg·m² | 9.505 | 0.5 % + 0.0005 kg·m² |
 | N1 | Lowest speed | rev/min | 1182 | 1 rev/min |
@@ -523,17 +536,19 @@ Check: the angle scale must be in radians. Leaving it in degrees gives 258000, w
 
 <!-- block: D05-P011 | kind: practice | objective: LO4 | method: M5 | fixture: D05-F15 -->
 
+### Another diagram given as areas
+
 **Problem.** A four-stroke diagram has 1 mm = 40 N·m and 1 mm = 5°. The mean line is at 180 N·m, and the areas between curve and line, in order, are +90, −150, +720, −480 and −180 mm². The engine runs at 1500 rev/min. Find the fluctuation of energy, the power and the flywheel for 2 % in total.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| dE | Fluctuation of energy | J | 2513.274 | 0.5 % + 0.5 J |
-| P | Power | W | 28274 | 0.5 % + 1 W |
+| dE | Fluctuation of energy | J | 2513 | 0.5 % + 0.5 J |
+| P | Power | W | 28270 | 0.5 % + 1 W |
 | I | Flywheel inertia | kg·m² | 5.093 | 0.5 % + 0.0005 kg·m² |
 | N1 | Lowest speed | rev/min | 1485 | 1 rev/min |
 | N2 | Highest speed | rev/min | 1515 | 1 rev/min |
 
-**Hints.** (1) Start the running total at 0 and add the areas in order. (2) One mm² is 3.490659 J. (3) The work per cycle is the mean torque times 4π.
+**Hints.** (1) Start the running total at 0 and add the areas in order. (2) One mm² is 3.491 J. (3) The work per cycle is the mean torque times 4π.
 
 | Slip | Feedback |
 |---|---|
@@ -541,7 +556,7 @@ Check: the angle scale must be in radians. Leaving it in degrees gives 258000, w
 | 144000 | The angle scale is still in degrees. Change it to radians before finding the energy of 1 mm². |
 | Power twice as large | A cycle takes two turns, so there are 1500/120 cycles a second. |
 
-**Solution.** The running totals are 0, +90, −60, +660, +180 and 0 mm², so ΔE = 720 mm² = 2513.274 J. The power is 28274 W, and I = 5.093 kg·m² with speeds from 1485 to 1515 rev/min.
+**Solution.** The running totals are 0, +90, −60, +660, +180 and 0 mm², so ΔE = 720 mm² = 2513 J. The power is 28270 W, and I = 5.093 kg·m² with speeds from 1485 to 1515 rev/min.
 
 ## Assessment
 
@@ -549,7 +564,13 @@ Check: the angle scale must be in radians. Leaving it in degrees gives 258000, w
 
 **Question.** Put the four strokes of a four-stroke engine in order over the 720° cycle, starting at 0° with suction. For an engine at full load, mark each stroke + if the gas drives the crank in it, or − if the crank must work on the gas.
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Choices for the order.**
+- suction, compression, expansion, exhaust
+- suction, expansion, compression, exhaust
+- compression, suction, expansion, exhaust
+- suction, compression, exhaust, expansion
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | order | Order of the strokes | choice | suction, compression, expansion, exhaust | exact |
 | s1 | Suction sign | choice | − | exact |
@@ -571,7 +592,7 @@ Check: the angle scale must be in radians. Leaving it in degrees gives 258000, w
 
 **Question.** The stroke is 90 mm. The steady gas loads are 200 N away from the shaft in suction, and 2400, 9000 and 400 N toward the shaft in compression, expansion and exhaust. Give the work done on the crank in each stroke, with its sign.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | W1 | Suction work | J | -18 | 0.5 % + 0.5 J |
 | W2 | Compression work | J | -216 | 0.5 % + 0.5 J |
@@ -591,29 +612,29 @@ Check: the angle scale must be in radians. Leaving it in degrees gives 258000, w
 
 **Question.** The stroke works of an engine are −25, −180, +950 and −45 J. Find the net work per cycle and the mean torque.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | 700 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 55.704 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 55.70 | 0.5 % + 0.05 N·m |
 
 **Hints.** (1) Add the four works with their signs. (2) Ask how many radians one cycle covers.
 
 | Slip | Feedback |
 |---|---|
-| 111.408 | This cycle is two turns. Divide the work by 4π, not 2π. |
+| 111.4 | This cycle is two turns. Divide the work by 4π, not 2π. |
 
-**After a right answer.** 700 J and 700 / 4π = 55.704 N·m.
+**After a right answer.** 700 J and 700 / 4π = 55.70 N·m.
 
 <!-- block: D05-P104 | kind: item | objective: LO2 | fixture: D05-F17 -->
 
-**Question.** For the cycle of P103 the peak torque is about eleven times the mean torque. Pick the sentence that says why.
+**Question.** An engine's stroke works are −25, −180, +950 and −45 J, each drawn as a triangle on its half turn. The peak torque is about eleven times the mean torque. Pick the sentence that says why.
 
 A. Because the peak is a short spike.
 B. Because only one stroke in four drives the crank, and the other three take back part of its work.
 C. Because the flywheel absorbs most of the torque.
 D. Because the mean torque is measured over one turn only.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | why | The reason | choice | B | exact |
 
@@ -625,13 +646,18 @@ D. Because the mean torque is measured over one turn only.
 | C | The mean torque is found from the engine's work alone. The flywheel does not change it. |
 | D | The mean is taken over the whole cycle, two turns. |
 
-**After a right answer.** The peak is 10.857 times the mean, and the three other strokes take back 26.3 % of the expansion work.
+**After a right answer.** The peak is 10.86 times the mean, and the three other strokes take back 26.3 % of the expansion work.
 
 <!-- block: D05-P105 | kind: item | objective: LO3 | fixture: D05-F18 -->
 
 **Question.** A four-stroke engine does 780 J of net work per cycle at 1800 rev/min. One student writes 23400 W for the power, another 11700 W. Which is right, and what did the other student do?
 
-| Field | Quantity | Unit | Answer | Accepted |
+**Choices for what the other student did.**
+- counted one cycle in every turn
+- counted one cycle in every four turns
+- multiplied the work by the speed in rad/s
+
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | right | Correct power | choice | 11700 W | exact |
 | error | What the other student did | choice | counted one cycle in every turn | exact |
@@ -648,10 +674,10 @@ D. Because the mean torque is measured over one turn only.
 
 **Question.** A four-stroke engine gives 18 kW at 3000 rev/min. Find the net work per cycle and the mean torque.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | Wnet | Net work per cycle | J | 720 | 0.5 % + 0.5 J |
-| Tm | Mean torque | N·m | 57.296 | 0.5 % + 0.05 N·m |
+| Tm | Mean torque | N·m | 57.30 | 0.5 % + 0.05 N·m |
 
 **Hints.** (1) Count cycles per second, not turns. (2) Divide the power by that number.
 
@@ -659,15 +685,15 @@ D. Because the mean torque is measured over one turn only.
 |---|---|
 | 360 | That is the work per turn. A cycle is two turns. |
 
-**After a right answer.** 3000/120 = 25 cycles a second; 18000/25 = 720 J; 720 / 4π = 57.296 N·m.
+**After a right answer.** 3000/120 = 25 cycles a second; 18000/25 = 720 J; 720 / 4π = 57.30 N·m.
 
 <!-- block: D05-P107 | kind: item | objective: LO4 | fixture: D05-F17 -->
 
-**Question.** The plot shows the stored energy of the P103 cycle against a steady load equal to its mean torque. At what crank angle is the stored energy lowest?
+**Question.** An engine's stroke works are −25, −180, +950 and −45 J, drawn as triangles. The plot shows its stored energy against a steady load equal to its mean torque. At what crank angle is the stored energy lowest?
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| th | Angle of lowest energy | ° | 368.29 | 1° |
+| th | Angle of lowest energy | ° | 368.3 | 1° |
 
 **Hints.** (1) The energy falls while the torque is below the mean. (2) Find where the torque of the working stroke climbs up to the mean line.
 
@@ -675,24 +701,24 @@ D. Because the mean torque is measured over one turn only.
 |---|---|
 | 360 or 450 | The energy keeps falling until the rising working-stroke torque reaches the mean line, a little after 360°. |
 
-**After a right answer.** The energy is lowest at 368.29° and highest at 531.71°.
+**After a right answer.** The energy is lowest at 368.3° and highest at 531.7°.
 
 <!-- block: D05-P108 | kind: item | objective: LO4 | fixture: D05-F17 -->
 
-**Question.** The P103 cycle runs at 2400 rev/min. Find the fluctuation of energy and the flywheel inertia that keeps the speed within 2 % in total.
+**Question.** An engine's stroke works are −25, −180, +950 and −45 J, each drawn as a triangle on its half turn. It runs at 2400 rev/min. Find the fluctuation of energy and the flywheel inertia that keeps the speed within 2 % in total.
 
-| Field | Quantity | Unit | Answer | Accepted |
+| Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
-| dE | Fluctuation of energy | J | 783.059 | 0.5 % + 0.5 J |
-| I | Flywheel inertia | kg·m² | 0.619848 | 0.5 % + 0.0005 kg·m² |
+| dE | Fluctuation of energy | J | 783.1 | 0.5 % + 0.5 J |
+| I | Flywheel inertia | kg·m² | 0.6198 | 0.5 % + 0.0005 kg·m² |
 
 **Hints.** (1) Only the expansion triangle rises above the mean line. (2) The mean torque and the expansion peak give the height ratio. (3) Use I = ΔE / (ω² C_s) with the total spread C_s = 0.02.
 
 | Slip | Feedback |
 |---|---|
-| 0.309924 | "2 % in total" is the whole band from slowest to fastest, not 2 % each way. |
+| 0.3099 | "2 % in total" is the whole band from slowest to fastest, not 2 % each way. |
 
-**After a right answer.** ΔE = 783.059 J and I = 0.619848 kg·m², for speeds from 2376 to 2424 rev/min.
+**After a right answer.** ΔE = 783.1 J and I = 0.6198 kg·m², for speeds from 2376 to 2424 rev/min.
 
 ## Recap
 
@@ -721,7 +747,7 @@ A four-stroke cylinder drives the crank in one stroke out of four, and its cycle
 1. Why is the power the work per cycle times half the turns per second?
 2. Why does a cycle with no net work still need a flywheel to turn smoothly?
 
-**Next.** Several of these cylinders on one shaft.
+**Next.** Several of these cylinders on one shaft: Multi-cylinder torque (not yet available).
 
 ## Figure briefs
 
@@ -734,20 +760,20 @@ A four-stroke cylinder drives the crank in one stroke out of four, and its cycle
 <!-- block: D05-FIG2 | kind: figure-brief | used in: D05-C3 -->
 
 **Draw.** Torque against crank angle over 720°: four triangles, one in each stroke, three below zero and a tall one above zero from 360° to 540°. A faint second line for the same works as steady loads through a real crank. Stroke names under the axis.
-**Label.** Each peak in N·m (−19.099, −140.056, +668.451, −31.831), "triangle shape (idealised)" and "crank shape, 546.128 N·m at 435.136°".
-**Text alternative.** A curve with three small dips and one tall pulse. The triangle peaks are −19.099 N·m in suction, −140.056 N·m in compression, +668.451 N·m in expansion and −31.831 N·m in exhaust. The real-crank curve peaks lower, at 546.128 N·m, earlier in the expansion stroke.
+**Label.** Each peak in N·m (−19.10, −140.1, +668.5, −31.83), "triangle shape (idealised)" and "crank shape, 546.1 N·m at 435.1°".
+**Text alternative.** A curve with three small dips and one tall pulse, for the triangles and for a crank of 40 mm with a rod of 140 mm. The triangle peaks are −19.10 N·m in suction, −140.1 N·m in compression, +668.5 N·m in expansion and −31.83 N·m in exhaust. The real-crank curve peaks lower, at 546.1 N·m, earlier in the expansion stroke.
 
 <!-- block: D05-FIG3 | kind: figure-brief | used in: D05-C4, D05-C5 -->
 
 **Draw.** Four signed bars for the stroke works with a fifth bar for the net work, beside the torque curve with a dashed mean line. A small counter showing turns and cycles side by side.
-**Label.** The works −30, −220, +1050, −50 J and net +750 J; "mean 59.683 N·m"; "1500 turns a minute = 750 cycles a minute".
+**Label.** The works −30, −220, +1050, −50 J and net +750 J; "mean 59.68 N·m"; "1500 turns a minute = 750 cycles a minute".
 **Text alternative.** One tall positive bar and three short negative bars add up to 750 J. The mean torque line lies close to zero compared with the peak. Every two turns make one cycle.
 
 <!-- block: D05-FIG4 | kind: figure-brief | used in: D05-C6, D05-A003 -->
 
 **Draw.** The stored-energy curve below the torque plot, on the same 720° axis, with the zero line marked. Two markers for the lowest and highest points and a bracket between their heights.
-**Label.** "lowest −629.185 J at 368.036°", "highest +241.685 J at 531.964°", "ΔE = 870.871 J".
-**Text alternative.** The stored energy falls during suction, compression and the first few degrees of expansion, rises steeply through most of expansion, then falls again. The gap between its lowest and highest values is 870.871 J.
+**Label.** "lowest −629.2 J at 368.0°", "highest +241.7 J at 532.0°", "ΔE = 870.9 J".
+**Text alternative.** The stored energy falls during suction, compression and the first few degrees of expansion, rises steeply through most of expansion, then falls again. The gap between its lowest and highest values is 870.9 J.
 
 <!-- block: D05-FIG5 | kind: figure-brief | used in: D05-C7 -->
 
