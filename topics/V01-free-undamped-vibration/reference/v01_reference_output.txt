@@ -247,3 +247,23 @@ SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2.
     V01-P001 velocity terms at 0.05 s: -x0 wn sin=-0.239398796784973 m/s  v0 cos=-0.0318317407504663 m/s
     V01-P005 velocity terms at 0.10 s: -x0 wn sin=0.104732625218192 m/s  v0 cos=-0.48068616932816 m/s
     V01-P001 energy at the start: spring 0.144 J, motion 0.50625 J
+====================================================================================================
+11. STATIC HELPER TURNED ROUND (revision 0.3): stiffness and static deflection for a wanted natural frequency
+    route A: k = m wn^2, d_st = g/wn^2;  route check: the forward helper on (m, d_st) gives k = m g/d_st and sqrt(k/m)
+    V01 preset rig                         m=2.5 kg wn=20 rad/s -> k=1000 N/m d_st=0.024516625 m (forward: k=1000 N/m, wn=20 rad/s)
+    V04 preset machine                     m=100 kg wn=20 rad/s -> k=40000 N/m d_st=0.024516625 m (forward: k=40000 N/m, wn=20 rad/s)
+    V01-P002 machine                       m=120 kg wn=40.4282285868014 rad/s -> k=196133 N/m d_st=0.006 m (forward: k=196133 N/m, wn=40.4282285868014 rad/s)
+    V01-P007 motor, any mass, here 40 kg   m=40 kg wn=62.6311424133394 rad/s -> k=156906.4 N/m d_st=0.0025 m (forward: k=156906.4 N/m, wn=62.6311424133394 rad/s)
+====================================================================================================
+12. VALUES USED ONLY IN THE LESSON MANUSCRIPT (draft/content.md): steps, slips and quick checks
+    V01-P001 step 4 parts: 8 cos 1.5=0.565897613341623 mm  -15 sin 1.5=-14.9624247990608 mm
+    V01-P005 step 4 parts: -7 cos 2.5=5.60800530882854 mm  24 sin 2.5=14.363331458495 mm
+    V01-P103 parts: 5 cos 2.4=-3.68696857770623 mm  12 sin 2.4=8.10555816661381 mm
+    V01-P005 slips: X as a sum=31 mm; x0 sign lost x(0.1)=8.75532614966642 mm; push left out x(0.1)=5.60800530882854 mm; wn t read in degrees x(0.1)=-5.94647225430494 mm
+    V01-P006 slips: sqrt(J/kt)=0.00997355701003582; angular speed with theta0 in degrees=200.53026197048; kt with d^2 in place of d^4 changes kt by 2500
+    V01-P007 slips: d_st left in mm wn=1.98057062484527 rad/s; 60 wn=3757.86854480036 rev/min
+    V01-P102 slip: k with d_st in mm=147.09975 N/m
+    V01-P104 slip: half a period=0.0785398163397448 s
+    concept checks: C1 30 mm pull=30 N, 1.5 x 30=45 N; C2 1/3=0.333333333333333 s, 1/(3 x 2 pi)=0.0530516476972984 s, 2 pi=6.28318530717959; C6 d_st in mm makes wn smaller by sqrt(1000)=31.6227766016838; C5 1/sqrt 2=0.707106781186547
+    C7 doubling the diameter multiplies kt by 16
+    sums under the square roots: 8^2+15^2=289 (V01-P001); 7^2+24^2=625 (V01-P005); 5^2+12^2=169 (V01-P103)

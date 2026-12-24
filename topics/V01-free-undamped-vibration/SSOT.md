@@ -1,6 +1,6 @@
 # V01 — Free undamped vibration
 
-Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 1.0; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `a94e728`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
+Revision 0.3 | 24 December 2026 | Status: **draft (Phase B of `docs/PARALLEL_AUTHORING.md`: specification reconciled with the sibling specifications, lesson manuscript `draft/content.md` and fixture data `draft/fixtures.json` drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully"; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `eed47aa` (branch `integration/wave1-2026-12-22`; revision 0.2 was written at `a94e728`); no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN_V01-V05.md` (draft 1.0, non-normative) is the companion | Reviewer: pending
 
 Sole topic SSOT for V01. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (VN, VC, VS, VQ, VP, VE, VM) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_vibrations_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_vibrations_reference_output.txt`) or by the topic-local script `reference/v01_reference.py` (output cited as **v01:L*n***, line *n* of `reference/v01_reference_output.txt`). Neither shares code with the application. No lecture notes or textbook were opened; every teaching statement and formula is `[Memory]` (recalled, checked numerically, **needs faculty review**, FV-7). Sentences in quotation marks are draft `[New]` learner wording. Where this file and the chapter plan differ, this file is the topic authority and the difference is listed in 5.5.
 
@@ -13,11 +13,11 @@ Sole topic SSOT for V01. It replaces the starter (revision 0.1-authoring). Maste
 | Topic | V01 Free undamped vibration; family Dynamics and vibrations, V subgroup (master A3). Chapter number and name wait on VD-1; no display number is used here |
 | Prerequisite | M01 (as in the starter). It is a **learning** prerequisite: V01 uses the idea that one coordinate fixes the position of a body that slides on a guide (one degree of freedom, a prismatic pair). V01 imports **no** M01 model API |
 | Required prior skills (not edges) | Newton's second law; radians; sine and cosine of an angle that grows with time; kinetic and spring energy at school level |
-| Model ownership | V01 owns model `v01-free-undamped` (section 2.7). It consumes no other topic's model. Candidate consumers: V02, V03, V04 (2.7); no API is frozen |
+| Model ownership | V01 owns model `v01-free-undamped` and its three static helpers (section 2.7). It consumes no other topic's model. Candidate consumers: V02, V03, V04, V05 (2.7); no API is frozen |
 | Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (VD-11) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V01-C1 to V01-C7); Experiment activities V01-A001 to V01-A003; worked and practice problems V01-P001 to V01-P008; assessment items V01-P101 to V01-P108; figures V01-FIG1 to V01-FIG6; fixtures V01-F0 to V01-F33 |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (V01-C1 to V01-C7); Experiment activities V01-A001 to V01-A003; worked and practice problems V01-P001 to V01-P008; assessment items V01-P101 to V01-P108; figures V01-FIG1 to V01-FIG6; fixtures V01-F0 to V01-F34; content blocks of `draft/content.md` carry these IDs plus V01-OV1, V01-SCOPE, V01-SYM, V01-C3S and V01-RC1 (3.0) |
 
 ### 1.2 Objectives
 
@@ -98,6 +98,7 @@ Only the keys of the chosen variant are allowed; a key of the other variant is a
 |---|---|---|
 | Static deflection | m (as 2.2); δst, `staticDeflectionM`, 1 × 10⁻⁵ ≤ δst ≤ 1 m | k = m g/δst (N/m); ωn = √(g/δst) (rad/s), which needs no mass |
 | Solid round shaft | G, `shearModulusPa`, 1 × 10⁹ ≤ G ≤ 3 × 10¹¹; d, `diameterM`, 0.001 ≤ d ≤ 1; L, `lengthM`, 0.01 ≤ L ≤ 10 | Jp = π d⁴/32 (m⁴); kt = G Jp/L (N·m/rad) |
+| Static deflection for a wanted natural frequency (revision 0.3, for V04; finding 5.5-F19) | m (as 2.2); ωn, `naturalFrequencyRadPerS`, 0.1 ≤ ωn ≤ 1 × 10⁴ `[New]` | k = m ωn² (N/m); δst = g/ωn² (m). The same relation as the static-deflection helper, turned round; it checks its inputs only, and a consumer applies its own limits to k and δst (v01:L251 to L256) |
 
 The helpers are static models (master S2: no query). Out-of-range values are `invalid-input` with the sentences of 2.6.
 
@@ -172,19 +173,19 @@ V01 owns exactly these equations (master P2: one owner per shared equation):
 1. ωn = √(k/m), fn = ωn/2π, Tn = 2π/ωn for one mass on one spring, and ωn = √(kt/J) for one disc on one shaft.
 2. The undamped free response (2), its amplitude and phase (3), the first-peak time, velocity and acceleration.
 3. The energy statement E = ½ m v² + ½ k x² = ½ k X², the speed at a position ωn √(X² − x²), and the greatest speed and acceleration.
-4. The static-deflection relation δst = m g/k, equivalently ωn = √(g/δst), with g = 9.80665 m/s².
+4. The static-deflection relation δst = m g/k, equivalently ωn = √(g/δst), with g = 9.80665 m/s², in both directions: from (m, δst) to k and ωn, and from (m, ωn) to k = m ωn² and δst = g/ωn².
 5. The solid round shaft stiffness kt = G π d⁴/(32 L).
 
-Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, tSI)` for the swept model; `staticDeflection({ massKg, staticDeflectionM })` and `solidShaftStiffness({ shearModulusPa, diameterM, lengthM })` as static models. Snapshot: topicId `V01`, modelId `v01-free-undamped`, modelVersion `0.1.0`, schemaVersion 1, conventionId `V-x-eq-v1`, solverConfig `{}`.
+Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, tSI)` for the swept model; `staticDeflection({ massKg, staticDeflectionM })`, `staticDeflectionForFrequency({ massKg, naturalFrequencyRadPerS })` and `solidShaftStiffness({ shearModulusPa, diameterM, lengthM })` as static models. Snapshot: topicId `V01`, modelId `v01-free-undamped`, modelVersion `0.1.0`, schemaVersion 1, conventionId `V-x-eq-v1`, solverConfig `{}`.
 
 Candidate consumers (edges are the chapter plan's VM1 proposals; each needs approval at the start of the consumer's cycle, master Q3):
 
 | Consumer | May consume | Does not take from V01 |
 |---|---|---|
-| V02 | item 1 (ωn of the undamped system, VQ1); item 2 only as the ζ = 0 limit in its **tests** (a property check that its damped response equals V01's at c = 0), not as a runtime call | its own damping, regimes and decrement |
-| V03 | item 1 | its forced response |
-| V04 | item 1 and item 4 (δst = g/ωn², which the V04 plan uses for choosing mounts; see finding 5.5-F9) | transmissibility |
-| V05 | nothing required (VM1); item 1 only if its lesson compares with the single-mass guess √(k/m) | the two-mass model |
+| V02 | item 1 (ωn of the undamped system, VQ1); item 2 at run time when c = 0, V02's hand-back of the undamped case (V02 2.7, 5.5-F13, F14; adopted in revision 0.3, finding 5.5-F16); also a property check in V02's tests that its response tends to V01's as c → 0 | its own damping, regimes and decrement |
+| V03 | item 1; item 2 at c = 0 only through V02's hand-back, never called directly (V03 5.5-F14; finding 5.5-F17) | its forced response |
+| V04 | item 1, item 4 in both directions: δst = m g/k for a given mount, and k = m ωn², δst = g/ωn² for the mount chosen for a wanted ωn (`staticDeflectionForFrequency`; V04 2.6, 5.5-F7; finding 5.5-F18) | transmissibility, the mount design itself |
+| V05 | item 1 (the single-mass frequency √(k/m) for its guesses, its uncoupled states and the machine's own frequency in the absorber helper) and item 5 (kt of a solid round shaft for two rotors on a shaft given by its size) (V05 2.6, 5.5-F2; finding 5.5-F20) | the two-mass model |
 
 V01 does **not** own: damping, critical damping or ζ (V02); forcing, X0 = F0/k, MF, φ (V03); TR (V04); two masses (V05); springs in series or parallel (not planned, FV-4).
 
@@ -201,6 +202,22 @@ V01 does **not** own: damping, critical damping or ζ (V02); forcing, X0 = F0/k,
 | Convergence | Not applicable: no numerical method runs. The sampling bound above is tested instead (F32) |
 
 ## 3. Teaching content and experiment design
+
+### 3.0 Content blocks (Phase B, `draft/content.md`, content version 0.3)
+
+The lesson manuscript holds every learner-facing block of this section, in learner language (master L2), each under a marker `<!-- block: ID kind: ... -->`. The IDs are those of this section, so a block and its design row are found by the same ID.
+
+| Section | Block IDs in `draft/content.md` | Designed in |
+|---|---|---|
+| Overview | V01-OV1 (question, guess, outcomes, prior link), V01-SCOPE, V01-SYM | 3.1 |
+| Concepts | V01-C1 to V01-C7 (each with a quick check), V01-C3S (outside the model) | 3.2 |
+| Experiment | V01-A001, V01-A002, V01-A003 | 3.3 |
+| Solved problems | V01-P001 to V01-P004 (worked), V01-P005 to V01-P008 (practice: hints, full solution, slip feedback) | 3.4 |
+| Assessment | V01-P101 to V01-P108 (answer, rule, hints, slip feedback, solution line) | 3.5, 3.6 |
+| Recap | V01-RC1 | 3.7 |
+| Figures | V01-FIG1 to V01-FIG6 (briefs in words and text alternatives; no image files) | 3.1 to 3.3, 4 |
+
+Every number of the manuscript is printed by `reference/v01_reference.py`; the values used only in the manuscript (worked-step parts, slip values, quick-check numbers) are its section 12 (v01:L257 to L269). The fixture data `draft/fixtures.json` is written by `reference/make_fixtures.py` from the reference output (5.1).
 
 ### 3.1 Overview (route `intro`)
 
@@ -422,12 +439,15 @@ Expected values come from the independent scripts named in the header, never fro
 | V01-F31 | P108: m = 2, k = 1800, X = 0.03 | E = 0.81; each share 0.405; x = 0.0212132034355964 | v01:L145 to L147 | Assessment answer |
 | V01-F32 | Preset trace sampling, A002 cases | intervals 1000, 600, 2000; chord error bound 1.23367518339412e−4 of X | v01:L163 to L168 | Sampling policy |
 | V01-F33 | Torsional J = 0.25, kt = 2513.27412287183, θ0 = 0.6, ω0 = 0 | `invalid-input`, `v01.out-of-range` (θ0 > π/6) | by rule (2.2) | Torsional domain |
+| V01-F34 | Static helper turned round (revision 0.3): (m, ωn) = (2.5, 20) and (100, 20) | k = 1000 and 40000; δst = 0.024516625 for both; the forward helper on (m, δst) returns the same k and ωn | v01:L251 to L256 | The relation V04 consumes (5.5-F18) |
+
+**Fixture data (Phase B).** `draft/fixtures.json` holds F0 to F34 as pure data: ID, purpose, SI inputs, queries, every expected value with its unit, rtol, atol, the scale the atol is taken from and the output line it was read from, and the expected state of the invalid and boundary cases. It is written by `reference/make_fixtures.py`, which first re-runs `reference/v01_reference.py`, stops unless the run reproduces the committed output byte for byte, and reads every number from a named line of that output (never typed by hand); a second run gives a byte-identical file (executed 24 December 2026: 35 fixtures, 173 expected values).
 
 Coverage of the template's categories: ordinary source-style cases F16 to F31 (new numbers, no source); independently derived nominal F0, F1; limit and zero F12, F13 (boundary X = 1 m), F14 (t = 60 s); invalid cross-field F13; invalid single-field F9 to F11, F15, F33; singular, branch and event: none exist in the valid domain (2.6), so F9 and F10 test that the two non-vibrating cases are refused, not solved; symmetry and property F7, F8, F29 and the properties of 5.2; energy balance F1, F16, F21 and 5.2; grid convergence: not applicable (no numerical method), replaced by the sampling bound F32; exact and approximate agreement: not applicable (no short form in V01).
 
 ### 5.2 Reference execution, properties and browser scenarios
 
-**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output, as committed by the plan; not re-run here) and `reference/v01_reference.py`, exit 0, output byte-identical on a second run. Largest disagreement between routes, per quantity (v01:L221 to L234): natural period, closed form against timed Runge-Kutta, 7.95e−16 of Tn; displacement and velocity, closed form against the transition matrix, 3.53e−13 of X and 3.87e−14 of ωn X; amplitude against a search for the largest x, 1.92e−13, and against the energy of the transition-matrix state, 1.47e−14; static deflection against the mean rest position of a run with gravity, 3.25e−15; speed at a position, energy against a search on the motion, 1.34e−14; polar second moment, formula against Simpson quadrature, 0; scaled periods, 1.77e−15; equal-energy position, 2.20e−15; negative stiffness, cosh against Runge-Kutta, 5.72e−15. The times found by a search on a flat extremum (first peak 2.83e−8 of Tn; first leftmost point 1.28e−8) are limited by the flatness of the peak, as the chapter plan explains for its own search (appendix B): they are not used as fixture values. Section 7 of v01 output confirms that 40 of 40 cited chapter values print the same digits as this script.
+**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output, as committed by the plan; not re-run here) and `reference/v01_reference.py`, exit 0, output byte-identical on a second run. Largest disagreement between routes, per quantity (v01:L221 to L234): natural period, closed form against timed Runge-Kutta, 7.95e−16 of Tn; displacement and velocity, closed form against the transition matrix, 3.53e−13 of X and 3.87e−14 of ωn X; amplitude against a search for the largest x, 1.92e−13, and against the energy of the transition-matrix state, 1.47e−14; static deflection against the mean rest position of a run with gravity, 3.25e−15; speed at a position, energy against a search on the motion, 1.34e−14; polar second moment, formula against Simpson quadrature, 0; scaled periods, 1.77e−15; equal-energy position, 2.20e−15; negative stiffness, cosh against Runge-Kutta, 5.72e−15. The times found by a search on a flat extremum (first peak 2.83e−8 of Tn; first leftmost point 1.28e−8) are limited by the flatness of the peak, as the chapter plan explains for its own search (appendix B): they are not used as fixture values. Section 7 of v01 output confirms that 40 of 40 cited chapter values print the same digits as this script. **Re-executed** 24 December 2026 (Python 3.11.9) after appending sections 11 (the helper turned round, two routes) and 12 (the manuscript's step, slip and quick-check values): exit 0, output byte-identical on a second run, ASCII only, lines 1 to 249 unchanged from revision 0.2, so every earlier citation stands. Manuscript check (24 December 2026): every decimal number of `draft/content.md` (396 tokens, 165 distinct) and every integer on its answer, step, hint and slip lines (67 tokens, 29 distinct) is found in the v01 output at its printed rounding; none is missing.
 
 **Property tests** (to be written in T2, not executed): the period is the same for pulls of 1, 10, 20 and 30 mm; total energy at 1000 samples of a run equals ½ k X² to 1e−12 relative; x(t + Tn) = x(t) to 1e−9 X; four times the mass halves ωn and four times the stiffness doubles it; the torsional variant with (J, kt, θ0, ω0) = (m, k, x0, v0) gives identical numbers; the static-deflection helper returns ωn equal to √(k/m) for k = m g/δst.
 
@@ -467,6 +487,20 @@ Findings against the chapter plan (`chapters/CH06-dynamics/MASTER_PLAN_V01-V05.m
 | 5.5-F11 | No model domain (ranges of m, k, x0, v0, J, kt, θ0), query time range or cross-field limit is given, though master S1 forbids unspecified ranges | VM2, VM3 | Proposed in 2.2, 2.3 and 2.8 as `[New]` test bounds |
 | 5.5-F12 | No marking tolerance for calculated answers is given (FV-8 open) | 6.1 heading 10; FV-8 | Proposed in 3.6, S4 form, pending FV-8 |
 
+Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V01" topics/*/SSOT.md` on `integration/wave1-2026-12-22` and a read of the chapter plan). Adopted items change only this file; the statements they make stale elsewhere are listed in the last column for the coordinator, not edited.
+
+| ID | Request | From | Disposition |
+|---|---|---|---|
+| 5.5-F16 | V02 hands c = 0 back to V01 at run time; V01's row said "tests only" | V02 5.5-F13, F14 | **Adopted** (2.7 row V02): one owner of the undamped response (master P2) is better served by a call than by a second formula. Stale: V02 5.5-F14 and its section 7 reversal row ("V01 not edited") |
+| 5.5-F17 | V03 reaches V01 item 2 through V02 at c = 0 | V03 5.5-F14 | **Adopted** (2.7 row V03), as "through V02, never directly", so V03 keeps one upstream edge for the free part. Stale: V03 5.5-F14 ("V01 not edited") |
+| 5.5-F18 | V04 needs δst = m g/k and, for its mount design, k = m ωn² and δst = g/ωn² from a wanted ωn; VM1 lists no V04 → V01 edge | V04 2.6, 5.5-F7 | **Adopted**: item 4 now covers both directions and a third static helper `staticDeflectionForFrequency` is added (2.3, 2.7; fixture F34; v01:L251 to L256). The edge still needs approval with V04's cycle. Stale: V04 2.6 ("V01's static model needs a variant that takes ωn") and V04 5.5-F7 |
+| 5.5-F19 | The helper's range of ωn | this file | 0.1 to 1 × 10⁴ rad/s `[New]`, covering every V04 design (V04 2.2 limits k to 0.1 to 1 × 10⁹ N/m itself) |
+| 5.5-F20 | V05 consumes V01 items 1 and 5; V01's row said "nothing required" | V05 2.6, 5.5-F2 | **Adopted** (2.7 row V05). Stale: V05 5.5-F2 and its section 7 row ("edit V01 and V03 to list the edges") |
+| 5.5-F21 | One value of g across the course: Friction uses 9.81 m/s², Vibrations 9.80665 m/s² | F01 FD-12; CH05 plan R13 | **Not adopted**: a course-wide decision for the owner and faculty (FF-7, FV-11), not one topic's. V01 keeps 9.80665 (plan VS4) as a declared constant recorded in every export; its answer rule already accepts g = 9.81 (P002, P102). If faculty choose 9.81, change one constant and re-run (section 7) |
+| 5.5-F22 | J for the disc's inertia here, I in the D07 to D12 plan | V05 5.5-F5 (CX-3) | **Not adopted** here: a chapter consolidation item. V01 keeps J, with Jp always named in words (5.5-F10) |
+
+No error was found in V01's revision 0.2 numbers on re-reading; the wording of 2.7 and 1.1 was brought into line with the adopted edges.
+
 Topic-level findings (not about the plan):
 
 | ID | Finding | Disposition |
@@ -477,10 +511,12 @@ Topic-level findings (not about the plan):
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no `draft/content.md`, no `draft/fixtures.json`, no test.
+Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (the lesson manuscript, 3.0) and `draft/fixtures.json` (fixture data, 5.1) exist; they are drafts awaiting review, not accepted content.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
+| Phase B drafts (`draft/content.md`, `draft/fixtures.json`) | DRAFTED, not accepted | Drafted on the owner's instruction of 24 December 2026, "resume the task and finish fully", taken as the go-ahead for Phase B. That instruction is not an item-by-item scope review, a source check or a faculty approval. Checks run: 5.1 (fixtures generated, byte-identical), 5.2 (reference re-run, manuscript numbers found) |
+| Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1 to FV-4, FV-6 to FV-11; every `[Memory]` statement (FV-7) |
 | Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
@@ -488,7 +524,7 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follow
 | Performance/security/export | BLOCKED | Not executed: nothing built |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions VD-1 to VD-12 |
 
-Record of this revision: baseline `a94e728` (branch `integration/wave1-2026-12-22`), branch `claude/content-v01-2c9b0b`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V01.
+Record of revision 0.2: baseline `a94e728`, branch `claude/content-v01-2c9b0b`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V01.
 
 ## 7. Working decisions awaiting the owner
 
@@ -508,8 +544,12 @@ The chapter plan's owner decisions VD-1 to VD-12 are undecided. On the owner's d
 | VD-11 Five-student test | Part of "done", with two students who find the subject hard | 1.1 duration, 5.5-F15 | Remove the reference |
 | VD-12 Lecture notes | The one blocker only the owner can remove | 1.4, 6 | Not a decision this file can take |
 
+| g = 9.80665 against 9.81 (5.5-F21) | Kept 9.80665, a declared constant | 2.2, 2.4, P002, P007, P102, F8, F17, F23, F25, F34 | Change `G0` in `reference/v01_reference.py`, re-run it and `reference/make_fixtures.py`, replace the numbers of 3.2 C6, 3.4, 3.5 and 5.1 and the manuscript |
+
 VD-6 (V05 scope) is not used by V01. Proposals of this file that are not plan decisions and await faculty: model domain bounds and the 1 m and 30° swing limits (2.2, 2.3), the query time range (2.8), marking tolerances (3.6, FV-8), the slow-motion rates (4), the assessment items and wording (3.5), the new cases P003, P004, P008.
 
 ## Change log
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 1.0 section 6.1, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (linear SDOF free response, M01 prerequisite, 2d-only, "zero and negative stiffness distinct; energy conservation") and its hand-check as fixture V01-F0, executed and correct. New: four objectives with mapping; signed derivation; input, output and state tables; ownership statement; sampling policy; six-section design; three activities with task contracts; eight worked and practice cases (three new) with stepwise solutions; eight assessment items with answer rules, tolerances, hints and feedback; export contract; 34 fixtures; findings; working decisions. Added `reference/v01_reference.py` and its output. No owner decision was taken; VD-1 to VD-12 remain open.
+
+**Revision 0.3 (24 December 2026):** Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully". Reconciled with the sibling specifications on `integration/wave1-2026-12-22` (5.5-F16 to F22): V02's run-time hand-back at c = 0, V03's route through V02 and V05's items 1 and 5 adopted in 2.7; V04's need met by a third static helper, the static deflection for a wanted natural frequency (2.3, 2.7, F34); the course-wide g and the J/I symbol left to the owner and faculty, with reasons. Added 3.0 (content blocks), the manuscript `draft/content.md`, the generated `draft/fixtures.json` and its generator `reference/make_fixtures.py`; appended sections 11 and 12 to the reference script (earlier lines unchanged). Readiness: Phase B drafted; T0 and every gate still BLOCKED.

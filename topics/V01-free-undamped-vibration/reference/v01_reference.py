@@ -651,3 +651,34 @@ if __name__ == "__main__":
     P("    V01-P005 velocity terms at 0.10 s: -x0 wn sin=%s m/s  v0 cos=%s m/s"
       % (F(0.007 * 25.0 * math.sin(2.5)), F(0.6 * math.cos(2.5))))
     P("    V01-P001 energy at the start: spring %s J, motion %s J" % (F(0.5 * 4500 * 0.008 ** 2), F(0.5 * 5 * 0.45 ** 2)))
+
+    # -----------------------------------------------------------------------------------------
+    head("11. STATIC HELPER TURNED ROUND (revision 0.3): stiffness and static deflection for a wanted natural frequency")
+    P("    route A: k = m wn^2, d_st = g/wn^2;  route check: the forward helper on (m, d_st) gives k = m g/d_st and sqrt(k/m)")
+    for tag, m, w in (("V01 preset rig", 2.5, 20.0), ("V04 preset machine", 100.0, 20.0),
+                      ("V01-P002 machine", 120.0, math.sqrt(G0 / 0.006)), ("V01-P007 motor, any mass, here 40 kg", 40.0, math.sqrt(G0 / 0.0025))):
+        k, dst = m * w * w, G0 / (w * w)
+        k2, w2 = m * G0 / dst, math.sqrt((m * G0 / dst) / m)
+        P("    %-38s m=%s kg wn=%s rad/s -> k=%s N/m d_st=%s m (forward: k=%s N/m, wn=%s rad/s)"
+          % (tag, F(m), F(w), F(k), F(dst), F(k2), F(w2)))
+
+    # -----------------------------------------------------------------------------------------
+    head("12. VALUES USED ONLY IN THE LESSON MANUSCRIPT (draft/content.md): steps, slips and quick checks")
+    c15, s15, c25, s25, c24, s24 = math.cos(1.5), math.sin(1.5), math.cos(2.5), math.sin(2.5), math.cos(2.4), math.sin(2.4)
+    P("    V01-P001 step 4 parts: 8 cos 1.5=%s mm  -15 sin 1.5=%s mm" % (F(8 * c15), F(-15 * s15)))
+    P("    V01-P005 step 4 parts: -7 cos 2.5=%s mm  24 sin 2.5=%s mm" % (F(-7 * c25), F(24 * s25)))
+    P("    V01-P103 parts: 5 cos 2.4=%s mm  12 sin 2.4=%s mm" % (F(5 * c24), F(12 * s24)))
+    d25 = 2.5 * DEG
+    P("    V01-P005 slips: X as a sum=%s mm; x0 sign lost x(0.1)=%s mm; push left out x(0.1)=%s mm; wn t read in degrees x(0.1)=%s mm"
+      % (F(7 + 24), F(7 * c25 + 24 * s25), F(-7 * c25), F(-7 * math.cos(d25) + 24 * math.sin(d25))))
+    w6 = math.sqrt(80e9 * a_polar(0.02) / 0.5 / 0.25)
+    P("    V01-P006 slips: sqrt(J/kt)=%s; angular speed with theta0 in degrees=%s; kt with d^2 in place of d^4 changes kt by %s"
+      % (F(math.sqrt(0.25 / (80e9 * a_polar(0.02) / 0.5))), F(w6 * 2.0), F(1 / 0.02 ** 2)))
+    w7 = math.sqrt(G0 / 0.0025)
+    P("    V01-P007 slips: d_st left in mm wn=%s rad/s; 60 wn=%s rev/min" % (F(math.sqrt(G0 / 2.5)), F(60 * w7)))
+    P("    V01-P102 slip: k with d_st in mm=%s N/m" % F(60 * G0 / 4.0))
+    P("    V01-P104 slip: half a period=%s s" % F(TAU / 40.0 / 2))
+    P("    concept checks: C1 30 mm pull=%s N, 1.5 x 30=%s N; C2 1/3=%s s, 1/(3 x 2 pi)=%s s, 2 pi=%s; C6 d_st in mm makes wn smaller by sqrt(1000)=%s; C5 1/sqrt 2=%s"
+      % (F(1000 * 0.030), F(1.5 * 30), F(1 / 3.0), F(1 / (3 * TAU)), F(TAU), F(math.sqrt(1000.0)), F(1 / math.sqrt(2.0))))
+    P("    C7 doubling the diameter multiplies kt by %s" % F(a_polar(0.04) / a_polar(0.02)))
+    P("    sums under the square roots: 8^2+15^2=%s (V01-P001); 7^2+24^2=%s (V01-P005); 5^2+12^2=%s (V01-P103)" % (F(8**2+15**2), F(7**2+24**2), F(5**2+12**2)))

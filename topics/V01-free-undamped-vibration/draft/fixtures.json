@@ -1,0 +1,2171 @@
+{
+ "topicId": "V01",
+ "contentVersion": "0.3",
+ "status": "draft, Phase B, not reviewed",
+ "generatedBy": "reference/make_fixtures.py from reference/v01_reference_output.txt (which it first reproduces)",
+ "tolerance": "pass when |actual - expected| <= atol + rtol |expected| (SSOT 5.1)",
+ "conventionId": "V-x-eq-v1",
+ "gravityMPerS2": 9.80665,
+ "fixtures": [
+  {
+   "id": "V01-F0",
+   "purpose": "Starter hand-check kept (SSOT 5.1)",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.0,
+    "stiffnessNPerM": 200.0,
+    "x0M": 0.01,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    0.15707963267948966
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 10.0,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L175"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.01,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000001e-11,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L175"
+    }
+   ],
+   "expectedState": {
+    "displacement@t=pi/20": {
+     "value": 0.0,
+     "atol": 1e-15,
+     "computed": 6.123e-19,
+     "source": "v01:L175"
+    }
+   }
+  },
+  {
+   "id": "V01-F1",
+   "purpose": "Preset rig: nominal case, energy, periodicity",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    "Tn/8",
+    "Tn/4",
+    "Tn/2",
+    "Tn",
+    "5Tn"
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L6"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 3.18309886183791,
+     "rtol": 1e-09,
+     "atol": 3.1830988618379103e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L6"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L6"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L7"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.4,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L8"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 8.0,
+     "rtol": 1e-09,
+     "atol": 8e-09,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L8"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L8"
+    },
+    {
+     "quantity": "staticDeflectionIfHungM",
+     "unit": "m",
+     "value": 0.024516625,
+     "rtol": 1e-09,
+     "atol": 2.4516625000000003e-11,
+     "atolScale": "staticDeflectionIfHungM",
+     "source": "v01:L9"
+    },
+    {
+     "quantity": "displacement@t=Tn/8",
+     "unit": "m",
+     "value": 0.014142135623731,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L10"
+    },
+    {
+     "quantity": "velocity@t=Tn/8",
+     "unit": "m/s",
+     "value": -0.282842712474619,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L10"
+    },
+    {
+     "quantity": "springEnergyJ@t=Tn/8",
+     "unit": "J",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L10"
+    },
+    {
+     "quantity": "motionEnergyJ@t=Tn/8",
+     "unit": "J",
+     "value": 0.1,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L10"
+    },
+    {
+     "quantity": "displacement@t=Tn/4",
+     "unit": "m",
+     "value": 1.22464679914735e-18,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L11"
+    },
+    {
+     "quantity": "velocity@t=Tn/4",
+     "unit": "m/s",
+     "value": -0.4,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L11"
+    },
+    {
+     "quantity": "displacement@t=Tn/2",
+     "unit": "m",
+     "value": -0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L12"
+    },
+    {
+     "quantity": "velocity@t=Tn/2",
+     "unit": "m/s",
+     "value": -4.89858719658941e-17,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L12"
+    },
+    {
+     "quantity": "displacement@t=Tn",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L13"
+    },
+    {
+     "quantity": "velocity@t=Tn",
+     "unit": "m/s",
+     "value": 9.79717439317883e-17,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L13"
+    },
+    {
+     "quantity": "displacement@t=5Tn",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L14"
+    },
+    {
+     "quantity": "velocity@t=5Tn",
+     "unit": "m/s",
+     "value": 4.89858719658941e-16,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L14"
+    }
+   ]
+  },
+  {
+   "id": "V01-F2",
+   "purpose": "Second start: starting velocity and phase",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.012,
+    "v0MPerS": 0.32
+   },
+   "queriesSI": [
+    0.05,
+    0.1
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L24"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 3.18309886183791,
+     "rtol": 1e-09,
+     "atol": 3.1830988618379103e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L24"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L24"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L25"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.4,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L26"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 8.0,
+     "rtol": 1e-09,
+     "atol": 8e-09,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L26"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L26"
+    },
+    {
+     "quantity": "v0OverWn",
+     "unit": "m",
+     "value": 0.016,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L25"
+    },
+    {
+     "quantity": "phaseRad",
+     "unit": "rad",
+     "value": 0.927295218001612,
+     "rtol": 1e-09,
+     "atol": 3.141592653589793e-09,
+     "atolScale": 3.141592653589793,
+     "source": "v01:L25"
+    },
+    {
+     "quantity": "firstPeakTimeS",
+     "unit": "s",
+     "value": 0.0463647609000806,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L25"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": 0.019947163427344,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L28"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.0290562984760904,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L28"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": 0.0095549967906452,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L29"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.351398370133249,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L29"
+    }
+   ]
+  },
+  {
+   "id": "V01-F3",
+   "purpose": "What-if: four times the mass",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 10.0,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 10.0,
+     "rtol": 1e-09,
+     "atol": 1e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L32"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 1.59154943091895,
+     "rtol": 1e-09,
+     "atol": 1.59154943091895e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L32"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.628318530717959,
+     "rtol": 1e-09,
+     "atol": 6.28318530717959e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L32"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L33"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L34"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 2.0,
+     "rtol": 1e-09,
+     "atol": 2e-09,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L34"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L34"
+    }
+   ]
+  },
+  {
+   "id": "V01-F4",
+   "purpose": "What-if: four times the stiffness",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 4000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 40.0,
+     "rtol": 1e-09,
+     "atol": 4e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L37"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 6.36619772367581,
+     "rtol": 1e-09,
+     "atol": 6.36619772367581e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L37"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.15707963267949,
+     "rtol": 1e-09,
+     "atol": 1.5707963267949e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L37"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L38"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.8,
+     "rtol": 1e-09,
+     "atol": 8.000000000000001e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L39"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 32.0,
+     "rtol": 1e-09,
+     "atol": 3.2e-08,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L39"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.8,
+     "rtol": 1e-09,
+     "atol": 8.000000000000001e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L39"
+    }
+   ]
+  },
+  {
+   "id": "V01-F5",
+   "purpose": "More: twice the mass",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 5.0,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 14.142135623731,
+     "rtol": 1e-09,
+     "atol": 1.4142135623731002e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L42"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 2.25079079039277,
+     "rtol": 1e-09,
+     "atol": 2.2507907903927704e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L42"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.444288293815837,
+     "rtol": 1e-09,
+     "atol": 4.4428829381583706e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L42"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L43"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.282842712474619,
+     "rtol": 1e-09,
+     "atol": 2.82842712474619e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L44"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 4.0,
+     "rtol": 1e-09,
+     "atol": 4e-09,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L44"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L44"
+    }
+   ]
+  },
+  {
+   "id": "V01-F6",
+   "purpose": "More: half the mass",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 1.25,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 28.2842712474619,
+     "rtol": 1e-09,
+     "atol": 2.82842712474619e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L47"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 4.50158158078553,
+     "rtol": 1e-09,
+     "atol": 4.50158158078553e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L47"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.222144146907918,
+     "rtol": 1e-09,
+     "atol": 2.22144146907918e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L47"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.02,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L48"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.565685424949238,
+     "rtol": 1e-09,
+     "atol": 5.65685424949238e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L49"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 16.0,
+     "rtol": 1e-09,
+     "atol": 1.6e-08,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L49"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.2,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L49"
+    }
+   ]
+  },
+  {
+   "id": "V01-F7",
+   "purpose": "Property: the period does not depend on the pull (LO3)",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": [
+     0.01,
+     0.02,
+     0.03
+    ],
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalPeriodS(x0=0.01)",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS(x0=0.01)",
+     "source": "v01:L17"
+    },
+    {
+     "quantity": "naturalPeriodS(x0=0.02)",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS(x0=0.02)",
+     "source": "v01:L6"
+    },
+    {
+     "quantity": "naturalPeriodS(x0=0.03)",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 3.14159265358979e-10,
+     "atolScale": "naturalPeriodS(x0=0.03)",
+     "source": "v01:L18"
+    },
+    {
+     "quantity": "timedPeriodS(x0=0.01)",
+     "unit": "s",
+     "value": 0.31415926535898,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-14,
+     "atolScale": 1e-05,
+     "source": "v01:L17"
+    },
+    {
+     "quantity": "timedPeriodS(x0=0.03)",
+     "unit": "s",
+     "value": 0.314159265358979,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-14,
+     "atolScale": 1e-05,
+     "source": "v01:L18"
+    }
+   ],
+   "note": "Timed periods are route C (Runge-Kutta); they agree with the formula to the printed digits"
+  },
+  {
+   "id": "V01-F8",
+   "purpose": "Hanging rig: gravity moves the rest position only",
+   "model": "v01-free-undamped/staticDeflection",
+   "inputsSI": {
+    "massKg": 2.5,
+    "staticDeflectionM": 0.024516625
+   },
+   "expected": [
+    {
+     "quantity": "stiffnessNPerM",
+     "unit": "N/m",
+     "value": 1000.0,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-06,
+     "atolScale": "stiffnessNPerM",
+     "source": "v01:L253"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L21"
+    },
+    {
+     "quantity": "restPositionByRK4M",
+     "unit": "m",
+     "value": 0.024516625,
+     "rtol": 1e-09,
+     "atol": 2.4516625000000003e-11,
+     "atolScale": "restPositionByRK4M",
+     "source": "v01:L20"
+    }
+   ]
+  },
+  {
+   "id": "V01-F9",
+   "purpose": "Zero stiffness is refused, a state of its own",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 0.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.stiffness-zero",
+    "source": "SSOT 2.6; ch:L46"
+   }
+  },
+  {
+   "id": "V01-F10",
+   "purpose": "Negative stiffness is refused, a different state",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": -1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expected": [
+    {
+     "quantity": "doublingTimeForTheSideNoteS",
+     "unit": "s",
+     "value": 0.0658478948462408,
+     "rtol": 1e-09,
+     "atol": 6.58478948462408e-11,
+     "atolScale": "doublingTimeForTheSideNoteS",
+     "source": "v01:L161"
+    }
+   ],
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.stiffness-negative",
+    "source": "SSOT 2.6"
+   }
+  },
+  {
+   "id": "V01-F11",
+   "purpose": "Mass not positive",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": [
+     0.0,
+     -1.0
+    ],
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.mass-not-positive",
+    "source": "SSOT 2.6 (by rule)"
+   }
+  },
+  {
+   "id": "V01-F12",
+   "purpose": "Zero swing: valid run, phase and first peak not defined",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.0,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    0.1
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L152"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 1e-15,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L154"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 1e-15,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L154"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": 0.0,
+     "rtol": 1e-09,
+     "atol": 1e-15,
+     "atolScale": "displacement@t=0.1",
+     "source": "v01:L156"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.0,
+     "rtol": 1e-09,
+     "atol": 1e-15,
+     "atolScale": "velocity@t=0.1",
+     "source": "v01:L156"
+    }
+   ],
+   "expectedState": {
+    "status": "valid",
+    "amplitude": 0.0,
+    "phaseRad": "underdetermined",
+    "firstPeakTimeS": "underdetermined",
+    "reason": "the mass does not move",
+    "atolSI": 1e-15,
+    "source": "v01:L153"
+   }
+  },
+  {
+   "id": "V01-F13",
+   "purpose": "Swing limit: cross-field invalid case and its boundary",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.0,
+    "v0MPerS": 25.0
+   },
+   "expected": [
+    {
+     "quantity": "amplitudeThatWouldResult",
+     "unit": "m",
+     "value": 1.25,
+     "rtol": 1e-09,
+     "atol": 1.25e-09,
+     "atolScale": "amplitudeThatWouldResult",
+     "source": "v01:L158"
+    },
+    {
+     "quantity": "largestValidV0FromRest",
+     "unit": "m/s",
+     "value": 20.0,
+     "rtol": 1e-09,
+     "atol": 2e-08,
+     "atolScale": "largestValidV0FromRest",
+     "source": "v01:L159"
+    }
+   ],
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.swing-too-large",
+    "boundary": {
+     "v0MPerS": 20.0,
+     "status": "valid",
+     "amplitude": 1.0
+    },
+    "source": "v01:L158, L159"
+   }
+  },
+  {
+   "id": "V01-F14",
+   "purpose": "Query domain: 0 to 60 s inclusive",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": 0.0
+   },
+   "queriesSI": [
+    -0.01,
+    60.0,
+    60.001
+   ],
+   "expected": [
+    {
+     "quantity": "displacement@t=60",
+     "unit": "m",
+     "value": 0.0199219164503761,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000002e-11,
+     "atolScale": 0.02,
+     "source": "v01:L237"
+    },
+    {
+     "quantity": "velocity@t=60",
+     "unit": "m/s",
+     "value": 0.0353114425886905,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": 0.4,
+     "source": "v01:L237"
+    }
+   ],
+   "expectedState": {
+    "t=-0.01": {
+     "status": "unsupported",
+     "code": "v01.time-out-of-range"
+    },
+    "t=60": {
+     "status": "valid"
+    },
+    "t=60.001": {
+     "status": "unsupported",
+     "code": "v01.time-out-of-range"
+    },
+    "source": "SSOT 2.6, 2.8 (by rule)"
+   }
+  },
+  {
+   "id": "V01-F15",
+   "purpose": "Not a number and an unknown key",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.5,
+    "stiffnessNPerM": 1000.0,
+    "x0M": 0.02,
+    "v0MPerS": "NaN",
+    "alsoTried": {
+     "extraKey": "c"
+    }
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.not-valid",
+    "source": "master S2 (by rule)"
+   }
+  },
+  {
+   "id": "V01-F16",
+   "purpose": "Worked case P001",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 5.0,
+    "stiffnessNPerM": 4500.0,
+    "x0M": 0.008,
+    "v0MPerS": -0.45
+   },
+   "queriesSI": [
+    0.05
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 30.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L54"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 4.77464829275686,
+     "rtol": 1e-09,
+     "atol": 4.77464829275686e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L54"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.20943951023932,
+     "rtol": 1e-09,
+     "atol": 2.0943951023932002e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L54"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.017,
+     "rtol": 1e-09,
+     "atol": 1.7000000000000003e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L55"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.51,
+     "rtol": 1e-09,
+     "atol": 5.1e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L56"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 15.3,
+     "rtol": 1e-09,
+     "atol": 1.53e-08,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L56"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.65025,
+     "rtol": 1e-09,
+     "atol": 6.5025e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L56"
+    },
+    {
+     "quantity": "phaseRad",
+     "unit": "rad",
+     "value": -1.08083900054117,
+     "rtol": 1e-09,
+     "atol": 3.141592653589793e-09,
+     "atolScale": 3.141592653589793,
+     "source": "v01:L55"
+    },
+    {
+     "quantity": "firstPeakTimeS",
+     "unit": "s",
+     "value": 0.173411543554614,
+     "rtol": 1e-09,
+     "atol": 2.0943951023932002e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L55"
+    },
+    {
+     "quantity": "displacement@t=0.05",
+     "unit": "m",
+     "value": -0.0143965271857192,
+     "rtol": 1e-09,
+     "atol": 1.7000000000000003e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L58"
+    },
+    {
+     "quantity": "velocity@t=0.05",
+     "unit": "m/s",
+     "value": -0.271230537535439,
+     "rtol": 1e-09,
+     "atol": 5.1e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L58"
+    },
+    {
+     "quantity": "speedAtX=0.008",
+     "unit": "m/s",
+     "value": 0.45,
+     "rtol": 1e-09,
+     "atol": 5.1e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L59"
+    }
+   ]
+  },
+  {
+   "id": "V01-F17",
+   "purpose": "Worked case P002 (static-deflection helper)",
+   "model": "v01-free-undamped/staticDeflection",
+   "inputsSI": {
+    "massKg": 120.0,
+    "staticDeflectionM": 0.006
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 40.4282285868014,
+     "rtol": 1e-09,
+     "atol": 4.042822858680141e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L62"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 6.43435242003851,
+     "rtol": 1e-09,
+     "atol": 6.4343524200385105e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L62"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.155415795517463,
+     "rtol": 1e-09,
+     "atol": 1.5541579551746302e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L62"
+    },
+    {
+     "quantity": "stiffnessNPerM",
+     "unit": "N/m",
+     "value": 196133.0,
+     "rtol": 1e-09,
+     "atol": 0.000196133,
+     "atolScale": "stiffnessNPerM",
+     "source": "v01:L62"
+    }
+   ]
+  },
+  {
+   "id": "V01-F18",
+   "purpose": "Worked case P003, torsional, with the shaft helper",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "torsional",
+    "shearModulusPa": 80000000000.0,
+    "diameterM": 0.012,
+    "lengthM": 0.6,
+    "inertiaKgM2": 0.06,
+    "theta0Rad": 0.0523598775598299,
+    "omega0RadPerS": 0.0
+   },
+   "queriesSI": [
+    0.005,
+    0.01
+   ],
+   "expected": [
+    {
+     "quantity": "polarSecondMomentM4",
+     "unit": "m4",
+     "value": 2.03575203952619e-09,
+     "rtol": 1e-09,
+     "atol": 2.03575203952619e-18,
+     "atolScale": "polarSecondMomentM4",
+     "source": "v01:L66"
+    },
+    {
+     "quantity": "torsionalStiffnessNmPerRad",
+     "unit": "N.m/rad",
+     "value": 271.433605270158,
+     "rtol": 1e-09,
+     "atol": 2.71433605270158e-07,
+     "atolScale": "torsionalStiffnessNmPerRad",
+     "source": "v01:L66"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 67.2598945967752,
+     "rtol": 1e-09,
+     "atol": 6.72598945967752e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L68"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 10.7047446969166,
+     "rtol": 1e-09,
+     "atol": 1.0704744696916602e-08,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L68"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.0934165202732988,
+     "rtol": 1e-09,
+     "atol": 9.341652027329881e-11,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L68"
+    },
+    {
+     "quantity": "greatestAngularSpeed",
+     "unit": "rad/s",
+     "value": 3.52171984577421,
+     "rtol": 1e-09,
+     "atol": 3.52171984577421e-09,
+     "atolScale": "greatestAngularSpeed",
+     "source": "v01:L70"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.372075320163598,
+     "rtol": 1e-09,
+     "atol": 3.7207532016359803e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L70"
+    },
+    {
+     "quantity": "angle@t=0.005",
+     "unit": "rad",
+     "value": 0.0494267968988954,
+     "rtol": 1e-09,
+     "atol": 4.9426796898895404e-11,
+     "atolScale": "angle@t=0.005",
+     "source": "v01:L71"
+    },
+    {
+     "quantity": "angle@t=0.01",
+     "unit": "rad",
+     "value": 0.0409561638649465,
+     "rtol": 1e-09,
+     "atol": 4.09561638649465e-11,
+     "atolScale": "angle@t=0.01",
+     "source": "v01:L72"
+    }
+   ]
+  },
+  {
+   "id": "V01-F19",
+   "purpose": "Worked case P004, period scaling",
+   "model": "ratio rule",
+   "inputsSI": {
+    "periodS": 0.4,
+    "massFactor": 1.5
+   },
+   "expected": [
+    {
+     "quantity": "periodWithMassTimes1.5",
+     "unit": "s",
+     "value": 0.489897948556636,
+     "rtol": 1e-09,
+     "atol": 4.89897948556636e-10,
+     "atolScale": "periodWithMassTimes1.5",
+     "source": "v01:L77"
+    },
+    {
+     "quantity": "periodWithMassAndStiffnessTimes1.5",
+     "unit": "s",
+     "value": 0.4,
+     "rtol": 1e-09,
+     "atol": 4.0000000000000007e-10,
+     "atolScale": "periodWithMassAndStiffnessTimes1.5",
+     "source": "v01:L79"
+    }
+   ]
+  },
+  {
+   "id": "V01-F20",
+   "purpose": "P005 speed at a position: energy route against motion route",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 0.8,
+    "stiffnessNPerM": 500.0,
+    "x0M": -0.007,
+    "v0MPerS": 0.6,
+    "position": 0.015
+   },
+   "expected": [
+    {
+     "quantity": "speedAtX=0.015",
+     "unit": "m/s",
+     "value": 0.5,
+     "rtol": 1e-09,
+     "atol": 5e-10,
+     "atolScale": "speedAtX=0.015",
+     "source": "v01:L87"
+    },
+    {
+     "quantity": "speedAtX=0.015 (route B search)",
+     "unit": "m/s",
+     "value": 0.500000000000004,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-14,
+     "atolScale": 1e-05,
+     "source": "v01:L87"
+    }
+   ]
+  },
+  {
+   "id": "V01-F21",
+   "purpose": "Practice case P005",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 0.8,
+    "stiffnessNPerM": 500.0,
+    "x0M": -0.007,
+    "v0MPerS": 0.6
+   },
+   "queriesSI": [
+    0.1
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 25.0,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000002e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L82"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 3.97887357729738,
+     "rtol": 1e-09,
+     "atol": 3.97887357729738e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L82"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.251327412287183,
+     "rtol": 1e-09,
+     "atol": 2.51327412287183e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L82"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.025,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L83"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.625,
+     "rtol": 1e-09,
+     "atol": 6.25e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L84"
+    },
+    {
+     "quantity": "greatestAcceleration",
+     "unit": "m/s2",
+     "value": 15.625,
+     "rtol": 1e-09,
+     "atol": 1.5625000000000003e-08,
+     "atolScale": "greatestAcceleration",
+     "source": "v01:L84"
+    },
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.15625,
+     "rtol": 1e-09,
+     "atol": 1.5625e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L84"
+    },
+    {
+     "quantity": "phaseRad",
+     "unit": "rad",
+     "value": 1.85459043600322,
+     "rtol": 1e-09,
+     "atol": 3.141592653589793e-09,
+     "atolScale": 3.141592653589793,
+     "source": "v01:L83"
+    },
+    {
+     "quantity": "displacement@t=0.1",
+     "unit": "m",
+     "value": 0.0199713367673235,
+     "rtol": 1e-09,
+     "atol": 2.5000000000000004e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L86"
+    },
+    {
+     "quantity": "velocity@t=0.1",
+     "unit": "m/s",
+     "value": -0.375953544109968,
+     "rtol": 1e-09,
+     "atol": 6.25e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L86"
+    }
+   ]
+  },
+  {
+   "id": "V01-F22",
+   "purpose": "Practice case P006, torsional",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "torsional",
+    "shearModulusPa": 80000000000.0,
+    "diameterM": 0.02,
+    "lengthM": 0.5,
+    "inertiaKgM2": 0.25,
+    "theta0Rad": 0.0349065850398866,
+    "omega0RadPerS": 0.0
+   },
+   "queriesSI": [
+    0.01
+   ],
+   "expected": [
+    {
+     "quantity": "polarSecondMomentM4",
+     "unit": "m4",
+     "value": 1.5707963267949e-08,
+     "rtol": 1e-09,
+     "atol": 1.5707963267948998e-17,
+     "atolScale": "polarSecondMomentM4",
+     "source": "v01:L89"
+    },
+    {
+     "quantity": "torsionalStiffnessNmPerRad",
+     "unit": "N.m/rad",
+     "value": 2513.27412287183,
+     "rtol": 1e-09,
+     "atol": 2.5132741228718303e-06,
+     "atolScale": "torsionalStiffnessNmPerRad",
+     "source": "v01:L89"
+    },
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 100.26513098524,
+     "rtol": 1e-09,
+     "atol": 1.0026513098524002e-07,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L91"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 15.9576912160573,
+     "rtol": 1e-09,
+     "atol": 1.59576912160573e-08,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L91"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.062665706865775,
+     "rtol": 1e-09,
+     "atol": 6.2665706865775e-11,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L91"
+    },
+    {
+     "quantity": "greatestAngularSpeed",
+     "unit": "rad/s",
+     "value": 3.49991332127165,
+     "rtol": 1e-09,
+     "atol": 3.49991332127165e-09,
+     "atolScale": "greatestAngularSpeed",
+     "source": "v01:L93"
+    },
+    {
+     "quantity": "angle@t=0.01",
+     "unit": "rad",
+     "value": 0.0187821655881395,
+     "rtol": 1e-09,
+     "atol": 1.87821655881395e-11,
+     "atolScale": "angle@t=0.01",
+     "source": "v01:L94"
+    }
+   ]
+  },
+  {
+   "id": "V01-F23",
+   "purpose": "Practice cases P007 and P008",
+   "model": "v01-free-undamped/staticDeflection",
+   "inputsSI": {
+    "staticDeflectionM": 0.0025,
+    "P008": {
+     "frequencyHz": 5.0,
+     "stiffnessFactor": 4,
+     "massFactor": 2
+    }
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 62.6311424133394,
+     "rtol": 1e-09,
+     "atol": 6.26311424133394e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L97"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 9.96805590657542,
+     "rtol": 1e-09,
+     "atol": 9.96805590657542e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L97"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.100320464629452,
+     "rtol": 1e-09,
+     "atol": 1.0032046462945201e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L97"
+    },
+    {
+     "quantity": "revPerMinOneTurnPerSwing",
+     "unit": "rev/min",
+     "value": 598.083354394525,
+     "rtol": 1e-09,
+     "atol": 5.980833543945251e-07,
+     "atolScale": "revPerMinOneTurnPerSwing",
+     "source": "v01:L97"
+    },
+    {
+     "quantity": "P008 newFrequencyHz",
+     "unit": "Hz",
+     "value": 7.07106781186548,
+     "rtol": 1e-09,
+     "atol": 7.07106781186548e-09,
+     "atolScale": "P008 newFrequencyHz",
+     "source": "v01:L99"
+    },
+    {
+     "quantity": "P008 newPeriodS",
+     "unit": "s",
+     "value": 0.14142135623731,
+     "rtol": 1e-09,
+     "atol": 1.4142135623731002e-10,
+     "atolScale": "P008 newPeriodS",
+     "source": "v01:L99"
+    },
+    {
+     "quantity": "P008 massFactorToRestore",
+     "unit": "",
+     "value": 4.0,
+     "rtol": 1e-09,
+     "atol": 4e-09,
+     "atolScale": "P008 massFactorToRestore",
+     "source": "v01:L100"
+    }
+   ]
+  },
+  {
+   "id": "V01-F24",
+   "purpose": "Assessment P101 (torsional)",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "torsional",
+    "inertiaKgM2": 0.032,
+    "torsionalStiffnessNmPerRad": 800.0
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 158.113883008419,
+     "rtol": 1e-09,
+     "atol": 1.58113883008419e-07,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L106"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 25.1646060522435,
+     "rtol": 1e-09,
+     "atol": 2.51646060522435e-08,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L106"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.0397383530631844,
+     "rtol": 1e-09,
+     "atol": 3.97383530631844e-11,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L106"
+    }
+   ]
+  },
+  {
+   "id": "V01-F25",
+   "purpose": "Assessment P102 (static deflection)",
+   "model": "v01-free-undamped/staticDeflection",
+   "inputsSI": {
+    "massKg": 60.0,
+    "staticDeflectionM": 0.004
+   },
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 49.5142656211319,
+     "rtol": 1e-09,
+     "atol": 4.95142656211319e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L109"
+    },
+    {
+     "quantity": "naturalFrequencyHz",
+     "unit": "Hz",
+     "value": 7.88044012716823,
+     "rtol": 1e-09,
+     "atol": 7.88044012716823e-09,
+     "atolScale": "naturalFrequencyHz",
+     "source": "v01:L109"
+    },
+    {
+     "quantity": "naturalPeriodS",
+     "unit": "s",
+     "value": 0.126896465662171,
+     "rtol": 1e-09,
+     "atol": 1.26896465662171e-10,
+     "atolScale": "naturalPeriodS",
+     "source": "v01:L109"
+    },
+    {
+     "quantity": "stiffnessNPerM",
+     "unit": "N/m",
+     "value": 147099.75,
+     "rtol": 1e-09,
+     "atol": 0.00014709975000000002,
+     "atolScale": "stiffnessNPerM",
+     "source": "v01:L109"
+    }
+   ]
+  },
+  {
+   "id": "V01-F26",
+   "purpose": "Assessment P103",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 3.0,
+    "stiffnessNPerM": 2700.0,
+    "x0M": 0.005,
+    "v0MPerS": 0.36
+   },
+   "queriesSI": [
+    0.08
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 30.0,
+     "rtol": 1e-09,
+     "atol": 3.0000000000000004e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L113"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.013,
+     "rtol": 1e-09,
+     "atol": 1.3e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L114"
+    },
+    {
+     "quantity": "phaseRad",
+     "unit": "rad",
+     "value": 1.17600520709514,
+     "rtol": 1e-09,
+     "atol": 3.141592653589793e-09,
+     "atolScale": 3.141592653589793,
+     "source": "v01:L114"
+    },
+    {
+     "quantity": "displacement@t=0.08",
+     "unit": "m",
+     "value": 0.00441858958890758,
+     "rtol": 1e-09,
+     "atol": 1.3e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L117"
+    }
+   ]
+  },
+  {
+   "id": "V01-F27",
+   "purpose": "Assessment P104, sign",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 0.5,
+    "stiffnessNPerM": 800.0,
+    "x0M": 0.0,
+    "v0MPerS": -0.6
+   },
+   "queriesSI": [
+    0.03,
+    "Tn/4"
+   ],
+   "expected": [
+    {
+     "quantity": "naturalFrequencyRadPerS",
+     "unit": "rad/s",
+     "value": 40.0,
+     "rtol": 1e-09,
+     "atol": 4e-08,
+     "atolScale": "naturalFrequencyRadPerS",
+     "source": "v01:L121"
+    },
+    {
+     "quantity": "amplitude",
+     "unit": "m",
+     "value": 0.015,
+     "rtol": 1e-09,
+     "atol": 1.5e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L122"
+    },
+    {
+     "quantity": "phaseRad",
+     "unit": "rad",
+     "value": -1.5707963267949,
+     "rtol": 1e-09,
+     "atol": 3.141592653589793e-09,
+     "atolScale": 3.141592653589793,
+     "source": "v01:L122"
+    },
+    {
+     "quantity": "displacement@t=0.03",
+     "unit": "m",
+     "value": -0.0139805862895084,
+     "rtol": 1e-09,
+     "atol": 1.5e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L125"
+    },
+    {
+     "quantity": "firstLeftmostTimeS",
+     "unit": "s",
+     "value": 0.0392699081698724,
+     "rtol": 1e-09,
+     "atol": 3.9269908169872404e-11,
+     "atolScale": "firstLeftmostTimeS",
+     "source": "v01:L127"
+    },
+    {
+     "quantity": "displacement@t=Tn/4",
+     "unit": "m",
+     "value": -0.015,
+     "rtol": 1e-09,
+     "atol": 1.5e-11,
+     "atolScale": "amplitude",
+     "source": "v01:L126"
+    }
+   ]
+  },
+  {
+   "id": "V01-F28",
+   "purpose": "Assessment P105, scaling",
+   "model": "ratio rule",
+   "inputsSI": {
+    "periodS": 0.3,
+    "massFactor": 2.25
+   },
+   "expected": [
+    {
+     "quantity": "newPeriodS",
+     "unit": "s",
+     "value": 0.45,
+     "rtol": 1e-09,
+     "atol": 4.5000000000000005e-10,
+     "atolScale": "newPeriodS",
+     "source": "v01:L130"
+    }
+   ]
+  },
+  {
+   "id": "V01-F29",
+   "purpose": "Assessment P106, which changes keep the period",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 1.5,
+    "stiffnessNPerM": 2400.0
+   },
+   "expected": [
+    {
+     "quantity": "periodAsBuilt",
+     "unit": "s",
+     "value": 0.15707963267949,
+     "rtol": 1e-09,
+     "atol": 1.5707963267949e-10,
+     "atolScale": "periodAsBuilt",
+     "source": "v01:L132"
+    },
+    {
+     "quantity": "period(a) pull doubled",
+     "unit": "s",
+     "value": 0.15707963267949,
+     "rtol": 1e-09,
+     "atol": 1.5707963267949e-10,
+     "atolScale": "period(a) pull doubled",
+     "source": "v01:L133"
+    },
+    {
+     "quantity": "period(b) mass doubled",
+     "unit": "s",
+     "value": 0.222144146907918,
+     "rtol": 1e-09,
+     "atol": 2.22144146907918e-10,
+     "atolScale": "period(b) mass doubled",
+     "source": "v01:L134"
+    },
+    {
+     "quantity": "period(c) both doubled",
+     "unit": "s",
+     "value": 0.15707963267949,
+     "rtol": 1e-09,
+     "atol": 1.5707963267949e-10,
+     "atolScale": "period(c) both doubled",
+     "source": "v01:L135"
+    },
+    {
+     "quantity": "period(d) hung vertically",
+     "unit": "s",
+     "value": 0.15707963267949,
+     "rtol": 1e-09,
+     "atol": 1e-15,
+     "atolScale": 1e-06,
+     "source": "v01:L136"
+    },
+    {
+     "quantity": "restsLower(d)",
+     "unit": "m",
+     "value": 0.00612915625,
+     "rtol": 1e-09,
+     "atol": 6.129156250000001e-12,
+     "atolScale": "restsLower(d)",
+     "source": "v01:L136"
+    },
+    {
+     "quantity": "period(e) stiffness doubled",
+     "unit": "s",
+     "value": 0.111072073453959,
+     "rtol": 1e-09,
+     "atol": 1.11072073453959e-10,
+     "atolScale": "period(e) stiffness doubled",
+     "source": "v01:L137"
+    }
+   ],
+   "expectedState": {
+    "correctChoices": [
+     "a",
+     "c",
+     "d"
+    ],
+    "source": "v01:L131 to L137"
+   }
+  },
+  {
+   "id": "V01-F30",
+   "purpose": "Assessment P107, speed at a position",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 1.2,
+    "stiffnessNPerM": 750.0,
+    "x0M": 0.024,
+    "v0MPerS": 0.0,
+    "position": 0.012
+   },
+   "expected": [
+    {
+     "quantity": "speedAtX=0.012",
+     "unit": "m/s",
+     "value": 0.519615242270663,
+     "rtol": 1e-09,
+     "atol": 5.196152422706631e-10,
+     "atolScale": "speedAtX=0.012",
+     "source": "v01:L143"
+    },
+    {
+     "quantity": "greatestSpeed",
+     "unit": "m/s",
+     "value": 0.6,
+     "rtol": 1e-09,
+     "atol": 6e-10,
+     "atolScale": "greatestSpeed",
+     "source": "v01:L141"
+    }
+   ]
+  },
+  {
+   "id": "V01-F31",
+   "purpose": "Assessment P108, equal shares",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "translational",
+    "massKg": 2.0,
+    "stiffnessNPerM": 1800.0,
+    "amplitudeM": 0.03
+   },
+   "expected": [
+    {
+     "quantity": "totalEnergyJ",
+     "unit": "J",
+     "value": 0.81,
+     "rtol": 1e-09,
+     "atol": 8.100000000000001e-10,
+     "atolScale": "totalEnergyJ",
+     "source": "v01:L146"
+    },
+    {
+     "quantity": "eachShareJ",
+     "unit": "J",
+     "value": 0.405,
+     "rtol": 1e-09,
+     "atol": 4.0500000000000005e-10,
+     "atolScale": "eachShareJ",
+     "source": "v01:L146"
+    },
+    {
+     "quantity": "equalSharePositionM",
+     "unit": "m",
+     "value": 0.0212132034355964,
+     "rtol": 1e-09,
+     "atol": 2.12132034355964e-11,
+     "atolScale": "equalSharePositionM",
+     "source": "v01:L146"
+    }
+   ]
+  },
+  {
+   "id": "V01-F32",
+   "purpose": "Trace sampling policy",
+   "model": "sampling",
+   "inputsSI": {
+    "samplesPerPeriod": 200,
+    "axisS": 1.5707963267949
+   },
+   "expected": [
+    {
+     "quantity": "chordErrorOfX",
+     "unit": "",
+     "value": 0.000123367518339412,
+     "rtol": 1e-09,
+     "atol": 1.23367518339412e-13,
+     "atolScale": "chordErrorOfX",
+     "source": "v01:L164"
+    },
+    {
+     "quantity": "intervalsPreset",
+     "unit": "",
+     "value": 1000.0,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-06,
+     "atolScale": "intervalsPreset",
+     "source": "v01:L166"
+    },
+    {
+     "quantity": "intervalsFourTimesMass",
+     "unit": "",
+     "value": 600.0,
+     "rtol": 1e-09,
+     "atol": 6.000000000000001e-07,
+     "atolScale": "intervalsFourTimesMass",
+     "source": "v01:L167"
+    },
+    {
+     "quantity": "intervalsFourTimesStiffness",
+     "unit": "",
+     "value": 2000.0,
+     "rtol": 1e-09,
+     "atol": 2.0000000000000003e-06,
+     "atolScale": "intervalsFourTimesStiffness",
+     "source": "v01:L168"
+    }
+   ]
+  },
+  {
+   "id": "V01-F33",
+   "purpose": "Torsional domain: twist above 30 degrees",
+   "model": "v01-free-undamped",
+   "inputsSI": {
+    "variant": "torsional",
+    "inertiaKgM2": 0.25,
+    "torsionalStiffnessNmPerRad": 2513.27412287183,
+    "theta0Rad": 0.6,
+    "omega0RadPerS": 0.0
+   },
+   "expectedState": {
+    "status": "invalid-input",
+    "code": "v01.out-of-range",
+    "field": "theta0Rad",
+    "source": "SSOT 2.2 (by rule)"
+   }
+  },
+  {
+   "id": "V01-F34",
+   "purpose": "Static helper turned round (revision 0.3, for V04)",
+   "model": "v01-free-undamped/staticDeflectionForFrequency",
+   "inputsSI": {
+    "cases": [
+     [
+      2.5,
+      20.0
+     ],
+     [
+      100.0,
+      20.0
+     ]
+    ],
+    "inputOrder": [
+     "massKg",
+     "naturalFrequencyRadPerS"
+    ]
+   },
+   "expected": [
+    {
+     "quantity": "stiffnessNPerM(2.5 kg, 20 rad/s)",
+     "unit": "N/m",
+     "value": 1000.0,
+     "rtol": 1e-09,
+     "atol": 1.0000000000000002e-06,
+     "atolScale": "stiffnessNPerM(2.5 kg, 20 rad/s)",
+     "source": "v01:L253"
+    },
+    {
+     "quantity": "staticDeflectionM(2.5 kg, 20 rad/s)",
+     "unit": "m",
+     "value": 0.024516625,
+     "rtol": 1e-09,
+     "atol": 2.4516625000000003e-11,
+     "atolScale": "staticDeflectionM(2.5 kg, 20 rad/s)",
+     "source": "v01:L253"
+    },
+    {
+     "quantity": "stiffnessNPerM(100 kg, 20 rad/s)",
+     "unit": "N/m",
+     "value": 40000.0,
+     "rtol": 1e-09,
+     "atol": 4e-05,
+     "atolScale": "stiffnessNPerM(100 kg, 20 rad/s)",
+     "source": "v01:L254"
+    },
+    {
+     "quantity": "staticDeflectionM(100 kg, 20 rad/s)",
+     "unit": "m",
+     "value": 0.024516625,
+     "rtol": 1e-09,
+     "atol": 2.4516625000000003e-11,
+     "atolScale": "staticDeflectionM(100 kg, 20 rad/s)",
+     "source": "v01:L254"
+    }
+   ]
+  }
+ ]
+}
