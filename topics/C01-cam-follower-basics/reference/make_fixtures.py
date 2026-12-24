@@ -12,6 +12,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 
 import c01_reference as ref
@@ -20,6 +21,44 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MM, DEG = ref.MM, ref.DEG
 TOL_LEN = {"rtol": 1e-9, "atol": 1e-12, "unit": "m"}
 TOL_ANG = {"rtol": 0.0, "atol": 1e-9, "unit": "rad"}
+NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE]-?\d+)?")
+
+
+def numbers(x):
+    if isinstance(x, bool) or isinstance(x, str) or x is None:
+        return
+    if isinstance(x, (int, float)):
+        yield float(x)
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from numbers(v)
+    else:
+        for v in x:
+            yield from numbers(v)
+
+
+def on_cited_lines(expected, sources, texts):
+    """True when every expected number is printed, as it stands or in mm or degrees, on the cited lines."""
+    pool = []
+    for s in sources:
+        m = re.match(r"(c01|ch04) L(\d+)(?:-L(\d+))?$", s)
+        if m:
+            for i in range(int(m.group(2)), int(m.group(3) or m.group(2)) + 1):
+                pool.extend(NUMBER.findall(texts[m.group(1)][i - 1]))
+    values = list(numbers(expected))
+    if not pool or not values:
+        return False
+    for v in values:
+        ok = False
+        for c in (v, v / MM, v / DEG):
+            for x in pool:
+                half = 0.5 * 10.0 ** -len(x.split(".")[1]) if "." in x and "e" not in x.lower() else 0.0
+                if math.isclose(abs(c), abs(float(x)), rel_tol=1e-9, abs_tol=1e-9) or \
+                        (half and half <= 5e-4 and abs(abs(c) - abs(float(x))) <= half * 1.02):
+                    ok = True
+        if not ok:
+            return False
+    return True
 
 
 def run_reference():
@@ -78,15 +117,20 @@ def disp(tip, R, q, degs, e=0.0, Rr=0.0):
 
 def main():
     LINES[:] = run_reference()
+    with open(os.path.join(HERE, "..", "..", "..", "chapters", "CH04-cams", "reference", "ch04_reference_output.txt"),
+              encoding="utf-8") as f:
+        texts = {"c01": LINES, "ch04": f.read().split("\n")}
     F = []
 
-    def add(fid, purpose, inputs, expected, sources, tol=None, query=None):
-        item = {"id": fid, "purpose": purpose, "inputs": inputs}
+    def add(fid, title, inputs, expected, sources, tol=None, query=None):
+        item = {"id": fid, "title": title, "inputs": inputs}
         if query is not None:
             item["query"] = query
         item["expected"] = expected
         item["tolerance"] = tol if tol is not None else {"length": TOL_LEN, "angle": TOL_ANG}
+        sources = [re.sub(r" to (?=L\d)", "-", x) for x in sources]
         item["source"] = sources
+        item["checkedOnCitedLines"] = on_cited_lines(expected, sources, texts)
         F.append(item)
 
     add("C01-F0", "starter hand-check: prime radius at zero lift", {"baseRadius": 0.030, "Rr": 0.005, "e": 0.0},
@@ -197,15 +241,13 @@ def main():
         {k: list(a) for k, a in described.items()}, {k: rule(*a) for k, a in described.items()}, ["SSOT 2.8 rule"], tol={"exact": True})
     add("C01-F27", "near the line limit", case("knife", 28, 10, 17), outputs("knife", 28, 10, 17),
         src("knife, disc 28, q 10, line 17 right (|e| < Rp)", "line 17 right: lowest 5.9161"))
-    doc = {"topicId": "C01", "modelId": "c01-disc-cam", "ssotRevision": "0.3", "units": "SI: m and rad",
-           "generator": "topics/C01-cam-follower-basics/reference/make_fixtures.py",
-           "reference": "topics/C01-cam-follower-basics/reference/c01_reference_output.txt",
-           "note": "Expected values from the closed forms of c01_reference.py (method A); a source entry 'c01 Lnn' is the output line holding the printed value, 'ch04 Lnn' the chapter output line cited by the SSOT.",
-           "fixtures": F}
+    doc = {"topic": "C01", "model": "c01-disc-cam", "conventionId": "C-xy-ccw-v1", "units": "SI (m, rad)",
+           "reference": "reference/c01_reference_output.txt", "fixtures": F}
     path = os.path.join(HERE, "..", "draft", "fixtures.json")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-    print("wrote %d fixtures to draft/fixtures.json" % len(F))
+        f.write(json.dumps(doc, indent=1, ensure_ascii=False, allow_nan=False) + "\n")
+    print("wrote %d fixtures to draft/fixtures.json; every expected number on the cited lines for %d"
+          % (len(F), sum(x["checkedOnCitedLines"] for x in F)))
 
 
 if __name__ == "__main__":

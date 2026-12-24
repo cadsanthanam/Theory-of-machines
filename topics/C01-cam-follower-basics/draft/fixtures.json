@@ -1,15 +1,13 @@
 {
- "topicId": "C01",
- "modelId": "c01-disc-cam",
- "ssotRevision": "0.3",
- "units": "SI: m and rad",
- "generator": "topics/C01-cam-follower-basics/reference/make_fixtures.py",
- "reference": "topics/C01-cam-follower-basics/reference/c01_reference_output.txt",
- "note": "Expected values from the closed forms of c01_reference.py (method A); a source entry 'c01 Lnn' is the output line holding the printed value, 'ch04 Lnn' the chapter output line cited by the SSOT.",
+ "topic": "C01",
+ "model": "c01-disc-cam",
+ "conventionId": "C-xy-ccw-v1",
+ "units": "SI (m, rad)",
+ "reference": "reference/c01_reference_output.txt",
  "fixtures": [
   {
    "id": "C01-F0",
-   "purpose": "starter hand-check: prime radius at zero lift",
+   "title": "starter hand-check: prime radius at zero lift",
    "inputs": {
     "baseRadius": 0.03,
     "Rr": 0.005,
@@ -34,11 +32,12 @@
     "ch04 L4",
     "c01 L5",
     "c01 L6"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F1",
-   "purpose": "circle relations of the preset",
+   "title": "circle relations of the preset",
    "inputs": {
     "tip": "roller",
     "R": 0.04,
@@ -81,11 +80,12 @@
     "ch04 L64",
     "c01 L9",
     "c01 L10"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F2",
-   "purpose": "in-line displacement of the three tips",
+   "title": "in-line displacement of the three tips",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -147,13 +147,14 @@
     }
    },
    "source": [
-    "ch04 L66 to L73",
+    "ch04 L66-L73",
     "c01 L19"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F3",
-   "purpose": "mirror symmetry s(360 - theta) = s(theta), in line",
+   "title": "mirror symmetry s(360 - theta) = s(theta), in line",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -172,11 +173,12 @@
    },
    "source": [
     "c01 L31"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F4",
-   "purpose": "largest gaps between tips, in line",
+   "title": "largest gaps between tips, in line",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -204,11 +206,12 @@
     "ch04 L80",
     "ch04 L81",
     "c01 L34"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F5",
-   "purpose": "order knife <= roller <= flat face",
+   "title": "order knife <= roller <= flat face",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -226,11 +229,12 @@
    },
    "source": [
     "c01 L30"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F6",
-   "purpose": "roller on R equals knife edge on R + Rr",
+   "title": "roller on R equals knife edge on R + Rr",
    "inputs": {
     "roller": {
      "tip": "roller",
@@ -255,11 +259,12 @@
    },
    "source": [
     "c01 L29"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F7",
-   "purpose": "pitch curve does not depend on the line",
+   "title": "pitch curve does not depend on the line",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -295,11 +300,12 @@
     "c01 L10",
     "c01 L11",
     "c01 L12"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F8",
-   "purpose": "offset line 10 mm right, three tips",
+   "title": "offset line 10 mm right, three tips",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -353,15 +359,16 @@
     }
    },
    "source": [
-    "ch04 L83 to L85",
+    "ch04 L83-L85",
     "c01 L40",
     "c01 L41",
     "c01 L42"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F9",
-   "purpose": "offset mirror: line 10 mm left",
+   "title": "offset mirror: line 10 mm left",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -419,11 +426,12 @@
     "c01 L44",
     "c01 L46",
     "c01 L47"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F10",
-   "purpose": "with an offset the follower is not lowest at theta = 0",
+   "title": "with an offset the follower is not lowest at theta = 0",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -456,11 +464,12 @@
     "c01 L49",
     "c01 L50",
     "c01 L51"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F11",
-   "purpose": "gap between pitch circle and disc along lines from O",
+   "title": "gap between pitch circle and disc along lines from O",
    "inputs": {
     "tip": "roller",
     "R": 0.04,
@@ -489,11 +498,12 @@
     "c01 L54",
     "c01 L55",
     "c01 L56"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F12",
-   "purpose": "touching points for the drawing",
+   "title": "touching points for the drawing",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -581,11 +591,12 @@
     "c01 L59",
     "c01 L66",
     "c01 L68"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F13",
-   "purpose": "a larger roller moves more like a flat face (evidence only; outside the domain)",
+   "title": "a larger roller moves more like a flat face (evidence only; outside the domain)",
    "inputs": {
     "R": 0.04,
     "q": 0.01,
@@ -617,11 +628,12 @@
    "source": [
     "c01 L34",
     "c01 L37"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F14",
-   "purpose": "periodic seam",
+   "title": "periodic seam",
    "inputs": {
     "tip": "roller",
     "R": 0.04,
@@ -637,11 +649,12 @@
    },
    "source": [
     "c01 L32"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F15",
-   "purpose": "C01-P001 worked answer",
+   "title": "C01-P001 worked answer",
    "inputs": {
     "tip": "roller",
     "R": 0.04,
@@ -685,13 +698,14 @@
     }
    },
    "source": [
-    "ch04 L87 to L90",
+    "ch04 L87-L90",
     "c01 L18"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F16",
-   "purpose": "C01-P003 practice answer",
+   "title": "C01-P003 practice answer",
    "inputs": {
     "R": 0.06,
     "q": 0.015,
@@ -731,11 +745,12 @@
     "ch04 L91",
     "ch04 L92",
     "c01 L124"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F17",
-   "purpose": "C01-P004 practice answer",
+   "title": "C01-P004 practice answer",
    "inputs": {
     "tip": "knife",
     "R": 0.05,
@@ -768,13 +783,14 @@
     }
    },
    "source": [
-    "ch04 L93 to L95",
+    "ch04 L93-L95",
     "c01 L73"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F18",
-   "purpose": "C01-P005 worked answer",
+   "title": "C01-P005 worked answer",
    "inputs": {
     "knife": {
      "tip": "knife",
@@ -831,11 +847,12 @@
     "ch04 L84",
     "c01 L71",
     "c01 L72"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F19",
-   "purpose": "C01-P103 item answer",
+   "title": "C01-P103 item answer",
    "inputs": {
     "tip": "roller",
     "R": 0.045,
@@ -871,11 +888,12 @@
    "source": [
     "c01 L76",
     "c01 L78"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F20",
-   "purpose": "C01-P104 item answer",
+   "title": "C01-P104 item answer",
    "inputs": {
     "pitchCircleRadius": 0.062,
     "q": 0.009,
@@ -900,11 +918,12 @@
    },
    "source": [
     "c01 L79"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F21",
-   "purpose": "C01-P105 item answer",
+   "title": "C01-P105 item answer",
    "inputs": {
     "R": 0.035,
     "q": 0.008,
@@ -938,11 +957,12 @@
    "source": [
     "c01 L80",
     "c01 L81"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F22",
-   "purpose": "C01-P106 item answer and its distractors",
+   "title": "C01-P106 item answer and its distractors",
    "inputs": {
     "R": 0.055,
     "q": 0.01,
@@ -999,11 +1019,12 @@
     "c01 L82",
     "c01 L83",
     "c01 L84"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F23",
-   "purpose": "zero and boundary: q = 0",
+   "title": "zero and boundary: q = 0",
    "inputs": {
     "tip": "roller",
     "R": 0.04,
@@ -1031,11 +1052,12 @@
    },
    "source": [
     "c01 L87"
-   ]
+   ],
+   "checkedOnCitedLines": true
   },
   {
    "id": "C01-F24",
-   "purpose": "line limit depends on the tip",
+   "title": "line limit depends on the tip",
    "inputs": {
     "R": 0.028,
     "q": 0.01,
@@ -1079,11 +1101,12 @@
     "c01 L90",
     "c01 L91",
     "c01 L100"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F25",
-   "purpose": "invalid input and recovery (values in mm)",
+   "title": "invalid input and recovery (values in mm)",
    "inputs": {
     "cases": [
      [
@@ -1212,11 +1235,12 @@
     "c01 L93",
     "c01 L96",
     "c01 L99"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F26",
-   "purpose": "classification by the rule of SSOT 2.8 (qualitative; no reference line)",
+   "title": "classification by the rule of SSOT 2.8 (qualitative; no reference line)",
    "inputs": {
     "C01-P002 (i)": [
      "slides",
@@ -1361,11 +1385,12 @@
    },
    "source": [
     "SSOT 2.8 rule"
-   ]
+   ],
+   "checkedOnCitedLines": false
   },
   {
    "id": "C01-F27",
-   "purpose": "near the line limit",
+   "title": "near the line limit",
    "inputs": {
     "tip": "knife",
     "R": 0.028,
@@ -1398,7 +1423,8 @@
    "source": [
     "c01 L101",
     "c01 L102"
-   ]
+   ],
+   "checkedOnCitedLines": false
   }
  ]
 }
