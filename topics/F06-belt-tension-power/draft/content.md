@@ -98,7 +98,7 @@ Answer: A.
 - Reply to B: "Friction adds to the tension as you go towards the tight side."
 - Reply to C: "Then friction would have nothing to do, and the belt could not pull."
 
-**Figure F06-FIG2 — One short piece.** Draw: the small pulley with a short piece of belt highlighted, then the same piece drawn large beside it. On the large piece: the slack-end pull labelled "T", the tight-end pull labelled "T + dT", the pulley's push "dN" outwards from the centre, and friction "dF" along the surface, pointing towards the slack end. Draw the pulley's push and friction to one scale, with a bar marked "10 N"; the two end pulls are much larger, so draw them shortened, with a break mark. Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "A short piece of belt. It is pulled at both ends, a little harder at the tight end. The pulley pushes it outwards with 10.2 N and friction supplies 3.06 N along the surface." <!-- src: f06:L255 -->
+**Figure F06-FIG2 — One short piece.** Draw: the small pulley with a short piece of belt highlighted, then the same piece drawn large beside it. On the large piece, name the pull at the slack end "T" and the pull at the tight end "T + dT", drawn faint and not to scale. Then draw three forces to one scale, with a bar marked "10 N": the two end pulls added together, one arrow labelled "pull of the belt", pointing inwards and a little towards the tight end; the pulley's push "dN", 10.2 N, outwards; and friction "dF", 3.06 N, along the surface towards the slack end. Scale/units: N. Do not: no textbook figure, no copied drawing. **Text alternative:** "A short piece of belt. It is pulled at both ends, a little harder at the tight end. The pulley pushes it outwards with 10.2 N, and friction of 3.06 N acts along the surface towards the slack end." <!-- src: f06:L255 -->
 
 ### F06-C2 Wrap multiplies grip
 <!-- block: F06-C2; maps to ConceptData -->
@@ -673,7 +673,7 @@ Options of `state`: holds / is on the point of slipping / slips.
 **Full solution.**
 1. Rim pull 2500/12 = 208.3 N, so T_1 = 500 + 104.2 = **604.2 N** and T_2 = 500 − 104.2 = **395.8 N**.
 2. T_c = 0.25 × 12² = 36.0 N. Ratio (604.2 − 36.0)/(395.8 − 36.0) = 1.579, below e^(0.35 × 2.967) = 2.825: the belt **holds**. It needs only 74.8° of wrap.
-3. Slip load = 2 × (500 − 36.0) × 1.825/3.825 × 12 = **5.31 kW**.
+3. Slip load = 2 × (500 − 36.0) × (2.825 − 1)/(2.825 + 1) × 12 = **5.31 kW**.
 4. Best speed √(800/(3 × 0.25)) = **32.66 m/s**; most power **11.25 kW**. No power at 56.57 m/s.
 
 **After a right answer.** Any initial tension from 254.3 N to 695.8 N would carry 2.5 kW within the 800 N limit. <!-- src: f06:L93 to L96, L270 to L272 -->
@@ -914,7 +914,7 @@ Options of `a`: holds / is on the point of slipping / slips.
 | A faster belt always carries more power. | Only up to the best speed. |
 | Tightening a belt raises its power without limit. | The tight side must stay within its limit. |
 | The larger pulley decides when the belt slips. | The smaller wrap decides. |
-| Centrifugal tension does not load the belt. | It is part of both tensions and takes away grip. |
+| Centrifugal tension only pulls the belt off the pulley. | It also uses part of the tension the belt is allowed to carry. |
 
 <!-- block: F06-summary.limits -->
 This topic treats a perfectly flexible belt with one coefficient of friction everywhere and a given tension limit. The initial tension rule is approximate. Nothing here covers creep, the belt's strength, heat or life, or whether a drive is safe.
