@@ -9,7 +9,8 @@ Every quantity is found by two methods that share no formula, and the two must a
 Run:  py -3.11 -B ch04_reference.py > ch04_reference_output.txt      (any Python 3.8+ works)
 The printed blocks are quoted in ../MASTER_PLAN.md (appendix B). The block headed "Largest disagreement"
 lists the largest disagreement between the two methods for each quantity; the block added after it for plan
-draft 1.1 lists its own. Lines already printed must not change or move: the topic specifications cite them.
+draft 1.1 lists its own, as does the
+block added for draft 1.2. Lines already printed must not change or move: the topic specifications cite them.
 
 Convention C-xy-ccw-v1 (a proposal of the plan): cam centre O at the origin, x right, y up, angles and
 angular rates counter-clockwise positive, SI units inside. The cam turns counter-clockwise through the
@@ -1110,11 +1111,13 @@ def smooth_pieces(m):
     return out
 
 
-def least_radius(m, Rp, e=0.0, d=3.0e-4):
+def least_radius(m, Rp, e=0.0, d=3.0e-4, until=None):
     """Smallest convex radius of a translating pitch curve, each smooth piece searched right up to its ends.
     Returns (method A radius, angle, method B radius)."""
     best_a, best_x, best_b = -1.0e9, 0.0, -1.0e9
     for lo, hi in smooth_pieces(m):
+        if until is not None and hi > until + 1e-9:
+            continue
         x, v = peak(lambda th: tr_kappa(m, Rp, e, th), lo + 1e-9, hi - 1e-9)
         if v > best_a:
             best_a, best_x = v, x
@@ -1232,6 +1235,43 @@ def block_corrections():
         print("    %.2e  %s" % (WORST[quantity], quantity))
 
 
+def block_audit():
+    start = len(ORDER)
+    rule("Added for plan draft 1.2: values the audited topic specifications use (the lines above are unchanged)")
+
+    def return_peak(Rb, Rr, numeric=False):
+        Rp = Rb + Rr
+        if numeric:
+            f = lambda th: abs(tr_phi_numeric(BRIEF, Rp, 0.0, th))
+        else:
+            f = lambda th: abs(tr_phi(BRIEF, Rp, 0.0, th))
+        return peak(f, 180 * DEG + 1e-4, 240 * DEG - 1e-4)
+
+    x, v = return_peak(30 * MM, 10 * MM)
+    note("draft 1.2: largest pressure angle (formula vs numeric normal of the pitch curve), rad",
+         v, abs(tr_phi_numeric(BRIEF, 40 * MM, 0.0, x)), 1.0)
+    print("  design brief: largest return pressure angle %.6f deg at cam angle %.4f deg" % (v / DEG, x / DEG))
+
+    ra, rb = (bisect(lambda Rr, k=k: return_peak(30 * MM, Rr, k)[1] - 30 * DEG, 10 * MM, 15 * MM, it=60)
+              for k in (False, True))
+    note("draft 1.2: least roller for 30 deg (closed-form pressure angle vs numeric normal), relative", ra, rb, ra)
+    pa, _, pb = least_radius(with_return(60), 30 * MM + ra)
+    note("draft 1.2: smallest convex pitch radius (closed form vs circle through three points)", pa, pb, pa)
+    print("  design brief, base 30 kept: the return meets 30 deg with a roller of %.4f mm, leaving %.4f mm"
+          " for the profile" % (ra / MM, (pa - ra) / MM))
+
+    print("  smallest convex pitch radius on the 20 mm rise alone (base 30, roller 10, in line, rise in 120 deg):")
+    for key in ("SHM", "PAR", "CYC", "P345"):
+        m = program(20 * MM, ("rise", 120, key), ("dwell", 60, None), ("return", 90, key), ("dwell", 90, None))
+        ra, x, rb = least_radius(m, 40 * MM, until=120 * DEG)
+        note("draft 1.2: smallest convex pitch radius (closed form vs circle through three points)", ra, rb, ra)
+        print("    %-5s   %9.4f mm" % (key, ra / MM))
+
+    print("  largest disagreement between method A and method B for the values of this block:")
+    for quantity in ORDER[start:]:
+        print("    %.2e  %s" % (WORST[quantity], quantity))
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="ascii", newline="\n")
@@ -1247,6 +1287,7 @@ def main():
     block_c05()
     block_summary()
     block_corrections()
+    block_audit()
 
 
 if __name__ == "__main__":

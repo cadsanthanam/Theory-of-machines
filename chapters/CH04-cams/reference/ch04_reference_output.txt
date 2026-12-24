@@ -419,3 +419,16 @@ Added for plan draft 1.1: values that correct or complete the blocks above (the 
     9.48e-11  draft 1.1: largest pressure angle (formula vs numeric normal of the pitch curve), rad
     1.91e-06  draft 1.1: largest v, a, j over a stroke (closed-form peak vs central differences)
     5.05e-11  draft 1.1: swinging pressure angle (vector formula vs numeric normal), rad
+====================================================================================================
+Added for plan draft 1.2: values the audited topic specifications use (the lines above are unchanged)
+  design brief: largest return pressure angle 31.482154 deg at cam angle 213.8457 deg
+  design brief, base 30 kept: the return meets 30 deg with a roller of 12.9150 mm, leaving 12.9706 mm for the profile
+  smallest convex pitch radius on the 20 mm rise alone (base 30, roller 10, in line, rise in 120 deg):
+    SHM       43.6364 mm
+    PAR       37.0241 mm
+    CYC       38.8568 mm
+    P345      40.0000 mm
+  largest disagreement between method A and method B for the values of this block:
+    8.74e-11  draft 1.2: largest pressure angle (formula vs numeric normal of the pitch curve), rad
+    7.89e-10  draft 1.2: least roller for 30 deg (closed-form pressure angle vs numeric normal), relative
+    7.68e-07  draft 1.2: smallest convex pitch radius (closed form vs circle through three points)

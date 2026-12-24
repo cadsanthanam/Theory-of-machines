@@ -1,10 +1,10 @@
 # Cams chapter master plan: cams and followers (C01 to C05)
 
-Draft 1.1 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
+Draft 1.2 | 24 December 2026 | Proposal for owner and faculty review | Non-normative
 
-This document plans the Cams family topic by topic: what each topic teaches, what the learner does in the Experiment tab, which numbers appear, how each number was checked, and the order of the documents that follow. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: branch `claude/cams-plan-ddc6e7`, cut from the local branch `integration/wave1-2026-12-22` at `2f8ea5d` (local `development` plus the unreviewed wave-one fixes of 22 December 2026; none of it is pushed). Draft 1.1 was corrected on branch `claude/plan-fix-cams`, cut from `claude/phase-b-cams` at `4b22721`, where the five topic specifications stand at revision 0.3 with lesson manuscripts and fixtures `[Repo]`. It was asked for under the owner's instruction of 24 December 2026, "resume the task and finish fully" `[Brief]`. That is not a review or an approval.
+This document plans the Cams family topic by topic: what each topic teaches, what the learner does in the Experiment tab, which numbers appear, how each number was checked, and the order of the documents that follow. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: branch `claude/cams-plan-ddc6e7`, cut from the local branch `integration/wave1-2026-12-22` at `2f8ea5d` (local `development` plus the unreviewed wave-one fixes of 22 December 2026; none of it is pushed). Draft 1.1 was corrected on branch `claude/plan-fix-cams`, cut from `claude/phase-b-cams` at `4b22721`, where the five topic specifications stand at revision 0.3 with lesson manuscripts and fixtures `[Repo]`. It was asked for under the owner's instruction of 24 December 2026, "resume the task and finish fully" `[Brief]`. That is not a review or an approval. Draft 1.2 was then compared with the specifications as repaired after their manuscript audit, at `32de1fc` on `claude/phase-b-cams` `[Repo]`.
 
-**Change log.** 1.0 (22 December 2026): first draft. 1.1 (24 December 2026): corrected from the findings the five topic specifications recorded against 1.0 (section 0.7); values added at the end of the reference output, whose earlier lines are unchanged. No owner decision is taken.
+**Change log.** 1.0 (22 December 2026): first draft. 1.1 (24 December 2026): corrected from the findings the five topic specifications recorded against 1.0 (section 0.7); values added at the end of the reference output, whose earlier lines are unchanged. No owner decision is taken. 1.2 (24 December 2026): corrected where 1.1 differed from the audited specifications (section 0.8); values again added only at the end of the reference output. No owner decision is taken.
 
 ## 0. How to read this plan
 
@@ -46,6 +46,8 @@ This document plans the Cams family topic by topic: what each topic teaches, wha
 | Draft 1.1: smallest pitch radius searched up to the joins | Closed form against the three-point circle, extrapolated to each join | 6.0 x 10⁻⁶ |
 | Draft 1.1: largest v, a, j over a stroke | Closed-form peak against central differences | 1.9 x 10⁻⁶ |
 | Draft 1.1: pressure angles (translating and swinging) | Formula against the numeric normal | 9.5 x 10⁻¹¹ rad |
+| Draft 1.2: brief cam's peak pressure angle; least roller for 30° | Formula against the numeric normal | 8.7 x 10⁻¹¹ rad; 7.9 x 10⁻¹⁰ |
+| Draft 1.2: smallest pitch radius on the rise, and with the least roller | Closed form against the three-point circle | 7.7 x 10⁻⁷ |
 
 The largest figures are the size expected of the numerical step (three points, or a difference taken beside a join), not of the closed form. One comparison is kept out of the table on purpose: a flat face dropped on the design-brief cam of C05 does **not** recover the program (it is held off by up to 3.54 mm), because that cam cannot be followed by a flat face. That is a finding of the plan (section 6.5), not a disagreement.
 
@@ -109,11 +111,28 @@ The largest figures are the size expected of the numerical step (three points, o
 
 C01-Q to C05-Q rows in the same sections ask things of other topics, not of this plan. Two things the specifications do differently are not findings and are recorded where they apply: C05's fourth objective (6.5) and C05 not showing the displacement diagram on entry (CD-9).
 
+**0.8 Corrections in draft 1.2.** Places where draft 1.1 differed from the audited specifications. The specification is followed.
+
+| Where | What changed |
+|---|---|
+| 1, CP1 | C05 shows the pressure-angle plot, not the displacement diagram, on entry |
+| CF2 | C03 draws two of the four curves in other line styles |
+| CG2 | The learner, not the application, draws the roller circles and face lines |
+| CM2 | C04 uses golden-section search in the application, for its smallest radius |
+| 6, 10.2 | Difficulty differs by topic; C03 has nine cases, so forty-one in all |
+| 6.1 (C01) | LO2 names curves rather than marking them; case W2 gives each line in the question; assessment types |
+| 6.2 (C02) | Assessment types |
+| 6.3 (C03) | Practice case P009 added; what is solved twice; what More holds |
+| 6.4 (C04) | "Along the normal"; what More holds; assessment types |
+| 6.5 (C05) | Return peak at 213.8°, not 213.9°; a larger roller as a fifth change; rise-only radii of P009; assessment types |
+
+Not folded in: the misconceptions, concept blocks and extra clauses of objectives that the specifications add. They add to this plan and contradict nothing in it.
+
 ## 1. The chapter in one page
 
 **The chapter's question.** Chapters 1 and 2 took a mechanism and asked how it moves and how fast. This chapter turns the question round: **you decide how the follower must move; what shape must the cam be, and will that shape work?**
 
-**The design decision that shapes everything.** Each screen shows two drawings of the same thing, side by side and tied together: the cam with its follower, and the displacement diagram. A dot on the diagram and the follower on the cam move as one. The learner comes to read either drawing as the other `[New]`.
+**The design decision that shapes everything.** Each screen shows two drawings of the same thing, side by side and tied together: the cam with its follower, and one plot, which is the displacement diagram except in C05, where the pressure-angle plot takes its place (CD-9). A dot on the plot and the follower on the cam move as one. The learner comes to read either drawing as the other `[New]`.
 
 **One cam, met four times `[New]`.** Topics C02 to C05 keep one set of numbers, so that a result met once is recognised when it returns.
 
@@ -138,7 +157,7 @@ C01-Q to C05-Q rows in the same sections ask things of other topics, not of this
 - On the chapter cam the roller is pushed at most 17.0° off its line of travel on the rise and 22.2° on the quicker return. Moving the follower line 5 mm to the right changes these to 11.5° and 27.3°: offset helps one stroke and hurts the other.
 - With a flat face the point of contact wanders 15 mm to one side on the rise and 20 mm to the other on the return, so the face must be at least 35 mm wide.
 - A follower arm of 75 mm swinging 15° on the same program is pushed at most 12.6° off its travel on the rise and 27.4° on the return. Turn the cam the other way and the figures become 22.9° and 17.7°.
-- Shortening the return to 60° raises its largest pressure angle to 31.5°. A base circle of 32.9 mm, or a follower line 1.7 mm to the left, or a return of 63.6°, each brings it back to 30°. A smoother law makes it worse: 36.1° for the 3-4-5 polynomial and 37.8° for cycloidal.
+- Shortening the return to 60° raises its largest pressure angle to 31.5°. A base circle of 32.9 mm, or a follower line 1.7 mm to the left, or a return of 63.6°, or a roller of 12.9 mm, each brings it back to 30°. A smoother law makes it worse: 36.1° for the 3-4-5 polynomial and 37.8° for cycloidal.
 - With a roller, that 60° return leaves a profile radius of 14.0 mm at the tip of the cam. With a flat face it cannot be made at all unless the base circle is larger than 70 mm.
 
 ## 2. What exists today, and what is missing
@@ -245,7 +264,7 @@ Words used on screen, each `[Memory]`: cam; follower; knife edge, roller, flat f
 
 **CF1. True shape.** The cam is drawn with equal scales in x and y and a printed scale bar (master L3, U9).
 
-**CF2. Four curves, four line styles.** Base circle: thin solid. Prime circle: short dashes. Pitch curve: long dash and dot. Cam profile: thick solid. Each carries its name on a leader line. Colour is never the only difference (master U6).
+**CF2. Four curves, four line styles.** Base circle: thin solid. Prime circle: short dashes. Pitch curve: long dash and dot. Cam profile: thick solid. Each carries its name on a leader line. Colour is never the only difference (master U6). C03 departs: it draws the prime circle thin dashed and the pitch curve dotted.
 
 **CF3. The marker.** One dot on the displacement diagram and one on the cam (the trace point) are the same model state. Dragging either moves both.
 
@@ -253,7 +272,7 @@ Words used on screen, each `[Memory]`: cam; follower; knife edge, roller, flat f
 
 ### 4.5 Plots of displacement, velocity, acceleration and jerk
 
-**CP1. The displacement diagram is always shown.** Chapter 1 rule X1 allows no graph on entry "except an explicitly justified essential value or visual comparison". Justified here: in this chapter the displacement diagram is the object being studied, as the mechanism is in Chapter 1. One diagram, s against θ, is on screen on entry. Velocity, acceleration and jerk appear on request, one at a time (CD-9).
+**CP1. The displacement diagram is always shown.** Chapter 1 rule X1 allows no graph on entry "except an explicitly justified essential value or visual comparison". Justified here: in this chapter the displacement diagram is the object being studied, as the mechanism is in Chapter 1. One diagram, s against θ, is on screen on entry. Velocity, acceleration and jerk appear on request, one at a time (CD-9). C05 departs: its pressure-angle plot is on screen on entry and the diagram is in More.
 
 **CP2. Axes.** Horizontal: cam angle from 0° to 360°, ticked every 30°, with the strokes named above the axis (Rise, Dwell, Return, Dwell). A second scale in seconds at the declared speed is available in More. Vertical: one quantity per plot, with its unit on the axis: s in mm, v in m/s, a in m/s², j in m/s³. Two units never share an axis (master U5).
 
@@ -271,7 +290,7 @@ Words used on screen, each `[Memory]`: cam; follower; knife edge, roller, flat f
 
 **CG1. Where.** C03 and C04: an unmarked Experiment activity, guided Solved problems with feedback per step, and marked items in Assessment. Twelve stations at 30° unless the case states otherwise `[Memory]`.
 
-**CG2. Tools, and no others.** A circle about a point with a typed radius. A line through the centre at a typed angle. A line touching a named circle (for the offset circle). A length stepped off from a circle along a line. An arc of typed radius about a point (the arm of C04). A line through a point at right angles to a line (flat-face lines, C03). A turn of a point about another point by a typed angle (the arm at each station's swing, C04). Mark a point, snapping to the crossing of two drawn curves. A measure of distance and angle, ungraded. Undo and redo. Each has a form and keyboard route. The learner places the points; the application draws the smooth curve through them and the roller circles or face lines, and says so.
+**CG2. Tools, and no others.** A circle about a point with a typed radius. A line through the centre at a typed angle. A line touching a named circle (for the offset circle). A length stepped off from a circle along a line. An arc of typed radius about a point (the arm of C04). A line through a point at right angles to a line (flat-face lines, C03). A turn of a point about another point by a typed angle (the arm at each station's swing, C04). Mark a point, snapping to the crossing of two drawn curves. A measure of distance and angle, ungraded. Undo and redo. Each has a form and keyboard route. The learner places the points and draws the roller circles or face lines with these tools; the application draws the smooth curve through the points and the cam from the learner's own circles or lines, and says so.
 
 **CG3. Marking rule, a starting proposal.** A constructed station point is accepted within 2° in direction and within 3 percent of the lift in distance, both measured from O to the expected point (an offset station is not on a line through O). A swing has no lift in millimetres: C04 uses 3 percent of the arc travel. A pressure angle is calculated, not measured on the drawing, because the tools cannot give the normal to a learner's curve. A calculated answer is **not** accepted within 2 percent, the figure draft 1.0 took from the Chapter 2 draft (its KC4): in C01 that accepts a wrong follower's answer. The specifications use 0.5 percent or 0.02 mm and 0.5° (C01), and 1 percent plus a stated absolute tolerance (C02 to C05). Geometry is marked, never pixels. All these figures need faculty review (FC-7).
 
@@ -289,7 +308,7 @@ Words used on screen, each `[Memory]`: cam; follower; knife edge, roller, flat f
 
 Each geometry owner computes the radius of curvature of its own pitch curve; C05 never derives it (C05-R2). The graph has no cycle. The 3-4-5 polynomial is one more law and would be owned by C02 even though it is first taught in C05 (CD-7).
 
-**CM2. Closed form in the application.** Every displayed quantity is an explicit formula. A peak with a closed form uses it (every motion law, every extreme of the disc cam). A peak without one is found by bounded root finding on the closed-form derivative, with stroke ends and inner joins as candidates, and ties reported as ties. A design search (C05) is a grid, a check that the rule changes only once, and bisection, with four stated outcomes; where the rule does not change only once, no single answer is given. Golden-section search is used only as an independent check. Nothing depends on the frame rate.
+**CM2. Closed form in the application.** Every displayed quantity is an explicit formula. A peak with a closed form uses it (every motion law, every extreme of the disc cam). A peak without one is found by bounded root finding on the closed-form derivative, with stroke ends and inner joins as candidates, and ties reported as ties. A design search (C05) is a grid, a check that the rule changes only once, and bisection, with four stated outcomes; where the rule does not change only once, no single answer is given. Golden-section search is an independent check, except that C04 also uses it, after a fixed scan, to find the smallest convex radius. Nothing depends on the frame rate.
 
 **CM3. Fixtures.** Each topic's fixtures are to be cut from `reference/ch04_reference_output.txt`, which was produced without the application's code (master S4). Proposed tolerance: 1 x 10⁻⁹ relative to the natural scale for closed forms. The specifications cut theirs from their own reference scripts, which cite this output by line, so no existing line of it may change or move.
 
@@ -323,9 +342,9 @@ Common to all five:
 
 - **Sections.** Overview, Concepts, Experiment, Solved problems, Assessment, Recap.
 - **Controls in the Experiment.** Play, Reset this, one activity action, More, Next (five at most, Chapter 1 rule V2).
-- **Cases.** Two worked (W) and two practice (P) per topic are planned here, with new numbers. Master L2 asks for a worked and a practice case per distinct method, which needs more: the specifications have six (C01), eight (C02, C03, C04) and ten (C05), forty in all.
+- **Cases.** Two worked (W) and two practice (P) per topic are planned here, with new numbers. Master L2 asks for a worked and a practice case per distinct method, which needs more: the specifications have six (C01), eight (C02, C04), nine (C03) and ten (C05), forty-one in all.
 - **Assessment.** Two unseen items per objective, free retry, feedback per item. The items are **not written in this plan**; they are written with each topic SSOT from new parameter sets run through the reference script.
-- **Difficulty and time.** `intermediate`; no time estimate is offered, because none can be supported before a student test.
+- **Difficulty and time.** As the specifications give it: C01 introductory, C02 and C03 intermediate, C04 intermediate to advanced, C05 advanced. No time estimate is offered, because none can be supported before a student test.
 
 ---
 
@@ -340,7 +359,7 @@ Common to all five:
 | ID | The learner can |
 |---|---|
 | LO1 | Classify a follower three ways: how it moves (slides or swings), what touches the cam (knife edge, roller, flat face) and, for a sliding follower, where its line lies (in line or offset) |
-| LO2 | On a drawing, mark the trace point, base circle, prime circle, pitch curve and cam profile, and calculate the prime radius as base radius plus roller radius |
+| LO2 | On a drawing, name the trace point, base circle, prime circle, pitch curve and cam profile, and calculate the base, prime and pitch-circle radii of a disc cam (prime radius = base radius + roller radius) |
 | LO3 | Explain, with one cam and three followers, that the follower's motion is set by the pitch curve and not by the profile alone, and read the lift and the angle of rise from one turn |
 
 **4. Wrong ideas addressed `[Memory]`.** (a) The roller rolls on the pitch curve. (b) Base circle and prime circle are two names for one circle. (c) The cam alone decides the motion. (d) Lift is the cam's largest radius. (e) The cam pulls the follower back down; in the model contact is assumed and nothing is said about what keeps it (CC8).
@@ -382,13 +401,13 @@ The second half turn mirrors the first. The flat face is ahead of the knife edge
 | ID | Given | Answers |
 |---|---|---|
 | C01-W1 | Disc cam, R = 40 mm, q = 10 mm, roller 10 mm, in line | Base 30 mm; prime 40 mm; pitch curve a 50 mm circle about the disc centre; lift 20 mm; roller displacement 4.24 mm at 60°, 8.99 mm at 90°, 14.24 mm at 120° |
-| C01-W2 | Four followers described in words: (i) a rod sliding in a guide that points at the cam centre, ending in a small wheel; (ii) a lever on a fixed pin, with a small wheel at its end resting on the cam; (iii) a rod sliding in a guide whose line misses the cam centre by 8 mm, ending in a sharp point; (iv) a rod sliding in a guide, ending in a flat plate at right angles to the rod | (i) slides, roller, in line; (ii) swings, roller (where its line lies: not used); (iii) slides, knife edge, offset 8 mm; (iv) slides, flat face, and, given a line 5 mm to the left, offset 5 mm left, which on a disc cam does not change the motion |
+| C01-W2 | Four followers described in words: (i) a rod sliding in a guide that points at the cam centre, ending in a small wheel; (ii) a lever on a fixed pin, with a small wheel at its end resting on the cam; (iii) a rod sliding in a guide whose line misses the cam centre by 8 mm on the right, ending in a sharp point; (iv) a rod sliding in a guide whose line passes 5 mm to the left of the centre, ending in a flat plate at right angles to the rod | (i) slides, roller, in line; (ii) swings, roller (where its line lies: not used); (iii) slides, knife edge, offset 8 mm to the right; (iv) slides, flat face, offset 5 mm to the left, which on a disc cam does not change the motion |
 | C01-P1 | Disc cam, R = 60 mm, q = 15 mm, roller 12 mm, in line | Base 45 mm; prime 57 mm; pitch curve a 72 mm circle; lift 30 mm; at 90° the knife edge is up 13.09 mm and the roller 13.42 mm; a flat face is up 22.50 mm at 120° |
 | C01-P2 | Disc cam, R = 50 mm, q = 12 mm, knife edge on a line 15 mm to the right | Base 38 mm; lowest height 34.91 mm, highest 60.16 mm, lift 25.24 mm (24.00 mm in line); the rise takes 189.2° and the return 170.8°; a flat face would lift 24.00 mm at any offset |
 
 W2 is a reasoning case with no calculation (master L1 allows this for a conceptual topic). The specification adds C01-P005 (worked, the preset disc with the line 10 mm to the right) and C01-P006 (practice, classification).
 
-**9. Assessment blueprint.** LO1: classify a follower shown in a new drawing. LO2: given base and roller radii, give the prime radius and pick the pitch curve from four drawn curves. LO3: predict which of two followers is higher at a stated angle on a new disc cam, then calculate both.
+**9. Assessment blueprint.** LO1: pick the follower that fits three words from four described in words; say which word changes when a guide is moved. LO2: give the base, prime and pitch-curve radii and the lift of a new disc cam; pick the pitch curve from four drawn curves and work back to the disc, base and prime radii. LO3: predict which of two followers is higher at a stated angle on a new disc cam, then calculate; find the lift and the angle of rise with an offset line.
 
 **10. Visualisation and open items.** `2d-only`: one plane, no depth. Open: CD-6 (the disc cam as the first cam), FC-1 (names), FC-9 (whether contact and follower return are mentioned), FC-11.
 
@@ -468,7 +487,7 @@ W1 teaches the rev/min conversion and the stroke time. P2 is the first whole-tur
 
 The cam in activity 1 is a fixed, labelled picture of the preset cam, made from C03's reference output: C02 owns no cam geometry, so for any other program the follower is shown alone.
 
-**9. Assessment blueprint.** LO1: read lift, rise angle and dwell from an unseen diagram; give the stroke time. LO2: one calculation per law at a new angle. LO3: from an acceleration plot, mark the angles where jerk is not finite. LO4: rank three laws for a new stroke without calculating each value.
+**9. Assessment blueprint.** LO1: from a new diagram (given also in words), give the stroke times and where the follower is back at its lowest; find the cam speed for a stated stroke time. LO2: displacement, velocity and acceleration at an angle on a return; the largest velocity and other values for a second law. LO3: in a new program, choose the angles where the jerk is not finite and give the size of one jump; give a jump in velocity and say what the acceleration is there. LO4: order three laws by largest acceleration and give one value; compare two laws on different stroke angles.
 
 **10. Visualisation and open items.** `2d-only`: the topic is plots. Open: CD-4 (declared speed), CD-7 (the fifth law), FC-3 (law names and which are in the syllabus), FC-6.
 
@@ -531,8 +550,8 @@ Knife edge on the same program, base 30 mm: the profile is the pitch curve; larg
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Carry the follower round | "Press Hold the cam, then step the follower round." | Step buttons; action button Hold the cam | "The twelve dots are the pitch curve: 40 mm from the centre on the low dwell and 60 mm on the high one." | The table above |
-| 2 | From pitch curve to cam | "Choose the follower's tip, then press Show the cam." | Tip choice; construction tools (CG2) for the learner's own points | Roller: "The cam touches every roller circle from inside, 10 mm from the pitch curve along the normal." Flat face: "The cam touches the face up to 15 mm to one side and 20 mm to the other, so the face must be 35 mm wide." | Steps as text; the flat-face formulas |
+| 1 | Carry the follower round | "Press Hold the cam, then step the follower round." | Step buttons; action button Hold the cam | "The twelve dots are the pitch curve: 40 mm from the centre on the low dwell and 60 mm on the high one." | The table above; the turning view and the held view as two stills |
+| 2 | From pitch curve to cam | "Choose the follower's tip, then press Show the cam." | Tip choice; construction tools (CG2) for the learner's own points | Roller: "The cam touches every roller circle from inside, 10 mm from the pitch curve along the normal." Flat face: "The cam touches the face up to 15 mm to one side and 20 mm to the other, so the face must be 35 mm wide." | A flat-face base circle of 30, 20 or 15 mm (at 20 mm the cam comes to a point, at 15 mm it turns back); the flat-face formulas |
 | 3 | Watch the pressure angle | "Turn the cam and watch the angle between the push and the follower's travel." | The cam; follower-line choice (5 mm left, in line, 5 mm right) | In line: "The angle reaches 17.0° on the rise and 22.2° on the quicker return." 5 mm right: "The rise drops to 11.5° and the return grows to 27.3°." | tan φ = (s′ − e)/(d + s); the offset table |
 
 **8. Solved and practice cases.** In every case the cam turns counter-clockwise and the stations are 30° apart.
@@ -544,9 +563,9 @@ Knife edge on the same program, base 30 mm: the profile is the pitch curve; larg
 | C03-P1 | Roller follower on a line 8 mm to the right: base 25 mm, roller 8 mm, lift 30 mm; rise 150° (uniform acceleration and retardation), dwell 30°, return 120° (simple harmonic), dwell 60° | Prime 33 mm; trace point starts 32.02 mm above O. Displacements at the stations: 0, 2.40, 9.60, 20.40, 27.60, 30.00, 30.00, 25.61, 15.00, 4.39, 0, 0 mm. Pressure angle 13.9° at 60° and 33.0° at 240°. Largest 17.6° at 75° on the rise and 34.9° at 256.6° on the return. On the dwells: 14.0° low, 7.4° high |
 | C03-P2 | Knife edge in line: base 20 mm, lift 25 mm; rise 90° (uniform velocity), dwell 90°, return 120° (simple harmonic), dwell 60° | Profile distances at the stations: 20.00, 28.33, 36.67, 45.00, 45.00, 45.00, 45.00, 41.34, 32.50, 23.66, 20.00, 20.00 mm. Pressure angle 38.5° at the start of the rise (its largest), 29.3° at 30°, 23.5° at 60°, 19.5° just before the end. Largest on the return 32.0° at 255.1° |
 
-Each is solved twice in the lesson: by construction and by calculation. P1's return and P2's rise go past 30°; the learner is asked to notice it, and C05 takes it up. The specification adds C03-P005 (worked, offset), P006 (practice, flat face), P007 and P008 (worked and practice, whether a flat face can follow).
+Each problem with a construction can be solved twice: by construction and by calculation. P1's return goes past 30° and the learner is told that C05 takes it up; P2 also goes past 30°, without that remark. The specification adds C03-P005 (worked, offset), P006 (practice, flat face), P007 and P008 (worked and practice, whether a flat face can follow) and P009 (practice, where the cam touches a roller).
 
-**9. Assessment blueprint.** LO1: place three missing station points on a part-built pitch curve. LO2: from four drawn curves pick the cam for a roller and the cam for a knife edge on the same program. LO3: calculate the pressure angle at a stated angle for a new cam; say whether moving the line to the right raises or lowers it on the return. LO4: give the least face width for a new program.
+**9. Assessment blueprint.** LO1: place three missing station points on a part-built pitch curve. LO2: from four drawn curves pick the cam for a roller and the cam for a knife edge on the same program; calculate where a cam touches a roller. LO3: calculate the pressure angle at a stated angle for a new cam; say whether moving the line to the right raises or lowers it on the return. LO4: give the least face width for a new program.
 
 **10. Visualisation and open items.** `2d-only`. Open: CD-3 (direction of rotation and the side of positive offset), CD-5 (the chapter cam), FC-2, FC-4 (the limit quoted for pressure angle), FC-7 (stations and marking).
 
@@ -563,7 +582,7 @@ Each is solved twice in the lesson: by construction and by calculation. P1's ret
 | ID | The learner can |
 |---|---|
 | LO1 | From the pivot distance, arm length and prime radius find the arm's starting direction, and from a swing find where the roller's centre is and how far it has travelled along its arc |
-| LO2 | Build the pitch curve by carrying the pivot round its circle against the rotation and striking the arm's arc at each station, then move in by the roller radius for the cam |
+| LO2 | Build the pitch curve by carrying the pivot round its circle against the rotation and striking the arm's arc at each station, then move in by the roller radius along the normal for the cam |
 | LO3 | Find the pressure angle (between the push on the roller and the way its centre can move, which is at right angles to the arm) and compare rise with return and one direction of rotation with the other |
 | LO4 | Check offered swings or stroke angles against a stated arc travel and a stated limit on pressure angle. Searching for a design is C05's |
 
@@ -602,8 +621,8 @@ At 200 rev/min: on the rise the follower's largest angular velocity is 4.11 rad/
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
 | 1 | Watch the arm | "Turn the cam and watch the arm swing." | The cam; Play | "The arm starts 28.1° above the line of centres and swings 15° more, taking the roller's centre 19.6 mm along its arc." | The cosine rule; the table above |
-| 2 | Carry the pivot round | "Press Hold the cam, then step the pivot round its circle." | Step buttons; construction tools (CG2) | "Each dot is where the arm's arc ends at that station; the twelve dots are the pitch curve, and the cam is 10 mm inside it." | Steps as text |
-| 3 | Which way should it turn? | "Press Reverse the cam and compare the largest angles." | Action button Reverse the cam | "Counter-clockwise the largest pressure angle is 12.6° on the rise and 27.4° on the return; clockwise it is 22.9° and 17.7°." | Why the two directions differ; pressure angle on the dwell |
+| 2 | Carry the pivot round | "Press Hold the cam, then step the pivot round its circle." | Step buttons; construction tools (CG2) | "Each dot is where the arm's arc ends at that station; the twelve dots are the pitch curve, and the cam is 10 mm inside it, measured along the normal." | A choice of roller on the preset with a 30° return: one follows, one makes a sharp point, one cannot follow |
+| 3 | Which way should it turn? | "Press Reverse the cam and compare the largest angles." | Action button Reverse the cam | "Counter-clockwise the largest pressure angle is 12.6° on the rise and 27.4° on the return; clockwise it is 22.9° and 17.7°." | Pressure-angle plot in both directions; a choice of return angle (90°, 105°, 120°); the dwell value, which the direction does not change |
 
 **8. Solved and practice cases.**
 
@@ -616,7 +635,7 @@ At 200 rev/min: on the rise the follower's largest angular velocity is 4.11 rad/
 
 The specification adds C04-P005 and P006 (both directions of turning) and C04-P007 and P008 (checking offered stroke angles against a limit). On P1's cam the smallest convex radius, 47.00 mm, is the whole low dwell, so it has no single angle (the output's 300.08° is a grid artefact).
 
-**9. Assessment blueprint.** LO1: starting direction and full-swing distance for new lengths. LO2: place two missing station points on a part-built pitch curve. LO3: from a drawing with the normal shown, pick the pressure angle from four marked angles; say which direction of rotation gives the smaller angle on the rise for a stated layout. LO4: choose the smaller of two swings that meets a stated arc travel and check one pressure angle.
+**9. Assessment blueprint.** LO1: starting direction and full-swing distance for new lengths; the swing that gives a stated arc travel. LO2: place two missing station points on a part-built pitch curve; calculate where the cam touches a roller and say whether a roller can follow a given bend. LO3: calculate the pressure angle at stated angles; say which direction of rotation gives the smaller angle on the rise and give the top dwell's value. LO4: choose the smaller of two swings that meets a stated arc travel and check one pressure angle; choose the return angle that keeps a limit.
 
 **10. Visualisation and open items.** `2d-only`. Open: CD-3 (layout: pivot on the left, lift counter-clockwise), FC-4 (limit for a swinging follower), FC-12 (the definition and the layout).
 
@@ -632,7 +651,7 @@ The specification adds C04-P005 and P006 (both directions of turning) and C04-P0
 
 | ID | The learner can |
 |---|---|
-| LO1 | Find the largest pressure angle of a roller cam and bring it under a stated limit by a larger base circle, an offset, more cam angle or another law, saying what each costs |
+| LO1 | Find the largest pressure angle of a roller cam and bring it under a stated limit by a larger base circle, an offset, more cam angle, another roller or another law, saying what each costs |
 | LO2 | Test a cam for undercutting: for a roller, compare the smallest convex radius of the pitch curve with the roller radius; for a flat face, check that Rb + s + s″ stays positive, and find the smallest base circle |
 | LO3 | Compare laws by jerk, choose one with no step in acceleration, and state its price in peak velocity, peak acceleration and pressure angle |
 
@@ -648,15 +667,16 @@ The specification has a fourth objective: the least base circle that meets the p
 - Flat face: ρ = Rb + s + s″ must stay positive, so Rb must exceed the largest value of −(s + s″). C03 gives this verdict; C05 designs to it.
 - A pressure angle limit of 30° for a sliding follower is used below as a guide figure `[Memory]`; faculty item FC-4. No figure is proposed for a swinging follower: the limit is an input, and a swinging case states its own.
 
-**6. Preset and reference numbers.** The design brief: the chapter cam with the return in 180° to 240°. Largest pressure angle 17.0° on the rise and **31.5° at 213.9°** on the return.
+**6. Preset and reference numbers.** The design brief: the chapter cam with the return in 180° to 240°. Largest pressure angle 17.0° on the rise and **31.5° at 213.8°** on the return.
 
-Four ways to bring the return to 30°:
+Five changes, and what each does to the return:
 
 | Change | Result | Cost |
 |---|---|---|
 | Larger base circle | Base 32.9 mm (prime 42.9 mm) gives exactly 30.0°. Base 20, 30, 40, 50, 60 mm give 37.8°, 31.5°, 26.9°, 23.4°, 20.7° | A larger cam |
 | Offset to the left | 1.70 mm gives exactly 30.0° and the rise goes from 17.0° to 18.9°. 5 mm gives 27.1° and 22.5°. 7.33 mm makes both 25.0° | The rise gets worse; 5 mm to the right would make the return 35.8° |
 | More cam angle | A return over 63.6° gives 30.0° | 3.6° less dwell |
+| Larger roller, base circle kept | A roller of 12.9 mm gives exactly 30.0° (13 mm as a whole millimetre) | 12.97 mm of cam left under the roller, not 14.00 mm |
 | Another law on the return | Simple harmonic 31.5°; 3-4-5 polynomial 36.1°; uniform acceleration and retardation 37.4°; cycloidal 37.8°. Uniform velocity is not offered with a roller or flat face | Every law without a step in acceleration is worse here |
 
 Undercutting with the roller (base 30 mm, roller 10 mm, simple harmonic):
@@ -682,11 +702,13 @@ Laws on the chapter cam (lift 20 mm in 0.100 s on the rise; the same law on the 
 | Cycloidal | 0.40 | 12.6 | 790 | none | 21.2° | 31.61 mm |
 | 3-4-5 polynomial | 0.375 | 11.5 | 1200 | none | 20.0° | 32.98 mm |
 
+The smallest radii in this table are over the whole turn and lie on the return. On the rise alone, which is what the specification's C05-P009 gives, they are 43.64, 37.02, 38.86 and 40.00 mm.
+
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | Bring the angle under the line | "The return is over the 30° line. Choose one change and bring it under." | One slider at a time: base circle, follower line, return angle | Base circle: "A base circle of 33 mm brings the return to just under 30°, and the cam is 3 mm larger in radius." Follower line: "5 mm to the left brings the return to 27.1°, and the rise goes up to 22.5°." | The table of four changes |
+| 1 | Bring the angle under the line | "The return is over the 30° line. Choose one change and bring it under." | One slider at a time: base circle, follower line, return angle, roller; action button Find the least | Base circle: "A base circle of 33 mm brings the return to just under 30°, and the cam is 3 mm larger in radius." Follower line: "5 mm to the left brings the return to 27.1°, and the rise goes up to 22.5°." Roller: "A roller of 12.9 mm brings the return to 30.0°, and leaves 12.97 mm for the cam." | The sweep tables; the laws on the return |
 | 2 | Find the cam that cannot be made | "Shorten the return and watch the tip of the cam." | Return-angle slider; tip choice roller or flat face | Roller: "At a return of 32.9° the cam's tip becomes a sharp point; any shorter and the cam cannot be made." Flat face: "With a flat face this 60° return already fails; the base circle must be larger than 70 mm." | ρ = r²/(r − s″); Rb + s + s″ |
 | 3 | What a smoother law costs | "Swap the law and compare the peaks." | Law choice | "Cycloidal removes the jump in acceleration, and raises the peak from 9.87 to 12.6 m/s² and the pressure angle from 17.0° to 21.2°." | The table of laws; jerk plots |
 
@@ -694,14 +716,14 @@ Laws on the chapter cam (lift 20 mm in 0.100 s on the rise; the same law on the 
 
 | ID | Given | Answers |
 |---|---|---|
-| C05-W1 | The design brief: base 30 mm, roller 10 mm, in line, lift 20 mm; rise 120°, dwell 60°, return 60°, dwell 120°; simple harmonic; limit 30° | Largest pressure angle 17.0° (rise) and 31.5° at 213.9° (return). To reach 30.0°: base 32.9 mm, or follower line 1.70 mm to the left (rise then 18.9°), or a return over 63.6° |
+| C05-W1 | The design brief: base 30 mm, roller 10 mm, in line, lift 20 mm; rise 120°, dwell 60°, return 60°, dwell 120°; simple harmonic; limit 30° | Largest pressure angle 17.0° (rise) and 31.5° at 213.8° (return). To reach 30.0°: base 32.9 mm, or follower line 1.70 mm to the left (rise then 18.9°), or a return over 63.6° |
 | C05-W2 | The same brief: is it undercut with the 10 mm roller, and can a flat face of base 30 mm follow it? | Pitch curve's smallest convex radius 24.00 mm at the tip, profile 14.00 mm: not undercut. Flat face: s + s″ falls to −70.00 mm, so no; the base circle must exceed 70 mm, and the face must be at least 45.00 mm wide |
 | C05-P1 | Cycloidal rise of 25 mm in 100°, dwell 40°, cycloidal return in 120°, dwell 100°; base 28 mm, roller 9 mm, in line; limit 30° | Largest pressure angle 30.7° at 44.8° (rise); the return reaches only 26.4° and does not set the limit. A base of 29.4 mm (prime 38.4 mm) gives 30.0°. Smallest convex radius of the pitch curve on the rise 32.75 mm at 73.1° |
 | C05-P2 | Lift 18 mm in 80° at 25 rad/s. Compare simple harmonic, cycloidal and the 3-4-5 polynomial | Stroke time 0.0559 s. Simple harmonic: 0.506 m/s, 28.5 m/s², 1600 m/s³, with a step of 28.5 m/s² at each end. Cycloidal: 0.645 m/s, 36.3 m/s², 4080 m/s³. 3-4-5 polynomial: 0.604 m/s, 33.3 m/s², 6200 m/s³ |
 
 The specification adds C05-P005 and P006 (least base circle for both rules), P007 (swinging follower), P008 (roller size) and P010 (flat face); its P009 is the law comparison. Where an observation quotes a value, it is filled from the model, not typed in.
 
-**9. Assessment blueprint.** LO1: for a new cam over the limit, choose from three changes the one that meets the limit and state its cost. LO2: decide from a table of s and s″ whether a flat-face cam can be made; give the least base circle (use a law, such as simple harmonic, whose least s + s″ falls on a row of the table; otherwise a table can give the wrong answer). LO3: match three acceleration plots to their laws and say which has a jerk that is not finite.
+**9. Assessment blueprint.** LO1: for a new cam over the limit, choose from three changes the one that meets it and give the angle after it; choose the side of an offset and give both angles. LO2: the pitch curve's radius at the tip and what is left for the cam; the least base circle of a flat face from a table of s and s″ (use a law, such as simple harmonic, whose least s + s″ falls on a row of the table; otherwise a table can give the wrong answer). The specification's fourth objective: the least base circle for a pressure-angle limit, and by the nose formula for no undercutting. LO3 (the specification's LO4): choose the laws with no step in acceleration; give the largest acceleration of two laws.
 
 **10. Visualisation and open items.** `2d-only`. Open: CD-7 (the fifth law), CD-10 (whether a limit line is shown), FC-4 (the limit), FC-8 (whether this enrichment topic is in the syllabus, and how far curvature is taken).
 
@@ -785,7 +807,7 @@ None of these is decided. The last column says what the specifications did while
 | FC-2 | Direction of cam rotation in the learner's drawings, the direction in which stations are laid off, and which side of the centre is called a positive offset | C03, C04, C05 drawings |
 | FC-3 | The names of the laws, and which of the five are in the syllabus (C02 is tagged N+E) | C02, C05 |
 | FC-4 | The limit quoted for the pressure angle of a sliding follower, and whether a different one is taught for a swinging follower | C03 to C05 |
-| FC-5 | Compare the forty solved and practice cases of the specifications with the notes' problems; say which notes problems must appear, subject to rights | Solved problems |
+| FC-5 | Compare the forty-one solved and practice cases of the specifications with the notes' problems; say which notes problems must appear, subject to rights | Solved problems |
 | FC-6 | Approve or replace the declared speed and the preset dimensions | All learner numbers |
 | FC-7 | Number of stations in a construction (twelve at 30° here) and the marking tolerances of CG3 | Constructions, Assessment |
 | FC-8 | Whether C05 (tagged E, enrichment) is in the syllabus, and whether curvature is taught by formula or only by its effect | C05 |
@@ -802,7 +824,7 @@ None of these is decided. The last column says what the specifications did while
 - This plan specifies assessment items by type; the specifications write them, and no faculty member has read them.
 - The two methods of the reference script were written by one author in one sitting. They share no formula, and the drop test uses only the finished profile, but no second person has read the derivations. The topic scripts for C02 to C05 recompute the chapter values they cite, which caught one short search (C05-R4); they were written by the same kind of author and are not a review.
 - Nothing was built, so no claim is made about how the two linked drawings read on a phone, about frame rate or size, or about whether students learn more this way. The design positions of section 3 are untested.
-- The corrections of section 0.7 were made from the specifications' findings; what the specifications did not notice, this draft has not looked for.
+- The corrections of section 0.7 were made from the specifications' findings. Those of section 0.8 come from reading each audited specification's objectives, science, lesson content and interface tables against this plan; the manuscripts and fixture files were not compared line by line.
 - The 30° limit, the twelve stations, the marking tolerances and the plot ranges are proposals.
 - The owner's two statements in section 0.1 are quoted from the task brief; they are not yet recorded in a repository file.
 - `npm ci`, `npm test`, builds and browser tests were not run for this plan, by instruction, because the machine was short of memory. Nothing in this plan depends on them, and no result of theirs is claimed.
@@ -829,5 +851,7 @@ Python standard library only; on a machine where `python3` is Python 3.8 or late
 `[Run]` Every decimal number in sections 0.5, 1 and 6 of this plan was then compared with the output by a one-off script that rounds the output's values to the plan's places; the comparison is not a repository test and the script is not kept. Result: every value is in the output except five that the plan gets from output values by plain arithmetic, which were checked by hand (one turn of the cam takes 0.300 s; 63.6° is 3.6° more than 60°; the trace point at 30° is 42.93 mm from O and the profile 33.31 mm, a difference of 9.62 mm; and the two values 0.1963 s and 19.63 mm, which the output prints as 0.196350 and 19.6350 and which are π/16 and 75 mm x π/12, just below the half). The comparison found two slips in the first writing, both corrected before the commit.
 
 `[Run]` on 24 December 2026, same machine, for draft 1.1: the chapter script exits 0 and its first 386 lines are byte-identical to the committed draft 1.0 output; each of the five topic reference scripts (`topics/C0*/reference/c0*_reference.py`) exits 0 and reproduces its own committed output byte for byte.
+
+`[Run]` on 24 December 2026, for draft 1.2: the chapter script exits 0 and its first 421 lines are byte-identical to draft 1.1's output; the added block gives the values of section 0.8.
 
 Not run: `npm ci`, `npm test`, any build, any browser test, any GitHub Action. Every gate stays BLOCKED.
