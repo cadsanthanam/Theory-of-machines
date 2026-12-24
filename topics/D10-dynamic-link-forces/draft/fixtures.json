@@ -1836,9 +1836,9 @@
         "crankSpeedRadPerS": 10.0,
         "crankMassKg": 0.15,
         "couplerMassKg": 0.2,
-        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "couplerInertiaKgM2": 1.4999999999999999e-05,
         "rockerMassKg": 0.24,
-        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "rockerInertiaKgM2": 5e-05,
         "plane": "horizontal",
         "rockerLoadCoupleNm": 0.0,
         "query": {
@@ -1862,9 +1862,9 @@
         "crankSpeedRadPerS": 10.0,
         "crankMassKg": 0.15,
         "couplerMassKg": 0.2,
-        "couplerInertiaKgM2": 5.9999999999999995e-05,
+        "couplerInertiaKgM2": 2.666666666666667e-05,
         "rockerMassKg": 0.24,
-        "rockerInertiaKgM2": 9.800000000000001e-05,
+        "rockerInertiaKgM2": 1.8e-05,
         "plane": "horizontal",
         "rockerLoadCoupleNm": 0.0,
         "query": {
