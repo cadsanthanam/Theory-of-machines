@@ -876,4 +876,53 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
     sum with a part of another cycle                         invalid-input: D02.part-span-differs
     sum with a ledger of areas as a part                     invalid-input: D02.part-kind-not-allowed
     sum of 13 parts                                          invalid-input: D02.out-of-range
+
+================================================================================================
+14. Values quoted by the lesson manuscript (Phase B)
+================================================================================================
+  angles and scales
+  one turn, two turns                                        6.283185 rad, 12.566371 rad
+  one degree; degrees in one radian                          0.0174533 rad; 57.296
+  30, 60 and 90 degrees in radians                           0.523599, 1.047198, 1.570796 rad
+  the rig of D01                                             crank 40 mm, rod 140 mm, reciprocating mass 0.8 kg, 100 rad/s
+  concept examples
+  C1 triangle 0 to 900 N m over 60 deg                       +471.238898038469 J
+  C1 100 N m over one turn; with degrees by mistake          628.319 J; 36000
+  C3 smallest torque and its distance below the mean         716.667 N m at 110.905 deg; 283.333 N m below
+  C6 one mm2 at 400 N m/mm and 5 deg/mm; at 500 and 6        34.906585 J; 52.359878 J
+  A003 mean torque of the rig with both strokes driving      +30.5577490736439 N m
+  solved problems
+  P001 pieces                                                471.238898, 1021.017612, 104.719755, -157.079633, -314.159265, -26.179939 J
+  P001 sum; with degrees by mistake                          1099.557 J; 63000
+  P002 pieces                                                1021.017612, 1021.017612, -78.539816, -78.539816 J
+  P002 size of a piece below zero                            +78.5398163397448 J
+  P002 slip: degrees                                         +108000
+  P002 slip: areas below zero added                          +2199.11485751286 J
+  P002 slip: average of the five listed torques              +280 N m
+  P003 3x450-180; 4x450; their ratio                         1170; 1800; 0.65
+  P004 slips: sine taken as +1/3; the other crossing         19.471 deg; 340.529 deg
+  P004 fluctuation                                           +533.333333333333 J
+  P005 s = sin 2 theta                                       0.305159; 2 theta = 17.768, 162.232 deg
+  P005 coefficient of sin 4 theta in E                       +37.5 J
+  P006 s = sin theta                                         0.318729; theta = 18.586, 161.414 deg
+  P006 E at the two crossings                                -17.172069, 517.172069 J
+  P006 slip: fluctuation over the mean torque                +0.890573562604811
+  P008 slip: highest total only                              +5759.58653158129 J
+  P008 slip: scale left in degrees                           +410000
+  P008 slip: sum of the positive areas                       680 mm2 = 11868.239 J
+  P009 load work per turn                                    +10053.0964914873 J
+  P010 slips: sign lost; work of the engine alone            628.319 J; 7539.822 J
+  assessment items
+  P101 slips: degrees; divided by pi                         162000 J; 900 N m
+  P102 triangles                                             5026.548246, -1256.637061 J
+  P102 slips: by one turn; average of torques                600 N m; 240 N m
+  P104 work per turn; mean torque                            2356.194 J; 375.000 N m
+  P104 net torque at the corners                             -75, +525, -75, -375, -75 N m
+  P104 lowest and highest stored energy; difference          -7.363 J; +714.221 J; 721.585 J
+  P105 work per turn; slip over the mean                     11309.734 J; 0.666667
+  P105 slip: angle in degrees                                +68754.9354156988 J
+  P106 slips: degrees; one area                              1140000 J; 16231.562 J
+  P107 largest engine torque                                 +1000 N m
+  C3 largest torque less the mean                            +550 N m
+  C6 quick check: 500 x 6 with degrees by mistake            +3000 J
 END

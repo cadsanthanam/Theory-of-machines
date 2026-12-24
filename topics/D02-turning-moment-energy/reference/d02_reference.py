@@ -972,7 +972,87 @@ def revision_03(K, L5, L8):
 
 
 def phase_b():
-    pass
+    """Section 14: values the lesson manuscript (draft/content.md) quotes. Appended last."""
+    header("14. Values quoted by the lesson manuscript (Phase B)")
+
+    def many(label, values, unit=""):
+        line(label, ", ".join(f"{v:+.6f}" if v < 0 else f"{v:.6f}" for v in values), unit)
+
+    emit("  angles and scales")
+    line("one turn, two turns", f"{TWO_PI:.6f} rad, {2 * TWO_PI:.6f} rad")
+    line("one degree; degrees in one radian", f"{DEG:.7f} rad; {1 / DEG:.3f}")
+    many("30, 60 and 90 degrees in radians", [30 * DEG, 60 * DEG, 90 * DEG], "rad")
+    line("the rig of D01", "crank 40 mm, rod 140 mm, reciprocating mass 0.8 kg, 100 rad/s")
+
+    emit("  concept examples")
+    line("C1 triangle 0 to 900 N m over 60 deg", 0.5 * 900 * 60 * DEG, "J")
+    line("C1 100 N m over one turn; with degrees by mistake", f"{100 * TWO_PI:.3f} J; {100 * 360:d}")
+    pre = H(1000.0, [(2, 0.0, 400.0), (4, -150.0, 0.0)])
+    tS, vS = search_max(lambda t: -pre.T(t), 0.0, TWO_PI, 3600)
+    line("C3 smallest torque and its distance below the mean", f"{-vS:.3f} N m at {tS / DEG:.3f} deg; {1000.0 + vS:.3f} N m below")
+    line("C6 one mm2 at 400 N m/mm and 5 deg/mm; at 500 and 6", f"{400 * 5 * DEG:.6f} J; {500 * 6 * DEG:.6f} J")
+    line("A003 mean torque of the rig with both strokes driving", 192.0 / TWO_PI, "N m")
+
+    def pieces(verts):
+        return [0.5 * (y0 + y1) * (a1 - a0) * DEG for (a0, y0), (a1, y1) in zip(verts, verts[1:])]
+
+    def average(verts):
+        return sum(y for _, y in verts[:]) / len(verts)
+
+    def by_degrees(verts):
+        return sum(0.5 * (y0 + y1) * (a1 - a0) for (a0, y0), (a1, y1) in zip(verts, verts[1:]))
+
+    emit("  solved problems")
+    v3 = [(0, 0), (60, 900), (150, 400), (180, 0), (240, -300), (330, -100), (360, 0)]
+    many("P001 pieces", pieces(v3), "J")
+    line("P001 sum; with degrees by mistake", f"{sum(pieces(v3)):.3f} J; {by_degrees(v3):g}")
+    v11 = [(0, 200), (90, 1100), (180, 200), (270, -300), (360, 200)]
+    many("P002 pieces", pieces(v11), "J")
+    line("P002 size of a piece below zero", -pieces(v11)[2], "J")
+    line("P002 slip: degrees", by_degrees(v11), "")
+    line("P002 slip: areas below zero added", sum(abs(x) for x in pieces(v11)), "J")
+    line("P002 slip: average of the five listed torques", average(v11), "N m")
+    line("P003 3x450-180; 4x450; their ratio",
+         f"{3 * 450 - 180:d}; {4 * 450:d}; {(3 * 450 - 180) / (4 * 450):.2f}")
+    a = math.asin(1.0 / 3.0) / DEG
+    line("P004 slips: sine taken as +1/3; the other crossing", f"{a:.3f} deg; {360 - a:.3f} deg")
+    line("P004 fluctuation", 500.0 + 100.0 / 3.0, "J")
+    s5 = (-400 + math.sqrt(400 ** 2 + 4 * 300 * 150)) / 600
+    line("P005 s = sin 2 theta", f"{s5:.6f}; 2 theta = {math.asin(s5) / DEG:.3f}, {180 - math.asin(s5) / DEG:.3f} deg")
+    line("P005 coefficient of sin 4 theta in E", 150.0 / 4.0, "J")
+    s6 = (-250 + math.sqrt(250 ** 2 + 4 * 200 * 100)) / 400
+    t6 = math.asin(s6)
+    line("P006 s = sin theta", f"{s6:.6f}; theta = {t6 / DEG:.3f}, {180 - t6 / DEG:.3f} deg")
+    E6 = [250 * (1 - math.cos(t)) - 50 * math.sin(2 * t) for t in (t6, math.pi - t6)]
+    many("P006 E at the two crossings", E6, "J")
+    line("P006 slip: fluctuation over the mean torque", (E6[1] - E6[0]) / 600.0)
+    J14 = 250 * 4 * DEG
+    line("P008 slip: highest total only", 330 * J14, "J")
+    line("P008 slip: scale left in degrees", 410 * 250 * 4, "")
+    line("P008 slip: sum of the positive areas", f"{180 + 410 + 90} mm2 = {(180 + 410 + 90) * J14:.3f} J")
+    line("P009 load work per turn", 1600 * TWO_PI, "J")
+    line("P010 slips: sign lost; work of the engine alone", f"{100 * TWO_PI:.3f} J; {1200 * TWO_PI:.3f} J")
+
+    emit("  assessment items")
+    line("P101 slips: degrees; divided by pi", f"{450 * 360} J; {450 * TWO_PI / math.pi:.0f} N m")
+    v10 = [(0, 0), (180, 1600), (360, 0), (540, -400), (720, 0)]
+    two = [0.5 * 1600 * TWO_PI, 0.5 * -400 * TWO_PI]
+    many("P102 triangles", two, "J")
+    line("P102 slips: by one turn; average of torques",
+         f"{sum(two) / TWO_PI:.0f} N m; {average(v10):.0f} N m")
+    v18 = [(0, 300), (90, 900), (180, 300), (270, 0), (360, 300)]
+    mean18 = sum(pieces(v18)) / TWO_PI
+    line("P104 work per turn; mean torque", f"{sum(pieces(v18)):.3f} J; {mean18:.3f} N m")
+    line("P104 net torque at the corners", ", ".join(f"{y - mean18:+.0f}" for _, y in v18) + " N m")
+    net18 = P([(d, y - mean18) for d, y in v18])
+    e_low, e_high = net18.W(11.25 * DEG), net18.W(168.75 * DEG)
+    line("P104 lowest and highest stored energy; difference", f"{e_low:+.3f} J; {e_high:+.3f} J; {e_high - e_low:.3f} J")
+    line("P105 work per turn; slip over the mean", f"{1800 * TWO_PI:.3f} J; {1200 / 1800:.6f}")
+    line("P105 slip: angle in degrees", 1200 / DEG, "J")
+    line("P106 slips: degrees; one area", f"{380 * 500 * 6} J; {310 * 500 * 6 * DEG:.3f} J")
+    line("P107 largest engine torque", 800 + 200, "N m")
+    line("C3 largest torque less the mean", 1550 - 1000, "N m")
+    line("C6 quick check: 500 x 6 with degrees by mistake", 500 * 6, "J")
 
 
 def main():
