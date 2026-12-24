@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """D07 Rotating mass balance: one plane. Topic-local independent reference numbers.
 
-Topic specification: topics/D07-rotating-mass-balance-one-plane/SSOT.md (revision 0.2, draft).
+Topic specification: topics/D07-rotating-mass-balance-one-plane/SSOT.md (written for revision 0.2,
+draft; section 10 of the output was appended for revision 0.3, and every line above it is unchanged,
+so the d07:Ln citations of revision 0.2 still hold). The title line still names revision 0.2 for that reason.
 Chapter plan: chapters/CH06-dynamics/MASTER_PLAN_D07-D12.md (draft 1.0), section 6.1.
+make_fixtures.py imports this file (its printing captured) to write ../draft/fixtures.json.
 
 Python 3.11 standard library only. This file imports, copies and calls nothing from the
 application, from the chapter reference script or from any other script of the repository.
@@ -45,7 +48,7 @@ G = 9.80665
 RPM = math.pi / 30.0
 RAD = math.pi / 180.0
 TWO_PI = 2.0 * math.pi
-ZERO_RULE = 1e-12          # balanced when |U| <= ZERO_RULE * sum(m r)  (topic SSOT 2.6)
+ZERO_RULE = 1e-12          # balanced when |U| <= ZERO_RULE * sum(m r)  (topic SSOT 2.3)
 
 DIFF = {}                  # quantity -> [largest relative disagreement, routes]
 CHAPTER = []               # (line, cited text, recomputed text)
@@ -675,3 +678,78 @@ for line_no, cited, mine in CHAPTER:
     same += ok
     out(f"chapter line {line_no}: cited {cited}", f"recomputed {mine}" + ("" if ok else "   <-- DIFFERENT"))
 out("cited chapter values printing the same digits", f"{same} of {len(CHAPTER)}")
+
+# ----------------------------------------------------------------------------------
+# Section 10 was appended for SSOT revision 0.3 (24 December 2026). Nothing above it changed, so every
+# line number of sections 1 to 9 is the same as in revision 0.2.
+head("10. VALUES ADDED FOR THE LESSON TEXT AND THE FIXTURES (SSOT revision 0.3)")
+print("One mass of the preset alone (Concepts block C1, figure D07-FIG2)")
+F_c1 = 0.20 * 0.150 * w12 * w12
+out("0.2 kg at 150 mm, 1200 rev/min: m r kg m; pull N (full; 3 s.f.)", f"{full(0.20 * 0.150)}; {full(F_c1)}; {plain(F_c1, 3)}")
+F_c1r = 0.20 * 0.300 * w12 * w12
+out("0.2 kg at 300 mm, 1200 rev/min: pull N (full; 3 s.f.); ratio", f"{full(F_c1r)}; {plain(F_c1r, 3)}; {full(F_c1r / F_c1)}")
+F_c1w = 0.20 * 0.150 * (2400 * RPM) ** 2
+out("0.2 kg at 150 mm, 2400 rev/min: pull N (full; 3 s.f.); ratio", f"{full(F_c1w)}; {plain(F_c1w, 3)}; {full(F_c1w / F_c1)}")
+print("Speeds used in the lesson: rev/min to rad/s")
+for n in (450, 600, 750, 900, 1200, 1500, 1800, 2250, 2400, 3000, 3600):
+    out(f"{n} rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.)", f"{full(n * RPM)}; {fig(n * RPM, 4)}; {fig((n * RPM) ** 2, 4)}")
+print("Activity A001")
+for n in (600, 1200, 2400):
+    Fn = p["size"] * (n * RPM) ** 2
+    out(f"force arrow at 10 units = 200 N, {n} rev/min: units (4 s.f.)", fig(Fn / 20.0, 4))
+out("ratio 600 to 1200 rev/min; 2400 to 600 rev/min",
+    f"{full(rotating_force(PRESET, 600 * RPM, 'D07 preset') / p['F'])}; "
+    f"{full(rotating_force(PRESET, 2400 * RPM, 'D07 preset') / rotating_force(PRESET, 600 * RPM, 'D07 preset'))}")
+print("Activity A002: every whole degree from 0 to 359 on the 160 mm circle")
+closed = []
+best = None
+for k in range(360):
+    left = math.hypot(*u_cart(PRESET + [(p["mc"], RC, float(k))]))
+    if left / 0.5e-3 < 0.5:                       # the closed marker: under 0.5 drawing units at 5 kg mm per 10 units
+        closed.append(k)
+    if best is None or left < best[1]:
+        best = (k, left)
+out("whole degrees showing the closed marker (residual under 0.5 units)", ", ".join(str(k) for k in closed))
+out("nearest whole degree; its residual kg mm (6 s.f.); in drawing units", f"{best[0]}; {fig(best[1] * 1000, 6)}; {fig(best[1] / 0.5e-3, 3)}")
+for a in (211.0, 213.0):
+    left = math.hypot(*u_cart(PRESET + [(p["mc"], RC, a)]))
+    out(f"at {fig(a)} deg: residual in drawing units (3 s.f.)", fig(left / 0.5e-3, 3))
+out("balance arrow in drawing units (5 s.f.)", fig(p["size"] / 0.5e-3, 5))
+print("Disc drawing text alternative: the preset at phi = 90 deg, 1200 rev/min")
+ph90 = 90.0 * RAD
+F90x = w12 * w12 * (p["x"] * math.cos(ph90) - p["y"] * math.sin(ph90))
+F90y = w12 * w12 * (p["x"] * math.sin(ph90) + p["y"] * math.cos(ph90))
+out("force size N (3 s.f.); direction deg (full; 4 s.f.)", f"{plain(math.hypot(F90x, F90y), 3)}; {full(ang360(math.atan2(F90y, F90x)))}; {fig(ang360(math.atan2(F90y, F90x)), 4)}")
+print("Solved problems and assessment: steps of the lesson text")
+out("P001 angle opposite the 1.5 kg mass (deg)", fig((200.0 + 180.0) % 360.0))
+out("P001 omega squared times |U|, N (4 s.f.)", fig(r1["w"] ** 2 * r1["size"], 4))
+out("P003 |U| g mm; kg m", f"{fig(sizem * 1e6, 6)}; {full(sizem)}")
+out("P004 (600/900)^2; 125/45; N/900 (full)", f"{full((600.0 / 900.0) ** 2)}; {full(125.0 / 45.0)}; {full(N125 / 900.0)}")
+out("P004 check: |U| kg m times (1500 rev/min)^2, N (full)", full(U4 * (1500 * RPM) ** 2))
+out("P005 omega squared times |U|, N (4 s.f.)", fig(r5["w"] ** 2 * r5["size"], 4))
+out("P005 slip: |U| kept in kg mm, N (4 s.f.); angle of U left at the calculator's value (deg)",
+    f"{fig(r5['w'] ** 2 * r5['size'] * 1000, 4)}; {fig(math.degrees(math.atan(r5['y'] / r5['x'])), 4)}")
+out("P007 (a) radius mm (4 s.f.); (b) mass kg (3 s.f.); (c) N m (3 s.f.)", f"{fig(r7r * 1000, 4)}; {fig(r7['size'] / 0.100, 3)}; {fig(G * r7['size'], 3)}")
+out("P007 slip: |U| times the mass instead of divided, mm (4 s.f.)", fig(r7["size"] * 1000 * 2.5, 4))
+out("P008 |U| kg m (full); force ratio for 20 percent more speed (full)", f"{full(U8)}; {full(1.2 ** 2)}")
+out("P008 slip: force in proportion to speed, N (4 s.f.)", fig(F8a * 1.2, 4))
+out("P008 omega squared for 50 N (full; 4 s.f.)", f"{full(50.0 / U8)}; {fig(50.0 / U8, 4)}")
+out("P101 slip: the angle 180 deg out (deg, 4 s.f.)", fig(e_ang + 180.0, 4))
+out("P101 sum of m r as plain numbers, kg mm", fig(a1["S"] * 1000, 6))
+out("P103 opposite the 2.5 kg mass (deg); the 2.5 kg and 1.8 kg m r (kg mm)", f"{fig((70.0 + 180.0) % 360.0)}; {fig(2.5 * 90)}, {fig(1.8 * 110)}")
+out("P104 U kg mm (3 s.f.); m r of options a and e kg mm (4 s.f.); m r of option c kg mm",
+    f"{fig(a4['size'] * 1000, 3)}; {fig(0.566 * 150, 4)}, {fig(0.283 * 300, 4)}; {fig(0.700 * 150, 4)}")
+out("P105 force ratios (2250/1500)^2; (750/1500)^2 (full)", f"{full((2250.0 / 1500.0) ** 2)}; {full((750.0 / 1500.0) ** 2)}")
+out("P106 |U| kg m (full)", full(18e-3))
+out("P106 omega squared (rad/s)^2 (full; 6 s.f.)", f"{full(200.0 / 0.018)}; {fig(200.0 / 0.018, 6)}")
+out("P107 disc A: m r of the two masses kg mm; disc B", f"{fig(0.3 * 100)}, {fig(0.2 * 150)}; {fig(0.3 * 100)}, {fig(0.2 * 100)}")
+out("P108 g = 9.81 m/s^2 instead: moment N m (full)", full(9.81 * 0.012))
+print("Marking constants of SSOT 3.6 and 3.7 (the values used in section 7)")
+ATOL = {"m r and |U| (kg mm)": 0.05, "force (N)": 0.05, "mass (kg)": 0.0005, "speed (rev/min)": 0.5,
+        "radius (mm)": 0.5, "moment (N m)": 0.0005, "angle (deg, on the circle)": 0.5, "share or ratio": 0.01}
+out("answer rule rtol (every magnitude)", fig(RT))
+for k, v in ATOL.items():
+    out(f"answer rule atol, {k}", fig(v))
+out("construction: arrow direction deg; length percent; length units", "1; 1; 0.5")
+out("construction: reading of the drawn side, size percent or units; angle deg", "1; 0.5; 1")
+out("reading outer bound factor tau / (S + |U|); closed marker units", "0.025; 0.5")
