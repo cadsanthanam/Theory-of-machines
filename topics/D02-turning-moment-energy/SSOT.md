@@ -14,10 +14,10 @@ Sole topic SSOT for D02. It replaces the starter (revision 0.1-authoring). Maste
 | Prerequisites | D01 (slider-crank forces and torque), as in the starter and plan 6.2 heading 4. It is a **model** prerequisite for one curve kind only: the `'engine'` torque curve (alone or inside a `'sum'`) consumes D01's torque and the work of that torque between two angles (D01 2.4.10, offered from D01 revision 0.3) and re-derives neither. Every other curve kind is given directly. No other edge is proposed |
 | Required prior skills (not edges) | The area of a triangle and a trapezium; the integral of sin kθ and cos kθ; reading a value off a graph with a scale; the radian. The Overview carries a three-line refresher (2π rad = 360°, 1° = 0.0174533 rad, d02:L606) |
 | Model ownership | D02 owns model `d02-turning-moment-energy`: equation sets E7 to E10 of plan 4.2 (work per cycle and mean torque; stored energy, crossings and fluctuation of energy; coefficient of fluctuation of energy; area bookkeeping) and the `TorqueCurve` type with its integrals (plan 6 and 7.2). Candidate consumers named in the plans: D03, D04, D05, D06 (2.7) |
-| Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
+| Duration | 45 minutes estimated: an unmeasured planning figure `[New]`, to be replaced by a measured figure from the five-student test (DD-12). The Overview prints it as "Time: about 45 minutes." (5.5-F29) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N+P/R1 (`TOPICS.md`, as in the starter), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D02-C1 to D02-C7); Experiment activities D02-A001 to D02-A003; worked and practice problems D02-P001 to D02-P010; assessment items D02-P101 to D02-P108; figures D02-FIG1 to D02-FIG5; fixtures D02-F0 to D02-F27, with D02-F1b, D02-F4x and D02-F10x |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D02-C1 to D02-C7); Experiment activities D02-A001 to D02-A003; worked and practice problems D02-P001 to D02-P011; assessment items D02-P101 to D02-P108; figures D02-FIG1 to D02-FIG10; fixtures D02-F0 to D02-F29, with D02-F1b, D02-F4x and D02-F10x |
 
 ### 1.2 Objectives
 
@@ -25,10 +25,10 @@ The four objectives are the plan's D02-O1 to D02-O4 (plan 6.2 heading 3), worded
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| O1 | Find the work done in one cycle and the mean torque of a given torque curve, for a cycle of one turn or two | C1, C2 | D02-A001 | P001 (worked), P002 (practice) | P101, P102 | F0, F1, F3, F6, F10, F11, F16, F27 |
-| O2 | Find where the torque curve crosses the load line, and say at each crossing whether the stored energy is at a high or a low | C3, C4 | D02-A001, D02-A002 | P003 (worked), P004 (practice) | P103, P104 | F1, F2, F9, F12, F17, F18, F26 |
-| O3 | Find the fluctuation of energy and its coefficient, by integration and by a running total of areas, with the area scale in radians | C5, C6 | D02-A001, D02-A002, D02-A003 | P005, P007 (worked), P006, P008 (practice) | P105, P106 | F0, F1, F3, F4, F5, F13, F14, F19, F20, F24, F25 |
-| O4 | Say when a steady fluctuation does not exist, and why | C7 | D02-A003 (More) | P009 (worked), P010 (practice) | P107, P108 | F4x, F6, F7, F8, F15, F21, F22, F23 |
+| O1 | Find the work done in one cycle and the mean torque of a given torque curve, for a cycle of one turn or two | C1, C2 | D02-A001 | P001 (worked), P002, P011 (practice), P005 (worked, the formula curve) | P101, P102 | F0, F1, F3, F6, F10, F11, F16, F27, F28, F29 |
+| O2 | Find where the torque curve crosses the load line, and say at each crossing whether the stored energy is at a high or a low | C3, C4 | D02-A001, D02-A002 | P003 (worked), P004, P002 (practice) | P103, P104 | F1, F2, F9, F11, F12, F17, F18, F26 |
+| O3 | Find the fluctuation of energy and its coefficient, by integration and by a running total of areas, with the area scale in radians | C5, C6 | D02-A001, D02-A002, D02-A003 | P005, P007 (worked), P006, P008 (practice) | P105, P106 | F0, F1, F1b, F3, F4, F5, F13, F14, F19, F20, F24, F25 |
+| O4 | Say when a steady fluctuation does not exist, and why | C7 | D02-A003 (last step) | P009 (worked), P010 (practice) | P107, P108 | F4x, F6, F7, F8, F15, F21, F22, F23 |
 
 Excluded content, and why: flywheel size, speed limits and the coefficient of fluctuation of speed (D03, FD-9); the 720° stroke schedule of a four-stroke engine and the power relation (D05; D02 integrates a curve over any declared cycle angle but builds no stroke schedule, FD-10); adding the curves of several cylinders (D04, which builds the `'sum'` kind); the punching press (D06); the forces of the engine (D01); friction and losses; the change of the torque curve with the small change of speed inside a cycle (an idealisation checked in D03, plan 6.3); harmonic analysis of measured curves (a pointer to V01 to V05 only, plan 9); clockwise rotation (DD-5).
 
@@ -40,15 +40,15 @@ Excluded content, and why: flywheel size, speed limits and the coefficient of fl
 
 **One idea `[New]`, after plan 6.2 heading 1.** "The area under the torque curve is work. Where the torque is above the load the shaft takes in energy; where it is below, the shaft gives it back. The fluctuation of energy is the gap between the most and the least energy the shaft holds in a cycle."
 
-**Misconceptions addressed `[Memory]`.** (a) "The shaft holds the most energy where the torque is greatest" (C4, A001, P104 slip). At the preset the torque is greatest, 1550 N·m, at 45°, where the stored energy is +200.000 J; the energy goes on rising while the torque stays above the load and peaks at +412.256 J at 81.116°, where the curve comes back down to the load line (d02:L54, L56, L47; ch:L177). (b) "Angles in degrees are fine for areas." An area read in N·m × degrees is 57.296 times too large: the ledger of F4 gives 980000 instead of 17104.227 J (d02:L168, L170; ch:L209). (c) "An energy high is a positive energy." Highs and lows are measured against the neighbouring values, not against zero: in F2 the stored energy has a high of −60 J at 180° (d02:L104). (d) "If the curve crosses the load line there is a fluctuation to find." With a load of 1300 N·m against a curve of mean 1200 N·m the curve crosses the load four times, yet the shaft loses 628.319 J every turn, so there is no steady swing at all (d02:L349 to L352). (e) "The coefficient of fluctuation must exist whenever the fluctuation does." With zero work per cycle the fluctuation is 600 J but the coefficient has no value (F22, d02:L454, L455).
+**Misconceptions addressed `[Memory]`.** (a) "The shaft holds the most energy where the torque is greatest" (C4, A001, P104 slip). At the preset the torque is greatest, 1550 N·m, at 45°, where the stored energy is +200.000 J; the energy goes on rising while the torque stays above the load and peaks at +412.256 J at 81.116°, where the curve comes back down to the load line (d02:L54, L56, L47; ch:L177). (b) "Angles in degrees are fine for areas." An area read in N·m × degrees is 57.296 times too large: the ledger of F4 gives 980000 instead of 17104.227 J (d02:L168, L170; ch:L209). (c) "An energy high is a positive energy." Highs and lows are measured against the neighbouring values, not against zero: in F2 the stored energy has a high of −60 J at 180° (d02:L104). (d) "If the curve crosses the load line there is a fluctuation to find." With a load of 1300 N·m against a curve of mean 1200 N·m the curve crosses the load four times, yet the shaft loses 628.319 J every turn, so there is no steady swing at all (d02:L349 to L352). (e) "The coefficient of fluctuation must exist whenever the fluctuation does." With zero work per cycle the fluctuation is 600 J but the coefficient has no value (F22, d02:L454, L455). The lesson's C7 illustrates this with another torque, 140 sin 2θ N·m and no load, which swings by 140 J (d02:L962, L963), so that item P108 is not a repeat of the concept example.
 
 **Scaffolds `[New]`.** The sign rule in one line ("above the load line the shaft takes in energy"); signed shading on the torque plot; the energy curve drawn directly below on the same angle axis; a running-total table that the learner fills in; a radian reminder next to every area scale; hints one at a time (master L2).
 
-**Transfer `[New]`.** D03 turns the fluctuation of energy into a flywheel size and a speed range; D05 does the same over a four-stroke cycle of 720°; D04 adds the curves of several cylinders and asks why the fluctuation falls; D06 applies it to a machine whose load comes in pulses.
+**Transfer `[New]`.** D03 turns the fluctuation of energy into a flywheel size and a speed range; D05 does the same over a four-stroke cycle of 720°; D04 adds the curves of several cylinders and asks why the fluctuation falls; D06 applies it to a machine whose load comes in pulses. The lesson manuscript names these topics by title only, not by code.
 
 ### 1.4 Source map and rights
 
-**BLOCKED.** No lecture notes, textbook or faculty problem set was opened (plan X-3, FD-1). Every teaching statement tagged `[Memory]` needs faculty review; every number is newly authored and computed by the two scripts named in the header. Nothing is copied from a textbook. No figure exists yet; D02-FIG1 to D02-FIG5 are to be drawn in code from the model (4), with no third-party asset. When sources are supplied, each solved-problem type of 3.4 is matched to the notes problem by problem (FD-1), and any disagreement goes to 5.4.
+**BLOCKED.** No lecture notes, textbook or faculty problem set was opened (plan X-3, FD-1). Every teaching statement tagged `[Memory]` needs faculty review; every number is newly authored and computed by the two scripts named in the header. Nothing is copied from a textbook. No figure exists yet; D02-FIG1 to D02-FIG10 are to be drawn in code from the model (4), with no third-party asset. When sources are supplied, each solved-problem type of 3.4 is matched to the notes problem by problem (FD-1), and any disagreement goes to 5.4.
 
 ## 2. Complete scientific model
 
@@ -214,7 +214,7 @@ The crossing search for curves that are not straight lines uses cells of 0.1°, 
 
 Content blocks (`draft/content.md`): `D02-overview`, `D02-scope`, `D02-symbols`.
 
-Application and driving question of 1.3; the three-line refresher (work = torque × angle in radians; 360° = 2π rad; area under a graph); the one idea; the four objectives in plain words; the preset curve already drawn, paused, with the energy curve hidden until the first prediction (plan 6.2 heading 7).
+Application and driving question of 1.3, with the name "the engine rig" defined at first use (a small single-cylinder engine on a test bench, with its cylinder horizontal); the refresher (work = torque × angle in radians; 360° = 2π rad; area under a graph; the integrals of sin kθ and cos kθ from 0 to θ, 1.1); the one idea; the estimated time line "Time: about 45 minutes.", an unmeasured planning figure `[New]` to be replaced by the five-student test (5.5-F29); the four objectives in plain words; the preset curve already drawn, paused, with the energy curve hidden until the first prediction (plan 6.2 heading 7). The guess is not answered beside the question; the first experiment tests it.
 
 ### 3.2 Concepts (route `concepts`), in dependency order
 
@@ -222,15 +222,15 @@ Content blocks: `D02-C1` to `D02-C7`, one per row below; the figure briefs are i
 
 | Block | Idea `[Memory]` | Figure | Numbers |
 |---|---|---|---|
-| C1 | Work is the area under the torque curve, with the angle in radians | FIG1 the preset torque over a turn, area shaded | Preset W = 6283.185 J (d02:L35); first triangle of F3, 471.239 J (d02:L603) |
-| C2 | The mean torque is the work per cycle divided by the cycle angle; a steady load equal to the mean balances the cycle. A two-turn cycle divides by 4π | FIG1 with the mean line | Preset 1000 N·m (d02:L36); F10, 300 N·m on 720° (d02:L258) |
+| C1 | Work is the area under the torque curve, with the angle in radians; a plot of torque against crank angle is called a turning-moment diagram `[Memory]` | FIG1 the preset torque over a turn, area shaded | Preset W = 6283 J (d02:L35); first triangle of F3, 471.2 J (d02:L603) |
+| C2 | The mean torque is the work per cycle divided by the cycle angle; a steady load equal to the mean balances the cycle. A two-turn cycle divides by 4π. A two-stroke engine repeats every turn, a four-stroke engine every two turns `[Memory]`. Over a whole turn a sine or cosine term does no work | FIG1 with the mean line | Preset 1000 N·m (d02:L36); a second curve of 2513 J over two turns, 200.0 N·m (d02:L937, L938); quick check 2011 J, 160.0 N·m (d02:L939). Neither repeats item P102 |
 | C3 | Above the load line the shaft takes in energy, below it gives energy back: the signed areas between the curve and the line | FIG1 shading, two colours and a hatch | — |
-| C4 | The stored energy rises while the torque is above the load and falls while it is below: a high where the curve goes down through the line, a low where it goes up. A touch is not a crossing. A high can be a negative energy | FIG2 the energy curve below the torque plot, on the same angle axis, with markers | Preset highs and lows (d02:L45 to L49); F2's high of −60 J (d02:L104); F9's touch (d02:L252) |
-| C5 | The fluctuation of energy is the highest stored energy less the lowest; its coefficient is the fluctuation divided by the work per cycle | FIG2 with the fluctuation bracket | 424.511 J and 0.067563 (d02:L52, L53) |
-| C6 | Reading a printed diagram: a ledger of signed areas, the running total, and the area scale in joules per mm² with the angle scale in radians | FIG3 the ledger as bars with the running total | F4: totals and 34.906585 J per mm² (d02:L164, L167) |
-| C7 | When there is no steady fluctuation: the load is not the mean (the speed drifts every cycle), or the torque is steady (nothing swings); and when the coefficient has no value (zero work) | FIG5 the preset against a load it never reaches | F7 (d02:L221), F6 (d02:L213), F22 (d02:L455) |
+| C4 | The stored energy rises while the torque is above the load and falls while it is below: a high where the curve goes down through the line, a low where it goes up. A touch is not a crossing. A high can be a negative energy. On a straight piece the crossing divides the width in the ratio of the two gaps (2.4.10) | FIG2 the energy curve below the torque plot, on the same angle axis, with markers | Preset highs and lows (d02:L45 to L49); F2's high of −60 J (d02:L104); F9's touch (d02:L252); the crossing rule on its own numbers, 20° (d02:L941) |
+| C5 | The fluctuation of energy (also called the swing) is the highest stored energy less the lowest; its coefficient is the fluctuation divided by the work per cycle | FIG2 with the fluctuation bracket | 424.5 J and 0.06756 (d02:L52, L53); quick check 400 J from +350 and −50 J (d02:L942) |
+| C6 | Reading a printed diagram: a ledger of signed areas measured from the mean torque line (the load line of a steady load), the running total, and the area scale in joules per mm² with the angle scale in radians | FIG3 the ledger as bars with the running total | F4: totals and 34.907 J per mm² (d02:L164, L167, L934); quick check 200 N·m and 3° per mm, 10.47 J (d02:L944), scales that are not item P106's |
+| C7 | When there is no steady fluctuation: the load is not the mean (the speed drifts every cycle), or the torque is steady (nothing swings); and when the coefficient has no value (zero work) | FIG5 the preset against a load it never reaches | F7 (d02:L221), F6 (d02:L213), 140 sin 2θ with no load, 140 J and no coefficient (d02:L962, L963) |
 
-FIG4 is the engine of the previous topic beside its torque curve (A003 More, F5), drawn from D01's model once it is built (master Q3).
+FIG4 is the engine rig beside its torque curve (A003 More, F5), drawn from D01's model once it is built (master Q3). Further figure briefs sit with the problems and items that use a plot or need a diagram: FIG6 (P001, the straight-line diagram), FIG7 (P003, engine and load with the energy below), FIG8 (P102, read from the plot), FIG9 (P104, mark the crossing, with typing the angle as the equivalent of marking) and FIG10 (P108, the stored energy). The worked examples P005, P007 and P009 point to FIG2, FIG3 and FIG5. Every brief has a text alternative that carries its values. In learner text the figures are numbered in order of appearance: Figure 1 is FIG2, 2 is FIG1, 3 is FIG3, 4 is FIG5, 5 is FIG4, and 6 to 10 are FIG6 to FIG10.
 
 ### 3.3 Experiment (route `experiment`)
 
@@ -240,97 +240,104 @@ Plot pair first (plan 6.2 heading 6, master U2): the torque plot with the load l
 
 | ID | Activity | Mode | Instruction | Prediction (unmarked) | Handle and action | Observation sentence | More |
 |---|---|---|---|---|---|---|---|
-| D02-A001 | Where the energy peaks | Guided | "Move the cursor slowly through the turn and watch the shaded area grow." | "Where in the turn does the shaft hold the most energy: at 45°, at about 81°, or at 90°?" (plan) | The cursor | "The torque is greatest at 45°, 1550 N·m, but the energy is still rising there (+200.000 J). It keeps rising until the curve comes down to the load line at 81.116°: +412.256 J. The lowest energy is −12.256 J at 8.884°, so the fluctuation is 424.511 J." (d02:L54, L56, L47, L46, L52) | The table of crossings with high or low; the work per cycle 6283.185 J and the mean 1000 N·m |
-| D02-A002 | Make the swing bigger | Guided | "Change one term at a time and watch the readouts." | "If this term is made larger, will the work per turn change? Will the fluctuation?" (plan) | The two-per-turn and four-per-turn sliders | "The work per turn stays 6283.185 J whatever you do. The swing grows: 238.886, 424.511 and 617.500 J for a two-per-turn term of 200, 400 and 600 N·m; 400.000, 424.511 and 477.772 J for a four-per-turn term of 0, −150 and −300 N·m." (d02:L63 to L83) | The highest and lowest points move: 76.68° to 83.51° for the high (d02:L68, L73) |
-| D02-A003 | Read it off a diagram | Guided | "These are the areas of a printed diagram, in mm². Keep a running total, one area at a time." | "After which area will the total be highest?" | A Next button that adds one area to the ledger | "The total goes 0, +320, −90, +190, −160, +330 and back to 0. The highest is after the fifth area, the lowest after the fourth, 490 mm² apart. One mm² is 400 N·m × 5° in radians = 34.906585 J, so the fluctuation is 17104.227 J." (d02:L164, L167 to L169) | Explore: the mean and load controls (a load that is not the mean shows the 2.6 sentence; F7), the straight-line curve (F3) and the engine curve (F5, built after D01's model) |
+| D02-A001 | Where the energy peaks | Guided | "Move the cursor slowly through the turn and watch the shaded area grow." | "Where in the turn does the shaft hold the most energy: at 45°, at about 81°, or at 90°?" (plan) | The cursor | "The torque is greatest at 45°, 1550 N·m, but the energy is still rising there (+200.0 J). It keeps rising until the curve comes down to the load line at 81.12°: +412.26 J, and it reaches the same value again at 261.1°. The lowest energy is −12.26 J, at 8.884° and again at 188.9°, so the fluctuation is 424.5 J." (d02:L54, L56, L46 to L49, L52) | The table of crossings with high or low; the work per cycle 6283 J and the mean 1000 N·m |
+| D02-A002 | Make the swing bigger | Guided | "Change one term at a time and watch the readouts." | "If this term is made larger, will the work per turn change? Will the fluctuation?" (plan) | The two-per-turn and four-per-turn sliders | "The work per turn stays 6283 J whatever you do. The swing grows: 238.9, 424.5 and 617.5 J for a two-per-turn term of 200, 400 and 600 N·m; 400.0, 424.5 and 477.8 J for a four-per-turn term of 0, −150 and −300 N·m." (d02:L63 to L83) | The highest and lowest points move: 76.68° to 83.51° for the high, and half a turn later (d02:L68, L73) |
+| D02-A003 | Read it off a diagram | Guided | "These are the areas of a printed diagram, measured from the mean torque line, in mm². Keep a running total, one area at a time." | "After which area will the total be highest?" | A Next button that adds one area to the ledger; then, in the last step, the load control | "The total goes 0, +320, −90, +190, −160, +330 and back to 0. The highest is after the fifth area, the lowest after the fourth, 490 mm² apart. One mm² is 400 × 5 × 0.0174533 = 34.907 J, so the fluctuation is 490 × 34.907 = 17100 J." (d02:L164, L167 to L169, L934, L1011). Then, a required last step (objective O4, 5.5-F30): in Explore, "the mode that shows all the controls", an unmarked prediction, the preset curve against a load of 1600 N·m: "the shaft loses 3770 J every turn, and the fluctuation is not defined" (F7, d02:L221) | Explore: the straight-line curve (F3) and the engine curve (F5, built after D01's model; 192 J per turn, swing 28.15 J) |
 
 Task contract (each activity): starts from its own valid paused preset; one handle changes one thing; the observation sentence appears after the first action and reads its numbers from the model (no number is typed into the text); Reset this restores the activity's start; the learner may save a written observation with the run (E1). Explore exposes every control of 2.2's control table.
 
 ### 3.4 Solved problems (route `solve`)
 
-Content blocks: `D02-P001` to `D02-P010` (kinds `worked` and `practice`, as in the table).
+Content blocks: `D02-P001` to `D02-P011` (kinds `worked` and `practice`, as in the table; P011 follows P002).
 
 One worked and one practice case per objective and per method (master L1; O3 has two methods). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). Angles in degrees in the wording, radians in every area.
 
 | ID | Kind | Objective | Case | Fixture |
 |---|---|---|---|---|
 | D02-P001 | worked | O1 | Straight-line curve, work and mean | F3 |
-| D02-P002 | practice | O1 | Straight-line curve, new corners | F11 |
+| D02-P002 | practice | O1, O2 | Straight-line curve, new corners; the two crossings of the mean line | F11 |
+| D02-P011 | practice | O1 | Straight-line curve over two turns | F28 |
 | D02-P003 | worked | O2 | Engine and load both vary | F2 |
 | D02-P004 | practice | O2 | Formula curve, load at the mean | F12 |
-| D02-P005 | worked | O3 | The preset by integration | F1 |
+| D02-P005 | worked | O1, O3 | The preset by integration, the work and mean stated first | F1 |
 | D02-P006 | practice | O3 | Formula curve by integration | F13 |
 | D02-P007 | worked | O3 | Ledger of areas | F4 |
 | D02-P008 | practice | O3 | Ledger of areas, new scales | F14 |
 | D02-P009 | worked | O4 | A load the engine never reaches | F7 |
 | D02-P010 | practice | O4 | A load that is not the mean, with crossings | F15 |
 
+The answers below are given to four significant figures, as the learner sees them; the fixtures hold the full values. Where a step starts from rounded figures a fifth figure is carried so that the step reproduces.
+
 **D02-P001 (worked, O1).** A torque diagram over one turn is made of straight lines through (0°, 0), (60°, 900), (150°, 400), (180°, 0), (240°, −300), (330°, −100) and (360°, 0 N·m). Find the work per turn and the mean torque.
-1. Each piece is a triangle or a trapezium. Turn each width into radians first: 60° = π/3 rad.
-2. The first triangle: ½ × 900 × π/3 = 471.239 J (d02:L603).
-3. Add the pieces from 60° to 180° (positive) and from 180° to 360° (negative) the same way. The total is W = 1099.557 J (d02:L140).
-4. Mean torque = W / 2π = 175.000 N·m (d02:L141).
+1. Each piece is a triangle or a trapezium. Turn each width into radians first: 60° = 1.0472 rad.
+2. The first triangle: ½ × 900 × 1.0472 = 471.24 J (d02:L603).
+3. Add the pieces from 60° to 180° (positive) and from 180° to 360° (negative) the same way. The total is W = 1099.56 J, that is 1100 J (d02:L140, L965).
+4. Mean torque = 1099.56 / 6.2832 = 175.0 N·m (d02:L141).
 Check: with the widths left in degrees the sum is 63000 "N·m·degrees", which is not a work (d02:L604).
 
-**D02-P002 (practice, O1).** Straight lines through (0°, 200), (90°, 1100), (180°, 200), (270°, −300), (360°, 200 N·m). Answer: W = 1884.956 J, mean 300.000 N·m (d02:L289, L290). Hints: (1) each quarter turn is π/2 rad; (2) each piece is a trapezium; (3) divide by 2π = 6.283185 (d02:L611).
+**D02-P002 (practice, O1, O2).** Straight lines through (0°, 200), (90°, 1100), (180°, 200), (270°, −300), (360°, 200 N·m). Answer: W = 1885 J, mean 300.0 N·m (d02:L289, L290); the curve goes up through the mean line at 10.00° and down at 170.0° (d02:L292, L968). Hints: (1) each quarter turn is π/2 rad; (2) each piece is a trapezium; (3) divide by 2π = 6.2832 (d02:L611); (4) on a straight piece the crossing divides the width in the ratio of the two gaps. Slips of the crossings: the angles where the torque itself is zero, 324.0° and 216.0° (d02:L970).
+
+**D02-P011 (practice, O1).** A cycle of two turns through (0°, 100), (180°, 1300), (360°, 100), (540°, −500), (720°, 100 N·m). Answer: W = 3142 J, mean 250.0 N·m (d02:L975, L976). Hints: (1) each half turn is 3.1416 rad; (2) each piece is a trapezium; (3) divide by the angle of the whole cycle. Slips: 500.0 N·m (one turn) and 220.0 N·m (average of the corners) (d02:L992).
 
 **D02-P003 (worked, O2).** An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes T_L = 1500 + 180 sin θ N·m. Find where the stored energy has its highs and lows, and the fluctuation.
 1. Net torque 450 sin 3θ − 180 sin θ. With sin 3θ = 3 sin θ − 4 sin³ θ it is sin θ (1170 − 1800 sin² θ).
-2. Zero where sin θ = 0 (0°, 180°) or sin² θ = 13/20: 53.729°, 126.271°, 233.729°, 306.271° (d02:L94; closed form and search agree, d02:L111 to L116).
-3. E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ). At the crossings: 0, +218.475, −278.475, −60.000, −278.475, +218.475 J (d02:L101 to L106).
-4. Just after 53.729° the net torque turns negative: a high. Just after 126.271° it turns positive: a low. 180° is a high although its energy is −60 J.
-5. Highest +218.475 J at 53.729°, lowest −278.475 J at 126.271°; ΔE = 496.951 J (d02:L107 to L109; ch:L188).
+2. Zero where sin θ = 0 (0°, 180°) or sin² θ = 13/20: 53.73°, 126.3°, 233.7°, 306.3° (d02:L94; closed form and search agree, d02:L111 to L116).
+3. Integrating each term, E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ). At the crossings: 0, +218.5, −278.5, −60.00, −278.5, +218.5 J (d02:L101 to L106).
+4. Just after 53.73° the net torque turns negative: a high. Just after 126.3° it turns positive: a low. 180° is a high although its energy is −60 J.
+5. Highest +218.5 J at 53.73° (and again at 306.3°), lowest −278.5 J at 126.3° (and again at 233.7°); ΔE = 218.48 + 278.48 = 496.96, that is 497.0 J (d02:L107 to L109, L1032; ch:L188).
 
-**D02-P004 (practice, O2).** T = 800 + 300 sin 2θ + 200 cos θ N·m with a steady load equal to the mean. Find the crossings and say at each whether the energy is at a high or a low. Answer: 90° high (+500.000 J), 199.471° low (−33.333 J), 270° high (+100.000 J), 340.529° low (−33.333 J) (d02:L311, L316 to L320; closed form agrees, d02:L456 to L459). Hints: (1) the mean is 800 N·m (d02:L309); (2) the net torque is 200 cos θ (1 + 3 sin θ); (3) a high is where the net torque goes from positive to negative.
+**D02-P004 (practice, O2).** T = 800 + 300 sin 2θ + 200 cos θ N·m with a steady load equal to the mean. Find the crossings and say at each whether the energy is at a high or a low. Answer: 90° high (+500.0 J), 199.5° low (−33.33 J), 270° high (+100.0 J), 340.5° low (−33.33 J) (d02:L311, L316 to L320; closed form agrees, d02:L456 to L459). Hints: (1) the mean is 800 N·m (d02:L309); (2) the net torque is 200 cos θ (1 + 3 sin θ); (3) a high is where the net torque goes from positive to negative.
 
-**D02-P005 (worked, O3).** The preset T = 1000 + 400 sin 2θ − 150 cos 4θ N·m, load at the mean. Find the fluctuation of energy and its coefficient.
-1. Mean torque 1000 N·m (d02:L36), so the net torque is 400 sin 2θ − 150 cos 4θ.
-2. With cos 4θ = 1 − 2 sin² 2θ and s = sin 2θ the crossings solve 300 s² + 400 s − 150 = 0: s = 0.305159 (d02:L618), so θ = 8.884° and 81.116°, and the same plus 180° (d02:L619, L620, L38).
-3. E(θ) = 200 (1 − cos 2θ) − 37.5 sin 4θ. E(8.884°) = −12.256 J, E(81.116°) = +412.256 J (d02:L621, L622).
-4. ΔE = 412.256 − (−12.256) = 424.511 J (d02:L52).
-5. C_E = 424.511 / 6283.185 = 0.067563 (d02:L53).
-Check: Simpson's rule on 7200 cells gives 424.511068 J (d02:L44).
+**D02-P005 (worked, O1, O3).** The preset T = 1000 + 400 sin 2θ − 150 cos 4θ N·m, load at the mean. Find the fluctuation of energy and its coefficient, the coefficient to at least three significant figures.
+1. Over a whole turn the sine and cosine terms do no work: W = 1000 × 6.2832 = 6283.2 J, mean 1000 N·m (d02:L35, L36), so the net torque is 400 sin 2θ − 150 cos 4θ.
+2. With cos 4θ = 1 − 2 sin² 2θ and s = sin 2θ the crossings solve 300 s² + 400 s − 150 = 0: s = 0.3052 (d02:L618), so θ = 8.884° and 81.12°, and the same plus 180° (d02:L619, L620, L38).
+3. Integrating each term, E(θ) = 200 (1 − cos 2θ) − 37.5 sin 4θ. E(8.884°) = −12.26 J, E(81.12°) = +412.26 J (d02:L621, L622).
+4. ΔE = 412.26 + 12.26 = 424.5 J (d02:L52).
+5. C_E = 424.5 / 6283.2 = 0.06756 (d02:L53).
+Check: Simpson's rule on 7200 cells gives 424.5 J (d02:L44).
 
-**D02-P006 (practice, O3).** T = 600 + 250 sin θ − 100 cos 2θ N·m, load at the mean. Answer: crossings 18.586° and 161.414°; lowest −17.172 J, highest +517.172 J; ΔE = 534.344 J; C_E = 0.141739 (d02:L332, L340 to L343; closed-form crossings agree, d02:L460, L461). Hints: (1) cos 2θ = 1 − 2 sin² θ gives a quadratic in sin θ; (2) E = 250 (1 − cos θ) − 50 sin 2θ; (3) the work per turn is 3769.911 J (d02:L329).
+**D02-P006 (practice, O3).** T = 600 + 250 sin θ − 100 cos 2θ N·m, load at the mean. Answer: crossings 18.59° and 161.4°; lowest −17.17 J, highest +517.2 J; ΔE = 534.3 J; C_E = 0.1417, to at least three significant figures (d02:L332, L340 to L343; closed-form crossings agree, d02:L460, L461). Hints: (1) cos 2θ = 1 − 2 sin² θ gives a quadratic in sin θ; (2) E = 250 (1 − cos θ) − 50 sin 2θ; (3) the work per turn is 3770 J (d02:L329, L1010).
 
-**D02-P007 (worked, O3).** A printed torque diagram, with 1 mm = 400 N·m and 1 mm = 5°, has areas between the curve and the mean line of +320, −410, +280, −350, +490 and −330 mm² in turn. Find the fluctuation of energy.
+**D02-P007 (worked, O3).** A printed torque diagram, with 1 mm = 400 N·m and 1 mm = 5°, has areas between the curve and the mean torque line of +320, −410, +280, −350, +490 and −330 mm² in turn. Find the fluctuation of energy.
 1. Running totals: 0, +320, −90, +190, −160, +330, 0 mm² (d02:L164). They close to 0, so the reading is consistent (d02:L165).
 2. Highest +330 after the fifth area, lowest −160 after the fourth: 490 mm² apart (d02:L168, L169).
-3. One mm² = 400 N·m × 5° × π/180 rad per degree = 34.906585 J (d02:L167).
-4. ΔE = 490 × 34.906585 = 17104.227 J (d02:L168).
-Check: with the angle scale left in degrees the answer would be 980000, too large by 57.296 (d02:L170).
+3. One mm² = 400 × 5 × 0.0174533 = 34.907 J (d02:L167, L934).
+4. ΔE = 490 × 34.907 = 17104 J, that is 17100 J (d02:L168, L1011).
+Check: with the angle scale left in degrees the answer would be 980000, too large by 57.30 (d02:L170).
 
-**D02-P008 (practice, O3).** Areas +180, −260, +410, −150, +90, −270 mm²; 1 mm = 250 N·m, 1 mm = 4°. Answer: totals 0, +180, −80, +330, +180, +270, 0; ΔE = 410 mm² = 7155.850 J (d02:L468, L472). Hints: (1) start the total at 0; (2) 1 mm² = 17.453293 J (d02:L471); (3) the fluctuation is the highest total less the lowest.
+**D02-P008 (practice, O3).** Areas +180, −260, +410, −150, +90, −270 mm²; 1 mm = 250 N·m, 1 mm = 4°. Answer: totals 0, +180, −80, +330, +180, +270, 0; ΔE = 410 mm² = 7156 J (d02:L468, L472). Hints: (1) start the total at 0; (2) 1 mm² = 17.453 J (d02:L471, L934); (3) the fluctuation is the highest total less the lowest.
 
 **D02-P009 (worked, O4).** The preset engine drives a machine that needs a steady 1600 N·m. Is there a steady fluctuation of energy?
 1. The largest engine torque is 1550 N·m at 45° (d02:L54), below the load: the curve never meets the load line, so there are no crossings (d02:L222).
-2. Net work per turn = W − T_L × 2π = −3769.911 J (d02:L221; ch:L224).
+2. Net work per turn = 6283.2 − 10053 = −3770 J (d02:L221; ch:L224).
 3. The machine loses that much energy every turn and slows down turn after turn. There is no steady state, so no fluctuation can be given (d02:L223).
 
-**D02-P010 (practice, O4).** T = 1200 + 500 sin 2θ N·m against a steady 1300 N·m. Is there a steady fluctuation? Answer: no. The curve crosses the load at 5.768°, 84.232°, 185.768° and 264.232° (d02:L724 names the angles to three decimals), but the net work per turn is −628.319 J, so the machine slows every turn (d02:L350 to L352). Hints: (1) find the mean torque, 1200 N·m (d02:L349); (2) compare it with the load; (3) crossings alone do not make a steady cycle.
+**D02-P010 (practice, O4).** "Engine and steady load: is the swing steady?" T = 1200 + 500 sin 2θ N·m against a steady 1300 N·m. Is there a steady fluctuation? Answer: no. The curve crosses the load at 5.768°, 84.23°, 185.8° and 264.2° (d02:L724 names the angles to three decimals), but the net work per turn is −628.3 J, so the machine slows every turn (d02:L350 to L352). Hints: (1) find the mean torque, 1200 N·m (d02:L349); (2) compare it with the load; (3) crossings alone do not make a steady cycle.
 
 ### 3.5 Assessment (route `assessment`)
 
-Content blocks: `D02-P101` to `D02-P108` (kind `item`). The manuscript writes hints for each item; they are not shown during the assessment, only in the review after submit.
+Content blocks: `D02-P101` to `D02-P108` (kind `item`). The manuscript writes hints for each item. Hints are not shown before the first Check of an item; after a wrong Check they are offered one at a time, with retry without penalty (5.5-F28).
 
 Eight items, two per objective (plan 6.2 heading 9 kinds: read from the plot 2, numeric 3, mark the crossing 1, ledger 1, load never met 1). Numbers are new; wording `[New]`.
 
 | ID | Objective | Kind | Wording | Answer | Slip feedback |
 |---|---|---|---|---|---|
-| D02-P101 | O1 | numeric | "T = 450 + 180 sin θ + 90 cos 2θ N·m over one turn. Find the work per turn and the mean torque." | 2827.433 J; 450.000 N·m (d02:L357, L358) | 1773.717 J (d02:L607): "That is half a turn. A cycle here is the whole 360°." |
-| D02-P102 | O1 | read from the plot | A straight-line curve over 720°: (0°, 0), (180°, 1600), (360°, 0), (540°, −400), (720°, 0). "What is the mean torque over the cycle?" | 300 N·m (d02:L258) | 600 N·m (d02:L272): "This cycle is two turns. Divide the work by 4π, not 2π." |
-| D02-P103 | O2 | numeric | "An engine gives 900 + 240 sin 2θ N·m to a machine that takes 900 + 120 sin θ N·m. At what angle is the stored energy highest, and what is it?" | 75.522° (and 284.478°, equal), +135.000 J (d02:L379, L385, L387, L388, L733) | 180° (d02:L386): "At 180° the curve goes up through the load line: that is the lowest point, −240 J." |
-| D02-P104 | O2 | mark the crossing | Straight lines (0°, 300), (90°, 900), (180°, 300), (270°, 0), (360°, 300), load at the mean. "Mark where the stored energy is highest." | 168.75° (d02:L399, L406); the mean is 375 N·m (d02:L397) | 90°: "That is where the torque is greatest. The energy keeps rising until the curve comes down to the load line." |
-| D02-P105 | O3 | numeric | "T = 1800 + 600 sin θ − 200 sin 2θ N·m, load at the mean. Find the fluctuation of energy and its coefficient." | 1200 J; 0.106103 (d02:L427, L428) | 68754.935 J (d02:L608): "The angle went in as degrees. Use radians." |
-| D02-P106 | O3 | ledger to complete | "Areas +240, −380, +310, −120, +150, −200 mm²; 1 mm = 500 N·m, 1 mm = 6°. Complete the running total and find the fluctuation in joules." | Totals 0, +240, −140, +170, +50, +200, 0; 380 mm² = 19896.753 J (d02:L477, L481) | 1140000 (d02:L483, L609): "The angle scale must be in radians per mm." |
-| D02-P107 | O4 | load never met | "T = 800 + 200 sin 2θ N·m drives a machine needing a steady 1100 N·m. What happens, and can a fluctuation of energy be given?" | The curve never meets the load (d02:L436); 1884.956 J is lost each turn (d02:L435); no steady fluctuation | A fluctuation value: "The machine slows down every turn, so there is no steady swing to measure." |
-| D02-P108 | O4 | read from the plot | The energy curve of T = 300 sin θ N·m, load 0. "The fluctuation is 600 J. What is its coefficient?" | No value: the work per turn is zero (d02:L442, L454, L455) | 0, or 600: "The coefficient is the fluctuation divided by the work per turn, and here the work is zero." |
+| D02-P101 | O1 | numeric | "T = 450 + 180 sin θ + 90 cos 2θ N·m over one turn. Find the work per turn and the mean torque." | 2827 J; 450.0 N·m (d02:L357, L358) | 1774 J (d02:L607): "That is half a turn. A cycle here is the whole 360°." |
+| D02-P102 | O1 | read from the plot (FIG8) | A straight-line curve over 720°: (0°, 0), (180°, 2200), (360°, 0), (540°, −480), (720°, 0). "What is the mean torque over the cycle?" | 430.0 N·m (d02:L1038) | 860.0 N·m (d02:L1055): "This cycle is two turns. Divide the work by 4π, not 2π." |
+| D02-P103 | O2 | numeric | "An engine gives 900 + 240 sin 2θ N·m to a machine that takes 900 + 120 sin θ N·m. At what angle is the stored energy highest, and what is it?" | 75.52° (and 284.5°, equal), +135.0 J (d02:L379, L385, L387, L388, L733) | 180° (d02:L386): "At 180° the curve goes up through the load line: that is the lowest point." |
+| D02-P104 | O2 | mark the crossing (FIG9; typing the angle is the equivalent) | Straight lines (0°, 300), (90°, 900), (180°, 300), (270°, 0), (360°, 300), load at the mean. "Mark where the stored energy is highest." | 168.8° (168.75°, d02:L399, L406); the mean is 375 N·m (d02:L397) | 90°: "That is where the torque is greatest. The energy keeps rising until the curve comes down to the load line." |
+| D02-P105 | O3 | numeric | "T = 1800 + 600 sin θ − 200 sin 2θ N·m, load at the mean. Find the fluctuation of energy and its coefficient, the coefficient to at least three significant figures." | 1200 J; 0.1061 (d02:L427, L428) | 68750 (d02:L608, L1021): "The angle went in as degrees. Use radians." |
+| D02-P106 | O3 | ledger to complete | "Areas between the curve and the mean torque line +240, −380, +310, −120, +150, −200 mm²; 1 mm = 500 N·m, 1 mm = 6°. Complete the running total and find the fluctuation in joules." | Totals 0, +240, −140, +170, +50, +200, 0; 380 mm² = 19900 J (d02:L477, L481, L1022) | 1140000 (d02:L483, L609): "The angle scale must be in radians per mm." |
+| D02-P107 | O4 | load never met | "An engine and its load": "T = 800 + 200 sin 2θ N·m drives a machine needing a steady 1100 N·m. What happens, and can a fluctuation of energy be given?" | The curve never meets the load (d02:L436); net work per turn −1885 J (d02:L435, L1024); choice: the machine slows every turn and no ΔE can be given | The choice "the speed repeats and ΔE = 200 J" (the swing if the load were the mean, d02:L1005): "The machine slows down every turn, so there is no steady swing to measure." |
+| D02-P108 | O4 | read from the plot (FIG10) | "A torque and no load": the energy curve of T = 300 sin θ N·m, load 0. "The fluctuation is 600 J. What is its coefficient?" | No value: the work per turn is zero (d02:L442, L454, L455) | 0, or 600: "The coefficient is the fluctuation divided by the work per turn, and here the work is zero." |
+
+The table gives one slip per item; the manuscript holds the full list, two or three per numeric field and one per wrong choice.
 
 ### 3.6 Answer rule and tolerances (Solved problems and Assessment)
 
-A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.5 J for energies, 0.05 N·m for torques, 0.05° for angles and 0.0005 for the coefficient `[New]`. A "high" or "low" word and the sign of an energy are required where the item asks; a correct size with the wrong sign is wrong, with the slip feedback. An item with two equal answers (P103) accepts either. "No value" items (P107, P108) are answered by a choice and a sentence picked from four, not by a number.
+A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.5 J for energies, 0.05 N·m for torques and 0.0005 for the coefficient `[New]`. Angles use an absolute tolerance of 0.5° with no relative part (5.5-F31). A coefficient item asks for at least three significant figures. In the manuscript's field comments `digits` means significant figures. Printed answers and learner prose use four significant figures; fixtures hold full precision. A typed value is treated as a listed slip when it is not right and |answer − slip| ≤ atol + rtol |slip| (the right-answer test comes first) `[New]`. A "high" or "low" word and the sign of an energy are required where the item asks; a correct size with the wrong sign is wrong, with the slip feedback. An item with two equal answers (P103) accepts either. "No value" items (P107, P108) are answered by a choice, not by a number.
 
-Content blocks (`draft/content.md`): see the line at the head of each of 3.1 to 3.5 and 3.7. The exact answer rule of each field is written there with its expected value and its reference line. D01 5.5-F10 notes that 0.5 % differs from K05's 2 %; every slip answer of 3.5 lies far outside 0.5 % of its expected answer (the nearest, P101's half turn, is more than a third low).
+Content blocks (`draft/content.md`): see the line at the head of each of 3.1 to 3.5 and 3.7. The exact answer rule of each field is written there with its expected value and its reference line. D01 5.5-F10 notes that 0.5 % differs from K05's 2 %; every listed slip lies outside its field's tolerance. The nearest of all is P006's 517.2 J (3 % low); the nearest assessment slip is P106's single area, 16230 J (18 % low, d02:L1023).
 
 ### 3.7 Recap (route `summary`)
 
@@ -348,7 +355,7 @@ Take-away (draft `[New]`): "Work is the area under the torque curve, with the an
 | C_E = ΔE / W | Coefficient of fluctuation of energy (only when the work per cycle is positive) |
 | 1 mm² = (N·m per mm) × (rad per mm) | Area scale of a printed diagram |
 
-Common mistakes: the most energy at the largest torque; degrees in an area; a fluctuation when the load is not the mean. Limits of the model: a given curve against angle, one direction of turning, no change of the curve with speed inside the cycle. Two recall questions `[New]`: "Why is the energy still rising where the torque is greatest?" "Why can there be no steady fluctuation when the load is more than the mean torque?" Next: D03, where the fluctuation of energy sizes a flywheel.
+Common mistakes (five in the manuscript): the most energy at the largest torque; degrees in an area (57.30 times too large); a high taken as a positive energy; a fluctuation when the load is not the mean; a coefficient when the work per cycle is zero or negative. Limits of the model: a given curve against angle, one direction of turning, no change of the curve with speed inside the cycle. Four recall prompts `[New]`, one per objective (the manuscript gives no objective codes): the mean of a two-turn cycle; "Why is the energy still rising where the torque is greatest?"; ΔE from a running total; "Why can there be no steady fluctuation when the load is more than the mean torque?" Next: the topic Flywheel sizing and speed, where the fluctuation of energy sizes a flywheel.
 
 ## 4. Topic-specific GUI and interaction contract
 
@@ -382,7 +389,7 @@ Shared parts: the plot pair is a reusable part for D03 to D06 (plan 7.2) and wai
 
 ### 5.1 Fixtures
 
-Every fixture is independent of the eventual model: its numbers come from the two scripts. Angles in degrees for reading; the model takes radians. `draft/fixtures.json` holds them as pure data, generated by `reference/d02_reference.py --fixtures`, each expected value with the output line that prints it; a fixture with several cases is stored as F1b-1 to F1b-4 and F10x-1 to F10x-10.
+Every fixture is independent of the eventual model: its numbers come from the two scripts. Angles in degrees for reading; the model takes radians. The expected values in this table are written at more than four figures on purpose: they are reference data, not learner text. `draft/fixtures.json` holds them as pure data, generated by `reference/d02_reference.py --fixtures`, each expected value with the output line that prints it; a fixture with several cases is stored as F1b-1 to F1b-4 and F10x-1 to F10x-10. The fixture file's tolerance rule, atol + rtol × scale with the natural scale of the quantity, differs in form from master S4's atol + rtol |expected|: it is the model-test rule of this topic, not the learner answer rule of 3.6. The fixtures are written by the reference script itself, so their agreement with its output is by construction.
 
 | ID | Inputs | Expected | Source lines | Purpose |
 |---|---|---|---|---|
@@ -398,7 +405,7 @@ Every fixture is independent of the eventual model: its numbers come from the tw
 | D02-F7 | Preset against a steady 1600 | No crossings; net −3769.911184 J per turn; fluctuation and coefficient `infeasible` | d02:L219 to L224; ch:L223, L224 | Load never met; P009 |
 | D02-F8 | The engine rig's inertia torque alone (gas load 0) | W 0; crossings 0°, 75.136°, 180°, 284.864°; ΔE 6.925490 J = ½ m_R v_max², v_max 4.16098 m/s; coefficient `singular` | d02:L226 to L230, L793 to L809; ch:L228 | Zero work (waits on D01's model) |
 | D02-F9 | Straight lines (0,1000) (45,1400) (90,1000) (135,1400) (180,1000) (270,600) (360,1000), load at the mean | Crossings 0°, 180° only; touch at 90° (E 314.159 J), not an extremum; ΔE 628.319 J; C_E 0.1 | d02:L238 to L253 | Touch without crossing; vertices on the load line |
-| D02-F10 | Straight lines (0,0) (180,1600) (360,0) (540,−400) (720,0), cycle 720° | W 3769.911 J; T_m 300 (slip 600); crossings 33.75°, 326.25°; ΔE 3318.307 J; C_E 0.880208 | d02:L256 to L272 | Two-turn cycle; P102 |
+| D02-F10 | Straight lines (0,0) (180,1600) (360,0) (540,−400) (720,0), cycle 720° | W 3769.911 J; T_m 300 (slip 600); crossings 33.75°, 326.25°; ΔE 3318.307 J; C_E 0.880208 | d02:L256 to L272 | Two-turn cycle (verification; item P102 used these data until the audit repair) |
 | D02-F10x | Refused inputs | Codes of 2.6 for span 0, angles out of order, short of the cycle, not closing, order 1.5 on 360°; a cycle of 101π; a sum with a part of another cycle, with a ledger, or with 13 parts; order 0.5 on 720° accepted | d02:L274 to L280, L875 to L878 | Input validation |
 | D02-F11 | Straight lines (0,200) (90,1100) (180,200) (270,−300) (360,200) | W 1884.956 J; T_m 300; crossings 10°, 170°; ΔE 1117.011 J; C_E 0.592593 | d02:L289 to L303 | P002 |
 | D02-F12 | 800 + 300 sin 2θ + 200 cos θ, load at the mean | Crossings 90°, 199.471°, 270°, 340.529° (closed form = search); E +500, −33.333, +100, −33.333 J; ΔE 533.333 J; C_E 0.106103 | d02:L308 to L324, L456 to L459 | P004 |
@@ -417,6 +424,8 @@ Every fixture is independent of the eventual model: its numbers come from the tw
 | D02-F25 | `'engine'` over 720°: rig geometry, no reciprocating mass, per half turn [−375, +2750, +13125, +625] N | W 750 J; T_m 59.683104; crossings 365.077°, 530.885°; E −627.641354, +242.248435 J; ΔE 869.889789 J; C_E 1.159853 | d02:L839 to L854 | Engine curve over two turns |
 | D02-F26 | `'sum'` of F18's curve and itself delayed 180° | W 4712.389 J; T_m 750; crossings 45°, 135°, 225°, 315°; ΔE 117.810 J; C_E 0.025 | d02:L647 to L665, L762 to L766 | Sum of straight lines; merged corners |
 | D02-F27 | A steady 24 N·m engine curve against a load pulse of 400 N·m over 0° to 194.4° of a 3240° cycle | W 1357.168 J; crossings 0° (high) and 194.4° (low), both at jumps; ΔE 1275.737945 J; C_E 0.94; T_L(0) = 400 N·m | d02:L856 to L873 | A long cycle with jumps (WD-10, WD-11) |
+| D02-F28 | Straight lines (0,100) (180,1300) (360,100) (540,−500) (720,100), cycle 720° | W 3141.593 J; T_m 250 (slips: by one turn 500, average of the corners 220); crossings 22.5°, 337.5°; ΔE 2886.338 J; C_E 0.91875 | d02:L973 to L995 | P011, a second two-turn case |
+| D02-F29 | Straight lines (0,0) (180,2200) (360,0) (540,−480) (720,0), cycle 720° | W 5403.539 J; T_m 430 (slips: by one turn 860, average of the corners 344); crossings 35.182°, 324.818°; ΔE 4473.771 J; C_E 0.827933 | d02:L1035 to L1060 | P102 |
 
 Model tests compare at rtol 1e-9 on the natural scale (the work, or the fluctuation), crossings at 1e-9 rad (plan 6.2 heading 8), the engine fixtures included.
 
@@ -425,6 +434,8 @@ Model tests compare at rtol 1e-9 on the natural scale (the work, or the fluctuat
 **Executed (22 December 2026, Python 3.11, `py -3.11 -B`):** `reference/d02_reference.py --write` then `--check`: "output file identical", exit 0; two `--write` runs give byte-identical files. Every quantity by two routes written separately in the script: closed forms (harmonic antiderivatives, exact segment quadratics, ledger totals, the engine's energy as gas load × piston travel less ½ m_R v²) against Simpson's rule with the crossing cell split, a direct search of the energy for its extremes (no crossings used), the largest run of neighbouring areas, closed-form crossings where the algebra allows (F2, F12, F13, F17), and for the engine a torque computed from the angle form of the forces. No route pair differs beyond its tolerance (d02:L598); the largest disagreement for each quantity is listed (d02:L580 to L596). 82 of 82 chapter values cited print the same digits (d02:L570); three notes on chapter wording are not discrepancies (d02:L572 to L575; 5.4).
 
 **Executed (24 December 2026, Phase B, Python 3.11):** `reference/d02_reference.py --write --fixtures`, then `--check`: "output file identical", exit 0; section 13 (crossing kinds, breakpoints, status; the engine, sum, negative-work and long-cycle fixtures, d02:L625 to L878) and section 14 (values the manuscript quotes) appended; lines 1 to 622 of revision 0.2 unchanged. New routes: the engine's work half turn by half turn against Simpson's rule on the force-route torque (F5, F8, F24, F25), and merged corners against Simpson's rule on the two parts (F26). F24 gives the values D04 computes for two rigs (18.031392 J, 0.046957) and F25 those D05 computes for its steady-load preset (869.889789 J).
+
+**Executed (24 December 2026, audit repair of revision 0.3, Python 3.11):** `reference/d02_reference.py --write --fixtures`, `--check` ("output file identical", exit 0) and a second `--fixtures` run giving a byte-identical file. Section 15 appended (the values of the repaired lesson, the cases D02-F28 and F29, status lines for the ledger fixtures, d02:L930 to the end). Three lines changed in place with no line moved: L56 now evaluates the energy at exactly 45° (+200 J), L455 adds the word "singular" and the label of L255 no longer names P102. In the fixtures: rounding noise in F8 and in the F27 inputs stored as exact values; `joulesPerMm2` given the unit J/mm2 and the area numbers the unit 1; every status leaf now cites a line that prints its status.
 
 **Not executed:** any application model, unit, content, browser, accessibility or export test (none exists); `npm ci`, `npm test` and builds (not run, by instruction). No independent review of the script (FD-14).
 
@@ -438,10 +449,10 @@ Model tests compare at rtol 1e-9 on the natural scale (the work, or the fluctuat
 
 | Objective | Concepts | Activity | Solved | Assessment | Fixtures |
 |---|---|---|---|---|---|
-| O1 | C1, C2 | A001 | P001, P002 | P101, P102 | F0, F1, F3, F6, F10, F11, F16, F27 |
-| O2 | C3, C4 | A001, A002 | P003, P004 | P103, P104 | F1, F2, F9, F12, F17, F18, F26 |
+| O1 | C1, C2 | A001 | P001, P002, P011, P005 | P101, P102 | F0, F1, F3, F6, F10, F11, F16, F27, F28, F29 |
+| O2 | C3, C4 | A001, A002 | P003, P004, P002 | P103, P104 | F1, F2, F9, F11, F12, F17, F18, F26 |
 | O3 | C5, C6 | A001 to A003 | P005 to P008 | P105, P106 | F0, F1, F1b, F3, F4, F5, F13, F14, F19, F20, F24, F25 |
-| O4 | C7 | A003 (More) | P009, P010 | P107, P108 | F4x, F6, F7, F8, F15, F21, F22, F23 |
+| O4 | C7 | A003 (last step) | P009, P010 | P107, P108 | F4x, F6, F7, F8, F15, F21, F22, F23 |
 
 ### 5.4 Source answer discrepancies and rights
 
@@ -480,10 +491,15 @@ Rows that say "open" need the owner, the plan's author or a shared contract. Rev
 | 5.5-F25 | **Refused (revision 0.3).** A sampling grid declared by D02 for D03's cycle time (plan 6.3, "on D02's grid"). D02's outputs are exact queries and roots; a grid belongs to the model that integrates numerically, and `breakpointsRad` gives it the nodes it needs | 2.7, 2.8 |
 | 5.5-F26 | **Corrected (revision 0.3).** Revision 0.2 gave the crossings of F15 as 5.769° and 185.769° and those of F17 and P103 as 75.523° and 284.477°; to three decimals they are 5.768°, 185.768°, 75.522° and 284.478° (d02:L724, L733) | 3.4, 3.5, 5.1 |
 | 5.5-F27 | **Corrected (revision 0.3).** The reference script reported a straight-line curve that does not start at 0 with a code of its own that 2.6 does not list; it now gives `D02.curve-does-not-span-the-cycle`, as 2.6 says. No printed line changed | 2.6 |
+| 5.5-F28 | **Reconciled with the master (audit repair), for the owner to see.** Revision 0.3 said the item hints are shown only in the review after submit. The master's L1 (Assessment row) asks for actionable hints and retry without penalty, and a topic SSOT may narrow the master but not contradict it (P2). The sentence of 3.5 is now: "Hints are not shown before the first Check of an item; after a wrong Check they are offered one at a time, with retry without penalty". Each item's hint line in the manuscript is marked so | 3.5 |
+| 5.5-F29 | **For the owner.** The Overview prints the unmeasured 45 minutes of 1.1 because master L1 asks for an estimated effort. The master elsewhere shows only an approved duration (U4, the title bar), so the owner may still remove the line | 1.1, 3.1 |
+| 5.5-F30 | **Audit repair.** O4 had activity only in an optional "More" line. It is now the last step of A003 (a second handle, the load, after the ledger). DR7 keeps three activities | 3.3, 5.3 |
+| 5.5-F31 | **Audit repair.** A relative tolerance on an angle accepted ±0.43° at 75.5° and ±1.47° at 284.5°. Angles now take an absolute 0.5° `[New]` | 3.6 |
+| 5.5-F32 | **Audit repair.** P102 asked for the mean torque 300 N·m, which is also the answer of the practice problem P002, solved just before. P102 has new data (F29: work 5404 J, mean 430.0 N·m; slips 860.0 and 344.0 N·m), none of them printed elsewhere in the manuscript. F10 stays as a verification case | 3.5, 5.1 |
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8 (after D01's model): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, consuming D01 through its declared API only for the `'engine'` kind), `Lab.tsx`, original figures D02-FIG1 to D02-FIG5 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. The plot pair only after 5.5-F12 is settled.
+Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8 (after D01's model): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, consuming D01 through its declared API only for the `'engine'` kind), `Lab.tsx`, original figures D02-FIG1 to D02-FIG10 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. The plot pair only after 5.5-F12 is settled.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
@@ -493,7 +509,7 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8 (afte
 | Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
 | Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on D01's draft and model and on 5.5-F12 |
-| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; answers and slip values 61 of 61 found in the reference output; solution-step numbers 302 of 302 found; 43 fixtures with 633 values, each on its line (one, the ΔE of F8, differs only in the fifteenth significant digit) |
+| Phase B drafting | DRAFTED (not a gate) | Phase B (draft/content.md, draft/fixtures.json) drafted on the owner's instruction of 24 December 2026, 'resume the task and finish fully'; not a scope review, source check or faculty approval; T0 and every gate remain BLOCKED. Checks run: reference `--check` identical; answers and slip values 61 of 61 found in the reference output; solution-step numbers 302 of 302 found; 43 fixtures with 633 values, each on its line (one, the ΔE of F8, differs only in the fifteenth significant digit). Audit repair of 0.3 (same day, after an independent audit of the manuscript): reference `--check` identical; 45 fixtures with 679 values and 24 status leaves; answers and slip values 69 of 69 found; solution-step numbers 377 of 377 found; 68 displayed calculations recomputed from the printed figures (three pattern matches were equations set to zero, not calculations); 34 numeric fields accept their printed answer and reject their 35 listed slips |
 
 Record of revision 0.2: baseline `8a9f556`, branch `claude/content-d02` cut from the D01 draft head `49fb05b`, master revision 0.11. Revision 0.3 and Phase B: branch `claude/phase-b-engine`, after the D01 Phase B commit `66dd0ec`. No reviewer, lock, CI run, artifact or URL exists for D02.
 
@@ -527,10 +543,12 @@ The chapter plan's owner decisions DD-1 to DD-12 are undecided. On the owner's d
 | WD-10 One cycle bound `[New]` | 0 < Θ ≤ 100π for every kind (50 turns, D06's largest) | 2.1, 2.2, 2.6, F27, F10x | Change the bound and F10x |
 | WD-11 Value at a jump `[New]` | The torque just after the jump, as D01 takes the half turn that begins at a stop; energies are not affected | 2.2, 2.5, F27 | Take the value before |
 
-Faculty items the file relies on with the plan's proposal: FD-5 (0.5 %), FD-7 (ledger closure, WD-6), FD-9 (the coefficient of fluctuation of speed stays in D03), FD-10 (four-stroke cycles stay in D05), FD-13 (symbols T, T_L, T_m, E, ΔE, C_E), FD-14 (independent review). Proposals of this file that are not plan decisions and await faculty or the owner: the new codes, limits and sentences (2.2, 2.6); the crossing kinds and breakpoint outputs (2.5); WD-8 to WD-11; the playback rate and plot rules (2.8, 4); the CSV columns (4.1); fixtures F1b and F9 to F27 and F10x (5.1); the assessment items and wording (3.5); the atol values (3.6).
+Faculty items the file relies on with the plan's proposal: FD-5 (0.5 %), FD-7 (ledger closure, WD-6), FD-9 (the coefficient of fluctuation of speed stays in D03), FD-10 (four-stroke cycles stay in D05), FD-13 (symbols T, T_L, T_m, E, ΔE, C_E), FD-14 (independent review). Proposals of this file that are not plan decisions and await faculty or the owner: the new codes, limits and sentences (2.2, 2.6); the crossing kinds and breakpoint outputs (2.5); WD-8 to WD-11; the playback rate and plot rules (2.8, 4); the CSV columns (4.1); fixtures F1b and F9 to F27 and F10x (5.1); the assessment items and wording (3.5); the atol values, the angle tolerance and the slip-matching rule (3.6). Statements the audit repair added that need faculty review: a two-stroke engine repeats every turn and a four-stroke engine every two turns (C2); the name "turning-moment diagram" (C1).
 
 ## Change log
 
 **Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 0.1 section 6.2, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (signed work, mean torque, stored energy, cycle extremes; prerequisite D01; "periodic imbalance explicit; refine extrema/segment joins", now DR9, 2.4.12 and 2.8) and its hand-check as fixture D02-F0. Added: `reference/d02_reference.py` and its output.
 
 **Revision 0.3 (24 December 2026):** reconciliation of Phase B, on the owner's instruction of 24 December 2026, "resume the task and finish fully" (not a scope review, source check or faculty approval). Requests searched in D01, D03 to D06, D09, D11 and the chapter plans. **Adopted:** D01 0.3's half-turn gas load and work between two angles, so F5's load is D02's input list and the engine energy is exact (5.5-F2, F3; WD-2 withdrawn); an engine curve over 720° (D05 5.5-F3; 5.5-F19); a sum of engine curves (D04 E-a; 5.5-F20); `breakpointsRad[]` (D03 5.5-F2; 5.5-F21); one bound on the cycle angle, 100π (D06 5.5-F1, D03 5.5-F12; 5.5-F22); the coefficient `unsupported` at negative work (D05 5.5-F4; 5.5-F23); the split of a sum between D04 and D02 (D04 5.5-F10; 5.5-F24). **Also stated:** the sum's parts and delays, two new codes (`D02.part-span-differs`, `D02.part-kind-not-allowed`), the polyline's declared cycle angle, the value at a jump, the range of a query, crossing cells of 0.1° on any cycle length. **Refused:** a sampling grid declared by D02 (5.5-F25); the shared plot contract is left open (5.5-F12). **Corrected:** four crossing angles in the third decimal (5.5-F26); a code in the reference script (5.5-F27); the fixture count (5.5-F17); D01's plan-section note closed (5.5-F18). Reference: section 13 and fixtures F23 to F27 and F10x-7 to 10 added; `--fixtures` mode.
+
+**Revision 0.3, audit repair (24 December 2026):** repair of the Phase B manuscript, this file, the reference output and the fixtures after an independent audit of D01 to D03 (the revision number is kept). C2, C6 and C7 take new example numbers so that items P102, P106 and P108 are not repeats; the crossing rule on a straight piece and the integrals of sin kθ and cos kθ are taught; P002 gains the two crossings and P011 (two turns, F28) is added; P102 takes new data (F29); O4 is practised in a step of A003; figure briefs with text alternatives FIG6 to FIG10; four significant figures in learner text; angle tolerance 0.5° absolute; hints and estimated time as 5.5-F28, F29; one name, "the engine rig"; topic titles instead of codes in learner text.

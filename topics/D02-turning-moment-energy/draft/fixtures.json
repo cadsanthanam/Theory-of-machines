@@ -1239,7 +1239,7 @@
         },
         "joulesPerMm2": {
           "value": 34.90658503988659,
-          "unit": "J",
+          "unit": "J/mm2",
           "line": "d02:L167",
           "tolerance": {
             "rtol": 1e-09,
@@ -1269,23 +1269,25 @@
         },
         "highestAfterArea": {
           "value": 5,
-          "line": "d02:L169"
+          "line": "d02:L169",
+          "unit": "1"
         },
         "lowestAfterArea": {
           "value": 4,
-          "line": "d02:L169"
+          "line": "d02:L169",
+          "unit": "1"
         },
         "workPerCycleJ": {
           "status": "unsupported",
-          "line": "d02:L169"
+          "line": "d02:L1029"
         },
         "meanTorqueNm": {
           "status": "unsupported",
-          "line": "d02:L169"
+          "line": "d02:L1029"
         },
         "coefficientOfFluctuationOfEnergy": {
           "status": "unsupported",
-          "line": "d02:L169"
+          "line": "d02:L1029"
         }
       }
     },
@@ -1870,7 +1872,7 @@
           }
         },
         "workPerCycleJ": {
-          "value": -3.8393850436143555e-31,
+          "value": 0.0,
           "unit": "J",
           "line": "d02:L795",
           "tolerance": {
@@ -1880,7 +1882,7 @@
           }
         },
         "meanTorqueNm": {
-          "value": -6.110571081243169e-32,
+          "value": 0.0,
           "unit": "N m",
           "line": "d02:L796",
           "tolerance": {
@@ -1965,7 +1967,7 @@
             }
           },
           {
-            "value": 9.598462609035889e-32,
+            "value": 0.0,
             "unit": "J",
             "line": "d02:L802",
             "tolerance": {
@@ -3518,7 +3520,7 @@
         },
         "joulesPerMm2": {
           "value": 17.453292519943297,
-          "unit": "J",
+          "unit": "J/mm2",
           "line": "d02:L471",
           "tolerance": {
             "rtol": 1e-09,
@@ -3548,23 +3550,25 @@
         },
         "highestAfterArea": {
           "value": 3,
-          "line": "d02:L473"
+          "line": "d02:L473",
+          "unit": "1"
         },
         "lowestAfterArea": {
           "value": 2,
-          "line": "d02:L473"
+          "line": "d02:L473",
+          "unit": "1"
         },
         "workPerCycleJ": {
           "status": "unsupported",
-          "line": "d02:L473"
+          "line": "d02:L1030"
         },
         "meanTorqueNm": {
           "status": "unsupported",
-          "line": "d02:L473"
+          "line": "d02:L1030"
         },
         "coefficientOfFluctuationOfEnergy": {
           "status": "unsupported",
-          "line": "d02:L473"
+          "line": "d02:L1030"
         }
       }
     },
@@ -4559,7 +4563,7 @@
         },
         "joulesPerMm2": {
           "value": 52.35987755982988,
-          "unit": "J",
+          "unit": "J/mm2",
           "line": "d02:L480",
           "tolerance": {
             "rtol": 1e-09,
@@ -4589,23 +4593,25 @@
         },
         "highestAfterArea": {
           "value": 1,
-          "line": "d02:L482"
+          "line": "d02:L482",
+          "unit": "1"
         },
         "lowestAfterArea": {
           "value": 2,
-          "line": "d02:L482"
+          "line": "d02:L482",
+          "unit": "1"
         },
         "workPerCycleJ": {
           "status": "unsupported",
-          "line": "d02:L482"
+          "line": "d02:L1031"
         },
         "meanTorqueNm": {
           "status": "unsupported",
-          "line": "d02:L482"
+          "line": "d02:L1031"
         },
         "coefficientOfFluctuationOfEnergy": {
           "status": "unsupported",
-          "line": "d02:L482"
+          "line": "d02:L1031"
         }
       }
     },
@@ -5876,11 +5882,11 @@
           "vertices": [
             [
               0.0,
-              24.000000000000004
+              24.0
             ],
             [
               56.548667764616276,
-              24.000000000000004
+              24.0
             ]
           ]
         },
@@ -5896,11 +5902,11 @@
               ],
               [
                 0.0,
-                400.00000000000006
+                400.0
               ],
               [
                 3.3929200658769765,
-                400.00000000000006
+                400.0
               ],
               [
                 3.3929200658769765,
@@ -6074,6 +6080,418 @@
           "value": 0.94,
           "unit": "1",
           "line": "d02:L870",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D02-F28",
+      "purpose": "A second two-turn cycle (P011)",
+      "inputs": {
+        "curve": {
+          "kind": "polyline",
+          "cycleSpanRad": 12.566370614359172,
+          "vertices": [
+            [
+              0.0,
+              100
+            ],
+            [
+              3.141592653589793,
+              1300
+            ],
+            [
+              6.283185307179586,
+              100
+            ],
+            [
+              9.42477796076938,
+              -500
+            ],
+            [
+              12.566370614359172,
+              100
+            ]
+          ]
+        },
+        "load": {
+          "kind": "mean"
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "cycleSpanRad": {
+          "value": 12.566370614359172,
+          "unit": "rad",
+          "line": "d02:L974",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 12.566370614359172
+          }
+        },
+        "workPerCycleJ": {
+          "value": 3141.5926535897925,
+          "unit": "J",
+          "line": "d02:L975",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 3141.5926535897925
+          }
+        },
+        "meanTorqueNm": {
+          "value": 249.99999999999994,
+          "unit": "N m",
+          "line": "d02:L976",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 249.99999999999994
+          }
+        },
+        "netWorkPerCycleJ": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d02:L977",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 3141.5926535897925
+          }
+        },
+        "crossingsRad": {
+          "value": [
+            0.392699081698724,
+            5.890486225480862
+          ],
+          "unit": "rad",
+          "line": "d02:L978",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "crossingKinds": {
+          "value": [
+            "low",
+            "high"
+          ],
+          "line": "d02:L993"
+        },
+        "breakpointsRad": {
+          "value": [
+            0.0,
+            0.392699081698724,
+            3.141592653589793,
+            5.890486225480862,
+            6.283185307179586,
+            9.42477796076938,
+            12.566370614359172
+          ],
+          "unit": "rad",
+          "line": "d02:L994",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "diagnostics": {
+          "value": [],
+          "line": "d02:L995"
+        },
+        "energyAtCrossingsJ": [
+          {
+            "value": -29.45243112740429,
+            "unit": "J",
+            "line": "d02:L984",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 2886.3382504856227
+            }
+          },
+          {
+            "value": 2856.885819358218,
+            "unit": "J",
+            "line": "d02:L985",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 2886.3382504856227
+            }
+          }
+        ],
+        "energyMax": {
+          "angleRad": {
+            "value": 5.890486225480862,
+            "unit": "rad",
+            "line": "d02:L986",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "valueJ": {
+            "value": 2856.885819358218,
+            "unit": "J",
+            "line": "d02:L986",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 2886.3382504856227
+            }
+          }
+        },
+        "energyMin": {
+          "angleRad": {
+            "value": 0.392699081698724,
+            "unit": "rad",
+            "line": "d02:L987",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "valueJ": {
+            "value": -29.45243112740429,
+            "unit": "J",
+            "line": "d02:L987",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 2886.3382504856227
+            }
+          }
+        },
+        "fluctuationOfEnergyJ": {
+          "value": 2886.3382504856227,
+          "unit": "J",
+          "line": "d02:L988",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 2886.3382504856227
+          }
+        },
+        "coefficientOfFluctuationOfEnergy": {
+          "value": 0.9187500000000003,
+          "unit": "1",
+          "line": "d02:L989",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-12,
+            "scale": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "D02-F29",
+      "purpose": "P102",
+      "inputs": {
+        "curve": {
+          "kind": "polyline",
+          "cycleSpanRad": 12.566370614359172,
+          "vertices": [
+            [
+              0.0,
+              0
+            ],
+            [
+              3.141592653589793,
+              2200
+            ],
+            [
+              6.283185307179586,
+              0
+            ],
+            [
+              9.42477796076938,
+              -480
+            ],
+            [
+              12.566370614359172,
+              0
+            ]
+          ]
+        },
+        "load": {
+          "kind": "mean"
+        }
+      },
+      "status": "valid",
+      "expected": {
+        "cycleSpanRad": {
+          "value": 12.566370614359172,
+          "unit": "rad",
+          "line": "d02:L1036",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 12.566370614359172
+          }
+        },
+        "workPerCycleJ": {
+          "value": 5403.539364174444,
+          "unit": "J",
+          "line": "d02:L1037",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 5403.539364174444
+          }
+        },
+        "meanTorqueNm": {
+          "value": 430.0,
+          "unit": "N m",
+          "line": "d02:L1038",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 430.0
+          }
+        },
+        "netWorkPerCycleJ": {
+          "value": 0.0,
+          "unit": "J",
+          "line": "d02:L1039",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 5403.539364174444
+          }
+        },
+        "crossingsRad": {
+          "value": [
+            0.6140385641107323,
+            5.669146743068854
+          ],
+          "unit": "rad",
+          "line": "d02:L1040",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "crossingKinds": {
+          "value": [
+            "low",
+            "high"
+          ],
+          "line": "d02:L1057"
+        },
+        "breakpointsRad": {
+          "value": [
+            0.0,
+            0.6140385641107323,
+            3.141592653589793,
+            5.669146743068854,
+            6.283185307179586,
+            9.42477796076938,
+            12.566370614359172
+          ],
+          "unit": "rad",
+          "line": "d02:L1058",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 1e-09,
+            "scale": 1.0
+          }
+        },
+        "diagnostics": {
+          "value": [],
+          "line": "d02:L1059"
+        },
+        "energyAtCrossingsJ": [
+          {
+            "value": -132.01829128380746,
+            "unit": "J",
+            "line": "d02:L1046",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 4473.770738377937
+            }
+          },
+          {
+            "value": 4341.75244709413,
+            "unit": "J",
+            "line": "d02:L1047",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 4473.770738377937
+            }
+          }
+        ],
+        "energyMax": {
+          "angleRad": {
+            "value": 5.669146743068854,
+            "unit": "rad",
+            "line": "d02:L1048",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "valueJ": {
+            "value": 4341.75244709413,
+            "unit": "J",
+            "line": "d02:L1048",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 4473.770738377937
+            }
+          }
+        },
+        "energyMin": {
+          "angleRad": {
+            "value": 0.6140385641107323,
+            "unit": "rad",
+            "line": "d02:L1049",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 1e-09,
+              "scale": 1.0
+            }
+          },
+          "valueJ": {
+            "value": -132.01829128380746,
+            "unit": "J",
+            "line": "d02:L1049",
+            "tolerance": {
+              "rtol": 1e-09,
+              "atol": 0.0,
+              "scale": 4473.770738377937
+            }
+          }
+        },
+        "fluctuationOfEnergyJ": {
+          "value": 4473.770738377937,
+          "unit": "J",
+          "line": "d02:L1050",
+          "tolerance": {
+            "rtol": 1e-09,
+            "atol": 0.0,
+            "scale": 4473.770738377937
+          }
+        },
+        "coefficientOfFluctuationOfEnergy": {
+          "value": 0.8279334038054967,
+          "unit": "1",
+          "line": "d02:L1051",
           "tolerance": {
             "rtol": 1e-09,
             "atol": 1e-12,

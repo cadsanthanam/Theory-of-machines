@@ -417,7 +417,7 @@ def run_case(name, engine, load, kind, grids=(3600, 7200), engine_work=None, qui
         L["emin"] = len(OUT)
         line("fluctuation of energy", dE, "J")
         L["dE"] = len(OUT)
-        no_value = "not defined (zero work)" if W > -1e-9 else "not defined (negative work per cycle): unsupported"
+        no_value = "not defined (zero work): singular" if W > -1e-9 else "not defined (negative work per cycle): unsupported"
         line("coefficient of fluctuation of energy", no_value if CE is None else full(CE))
         L["CE"] = len(OUT)
     return res
@@ -1055,6 +1055,167 @@ def phase_b():
     line("C6 quick check: 500 x 6 with degrees by mistake", 500 * 6, "J")
 
 
+def sig4(v):
+    """v to four significant figures, written without an exponent."""
+    if v == 0:
+        return "0"
+    places = 3 - int(math.floor(math.log10(abs(float(f"{v:.4g}")))))
+    return f"{round(v, places):.{max(places, 0)}f}"
+
+
+def audit_repair(FX, K):
+    """Section 15: values of the repaired manuscript, the case F28 and status lines. Appended last."""
+    header("15. Audit repair of revision 0.3: values of the repaired lesson, the case D02-F28, status lines")
+    fx = FX["fixtures"]
+    byid = {f["id"]: f for f in fx}
+
+    emit("  angles and scales")
+    line("one turn, two turns, one degree, to five figures", f"{TWO_PI:.4f} rad, {2 * TWO_PI:.3f} rad, {DEG:.7f} rad")
+    line("one mm2: 400 x 5 deg; 500 x 6 deg; 250 x 4 deg", f"{400 * 5 * DEG:.3f} J; {500 * 6 * DEG:.3f} J; {250 * 4 * DEG:.3f} J")
+
+    emit("  concept examples")
+    W2 = 200.0 * 2 * TWO_PI
+    agree("work, C2 second curve", "product / Simpson", W2, simpson(lambda t: 200.0, 0.0, 2 * TWO_PI, 4), W2, 1e-12)
+    line("C2 second curve: work over two turns; mean", f"{W2:.3f} J; {W2 / (2 * TWO_PI):.1f} N m")
+    line("C2 second curve: divided by one turn by mistake", W2 / TWO_PI, "N m")
+    Wq = 160.0 * 2 * TWO_PI
+    line("C2 quick check: work; mean; one turn; four turns", f"{Wq:.3f} J; {Wq / (2 * TWO_PI):.1f}; {Wq / TWO_PI:.1f}; {Wq / (4 * TWO_PI):.1f} N m")
+    xa = 80.0 * 100.0 / (100.0 + 300.0)
+    ramp = P([(0, -100.0), (80, 300.0)])
+    agree("crossing, C4 rule", "gap ratio / bisection", xa, bisect(ramp.T, 0.0, 80 * DEG) / DEG, 80.0, 1e-12)
+    line("C4 crossing rule: -100 to +300 N m over 80 deg", xa, "deg")
+    line("C5 quick check: +350 and -50 J; fluctuation; signs added", f"{350 - (-50)} J; {350 + (-50)} J")
+    j3 = 200 * 3 * DEG
+    agree("joules per mm2, C6 quick check", "DEG / math.radians", j3, 200 * math.radians(3.0), j3, 1e-14)
+    line("C6 quick check: 200 N m, 3 deg; degrees by mistake", f"{j3:.6f} J; {200 * 3}")
+    run_case("C7 example: T = 140 sin 2theta with no load", H(0.0, [(2, 0.0, 140.0)]), H(0.0, []), "harmonic",
+             grids=(3600,))
+
+    emit("  solved problems")
+    line("P001 sum of the pieces to five figures", 471.24 + 1021.02 + 104.72 - 157.08 - 314.16 - 26.18, "J")
+    up, down = 90.0 * 100 / 900, 90.0 + 90.0 * 800 / 900
+    f11 = next(v for k, v in K.items() if k.startswith("D02-F11"))
+    for a, b in zip((up, down), f11["xs"]):
+        agree("crossing, P002", "gap ratio / linear solve", a, b / DEG, 360.0, 1e-12)
+    line("P002 crossings of the mean line: up; down", f"{up:.3f} deg; {down:.3f} deg")
+    raw = crossings_polyline(P([(0, 200), (90, 1100), (180, 200), (270, -300), (360, 200)]))
+    agree("torque zero, P002 slips", "gap ratio / linear solve", 180 + 90 * 200 / 500, raw[0] / DEG, 360.0, 1e-12)
+    line("P002 slips: the torque falls and rises through zero", f"{raw[0] / DEG:.3f} deg; {raw[1] / DEG:.3f} deg")
+
+    emit("  the practice case D02-F28 (P011): a cycle of two turns")
+    verts = [(0, 100), (180, 1300), (360, 100), (540, -500), (720, 100)]
+    R = run_case("D02-F28: P011 practice O1, two turns: (0,100) (180,1300) (360,100) (540,-500) (720,100)",
+                 P(verts), None, "polyline", grids=(3600,))
+    pcs = [0.5 * (y0 + y1) * (a1 - a0) * DEG for (a0, y0), (a1, y1) in zip(verts, verts[1:])]
+    agree("work, P011", "segments / corner sum", R["W"], sum(pcs), R["W"], 1e-12)
+    line("P011 pieces", ", ".join(f"{v:.3f}" for v in pcs), "J")
+    line("P011 slips: by one turn; average of the five torques",
+         f"{R['W'] / TWO_PI:.1f} N m; {sum(y for _, y in verts) / len(verts):.1f} N m")
+    xs, span = R["xs"], R["span"]
+    kinds = kinds_of(R["net"].T, span, xs)
+    bps = breakpoints(span, [a for a, _ in R["net"].v], xs)
+    line("crossing kinds", ", ".join(kinds))
+    kl = len(OUT)
+    line("breakpoints", deg3(bps) + " deg")
+    bl = len(OUT)
+    line("status", "valid")
+    sl = len(OUT)
+
+    emit("  assessment items")
+    v18 = [(0, 300), (90, 900), (180, 300), (270, 0), (360, 300)]
+    pc18 = [0.5 * (y0 + y1) * (a1 - a0) * DEG for (a0, y0), (a1, y1) in zip(v18, v18[1:])]
+    agree("pieces, P104", "corner sum / segments", sum(pc18), P(v18).W(TWO_PI), sum(pc18), 1e-12)
+    line("P104 pieces", ", ".join(f"{v:.3f}" for v in pc18), "J")
+    tri = 0.5 * 525 * (168.75 - 90) * DEG
+    line("P104 11.25 deg and 78.75 deg in radians", f"{11.25 * DEG:.5f} rad; {78.75 * DEG:.5f} rad")
+    line("P104 one triangle, 525 N m over 78.75 deg", tri, "J")
+    R107 = run_case("P107 balanced swing", H(800.0, [(2, 0.0, 200.0)]), None, "harmonic", grids=(3600,), quiet=True)
+    line("P107 choice (a): swing if the load were the mean", R107["dE"], "J")
+
+    emit("  values printed to four significant figures")
+    for label, v in (("P001 work", 1099.557429), ("P002 work", 1884.955592), ("P002 slip, areas added", 2199.114858),
+                     ("P006 work per turn", 600 * TWO_PI), ("P007, A003 fluctuation", 490 * 400 * 5 * DEG),
+                     ("P008 fluctuation", 410 * 250 * 4 * DEG), ("P008 slip, highest only", 330 * 250 * 4 * DEG),
+                     ("P008 slip, positive areas", 680 * 250 * 4 * DEG), ("P009 load work", 1600 * TWO_PI),
+                     ("P009 net", (1000 - 1600) * TWO_PI), ("P010 slip, engine alone", 1200 * TWO_PI),
+                     ("P101 work", 450 * TWO_PI), ("P101 slip, half turn", 450 * math.pi + 360),
+                     ("P105 work per turn", 1800 * TWO_PI), ("P105 slip, degrees", 1200 / DEG),
+                     ("P106 fluctuation", 380 * 500 * 6 * DEG), ("P106 slip, one area", 310 * 500 * 6 * DEG),
+                     ("P107 net", (800 - 1100) * TWO_PI), ("P102 first triangle", 0.5 * 1600 * TWO_PI),
+                     ("P102 second triangle", 0.5 * -400 * TWO_PI), ("P011 work", R["W"])):
+        line(f"  {label}", sig4(v))
+
+    emit("  statuses of the ledger fixtures")
+    for fid in ("D02-F4", "D02-F14", "D02-F20"):
+        line(f"{fid}: work, mean torque, coefficient", "unsupported (no mean torque or cycle angle)")
+        ln = len(OUT)
+        for key in ("workPerCycleJ", "meanTorqueNm", "coefficientOfFluctuationOfEnergy"):
+            byid[fid]["expected"][key]["line"] = f"d02:L{ln}"
+    line("P003 sum of the two energies taken to five figures", 218.48 + 278.48, "J")
+
+    emit("  new data for item P102, the case D02-F29: a cycle of two turns")
+    v29 = [(0, 0), (180, 2200), (360, 0), (540, -480), (720, 0)]
+    R29 = run_case("D02-F29: P102 O1, two turns: (0,0) (180,2200) (360,0) (540,-480) (720,0)",
+                   P(v29), None, "polyline", grids=(3600,))
+    tri29 = [0.5 * 2200 * TWO_PI, 0.5 * -480 * TWO_PI]
+    agree("work, P102", "segments / two triangles", R29["W"], sum(tri29), R29["W"], 1e-12)
+    agree("mean torque, P102", "work / cycle angle / (a - b) / 4", R29["mean"], (2200 - 480) / 4.0, 430.0, 1e-12)
+    line("P102 triangles", ", ".join(f"{v:.3f}" for v in tri29), "J")
+    line("P102 slips: by one turn; average of the five torques",
+         f"{R29['W'] / TWO_PI:.1f} N m; {sum(y for _, y in v29) / len(v29):.1f} N m")
+    line("P102 to four figures: triangles; work", f"{sig4(tri29[0])}, {sig4(tri29[1])}; {sig4(R29['W'])} J")
+    kinds29 = kinds_of(R29["net"].T, R29["span"], R29["xs"])
+    bps29 = breakpoints(R29["span"], [a for a, _ in R29["net"].v], R29["xs"])
+    line("crossing kinds", ", ".join(kinds29))
+    kl29 = len(OUT)
+    line("breakpoints", deg3(bps29) + " deg")
+    bl29 = len(OUT)
+    line("status", "valid")
+    sl29 = len(OUT)
+    line("P102 torques at the corners 180 and 540 deg", "2200 N m and -480 N m")
+    fx.append({"id": "D02-F29", "purpose": "P102", "inputs": {"curve": jv(P(v29)), "load": {"kind": "mean"}},
+               "status": "valid",
+               "expected": expected_of(R29, R29["L"], sl29, kinds29, bps29, kl29, bl29, [])})
+
+    fx.append({"id": "D02-F28", "purpose": "A second two-turn cycle (P011)",
+               "inputs": {"curve": jv(P(verts)), "load": {"kind": "mean"}}, "status": "valid",
+               "expected": expected_of(R, R["L"], sl, kinds, bps, kl, bl, [])})
+
+    # exact values are stored exactly: rounding noise to zero, the F27 pulse torques to whole numbers
+    def clean(node):
+        if isinstance(node, dict):
+            if "value" in node and "tolerance" in node:
+                scale = node["tolerance"]["scale"] or 1.0
+                tiny = lambda v: 0.0 if abs(v) <= 1e-12 * scale else v
+                v = node["value"]
+                node["value"] = [tiny(x) for x in v] if isinstance(v, list) else tiny(v)
+                return
+            for child in node.values():
+                clean(child)
+        elif isinstance(node, list):
+            for child in node:
+                clean(child)
+
+    def whole(node):
+        if isinstance(node, float):
+            return float(round(node)) if abs(node) > 1 and abs(node - round(node)) < 1e-9 else node
+        if isinstance(node, list):
+            return [whole(x) for x in node]
+        if isinstance(node, dict):
+            return {k: whole(v) for k, v in node.items()}
+        return node
+
+    for f in fx:
+        clean(f["expected"])
+        for key in ("highestAfterArea", "lowestAfterArea"):
+            if key in f["expected"]:
+                f["expected"][key]["unit"] = "1"
+        if "joulesPerMm2" in f["expected"]:
+            f["expected"]["joulesPerMm2"]["unit"] = "J/mm2"
+    byid["D02-F27"]["inputs"] = whole(byid["D02-F27"]["inputs"])
+    fx.sort(key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f["id"])])
+
+
 def main():
     emit("D02 Turning moment and energy: independent reference (DRAFT, newly authored numbers)")
     emit("Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles in rad (deg shown).")
@@ -1084,7 +1245,7 @@ def main():
     tS, vS = search_max(lambda t: -pre.T(t), 0.0, TWO_PI, 3600)
     line("largest torque", f"{vT:.6f} N m at {tT / DEG:.4f} deg")
     line("smallest torque", f"{-vS:.6f} N m at {tS / DEG:.4f} deg")
-    line("stored energy at the largest torque", R1["netW"](tT), "J")
+    line("stored energy at the largest torque", R1["netW"](math.pi / 4 if abs(tT - math.pi / 4) < 1e-6 else tT), "J")
     cite(177, "1550.00", vT, ".2f")
     cite(177, "45.00", tT / DEG, ".2f")
     cite(177, "716.67", -vS, ".2f")
@@ -1308,7 +1469,7 @@ def main():
     line("touches (not crossings)", degs(touches_polyline(R9["net"])) + " deg")
     line("stored energy at the touch, 90 deg", R9["netW"](90 * DEG), "J")
     pl10 = P([(0, 0), (180, 1600), (360, 0), (540, -400), (720, 0)])
-    R10 = run_case("F10: a 720 deg cycle (assessment P102)", pl10, None, "polyline", grids=(3600,))
+    R10 = run_case("F10: a 720 deg cycle", pl10, None, "polyline", grids=(3600,))
     line("mean torque if 2 pi were used instead of 4 pi (slip)", R10["W"] / TWO_PI, "N m")
     emit("  refused inputs:")
     for label, codes in (
@@ -1408,6 +1569,7 @@ def main():
          200 * (1 - math.cos(math.pi - math.asin(sq))) - 37.5 * math.sin(2 * (math.pi - math.asin(sq))), "J")
     FX = revision_03(KEPT, L5, L8)
     phase_b()
+    audit_repair(FX, KEPT)
     emit("END")
     return FX
 
