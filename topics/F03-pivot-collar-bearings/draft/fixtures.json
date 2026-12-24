@@ -1,0 +1,4282 @@
+{
+  "topicId": "F03",
+  "ssotRevision": "0.3",
+  "generatedBy": "reference/make_fixtures.py",
+  "referenceOutput": "reference/f03_reference_output.txt",
+  "status": "draft; T0 BLOCKED; not approved",
+  "conventions": {
+    "inputs": "SI; the model's keys of SSOT 2.2 (F03-F33 uses the arguments of onePair)",
+    "signs": "every output is a size; the friction torque resists the turning",
+    "defaults": "W = 12000 N, radii 30 and 60 mm, mu 0.05, 240 rev/min, flat, one collar unless the inputs say otherwise",
+    "shape": "inputs, query, expected, expectedStatus belong to the fixture's first case; further cases are in variants, each with the same keys; query is a list of radii in m",
+    "source": "f03:Ln is line n of the reference output, where the value's %.15g string is printed (mm for a radius, MPa for a pressure, mm2 for an area)"
+  },
+  "tolerance": {
+    "rtol": 1e-09,
+    "atol": {
+      "N.m": "1e-9 * mu * loadN * outerRadiusM",
+      "W": "1e-9 * mu * loadN * outerRadiusM * omega",
+      "m": 1e-12,
+      "Pa": "1e-9 * loadN / outerRadiusM^2",
+      "1": 1e-12
+    },
+    "exact": "states, statuses and codes"
+  },
+  "fixtures": [
+    {
+      "id": "F03-F0",
+      "purpose": "Starter hand-check kept",
+      "inputs": {
+        "loadN": 1000.0,
+        "innerRadiusM": 0.02,
+        "outerRadiusM": 0.04,
+        "mu": 0.1,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 0.0,
+          "unit": "rad/s",
+          "source": "f03:L173"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.031111111111111117,
+          "unit": "m",
+          "source": "f03:L174"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 3.1111111111111116,
+          "unit": "N.m",
+          "source": "f03:L174"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L174"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.03,
+          "unit": "m",
+          "source": "f03:L176"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 3.0,
+          "unit": "N.m",
+          "source": "f03:L176"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L176"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 265258.2384864922,
+          "unit": "Pa",
+          "source": "f03:L175"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 7957.7471545947665,
+          "unit": "N/m",
+          "source": "f03:L177"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 397887.3577297383,
+          "unit": "Pa",
+          "source": "f03:L177"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 198943.67886486914,
+          "unit": "Pa",
+          "source": "f03:L177"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0370370370370372,
+          "unit": "1",
+          "source": "f03:L178"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "W 1000 N, radii 20 and 40 mm, mu 0.1, at rest"
+    },
+    {
+      "id": "F03-F1",
+      "purpose": "Ordinary nominal case",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L6"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 28.0,
+          "unit": "N.m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 703.7167544041137,
+          "unit": "W",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 27.0,
+          "unit": "N.m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 678.5840131753953,
+          "unit": "W",
+          "source": "f03:L9"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L8"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675814,
+          "unit": "N/m",
+          "source": "f03:L10"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 2122065.907891938,
+          "unit": "Pa",
+          "source": "f03:L10"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L10"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L11"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset collar"
+    },
+    {
+      "id": "F03-F2",
+      "purpose": "Named boundary state: solid face",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L12"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04,
+          "unit": "m",
+          "source": "f03:L13"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 24.0,
+          "unit": "N.m",
+          "source": "f03:L13"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 603.1857894892403,
+          "unit": "W",
+          "source": "f03:L13"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.03,
+          "unit": "m",
+          "source": "f03:L15"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 18.0,
+          "unit": "N.m",
+          "source": "f03:L15"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 452.3893421169302,
+          "unit": "W",
+          "source": "f03:L15"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L14"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 31830.98861837907,
+          "unit": "N/m",
+          "source": "f03:L16"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "status": "singular",
+          "code": "f03.centre-pressure-unbounded",
+          "source": "f03:L16"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 530516.4769729845,
+          "unit": "Pa",
+          "source": "f03:L16"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.3333333333333333,
+          "unit": "1",
+          "source": "f03:L17"
+        },
+        {
+          "output": "faceState",
+          "value": "solid-centre-pressure-unbounded",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, no hole"
+    },
+    {
+      "id": "F03-F3",
+      "purpose": "Narrow ring",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.055,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L18"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.05753623188405797,
+          "unit": "m",
+          "source": "f03:L19"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 34.52173913043478,
+          "unit": "N.m",
+          "source": "f03:L19"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 867.6259363305376,
+          "unit": "W",
+          "source": "f03:L19"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.057499999999999996,
+          "unit": "m",
+          "source": "f03:L21"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 34.5,
+          "unit": "N.m",
+          "source": "f03:L21"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 867.0795723907829,
+          "unit": "W",
+          "source": "f03:L21"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 6642988.9290530225,
+          "unit": "Pa",
+          "source": "f03:L20"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 381971.863420549,
+          "unit": "N/m",
+          "source": "f03:L22"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 6944942.971282709,
+          "unit": "Pa",
+          "source": "f03:L22"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 6366197.723675817,
+          "unit": "Pa",
+          "source": "f03:L22"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0006301197227472,
+          "unit": "1",
+          "source": "f03:L23"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, inner radius 55 mm"
+    },
+    {
+      "id": "F03-F4",
+      "purpose": "Activity A002; pressure strip",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": [
+        0.03,
+        0.0303,
+        0.045,
+        0.06
+      ],
+      "expected": [
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformPressure",
+          "value": 266666.6666666666,
+          "unit": "N/m",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "torquePerRadiusN.uniformPressure",
+          "value": 399.9999999999999,
+          "unit": "N.m/m",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 2122065.907891938,
+          "unit": "Pa",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 400000.0,
+          "unit": "N/m",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "torquePerRadiusN.uniformWear",
+          "value": 600.0,
+          "unit": "N.m/m",
+          "source": "f03:L211",
+          "atRadiusM": 0.03
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformPressure",
+          "value": 269333.3333333333,
+          "unit": "N/m",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "torquePerRadiusN.uniformPressure",
+          "value": 408.0399999999999,
+          "unit": "N.m/m",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 2101055.354348453,
+          "unit": "Pa",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 399999.99999999994,
+          "unit": "N/m",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "torquePerRadiusN.uniformWear",
+          "value": 606.0,
+          "unit": "N.m/m",
+          "source": "f03:L212",
+          "atRadiusM": 0.0303
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformPressure",
+          "value": 399999.99999999994,
+          "unit": "N/m",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "torquePerRadiusN.uniformPressure",
+          "value": 899.9999999999998,
+          "unit": "N.m/m",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 1414710.605261292,
+          "unit": "Pa",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 400000.00000000006,
+          "unit": "N/m",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "torquePerRadiusN.uniformWear",
+          "value": 900.0,
+          "unit": "N.m/m",
+          "source": "f03:L213",
+          "atRadiusM": 0.045
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformPressure",
+          "value": 533333.3333333333,
+          "unit": "N/m",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        },
+        {
+          "output": "torquePerRadiusN.uniformPressure",
+          "value": 1599.9999999999995,
+          "unit": "N.m/m",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 400000.0,
+          "unit": "N/m",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        },
+        {
+          "output": "torquePerRadiusN.uniformWear",
+          "value": 1200.0,
+          "unit": "N.m/m",
+          "source": "f03:L214",
+          "atRadiusM": 0.06
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset collar, four query radii"
+    },
+    {
+      "id": "F03-F5",
+      "purpose": "Activity A003 sweep",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04,
+          "unit": "m",
+          "source": "f03:L34"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.03,
+          "unit": "m",
+          "source": "f03:L34"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 24.0,
+          "unit": "N.m",
+          "source": "f03:L34"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 18.0,
+          "unit": "N.m",
+          "source": "f03:L34"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.3333333333333333,
+          "unit": "1",
+          "source": "f03:L34"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "inner radius 0 mm",
+      "variants": [
+        {
+          "label": "inner radius 5 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.005,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.040256410256410254,
+              "unit": "m",
+              "source": "f03:L35"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.0325,
+              "unit": "m",
+              "source": "f03:L35"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 24.153846153846153,
+              "unit": "N.m",
+              "source": "f03:L35"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 19.5,
+              "unit": "N.m",
+              "source": "f03:L35"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.2386587771203155,
+              "unit": "1",
+              "source": "f03:L35"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 10 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.01,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.040952380952380955,
+              "unit": "m",
+              "source": "f03:L36"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.034999999999999996,
+              "unit": "m",
+              "source": "f03:L36"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 24.571428571428573,
+              "unit": "N.m",
+              "source": "f03:L36"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 20.999999999999996,
+              "unit": "N.m",
+              "source": "f03:L36"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.1700680272108845,
+              "unit": "1",
+              "source": "f03:L36"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 15 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.015,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.042,
+              "unit": "m",
+              "source": "f03:L37"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.0375,
+              "unit": "m",
+              "source": "f03:L37"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 25.200000000000003,
+              "unit": "N.m",
+              "source": "f03:L37"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 22.5,
+              "unit": "N.m",
+              "source": "f03:L37"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.12,
+              "unit": "1",
+              "source": "f03:L37"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 20 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.02,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.04333333333333333,
+              "unit": "m",
+              "source": "f03:L38"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.04,
+              "unit": "m",
+              "source": "f03:L38"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 25.999999999999996,
+              "unit": "N.m",
+              "source": "f03:L38"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 24.0,
+              "unit": "N.m",
+              "source": "f03:L38"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0833333333333333,
+              "unit": "1",
+              "source": "f03:L38"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 25 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.025,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.04490196078431374,
+              "unit": "m",
+              "source": "f03:L39"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.042499999999999996,
+              "unit": "m",
+              "source": "f03:L39"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 26.941176470588243,
+              "unit": "N.m",
+              "source": "f03:L39"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 25.499999999999996,
+              "unit": "N.m",
+              "source": "f03:L39"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0565167243367939,
+              "unit": "1",
+              "source": "f03:L39"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 30 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.04666666666666667,
+              "unit": "m",
+              "source": "f03:L40"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.045,
+              "unit": "m",
+              "source": "f03:L40"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 28.0,
+              "unit": "N.m",
+              "source": "f03:L40"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 27.0,
+              "unit": "N.m",
+              "source": "f03:L40"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.037037037037037,
+              "unit": "1",
+              "source": "f03:L40"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 35 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.035,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.04859649122807017,
+              "unit": "m",
+              "source": "f03:L41"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.0475,
+              "unit": "m",
+              "source": "f03:L41"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 29.157894736842103,
+              "unit": "N.m",
+              "source": "f03:L41"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 28.5,
+              "unit": "N.m",
+              "source": "f03:L41"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.023084025854109,
+              "unit": "1",
+              "source": "f03:L41"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 40 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.04,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.05066666666666666,
+              "unit": "m",
+              "source": "f03:L42"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.05,
+              "unit": "m",
+              "source": "f03:L42"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 30.399999999999995,
+              "unit": "N.m",
+              "source": "f03:L42"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 30.0,
+              "unit": "N.m",
+              "source": "f03:L42"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0133333333333332,
+              "unit": "1",
+              "source": "f03:L42"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 45 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.045,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.05285714285714285,
+              "unit": "m",
+              "source": "f03:L43"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.0525,
+              "unit": "m",
+              "source": "f03:L43"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 31.71428571428571,
+              "unit": "N.m",
+              "source": "f03:L43"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 31.5,
+              "unit": "N.m",
+              "source": "f03:L43"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0068027210884354,
+              "unit": "1",
+              "source": "f03:L43"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 50 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.05,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.055151515151515146,
+              "unit": "m",
+              "source": "f03:L44"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.055,
+              "unit": "m",
+              "source": "f03:L44"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 33.090909090909086,
+              "unit": "N.m",
+              "source": "f03:L44"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 33.0,
+              "unit": "N.m",
+              "source": "f03:L44"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.002754820936639,
+              "unit": "1",
+              "source": "f03:L44"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 55 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.055,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.05753623188405797,
+              "unit": "m",
+              "source": "f03:L45"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.057499999999999996,
+              "unit": "m",
+              "source": "f03:L45"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 34.52173913043478,
+              "unit": "N.m",
+              "source": "f03:L45"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 34.5,
+              "unit": "N.m",
+              "source": "f03:L45"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0006301197227472,
+              "unit": "1",
+              "source": "f03:L45"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "the ratio falls strictly at every step",
+          "source": "f03:L46"
+        }
+      ]
+    },
+    {
+      "id": "F03-F6",
+      "purpose": "Cone in A003 More, 60 degrees",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "conical",
+        "halfAngleRad": 1.0471975511965976,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L48"
+        },
+        {
+          "output": "normalForceN",
+          "value": 13856.40646055102,
+          "unit": "N",
+          "source": "f03:L49"
+        },
+        {
+          "output": "faceWidthM",
+          "value": 0.034641016151377546,
+          "unit": "m",
+          "source": "f03:L49"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L50"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.05388602512436508,
+          "unit": "m",
+          "source": "f03:L50"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 32.331615074619044,
+          "unit": "N.m",
+          "source": "f03:L50"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 812.5821151769296,
+          "unit": "W",
+          "source": "f03:L50"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L52"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.05196152422706632,
+          "unit": "m",
+          "source": "f03:L52"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 31.176914536239792,
+          "unit": "N.m",
+          "source": "f03:L52"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 783.5613253491821,
+          "unit": "W",
+          "source": "f03:L52"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L51"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675814,
+          "unit": "N/m",
+          "source": "f03:L53"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 2122065.907891938,
+          "unit": "Pa",
+          "source": "f03:L53"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L53"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L54"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset collar, half-angle 60 deg"
+    },
+    {
+      "id": "F03-F7",
+      "purpose": "Cone in A003 More, 30 degrees",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "conical",
+        "halfAngleRad": 0.5235987755982988,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L55"
+        },
+        {
+          "output": "normalForceN",
+          "value": 24000.000000000004,
+          "unit": "N",
+          "source": "f03:L56"
+        },
+        {
+          "output": "faceWidthM",
+          "value": 0.060000000000000005,
+          "unit": "m",
+          "source": "f03:L56"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L57"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.09333333333333335,
+          "unit": "m",
+          "source": "f03:L57"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 56.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L57"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 1407.4335088082275,
+          "unit": "W",
+          "source": "f03:L57"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L59"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.09000000000000001,
+          "unit": "m",
+          "source": "f03:L59"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 54.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L59"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 1357.1680263507908,
+          "unit": "W",
+          "source": "f03:L59"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L58"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675814,
+          "unit": "N/m",
+          "source": "f03:L60"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 2122065.907891938,
+          "unit": "Pa",
+          "source": "f03:L60"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L60"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L61"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset collar, half-angle 30 deg"
+    },
+    {
+      "id": "F03-F8",
+      "purpose": "Sizing within an allowed pressure",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1,
+        "allowedPressurePa": 1000000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "faceAreaM2",
+          "value": 0.008482300164692442,
+          "unit": "m2",
+          "source": "f03:L71"
+        },
+        {
+          "output": "oneCollarLoadN",
+          "value": 8482.300164692442,
+          "unit": "N",
+          "source": "f03:L71"
+        },
+        {
+          "output": "collarsNeededQuotient",
+          "value": 1.4147106052612919,
+          "unit": "1",
+          "source": "f03:L71"
+        },
+        {
+          "output": "collarsNeeded",
+          "value": 2,
+          "unit": "1",
+          "source": "f03:L71"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P001 (c): allowed pressure 1 MPa",
+      "variants": [
+        {
+          "label": "the same with 2 collars",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 2
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "pressurePa.uniformPressure",
+              "value": 707355.3026306459,
+              "unit": "Pa",
+              "source": "f03:L71"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03-F9",
+      "purpose": "Worked case P002",
+      "inputs": {
+        "loadN": 20000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.05,
+        "mu": 0.06,
+        "speedRevPerMin": 150.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 15.707963267948966,
+          "unit": "rad/s",
+          "source": "f03:L73"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.03333333333333334,
+          "unit": "m",
+          "source": "f03:L74"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 40.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L74"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 628.3185307179588,
+          "unit": "W",
+          "source": "f03:L74"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.025,
+          "unit": "m",
+          "source": "f03:L76"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 30.0,
+          "unit": "N.m",
+          "source": "f03:L76"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 471.23889803846896,
+          "unit": "W",
+          "source": "f03:L76"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 2546479.089470325,
+          "unit": "Pa",
+          "source": "f03:L75"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675814,
+          "unit": "N/m",
+          "source": "f03:L77"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "status": "singular",
+          "code": "f03.centre-pressure-unbounded",
+          "source": "f03:L77"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1273239.5447351628,
+          "unit": "Pa",
+          "source": "f03:L77"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.3333333333333335,
+          "unit": "1",
+          "source": "f03:L78"
+        },
+        {
+          "output": "faceState",
+          "value": "solid-centre-pressure-unbounded",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "solid pivot, 20 kN"
+    },
+    {
+      "id": "F03-F10",
+      "purpose": "Worked cone P003",
+      "inputs": {
+        "loadN": 15000.0,
+        "innerRadiusM": 0.025,
+        "outerRadiusM": 0.05,
+        "mu": 0.08,
+        "speedRevPerMin": 200.0,
+        "face": "conical",
+        "halfAngleRad": 1.0471975511965976,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 20.94395102393195,
+          "unit": "rad/s",
+          "source": "f03:L80"
+        },
+        {
+          "output": "normalForceN",
+          "value": 17320.508075688773,
+          "unit": "N",
+          "source": "f03:L81"
+        },
+        {
+          "output": "faceWidthM",
+          "value": 0.02886751345948129,
+          "unit": "m",
+          "source": "f03:L81"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.03888888888888888,
+          "unit": "m",
+          "source": "f03:L82"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.04490502093697089,
+          "unit": "m",
+          "source": "f03:L82"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 53.88602512436506,
+          "unit": "N.m",
+          "source": "f03:L82"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 1128.5862710790684,
+          "unit": "W",
+          "source": "f03:L82"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.037500000000000006,
+          "unit": "m",
+          "source": "f03:L84"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.04330127018922194,
+          "unit": "m",
+          "source": "f03:L84"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 51.96152422706633,
+          "unit": "N.m",
+          "source": "f03:L84"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 1088.2796185405307,
+          "unit": "W",
+          "source": "f03:L84"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 2546479.089470325,
+          "unit": "Pa",
+          "source": "f03:L83"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 95492.96585513721,
+          "unit": "N/m",
+          "source": "f03:L85"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 3819718.6342054885,
+          "unit": "Pa",
+          "source": "f03:L85"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1909859.3171027442,
+          "unit": "Pa",
+          "source": "f03:L85"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0370370370370368,
+          "unit": "1",
+          "source": "f03:L86"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P003"
+    },
+    {
+      "id": "F03-F11",
+      "purpose": "Cone against flat",
+      "inputs": {
+        "loadN": 15000.0,
+        "innerRadiusM": 0.025,
+        "outerRadiusM": 0.05,
+        "mu": 0.08,
+        "speedRevPerMin": 200.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 20.94395102393195,
+          "unit": "rad/s",
+          "source": "f03:L87"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.03888888888888888,
+          "unit": "m",
+          "source": "f03:L88"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 46.66666666666666,
+          "unit": "N.m",
+          "source": "f03:L88"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 977.3843811168242,
+          "unit": "W",
+          "source": "f03:L88"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.037500000000000006,
+          "unit": "m",
+          "source": "f03:L90"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 45.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L90"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 942.4777960769379,
+          "unit": "W",
+          "source": "f03:L90"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 2546479.089470325,
+          "unit": "Pa",
+          "source": "f03:L89"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 95492.96585513721,
+          "unit": "N/m",
+          "source": "f03:L91"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 3819718.6342054885,
+          "unit": "Pa",
+          "source": "f03:L91"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1909859.3171027442,
+          "unit": "Pa",
+          "source": "f03:L91"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0370370370370368,
+          "unit": "1",
+          "source": "f03:L92"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P003 as a flat face"
+    },
+    {
+      "id": "F03-F12",
+      "purpose": "Practice case P004; sizing",
+      "inputs": {
+        "loadN": 30000.0,
+        "innerRadiusM": 0.04,
+        "outerRadiusM": 0.07,
+        "mu": 0.04,
+        "speedRevPerMin": 120.0,
+        "face": "flat",
+        "collars": 1,
+        "allowedPressurePa": 400000.0
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 12.566370614359172,
+          "unit": "rad/s",
+          "source": "f03:L94"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.05636363636363636,
+          "unit": "m",
+          "source": "f03:L95"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 67.63636363636363,
+          "unit": "N.m",
+          "source": "f03:L95"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 849.9436124621112,
+          "unit": "W",
+          "source": "f03:L95"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.05500000000000001,
+          "unit": "m",
+          "source": "f03:L97"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 66.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L97"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 829.3804605477055,
+          "unit": "W",
+          "source": "f03:L97"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 2893726.2380344598,
+          "unit": "Pa",
+          "source": "f03:L96"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 159154.94309189531,
+          "unit": "N/m",
+          "source": "f03:L98"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 3978873.577297383,
+          "unit": "Pa",
+          "source": "f03:L98"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 2273642.044169933,
+          "unit": "Pa",
+          "source": "f03:L98"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0247933884297518,
+          "unit": "1",
+          "source": "f03:L99"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        },
+        {
+          "output": "faceAreaM2",
+          "value": 0.01036725575684632,
+          "unit": "m2",
+          "source": "f03:L100"
+        },
+        {
+          "output": "oneCollarLoadN",
+          "value": 4146.902302738528,
+          "unit": "N",
+          "source": "f03:L100"
+        },
+        {
+          "output": "collarsNeededQuotient",
+          "value": 7.23431559508615,
+          "unit": "1",
+          "source": "f03:L100"
+        },
+        {
+          "output": "collarsNeeded",
+          "value": 8,
+          "unit": "1",
+          "source": "f03:L100"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004"
+    },
+    {
+      "id": "F03-F13",
+      "purpose": "Several collars: the torque is unchanged",
+      "inputs": {
+        "loadN": 30000.0,
+        "innerRadiusM": 0.04,
+        "outerRadiusM": 0.07,
+        "mu": 0.04,
+        "speedRevPerMin": 120.0,
+        "face": "flat",
+        "collars": 8
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 12.566370614359172,
+          "unit": "rad/s",
+          "source": "f03:L101"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.05636363636363636,
+          "unit": "m",
+          "source": "f03:L102"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 67.63636363636363,
+          "unit": "N.m",
+          "source": "f03:L102"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 849.9436124621112,
+          "unit": "W",
+          "source": "f03:L102"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.05500000000000001,
+          "unit": "m",
+          "source": "f03:L104"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 66.00000000000001,
+          "unit": "N.m",
+          "source": "f03:L104"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 829.3804605477055,
+          "unit": "W",
+          "source": "f03:L104"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 361715.77975430747,
+          "unit": "Pa",
+          "source": "f03:L103"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 19894.367886486914,
+          "unit": "N/m",
+          "source": "f03:L105"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 497359.1971621729,
+          "unit": "Pa",
+          "source": "f03:L105"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 284205.25552124163,
+          "unit": "Pa",
+          "source": "f03:L105"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0247933884297518,
+          "unit": "1",
+          "source": "f03:L106"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P004 with 8 collars"
+    },
+    {
+      "id": "F03-F14",
+      "purpose": "Practice case P005",
+      "inputs": {
+        "loadN": 9000.0,
+        "innerRadiusM": 0.045,
+        "outerRadiusM": 0.075,
+        "mu": 0.05,
+        "speedRevPerMin": 300.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 31.41592653589793,
+          "unit": "rad/s",
+          "source": "f03:L108"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.06125,
+          "unit": "m",
+          "source": "f03:L109"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 27.5625,
+          "unit": "N.m",
+          "source": "f03:L109"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 865.9014751456867,
+          "unit": "W",
+          "source": "f03:L109"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.06,
+          "unit": "m",
+          "source": "f03:L111"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 27.0,
+          "unit": "N.m",
+          "source": "f03:L111"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 848.2300164692441,
+          "unit": "W",
+          "source": "f03:L111"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 795774.7154594767,
+          "unit": "Pa",
+          "source": "f03:L110"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 47746.482927568606,
+          "unit": "N/m",
+          "source": "f03:L112"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L112"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 636619.7723675815,
+          "unit": "Pa",
+          "source": "f03:L112"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0208333333333333,
+          "unit": "1",
+          "source": "f03:L113"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P005"
+    },
+    {
+      "id": "F03-F15",
+      "purpose": "Practice cone P006, solid",
+      "inputs": {
+        "loadN": 8000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.04,
+        "mu": 0.1,
+        "speedRevPerMin": 120.0,
+        "face": "conical",
+        "halfAngleRad": 0.7853981633974483,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 12.566370614359172,
+          "unit": "rad/s",
+          "source": "f03:L115"
+        },
+        {
+          "output": "normalForceN",
+          "value": 11313.708498984759,
+          "unit": "N",
+          "source": "f03:L116"
+        },
+        {
+          "output": "faceWidthM",
+          "value": 0.056568542494923796,
+          "unit": "m",
+          "source": "f03:L116"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.02666666666666667,
+          "unit": "m",
+          "source": "f03:L117"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.03771236166328253,
+          "unit": "m",
+          "source": "f03:L117"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 30.169889330626027,
+          "unit": "N.m",
+          "source": "f03:L117"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 379.12601072284724,
+          "unit": "W",
+          "source": "f03:L117"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.02,
+          "unit": "m",
+          "source": "f03:L119"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.028284271247461898,
+          "unit": "m",
+          "source": "f03:L119"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 22.62741699796952,
+          "unit": "N.m",
+          "source": "f03:L119"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 284.34450804213543,
+          "unit": "W",
+          "source": "f03:L119"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1591549.4309189534,
+          "unit": "Pa",
+          "source": "f03:L118"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 31830.988618379066,
+          "unit": "N/m",
+          "source": "f03:L120"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "status": "singular",
+          "code": "f03.centre-pressure-unbounded",
+          "source": "f03:L120"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 795774.7154594766,
+          "unit": "Pa",
+          "source": "f03:L120"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.3333333333333335,
+          "unit": "1",
+          "source": "f03:L121"
+        },
+        {
+          "output": "faceState",
+          "value": "solid-centre-pressure-unbounded",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P006"
+    },
+    {
+      "id": "F03-F16",
+      "purpose": "Practice case P007; F02's collar value",
+      "inputs": {
+        "loadN": 8000.0,
+        "innerRadiusM": 0.015,
+        "outerRadiusM": 0.025,
+        "mu": 0.12,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 0.0,
+          "unit": "rad/s",
+          "source": "f03:L123"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.020416666666666666,
+          "unit": "m",
+          "source": "f03:L124"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 19.6,
+          "unit": "N.m",
+          "source": "f03:L124"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L124"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.02,
+          "unit": "m",
+          "source": "f03:L126"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 19.2,
+          "unit": "N.m",
+          "source": "f03:L126"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L126"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 6366197.723675812,
+          "unit": "Pa",
+          "source": "f03:L125"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 127323.95447351626,
+          "unit": "N/m",
+          "source": "f03:L127"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 8488263.631567752,
+          "unit": "Pa",
+          "source": "f03:L127"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 5092958.17894065,
+          "unit": "Pa",
+          "source": "f03:L127"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0208333333333335,
+          "unit": "1",
+          "source": "f03:L128"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P007"
+    },
+    {
+      "id": "F03-F17",
+      "purpose": "Assessment item P101",
+      "inputs": {
+        "loadN": 16000.0,
+        "innerRadiusM": 0.04,
+        "outerRadiusM": 0.08,
+        "mu": 0.05,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 0.0,
+          "unit": "rad/s",
+          "source": "f03:L132"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.062222222222222234,
+          "unit": "m",
+          "source": "f03:L133"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 49.777777777777786,
+          "unit": "N.m",
+          "source": "f03:L133"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L133"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.06,
+          "unit": "m",
+          "source": "f03:L135"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 48.0,
+          "unit": "N.m",
+          "source": "f03:L135"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L135"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1061032.9539459688,
+          "unit": "Pa",
+          "source": "f03:L134"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675813,
+          "unit": "N/m",
+          "source": "f03:L136"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 1591549.4309189531,
+          "unit": "Pa",
+          "source": "f03:L136"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 795774.7154594766,
+          "unit": "Pa",
+          "source": "f03:L136"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0370370370370372,
+          "unit": "1",
+          "source": "f03:L137"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P101"
+    },
+    {
+      "id": "F03-F18",
+      "purpose": "Assessment item P102; singular query",
+      "inputs": {
+        "loadN": 10000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.05,
+        "mu": 0.1,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": [
+        0.0,
+        0.01,
+        0.05
+      ],
+      "expected": [
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 31830.98861837907,
+          "unit": "N/m",
+          "source": "f03:L140"
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "atRadiusM": 0.0,
+          "status": "singular",
+          "code": "f03.centre-pressure-unbounded",
+          "source": "f03:L140"
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 3183098.8618379068,
+          "unit": "Pa",
+          "source": "f03:L140",
+          "atRadiusM": 0.01
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 636619.7723675814,
+          "unit": "Pa",
+          "source": "f03:L140",
+          "atRadiusM": 0.05
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L357",
+          "atRadiusM": 0.0
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L357",
+          "atRadiusM": 0.01
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L357",
+          "atRadiusM": 0.05
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P102",
+      "properties": [
+        {
+          "property": "load inside 10 mm radius, N",
+          "value": 2000.0,
+          "source": "f03:L140"
+        }
+      ]
+    },
+    {
+      "id": "F03-F19",
+      "purpose": "Assessment item P103",
+      "inputs": {
+        "loadN": 18000.0,
+        "innerRadiusM": 0.035,
+        "outerRadiusM": 0.065,
+        "mu": 0.06,
+        "speedRevPerMin": 360.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 37.69911184307752,
+          "unit": "rad/s",
+          "source": "f03:L143"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.0515,
+          "unit": "m",
+          "source": "f03:L144"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 55.62,
+          "unit": "N.m",
+          "source": "f03:L144"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 2096.8246007119715,
+          "unit": "W",
+          "source": "f03:L144"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.05,
+          "unit": "m",
+          "source": "f03:L146"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 54.0,
+          "unit": "N.m",
+          "source": "f03:L146"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 2035.7520395261859,
+          "unit": "W",
+          "source": "f03:L146"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1909859.317102744,
+          "unit": "Pa",
+          "source": "f03:L145"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 95492.96585513721,
+          "unit": "N/m",
+          "source": "f03:L147"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 2728370.45300392,
+          "unit": "Pa",
+          "source": "f03:L147"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1469122.5516174955,
+          "unit": "Pa",
+          "source": "f03:L147"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.03,
+          "unit": "1",
+          "source": "f03:L148"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P103"
+    },
+    {
+      "id": "F03-F20",
+      "purpose": "Assessment item P104",
+      "inputs": {
+        "loadN": 10000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.07,
+        "speedRevPerMin": 180.0,
+        "face": "conical",
+        "halfAngleRad": 1.3089969389957472,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 18.84955592153876,
+          "unit": "rad/s",
+          "source": "f03:L151"
+        },
+        {
+          "output": "normalForceN",
+          "value": 10352.76180410083,
+          "unit": "N",
+          "source": "f03:L152"
+        },
+        {
+          "output": "faceWidthM",
+          "value": 0.03105828541230249,
+          "unit": "m",
+          "source": "f03:L152"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L153"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.04831288841913721,
+          "unit": "m",
+          "source": "f03:L153"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 33.81902189339605,
+          "unit": "N.m",
+          "source": "f03:L153"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 637.4735443913124,
+          "unit": "W",
+          "source": "f03:L153"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L155"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.04658742811845373,
+          "unit": "m",
+          "source": "f03:L155"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 32.61119968291762,
+          "unit": "N.m",
+          "source": "f03:L155"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 614.7066320916227,
+          "unit": "W",
+          "source": "f03:L155"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1178925.5043844099,
+          "unit": "Pa",
+          "source": "f03:L154"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 53051.64769729845,
+          "unit": "N/m",
+          "source": "f03:L156"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 1768388.2565766152,
+          "unit": "Pa",
+          "source": "f03:L156"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 884194.1282883076,
+          "unit": "Pa",
+          "source": "f03:L156"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L157"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P104"
+    },
+    {
+      "id": "F03-F21",
+      "purpose": "Assessment item P105",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "torqueRatio",
+          "value": 1.3333333333333333,
+          "unit": "1",
+          "source": "f03:L34"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "inner radius 0 mm",
+      "variants": [
+        {
+          "label": "inner radius 30 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "torqueRatio",
+              "value": 1.037037037037037,
+              "unit": "1",
+              "source": "f03:L40"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        },
+        {
+          "label": "inner radius 50 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.05,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "torqueRatio",
+              "value": 1.002754820936639,
+              "unit": "1",
+              "source": "f03:L44"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03-F22",
+      "purpose": "Assessment item P106",
+      "inputs": {
+        "loadN": 5000.0,
+        "innerRadiusM": 0.02,
+        "outerRadiusM": 0.1,
+        "mu": 0.1,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 0.0,
+          "unit": "rad/s",
+          "source": "f03:L164"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.06888888888888889,
+          "unit": "m",
+          "source": "f03:L165"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 34.44444444444444,
+          "unit": "N.m",
+          "source": "f03:L165"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L165"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.060000000000000005,
+          "unit": "m",
+          "source": "f03:L167"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 30.000000000000004,
+          "unit": "N.m",
+          "source": "f03:L167"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L167"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 165786.3990540576,
+          "unit": "Pa",
+          "source": "f03:L166"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 9947.183943243457,
+          "unit": "N/m",
+          "source": "f03:L168"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 497359.1971621729,
+          "unit": "Pa",
+          "source": "f03:L168"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 99471.83943243457,
+          "unit": "Pa",
+          "source": "f03:L168"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.148148148148148,
+          "unit": "1",
+          "source": "f03:L169"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "P106"
+    },
+    {
+      "id": "F03-F23",
+      "purpose": "Narrow limit; cancellation guard",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.059999,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L181"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.05999950000138891,
+          "unit": "m",
+          "source": "f03:L182"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 35.99970000083334,
+          "unit": "N.m",
+          "source": "f03:L182"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 904.771144432436,
+          "unit": "W",
+          "source": "f03:L182"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.0599995,
+          "unit": "m",
+          "source": "f03:L184"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 35.9997,
+          "unit": "N.m",
+          "source": "f03:L184"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 904.7711444114917,
+          "unit": "W",
+          "source": "f03:L184"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 31831253878.78596,
+          "unit": "Pa",
+          "source": "f03:L183"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 1909859317.1008341,
+          "unit": "N/m",
+          "source": "f03:L185"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 31831519143.666298,
+          "unit": "Pa",
+          "source": "f03:L185"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 31830988618.347237,
+          "unit": "Pa",
+          "source": "f03:L185"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0000000000231486,
+          "unit": "1",
+          "source": "f03:L186"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "inner radius 59.999 mm"
+    },
+    {
+      "id": "F03-F24",
+      "purpose": "Zero friction",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.0,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L189"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 0.0,
+          "unit": "N.m",
+          "source": "f03:L189"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L189"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L189"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 0.0,
+          "unit": "N.m",
+          "source": "f03:L189"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L189"
+        },
+        {
+          "output": "torqueRatio",
+          "status": "unsupported",
+          "code": "f03.no-friction",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "mu = 0"
+    },
+    {
+      "id": "F03-F25",
+      "purpose": "Shaft at rest",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 0.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 28.0,
+          "unit": "N.m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L190"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 27.0,
+          "unit": "N.m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 0.0,
+          "unit": "W",
+          "source": "f03:L190"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "n = 0"
+    },
+    {
+      "id": "F03-F26",
+      "purpose": "Cone limits",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "conical",
+        "halfAngleRad": 1.5707963267948966,
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 28.0,
+          "unit": "N.m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 703.7167544041137,
+          "unit": "W",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 27.0,
+          "unit": "N.m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 678.5840131753953,
+          "unit": "W",
+          "source": "f03:L9"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "half-angle 90 deg",
+      "variants": [
+        {
+          "label": "half-angle 10 deg",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "conical",
+            "halfAngleRad": 0.17453292519943295,
+            "collars": 1
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "angularSpeedRadPerS",
+              "value": 25.132741228718345,
+              "unit": "rad/s",
+              "source": "f03:L192"
+            },
+            {
+              "output": "normalForceN",
+              "value": 69105.2457977236,
+              "unit": "N",
+              "source": "f03:L193"
+            },
+            {
+              "output": "faceWidthM",
+              "value": 0.172763114494309,
+              "unit": "m",
+              "source": "f03:L193"
+            },
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.04666666666666667,
+              "unit": "m",
+              "source": "f03:L194"
+            },
+            {
+              "output": "effectiveRadiusM.uniformPressure",
+              "value": 0.26874262254670295,
+              "unit": "m",
+              "source": "f03:L194"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 161.24557352802177,
+              "unit": "N.m",
+              "source": "f03:L194"
+            },
+            {
+              "output": "powerLostW.uniformPressure",
+              "value": 4052.543273756048,
+              "unit": "W",
+              "source": "f03:L194"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.045,
+              "unit": "m",
+              "source": "f03:L196"
+            },
+            {
+              "output": "effectiveRadiusM.uniformWear",
+              "value": 0.25914467174146355,
+              "unit": "m",
+              "source": "f03:L196"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 155.48680304487812,
+              "unit": "N.m",
+              "source": "f03:L196"
+            },
+            {
+              "output": "powerLostW.uniformWear",
+              "value": 3907.8095854076173,
+              "unit": "W",
+              "source": "f03:L196"
+            },
+            {
+              "output": "pressurePa.uniformPressure",
+              "value": 1414710.6052612918,
+              "unit": "Pa",
+              "source": "f03:L195"
+            },
+            {
+              "output": "pressureTimesRadiusNPerM.uniformWear",
+              "value": 63661.97723675814,
+              "unit": "N/m",
+              "source": "f03:L197"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformWear",
+              "value": 2122065.907891938,
+              "unit": "Pa",
+              "source": "f03:L197"
+            },
+            {
+              "output": "outerEdgePressurePa.uniformWear",
+              "value": 1061032.953945969,
+              "unit": "Pa",
+              "source": "f03:L197"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0370370370370372,
+              "unit": "1",
+              "source": "f03:L198"
+            },
+            {
+              "output": "faceState",
+              "value": "ring",
+              "source": "rule (SSOT 2.5)"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.6)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "every output at 90 degrees equals the flat face (difference 0)",
+          "source": "f03:L226"
+        }
+      ]
+    },
+    {
+      "id": "F03-F27",
+      "purpose": "Solid face under uniform wear: approach to the centre",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.0,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": [
+        0.001,
+        1e-06,
+        1e-09
+      ],
+      "expected": [
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 31830988.618379068,
+          "unit": "Pa",
+          "source": "f03:L200",
+          "atRadiusM": 0.001
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L200",
+          "atRadiusM": 0.001
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 31830988618.37907,
+          "unit": "Pa",
+          "source": "f03:L201",
+          "atRadiusM": 1e-06
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L201",
+          "atRadiusM": 1e-06
+        },
+        {
+          "output": "pressurePa.uniformWear",
+          "value": 31830988618379.066,
+          "unit": "Pa",
+          "source": "f03:L202",
+          "atRadiusM": 1e-09
+        },
+        {
+          "output": "loadPerRadiusNPerM.uniformWear",
+          "value": 200000.0,
+          "unit": "N/m",
+          "source": "f03:L202",
+          "atRadiusM": 1e-09
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset, no hole"
+    },
+    {
+      "id": "F03-F28",
+      "purpose": "Comparison property",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "angularSpeedRadPerS",
+          "value": 25.132741228718345,
+          "unit": "rad/s",
+          "source": "f03:L6"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.04666666666666667,
+          "unit": "m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 28.0,
+          "unit": "N.m",
+          "source": "f03:L7"
+        },
+        {
+          "output": "powerLostW.uniformPressure",
+          "value": 703.7167544041137,
+          "unit": "W",
+          "source": "f03:L7"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.045,
+          "unit": "m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 27.0,
+          "unit": "N.m",
+          "source": "f03:L9"
+        },
+        {
+          "output": "powerLostW.uniformWear",
+          "value": 678.5840131753953,
+          "unit": "W",
+          "source": "f03:L9"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 1414710.6052612918,
+          "unit": "Pa",
+          "source": "f03:L8"
+        },
+        {
+          "output": "pressureTimesRadiusNPerM.uniformWear",
+          "value": 63661.97723675814,
+          "unit": "N/m",
+          "source": "f03:L10"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 2122065.907891938,
+          "unit": "Pa",
+          "source": "f03:L10"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 1061032.953945969,
+          "unit": "Pa",
+          "source": "f03:L10"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L11"
+        },
+        {
+          "output": "faceState",
+          "value": "ring",
+          "source": "rule (SSOT 2.5)"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "preset collar (k = 0.5)",
+      "properties": [
+        {
+          "property": "smallest ratio, r_i/r_o from 0 to 0.999",
+          "value": 1.000000083416729,
+          "source": "f03:L204"
+        },
+        {
+          "property": "ratio of a solid face",
+          "value": 1.3333333333333333,
+          "source": "f03:L204"
+        },
+        {
+          "property": "closed form of the ratio at k = 0.5",
+          "value": 1.037037037037037,
+          "source": "f03:L205"
+        }
+      ]
+    },
+    {
+      "id": "F03-F29",
+      "purpose": "Scaling with the load",
+      "inputs": {
+        "loadN": 24000.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 56.0,
+          "unit": "N.m",
+          "source": "f03:L207"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 54.0,
+          "unit": "N.m",
+          "source": "f03:L207"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.037037037037037,
+          "unit": "1",
+          "source": "f03:L207"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.6)"
+      },
+      "label": "W = 24000 N"
+    },
+    {
+      "id": "F03-F30",
+      "purpose": "Cross-field constraints",
+      "inputs": {
+        "loadN": 12000.0,
+        "innerRadiusM": 0.06,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f03.zero-width",
+        "source": "rule (SSOT 2.2, 2.6)"
+      },
+      "label": "inner radius equal to outer",
+      "variants": [
+        {
+          "label": "inner radius 0.07 m",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.07,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.radii-reversed",
+            "source": "rule (SSOT 2.2, 2.6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03-F31",
+      "purpose": "Single-field domains",
+      "inputs": {
+        "loadN": 0.0,
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f03.load-not-positive",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "loadN"
+      },
+      "label": "W = 0",
+      "variants": [
+        {
+          "label": "mu = -0.01",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": -0.01,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.mu-negative",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "mu"
+          }
+        },
+        {
+          "label": "inner radius -1 mm",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": -0.001,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "innerRadiusM"
+          }
+        },
+        {
+          "label": "speed -1",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": -1.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "speedRevPerMin"
+          }
+        },
+        {
+          "label": "outer radius 0.6 m",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.6,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "outerRadiusM"
+          }
+        },
+        {
+          "label": "half-angle 5 deg",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "conical",
+            "halfAngleRad": 0.08726646259971647,
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "halfAngleRad"
+          }
+        },
+        {
+          "label": "collars 21",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 21
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collars"
+          }
+        },
+        {
+          "label": "mu = 1.01",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 1.01,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.out-of-range",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "mu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03-F32",
+      "purpose": "Non-finite, missing and unknown keys; query domain",
+      "inputs": {
+        "loadN": "NaN",
+        "innerRadiusM": 0.03,
+        "outerRadiusM": 0.06,
+        "mu": 0.05,
+        "speedRevPerMin": 240.0,
+        "face": "flat",
+        "collars": 1
+      },
+      "query": null,
+      "expected": [],
+      "expectedStatus": {
+        "status": "invalid-input",
+        "code": "f03.not-valid",
+        "source": "rule (SSOT 2.2, 2.6)",
+        "field": "loadN"
+      },
+      "label": "W is not a number",
+      "variants": [
+        {
+          "label": "mu missing",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "mu"
+          }
+        },
+        {
+          "label": "extra key radius",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1,
+            "radius": 0.05
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "radius"
+          }
+        },
+        {
+          "label": "collars 1.5",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1.5
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collars"
+          }
+        },
+        {
+          "label": "flat face with a half-angle",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1,
+            "halfAngleRad": 1.0471975511965976
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "halfAngleRad"
+          }
+        },
+        {
+          "label": "cone without a half-angle",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "conical",
+            "collars": 1
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "halfAngleRad"
+          }
+        },
+        {
+          "label": "cone with 2 collars",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "conical",
+            "halfAngleRad": 1.0471975511965976,
+            "collars": 2
+          },
+          "query": null,
+          "expected": [],
+          "expectedStatus": {
+            "status": "invalid-input",
+            "code": "f03.not-valid",
+            "source": "rule (SSOT 2.2, 2.6)",
+            "field": "collars"
+          }
+        },
+        {
+          "label": "query at r = 0.029 m",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": [
+            0.029
+          ],
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f03.radius-outside-face",
+            "source": "rule (SSOT 2.6, 2.8)"
+          }
+        },
+        {
+          "label": "query at r = 0.061 m",
+          "inputs": {
+            "loadN": 12000.0,
+            "innerRadiusM": 0.03,
+            "outerRadiusM": 0.06,
+            "mu": 0.05,
+            "speedRevPerMin": 240.0,
+            "face": "flat",
+            "collars": 1
+          },
+          "query": [
+            0.061
+          ],
+          "expected": [],
+          "expectedStatus": {
+            "status": "unsupported",
+            "code": "f03.radius-outside-face",
+            "source": "rule (SSOT 2.6, 2.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03-F33",
+      "purpose": "Consumption contract: onePair for F04 (SSOT 2.7)",
+      "inputs": {
+        "loadN": 3200.0,
+        "innerRadiusM": 0.08,
+        "outerRadiusM": 0.12,
+        "mu": 0.3,
+        "face": "flat"
+      },
+      "query": null,
+      "expected": [
+        {
+          "output": "normalForceN",
+          "value": 3200.0,
+          "unit": "N",
+          "source": "f03:L308"
+        },
+        {
+          "output": "torqueRatio",
+          "value": 1.0133333333333332,
+          "unit": "1",
+          "source": "f03:L308"
+        },
+        {
+          "output": "frictionRadiusM.uniformPressure",
+          "value": 0.10133333333333332,
+          "unit": "m",
+          "source": "f03:L309"
+        },
+        {
+          "output": "effectiveRadiusM.uniformPressure",
+          "value": 0.10133333333333332,
+          "unit": "m",
+          "source": "f03:L309"
+        },
+        {
+          "output": "frictionTorqueNm.uniformPressure",
+          "value": 97.27999999999999,
+          "unit": "N.m",
+          "source": "f03:L309"
+        },
+        {
+          "output": "frictionRadiusM.uniformWear",
+          "value": 0.1,
+          "unit": "m",
+          "source": "f03:L310"
+        },
+        {
+          "output": "effectiveRadiusM.uniformWear",
+          "value": 0.1,
+          "unit": "m",
+          "source": "f03:L310"
+        },
+        {
+          "output": "frictionTorqueNm.uniformWear",
+          "value": 96.0,
+          "unit": "N.m",
+          "source": "f03:L310"
+        },
+        {
+          "output": "pressurePa.uniformPressure",
+          "value": 127323.95447351626,
+          "unit": "Pa",
+          "source": "f03:L311"
+        },
+        {
+          "output": "innerEdgePressurePa.uniformWear",
+          "value": 159154.94309189537,
+          "unit": "Pa",
+          "source": "f03:L311"
+        },
+        {
+          "output": "outerEdgePressurePa.uniformWear",
+          "value": 106103.29539459692,
+          "unit": "Pa",
+          "source": "f03:L311"
+        }
+      ],
+      "expectedStatus": {
+        "status": "valid",
+        "code": null,
+        "source": "rule (SSOT 2.7)"
+      },
+      "label": "F04 preset flat pair",
+      "variants": [
+        {
+          "label": "the same radii, solid disc",
+          "inputs": {
+            "loadN": 3200.0,
+            "innerRadiusM": 0.0,
+            "outerRadiusM": 0.12,
+            "mu": 0.3,
+            "face": "flat"
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "normalForceN",
+              "value": 3200.0,
+              "unit": "N",
+              "source": "f03:L313"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.3333333333333335,
+              "unit": "1",
+              "source": "f03:L313"
+            },
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.08,
+              "unit": "m",
+              "source": "f03:L314"
+            },
+            {
+              "output": "effectiveRadiusM.uniformPressure",
+              "value": 0.08,
+              "unit": "m",
+              "source": "f03:L314"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 76.8,
+              "unit": "N.m",
+              "source": "f03:L314"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.06,
+              "unit": "m",
+              "source": "f03:L315"
+            },
+            {
+              "output": "effectiveRadiusM.uniformWear",
+              "value": 0.06,
+              "unit": "m",
+              "source": "f03:L315"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 57.599999999999994,
+              "unit": "N.m",
+              "source": "f03:L315"
+            },
+            {
+              "output": "pressurePa.uniformPressure",
+              "value": 70735.5302630646,
+              "unit": "Pa",
+              "source": "f03:L316"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformWear",
+              "status": "singular",
+              "code": "f03.centre-pressure-unbounded",
+              "source": "f03:L316"
+            },
+            {
+              "output": "outerEdgePressurePa.uniformWear",
+              "value": 35367.7651315323,
+              "unit": "Pa",
+              "source": "f03:L316"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        },
+        {
+          "label": "the same ring as a cone, 20 deg",
+          "inputs": {
+            "loadN": 3200.0,
+            "innerRadiusM": 0.08,
+            "outerRadiusM": 0.12,
+            "mu": 0.3,
+            "face": "conical",
+            "halfAngleRad": 0.3490658503988659
+          },
+          "query": null,
+          "expected": [
+            {
+              "output": "normalForceN",
+              "value": 9356.17408052188,
+              "unit": "N",
+              "source": "f03:L318"
+            },
+            {
+              "output": "torqueRatio",
+              "value": 1.0133333333333332,
+              "unit": "1",
+              "source": "f03:L318"
+            },
+            {
+              "output": "frictionRadiusM.uniformPressure",
+              "value": 0.10133333333333332,
+              "unit": "m",
+              "source": "f03:L319"
+            },
+            {
+              "output": "effectiveRadiusM.uniformPressure",
+              "value": 0.2962788458831928,
+              "unit": "m",
+              "source": "f03:L319"
+            },
+            {
+              "output": "frictionTorqueNm.uniformPressure",
+              "value": 284.4276920478651,
+              "unit": "N.m",
+              "source": "f03:L319"
+            },
+            {
+              "output": "frictionRadiusM.uniformWear",
+              "value": 0.1,
+              "unit": "m",
+              "source": "f03:L320"
+            },
+            {
+              "output": "effectiveRadiusM.uniformWear",
+              "value": 0.29238044001630875,
+              "unit": "m",
+              "source": "f03:L320"
+            },
+            {
+              "output": "frictionTorqueNm.uniformWear",
+              "value": 280.68522241565637,
+              "unit": "N.m",
+              "source": "f03:L320"
+            },
+            {
+              "output": "pressurePa.uniformPressure",
+              "value": 127323.95447351626,
+              "unit": "Pa",
+              "source": "f03:L321"
+            },
+            {
+              "output": "innerEdgePressurePa.uniformWear",
+              "value": 159154.94309189537,
+              "unit": "Pa",
+              "source": "f03:L321"
+            },
+            {
+              "output": "outerEdgePressurePa.uniformWear",
+              "value": 106103.29539459692,
+              "unit": "Pa",
+              "source": "f03:L321"
+            }
+          ],
+          "expectedStatus": {
+            "status": "valid",
+            "code": null,
+            "source": "rule (SSOT 2.7)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "property": "two pairs of the flat case give F04's capacities 192 and 194.56 N.m; of the solid case 115.2 and 153.6",
+          "source": "rule (SSOT 5.1; f04 reference output lines 7, 9 and 150)"
+        }
+      ]
+    }
+  ]
+}
