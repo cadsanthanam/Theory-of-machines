@@ -950,7 +950,7 @@
     "return_rad": 0.4598944208147387,
     "leastBaseRadius_m": 0.029385049126653486,
     "leastWholeMillimetre": 30,
-    "returnAtThatBase_rad": 0.44843409275253976,
+    "returnAtThatBase_rad": 0.4435199536597039,
     "leastPitchCurveRadius_m": 0.032745660163447966,
     "camAngle_rad": 1.2764890847062258,
     "verdict": "follows"
@@ -1015,7 +1015,7 @@
   },
   {
    "id": "C05-F20",
-   "title": "C05-P005 drop test (B2)",
+   "title": "C05-P005 drop test on the cam as cut (B2)",
    "inputs": {
     "camModel": "c03-translating-cam",
     "lift_m": 0.02,
@@ -1033,26 +1033,27 @@
     "atBase30": [
      {
       "camAngle_rad": 3.13635666583381,
-      "heldAbove_m": 5.169459708989632e-05
+      "below_m": 0.0
      },
      {
       "camAngle_rad": 3.1468286413457762,
-      "heldAbove_m": 3.4156846087887716e-05
+      "below_m": 1.1225688390660571e-05
      },
      {
       "camAngle_rad": 3.1590459461097367,
-      "heldAbove_m": 1.5890907741858418e-05
+      "below_m": 2.1986043273157507e-05
      },
      {
       "camAngle_rad": 3.1764992386296798,
-      "heldAbove_m": 3.4300040637938456e-05
+      "below_m": 2.398052522603611e-05
      },
      {
       "camAngle_rad": 3.2288591161895095,
-      "heldAbove_m": 0.00014910056010489225
+      "below_m": 0.0
      }
     ],
-    "largestAtLeastBase_m": 1.0634681406329616e-08
+    "largestBelow_m": 2.4864292544723998e-05,
+    "belowAtLeastBase_m": 0.0
    },
    "tolerance": {
     "rtol": 1e-06,
@@ -1062,7 +1063,7 @@
     "c05 L117-L118"
    ],
    "checkedOnCitedLines": true,
-   "note": "drop test on a polygon of the finished cam"
+   "note": "drop test on the cam as cut, the loop removed at its corner"
   },
   {
    "id": "C05-F21",
@@ -1590,7 +1591,7 @@
       "value_m": 0.04
      },
      {
-      "case": "5 deg, base 5 to 200 mm",
+      "case": "10 deg, base 5 to 100 mm",
       "state": "not-in-range",
       "value_m": null
      },
@@ -1747,8 +1748,8 @@
     "leastRbPlusSPlusS2_m": -0.01199999999999999,
     "camAngle_rad": 2.0943951023931953,
     "baseRadiusMustExceed_m": 0.04199999999999999,
-    "negativeFrom_rad": 2.0943951023931953,
-    "negativeTo_rad": 2.3352505391684133,
+    "negativeFrom_rad": 2.094395102393195,
+    "negativeTo_rad": 2.3353065183310004,
     "faceRight_m": 0.012,
     "faceLeft_m": 0.018
    },

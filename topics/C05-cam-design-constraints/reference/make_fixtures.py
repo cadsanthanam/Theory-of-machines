@@ -210,7 +210,7 @@ def build(LINES):
     th, _, v = tf.scan_A("flat", -1.0)
     s1max, s1min = tf.scan_A("s1", 1.0)[2], tf.scan_A("s1", -1.0)[2]
     lim = -(v - 30 * MM)
-    neg = [i / 100 for i in range(36000) if tf.A(i / 100 * DEG)["flat"] < 0]
+    neg = tf.negative()
     add(14, inp(BRIEF, 30, 0, follower="flat-face"),
         {"faceRight_m": s1max, "faceLeft_m": -s1min, "faceWidthAtLeast_m": s1max - s1min, "leastRbPlusSPlusS2_m": v,
          "camAngle_rad": th, "baseRadiusMustExceed_m": lim, "negativeFrom_rad": neg[0] * DEG,
@@ -254,7 +254,7 @@ def build(LINES):
     add(18, inp(m3, 28, 9, limit_rad=LIMIT),
         {"rise_rad": p3["rise"][0], "riseCamAngle_rad": p3["rise"][1], "return_rad": p3["return"][0],
          "leastBaseRadius_m": need3, "leastWholeMillimetre": math.ceil(need3 / MM - 1e-9),
-         "returnAtThatBase_rad": ref.phi_ret(Tr(m3, need3, 9 * MM)), "leastPitchCurveRadius_m": r,
+         "returnAtThatBase_rad": ref.phi_ret(Tr(m3, math.ceil(need3 / MM - 1e-9) * MM, 9 * MM)), "leastPitchCurveRadius_m": r,
          "camAngle_rad": th, "verdict": "follows"}, [(100, 105)], tol=SEARCH)
 
     m5 = chapter_like(30)
@@ -273,15 +273,13 @@ def build(LINES):
          "noseQuadraticBase_m": rn - 30 * MM, "leastBaseNoUndercut_m": cut, "leastBaseForLimit_m": lim5,
          "leastWholeMillimetre": math.ceil(max(cut, lim5) / MM - 1e-9), "sweep": sweep}, [(106, 116)], tol=SEARCH)
 
-    pts = t5.polygon()
-    offs = []
-    for dg in (179.7, 180.3, 181.0, 182.0, 185.0):
-        offs.append({"camAngle_rad": dg * DEG, "heldAbove_m": t5.drop(pts, dg * DEG) - (t5.d + m5.at(dg * DEG)[0])})
+    cut5 = t5.corner()
+    offs = [{"camAngle_rad": dg * DEG, "below_m": t5.below(cut5, dg * DEG)} for dg in (179.7, 180.3, 181.0, 182.0, 185.0)]
+    big = max(t5.below(cut5, cut5[0] + (cut5[1] - cut5[0]) * k / 4000) for k in range(4001))
     tb = Tr(m5, cut, Rr)
-    ptb = tb.polygon()
-    wb = max(abs(tb.drop(ptb, (i * 7.3 + 1.1) * DEG) - (tb.d + m5.at((i * 7.3 + 1.1) * DEG)[0])) for i in range(49))
-    add(20, inp(m5, 30, 10), {"atBase30": offs, "largestAtLeastBase_m": wb}, [(117, 118)],
-        tol={"rtol": 1e-6, "atolDropTest_m": 1e-9}, note="drop test on a polygon of the finished cam")
+    add(20, inp(m5, 30, 10), {"atBase30": offs, "largestBelow_m": big,
+                             "belowAtLeastBase_m": tb.below(tb.corner(), 181.0 * DEG)}, [(117, 118)],
+        tol={"rtol": 1e-6, "atolDropTest_m": 1e-9}, note="drop test on the cam as cut, the loop removed at its corner")
 
     m6 = Program(25 * MM, 100, 40, 50, 170, "CYC", "CYC")
     t6 = tr(m6, 28, 9)
@@ -401,7 +399,7 @@ def build(LINES):
             ("30 deg, base 5 to 200 mm", lambda Rb: LIMIT - ref.phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
             ("12 deg, base 5 to 200 mm", lambda Rb: 12 * DEG - ref.phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
             ("30 deg, base 40 to 200 mm", lambda Rb: LIMIT - ref.phi_all(Tr(BRIEF, Rb, 10 * MM)), 40, 200),
-            ("5 deg, base 5 to 200 mm", lambda Rb: 5 * DEG - ref.phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 200),
+            ("10 deg, base 5 to 100 mm", lambda Rb: 10 * DEG - ref.phi_all(Tr(BRIEF, Rb, 10 * MM)), 5, 100),
             ("chapter cam, no undercutting", lambda Rb: Tr(CHAPTER, Rb, 10 * MM).min_sigma_A()[1], 5, 200)):
         st, x, cr, n = ref.grid_search(F, lo * MM, hi * MM, MM)
         rows.append({"case": name, "state": st, "value_m": x})
@@ -428,7 +426,7 @@ def build(LINES):
     t39 = tr(m39, 30, 0)
     th, _, v = t39.scan_A("flat", -1.0)
     end, start = t39.A(90 * DEG, -1), t39.A(120 * DEG, 1)
-    neg = [i / 100 for i in range(36000) if t39.A(i / 100 * DEG)["flat"] < 0]
+    neg = t39.negative()
     add(39, inp(m39, 30, 0, follower="flat-face"),
         {"sPlusS2AtRiseEnd_m": end["s"] + end["s2"], "sPlusS2AtReturnStart_m": start["s"] + start["s2"],
          "leastRbPlusSPlusS2_m": v, "camAngle_rad": th, "baseRadiusMustExceed_m": -(v - 30 * MM),

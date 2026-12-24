@@ -223,8 +223,11 @@ export type Verdict = 'follows' | 'sharp-point' | 'turns-back';
 /** Lengths within this are equal: 1e-9 of the natural length of the case (SSOT 2.9). */
 const tolerance = (cam: Cam) => 1e-9 * ((cam.input.follower === 'flat-face' ? cam.input.baseRadius : cam.primeRadius) + cam.input.program.lift);
 
+/** The least travel rate over the turn and where it is: the part of the verdict that a search over many cams needs. */
+export const leastTravelRate = (cam: Cam): { readonly value: number; readonly angle: number } => smallest(cam, (p) => p.travelRate, travelSlope(cam), tolerance(cam) * 1e-3)!;
+
 export function profileVerdict(cam: Cam): TurnBack {
-  const tol = tolerance(cam), least = smallest(cam, (p) => p.travelRate, travelSlope(cam), tol * 1e-3)!;
+  const tol = tolerance(cam), least = leastTravelRate(cam);
   const intervals: [number, number][] = [];
   for (const piece of piecesOf(cam)) {
     const [a, b] = piece, back = (t: number) => cam.at(t, sideAt(t, b)).travelRate < -tol;
@@ -270,6 +273,9 @@ function peakOn(cam: Cam, segment: Segment): PressurePeak {
   return { stroke: segment.kind as 'rise' | 'return', size: Math.abs(value), camAngle: angle, signed: value, side: value > 0 ? 'left' : value < 0 ? 'right' : 'none' };
 }
 
+/** The largest pressure angle of each stroke. Knife edge and roller. */
+export const pressurePeaks = (cam: Cam): PressurePeak[] => cam.motion.segments.filter((s) => s.law).map((s) => peakOn(cam, s));
+
 export interface FlatFace {
   /** The furthest right and left the touching point goes, measured from the follower's line (plus to the right). */
   readonly furthestRight: { readonly offset: number; readonly angle: number };
@@ -293,7 +299,7 @@ function flatFaceOf(cam: Cam): FlatFace {
 }
 
 export interface LeastRadius { readonly radius: number; readonly camAngle: number; readonly camRadiusThere: number }
-function leastPitchCurveRadius(cam: Cam): LeastRadius {
+export function leastPitchCurveRadius(cam: Cam): LeastRadius {
   const slope = (p: CamPoint) => { const g = derivatives(cam, p); return g.sizeSlope * (1 - p.pressureAngleRate) + g.size * g.rateSlope; };
   const least = smallest(cam, (p) => p.pitchCurveRadius, slope, tolerance(cam) * 1e-3)!;
   return { radius: least.value, camAngle: least.angle, camRadiusThere: least.value - (cam.input.rollerRadius ?? 0) };
@@ -362,7 +368,7 @@ export function solve(input: CamInput): Outcome<CamData> {
       ...(flat
         ? { flatFace: flatFaceOf(cam) }
         : {
-            pressurePeaks: cam.motion.segments.filter((s) => s.law).map((s) => peakOn(cam, s)),
+            pressurePeaks: pressurePeaks(cam),
             dwellPressureAngles: { low: pressureAngle(d, e, 0, 0) + 0, high: pressureAngle(d, e, cam.input.program.lift, 0) + 0 },
           }),
       profileVerdict: verdict,
