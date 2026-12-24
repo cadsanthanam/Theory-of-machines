@@ -1138,3 +1138,228 @@ if __name__ == "__main__":
     d12()
     starters()
     summary()
+
+
+# =============================================================================
+# Additions for plan draft 1.1 (24 December 2026). Everything above is unchanged,
+# so the earlier output lines keep their numbers; these sections only append.
+# =============================================================================
+def addendum():
+    seen = set(WORST)
+    print()
+    header("ADDITIONS FOR PLAN DRAFT 1.1 (24 December 2026)")
+    preset7 = [(0.20, 0.150, 0.0), (0.15, 0.120, 90.0), (0.10, 0.180, 210.0)]
+    w12 = 1200 * RPM
+    U = d07_unbalance(preset7)
+    mc = abs(U) / 0.160
+    print("D07: preset, balance mass at 160 mm placed on a step of the handle, 1200 rev/min")
+    for ang in (210.0, 212.0, 215.0):
+        left = abs(U + pz(mc * 0.160, ang)) * w12 ** 2
+        smp = max(math.hypot(*f) for f in d07_force_samples(preset7 + [(mc, 0.160, ang)], w12))
+        agree("A D07 residual at a handle step", "phasor, samples", left, smp, abs(U) * w12 ** 2)
+        line(f"balance mass at {sig(ang)} deg: force left N", sig(left, 3))
+    heavy = deg_of(U)
+    turn = (270.0 - heavy) % 360 - 360
+    pot = lambda p: math.sin(heavy * DEG + p)          # height of the heavy side after turning by p
+    best, _ = golden_max(lambda p: -pot(p), (turn - 60) * DEG, (turn + 60) * DEG)
+    agree("A D07 knife-edge rest angle", "closed, golden", turn * DEG, best, TAU)
+    line("knife edges: the disc turns to rest (+ counter-clockwise) deg", sig(turn, 4))
+
+    print()
+    print("D08: preset bearing loads with the balance masses on handle steps, 900 rev/min")
+    preset8 = [(1.2, 0.100, 0.0, 0.200), (1.0, 0.120, 120.0, 0.400), (0.8, 0.150, 250.0, 0.600)]
+    w9 = 900 * RPM
+    UL, UM = d08_corrections(preset8, 0.100, 0.700, 0.100)
+    for aL, aM in ((210.0, 45.0), (205.0, 45.0), (208.0, 44.0)):
+        ms = preset8 + [(abs(UL) / 0.125, 0.125, aL, 0.100), (abs(UM) / 0.125, 0.125, aM, 0.700)]
+        ca = d08_bearings_closed(ms, 0.0, 0.800, w9)
+        sa = d08_bearings(ms, 0.0, 0.800, w9)
+        for x, y in zip(ca, sa):
+            agree("A D08 bearing loads on handle steps", "closed, samples", x, y, 489.7)
+        line(f"L at {sig(aL)} deg, M at {sig(aM)} deg: loads N", f"{sig(ca[0], 3)}, {sig(ca[1], 3)}")
+    a1 = d08_corrections(preset8, 0.400, 0.401, 0.400)
+    a2 = d08_corrections(preset8, 0.400, 0.401, 0.0)
+    for x, y in zip(a1, a2):
+        agree("A D08 corrections for planes 1 mm apart", "phasor, phasor", abs(x), abs(y), abs(x))
+    line("planes at 400 and 401 mm: masses at 125 mm kg", f"{sig(abs(a1[0]) / 0.125, 3)}, {sig(abs(a1[1]) / 0.125, 3)}")
+
+    print()
+    print("D09: what the exact force keeps that the short form leaves out (preset rig)")
+    r, l, m, w = 0.040, 0.140, 0.8, 100.0
+    P = m * r * w * w
+
+    def exact(th, rr=r, ll=l, mm=m, ww=w):
+        return -mm * piston_acc_closed(rr, ll, th, ww)
+
+    def peak(f):
+        n = 7200
+        i0 = max(range(n), key=lambda i: f(TAU * i / n))
+        th, v = golden_max(f, TAU * (i0 - 1) / n, TAU * (i0 + 1) / n)
+        agree("A D09 largest values", "golden, grid", v, max(f(TAU * i / 72000) for i in range(72000)), v)
+        return th, v
+    for c in (0.5, 1.0):
+        _, along = peak(lambda t: abs(exact(t) - c * P * math.cos(t)))
+        _, anyd = peak(lambda t: math.hypot(exact(t) - c * P * math.cos(t), c * P * math.sin(t)))
+        line(f"c = {sig(c)}: largest along the stroke / any direction, all parts N", f"{sig(along, 3)} / {sig(anyd, 3)}")
+    r1, l1, m1, w1 = 0.060, 0.240, 2.4, 600 * RPM
+    P1 = m1 * r1 * w1 * w1
+    th, v = peak(lambda t: math.hypot(exact(t, r1, l1, m1, w1) - (2 / 3) * P1 * math.cos(t),
+                                      (2 / 3) * P1 * math.sin(t)))
+    line("W1, c = 2/3: largest residual in any direction, all parts N; at deg", f"{sig(v, 4)}; {sig(math.degrees(th) % 360, 3)}")
+    for name, cranks in (("three cylinders", [0, 120, 240]), ("six cylinders", [0, 240, 120, 120, 240, 0]),
+                         ("eight cylinders, cranks at multiples of 90 deg", [0, 180, 90, 270, 270, 90, 180, 0])):
+        total = lambda t: sum(exact(t + a * DEG) for a in cranks)
+        _, v = peak(lambda t: abs(total(t)))
+        short = max(abs(sum(P * math.cos(t + a * DEG) + P / 3.5 * math.cos(2 * (t + a * DEG)) for a in cranks))
+                    for t in (TAU * i / 7200 for i in range(7200)))
+        line(f"{name}: largest force, exact / short form N", f"{sig(v, 3)} / {sig(short, 3) if short > 1e-9 * P else '0'}")
+    for n in (1.25, 3.5):
+        S = P / n
+        _, v = peak(lambda t: abs(exact(t, r, n * r) - P * math.cos(t) - S * math.cos(2 * t)))
+        line(f"n = {sig(n)}: largest short-form error, % of P", sig(100 * v / P, 3))
+
+    print()
+    print("D10: preset linkage 30/60/70/80 mm")
+    a, b, c, g = geo = (0.030, 0.060, 0.070, 0.080)
+
+    def sin_mu(t):
+        A, B = fb_pose(*geo, t)
+        return abs(cross2((B[0] - A[0], B[1] - A[1]), (B[0] - g, B[1]))) / (b * c)
+    n = 7200
+    low = min(sin_mu(TAU * i / n) for i in range(n))
+    cosmu = (b * b + c * c - (g - a) ** 2) / (2 * b * c)
+    agree("A D10 least sine of the coupler-rocker angle", "closed, grid", math.sqrt(1 - cosmu * cosmu), low, 1.0)
+    line("least |sin| of the coupler-rocker angle over a turn", sig(low, 3))
+    th4 = []
+    for i in range(36000):
+        A, B = fb_pose(*geo, TAU * i / 36000)
+        th4.append(math.atan2(B[1], B[0] - g))
+    t4 = lambda d: math.pi - math.acos((c * c + g * g - d * d) / (2 * c * g))
+    swing = t4(b - a) - t4(b + a)
+    agree("A D10 rocker swing", "closed, grid", swing, max(th4) - min(th4), swing)
+    line("rocker swing deg; work of a 1.5 N m constant couple per swing J", f"{sig(swing / DEG, 4)}; {sig(1.5 * swing, 3)}")
+    prop = (0.0, 0.20, 6.0e-5, 0.24, 9.8e-5)
+    mean0 = mean4 = 0.0
+    for i in range(3600):
+        K = fb_kin_closed(*geo, TAU * i / 3600, 100.0)
+        mean0 += d10_solve(geo, K, prop, False, 0.0)["T2"] / 3600
+        mean4 += d10_solve(geo, K, prop, False, -1.5)["T2"] / 3600
+    agree("A D10 mean torque with and without the constant couple", "samples, samples", mean0, mean4, 1.0)
+    line("mean driving torque over a turn with the 1.5 N m couple N m", "0 (to rounding)" if abs(mean4) < 1e-12 else sig(mean4))
+
+    print()
+    print("D11: Porter preset with 20 N of friction, at r = 175 mm")
+    h = math.sqrt(0.250 ** 2 - 0.175 ** 2)
+    out = []
+    for F in (20.0, -20.0):
+        ww = math.sqrt(porter_w2(1.5, 12.0, h, F))
+        agree("A D11 friction speeds at 175 mm", "closed, vwork", ww,
+              math.sqrt(porter_w2_vwork(1.5, 12.0, 0.250, 0.175, F)), ww)
+        out.append(ww)
+    line("sleeve starts to rise / to fall at rev/min; band", f"{sig(rpm(out[0]), 4)} / {sig(rpm(out[1]), 4)}; {sig(rpm(out[0] - out[1]), 3)}")
+    x = 20.0 / ((1.5 + 12.0) * G0)
+    share = 2 * (math.sqrt(1 + x) - math.sqrt(1 - x)) / (math.sqrt(1 + x) + math.sqrt(1 - x))
+    agree("A D11 dead band share at any radius", "closed, samples", share, (out[0] - out[1]) / (0.5 * (out[0] + out[1])), share)
+    line("band / mean speed, the same at every radius", sig(share, 3))
+    am, bm = 0.120, 0.080
+    for r in (0.100, 0.140):
+        w_h = math.sqrt(hartnell_w2(2.0, 5.0, am, bm, r, 1284.0 + 20000 * (bm / am) * (r - 0.100)))
+        agree("A D11 speeds with a 1284 N preload", "closed, vwork", w_h,
+              math.sqrt(hartnell_w2_vwork(2.0, 5.0, am, bm, 0.120, 0.100, 20000, 1284.0, r)), w_h)
+        line(f"preload 1284 N exactly, r = {sig(r * 1000)} mm: rev/min", f"{rpm(w_h):.3f}")
+    for r in (0.100, 0.140):
+        S = 1000.0 + 20000 * (bm / am) * (r - 0.100)
+        plain = hartnell_w2(2.0, 5.0, am, bm, r, S)
+        phi = math.asin((r - 0.120) / am)
+        with_w = plain - G0 * math.tan(phi) / r
+        # virtual work with the balls' height a cos(phi) included
+        dp = 1e-6
+        V = lambda p: (5.0 * G0 + 1000.0) * bm * (math.sin(p) - math.sin(math.asin(-0.020 / am))) \
+            + 0.5 * 20000 * (bm * (math.sin(p) - math.sin(math.asin(-0.020 / am)))) ** 2 \
+            + 2 * 2.0 * G0 * am * math.cos(p)
+        dVdr = (V(phi + dp) - V(phi - dp)) / (2 * dp) / (am * math.cos(phi))
+        agree("A D11 Hartnell speed with ball weight", "closed, vwork", with_w, dVdr / (2 * 2.0 * r), with_w)
+        line(f"ball weight included, preload 1000 N, r = {sig(r * 1000)} mm: speed change %",
+             f"{100 * (math.sqrt(with_w / plain) - 1):+.2f}")
+    S1d = 2 * 0.100 * (1.8 * 0.090 * (300 * RPM) ** 2) / 0.060 - 4.0 * G0
+    S2d = 2 * 0.100 * (1.8 * 0.120 * (260 * RPM) ** 2) / 0.060 - 4.0 * G0
+    lift = 0.6 * 0.030
+    kd = (S2d - S1d) / lift
+    line("design 300 at 90 mm and 260 at 120 mm: stiffness N/m", sig(kd, 3))
+    iso = 20000 * (bm / am) * 0.100 - 5.0 * G0
+    line("  for comparison, isochronous preload of the preset N", sig(iso, 6))
+
+    print()
+    print("D12: the wheel let go from rest with its axle level (heavy symmetric top)")
+    md, R, d = 1.2, 0.060, 0.100
+    Is, It = 0.5 * md * R * R, 0.25 * md * R * R + md * d * d
+    mgd = md * G0 * d
+    for nrev in (1500.0, 3000.0, 6000.0):
+        H = Is * nrev * RPM
+        k = H * H / (2 * It * mgd)
+        dip = math.asin((-k + math.sqrt(k * k + 4)) / 2)
+
+        def f(s):
+            th, dth, _ = s
+            phid = -H * math.cos(th) / (It * math.sin(th) ** 2)
+            return (dth, math.sin(th) * math.cos(th) * phid ** 2 - H / It * phid * math.sin(th)
+                    + mgd / It * math.sin(th), phid)
+        s, t, dt, deepest = (math.pi / 2, 0.0, 0.0), 0.0, TAU * It / H / 4000, math.pi / 2
+        while True:
+            k1 = f(s)
+            k2 = f(tuple(s[i] + 0.5 * dt * k1[i] for i in range(3)))
+            k3 = f(tuple(s[i] + 0.5 * dt * k2[i] for i in range(3)))
+            k4 = f(tuple(s[i] + dt * k3[i] for i in range(3)))
+            new = tuple(s[i] + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) for i in range(3))
+            deepest = max(deepest, new[0])
+            if s[1] > 0 >= new[1]:
+                frac = s[1] / (s[1] - new[1])
+                half = t + frac * dt
+                phi_half = s[2] + frac * (new[2] - s[2])
+                break
+            s, t = new, t + dt
+        agree("A D12 dip of the released wheel", "closed, rk4", dip, deepest - math.pi / 2, dip)
+        steady = mgd / H
+        below = 100 * (1 - (phi_half / half) / steady)
+        line(f"{sig(nrev)} rev/min: largest dip deg; mean precession over a whole nod, below steady %", f"{sig(dip / DEG, 3)}; {sig(below, 2)}")
+    v, Rt = 12.0, 240.0
+    Fc = 1800 * v * v / Rt
+    agree("A D12 turn force on the ship rotor", "closed, closed", Fc, 1800 * (v / Rt) ** 2 * Rt, Fc)
+    line("W1: horizontal force to carry the rotor round the turn N; per bearing", f"{sig(Fc, 4)}; {sig(Fc / 2, 3)}")
+    pair = 0.05625 * 1500 * RPM * 30 * RPM / 0.3
+    line("P2: net force of the rotor on its front bearing, upward N", sig(pair - 5 * G0 / 2, 3))
+
+    print()
+    header("LARGEST DISAGREEMENT FOR THE ADDED QUANTITIES")
+    new = sorted(q for q in WORST if q not in seen)
+    for q in new:
+        d, routes = WORST[q]
+        print(f"  {q:<58s} {routes:<16s} {d:.1e}")
+    print()
+    print(f"  {len(new)} added quantities compared; largest {max(WORST[q][0] for q in new):.1e}")
+
+
+if __name__ == "__main__":
+    addendum()
+
+
+def addendum_12():
+    q = "B D07 share of the shake left at 212 deg"
+    print()
+    header("ADDITION FOR PLAN DRAFT 1.2 (24 December 2026)")
+    preset7 = [(0.20, 0.150, 0.0), (0.15, 0.120, 90.0), (0.10, 0.180, 210.0)]
+    w12 = 1200 * RPM
+    U = d07_unbalance(preset7)
+    mc = abs(U) / 0.160
+    before = abs(U) * w12 ** 2
+    left = abs(U + pz(mc * 0.160, 212.0)) * w12 ** 2
+    smp = max(math.hypot(*f) for f in d07_force_samples(preset7 + [(mc, 0.160, 212.0)], w12))
+    agree(q, "phasor, samples", 100 * left / before, 100 * smp / before, 100 * left / before)
+    print("D07: preset, balance mass at 212 deg, 1200 rev/min")
+    line("force left, share of the force with no balance mass %", sig(100 * left / before, 3))
+    d, routes = WORST[q]
+    print(f"  {q:<58s} {routes:<16s} {d:.1e}")
+
+
+if __name__ == "__main__":
+    addendum_12()

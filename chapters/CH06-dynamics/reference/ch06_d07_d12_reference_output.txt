@@ -520,3 +520,80 @@ LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale named in the co
   D12 precession rate of the wheel                           closed, rotate   0.0e+00
 
   34 quantities compared; largest overall 1.2e-08
+
+
+==============================================================================
+ADDITIONS FOR PLAN DRAFT 1.1 (24 December 2026)
+==============================================================================
+D07: preset, balance mass at 160 mm placed on a step of the handle, 1200 rev/min
+  balance mass at 210 deg: force left N                9.29
+  balance mass at 212 deg: force left N                0.0714
+  balance mass at 215 deg: force left N                14.1
+  knife edges: the disc turns to rest (+ counter-clockwise) deg -122
+
+D08: preset bearing loads with the balance masses on handle steps, 900 rev/min
+  L at 210 deg, M at 45 deg: loads N                   20.5, 9.04
+  L at 205 deg, M at 45 deg: loads N                   27.8, 15.7
+  L at 208 deg, M at 44 deg: loads N                   2.33, 3.4
+  planes at 400 and 401 mm: masses at 125 mm kg        315, 315
+
+D09: what the exact force keeps that the short form leaves out (preset rig)
+  c = 0.5: largest along the stroke / any direction, all parts N 251 / 251
+  c = 1: largest along the stroke / any direction, all parts N 95.4 / 334
+  W1, c = 2/3: largest residual in any direction, all parts N; at deg 410.9; 97.4
+  three cylinders: largest force, exact / short form N 0.143 / 0
+  six cylinders: largest force, exact / short form N   0.286 / 0
+  eight cylinders, cranks at multiples of 90 deg: largest force, exact / short form N 15.9 / 0
+  n = 1.25: largest short-form error, % of P           53.3
+  n = 3.5: largest short-form error, % of P            1.24
+
+D10: preset linkage 30/60/70/80 mm
+  least |sin| of the coupler-rocker angle over a turn  0.7
+  rocker swing deg; work of a 1.5 N m constant couple per swing J 51.61; 1.35
+  mean driving torque over a turn with the 1.5 N m couple N m 0 (to rounding)
+
+D11: Porter preset with 20 N of friction, at r = 175 mm
+  sleeve starts to rise / to fall at rev/min; band     227.8 / 195.6; 32.2
+  band / mean speed, the same at every radius          0.152
+  preload 1284 N exactly, r = 100 mm: rev/min          450.107
+  preload 1284 N exactly, r = 140 mm: rev/min          450.122
+  ball weight included, preload 1000 N, r = 100 mm: speed change % +0.47
+  ball weight included, preload 1000 N, r = 140 mm: speed change % -0.31
+  design 300 at 90 mm and 260 at 120 mm: stiffness N/m 43.9
+    for comparison, isochronous preload of the preset N 1284.3
+
+D12: the wheel let go from rest with its axle level (heavy symmetric top)
+  1500 rev/min: largest dip deg; mean precession over a whole nod, below steady % 14.5; 3.2
+  3000 rev/min: largest dip deg; mean precession over a whole nod, below steady % 3.82; 0.22
+  6000 rev/min: largest dip deg; mean precession over a whole nod, below steady % 0.957; 0.014
+  W1: horizontal force to carry the rotor round the turn N; per bearing 1080; 540
+  P2: net force of the rotor on its front bearing, upward N 68
+
+
+==============================================================================
+LARGEST DISAGREEMENT FOR THE ADDED QUANTITIES
+==============================================================================
+  A D07 knife-edge rest angle                                closed, golden   1.7e-09
+  A D07 residual at a handle step                            phasor, samples  2.0e-15
+  A D08 bearing loads on handle steps                        closed, samples  1.9e-15
+  A D08 corrections for planes 1 mm apart                    phasor, phasor   1.8e-16
+  A D09 largest values                                       golden, grid     1.8e-10
+  A D10 least sine of the coupler-rocker angle               closed, grid     1.1e-16
+  A D10 mean torque with and without the constant couple     samples, samples 8.7e-16
+  A D10 rocker swing                                         closed, grid     1.3e-11
+  A D11 Hartnell speed with ball weight                      closed, vwork    1.9e-11
+  A D11 dead band share at any radius                        closed, samples  0.0e+00
+  A D11 friction speeds at 175 mm                            closed, vwork    2.1e-11
+  A D11 speeds with a 1284 N preload                         closed, vwork    2.4e-10
+  A D12 dip of the released wheel                            closed, rk4      1.1e-07
+  A D12 turn force on the ship rotor                         closed, closed   2.1e-16
+
+  14 added quantities compared; largest 1.1e-07
+
+
+==============================================================================
+ADDITION FOR PLAN DRAFT 1.2 (24 December 2026)
+==============================================================================
+D07: preset, balance mass at 212 deg, 1200 rev/min
+  force left, share of the force with no balance mass % 0.0266
+  B D07 share of the shake left at 212 deg                   phasor, samples  5.3e-12
