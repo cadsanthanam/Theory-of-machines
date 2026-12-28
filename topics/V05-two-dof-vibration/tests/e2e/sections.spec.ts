@@ -41,7 +41,7 @@ test('V05 Solved problems: steps one at a time, then a practice problem with a h
   if (mode !== 'preview') return;
   await open(page, 'solve');
   const worked = page.getByTestId('gear-V05-P001'), practice = page.getByTestId('gear-V05-P006');
-  for (let i = 0; i < 6; i++) { await worked.getByTestId('gear-step').click(); await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(i + 1); }
+  for (let i = 0; i < 7; i++) { await worked.getByTestId('gear-step').click(); await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(i + 1); }
   await expect(worked.getByTestId('gear-step')).toHaveText('All steps shown');
   await worked.getByTestId('gear-answers').click();
   await expect(worked.getByTestId('gear-answer-list')).toContainText('40.0 rad/s');
