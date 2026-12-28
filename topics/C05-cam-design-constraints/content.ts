@@ -1,16 +1,17 @@
 // C05 written problems: five worked examples, five practice problems and eight questions, two for each objective.
 // The wording is that of draft/content.md. Every number a learner reads or is marked against is computed here from the models (through view.ts
-// where the cam is one of this topic's) from the given sizes. tests/content.test.ts compares each one with draft/fixtures.json, which the
-// reference scripts write without the models.
+// where the cam is one of this topic's) from the given sizes. Working lines that only combine figures already shown (a tip radius, s + s″,
+// the dwell left over) are arithmetic here. tests/content.test.ts compares the answers and printed numbers with draft/fixtures.json, which
+// the reference scripts write without the models.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, DEG, num } from '../../src/shared/learning/authoring';
 import { solve as solveMotion } from '../C02-follower-motion-laws/model';
 import type { LawKey } from '../C02-follower-motion-laws/model';
 import { pressureAngle } from '../C03-translating-cam-profiles/model';
 import type { SwingCamInput } from '../C04-oscillating-roller-cam/model';
-import { noseRadius, pointedNoseReach, solve } from './model';
+import { camRadius, equalStrokesOffset, noseRadius, pointedBaseRadius, pointedNoseReach, solve } from './model';
 import type { DesignData } from './model';
-import { bottomDeg, camOf, fig, findLeast, lawValues, mm, peaksOf, plain, pointAt, pointedReturnDeg, solutionOf, CHAPTER, START } from './view';
+import { bottomDeg, camOf, fig, findLeast, inputOf, lawValues, meetsLimit, mm, peaksOf, plain, pointAt, pointedReturnDeg, solutionOf, CHAPTER, START } from './view';
 import type { Settings } from './view';
 
 /** A problem with its hints in order. The shared cards show `hint`, which holds them all; a screen may show them one at a time. */
@@ -95,6 +96,7 @@ export const strokeCosts = { bottom: costsOf(brief, 'stroke-angle').bottomDwell!
 export const rollerCosts = { camLeft: mm(costsOf(brief, 'roller-radius').camRadiusThere!) };
 export const baseSizeChange = least.base - brief.baseMm;
 export const lawReturns = (['polynomial-345', 'cycloidal', 'uniform-acceleration'] as const).map((law) => peaksOf({ ...brief, returnLaw: law }).fall);
+const equal = equalStrokesOffset(inputOf(brief))!;
 const angleAt = (t: number) => pointAt(brief, t).pressureAngle / DEG;
 
 // Worked example 2: undercutting and a flat face.
@@ -107,12 +109,12 @@ const tip = motion(brief, 180), tipR = mm(camOf(brief).primeRadius) + brief.lift
 
 // Worked example 3: the sharp return.
 export const B5 = leastBase(sharp), S5 = shape(sharp), P5 = peaksOf(sharp);
-const sharpTip = motion(sharp, 180), sharpR = mm(pointedNoseReach(sharp.rollerMm / 1000, sharpTip.slope2 / 1000)), sharpPrime = sharpR - sharp.liftMm;
+const sharpTip = motion(sharp, 180), sharpR = mm(pointedNoseReach(sharp.rollerMm / 1000, sharpTip.slope2 / 1000)), sharpBase = mm(pointedBaseRadius(sharp.rollerMm / 1000, sharp.liftMm / 1000, sharpTip.slope2 / 1000));
 // Worked example 4: the swinging follower.
 export const sw = swing(), sw35 = swing({ baseMm: 35 }), sw35p = swing({ baseMm: 35, pivotMm: 90 }), sw75 = swing({ returnDeg: 75 }), sw80 = swing({ returnDeg: 80 });
 // Worked example 5: laws on one rise.
 export const L = { shm: lawValues(CHAPTER, 'simple-harmonic')!, par: lawValues(CHAPTER, 'uniform-acceleration')!, cyc: lawValues(CHAPTER, 'cycloidal')!, p345: lawValues(CHAPTER, 'polynomial-345')! };
-const midStep = Math.abs(camOf({ ...CHAPTER, riseLaw: 'uniform-acceleration' }).at((CHAPTER.riseDeg / 2) * DEG, 'after').slope2 - camOf({ ...CHAPTER, riseLaw: 'uniform-acceleration' }).at((CHAPTER.riseDeg / 2) * DEG, 'before').slope2) * ((CHAPTER.rpm * Math.PI) / 30) ** 2;
+const midStep = L.par.midStep;
 export const riseSeconds = strokeOf(CHAPTER.liftMm, CHAPTER.riseDeg, (CHAPTER.rpm * Math.PI) / 30, 'simple-harmonic').duration;
 
 // Practice problems.
@@ -134,10 +136,22 @@ export const solved: readonly DesignProblem[] = ([
       `Over one turn the angle is zero on the dwells, ${d1(angleAt(30))} at 30°, ${d1(angleAt(60))} at 60°, and on the quicker return ${d1(angleAt(210))} at 210° (the push leans to the right).`,
       `Largest: ${d1(P.rise)} at ${d1(P.riseAt)} on the rise and ${d1(P.fall)} at ${d1(P.fallAt)} on the return. The return is over ${LIMIT}°.`,
       `Base circle: ${list(baseRows.map((r) => String(r.base)))} mm give ${list(baseRows.map((r) => d1(r.fall)))} on the return. The least that gives ${fig(LIMIT, 1)}° is ${m2(least.base)}, so the cam is ${fig(baseSizeChange, 1)} mm larger in radius.`,
-      `Offset: the line ${m2(Math.abs(least.offset))} to the left gives ${fig(LIMIT, 1)}° on the return, and the rise goes from ${d1(P.rise)} to ${d1(offsetCosts.rise)}. To the right makes the return worse: ${d1(offsetCosts.rightAt5)} at 5 mm.`,
+      `Offset: the line ${m2(Math.abs(least.offset))} to the left gives ${fig(LIMIT, 1)}° on the return, and the rise goes from ${d1(P.rise)} to ${d1(offsetCosts.rise)}. With the line ${m2(Math.abs(mm(equal.offset)))} to the left both are ${d1(equal.pressureAngle / DEG)}. To the right makes the return worse: ${d1(offsetCosts.rightAt5)} at 5 mm.`,
       `Longer return: over ${f2(least.back)}° gives ${fig(LIMIT, 1)}°, and the bottom dwell shrinks to ${f2(strokeCosts.bottom)}°.`,
       `Another law on the return: every law with no step in acceleration is worse: 3-4-5 ${d1(lawReturns[0]!)}, cycloidal ${d1(lawReturns[1]!)}. Uniform acceleration gives ${d1(lawReturns[2]!)}. Uniform velocity is not available with a roller.`,
     ] }], slip: '', explanation: '' },
+  { id: 'C05-P003', kind: 'practice', prompt: 'Over the limit, and what base circle fixes it? Is the cam undercut?',
+    given: [`A cycloidal rise of ${P3.liftMm} mm over ${P3.riseDeg}°, dwell ${P3.topDeg}°, cycloidal return over ${P3.returnDeg}°, dwell ${bottomDeg(P3)}°`, `Base ${P3.baseMm} mm, roller ${P3.rollerMm} mm, in line; limit ${LIMIT}°`],
+    fields: [ang('rise', 'Largest on the rise', p3.rise), ang('riseat', 'Cam angle of the largest on the rise', p3.riseAt), ang('fall', 'Largest on the return', p3.fall), len('base', 'Least base circle', p3base.value!), whole('whole', 'In whole millimetres', p3whole),
+      len('tight', 'Tightest convex pitch radius', p3s.tight), ang('tightat', 'Cam angle of the tightest bend', p3s.tightAt), choice('cut', 'Undercut?', ['No', 'Yes'], p3s.verdict === 'turns-back' ? 1 : 0), len('left', 'Cam radius left there', p3s.camLeft)],
+    advice: {
+      rise: wrong('find the largest size over the whole rise.'), riseat: wrong('look again for where the size is largest on the rise.'), fall: wrong('find the largest size over the whole return.'), base: wrong('find the base circle at which the larger stroke reaches the limit.'),
+      whole: wrong('round the least base circle up.', [p3whole - 1, `${p3whole - 1} mm leaves the rise just over ${LIMIT}°; round up.`], [Number((p3base.value! + P3.rollerMm).toFixed(2)), 'that is the prime circle; take off the roller.'], [Math.ceil(p3base.value! + P3.rollerMm), 'that is the prime circle; take off the roller.']),
+      tight: wrong('find the smallest convex radius of the pitch curve.'), tightat: wrong('look again for where the pitch curve bends most tightly.'), cut: ['', 'the pitch radius stays larger than the roller.'], left: wrong('take the roller from the pitch radius.'),
+    },
+    hints: ['Check both strokes; the shorter one with the same lift is usually worse.', 'To find the base circle, use the Experiment: open More, change the cam to this one, then press Find the least.'],
+    methods: [{ name: 'Solution', steps: [`Rise ${d1(p3.rise)} at ${d1(p3.riseAt)} and return ${d1(p3.fall)}: the rise is over. Least base ${m2(p3base.value!)} (prime ${m2(p3base.value! + P3.rollerMm)}), so ${p3whole} mm; with ${p3whole} mm the return is ${d1(p3at.fall)}. Tightest convex pitch radius ${m2(p3s.tight)} at ${d1(p3s.tightAt)}, cam ${m2(p3s.camLeft)}: not undercut.`] }],
+    slip: '', explanation: 'The shorter stroke with the same lift is usually the worse one.' },
   { id: 'C05-P002', kind: 'worked', prompt: 'Undercut test and a flat face. The cam is used with a roller of radius 10 mm in line, then with a flat face. Find the tightest bend and what is left for the cam there, the return angle at which the cam comes to a point, the base circle a flat face needs and the least length of the face.',
     given: [`A cam with base ${brief.baseMm} mm, lift ${brief.liftMm} mm; rise ${brief.riseDeg}° simple harmonic, dwell ${brief.topDeg}°, return ${brief.returnDeg}° simple harmonic, dwell ${bottomDeg(brief)}°`],
     fields: [len('tight', 'Radius at the tip', S.tight), len('left', 'Cam radius there', S.camLeft), ang('pointed', 'Return at which the cam comes to a point', pointed), whole('must', 'Flat face: the base circle must exceed', flat.mustExceed), len('width', 'Flat face: least length of the face', flat.faceWidth)],
@@ -148,39 +162,23 @@ export const solved: readonly DesignProblem[] = ([
       `A larger roller on base ${brief.baseMm}: ${list(rollers.map((r) => String(r.rollerMm)))} mm leave ${list(rollers.map((r) => f2(r.camLeft)))} mm for the cam.`,
       `Flat face: s + s″ is least at the start of the return, ${brief.liftMm} − ${fig(-tip.slope2, 0)} = ${fig(brief.liftMm + tip.slope2, 0)} mm, so Rb + s + s″ = ${fig(flat.least, 0)} mm. The cam turns back from ${fig(flat.turnBack[0]![0], 0)}° to ${fig(flat.turnBack[0]![1], 0)}°; the base must exceed ${fig(flat.mustExceed, 0)} mm. The touching point goes ${m2(flat.faceRight)} right and ${m2(flat.faceLeft)} left, so the face is at least ${m2(flat.faceWidth)}.`,
     ] }], slip: '', explanation: '' },
-  { id: 'C05-P003', kind: 'practice', prompt: 'Over the limit, and what base circle fixes it? Is the cam undercut?',
-    given: [`A cycloidal rise of ${P3.liftMm} mm over ${P3.riseDeg}°, dwell ${P3.topDeg}°, cycloidal return over ${P3.returnDeg}°, dwell ${bottomDeg(P3)}°`, `Base ${P3.baseMm} mm, roller ${P3.rollerMm} mm, in line; limit ${LIMIT}°`],
-    fields: [ang('rise', 'Largest on the rise', p3.rise), ang('riseat', 'Cam angle of the largest on the rise', p3.riseAt), ang('fall', 'Largest on the return', p3.fall), len('base', 'Least base circle', p3base.value!), whole('whole', 'In whole millimetres', p3whole),
-      len('tight', 'Tightest convex pitch radius', p3s.tight), ang('tightat', 'Cam angle of the tightest bend', p3s.tightAt), choice('cut', 'Undercut?', ['No', 'Yes'], p3s.verdict === 'turns-back' ? 1 : 0), len('left', 'Cam radius left there', p3s.camLeft)],
+  { id: 'C05-P010', kind: 'practice', prompt: 'Will a flat face follow this cam? Does the cam turn back on itself? What base circle does the face need, and how long must it be?',
+    given: [`A flat-faced follower on a ${P10.baseMm} mm base circle: lift ${P10.liftMm} mm, simple harmonic rise over ${P10.riseDeg}°, dwell ${P10.topDeg}°, simple harmonic return over ${P10.returnDeg}°, dwell ${bottomDeg(P10)}°`],
+    fields: [len('least', `Least Rb + s + s″ with base ${P10.baseMm} mm`, face.least), len('must', 'Base circle the face needs (it must exceed)', face.mustExceed), len('length', 'Least length of the face', face.faceWidth)],
     advice: {
-      rise: wrong('find the largest size over the whole rise.'), riseat: wrong('look again for where the size is largest on the rise.'), fall: wrong('find the largest size over the whole return.'), base: wrong('find the base circle at which the larger stroke reaches the limit.'),
-      whole: wrong('round the least base circle up.', [p3whole - 1, `${p3whole - 1} mm leaves the rise just over ${LIMIT}°; round up.`], [p3base.value! + P3.rollerMm, 'that is the prime circle; take off the roller.']),
-      tight: wrong('find the smallest convex radius of the pitch curve.'), tightat: wrong('look again for where the pitch curve bends most tightly.'), cut: ['', 'the pitch radius stays larger than the roller.'], left: wrong('take the roller from the pitch radius.'),
+      least: wrong('add the base circle to the lowest value of s + s″.'),
+      must: wrong('take the lowest s + s″ with its sign reversed.', [-backStart.slope2, 'that is s″ alone; add the lift already reached.'], [-(riseEnd.s + riseEnd.slope2), 'that is the end of the rise; the start of the return is lower.']),
+      length: wrong('add how far the touching point goes to each side.'),
     },
-    hints: ['Check both strokes; the shorter one with the same lift is usually worse.', 'The lab’s Find the least gives the base circle.'],
-    methods: [{ name: 'Solution', steps: [`Rise ${d1(p3.rise)} at ${d1(p3.riseAt)} and return ${d1(p3.fall)}: the rise is over. Least base ${m2(p3base.value!)} (prime ${m2(p3base.value! + P3.rollerMm)}), so ${p3whole} mm; with ${p3whole} mm the return is ${d1(p3at.fall)}. Tightest convex pitch radius ${m2(p3s.tight)} at ${d1(p3s.tightAt)}, cam ${m2(p3s.camLeft)}: not undercut.`] }],
-    slip: '', explanation: 'The shorter stroke with the same lift is usually the worse one.' },
-  { id: 'C05-P004', kind: 'practice', prompt: 'Compare simple harmonic, cycloidal and the 3-4-5 polynomial.',
-    given: [`Lift ${LAWS4.lift} mm in ${LAWS4.stroke}° of cam turn at ${LAWS4.omega} rad/s`],
-    fields: [value('t', 'Stroke time', 's', four[0]!.duration, 4),
-      value('v1', 'Simple harmonic: peak velocity', 'm/s', four[0]!.velocity, 3), value('a1', 'Simple harmonic: peak acceleration', 'm/s²', four[0]!.acceleration, 1), value('j1', 'Simple harmonic: peak jerk', 'm/s³', four[0]!.jerk, 0),
-      value('v2', 'Cycloidal: peak velocity', 'm/s', four[1]!.velocity, 3), value('a2', 'Cycloidal: peak acceleration', 'm/s²', four[1]!.acceleration, 1), value('j2', 'Cycloidal: peak jerk', 'm/s³', four[1]!.jerk, 0),
-      value('v3', '3-4-5 polynomial: peak velocity', 'm/s', four[2]!.velocity, 3), value('a3', '3-4-5 polynomial: peak acceleration', 'm/s²', four[2]!.acceleration, 1), value('j3', '3-4-5 polynomial: peak jerk', 'm/s³', four[2]!.jerk, 0),
-      choice('step', 'Which has a step in acceleration at the ends?', ['simple harmonic only', 'all three', 'cycloidal only'], 0)],
-    advice: {
-      t: wrong('stroke time is the angle in radians over the speed in rad/s.'), v1: wrong('simple harmonic: (π/2) h/T.'), a1: wrong('simple harmonic: (π²/2) h/T².'), j1: wrong('simple harmonic: (π³/2) h/T³.'),
-      v2: wrong('cycloidal: 2 h/T.'), a2: wrong('cycloidal: 2π h/T².'), j2: wrong('cycloidal: 4π² h/T³.'), v3: wrong('3-4-5: (15/8) h/T.'), a3: wrong('3-4-5: (10/√3) h/T².'), j3: wrong('3-4-5: 60 h/T³.'),
-      step: ['', 'look at each law’s acceleration where the stroke meets the dwell.', 'cycloidal starts and ends at zero acceleration.'],
-    },
-    hints: ['Stroke time T = β/ω, β in radians.', 'Peaks: simple harmonic (π/2, π²/2, π³/2) × h/T, h/T², h/T³; cycloidal (2, 2π, 4π²); 3-4-5 (15/8, 10/√3, 60).'],
-    methods: [{ name: 'Solution', steps: [`T = ${fig(four[0]!.duration, 4)} s. Simple harmonic ${v3(four[0]!.velocity)} m/s, ${a1(four[0]!.acceleration)} m/s², ${sig3(four[0]!.jerk)} m/s³, with a step of ${a1(four[0]!.acceleration)} m/s² at each end; cycloidal ${v3(four[1]!.velocity)}, ${a1(four[1]!.acceleration)}, ${sig3(four[1]!.jerk)}, no step; 3-4-5 ${v3(four[2]!.velocity)}, ${a1(four[2]!.acceleration)}, ${sig3(four[2]!.jerk)}, no step.`] }],
-    slip: '', explanation: 'A smoother law has no step and pays with higher peaks.' },
+    hints: ['A flat face needs Rb + s + s″ to stay positive; look where s is large and s″ most negative.', 's″ = −h π²/(2β²) at the start of the return; at the end of the rise the same formula uses the rise angle.'],
+    methods: [{ name: 'Solution', steps: [`At the end of the rise s + s″ = ${P10.liftMm} − ${fig(-riseEnd.slope2, 0)} = ${fig(riseEnd.s + riseEnd.slope2, 0)} mm; at the start of the return s + s″ = ${P10.liftMm} − ${fig(-backStart.slope2, 0)} = ${fig(backStart.s + backStart.slope2, 0)} mm, the lower of the two. Adding the base circle, the least Rb + s + s″ is ${P10.baseMm} − ${fig(-(backStart.s + backStart.slope2), 0)} = ${fig(face.least, 0)} mm (the same figure as at the end of the rise, by chance, but a different quantity). It is below zero, so the cam turns back from ${fig(face.turnBack[0]![0], 0)}° to ${d1(face.turnBack[0]![1])}. The base circle must exceed ${fig(face.mustExceed, 0)} mm. The touching point goes ${fig(face.faceRight, 0)} mm right and ${fig(face.faceLeft, 0)} mm left, so the face must be at least ${fig(face.faceWidth, 0)} mm long.`] }],
+    slip: '', explanation: 'A flat face has no pressure angle but it still has a limit.' },
   { id: 'C05-P005', kind: 'worked', prompt: `The least base circle for both rules. Is the cam on base ${sharp.baseMm} mm undercut? What is the least base circle that avoids undercutting, and the least that also meets the limit?`,
     given: [given(sharp, 'simple harmonic'), `Limit ${LIMIT}°`],
     fields: [len('tight', `Base ${sharp.baseMm}: radius at the tip`, S5.tight), ang('fall', `Base ${sharp.baseMm}: largest on the return`, P5.fall), len('nocut', 'Least base circle for no undercutting', B5.noUndercut), len('limit', `Least base circle for ${LIMIT}°`, B5.forLimit), whole('whole', 'Whole-millimetre base circle', B5.whole)],
     methods: [{ name: 'Solution', steps: [
       `On base ${sharp.baseMm}: the tightest convex pitch radius is ${m2(S5.tight)}, less than the ${sharp.rollerMm} mm roller, so it is undercut. The return also reaches ${d1(P5.fall)}.`,
-      `No undercutting by the tip formula: s″ = ${fig(sharpTip.slope2, 0)} mm at the tip. The pointed cam has ρ = Rr, so r² = Rr(r − s″): r² − ${sharp.rollerMm}r − ${fig(-sharp.rollerMm * sharpTip.slope2, 0)} = 0, r = ${m2(sharpR)}. The prime circle is ${f2(sharpR)} − ${sharp.liftMm} = ${m2(sharpPrime)}, the base ${m2(sharpPrime - sharp.rollerMm)}.`,
+      `No undercutting by the tip formula: s″ = ${fig(sharpTip.slope2, 0)} mm at the tip. The pointed cam has ρ = Rr, so r² = Rr(r − s″): r² − ${sharp.rollerMm}r − ${fig(-sharp.rollerMm * sharpTip.slope2, 0)} = 0, r = ${m2(sharpR)}. The prime circle is ${f2(sharpR)} − ${sharp.liftMm} = ${m2(sharpBase + sharp.rollerMm)}, the base ${m2(sharpBase)}.`,
       `The lab’s search agrees: ${m2(B5.noUndercut)}, a point at 180°. Base ${Math.floor(B5.noUndercut)} is still undercut; ${Math.ceil(B5.noUndercut)} is not.`,
       `The ${LIMIT}° limit needs a base of ${m2(B5.forLimit)}. The larger governs: ${B5.whole} mm whole.`,
       'Cost: a cam more than twice the radius. A longer return would be cheaper.',
@@ -230,17 +228,21 @@ export const solved: readonly DesignProblem[] = ([
       `Uniform acceleration: the smallest peak acceleration, ${a1(L.par.acceleration)} m/s², but a step of ${a1(L.par.step)} m/s² at each end and ${a1(midStep)} m/s² at mid-stroke. Its jerk is zero between those joins and not finite at them.`,
       `Cycloidal and 3-4-5 have no step. Their price: peak velocity ${v3(L.cyc.velocity)} and ${v3(L.p345.velocity)} m/s, acceleration ${a1(L.cyc.acceleration)} and ${a1(L.p345.acceleration)} m/s², and on the rise ${d1(L.cyc.pressureAngle)} and ${d1(L.p345.pressureAngle)} against ${d1(L.shm.pressureAngle)}. The tightest pitch radius on the rise is ${m2(L.shm.radius!)} with simple harmonic motion, ${m2(L.par.radius!)} with uniform acceleration, ${m2(L.cyc.radius!)} with cycloidal and ${m2(L.p345.radius!)} with 3-4-5 (there the tightest point is the start, on the prime circle).`,
     ] }], slip: '', explanation: '' },
-  { id: 'C05-P010', kind: 'practice', prompt: 'Will a flat face follow this cam? Does the cam turn back on itself? What base circle does the face need, and how long must it be?',
-    given: [`A flat-faced follower on a ${P10.baseMm} mm base circle: lift ${P10.liftMm} mm, simple harmonic rise over ${P10.riseDeg}°, dwell ${P10.topDeg}°, simple harmonic return over ${P10.returnDeg}°, dwell ${bottomDeg(P10)}°`],
-    fields: [len('least', `Least Rb + s + s″ with base ${P10.baseMm} mm`, face.least), len('must', 'Base circle the face needs (it must exceed)', face.mustExceed), len('length', 'Least length of the face', face.faceWidth)],
+  { id: 'C05-P004', kind: 'practice', prompt: 'Compare simple harmonic, cycloidal and the 3-4-5 polynomial.',
+    given: [`Lift ${LAWS4.lift} mm in ${LAWS4.stroke}° of cam turn at ${LAWS4.omega} rad/s`],
+    fields: [value('t', 'Stroke time', 's', four[0]!.duration, 4),
+      value('v1', 'Simple harmonic: peak velocity', 'm/s', four[0]!.velocity, 3), value('a1', 'Simple harmonic: peak acceleration', 'm/s²', four[0]!.acceleration, 1), value('j1', 'Simple harmonic: peak jerk', 'm/s³', four[0]!.jerk, 0),
+      value('v2', 'Cycloidal: peak velocity', 'm/s', four[1]!.velocity, 3), value('a2', 'Cycloidal: peak acceleration', 'm/s²', four[1]!.acceleration, 1), value('j2', 'Cycloidal: peak jerk', 'm/s³', four[1]!.jerk, 0),
+      value('v3', '3-4-5 polynomial: peak velocity', 'm/s', four[2]!.velocity, 3), value('a3', '3-4-5 polynomial: peak acceleration', 'm/s²', four[2]!.acceleration, 1), value('j3', '3-4-5 polynomial: peak jerk', 'm/s³', four[2]!.jerk, 0),
+      choice('step', 'Which has a step in acceleration at the ends?', ['simple harmonic only', 'all three', 'cycloidal only'], 0)],
     advice: {
-      least: wrong('add the base circle to the lowest value of s + s″.'),
-      must: wrong('take the lowest s + s″ with its sign reversed.', [-backStart.slope2, 'that is s″ alone; add the lift already reached.'], [-(riseEnd.s + riseEnd.slope2), 'that is the end of the rise; the start of the return is lower.']),
-      length: wrong('add how far the touching point goes to each side.'),
+      t: wrong('stroke time is the angle in radians over the speed in rad/s.'), v1: wrong('simple harmonic: (π/2) h/T.'), a1: wrong('simple harmonic: (π²/2) h/T².'), j1: wrong('simple harmonic: (π³/2) h/T³.'),
+      v2: wrong('cycloidal: 2 h/T.'), a2: wrong('cycloidal: 2π h/T².'), j2: wrong('cycloidal: 4π² h/T³.'), v3: wrong('3-4-5: (15/8) h/T.'), a3: wrong('3-4-5: (10/√3) h/T².'), j3: wrong('3-4-5: 60 h/T³.'),
+      step: ['', 'look at each law’s acceleration where the stroke meets the dwell.', 'cycloidal starts and ends at zero acceleration.'],
     },
-    hints: ['A flat face needs Rb + s + s″ to stay positive; look where s is large and s″ most negative.', 's″ = −h π²/(2β²) at the start of the return; at the end of the rise the same formula uses the rise angle.'],
-    methods: [{ name: 'Solution', steps: [`At the end of the rise s + s″ = ${P10.liftMm} − ${fig(-riseEnd.slope2, 0)} = ${fig(riseEnd.s + riseEnd.slope2, 0)} mm; at the start of the return s + s″ = ${P10.liftMm} − ${fig(-backStart.slope2, 0)} = ${fig(backStart.s + backStart.slope2, 0)} mm, the lower of the two. Adding the base circle, the least Rb + s + s″ is ${P10.baseMm} − ${fig(-(backStart.s + backStart.slope2), 0)} = ${fig(face.least, 0)} mm (the same figure as at the end of the rise, by chance, but a different quantity). It is below zero, so the cam turns back from ${fig(face.turnBack[0]![0], 0)}° to ${d1(face.turnBack[0]![1])}. The base circle must exceed ${fig(face.mustExceed, 0)} mm. The touching point goes ${fig(face.faceRight, 0)} mm right and ${fig(face.faceLeft, 0)} mm left, so the face must be at least ${fig(face.faceWidth, 0)} mm long.`] }],
-    slip: '', explanation: 'A flat face has no pressure angle but it still has a limit.' },
+    hints: ['Stroke time T = β/ω, β in radians.', 'Peaks: simple harmonic (π/2, π²/2, π³/2) × h/T, h/T², h/T³; cycloidal (2, 2π, 4π²); 3-4-5 (15/8, 10/√3, 60).'],
+    methods: [{ name: 'Solution', steps: [`T = ${fig(four[0]!.duration, 4)} s. Simple harmonic ${v3(four[0]!.velocity)} m/s, ${a1(four[0]!.acceleration)} m/s², ${sig3(four[0]!.jerk)} m/s³, with a step of ${a1(four[0]!.acceleration)} m/s² at each end; cycloidal ${v3(four[1]!.velocity)}, ${a1(four[1]!.acceleration)}, ${sig3(four[1]!.jerk)}, no step; 3-4-5 ${v3(four[2]!.velocity)}, ${a1(four[2]!.acceleration)}, ${sig3(four[2]!.jerk)}, no step.`] }],
+    slip: '', explanation: 'A smoother law has no step and pays with higher peaks.' },
 ] as readonly DesignProblem[]).map(withHint);
 
 // The questions.
@@ -253,7 +255,7 @@ const P104 = CASES.P104, f4 = shape(P104), endRise = motion(P104, P104.riseDeg, 
 export const table104 = ([['Start of the rise', 0, 'after'], ['Middle of the rise', P104.riseDeg / 2, 'after'], ['End of the rise', P104.riseDeg, 'before'], ['Start of the return', P104.riseDeg + P104.topDeg, 'after'],
   ['Middle of the return', P104.riseDeg + P104.topDeg + P104.returnDeg / 2, 'after'], ['End of the return', P104.riseDeg + P104.topDeg + P104.returnDeg, 'before']] as const).map(([name, theta, side]) => ({ name, ...motion(P104, theta, side) }));
 const i5 = findLeast(P101, 'base-radius');
-const P106 = CASES.P106, t6 = motion(P106, P106.riseDeg + P106.topDeg), r6 = mm(pointedNoseReach(P106.rollerMm / 1000, t6.slope2 / 1000)), b6 = r6 - P106.liftMm - P106.rollerMm;
+const P106 = CASES.P106, t6 = motion(P106, P106.riseDeg + P106.topDeg), r6 = mm(pointedNoseReach(P106.rollerMm / 1000, t6.slope2 / 1000)), b6 = mm(pointedBaseRadius(P106.rollerMm / 1000, P106.liftMm / 1000, t6.slope2 / 1000));
 const LAW_ROWS = [['uv', 'Uniform velocity', 1, 'its velocity jumps; its acceleration is not finite there.'], ['shm', 'Simple harmonic', 1, 'its acceleration starts at its peak.'],
   ['par', 'Uniform acceleration', 1, 'its acceleration is steady, but it jumps where the stroke meets the dwell.'], ['cyc', 'Cycloidal', 0, 'its acceleration starts and ends at zero.'], ['p345', '3-4-5 polynomial', 0, 'its acceleration starts and ends at zero.']] as const;
 export const P108 = { lift: 15, stroke: 90, omega: 30 } as const;
@@ -263,7 +265,7 @@ const inDegrees = shm8.acceleration * (shm8.duration / (P108.stroke / P108.omega
 
 export const items: readonly DesignProblem[] = ([
   { id: 'C05-P101', kind: 'item', lo: 'LO1', prompt: `Which change brings it under the limit? In line, base ${P101.baseMm} mm, roller ${P101.rollerMm} mm; lift ${P101.liftMm} mm, simple harmonic rise over ${P101.riseDeg}°, dwell ${P101.topDeg}°, simple harmonic return over ${P101.returnDeg}°, dwell ${bottomDeg(P101)}°; limit ${LIMIT}°. (a) What is the largest pressure angle? (b) Which change meets the limit: the line 4 mm to the right, a rise over 100° (the last wait becomes ${bottomDeg({ ...P101, riseDeg: 100 })}°), or a cycloidal rise? (c) What is the largest pressure angle after it?`,
-    fields: [ang('a', '(a) Largest pressure angle', Math.max(i1.rise, i1.fall)), choice('b', '(b) Which change meets the limit?', ['the line 4 mm to the right', 'a rise over 100°', 'a cycloidal rise'], [i1right, i1rise, i1cyc].findIndex((x) => x.rise <= LIMIT && x.fall <= LIMIT)), ang('c', '(c) Largest pressure angle after it', Math.max(i1rise.rise, i1rise.fall))],
+    fields: [ang('a', '(a) Largest pressure angle', Math.max(i1.rise, i1.fall)), choice('b', '(b) Which change meets the limit?', ['the line 4 mm to the right', 'a rise over 100°', 'a cycloidal rise'], [{ ...P101, offsetMm: 4 }, { ...P101, riseDeg: 100 }, { ...P101, riseLaw: 'cycloidal' } satisfies Settings].findIndex(meetsLimit)), ang('c', '(c) Largest pressure angle after it', Math.max(i1rise.rise, i1rise.fall))],
     advice: {
       a: wrong('check both strokes over their whole length.', [midRise, 'that is at mid-rise; the largest is a little before it.'], [noLift, 'add the lift reached to the prime radius.']),
       b: [`the return becomes ${d1(i1right.fall)}.`, '', `cycloidal rises faster in its middle: ${d1(i1cyc.rise)}.`],
@@ -279,7 +281,7 @@ export const items: readonly DesignProblem[] = ([
     },
     hints: ['On a return s′ is negative.', 'tan φ = (s′ − e)/(d + s).'], slip: '', explanation: 'Moving the line helps one stroke and hurts the other.' },
   { id: 'C05-P103', kind: 'item', lo: 'LO2', prompt: `The radius at the tip. In line, base ${P103.baseMm} mm, roller ${P103.rollerMm} mm, lift ${P103.liftMm} mm; a simple harmonic return over ${P103.returnDeg}° starts straight after the top dwell. (a) What is the radius of the pitch curve at the tip? (b) What radius is left for the cam there?`,
-    fields: [len('a', '(a) Radius of the pitch curve at the tip', rho3), len('b', '(b) Radius left for the cam', rho3 - P103.rollerMm)],
+    fields: [len('a', '(a) Radius of the pitch curve at the tip', rho3), len('b', '(b) Radius left for the cam', mm(camRadius(rho3 / 1000, P103.rollerMm / 1000)))],
     advice: {
       a: wrong('ρ = r²/(r − s″) with r = Rp + h.', [slip3(r3, -t3.slope2), 'subtract s″: it is negative.'], [slip3(r3 - P103.liftMm, t3.slope2), `r is the prime radius plus the lift, ${plain(r3)} mm.`], [r3, 'that is r itself.']),
       b: wrong('take the roller from the pitch radius.', [rho3, 'take off the roller.']),
@@ -290,10 +292,10 @@ export const items: readonly DesignProblem[] = ([
     fields: [len('a', 'Least base circle', f4.mustExceed)],
     advice: { a: wrong('add s and s″ in each row; the base must exceed minus the least value.', [-startBack.slope2, 'use s + s″, not s″ alone.'], [-(endRise.s + endRise.slope2), 'that is the end of the rise; the start of the return is lower.'], [f4.mustExceed + P104.baseMm, 'that is the answer plus the base.']) },
     hints: ['Add s and s″ in each row.', 'The base must exceed minus the least value.'], slip: '', explanation: 'The flat face follows only where Rb + s + s″ stays positive.' },
-  { id: 'C05-P105', kind: 'item', lo: 'LO3', prompt: `The least base circle for the limit. A cam in line, roller ${P101.rollerMm} mm; lift ${P101.liftMm} mm, simple harmonic rise over ${P101.riseDeg}°, dwell ${P101.topDeg}°, simple harmonic return over ${P101.returnDeg}°, dwell ${bottomDeg(P101)}°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below ${LIMIT}°? Use the lab.`,
+  { id: 'C05-P105', kind: 'item', lo: 'LO3', prompt: `The least base circle for the limit. A cam in line, roller ${P101.rollerMm} mm; lift ${P101.liftMm} mm, simple harmonic rise over ${P101.riseDeg}°, dwell ${P101.topDeg}°, simple harmonic return over ${P101.returnDeg}°, dwell ${bottomDeg(P101)}°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below ${LIMIT}°? Use Find the least in the Experiment.`,
     fields: [whole('a', 'Least base circle', i5.whole!)],
     advice: { a: wrong('find the base circle at which the larger stroke reaches the limit, and round up.', [i5.whole! - 1, `rounded down: ${i5.whole! - 1} mm is over the limit.`], [Math.ceil(i5.value! + P101.rollerMm), 'that is the prime circle.']) },
-    hints: ['Use Find the least.', 'Round up.'], slip: '', explanation: 'A whole-millimetre answer is rounded up, never down.' },
+    hints: ['In the Experiment, open More, change the cam to this one and press Find the least.', 'Round up.'], slip: '', explanation: 'A whole-millimetre answer is rounded up, never down.' },
   { id: 'C05-P106', kind: 'item', lo: 'LO3', prompt: `The least base circle without undercutting. In line, roller ${P106.rollerMm} mm, lift ${P106.liftMm} mm; a simple harmonic return over ${P106.returnDeg}° starts straight after the top dwell. By the formula at the tip, what is the least base circle that is not undercut?`,
     fields: [len('a', 'Least base circle', b6)],
     advice: { a: wrong('the cam comes to a point when ρ = Rr; then base = r − h − Rr.', [r6 - P106.liftMm, 'that is the prime circle.'], [r6, 'that is r.'], [r6 - P106.rollerMm, 'take off the lift too.']) },
