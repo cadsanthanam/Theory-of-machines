@@ -2,6 +2,7 @@
 // prepared and hands it to the shared LinePlot; nothing here computes a result.
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotArea, PlotPoint } from '../../src/shared/charts/LinePlot';
+import type { PlotTableProps } from '../../src/shared/charts/PlotTable';
 import { degrees, drawnCurve, sig } from './view';
 import type { TorquePlot } from './view';
 
@@ -31,15 +32,17 @@ export interface TurnChartProps {
   readonly cursor?: { readonly deg: number; readonly value: number };
   /** Given: a slider under the graph moves the cursor along the curve. */
   readonly onMove?: (deg: number) => void;
+  /** The values of the curve, for a plot with no table beside it. */
+  readonly table?: PlotTableProps;
   readonly testId?: string;
 }
-export function TurnChart({ plot, drawn, cursor, onMove, testId }: TurnChartProps) {
+export function TurnChart({ plot, drawn, cursor, onMove, table, testId }: TurnChartProps) {
   const points: readonly (PlotPoint | null)[] = drawn ? drawnCurve(plot.points, drawn.startDeg, drawn.turnedDeg) : plot.points;
   const whole = !drawn || drawn.turnedDeg >= 360;
   const areas: PlotArea[] = runs(points).map((run, i) => ({ points: run, level: 0, ...(i === 0 ? { above: 'the crank pushes', below: 'the crank holds back' } : {}) }));
   const shown = cursor && points.some((p) => p !== null && Math.abs(p[0] - cursor.deg) <= 0.5);
   return <div className="d10-plot">
-    <LinePlot {...(testId ? { testId } : {})} height={250} summary={whole ? turnWords(plot) : 'The driving torque against crank angle, drawn as far as Play has turned the crank.'}
+    <LinePlot {...(testId ? { testId } : {})} {...(table ? { table } : {})} height={250} summary={whole ? turnWords(plot) : 'The driving torque against crank angle, drawn as far as Play has turned the crank.'}
       x={{ name: 'Crank angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: 'Torque T', unit: 'N·m', min: plot.yMin, max: plot.yMax, step: 1 }}
       series={[{ name: 'Driving torque', points }]} areas={areas}
       lines={plot.stops.map((at, i) => ({ axis: 'x' as const, at, ...(i === plot.stops.length - 1 ? { label: plot.stopLabel } : {}) }))}
@@ -48,7 +51,7 @@ export function TurnChart({ plot, drawn, cursor, onMove, testId }: TurnChartProp
   </div>;
 }
 
-export function SpeedTorqueChart({ points, marks, thetaDeg, summary }: { points: readonly (readonly [number, number])[]; marks: readonly (readonly [number, number])[]; thetaDeg: number; summary: string }) {
-  return <LinePlot height={240} summary={summary} x={{ name: 'Crank speed', unit: 'rad/s', min: 0, max: 100, step: 10 }} y={{ name: `Torque at ${degrees(thetaDeg)}°`, unit: 'N·m', min: 0, max: 1, step: 0.25 }}
+export function SpeedTorqueChart({ points, marks, thetaDeg, summary, table }: { points: readonly (readonly [number, number])[]; marks: readonly (readonly [number, number])[]; thetaDeg: number; summary: string; table: PlotTableProps }) {
+  return <LinePlot height={240} summary={summary} table={table} x={{ name: 'Crank speed', unit: 'rad/s', min: 0, max: 100, step: 10 }} y={{ name: `Torque at ${degrees(thetaDeg)}°`, unit: 'N·m', min: 0, max: 1, step: 0.25 }}
     series={[{ name: 'Torque', points, dots: marks }]} />;
 }

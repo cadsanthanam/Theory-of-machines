@@ -160,6 +160,45 @@ describe('watching the lag and starting from rest', () => {
   });
 });
 
+describe('what the screen refuses and takes back', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    step('2. Watch the lag');
+    const box = within(screen.getByTestId('v03-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v03-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v03-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v03-time').textContent).not.toContain('Type a time');
+  });
+  it('names the damped case under More while the stage shows no damper', () => {
+    open();
+    step('3. Start from rest');
+    fireEvent.click(screen.getByTestId('v03-no-damper'));
+    pick('My guess: how will the swing begin?', 'It grows for ever');
+    const heading = screen.getByTestId('v03-with-damper');
+    expect(heading.textContent).toBe('With the damper fitted:');
+    expect(heading.nextElementSibling).toBe(screen.getByTestId('v03-died'));
+  });
+  it('stops the clock when Undo takes the speed back to zero', () => {
+    open();
+    speed(5);
+    fireEvent.click(screen.getByTestId('v03-play'));
+    expect(screen.getByTestId('v03-play').textContent).toBe('Pause');
+    fireEvent.click(screen.getByTestId('v03-undo'));
+    expect(screen.getByTestId('v03-play').textContent).toBe('Play');
+  });
+});
+
 describe('each section draws itself', () => {
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));

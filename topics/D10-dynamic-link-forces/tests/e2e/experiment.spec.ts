@@ -53,6 +53,23 @@ test('D10 activity 1: turn slowly, step by keyboard, drag the crank pin and open
   await more(page);
   await expect(page.getByTestId('d10-bodies').locator('svg[role=img]')).toHaveCount(3);
   await expect(page.getByTestId('d10-two-ways')).toContainText('Torque by virtual work');
+  await page.getByRole('button', { name: 'Rocker stop at 240°' }).click();
+  await expect(page.getByTestId('d10-says')).toContainText('the crank needs 0 N·m. The rocker stops here and turns back.');
+});
+
+test('D10 on a phone: the guess stands above the drawing, and what answers it waits for a guess or the action', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 375, height: 740 });
+  await open(page);
+  for (const n of [1, 2, 3]) {
+    await activity(page, n);
+    const guess = (await page.locator('.d10-task fieldset').boundingBox())!, drawing = (await page.getByTestId('d10-linkage').boundingBox())!;
+    expect(guess.y + guess.height).toBeLessThanOrEqual(drawing.y);
+    await more(page);
+    await expect(page.getByTestId('d10-further')).toHaveCount(0);
+    await page.locator('.d10-task .gear-option').first().click();
+    await expect(page.getByTestId('d10-further')).toBeVisible();
+  }
 });
 
 test('D10 activity 2: run one turn, pause, then compare a second speed', async ({ page }) => {

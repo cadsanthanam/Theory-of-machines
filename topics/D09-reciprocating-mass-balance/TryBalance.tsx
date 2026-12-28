@@ -47,6 +47,8 @@ const SHARE_CASES = EXPERIMENT.shares.map(shareCase);
 const ENGINES: Readonly<Record<EngineSize, Params>> = { 2: engineCase(2), 3: engineCase(3), 4: engineCase(4), 6: engineCase(6) };
 const LAB_IDS = ['P001', 'P007'] as const;
 type LabId = (typeof LAB_IDS)[number];
+/** What each card is called on the Solved problems page. */
+const CARD_NAMES: Readonly<Record<LabId, string>> = { P001: 'Worked example 1', P007: 'Practice 3' };
 const PER_NEWTON = EXPERIMENT.forceScale.units / EXPERIMENT.forceScale.newtons;
 /** The exact force, the once-a-turn part, their sum and the twice-a-turn part: in this order the plot draws them solid, dashed, dotted and dash-dotted. */
 const PLOT_ORDER = ['exact', 'primary', 'sum', 'secondary'] as const;
@@ -161,12 +163,20 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
   const words = textAlternative(params, thetaRad);
   const done = step === 1 ? ran || visited.length === EXPERIMENT.exploreAnglesDeg.length : step === 2 ? shares.length >= EXPERIMENT.sharesToExplore : sizes.length >= EXPERIMENT.enginesToExplore && switched;
   const acted = ran || drawn > 0;
+  // What would answer a guess waits for the guess, or for the action the guess is about. A case opened from a problem asks none.
+  const answered = !!labCase || guess !== null || (step === 1 ? acted : share > 0 || shares.some((c) => c > 0));
+  const typedValue = typed === null ? null : Number(typed.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  const badAngle = typed !== null && !(typed.trim() !== '' && typedValue !== null && typedValue >= 0 && typedValue <= FULL_TURN);
 
   return <section className="try-velocity d09-try" data-testid="d09-experiment" aria-label="An engine and the force it shakes its frame with" data-step={step} data-theta={theta}>
-    {labCase ? <p className="d09-case" data-testid="d09-case">Solved problem: <strong>{TITLES['D09-' + labCase]}</strong>, at {rpm} rev/min. <Link className="gear-link" to="/lab/D09/experiment">Back to the engine of this topic</Link></p>
+    {labCase ? <p className="d09-case" data-testid="d09-case">{CARD_NAMES[labCase]}: <strong>{TITLES['D09-' + labCase]}</strong>, at {rpm} rev/min. <Link className="gear-link" to="/lab/D09/experiment">Back to the engine of this topic</Link></p>
       : <nav className="d09-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>}
 
     <p className="vel-instruction" data-testid="d09-instruction">{INSTRUCTION[step]}</p>
+
+    {labCase ? null : <div className="gear-controls">
+      <Choice name={`d09-guess-${step}`} legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
+    </div>}
 
     <div className="d09-stage">
       <div className="d09-machine">
@@ -210,17 +220,14 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
             : <Link className="gear-link vel-next" to="/lab/D09/solve" data-testid="d09-next">Next: solved problems</Link>}
     </div>
 
-    {labCase ? null : <div className="gear-controls">
-      <Choice name={`d09-guess-${step}`} legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
-    </div>}
-
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       {stateSentences(params).map((s) => <p key={s} data-testid="d09-state">{s}</p>)}
-      {step === 1 ? <MoreWaves theta={theta} /> : null}
-      {step === 2 ? <MoreLeft params={shareParams} own={own} /> : null}
+      {step === 1 ? (answered ? <MoreWaves theta={theta} /> : <p data-testid="d09-more-wait">The sizes of the two parts of the force appear here once you have made your guess or run the engine.</p>) : null}
+      {step === 2 ? <MoreLeft params={shareParams} own={own} all={answered} /> : null}
       {step === 3 ? <MoreEngine params={params} order={order} before={labCase || before === null ? null : ENGINES[before]} /> : null}
 
-      <NumberControl label="Crank angle" unit="°" text={typed ?? String(theta)} onText={scrub} min={0} max={FULL_TURN} step={1} testId="d09-exact-angle" />
+      <NumberControl label="Crank angle" unit="°" text={typed ?? String(theta)} onText={scrub} min={0} max={FULL_TURN} step={1} testId="d09-exact-angle"
+        error={badAngle ? `Type an angle from 0 to ${FULL_TURN}°. The crank is still at ${theta}°.` : undefined} />
       <div className="vel-controls">
         {[-10, -1, 1, 10].map((by) => <Button key={by} onClick={() => turnTo(theta + by)} data-testid={`d09-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}
       </div>
@@ -290,13 +297,15 @@ function MoreWaves({ theta }: { theta: number }) {
     <PlotTable caption="The force every 30° over half a turn; the second half mirrors it" columns={table.head} rows={table.rows} testId="d09-table" />
   </div>;
 }
-function MoreLeft({ params, own }: { params: Params; own: Params | null }) {
+function MoreLeft({ params, own, all }: { params: Params; own: Params | null; all: boolean }) {
   const base = own ?? PRESET;
   const left = useMemo(() => residualTable(base), [base]), table = useMemo(() => counterweightTable(params), [params]);
   return <div data-testid="d09-more-left">
-    <p>What is left of each part of the force, along the stroke unless stated. Only the first two columns change with the share.</p>
-    <DataTable table={left} label="What is left of each part for the four shares" testId="d09-residual" />
-    <p>{halfShareNote(own ? { ...own, counterweight: { ...own.counterweight!, share: 0.5 } } : SHARE_CASES[1]!)}</p>
+    {all ? <>
+      <p>What is left of each part of the force, along the stroke unless stated. Only the first two columns change with the share.</p>
+      <DataTable table={left} label="What is left of each part for the four shares" testId="d09-residual" />
+      <p data-testid="d09-half">{halfShareNote(own ? { ...own, counterweight: { ...own.counterweight!, share: 0.5 } } : SHARE_CASES[1]!)}</p>
+    </> : <p data-testid="d09-more-wait">The comparison of all four shares appears here once you have made your guess or added a counterweight.</p>}
     <PlotTable caption="The force left every 30° over a turn" columns={table.head} rows={table.rows} testId="d09-table" />
   </div>;
 }

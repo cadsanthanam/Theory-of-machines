@@ -207,10 +207,30 @@ export function holdMark(anglesDeg: readonly number[]): { readonly ropeDeg: numb
   return best && { ...best, text: `Least so far: ${newtons(best.pullN)} at ${handleDeg(best.ropeDeg)}` };
 }
 
-/** The lines of More, after the numbers. */
-export function moreLines(id: ActivityId): readonly string[] {
+/** The handle value each guess asks about. */
+export const ASKED: Readonly<Record<ActivityId, number>> = { A001: A001_GUESS_DEG, A002: A002_GUESS_N, A003: A003_GUESS_DEG };
+
+/**
+ * Whether what answers the activity's guess may be shown: after a guess, or once the handle has been taken as far as the guess asks about,
+ * or once what was tried completes the activity, which puts the finding on screen. The guess stays optional.
+ */
+export function revealed(id: ActivityId, guessed: boolean, tried: readonly number[]): boolean {
+  return guessed || tried.some((v) => v >= ASKED[id]) || explored(id, tried);
+}
+
+/** The line under More while the answer waits. */
+export const WAITING_LINES: Readonly<Record<ActivityId, string>> = {
+  A001: `The friction angle appears after your guess, or once you have raised the ramp to ${A001_GUESS_DEG}°.`,
+  A002: `The push at which friction is zero appears after your guess, or once you have pushed with ${A002_GUESS_N} N.`,
+  A003: `The comparison of pulls appears after your guess, or once you have tilted the rope to ${A003_GUESS_DEG}°.`,
+};
+
+/** The lines of More, after the numbers. With `show` false, what answers the activity's guess is left out; the rules stay. */
+export function moreLines(id: ActivityId, show = true): readonly string[] {
   const phi = angle(rigFrictionAngle());
-  if (id === 'A001') return [`The rule tan φs = μs, so φs = ${phi} for μs = ${fig(RIG.muStatic, 2)}.`, "While it is held, the ramp's total push leans by exactly the slope angle."];
+  if (id === 'A001') {
+    return [show ? `The rule tan φs = μs, so φs = ${phi} for μs = ${fig(RIG.muStatic, 2)}.` : 'The rule: tan φs = μs.', "While it is held, the ramp's total push leans by exactly the slope angle."];
+  }
   if (id === 'A002') {
     const d = effortsOf({ slopeDeg: A002_SLOPE_DEG });
     // With no push the friction needed is the pull of the weight down the slope, so a push of that size needs none.
@@ -218,11 +238,11 @@ export function moreLines(id: ActivityId): readonly string[] {
     return [
       'N = W cos α − F sin θ and F_need = W sin α − F cos θ.',
       'Three states: held, friction is what balance needs; about to slip, friction is μs N; sliding, friction is μk N against the sliding.',
-      `It just holds at ${newtons(valueOf(d.effortLimitDownN))}; friction is zero at ${newtons(zero)}.`,
+      ...(show ? [`It just holds at ${newtons(valueOf(d.effortLimitDownN))}; friction is zero at ${newtons(zero)}.`] : []),
     ];
   }
   const normalAt = (ropeDeg: number) => newtons(dataOf(ACTIVITIES.A003.at(ropeDeg)).normalForceN!);
-  return ['F = W sin(α + φs) / cos(θ − φs)', `N falls as the rope tilts up: ${normalAt(0)} at 0°, ${normalAt(30)} at 30°.`, `The horizontal push for comparison: ${newtons(valueOf(effortsOf({ slopeDeg: A003_SLOPE_DEG }).horizontalStartUpN))}.`];
+  return ['F = W sin(α + φs) / cos(θ − φs)', ...(show ? [`N falls as the rope tilts up: ${normalAt(0)} at 0°, ${normalAt(30)} at 30°.`, `The horizontal push for comparison: ${newtons(valueOf(effortsOf({ slopeDeg: A003_SLOPE_DEG }).horizontalStartUpN))}.`] : [])];
 }
 
 /** The settings of a run that the learner does not set: listed in More with m, μs, μk and g. */

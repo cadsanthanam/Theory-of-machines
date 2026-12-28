@@ -132,7 +132,7 @@ export function TopPicture({ data, label, testId, className }: { data: Top; labe
         <circle cx={x} cy={y} r={4.5 * u} fill="var(--moving)" stroke="var(--text)" strokeWidth={u} />
         <circle cx={c.zMm} cy={0} r={3 * u} fill="var(--text)" />
         <Label x={c.zMm} y={rd + 16 * u} u={u} size={12} bold name="angle">{`${Math.round(c.angleDeg) % 360}°`}</Label>
-        <Label x={c.zMm} y={rd + 32 * u} u={u} size={12} name="z">{`z ${c.zMm < 0 ? '−' : '+'}${Math.abs(Math.round(c.zMm))}`}</Label>
+        <Label x={c.zMm} y={rd + 32 * u} u={u} size={12} name="z">{`z ${Math.round(c.zMm) === 0 ? '' : c.zMm < 0 ? '−' : '+'}${Math.abs(Math.round(c.zMm))}`}</Label>
       </g>;
     })}
   </svg>;

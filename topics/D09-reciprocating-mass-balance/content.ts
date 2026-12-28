@@ -1,12 +1,13 @@
 // D09 written problems: four worked examples, four practice problems and six questions, two for each objective.
-// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; every other number a learner reads
-// or is marked against is computed from them by model.ts. tests/content.test.ts compares each one with draft/fixtures.json, which the
-// independent Python reference writes without the model. All cases are newly authored; wording is draft.
+// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; every answer marked and every result
+// stated is a value of model.ts for them. The factors printed inside a line of working (a cosine, a length in metres, 1 - c) are formed
+// here from the givens. tests/content.test.ts compares every printed number with draft/fixtures.json, which the independent Python
+// reference writes without the model. All cases are newly authored; wording is draft.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
 import { exactFormulaParts } from './model';
-import type { Params } from './model';
+import type { Params, RunData } from './model';
 import { at, degrees, fig, mm, numberOf, radians, rowOfCylinders, sig, solved, speedOf, terms, trimmed } from './view';
 
 // ---- The givens ----------------------------------------------------------------------------------------------------------------------
@@ -41,9 +42,6 @@ export const CASES = {
   P105: { kg: 1, rMm: 45, lMm: 150, rpm: 2400, cranks: [0, 180, 0, 180], pitchMm: 90, other: [0, 180, 180, 0] },
   P106: { kg: 1.2, rMm: 40, lMm: 140, rpm: 3000, cranks: [0, 120], pitchMm: 100 },
 } as const;
-/** The best share of question 4: the larger of (1 − c) P and c P is smallest when the two are equal. */
-export const BEST_SHARE = 0.5;
-
 /** The model's case for the givens. `cranksDeg` picks the arrangement of an engine. */
 export function paramsOf(c: Given, cranksDeg: readonly number[] | undefined = c.cranks): Params {
   return {
@@ -71,7 +69,7 @@ function row(c: Given, cranksDeg?: readonly number[]) {
 
 const c1 = CASES.P001, s1 = single(c1), left1 = s1.q.counterweightLeft!, weight1 = s1.d.counterweight!;
 const c2 = CASES.P002, s2 = single(c2), left2 = s2.q.counterweightLeft!;
-const bare2 = solved(paramsOf({ ...c2, share: 0 })), half2 = solved(paramsOf({ ...c2, share: BEST_SHARE }));
+const bare2 = solved(paramsOf({ ...c2, share: 0 })), half2 = solved(paramsOf({ ...c2, share: 0.5 }));
 const c3 = CASES.P003, s3 = row(c3);
 const c4 = CASES.P004, s4 = row(c4);
 const c5 = CASES.P005, s5 = single(c5);
@@ -81,9 +79,27 @@ const c8 = CASES.P008, s8 = row(c8);
 const c101 = CASES.P101, s101 = single(c101);
 const c102 = CASES.P102, s102 = single(c102);
 const c103 = CASES.P103, s103 = single(c103), left103 = s103.q.counterweightLeft!;
-const c104 = CASES.P104, s104 = single({ ...c104, share: BEST_SHARE });
+/** The best share is the model's answer, and the case of question 4 is then solved with it. */
+const c104 = CASES.P104, best104 = single({ ...c104, share: 0 }).d.bestShare!, s104 = single({ ...c104, share: best104 });
 const c105 = CASES.P105, s105a = row(c105), s105b = row(c105, c105.other);
 const c106 = CASES.P106, s106 = row(c106);
+
+// ---- Zeros -----------------------------------------------------------------------------------------------------------------------------
+
+/** A value the model calls balanced is asked for and printed as a plain zero, not as the rounding left over from the arrows. */
+function amplitudesOf(d: RunData) {
+  return {
+    force1: d.primaryForceBalanced ? 0 : d.primaryForce, couple1: d.primaryCoupleBalanced ? 0 : d.primaryCouple,
+    force2: d.secondaryForceBalanced ? 0 : d.secondaryForce, couple2: d.secondaryCoupleBalanced ? 0 : d.secondaryCouple,
+  };
+}
+/** A force that is zero at its angle (the secondary at 45°) reads as a plain zero too: `scale` is the size it is rounding against. */
+const noiseless = (value: number, scale: number): number => (Math.abs(value) < 1e-9 * scale ? 0 : value);
+/** Which of the four amplitudes is balanced in `now` and not in `before`, as the index of REMOVES. */
+function removedBy(before: RunData, now: RunData): number {
+  const flags = (d: RunData) => [d.primaryForceBalanced, d.primaryCoupleBalanced, d.secondaryForceBalanced, d.secondaryCoupleBalanced];
+  return flags(now).findIndex((balanced, i) => balanced && !flags(before)[i]);
+}
 
 // The slips of the practice problems and questions.
 /** rev/min put in as rad/s: every force goes with the square of the speed. */
@@ -98,8 +114,8 @@ const listed = (parts: readonly string[]): string => (parts.length === 1 ? parts
 const commas = (values: readonly number[], show: (v: number) => string = (v) => trimmed(v)): string => values.map(show).join(', ');
 const signed = (v: number, decimals: number): string => (v > 0 ? '+' : '') + fig(v, decimals);
 const degList = (values: readonly number[]): string => values.map((v) => `${v}°`).join(', ');
-/** ω in rad/s, to five figures. */
-const omega = (c: Given): string => sig(speedOf(c.rpm), 5);
+/** ω in rad/s, to five figures; a line that would not repeat from five prints more. */
+const omega = (c: Given, figures = 5): string => sig(speedOf(c.rpm), figures);
 const metres = (lengthMm: number): string => fig(lengthMm / 1000, 3);
 /** The arms of an engine, "−150, −50, +50 and +150 mm". */
 const armsText = (c: Given): string => `${listed(terms(paramsOf(c), '1').map((t) => signed(t.zMm, 0)))} mm`;
@@ -126,10 +142,10 @@ const AMPLITUDE_NAMES = ['Once-a-turn force', 'Once-a-turn couple', 'Twice-a-tur
 const REMOVES = ['the once-a-turn force', 'the once-a-turn couple', 'the twice-a-turn force', 'the twice-a-turn couple'] as const;
 /** One reply for each wrong option of "which does the change remove"; the right one has none. */
 const REMOVES_REPLIES: readonly string[] = [
-  'The once-a-turn forces cancel in both arrangements. Look at the arrows times their arms.',
+  'Work out that force for both arrangements before you choose: add the arrows at the crank angles.',
   '',
-  'Twice every crank angle points the same way in both arrangements, so that force is the same.',
-  'The twice-a-turn couple is zero in both arrangements, so the change cannot remove it.',
+  'Work out that force for both arrangements before you choose: draw each arrow at twice its crank angle.',
+  'Work out that couple for both arrangements before you choose: multiply each arrow at twice the crank angle by its arm.',
 ];
 const ARM_HELP = 'Measure z from the middle of the engine and keep the minus signs.';
 const TWICE_HELP = 'Twice 180° is 360°: all four twice-a-turn arrows point the same way.';
@@ -181,8 +197,8 @@ export const worked: readonly GearProblem[] = [
     methods: [{ name: 'Forces, then the counterweight', steps: [
       'Principle. P = m r ω², S = P ÷ n. The counterweight takes c P cos θ away along the stroke and adds −c P sin θ across it.',
       `n = ${c1.lMm} ÷ ${c1.rMm} = ${trimmed(s1.n)}. ω = ${c1.rpm} × π ÷ 30 = ${omega(c1)} rad/s. P = ${c1.kg} × ${metres(c1.rMm)} × ${omega(c1)}² = ${sig(s1.P, 5)} N. S = ${sig(s1.P, 5)} ÷ ${trimmed(s1.n)} = ${sig(s1.S, 5)} N.`,
-      `At ${c1.deg}°: primary ${sig(s1.P, 5)} × cos ${c1.deg}° = ${sig(s1.cylinder.primary, 5)} N; secondary ${sig(s1.S, 5)} × cos ${2 * c1.deg}° = ${sig(s1.cylinder.secondary, 5)} N. Short form ${sig(s1.cylinder.primary, 5)} + ${sig(s1.cylinder.secondary, 5)} = ${sig(s1.cylinder.shortForm, 5)} N, away from the shaft.`,
-      `Exact force: n² cos ${2 * c1.deg}° + sin⁴${c1.deg}° = ${sig(s1.parts.a, 4)}; (n² − sin²${c1.deg}°)^1.5 = ${sig(s1.parts.b, 4)}; their ratio is ${sig(s1.parts.a / s1.parts.b, 3)}. So F = ${sig(s1.P, 5)} × (cos ${c1.deg}° + ${sig(s1.parts.a / s1.parts.b, 3)}) = ${sig(s1.cylinder.exactForce, 4)} N. The short form is ${fig((100 * (s1.cylinder.exactForce - s1.cylinder.shortForm)) / s1.cylinder.exactForce, 2)} % low here. At the two ends of the stroke the exact force is ${signed(stops1.extendedN, 1)} N and ${signed(stops1.foldedN, 1)} N.`,
+      `At ${c1.deg}°: primary ${sig(s1.P, 5)} × cos ${c1.deg}° = ${sig(s1.cylinder.primary, 5)} N; secondary ${sig(s1.S, 6)} × cos ${2 * c1.deg}° = ${sig(s1.cylinder.secondary, 5)} N. Short form ${sig(s1.cylinder.primary, 5)} + ${sig(s1.cylinder.secondary, 5)} = ${sig(s1.cylinder.shortForm, 5)} N, away from the shaft.`,
+      `Exact force: n² cos ${2 * c1.deg}° + sin⁴${c1.deg}° = ${sig(s1.parts.a, 4)}; (n² − sin²${c1.deg}°)^1.5 = ${sig(s1.parts.b, 4)}; their ratio is ${sig(s1.parts.a / s1.parts.b, 3)}. So F = ${sig(s1.P, 5)} × (cos ${c1.deg}° + ${sig(s1.parts.a / s1.parts.b, 3)}) = ${sig(s1.cylinder.exactForce, 4)} N. The short form is ${fig(numberOf(s1.cylinder.shortFormMiss.percentOfExact), 2)} % low here. At the two ends of the stroke the exact force is ${signed(stops1.extendedN, 1)} N and ${signed(stops1.foldedN, 1)} N.`,
       `m_c r_c = ⅔ × ${c1.kg} kg × ${c1.rMm} mm = ${sig(weight1.massRadiusKgM * 1000, 2)} kg·mm. At ${c1.rcMm} mm: m_c = ${sig(weight1.massRadiusKgM * 1000, 2)} ÷ ${c1.rcMm} = ${fig(weight1.massKg!, 2)} kg.`,
       `Once-a-turn force left at ${c1.deg}°: along (1 − ⅔) × ${sig(s1.cylinder.primary, 5)} = ${sig(left1.alongPrimary, 5)} N; across −⅔ × ${sig(s1.P, 5)} × sin ${c1.deg}° = ${fig(left1.across, 2)} N, that is, downward. Together ${sig(left1.primarySize, 4)} N.`,
       `Over a whole turn the once-a-turn force left is at most ${fig(s1.d.primaryLeftLargest!.along, 1)} N along and ${fig(s1.d.primaryLeftLargest!.across, 1)} N across, so ${fig(s1.d.primaryLeftLargest!.any, 1)} N in any direction. With every part included, the largest force left in any direction is ${sig(s1.d.exactLeftLargest!.any.value, 4)} N, when the crank is at ${phasorDeg(s1.d.exactLeftLargest!.any.angleRad, 1)}. The secondary, ${sig(s1.S, 4)} N, is untouched.`,
@@ -216,12 +232,12 @@ export const worked: readonly GearProblem[] = [
     id: 'D09-P003', kind: 'worked', figure: 'p003Diagrams', slip: 'Unit arrows at α for once a turn and at 2α for twice a turn.',
     prompt: `Two cylinders with cranks at ${listed(c3.cranks.map((a) => `${a}°`))}, ${c3.pitchMm} mm apart; each ${massText(c3.kg)}, crank ${c3.rMm} mm, rod ${c3.lMm} mm; ${c3.rpm} rev/min. Find the once-a-turn and twice-a-turn forces and couples about the middle of the engine.`,
     fields: [
-      force('force1', AMPLITUDE_NAMES[0], s3.d.primaryForce), couple('couple1', AMPLITUDE_NAMES[1], s3.d.primaryCouple, 1),
-      force('force2', AMPLITUDE_NAMES[2], s3.d.secondaryForce), couple('couple2', AMPLITUDE_NAMES[3], s3.d.secondaryCouple),
+      force('force1', AMPLITUDE_NAMES[0], amplitudesOf(s3.d).force1), couple('couple1', AMPLITUDE_NAMES[1], amplitudesOf(s3.d).couple1, 1),
+      force('force2', AMPLITUDE_NAMES[2], amplitudesOf(s3.d).force2), couple('couple2', AMPLITUDE_NAMES[3], amplitudesOf(s3.d).couple2),
     ],
     methods: [{ name: 'Arrows at α and 2α', steps: [
       'Principle. Add unit arrows at α for once a turn and at 2α for twice a turn; multiply each by its arm z for the couples.',
-      `ω = ${omega(c3)} rad/s. P = ${c3.kg} × ${metres(c3.rMm)} × ${omega(c3)}² = ${sig(s3.P, 5)} N. S = ${sig(s3.P, 5)} ÷ ${trimmed(s3.d.rodToCrankRatio)} = ${sig(s3.S, 4)} N. The arms are z = ${armsText(c3)}.`,
+      `ω = ${omega(c3, 6)} rad/s. P = ${c3.kg} × ${metres(c3.rMm)} × ${omega(c3, 6)}² = ${sig(s3.P, 5)} N. S = ${sig(s3.P, 5)} ÷ ${trimmed(s3.d.rodToCrankRatio)} = ${sig(s3.S, 4)} N. The arms are z = ${armsText(c3)}.`,
       `${s3.one.map((t) => `Cylinder ${t.number}: α = ${fig(t.angleDeg, 0)}°, z = ${trimmed(t.zMm, 1)} mm, cos α = ${trimmed(t.cos)}, sin α = ${trimmed(t.sin)}, z cos α = ${trimmed(t.zCos, 1)}, z sin α = ${trimmed(t.zSin, 1)}.`).join(' ')}`,
       `Once a turn: the arrows add to (${trimmed(s3.d.forcePhasor['1'].x)}, ${trimmed(s3.d.forcePhasor['1'].y)}), length ${sig(s3.d.forcePhasor['1'].size, 5)} at ${phasorDeg(s3.d.forcePhasor['1'].angleRad)}. The z arrows add to (${trimmed(mm(s3.d.couplePhasor['1'].x), 1)}, ${trimmed(mm(s3.d.couplePhasor['1'].y), 1)}) mm, length ${sig(mm(s3.d.couplePhasor['1'].size), 5)} mm at ${phasorDeg(s3.d.couplePhasor['1'].angleRad)}. Force ${sig(s3.P, 5)} × ${sig(s3.d.forcePhasor['1'].size, 5)} = ${sig(s3.d.primaryForce, 4)} N. Couple ${sig(s3.P, 5)} × ${sig(s3.d.couplePhasor['1'].size, 5)} = ${sig(s3.d.primaryCouple, 5)} N·m.`,
       `Twice a turn: 2α = ${listed(s3.two.map((t) => `${fig(t.angleDeg, 0)}°`))}, with cosines ${listed(s3.two.map((t) => trimmed(t.cos)))} and sines 0. The arrows cancel: no twice-a-turn force. z cos 2α = ${listed(s3.two.map((t) => trimmed(t.zCos, 1)))}, sum ${trimmed(mm(s3.d.couplePhasor['2'].x), 1)} mm, so the couple is ${sig(s3.S, 4)} × ${fig(s3.d.couplePhasor['2'].size, 3)} = ${sig(s3.d.secondaryCouple, 4)} N·m.`,
@@ -235,8 +251,8 @@ export const worked: readonly GearProblem[] = [
     id: 'D09-P004', kind: 'worked', figure: 'p004Diagrams', slip: 'Forces: add the arrows. Couples: add the arrows multiplied by z.',
     prompt: `Three cylinders, cranks at ${listed(c4.cranks.map((a) => `${a}°`))}, ${c4.pitchMm} mm apart; each ${massText(c4.kg)}, crank ${c4.rMm} mm, rod ${c4.lMm} mm; ${c4.rpm} rev/min. Which forces and couples cancel? Find those that do not.`,
     fields: [
-      force('force1', AMPLITUDE_NAMES[0], s4.d.primaryForce), couple('couple1', AMPLITUDE_NAMES[1], s4.d.primaryCouple),
-      force('force2', AMPLITUDE_NAMES[2], s4.d.secondaryForce), couple('couple2', AMPLITUDE_NAMES[3], s4.d.secondaryCouple),
+      force('force1', AMPLITUDE_NAMES[0], amplitudesOf(s4.d).force1), couple('couple1', AMPLITUDE_NAMES[1], amplitudesOf(s4.d).couple1),
+      force('force2', AMPLITUDE_NAMES[2], amplitudesOf(s4.d).force2), couple('couple2', AMPLITUDE_NAMES[3], amplitudesOf(s4.d).couple2),
     ],
     methods: [{ name: 'Arrows at α and 2α', steps: [
       'Principle. Forces: add the arrows. Couples: add the arrows multiplied by z.',
@@ -258,14 +274,14 @@ const P005_HELP = 'Work out P = m r ω² and S = P ÷ n first, with r in metres 
 const END_HELP = 'At the two ends of the stroke the force is P + S and −P + S.';
 const scaleSlips = (value: number, c: Given): readonly (readonly [number, string])[] =>
   [[value * MM_SLIP, 'Put r in metres.'], [value * speedSlip(c), 'Change rev/min to rad/s before you square the speed.']];
-const EXACT_SLIP = `The exact force needs the full formula. Here it is ${fig(s5.cylinder.exactForce - s5.cylinder.shortForm, 2)} N more than the short form.`;
+const EXACT_SLIP = 'The exact force needs the full formula. The short form is not the same value.';
 
 export const practice: readonly GearProblem[] = [
   {
     id: 'D09-P005', kind: 'practice', slip: P005_HELP,
     prompt: `One cylinder: crank ${c5.rMm} mm, rod ${c5.lMm} mm, ${massText(c5.kg)}, ${c5.rpm} rev/min. At ${c5.deg}°, find the primary, the secondary, their sum (the short form) and the exact force. Also find the exact force at each end of the stroke. Give each force with its sign: positive away from the shaft, negative toward it.`,
     fields: [
-      force('primary', `Primary at ${c5.deg}°`, s5.cylinder.primary), force('secondary', `Secondary at ${c5.deg}°`, 0),
+      force('primary', `Primary at ${c5.deg}°`, s5.cylinder.primary), force('secondary', `Secondary at ${c5.deg}°`, noiseless(s5.cylinder.secondary, s5.P)),
       force('short', `Short form at ${c5.deg}°`, s5.cylinder.shortForm, 0, CLOSE_RTOL), force('exact', `Exact force at ${c5.deg}°`, s5.cylinder.exactForce, 0, CLOSE_RTOL),
       force('outer', 'Exact force at the outer end', s5.d.stopForces.extendedN), force('inner', 'Exact force at the inner end', s5.d.stopForces.foldedN),
     ],
@@ -273,7 +289,7 @@ export const practice: readonly GearProblem[] = [
     methods: [{ name: 'Full solution', steps: [
       `n = ${trimmed(s5.n)}; ω = ${omega(c5)} rad/s; P = ${c5.kg} × ${metres(c5.rMm)} × ${omega(c5)}² = ${sig(s5.P, 5)} N; S = ${sig(s5.P, 5)} ÷ ${trimmed(s5.n)} = ${sig(s5.S, 5)} N.`,
       `At ${c5.deg}°: primary ${sig(s5.P, 5)} × ${sig(Math.cos(radians(c5.deg)), 5)} = ${sig(s5.cylinder.primary, 5)} N; secondary 0; short form ${sig(s5.cylinder.shortForm, 5)} N.`,
-      `Exact: n² cos ${2 * c5.deg}° + sin⁴${c5.deg}° = ${trimmed(s5.parts.a)}; (n² − sin²${c5.deg}°)^1.5 = ${sig(s5.parts.b, 4)}; F = ${sig(s5.P, 5)} × (cos ${c5.deg}° + ${trimmed(s5.parts.a)} ÷ ${sig(s5.parts.b, 4)}) = ${sig(s5.cylinder.exactForce, 4)} N, which is ${fig(s5.cylinder.exactForce - s5.cylinder.shortForm, 2)} N more than the short form.`,
+      `Exact: n² cos ${2 * c5.deg}° + sin⁴${c5.deg}° = ${trimmed(s5.parts.a)}; (n² − sin²${c5.deg}°)^1.5 = ${sig(s5.parts.b, 4)}; F = ${sig(s5.P, 5)} × (cos ${c5.deg}° + ${trimmed(s5.parts.a)} ÷ ${sig(s5.parts.b, 4)}) = ${sig(s5.cylinder.exactForce, 4)} N, which is ${fig(s5.cylinder.shortFormMiss.forceN, 2)} N more than the short form.`,
       `At the outer end ${signed(s5.d.stopForces.extendedN, 1)} N; at the inner end ${signed(s5.d.stopForces.foldedN, 1)} N.`,
     ] }],
     explanation: 'The twice-a-turn wave is zero here, so the short form is the primary alone, a little below the exact force.',
@@ -296,11 +312,11 @@ export const practice: readonly GearProblem[] = [
     ],
     hint: hintOf('D09-P006'),
     methods: [{ name: 'Full solution', steps: [
-      `ω = ${omega(c6)} rad/s; P = ${fig(c6.kg, 1)} × ${metres(c6.rMm)} × ${omega(c6)}² = ${sig(s6.P, 5)} N; S = ${sig(s6.S, 5)} N.`,
+      `ω = ${omega(c6, 6)} rad/s; P = ${fig(c6.kg, 1)} × ${metres(c6.rMm)} × ${omega(c6, 6)}² = ${sig(s6.P, 5)} N; S = ${sig(s6.S, 5)} N.`,
       `m_c = ${c6.share} × ${fig(c6.kg, 1)} × ${c6.rMm} ÷ ${c6.rcMm} = ${fig(s6.d.counterweight!.massKg!, 3)} kg.`,
       `At ${c6.deg}°: along ${c6.share} × ${sig(s6.P, 5)} × (${trimmed(Math.cos(radians(c6.deg)))}) = ${sig(left6.alongPrimary, 4)} N, toward the shaft; across −${c6.share} × ${sig(s6.P, 5)} × ${sig(Math.sin(radians(c6.deg)), 5)} = ${sig(left6.across, 4)} N, downward; together ${sig(left6.primarySize, 4)} N.`,
       `With c = ½ the once-a-turn force left is ${sig(s6.d.primaryLeftLargest!.any, 4)} N, half of P, at every angle.`,
-      `With the secondary, ${sig(s6.cylinder.secondary, 4)} N at ${c6.deg}°, the short form along the stroke is ${fig(left6.alongPrimary + s6.cylinder.secondary, 1)} N. With every part included the force along the stroke at ${c6.deg}° is ${sig(left6.alongExact, 4)} N, and over a whole turn the largest force left in any direction is ${fig(s6.d.exactLeftLargest!.any.value, 1)} N.`,
+      `With the secondary, ${sig(s6.cylinder.secondary, 4)} N at ${c6.deg}°, the short form along the stroke is ${fig(left6.alongShort, 1)} N. With every part included the force along the stroke at ${c6.deg}° is ${sig(left6.alongExact, 4)} N, and over a whole turn the largest force left in any direction is ${fig(s6.d.exactLeftLargest!.any.value, 1)} N.`,
     ] }],
     explanation: 'Half a counterweight leaves a once-a-turn force of steady size that turns the opposite way to the crank.',
     advice: {
@@ -314,17 +330,17 @@ export const practice: readonly GearProblem[] = [
     id: 'D09-P007', kind: 'practice', slip: 'Twice a turn, draw each arrow at twice its crank angle.',
     prompt: `Four cylinders, cranks at ${degList(c7.cranks)}, ${c7.pitchMm} mm apart; each ${massText(c7.kg)}, crank ${c7.rMm} mm, rod ${c7.lMm} mm; ${c7.rpm} rev/min. (a) Find the once-a-turn force and couple and the twice-a-turn force and couple. (b) Find the same four for the cranks at ${degList(c7.other)} instead, and say what setting them at ${degList(c7.cranks)} removes. Give each as a size, without a sign.`,
     fields: [
-      force('aForce1', `(a) ${AMPLITUDE_NAMES[0]}`, s7a.d.primaryForce), couple('aCouple1', `(a) ${AMPLITUDE_NAMES[1]}`, s7a.d.primaryCouple),
-      force('aForce2', `(a) ${AMPLITUDE_NAMES[2]}`, s7a.d.secondaryForce), couple('aCouple2', `(a) ${AMPLITUDE_NAMES[3]}`, s7a.d.secondaryCouple),
-      force('bForce1', `(b) ${AMPLITUDE_NAMES[0]}`, s7b.d.primaryForce), couple('bCouple1', `(b) ${AMPLITUDE_NAMES[1]}`, s7b.d.primaryCouple),
-      force('bForce2', `(b) ${AMPLITUDE_NAMES[2]}`, s7b.d.secondaryForce), couple('bCouple2', `(b) ${AMPLITUDE_NAMES[3]}`, s7b.d.secondaryCouple),
-      choice('removes', 'Setting the cranks as in (a) removes', REMOVES, 1),
+      force('aForce1', `(a) ${AMPLITUDE_NAMES[0]}`, amplitudesOf(s7a.d).force1), couple('aCouple1', `(a) ${AMPLITUDE_NAMES[1]}`, amplitudesOf(s7a.d).couple1),
+      force('aForce2', `(a) ${AMPLITUDE_NAMES[2]}`, amplitudesOf(s7a.d).force2), couple('aCouple2', `(a) ${AMPLITUDE_NAMES[3]}`, amplitudesOf(s7a.d).couple2),
+      force('bForce1', `(b) ${AMPLITUDE_NAMES[0]}`, amplitudesOf(s7b.d).force1), couple('bCouple1', `(b) ${AMPLITUDE_NAMES[1]}`, amplitudesOf(s7b.d).couple1),
+      force('bForce2', `(b) ${AMPLITUDE_NAMES[2]}`, amplitudesOf(s7b.d).force2), couple('bCouple2', `(b) ${AMPLITUDE_NAMES[3]}`, amplitudesOf(s7b.d).couple2),
+      choice('removes', 'Setting the cranks as in (a) removes', REMOVES, removedBy(s7b.d, s7a.d)),
     ],
     hint: hintOf('D09-P007'),
     methods: [{ name: 'Full solution', steps: [
       `ω = ${omega(c7)} rad/s; P = ${c7.kg} × ${metres(c7.rMm)} × ${omega(c7)}² = ${sig(s7a.P, 5)} N; S = ${sig(s7a.P, 5)} ÷ (${c7.lMm} ÷ ${c7.rMm}) = ${sig(s7a.S, 5)} N.`,
       `(a) Once a turn: cos α = ${commas(s7a.one.map((t) => t.cos))} adds to zero, and z cos α = ${zCos(s7a.one)} adds to zero: no force, no couple.`,
-      `Twice a turn: all four arrows point at 0°, so the force is ${s7a.two.length} × ${sig(s7a.S, 5)} = ${sig(s7a.d.secondaryForce, 5)} N. z cos 2α = ${zCos(s7a.two)} adds to zero: no couple.`,
+      `Twice a turn: all four arrows point at 0°, so the force is ${s7a.two.length} × S = ${sig(s7a.d.secondaryForce, 5)} N. z cos 2α = ${zCos(s7a.two)} adds to zero: no couple.`,
       `(b) Once a turn: cos α = ${commas(s7b.one.map((t) => t.cos))} adds to zero, so no force. z cos α = ${zCos(s7b.one)} adds to ${trimmed(mm(s7b.d.couplePhasor['1'].x), 1)} mm, so the couple is ${sig(s7b.P, 5)} × ${fig(s7b.d.couplePhasor['1'].size, 3)} = ${sig(s7b.d.primaryCouple, 5)} N·m.`,
       `Twice a turn: all four arrows point at 0° again, so the force is ${sig(s7b.d.secondaryForce, 5)} N and the couple 0.`,
       `So the arrangement in (a) removes the once-a-turn couple and leaves the twice-a-turn force as it was. With every part included the force in (a) reaches ${sig(s7a.d.exactLargestForce.value, 4)} N.`,
@@ -346,8 +362,8 @@ export const practice: readonly GearProblem[] = [
     id: 'D09-P008', kind: 'practice', slip: 'Add the arrows for the forces, and the arrows times z for the couples.',
     prompt: `Four cylinders, cranks at ${degList(c8.cranks)}, ${c8.pitchMm} mm apart; each ${massText(c8.kg)}, crank ${c8.rMm} mm, rod ${c8.lMm} mm; ${c8.rpm} rev/min. For each of the four amplitudes, say whether it is zero. Type a value, as a size, for each one; type 0 for one that is zero.`,
     fields: ([
-      ['force1', s8.d.primaryForceBalanced, s8.d.primaryForce, force], ['couple1', s8.d.primaryCoupleBalanced, s8.d.primaryCouple, couple],
-      ['force2', s8.d.secondaryForceBalanced, s8.d.secondaryForce, force], ['couple2', s8.d.secondaryCoupleBalanced, s8.d.secondaryCouple, couple],
+      ['force1', s8.d.primaryForceBalanced, amplitudesOf(s8.d).force1, force], ['couple1', s8.d.primaryCoupleBalanced, amplitudesOf(s8.d).couple1, couple],
+      ['force2', s8.d.secondaryForceBalanced, amplitudesOf(s8.d).force2, force], ['couple2', s8.d.secondaryCoupleBalanced, amplitudesOf(s8.d).couple2, couple],
     ] as const).flatMap(([id, balanced, value, make], i) => [
       choice(`${id}Zero`, AMPLITUDE_NAMES[i]!, ['zero', 'not zero'], balanced ? 0 : 1),
       make(id, `${AMPLITUDE_NAMES[i]}, its value`, value),
@@ -362,13 +378,13 @@ export const practice: readonly GearProblem[] = [
     ] }],
     explanation: 'Only the once-a-turn couple is left: the forces of both kinds cancel, and so does the twice-a-turn couple.',
     advice: {
-      force1Zero: ['', 'Add the four unit arrows at the crank angles: they come back to the start.'],
+      force1Zero: ['', 'Add the four unit arrows at the crank angles head to tail, and see where the last one ends.'],
       force1: wrong('If the arrows of that kind close, its value is 0.'),
-      couple1Zero: ['The arrows cancel, but check the sum after you multiply each one by its arm.', ''],
-      couple1: wrong('Multiply each arrow by its arm before you add, then multiply the length by P, with z in metres.', [0, 'The arrows cancel, but check the sum after you multiply each one by its arm.']),
-      force2Zero: ['', 'Draw each arrow at twice its crank angle: two point one way and two the other.'],
+      couple1Zero: ['Multiply each arrow by its arm before you add them, and see where the last one ends.', ''],
+      couple1: wrong('Multiply each arrow by its arm before you add, then multiply the length by P, with z in metres.', [0, 'Check the sum after you multiply each arrow by its arm.']),
+      force2Zero: ['', 'Draw each arrow at twice its crank angle and add them head to tail.'],
       force2: wrong('If the arrows of that kind close, its value is 0.'),
-      couple2Zero: ['', 'Multiply each arrow at twice the crank angle by its arm: they add to nothing.'],
+      couple2Zero: ['', 'Multiply each arrow at twice the crank angle by its arm, then add them head to tail.'],
       couple2: wrong('If the arrows times z close, the couple is 0.'),
     },
   },
@@ -381,7 +397,7 @@ export const SOLVE_NOTE: readonly string[] = [
   'Three methods are taught here, each with worked and practice problems: the once-a-turn and twice-a-turn forces of one cylinder, and the exact force; a counterweight: its mass, the force left along and across the stroke, and the largest left; an engine with several cylinders: a table of α, 2α and z, then the four amplitudes.',
   'In every problem θ is measured counter-clockwise from the outer end of the stroke, forces along the stroke are positive away from the shaft, forces across it are positive upward, and z is measured from the middle of the engine. First change rev/min to rad/s: ω = rev/min × π ÷ 30.',
   'Working values are shown to four or five figures but carried in full, so your last figure may differ by one.',
-  'How answers are checked: a number is accepted if it differs from the correct value by no more than 0.5 % of that value plus a small fixed amount (the small amount lets values near zero pass). In practice problem 1 the short form and the exact force are marked more closely, 0.1 % plus the small amount, so that the two are told apart. Type answers in the unit shown beside the box, with their sign where asked.',
+  'How answers are checked: a number is accepted if it differs from the correct value by no more than 0.5 % of that value plus a small fixed amount (the small amount lets values near zero pass). In Practice 1 the short form and the exact force are marked more closely, 0.1 % plus the small amount, so that the two are told apart. Type answers in the unit shown beside the box, with their sign where asked.',
 ];
 
 const question = (id: string, lo: string, prompt: string, fields: GearProblem['fields'], slip: string, explanation: string, advice: NonNullable<GearProblem['advice']>): GearProblem =>
@@ -399,7 +415,7 @@ export const items: readonly GearProblem[] = [
       { ...force('sum', `Sum at ${c101.deg}° (the short form)`, s101.cylinder.shortForm, 1), also: [s101.cylinder.exactForce] },
     ],
     'P = m r ω², S = P ÷ n.',
-    `P = ${c101.kg} × ${metres(c101.rMm)} × ${omega(c101)}² = ${sig(s101.P, 5)} N; S = ${sig(s101.P, 5)} ÷ ${trimmed(s101.n)} = ${sig(s101.S, 5)} N. At ${c101.deg}°: primary ${sig(s101.cylinder.primary, 5)} N, secondary ${sig(s101.cylinder.secondary, 5)} N, sum ${sig(s101.cylinder.shortForm, 5)} N.`,
+    `P = ${c101.kg} × ${metres(c101.rMm)} × ${omega(c101, 7)}² = ${sig(s101.P, 5)} N; S = ${sig(s101.P, 5)} ÷ ${trimmed(s101.n)} = ${sig(s101.S, 5)} N. At ${c101.deg}°: primary ${sig(s101.cylinder.primary, 5)} N, secondary ${sig(s101.cylinder.secondary, 5)} N, sum ${sig(s101.cylinder.shortForm, 5)} N.`,
     {
       P: wrong('Use P = m r ω², with r in metres and ω in rad/s.'),
       S: wrong('S is P divided by n = l ÷ r.', [sTimesN(s101), 'Divide P by n, do not multiply.']),
@@ -411,12 +427,12 @@ export const items: readonly GearProblem[] = [
     `One cylinder: crank ${c102.rMm} mm, rod ${c102.lMm} mm, ${massText(c102.kg)}, ${c102.rpm} rev/min. At a quarter turn (${c102.deg}°), find the exact force on the frame and the short-form force, with their signs, and say how far apart they are as a percentage of P.`,
     [
       force('exact', 'Exact force', s102.cylinder.exactForce, 1), force('short', 'Short-form force', s102.cylinder.shortForm, 1),
-      field('apart', 'Apart, as a percentage of P (a positive number)', '%', (100 * Math.abs(s102.cylinder.exactForce - s102.cylinder.shortForm)) / s102.P, 2, ATOL.percent),
+      field('apart', 'Apart, as a percentage of P (a positive number)', '%', numberOf(s102.cylinder.shortFormMiss.percentOfP), 2, ATOL.percent),
     ],
     'Use the full formula for the exact force and P cos θ + S cos 2θ for the short form.',
-    `n = ${trimmed(s102.n)}, ω = ${omega(c102)} rad/s, P = ${sig(s102.P, 5)} N, S = ${sig(s102.S, 5)} N. Short form ${sig(s102.cylinder.shortForm, 5)} N. Exact: n² cos ${2 * c102.deg}° + sin⁴${c102.deg}° = ${trimmed(s102.parts.a)}; (n² − 1)^1.5 = ${sig(s102.parts.b, 5)}; F = ${sig(s102.P, 5)} × (${sig(s102.parts.a / s102.parts.b, 5)}) = ${sig(s102.cylinder.exactForce, 5)} N. Apart by ${fig(s102.d.shortFormLargestError.percentOfP as number, 2)} % of P.`,
+    `n = ${trimmed(s102.n)}, ω = ${omega(c102)} rad/s, P = ${sig(s102.P, 5)} N, S = ${sig(s102.S, 5)} N. Short form ${sig(s102.cylinder.shortForm, 5)} N. Exact: n² cos ${2 * c102.deg}° + sin⁴${c102.deg}° = ${trimmed(s102.parts.a)}; (n² − 1)^1.5 = ${sig(s102.parts.b, 5)}; F = ${sig(s102.P, 5)} × (${sig(s102.parts.a / s102.parts.b, 5)}) = ${sig(s102.cylinder.exactForce, 5)} N. Apart by ${fig(numberOf(s102.cylinder.shortFormMiss.percentOfP), 2)} % of P.`,
     {
-      exact: wrong('Put n, θ = 90° and P into the full formula.', [s102.cylinder.shortForm, `That is the short form. The exact force is larger here: with a short rod the difference is ${fig(s102.d.shortFormLargestError.percentOfP as number, 0)} % of P.`]),
+      exact: wrong('Put n, θ = 90° and P into the full formula.', [s102.cylinder.shortForm, 'That is the short form. With a rod this short the exact force is not the same.']),
       short: wrong(`At ${c102.deg}° the primary is zero.`, [-sTimesN(s102), `S is P divided by n = ${trimmed(s102.n)}.`]),
       apart: wrong('Divide the difference between the two forces by P and write it as a percentage.'),
     }),
@@ -439,11 +455,11 @@ export const items: readonly GearProblem[] = [
   question('D09-P104', 'LO2',
     `One cylinder: crank ${c104.rMm} mm, rod ${c104.lMm} mm, ${massText(c104.kg)}, ${c104.rpm} rev/min. (a) Which counterweight share makes the largest once-a-turn force left, in any direction, as small as possible? Give it as a decimal between 0 and 1, and give that largest force. (b) What counterweight mass at ${c104.rcMm} mm gives that share?`,
     [
-      field('share', '(a) Share', '', BEST_SHARE, 1, ATOL.share), force('largest', '(a) Largest force left', s104.d.primaryLeftLargest!.any, 1),
+      field('share', '(a) Share', '', best104, 1, ATOL.share), force('largest', '(a) Largest force left', s104.d.primaryLeftLargest!.any, 1),
       mass('mass', '(b) Counterweight mass', s104.d.counterweight!.massKg!),
     ],
     'The largest left is the larger of (1 − c) P and c P.',
-    `(a) The larger of (1 − c) P and c P is smallest when they are equal: c = ½, leaving ${fig(s104.d.primaryLeftLargest!.any, 1)} N. (b) m_c = ${BEST_SHARE} × ${fig(c104.kg, 1)} × ${c104.rMm} ÷ ${c104.rcMm} = ${fig(s104.d.counterweight!.massKg!, 3)} kg.`,
+    `(a) The larger of (1 − c) P and c P is smallest when they are equal: c = ½, leaving ${fig(s104.d.primaryLeftLargest!.any, 1)} N. (b) m_c = ${best104} × ${fig(c104.kg, 1)} × ${c104.rMm} ÷ ${c104.rcMm} = ${fig(s104.d.counterweight!.massKg!, 3)} kg.`,
     {
       share: wrong('Make (1 − c) P and c P equal.', [1, `A full counterweight leaves ${sig(s104.P, 4)} N across the stroke.`]),
       largest: wrong('Take the larger of (1 − c) P and c P at your share.'),
@@ -452,11 +468,11 @@ export const items: readonly GearProblem[] = [
   question('D09-P105', 'LO3',
     `Four cylinders, each ${massText(c105.kg)}, crank ${c105.rMm} mm, rod ${c105.lMm} mm, ${c105.pitchMm} mm apart, run at ${c105.rpm} rev/min. The cranks are at ${degList(c105.cranks)}. They are then rearranged to ${degList(c105.other)}. For both arrangements, find the once-a-turn force and couple and the twice-a-turn force and couple, as sizes, and say which one the change removes.`,
     [
-      force('beforeForce1', `Before: ${AMPLITUDE_NAMES[0]!.toLowerCase()}`, s105a.d.primaryForce), couple('beforeCouple1', `Before: ${AMPLITUDE_NAMES[1]!.toLowerCase()}`, s105a.d.primaryCouple, 1),
-      force('beforeForce2', `Before: ${AMPLITUDE_NAMES[2]!.toLowerCase()}`, s105a.d.secondaryForce), couple('beforeCouple2', `Before: ${AMPLITUDE_NAMES[3]!.toLowerCase()}`, s105a.d.secondaryCouple),
-      force('afterForce1', `After: ${AMPLITUDE_NAMES[0]!.toLowerCase()}`, s105b.d.primaryForce), couple('afterCouple1', `After: ${AMPLITUDE_NAMES[1]!.toLowerCase()}`, s105b.d.primaryCouple),
-      force('afterForce2', `After: ${AMPLITUDE_NAMES[2]!.toLowerCase()}`, s105b.d.secondaryForce), couple('afterCouple2', `After: ${AMPLITUDE_NAMES[3]!.toLowerCase()}`, s105b.d.secondaryCouple),
-      choice('removes', 'The change removes', REMOVES, 1),
+      force('beforeForce1', `Before: ${AMPLITUDE_NAMES[0]!.toLowerCase()}`, amplitudesOf(s105a.d).force1), couple('beforeCouple1', `Before: ${AMPLITUDE_NAMES[1]!.toLowerCase()}`, amplitudesOf(s105a.d).couple1, 1),
+      force('beforeForce2', `Before: ${AMPLITUDE_NAMES[2]!.toLowerCase()}`, amplitudesOf(s105a.d).force2), couple('beforeCouple2', `Before: ${AMPLITUDE_NAMES[3]!.toLowerCase()}`, amplitudesOf(s105a.d).couple2),
+      force('afterForce1', `After: ${AMPLITUDE_NAMES[0]!.toLowerCase()}`, amplitudesOf(s105b.d).force1), couple('afterCouple1', `After: ${AMPLITUDE_NAMES[1]!.toLowerCase()}`, amplitudesOf(s105b.d).couple1),
+      force('afterForce2', `After: ${AMPLITUDE_NAMES[2]!.toLowerCase()}`, amplitudesOf(s105b.d).force2), couple('afterCouple2', `After: ${AMPLITUDE_NAMES[3]!.toLowerCase()}`, amplitudesOf(s105b.d).couple2),
+      choice('removes', 'The change removes', REMOVES, removedBy(s105a.d, s105b.d)),
     ],
     'Twice a turn, draw each arrow at twice its crank angle.',
     `P = ${sig(s105a.P, 5)} N, S = ${sig(s105a.S, 5)} N. Before: once-a-turn force ${sig(s105a.d.primaryForce)}, couple ${sig(s105a.d.primaryCouple, 4)} N·m; twice-a-turn force ${sig(s105a.d.secondaryForce, 4)} N, couple ${sig(s105a.d.secondaryCouple)}. After: ${sig(s105b.d.primaryForce)}, ${sig(s105b.d.primaryCouple)}, ${sig(s105b.d.secondaryForce, 4)} N, ${sig(s105b.d.secondaryCouple)}. The change removes the once-a-turn couple; the twice-a-turn force stays.`,
@@ -466,19 +482,19 @@ export const items: readonly GearProblem[] = [
       beforeForce2: wrong('Draw the four arrows at twice the crank angles.', [0, TWICE_HELP]),
       beforeCouple2: wrong(ARM_HELP),
       afterForce1: wrong(ADD_ARROWS),
-      afterCouple1: wrong(ARM_HELP, [s105a.d.primaryCouple, `With ${degList(c105.other)} the z cos α values are ${zCos(s105b.one)} mm: they add to 0.`]),
+      afterCouple1: wrong(ARM_HELP, [s105a.d.primaryCouple, `With ${degList(c105.other)} the z cos α values are ${zCos(s105b.one)} mm: add them again, each with its sign.`]),
       afterForce2: wrong('Draw the four arrows at twice the crank angles.', [0, TWICE_HELP]),
       afterCouple2: wrong(ARM_HELP),
       removes: REMOVES_REPLIES,
     }),
   question('D09-P106', 'LO3',
     `Two cylinders ${c106.pitchMm} mm apart, cranks at ${listed(c106.cranks.map((a) => `${a}°`))}; each ${massText(c106.kg)}, crank ${c106.rMm} mm, rod ${c106.lMm} mm; ${c106.rpm} rev/min. Find the once-a-turn force and the once-a-turn couple about the middle of the engine.`,
-    [force('force', 'Once-a-turn force', s106.d.primaryForce), couple('couple', 'Once-a-turn couple', s106.d.primaryCouple, 1)],
+    [force('force', 'Once-a-turn force', amplitudesOf(s106.d).force1), couple('couple', 'Once-a-turn couple', amplitudesOf(s106.d).couple1, 1)],
     'Add the unit arrows head to tail, then the arrows times z.',
     `ω = ${omega(c106)} rad/s; P = ${sig(s106.P, 5)} N. The arrows add to length ${trimmed(s106.d.forcePhasor['1'].size)}: force ${sig(s106.d.primaryForce, 4)} N. The z arrows add to ${sig(mm(s106.d.couplePhasor['1'].size))} mm: couple ${sig(s106.P, 5)} × ${sig(s106.d.couplePhasor['1'].size, 5)} = ${sig(s106.d.primaryCouple, 4)} N·m.`,
     {
       force: wrong('Add the two unit arrows head to tail, then multiply the length of the sum by P.',
-        [c106.cranks.length * s106.P, `The arrows are ${c106.cranks[1]}° apart: together they are only as long as one arrow, not two.`]),
+        [c106.cranks.length * s106.P, `The arrows are ${c106.cranks[1]}° apart, so their lengths do not simply add. Add them head to tail.`]),
       couple: wrong('Multiply each arrow by its arm, add them head to tail, then multiply the length by P, with z in metres.',
         [2 * s106.d.primaryCouple, `Each cylinder is ${c106.pitchMm / 2} mm from the middle, not ${c106.pitchMm} mm.`],
         [s106.P * s106.one.reduce((sum, t) => sum + Math.abs(t.zMm), 0) / 1000, `The two arm arrows point different ways, so their lengths do not add to ${c106.pitchMm} mm. Add them head to tail: ${sig(mm(s106.d.couplePhasor['1'].size))} mm.`]),

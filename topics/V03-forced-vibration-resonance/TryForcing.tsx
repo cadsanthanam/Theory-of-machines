@@ -51,6 +51,12 @@ function Choice<T extends string | number>({ name, legend, options, value, onPic
 interface Inputs { readonly speed: number; readonly lagW: number; readonly noDamper: boolean }
 const START: Inputs = { speed: 0, lagW: LAG_SPEEDS[0], noDamper: false };
 
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
+
 export function TryForcing() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
@@ -91,7 +97,7 @@ export function TryForcing() {
   };
   const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setParts(false); setWhole(false); setActed(false); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(); };
-  const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setInputs(last); if (step !== 1) hold(); };
+  const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setInputs(last); if (step !== 1) hold(); else if (last.speed === 0) setPlaying(false); };
   const blocked = (step === 1 && speed === 0) || (step === 3 && !on) || time >= end;
   const play = () => {
     if (playing) { setPlaying(false); return; }
@@ -101,10 +107,11 @@ export function TryForcing() {
   };
   const jump = (t: number) => { setPlaying(false); setTyped(null); moveTo(Math.max(0, Math.min(end, t))); };
   const scrub = (text: string) => {
-    const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+    const t = timeIn(text, end);
     setPlaying(false); setTyped(text);
-    if (text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4) moveTo(Math.min(end, t));
+    if (t !== null) moveTo(t);
   };
+  const timeError = typed === null || timeIn(typed, end) !== null ? undefined : `Type a time from 0 to ${end.toFixed(3)} s. The drawing still shows ${time.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   // What the rig shows.
@@ -211,6 +218,7 @@ export function TryForcing() {
       {step === 3 ? <>
         <label className={parts ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={parts} disabled={noDamper} onChange={(e) => setParts(e.target.checked)} data-testid="v03-parts" /><span className="gear-dot" aria-hidden="true" />Show the steady part and the start part</label>
         {open ? <>
+          <p className="vel-note" data-testid="v03-with-damper">With the damper fitted:</p>
           <p data-testid="v03-died">{diedSentence()}</p>
           <p>{leftSentence()}</p>
           <p data-testid="v03-undamped">{undampedSentence()}</p>
@@ -219,7 +227,7 @@ export function TryForcing() {
       </> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v03-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: time, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      {step !== 1 ? <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(end.toFixed(3))} step={0.001} testId="v03-time" /> : null}
+      {step !== 1 ? <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(end.toFixed(3))} step={0.001} error={timeError} testId="v03-time" /> : null}
       <div className="vel-controls">
         {step !== 1 ? <>
           <Button onClick={() => jump(time - STEP_S)} data-testid="v03-back">Back {STEP_S} s</Button>

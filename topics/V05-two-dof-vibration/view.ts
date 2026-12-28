@@ -108,10 +108,10 @@ export function moreAbsorber(): string[] {
   const small = SPRINGS.map((k) => curvePoint(k).absorberMm), same = small.every((x) => Math.abs(x - small[0]!) < 1e-6);
   return [
     ...(same ? [`The small mass swings ${sig3(small[0]!)} mm at every setting here, because the machine is at its own resonance.`] : []),
-    `The two new resonances are at ${sig3(ra)} and ${sig3(rb)} rev/min (${fixed(a, 1)} and ${fixed(b, 1)} rad/s).`,
+    `With the ${TUNED_SPRING} N/m spring the two new resonances are at ${sig3(ra)} and ${sig3(rb)} rev/min (${fixed(a, 1)} and ${fixed(b, 1)} rad/s).`,
     ...(forcedAt(TUNED_SPRING).machineAloneState === 'no-steady-swing' ? ['Without the absorber the machine has no steady swing at this speed.'] : []),
     `At ${NEARBY_SPEEDS[0]} and ${NEARBY_SPEEDS[1]} rad/s the tuned machine swings ${near.map((f) => sig3(mm(Math.abs(f.amplitude1M!)))).join(' and ')} mm, against ${near.map((f) => sig3(mm(Math.abs(f.machineAloneAmplitudeM!)))).join(' and ')} mm without the absorber.`,
-    `Started from rest, with no damping, the machine is not still: in the first ten forcing periods it swings up to ${sig3(mm(largestSwingFromRest({ ...MACHINE, springMiddleNPerM: TUNED_SPRING })!))} mm. Only the steady part is still.`,
+    `Started from rest with the ${TUNED_SPRING} N/m spring and no damping, the machine is not still: in the first ten forcing periods it swings up to ${sig3(mm(largestSwingFromRest({ ...MACHINE, springMiddleNPerM: TUNED_SPRING })!))} mm. Only the steady part is still.`,
   ];
 }
 export const stillSentence = SENTENCES.machineStill;

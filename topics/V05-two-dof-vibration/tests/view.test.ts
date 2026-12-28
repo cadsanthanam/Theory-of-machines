@@ -50,10 +50,10 @@ describe('Activity 3', () => {
   it('has the further remarks', () => {
     expect(view.moreAbsorber()).toEqual([
       'The small mass swings 25.0 mm at every setting here, because the machine is at its own resonance.',
-      'The two new resonances are at 153 and 238 rev/min (16.0 and 25.0 rad/s).',
+      'With the 1600 N/m spring the two new resonances are at 153 and 238 rev/min (16.0 and 25.0 rad/s).',
       'Without the absorber the machine has no steady swing at this speed.',
       'At 19 and 21 rad/s the tuned machine swings 2.85 and 2.44 mm, against 51.3 and 48.8 mm without the absorber.',
-      'Started from rest, with no damping, the machine is not still: in the first ten forcing periods it swings up to 11.2 mm. Only the steady part is still.',
+      'Started from rest with the 1600 N/m spring and no damping, the machine is not still: in the first ten forcing periods it swings up to 11.2 mm. Only the steady part is still.',
     ]);
   });
 });

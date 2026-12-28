@@ -9,7 +9,7 @@ import { SpeedTorqueChart, TurnChart } from './Plots';
 import { Drawing, FreeBodies, Key, LINKAGE_BARS, SUPPORTS, linkagePose } from './Rig';
 import {
   ACCELERATION_SCALE_NOTE, DEG, LINKS_MM, accelerationArrows, appliedCouples, degrees, frameArrows, freeBodies, inertiaArrows, paramsOf, poseOf, powerBars, queryOf, scaleNote, sig,
-  speedCurve, torquePlot, turnOf,
+  speedCurve, tableRows, torquePlot, turnOf,
 } from './view';
 import type { Arrow, Box } from './view';
 
@@ -78,14 +78,16 @@ function PowerFigure() {
 }
 
 function TorqueSpeedFigure() {
-  const marks = speedCurve(90, [10, 50, 100]);
+  const marks = speedCurve(90, [10, 50, 100]), steps = speedCurve(90, Array.from({ length: 11 }, (_, i) => 10 * i));
   return <Fig k="torque-speed" note="No load, flat, crank at 90°.">
-    <SpeedTorqueChart points={speedCurve(90)} marks={marks} thetaDeg={90} summary={words('torque-speed')} />
+    <SpeedTorqueChart points={speedCurve(90)} marks={marks} thetaDeg={90} summary={words('torque-speed')}
+      table={{ caption: 'Torque at 90° against crank speed', columns: ['Crank speed (rad/s)', 'Torque (N·m)'], rows: steps.map(([w, t]) => [String(w), sig(t)]) }} />
   </Fig>;
 }
 
 function TurnFigure() {
-  return <Fig k="turn"><TurnChart plot={torquePlot(turnOf(PRESET))} /></Fig>;
+  return <Fig k="turn"><TurnChart plot={torquePlot(turnOf(PRESET))}
+    table={{ caption: 'Torque every 30° of the turn', columns: ['Crank angle (degrees)', 'Torque (N·m)'], rows: tableRows(PRESET).map((r) => [r[0]!, r[1]!]) }} /></Fig>;
 }
 
 /** Figure 8: the frame with the two forces of the moving links and their sum, tip to tail. */

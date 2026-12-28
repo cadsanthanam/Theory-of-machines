@@ -12,6 +12,7 @@ import type { Drive, F05Input } from './model';
 import { DriveDrawing, PIECE_COLOURS, Strip } from './Rig';
 import {
   ACTIVITIES, CENTRE_STEPS_MM, CROSSED_CLOSE_MM, DEG, DRIVE_STAGE, ENTRY_TEXT, FIT_LENGTH_M, PLAY_SCREEN_S, PRESET, SLOWED_DOWN, STEP_HEADERS, UNROLL_SCREEN_S,
+  WAITING_LINES, revealed,
   dataOf, fig, fitInput, joints, markAt, metres, metrics, mmFine, moreLines, observation, observeLines, playDistance, rigLines, stageText, stateSentences,
   stepInput, stepRows, unrolled,
 } from './view';
@@ -34,7 +35,7 @@ export function TryBelt() {
   useEffect(clearAsked, []);
   const [key, setKey] = useState<ActivityId>('A001'), [drive, setDrive] = useState<Drive>(start ?? 'open'), [step, setStep] = useState(0), [extra, setExtra] = useState<Extra>(null);
   const [acted, setActed] = useState(start !== null), [screenS, setScreen] = useState(0), [playing, setPlaying] = useState(false), [joint, setJoint] = useState(-1);
-  const [progress, setProgress] = useState(0), [unrolling, setUnrolling] = useState(false), [tried, setTried] = useState<readonly Tried[]>([]);
+  const [progress, setProgress] = useState(0), [unrolling, setUnrolling] = useState(false), [tried, setTried] = useState<readonly Tried[]>(start === 'crossed' ? [{ shown: start }] : []);
   const [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false), [dragging, setDragging] = useState(false);
   const reduced = useMemo(lessMotion, []);
 
@@ -56,7 +57,7 @@ export function TryBelt() {
   const restart = (next: ActivityId) => {
     rest(); setKey(next); setDrive('open'); setStep(0); setExtra(null); setActed(false); setUnrolling(false); setProgress(0); setTried(next === 'A003' ? [{ centreMm: CENTRE_STEPS_MM[0] }] : []); setGuess(null);
   };
-  const pickDrive = (next: Drive) => { rest(); setDrive(next); setActed(true); };
+  const pickDrive = (next: Drive) => { rest(); setDrive(next); setActed(true); note({ shown: next }); };
   const goTo = (next: number) => {
     const i = Math.min(CENTRE_STEPS_MM.length - 1, Math.max(0, next));
     rest(); setStep(i); setExtra(null); setActed(true); note({ centreMm: CENTRE_STEPS_MM[i]! });
@@ -98,6 +99,8 @@ export function TryBelt() {
 
   const sentences = acted && (key !== 'A002' || done) ? stateSentences(p) : [];
   const says = observation(key, tried);
+  // What under More answers the guess waits for the guess, or for the learner to have done what it is about. The guess stays optional.
+  const show = revealed(key, guess !== null, tried);
   const [nextKey, nextText] = NEXT[key];
   // The shaft distance on the stage. While a case from More is shown the slider is off: it holds only the steps.
   const apart = extra === 'fit' ? `${mmFine(dataOf(p).centreDistanceM)} mm` : `${extra === 'crossed' ? CROSSED_CLOSE_MM : cMm} mm`;
@@ -108,6 +111,7 @@ export function TryBelt() {
   return <section className="try-velocity f05-try" data-testid="f05-experiment" aria-label="A flat belt on two pulleys" data-activity={key} data-drive={p.drive} data-along={along.toFixed(3)}>
     <nav className="f05-steps" aria-label="Activities">{Object.values(ACTIVITIES).map((a, i) => <Button key={a.id} tone={a.id === key ? 'primary' : 'secondary'} aria-current={a.id === key ? 'step' : undefined} onClick={() => { if (a.id !== key) restart(a.id); }}>{i + 1}. {a.title}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f05-instruction">{activity.instruction}</p>
+    <div className="gear-controls"><Choice name={'f05-guess-' + key} legend={`My guess: ${activity.guess.question}`} options={activity.guess.options.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className="f05-stage">
       <div>
@@ -141,28 +145,29 @@ export function TryBelt() {
       {nextKey ? <Button className="vel-next" onClick={() => restart(nextKey)} data-testid="f05-next">{nextText}</Button> : <Link className="gear-link vel-next" to="/lab/F05/solve" data-testid="f05-next">{nextText}</Link>}
     </div>
 
-    <div className="gear-controls"><Choice name={'f05-guess-' + key} legend={`My guess: ${activity.guess.question}`} options={activity.guess.options.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
-
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       <p className="f05-head">What to do</p>
       <ol>{activity.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      {show ? null : <p className="gear-note" data-testid="f05-waiting">{WAITING_LINES[key]}</p>}
       {key === 'A003' ? <>
-        <PlotTable testId="f05-table" caption="The open belt at each shaft distance" columns={STEP_HEADERS} rows={stepRows()} />
+        {show ? <PlotTable testId="f05-table" caption="The open belt at each shaft distance" columns={STEP_HEADERS} rows={stepRows()} /> : null}
         <div className="f05-extras">
           <Button aria-pressed={extra === 'crossed'} onClick={() => showExtra(extra === 'crossed' ? null : 'crossed')} data-testid="f05-crossed">Crossed belt at {CROSSED_CLOSE_MM} mm</Button>
           <Button aria-pressed={extra === 'fit'} onClick={() => showExtra(extra === 'fit' ? null : 'fit')} data-testid="f05-fit">Fit a {metres(FIT_LENGTH_M)} m belt</Button>
         </div>
       </> : null}
-      <p className="f05-head">What to observe</p>
-      <ul>{observeLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
-      <p className="f05-head">The numbers behind it</p>
-      <ul data-testid="f05-more">{moreLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
+      {show ? <>
+        <p className="f05-head">What to observe</p>
+        <ul data-testid="f05-observe">{observeLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
+        <p className="f05-head">The numbers behind it</p>
+        <ul data-testid="f05-more">{moreLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
+      </> : null}
       {key === 'A001' ? <>
         <label className="f05-range"><span>Distance along the belt: {metres(along)} m</span>
           <input type="range" min={0} max={length} step={length / 100} value={along} aria-valuetext={`${metres(along)} m`} onChange={(e) => scrub(Number(e.target.value))} data-testid="f05-scrub" /></label>
-        <div className="f05-two">{(['open', 'crossed'] as const).map((d) => <figure key={d} className="gear-figure">
+        {show ? <div className="f05-two" data-testid="f05-two">{(['open', 'crossed'] as const).map((d) => <figure key={d} className="gear-figure">
           <DriveDrawing p={stepInput(PRESET.cMm, d)} label={stageText(stepInput(PRESET.cMm, d))} values names={false} />
-          <figcaption>{d === 'open' ? 'Open belt' : 'Crossed belt: only the belt changes'}</figcaption></figure>)}</div>
+          <figcaption>{d === 'open' ? 'Open belt' : 'Crossed belt: only the belt changes'}</figcaption></figure>)}</div> : null}
       </> : null}
       <p className="f05-head">Kept the same</p>
       <ul>{rigLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
