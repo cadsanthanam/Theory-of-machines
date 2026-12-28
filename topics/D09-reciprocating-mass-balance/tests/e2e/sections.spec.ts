@@ -24,6 +24,7 @@ test('D09 Overview, Concepts and Recap: question, objectives, seven ideas with t
 
 test('D09 at 320 and 390 px: every label of a drawing is inside it, and no page scrolls sideways', async ({ page }) => {
   if (mode !== 'preview') return;
+  test.slow(); // ten page loads; on a loaded machine they can pass the default time limit
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 700 });
     for (const section of ['intro', 'concepts', 'solve', 'assessment', 'summary']) {
