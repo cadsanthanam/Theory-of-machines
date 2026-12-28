@@ -1,5 +1,7 @@
 // V02 written sections: every number against draft/fixtures.json (written by the reference script, not by the model), the printed arithmetic,
 // the answer rule, the slips and the language.
+import { isValidElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -8,6 +10,9 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { HINTS, items, solved, traceTable } from '../content';
 import { lesson } from '../lesson';
+import { figures } from '../Figures';
+import { DAMPERS, RIG, compareSentence, damperSentence, justUnderSentence, shortFormSentence, topsListSentence, topsSentence } from '../view';
+import type { Damper } from '../view';
 import { metadata } from '../topic';
 
 const all = [...solved, ...items], byId = (id: string) => all.find((p) => p.id === 'V02-' + id)!;
@@ -88,7 +93,16 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _t, ...rest } = lesson; void _t;
 const written = { ...rest, recap: { ...rest.recap, recall: rest.recap.recall.map(({ prompt, answer }) => ({ prompt, answer })) } };
 const problemText = (p: GearProblem) => [p.prompt, p.explanation, ...(p.given ?? []), ...strings(p.methods), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)];
+/** What a learner reads or hears on the drawings: their text alternatives, their labels and their captions. */
+const drawn = Object.values(figures).flatMap((figure) => {
+  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>([^<]*)<\/figcaption>|<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1] ?? m[2] ?? m[3]!);
+});
+/** The sentences of the Experiment that carry numbers. The one about the short form has a test of its own below. */
+const spoken = [topsSentence(), topsListSentence(RIG), compareSentence(), justUnderSentence(), ...(Object.keys(DAMPERS) as Damper[]).map(damperSentence)];
 const texts: readonly (readonly [string, string])[] = [
+  ...drawn.map((s) => ['drawing', s] as const),
+  ...spoken.map((s) => ['experiment', s] as const),
   ...strings(written).filter((s) => !s.startsWith('/lab/')).map((s) => ['lesson', s] as const),
   ...all.flatMap((p) => problemText(p).map((s) => [p.id, s] as const)),
   ...traceTable().flat().map((s) => ['P107 table', s] as const),
@@ -103,6 +117,26 @@ describe('every printed number is one the fixtures hold', () => {
   it('looks at many numbers, and would not accept a wrong one', () => {
     expect(texts.reduce((n, [, s]) => n + printed(s).length, 0)).toBeGreaterThan(400);
     expect([known('0.316'), known('0.3163'), known('17.23')]).toEqual([true, false, false]);
+  });
+});
+
+/** The parts and slips the text file works out, each compared with the fixture of the same name: [fixture, quantity, problem, decimals, factor to the printed unit]. */
+const PARTS: readonly (readonly [string, string, string, number, number])[] = [
+  ['F39', 'P001 oneLessZetaSquared', 'P001', 2, 1], ['F39', 'P001 sqrtOneLessZetaSquared', 'P001', 4, 1], ['F39', 'P001 twoPiZeta', 'P001', 3, 1], ['F39', 'P001 topRatio', 'P001', 2, 1],
+  ['F39', 'P001 decay@t=0.1', 'P001', 4, 1], ['F39', 'P001 wdt@t=0.1', 'P001', 3, 1], ['F39', 'P001 cos', 'P001', 4, 1], ['F39', 'P001 sin', 'P001', 4, 1], ['F39', 'P001 sineCoefficient', 'P001', 3, 1000],
+  ['F39', 'P002 root', 'P002', 4, 1], ['F39', 'P003 nextTopFraction', 'P003', 3, 1], ['F39', 'P003 ln5OverDelta', 'P003', 2, 1], ['F39', 'P003 wholeCycles', 'P003', 0, 1],
+  ['F39', 'P004 ratio@0.4', 'P004', 4, 1], ['F39', 'P004 ratio@0.5', 'P004', 4, 1], ['F39', 'P004 ratio@0.47', 'P004', 4, 1], ['F39', 'P004 ratio@0.474', 'P004', 4, 1],
+  ['F39', 'P004 rootOfZetaSquaredLessOne', 'P004', 3, 1], ['F39', 'P004 C1', 'P004', 1, 1000], ['F39', 'P004 C2', 'P004', 1, 1000], ['F39', 'P004 C1OverBand', 'P004', 2, 1],
+  ['F40', 'P005 topRatio', 'P005', 2, 1], ['F40', 'P005 topAfter2CyclesAsFraction', 'P005', 3, 1], ['F40', 'P005 ln10OverDelta', 'P005', 2, 1], ['F40', 'P005 wholeCycles', 'P005', 0, 1],
+  ['F40', 'P007 wd(c=8)', 'P007', 2, 1], ['F40', 'P007 zeta(c=52)', 'P007', 2, 1], ['F40', 'P007 C1(c=52)', 'P007', 1, 1000], ['F40', 'P007 criticalWnT', 'P007', 3, 1],
+  ['F40', 'P007 halfSwing1', 'P007', 1, 1000], ['F40', 'P007 halfSwing2', 'P007', 1, 1000], ['F40', 'P007 halfSwing3', 'P007', 1, 1000],
+  ['F40', 'P007 halfPeriod1', 'P007', 3, 1], ['F40', 'P007 halfPeriod2', 'P007', 2, 1], ['F40', 'P007 halfPeriod3', 'P007', 2, 1],
+  ['F40', 'P101 criticalDamping', 'P101', 0, 1], ['F40', 'P101 sqrtKM', 'P101', 0, 1], ['F40', 'P105 logDecrement', 'P105', 4, 1],
+  ['F40', 'P108 halfPeriod(P)', 'P108', 3, 1], ['F40', 'P108 C1(Q)', 'P108', 1, 1000], ['F40', 'P108 slowRoot(Q)', 'P108', 2, 1],
+];
+describe('the arithmetic of the text file against the fixtures, by name', () => {
+  it.each(PARTS)('%s %s', (id, quantity, problem, decimals, factor) => {
+    expect(problemText(byId(problem)).join(' ')).toContain(Math.abs(fixtureValue(id, quantity) * factor).toFixed(decimals));
   });
 });
 
@@ -128,9 +162,17 @@ function sums(text: string): { shown: string; left: number; right: number; digit
     return left === null || right === null ? [] : [{ shown: `${l} = ${r}`, left, right, digits: /^−?\d+\.(\d+)$/.exec(r)?.[1]?.length ?? (/^−?\d+$/.test(r) ? 0 : 3) }];
   });
 }
+it('says how high the short form reads, from the fixture for that damping ratio', () => {
+  // F6 gives how far 2πζ lies below δ; read the other way round, this is how far δ/2π lies above ζ.
+  const below = fixtureValue('F6', 'shortFormErrorPercent(z=0.16)');
+  expect(shortFormSentence()).toContain(`${(below / (1 - below / 100)).toFixed(2)} % high`);
+});
+
+it('reads the drawings too', () => expect(drawn.length).toBeGreaterThan(20));
+
 describe('printed arithmetic can be repeated from the printed figures', () => {
   const worked = texts.flatMap(([where, s]) => sums(s).map((x) => [where, x.shown, x] as const));
-  it.each(worked)('%s: %s', (_, __, s) => { expect(Math.abs(s.left - s.right)).toBeLessThanOrEqual(Math.max(0.5 * 10 ** -s.digits, 0.006 * Math.abs(s.right)) + 1e-9); });
+  it.each(worked)('%s: %s', (_, __, s) => { expect(Math.abs(s.left - s.right)).toBeLessThanOrEqual(Math.max(0.5 * 10 ** -s.digits, 1e-7 * Math.abs(s.right)) + 1e-9); });
   it('the check sees the sums, and would see a wrong one', () => {
     expect(worked.length).toBeGreaterThan(10);
     const [bad] = sums('ωn = √(1000/2.5) = 30.0 rad/s'); expect(Math.abs(bad!.left - bad!.right)).toBeGreaterThan(5);
@@ -140,8 +182,8 @@ describe('printed arithmetic can be repeated from the printed figures', () => {
 const answers = (p: GearProblem) => p.fields.map((f) => (f.kind === 'choice' ? String(f.answer) : f.expected.toFixed(f.decimals)));
 describe('marking and feedback', () => {
   it('has four worked examples, three practice problems, and two questions for every objective', () => {
-    expect(solved.map((p) => p.id)).toEqual(['V02-P001', 'V02-P005', 'V02-P002', 'V02-P006', 'V02-P003', 'V02-P004', 'V02-P007']);
-    expect(solved.map((p) => p.kind)).toEqual(['worked', 'practice', 'worked', 'practice', 'worked', 'worked', 'practice']);
+    expect(solved.map((p) => p.id)).toEqual(['V02-P001', 'V02-P005', 'V02-P002', 'V02-P006', 'V02-P004', 'V02-P007', 'V02-P003']);
+    expect(solved.map((p) => p.kind)).toEqual(['worked', 'practice', 'worked', 'practice', 'worked', 'practice', 'worked']);
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
   });
   it('gives two hints for each practice problem and question', () => {

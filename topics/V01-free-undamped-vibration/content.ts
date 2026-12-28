@@ -1,6 +1,7 @@
 // V01 written problems: four worked examples, four practice problems and eight questions, two for each objective. The wording is
-// draft/content.md; every number a learner reads or is marked against is computed here from model.ts and checked against
-// draft/fixtures.json by tests/content.test.ts. An answer is accepted within atol + 1 % of its value (topic SSOT 3.6).
+// draft/content.md. Every marked answer is a model output, compared with draft/fixtures.json by tests/content.test.ts. Some lines of the
+// working (the parts inside a printed sum) and the values that a known slip gives are arithmetic written here; the same test compares them
+// with the fixtures (topic SSOT 5.5-F33). An answer is accepted within atol + 1 % of its value (topic SSOT 3.6).
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { DEG, choice, num } from '../../src/shared/learning/authoring';
 import type { Outcome } from '../../src/shared/scientific-run';
@@ -39,15 +40,20 @@ export const CHANGES = {
 // The values of the problems, all from the model.
 const p1 = run(CASES.P001), p1t = when(CASES.P001, 0.05), p1s = when(CASES.P001, 0), p5 = run(CASES.P005), p5t = when(CASES.P005, 0.1), p3 = run(DISCS.P003), p6 = run(DISCS.P006);
 const p3a = when(DISCS.P003, 0.005), p3b = when(DISCS.P003, 0.01), p6t = when(DISCS.P006, 0.01);
-const p2f = ok(staticDeflection({ massKg: 120, staticDeflectionM: 0.006 })), p7f = ok(staticDeflection({ staticDeflectionM: 0.0025 })), p102 = ok(staticDeflection({ massKg: 60, staticDeflectionM: 0.004 }));
-const P4 = 0.4, p4rig = rigOf((2 * Math.PI) / P4), p4heavy = run({ ...p4rig, massKg: 1.5 }), p4same = run({ ...p4rig, massKg: 1.5, stiffnessNPerM: 1.5 * p4rig.stiffnessNPerM });
+/** How far the machine of worked example V01-P002 sinks, in m. */
+export const HUNG_M = 0.006;
+const p2f = ok(staticDeflection({ massKg: 120, staticDeflectionM: HUNG_M })), p7f = ok(staticDeflection({ staticDeflectionM: 0.0025 })), p102 = ok(staticDeflection({ massKg: 60, staticDeflectionM: 0.004 }));
+const P4 = 0.4, p4rig = rigOf((2 * Math.PI) / P4), p4pulled = run({ ...p4rig, x0M: 2 * p4rig.x0M }), p4stiffness = ok(staticDeflectionForFrequency({ massKg: 1.5, naturalFrequencyRadPerS: (2 * Math.PI) / P4 })).stiffnessNPerM / p4rig.stiffnessNPerM, p4heavy = run({ ...p4rig, massKg: 1.5 }), p4same = run({ ...p4rig, massKg: 1.5, stiffnessNPerM: 1.5 * p4rig.stiffnessNPerM });
 const p8rig = rigOf(5 * 2 * Math.PI), p8 = run({ ...p8rig, massKg: 2, stiffnessNPerM: 4 * p8rig.stiffnessNPerM }), p8back = run({ ...p8rig, massKg: 4, stiffnessNPerM: 4 * p8rig.stiffnessNPerM });
+/** By what factor the block of V01-P008 must be heavier than the first to swing at 5.0 Hz again on the stiffer spring. */
+const p8factor = (run({ ...p8rig, stiffnessNPerM: 4 * p8rig.stiffnessNPerM }).naturalFrequencyRadPerS / run(p8rig).naturalFrequencyRadPerS) ** 2;
 const five = rigOf((2 * Math.PI) / 0.3), p105 = run({ ...five, massKg: 2.25 });
 const p101 = run(DISCS.P101), p103 = run(CASES.P103), p103t = when(CASES.P103, 0.08), p104 = run(CASES.P104), p104t = when(CASES.P104, 0.03), p107 = run(CASES.P107), p108 = run(CASES.P108);
-const quarter = p104.naturalPeriodS / 4, p104left = when(CASES.P104, quarter);
+const leftmost = p104.firstTroughTimeS.valueSI!, p104left = when(CASES.P104, leftmost);
 const v8 = speedAtPosition(p1.naturalFrequencyRadPerS, p1.amplitude, 0.008), v15 = speedAtPosition(p5.naturalFrequencyRadPerS, p5.amplitude, 0.015);
 const v12 = speedAtPosition(p107.naturalFrequencyRadPerS, p107.amplitude, 0.012);
-const shared = p108.totalEnergyJ / 2, sharedX = p108.amplitude / Math.SQRT2, halfOut = 0.5 * CASES.P108.stiffnessNPerM * (p108.amplitude / 2) ** 2;
+// A sixth of a period after release the block is half way out; the reply to that slip prints what the spring then holds.
+const shared = p108.equalShareEnergyJ, sharedX = p108.equalShareDisplacement, halfOut = when(CASES.P108, p108.naturalPeriodS / 6).springEnergyJ;
 
 const mm = (x: number, d = 1) => fig(1000 * x, d), deg = (x: number, d = 2) => fig(x / DEG, d);
 const signed = (x: number, d: number) => (x > 0 ? '+' : '') + fig(x, d);
@@ -129,7 +135,7 @@ const P005: GearProblem = {
 
 const k2 = p2f.stiffnessNPerM!;
 const P002: GearProblem = {
-  id: 'V01-P002', kind: 'worked', figure: 'hanging',
+  id: 'V01-P002', kind: 'worked', figure: 'case-P002',
   prompt: 'A machine lowered onto its springs. A machine of 120 kg sinks 6.0 mm when it is lowered onto its springs. Find its natural frequency and the total stiffness of the springs.',
   given: ['m = 120 kg', 'δst = 6.0 mm'],
   fields: [ans('wn', 'Natural angular frequency ωn', 'rad/s', p2f.naturalFrequencyRadPerS, 1, 0.01), ans('fn', 'Natural frequency fn', 'Hz', p2f.naturalFrequencyHz, 2, 0.001), ans('tn', 'Period Tn', 's', p2f.naturalPeriodS, 3, 0.0001), ans('k', 'Total stiffness k', 'kN/m', k2 / 1000, 0, 0.001)],
@@ -184,7 +190,7 @@ const P006: GearProblem = {
   fields: [ans('kt', 'Torsional stiffness kt', 'N·m/rad', kt6, 0, 0.1), ans('wn', 'Natural angular frequency ωn', 'rad/s', w6, 1, 0.01), ans('fn', 'Natural frequency fn', 'Hz', p6.naturalFrequencyHz, 1, 0.001), ans('tn', 'Period Tn', 's', p6.naturalPeriodS, 4, 0.0001),
     ans('om', 'Greatest angular speed', 'rad/s', p6.greatestSpeed, 2, 0.001), ans('th', 'Angle at 0.01 s (starting side positive)', '°', p6t.displacement / DEG, 2, 0.01)],
   advice: {
-    kt: wrong('use kt = G Jp/L with Jp = π d⁴/32 and d in metres.', [kt6 / DISCS.P006.inertiaKgM2 ** 0 / 0.02 ** 2, 'the diameter is raised to the fourth power. Use d⁴, not d², with d = 0.020 m.']),
+    kt: wrong('use kt = G Jp/L with Jp = π d⁴/32 and d in metres.', [kt6 / 0.02 ** 2, 'the diameter is raised to the fourth power. Use d⁴, not d², with d = 0.020 m.']),
     wn: wrong('use ωn = √(kt/J).', [1 / w6, 'J goes underneath: ωn = √(kt/J).']),
     fn: wrong('divide ωn by 2π.'), tn: wrong('the period is 1/fn.'),
     om: wrong('the greatest angular speed is ωn θ0, with θ0 in radians.', [w6 * 2, 'change 2° to radians (multiply by π/180) before you multiply by ωn.']),
@@ -200,10 +206,10 @@ const P006: GearProblem = {
 };
 
 const P004: GearProblem = {
-  id: 'V01-P004', kind: 'worked', figure: 'rig',
+  id: 'V01-P004', kind: 'worked', figure: 'case-P004',
   prompt: 'A test rig that swings once every 0.40 s. (a) The pull is doubled. How long is one swing? (b) The block is replaced by one 1.5 times as heavy, on the same spring. How long is one swing? (c) With the heavier block, how many times stiffer must the spring be to bring the swing back to 0.40 s?',
   given: ['Tn = 0.40 s with the first block', 'Then the pull is doubled', 'Then a block 1.5 times as heavy', 'The mass and the stiffness themselves are not given'],
-  fields: [ans('a', '(a) Period with the pull doubled', 's', P4, 3, 0.0001), ans('b', '(b) Period with the heavier block', 's', p4heavy.naturalPeriodS, 3, 0.0001), factor('c', '(c) The spring must be stiffer by', 1.5, 1)],
+  fields: [ans('a', '(a) Period with the pull doubled', 's', p4pulled.naturalPeriodS, 3, 0.0001), ans('b', '(b) Period with the heavier block', 's', p4heavy.naturalPeriodS, 3, 0.0001), factor('c', '(c) The spring must be stiffer by', p4stiffness, 1)],
   methods: [{ name: 'Solution', steps: [
     'The rule. Tn = 2π √(m/k). The pull is not in it, and Tn changes with the square root of m/k.',
     `(a) The pull does not change the period: Tn = ${fig(P4, 3)} s.`,
@@ -216,9 +222,9 @@ const P008: GearProblem = {
   ...hinted('V01-P008'), kind: 'practice',
   prompt: 'A new spring and a new block. A rig vibrates at 5.0 Hz. Its spring is replaced by one 4 times as stiff and its block by one 2 times as heavy. Find the new frequency and period. Then: by how many times must the original block’s mass be multiplied to bring the frequency back to 5.0 Hz with the new spring?',
   given: ['fn = 5.0 Hz', 'New spring: 4 times as stiff', 'New block: 2 times as heavy'],
-  fields: [ans('fn', 'New frequency fn', 'Hz', p8.naturalFrequencyHz, 2, 0.001), ans('tn', 'New period Tn', 's', p8.naturalPeriodS, 3, 0.0001), factor('m', 'Mass factor that gives 5.0 Hz again', 4, 0)],
+  fields: [ans('fn', 'New frequency fn', 'Hz', p8.naturalFrequencyHz, 2, 0.001), ans('tn', 'New period Tn', 's', p8.naturalPeriodS, 3, 0.0001), factor('m', 'Mass factor that gives 5.0 Hz again', p8factor, 0)],
   advice: {
-    fn: wrong('find how k/m changes, then use its square root.', [p8rig.stiffnessNPerM ** 0 * 5 * 2, 'the frequency grows with the square root of k/m, not with k/m itself.'], [p8back.naturalFrequencyHz * Math.SQRT1_2, 'k/m is 4 over 2, not 2 over 4. A stiffer spring raises the frequency.']),
+    fn: wrong('find how k/m changes, then use its square root.', [5 * 2, 'the frequency grows with the square root of k/m, not with k/m itself.'], [p8back.naturalFrequencyHz * Math.SQRT1_2, 'k/m is 4 over 2, not 2 over 4. A stiffer spring raises the frequency.']),
     tn: wrong('the period is 1/fn.'), m: wrong('for the same frequency, k/m must return to its old value.'),
   },
   methods: [{ name: 'Solution', steps: [
@@ -268,12 +274,12 @@ export const items: readonly GearProblem[] = [
   }),
   item('V01-P104', 'LO2', {
     prompt: 'A block of 0.5 kg on a spring of 800 N/m is struck at its rest position and starts moving left at 0.6 m/s. Where is it at 0.03 s, and when does it first reach its leftmost point?',
-    fields: [ans('x', 'Position at 0.03 s' + RIGHT, 'mm', 1000 * p104t.displacement, 1, 0.05), ans('t', 'Time of the first leftmost point', 's', quarter, 4, 0.0001)],
+    fields: [ans('x', 'Position at 0.03 s' + RIGHT, 'mm', 1000 * p104t.displacement, 1, 0.05), ans('t', 'Time of the first leftmost point', 's', leftmost, 4, 0.0001)],
     advice: {
       x: wrong('find ωn first. The block starts at the centre, so only the sine part is left.', [-1000 * p104t.displacement, 'the block was moving left, so v0 is negative and the block is left of rest.']),
       t: wrong('find ωn first. The block starts at the centre, so only the sine part is left.', [T104, 'that is a whole period. The leftmost point comes a quarter of the way through.'], [T104 / 2, 'that is half a period; by then the block is back at the centre.']),
     },
-    explanation: `ωn = √(800/0.5) = ${fig(p104.naturalFrequencyRadPerS, 0)} rad/s, v0/ωn = ${mm(CASES.P104.v0MPerS / p104.naturalFrequencyRadPerS, 0)} mm. At 0.03 s, x = −15 sin 1.2 = ${mm(p104t.displacement)} mm. The block is furthest left (${mm(p104left.displacement, 0)} mm) a quarter period after the start: Tn/4 = ${fig(T104, 3)}/4 = ${fig(quarter, 4)} s.`,
+    explanation: `ωn = √(800/0.5) = ${fig(p104.naturalFrequencyRadPerS, 0)} rad/s, v0/ωn = ${mm(CASES.P104.v0MPerS / p104.naturalFrequencyRadPerS, 0)} mm. At 0.03 s, x = −15 sin 1.2 = ${mm(p104t.displacement)} mm. The block is furthest left (${mm(p104left.displacement, 0)} mm) a quarter period after the start: Tn/4 = ${fig(T104, 3)}/4 = ${fig(leftmost, 4)} s.`,
   }),
   item('V01-P105', 'LO3', {
     prompt: 'A rig swings once every 0.30 s. Its block is replaced by one 2.25 times as heavy, on the same spring. How long does one swing take now? Answer without working out k or m.',

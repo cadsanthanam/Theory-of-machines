@@ -1,6 +1,7 @@
 // V02 written problems: four worked examples, three practice problems and eight questions, two for each objective. The wording is
-// draft/content.md; every number a learner reads or is marked against is computed here from model.ts and checked against
-// draft/fixtures.json by tests/content.test.ts. An answer is accepted within atol + 1 % of its value (topic SSOT 3.6).
+// draft/content.md. Every marked answer is a model output, compared with draft/fixtures.json by tests/content.test.ts. Some lines of the
+// working (the parts inside a printed sum) and the values that a known slip gives are arithmetic written here; the same test compares them
+// with the fixtures (topic SSOT 5.5). An answer is accepted within atol + 1 % of its value (topic SSOT 3.6).
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { Outcome } from '../../src/shared/scientific-run';
@@ -153,8 +154,8 @@ const P004: GearProblem = {
     `(a) c = cc: critically damped, x = x0 (1 + ωn t) e^(−ωn t). x(0.2 s) = 30 × 3 × e^(−2) = ${mm(xa(0.2))} mm. x(0.5 s) = 30 × 6 × e^(−5) = ${mm(xa(0.5))} mm.`,
     `To find when it stays within 1.5 mm, solve (1 + ωn t) e^(−ωn t) = band/x0 = 1.5/30 = 0.05 by trial. The left side is ${sig(xa(0.4) / 0.03)} at 0.4 s (too big), ${sig(xa(0.5) / 0.03)} at 0.5 s (too small), ${sig(xa(0.47) / 0.03)} at 0.47 s and ${sig(xa(0.474) / 0.03)} at 0.474 s. So it stays within 1.5 mm from ${sig(bandA)} s.`,
     `(b) ζ = 400/160 = ${sig(p4b.dampingRatio)}, over-damped. √(ζ² − 1) = ${fig(Math.sqrt(p4b.dampingRatio ** 2 - 1), 3)}, so the roots are s1 = −10 × (2.5 − ${fig(Math.sqrt(p4b.dampingRatio ** 2 - 1), 3)}) = ${sig(s1)} per second and s2 = ${sig(s2)} per second. With v0 = 0, C₁ = −s2 x0/(s1 − s2) = +${mm(C1)} mm and C₂ = s1 x0/(s1 − s2) = ${mm(C2)} mm, and x = C₁ e^(s1 t) + C₂ e^(s2 t).`,
-    `x(0.2 s) = ${mm(xb(0.2))} mm; x(0.5 s) = ${mm(xb(0.5))} mm. For the settling time the fast part has long died away, so solve C₁ e^(s1 t) = 1.5 mm: t ≈ ln(C₁/band)/|s1| = ln ${sig((1000 * C1) / 1.5)}/${sig(-s1)} = ${sig(bandB)} s. It stays within 1.5 mm only from then, about three times as long as in (a).`,
-    `(c) v0 = −0.9 m/s. B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = ${sig(p4c.crossingTimeS!)} s: it crosses the centre once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = ${sig(p4far.timeS)} s: x = (0.030 − 0.6 × ${fig(p4far.timeS, 3)}) × e^(−1.5) = ${mm(p4far.displacementM)} mm. Then it comes back without crossing again.`,
+    `x(0.2 s) = ${mm(xb(0.2))} mm; x(0.5 s) = ${mm(xb(0.5))} mm. For the settling time the fast part has long died away, so solve C₁ e^(s1 t) = 1.5 mm: t ≈ ln(C₁/band)/|s1| = ln ${fig((1000 * C1) / 1.5, 2)}/${fig(-s1, 3)} = ${sig(bandB)} s. It stays within 1.5 mm only from then, about three times as long as in (a).`,
+    `(c) v0 = −0.9 m/s. B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = ${sig(p4c.crossingTimeS!)} s: it crosses the centre once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = ${sig(p4far.timeS)} s: x = (0.030 − 0.6 × ${fig(p4far.timeS, 3)}) × e^(−1.5) = ${fig(p4far.displacementM, 4)} m = ${mm(p4far.displacementM)} mm. Then it comes back without crossing again.`,
     'What it means: more damping than critical is slower. Critical damping does not stop a hard throw from crossing the centre once.',
   ] }], slip: '', explanation: '',
 };
@@ -261,7 +262,7 @@ export const items: readonly GearProblem[] = [
         [18 - 3 * 18 * (1 - p105.nextTopFraction!), 'the tops fall by a fixed fraction, not a fixed number of millimetres.']),
       t: wrong('find ζ, then δ and Td, then the time of three damped periods.'),
     },
-    `The top three cycles after release is 18 × e^(−3 × ${fig(p105.logDecrement!, 3)}) = ${mm(p105h)} mm, at 3 × ${fig(p105.dampedPeriodS!, 3)} = ${sig(3 * p105.dampedPeriodS!)} s.`),
+    `The top three cycles after release is 18 × e^(−3 × ${fig(p105.logDecrement!, 4)}) = ${mm(p105h)} mm, at 3 × ${fig(p105.dampedPeriodS!, 4)} = ${sig(3 * p105.dampedPeriodS!)} s.`),
   item('V02-P106', 'LO3', 'Each top of a trace is 0.80 of the one before. After how many whole cycles are the tops below 5 % of the first? What is the damping ratio?',
     [whole('n', 'Whole cycles', p106n), ans('z', 'Damping ratio ζ', '', p106.dampingRatio, 4, 0.0005)],
     {
@@ -281,5 +282,6 @@ export const items: readonly GearProblem[] = [
     `P’s first swing past the centre is ${mm(-p108first)} mm at ${sig(p108p.dampedPeriodS! / 2)} s, still outside the band, and its next top, ${mm(p108next)} mm at ${sig(p108p.dampedPeriodS!)} s, is inside it, so P settles between those times. Q takes t ≈ ln(${sig(1000 * qC1)}/2)/${sig(-q1)} = ${sig(bandOf(CASES.P108Q))} s: above critical, the damper holds the block back all the way in. The critical damper would take ${sig(bandOf(CASES.P108critical))} s.`),
 ];
 
-export const solved: readonly GearProblem[] = [P001, P005, P002, P006, P003, P004, P007];
+/** The problem page puts the n-th practice problem beside the n-th worked example: P007 has the method of P004, so P004 comes third. */
+export const solved: readonly GearProblem[] = [P001, P005, P002, P006, P004, P007, P003];
 export const ASSESSMENT_NOTE = 'Questions you have not seen before. Check your answer, ask for a hint if you need one, and try again. Right is positive.';

@@ -6,7 +6,7 @@ import { HEAVIER_C, RIG, fig, growth, response, sig, solved, steady, withCase } 
 const rig = solved(RIG), atW = (w: number) => response(withCase({ forcingRadPerS: w }));
 const x0 = sig(1000 * rig.slowPushDisplacementM), atMatch = atW(20);
 const [slow, fast] = [atW(5), atW(60)];
-const peakW = sig(rig.peakFrequencyRadPerS!), peakMm = sig(1000 * rig.peakAmplitudeM!), dampedW = sig(rig.dampedFrequencyRadPerS!);
+const peakW = sig(rig.peakFrequencyRadPerS!), peakMm = fig(1000 * rig.peakAmplitudeM!, 1), dampedW = sig(rig.dampedFrequencyRadPerS!);
 const halfDamped = sig(response(withCase({ dampingNsPerM: 5 })).factor);
 const startTime = sig(rig.startDiedAwayTimeS!.valueSI!), quick = sig(rig.startDiedAwayShortFormS!);
 const grow = sig(growth()), after3 = sig(3 * growth());
@@ -18,8 +18,6 @@ export const lesson: LessonData = {
     question: 'At what rate does a small push make a large swing?',
     paragraphs: [
       'A small force pushes steadily, again and again. At what rate does the swing become large, and does the mass keep in step with the force?',
-      'Some machines shake their own frame badly at one speed, and run smoothly above and below it. The push that shakes them is small. It is the timing that matters.',
-      'You will find how far the mass swings and how far behind the force it is, describe the response curve for slow, matching and fast forcing, find where the swing is largest and when there is no peak at all, and tell the starting motion from the steady motion.',
     ],
     guess: `A force of 20 N pushes the mass to and fro. You will choose how fast it repeats. Will the swing be largest when the force repeats very slowly, very fast, or somewhere between?`,
     guessNote: 'Write your guess down. The experiment will show you.',
@@ -39,7 +37,8 @@ export const lesson: LessonData = {
   ],
   concepts: [
     { id: 'force', title: 'A force that repeats', figure: 'force', gist: 'The force pushes right, then left, then right again, over and over.',
-      body: [`We write it F(t) = F₀ sin ωt. F₀ is its size. The rig is the one of Free damped vibration, 2.50 kg on 1000 N/m with its 10 N·s/m damper (ζ = ${sig(rig.dampingRatio)}), and here F₀ is 20 N. ω says how fast it repeats, in rad/s; one push and one pull take 2π/ω seconds. Push slowly and hold, and 20 N moves the mass ${x0} mm. We call that the slow-push displacement, X₀ = F₀/k. Everything else in this lesson is compared with it.`],
+      body: [
+        'Some machines shake their own frame badly at one speed, and run smoothly above and below it. The push that shakes them is small. It is the timing that matters.', `We write it F(t) = F₀ sin ωt. F₀ is its size. The rig is the one of Free damped vibration, 2.50 kg on 1000 N/m with its 10 N·s/m damper (ζ = ${sig(rig.dampingRatio)}), and here F₀ is 20 N. ω says how fast it repeats, in rad/s; one push and one pull take 2π/ω seconds. Push slowly and hold, and 20 N moves the mass ${x0} mm. We call that the slow-push displacement, X₀ = F₀/k. Everything else in this lesson is compared with it.`],
       equations: ['F(t) = F₀ sin ωt', 'X₀ = F₀/k'],
       check: { task: 'If the same force repeats twice as fast, is its size different?', options: ['Yes, it is twice as large.', 'No, only the timing changes.'], answer: 1,
         replies: ['Not quite. Only how often it changes direction is different. Its size is still F₀.', 'Right. F₀ is the size; ω is how fast it repeats.'] } },

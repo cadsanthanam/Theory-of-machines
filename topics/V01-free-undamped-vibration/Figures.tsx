@@ -4,26 +4,26 @@ import type { ReactNode } from 'react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { CASES, HINTS } from './content';
+import { CASES, HINTS, HUNG_M } from './content';
 import { BARS_H, BARS_W, EnergyBars, RIG_H, RIG_W, Rig, coil } from './Rig';
 import type { RigProps } from './Rig';
 import { PUSHED, RIG, at, curve, fig, massText, sig, solved, stiffnessText } from './view';
 
 const MASS = massText(RIG.massKg), SPRING = stiffnessText(RIG.stiffnessNPerM);
-const rigOut = solved(RIG), Tn = rigOut.naturalPeriodS, X = rigOut.amplitude, SINK = 1000 * rigOut.staticDeflectionIfHungM!;
+const rigOut = solved(RIG), Tn = rigOut.naturalPeriodS, SINK = 1000 * rigOut.staticDeflectionIfHungM!;
 
 export function RigPicture({ label, ...rig }: Omit<RigProps, 'u'> & { label: string }) {
   const { svg, u } = useStageScale(RIG_W);
   return <svg ref={svg} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={label}><Rig {...rig} u={u} /></svg>;
 }
 function Fig({ caption, children }: { caption: string; children: ReactNode }) {
-  return <figure className="gear-figure">{children}<figcaption>{caption}</figcaption></figure>;
+  return <figure className="gear-figure v01-figure">{children}<figcaption>{caption}</figcaption></figure>;
 }
 const rigFigure = <Fig caption="The rig: a block on a smooth guide, joined to a wall by a spring. The position x is measured from the rest position, positive to the right.">
   <RigPicture label="A block of 2.50 kg on a smooth horizontal guide, joined to a wall on the left by a spring of 1000 N/m. The position x is measured from the rest position, positive to the right." xMm={0} mass={MASS} spring={SPRING} />
 </Fig>;
 
-const force = fig(RIG.stiffnessNPerM * RIG.x0M, 0);
+const force = fig(Math.abs(at(RIG, 0).restoringForce), 0);
 const pullBack = <Fig caption="The spring force always points back to the rest position.">
   <RigPicture label={`Pulled 20 mm right, the spring pulls the block ${force} N to the left.`} xMm={20} mass={MASS} spring={SPRING} arrow={{ way: -1, label: `${force} N` }} />
   <RigPicture label={`Pushed 20 mm left, the spring pushes the block ${force} N to the right.`} xMm={-20} mass={MASS} spring={SPRING} arrow={{ way: 1, label: `${force} N` }} />
@@ -31,19 +31,25 @@ const pullBack = <Fig caption="The spring force always points back to the rest p
 
 const axes = (limit: number, end: number) => ({ x: { name: 'Time', unit: 's', min: 0, max: end }, y: { name: 'Position', unit: 'mm', min: -limit, max: limit, step: 10 } });
 const END = 2 * Tn;
+/** The times of a drawing's table: every quarter period from the release to two periods. */
+const QUARTERS = Array.from({ length: 9 }, (_, i) => (i * Tn) / 4);
+const valuesOf = (caption: string, cases: readonly (readonly [string, typeof RIG])[], times: readonly number[] = QUARTERS) => ({
+  caption, columns: ['Time (s)', ...cases.map(([name]) => `${name} (mm)`)], rows: times.map((t) => [fig(t, 3), ...cases.map(([, c]) => fig(1000 * at(c, t).displacement, 1))]),
+});
 const oneSwing = <Fig caption={`One swing, out and back, takes one period: ${sig(Tn)} s.`}>
   <LinePlot {...axes(25, END)} height={200} series={[{ name: 'Released from 20 mm', points: curve(RIG, END), dots: [[0, 20], [Tn, 20], [END, 20]] }]}
-    lines={[{ axis: 'x', at: Tn, label: `one period, ${sig(Tn)} s` }]} summary={`One swing of the rig takes ${sig(Tn)} s: released from 20 mm it is back at 20 mm after ${sig(Tn)} s.`} />
+    lines={[{ axis: 'x', at: Tn, label: `one period, ${sig(Tn)} s` }]} table={valuesOf('Position every quarter of a period', [['Position', RIG]])} summary={`One swing of the rig takes ${sig(Tn)} s: released from 20 mm it is back at 20 mm after ${sig(Tn)} s.`} />
 </Fig>;
 const small = { ...RIG, x0M: 0.01 }, big = { ...RIG, x0M: 0.03 };
 const pulls = <Fig caption="A bigger pull gives a taller line. The peaks fall at the same times.">
   <LinePlot {...axes(37.5, END)} height={220} series={[{ name: 'Pull 10 mm', points: curve(small, END), dots: [[0, 10], [Tn, 10], [END, 10]] }, { name: 'Pull 30 mm', points: curve(big, END), dots: [[0, 30], [Tn, 30], [END, 30]] }]}
-    lines={[{ axis: 'x', at: Tn, label: `${sig(Tn)} s` }]} summary="Released from 10 mm and from 30 mm, the rig reaches its peaks at the same times; only the height differs." />
+    lines={[{ axis: 'x', at: Tn, label: `${sig(Tn)} s` }]} table={valuesOf('Position every quarter of a period', [['Pull 10 mm', small], ['Pull 30 mm', big]])} summary="Released from 10 mm and from 30 mm, the rig reaches its peaks at the same times; only the height differs." />
 </Fig>;
 const pushed = solved(PUSHED), first = pushed.firstPeakTimeS.valueSI!, peak: PlotPoint = [first, 1000 * at(PUSHED, first).displacement];
 const push = <Fig caption={`Pulled 12 mm and pushed outward, the block goes on to ${fig(peak[1], 0)} mm.`}>
   <LinePlot {...axes(25, END)} height={200} series={[{ name: 'Pull and push', points: curve(PUSHED, END), dots: [peak] }]}
     lines={[{ axis: 'y', at: 12, label: '12 mm' }, { axis: 'x', at: first, label: `${sig(first)} s` }]}
+    table={valuesOf('Position every quarter of a period, and at the first peak', [['Position', PUSHED]], [...QUARTERS, first].sort((a, b) => a - b))}
     summary={`Started at 12 mm with a push, the rig first reaches ${fig(peak[1], 0)} mm at ${sig(first)} s.`} />
 </Fig>;
 
@@ -55,20 +61,20 @@ function EnergyPanel({ timeS, label }: { timeS: number; label: string }) {
     <svg ref={bars.svg} viewBox={`0 0 ${BARS_W} ${BARS_H}`} role="img" aria-label={label}><EnergyBars energies={{ spring: q.springEnergyJ, motion: q.motionEnergyJ, total: q.totalEnergyJ }} scaleJ={0.25} u={bars.u} text={jouleText} /></svg>
   </div>;
 }
-const E = sig(rigOut.totalEnergyJ), share = at(RIG, Tn / 8);
+const E = sig(rigOut.totalEnergyJ);
 const energy = <Fig caption="The energy passes between the spring and the block. The total stays the same.">
   <EnergyPanel timeS={0} label={`At the end of the swing all ${E} J is in the spring.`} />
-  <EnergyPanel timeS={Tn / 8} label={`At ${sig((1000 * X) / Math.SQRT2)} mm from the centre the spring and the moving block each hold ${sig(share.springEnergyJ)} J.`} />
+  <EnergyPanel timeS={Tn / 8} label={`At ${sig(1000 * rigOut.equalShareDisplacement)} mm from the centre the spring and the moving block each hold ${sig(rigOut.equalShareEnergyJ)} J.`} />
   <EnergyPanel timeS={Tn / 4} label={`At the centre all ${E} J is in the moving block.`} />
 </Fig>;
 
-function Hanging() {
+function Hanging({ label }: { label: string }) {
   const { svg, u } = useStageScale(360), size = 14 * u, rest = 130 + SINK;
   const block = (x: number, top: number, dash?: string) => <g>
     <path d={coil(24, top, 0, 6, 9)} transform={`translate(${x} 0) rotate(90)`} fill="none" stroke="var(--coupler)" strokeWidth={2} />
     <rect x={x - 30} y={top} width={60} height={36} rx={3} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2} strokeDasharray={dash} />
   </g>;
-  return <svg ref={svg} viewBox="0 0 360 250" role="img" aria-label={`Hung on the spring, the block sinks by the static deflection δst, ${sig(SINK)} mm for this rig, and swings about that lower rest position. Up is positive.`}>
+  return <svg ref={svg} viewBox="0 0 360 250" role="img" aria-label={label}>
     <line x1={20} x2={340} y1={24} y2={24} stroke="var(--ground)" strokeWidth={3} />
     {block(60, 130, '5 4')}{block(170, rest)}{block(280, rest - 30)}
     <line x1={24} x2={340} y1={130} y2={130} stroke="var(--muted)" strokeDasharray="5 4" />
@@ -84,7 +90,17 @@ function Hanging() {
     <text x={280} y={244} fontSize={size} textAnchor="middle">moved up x</text>
   </svg>;
 }
-const hanging = <Fig caption={`Hung up, the block rests ${sig(SINK)} mm lower and swings about that position at the same rate.`}><Hanging /></Fig>;
+const hanging = <Fig caption={`Hung up, the block rests ${sig(SINK)} mm lower and swings about that position at the same rate.`}>
+  <Hanging label={`Hung on the spring, the block sinks by the static deflection δst, ${sig(SINK)} mm for this rig, and swings about that lower rest position. Up is positive.`} />
+</Fig>;
+/** The machine of worked example V01-P002 as a block on a hanging spring. A picture: the sinking is not drawn to scale. */
+const sunk = sig(1000 * HUNG_M);
+const caseP002 = <Fig caption={`The machine as a block on a spring: lowered onto its springs it sinks by δst, ${sunk} mm here. The drawing is not to scale.`}>
+  <Hanging label={`A block on a spring, standing for the machine. Lowered onto the spring it sinks by the static deflection δst, ${sunk} mm. Up is positive.`} />
+</Fig>;
+const caseP004 = <Fig caption="The test rig: a block on a spring. Its mass and stiffness are not given.">
+  <RigPicture label="A block of mass m on a smooth horizontal guide, joined to a wall by a spring of stiffness k. Neither number is given." xMm={0} mass="m" spring="k" />
+</Fig>;
 
 function Disc() {
   const { svg, u } = useStageScale(360), size = 14 * u;
@@ -115,6 +131,6 @@ function Hints({ lines }: { lines: readonly [string, string] }) {
 }
 
 export const figures: Readonly<Record<string, ReactNode>> = {
-  rig: rigFigure, 'pull-back': pullBack, 'one-swing': oneSwing, pulls, push, energy, hanging, disc, 'case-P001': caseP001,
+  rig: rigFigure, 'pull-back': pullBack, 'one-swing': oneSwing, pulls, push, energy, hanging, disc, 'case-P001': caseP001, 'case-P002': caseP002, 'case-P004': caseP004,
   ...Object.fromEntries(Object.entries(HINTS).map(([id, lines]) => ['hints-' + id, <Hints key={id} lines={lines} />])),
 };

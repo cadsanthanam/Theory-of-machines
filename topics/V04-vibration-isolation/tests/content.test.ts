@@ -1,5 +1,7 @@
 // V04 written sections: every number against draft/fixtures.json (written by the reference script, not by the model), the printed arithmetic,
 // the answer rule, the slips and the language.
+import { isValidElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -8,6 +10,8 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { HINTS, items, solved } from '../content';
 import { lesson } from '../lesson';
+import { figures } from '../Figures';
+import { MOUNTS, RIG, beginSentence, compareSentence, floorSentence, mountSentence, partsSentence, peakSentence, quickRuleSentence } from '../view';
 import { metadata } from '../topic';
 
 const all = [...solved, ...items], byId = (id: string) => all.find((p) => p.id === 'V04-' + id)!;
@@ -72,7 +76,7 @@ const pool = (() => {
   return [1, 1000, 0.001, 100].flatMap((k) => out.map((v) => Math.abs(v * k)));
 })();
 /** Numbers that are not results: rounded constants and figures of a sentence that no calculation gives. */
-const PLAIN: Readonly<Record<string, string>> = {};
+const PLAIN: Readonly<Record<string, string>> = { '382': 'the natural speed of the stiff mounts in rev/min, tested by name below' };
 const printed = (text: string) => [...text.matchAll(/(?<![\p{L}\d.^])\d+(?:\.\d+)?/gu)].map((m) => m[0]);
 const known = (n: string) => {
   const digits = n.split('.')[1]?.length ?? 0, v = Number(n), tol = 0.5 * 10 ** -digits + 1e-9;
@@ -83,11 +87,26 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _t, ...rest } = lesson; void _t;
 const written = { ...rest, recap: { ...rest.recap, recall: rest.recap.recall.map(({ prompt, answer }) => ({ prompt, answer })) } };
 const problemText = (p: GearProblem) => [p.prompt, p.explanation, ...(p.given ?? []), ...strings(p.methods), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)];
+/** What a learner reads or hears on the drawings: their text alternatives, their labels and their captions. */
+const drawn = Object.values(figures).flatMap((figure) => {
+  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>([^<]*)<\/figcaption>|<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1] ?? m[2] ?? m[3]!);
+});
+/** The sentences of the Experiment that carry numbers. */
+const spoken = [floorSentence(RIG), compareSentence(), partsSentence(), quickRuleSentence(), peakSentence(), beginSentence(), ...MOUNTS.map((m) => mountSentence(m.k))];
 const texts: readonly (readonly [string, string])[] = [
+  ...drawn.map((s) => ['drawing', s] as const),
+  ...spoken.map((s) => ['experiment', s] as const),
   ...strings(written).filter((s) => !s.startsWith('/lab/')).map((s) => ['lesson', s] as const),
   ...all.flatMap((p) => problemText(p).map((s) => [p.id, s] as const)),
   ...Object.entries(HINTS).flatMap(([id, lines]) => lines.map((s) => [id, s] as const)),
 ];
+
+it('gives the natural speed of the stiff mounts, √(160 000/100) rad/s, in revolutions', () => {
+  expect(mountSentence(MOUNTS[0].k)).toContain(`${Math.round((Math.sqrt(160_000 / 100) * 60) / (2 * Math.PI))} rev/min`);
+});
+
+it('reads the drawings too', () => expect(drawn.length).toBeGreaterThan(20));
 
 describe('every printed number is one the fixtures hold', () => {
   it('finds each of them, to the decimals printed', () => {

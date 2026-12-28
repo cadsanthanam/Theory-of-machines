@@ -6,6 +6,7 @@ import * as model from '../model';
 import type { BaseParameters, DesignInput, ForceParameters, IsolationOutput, IsolationParameters, IsolationQuery } from '../model';
 import * as v01 from '../../V01-free-undamped-vibration/model';
 import * as v02 from '../../V02-free-damped-vibration/model';
+import * as v03 from '../../V03-forced-vibration-resonance/model';
 import type { Outcome } from '../../../src/shared/scientific-run';
 
 type Expected = { quantity: string; value: number; rtol: number; atol: number };
@@ -475,5 +476,22 @@ describe('input rules that no fixture covers', () => {
     for (const patch of [{ modelVersion: '0.2.0' }, { variant: 'base' as const }, { consumedModels: {} }]) expect(model.solve({ ...snapshot, ...patch }).status).toBe('unsupported');
     expect(model.validateSnapshot(snapshot)).toEqual(snapshot);
     expect(codes(model.query({ input: snapshot }, NaN))).toEqual(['v04.not-valid']);
+  });
+});
+
+describe('the outputs the screens read', () => {
+  it('gives the same machine swing as V03 does for the same force, mounts and speed', () => {
+    for (const dampingNsPerM of [0, 400, 2000]) for (const speedRadPerS of [10, 30, 62.8318530717959]) {
+      const p = force({ dampingNsPerM, speedRadPerS });
+      const other = ok(v03.solve(v03.makeSnapshot({ massKg: p.massKg, stiffnessNPerM: p.stiffnessNPerM, dampingNsPerM, forceAmplitudeN: p.forceAmplitudeN, forcingRadPerS: speedRadPerS, x0M: 0, v0MPerS: 0 })));
+      expect(run(p).machineSwingM!).toBeCloseTo(other.steadyAmplitudeM!, 12);
+    }
+  });
+  it('gives the weight on the mounts, the largest floor force and its speed, and the out-of-balance force', () => {
+    const p = force(), out = run(p);
+    expect(out.weightN).toBeCloseTo(p.massKg * 9.80665, 9);
+    expect(out.largestFloorForceAmplitudeN!).toBeCloseTo(out.largestTransmissibility! * p.forceAmplitudeN, 9);
+    expect(out.largestTransmissibilitySpeedRadPerS!).toBeCloseTo(out.largestTransmissibilityRatio! * out.naturalFrequencyRadPerS, 9);
+    expect(model.outOfBalanceForceN(0.02, 157.07963267948966)).toBeCloseTo(493.48, 2);
   });
 });

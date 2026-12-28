@@ -61,6 +61,7 @@ describe('sweeping the speed', () => {
   });
   it('adds one point for each speed visited and speaks only after 20 rad/s', () => {
     open();
+    pick('My guess: where will the swing be largest?', 'Below 20 rad/s');
     speed(10);
     expect(dots()).toBe(1);
     expect(says()).toBe('');
@@ -68,6 +69,9 @@ describe('sweeping the speed', () => {
     expect(dots()).toBe(2);
     expect(screen.getByTestId('v03-speed-text').textContent).toBe('11 rad/s');
     speed(30);
+    // 20 rad/s has not been tried, so nothing is claimed about it.
+    expect(says()).toMatch(/^Of the speeds you have tried, 11 rad\/s gives the largest swing: [\d.]+ mm\.$/);
+    speed(20);
     expect(says()).toBe('The swing is largest near 20 rad/s: 100 mm, five times what the same force does when it is applied slowly.');
     expect(screen.getByTestId('v03-experiment').getAttribute('data-swept')).toBe('true');
     fireEvent.click(screen.getByTestId('v03-reset'));
@@ -86,6 +90,7 @@ describe('watching the lag and starting from rest', () => {
   it('says the lag once one period has been seen', () => {
     open();
     step('2. Watch the lag');
+    pick('My guess: at 20 rad/s, how will the mass move against the force?', 'In step');
     expect(says()).toBe('');
     goTo(0.3);
     expect(says()).toBe('');
@@ -99,6 +104,7 @@ describe('watching the lag and starting from rest', () => {
   it('does nothing until the force is switched on, then speaks when the swing has settled', () => {
     open();
     step('3. Start from rest');
+    pick('My guess: how will the swing begin?', 'It grows for ever');
     expect(screen.getByTestId('v03-play').getAttribute('aria-disabled')).toBe('true');
     fireEvent.click(screen.getByTestId('v03-switch'));
     expect(screen.getByTestId('v03-play').getAttribute('aria-disabled')).toBeNull();
@@ -112,6 +118,7 @@ describe('watching the lag and starting from rest', () => {
   it('stops the undamped run at the edge of the scale and says how fast it grows', () => {
     open();
     step('3. Start from rest');
+    pick('My guess: how will the swing begin?', 'It grows and settles');
     fireEvent.click(screen.getByTestId('v03-no-damper'));
     expect(screen.getByTestId('v03-rig').querySelector('[data-damper]')).toBeNull();
     fireEvent.click(screen.getByTestId('v03-switch'));
@@ -120,6 +127,30 @@ describe('watching the lag and starting from rest', () => {
     fireEvent.click(screen.getByTestId('v03-forward'));
     expect(says()).toBe('With no damper the swing never settles: it grows by 200 mm every second.');
     expect(screen.getByTestId('v03-off').textContent).toBe('The swing has gone off the scale and is still growing: 125 mm at 0.623 s.');
+  });
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
+    const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped'].filter((id) => screen.queryByTestId(id));
+    const activities = [
+      ['1. Sweep the forcing speed', 'My guess: where will the swing be largest?', 'Below 20 rad/s', ['v03-peak', 'v03-heavier', 'v03-twice'], () => { speed(10); speed(30); speed(20); }],
+      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
+      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
+    ] as const;
+    for (const [name, legend, option, shown, act] of activities) {
+      const first = open();
+      step(name);
+      expect(screen.getByRole('group', { name: legend }).compareDocumentPosition(screen.getByTestId('v03-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(answers()).toEqual([]);
+      pick(legend, option);
+      expect(answers()).toEqual(shown);
+      first.unmount();
+      const second = open();
+      step(name);
+      expect(answers()).toEqual([]);
+      act();
+      expect(answers()).toEqual(shown);
+      expect(says()).not.toBe('');
+      second.unmount();
+    }
   });
   it('keeps a guess without marking it', () => {
     open();

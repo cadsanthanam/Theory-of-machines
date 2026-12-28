@@ -3,7 +3,8 @@
 // draft/fixtures.json by tests/content.test.ts. An answer is accepted within atol + 1 % of its value (topic SSOT 3.6).
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
-import { evaluate, ratiosAt } from './model';
+import { GRAVITY_M_S2, naturalFrequency } from '../V01-free-undamped-vibration/model';
+import { evaluate, outOfBalanceForceN, ratiosAt } from './model';
 import type { BaseParameters, DesignInput, ForceParameters } from './model';
 import { fig, ok, sig, solved as solve, toRad, toRpm } from './view';
 
@@ -17,7 +18,7 @@ const hz = (f: number) => 2 * Math.PI * f;
 
 /** The out-of-balance of worked example 1: a small mass times its distance from the axis, in kg·m. */
 export const OUT_OF_BALANCE = 0.02;
-const w1 = toRad(1500), f1 = OUT_OF_BALANCE * w1 * w1;
+const w1 = toRad(1500), f1 = outOfBalanceForceN(OUT_OF_BALANCE, w1);
 export const CASES = {
   P001: force(200, 320_000, 800, f1, w1),
   P002: [150, toRpm(Math.SQRT2 * 20), 600].map((rpm) => [400, 2000].map((c) => force(100, 40_000, c, 200, toRad(rpm)))),
@@ -32,7 +33,8 @@ export const P106 = { staticDeflectionM: 0.005, speedRadPerS: toRad(1000) } as c
 const mm = (v: number) => sig(1000 * v);
 const kn = (v: number) => sig(v / 1000);
 const designed = (d: DesignInput) => ok(evaluate(d));
-const G = 9.80665;
+/** The dampers that give a damping ratio on mounts of this stiffness. */
+const dampersFor = (massKg: number, stiffnessNPerM: number, zeta: number) => zeta * solve(force(massKg, stiffnessNPerM, 0, 1, 1)).criticalDampingNsPerM;
 
 const RTOL = 0.01;
 /** A marked number: right within atol (in the unit of the field) plus 1 %. */
@@ -65,31 +67,33 @@ const hinted = (id: string) => ({ id, figure: 'hints-' + id });
 const p1 = solve(CASES.P001), p1x0 = f1 / CASES.P001.stiffnessNPerM, p1across = 2 * p1.dampingRatio * p1.frequencyRatio, p1inPhase = 1 - p1.frequencyRatio ** 2;
 const p2 = CASES.P002.map((pair) => pair.map(solve)), p2wn = p2[0]![0]!.naturalFrequencyRadPerS;
 const p3 = designed(CASES.P003), p3damped = designed({ ...CASES.P003, designDampingRatio: 0.05 });
-const p3c = 0.05 * 2 * Math.sqrt(p3.stiffnessNPerM * 80), p3check = solve(force(80, p3.stiffnessNPerM, p3c, 100, CASES.P003.speedRadPerS));
+const p3c = dampersFor(80, p3.stiffnessNPerM, 0.05), p3check = solve(force(80, p3.stiffnessNPerM, p3c, 100, CASES.P003.speedRadPerS));
 const p3across = 2 * 0.05 * p3check.frequencyRatio, p3inPhase = p3check.frequencyRatio ** 2 - 1;
 const p3slips = [designed({ ...CASES.P003, requiredTransmissibility: 0.1 / 0.9 }), CASES.P003.massKg * (CASES.P003.speedRadPerS * 0.1) ** 2] as const;
 const p4 = solve(CASES.P004), p4size = Math.hypot(1 - p4.frequencyRatio ** 2, 2 * p4.dampingRatio * p4.frequencyRatio), y4 = CASES.P004.baseAmplitudeM;
 const p5 = solve(CASES.P005), p6 = solve(CASES.P006);
 const p7 = designed(CASES.P007), p7damped = designed({ ...CASES.P007, designDampingRatio: 0.08 });
 const p7slip = designed({ ...CASES.P007, requiredTransmissibility: 0.85 });
-const p7check = solve(force(120, p7.stiffnessNPerM, 0.08 * 2 * Math.sqrt(p7.stiffnessNPerM * 120), 100, CASES.P007.speedRadPerS));
+const p7check = solve(force(120, p7.stiffnessNPerM, dampersFor(120, p7.stiffnessNPerM, 0.08), 100, CASES.P007.speedRadPerS));
 const p8 = solve(CASES.P008), y8 = CASES.P008.baseAmplitudeM;
 const a1 = solve(CASES.P101), a2 = solve(CASES.P102), a2slip = solve(CASES.P102slip), a3 = CASES.P103.map(solve);
 const a4 = [3, 1].map((r) => [0.05, 0.3].map((z) => ratiosAt(r, z).transmissibility));
 const a5 = designed(CASES.P105), a5slipRoot = designed({ ...CASES.P105, requiredTransmissibility: 0.1 / 0.9 }), a5slipStopped = designed({ ...CASES.P105, requiredTransmissibility: 0.9 });
-const a6wn = Math.sqrt(G / P106.staticDeflectionM), a6r = P106.speedRadPerS / a6wn;
-const a6iso = (ratio: number, zeta: number) => (1 - ratiosAt(ratio, zeta).transmissibility) * 100;
+/** Any machine with this natural frequency and damping ratio, at the speed of question 6: 1 kg on the stiffness ωn². */
+const sunk = (wn: number, zeta: number) => solve(force(1, wn * wn, dampersFor(1, wn * wn, zeta), 1, P106.speedRadPerS));
+// ωn = √(g/δst): V01's √(stiffness/inertia) with g over δst.
+const a6wn = naturalFrequency(GRAVITY_M_S2, P106.staticDeflectionM), a6 = sunk(a6wn, 0), a6r = a6.frequencyRatio;
 const a7 = solve(CASES.P107), a8 = solve(CASES.P108);
 
 const P001: GearProblem = {
   id: 'V04-P001', kind: 'worked', figure: 'case-P001',
-  prompt: 'A machine on mounts. A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance mu e of 0.02 kg·m (a small mass mu at a distance e from the axis). Find the shaking force, the transmissibility and the force on the floor.',
-  given: ['m = 200 kg', 'k = 320 kN/m', 'c = 800 N·s/m', '1500 rev/min', 'mu e = 0.02 kg·m'],
+  prompt: 'A machine on mounts. A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance mᵤe of 0.02 kg·m (a small mass mᵤ at a distance e from the axis). Find the shaking force, the transmissibility and the force on the floor.',
+  given: ['m = 200 kg', 'k = 320 kN/m', 'c = 800 N·s/m', '1500 rev/min', 'mᵤe = 0.02 kg·m'],
   fields: [newton('F0', 'Shaking force F₀', f1, 0), ans('TR', 'Transmissibility TR', '', p1.transmissibility!, 4, 0.0005), newton('FT', 'Force on the floor', p1.floorForceAmplitudeN!), isolation(p1.isolationPercent!),
     millimetre('X', 'Swing of the machine', p1.machineSwingM!, 3)],
   methods: [{ name: 'Solution', steps: [
     `ω = 1500 × 2π/60 = ${sig(w1)} rad/s (${sig(w1 / (2 * Math.PI))} Hz).`,
-    `The shaking force of an out-of-balance is mu e ω² = 0.02 × ${fig(w1, 1)}² = ${fig(f1, 0)} N. (Where this comes from is taught with balancing; here it only gives the size of the force.)`,
+    `The shaking force of an out-of-balance is mᵤe ω² = 0.02 × ${fig(w1, 1)}² = ${fig(f1, 0)} N. (Where this comes from is taught with balancing; here it only gives the size of the force.)`,
     `ωn = √(320 000/200) = ${sig(p1.naturalFrequencyRadPerS)} rad/s; cc = 2√(k m) = ${fig(p1.criticalDampingNsPerM, 0)} N·s/m; ζ = 800/${fig(p1.criticalDampingNsPerM, 0)} = ${sig(p1.dampingRatio)}; r = ${fig(w1, 1)}/${fig(p1.naturalFrequencyRadPerS, 1)} = ${sig(p1.frequencyRatio)}, above √2, so the mounts isolate.`,
     `2ζr = ${sig(p1across)} and 1 − r² = ${fig(p1inPhase, 2)}, so TR = √(1 + ${sig(p1across)}²)/√(${fig(-p1inPhase, 2)}² + ${sig(p1across)}²) = ${fig(Math.hypot(1, p1across), 3)}/${fig(Math.hypot(p1inPhase, p1across), 2)} = ${sig(p1.transmissibility!)}.`,
     `FT = TR × F₀ = ${sig(p1.transmissibility!)} × ${fig(f1, 0)} = ${sig(p1.floorForceAmplitudeN!)} N; isolation (1 − ${sig(p1.transmissibility!)}) × 100 = ${fig(p1.isolationPercent!, 0)} %.`,
@@ -126,7 +130,7 @@ const P003: GearProblem = {
     `With damping neglected, TR = 1/(r² − 1), so r² = 1 + 1/TR = 11 and r = √11 = ${sig(p3.requiredRatio)}.`,
     `ωn = ω/r = ${fig(CASES.P003.speedRadPerS, 1)}/${fig(p3.requiredRatio, 3)} = ${sig(p3.targetNaturalFrequencyRadPerS)} rad/s (${sig(p3.targetNaturalFrequencyRadPerS / (2 * Math.PI))} Hz).`,
     `k = m ωn² = 80 × ${fig(p3.targetNaturalFrequencyRadPerS, 2)}² = ${kn(p3.stiffnessNPerM)} kN/m.`,
-    `δst = g/ωn² = ${fig(G, 3)}/${fig(p3.targetNaturalFrequencyRadPerS, 2)}² = ${mm(p3.staticDeflectionM)} mm, the same as m g/k.`,
+    `δst = g/ωn² = ${fig(GRAVITY_M_S2, 3)}/${fig(p3.targetNaturalFrequencyRadPerS, 2)}² = ${mm(p3.staticDeflectionM)} mm, the same as m g/k.`,
     `Check with ζ = 0.05 (dampers c = 0.05 × 2√(k m) = ${fig(p3c, 0)} N·s/m): 2ζr = ${sig(p3across)} and TR = √(1 + ${sig(p3across)}²)/√(${sig(p3inPhase)}² + ${sig(p3across)}²) = ${sig(p3check.transmissibility!)}, a little over the target: isolation ${fig(p3check.isolationPercent!, 0)} %, not 90 %.`,
     `Allowing for ζ = 0.05 exactly gives r = ${sig(p3damped.requiredRatio)}, k = ${kn(p3damped.stiffnessNPerM)} kN/m and δst = ${mm(p3damped.staticDeflectionM)} mm.`,
     `Traps: r = √(1/TR) gives ${kn(p3slips[0].stiffnessNPerM)} kN/m; r = 1/TR gives ${kn(p3slips[1])} kN/m.`,
@@ -263,9 +267,9 @@ export const items: readonly GearProblem[] = [
     },
     `r = √11 = ${sig(a5.requiredRatio)}, so ωn = ${sig(a5.targetNaturalFrequencyRadPerS)} rad/s and k = ${kn(a5.stiffnessNPerM)} kN/m.`),
   item('V04-P106', 'LO3', 'A machine sinks 5 mm when it is set on its mounts. It runs at 1000 rev/min. Neglecting damping, what isolation do the mounts give?',
-    [isolation(a6iso(a6r, 0))],
+    [isolation(a6.isolationPercent!)],
     {
-      iso: wrong('use δst in metres.', [a6iso(P106.speedRadPerS / Math.sqrt(1 / P106.staticDeflectionM), 0), `ωn = √(g/δst): the g, ${fig(G, 2)} m/s², was left out.`], [a6iso(a6r, 0.1), 'that uses ζ = 0.1. The question says to neglect damping.']),
+      iso: wrong('use δst in metres.', [sunk(naturalFrequency(1, P106.staticDeflectionM), 0).isolationPercent!, `ωn = √(g/δst): the g, ${fig(GRAVITY_M_S2, 2)} m/s², was left out.`], [sunk(a6wn, 0.1).isolationPercent!, 'that uses ζ = 0.1. The question says to neglect damping.']),
     },
     `The static sink alone gives the natural frequency: ωn = ${sig(a6wn)} rad/s, r = ${sig(a6r)}, TR = ${sig(ratiosAt(a6r, 0).transmissibility)}.`),
   item('V04-P107', 'LO4', 'An instrument of 3 kg on mounts with k = 2700 N/m and c = 36 N·s/m stands on a bench that moves 1 mm at 20 Hz. Find the motion of the instrument and the stretch of the mounts. Which of the two sets the gap needed between the instrument and the bench?',

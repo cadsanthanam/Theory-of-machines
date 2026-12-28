@@ -9,3 +9,5 @@
 .v05-sides{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:14px;color:var(--muted)}
 /* The lesson's drawings have no stage class, and an SVG label is black unless told otherwise: it must follow the theme. */
 .v05-figure svg text{fill:var(--text)}
+/* Nothing on the rig is dragged, so a finger on it may scroll the page. */
+.v05-rigside .vel-stage{touch-action:auto}

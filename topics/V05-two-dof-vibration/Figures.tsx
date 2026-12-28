@@ -7,8 +7,8 @@ import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import type { RigProps } from './Rig';
 import {
-  AMPLITUDE_RANGE, AXIS_S, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NODE_FRACTION, PRESET_PAIR, TUNED_SPRING, fixed, mm, pulled,
-  responsePoints, speeds, trace, tunedDesign,
+  AMPLITUDE_RANGE, AXIS_S, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NODE_FRACTION, PRESET_PAIR, RESPONSE_COLUMNS, TUNED_SPRING, bothRows, fixed, freeOf, mm,
+  partRows, pulled, responsePoints, responseRows, sig3, speeds, trace, tunedDesign,
 } from './view';
 
 /** A drawing measured on its own, so that its labels keep their size. */
@@ -81,7 +81,7 @@ export function ShaftPicture({ label, j1, j2, stiffness, node }: { label: string
 const shapes = <Fig caption={`The two shapes of the preset pair: together at ${fixed(w1, 1)} rad/s, and opposite at ${fixed(w2, 1)} rad/s with a node at the middle of the middle spring. Below, two rotors on a shaft that can turn freely: the node is at J₂/(J₁ + J₂) of the shaft from rotor 1, near the heavier rotor.`}>
   <RigPicture label="Equal arrows pointing the same way: the masses swing together." x1Mm={10} x2Mm={10} />
   <RigPicture label="Equal arrows pointing opposite ways, with a dot at the middle of the middle spring that stays still." x1Mm={10} x2Mm={-10} node={NODE_FRACTION} />
-  <ShaftPicture label="Two rotors on a shaft twist opposite ways. A point of the shaft near the heavier rotor does not turn." j1="J₁" j2="J₂" stiffness="kt" node={0.75} />
+  <ShaftPicture label="A sketch, not to scale: two rotors on a shaft twist opposite ways, and a point of the shaft near the heavier rotor does not turn." j1="J₁" j2="J₂" stiffness="kt" node={0.75} />
 </Fig>;
 
 // ── A line with marks on it ──────────────────────────────────────────────────────────────────────────────────────────
@@ -115,16 +115,20 @@ const pull = trace(pulled(10));
 const line = (of: (q: (typeof pull)[number]) => number): PlotPoint[] => pull.map((q) => [q.timeS, mm(of(q))]);
 const parts = <Fig caption="Mass 1 pulled 10 mm and released (solid) is the sum of two equal parts, one for the way together and one for the way opposite.">
   <LinePlot x={TIME} y={MOVE} height={240} series={[{ name: 'Mass 1', points: line((q) => q.x1) }, { name: 'Together part', points: line((q) => q.modeParts![0][0]) }, { name: 'Opposite part', points: line((q) => q.modeParts![1][0]) }]}
-    summary="The motion of mass 1 is the sum of two cosine curves of different frequencies." />
+    summary="The motion of mass 1 is the sum of two cosine curves of different frequencies."
+    table={{ caption: 'Mass 1 and its two parts', columns: ['t (s)', 'Mass 1 (mm)', 'Together part (mm)', 'Opposite part (mm)'], rows: partRows(pull) }} />
 </Fig>;
 const handover = <Fig caption="Mass 1 pulled 10 mm: its swing dies down as the swing of mass 2 grows, and then comes back.">
   <LinePlot x={TIME} y={MOVE} height={240} series={[{ name: 'Mass 1', points: line((q) => q.x1) }, { name: 'Mass 2', points: line((q) => q.x2) }]}
-    summary="At 0.314 s mass 1 is still and mass 2 swings the full 10 mm; at twice that time the swing is back on mass 1." />
+    summary={`At ${sig3(freeOf(pulled(10)).handOverTimeS!)} s mass 1 is still and mass 2 swings the full 10 mm; at twice that time the swing is back on mass 1.`}
+    table={{ caption: 'Both masses after the pull', columns: ['t (s)', 'x₁ (mm)', 'x₂ (mm)'], rows: bothRows(pull) }} />
 </Fig>;
-const response = <Fig caption={`The machine with the ${TUNED_SPRING} N/m absorber: the size of its steady swing against the forcing speed. It is zero at 20 rad/s and has no steady value at the two new resonances.`}>
+const [lowW, highW] = tunedDesign().newNaturalFrequenciesRadPerS;
+const response = <Fig caption={`The machine with the ${TUNED_SPRING} N/m absorber: the size of its steady swing against the forcing speed. It is zero at ${MACHINE.forcingRadPerS} rad/s and has no steady value at the two new resonances.`}>
   <LinePlot x={{ name: 'Forcing speed', unit: 'rad/s', min: AMPLITUDE_RANGE.from, max: AMPLITUDE_RANGE.to, step: 2 }} y={{ name: 'Machine swing', unit: 'mm', min: 0, max: CURVE_SCALE_MM, step: 5 }} height={240}
     series={[{ name: 'Machine swing', points: responsePoints() }]} lines={[{ axis: 'x', at: MACHINE.forcingRadPerS, label: 'machine still' }]}
-    summary="The curve rises without limit towards 16.0 and 25.0 rad/s and touches zero at 20 rad/s between them." />
+    summary={`The curve rises without limit towards ${fixed(lowW, 1)} and ${fixed(highW, 1)} rad/s and touches zero at ${MACHINE.forcingRadPerS} rad/s between them.`}
+    table={{ caption: 'The swing at chosen forcing speeds', columns: RESPONSE_COLUMNS, rows: responseRows() }} />
 </Fig>;
 
 // ── The cases of the problems ────────────────────────────────────────────────────────────────────────────────────────

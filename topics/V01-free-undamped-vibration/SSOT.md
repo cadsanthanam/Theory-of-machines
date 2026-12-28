@@ -25,7 +25,7 @@ Sole topic SSOT for V01. It replaces the starter (revision 0.1-authoring). Maste
 |---|---|---|---|---|---|---|
 | LO1 | Find the natural frequency in rad/s and in Hz, and the period, from the mass and the stiffness, from the static deflection, or (for a disc on a shaft) from the inertia and the torsional stiffness | C1, C2, C3, C6, C7 | V01-A001 (More: ωn) | P001, P002, P003 (worked); P005, P006, P007 (practice) | P101, P102 | F1, F8, F16 to F18, F21 to F25 |
 | LO2 | Write the motion that follows a given starting displacement and starting velocity, and state its amplitude and the displacement at a given time | C4 | V01-A001 (trace; More: second start) | P001 (worked); P005 (practice) | P103, P104 | F1, F2, F12, F16, F21, F26, F27 |
-| LO3 | Predict how the period changes when the mass or the stiffness changes, and state that it does not change with the size of the swing | C3 | V01-A001 (three pulls), V01-A002 | P004 (worked); P008 (practice) | P105, P106 | F3 to F7, F19, F23, F28, F29 |
+| LO3 | Predict how the period changes when the mass or the stiffness changes, and say how it depends on the size of the swing | C3 | V01-A001 (three pulls), V01-A002 | P004 (worked); P008 (practice) | P105, P106 | F3 to F7, F19, F23, F28, F29 |
 | LO4 | Show that the energy passes between the spring and the mass while their sum stays the same, and find the greatest speed and the speed at a given position from it | C5 | V01-A003 | P001 (worked); P005 (practice) | P107, P108 | F1, F12, F16, F20, F21, F30, F31 |
 
 Excluded content, and why (all pending FV-4 and VD-7): damping of any kind (V02); a driving force, resonance (V03); transmissibility and mounts (V04); two or more masses, absorbers (V05); springs in series and in parallel and other equivalent stiffness; the energy (Rayleigh) method as a method of its own; pendulums; transverse vibration of beams and shafts, whirling; large-swing (non-linear) springs; dry friction. They are excluded because the chapter plan places them elsewhere or out of the plan until faculty decide; none is designed here.
@@ -138,6 +138,8 @@ Differentiating: v(t) = −ωn X sin(ωn t − ψ) and a(t) = −ωn² X cos(ωn
 | `amplitude` X (or Θ) | (3) | m (mm, 3 s.f.) or rad (degrees, 3 s.f.) | valid; equals 0 in the zero-swing state |
 | `phaseRad` ψ | (3) | rad (degrees, one decimal, More only) | `underdetermined` when X = 0, reason "the mass does not move" |
 | `firstPeakTimeS` | time of the first +X, from (3) | s (3 s.f.) | `underdetermined` when X = 0 |
+| `firstTroughTimeS` | time of the first −X, from (3) | s (3 s.f.) | `underdetermined` when X = 0 |
+| `equalShareDisplacement`, `equalShareEnergyJ` | X/√2 and ¼ k X² (Θ/√2 and ¼ kt Θ²): where the spring and the motion hold equal energy, and each share | m (mm) or rad; J | valid; both 0 in the zero-swing state |
 | `greatestSpeed` | ωn X | m/s or rad/s (3 s.f.) | valid |
 | `greatestAcceleration` | ωn² X | m/s² or rad/s² (3 s.f.) | valid |
 | `totalEnergyJ` E | ½ k X² or ½ kt Θ² | J (3 s.f.) | valid |
@@ -145,6 +147,7 @@ Differentiating: v(t) = −ωn X sin(ωn t − ψ) and a(t) = −ωn² X cos(ωn
 | query `displacement` x(t) or θ(t) | (2) | m (mm) or rad (degrees) | valid for 0 ≤ t ≤ 60 s |
 | query `velocity` v(t) or ω(t) | derivative of (2) | m/s or rad/s | as above |
 | query `acceleration` a(t) | −ωn² x(t) | m/s² or rad/s² | as above |
+| query `restoringForce` | −k x(t) (−kt θ(t)): what the spring puts on the block | N or N·m | as above |
 | query `springEnergyJ`, `motionEnergyJ`, `totalEnergyJ` | ½ k x², ½ m v², their sum | J | as above |
 
 Signed values appear only in More and in Solved problems; learner sentences give sizes with the direction in words (VC7).
@@ -510,6 +513,11 @@ Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V
 | 5.5-F20 | V05 consumes V01 items 1 and 5; V01's row said "nothing required" | V05 2.6, 5.5-F2 | **Adopted** (2.7 row V05). Stale: V05 5.5-F2 and its section 7 row ("edit V01 and V03 to list the edges") |
 | 5.5-F21 | One value of g across the course: Friction uses 9.81 m/s², Vibrations 9.80665 m/s² | F01 FD-12; CH05 plan R13 | **Not adopted**: a course-wide decision for the owner and faculty (FF-7, FV-11), not one topic's. V01 keeps 9.80665 (plan VS4) as a declared constant recorded in every export; its answer rule already accepts g = 9.81 (P002, P102). If faculty choose 9.81, change one constant and re-run (section 7) |
 | 5.5-F22 | J for the disc's inertia here, I in the D07 to D12 plan | V05 5.5-F5 (CX-3) | **Not adopted** here: a chapter consolidation item. V01 keeps J, with Jp always named in words (5.5-F10) |
+| 5.5-F32 | The Overview lists the manifest's objectives, and the third said that the period does not change with the size of the swing, which is the answer to the opening guess | audit of 28 December 2026; `lesson.ts` guess | Reworded in 1.2, `topic.ts` and the manuscript: "say how it depends on the size of the swing". The page prints the wording of 1.2, not the manuscript's plain goals, which no page shows |
+| 5.5-F33 | Which printed numbers are not model outputs | `content.ts` | Every marked answer is a model output. The parts inside printed sums (cosines, sines, products, sums of squares) and the values that known slips give are arithmetic in `content.ts`; `tests/content.test.ts` compares the parts and the named slips with fixtures F35 and F36 by name, and every printed number with the fixture values. 40.44 (P002 worked with g = 9.81) is allowed there by name. The chord error of F32 is computed inside `tests/model.test.ts` |
+| 5.5-F34 | 3.5 asks for one question at a time with a navigator, and for P106 as "Choose every change" | the shared problem page | Provisional: the Assessment is one page of eight questions, and P106 is five questions of two choices each |
+| 5.5-F35 | 3.3 gives each observation with no condition and a guess in activities 1 and 2 | coordinator ruling of 28 December 2026, as amended (the guess stays optional) | Each of the three activities has its guess above the stage, unmarked and optional. An observation is said when its run has been watched. The "Why?" panels and the lines under More that answer a guess appear once the learner has guessed or has done what the guess is about: two pulls released, a changed mass or spring released, or one swing watched. The two sentences about the handle (zero pull, end of travel) are unchanged; the end-of-travel sentence is said when the drag or the slider reaches 30 mm, not when the 30 mm choice is taken |
+| 5.5-F36 | Specified but not built, or built in addition | 3.3, 3.7, task contract | Not built: a visible "explored" state; the Recap's next topic as a link (it is plain text). Added: the paragraph "Outside the model" of concept C3, and a drawing each for P002 and P004 that shows only what their questions give. Some quick checks follow a gist or a drawing that holds what they ask (C2, C4); C1's gist was reworded so that it does not give the force asked. `topic.ts` keeps `contentVersion` 0.1.0 |
 
 No error was found in V01's revision 0.2 numbers on re-reading; the wording of 2.7 and 1.1 was brought into line with the adopted edges.
 
@@ -532,7 +540,7 @@ Topic-level findings (not about the plan):
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (the lesson manuscript, 3.0) and `draft/fixtures.json` (fixture data, 5.1) exist; they are drafts awaiting review, not accepted content.
+Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follows D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2), `Lab.tsx`, original assets V01-FIG1 to V01-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-and-mass drawing kit, the time-trace plot part, the energy bars, the slow-motion clock. None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Since the wave 1 runtime work (preview only) the folder holds `topic.ts`, `model.ts`, `run.ts`, the lesson and problem files, the Experiment and their tests; the drawings are built in code rather than kept in `assets/`. `draft/content.md` and `draft/fixtures.json` remain the manuscript and the reference data.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
@@ -540,9 +548,9 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V01 follow
 | Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1 to FV-4, FV-6 to FV-11; every `[Memory]` statement (FV-7) |
-| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
-| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
-| Performance/security/export | BLOCKED | Not executed: nothing built |
+| Scientific and content tests | BLOCKED | Unit and browser tests of the preview draft exist (`tests/README.md`) and pass where run; they are not the qualification of master Q3, and no independent review has read them |
+| Integrated browser/UX/accessibility | BLOCKED | Browser specs and the accessibility sweep run on a temporary preview build; no full gate run and no user check |
+| Performance/security/export | BLOCKED | Not executed; the exports of section 4 are not built (5.5-F31) |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions VD-1 to VD-12 |
 
 Record of revision 0.2: baseline `a94e728`, branch `claude/content-v01-2c9b0b`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V01.

@@ -54,7 +54,7 @@ export function measured(first: Top, later: Top, cycles: number): TopsOutput {
   return r.data;
 }
 
-const undampedPeriod = (c: Case) => (2 * Math.PI) / solved(c).naturalFrequencyRadPerS;
+const undampedPeriod = (c: Case) => solved(c).undampedPeriodS;
 /** The time axis holds five undamped swings of the rig, the same for every damper (topic SSOT 2.8). */
 export const AXIS_S = 5 * undampedPeriod(RIG);
 export const RATES = [4, 10, 1] as const;
@@ -85,9 +85,10 @@ export function watchedAfter(c: Case): number {
 
 export const damperName = (c: Case): string => {
   const d = damperOf(c);
-  return d ? `${d[0]!.toUpperCase()}${d.slice(1)} damper` : `${sig(c.dampingNsPerM)} N·s/m damper`;
+  return d ? `${d[0]!.toUpperCase()}${d.slice(1)} damper` : `${c.dampingNsPerM} N·s/m damper`;
 };
-export const legendName = (c: Case): string => `${damperName(c)}, ${c.dampingNsPerM} N·s/m${c.x0M === RIG.x0M ? '' : `, ${fig(1000 * c.x0M, 0)} mm`}`;
+/** A named damper is followed by its size; any other is called by its size already. */
+export const legendName = (c: Case): string => `${damperName(c)}${damperOf(c) ? `, ${c.dampingNsPerM} N·s/m` : ''}${c.x0M === RIG.x0M ? '' : `, ${fig(1000 * c.x0M, 0)} mm`}`;
 export const sameCase = (a: Case, b: Case): boolean => a.dampingNsPerM === b.dampingNsPerM && a.x0M === b.x0M && a.v0MPerS === b.v0MPerS && a.massKg === b.massKg && a.stiffnessNPerM === b.stiffnessNPerM;
 
 /** The damper's name inside a sentence: only its first letter is lowered, so that units keep theirs. */
@@ -130,6 +131,11 @@ export function falls(c: Case): number[] {
   const h = tops(c).slice(0, 4).map((t) => 1000 * t.displacementM);
   return h.slice(1).map((x, i) => h[i]! - x);
 }
+/** The first four tops of a case, as a sentence; nothing for a mass that was not pulled. */
+export function topsListSentence(c: Case): string {
+  const h = tops(c).slice(0, 4).map((t) => sig(1000 * t.displacementM));
+  return h.length < 4 ? '' : `The tops on the starting side are ${h.slice(0, 3).join(', ')} and ${h[3]} mm.`;
+}
 export const topText = (c: Case, i: number): string => {
   const t = tops(c)[i]!;
   return `Top ${i + 1} (${sig(1000 * t.displacementM)} mm, ${t.timeS === 0 ? '0' : sig(t.timeS)} s)`;
@@ -146,6 +152,11 @@ export function shortFormSentence(): string {
   const c = withDamper(MEASURE_C), list = tops(c), r = measured(list[0]!, list[1]!, 1);
   return `δ = ${fig(r.logDecrement, 3)}; ζ = δ/√(4π² + δ²) = ${sig(r.dampingRatio)}; the short form δ/2π gives ${sig(r.zetaShortForm)}, ${sig(r.shortFormErrorPercent)} % high.`;
 }
+/** The values of a plot of one or more cases at chosen times. */
+export const positionTable = (caption: string, named: readonly (readonly [string, Case])[], times: readonly number[]) => ({
+  caption, columns: ['t (s)', ...named.map(([name]) => `${name}, x (mm)`)],
+  rows: times.map((t) => [fig(t, 3), ...named.map(([, c]) => fig(1000 * at(c, t).displacement, 2))]),
+});
 export const tableColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'a (m/s²)'] as const;
 export const tableRows = (all: readonly DampedQuery[]): string[][] => all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.acceleration, 2)]);
 export const bandColumns = ['Damper (N·s/m)', 'Damping ratio', 'Within 1 mm from (s)'] as const;

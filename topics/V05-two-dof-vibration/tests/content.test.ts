@@ -1,5 +1,7 @@
 // V05 written sections: every number against draft/fixtures.json and tests/content-reference.json (both written by Python without the
 // model), the choices, and the rules for questions.
+import { isValidElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -8,6 +10,7 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import extra from './content-reference.json';
 import { items, solved } from '../content';
+import { figures } from '../Figures';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
 
@@ -29,19 +32,19 @@ const w = (p: string, f: string): Row[] => [[p, 'w1', f, ['mode1', 'naturalFrequ
 const r = (p: string, f: string): Row[] => [[p, 'r1', f, ['mode1', 'shapeRatio']], [p, 'r2', f, ['mode2', 'shapeRatio']]];
 const news = (p: string, f: string): Row[] => [[p, 'w1', f, ['newNaturalFrequenciesRadPerS', 0]], [p, 'w2', f, ['newNaturalFrequenciesRadPerS', 1]]];
 const rows: readonly Row[] = [
-  ...w('W1', 'F12'), ...r('W1', 'F12'), ['W1', 's', 'F12', ['nodeFraction']],
-  ['W2', 'A1', 'F13', ['modeSharesM', 0], MM], ['W2', 'A2', 'F13', ['modeSharesM', 1], MM], ['W2', 'x1', 'F13', ['queries', 0, 'x1M'], MM], ['W2', 'x2', 'F13', ['queries', 0, 'x2M'], MM],
-  ['W3', 'w', 'F14', ['mode2', 'naturalFrequencyRadPerS']], ['W3', 'r', 'F14', ['mode2', 'shapeRatio']], ['W3', 'pos', 'F14', ['nodeFromRotor1M']],
-  ['W4', 'k2', 'F25', ['absorberStiffnessNPerM']], ['W4', 'm2', 'F25', ['absorberMassKg']], ...news('W4', 'F25'),
-  ...w('P1', 'F15'), ...r('P1', 'F15'), ['P1', 's', 'F15', ['nodeFraction']], ['P1', 'x1', 'F15', ['queries', 0, 'x1M'], MM], ['P1', 'x2', 'F15', ['queries', 0, 'x2M'], MM],
-  ['P2', 'w', 'F16', ['mode2', 'naturalFrequencyRadPerS']], ['P2', 'f', 'F16', ['mode2', 'naturalFrequencyHz']], ['P2', 's', 'F16', ['nodeFraction']],
-  ['P3', 'k2', 'F26', ['absorberStiffnessNPerM']], ['P3', 'X2', 'F26', ['absorberSwingM'], MM], ...news('P3', 'F26'), ['P3', 'X1', 'F26', ['offTune', 'amplitude1M'], MM],
-  ...w('T1', 'F27'),
-  ...r('T3', 'F28'), ['T3', 's', 'F28', ['nodeFraction']],
-  ['T4', 'w', 'F29', ['mode2', 'naturalFrequencyRadPerS']], ['T4', 'pos', 'F29', ['nodeFromRotor1M'], MM],
-  ['T5', 'A1', 'F30', ['modeSharesM', 0], MM], ['T5', 'A2', 'F30', ['modeSharesM', 1], MM], ['T5', 'x1', 'F30', ['queries', 0, 'x1M'], MM],
-  ['T6', 'low', 'F31', ['x20ForLowerModeM'], MM], ['T6', 'high', 'F31', ['x20ForHigherModeM'], -MM],
-  ['T7', 'k2', 'F32', ['absorberStiffnessNPerM']], ['T7', 'm2', 'F32', ['absorberMassKg']], ['T8', 'b', 'F33', ['at66', 'amplitude1M'], MM],
+  ...w('P001', 'F12'), ...r('P001', 'F12'), ['P001', 's', 'F12', ['nodeFraction']],
+  ['P002', 'A1', 'F13', ['modeSharesM', 0], MM], ['P002', 'A2', 'F13', ['modeSharesM', 1], MM], ['P002', 'x1', 'F13', ['queries', 0, 'x1M'], MM], ['P002', 'x2', 'F13', ['queries', 0, 'x2M'], MM],
+  ['P003', 'w', 'F14', ['mode2', 'naturalFrequencyRadPerS']], ['P003', 'r', 'F14', ['mode2', 'shapeRatio']], ['P003', 'pos', 'F14', ['nodeFromRotor1M']],
+  ['P004', 'k2', 'F25', ['absorberStiffnessNPerM']], ['P004', 'm2', 'F25', ['absorberMassKg']], ...news('P004', 'F25'),
+  ...w('P005', 'F15'), ...r('P005', 'F15'), ['P005', 's', 'F15', ['nodeFraction']], ['P005', 'x1', 'F15', ['queries', 0, 'x1M'], MM], ['P005', 'x2', 'F15', ['queries', 0, 'x2M'], MM],
+  ['P006', 'w', 'F16', ['mode2', 'naturalFrequencyRadPerS']], ['P006', 'f', 'F16', ['mode2', 'naturalFrequencyHz']], ['P006', 's', 'F16', ['nodeFraction']],
+  ['P007', 'k2', 'F26', ['absorberStiffnessNPerM']], ['P007', 'X2', 'F26', ['absorberSwingM'], MM], ...news('P007', 'F26'), ['P007', 'X1', 'F26', ['offTune', 'amplitude1M'], MM],
+  ...w('P101', 'F27'),
+  ...r('P103', 'F28'), ['P103', 's', 'F28', ['nodeFraction']],
+  ['P104', 'w', 'F29', ['mode2', 'naturalFrequencyRadPerS']], ['P104', 'pos', 'F29', ['nodeFromRotor1M'], MM],
+  ['P105', 'A1', 'F30', ['modeSharesM', 0], MM], ['P105', 'A2', 'F30', ['modeSharesM', 1], MM], ['P105', 'x1', 'F30', ['queries', 0, 'x1M'], MM],
+  ['P106', 'low', 'F31', ['x20ForLowerModeM'], MM], ['P106', 'high', 'F31', ['x20ForHigherModeM'], -MM],
+  ['P107', 'k2', 'F32', ['absorberStiffnessNPerM']], ['P107', 'm2', 'F32', ['absorberMassKg']], ['P108', 'b', 'F33', ['at66', 'amplitude1M'], MM],
 ];
 
 describe('answers against the independent reference', () => {
@@ -54,16 +57,22 @@ describe('answers against the independent reference', () => {
   });
   it('chooses what the reference gives', () => {
     const picked = (p: string, f: string) => { const c = byId(p).fields.find((x) => x.id === f)!; return c.kind === 'choice' ? c.options[c.answer]! : ''; };
-    expect(picked('T2', 'pick')).toBe('m₁x₁″ + (kA + kc)x₁ − kc x₂ = 0 and m₂x₂″ − kc x₁ + (kc + kB)x₂ = 0');
-    expect([picked('T6', 'lowway'), picked('T6', 'highway')]).toEqual([val('F31', 'x20ForLowerModeM') > 0 ? 'right' : 'left', val('F31', 'x20ForHigherModeM') > 0 ? 'right' : 'left']);
-    expect([picked('T8', 'a'), picked('T8', 'c')]).toEqual(['stands still', 'has no steady swing']);
+    expect(picked('P102', 'pick')).toBe('m₁x₁″ + (kA + kc)x₁ − kc x₂ = 0 and m₂x₂″ − kc x₁ + (kc + kB)x₂ = 0');
+    expect([picked('P106', 'lowway'), picked('P106', 'highway')]).toEqual([val('F31', 'x20ForLowerModeM') > 0 ? 'right' : 'left', val('F31', 'x20ForHigherModeM') > 0 ? 'right' : 'left']);
+    expect([picked('P108', 'a'), picked('P108', 'c')]).toEqual(['stands still', 'has no steady swing']);
     expect(JSON.stringify(fx('F33').expected)).toContain('"machine-still"');
   });
 });
 
 const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
 const { topicId: _topic, overview: { prior, ...overview }, recap: { recall, ...recap }, ...rest } = lesson; void _topic;
+/** What the drawings say in words: their captions and what a screen reader is told. */
+const drawn = Object.values(figures).flatMap((figure) => {
+  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>(.*?)<\/figcaption>/g)].map((m) => m[1] ?? m[2]!);
+});
 const learner = [
+  ...drawn, ...metadata.objectives.map((o) => o.title),
   ...strings({ overview, recap, ...rest }), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((q) => [q.prompt, q.answer]),
   ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
 ];
@@ -84,6 +93,7 @@ describe('numbers in the text', () => {
   };
   // Thousands are written with a space.
   const tokens = (s: string) => [...s.replace(/(?<=\d) (?=\d{3}(?!\d))/g, '').matchAll(/(?<![\w./])\d+(?:\.\d+)?(?![\w])/g)].map((m) => m[0]);
+  it('reads the drawings too', () => expect(drawn.length).toBeGreaterThan(20));
   it('is in the reference', () => {
     expect(learner.flatMap((s) => tokens(s).filter((t) => t.replace('.', '').length > 1 && !found(t)).map((t) => `${t} in "${s.slice(0, 60)}"`))).toEqual([]);
   });

@@ -15,9 +15,9 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { DragArea, RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, AXIS_S, DAMPERS, DAMPER_CHOICES, DRAG_MM, MEASURE_C, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
+  AXIS_END, AXIS_S, DAMPERS, DAMPER_CHOICES, DRAG_MM, MEASURE_C, positionTable, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
   at, bandColumns, bandRows, compareSentence, damperOf, damperSentence, falls, fig, justUnderSentence, legendName, lineOf, measureSentence, plotSummary, pullText, rateText, sameCase, samples,
-  shortFormSentence, sig, solved, stageText, tableColumns, tableRows, topCurve, topDots, topText, topsSentence, traceUpTo, watchedAfter, withDamper,
+  shortFormSentence, sig, solved, stageText, tableColumns, tableRows, topCurve, topDots, topText, topsListSentence, topsSentence, traceUpTo, watchedAfter, withDamper,
 } from './view';
 import type { Case, Damper, Rate } from './view';
 import './lab.css';
@@ -92,7 +92,7 @@ export function TryDamping() {
     if (playing) { setPlaying(false); return; }
     if (atEnd) return;
     clock.current = { from: time, screen: 0 };
-    setTyped(null); setPlaying(true);
+    setTyped(null); setStopped(false); setPlaying(true);
   };
   const jump = (t: number) => { setPlaying(false); setTyped(null); moveTo(Math.max(0, Math.min(AXIS_S, t))); };
   const scrub = (text: string) => {
@@ -104,10 +104,13 @@ export function TryDamping() {
 
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, damper = damperOf(now);
   const allThree = DAMPER_KEYS.every((d) => watched.some((c) => c.dampingNsPerM === DAMPERS[d]));
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional. The third activity has no guess.
+  const open = step === 3 || guess !== null || (step === 1 ? watched.length > 0 : allThree);
+  const seenSays = step === 2 ? (seen && damper ? damperSentence(damper) : '') : step === 1 && seen ? topsSentence() : '';
   const says = step === 3 ? compared
     : x0Mm === 0 ? ZERO_PULL
-      : step === 2 ? (seen && damper ? damperSentence(damper) : '')
-        : stopped ? PULL_STOP : seen ? topsSentence() : '';
+      : stopped ? PULL_STOP
+        : seenSays;
 
   const curveThrough: PlotSeries = { name: 'Curve through the tops', points: topCurve(all) };
   const series: PlotSeries[] = step === 3 ? [{ name: legendName(now), points: lineOf(all), dots: topDots(now, AXIS_S).slice(0, 4) }]
@@ -119,15 +122,16 @@ export function TryDamping() {
     {...(step === 2 ? BAND : step === 3 ? { lines: tops3.map(([t], i) => ({ axis: 'x' as const, at: t, label: String(i + 1) })) } : {})}
     {...(time > 0 ? { cursor: { x: time, ys: [xMm] } } : {})} summary={plotSummary(now, step === 3 ? AXIS_S : time, before)} />;
   const topChoices = step === 3 ? tops3.map((_, i) => [i, topText(now, i)] as const) : [];
-  const fall = step === 1 ? falls(RIG).map(sig) : [];
+  const fall = step === 1 ? falls(now).map(sig) : [];
 
   return <section className="try-velocity" data-testid="v02-experiment" aria-label="A damped block on a spring" data-step={step} data-time={time.toFixed(4)} onKeyDown={space}>
     <nav className="v02-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v02-instruction">{INSTRUCTION[step]}</p>
+    {step === 3 ? null : <div className="gear-controls"><Choice name="v02-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>}
 
     <div className="v02-stage">
       <div>
-        <svg ref={rigStage.svg} className="vel-stage" viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(now, q)} data-testid="v02-rig" data-x={xMm.toFixed(3)}>
+        <svg ref={rigStage.svg} className={step === 1 && time === 0 ? 'vel-stage v02-drag-stage' : 'vel-stage'} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(now, q)} data-testid="v02-rig" data-x={xMm.toFixed(3)}>
           <Rig xMm={xMm} mass="2.50 kg" spring="1000 N/m" u={rigStage.u} />
           {step === 1 && time === 0 ? <DragArea xMm={xMm} limitMm={DRAG_MM} onPull={pull} /> : null}
         </svg>
@@ -159,19 +163,22 @@ export function TryDamping() {
       {step === 3 ? <>
         <Choice name="v02-first" legend="First top" options={topChoices} value={first} onPick={(i) => { setFirst(i); setCompared(''); }} />
         <Choice name="v02-second" legend="Second top" options={topChoices} value={second} onPick={(i) => { setSecond(i); setCompared(''); }} />
-      </> : <Choice name="v02-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />}
+      </> : null}
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {step === 1 ? <>
         <p data-testid="v02-ratio">The critical damper for this rig is cc = 2√(k m) = {sig(solved(RIG).criticalDampingNsPerM)} N·s/m, so this damper has ζ = {sig(solved(RIG).dampingRatio)}. δ = {sig(solved(RIG).logDecrement!)}.</p>
-        <details className="v02-why"><summary>Is the fall the same number of millimetres each time?</summary><p data-testid="v02-falls">No: {fall[0]} mm, then {fall[1]} mm, then {fall[2]} mm. The fraction stays the same.</p></details>
+        {open && fall.length === 3 ? <>
+          <p data-testid="v02-tops">{topsListSentence(now)}</p>
+          <details className="v02-why"><summary>Is the fall the same number of millimetres each time?</summary><p data-testid="v02-falls">No: {fall[0]} mm, then {fall[1]} mm, then {fall[2]} mm. The fraction stays the same.</p></details>
+        </> : null}
       </> : null}
       {step === 2 ? <>
         <p>Damping ratio ζ = c/cc: {DAMPER_KEYS.map((d) => `${d} ${sig(solved(withDamper(DAMPERS[d])).dampingRatio)}`).join(', ')}.</p>
-        {threeLines ? <LinePlot testId="v02-three" height={250} {...AXES} {...BAND} series={threeLines} summary="The traces of the light, the critical and the heavy damper together, released from 20 mm." /> : null}
-        <div className="v02-card"><p data-testid="v02-under"><strong>Just under critical.</strong> {justUnderSentence()}</p></div>
-        {more ? <PlotTable caption="When the mass stays within 1 mm of rest, for dampers of different sizes" columns={bandColumns} rows={bandRows()} testId="v02-band-table" /> : null}
+        {open && threeLines ? <LinePlot testId="v02-three" height={250} {...AXES} {...BAND} series={threeLines} table={positionTable('Positions of the three at chosen times', DAMPER_CHOICES.map(([d, name]) => [name, withDamper(DAMPERS[d])] as const), [0, 0.1, 0.2, 0.3, 0.4, 0.5, 1, 1.5])} summary="The traces of the light, the critical and the heavy damper together, released from 20 mm." /> : null}
+        {open ? <div className="v02-card"><p data-testid="v02-under"><strong>Just under critical.</strong> {justUnderSentence()}</p></div> : null}
+        {open && more ? <PlotTable caption="When the mass stays within 1 mm of rest, for dampers of different sizes" columns={bandColumns} rows={bandRows()} testId="v02-band-table" /> : null}
       </> : null}
       {step === 3 ? <p data-testid="v02-short">{shortFormSentence()}</p> : null}
       {step !== 2 ? <label className={through ? 'gear-option picked v02-check' : 'gear-option v02-check'}><input type="checkbox" checked={through} onChange={(e) => setThrough(e.target.checked)} data-testid="v02-through" /><span className="gear-dot" aria-hidden="true" />Show the curve through the tops</label> : null}

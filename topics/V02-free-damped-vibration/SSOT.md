@@ -23,10 +23,10 @@ Sole topic SSOT for V02. It replaces the starter (revision 0.1-authoring). Maste
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| LO1 | Find the critical damping coefficient and the damping ratio, say which of the three regimes a system is in, and find the damped frequency and period | C1, C3, C4, C5 | V02-A002 (More: ζ) | P001 (worked); P005 (practice) | P101, P102 | F1 to F4, F7, F14, F18, F22, F23 |
-| LO2 | Find the logarithmic decrement from two measured tops, and from it the damping ratio (exact and short form) and the damping coefficient | C6, C7 | V02-A003 | P002 (worked); P006 (practice) | P103, P104 | F2, F6, F15, F19, F24, F25, F35 |
-| LO3 | Predict the tops of an under-damped motion: the ratio of one to the next, the height of the n-th, and the number of swings to fall to a stated fraction | C2, C6 | V02-A001 | P001, P003 (worked); P005 (practice) | P105, P106 | F1, F2, F12, F14, F16, F18, F26, F27 |
-| LO4 | Compare how the three regimes return to rest, and explain why critical damping is the least damping that returns the mass without a swing past the centre | C4 | V02-A002 | P004 (worked); P007 (practice) | P107, P108 | F1, F3 to F5, F10, F11, F13, F17, F20, F21, F28, F29 |
+| LO1 | Find the critical damping coefficient and the damping ratio, say which of the three kinds of motion you have, and find the damped frequency and period | C1, C3, C4, C5 | V02-A002 (More: ζ) | P001 (worked); P005 (practice) | P101, P102 | F1 to F4, F7, F14, F18, F22, F23 |
+| LO2 | Work out the damping of a real system from two tops of its trace | C6, C7 | V02-A003 | P002 (worked); P006 (practice) | P103, P104 | F2, F6, F15, F19, F24, F25, F35 |
+| LO3 | Say how high each top of a lightly damped motion will be, and how many swings it takes to fall to a given fraction | C2, C6 | V02-A001 | P001, P003 (worked); P005 (practice) | P105, P106 | F1, F2, F12, F14, F16, F18, F26, F27 |
+| LO4 | Compare how a light, a critical and a heavy damper bring the mass back to rest, and say which of them swing past the centre | C4 | V02-A002 | P004 (worked); P007 (practice) | P107, P108 | F1, F3 to F5, F10, F11, F13, F17, F20, F21, F28, F29 |
 
 Excluded content, and why (all pending FV-4 and VD-7): dry (Coulomb) friction damping and any damping not proportional to speed; damping of a disc on a shaft (the torsional twin of this model is not planned); the energy lost per cycle as a quantity of its own; a driving force (V03); mounts (V04); two masses (V05); vibration instruments. The chapter plan places them elsewhere or leaves them out until faculty decide; none is designed here.
 
@@ -153,6 +153,8 @@ with C(q) = Σ q^j/(2j)! and S(q) = Σ q^j/(2j + 1)! (cos and sin(ωd t)/(ωd t)
 | `naturalFrequencyRadPerS` ωn | V01's output for the same m, k (consumed) | rad/s (3 s.f.) | always |
 | `criticalDampingNsPerM` cc | 2 m ωn | N·s/m (3 s.f.) | always |
 | `dampingRatio` ζ | c/cc | number (3 s.f.; 2.6 near-critical rule) | always |
+| `undampedPeriodS` | 2π/ωn, the period of the same mass and spring with no damper | s (3 s.f.) | always |
+| `frequencyLoweringPercent` | 100 (1 − √(1 − ζ²)): how far ωd lies below ωn | % (3 s.f.) | ζ < 1 |
 | `regime` | `undamped` (c = 0), `under-damped` (c < cc), `critically damped` (c = cc exactly), `over-damped` (c > cc) | words (FV-13) | always |
 | `dampedFrequencyRadPerS` ωd, `dampedFrequencyHz`, `dampedPeriodS` Td | ωn √(1 − ζ²); ωd/2π; 2π/ωd | rad/s, Hz, s (3 s.f.) | ζ < 1; at c = 0 equal to V01's ωn, fn, Tn |
 | `logDecrement` δ | (3) | number (3 s.f.) | ζ < 1; 0 at c = 0 |
@@ -352,7 +354,7 @@ Answers: 0.0500; 0.315; 7.10 mm at 0.503 s; 6 cycles (v02:L156 to L162). Wrong r
 1. ωn = √(800/8) = 10.0 rad/s; cc = 2 × 8 × 10 = 160 N·s/m.
 2. (a) c = cc: critically damped, x = x0 (1 + ωn t) e^(−ωn t). x(0.2 s) = 30 × 3 × e^(−2) = 12.2 mm; x(0.5 s) = 30 × 6 × e^(−5) = 1.21 mm; within 1.5 mm from 0.474 s, found by trial on (1 + ωn t) e^(−ωn t) = band/x0 = 0.05 (v02:L410).
 3. (b) ζ = 400/160 = 2.50, over-damped. √(ζ² − 1) = 2.291; s1 = −10(2.5 − 2.291) = −2.09 1/s, s2 = −47.9 1/s. C1 = (v0 − s2 x0)/(s1 − s2) = +31.4 mm, C2 = (s1 x0 − v0)/(s1 − s2) = −1.37 mm. x(0.2 s) = 20.7 mm; x(0.5 s) = 11.0 mm; within 1.5 mm only from 1.46 s, three times as long as (a); found as t ≈ ln(C1/band)/|s1|, the fast part having died away (v02:L411).
-4. (c) v0 = −0.9 m/s; B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = 0.0500 s: it crosses once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = 0.150 s: x = (0.030 − 0.6 × 0.15) e^(−1.5) = −13.4 mm, 13.4 mm left of rest. Then it returns without crossing again.
+4. (c) v0 = −0.9 m/s; B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = 0.0500 s: it crosses once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = 0.150 s: x = (0.030 − 0.6 × 0.15) e^(−1.5) = −0.0134 m = −13.4 mm, 13.4 mm left of rest. Then it returns without crossing again.
 Answers: (a) 12.2 mm, 1.21 mm, 0.474 s; (b) 20.7 mm, 11.0 mm, 1.46 s; (c) yes, at 0.0500 s, 13.4 mm past (v02:L164 to L176). Interpretation: more damping than critical is slower (M-a); critical does not mean the mass cannot move past the centre (M-e).
 
 **V02-P005 (practice; M1, M3).** m = 10 kg, k = 9000 N/m, c = 90 N·s/m. Find ζ, ωd, Td, δ and the number of whole cycles for the tops to fall below one tenth of the first.
@@ -555,6 +557,10 @@ Topic-level findings (not about the plan):
 | 5.5-F27 | 4 lets the two tops of A003 be chosen by tap or list; the shared plot has no clickable points | Runtime: the tops are marked from two lists; tapping a dot is not built |
 | 5.5-F28 | Not built in the runtime: the JSON, CSV and print exports, import and the notebook observation of 4.1, and the links from a solved case into the Experiment | Open, for the owner: as V01 5.5-F31 |
 | 5.5-F29 | A few short sentences the runtime needs are not in the manuscript (for example the two replies when a top is missing from the marks) | Added in plain words; wording for faculty review |
+| 5.5-F30 | The Overview printed the outcomes twice (the page's list of objectives and a paragraph), in the wording of this file, and the fourth title pointed at the answer of the opening guess | audit of 28 December 2026 | The paragraph is removed and the titles of 1.2 and `topic.ts` are now the manuscript's plain words; the fourth says which dampers swing past the centre, not which is least |
+| 5.5-F31 | Which printed numbers are not model outputs | `content.ts` | Every marked answer is a model output. The parts inside printed sums and the values that known slips give are arithmetic in `content.ts`; `tests/content.test.ts` compares them with fixtures F39 and F40 by name, and every printed number, the drawings' words included, with the fixture values |
+| 5.5-F32 | 3.3 gives each observation with no condition | coordinator ruling of 28 December 2026, as amended (the guess stays optional) | Activities 1 and 2 have their guess above the stage, unmarked and optional. An observation is said when its run has been watched. The "Why" panel, the list of tops, the three traces, the "just under critical" card and the table of settling times appear once the learner has guessed or has done what the guess is about: a pull watched in activity 1, all three dampers watched in activity 2 |
+| 5.5-F33 | Specified or expected but not built, and small departures | 3.3, 3.5, 3.7 | Not built: the Assessment navigator and the Recap's next-topic link. Some sentences of the lesson and the problems are reworded from the manuscript. The symbols s1, s2, x0, v0 and cc are written on the line while C₁ and C₂ are subscripted. The plot names its axis "Displacement" where the text says position |
 
 Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V02" topics/*/SSOT.md` on `integration/wave1-2026-12-22` and the chapter plan):
 
@@ -568,7 +574,7 @@ No error was found in V02's revision 0.2 numbers on re-reading.
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V02 follows V01, both after D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts`, `model.ts` (section 2, importing V01's model through its approved API), `Lab.tsx`, original assets V02-FIG1 to V02-FIG6, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-damper-mass drawing kit, the time-trace plot part with peak dots and a curve overlay, the slow-motion clock. None changes a master contract as far as this file can tell. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (3.0) and `draft/fixtures.json` (5.1) exist; they are drafts awaiting review, not accepted content.
+Since the wave 1 runtime work (preview only) the folder holds `topic.ts`, `model.ts` (which imports V01's model), `run.ts`, the lesson and problem files, the Experiment and their tests; the drawings are built in code. `draft/content.md` and `draft/fixtures.json` remain the manuscript and the reference data. No master Q3 or Q4 gate has been run.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
@@ -576,9 +582,9 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V02 follow
 | Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation. Depends on the V01 draft, also unreviewed |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1, FV-2, FV-4, FV-6 to FV-9, FV-13; every `[Memory]` statement (FV-7) |
-| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
-| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
-| Performance/security/export | BLOCKED | Not executed: nothing built |
+| Scientific and content tests | BLOCKED | Unit and browser tests of the preview draft exist (`tests/README.md`) and pass where run; they are not the qualification of master Q3, and no independent review has read them |
+| Integrated browser/UX/accessibility | BLOCKED | Browser specs and the accessibility sweep run on a temporary preview build; no full gate run and no user check |
+| Performance/security/export | BLOCKED | Not executed; the exports of 4.1 are not built (5.5-F28) |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of V01, of the chapter plan or of its decisions VD-1 to VD-12 |
 
 Record of revision 0.2: baseline `1ddda5a`, branch `claude/content-v02`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V02.

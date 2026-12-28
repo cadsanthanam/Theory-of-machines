@@ -7,6 +7,7 @@ const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics
 const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/V05/experiment'); await expect(page.getByTestId('v05-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('v05-says');
+const guess = (page: Page, option: string) => page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: option }).click();
 const x1 = async (page: Page) => Number(await page.getByTestId('v05-rig').getAttribute('data-x1'));
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const play = (page: Page) => page.getByTestId('v05-play').click();
@@ -25,6 +26,7 @@ test('V05 activity 1: each start plays to the end of the axis and says its rate,
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
   await expect(page.getByTestId('v05-rig')).toHaveAccessibleName('Mass 1 10.00 mm right, mass 2 10.00 mm right, 0.00 s after release.');
+  await guess(page, 'Together');
   await expect(says(page)).toHaveText('');
   await play(page);
   await expect.poll(() => x1(page)).not.toBe(10);
@@ -46,13 +48,14 @@ test('V05 activity 2: pull, release, and the weak middle spring', async ({ page 
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
+  await guess(page, 'Stays still');
   await play(page);
   await expect(says(page)).toHaveText('Pull the left mass first.');
   await page.getByTestId('v05-pull-down').click();
   await page.getByTestId('v05-pull-down').click();
   await expect(page.getByTestId('v05-pull-text')).toHaveText('8 mm');
   await page.getByTestId('v05-release').click();
-  await expect(says(page)).toContainText('the second swings the full pull, 8 mm', { timeout: 15_000 });
+  await expect(says(page)).toContainText('the second swings the full 8 mm', { timeout: 15_000 });
   await expect(page.getByTestId('v05-experiment')).toHaveAttribute('data-explored', 'true');
   await more(page);
   await expect(page.getByTestId('v05-shares')).toHaveText('The motion is a mix of the two ways, with shares 4.00 mm and 4.00 mm.');
@@ -67,6 +70,7 @@ test('V05 activity 3: the curve grows point by point until the machine stands st
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 3);
+  await guess(page, 'One setting is best');
   await expect(page.getByTestId('v05-curve').locator('[data-dot]')).toHaveCount(1);
   await play(page);
   const held = await x1(page);
