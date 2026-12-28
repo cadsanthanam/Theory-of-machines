@@ -614,6 +614,7 @@ Findings of the lesson screens (stage B, 27 December 2026) and of the repairs af
 | 5.5-F44 | The run adapter's snapshot carried the F03 model version in `solverConfig`; `model.ts` and 2.7 required `{}`, so the model refused its own recorded run | 2.7, 2.6, 4.1 | **Decided 28 December 2026, provisional, for the owner:** `solverConfig` is `{ "modelF03": "0.1.0" }`; `solve` requires it and the adapter is unchanged. A query out of range keeps both layers, as F01 does (2.6). The same decision applies to F02 |
 | 5.5-F45 | The sense of the two curved torque arrows of the section | 3.3, 4 | Checked: they are drawn as mirror images, so they read as opposite senses, as equal and opposite torques should. No arrow shows the shafts' rotation, so "against" and "with" rest on the words |
 | 5.5-F46 | The shared plot can now show a table of its values under the picture, and a table prints its caption (integration `e6784da`) | 4 | No heading of the topic doubled a caption. No table is added under the two graphs of Concepts: the meeting speed, time and energies are written in the idea's example beside the graph, and no question asks for a value read from the pressure graph. The Experiment's speed graph has its table under More |
+| 5.5-F47 | What answers an open guess appears once the learner has guessed or carried out the action it is about; the guess stays optional. The formulas, tables and observations under More wait for that, so they are no longer there on entry | 3.3, 4 | Departure recorded |
 
 ## 6. Implementation and readiness
 

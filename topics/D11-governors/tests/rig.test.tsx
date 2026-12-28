@@ -98,7 +98,7 @@ describe('activity 2: the sticky sleeve', () => {
     open();
     activity(2);
     const held = 'The sleeve stays put: friction holds it.';
-    expect(screen.getByTestId('d11-state').textContent).toBe(held);
+    expect(screen.queryByTestId('d11-state')).toBeNull();
     expect(says()).toBe('');
     speed(227);
     expect(screen.getByTestId('d11-state').textContent).toBe(held);
@@ -116,7 +116,7 @@ describe('activity 2: the sticky sleeve', () => {
     expect(rows()).toHaveLength(3);
     fireEvent.click(screen.getByTestId('d11-reset'));
     expect(rows()).toHaveLength(1);
-    expect(screen.getByTestId('d11-state').textContent).toBe(held);
+    expect(screen.queryByTestId('d11-state')).toBeNull();
   });
   it('steps one rev/min with the buttons and ten with Page Up, and follows every change without friction', () => {
     open();
@@ -203,5 +203,39 @@ describe('each section draws itself', () => {
   it('has a drawing for every figure the lesson names', () => {
     const keys = [lesson.overview.figure, ...lesson.concepts.flatMap((c) => (c.figure ? [c.figure] : []))];
     for (const key of keys) { expect(figures[key], key).toBeTruthy(); expect(FIGURES[key], key).toBeTruthy(); }
+  });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const guess = () => fireEvent.click(within(screen.getByRole('group', { name: /My guess/ })).getAllByRole('radio')[0]!);
+  const acts = {
+    1: () => fireEvent.click(screen.getByRole('radio', { name: '50 %' })),
+    2: () => speed(213),
+    3: () => { fireEvent.click(screen.getByRole('radio', { name: '1500 N' })); fireEvent.click(screen.getByTestId('d11-run')); },
+  } as const;
+  const gated = { 1: 'd11-read', 2: 'd11-squares', 3: 'd11-controlling' } as const;
+  for (const n of [1, 2, 3] as const) {
+    it(`activity ${n}: nothing under More on entry, then after a guess, or after the action`, () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }));
+      const check = () => { more(); return screen.queryByTestId(gated[n]) !== null; };
+      open();
+      activity(n);
+      expect(check()).toBe(false);
+      guess();
+      expect(check()).toBe(true);
+      cleanup();
+      open();
+      activity(n);
+      acts[n]();
+      expect(check()).toBe(true);
+    });
+  }
+  it('activity 2: says friction holds the sleeve only after a guess or a change of speed', () => {
+    open();
+    activity(2);
+    expect(rows()[0]![3]).toBe('start');
+    expect(governor().getAttribute('aria-label')).not.toContain('friction');
+    guess();
+    expect(screen.getByTestId('d11-state').textContent).toBe('The sleeve stays put: friction holds it.');
   });
 });

@@ -204,7 +204,7 @@ describe('the wheel that does not fall', () => {
     open();
     expect(screen.queryByTestId('d12-table')).toBeNull();
     openMore();
-    expect(screen.getByTestId('d12-formula').textContent).toContain('1.18 N·m');
+    expect(screen.queryByTestId('d12-formula')).toBeNull();
     click('d12-forward');
     expect(Number(root().getAttribute('data-time'))).toBeCloseTo(3.62 / 72, 2);
     expect(within(screen.getByTestId('d12-angle')).getByRole('textbox')).toHaveProperty('value', '5');
@@ -280,5 +280,41 @@ describe('each section draws itself', () => {
       if (p.id === 'D12-P006') { expect(container.querySelector('[data-spin]')).toBeNull(); expect(container.querySelector('[data-arrow="H"]')).toBeNull(); }
       cleanup();
     }
+  });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const formula = () => screen.queryByTestId('d12-formula');
+  it('activity 1: the formula comes with a guess, or with a second spin let go', () => {
+    open();
+    openMore();
+    expect(formula()).toBeNull();
+    click('d12-release');
+    expect(formula()).toBeNull();
+    pick('My guess: at another spin it will go round', 'slower');
+    expect(formula()!.textContent).toContain('1.18 N·m');
+    cleanup();
+    open();
+    openMore();
+    click('d12-release');
+    pick('Spin (rev/min)', '6000');
+    expect(formula()).toBeNull();
+    click('d12-release');
+    expect(formula()!.textContent).toContain('1.18 N·m');
+  });
+  it('activity 3: the rule comes with a guess, or with a changed case', () => {
+    const rule = () => screen.queryByTestId('d12-rule');
+    open();
+    step('3. Reverse the spin');
+    openMore();
+    expect(rule()).toBeNull();
+    pick('My guess with the spin reversed', 'bow down');
+    expect(rule()).not.toBeNull();
+    cleanup();
+    open();
+    step('3. Reverse the spin');
+    openMore();
+    pick('Rotor spin, seen from the stern', 'Anticlockwise');
+    expect(rule()).not.toBeNull();
   });
 });

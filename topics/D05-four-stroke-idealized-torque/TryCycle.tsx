@@ -42,11 +42,12 @@ export function TryCycle() {
 
   const restart = () => { setAngle(0); setPlaying(false); setActed(false); setGuess(null); setOwn(''); setRpm(PRESET_RPM); setWorks(PRESET_WORKS); setShown(false); setChanged(null); setError(null); };
   const go = (a: Activity) => { if (a === activity) return; setActivity(a); restart(); };
-  const move = (deg: number) => { setPlaying(false); setAngle(Math.min(720, Math.max(0, deg))); setActed(true); };
+  // In activity 2 the action the guess is about is a change of speed, not a move along the angle.
+  const move = (deg: number) => { setPlaying(false); setAngle(Math.min(720, Math.max(0, deg))); if (activity !== 2) setActed(true); };
   const play = () => {
     if (playing) { setPlaying(false); return; }
     turned.current = angle >= 720 ? 0 : angle;
-    setAngle(turned.current); setActed(true); setPlaying(true);
+    setAngle(turned.current); if (activity !== 2) setActed(true); setPlaying(true);
   };
   usePlayClock(playing, (seconds) => {
     turned.current = Math.min(720, turned.current + (720 * seconds) / SECONDS_PER_CYCLE);
@@ -65,10 +66,12 @@ export function TryCycle() {
     onText={(t) => entry('work' + k, t, min, max, (v) => { setWorks((w) => withStroke(w, k, v)); setActed(true); if (k === 1 || k === 2) setChanged(k); })} />;
 
   const e = extremes(run);
+  // What answers an open guess waits for a guess or for the action the guess is about.
   const showPower = activity !== 2 || acted || guess !== null || own.trim() !== '';
+  const showMean = activity !== 1 || acted || guess !== null;
   const readouts: readonly (readonly [string, string])[] = [
-    ['Net work per cycle', `${whole(run.netWorkPerCycleJ)} J`], ['Mean torque', `${fig4(run.meanTorqueNm)} N·m`],
-    ['Power', showPower ? `${whole(run.powerW)} W (${fig4(run.powerW / 1000)} kW)` : 'Make your guess first'],
+    ['Net work per cycle', `${whole(run.netWorkPerCycleJ)} J`], ['Mean torque', showMean ? `${fig4(run.meanTorqueNm)} N·m` : 'Guess or move the cursor'],
+    ['Power', showPower ? `${whole(run.powerW)} W (${fig4(run.powerW / 1000)} kW)` : 'Guess or change the speed'],
     ['Fluctuation of energy', activity === 3 && !shown ? 'Show the curve' : `${e ? fig4(e.swingJ) : '0'} J`],
   ];
   const observation: string[] = [];
@@ -95,7 +98,7 @@ export function TryCycle() {
     </div>
 
     <div className="d05-plots">
-      <TorquePlot testId="d05-torque" traces={traces} cursorDeg={angle} onMove={move} peaks={activity === 1} summary={description(run)} />
+      <TorquePlot testId="d05-torque" traces={traces} cursorDeg={angle} onMove={move} peaks={activity === 1} mean={showMean} summary={description(run, showMean)} />
       <StrokeStrip />
       {activity === 3 && shown ? <EnergyPlot testId="d05-energy" traces={compare ? [{ name: 'Changed', run }, { name: 'Starting engine', run: preset }] : [{ name: 'Stored energy', run }]} cursorDeg={angle} /> : null}
     </div>
@@ -134,13 +137,14 @@ export function TryCycle() {
     <details className="vel-more d05-more" onToggle={(ev) => setMore(ev.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       {activity === 1 ? <PlotTable caption="The strokes of this engine" columns={['Stroke', 'Angles', 'Work (J)', 'Peak torque (N·m)']} testId="d05-strokes"
         rows={strokeRows(run).map((r) => [r.label, `${r.fromDeg.toFixed(0)}° to ${r.toDeg.toFixed(0)}°`, whole(r.workJ), fig4(r.peakNm)])} /> : null}
-      {activity === 2 ? <SpeedMore rpm={rpm} /> : null}
+      {activity === 2 ? showPower ? <SpeedMore rpm={rpm} /> : <p data-testid="d05-wait">What the speed does to the power appears here after you make a guess or change the speed.</p> : null}
       {activity === 3 ? <>
         <p data-testid="d05-coefficient">Coefficient of fluctuation of energy (swing ÷ work per cycle): {coefficientText(run)}.</p>
         <fieldset className="d05-explore"><legend>The other two strokes</legend><div className="gear-controls">{EXPLORE.map((x) => workControl(x.k, x.label, x.min, x.max, x.step))}</div></fieldset>
       </> : null}
-      <PlotTable testId="d05-table" caption="The values every 15° of the cycle" columns={['Angle (degrees)', 'Stroke', 'Torque (N·m)', 'Mean (N·m)', 'Stored energy (J)']}
+      {showMean ? <PlotTable testId="d05-table" caption="The values every 15° of the cycle" columns={['Angle (degrees)', 'Stroke', 'Torque (N·m)', 'Mean (N·m)', 'Stored energy (J)']}
         rows={curve(run, 15).map((p) => [String(p.deg), strokeLabel(p.stroke), fig4(p.torqueNm), fig4(run.meanTorqueNm), fig4(p.energyJ)])} />
+        : <p data-testid="d05-wait">The table of values appears here after you make a guess or move the cursor.</p>}
       <p className="vel-note">The torque shape is a simple idealisation, not a measurement. The stroke works are given numbers and there is no friction. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;

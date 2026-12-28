@@ -581,6 +581,7 @@ Topic-level findings (not about the plan):
 | 5.5-F35 | All eight assessment questions are on one page at once. The Recap has four recall prompts, not the manuscript's two, no printable sheet and no link to the next topic | 3.5, 3.7 | The shared pages of the wave; not built here |
 | 5.5-F36 | The manuscript gives P002 and P006 links to D11-A002 and A003, and 2.11 a radius cursor under More in Activity 3; neither is built | 2.11, 3.4 | Not built |
 | 5.5-F37 | Symbols with a subscript that Unicode has no letter for (r_low, r_f) keep the underscore | 3 | The sleeve's mass is written mₛ |
+| 5.5-F38 | What answers an open guess appears once the learner has guessed or carried out the action it is about; the guess stays optional. More waits in all three activities (a changed load; a speed set; the strongest setting run). In Activity 2 the line "The sleeve stays put: friction holds it." of the start is not shown before that, and the table calls the first row "start" | 2.9, 3.3, 4 | Departure recorded |
 
 ## 6. Implementation and readiness
 

@@ -1,5 +1,5 @@
-// D05 view: what the Experiment prints. Printed numbers are compared with draft/fixtures.json (written without the model); the rest
-// checks the sentences of the three activities and the data handed to the drawings.
+// D05 view: the sentences of the three activities and the data handed to the drawings. The expected numbers are typed here;
+// model.test.ts is where the model is compared with draft/fixtures.json (written without the model).
 import { describe, expect, it } from 'vitest';
 import * as view from '../view';
 

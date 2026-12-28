@@ -469,7 +469,7 @@ The lesson screens (stage B, 27 December 2026) and the repairs after the audit o
 | 5.5-F31 | Symbols: subscripts are true ones where Unicode has them; `C_E`, `E_highest` and `E_lowest` keep the underscore, a limit of the shared pages for the owner's list. This file and the manuscript keep the plain forms | 2, 3 |
 | 5.5-F32 | The text files work out some displayed values by arithmetic on model outputs and given data (ratios such as mean over peak, ω², sums written out). `tests/content.test.ts` holds every number of two digits or more to the fixtures. The stroke works, powers, mean torques and speed bands come from the model | 3 |
 | 5.5-F33 | The graphs of the reading pages have no table of values under them: the peaks, the mean and the energies are written beside them. The Experiment's graphs have their table under More | 4 |
-| 5.5-F34 | On entry the first activity shows the mean line and the mean torque, as 3.3 lays out, so its guess (where the mean line will lie) can be read off the screen before it is made; the power readout there also shows the answer of the second activity's guess. **Open**, for the owner | 3.3 |
+| 5.5-F34 | What answers an open guess appears once the learner has guessed or carried out the action it is about; the guess stays optional. 3.3 lays out the mean line from entry: in Activity 1 the mean line, the mean torque and the table of means now wait, and in Activity 2 the lines under More wait. The power readout of Activity 1 still shows the answer of the guess of Activity 2 | 3.3 | Departure recorded; the last point **open**, for the owner |
 
 ## 6. Implementation and readiness
 
