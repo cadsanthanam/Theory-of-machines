@@ -22,7 +22,7 @@ export const lesson: LessonData = {
     question: 'A machine must run at a speed where it shakes badly. Can a small mass on a spring, fixed to the machine, make it stand still?',
     paragraphs: [
       'A machine on its mounts shakes hardest at its own natural frequency. If it has to run there, one way out is to fix a small mass on a spring to it. To see why that works, we first need to know how two masses joined by springs move.',
-      'To start, you need two things from earlier lessons: one mass on one spring has one natural frequency, and a force at that frequency makes the swing grow when there is no damper. You also need to solve a quadratic equation, and two equations with two unknowns.',
+      'You also need to solve a quadratic equation, and two equations with two unknowns.',
     ],
     guess: 'Two equal masses, each on its own spring, are joined by a third spring. How many different rates can they swing at?',
     guessNote: 'Write your guess down. The answer is in the second concept.',
