@@ -666,3 +666,5 @@ FD-5, FD-6, FD-7, FD-8 and FD-11 are not used by F01. Proposals of this file tha
 **Audit repair of the screens, 28 December 2026 (revision unchanged):** new Overview guess; the model gains the output `steepestSlopeCoefficient` (2.5), from which the marked coefficient of F01-P003 is now taken; no fixture, reference script, model version or content version changed. The other repairs are wording and layout (5.5-F37 to F41), and sections 2.4, 3.1, 5.5 and 6 are brought up to date. No approval; status still draft; T0 and every gate BLOCKED.
 
 **Addition of 28 December 2026 (revision unchanged):** three assessment replies no longer state the marked direction (a reply never prints the marked answer); `draft/content.md` agrees.
+
+**Addition of 28 December 2026 (revision unchanged):** the assessment note no longer says "one at a time": the shared page lists all the questions, and the one-question-at-a-time navigator of section 3 is not built (provisional, for the owner).

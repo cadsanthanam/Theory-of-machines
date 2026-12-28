@@ -733,7 +733,7 @@ Options of `state`: held / about to slip / sliding.
 ## 5. Assessment
 
 <!-- block: F01-assessment.rules -->
-Answer the questions one at a time. Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit. <!-- SSOT 3.6 -->
+Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit. <!-- SSOT 3.6 -->
 
 ### Question 1: A box with a push
 <!-- block: F01-P101; kind item; lo LO1 -->

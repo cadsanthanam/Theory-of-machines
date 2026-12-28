@@ -764,7 +764,7 @@ Options of `thread` and `press`: It holds / On the edge / It runs down. Options 
 ## 5. Assessment
 
 <!-- block: F02-assessment.rules -->
-Six questions, one at a time. Check your answer, ask for a hint, and try again as often as you like.
+Six questions. Check your answer, ask for a hint, and try again as often as you like.
 
 **How your answers are marked.** These rules mark the practice problems and the questions. A number is accepted within a small limit either side of the correct value before it is rounded, so an answer rounded as shown is accepted. The usual limits are: a torque, 0.005 N·m plus 1 % of the value; a force, 0.05 N plus 1 %; an angle, 0.05° plus 0.2 %; a length, 0.05 mm plus 0.2 %; an efficiency, 0.05 of a percent point plus 0.5 %; a work, 0.05 J plus 1 %. A number of starts must be exact. A state or a direction is marked on its own, apart from the size.
 
