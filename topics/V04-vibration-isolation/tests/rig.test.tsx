@@ -1,0 +1,130 @@
+// @vitest-environment jsdom
+// The labels of the rig on a phone and on a wide stage, the steps of the three activities, and each section of the lesson drawing itself.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import Lab from '../Lab';
+import { RIG_H, RIG_W, Rig } from '../Rig';
+import type { RigProps } from '../Rig';
+import { TryIsolation } from '../TryIsolation';
+
+afterEach(cleanup);
+interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
+/** Text boxes in screen pixels for a stage of `px` pixels. A letter of the 14 px label is at most 8 px wide on average. */
+function boxes(px: number, props: Omit<RigProps, 'u'>): Box[] {
+  const u = RIG_W / px, { container } = render(<svg><Rig {...props} u={u} /></svg>);
+  const all = [...container.querySelectorAll('text')].map((t): Box => {
+    const size = Number(t.getAttribute('font-size') ?? t.style.fontSize.replace('px', '')) / u, w = (t.textContent!.length * 7.8 * size) / 14, x = Number(t.getAttribute('x')) / u, y = Number(t.getAttribute('y')) / u;
+    const anchor = t.getAttribute('text-anchor') ?? t.style.textAnchor, left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return { name: t.textContent!, x0: left, x1: left + w, y0: y - 0.75 * size, y1: y + 0.22 * size };
+  });
+  cleanup();
+  return all;
+}
+const base = { mass: '100 kg', spring: '40 kN/m' };
+const CASES: Omit<RigProps, 'u'>[] = [
+  ...[-25, 0, 25].flatMap((yMm) => [-1023.5, 200, 1023.5].map((floorN) => ({ ...base, yMm, forceN: 200, floorN, scaleN: 1250, markN: 500 }))),
+  { ...base, spring: '160 kN/m', yMm: 1, sinkMm: 6.13, forceN: -200, floorN: 137, scaleN: 250, markN: 100 },
+  { ...base, spring: '25 kN/m', yMm: -1, sinkMm: 39.2, forceN: 200, floorN: -19.1, scaleN: 250, markN: 100 },
+  { mass: '200 kg', spring: '320 kN/m', yMm: 0 },
+  ...[-5.4, 0, 5.4].flatMap((yMm) => [-2, 2].map((benchMm) => ({ mass: '2 kg', spring: '800 N/m', yMm, benchMm }))),
+];
+describe('labels of the rig', () => {
+  for (const px of [270, 296, 520]) it(`stay inside the stage and apart at ${px} px`, () => {
+    for (const c of CASES) {
+      const all = boxes(px, c), height = (RIG_H * px) / RIG_W;
+      expect(all.length).toBeGreaterThanOrEqual(4);
+      for (const b of all) { expect(b.x0, b.name).toBeGreaterThanOrEqual(0); expect(b.x1, b.name).toBeLessThanOrEqual(px); expect(b.y0, b.name).toBeGreaterThanOrEqual(0); expect(b.y1, b.name).toBeLessThanOrEqual(height); }
+      all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${a.name} on ${b.name} at ${c.yMm} mm, ${px} px`).toBe(false)));
+      expect(all[0]!.x1 - all[0]!.x0, 'the mass label fits its block').toBeLessThanOrEqual((120 * px) / RIG_W);
+    }
+  });
+});
+
+const says = () => screen.getByTestId('v04-says').textContent;
+const speed = (rpm: number) => fireEvent.change(screen.getByLabelText(/Running speed:/), { target: { value: String(rpm) } });
+const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
+const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const open = () => render(createElement(MemoryRouter, null, createElement(TryIsolation)));
+const dots = () => screen.getByTestId('v04-curve').querySelectorAll('[data-dot]').length;
+const explored = () => screen.getByTestId('v04-experiment').getAttribute('data-explored');
+
+describe('running the machine up', () => {
+  it('starts at rest, with an empty curve and Play switched off', () => {
+    open();
+    expect(says()).toBe('The machine is not running yet: raise the speed.');
+    expect(screen.getByTestId('v04-rig').getAttribute('data-x')).toBe('0.000');
+    expect(screen.getByTestId('v04-rig').getAttribute('aria-label')).toBe('The machine at rest on its mounts. No force is acting.');
+    expect(screen.getByTestId('v04-play').getAttribute('aria-disabled')).toBe('true');
+    expect(dots()).toBe(0);
+  });
+  it('adds one point for each speed and says what the floor feels', () => {
+    open();
+    speed(190);
+    expect(screen.getByTestId('v04-rig').querySelector('[data-force]')!.getAttribute('data-force'), 'held with the shaking force largest upward').toBe('200.000');
+    expect(dots()).toBe(1);
+    expect(says()).toBe('The mounts make it worse: the floor feels about 1020 N, 5.12 times the shaking force.');
+    fireEvent.click(screen.getByTestId('v04-faster'));
+    expect(screen.getByTestId('v04-speed-text').textContent).toBe('200 rev/min');
+    expect(dots()).toBe(2);
+    expect(explored()).toBe('false');
+    speed(610);
+    expect(says()).toContain('isolation of');
+    expect(explored()).toBe('true');
+    fireEvent.click(screen.getByTestId('v04-reset'));
+    expect(dots()).toBe(0);
+  });
+  it('Undo returns to the speed before and keeps the points', () => {
+    open();
+    speed(100); speed(200);
+    fireEvent.click(screen.getByTestId('v04-undo'));
+    expect(screen.getByTestId('v04-speed-text').textContent).toBe('100 rev/min');
+    expect(dots()).toBe(2);
+  });
+  it('keeps a guess without marking it', () => {
+    open();
+    pick('My guess: when will the floor feel less than 200 N?', 'At no speed');
+    expect((screen.getByRole('radio', { name: 'At no speed' }) as HTMLInputElement).checked).toBe(true);
+    expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('the dampers and the mounts', () => {
+  it('speaks for each case once it has been played and compares after all four', () => {
+    open();
+    step('2. Add damping');
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(says()).toBe('About 1020 N, 5.10 times the shaking force.');
+    pick('Damper', 'Heavy damper (2000 N·s/m)');
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(says()).toBe('283 N, 1.41 times.');
+    pick('Speed', '600 rev/min');
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(screen.queryByTestId('v04-compare')).toBeNull();
+    pick('Damper', 'Light damper (400 N·s/m)');
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(says()).toBe('26.6 N, isolation of 87 %.');
+    expect(screen.getByTestId('v04-compare').textContent).toContain('raises it at 600 rev/min from 26.6 N to 70.1 N');
+    expect(explored()).toBe('true');
+  });
+  it('judges the mounts and shows how far the weight squeezes them', () => {
+    open();
+    step('3. Choose the mounts');
+    pick('Mounts', 'Soft (25 kN/m)');
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(says()).toBe('The soft mounts pass 19.1 N, and the weight of the machine squeezes them 39.2 mm.');
+    expect(screen.getByTestId('v04-values').textContent).toContain('The weight squeezes the mounts 39.2 mm.');
+    expect(screen.getByTestId('v04-rig').textContent).toContain('25 kN/m');
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});

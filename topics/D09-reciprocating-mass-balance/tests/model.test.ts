@@ -272,6 +272,17 @@ describe('properties of one cylinder', () => {
       near(found.data.cylinders[0]!.shortForm, found.data.cylinders[0]!.primary + found.data.cylinders[0]!.secondary, 1e-12 * P);
     }
   });
+  it('the two printed parts of the exact formula give the exact force of the reference', () => {
+    for (const id of ['D09-F27', 'D09-F31', 'D09-F36']) {
+      const { inputs, expected } = fixtures.find((f) => f.id === id)!;
+      const theta = (inputs.query as { thetaRad: number }).thetaRad, p = paramsOf(inputs), n = p.rodLengthM / p.crankRadiusM;
+      const P = p.reciprocatingMassKg * p.crankRadiusM * p.crankSpeedRadS ** 2, { a, b } = model.exactFormulaParts(n, theta);
+      near(P * (Math.cos(theta) + a / b), expected.exactForce as number, 1e-9 * P, id);
+    }
+    // The parts themselves, from the closed forms at a quarter and a half turn.
+    const quarter = model.exactFormulaParts(3, Math.PI / 2), half = model.exactFormulaParts(3, Math.PI);
+    near(quarter.a, -8, 1e-12); near(quarter.b, 8 ** 1.5, 1e-12); near(half.a, 9, 1e-12); near(half.b, 27, 1e-12);
+  });
   it('the primary is the exact once-a-turn part, over 40 random cylinders', () => {
     const pick = seeded(7);
     for (let i = 0; i < 40; i++) {

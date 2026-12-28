@@ -6061,5 +6061,541 @@
       ],
       "entry": "beltGeometry"
     }
+  ],
+  "lesson": [
+    {
+      "key": "preset.piSum",
+      "value": 1.0995574287564276,
+      "unit": "m",
+      "source": "f05:L508"
+    },
+    {
+      "key": "preset.piT",
+      "value": 0.015707963267948967,
+      "unit": "m",
+      "source": "f05:L509"
+    },
+    {
+      "key": "preset.twiceCentres",
+      "value": 2.4,
+      "unit": "m",
+      "source": "f05:L510"
+    },
+    {
+      "key": "preset.openTerm",
+      "value": 0.01875,
+      "unit": "m",
+      "source": "f05:L511"
+    },
+    {
+      "key": "preset.crossedTerm",
+      "value": 0.10208333333333332,
+      "unit": "m",
+      "source": "f05:L512"
+    },
+    {
+      "key": "preset.twiceCosine",
+      "value": 2.3811761799581315,
+      "unit": "m",
+      "source": "f05:L513"
+    },
+    {
+      "key": "preset.extraArc",
+      "value": 0.03759834935041962,
+      "unit": "m",
+      "source": "f05:L514"
+    },
+    {
+      "key": "preset.crossedCurves",
+      "value": 1.3067355911076795,
+      "unit": "m",
+      "source": "f05:L515"
+    },
+    {
+      "key": "preset.extraWrap",
+      "value": 0.8425932690539937,
+      "unit": "rad",
+      "source": "f05:L516"
+    },
+    {
+      "key": "preset.extraLength",
+      "value": 0.0840516896925001,
+      "unit": "m",
+      "source": "f05:L517"
+    },
+    {
+      "key": "preset.moved10mm",
+      "value": 0.01984443630674937,
+      "unit": "m",
+      "source": "f05:L518"
+    },
+    {
+      "key": "p001.n",
+      "value": 360.0,
+      "unit": "rev/min",
+      "source": "f05:L519"
+    },
+    {
+      "key": "p001.nt",
+      "value": 365.34653465346537,
+      "unit": "rev/min",
+      "source": "f05:L520"
+    },
+    {
+      "key": "p001.ns",
+      "value": 349.2,
+      "unit": "rev/min",
+      "source": "f05:L521"
+    },
+    {
+      "key": "p001.nb",
+      "value": 354.3861386138614,
+      "unit": "rev/min",
+      "source": "f05:L522"
+    },
+    {
+      "key": "check.speed",
+      "value": 900.0,
+      "unit": "rev/min",
+      "source": "f05:L523"
+    },
+    {
+      "key": "p003.n",
+      "value": 480.0,
+      "unit": "rev/min",
+      "source": "f05:L524"
+    },
+    {
+      "key": "p003.nt",
+      "value": 492.63157894736844,
+      "unit": "rev/min",
+      "source": "f05:L525"
+    },
+    {
+      "key": "p003.ns",
+      "value": 470.4,
+      "unit": "rev/min",
+      "source": "f05:L526"
+    },
+    {
+      "key": "p003.nb",
+      "value": 482.77894736842103,
+      "unit": "rev/min",
+      "source": "f05:L527"
+    },
+    {
+      "key": "p003.slipGammaDiameters",
+      "value": 0.339836909454122,
+      "unit": "rad",
+      "source": "f05:L528"
+    },
+    {
+      "key": "p003.slipSmallDiameters",
+      "value": 2.461918834681549,
+      "unit": "rad",
+      "source": "f05:L529"
+    },
+    {
+      "key": "p003.slipLargeDiameters",
+      "value": 3.821266472498037,
+      "unit": "rad",
+      "source": "f05:L530"
+    },
+    {
+      "key": "p003.slipNoExtra",
+      "value": 2.717301731006823,
+      "unit": "m",
+      "source": "f05:L531"
+    },
+    {
+      "key": "p003.slipDiameters",
+      "value": 3.710013950849668,
+      "unit": "m",
+      "source": "f05:L532"
+    },
+    {
+      "key": "p003.slipInverted",
+      "value": 4320.0,
+      "unit": "rev/min",
+      "source": "f05:L533"
+    },
+    {
+      "key": "p003.slipDriverThickness",
+      "value": 499.19999999999993,
+      "unit": "rev/min",
+      "source": "f05:L534"
+    },
+    {
+      "key": "p003.slipAdded",
+      "value": 489.6,
+      "unit": "rev/min",
+      "source": "f05:L535"
+    },
+    {
+      "key": "p003.slipAddedThick",
+      "value": 502.48421052631574,
+      "unit": "rev/min",
+      "source": "f05:L536"
+    },
+    {
+      "key": "p003.slipDrivenRim",
+      "value": 33.929200658769766,
+      "unit": "m/s",
+      "source": "f05:L537"
+    },
+    {
+      "key": "p004.n",
+      "value": 120.0,
+      "unit": "rev/min",
+      "source": "f05:L538"
+    },
+    {
+      "key": "p004.nt",
+      "value": 121.57894736842104,
+      "unit": "rev/min",
+      "source": "f05:L539"
+    },
+    {
+      "key": "p004.ns",
+      "value": 115.19999999999999,
+      "unit": "rev/min",
+      "source": "f05:L540"
+    },
+    {
+      "key": "p004.nb",
+      "value": 116.7157894736842,
+      "unit": "rev/min",
+      "source": "f05:L541"
+    },
+    {
+      "key": "p004.slipGammaDiameters",
+      "value": 0.6435011087932844,
+      "unit": "rad",
+      "source": "f05:L542"
+    },
+    {
+      "key": "p004.slipWrapMinus",
+      "value": 2.532207345558998,
+      "unit": "rad",
+      "source": "f05:L543"
+    },
+    {
+      "key": "p004.slipInverted",
+      "value": 480.0,
+      "unit": "rev/min",
+      "source": "f05:L544"
+    },
+    {
+      "key": "p004.slipDriverThickness",
+      "value": 123.2,
+      "unit": "rev/min",
+      "source": "f05:L545"
+    },
+    {
+      "key": "p004.slipAdded",
+      "value": 124.80000000000001,
+      "unit": "rev/min",
+      "source": "f05:L546"
+    },
+    {
+      "key": "p004.slipAddedThick",
+      "value": 126.4421052631579,
+      "unit": "rev/min",
+      "source": "f05:L547"
+    },
+    {
+      "key": "p004.twiceCosine",
+      "value": 2.861817604250837,
+      "unit": "m",
+      "source": "f05:L548"
+    },
+    {
+      "key": "p004.curves",
+      "value": 1.6879400827292648,
+      "unit": "m",
+      "source": "f05:L549"
+    },
+    {
+      "key": "p004.extraLength",
+      "value": 0.12102845519636674,
+      "unit": "m",
+      "source": "f05:L550"
+    },
+    {
+      "key": "p005.touchGamma",
+      "value": 0.44291104407363896,
+      "unit": "rad",
+      "source": "f05:L551"
+    },
+    {
+      "key": "p005.touchSpan",
+      "value": 0.3162277660168379,
+      "unit": "m",
+      "source": "f05:L552"
+    },
+    {
+      "key": "p005.touchExtra",
+      "value": 0.13287331322209167,
+      "unit": "m",
+      "source": "f05:L553"
+    },
+    {
+      "key": "p005.b",
+      "value": 2.1004425712435726,
+      "unit": "m",
+      "source": "f05:L554"
+    },
+    {
+      "key": "p005.open.length",
+      "value": 3.2000378067119457,
+      "unit": "m",
+      "source": "f05:L555"
+    },
+    {
+      "key": "p005.open.gamma",
+      "value": 0.14482002931361257,
+      "unit": "rad",
+      "source": "f05:L556"
+    },
+    {
+      "key": "p005.open.twiceCos",
+      "value": 1.9790637884984643,
+      "unit": "1",
+      "source": "f05:L557"
+    },
+    {
+      "key": "p005.open.excess",
+      "value": 3.7806711945531646e-05,
+      "unit": "m",
+      "source": "f05:L558"
+    },
+    {
+      "key": "p005.open.move",
+      "value": 1.910333166886752e-05,
+      "unit": "m",
+      "source": "f05:L559"
+    },
+    {
+      "key": "p005.crossed.length",
+      "value": 3.201347376005921,
+      "unit": "m",
+      "source": "f05:L560"
+    },
+    {
+      "key": "p005.crossed.gamma",
+      "value": 0.3620200344893524,
+      "unit": "rad",
+      "source": "f05:L561"
+    },
+    {
+      "key": "p005.crossed.twiceCos",
+      "value": 1.870366617159423,
+      "unit": "1",
+      "source": "f05:L562"
+    },
+    {
+      "key": "p005.crossed.excess",
+      "value": 0.0013473760059206086,
+      "unit": "m",
+      "source": "f05:L563"
+    },
+    {
+      "key": "p005.crossed.move",
+      "value": 0.0007203806962545693,
+      "unit": "m",
+      "source": "f05:L564"
+    },
+    {
+      "key": "p006.piSum",
+      "value": 0.9424777960769379,
+      "unit": "m",
+      "source": "f05:L565"
+    },
+    {
+      "key": "p006.b",
+      "value": 2.057522203923062,
+      "unit": "m",
+      "source": "f05:L566"
+    },
+    {
+      "key": "p006.length",
+      "value": 3.000731396795537,
+      "unit": "m",
+      "source": "f05:L567"
+    },
+    {
+      "key": "p006.gamma",
+      "value": 0.3101419077465081,
+      "unit": "rad",
+      "source": "f05:L568"
+    },
+    {
+      "key": "p006.twiceCos",
+      "value": 1.9045805402265052,
+      "unit": "1",
+      "source": "f05:L569"
+    },
+    {
+      "key": "p006.excess",
+      "value": 0.0007313967955369094,
+      "unit": "m",
+      "source": "f05:L570"
+    },
+    {
+      "key": "p006.slipOpenShort",
+      "value": 1.0275446097643828,
+      "unit": "m",
+      "source": "f05:L571"
+    },
+    {
+      "key": "p006.slipOpenShortest",
+      "value": 1.5508305823088686,
+      "unit": "m",
+      "source": "f05:L572"
+    },
+    {
+      "key": "p101.slipInverted",
+      "value": 4350.0,
+      "unit": "rev/min",
+      "source": "f05:L573"
+    },
+    {
+      "key": "p101.n",
+      "value": 483.33333333333337,
+      "unit": "rev/min",
+      "source": "f05:L574"
+    },
+    {
+      "key": "p102.slipDriverThickness",
+      "value": 376.31999999999994,
+      "unit": "rev/min",
+      "source": "f05:L575"
+    },
+    {
+      "key": "p102.slipAdded",
+      "value": 385.8916256157635,
+      "unit": "rev/min",
+      "source": "f05:L576"
+    },
+    {
+      "key": "p102.slipNoThickness",
+      "value": 367.5,
+      "unit": "rev/min",
+      "source": "f05:L577"
+    },
+    {
+      "key": "p102.slipNoSlip",
+      "value": 378.3251231527093,
+      "unit": "rev/min",
+      "source": "f05:L578"
+    },
+    {
+      "key": "p103.slipDiameters",
+      "value": 2.405056866716513,
+      "unit": "rad",
+      "source": "f05:L579"
+    },
+    {
+      "key": "p103.slipLarge",
+      "value": 3.5035655560828887,
+      "unit": "rad",
+      "source": "f05:L580"
+    },
+    {
+      "key": "p104.slipOpen",
+      "value": 2.8404561080364212,
+      "unit": "rad",
+      "source": "f05:L581"
+    },
+    {
+      "key": "p104.slipMinus",
+      "value": 2.4264504462987726,
+      "unit": "rad",
+      "source": "f05:L582"
+    },
+    {
+      "key": "p105.twiceCosine",
+      "value": 2.9783216750378054,
+      "unit": "m",
+      "source": "f05:L583"
+    },
+    {
+      "key": "p105.piSum",
+      "value": 1.319468914507713,
+      "unit": "m",
+      "source": "f05:L584"
+    },
+    {
+      "key": "p105.extraArc",
+      "value": 0.043304357662123705,
+      "unit": "m",
+      "source": "f05:L585"
+    },
+    {
+      "key": "p105.slipNoExtra",
+      "value": 4.297790589545518,
+      "unit": "m",
+      "source": "f05:L586"
+    },
+    {
+      "key": "p105.slipDiameters",
+      "value": 5.660563861715355,
+      "unit": "m",
+      "source": "f05:L587"
+    },
+    {
+      "key": "p106.twiceCosine",
+      "value": 0.6,
+      "unit": "m",
+      "source": "f05:L588"
+    },
+    {
+      "key": "p106.curves",
+      "value": 1.9984732358372073,
+      "unit": "m",
+      "source": "f05:L589"
+    },
+    {
+      "key": "p106.slipOpenTerm",
+      "value": 0.3218361744012901,
+      "unit": "m",
+      "source": "f05:L590"
+    },
+    {
+      "key": "p106.slipRounded",
+      "value": 0.020999999999999908,
+      "unit": "m",
+      "source": "f05:L591"
+    },
+    {
+      "key": "p107.b",
+      "value": 2.057522203923062,
+      "unit": "m",
+      "source": "f05:L592"
+    },
+    {
+      "key": "p107.slipDiameters",
+      "value": 0.5189854803389286,
+      "unit": "m",
+      "source": "f05:L593"
+    },
+    {
+      "key": "p107.slipCrossed",
+      "value": 0.9829820354291995,
+      "unit": "m",
+      "source": "f05:L594"
+    },
+    {
+      "key": "p108.slipOpenShort",
+      "value": 0.20108463016952666,
+      "unit": "m",
+      "source": "f05:L595"
+    },
+    {
+      "key": "p108.slipOpenShortB",
+      "value": 0.8057495677949134,
+      "unit": "m",
+      "source": "f05:L596"
+    }
   ]
 }

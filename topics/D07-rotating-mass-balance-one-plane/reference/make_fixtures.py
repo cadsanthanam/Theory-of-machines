@@ -565,7 +565,7 @@ for d in FIX:
 doc = {
     "topic": "D07",
     "title": "Rotating mass balance: one plane",
-    "ssotRevision": "0.5",
+    "ssotRevision": "0.6",
     "status": "draft; T0 BLOCKED; not reviewed",
     "modelId": "d07-one-plane-balance",
     "modelVersion": "0.1.0",
@@ -577,8 +577,12 @@ doc = {
     "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold; 'base' names a fixture whose inputs are reused with the listed change",
     "fixtures": FIX,
 }
+# Numbers of the written lesson pages that no fixture holds (SSOT revision 0.6): section 12 of the output,
+# appended. Each is checked against its own labelled line, as the fixture values are.
+doc["written"] = {key: {"value": value, "unit": unit, "source": full_line("D07-12", key, value)}
+                  for key, (value, unit) in R.WRITTEN.items()}
 ids = [d["id"] for d in FIX]
 assert ids == [f"D07-F{i}" for i in range(41)], ids
 text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 (HERE.parent / "draft" / "fixtures.json").write_bytes(text.encode("utf-8"))
-print(f"wrote draft/fixtures.json: {len(FIX)} fixtures, {len(text.encode('utf-8'))} bytes")
+print(f"wrote draft/fixtures.json: {len(FIX)} fixtures, {len(doc['written'])} written-page values, {len(text.encode('utf-8'))} bytes")

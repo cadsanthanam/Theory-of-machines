@@ -191,3 +191,29 @@ end of output
   P006 slip, turns in place of radians                 [1] expected 0.414721391235153, answer 2.60577135198179, atol 0.0005, rtol 0.005: rejected (as intended)
   32 of 32 as intended
 end of section 9
+10. NUMBERS THE WRITTEN SECTIONS PRINT IN THEIR WORKING (revision 0.6); appended, the lines above are unchanged
+  E10 p001PullMoment (N m)  108
+  E10 p001TorqueCcwOverCw (1)  1.12389380530973
+  E10 p001MuC (m)  0.014
+  E10 p002TensionDifference (N)  750
+  E10 p003NetPullAndRadius (N, m)  365, 0.61
+  E10 p003DrumRadiusAndThinShortfall (m, per cent)  0.6, 1.63934426229508
+  E10 p003MiddleDiameterAndTurnsPerSecond (m, 1/s)  1.22, 4.16666666666667
+  E10 p003ThetaAndRatio (rad, 1)  9.42477796076938, 11.4285714285714
+  E10 p004MuC (m)  0.015
+  E10 p005TensionDifference (N)  1600
+  E10 p006NetPullAndRadius (N, m)  602, 0.7625
+  E10 p006DrumRadius (m)  0.75
+  E10 p006SlipDiameterThinKW (kW)  17.0211489971495
+  E10 p007PullMoment (N m)  70
+  E10 p007MuCLowered (m)  0.24
+  E10 p101PullMomentAndMuC (N m, m)  160, 0.018
+  E10 p102MuC (m)  0.0175
+  E10 p103PullMomentAndRatio (N m, 1)  40, 1.72727272727273
+  E10 p103MuCNewLining (m)  0.06
+  E10 p104PullMomentAndMuC (N m, m)  72, 0.024
+  E10 p106TensionDifference (N)  1000
+  E10 p107NetPullAndRadius (N, m)  440, 0.459
+  E10 p108RatioTurnsNetPullRadius (1, rad, N, m)  7.5, 12.5663706143592, 260, 0.255
+  E10 c3LeverMoments (N m)  108, 114.690265486726, 6.69026548672566
+end of section 10

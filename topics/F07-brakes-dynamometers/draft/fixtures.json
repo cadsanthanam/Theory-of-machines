@@ -1,7 +1,7 @@
 {
   "topic": "F07",
   "title": "Brakes and dynamometers",
-  "ssotRevision": "0.5",
+  "ssotRevision": "0.6",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "f07-brake-dynamometer",
   "modelVersion": "0.1.0",
@@ -9157,5 +9157,163 @@
       ],
       "source": "f07:L239-L260; f07x:L160-L191"
     }
-  ]
+  ],
+  "written": {
+    "p001PullMoment": {
+      "value": 108.0,
+      "unit": "N m",
+      "source": "f07x:L195"
+    },
+    "p001TorqueCcwOverCw": {
+      "value": 1.12389380530973,
+      "unit": "1",
+      "source": "f07x:L196"
+    },
+    "p001MuC": {
+      "value": 0.014,
+      "unit": "m",
+      "source": "f07x:L197"
+    },
+    "p002TensionDifference": {
+      "value": 750.0,
+      "unit": "N",
+      "source": "f07x:L198"
+    },
+    "p003NetPullAndRadius": {
+      "value": [
+        365.0,
+        0.61
+      ],
+      "unit": "N, m",
+      "source": "f07x:L199"
+    },
+    "p003DrumRadiusAndThinShortfall": {
+      "value": [
+        0.6,
+        1.63934426229508
+      ],
+      "unit": "m, per cent",
+      "source": "f07x:L200"
+    },
+    "p003MiddleDiameterAndTurnsPerSecond": {
+      "value": [
+        1.22,
+        4.16666666666667
+      ],
+      "unit": "m, 1/s",
+      "source": "f07x:L201"
+    },
+    "p003ThetaAndRatio": {
+      "value": [
+        9.42477796076938,
+        11.4285714285714
+      ],
+      "unit": "rad, 1",
+      "source": "f07x:L202"
+    },
+    "p004MuC": {
+      "value": 0.015,
+      "unit": "m",
+      "source": "f07x:L203"
+    },
+    "p005TensionDifference": {
+      "value": 1600.0,
+      "unit": "N",
+      "source": "f07x:L204"
+    },
+    "p006NetPullAndRadius": {
+      "value": [
+        602.0,
+        0.7625
+      ],
+      "unit": "N, m",
+      "source": "f07x:L205"
+    },
+    "p006DrumRadius": {
+      "value": 0.75,
+      "unit": "m",
+      "source": "f07x:L206"
+    },
+    "p006SlipDiameterThinKW": {
+      "value": 17.0211489971495,
+      "unit": "kW",
+      "source": "f07x:L207"
+    },
+    "p007PullMoment": {
+      "value": 70.0,
+      "unit": "N m",
+      "source": "f07x:L208"
+    },
+    "p007MuCLowered": {
+      "value": 0.24,
+      "unit": "m",
+      "source": "f07x:L209"
+    },
+    "p101PullMomentAndMuC": {
+      "value": [
+        160.0,
+        0.018
+      ],
+      "unit": "N m, m",
+      "source": "f07x:L210"
+    },
+    "p102MuC": {
+      "value": 0.0175,
+      "unit": "m",
+      "source": "f07x:L211"
+    },
+    "p103PullMomentAndRatio": {
+      "value": [
+        40.0,
+        1.72727272727273
+      ],
+      "unit": "N m, 1",
+      "source": "f07x:L212"
+    },
+    "p103MuCNewLining": {
+      "value": 0.06,
+      "unit": "m",
+      "source": "f07x:L213"
+    },
+    "p104PullMomentAndMuC": {
+      "value": [
+        72.0,
+        0.024
+      ],
+      "unit": "N m, m",
+      "source": "f07x:L214"
+    },
+    "p106TensionDifference": {
+      "value": 1000.0,
+      "unit": "N",
+      "source": "f07x:L215"
+    },
+    "p107NetPullAndRadius": {
+      "value": [
+        440.0,
+        0.459
+      ],
+      "unit": "N, m",
+      "source": "f07x:L216"
+    },
+    "p108RatioTurnsNetPullRadius": {
+      "value": [
+        7.5,
+        12.5663706143592,
+        260.0,
+        0.255
+      ],
+      "unit": "1, rad, N, m",
+      "source": "f07x:L217"
+    },
+    "c3LeverMoments": {
+      "value": [
+        108.0,
+        114.690265486726,
+        6.69026548672566
+      ],
+      "unit": "N m",
+      "source": "f07x:L218"
+    }
+  }
 }

@@ -409,5 +409,47 @@ export function query(run: Run<F06Input, F06Data>, psiSI: number): Outcome<F06Sa
   };
 }
 
+/** The forces on a short piece of belt on the governing pulley, (1) and (2): what the drawing of one piece shows. */
+export interface PieceForces {
+  readonly slackEndTensionN: number;
+  readonly tightEndTensionN: number;
+  /** Tight end less slack end. */
+  readonly differenceN: number;
+  /** The pulley's push on the piece: (T_slack + T_tight - 2 T_c) sin(width / 2). */
+  readonly rimPushN: number;
+  /** The most friction can give: the effective coefficient times the push. */
+  readonly frictionLimitN: number;
+  /** The two end pulls added together: towards the centre of the pulley, and along the rim towards the tight end. */
+  readonly inwardPullN: number;
+  readonly alongPullN: number;
+  /** Inward pull less the push: what turns the moving piece round the circle. */
+  readonly remainderN: number;
+}
+
+/** The piece of angle widthRad centred at centrePsiRad from the slack end; both of its ends must lie on the arc. */
+export function pieceForces(run: Run<F06Input, F06Data>, centrePsiRad: number, widthRad: number): Outcome<PieceForces> {
+  if (!Number.isFinite(widthRad) || !(widthRad > 0) || widthRad >= Math.PI)
+    return { status: 'invalid-input', diagnostics: [note('f06.not-valid', 'Enter a number for the angle of the piece.', 'widthRad')] };
+  const a = query(run, centrePsiRad - widthRad / 2);
+  if (a.status !== 'valid') return { status: a.status as Failure, diagnostics: a.diagnostics };
+  const b = query(run, centrePsiRad + widthRad / 2);
+  if (b.status !== 'valid') return { status: b.status as Failure, diagnostics: b.diagnostics };
+  const sin = Math.sin(widthRad / 2), Ta = a.data.tensionN, Tb = b.data.tensionN;
+  const rimPushN = (a.data.grippingTensionN + b.data.grippingTensionN) * sin, inwardPullN = (Ta + Tb) * sin;
+  return {
+    status: 'valid', diagnostics: [],
+    data: {
+      slackEndTensionN: Ta, tightEndTensionN: Tb, differenceN: Tb - Ta, rimPushN,
+      frictionLimitN: run.result.data!.effectiveCoefficient! * rimPushN,
+      inwardPullN, alongPullN: (Tb - Ta) * Math.cos(widthRad / 2), remainderN: inwardPullN - rimPushN,
+    },
+  };
+}
+
+/** The push of each side of a V groove that gives this outward push: each side pushes at half the groove angle to the rim's plane. */
+export function flankPushN(rimPushN: number, grooveAngleRad: number): number {
+  return rimPushN / (2 * Math.sin(grooveAngleRad / 2));
+}
+
 /** The master S2 contract of this model. */
 export const model: Extract<Model<F06Input, F06Data, F06Sample>, { kind: 'swept' }> = { kind: 'swept', validate, solve, query };

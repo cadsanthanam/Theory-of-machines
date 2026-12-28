@@ -307,7 +307,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 2. Station 60°: half way through the rise, so the swing is 7.50° and ψ = 35.57°. Distance from the cam centre: r² = 85² + 75² − 2 × 85 × 75 cos 35.57°, r = 49.79 mm.
 3. Hold the cam: the pivot is carried 60° clockwise round its circle. From there the arm points 35.57° up from the line to the cam centre; its end is the pitch point. Stations: 40.00, 42.87, 49.79, 56.65, 59.47, 59.47, 59.47, 54.65, 44.91, 40.00, 40.00, 40.00 mm.
 4. How fast it swings at 60°: λ′ = (π/2)(15/120) = 0.196 rad per rad, so Lλ′ = 14.73 mm.
-5. Pressure angle at 60°: L − c cos ψ = 5.86 mm, c sin ψ = 49.44 mm, tan φ = (5.86 − 14.73)/49.44, φ = −10.2°: the push leans toward the pivot.
+5. Pressure angle at 60°: L − c cos ψ = 5.86 mm, c sin ψ = 49.45 mm, tan φ = (5.86 − 14.73)/49.45, φ = −10.2°: the push leans toward the pivot.
 6. In the top wait λ′ = 0 and ψ = 43.07°: tan φ = (75 − 62.09)/58.05, φ = 12.5°. It is not zero: only in the low wait, where the arm is square to the line from the cam centre to the roller's centre, is it zero.
 7. Largest: 12.6° at 41.0° on the rise and 27.4° at 222.2° on the quicker return.
 8. Full swing: ψ = 43.07°, r = 59.47 mm, a gain of 19.47 mm; the arc is 75 × 15° in radians = 19.63 mm.
@@ -364,7 +364,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 - distance at full swing: answer: 81.69 mm
 - arc travel: answer: 34.91 mm
 - gain in distance: answer: 34.69 mm
-  - slip: 34.91. "That is the arc; the gain in distance from the centre is 34.69 mm."
+  - any other value: "Take the prime radius from the distance at full swing; the gain in distance from the centre is not the arc."
 - φ in the low wait (with sign): answer: −13.5°
   - slip: 0. "The arm is not square to the line from the cam centre to the roller's centre here: 120² is not 100² + 47²."
 - φ in the high wait (with sign): answer: 8.0°
@@ -400,7 +400,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
   - slip: 0.27. "24/90 is in radians; turn it into degrees."
 - ψ0: answer: 23.37°
 - distance at full swing: answer: 68.83 mm
-  - slip: 69.00. "That adds the arc to the radius; the roller's centre moves on an arc, not along the radius."
+  - any other value: "Add the swing to the starting angle and use the cosine rule; the roller's centre moves on an arc, so the arc is not added to the radius."
 
 **Hints, one at a time.**
 1. "Arc = arm × swing in radians."
@@ -420,7 +420,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 **Steps.**
 1. For a clockwise cam the stations go anticlockwise and the sign of Lλ′ changes: tan φ = (L − c cos ψ + Lλ′)/(c sin ψ).
-2. At 60° (rise, Lλ′ = 14.73 mm): anticlockwise (5.86 − 14.73)/49.44 gives −10.2°; clockwise (5.86 + 14.73)/49.44 gives +22.6°.
+2. At 60° (rise, Lλ′ = 14.73 mm): anticlockwise (5.86 − 14.73)/49.45 gives −10.2°; clockwise (5.86 + 14.73)/49.45 gives +22.6°.
 3. At 210° (return, Lλ′ = −17.00 mm, L − c cos ψ = 9.24, c sin ψ = 53.86): anticlockwise 26.0°, clockwise −8.2°.
 4. In the top wait Lλ′ = 0: 12.5° either way.
 5. Largest: anticlockwise 12.6° and 27.4°; clockwise 22.9° and 17.7°. With this layout an anticlockwise cam is kinder to the rise and a clockwise one to the return.

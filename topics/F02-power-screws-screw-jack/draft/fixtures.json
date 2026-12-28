@@ -3800,5 +3800,475 @@
         }
       ]
     }
+  ],
+  "lesson": [
+    {
+      "key": "p001.loadArm",
+      "value": 108.0,
+      "unit": "N.m",
+      "source": "f02:L435"
+    },
+    {
+      "key": "p001.tanLead",
+      "value": 0.0707355302630646,
+      "unit": "1",
+      "source": "f02:L436"
+    },
+    {
+      "key": "p001.tanSum",
+      "value": 0.22310272368248682,
+      "unit": "1",
+      "source": "f02:L437"
+    },
+    {
+      "key": "p001.sum",
+      "value": 12.576873681649248,
+      "unit": "deg",
+      "source": "f02:L438"
+    },
+    {
+      "key": "p001.difference",
+      "value": 4.484657538247018,
+      "unit": "deg",
+      "source": "f02:L439"
+    },
+    {
+      "key": "p002.workInRaise",
+      "value": 272.03109948467124,
+      "unit": "J",
+      "source": "f02:L440"
+    },
+    {
+      "key": "p002.workInRaiseThreeStarts",
+      "value": 374.50564479101905,
+      "unit": "J",
+      "source": "f02:L441"
+    },
+    {
+      "key": "p002.sumThreeStarts",
+      "value": 20.511579177634356,
+      "unit": "deg",
+      "source": "f02:L442"
+    },
+    {
+      "key": "p003.halfPhi",
+      "value": 4.265382804974067,
+      "unit": "deg",
+      "source": "f02:L443"
+    },
+    {
+      "key": "p003.sinPhi",
+      "value": 0.14834045293024464,
+      "unit": "1",
+      "source": "f02:L444"
+    },
+    {
+      "key": "p004.loadArm",
+      "value": 575.0,
+      "unit": "N.m",
+      "source": "f02:L445"
+    },
+    {
+      "key": "p004.tanLead",
+      "value": 0.11071648215088371,
+      "unit": "1",
+      "source": "f02:L446"
+    },
+    {
+      "key": "p004.sum",
+      "value": 13.160629357054516,
+      "unit": "deg",
+      "source": "f02:L447"
+    },
+    {
+      "key": "p004.difference",
+      "value": 0.524917468207366,
+      "unit": "deg",
+      "source": "f02:L448"
+    },
+    {
+      "key": "p004.workInRaise",
+      "value": 1316.002190634634,
+      "unit": "J",
+      "source": "f02:L449"
+    },
+    {
+      "key": "p004.slipPitchLeadAngle",
+      "value": 3.168559495393083,
+      "unit": "deg",
+      "source": "f02:L450"
+    },
+    {
+      "key": "p004.slipOutsideAsMeanAngle",
+      "value": 5.816041158994848,
+      "unit": "deg",
+      "source": "f02:L451"
+    },
+    {
+      "key": "p004.slipPitchRaise",
+      "value": 101.50528711693723,
+      "unit": "N.m",
+      "source": "f02:L452"
+    },
+    {
+      "key": "p004.slipOutsideRaise",
+      "value": 140.37782943166843,
+      "unit": "N.m",
+      "source": "f02:L453"
+    },
+    {
+      "key": "p004.slipTanSumRaise",
+      "value": 132.66197723675813,
+      "unit": "N.m",
+      "source": "f02:L454"
+    },
+    {
+      "key": "p004.slipPitchLower",
+      "value": 36.923727468826144,
+      "unit": "N.m",
+      "source": "f02:L455"
+    },
+    {
+      "key": "p004.slipTanDifferenceLower",
+      "value": 5.338022763241862,
+      "unit": "N.m",
+      "source": "f02:L456"
+    },
+    {
+      "key": "p004.slipTanRatioPercent",
+      "value": 92.26373512573643,
+      "unit": "percent",
+      "source": "f02:L457"
+    },
+    {
+      "key": "p004.slipPitchPercent",
+      "value": 31.358946437645933,
+      "unit": "percent",
+      "source": "f02:L458"
+    },
+    {
+      "key": "p004.slipTanSumTotal",
+      "value": 207.66197723675813,
+      "unit": "N.m",
+      "source": "f02:L459"
+    },
+    {
+      "key": "p004.slipCollarSubtracted",
+      "value": 69.73196819073188,
+      "unit": "N.m",
+      "source": "f02:L460"
+    },
+    {
+      "key": "p004.slipNoCollarRaise",
+      "value": 224.08042293210795,
+      "unit": "N",
+      "source": "f02:L461"
+    },
+    {
+      "key": "p004.slipTanSumPush",
+      "value": 346.1032953945969,
+      "unit": "N",
+      "source": "f02:L462"
+    },
+    {
+      "key": "p004.slipNoCollarLower",
+      "value": 8.780053015446873,
+      "unit": "N",
+      "source": "f02:L463"
+    },
+    {
+      "key": "p004.slipSubtractedPush",
+      "value": 116.21994698455313,
+      "unit": "N",
+      "source": "f02:L464"
+    },
+    {
+      "key": "p005.loadArm",
+      "value": 100.0,
+      "unit": "N.m",
+      "source": "f02:L465"
+    },
+    {
+      "key": "p005.sum",
+      "value": 14.753654216537331,
+      "unit": "deg",
+      "source": "f02:L466"
+    },
+    {
+      "key": "p005.difference",
+      "value": -3.3324679415380456,
+      "unit": "deg",
+      "source": "f02:L467"
+    },
+    {
+      "key": "p005.slipTanSumRaise",
+      "value": 25.915494309189533,
+      "unit": "N.m",
+      "source": "f02:L468"
+    },
+    {
+      "key": "p005.slipWholeDiameterRaise",
+      "value": 52.66924569856386,
+      "unit": "N.m",
+      "source": "f02:L469"
+    },
+    {
+      "key": "p005.slipWholeDiameterLower",
+      "value": 11.645642462047489,
+      "unit": "N.m",
+      "source": "f02:L470"
+    },
+    {
+      "key": "p005.slipTanRatioPercent",
+      "value": 159.15494309189532,
+      "unit": "percent",
+      "source": "f02:L471"
+    },
+    {
+      "key": "p006.halfPhi",
+      "value": 2.8552965687498215,
+      "unit": "deg",
+      "source": "f02:L472"
+    },
+    {
+      "key": "p006.slipWholePhi",
+      "value": 39.28940686250036,
+      "unit": "deg",
+      "source": "f02:L473"
+    },
+    {
+      "key": "p006.slipAdded",
+      "value": 47.85529656874982,
+      "unit": "deg",
+      "source": "f02:L474"
+    },
+    {
+      "key": "p007.loadArm",
+      "value": 43.0,
+      "unit": "N.m",
+      "source": "f02:L475"
+    },
+    {
+      "key": "p007.sum",
+      "value": 19.363633512159964,
+      "unit": "deg",
+      "source": "f02:L476"
+    },
+    {
+      "key": "p007.workInRaise",
+      "value": 140.1905551109029,
+      "unit": "J",
+      "source": "f02:L477"
+    },
+    {
+      "key": "p007.slipSignDropped",
+      "value": 11.475361619608698,
+      "unit": "N.m",
+      "source": "f02:L478"
+    },
+    {
+      "key": "p007.slipPitchLowerTotal",
+      "value": 9.159494815233312,
+      "unit": "N.m",
+      "source": "f02:L479"
+    },
+    {
+      "key": "p007.slipPitchLowerPush",
+      "value": 36.63797926093325,
+      "unit": "N",
+      "source": "f02:L480"
+    },
+    {
+      "key": "p007.slipPitchRaiseTotal",
+      "value": 15.617875409658119,
+      "unit": "N.m",
+      "source": "f02:L481"
+    },
+    {
+      "key": "p007.slipPitchRaisePush",
+      "value": 62.471501638632475,
+      "unit": "N",
+      "source": "f02:L482"
+    },
+    {
+      "key": "p101.slipPitchAngle",
+      "value": 1.9190518546891626,
+      "unit": "deg",
+      "source": "f02:L483"
+    },
+    {
+      "key": "p101.slipOutsideAngle",
+      "value": 5.454803430246373,
+      "unit": "deg",
+      "source": "f02:L484"
+    },
+    {
+      "key": "p101.slipCoreAngle",
+      "value": 6.056610594230226,
+      "unit": "deg",
+      "source": "f02:L485"
+    },
+    {
+      "key": "p102.slipPitchAngle",
+      "value": 1.5194614473286236,
+      "unit": "deg",
+      "source": "f02:L486"
+    },
+    {
+      "key": "p103.loadArm",
+      "value": 215.99999999999997,
+      "unit": "N.m",
+      "source": "f02:L487"
+    },
+    {
+      "key": "p103.sum",
+      "value": 10.443700781930549,
+      "unit": "deg",
+      "source": "f02:L488"
+    },
+    {
+      "key": "p103.difference",
+      "value": 4.370123475059911,
+      "unit": "deg",
+      "source": "f02:L489"
+    },
+    {
+      "key": "p103.slipTanSumRaise",
+      "value": 39.53915590261646,
+      "unit": "N.m",
+      "source": "f02:L490"
+    },
+    {
+      "key": "p103.slipRadiusRaise",
+      "value": 43.13155154520568,
+      "unit": "N.m",
+      "source": "f02:L491"
+    },
+    {
+      "key": "p103.slipOutsideRaise",
+      "value": 42.14747506241751,
+      "unit": "N.m",
+      "source": "f02:L492"
+    },
+    {
+      "key": "p103.slipTanDifferenceLower",
+      "value": 16.620844097383532,
+      "unit": "N.m",
+      "source": "f02:L493"
+    },
+    {
+      "key": "p103.slipOutsideLower",
+      "value": 18.84089920773525,
+      "unit": "N.m",
+      "source": "f02:L494"
+    },
+    {
+      "key": "p103.slipRadiusLower",
+      "value": 17.882583372145206,
+      "unit": "N.m",
+      "source": "f02:L495"
+    },
+    {
+      "key": "p103.raise",
+      "value": 39.813739887882164,
+      "unit": "N.m",
+      "source": "f02:L496"
+    },
+    {
+      "key": "p104.loadArm",
+      "value": 399.99999999999994,
+      "unit": "N.m",
+      "source": "f02:L497"
+    },
+    {
+      "key": "p104.sum",
+      "value": 9.91994537732013,
+      "unit": "deg",
+      "source": "f02:L498"
+    },
+    {
+      "key": "p104.difference",
+      "value": 2.63465160187498,
+      "unit": "deg",
+      "source": "f02:L499"
+    },
+    {
+      "key": "p104.slipTanSumPush",
+      "value": 278.9295817894065,
+      "unit": "N",
+      "source": "f02:L500"
+    },
+    {
+      "key": "p104.slipNoCollarRaise",
+      "value": 139.90934137303347,
+      "unit": "N",
+      "source": "f02:L501"
+    },
+    {
+      "key": "p104.slipNoCollarLower",
+      "value": 36.81262610840622,
+      "unit": "N",
+      "source": "f02:L502"
+    },
+    {
+      "key": "p104.slipSubtractedPush",
+      "value": 103.18737389159381,
+      "unit": "N",
+      "source": "f02:L503"
+    },
+    {
+      "key": "p105.loadArm",
+      "value": 95.99999999999999,
+      "unit": "N.m",
+      "source": "f02:L504"
+    },
+    {
+      "key": "p105.sum",
+      "value": 14.770828084713054,
+      "unit": "deg",
+      "source": "f02:L505"
+    },
+    {
+      "key": "p105.slipTanDifference",
+      "value": 1.849015219719213,
+      "unit": "N.m",
+      "source": "f02:L506"
+    },
+    {
+      "key": "p105.slipPitchLower",
+      "value": 4.79542358334617,
+      "unit": "N.m",
+      "source": "f02:L507"
+    },
+    {
+      "key": "p105.slipTanRatioPercent",
+      "value": 116.05047933784039,
+      "unit": "percent",
+      "source": "f02:L508"
+    },
+    {
+      "key": "p105.slipPitchPercent",
+      "value": 36.412159281840026,
+      "unit": "percent",
+      "source": "f02:L509"
+    },
+    {
+      "key": "p105.slipSignDropped",
+      "value": 13.818623709652602,
+      "unit": "N.m",
+      "source": "f02:L510"
+    },
+    {
+      "key": "p105.slipPitchTotal",
+      "value": 16.79542358334617,
+      "unit": "N.m",
+      "source": "f02:L511"
+    },
+    {
+      "key": "p106.slipWholePhi",
+      "value": 40.426078740099136,
+      "unit": "deg",
+      "source": "f02:L512"
+    }
   ]
 }

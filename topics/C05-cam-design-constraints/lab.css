@@ -1,0 +1,26 @@
+/* C05 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.c05-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.c05-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.c05-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.c05-stage>div{min-width:0}
+.c05-cam-side{max-width:460px;width:100%;margin:0 auto}
+.c05-try .c05-cam{cursor:grab;touch-action:none}.c05-try .c05-cam:active{cursor:grabbing}
+.c05-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;padding:0;list-style:none;font-size:13px}
+.c05-key li{display:flex;align-items:center;gap:5px}
+.c05-key li[data-tone=ground] svg{color:var(--ground)}.c05-key li[data-tone=moving] svg{color:var(--moving)}
+.c05-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0;padding:0}
+.c05-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.c05-tiles dt{font-size:12px;color:var(--muted)}.c05-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.c05-figure{max-width:560px}
+.c05-figure .vel-stage{max-width:380px;margin:0 auto}
+.c05-two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:center}@media(min-width:600px){.c05-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c05-two>div{min-width:0}.c05-two p{margin:4px 0 0;font-size:13px;text-align:center}
+.c05-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c05-field input,.c05-field select{min-height:44px;max-width:280px;font-weight:400}
+.c05-form{display:grid;gap:8px;margin:0;align-content:start}.c05-form h2{margin:0;font-size:15px}.c05-form>button{justify-self:start}
+.c05-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.c05-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.c05-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.c05-bars{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}
+.c05-bars li{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;align-items:center;gap:8px}
+.c05-bar{display:block;height:14px;border-radius:3px;background:var(--moving)}
+.c05-try .vel-more-body>button{justify-self:start}
+.c05-range{display:grid;gap:4px;font-size:14px;font-weight:600}.c05-range input{min-height:44px;width:100%;max-width:460px}

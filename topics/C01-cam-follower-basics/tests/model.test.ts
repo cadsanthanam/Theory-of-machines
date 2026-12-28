@@ -114,6 +114,13 @@ const checks: Record<string, (f: Fixture) => void> = {
     length(f, Math.max(...gaps), f.expected.largestAlongRay, 'largest ray');
   },
   'C01-F12': (f) => {
+    // The ends of the range are the samples at a quarter and three quarters of a turn.
+    for (const e of [0, 0.01]) {
+      const range = solved(caseOf(f.inputs, 'flat', e)).faceTouchRange!, key = `e+${Math.round(1000 * e)}_theta`;
+      const end = (deg: number) => (f.expected[key + deg] as Bag).flatFromLine;
+      length(f, range[0], end(270), `${key} leftmost`);
+      length(f, range[1], end(90), `${key} rightmost`);
+    }
     for (const [key, want] of Object.entries(f.expected as Record<string, { flatX: number; flatFromLine: number; rollerContact: number[] }>)) {
       const m = /^e\+(\d+)_theta(\d+)$/.exec(key)!, e = Number(m[1]) / 1000, t = rad(Number(m[2]));
       const flat = at(caseOf(f.inputs, 'flat', e), t), roller = at(caseOf(f.inputs, 'roller', e), t);

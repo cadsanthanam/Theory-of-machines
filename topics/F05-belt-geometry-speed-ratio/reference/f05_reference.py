@@ -594,6 +594,135 @@ def repair_section():
       % (F(a_centre_for("open", g1, g2, 16 * p)[1]), F(a_centre_for("open", g1, g2, 16 * p)[1] / p), F(16 * p)))
 
 
+# ---------------------------------------------------------------- section 15 (runtime wave 2; appended)
+def lesson_values():
+    """(key, value, unit) for numbers of the lesson screens that no fixture entry holds, from the equations of SSOT 2.4
+    by route A. Lengths in m, angles in rad, shaft speeds in rev/min (as the learner reads them), belt speeds in m/s."""
+    v = []
+
+    def add(key, value, unit="1"):
+        v.append((key, value + 0.0, unit))
+
+    def speeds(tag, d1, d2, n1, t, s):
+        for name, tt, ss in (("n", 0.0, 0.0), ("nt", t, 0.0), ("ns", 0.0, s), ("nb", t, s)):
+            add("%s.%s" % (tag, name), abs(a_ratio("open", d1, d2, tt, ss)) * n1, "rev/min")
+
+    # the preset drive (Concepts, the second activity, P001 and P002)
+    g, _, _, span, L, _ = a_geometry("open", 0.2, 0.5, 1.2)
+    gx, wx1, _, spanx, Lx, _ = a_geometry("crossed", 0.2, 0.5, 1.2)
+    w1 = a_geometry("open", 0.2, 0.5, 1.2)[1]
+    add("preset.piSum", PI * 0.35, "m")
+    add("preset.piT", PI * 0.005, "m")
+    add("preset.twiceCentres", 2 * 1.2, "m")
+    add("preset.openTerm", 0.15 ** 2 / 1.2, "m")
+    add("preset.crossedTerm", 0.35 ** 2 / 1.2, "m")
+    add("preset.twiceCosine", 2 * 1.2 * math.cos(g), "m")
+    add("preset.extraArc", 2 * g * 0.15, "m")
+    add("preset.crossedCurves", (PI + 2 * gx) * 0.35, "m")
+    add("preset.extraWrap", wx1 - w1, "rad")
+    add("preset.extraLength", Lx - L, "m")
+    add("preset.moved10mm", a_length_at("open", 0.2, 0.5, 1.21) - L, "m")
+    speeds("p001", 0.2, 0.5, 900.0, 0.005, 0.03)
+    add("check.speed", 360.0 * 0.5 / 0.2, "rev/min")
+
+    # P003 and its common slips
+    speeds("p003", 0.15, 0.45, 1440.0, 0.006, 0.02)
+    g3 = a_gamma("open", 0.15, 0.45, 0.9)
+    L3 = a_length_at("open", 0.15, 0.45, 0.9)
+    gd = a_gamma("open", 0.3, 0.9, 0.9)
+    add("p003.slipGammaDiameters", gd, "rad")
+    add("p003.slipSmallDiameters", PI - 2 * gd, "rad")
+    add("p003.slipLargeDiameters", PI + 2 * gd, "rad")
+    add("p003.slipNoExtra", L3 - 2 * g3 * 0.15, "m")
+    add("p003.slipDiameters", L3 + PI * 0.3, "m")
+    add("p003.slipInverted", 1440.0 * 0.45 / 0.15, "rev/min")
+    add("p003.slipDriverThickness", 1440.0 * 0.156 / 0.45, "rev/min")
+    add("p003.slipAdded", 1440.0 * 0.15 / 0.45 * 1.02, "rev/min")
+    add("p003.slipAddedThick", 1440.0 * 0.156 / 0.456 * 1.02, "rev/min")
+    add("p003.slipDrivenRim", PI * 0.45 * 1440.0 / 60, "m/s")
+
+    # P004
+    speeds("p004", 0.3, 0.6, 240.0, 0.008, 0.04)
+    g4, _, _, span4, L4, _ = a_geometry("crossed", 0.3, 0.6, 1.5)
+    add("p004.slipGammaDiameters", a_gamma("crossed", 0.6, 1.2, 1.5), "rad")
+    add("p004.slipWrapMinus", PI - 2 * g4, "rad")
+    add("p004.slipInverted", 240.0 * 0.6 / 0.3, "rev/min")
+    add("p004.slipDriverThickness", 240.0 * 0.308 / 0.6, "rev/min")
+    add("p004.slipAdded", 240.0 * 0.3 / 0.6 * 1.04, "rev/min")
+    add("p004.slipAddedThick", 240.0 * 0.308 / 0.608 * 1.04, "rev/min")
+    add("p004.twiceCosine", 2 * span4, "m")
+    add("p004.curves", (PI + 2 * g4) * 0.45, "m")
+    add("p004.extraLength", L4 - a_length_at("open", 0.3, 0.6, 1.5), "m")
+
+    # P005: the shortest open belt by parts, b, and the one correction for each drive
+    gt = math.asin(0.15 / 0.35)
+    add("p005.touchGamma", gt, "rad")
+    add("p005.touchSpan", 0.35 * math.cos(gt), "m")
+    add("p005.touchExtra", 2 * gt * 0.15, "m")
+    add("p005.b", 3.2 - PI * 0.35, "m")
+    for drive in ("open", "crossed"):
+        Cs = a_centre_short(drive, 0.2, 0.5, 3.2)[0]
+        Ls = a_length_at(drive, 0.2, 0.5, Cs)
+        gs = a_gamma(drive, 0.2, 0.5, Cs)
+        add("p005.%s.length" % drive, Ls, "m")
+        add("p005.%s.gamma" % drive, gs, "rad")
+        add("p005.%s.twiceCos" % drive, 2 * math.cos(gs))
+        add("p005.%s.excess" % drive, Ls - 3.2, "m")
+        add("p005.%s.move" % drive, (Ls - 3.2) / (2 * math.cos(gs)), "m")
+
+    # P006 and its common slips
+    add("p006.piSum", PI * 0.3, "m")
+    add("p006.b", 3.0 - PI * 0.3, "m")
+    Cs = a_centre_short("crossed", 0.25, 0.35, 3.0)[0]
+    Ls = a_length_at("crossed", 0.25, 0.35, Cs)
+    gs = a_gamma("crossed", 0.25, 0.35, Cs)
+    add("p006.length", Ls, "m")
+    add("p006.gamma", gs, "rad")
+    add("p006.twiceCos", 2 * math.cos(gs))
+    add("p006.excess", Ls - 3.0, "m")
+    add("p006.slipOpenShort", a_centre_short("open", 0.25, 0.35, 3.0)[0], "m")
+    add("p006.slipOpenShortest", a_centre_for("open", 0.25, 0.35, 3.0)[1], "m")
+
+    # the assessment items
+    add("p101.slipInverted", 1450.0 * 0.36 / 0.12, "rev/min")
+    add("p101.n", 1450.0 * 0.12 / 0.36, "rev/min")
+    add("p102.slipDriverThickness", 600.0 * 0.256 / 0.4 * 0.98, "rev/min")
+    add("p102.slipAdded", 600.0 * 0.256 / 0.406 * 1.02, "rev/min")
+    add("p102.slipNoThickness", 600.0 * 0.25 / 0.4 * 0.98, "rev/min")
+    add("p102.slipNoSlip", 600.0 * 0.256 / 0.406, "rev/min")
+    gd = a_gamma("open", 0.36, 1.08, 1.0)
+    add("p103.slipDiameters", PI - 2 * gd, "rad")
+    add("p103.slipLarge", PI + 2 * a_gamma("open", 0.18, 0.54, 1.0), "rad")
+    go = a_gamma("open", 0.16, 0.4, 0.8)
+    gc = a_gamma("crossed", 0.16, 0.4, 0.8)
+    add("p104.slipOpen", PI - 2 * go, "rad")
+    add("p104.slipMinus", PI - 2 * gc, "rad")
+    g5 = a_gamma("open", 0.24, 0.6, 1.5)
+    L5 = a_length_at("open", 0.24, 0.6, 1.5)
+    add("p105.twiceCosine", 2 * 1.5 * math.cos(g5), "m")
+    add("p105.piSum", PI * 0.42, "m")
+    add("p105.extraArc", 2 * g5 * 0.18, "m")
+    add("p105.slipNoExtra", L5 - 2 * g5 * 0.18, "m")
+    add("p105.slipDiameters", L5 + PI * 0.42, "m")
+    g6, _, _, span6, L6, Ls6 = a_geometry("crossed", 0.3, 0.5, 0.5)
+    add("p106.twiceCosine", 2 * span6, "m")
+    add("p106.curves", (PI + 2 * g6) * 0.4, "m")
+    add("p106.slipOpenTerm", L6 - (2 * 0.5 + PI * 0.4 + 0.1 ** 2 / 0.5), "m")
+    add("p106.slipRounded", round(L6, 3) - round(Ls6, 3), "m")
+    add("p107.b", 3.0 - PI * 0.3, "m")
+    add("p107.slipDiameters", a_centre_short("open", 0.4, 0.8, 3.0)[0], "m")
+    add("p107.slipCrossed", a_centre_short("crossed", 0.2, 0.4, 3.0)[0], "m")
+    add("p108.slipOpenShort", a_centre_short("open", 0.2, 0.3, 1.2)[0], "m")
+    add("p108.slipOpenShortB", a_centre_short("open", 0.2, 0.3, 2.4)[0], "m")
+    return v
+
+
+def screens_section():
+    head("15. LESSON SCREENS, runtime wave 2: values that no fixture entry holds (lines above keep their numbers)")
+    for key, value, unit in lesson_values():
+        P("  %s = %s %s" % (key, F(value), unit))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -805,5 +934,6 @@ if __name__ == "__main__":
     repair_section()
     for k, (d, case) in AGREE.items():
         P("  %-75s %.2e  (%s)" % (k, d, case))
+    screens_section()
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

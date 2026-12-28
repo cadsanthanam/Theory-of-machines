@@ -242,6 +242,221 @@ def check_chapter(lines, rows):
     return bad
 
 
+def lesson_values():
+    """Values that the lesson screens show and that no fixture entry holds (runtime wave 2): intermediate steps, the thin
+    ring and the pressure strip of the Experiment, the sweep percentages and the values of the common slips. Returns
+    (key, value, unit) in the units of the page: mm, MPa, N, N.m, W, rad/s, percent. Route A closed forms and the given data."""
+    rows = []
+
+    def add(key, value, unit):
+        rows.append((key, value, unit))
+
+    def mpa(W, ri, ro, asn, r, collars=1):
+        return a_pressure(W, ri, ro, asn, r, collars) / 1e6
+
+    def more(ri, ro):
+        A = a_bearing(1000.0, ri, ro, 0.1, 0.0)
+        return 100.0 * (A["up"]["M"] - A["uw"]["M"]) / A["uw"]["M"]
+
+    def less(up, uw):
+        return 100.0 * (up - uw) / up  # the common slip: divided by the larger torque
+
+    pi = math.pi
+    W, ri, ro, mu = 12000.0, 0.030, 0.060, 0.05
+    pre = a_bearing(W, ri, ro, mu, 240.0 * RPM)
+    rf = pre["up"]["Rf"]
+
+    # Concepts and Experiment
+    for mm in (30, 40, 45, 50, 60):
+        add("strip.r%d.up" % mm, mpa(W, ri, ro, "up", mm / 1000.0), "MPa")
+        add("strip.r%d.uw" % mm, mpa(W, ri, ro, "uw", mm / 1000.0), "MPa")
+    add("strip.edgeRatio", mpa(W, ri, ro, "uw", ri) / mpa(W, ri, ro, "uw", ro), "1")
+    add("strip.pxr", W / (2.0 * pi * (60.0 - 30.0)), "N/mm")
+    add("ring.friction.radius", rf * 1000.0, "mm")
+    for tag, r in (("r30", 0.030), ("r40", 0.040), ("friction", rf), ("r50", 0.050), ("r60", 0.060)):
+        up = a_pressure(W, ri, ro, "up", r) * 2.0 * pi * r * 1e-3      # load on 1 mm of width, N
+        uw = a_pressure(W, ri, ro, "uw", r) * 2.0 * pi * r * 1e-3
+        add("ring.%s.upLoad" % tag, up, "N")
+        add("ring.%s.upTorque" % tag, mu * up * r, "N.m")
+        add("ring.%s.uwLoad" % tag, uw, "N")
+        add("ring.%s.uwTorque" % tag, mu * uw * r, "N.m")
+    add("preset.percentMore", more(ri, ro), "percent")
+    add("preset.ratioSolid", a_bearing(W, 0.0, ro, mu, 0.0)["ratio"], "1")
+    for k in range(0, 12):
+        mm = 5 * k
+        A = a_bearing(W, mm / 1000.0, ro, mu, 0.0)
+        add("sweep.ri%d.up" % mm, A["up"]["M"], "N.m")
+        add("sweep.ri%d.uw" % mm, A["uw"]["M"], "N.m")
+        add("sweep.ri%d.percentMore" % mm, more(mm / 1000.0, ro), "percent")
+        add("sweep.ri%d.radiusRatio" % mm, mm / 60.0, "1")
+    add("solid.up", mpa(W, 0.0, ro, "up", ro), "MPa")
+    add("solid.uwEdge", mpa(W, 0.0, ro, "uw", ro), "MPa")
+    add("narrow.up", mpa(W, 0.055, ro, "up", ro), "MPa")
+    add("narrow.uwInner", mpa(W, 0.055, ro, "uw", 0.055), "MPa")
+    add("narrow.uwOuter", mpa(W, 0.055, ro, "uw", ro), "MPa")
+    add("two.load", W / 2.0, "N")
+    add("two.pressure", mpa(W, ri, ro, "up", ro, 2), "MPa")
+    add("two.torqueEach", a_bearing(W / 2.0, ri, ro, mu, 0.0)["up"]["M"], "N.m")
+    for deg in (60, 30):
+        A = a_bearing(W, ri, ro, mu, 0.0, deg * DEG)
+        add("cone%d.normal" % deg, A["N"], "N")
+        add("cone%d.up" % deg, A["up"]["M"], "N.m")
+        add("cone%d.uw" % deg, A["uw"]["M"], "N.m")
+        add("cone%d.gain" % deg, 1.0 / math.sin(deg * DEG), "1")
+
+    # Worked problems
+    area = pi * (60.0 ** 2 - 30.0 ** 2)
+    add("p001.area", area, "mm2")
+    add("p001.cubes", 60.0 ** 3 - 30.0 ** 3, "mm3")
+    add("p001.squares", 60.0 ** 2 - 30.0 ** 2, "mm2")
+    add("p001.pxr", W / (2.0 * pi * 30.0), "N/mm")
+    add("p001.rfUpM", rf, "m")
+    add("p001.rfUwM", pre["uw"]["Rf"], "m")
+    add("p001.omega", 240.0 * RPM, "rad/s")
+    add("p001.oneCollar", 1.0 * area, "N")
+    add("p001.quotient", W / (1.0 * area), "1")
+    add("p001.each", W / 2.0, "N")
+
+    p2 = a_bearing(20000.0, 0.0, 0.050, 0.06, 150.0 * RPM)
+    add("p002.area", pi * 50.0 ** 2, "mm2")
+    add("p002.pxr", 20000.0 / (2.0 * pi * 50.0), "N/mm")
+    add("p002.rfUpM", p2["up"]["Rf"], "m")
+    add("p002.rfUwM", p2["uw"]["Rf"], "m")
+    add("p002.omega", 150.0 * RPM, "rad/s")
+    add("p002.percentMore", more(0.0, 0.050), "percent")
+
+    p3 = a_bearing(15000.0, 0.025, 0.050, 0.08, 200.0 * RPM, 60.0 * DEG)
+    add("p003.sin", math.sin(60.0 * DEG), "1")
+    add("p003.gain", 1.0 / math.sin(60.0 * DEG), "1")
+    add("p003.rfUpM", p3["up"]["Rf"], "m")
+    add("p003.rfUwM", p3["uw"]["Rf"], "m")
+    add("p003.omega", 200.0 * RPM, "rad/s")
+    add("p003.percentMore", more(0.025, 0.050), "percent")
+
+    # Practice problem 1 (F03-P004)
+    p4 = a_bearing(30000.0, 0.040, 0.070, 0.04, 120.0 * RPM)
+    area = pi * (70.0 ** 2 - 40.0 ** 2)
+    add("p004.area", area, "mm2")
+    add("p004.oneCollar", 0.4 * area, "N")
+    add("p004.quotient", 30000.0 / (0.4 * area), "1")
+    add("p004.each", 30000.0 / 8.0, "N")
+    add("p004.pressure", 30000.0 / 8.0 / area, "MPa")
+    add("p004.rfUpMm", p4["up"]["Rf"] * 1000.0, "mm")
+    add("p004.rfUpM", p4["up"]["Rf"], "m")
+    add("p004.rfUwMm", p4["uw"]["Rf"] * 1000.0, "mm")
+    add("p004.rfUwM", p4["uw"]["Rf"], "m")
+    add("p004.omega", 120.0 * RPM, "rad/s")
+    add("p004.pxr", 30000.0 / 8.0 / (2.0 * pi * 30.0), "N/mm")
+    add("p004.pin", mpa(30000.0, 0.040, 0.070, "uw", 0.040, 8), "MPa")
+    add("p004.pout", mpa(30000.0, 0.040, 0.070, "uw", 0.070, 8), "MPa")
+    add("p004.slipSevenPressure", 30000.0 / 7.0 / area, "MPa")
+    add("p004.slipOnePressure", 30000.0 / area, "MPa")
+    for asn, name in (("up", "Up"), ("uw", "Uw")):
+        add("p004.slipTimesEight%s" % name, 8.0 * p4[asn]["M"], "N.m")
+        add("p004.slipOneCollar%s" % name, p4[asn]["M"] / 8.0, "N.m")
+        add("p004.slipRevPerMin%s" % name, p4[asn]["M"] * 120.0, "W")
+    add("p004.slipInnerOne", mpa(30000.0, 0.040, 0.070, "uw", 0.040), "MPa")
+    add("p004.slipOuterOne", mpa(30000.0, 0.040, 0.070, "uw", 0.070), "MPa")
+
+    # Practice problem 2 (F03-P005)
+    p5 = a_bearing(9000.0, 0.045, 0.075, 0.05, 300.0 * RPM)
+    add("p005.area", pi * (75.0 ** 2 - 45.0 ** 2), "mm2")
+    add("p005.pxr", 9000.0 / (2.0 * pi * 30.0), "N/mm")
+    add("p005.rfUpM", p5["up"]["Rf"], "m")
+    add("p005.rfUwM", p5["uw"]["Rf"], "m")
+    add("p005.omega", 300.0 * RPM, "rad/s")
+    add("p005.torqueUpFine", p5["up"]["M"], "N.m")
+    add("p005.difference", p5["up"]["M"] - p5["uw"]["M"], "N.m")
+    add("p005.percentMore", more(0.045, 0.075), "percent")
+    add("p005.slipHoleForgotten", 9000.0 / (pi * 75.0 ** 2), "MPa")
+    add("p005.slipDoubledRadii", 9000.0 / (pi * (150.0 ** 2 - 90.0 ** 2)), "MPa")
+    add("p005.slipOuterRadius", 0.05 * 9000.0 * 0.075, "N.m")
+    add("p005.slipRevPerMinUp", p5["up"]["M"] * 300.0, "W")
+    add("p005.slipRevPerMinUw", p5["uw"]["M"] * 300.0, "W")
+    add("p005.slipLargerTorque", less(p5["up"]["M"], p5["uw"]["M"]), "percent")
+
+    # Practice problem 3 (F03-P006)
+    s45 = math.sin(45.0 * DEG)
+    p6 = a_bearing(8000.0, 0.0, 0.040, 0.10, 120.0 * RPM, 45.0 * DEG)
+    flat = a_bearing(8000.0, 0.0, 0.040, 0.10, 120.0 * RPM)
+    add("p006.sin", s45, "1")
+    add("p006.omega", 120.0 * RPM, "rad/s")
+    add("p006.rfUpMm", p6["up"]["Rf"] * 1000.0, "mm")
+    add("p006.rfUpM", p6["up"]["Rf"], "m")
+    add("p006.rfUwMm", p6["uw"]["Rf"] * 1000.0, "mm")
+    add("p006.rfUwM", p6["uw"]["Rf"], "m")
+    add("p006.slipLoad", 8000.0, "N")
+    add("p006.slipTimesSin", 8000.0 * s45, "N")
+    for asn, name in (("up", "Up"), ("uw", "Uw")):
+        add("p006.slipFlat%s" % name, flat[asn]["M"], "N.m")
+        add("p006.slipTimesSin%s" % name, flat[asn]["M"] * s45, "N.m")
+        add("p006.slipFlatPower%s" % name, flat[asn]["P"], "W")
+
+    # Practice problem 4 (F03-P007)
+    p7 = a_bearing(8000.0, 0.015, 0.025, 0.12, 0.0)
+    add("p007.muW", 0.12 * 8000.0, "N")
+    add("p007.cubes", 25.0 ** 3 - 15.0 ** 3, "mm3")
+    add("p007.squares", 25.0 ** 2 - 15.0 ** 2, "mm2")
+    add("p007.rfUpM", p7["up"]["Rf"], "m")
+    add("p007.rfUwM", p7["uw"]["Rf"], "m")
+    add("p007.percentMore", more(0.015, 0.025), "percent")
+    add("p007.slipLargerTorque", less(p7["up"]["M"], p7["uw"]["M"]), "percent")
+
+    # Assessment
+    add("p101.pxr", 16000.0 / (2.0 * pi * 40.0), "N/mm")
+    add("p101.slipDoubledRadii", 16000.0 / (pi * (160.0 ** 2 - 80.0 ** 2)), "MPa")
+
+    add("p102.pxr", 10000.0 / (2.0 * pi * 50.0), "N/mm")
+    add("p102.perMm", 10000.0 / 50.0, "N")
+    add("p102.uniformPressure", 10000.0 / (pi * 50.0 ** 2), "MPa")
+    add("p102.slipNoTwo", 10000.0 / (pi * 50.0) / 10.0, "MPa")
+    add("p102.slipAreaShare", 10000.0 * (10.0 / 50.0) ** 2, "N")
+    add("p102.slipWholeLoad", 10000.0, "N")
+
+    q3 = a_bearing(18000.0, 0.035, 0.065, 0.06, 360.0 * RPM)
+    add("p103.omega", 360.0 * RPM, "rad/s")
+    add("p103.powerW", q3["uw"]["P"], "W")
+    add("p103.eachLoad", 18000.0 / 3.0, "N")
+    add("p103.eachTorque", a_bearing(6000.0, 0.035, 0.065, 0.06, 0.0)["uw"]["M"], "N.m")
+    add("p103.slipUniformPressure", q3["up"]["M"], "N.m")
+    add("p103.slipDoubledRadii", a_bearing(18000.0, 0.070, 0.130, 0.06, 0.0)["uw"]["M"], "N.m")
+    add("p103.slipRevPerMin", q3["uw"]["M"] * 360.0 / 1000.0, "kW")
+    add("p103.slipPressurePower", q3["up"]["P"] / 1000.0, "kW")
+    add("p103.slipDoubledPower", a_bearing(18000.0, 0.070, 0.130, 0.06, 360.0 * RPM)["uw"]["P"] / 1000.0, "kW")
+    add("p103.slipWholeLoadEach", 3.0 * q3["uw"]["M"], "N.m")
+
+    q4 = a_bearing(10000.0, 0.030, 0.060, 0.07, 180.0 * RPM, 75.0 * DEG)
+    f4 = a_bearing(10000.0, 0.030, 0.060, 0.07, 180.0 * RPM)
+    add("p104.sin", math.sin(75.0 * DEG), "1")
+    add("p104.rfUpM", q4["up"]["Rf"], "m")
+    add("p104.omega", 180.0 * RPM, "rad/s")
+    add("p104.torqueFine", q4["up"]["M"], "N.m")
+    add("p104.slipFlat", f4["up"]["M"], "N.m")
+    add("p104.slipWear", q4["uw"]["M"], "N.m")
+    add("p104.slipTimesSin", f4["up"]["M"] * math.sin(75.0 * DEG), "N.m")
+    add("p104.slipCosine", f4["up"]["M"] / math.cos(75.0 * DEG), "N.m")
+    add("p104.slipFlatWear", f4["uw"]["M"], "N.m")
+    add("p104.slipFlatPower", f4["up"]["P"], "W")
+    add("p104.slipWearPower", q4["uw"]["P"], "W")
+    add("p104.slipRevPerMin", q4["up"]["M"] * 180.0, "W")
+
+    for mm in (12, 32, 44):
+        A = a_bearing(12000.0, mm / 1000.0, 0.080, 0.05, 0.0)
+        add("p105.ri%d.radiusRatio" % mm, mm / 80.0, "1")
+        add("p105.ri%d.percentMore" % mm, more(mm / 1000.0, 0.080), "percent")
+        add("p105.ri%d.slipLargerTorque" % mm, less(A["up"]["M"], A["uw"]["M"]), "percent")
+
+    q6 = a_bearing(5000.0, 0.020, 0.100, 0.1, 0.0)
+    add("p106.rfUwMm", q6["uw"]["Rf"] * 1000.0, "mm")
+    add("p106.rfUwM", q6["uw"]["Rf"], "m")
+    add("p106.pxr", 5000.0 / (2.0 * pi * 80.0), "N/mm")
+    add("p106.pin", mpa(5000.0, 0.020, 0.100, "uw", 0.020), "MPa")
+    add("p106.slipOuter", mpa(5000.0, 0.020, 0.100, "uw", 0.100), "MPa")
+    add("p106.slipUniform", mpa(5000.0, 0.020, 0.100, "up", 0.020), "MPa")
+    add("p106.percentMore", more(0.020, 0.100), "percent")
+    return rows
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(newline="\n", encoding="utf-8")
     P("F03 Pivot and collar bearings: topic-local reference numbers. Ideal pressure assumptions, not measurements.")
@@ -527,5 +742,9 @@ if __name__ == "__main__":
       % (F(flat90["N"]), F(flat90["width"] * 1e3)))
     P("  F03-F29: the preset collar at twice the load")
     bearing("preset collar, 2 W", 24000.0, 0.030, 0.060, 0.05, 240.0)
+
+    head("12. VALUES THE LESSON SCREENS SHOW THAT NO FIXTURE ENTRY HOLDS (runtime wave 2; the lines above are unchanged)")
+    for key, value, unit in lesson_values():
+        P("    %s = %s %s" % (key, F(value), unit))
 
     P("end of output")

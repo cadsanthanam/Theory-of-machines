@@ -19,6 +19,8 @@ It does three things:
 Section 10 of the output adds the intermediate steps and common-slip values of the lesson manuscript and the cases added
 in SSOT revision 0.3 (the number of belts of P002, a limit given with an initial tension, the ratio entry for F07).
 Section 11 adds the values of the audit repair of 24 December 2026.
+Section 12 adds the values that the written lesson, its problems and the lab's text show (runtime wave 2); make_fixtures.py copies
+them into the lesson block of draft/fixtures.json.
 
 Tensions T1 (tight side) and T2 (slack side) are the tensions actually in the belt (plan rule FB3);
 the gripping tension is T - Tc with Tc = m v^2.
@@ -530,6 +532,159 @@ def audit_section(pre):
                                                            F(a_ratio(0.25, 170 * DEG))))
 
 
+def lesson_values():
+    """(key, value, unit) of the numbers that the written lesson, its problems and the lab's text show and that no fixture entry holds
+    in the form shown. Worked from the equations of SSOT 2.4 with the route A closed forms of this script (the short piece with the
+    end tensions of the same forms); nothing is read from the application. A key's first part says which block or problem shows it."""
+    TH, V = 2.89093699125366, 9.42477796076938
+    mu, m, Tmax = 0.30, 0.35, 900.0
+    Tc = m * V * V
+    lim = a_limit(mu, TH, m, V, Tmax)
+    R, T2 = lim["R"], lim["T2"]
+    out = []
+
+    def v(key, value, unit):
+        out.append((key, value, unit))
+
+    tens = lambda psi: Tc + (T2 - Tc) * math.exp(mu * psi)
+    half = 0.5 * DEG
+    Ta, Tb = tens(90 * DEG - half), tens(90 * DEG + half)
+    push = (Ta + Tb - 2 * Tc) * math.sin(half)
+    inward = (Ta + Tb) * math.sin(half)
+    v("c1.slackEndTension", Ta, "N")
+    v("c1.tightEndTension", Tb, "N")
+    v("c1.difference", Tb - Ta, "N")
+    v("c1.rimPush", push, "N")
+    v("c1.frictionLimit", mu * push, "N")
+    v("c1.inwardPull", inward, "N")
+    v("c1.alongPull", (Tb - Ta) * math.cos(half), "N")
+    v("c1.remainder", inward - push, "N")
+    v("c1.flankPush", push / (2 * math.sin(20 * DEG)), "N")
+
+    v("c2.halfWrapRatio", a_ratio(mu, TH / 2), "1")
+    v("c2.doubleWrapRatio", a_ratio(mu, 2 * TH), "1")
+    v("c2.wholeRatio", Tmax / T2, "1")
+    v("c2.pairHolds", (900 - Tc) / (500 - Tc), "1")
+    v("c2.pairImpossible", (900 - Tc) / (300 - Tc), "1")
+    v("c3.drivenRatio", a_ratio(mu, 3.39224831592592), "1")
+
+    half3 = 3000.0 / V / 2
+    v("c4.halfRimPull", half3, "N")
+    v("c4.ratioLessOne", R - 1, "1")
+    v("c4.ratioPlusOne", R + 1, "1")
+    v("c4.grippingTight", Tmax - Tc, "N")
+    v("c4.grippingSlack", T2 - Tc, "N")
+    v("c4.massIgnoredSlack", Tmax / R, "N")
+
+    vb = math.sqrt(Tmax / (3 * m))
+    v("c5.initialAtBest", a_limit(mu, TH, m, vb, Tmax)["T0"], "N")
+    v("c5.tensionAtBest", m * vb * vb, "N")
+    v("c6.leastInitial", a_least(mu_eff(mu, 40.0), TH, m, V, 3000.0)[2], "N")
+
+    for deg in (0, 30, 60, 90, 120, 150):
+        g = tens(deg * DEG) - Tc
+        v("a001.gripping.%d" % deg, g, "N")
+        v("a001.times.%d" % deg, g / (T2 - Tc), "1")
+    v("a001.gripping.end", tens(TH) - Tc, "N")
+    v("a001.times.end", (tens(TH) - Tc) / (T2 - Tc), "1")
+
+    vbelt = a_limit(mu_eff(mu, 40.0), TH, m, V, Tmax)
+    v("p002.powerRatio", vbelt["P"] / lim["P"], "1")
+
+    # F06-P003 and its slips
+    R3, pull3 = a_ratio(0.25, 160 * DEG), 7500.0 / 15.0
+    nT2 = pull3 / (R3 - 1)
+    v("p003.rimPull", pull3, "N")
+    v("p003.ratioLessOne", R3 - 1, "1")
+    v("p003.degreesRatio", math.exp(0.25 * 160), "1")
+    v("p003.degreesMantissa", math.exp(0.25 * 160) / 1e17, "1")
+    v("p003.tensionAsMassTimesSpeed", 0.5 * 15.0, "N")
+    v("p003.slackNoMass", nT2, "N")
+    v("p003.tightNoMass", nT2 + pull3, "N")
+    v("p003.initialNoMass", nT2 + pull3 / 2, "N")
+
+    # F06-P004 and its slips
+    th4 = 150 * DEG
+    wr4 = 0.28 / math.sin(38 * DEG)
+    v("p004.coefficientWholeGroove", wr4, "1")
+    v("p004.ratioWholeGroove", a_ratio(wr4, th4), "1")
+    v("p004.coefficientCosine", 0.28 / math.cos(19 * DEG), "1")
+    v("p004.flatRatio", a_ratio(0.28, th4), "1")
+    v("p004.flatPower", a_power_at(0.28, th4, 0.4, 20.0, 1200.0), "W")
+    v("p004.slackNoMass", 1200.0 / a_ratio(mu_eff(0.28, 38.0), th4), "N")
+    v("p004.speedHalfLimit", math.sqrt(1200 / (2 * 0.4)), "m/s")
+
+    # F06-P005
+    lo5, t15, _ = a_least(mu, TH, m, V, 3000.0)
+    v("p005.rimPull", 3000.0 / V, "N")
+    v("p005.leastSlack", lo5, "N")
+    v("p005.leastTight", t15, "N")
+
+    # F06-P006 and its slips
+    th6, R6 = 170 * DEG, a_ratio(0.35, 170 * DEG)
+    pull6, Tc6 = 2500.0 / 12.0, 0.25 * 144.0
+    vh, vb6 = math.sqrt(800 / (2 * 0.25)), math.sqrt(800 / (3 * 0.25))
+    v("p006.rimPull", pull6, "N")
+    v("p006.halfRimPull", pull6 / 2, "N")
+    v("p006.centrifugal", Tc6, "N")
+    v("p006.ratioLessOne", R6 - 1, "1")
+    v("p006.ratioPlusOne", R6 + 1, "1")
+    v("p006.wholePullTight", 500 + pull6, "N")
+    v("p006.wholePullSlack", 500 - pull6, "N")
+    v("p006.slipPowerNoMass", a_slip_power(0.35, th6, 0.0, 12.0, 500.0)[0], "W")
+    v("p006.speedHalfLimit", vh, "m/s")
+    v("p006.powerHalfLimit", a_power_at(0.35, th6, 0.25, vh, 800.0), "W")
+    v("p006.powerNoMass", a_power_at(0.35, th6, 0.0, vb6, 800.0), "W")
+    v("p006.leastNoMass", pull6 / (R6 - 1) + pull6 / 2, "N")
+    v("p006.mostWholePull", 800.0 - pull6, "N")
+
+    # assessment
+    v("p101.grippingTightA", 600.0 - 20.0, "N")
+    v("p101.grippingSlackA", 300.0 - 20.0, "N")
+    v("p101.grippingTightB", 650.0 - 20.0, "N")
+    v("p101.grippingSlackB", 290.0 - 20.0, "N")
+    v("p101.wholeRatioB", 650.0 / 290.0, "1")
+    v("p102.degreesRatio", math.exp(0.25 * 158), "1")
+    v("p102.degreesMantissa", math.exp(0.25 * 158) / 1e17, "1")
+    v("p103.powerNoRatio", (1000 - 0.4 * 225) * 15.0, "W")
+    v("p104.powerNoMass", a_power_at(0.3, 165 * DEG, 0.0, 12.0, 1500.0), "W")
+    R5 = a_ratio(0.3, 160 * DEG)
+    v("p105.halfRimPull", 3000.0 / 10.0 / 2, "N")
+    v("p105.grippingTight", 450 + 150 - 30.0, "N")
+    v("p105.grippingSlack", 450 - 150 - 30.0, "N")
+    v("p105.ratioLessOne", R5 - 1, "1")
+    v("p105.ratioPlusOne", R5 + 1, "1")
+    v("p105.slipPowerNoMass", a_slip_power(0.3, 160 * DEG, 0.0, 10.0, 450.0)[0], "W")
+    v("p105.slipPowerHalf", a_slip_power(0.3, 160 * DEG, 0.30, 10.0, 450.0)[0] / 2, "W")
+    v("p105.limitingRatio", R5, "1")
+    v("p105.leastNoMass", 300.0 / (R5 - 1) + 150.0, "N")
+    v("p105.mostWholePull", 700.0 - 300.0, "N")
+    v("p106.speedHalfLimit", math.sqrt(1200 / (2 * 0.5)), "m/s")
+    v("p106.powerHalfLimit", a_power_at(0.3, 170 * DEG, 0.5, math.sqrt(1200 / (2 * 0.5)), 1200.0), "W")
+    v("p106.powerNoMass", a_power_at(0.3, 170 * DEG, 0.0, math.sqrt(1200 / (3 * 0.5)), 1200.0), "W")
+    me7 = mu_eff(0.25, 40.0)
+    flat7, vee7 = a_ratio(0.25, 150 * DEG), a_ratio(me7, 150 * DEG)
+    wr7, wc7 = 0.25 / math.sin(40 * DEG), 0.25 / math.cos(20 * DEG)
+    v("p107.times", vee7 / flat7, "1")
+    v("p107.coefficientWholeGroove", wr7, "1")
+    v("p107.coefficientCosine", wc7, "1")
+    v("p107.ratioWholeGroove", a_ratio(wr7, 150 * DEG), "1")
+    v("p107.ratioCosine", a_ratio(wc7, 150 * DEG), "1")
+    v("p107.timesInverted", flat7 / vee7, "1")
+    v("p107.timesCoefficients", me7 / 0.25, "1")
+    w8 = 0.30 / math.sin(36 * DEG)
+    v("p108.coefficientWholeGroove", w8, "1")
+    v("p108.powerWholeGroove", a_power_at(w8, 160 * DEG, 0.25, 18.0, 700.0), "W")
+    v("p108.powerFlat", a_power_at(0.30, 160 * DEG, 0.25, 18.0, 700.0), "W")
+    return out
+
+
+def screens_section():
+    head("12. LESSON SCREENS, runtime wave 2: values that no fixture entry holds (the lines above keep their numbers)")
+    for key, value, unit in lesson_values():
+        P("  %s = %s %s" % (key, F(value), unit))
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -780,5 +935,6 @@ if __name__ == "__main__":
     P("  3 turns = 6 pi = %s rad; pi = %s rad" % (F(6 * PI), F(PI)))
     lesson_section(pre, vbelt)
     audit_section(pre)
+    screens_section()
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

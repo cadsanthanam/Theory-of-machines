@@ -1,0 +1,24 @@
+/* The shared line plot and its value table. Every class starts with plot-, so nothing here reaches another part of the page. */
+.plot{min-width:0}
+.plot-svg{display:block;width:100%;border:1px solid var(--border);border-radius:8px;background:var(--stage);overflow:hidden}
+.plot-svg text{font-size:13px;font-variant-numeric:tabular-nums;fill:var(--text)}
+.plot-svg .plot-title{font-weight:600}
+.plot-grid line{stroke:var(--grid);stroke-width:1}
+.plot-axis line{stroke:var(--muted);stroke-width:1.2}
+.plot-ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
+.plot-cursor-line{stroke:var(--marker);stroke-width:1.5}
+.plot-fill-above{fill:var(--accent);fill-opacity:.28;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.plot-fill-below{fill:var(--marker);fill-opacity:.28;background:color-mix(in srgb,var(--marker) 28%,transparent)}
+.plot-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px}
+.plot-legend li{display:inline-flex;align-items:center;gap:6px}
+/* Said twice over so that a page's own rule for every svg of a figure does not stretch the legend's line samples. */
+.plot .plot-legend svg{display:inline-block;width:30px;height:10px;border:0;border-radius:0;background:none}
+.plot-swatch{display:inline-block;width:18px;height:12px;border:1px solid var(--control-border)}
+.plot-slider{display:block;margin-top:6px;font-size:14px;font-weight:600}
+.plot-slider input{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
+.plot-table-box{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.plot-table-box:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.plot-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.plot-table :is(th,td){padding:4px 8px;text-align:right;border-bottom:1px solid var(--border);font-weight:400}
+.plot-table thead th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}
+@media print{.plot-slider{display:none}.plot-table-box{max-height:none;overflow:visible}}

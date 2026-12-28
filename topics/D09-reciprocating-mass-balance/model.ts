@@ -220,6 +220,15 @@ function cylinderOf(p: Mechanism): OneCylinder {
   };
 }
 
+/**
+ * The two parts A and B of the exact force written as F = P [cos θ + A / B] (SSOT 2.4), with n = l / r: A = n² cos 2θ + sin⁴θ and
+ * B = (n² − sin²θ)^1.5. For a worked solution to show; the force itself is D01's.
+ */
+export function exactFormulaParts(rodToCrankRatio: number, thetaRad: number): { readonly a: number; readonly b: number } {
+  const n2 = rodToCrankRatio * rodToCrankRatio, s2 = Math.sin(thetaRad) ** 2;
+  return { a: n2 * Math.cos(2 * thetaRad) + s2 * s2, b: (n2 - s2) ** 1.5 };
+}
+
 /** The signed cosine amplitudes of the exact force. */
 export interface Harmonics { readonly h1: number; readonly h2: number; readonly h4: number; readonly h6: number; readonly h8: number }
 const ALL_ORDERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;

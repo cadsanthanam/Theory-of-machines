@@ -1,7 +1,7 @@
 {
   "topic": "D07",
   "title": "Rotating mass balance: one plane",
-  "ssotRevision": "0.5",
+  "ssotRevision": "0.6",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "d07-one-plane-balance",
   "modelVersion": "0.1.0",
@@ -3021,5 +3021,568 @@
         "behavingAsIntended": "d07:L561"
       }
     }
-  ]
+  ],
+  "written": {
+    "c1MassRadiusKgM": {
+      "value": 0.03,
+      "unit": "kg m",
+      "source": "d07:L731"
+    },
+    "c1Pull150N": {
+      "value": 473.7410112522892,
+      "unit": "N",
+      "source": "d07:L732"
+    },
+    "c1Pull300N": {
+      "value": 947.4820225045784,
+      "unit": "N",
+      "source": "d07:L733"
+    },
+    "c5Moment981Nm": {
+      "value": 0.16668127204328992,
+      "unit": "N m",
+      "source": "d07:L734"
+    },
+    "p001MassRadiusKgM": {
+      "value": [
+        0.12,
+        0.11200000000000002,
+        0.135,
+        0.072
+      ],
+      "unit": "kg m",
+      "source": "d07:L735"
+    },
+    "p001PartsXKgM": {
+      "value": [
+        0.10392304845413264,
+        -0.019448595898696196,
+        -0.12685850380609764,
+        0.036000000000000004
+      ],
+      "unit": "kg m",
+      "source": "d07:L736"
+    },
+    "p001PartsYKgM": {
+      "value": [
+        0.05999999999999999,
+        0.11029846833736731,
+        -0.046172719348965274,
+        -0.06235382907247958
+      ],
+      "unit": "kg m",
+      "source": "d07:L737"
+    },
+    "p001CalculatorAngleDeg": {
+      "value": -84.09950047941403,
+      "unit": "deg",
+      "source": "d07:L738"
+    },
+    "p001BalancePartXKgM": {
+      "value": 0.006384051250661177,
+      "unit": "kg m",
+      "source": "d07:L739"
+    },
+    "p001BalancePartYKgM": {
+      "value": -0.061771919915922444,
+      "unit": "kg m",
+      "source": "d07:L740"
+    },
+    "p001OppositeHeaviestDeg": {
+      "value": 20.0,
+      "unit": "deg",
+      "source": "d07:L741"
+    },
+    "p002MassRadiusKgM": {
+      "value": [
+        0.12,
+        0.09,
+        0.08000000000000002
+      ],
+      "unit": "kg m",
+      "source": "d07:L742"
+    },
+    "p002PartsXKgM": {
+      "value": [
+        0.11276311449430901,
+        0.023293714059226867,
+        -0.07517540966287269
+      ],
+      "unit": "kg m",
+      "source": "d07:L743"
+    },
+    "p002PartsYKgM": {
+      "value": [
+        0.04104241719908024,
+        0.08693332436601614,
+        0.027361611466053516
+      ],
+      "unit": "kg m",
+      "source": "d07:L744"
+    },
+    "p002ArrowUnits": {
+      "value": [
+        60.0,
+        45.0,
+        40.00000000000001
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L745"
+    },
+    "p002HeadsUnits": {
+      "value": [
+        [
+          56.381557247154504,
+          20.52120859954012
+        ],
+        [
+          68.02841427676793,
+          63.987870782548185
+        ],
+        [
+          30.440709445331592,
+          77.66867651557494
+        ]
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L746"
+    },
+    "p002ClosingUnits": {
+      "value": 83.4209811930795,
+      "unit": "drawing unit",
+      "source": "d07:L747"
+    },
+    "p002CarefulErrorKgM": {
+      "value": 0.005816279705450673,
+      "unit": "kg m",
+      "source": "d07:L748"
+    },
+    "p002CarefulErrorSizePercent": {
+      "value": 2.9771369582702345,
+      "unit": "percent",
+      "source": "d07:L749"
+    },
+    "p002CarefulErrorAngleDeg": {
+      "value": 1.7434112362278953,
+      "unit": "deg",
+      "source": "d07:L750"
+    },
+    "p003UnbalanceGMM": {
+      "value": 2400.0,
+      "unit": "g mm",
+      "source": "d07:L751"
+    },
+    "p003RadiusFor30gM": {
+      "value": 0.08,
+      "unit": "m",
+      "source": "d07:L752"
+    },
+    "p003TurnToRestDeg": {
+      "value": 165.00000000000003,
+      "unit": "deg",
+      "source": "d07:L753"
+    },
+    "p003HeavySideAtRestDeg": {
+      "value": 270.0,
+      "unit": "deg",
+      "source": "d07:L754"
+    },
+    "p004SpeedRatio600": {
+      "value": 0.6666666666666666,
+      "unit": "1",
+      "source": "d07:L755"
+    },
+    "p004SpeedRatio600Squared": {
+      "value": 0.4444444444444444,
+      "unit": "1",
+      "source": "d07:L756"
+    },
+    "p004ForceRatio125": {
+      "value": 2.7777777777777777,
+      "unit": "1",
+      "source": "d07:L757"
+    },
+    "p004SpeedRatio125": {
+      "value": 1.6666666666666667,
+      "unit": "1",
+      "source": "d07:L758"
+    },
+    "p005MassRadiusKgM": {
+      "value": [
+        0.1,
+        0.105,
+        0.1
+      ],
+      "unit": "kg m",
+      "source": "d07:L759"
+    },
+    "p005PartsXKgM": {
+      "value": [
+        0.1,
+        -0.07424621202458748,
+        -0.03420201433256686
+      ],
+      "unit": "kg m",
+      "source": "d07:L760"
+    },
+    "p005PartsYKgM": {
+      "value": [
+        0.0,
+        0.07424621202458749,
+        -0.09396926207859085
+      ],
+      "unit": "kg m",
+      "source": "d07:L761"
+    },
+    "p005CalculatorAngleDeg": {
+      "value": 66.81247749399945,
+      "unit": "deg",
+      "source": "d07:L762"
+    },
+    "p005SlipForceKgMMN": {
+      "value": 190588.347050578,
+      "unit": "N",
+      "source": "d07:L763"
+    },
+    "p006MassRadiusKgM": {
+      "value": [
+        0.084,
+        0.09000000000000001,
+        0.09
+      ],
+      "unit": "kg m",
+      "source": "d07:L764"
+    },
+    "p006PartsXKgM": {
+      "value": [
+        0.04200000000000001,
+        0.08863269777109874,
+        -0.015628335990023726
+      ],
+      "unit": "kg m",
+      "source": "d07:L765"
+    },
+    "p006PartsYKgM": {
+      "value": [
+        -0.07274613391789285,
+        0.015628335990023733,
+        0.08863269777109872
+      ],
+      "unit": "kg m",
+      "source": "d07:L766"
+    },
+    "p006ArrowUnits": {
+      "value": [
+        56.0,
+        60.00000000000001,
+        60.0
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L767"
+    },
+    "p006HeadsUnits": {
+      "value": [
+        [
+          28.000000000000007,
+          -48.49742261192856
+        ],
+        [
+          87.0884651807325,
+          -38.07853195191274
+        ],
+        [
+          76.66957452071668,
+          21.00993322881974
+        ]
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L768"
+    },
+    "p006ClosingUnits": {
+      "value": 79.49616941379749,
+      "unit": "drawing unit",
+      "source": "d07:L769"
+    },
+    "p007MassRadiusKgM": {
+      "value": [
+        0.36,
+        0.3
+      ],
+      "unit": "kg m",
+      "source": "d07:L770"
+    },
+    "p007PartsXKgM": {
+      "value": [
+        0.27577599952283205,
+        -0.2819077862357725
+      ],
+      "unit": "kg m",
+      "source": "d07:L771"
+    },
+    "p007PartsYKgM": {
+      "value": [
+        0.23140353948715411,
+        0.10260604299770067
+      ],
+      "unit": "kg m",
+      "source": "d07:L772"
+    },
+    "p007SlipRadiusM": {
+      "value": 0.8351646544245034,
+      "unit": "m",
+      "source": "d07:L773"
+    },
+    "p008SlipForceProportionalN": {
+      "value": 100.66996489111145,
+      "unit": "N",
+      "source": "d07:L774"
+    },
+    "p008SlipLightSideDeg": {
+      "value": 310.0,
+      "unit": "deg",
+      "source": "d07:L775"
+    },
+    "p008ForceRatio": {
+      "value": 1.44,
+      "unit": "1",
+      "source": "d07:L776"
+    },
+    "p101MassRadiusKgM": {
+      "value": [
+        0.066,
+        0.06300000000000001,
+        0.06
+      ],
+      "unit": "kg m",
+      "source": "d07:L777"
+    },
+    "p101PartsXKgM": {
+      "value": [
+        0.0598163139444189,
+        -0.05455960043841965,
+        0.02052120859954014
+      ],
+      "unit": "kg m",
+      "source": "d07:L778"
+    },
+    "p101PartsYKgM": {
+      "value": [
+        0.027892805274886166,
+        0.0315,
+        -0.0563815572471545
+      ],
+      "unit": "kg m",
+      "source": "d07:L779"
+    },
+    "p101SlipSumKgM": {
+      "value": 0.189,
+      "unit": "kg m",
+      "source": "d07:L780"
+    },
+    "p101SlipMassesAloneKg": {
+      "value": 0.5074910957711664,
+      "unit": "kg",
+      "source": "d07:L781"
+    },
+    "p101SlipMassesAloneDeg": {
+      "value": 327.43192123883233,
+      "unit": "deg",
+      "source": "d07:L782"
+    },
+    "p101SlipQuadrantDeg": {
+      "value": 186.66280977594394,
+      "unit": "deg",
+      "source": "d07:L783"
+    },
+    "p102MassRadiusKgM": {
+      "value": [
+        0.08,
+        0.072,
+        0.07
+      ],
+      "unit": "kg m",
+      "source": "d07:L784"
+    },
+    "p102PartsXKgM": {
+      "value": [
+        0.061283555449518246,
+        -0.04628070789743083,
+        -0.05734064310022943
+      ],
+      "unit": "kg m",
+      "source": "d07:L785"
+    },
+    "p102PartsYKgM": {
+      "value": [
+        0.05142300877492314,
+        0.05515519990456641,
+        -0.040150350544573235
+      ],
+      "unit": "kg m",
+      "source": "d07:L786"
+    },
+    "p102ArrowUnits": {
+      "value": [
+        80.0,
+        72.0,
+        70.0
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L787"
+    },
+    "p102HeadsUnits": {
+      "value": [
+        [
+          61.283555449518246,
+          51.42300877492314
+        ],
+        [
+          15.002847552087417,
+          106.57820867948955
+        ],
+        [
+          -42.33779554814201,
+          66.4278581349163
+        ]
+      ],
+      "unit": "drawing unit",
+      "source": "d07:L788"
+    },
+    "p102ClosingUnits": {
+      "value": 78.77276984002047,
+      "unit": "drawing unit",
+      "source": "d07:L789"
+    },
+    "p102Slip145ShiftKgM": {
+      "value": 0.08030070108914647,
+      "unit": "kg m",
+      "source": "d07:L790"
+    },
+    "p103MassRadiusKgM": {
+      "value": [
+        0.22499999999999998,
+        0.198
+      ],
+      "unit": "kg m",
+      "source": "d07:L791"
+    },
+    "p103PartsXKgM": {
+      "value": [
+        0.07695453224827548,
+        -0.18605913891560988
+      ],
+      "unit": "kg m",
+      "source": "d07:L792"
+    },
+    "p103PartsYKgM": {
+      "value": [
+        0.21143083967682935,
+        -0.06771998837848239
+      ],
+      "unit": "kg m",
+      "source": "d07:L793"
+    },
+    "p103SlipOppositeHeaviestDeg": {
+      "value": 250.0,
+      "unit": "deg",
+      "source": "d07:L794"
+    },
+    "p103SlipTimesRadiusKg": {
+      "value": 0.02526083589170824,
+      "unit": "kg",
+      "source": "d07:L795"
+    },
+    "p104OptionMassRadiusKgM": {
+      "value": [
+        0.08489999999999999,
+        0.08489999999999999,
+        0.105,
+        0.08489999999999999,
+        0.08489999999999999
+      ],
+      "unit": "kg m",
+      "source": "d07:L796"
+    },
+    "p105SlipProportional2250N": {
+      "value": 144.0,
+      "unit": "N",
+      "source": "d07:L797"
+    },
+    "p105SlipProportional750N": {
+      "value": 48.0,
+      "unit": "N",
+      "source": "d07:L798"
+    },
+    "p106OmegaSquared": {
+      "value": 11111.111111111111,
+      "unit": "(rad/s)^2",
+      "source": "d07:L799"
+    },
+    "p106SlipNoSquareRootRevPerMin": {
+      "value": 106103.2953945969,
+      "unit": "rev/min",
+      "source": "d07:L800"
+    },
+    "p106SlipKgMMRevPerMin": {
+      "value": 31.83098861837907,
+      "unit": "rev/min",
+      "source": "d07:L801"
+    },
+    "p107MassRadiusKgM": {
+      "value": [
+        0.03,
+        0.03,
+        0.03,
+        0.020000000000000004
+      ],
+      "unit": "kg m",
+      "source": "d07:L802"
+    },
+    "p107TurnDeg": {
+      "value": 90.0,
+      "unit": "deg",
+      "source": "d07:L803"
+    },
+    "p108SlipKgMMNm": {
+      "value": 117.6798,
+      "unit": "N m",
+      "source": "d07:L804"
+    },
+    "p108SlipNoGNm": {
+      "value": 0.012,
+      "unit": "N m",
+      "source": "d07:L805"
+    },
+    "p108Moment981Nm": {
+      "value": 0.11772,
+      "unit": "N m",
+      "source": "d07:L806"
+    },
+    "p007UnbalanceXKgM": {
+      "value": -0.006131786712940457,
+      "unit": "kg m",
+      "source": "d07:L807"
+    },
+    "p007UnbalanceYKgM": {
+      "value": 0.3340095824848548,
+      "unit": "kg m",
+      "source": "d07:L808"
+    },
+    "p104MassRadiusOfDiscKgM": {
+      "value": [
+        0.06,
+        0.06
+      ],
+      "unit": "kg m",
+      "source": "d07:L809"
+    },
+    "p105SpeedRatios": {
+      "value": [
+        1.5,
+        0.5
+      ],
+      "unit": "1",
+      "source": "d07:L810"
+    }
+  }
 }

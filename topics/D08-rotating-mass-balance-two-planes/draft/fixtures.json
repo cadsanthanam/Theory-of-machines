@@ -1,7 +1,7 @@
 {
   "topic": "D08",
   "title": "Rotating mass balance: two planes",
-  "ssotRevision": "0.5",
+  "ssotRevision": "0.6",
   "status": "draft; T0 BLOCKED; not reviewed",
   "modelId": "d08-two-plane-balance",
   "modelVersion": "0.1.0",
@@ -4321,5 +4321,1429 @@
         "phi2.coupleVectorY": "d08:L884"
       }
     }
-  ]
+  ],
+  "written": {
+    "p005SlipCouple500MassL": {
+      "value": 0.8172299263524463,
+      "unit": "kg",
+      "source": "d08x:L173"
+    },
+    "p005SlipCouple500MassM": {
+      "value": 0.5408397093223011,
+      "unit": "kg",
+      "source": "d08x:L174"
+    },
+    "p005SlipNoMMassL": {
+      "value": 0.4380442733852076,
+      "unit": "kg",
+      "source": "d08x:L175"
+    },
+    "p005SlipNoMAngleDeg": {
+      "value": 284.0689017934012,
+      "unit": "deg",
+      "source": "d08x:L176"
+    },
+    "p007SlipZAsArmMassL": {
+      "value": 0.5169856445579801,
+      "unit": "kg",
+      "source": "d08x:L177"
+    },
+    "p007SlipAlongClosingDeg": {
+      "value": 43.904443136350096,
+      "unit": "deg",
+      "source": "d08x:L178"
+    },
+    "p102SlipCouple": {
+      "value": 0.061864771881903834,
+      "unit": "kg m^2",
+      "source": "d08x:L179"
+    },
+    "p102SlipCoupleAngleDeg": {
+      "value": 100.8933946491309,
+      "unit": "deg",
+      "source": "d08x:L180"
+    },
+    "p103SlipNoMMassL": {
+      "value": 0.11185365790070459,
+      "unit": "kg",
+      "source": "d08x:L181"
+    },
+    "p103SlipOutwardAngleLDeg": {
+      "value": 35.53162438942638,
+      "unit": "deg",
+      "source": "d08x:L182"
+    },
+    "p103SlipFromZeroMassM": {
+      "value": 0.674064070674783,
+      "unit": "kg",
+      "source": "d08x:L183"
+    },
+    "p103SlipOutwardAngleMDeg": {
+      "value": 207.1502191614818,
+      "unit": "deg",
+      "source": "d08x:L184"
+    },
+    "p104SlipAllPositiveMassL": {
+      "value": 0.6096028013634905,
+      "unit": "kg",
+      "source": "d08x:L185"
+    },
+    "p104SlipAllPositiveAngleLDeg": {
+      "value": 188.4010125538371,
+      "unit": "deg",
+      "source": "d08x:L186"
+    },
+    "p105SlipEqualShareN": {
+      "value": 1427.413369843795,
+      "unit": "N",
+      "source": "d08x:L187"
+    },
+    "p106SlipRevPerMinN": {
+      "value": 86400.0,
+      "unit": "N",
+      "source": "d08x:L188"
+    },
+    "p106SlipBearingSpanN": {
+      "value": 1421.2230337568674,
+      "unit": "N",
+      "source": "d08x:L189"
+    },
+    "p001MassRadius": {
+      "value": [
+        0.24,
+        0.15000000000000002,
+        0.14400000000000002,
+        0.14
+      ],
+      "unit": "kg m",
+      "source": "d08x:L190"
+    },
+    "p001Arm": {
+      "value": [
+        0.15,
+        0.3,
+        0.45,
+        0.6
+      ],
+      "unit": "m",
+      "source": "d08x:L191"
+    },
+    "p001MassRadiusArm": {
+      "value": [
+        0.036,
+        0.045000000000000005,
+        0.06480000000000001,
+        0.084
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L192"
+    },
+    "p001Couple": {
+      "value": 0.052759767423884066,
+      "unit": "kg m^2",
+      "source": "d08x:L193"
+    },
+    "p002MassRadius": {
+      "value": [
+        0.12,
+        0.15000000000000002,
+        0.108
+      ],
+      "unit": "kg m",
+      "source": "d08x:L194"
+    },
+    "p002Arm": {
+      "value": [
+        0.15,
+        0.3,
+        0.45
+      ],
+      "unit": "m",
+      "source": "d08x:L195"
+    },
+    "p002MassRadiusArm": {
+      "value": [
+        0.018,
+        0.045000000000000005,
+        0.0486
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L196"
+    },
+    "p002Couple": {
+      "value": 0.03578187657440504,
+      "unit": "kg m^2",
+      "source": "d08x:L197"
+    },
+    "p003MassRadius": {
+      "value": [
+        0.1,
+        0.18
+      ],
+      "unit": "kg m",
+      "source": "d08x:L198"
+    },
+    "p003Arm": {
+      "value": [
+        -0.1,
+        0.25
+      ],
+      "unit": "m",
+      "source": "d08x:L199"
+    },
+    "p003MassRadiusArm": {
+      "value": [
+        -0.010000000000000002,
+        0.045
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L200"
+    },
+    "p003Couple": {
+      "value": 0.05389269768165252,
+      "unit": "kg m^2",
+      "source": "d08x:L201"
+    },
+    "p003mMassRadius": {
+      "value": [
+        0.1,
+        0.18
+      ],
+      "unit": "kg m",
+      "source": "d08x:L202"
+    },
+    "p003mArm": {
+      "value": [
+        -0.6,
+        -0.25
+      ],
+      "unit": "m",
+      "source": "d08x:L203"
+    },
+    "p003mMassRadiusArm": {
+      "value": [
+        -0.06,
+        -0.045
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L204"
+    },
+    "p003mCouple": {
+      "value": 0.0307971235599046,
+      "unit": "kg m^2",
+      "source": "d08x:L205"
+    },
+    "p004MassRadius": {
+      "value": [
+        0.075,
+        0.075
+      ],
+      "unit": "kg m",
+      "source": "d08x:L206"
+    },
+    "p004Arm": {
+      "value": [
+        0.1,
+        0.4
+      ],
+      "unit": "m",
+      "source": "d08x:L207"
+    },
+    "p004MassRadiusArm": {
+      "value": [
+        0.0075,
+        0.03
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L208"
+    },
+    "p004Couple": {
+      "value": 0.022499999999999996,
+      "unit": "kg m^2",
+      "source": "d08x:L209"
+    },
+    "p005MassRadius": {
+      "value": [
+        0.135,
+        0.132,
+        0.091
+      ],
+      "unit": "kg m",
+      "source": "d08x:L210"
+    },
+    "p005Arm": {
+      "value": [
+        0.1,
+        0.35,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L211"
+    },
+    "p005MassRadiusArm": {
+      "value": [
+        0.013500000000000002,
+        0.0462,
+        0.0455
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L212"
+    },
+    "p005Couple": {
+      "value": 0.03245038255933806,
+      "unit": "kg m^2",
+      "source": "d08x:L213"
+    },
+    "p006MassRadius": {
+      "value": [
+        0.12,
+        0.11000000000000001,
+        0.108
+      ],
+      "unit": "kg m",
+      "source": "d08x:L214"
+    },
+    "p006Arm": {
+      "value": [
+        0.1,
+        0.35,
+        0.55
+      ],
+      "unit": "m",
+      "source": "d08x:L215"
+    },
+    "p006MassRadiusArm": {
+      "value": [
+        0.012,
+        0.0385,
+        0.0594
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L216"
+    },
+    "p006Couple": {
+      "value": 0.041144987544049653,
+      "unit": "kg m^2",
+      "source": "d08x:L217"
+    },
+    "p007MassRadius": {
+      "value": [
+        0.12,
+        0.12,
+        0.072
+      ],
+      "unit": "kg m",
+      "source": "d08x:L218"
+    },
+    "p007Arm": {
+      "value": [
+        -0.4,
+        -0.15000000000000002,
+        0.1499999999999999
+      ],
+      "unit": "m",
+      "source": "d08x:L219"
+    },
+    "p007MassRadiusArm": {
+      "value": [
+        -0.048,
+        -0.018000000000000002,
+        0.010799999999999994
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L220"
+    },
+    "p007Couple": {
+      "value": 0.061553153463262,
+      "unit": "kg m^2",
+      "source": "d08x:L221"
+    },
+    "p008MassRadius": {
+      "value": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "unit": "kg m",
+      "source": "d08x:L222"
+    },
+    "p008Arm": {
+      "value": [
+        0.1,
+        0.3,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L223"
+    },
+    "p008MassRadiusArm": {
+      "value": [
+        0.005000000000000001,
+        0.015,
+        0.025
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L224"
+    },
+    "p008Couple": {
+      "value": 0.017320508075688777,
+      "unit": "kg m^2",
+      "source": "d08x:L225"
+    },
+    "p101pMassRadius": {
+      "value": [
+        0.06,
+        0.06
+      ],
+      "unit": "kg m",
+      "source": "d08x:L226"
+    },
+    "p101pArm": {
+      "value": [
+        0.2,
+        0.2
+      ],
+      "unit": "m",
+      "source": "d08x:L227"
+    },
+    "p101pMassRadiusArm": {
+      "value": [
+        0.012,
+        0.012
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L228"
+    },
+    "p101pCouple": {
+      "value": 3.878959614448864e-18,
+      "unit": "kg m^2",
+      "source": "d08x:L229"
+    },
+    "p101qMassRadius": {
+      "value": [
+        0.06,
+        0.06
+      ],
+      "unit": "kg m",
+      "source": "d08x:L230"
+    },
+    "p101qArm": {
+      "value": [
+        0.1,
+        0.4
+      ],
+      "unit": "m",
+      "source": "d08x:L231"
+    },
+    "p101qMassRadiusArm": {
+      "value": [
+        0.006,
+        0.024
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L232"
+    },
+    "p101qCouple": {
+      "value": 0.018000000000000002,
+      "unit": "kg m^2",
+      "source": "d08x:L233"
+    },
+    "p101rMassRadius": {
+      "value": [
+        0.05,
+        0.07
+      ],
+      "unit": "kg m",
+      "source": "d08x:L234"
+    },
+    "p101rArm": {
+      "value": [
+        0.3,
+        0.3
+      ],
+      "unit": "m",
+      "source": "d08x:L235"
+    },
+    "p101rMassRadiusArm": {
+      "value": [
+        0.015,
+        0.021
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L236"
+    },
+    "p101rCouple": {
+      "value": 0.006000000000000002,
+      "unit": "kg m^2",
+      "source": "d08x:L237"
+    },
+    "p102MassRadius": {
+      "value": [
+        0.09000000000000001,
+        0.09,
+        0.09
+      ],
+      "unit": "kg m",
+      "source": "d08x:L238"
+    },
+    "p102Arm": {
+      "value": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L239"
+    },
+    "p102MassRadiusArm": {
+      "value": [
+        0.009000000000000001,
+        0.0225,
+        0.045
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L240"
+    },
+    "p102Couple": {
+      "value": 0.03150000000000001,
+      "unit": "kg m^2",
+      "source": "d08x:L241"
+    },
+    "p103MassRadius": {
+      "value": [
+        0.126,
+        0.117,
+        0.12100000000000001
+      ],
+      "unit": "kg m",
+      "source": "d08x:L242"
+    },
+    "p103Arm": {
+      "value": [
+        0.06999999999999999,
+        0.33,
+        0.47000000000000003
+      ],
+      "unit": "m",
+      "source": "d08x:L243"
+    },
+    "p103MassRadiusArm": {
+      "value": [
+        0.00882,
+        0.038610000000000005,
+        0.05687000000000001
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L244"
+    },
+    "p103Couple": {
+      "value": 0.048118221252619435,
+      "unit": "kg m^2",
+      "source": "d08x:L245"
+    },
+    "p104MassRadius": {
+      "value": [
+        0.096,
+        0.12
+      ],
+      "unit": "kg m",
+      "source": "d08x:L246"
+    },
+    "p104Arm": {
+      "value": [
+        0.09999999999999998,
+        -0.35
+      ],
+      "unit": "m",
+      "source": "d08x:L247"
+    },
+    "p104MassRadiusArm": {
+      "value": [
+        0.009599999999999997,
+        -0.041999999999999996
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L248"
+    },
+    "p104Couple": {
+      "value": 0.04872888187154744,
+      "unit": "kg m^2",
+      "source": "d08x:L249"
+    },
+    "p105MassRadius": {
+      "value": [
+        0.09,
+        0.09000000000000001
+      ],
+      "unit": "kg m",
+      "source": "d08x:L250"
+    },
+    "p105Arm": {
+      "value": [
+        0.15,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L251"
+    },
+    "p105MassRadiusArm": {
+      "value": [
+        0.0135,
+        0.045000000000000005
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L252"
+    },
+    "p105Couple": {
+      "value": 0.04467960904187368,
+      "unit": "kg m^2",
+      "source": "d08x:L253"
+    },
+    "p106MassRadius": {
+      "value": [
+        0.04,
+        0.04
+      ],
+      "unit": "kg m",
+      "source": "d08x:L254"
+    },
+    "p106Arm": {
+      "value": [
+        0.0,
+        0.4
+      ],
+      "unit": "m",
+      "source": "d08x:L255"
+    },
+    "p106MassRadiusArm": {
+      "value": [
+        0.0,
+        0.016
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L256"
+    },
+    "p106Couple": {
+      "value": 0.016,
+      "unit": "kg m^2",
+      "source": "d08x:L257"
+    },
+    "p107MassRadius": {
+      "value": [
+        0.1,
+        0.1
+      ],
+      "unit": "kg m",
+      "source": "d08x:L258"
+    },
+    "p107Arm": {
+      "value": [
+        0.1,
+        0.4
+      ],
+      "unit": "m",
+      "source": "d08x:L259"
+    },
+    "p107MassRadiusArm": {
+      "value": [
+        0.010000000000000002,
+        0.04000000000000001
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L260"
+    },
+    "p107Couple": {
+      "value": 0.04123105625617662,
+      "unit": "kg m^2",
+      "source": "d08x:L261"
+    },
+    "p108MassRadius": {
+      "value": [
+        0.05,
+        0.05
+      ],
+      "unit": "kg m",
+      "source": "d08x:L262"
+    },
+    "p108Arm": {
+      "value": [
+        -0.04999999999999999,
+        0.15000000000000002
+      ],
+      "unit": "m",
+      "source": "d08x:L263"
+    },
+    "p108MassRadiusArm": {
+      "value": [
+        -0.0024999999999999996,
+        0.0075000000000000015
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L264"
+    },
+    "p108Couple": {
+      "value": 0.010000000000000002,
+      "unit": "kg m^2",
+      "source": "d08x:L265"
+    },
+    "c1MassRadius": {
+      "value": [
+        0.1,
+        0.1
+      ],
+      "unit": "kg m",
+      "source": "d08x:L266"
+    },
+    "c1Arm": {
+      "value": [
+        0.1,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L267"
+    },
+    "c1MassRadiusArm": {
+      "value": [
+        0.010000000000000002,
+        0.05
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L268"
+    },
+    "c1Couple": {
+      "value": 0.04,
+      "unit": "kg m^2",
+      "source": "d08x:L269"
+    },
+    "c2MassRadius": {
+      "value": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "unit": "kg m",
+      "source": "d08x:L270"
+    },
+    "c2Arm": {
+      "value": [
+        0.1,
+        0.30000000000000004,
+        0.5
+      ],
+      "unit": "m",
+      "source": "d08x:L271"
+    },
+    "c2MassRadiusArm": {
+      "value": [
+        0.012,
+        0.036000000000000004,
+        0.06
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L272"
+    },
+    "c2Couple": {
+      "value": 0.03658754596533069,
+      "unit": "kg m^2",
+      "source": "d08x:L273"
+    },
+    "c5MassRadius": {
+      "value": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "unit": "kg m",
+      "source": "d08x:L274"
+    },
+    "c5Arm": {
+      "value": [
+        -0.49999999999999994,
+        -0.29999999999999993,
+        -0.09999999999999998
+      ],
+      "unit": "m",
+      "source": "d08x:L275"
+    },
+    "c5MassRadiusArm": {
+      "value": [
+        -0.05999999999999999,
+        -0.03599999999999999,
+        -0.011999999999999997
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L276"
+    },
+    "c5Couple": {
+      "value": 0.042803300092888484,
+      "unit": "kg m^2",
+      "source": "d08x:L277"
+    },
+    "p002CoupleArrowUnits": {
+      "value": [
+        18.0,
+        45.00000000000001,
+        48.599999999999994
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L278"
+    },
+    "p002CoupleHeads": {
+      "value": [
+        15.588457268119896,
+        8.999999999999998,
+        -23.38268590217985,
+        31.5,
+        -31.821987336792667,
+        -16.361656796393305
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L279"
+    },
+    "p002CoupleClosingUnits": {
+      "value": 35.78187657440504,
+      "unit": "drawing unit",
+      "source": "d08x:L280"
+    },
+    "p002ForceArrowUnits": {
+      "value": [
+        60.0,
+        75.00000000000001,
+        54.0,
+        29.818230478670866
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L281"
+    },
+    "p002ForceHeads": {
+      "value": [
+        51.96152422706632,
+        29.999999999999996,
+        -12.990381056766594,
+        67.5,
+        -22.367382650780833,
+        14.32038133734077,
+        4.1509401298797215,
+        27.95509533433519
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L282"
+    },
+    "p002ForceClosingUnits": {
+      "value": 28.261593357657937,
+      "unit": "drawing unit",
+      "source": "d08x:L283"
+    },
+    "p006CoupleArrowUnits": {
+      "value": [
+        12.0,
+        38.5,
+        59.4
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L284"
+    },
+    "p006CoupleHeads": {
+      "value": [
+        4.104241719908026,
+        11.2763114494309,
+        -33.810856771061985,
+        4.590856609254076,
+        4.370727244318445,
+        -40.91218331201323
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L285"
+    },
+    "p006CoupleClosingUnits": {
+      "value": 41.144987544049656,
+      "unit": "drawing unit",
+      "source": "d08x:L286"
+    },
+    "p006ForceArrowUnits": {
+      "value": [
+        60.0,
+        55.00000000000001,
+        54.0,
+        29.389276817178324
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L287"
+    },
+    "p006ForceHeads": {
+      "value": [
+        20.52120859954013,
+        56.3815572471545,
+        -33.64321781613132,
+        46.83090747547332,
+        1.0673131069418034,
+        5.464507547048498,
+        -2.054634924714228,
+        34.68749562705795
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L288"
+    },
+    "p006ForceClosingUnits": {
+      "value": 34.74829316025493,
+      "unit": "drawing unit",
+      "source": "d08x:L289"
+    },
+    "p102CoupleArrowUnits": {
+      "value": [
+        18.0,
+        45.0,
+        90.0
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L290"
+    },
+    "p102CoupleHeads": {
+      "value": [
+        15.588457268119896,
+        8.999999999999998,
+        -23.382685902179844,
+        31.499999999999993,
+        -23.382685902179862,
+        -58.50000000000001
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L291"
+    },
+    "p102CoupleClosingUnits": {
+      "value": 63.000000000000014,
+      "unit": "drawing unit",
+      "source": "d08x:L292"
+    },
+    "p102ForceArrowUnits": {
+      "value": [
+        60.00000000000001,
+        60.0,
+        60.0
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L293"
+    },
+    "p102ForceHeads": {
+      "value": [
+        51.96152422706633,
+        30.0,
+        7.105427357601002e-15,
+        60.0,
+        -3.916393834725176e-15,
+        0.0
+      ],
+      "unit": "drawing unit",
+      "source": "d08x:L294"
+    },
+    "p102ForceClosingUnits": {
+      "value": 35.0,
+      "unit": "drawing unit",
+      "source": "d08x:L295"
+    },
+    "p105ShareB": {
+      "value": [
+        0.25,
+        0.8333333333333334
+      ],
+      "unit": "1",
+      "source": "d08x:L296"
+    },
+    "p105Carried": {
+      "value": [
+        0.06655533367224947,
+        0.07446601506978948
+      ],
+      "unit": "kg m",
+      "source": "d08x:L297"
+    },
+    "c1PullN": {
+      "value": 888.2643960980421,
+      "unit": "N",
+      "source": "d08x:L298"
+    },
+    "c7Gap300": {
+      "value": [
+        1.0927544080056468,
+        1.0092842916804716
+      ],
+      "unit": "kg",
+      "source": "d08x:L299"
+    },
+    "p001MassRadiusX": {
+      "value": [
+        0.24,
+        9.18485099360515e-18,
+        -0.13531573739317082,
+        0.07000000000000002
+      ],
+      "unit": "kg m",
+      "source": "d08x:L300"
+    },
+    "p001MassRadiusY": {
+      "value": [
+        0.0,
+        0.15000000000000002,
+        -0.04925090063889629,
+        -0.12124355652982141
+      ],
+      "unit": "kg m",
+      "source": "d08x:L301"
+    },
+    "p001MassRadiusSum": {
+      "value": [
+        0.17468426260682918,
+        -0.020494457168717672
+      ],
+      "unit": "kg m",
+      "source": "d08x:L302"
+    },
+    "p001MassRadiusArmX": {
+      "value": [
+        0.036,
+        2.755455298081545e-18,
+        -0.060892081826926875,
+        0.04200000000000001
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L303"
+    },
+    "p001MassRadiusArmY": {
+      "value": [
+        0.0,
+        0.045000000000000005,
+        -0.022162905287503334,
+        -0.07274613391789285
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L304"
+    },
+    "p001MassRadiusArmSum": {
+      "value": [
+        0.017107918173073132,
+        -0.049909039205396175
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L305"
+    },
+    "p003MassRadiusX": {
+      "value": [
+        0.1,
+        -0.15588457268119896
+      ],
+      "unit": "kg m",
+      "source": "d08x:L306"
+    },
+    "p003MassRadiusY": {
+      "value": [
+        0.0,
+        0.08999999999999998
+      ],
+      "unit": "kg m",
+      "source": "d08x:L307"
+    },
+    "p003MassRadiusSum": {
+      "value": [
+        -0.05588457268119895,
+        0.08999999999999998
+      ],
+      "unit": "kg m",
+      "source": "d08x:L308"
+    },
+    "p003MassRadiusArmX": {
+      "value": [
+        -0.010000000000000002,
+        -0.03897114317029974
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L309"
+    },
+    "p003MassRadiusArmY": {
+      "value": [
+        0.0,
+        0.022499999999999996
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L310"
+    },
+    "p003MassRadiusArmSum": {
+      "value": [
+        -0.04897114317029974,
+        0.022499999999999996
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L311"
+    },
+    "p003mMassRadiusX": {
+      "value": [
+        0.1,
+        -0.15588457268119896
+      ],
+      "unit": "kg m",
+      "source": "d08x:L312"
+    },
+    "p003mMassRadiusY": {
+      "value": [
+        0.0,
+        0.08999999999999998
+      ],
+      "unit": "kg m",
+      "source": "d08x:L313"
+    },
+    "p003mMassRadiusSum": {
+      "value": [
+        -0.05588457268119895,
+        0.08999999999999998
+      ],
+      "unit": "kg m",
+      "source": "d08x:L314"
+    },
+    "p003mMassRadiusArmX": {
+      "value": [
+        -0.06,
+        0.03897114317029974
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L315"
+    },
+    "p003mMassRadiusArmY": {
+      "value": [
+        0.0,
+        -0.022499999999999996
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L316"
+    },
+    "p003mMassRadiusArmSum": {
+      "value": [
+        -0.02102885682970026,
+        -0.022499999999999996
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L317"
+    },
+    "p005MassRadiusX": {
+      "value": [
+        0.09545941546018392,
+        -0.1240394259437399,
+        0.015801984167690627
+      ],
+      "unit": "kg m",
+      "source": "d08x:L318"
+    },
+    "p005MassRadiusY": {
+      "value": [
+        0.09545941546018392,
+        0.045146658918988294,
+        -0.08961750552411094
+      ],
+      "unit": "kg m",
+      "source": "d08x:L319"
+    },
+    "p005MassRadiusSum": {
+      "value": [
+        -0.012778026315865349,
+        0.050988568855061284
+      ],
+      "unit": "kg m",
+      "source": "d08x:L320"
+    },
+    "p005MassRadiusArmX": {
+      "value": [
+        0.009545941546018394,
+        -0.043413799080308964,
+        0.007900992083845313
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L321"
+    },
+    "p005MassRadiusArmY": {
+      "value": [
+        0.009545941546018394,
+        0.0158013306216459,
+        -0.04480875276205547
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L322"
+    },
+    "p005MassRadiusArmSum": {
+      "value": [
+        -0.025966865450445256,
+        -0.01946148059439117
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L323"
+    },
+    "p007MassRadiusX": {
+      "value": [
+        0.11276311449430901,
+        -0.04104241719908024,
+        -0.03600000000000003
+      ],
+      "unit": "kg m",
+      "source": "d08x:L324"
+    },
+    "p007MassRadiusY": {
+      "value": [
+        0.04104241719908024,
+        0.11276311449430901,
+        -0.062353829072479564
+      ],
+      "unit": "kg m",
+      "source": "d08x:L325"
+    },
+    "p007MassRadiusSum": {
+      "value": [
+        0.035720697295228726,
+        0.0914517026209097
+      ],
+      "unit": "kg m",
+      "source": "d08x:L326"
+    },
+    "p007MassRadiusArmX": {
+      "value": [
+        -0.045105245797723605,
+        0.006156362579862037,
+        -0.005400000000000002
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L327"
+    },
+    "p007MassRadiusArmY": {
+      "value": [
+        -0.016416966879632098,
+        -0.016914467174146353,
+        -0.00935307436087193
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L328"
+    },
+    "p007MassRadiusArmSum": {
+      "value": [
+        -0.04434888321786157,
+        -0.04268450841465038
+      ],
+      "unit": "kg m^2",
+      "source": "d08x:L329"
+    },
+    "p002CarefulErrors": {
+      "value": [
+        4.1051089054933465,
+        12.137450497236896
+      ],
+      "unit": "kg mm",
+      "source": "d08x:L330"
+    },
+    "p004TurnsPerSecond": {
+      "value": 25.0,
+      "unit": "1/s",
+      "source": "d08x:L331"
+    },
+    "c5TurnedDeg": {
+      "value": [
+        180.0,
+        300.0,
+        70.0
+      ],
+      "unit": "deg",
+      "source": "d08x:L332"
+    },
+    "c5CoupleThreeFigures": {
+      "value": 42800.0,
+      "unit": "kg mm^2",
+      "source": "d08x:L333"
+    },
+    "c5ClosingDeg": {
+      "value": 27.705789798834417,
+      "unit": "deg",
+      "source": "d08x:L334"
+    },
+    "p001MinusU": {
+      "value": [
+        -0.1746842626068292,
+        0.02049445716871768
+      ],
+      "unit": "kg m",
+      "source": "d08x:L335"
+    },
+    "p001MinusM": {
+      "value": [
+        0.022810557564097514,
+        -0.0665453856071949
+      ],
+      "unit": "kg m",
+      "source": "d08x:L336"
+    },
+    "p001L": {
+      "value": [
+        -0.15187370504273168,
+        -0.046050928438477225
+      ],
+      "unit": "kg m",
+      "source": "d08x:L337"
+    },
+    "p003MinusU": {
+      "value": [
+        0.05588457268119895,
+        -0.08999999999999998
+      ],
+      "unit": "kg m",
+      "source": "d08x:L338"
+    },
+    "p003MinusM": {
+      "value": [
+        -0.09794228634059948,
+        0.04499999999999999
+      ],
+      "unit": "kg m",
+      "source": "d08x:L339"
+    },
+    "p003L": {
+      "value": [
+        -0.04205771365940053,
+        -0.04499999999999999
+      ],
+      "unit": "kg m",
+      "source": "d08x:L340"
+    },
+    "p005MinusU": {
+      "value": [
+        0.012778026315865349,
+        -0.050988568855061284
+      ],
+      "unit": "kg m",
+      "source": "d08x:L341"
+    },
+    "p005MinusM": {
+      "value": [
+        -0.04327810908407543,
+        -0.03243580099065196
+      ],
+      "unit": "kg m",
+      "source": "d08x:L342"
+    },
+    "p005L": {
+      "value": [
+        -0.03050008276821008,
+        -0.08342436984571325
+      ],
+      "unit": "kg m",
+      "source": "d08x:L343"
+    },
+    "p007MinusU": {
+      "value": [
+        -0.03572069729522873,
+        -0.09145170262090968
+      ],
+      "unit": "kg m",
+      "source": "d08x:L344"
+    },
+    "p007MinusM": {
+      "value": [
+        -0.0529770691404944,
+        0.006082685791608922
+      ],
+      "unit": "kg m",
+      "source": "d08x:L345"
+    },
+    "p007L": {
+      "value": [
+        -0.08869776643572314,
+        -0.08536901682930076
+      ],
+      "unit": "kg m",
+      "source": "d08x:L346"
+    },
+    "p007AboutL": {
+      "value": 0.026662562335399077,
+      "unit": "kg m^2",
+      "source": "d08x:L347"
+    },
+    "p007AboutLDeg": {
+      "value": 173.45013325184607,
+      "unit": "deg",
+      "source": "d08x:L348"
+    },
+    "c6ShareB": {
+      "value": [
+        0.25,
+        0.5,
+        0.7499999999999999
+      ],
+      "unit": "1",
+      "source": "d08x:L349"
+    },
+    "p003mTurnedDeg": {
+      "value": [
+        180.0,
+        330.0
+      ],
+      "unit": "deg",
+      "source": "d08x:L350"
+    },
+    "c6AX": {
+      "value": [
+        90.0,
+        -29.999999999999986,
+        -10.260604299770062,
+        49.73939570022995
+      ],
+      "unit": "kg mm",
+      "source": "d08x:L351"
+    },
+    "c6AY": {
+      "value": [
+        0.0,
+        51.96152422706632,
+        -28.19077862357727,
+        23.77074560348905
+      ],
+      "unit": "kg mm",
+      "source": "d08x:L352"
+    },
+    "c6ASum": {
+      "value": [
+        55.12763219266585,
+        25.54340592321082
+      ],
+      "unit": "kg mm and deg",
+      "source": "d08x:L353"
+    },
+    "c6BX": {
+      "value": [
+        30.0,
+        -29.999999999999986,
+        -30.781812899310165,
+        -30.78181289931015
+      ],
+      "unit": "kg mm",
+      "source": "d08x:L354"
+    },
+    "c6BY": {
+      "value": [
+        0.0,
+        51.96152422706632,
+        -84.57233587073175,
+        -32.61081164366543
+      ],
+      "unit": "kg mm",
+      "source": "d08x:L355"
+    },
+    "c6BSum": {
+      "value": [
+        44.844007865340956,
+        226.65263460982808
+      ],
+      "unit": "kg mm and deg",
+      "source": "d08x:L356"
+    },
+    "c6CarriedKgM": {
+      "value": [
+        0.05512763219266585,
+        0.04484400786534096
+      ],
+      "unit": "kg m",
+      "source": "d08x:L357"
+    }
+  }
 }

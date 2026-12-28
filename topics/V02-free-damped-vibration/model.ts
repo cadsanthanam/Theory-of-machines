@@ -343,6 +343,24 @@ export function query(run: { readonly input: DampedSnapshot }, tSI: number): Out
 
 export const v02Model = Object.freeze({ kind: 'swept', validate, solve, query } as const);
 
+/**
+ * The one time after release at which a critically or over-damped mass turns round, and where it is then: after it has been thrown through
+ * the centre, its furthest point on the other side. Null when it never turns, and below critical damping, where it turns every half period.
+ */
+export function turningPoint(parametersSI: DampedParameters): Outcome<Top | null> {
+  const checked = validate(parametersSI);
+  if (!checked.ok) return invalid([...checked.diagnostics]);
+  const p = checked.value, k = constants(p);
+  const timeS = (k.regime === 'critically damped' || k.regime === 'over-damped') && moves(p) ? turningTime(p, k) : null;
+  return { status: 'valid', diagnostics: [], data: timeS === null ? null : { timeS, displacementM: state(p, k, timeS)[0] } };
+}
+
+/** The smallest whole number of cycles after which the tops are below a fraction of the first one: e^(−nδ) < fraction. */
+export function wholeCyclesBelow(logDecrement: number, fraction: number): Outcome<{ readonly cycles: number }> {
+  if (!(Number.isFinite(logDecrement) && logDecrement > 0 && fraction > 0 && fraction < 1)) return invalid([note('v02.not-valid', 'Enter a decrement above zero and a fraction between 0 and 1.')]);
+  return { status: 'valid', diagnostics: [], data: { cycles: Math.floor(Math.log(1 / fraction) / logDecrement) + 1 } };
+}
+
 export interface TopsInput {
   readonly firstTopM: number;
   readonly laterTopM: number;

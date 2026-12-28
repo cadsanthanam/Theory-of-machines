@@ -349,6 +349,145 @@ def slip_query(tag, I1, w1, I2, w2, M, times, held=False):
           % (tag, F(t), F(x1), F(x2), F(x1 - x2), F(heat), st))
 
 
+def lesson_values():
+    """Values that the lesson screens show and that no fixture entry holds (runtime wave 2): steps of the working, the
+    values of the common slips and a few comparisons of the Concepts. Returns (key, value, unit) in the units of the page
+    (mm, N, N.m, W, rad/s, s, m3, J). Route A closed forms of SSOT 2.4 and the given data of each case."""
+    rows = []
+
+    def add(key, value, unit="1"):
+        rows.append((key, value, unit))
+
+    def cap(n, mu, W, ri, ro, asn="uw", beta=math.pi / 2):
+        return a_capacity(n, mu, W, ri, ro, asn, beta)
+
+    pi = math.pi
+
+    # Concepts
+    for rpm in (2000, 4000):
+        add("power.n%d" % rpm, cap(2, 0.3, 3200.0, 0.08, 0.12) * rpm * RPM, "W")
+    ri, ro, _ = a_size(240.0, 2, 0.3, 1.0e5, 1.5)
+    add("size240.ri", ri * 1e3, "mm")
+    add("size240.ro", ro * 1e3, "mm")
+    add("size.doubleRatio", 2.0 ** (1.0 / 3.0))
+    add("a003.t60", a_slip(0.5, 150.0, 1.5, 0.0, 60.0)["t"], "s")
+
+    # Worked problems
+    add("p001.cubes", 120.0 ** 3 - 80.0 ** 3, "mm3")
+    add("p001.squares", 120.0 ** 2 - 80.0 ** 2, "mm2")
+    add("p001.omega", 2400 * RPM, "rad/s")
+    k2m1 = 1.5 ** 2 - 1.0
+    den = 2 * 0.3 * pi * 1.0e5 * k2m1
+    ri, ro, _ = a_size(120.0, 2, 0.3, 1.0e5, 1.5)
+    add("p002.kSquaredLessOne", k2m1)
+    add("p002.denominator", den)
+    add("p002.riCubed", 120.0 / den, "m3")
+    add("p002.width", ro - ri, "m")
+    add("p003.momentum", 0.5 * 150.0 + 1.5 * 0.0, "kg.m2/s")
+    add("p003.accelEngine", 120.0 / 0.5, "rad/s2")
+    add("p003.accelGearbox", 120.0 / 1.5, "rad/s2")
+    add("p007.sin", math.sin(15 * DEG))
+    add("p007.omega", 1500 * RPM, "rad/s")
+
+    # Practice problem 1 (F04-P004)
+    add("p004.omega", 3000 * RPM, "rad/s")
+    add("p004.slipSharedTorque", cap(4, 0.1, 1500.0 / 4, 0.06, 0.09), "N.m")
+    add("p004.slipFivePairs", cap(5, 0.1, 1500.0, 0.06, 0.09), "N.m")
+    add("p004.slipOnePairForce", a_axial_for(60.0, 1, 0.1, 0.06, 0.09, "uw"), "N")
+    add("p004.slipRevPerMin", 40.0 * 3000.0, "W")
+
+    # Practice problem 2 (F04-P005)
+    s5 = math.sin(12.5 * DEG)
+    ri5, ro5 = 0.100 - 0.025 * s5, 0.100 + 0.025 * s5
+    flat = cap(1, 0.25, 600.0, ri5, ro5)
+    add("p005.sin", s5)
+    add("p005.halfRise", 25.0 * s5, "mm")
+    add("p005.flatUw", flat, "N.m")
+    add("p005.slipFlatUp", cap(1, 0.25, 600.0, ri5, ro5, "up"), "N.m")
+    add("p005.slipNoSineInner", 100.0 - 25.0, "mm")
+    add("p005.slipNoSineOuter", 100.0 + 25.0, "mm")
+    add("p005.slipTimesSinForce", 600.0 * s5, "N")
+    add("p005.slipTimesSinTorque", flat * s5, "N.m")
+    add("p005.slipCosine", flat / math.cos(12.5 * DEG), "N.m")
+
+    # Practice problem 3 (F04-P006)
+    mean = 0.5 * (120.0 + 30.0)
+    gain_rest = 0.5 * 2.4 * 120.0 ** 2
+    t_rest = 2.4 * 120.0 / 90.0
+    add("p006.momentum", 0.8 * 120.0 + 2.4 * 30.0, "kg.m2/s")
+    add("p006.inertiaSum", 0.8 + 2.4, "kg.m2")
+    add("p006.accel", 90.0 / 2.4, "rad/s2")
+    add("p006.slipMeanSpeed", mean, "rad/s")
+    add("p006.slipMeanTimeFirst", 0.8 * (120.0 - mean) / 90.0, "s")
+    add("p006.slipMeanTimeSecond", 2.4 * (mean - 30.0) / 90.0, "s")
+    add("p006.slipRestTime", t_rest, "s")
+    add("p006.slipRestGain", gain_rest, "J")
+    add("p006.slipRestWork", 90.0 * 120.0 * t_rest, "J")
+    add("p006.slipRestHeat", 90.0 * 120.0 * t_rest - gain_rest, "J")
+
+    # Practice problem 4 (F04-P008)
+    den = 2 * 0.35 * pi * 1.5e5 * (1.4 ** 2 - 1.0)
+    ri, ro, _ = a_size(300.0, 2, 0.35, 1.5e5, 1.4)
+    one = a_size(300.0, 1, 0.35, 1.5e5, 1.4)
+    add("p008.kSquaredLessOne", 1.4 ** 2 - 1.0)
+    add("p008.denominator", den)
+    add("p008.riCubed", 300.0 / den, "m3")
+    add("p008.width", ro - ri, "m")
+    add("p008.slipOnePairInner", one[0] * 1e3, "mm")
+    add("p008.slipOnePairOuter", one[1] * 1e3, "mm")
+    add("p008.slipOnePairForce", one[2], "N")
+    add("p008.slipEvenForce", 1.5e5 * pi * (ro * ro - ri * ri), "N")
+
+    add("p006.slipHeatRestGain", 90.0 * 120.0 * a_slip(0.8, 120.0, 2.4, 30.0, 90.0, True)["t"] - gain_rest, "J")
+
+    # Assessment
+    add("p101.slipShared", 2000.0 / 8, "N")
+    add("p102.slipFourPairs", cap(4, 0.25, 1500.0, 0.05, 0.07), "N.m")
+    add("p102.slipOnePair", cap(1, 0.25, 1500.0, 0.05, 0.07), "N.m")
+    add("p103.slipRevPerMin", 250.0 * 3000.0, "W")
+    w104 = a_axial_for(300.0, 2, 0.32, 0.09, 0.14, "up")
+    add("p103.slipOnePair", cap(1, 0.28, 4000.0, 0.10, 0.15), "N.m")
+    add("p104.runIn", cap(2, 0.32, w104, 0.09, 0.14), "N.m")
+    add("p104.slipOnePair", a_axial_for(300.0, 1, 0.32, 0.09, 0.14, "up"), "N")
+    s20 = math.sin(20 * DEG)
+    flat = cap(1, 0.3, 500.0, 0.11, 0.13, "up")
+    add("p105.sin", s20)
+    add("p105.slipTimesSinForce", 500.0 * s20, "N")
+    add("p105.slipCosineForce", 500.0 / math.cos(20 * DEG), "N")
+    add("p105.slipFlat", flat, "N.m")
+    add("p105.slipTimesSin", flat * s20, "N.m")
+    add("p105.slipCosine", flat / math.cos(20 * DEG), "N.m")
+    add("p106.slipTimesSin", 300.0 * math.sin(18 * DEG), "N")
+    add("p107.momentum", 0.4 * 200.0 + 1.2 * 40.0, "kg.m2/s")
+    add("p107.inertiaSum", 0.4 + 1.2, "kg.m2")
+    mean = 0.5 * (200.0 + 40.0)
+    add("p107.slipMeanSpeed", mean, "rad/s")
+    add("p107.slipMeanTimeFirst", 0.4 * (200.0 - mean) / 100.0, "s")
+    add("p107.slipMeanTimeSecond", 1.2 * (mean - 40.0) / 100.0, "s")
+    after = a_slip(0.4, 200.0, 1.2, 40.0, 100.0)
+    add("p107.slipDriverOnly", 0.5 * 0.4 * (200.0 ** 2 - after["wc"] ** 2), "J")
+    add("p108.accel", 150.0 / 2.0, "rad/s2")
+    k2m1 = 1.6 ** 2 - 1.0
+    den = 2 * 0.3 * pi * 1.2e5 * k2m1
+    ri, ro, _ = a_size(200.0, 2, 0.3, 1.2e5, 1.6)
+    one = a_size(200.0, 1, 0.3, 1.2e5, 1.6)
+    wrong = (200.0 / (2 * 0.3 * pi * 1.2e5 * (1.6 - 1.0))) ** (1.0 / 3.0)
+    add("p109.kSquaredLessOne", k2m1)
+    add("p109.denominator", den)
+    add("p109.riCubed", 200.0 / den, "m3")
+    add("p109.width", ro - ri, "m")
+    add("p109.slipOnePairInner", one[0] * 1e3, "mm")
+    add("p109.slipOnePairOuter", one[1] * 1e3, "mm")
+    add("p109.slipOnePairForce", one[2], "N")
+    add("p109.slipNotSquaredInner", wrong * 1e3, "mm")
+    add("p109.slipNotSquaredOuter", 1.6 * wrong * 1e3, "mm")
+    add("p109.slipEvenForce", 1.2e5 * pi * (ro * ro - ri * ri), "N")
+
+    # Recap
+    add("recall.pairs", a_pairs(5, 5))
+    return rows
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -640,5 +779,9 @@ if __name__ == "__main__":
     P("  F04-P006 (b) slips, second rotor taken from rest: engine work %s J; heat %s J"
       % (F(w_rest), F(w_rest - 0.5 * 2.4 * 120.0 ** 2)))
     P("  largest disagreement between routes for the added cases: %.2e" % max(d for _, _, d in ROWS[first_new:]))
+
+    head("12. LESSON SCREENS, runtime wave 2: values that no fixture entry holds (lines above keep their numbers)")
+    for key, value, unit in lesson_values():
+        P("  %s = %s %s" % (key, F(value), unit))
 
     P("end of output")

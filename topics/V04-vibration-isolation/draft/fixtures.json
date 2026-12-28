@@ -4433,6 +4433,184 @@
      "2.34 mm"
     ]
    }
+  },
+  {
+   "id": "V04-F45",
+   "purpose": "Printed values of the concepts and the worked examples",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "weightN",
+     "unit": "",
+     "value": 980.665,
+     "rtol": 1e-09,
+     "atol": 9.80665e-07,
+     "atolScale": "weightN",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "sumOfTheSizesN@600",
+     "unit": "",
+     "value": 36.625042685199446,
+     "rtol": 1e-09,
+     "atol": 3.6625042685199447e-08,
+     "atolScale": "sumOfTheSizesN@600",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "shortFormFloorForceN(k=160000)",
+     "unit": "",
+     "value": 136.29538642357636,
+     "rtol": 1e-09,
+     "atol": 1.3629538642357636e-07,
+     "atolScale": "shortFormFloorForceN(k=160000)",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P001 rSquaredLessOne",
+     "unit": "",
+     "value": 14.421256876702191,
+     "rtol": 1e-09,
+     "atol": 1.4421256876702193e-08,
+     "atolScale": "P001 rSquaredLessOne",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P001 numerator",
+     "unit": "",
+     "value": 1.074342854384494,
+     "rtol": 1e-09,
+     "atol": 1.0743428543844941e-09,
+     "atolScale": "P001 numerator",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P001 denominator",
+     "unit": "",
+     "value": 14.426602596335607,
+     "rtol": 1e-09,
+     "atol": 1.4426602596335608e-08,
+     "atolScale": "P001 denominator",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P001 slowPushMm",
+     "unit": "",
+     "value": 1.5421256876702125,
+     "rtol": 1e-09,
+     "atol": 1.5421256876702127e-09,
+     "atolScale": "P001 slowPushMm",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P002 frequencyRatio@150",
+     "unit": "",
+     "value": 0.7853981633974499,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P002 frequencyRatio@150",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "standardGravity",
+     "unit": "",
+     "value": 9.80665,
+     "rtol": 1e-09,
+     "atol": 9.80665e-09,
+     "atolScale": "standardGravity",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P003 twoZetaR",
+     "unit": "",
+     "value": 0.33166247903554,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P003 twoZetaR",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P003 slipStiffnessKNPerM(r=1/TR)",
+     "unit": "",
+     "value": 19.739208802178805,
+     "rtol": 1e-09,
+     "atol": 1.9739208802178806e-08,
+     "atolScale": "P003 slipStiffnessKNPerM(r=1/TR)",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 rSquared",
+     "unit": "",
+     "value": 6.25,
+     "rtol": 1e-09,
+     "atol": 6.2500000000000005e-09,
+     "atolScale": "P004 rSquared",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 rSquaredLessOne",
+     "unit": "",
+     "value": 5.25,
+     "rtol": 1e-09,
+     "atol": 5.250000000000001e-09,
+     "atolScale": "P004 rSquaredLessOne",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P004 denominator",
+     "unit": "",
+     "value": 5.344389581607987,
+     "rtol": 1e-09,
+     "atol": 5.344389581607987e-09,
+     "atolScale": "P004 denominator",
+     "source": "make_fixtures.py (closed form)"
+    }
+   ]
+  },
+  {
+   "id": "V04-F46",
+   "purpose": "Printed values of the practice problems",
+   "model": "printed values",
+   "inputsSI": {},
+   "expected": [
+    {
+     "quantity": "P005 speedRevPerMin",
+     "unit": "",
+     "value": 1439.9999999999995,
+     "rtol": 1e-09,
+     "atol": 1.4399999999999996e-06,
+     "atolScale": "P005 speedRevPerMin",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P006 speedRevPerMin",
+     "unit": "",
+     "value": 719.9999999999998,
+     "rtol": 1e-09,
+     "atol": 7.199999999999998e-07,
+     "atolScale": "P006 speedRevPerMin",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P007 speedRevPerMin",
+     "unit": "",
+     "value": 959.9999999999964,
+     "rtol": 1e-09,
+     "atol": 9.599999999999965e-07,
+     "atolScale": "P007 speedRevPerMin",
+     "source": "make_fixtures.py (closed form)"
+    },
+    {
+     "quantity": "P007 slipShareStopped",
+     "unit": "",
+     "value": 0.85,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "atolScale": "P007 slipShareStopped",
+     "source": "make_fixtures.py (closed form)"
+    }
+   ]
   }
  ]
 }

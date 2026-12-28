@@ -185,6 +185,9 @@ const CHECKS: Record<string, (f: Fixture) => void> = {
     const e = bisect((x) => { const p = peakSizes(slide(f.inputs, { offset: x })); return p.rise > p.return; }, -0.015, 0);
     length(f, e, equal.offset_m, 'equal offset');
     angle(f, peakSizes(slide(f.inputs, { offset: e })).rise, equal.pressureAngle_rad, 'equal angle');
+    const own = model.equalStrokesOffset(slide(f.inputs))!;
+    length(f, own.offset, equal.offset_m, 'equal offset of the model');
+    angle(f, own.pressureAngle, equal.pressureAngle_rad, 'equal angle of the model');
     for (const want of f.expected.sweep as Bag[]) {
       const row = data.sweep!.find((r) => Math.abs(r.value - (want.offset_m as number)) < 1e-12)!;
       angle(f, row.rise, want.rise_rad, 'rise');
@@ -232,6 +235,8 @@ const CHECKS: Record<string, (f: Fixture) => void> = {
     const pointed = bisect((b) => translating.leastPitchCurveRadius(camOf(cam(b))).radius > 0.01, rad(30), rad(60));
     angle(f, pointed, f.expected.pointedReturnAngle_rad, 'pointed');
     expect(judged(cam(f.expected.pointedReturnAngle_rad as number)).curvature.verdict).toBe(f.expected.verdict);
+    angle(f, model.pointedStrokeAngle(cam(rad(60)), 'return'), f.expected.pointedReturnAngle_rad, 'pointed, by the model');
+    expect(model.pointedStrokeAngle(cam(rad(30)), 'return')).toBeNull();
   },
   'C05-F12': (f) => {
     const r = f.inputs.primeRadiusPlusLift_m as number;
@@ -284,6 +289,7 @@ const CHECKS: Record<string, (f: Fixture) => void> = {
       const owner = camOf({ ...cam, program: { ...cam.program, riseLaw: law, returnLaw: law } }), top = cam.program.riseAngle;
       const onRise = Math.min(...Array.from({ length: 12001 }, (_, i) => owner.at((i / 12000) * top, i === 12000 ? 'before' : 'after').pitchCurveRadius ?? Infinity));
       within(f, onRise, want.leastPitchCurveRadiusOnRise_m, 1e-9, `${law} radius on the rise`);
+      length(f, rise.leastPitchCurveRadius, want.leastPitchCurveRadiusOnRise_m, `${law} radius on the rise, by the model`);
     }
   },
   'C05-F17': (f) => {

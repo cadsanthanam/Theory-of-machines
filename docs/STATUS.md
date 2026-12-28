@@ -2,6 +2,85 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: run stopped at the owner's word
+
+The owner said "can we stop with this run … commit everything and push to remote", then "can you stop all and save the work". Work in flight was brought to a committed state or set aside, and the branch was pushed. This entry replaces the "next action" of the two entries below.
+
+**Where each of the 30 topics stands on `integration/wave1-2026-12-22`**
+
+| State | Topics |
+|---|---|
+| Full lesson: model, six sections, Experiment, unit and browser tests | C01, C02, C03, C04, C05, D01, V01, V02, V03, V04 (10) |
+| Model, run adapter, view, written problems and lesson text with their unit tests; `Lab.tsx` still an empty placeholder | D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, F01, F02, F03, F04, F05, F06, F07, V05 (19) |
+| Model, fixture tests and manifest only | F08 (1). Its half-finished lesson text is a local, unchecked commit `378f5a7` on `claude/runtime-balancing`; not merged, not pushed |
+
+**No topic of the 30 is in any build.** The preview review list is unchanged (22 topics), production is 0. Admitting the ten finished lessons was tried and withdrawn: `scripts/verify-dist.mjs` charges every Plant station with all lazily loaded code against a 2 MiB cap, the preview build stood 4 KiB under that cap for M02 before this work, and ten lessons add about 290 KiB. Changing how the cap is measured needs the owner's word (the script says so and already records the per-station figure). Until then the ten lessons' browser specs read the generated registry and treat an unlisted topic as closed.
+
+**Checks actually run on `4497dc1` (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| `npm run check`, production | PASS (catalogue 52, eligible 0) |
+| `npm run test`, production and preview | PASS in each, 10,705 tests in 322 files |
+| `npm run build` and `verify-dist`, production | PASS, 0 eligible, build `130dbe484652…` |
+| `npm run build` and `verify-dist`, preview, on `1e095b1` (before the last merge, which changed no built file) | PASS |
+| The ten lessons' browser specs, Chromium, preview build with the list unchanged | PASS, 132 (each sees the placeholder) |
+| The same specs, Chromium, on a scratch copy with the ten admitted (not committed) | PASS, 132 |
+| Accessibility and identifier sweeps for the ten on that scratch copy | NOT COMPLETED: stopped with the run. V01 alone passed both earlier. The sessions report a pass per topic in their own worktrees, except the Cams sweep, which failed on one shared 43 px breadcrumb link; that link is widened in `1e095b1` and the sweep was not re-run |
+| Firefox, WebKit, the full browser suite, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+| Final audit of the runtime work | NOT DONE: the run was stopped before it |
+
+**Changes outside the topic folders:** `src/shared/charts/` (new shared line plot and value table) with `tests/scaffold/charts-line-plot.test.tsx`; `src/app/bootstrap.css` (breadcrumb links at least 44 px wide); `tests/scaffold/no-internal-ids.test.ts` (time limit 60 s; it reads every source file and timed out at 5 s under load). No change to `scripts/`, the boundary baseline, `package.json` or the lockfile.
+
+**Open for the owner, added by this run**
+
+- Whether these topics may join the preview review list, and how the station budget is to be measured once they do.
+- The reading of "now start the runtime implementation" as preview-only scope approval (entry "started", below).
+- The working decisions and open points listed in the entry below, and these: D01's Experiment starts at 0° as the manuscript says, where the specification says 60°; V04's logarithmic view, the exports and the notebook observation are not built in any lesson; the shared lesson pages cannot show a practice problem without a worked partner, hints on assessment questions, or the nearest of two close wrong answers; numbers in running text are checked less strictly than answer fields (Governors family).
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED; nothing here is reviewed, approved or qualified.
+
+**Next permissible action:** the owner's decisions above; then screens for the 19 topics, F08's lesson text, the sweeps and the three-browser run, and an audit before any admission.
+
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: models merged, lesson pilot merged
+
+Continues the entry below; the reading of the owner's instruction recorded there still stands and still awaits the owner.
+
+| Item | State |
+|---|---|
+| Branch | `integration/wave1-2026-12-22` at `e79b2b1`, local only; `origin` is at `3493403` |
+| Wave 1, done | All 30 topics have `model.ts`, `tests/model.test.ts` reading `draft/fixtures.json` in place, a draft manifest `topic.ts`. Merged family by family from local branches `claude/runtime-*` |
+| Wave 2, pilot done | V01 as a full lesson (six sections, Experiment, unit and browser tests) and a shared line plot, `src/shared/charts/` |
+| Wave 2, in progress | Run adapter, view, written problems and lesson text for the other topics (C01 to C05 merged); then their screens. `Lab.tsx` is an empty placeholder in the 29 topics not yet built |
+| Registry | Unchanged: preview 22 draft topics, production 0. None of the 30 topics is on the review list, so none is in any build |
+| Remote | Nothing of this work is pushed |
+
+**Change to the plan.** Manifests were moved into wave 1: the topic boundary check (master A3) refuses a model that imports another topic's model unless the importer's manifest names it, so a model without a manifest could not be merged. `scripts/topic-boundary-baseline.txt` was not touched; the count of listed exceptions is still 11.
+
+**Checks actually run (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| Each family before its merge, on a trial merge: generator in production and preview mode, the family's tests with `tests/bootstrap` and `tests/scaffold`, ESLint on the family's folders, `tsc --noEmit`; scope limited to the family's own topic folders | PASS for all merges |
+| `npm run check` on `e79b2b1`, production mode | PASS (catalogue 52, eligible 0) |
+| `npm run test` on `e79b2b1`, production mode | PASS, 7,680 tests in 244 files |
+| V01 in a browser, by the coordinator, on a scratch preview build with V01 admitted in that copy only (1024 px and 375 px) | Run, plot, energy bars, solved problems work; no console error; no sideways scroll |
+| V01 browser specs, the accessibility sweep limited to V01 (axe, 44 px targets, overflow; light and dark; 1366, 390, 320 px) and the identifier sweep for V01, Chromium only, same scratch build | PASS: 15, 6 and 1 tests |
+| Firefox, WebKit, the full browser suite, preview-mode unit suite, `npm run build`, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+
+**Working decisions taken in this run, provisional until the owner confirms them**
+
+- **Study time.** Where a specification gave none (C01 to C05, F01 to F06), the manifest and SSOT 1.1 now carry 45 minutes as a labelled, unmeasured planning estimate, as F07 and F08 already did. This settles the inconsistency recorded in the entry below in one direction; the owner may reverse it.
+- **D04.** Where several stored-energy peaks are equal, the reference now names the first, as D02 does (angles change in four fixtures, no value). Nine fixture tolerances were widened to 5e-7 J, because the values are printed to six decimals and SSOT 5.1 already requires half a unit of the last printed digit.
+- **Manuscript corrections found by the models:** C03 (73.7°, not 73.6°; 0.834, not 0.835), C04 (49.45, not 49.44), C05 (25.4°, not 25.7°), F05 (two sentences now say "with no slip").
+- **Objective IDs and synonyms.** Manifests number objectives LO1 to LO4 where a specification wrote O1 to O4; search synonyms are newly written.
+
+**Open, for the owner or faculty:** F07's rope brake can infer a friction coefficient above the limit F06's model accepts (F07 5.5-F31); F04's sizing entry can return dimensions its own solver refuses (F04 5.5-F29); the answer margins the Cams lessons use for rates, times and jerk; V01's features not built (export, import, notebook observation; V01 5.5-F31). Every item in the entry below stays open.
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED.
+
+**Next permissible action:** finish wave 2 family by family; at each family's merge, admit its topics to the preview review list as a provisional working decision and run the browser suite; then one audit and a closing entry. No push until the owner names it.
+
 ## 24 December 2026 · Runtime drafts for Chapters 4 to 7: started
 
 After the entry below was pushed, the owner said on 24 December 2026: "now start the runtime implementation for these topics" (C01–C05, F01–F08, V01–V05, D01–D12). This run reads that as scope approval for draft-labelled, preview-only builds of those 30 topics, of the kind allowed for M02 to M06 on 16 December. It lifts `AGENTS.md` rule 4 for preview builds only. It approves no content, source or right, qualifies no topic and permits no production release; the owner should confirm or narrow this reading, including whether these topics may join the preview's review list.

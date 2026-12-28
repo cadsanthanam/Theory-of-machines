@@ -1019,3 +1019,121 @@ fx("F38", "discB.restRotorAngle", restdb)
 fx("F38", "discB.weightMoment", m0db)
 fx("F39", "weightMoment", moment_closed([(1.0, 0.012, 0.0)], 0.0))
 fx("F39", "sizeOfMoment", abs(moment_closed([(1.0, 0.012, 0.0)], 0.0)))
+
+# ----------------------------------------------------------------------------------
+# Section 12 was appended for runtime wave 2 (SSOT revision 0.6). It only adds lines. It prints the
+# numbers of the written lesson pages that no fixture holds: the values of the working steps, the
+# drawn heads of the polygons and the values of the slips that get their own reply. make_fixtures.py
+# copies them into the "written" block of draft/fixtures.json.
+head("12. NUMBERS OF THE WRITTEN LESSON PAGES THAT NO FIXTURE HOLDS (SSOT revision 0.6)")
+WRITTEN = {}                # key -> (value or list, unit)
+
+
+def wr(key, value, unit):
+    if isinstance(value, list):
+        text = "; ".join(" ".join(full(a) for a in v) if isinstance(v, list) else full(v) for v in value)
+    else:
+        text = full(value)
+    out(f"12 {key}:", text)
+    WRITTEN[key] = (value, unit)
+
+
+def parts_of(key, ms):
+    wr(f"{key}MassRadiusKgM", [m * r for m, r, t in ms], "kg m")
+    wr(f"{key}PartsXKgM", [m * r * math.cos(t * RAD) for m, r, t in ms], "kg m")
+    wr(f"{key}PartsYKgM", [m * r * math.sin(t * RAD) for m, r, t in ms], "kg m")
+
+
+def polygon_of(key, ms, unit):
+    hx = hy = 0.0
+    heads = []
+    for m, r, t in ms:
+        hx += m * r * math.cos(t * RAD) / unit
+        hy += m * r * math.sin(t * RAD) / unit
+        heads.append([hx, hy])
+    wr(f"{key}ArrowUnits", [m * r / unit for m, r, t in ms], "drawing unit")
+    wr(f"{key}HeadsUnits", heads, "drawing unit")
+    wr(f"{key}ClosingUnits", math.hypot(hx, hy), "drawing unit")
+
+
+def calculator_angle(ms):
+    x, y = u_cart(ms)
+    return math.degrees(math.atan(y / x))
+
+
+wr("c1MassRadiusKgM", 0.20 * 0.150, "kg m")
+wr("c1Pull150N", F_c1, "N")
+wr("c1Pull300N", F_c1r, "N")
+wr("c5Moment981Nm", 9.81 * p["size"], "N m")
+
+parts_of("p001", P001)
+wr("p001CalculatorAngleDeg", calculator_angle(P001), "deg")
+bal1 = ang360(r1["thc"]) * RAD
+wr("p001BalancePartXKgM", r1["mc"] * 0.150 * math.cos(bal1), "kg m")
+wr("p001BalancePartYKgM", r1["mc"] * 0.150 * math.sin(bal1), "kg m")
+wr("p001OppositeHeaviestDeg", (200.0 + 180.0) % 360.0, "deg")
+
+parts_of("p002", P002)
+polygon_of("p002", P002, 2.0e-3)
+wr("p002CarefulErrorKgM", worst_v, "kg m")
+wr("p002CarefulErrorSizePercent", 100.0 * worst_l / u2, "percent")
+wr("p002CarefulErrorAngleDeg", math.degrees(worst_a), "deg")
+
+wr("p003UnbalanceGMM", sizem * 1e6, "g mm")
+wr("p003RadiusFor30gM", sizem / 0.030, "m")
+wr("p003TurnToRestDeg", math.degrees(travel3), "deg")
+wr("p003HeavySideAtRestDeg", ang360(75 * RAD + rest3), "deg")
+
+wr("p004SpeedRatio600", 600.0 / 900.0, "1")
+wr("p004SpeedRatio600Squared", (600.0 / 900.0) ** 2, "1")
+wr("p004ForceRatio125", 125.0 / 45.0, "1")
+wr("p004SpeedRatio125", N125 / 900.0, "1")
+
+parts_of("p005", P005)
+wr("p005CalculatorAngleDeg", calculator_angle(P005), "deg")
+wr("p005SlipForceKgMMN", r5["F"] * 1000, "N")
+
+parts_of("p006", P006)
+polygon_of("p006", P006, 1.5e-3)
+
+parts_of("p007", P2M)
+wr("p007SlipRadiusM", r7["size"] * 2.5, "m")
+
+wr("p008SlipForceProportionalN", F8a * 1.2, "N")
+wr("p008SlipLightSideDeg", (130.0 + 180.0) % 360.0, "deg")
+wr("p008ForceRatio", 1.2 ** 2, "1")
+
+parts_of("p101", P101)
+wr("p101SlipSumKgM", scale_of(P101), "kg m")
+wr("p101SlipMassesAloneKg", math.hypot(xm, ym), "kg")
+wr("p101SlipMassesAloneDeg", ang360(math.atan2(ym, xm)), "deg")
+wr("p101SlipQuadrantDeg", e_ang + 180.0, "deg")
+
+parts_of("p102", P102)
+polygon_of("p102", P102, 1.0e-3)
+wr("p102Slip145ShiftKgM", math.dist(u_cart(P102[:2] + [(0.5, 0.140, 145.0)]), u_cart(P102)), "kg m")
+
+parts_of("p103", P103)
+wr("p103SlipOppositeHeaviestDeg", (70.0 + 180.0) % 360.0, "deg")
+wr("p103SlipTimesRadiusKg", a3["size"] * 0.140, "kg")
+
+wr("p104OptionMassRadiusKgM", [m * r for m, r, t in opts.values()], "kg m")
+
+wr("p105SlipProportional2250N", 96.0 * (2250.0 / 1500.0), "N")
+wr("p105SlipProportional750N", 96.0 * (750.0 / 1500.0), "N")
+
+wr("p106OmegaSquared", 200.0 / 0.018, "(rad/s)^2")
+wr("p106SlipNoSquareRootRevPerMin", (200.0 / 0.018) / RPM, "rev/min")
+wr("p106SlipKgMMRevPerMin", math.sqrt(200.0 / 18.0) / RPM, "rev/min")
+
+wr("p107MassRadiusKgM", [m * r for m, r, t in DA + DB], "kg m")
+wr("p107TurnDeg", math.degrees(travB), "deg")
+
+wr("p108SlipKgMMNm", G * 12.0, "N m")
+wr("p108SlipNoGNm", 0.012, "N m")
+wr("p108Moment981Nm", 9.81 * 0.012, "N m")
+p7x, p7y = u_cart(P2M)
+wr("p007UnbalanceXKgM", p7x, "kg m")
+wr("p007UnbalanceYKgM", p7y, "kg m")
+wr("p104MassRadiusOfDiscKgM", [m * r for m, r, t in P104], "kg m")
+wr("p105SpeedRatios", [2250.0 / 1500.0, 750.0 / 1500.0], "1")

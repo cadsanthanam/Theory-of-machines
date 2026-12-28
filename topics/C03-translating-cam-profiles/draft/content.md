@@ -484,7 +484,7 @@ The cam turns anticlockwise and the stations are 30° apart. Each problem with a
 **Steps.**
 1. On the rise s″ = 50 cos πu mm/rad², where u is the part of the rise done. So s + s″ = 12.5 + 37.5 cos πu.
 2. At the end of the rise (u = 1) it is −25 mm, and ρ = 20 − 25 = −5 mm.
-3. It is below zero from where 12.5 + 37.5 cos πu = −20, u = 0.835: from 75.0° to 90°. The return mirrors it: 120° to 135.0°.
+3. It is below zero from where 12.5 + 37.5 cos πu = −20, u = 0.834: from 75.0° to 90°. The return mirrors it: 120° to 135.0°.
 4. "A flat face cannot follow this cam. Between 75° and 90°, and between 120° and 135°, the curve it needs turns back on itself." A face resting on that drawn curve is held off the intended motion from 53.1° to 94.8°, and again from 115.2° to 156.9°, by as much as 0.25 mm, at 64.2° and at 145.8°. (From 53.1° to 90° it rests on the point of the curve that it was drawn to touch at 90°, 45 mm from the centre, so it is held off by 45 sin θ − (20 + 25 sin² θ).)
 5. The base circle must be larger than 25 mm. With 26 mm the least radius is 1.00 mm and the face follows.
 
@@ -655,8 +655,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Fields.**
 - (a): answer: 24.6°
-  - slip: 30.2. "Use the prime radius, 30 mm, not the base circle."
-  - slip: 29.8. "Add the displacement, 7.5 mm, to the prime radius."
+  - slip: 30.2 (or 29.8, with the displacement left out; the two are too close to tell apart). "The distance is the prime radius, 30 mm, plus the displacement, 7.5 mm: not the base circle, and not the prime radius alone."
   - slip: 0.5. "Put the stroke angle in radians before dividing."
 - (b): answer: 15.3°
 

@@ -47,6 +47,7 @@ CITES = []          # (line, printed, ours, same?)
 KNOWN = []          # (line, printed, here, why): chapter values this script does not reproduce
 FAILS = []
 FIX = {}            # fixture id -> record for draft/fixtures.json (--fixtures); filled as lines are printed
+WRITTEN = {}        # numbers of the written sections that are not fixtures: {key: {value, unit, line}}
 
 
 def emit(text=""):
@@ -1082,6 +1083,7 @@ def main():
     section_18()
     section_19()
     section_20()
+    section_21()
     emit("END")
 
 
@@ -1420,6 +1422,85 @@ def section_20():
     emit(f"  route pairs in this section that differ beyond tolerance: {len(FAILS) - fails_before}")
 
 
+def section_21():
+    """Runtime wave 2: numbers of the written sections (slip answers and values the lesson text quotes)
+    that no fixture holds. Each is worked out here without the application model and stored in the
+    "written" block of draft/fixtures.json. Appended at the end so that no earlier line moves."""
+    header("21. Runtime wave 2: numbers of the written sections that no fixture holds")
+    deg = math.radians
+    rpm = lambda n: n * 2 * math.pi / 60.0
+    slant = lambda r, l, d: math.asin(r / l * math.sin(deg(d)))
+
+    def put(key, value, unit=""):
+        line(f"  {key}", value, unit)
+        WRITTEN[key] = {"value": value, "unit": unit, "line": f"d01:L{len(OUT)}"}
+
+    rig = preset()
+    put("radialForceAtRest90N", forces_A(preset(w=0.0), deg(90.0))["FR"], "N")
+    for w in (50.0, 150.0, 200.0):
+        put(f"rigEffortAtExtendedStop{int(w)}N", forces_A(preset(w=w), 0.0)["FP"], "N")
+    reversal = reversal_A(rig, 0.0)[0]
+    put("rigReversal09RadS", 0.9 * reversal, "rad/s")
+    put("rigReversal11RadS", 1.1 * reversal, "rad/s")
+    for key, d in (("rig000", 0.0), ("rig060", 60.0), ("rig120", 120.0)):
+        put(f"{key}MassTimesD2xKgM", 0.8 * kin_A(0.04, 0.14, deg(d))[2], "kg m")
+
+    c10 = dict(r=0.045, l=0.180, m=1.1, w=rpm(1500), FL=0.40e6 * math.pi * 0.08 ** 2 / 4, beta=0)
+    R10 = forces_A(c10, deg(135.0))
+    put("p002SlipInertiaTakenAwayN", c10["FL"] + R10["FI"], "N")
+    put("p003SinSlant", math.sin(slant(0.06, 0.24, 40.0)))
+    put("p003CosSlant", math.cos(slant(0.06, 0.24, 40.0)))
+    put("p003ThetaPlusSlantDeg", 40.0 + math.degrees(slant(0.06, 0.24, 40.0)), "deg")
+    put("p004SinSlant", math.sin(slant(0.045, 0.18, 135.0)))
+    put("p004CosSlant", math.cos(slant(0.045, 0.18, 135.0)))
+    put("p004ThetaPlusSlantDeg", 135.0 + math.degrees(slant(0.045, 0.18, 135.0)), "deg")
+    put("p004SlipSideThrustWithCrankAngleN", R10["FP"] * math.tan(deg(135.0)), "N")
+
+    c4 = dict(r=0.10, l=0.30, m=12.0, w=rpm(240),
+              FL=0.50e6 * math.pi * 0.15 ** 2 / 4 - 0.10e6 * math.pi * (0.15 ** 2 - 0.03 ** 2) / 4, beta=0)
+    E4, S4 = forces_A(c4, deg(60.0)), short_forces(c4, deg(60.0))
+    put("p005ShortInertiaForceN", -12.0 * S4["a"], "N")
+    put("p005ShortPistonEffortN", S4["FP"], "N")
+    put("p005ShortTorqueArmM", -short_A(0.10, 0.30, deg(60.0))[0], "m")
+    put("p005ShortLowPercent", 100.0 * (E4["T"] - S4["T"]) / E4["T"], "%")
+    put("p005ThetaPlusSlantDeg", 60.0 + math.degrees(slant(0.10, 0.30, 60.0)), "deg")
+
+    c11 = dict(r=0.035, l=0.125, m=0.6, w=rpm(2400), FL=300.0, beta=-90)
+    E11, S11 = forces_A(c11, deg(250.0)), short_forces(c11, deg(250.0))
+    put("p006ShortMassTimesAccelerationN", 0.6 * S11["a"], "N")
+    put("p006ShortTorqueArmM", -short_A(0.035, 0.125, deg(250.0))[0], "m")
+    put("p006ThetaPlusSlantDeg", 250.0 + math.degrees(slant(0.035, 0.125, 250.0)), "deg")
+    put("p006SlipWithoutWeightNm", -(300.0 - E11["FI"]) * E11["x1"], "N m")
+
+    c12 = dict(r=0.050, l=0.200, m=1.2, w=rpm(1500), FL=900.0, beta=0)
+    x2 = kin_A(0.05, 0.2, deg(20.0))[2]
+    put("p008MassTimesD2xKgM", 1.2 * x2, "kg m")
+    put("p008CosSlant", math.cos(slant(0.05, 0.2, 20.0)))
+    put("p008SlipReversalCrankOnlyRadS", math.sqrt(900.0 / (1.2 * 0.050 * math.cos(deg(20.0)))), "rad/s")
+
+    w101 = rpm(3000)
+    put("p101SlipInertiaForceN", 0.5 * 0.030 * w101 ** 2, "N")
+    put("p101SlipPistonEffortN", 800.0 - 0.5 * 0.030 * w101 ** 2, "N")
+    put("p103SlipSideThrustN", 2400.0 * math.tan(deg(50.0)), "N")
+    put("p104ThetaPlusSlantDeg", 140.0 + math.degrees(slant(0.040, 0.160, 140.0)), "deg")
+    put("p105SlipTorqueNm", 3000.0 * 0.070, "N m")
+    put("p105ThetaPlusSlantDeg", 35.0 + math.degrees(slant(0.070, 0.280, 35.0)), "deg")
+    c18 = dict(r=0.055, l=0.220, m=1.0, w=rpm(2400), FL=1500.0, beta=0)
+    E18 = forces_A(c18, deg(30.0))
+    put("p106SlipWithoutInertiaNm", -1500.0 * E18["x1"], "N m")
+    put("p106SlipInertiaAddedNm", -(1500.0 + E18["FI"]) * E18["x1"], "N m")
+    put("p106ThetaPlusSlantDeg", 30.0 + math.degrees(slant(0.055, 0.220, 30.0)), "deg")
+    put("p107MassTimesD2xKgM", 1.4 * kin_A(0.060, 0.210, 0.0)[2], "kg m")
+    put("p107SlipRadS", math.sqrt(1500.0 / (1.4 * 0.060)), "rad/s")
+    put("p108SlipExtendedStopRadS", math.sqrt(-1000.0 / (1.0 * kin_A(0.045, 0.18, 0.0)[2])), "rad/s")
+    put("p002BoreAreaM2", math.pi * 0.080 ** 2 / 4, "m2")
+    put("p103SinSlant", math.sin(slant(0.05, 0.175, 50.0)))
+    put("p103CosSlant", math.cos(slant(0.05, 0.175, 50.0)))
+    put("rig030ThetaPlusSlantDeg", 30.0 + math.degrees(slant(0.040, 0.140, 30.0)), "deg")
+    t, v = grid_then_golden_max(lambda t: -forces_A(rig, t)["FI"], deg(100.0), deg(180.0), 800)
+    put("rigMostNegativeInertiaForceN", -v, "N")
+
+
 def fixture_order(fid):
     m = re.match(r"D01-F(\d+)(.*)", fid)
     return (int(m.group(1)), m.group(2))
@@ -1442,6 +1523,7 @@ def write_fixtures(path):
                          "torques that times r, work that times 2r, lengths l + r); refined angles of extremes use "
                          "rtol 1e-7 on 1 rad. Statuses, codes and texts are exact",
         "fixtures": [FIX[k] for k in sorted(FIX, key=fixture_order)],
+        "written": WRITTEN,
     }
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")

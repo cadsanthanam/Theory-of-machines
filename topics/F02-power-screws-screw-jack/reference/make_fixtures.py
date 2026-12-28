@@ -506,6 +506,12 @@ DOC = {
     "fixtures": FX,
 }
 
+# Added for the lesson screens (runtime wave 2): a second block beside the fixtures, for the numbers of section 12 of the
+# reference output. The fixtures themselves are unchanged.
+section12 = next(i for i, line in enumerate(OUT) if line.startswith("12. ")) + 1
+DOC["lesson"] = [{"key": k, "value": v, "unit": u, "source": src(v, (section12, len(OUT)), u, k)} for k, v, u in R.lesson_values()]
+
+
 if __name__ == "__main__":
     ids = [f["id"] for f in FX]
     assert ids == ["F02-F%d" % i for i in range(36)], ids
