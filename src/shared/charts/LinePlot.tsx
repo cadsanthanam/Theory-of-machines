@@ -9,10 +9,13 @@
 //     x={{ name: 'Time', unit: 's', min: 0, max: 1.6, step: 0.25 }}                                      // step may be left out
 //     y={{ name: 'Displacement', unit: 'mm', min: -37.5, max: 37.5 }}
 //     series={[{ name: 'This run', points, dots: peaks }, { name: 'The run before', points: before }]}   // 1st solid, 2nd dashed, 3rd dotted
-//     lines={[{ axis: 'y', at: meanTorque, label: 'mean torque' }]}                                      // x lines work the same way
+//     lines={[{ axis: 'y', at: meanTorque, label: 'mean torque' }]}                                      // x lines work the same way; labels move apart
 //     areas={[{ points, level: meanTorque, above: 'above the mean', below: 'below the mean' }]}          // two fills, split at the level
 //     cursor={{ x: t, ys: [xNow], onMove: setT }}                                                       // onMove adds a slider (keyboard and touch)
 //   />
+//
+// A series with faint: true is drawn thin and pale behind the others, for a curve kept only to compare with. It keeps its place in the
+// order of line styles, so it is still told apart by its dashes. A label that would cover another one moves to a free place.
 //
 // The axis range is the caller's: keep it fixed while a case runs, so that two runs can be compared. The height is in CSS pixels,
 // the width follows the page. A plot is a picture: give the exact values beside it, for example with PlotTable or as text.
@@ -36,6 +39,8 @@ export interface PlotSeries {
   readonly points: readonly (PlotPoint | null)[];
   /** Points to mark with a dot, for example the peaks the caller found. */
   readonly dots?: readonly PlotPoint[];
+  /** Drawn thin and pale behind the other series: a curve kept only for comparison. */
+  readonly faint?: boolean;
 }
 export interface PlotLine {
   readonly axis: 'x' | 'y';
@@ -83,6 +88,13 @@ const STYLES = [
   { colour: 'var(--ground)', dash: '10 4 2 4' },
 ] as const;
 const styleOf = (i: number) => STYLES[i % STYLES.length]!;
+const FAINT_OPACITY = 0.55;
+const strokeOf = (faint: boolean | undefined) => (faint ? { strokeWidth: 1.5, strokeOpacity: FAINT_OPACITY } : { strokeWidth: 2.5 });
+
+interface Spot { readonly x: number; readonly y: number; readonly end: boolean }
+interface Box { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
+const boxOf = (s: Spot, chars: number): Box => ({ x0: s.end ? s.x - chars * CHAR : s.x, x1: s.end ? s.x : s.x + chars * CHAR, y0: s.y - 11, y1: s.y + 4 });
+const meets = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const titleOf = (a: PlotAxis) => (a.unit ? `${a.name} (${a.unit})` : a.name);
 
 function useWidth() {
@@ -127,6 +139,24 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
     }).join('');
   };
   const halo = { stroke: 'var(--stage)', strokeWidth: 4, paintOrder: 'stroke' } as const;
+  // Each label takes the first of its places that is inside the plot and free of the labels before it; its usual place when none is.
+  const placed: Box[] = [];
+  const spots = lines.map((l): Spot | null => {
+    if (!l.label) return null;
+    const chars = l.label.length;
+    let places: Spot[];
+    if (l.axis === 'y') {
+      const at = py(l.at), over = at - 6, under = at + 15, rows = at - top < 18 ? [under, over] : [over, under];
+      places = [right - 4, left + 4].flatMap((x, side) => rows.map((y) => ({ x, y, end: side === 0 })));
+    } else {
+      const at = px(l.at), leftward = at > (left + right) / 2;
+      places = [0, 1, 2, 3].flatMap((row) => [leftward, !leftward].map((end) => ({ x: at + (end ? -5 : 5), y: top + 13 + 16 * row, end })));
+    }
+    const free = (s: Spot) => { const b = boxOf(s, chars); return b.x0 >= left && b.x1 <= right && b.y0 >= top - 4 && b.y1 <= bottom && !placed.some((p) => meets(b, p)); };
+    const spot = places.find(free) ?? places[0]!;
+    placed.push(boxOf(spot, chars));
+    return spot;
+  });
   const named = series.length > 1, fills = areas.flatMap((a) => [[a.above, 'above'], [a.below, 'below']] as const).filter(([name]) => name);
   return <div className="plot" data-testid={testId}>
     <svg ref={ref} className="plot-svg" width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={summary}>
@@ -159,16 +189,17 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
         <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{titleOf(x)}</text>
       </g>
       <g clipPath={`url(#${id}c)`}>
-        {series.map((s, i) => ({ s, i })).reverse().map(({ s, i }) => <g key={s.name} data-series={s.name}>
-          <path d={path(s.points)} fill="none" stroke={styleOf(i).colour} strokeWidth={2.5} strokeDasharray={styleOf(i).dash} strokeLinejoin="round" />
-          {s.dots?.map(([a, b], k) => <circle key={k} cx={px(a)} cy={py(b)} r={4} fill={styleOf(i).colour} stroke="var(--stage)" strokeWidth={1.5} data-dot="true" />)}
+        {/* Faint ones first, so they lie behind; among the others the first series is on top. */}
+        {series.map((s, i) => ({ s, i })).reverse().sort((a, b) => Number(!a.s.faint) - Number(!b.s.faint)).map(({ s, i }) => <g key={s.name} data-series={s.name} data-faint={s.faint || undefined}>
+          <path d={path(s.points)} fill="none" stroke={styleOf(i).colour} {...strokeOf(s.faint)} strokeDasharray={styleOf(i).dash} strokeLinejoin="round" />
+          {s.dots?.map(([a, b], k) => <circle key={k} cx={px(a)} cy={py(b)} r={s.faint ? 3 : 4} fill={styleOf(i).colour} fillOpacity={s.faint ? FAINT_OPACITY : undefined} stroke="var(--stage)" strokeWidth={1.5} data-dot="true" />)}
         </g>)}
       </g>
       {lines.map((l, i) => {
-        const along = l.axis === 'y', at = along ? py(l.at) : px(l.at), end = !along && at > (left + right) / 2;
+        const along = l.axis === 'y', at = along ? py(l.at) : px(l.at), spot = spots[i];
         return <g key={i} data-line={l.axis}>
           <line className="plot-ref" x1={along ? left : at} x2={along ? right : at} y1={along ? at : top} y2={along ? at : bottom} />
-          {l.label ? <text className="plot-text" {...halo} x={along ? right - 4 : at + (end ? -5 : 5)} y={along ? (at - top < 18 ? at + 15 : at - 6) : top + 13} textAnchor={along || end ? 'end' : 'start'}>{l.label}</text> : null}
+          {spot ? <text className="plot-text" {...halo} x={spot.x} y={spot.y} textAnchor={spot.end ? 'end' : 'start'}>{l.label}</text> : null}
         </g>;
       })}
       {cursor ? <g data-cursor={cursor.x} clipPath={`url(#${id}c)`}>
@@ -177,7 +208,7 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
       </g> : null}
     </svg>
     {named || fills.length ? <ul className="plot-legend" aria-label="Lines of the plot">
-      {named ? series.map((s, i) => <li key={s.name}><svg width="30" height="10" aria-hidden="true"><line x1="0" x2="30" y1="5" y2="5" stroke={styleOf(i).colour} strokeWidth="2.5" strokeDasharray={styleOf(i).dash} /></svg>{s.name}</li>) : null}
+      {named ? series.map((s, i) => <li key={s.name}><svg width="30" height="10" aria-hidden="true"><line x1="0" x2="30" y1="5" y2="5" stroke={styleOf(i).colour} {...strokeOf(s.faint)} strokeDasharray={styleOf(i).dash} /></svg>{s.name}</li>) : null}
       {fills.map(([name, side]) => <li key={side + name}><span className={`plot-swatch plot-fill-${side}`} aria-hidden="true" />{name}</li>)}
     </ul> : null}
     {cursor?.onMove ? <label className="plot-slider">{cursor.label ?? titleOf(x)}
