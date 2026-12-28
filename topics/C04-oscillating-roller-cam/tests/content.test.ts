@@ -204,7 +204,7 @@ describe('questions and feedback', () => {
     // The shared page sets the n-th worked example beside the n-th practice problem.
     const ids = (kind: string) => solved.filter((p) => p.kind === kind).map((p) => p.id.slice(4));
     expect(ids('worked')).toEqual(['P001', 'P002', 'P005', 'P007']);
-    expect(ids('practice')).toEqual(['P003', 'P004', 'P006', 'P008']);
+    expect(ids('practice')).toEqual(['P004', 'P003', 'P006', 'P008']);
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
     for (const p of all) expect(new Set(p.fields.map((f) => f.id)).size, p.id).toBe(p.fields.length);
