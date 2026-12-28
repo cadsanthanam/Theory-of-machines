@@ -48,20 +48,23 @@ function SetupFigure() {
   </>}</Drawing></Fig>;
 }
 
-/** Speed against time: a ripple in every cycle, a step when the load drops, and the governor bringing the level back. A sketch. */
-export const speedSketch = (): string => {
-  const level = (x: number) => (x < 150 ? 128 : x < 162 ? 128 - ((x - 150) / 12) * 52 : x < 215 ? 76 : 116 - 40 * Math.exp(-(x - 215) / 34));
+/** Speed against time: a ripple in every cycle, a step when the load changes, and the governor bringing the level back. A sketch.
+ *  With `rises` the load goes up, so the speed steps down: the same picture turned over. */
+export const speedSketch = (rises = false): string => {
+  const drop = (x: number) => (x < 150 ? 128 : x < 162 ? 128 - ((x - 150) / 12) * 52 : x < 215 ? 76 : 116 - 40 * Math.exp(-(x - 215) / 34));
+  const level = (x: number) => (rises ? 208 - drop(x) : drop(x));
   return Array.from({ length: 313 }, (_, i) => { const x = 36 + i; return `${i ? 'L' : 'M'}${x} ${(level(x) + 6 * Math.sin((x / 16) * 2 * Math.PI)).toFixed(1)}`; }).join('');
 };
-function SpeedFigure() {
-  return <Fig k="speed"><Drawing width={360} height={224} label={words('speed')}>{(u) => <>
+function SpeedFigure({ rises = false }: { rises?: boolean }) {
+  const key = rises ? 'speed-rises' : 'speed';
+  return <Fig k={key}><Drawing width={360} height={224} label={words(key)}>{(u) => <>
     {line(34, 14, 34, 184, u, 1.5, 'var(--muted)')}
     {line(34, 184, 352, 184, u, 1.5, 'var(--muted)')}
-    <line x1={150} x2={150} y1={76} y2={184} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${4 * u} ${4 * u}`} />
-    <path d={speedSketch()} fill="none" stroke="var(--moving)" strokeWidth={2.5 * u} strokeLinejoin="round" />
+    <line x1={150} x2={150} y1={rises ? 80 : 76} y2={184} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${4 * u} ${4 * u}`} />
+    <path d={speedSketch(rises)} fill="none" stroke="var(--moving)" strokeWidth={2.5 * u} strokeLinejoin="round" />
     <Label x={40} y={22} u={u} anchor="start">speed</Label>
     <Label x={354} y={204} u={u} anchor="end">time</Label>
-    <Label x={150} y={204} u={u}>load drops</Label>
+    <Label x={150} y={204} u={u}>{rises ? 'load rises' : 'load drops'}</Label>
     <Label x={354} y={30} u={u} anchor="end">change of level:</Label>
     <Label x={354} y={50} u={u} anchor="end">the governor’s job</Label>
     <Label x={156} y={156} u={u} anchor="start">ripple in each cycle:</Label>
@@ -138,11 +141,11 @@ const ClassesFigure = () => <Fig k="classes"><ControllingPlot /></Fig>;
 
 /** The figures by the keys of lesson.ts and content.ts. A practice problem or a question shows its drawing, if it has one, and then its hints. */
 const drawings: Readonly<Record<string, ReactNode>> = {
-  [lesson.overview.figure]: <SetupFigure />, speed: <SpeedFigure />, ball: <BallFigure />, pair: <PairFigure />, friction: <FrictionFigure />,
+  [lesson.overview.figure]: <SetupFigure />, speed: <SpeedFigure />, 'speed-rises': <SpeedFigure rises />, ball: <BallFigure />, pair: <PairFigure />, friction: <FrictionFigure />,
   hartnell: <HartnellFigure />, classes: <ClassesFigure />,
 };
 /** Which drawing stands beside each practice problem. */
-export const PRACTICE_DRAWING: Readonly<Record<string, string>> = { 'D11-P1': 'pair', 'D11-P2': 'friction', 'D11-P3': 'hartnell', 'D11-P4': 'speed' };
+export const PRACTICE_DRAWING: Readonly<Record<string, string>> = { 'D11-P004': 'pair', 'D11-P005': 'friction', 'D11-P006': 'hartnell', 'D11-P008': 'speed-rises' };
 export const figures: Readonly<Record<string, ReactNode>> = {
   ...drawings,
   ...Object.fromEntries(solved.filter((p) => p.kind === 'practice').map((p) => [p.figure!, <>{drawings[PRACTICE_DRAWING[p.id]!]}<Hints key={p.id} lines={HINTS[p.id]!} /></>])),

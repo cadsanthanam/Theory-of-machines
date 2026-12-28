@@ -40,7 +40,7 @@ test('D11 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('D11 Solved problems: steps one at a time, then a practice problem with its hints, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
-  const worked = page.getByTestId('gear-D11-W1'), practice = page.getByTestId('gear-D11-P1');
+  const worked = page.getByTestId('gear-D11-P001'), practice = page.getByTestId('gear-D11-P004');
   for (let i = 1; i <= 6; i++) { await worked.getByTestId('gear-step').click(); await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(i); }
   await worked.getByTestId('gear-answers').click();
   await expect(worked.getByTestId('gear-answer-list')).toContainText('183.1 rev/min');
@@ -63,7 +63,7 @@ test('D11 Assessment: eight questions, hints on request, and answers that surviv
   await expect(page.locator('.gear-card')).toHaveCount(8);
   await expect(page.getByTestId('d11-hint')).toHaveCount(8);
   await expect(page.getByTestId('d11-hints').locator('li')).toHaveCount(0);
-  const q = page.getByTestId('gear-D11-T7');
+  const q = page.getByTestId('gear-D11-P107');
   await q.getByText('a governor', { exact: true }).click();
   await q.getByTestId('gear-check').click();
   await expect(q.getByTestId('gear-result')).toContainText('the average speed does not change. The dip is inside each cycle');

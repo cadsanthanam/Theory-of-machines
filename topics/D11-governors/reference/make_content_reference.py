@@ -27,6 +27,11 @@ for name, args in (("w2", (2.5, 20, 0.3, 0.18, 30)), ("p2", (4, 30, 0.35, 0.2, 4
                    name + "_mean_rpm": (math.sqrt(up) + math.sqrt(down)) / 2 / RPM})
 # Practice problem 1: how little a fast Watt governor moves.
 values.update({"watt_speed_1": 300, "watt_speed_2": 320, "watt_height_300_mm": G / (300 * RPM) ** 2 * 1000, "watt_height_320_mm": G / (320 * RPM) ** 2 * 1000})
+# Worked problem 3: the speeds, the pull on a ball, and the load the spring and sleeve make at each place.
+for name, rpm, r in (("w3_low", 280, 0.12), ("w3_high", 300, 0.15)):
+    pull = 2.5 * (rpm * RPM) ** 2 * r
+    values.update({name + "_omega": rpm * RPM, name + "_pull": pull, name + "_load": 2 * 0.15 * pull / 0.1})
+values["w3_sleeveWeight"] = 6 * G
 # Third question: the height at 200 mm.
 values["q3_height_mm"] = math.sqrt(300 ** 2 - 200 ** 2)
 

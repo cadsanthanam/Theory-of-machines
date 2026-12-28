@@ -177,6 +177,25 @@ function liftAt(p: GovernorInput, radiusM: number): number | undefined {
   return undefined;
 }
 
+// ── Figures that follow from the equations, for the written pages and the drawings. ───────────────────────────────────────
+
+/** The weight of a mass, m g. */
+export const weightN = (massKg: number): number => massKg * STANDARD_GRAVITY;
+/** The middle of two speeds: what a range or a dead band is compared with. */
+export const meanSpeed = (first: number, second: number): number => (first + second) / 2;
+/** The pull toward the spindle that a ball needs, m ω² r. */
+export const ballPullN = (ballMassKg: number, speedRadPerS: number, radiusM: number): number => ballMassKg * speedRadPerS * speedRadPerS * radiusM;
+/** Watt read backwards: the height of the pivot above the balls at a speed, h = g/ω². */
+export const wattHeightM = (speedRadPerS: number): number => STANDARD_GRAVITY / (speedRadPerS * speedRadPerS);
+/** How far the balls of a Watt governor rise between two speeds: the height falls by as much. */
+export const wattRiseM = (fromRadPerS: number, toRadPerS: number): number => wattHeightM(fromRadPerS) - wattHeightM(toRadPerS);
+/** The controlling force of a Hartnell setting without friction as a straight line in the radius, ½ (m_s g + S) b/a. It can be read at any
+ *  radius, also outside the travel, where it shows the class of the setting and is no position the balls can take. */
+export const hartnellControllingLineN = (p: HartnellInput, radiusM: number): number => ((weightN(p.sleeveMassKg) + springForce(p, radiusM)) * p.sleeveArmM) / (2 * p.ballArmM);
+/** How far the squares of the rising and falling speeds stand from the square of the balance speed. */
+export const squaredSpeedShifts = (balanceRadPerS: number, riseRadPerS: number, fallRadPerS: number): { readonly above: number; readonly below: number } =>
+  ({ above: riseRadPerS * riseRadPerS - balanceRadPerS * balanceRadPerS, below: balanceRadPerS * balanceRadPerS - fallRadPerS * fallRadPerS });
+
 // ── Input rules ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const NAMES: Record<string, string> = {
@@ -309,7 +328,7 @@ export function solveGovernor(input: GovernorInput): Outcome<GovernorRun> {
       ...(friction > 0 ? { riseClass: classOf(p, friction), fallClass: classOf(p, -friction) } : {}),
       ...(lift === undefined ? {} : { sleeveLiftM: lift }),
       speedLow, speedHigh, speedRange,
-      ...(stabilityClass === 'unstable' ? {} : { sensitiveness: speedRange / ((speedLow + speedHigh) / 2) }),
+      ...(stabilityClass === 'unstable' ? {} : { sensitiveness: speedRange / meanSpeed(speedLow, speedHigh) }),
       ...(p.governorType === 'hartnell' ? {
         isochronousSpringForceN: p.springStiffnessNPerM * (p.sleeveArmM / p.ballArmM) * p.radiusLowM - p.sleeveMassKg * STANDARD_GRAVITY,
         isochronousSpeed: Math.sqrt((p.springStiffnessNPerM * p.sleeveArmM * p.sleeveArmM) / (2 * p.ballArmM * p.ballArmM * p.ballMassKg)),
@@ -349,7 +368,7 @@ export function queryGovernor(input: GovernorInput, radiusM: number): Outcome<Go
     const { riseSpeed, fallSpeed } = thresholds(p, radiusM);
     if (fallSpeed.status === 'valid') {
       const width = riseSpeed - fallSpeed.valueSI;
-      band = { riseSpeed, fallSpeed, deadBand: valid(width, 'rad/s'), deadBandShare: valid(width / ((riseSpeed + fallSpeed.valueSI) / 2), '1') };
+      band = { riseSpeed, fallSpeed, deadBand: valid(width, 'rad/s'), deadBandShare: valid(width / meanSpeed(riseSpeed, fallSpeed.valueSI), '1') };
     } else {
       diagnostics.push(holdsNote());
       band = { riseSpeed, fallSpeed, deadBand: { ...fallSpeed }, deadBandShare: { ...fallSpeed, unitSI: '1' } };
