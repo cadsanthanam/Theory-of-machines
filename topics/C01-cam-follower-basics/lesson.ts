@@ -1,7 +1,7 @@
 // C01 reading content: Overview, Concepts and Recap, with the words of draft/content.md. Numbers come from the model through view.ts and
 // content.ts and are checked against draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { at, show } from './content';
+import { at, CASES, show } from './content';
 import { discOf, fig, plain, START, toMm } from './view';
 
 const pre = show(START), right = { ...START, tip: 'knife' as const, lineMm: 10 }, k = show(right), kl = show({ ...right, lineMm: -10 }), f = show({ ...right, tip: 'flat' });
@@ -29,8 +29,8 @@ export const FIGURES = {
     text: `The preset in its starting position: the disc’s centre C is ${mm(pre.q)} straight below the turning centre O, and the roller sits straight above O. The base circle (${mm(pre.base)}) and the prime circle (${mm(pre.prime)}) are centred on O; the disc’s edge (${mm(pre.R)}) and the pitch curve (${mm(pre.pitch)}) are centred on C.` },
   letters: { title: 'Four curves, A to D', caption: 'A disc cam with a roller at its lowest position.',
     text: 'Four curves are drawn: A is the disc’s outline; B is a larger circle around the disc’s centre; C is a small circle around the turning centre inside the disc; D is a circle around the turning centre through the roller’s centre.' },
-  'offset-case': { title: 'Displacement diagram of this case', caption: 'The roller and the flat face on the offset line.',
-    text: 'The height of the follower against the cam angle over one turn, for the case in the question.' },
+  'offset-case': { title: 'The cam of this question', caption: `The roller on its line, ${mm(CASES.P106.lineMm)} to the right of O, at the start of the turn.`,
+    text: 'A round disc turned about a point off its centre, with a roller follower on a straight guide whose line passes to the right of the turning centre.' },
 } as const;
 export type FigureKey = keyof typeof FIGURES;
 
@@ -38,7 +38,7 @@ export type FigureKey = keyof typeof FIGURES;
 export const GOALS = [
   'Describe any follower in three words: how it moves, what touches the cam, and where its line lies.',
   'Name the trace point, base circle, prime circle, pitch curve and cam profile on a drawing, and work out their radii for a round disc cam.',
-  'Explain why the follower’s motion is set by the path of its trace point. Find the lift and the cam angle of the rise from one turn, with the follower in line and off to one side.',
+  'Explain what decides how the follower moves, using one cam and three followers. Find the lift and the cam angle of the rise from one turn, with the follower in line and off to one side.',
 ] as const;
 
 export const lesson: LessonData = {
@@ -58,7 +58,7 @@ export const lesson: LessonData = {
   symbols: [
     ['O', 'Turning centre of the cam', 'none'], ['C', 'Centre of the disc', 'none'], ['R', 'Radius of the disc', 'mm'], ['q', 'Distance from O to C: how far off-centre the disc is turned', 'mm'],
     ['Rr', 'Radius of the roller', 'mm'], ['e', 'Follower line: how far the follower’s line misses O, plus to the right', 'mm'], ['θ', 'Cam angle: how far the cam has turned anticlockwise from its starting position', 'degrees'],
-    ['Rb', 'Base circle radius', 'mm'], ['Rp', 'Prime circle radius', 'mm'], ['y', 'Height of the trace point above O', 'mm'], ['s', 'Displacement: height of the trace point above its lowest position', 'mm'], ['h', 'Lift: the largest displacement in one turn', 'mm'],
+    ['Re', 'R for a knife edge and R + Rr for a roller', 'mm'], ['β', 'Rise: the cam angle turned while the follower goes from its lowest to its highest', 'degrees'], ['yₗₒ, yₕᵢ', 'Lowest and highest heights of the trace point above O', 'mm'], ['Rb', 'Base circle radius', 'mm'], ['Rp', 'Prime circle radius', 'mm'], ['y', 'Height of the trace point above O', 'mm'], ['s', 'Displacement: height of the trace point above its lowest position', 'mm'], ['h', 'Lift: the largest displacement in one turn', 'mm'],
   ],
   concepts: [
     { id: 'cam', title: 'A cam and its follower', gist: 'A cam is a part that turns. The follower rests on it, and the cam’s shape pushes the follower along.', figure: 'joints',
@@ -85,7 +85,7 @@ export const lesson: LessonData = {
         replies: [`The knife edge is the lowest of the three at a quarter turn. It is only ${mm2(q90.knife)} up.`, `The roller is between the other two, at ${mm2(q90.roller)}.`, `Right. The flat face is up ${mm2(q90.flat)}, half the lift already.`, 'They are the same only at the lowest and highest points, 0° and 180°.'] },
       body: [`At θ = 0 the disc centre C is straight below O, so the top of the disc is at its lowest. After half a turn C is straight above O, and the top of the disc is 2q higher.`,
         `So, with the follower in line, the lift is h = 2q. On the preset that is 2 × ${pre.q} = ${mm(pre.lift)}.`,
-        `The lift is not the cam’s largest radius. That radius is R + q = ${mm(pre.R + pre.q)}, measured from O.`,
+        `The lift is not the cam’s largest radius. That radius is R + q = ${mm(pre.largest)}, measured from O.`,
         `On the way up the three tips differ. At a quarter turn on the preset the knife edge is up ${mm2(q90.knife)}, the roller ${mm2(q90.roller)} and the flat face ${mm2(q90.flat)}.`,
         `The roller moves exactly as a sharp point would if it ran on the pitch circle of radius ${mm(toMm(big))}. A bigger roller moves more like a flat face.`,
         'The knife-edge formula holds while the follower’s line is less than R − q from the turning centre; farther out, the follower would lose the cam for part of the turn. The roller formula is the same with R replaced by R + Rr, in the formula and in the limit.',
@@ -94,7 +94,7 @@ export const lesson: LessonData = {
         'The cam alone does not decide the motion: the tip matters too.'],
       example: `On the preset the lift is ${mm(pre.lift)}. At a quarter turn the knife edge is up ${mm2(q90.knife)} and the flat face ${mm2(q90.flat)}.` },
     { id: 'offset', title: 'Lift, rise and moving the line', gist: 'If the follower’s line misses the turning centre, the lowest and highest points are no longer half a turn apart.', figure: 'offset',
-      equations: ['Lowest height: y_lo = √((Re − q)² − e²)', 'Highest height: y_hi = √((Re + q)² − e²)', 'Lift: h = y_hi − y_lo', 'Rise: β = 180° + asin(e/(Re − q)) − asin(e/(Re + q))', 'Return: 360° − β'],
+      equations: ['Lowest height: yₗₒ = √((Re − q)² − e²)', 'Highest height: yₕᵢ = √((Re + q)² − e²)', 'Lift: h = yₕᵢ − yₗₒ', 'Rise: β = 180° + asin(e/(Re − q)) − asin(e/(Re + q))', 'Return: 360° − β'],
       check: { task: 'If the line moves to the left instead, does the rise take more or less than half a turn?', options: ['More.', 'Less.', 'Exactly half.'], answer: 1,
         replies: ['To the right it takes more. Moving the line to the other side swaps the rise and the return.', `Right. On the left it takes ${d1(kl.rise)}, the return time it had on the right.`, 'That is true only in line.'] },
       body: ['The trace point of a knife edge or roller is always the same distance from C, and C is always q from O. So the trace point is nearest to O when O lies between C and the trace point, and farthest when C lies between O and the trace point. In line, these happen at 0° and 180°.',
@@ -113,11 +113,12 @@ export const lesson: LessonData = {
       'The trace point is the tip of a knife edge, the centre of a roller, and for a flat face the point of the face on the follower’s line.',
       'The cam profile is the cam’s edge. The base circle is the smallest circle about the turning centre inside the cam. The pitch curve is the path of the trace point around the cam. The prime circle is the smallest circle about the turning centre that touches the pitch curve.',
       'The follower moves as its trace point moves around the cam. For a roller, that path is the pitch curve, not the cam’s edge.',
+      'A flat face on this disc cam, in line, moves exactly as simple harmonic motion, one of the motion laws of Follower motion laws, would move it. That topic starts from the motion you want and leaves the cam’s shape for later.',
     ],
     formulas: [
       ['Base circle radius', 'Rb = R − q', 'Round disc cam'], ['Prime circle radius', 'Rp = Rb + Rr', 'Roller; for a knife edge Rp = Rb'], ['Pitch circle radius', 'R + Rr', 'About the disc centre'], ['Lift in line', 'h = 2q', 'Every tip'],
       ['Height, knife edge', 'y = −q cos θ + √(R² − (e − q sin θ)²)', 'The roller uses R + Rr'], ['Height, flat face', 'y = R − q cos θ', 'Any line'],
-      ['Lowest and highest, offset', 'y_lo = √((Re − q)² − e²), y_hi = √((Re + q)² − e²)', 'e less than Re − q'], ['Rise, offset', '180° + asin(e/(Re − q)) − asin(e/(Re + q))', 'e less than Re − q'],
+      ['Lowest and highest, offset', 'yₗₒ = √((Re − q)² − e²), yₕᵢ = √((Re + q)² − e²)', 'Line less than Re − q from the turning centre'], ['Rise, offset', '180° + asin(e/(Re − q)) − asin(e/(Re + q))', 'Line less than Re − q from the turning centre'],
     ],
     mistakes: [
       { wrong: 'The roller rolls on the pitch curve.', right: 'The roller touches the cam’s edge; its centre runs on the pitch curve.' },
@@ -127,7 +128,7 @@ export const lesson: LessonData = {
       { wrong: 'The cam pulls the follower back down.', right: 'Nothing in the cam pulls the follower back; contact is assumed.' },
       { wrong: 'Moving the line changes every follower alike.', right: 'Moving the line changes the knife edge most and the flat face not at all.' },
     ],
-    limits: 'Perfect, rigid parts in one plane that always touch. No springs, forces, speeds or wear. A flat face on this disc cam, in line, moves exactly as simple harmonic motion, one of the motion laws of Follower motion laws, would move it. That topic starts from the motion you want and leaves the cam’s shape for later.',
+    limits: 'Perfect, rigid parts in one plane that always touch. No springs, forces, speeds or wear.',
     recall: [
       { objective: 'LO1', prompt: 'What are the three words for a follower?', answer: 'It slides or swings. It ends in a knife edge, a roller or a flat face. A sliding follower is in line, or offset by so many millimetres to a named side.' },
       { objective: 'LO2', prompt: 'How far apart are the base circle and the prime circle of a roller follower?', answer: 'One roller radius: Rp = Rb + Rr.' },

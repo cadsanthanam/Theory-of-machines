@@ -1,5 +1,5 @@
-// F01 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts, and every label and
-// option set of the lab comes from view.ts, so that the words and the rig agree. All cases are newly authored; wording is draft.
+// F01 text of the Overview, Concepts and Recap sections. The values of the cases come from model.ts through view.ts; the net force of the
+// sliding example is a subtraction of two of them, written here (SSOT 5.5-F38). All cases are newly authored; wording is draft.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { DEG, RIG, angle, dataOf, effortsOf, fig, force, newtons, rigFrictionAngle, two, valueOf } from './view';
 
@@ -23,7 +23,7 @@ export const lesson: LessonData = {
       'The same ramp comes back later in this chapter. A screw thread is a ramp wrapped round a cylinder, so the screw jack in the next topic uses what you learn here.',
       'Skills you will use: weight W = m g; splitting a force into two parts at right angles; sine, cosine and tangent of an angle in degrees and their inverses; Newton\'s second law along a line; v² = 2 a s for a body that starts from rest.',
     ],
-    guess: 'The crate rests on a gentle ramp and does not move. Is there a friction force on it at all?',
+    guess: 'You push the crate up the ramp, but not hard enough to make it move up. Can the friction on the crate point down the slope?',
     guessNote: 'Write your guess down. The experiment will show you.',
     figure: 'loadingRamp',
     figureTitle: 'The crate on the loading ramp',
@@ -45,9 +45,9 @@ export const lesson: LessonData = {
     ['φs', 'friction angle, tan φs = μs; also the steepest slope the crate stays on', '°'],
     ['μ', 'one coefficient used both at rest and while sliding, μs = μk = μ', '—'],
     ['φ', 'friction angle when there is one coefficient, tan φ = μ', '°'],
-    ['F_min', 'the least force that can start the block up the ramp', 'N'],
+    ['Fₘᵢₙ', 'the least force that can start the block up the ramp', 'N'],
     ['R', 'total push of the ramp: N and F_f together', 'N'],
-    ['F_u, F_d', 'the force that just starts the crate up; the force that just holds it', 'N'],
+    ['Fᵤ, F_d', 'the force that just starts the crate up; the force that just holds it', 'N'],
     ['a', 'acceleration along the ramp', 'm/s²'],
     ['s, v, t', 'distance slid, speed, time since release', 'm, m/s, s'],
   ],
@@ -167,14 +167,14 @@ export const lesson: LessonData = {
       gist: 'A rope tilted above the ramp lifts part of the crate, so friction is smaller. The least pull comes when the rope is tilted by the friction angle.',
       body: [
         "To start the crate up the ramp, your force must beat the weight's pull down the slope and friction at its limit, μs N, which now acts down the slope. A rope tilted above the ramp does two things. Only part of it pulls along the ramp. But it also lifts the crate a little, so N and the limit μs N get smaller.",
-        'Balancing both directions gives one formula for the force that just starts the crate up, F_u. It is least when cos(θ − φs) = 1, that is, when the rope is tilted above the ramp by the friction angle.',
+        'Balancing both directions gives one formula for the force that just starts the crate up, Fᵤ. It is least when cos(θ − φs) = 1, that is, when the rope is tilted above the ramp by the friction angle.',
         'A horizontal push is the worst of the three usual choices. It pushes the crate into the ramp, so N and friction grow. A horizontal push towards the ramp is aimed into the ramp by the slope angle, so θ = −α.',
         'The force that just holds the crate, F_d, has the same form with the signs turned round. A negative F_d means the crate stays by itself. A push of that size the other way would start it down.',
         'Two limits. A rope pulled so steeply that it is vertical, or steeper, lifts the crate off before it starts up. A push aimed too steeply into the ramp adds more friction than push, so no push in that direction can start it.',
         'A common mistake: "Pulling along the ramp is the easiest way to move the block." A rope tilted up by the friction angle needs less force, because it reduces friction more than it loses along the ramp.',
         'Another common mistake: "The normal force is W cos α whatever the pull." A tilted rope lowers N, a horizontal push raises it; that is why the three forces differ.',
       ],
-      equations: ['Start up: F_u = W sin(α + φs) / cos(θ − φs)', 'Just hold: F_d = W sin(α − φs) / cos(θ + φs); negative means it stays by itself', 'Along the ramp (θ = 0): F_u = W (sin α + μs cos α), F_d = W (sin α − μs cos α)', 'Horizontal push: W tan(α + φs) to start it up, W tan(α − φs) to hold it', 'Least pull: F_min = W sin(α + φs), with the rope at θ = φs above the ramp'],
+      equations: ['Start up: Fᵤ = W sin(α + φs) / cos(θ − φs)', 'Just hold: F_d = W sin(α − φs) / cos(θ + φs); negative means it stays by itself', 'Along the ramp (θ = 0): Fᵤ = W (sin α + μs cos α), F_d = W (sin α − μs cos α)', 'Horizontal push: W tan(α + φs) to start it up, W tan(α − φs) to hold it', 'Least pull: Fₘᵢₙ = W sin(α + φs), with the rope at θ = φs above the ramp'],
       example: `On the 20° ramp, a push along the ramp needs ${along} to start the crate up. A rope at ${phi} above the ramp needs only ${easiest}. A horizontal push needs ${level}, because it presses the crate onto the ramp.`,
       check: {
         task: 'Which needs the least force to start the crate up the 20° ramp?',

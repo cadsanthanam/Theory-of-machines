@@ -11,9 +11,9 @@ import { Button } from '../../src/shared/ui/Button';
 import { CamDrawing } from './Rig';
 import type { Tip } from './model';
 import {
-  ACTIVITIES, KEY_STEP_DEG, LINE_CHOICES, PLAY_SECONDS_PER_TURN, STATE_SENTENCE, TIPS, TIP_NAME,
-  circleFigures, circlesSentence, curve, diagramTop, discOf, done, eventAngles, fig, gapSentence, liftAt, lineLabelText, lineSentence, plain, possibleTips,
-  reachedQuarter, read, snap, stageText, stepTo, swapSentence, tableRows, textsOf, toDeg, touchSentence, why, wrapDeg,
+  ACTIVITIES, KEY_STEP_DEG, LINE_CHOICES, PLAY_SECONDS_PER_TURN, TIPS, TIP_NAME,
+  circleFigures, circlesSentence, curve, diagramTop, discOf, done, eventAngles, extremeSentence, fig, gapSentence, liftAt, lineLabelText, lineSentence, plain, possibleTips,
+  reachedQuarter, read, snap, stageText, stateSentence, stepTo, swapSentence, tableRows, textsOf, toDeg, touchSentence, why, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
@@ -43,7 +43,9 @@ export function TryCam() {
   const activity = activityOf(key), d = useMemo(() => discOf(s), [s]);
   const tips = useMemo(() => (key === 'swap' ? possibleTips(s) : [s.tip]), [key, s]);
   const curves = useMemo(() => tips.map((tip) => ({ tip, points: curve({ ...s, tip }) })), [s, tips]);
-  const table = useMemo(() => (more ? tableRows(s, tips) : []), [more, s, tips]);
+  // In the third activity the table compares the three followers on the chosen line; the diagram keeps the one on the drawing.
+  const tabled = useMemo(() => (key === 'line' ? possibleTips(s) : tips), [key, s, tips]);
+  const table = useMemo(() => (more ? tableRows(s, tabled) : []), [more, s, tabled]);
   const top = diagramTop(s, typed), lift = liftAt(s, theta);
 
   // A cam angle of a quarter turn or more, with the cam turned by hand or by Play, counts the follower on the drawing as tried.
@@ -133,7 +135,7 @@ export function TryCam() {
       </div>
     </div>
     <p className="vel-observation" role="status" data-testid="c01-says">{says}</p>
-    {event ? <p className="vel-note" role="status" data-testid="c01-event">{STATE_SENTENCE[event.kind]}</p> : null}
+    {event ? <p className="vel-note" role="status" data-testid="c01-event">{stateSentence(event.kind, d)}</p> : null}
     {refused ? <p className="gear-feedback" role="alert" data-testid="c01-refused">{refused}</p> : null}
 
     <div className="vel-controls">
@@ -152,10 +154,11 @@ export function TryCam() {
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       <dl className="vel-numbers" aria-label="The circles of this cam" data-testid="c01-circles">{circleFigures(s).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
       {gapSentence(s) ? <p data-testid="c01-gap">{gapSentence(s)}</p> : null}
+      {key === 'line' ? <p data-testid="c01-extremes">{extremeSentence(s)}</p> : null}
       {key === 'line' ? <p data-testid="c01-touch">{touchSentence(s)}</p> : null}
       <p>Heights of the trace point above the turning centre: knife edge y = −q cos θ + √(R² − (e − q sin θ)²); roller, the same with R + Rr in place of R; flat face y = R − q cos θ. In line the lift is 2q.</p>
       {more ? <PlotTable testId="c01-table" caption="Displacement every 30 degrees and at the lowest and highest positions"
-        columns={['Cam angle', ...tips.map((t) => `${capital(TIP_NAME[t])} (mm)`), 'Position']}
+        columns={['Cam angle', ...tabled.map((t) => `${capital(TIP_NAME[t])} (mm)`), 'Position']}
         rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', ...r.values.map((v) => (v === null ? '—' : fig(v, 2))), r.note])} /> : null}
 
       <div className="vel-controls">
@@ -167,7 +170,7 @@ export function TryCam() {
       <form className="c01-sizes" aria-label="Change the sizes" onSubmit={(e) => { e.preventDefault(); commit(); }}>
         <h2>Change the sizes</h2>
         {FIELDS.filter(([f]) => f !== 'roller' || s.tip === 'roller').map(([f, label]) => <label key={f} className="c01-field">{label} (mm)
-          <input type="text" inputMode="numeric" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c01-size-${f}`} />
+          <input type="text" inputMode={f === 'line' ? 'text' : 'numeric'} value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c01-size-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         <Button type="submit">Use these sizes</Button>
         {bad ? <p className="gear-error" role="alert" data-testid="c01-sizes-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}

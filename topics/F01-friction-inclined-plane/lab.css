@@ -9,7 +9,7 @@
 .vel-stage .f01-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .f01-hit:active{cursor:grabbing}
 .f01-state{min-height:34px;margin:6px 0 0}.f01-pull,.f01-mark{margin:4px 0;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums}
 .f01-note{min-height:18px}.f01-found{margin:4px 0 8px;font-size:15px;line-height:22px;font-weight:600}.f01-found:empty{margin:0}
-.f01-guess{margin:12px 0 0}
+.f01-guess{margin:0 0 12px}
 .f01-check{width:fit-content;max-width:100%}
 
 /* The badge: a shape and a word. */

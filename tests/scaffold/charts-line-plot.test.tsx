@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // The shared line plot (src/shared/charts): it places what it is given, labels both axes, and offers a text alternative and a slider.
+import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
@@ -66,11 +67,49 @@ describe('LinePlot', () => {
     expect(drawn.map((g) => g.hasAttribute('data-faint'))).toEqual([true, false, false]);
     const faint = drawn[0]!.querySelector('path')!, full = drawn[2]!.querySelector('path')!;
     expect(Number(faint.getAttribute('stroke-width'))).toBeLessThan(Number(full.getAttribute('stroke-width')));
-    expect([faint.getAttribute('stroke-opacity'), full.getAttribute('stroke-opacity')]).toEqual(['0.55', null]);
+    expect([faint.getAttribute('stroke-opacity'), full.getAttribute('stroke-opacity')]).toEqual(['0.8', null]);
     expect(faint.getAttribute('stroke-dasharray')).toBe('8 5');
-    expect(drawn[0]!.querySelector('[data-dot]')!.getAttribute('fill-opacity')).toBe('0.55');
+    expect(drawn[0]!.querySelector('[data-dot]')!.getAttribute('fill-opacity')).toBe('0.8');
     const samples = [...container.querySelectorAll('.plot-legend line')];
-    expect(samples.map((l) => l.getAttribute('stroke-opacity'))).toEqual([null, '0.55', null]);
+    expect(samples.map((l) => l.getAttribute('stroke-opacity'))).toEqual([null, '0.8', null]);
+  });
+  it('keeps every faint line colour at 3 to 1 or better against the stage, in both themes', () => {
+    const { container } = render(<LinePlot {...base} series={[0, 1, 2, 3].map((i) => ({ name: `Line ${i}`, points: wave, faint: true }))} />);
+    const drawn = [...container.querySelectorAll('[data-series] path')];
+    const css = readFileSync('src/shared/design.css', 'utf8');
+    const blocks = [/:root \{([^}]*)\}/.exec(css)![1]!, /:root\[data-theme=dark\] \{([^}]*)\}/.exec(css)![1]!];
+    const rgb = (block: string, token: string) => new RegExp(`${token}:#([0-9A-Fa-f]{6})`).exec(block)![1]!.match(/../g)!.map((h) => parseInt(h, 16));
+    const light = (c: number[]) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, k) => sum + v * [0.2126, 0.7152, 0.0722][k]!, 0);
+    for (const block of blocks) for (const path of drawn) {
+      const token = path.getAttribute('stroke')!.slice(4, -1), alpha = Number(path.getAttribute('stroke-opacity'));
+      const stage = rgb(block, '--stage'), seen = rgb(block, token).map((v, k) => alpha * v + (1 - alpha) * stage[k]!);
+      const [hi, lo] = [light(seen), light(stage)].sort((a, b) => b - a) as [number, number];
+      expect((hi + 0.05) / (lo + 0.05), token).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it('shows the values it is given in a closed block under the picture, and nothing when given none', () => {
+    const without = render(<LinePlot {...base} />);
+    expect(without.container.querySelector('details')).toBeNull();
+    without.unmount();
+    const { container } = render(<LinePlot {...base} table={{ caption: 'Positions of the mass', columns: ['t (s)', 'x (mm)'], rows: [['0.00', '20.0']] }} />);
+    const block = container.querySelector('details')!;
+    expect(block.open).toBe(false);
+    expect(block.querySelector('summary')!.textContent).toBe('Table of values');
+    expect(block.querySelector('caption')!.textContent).toBe('Positions of the mass');
+    expect([...block.querySelectorAll('tbody tr > *')].map((c) => c.textContent)).toEqual(['0.00', '20.0']);
+    expect(container.querySelector('.plot-svg')!.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('has a slider that says the position with the unit of the axis when the caller gives no words', () => {
+    const said = (props: Partial<LinePlotProps>) => {
+      const view = render(<LinePlot {...base} {...props} />), text = screen.getByRole('slider').getAttribute('aria-valuetext');
+      view.unmount();
+      return text;
+    };
+    const onMove = () => {};
+    expect(said({ cursor: { x: 0.5, onMove } })).toBe('0.50 s');
+    expect(said({ cursor: { x: 0.57, onMove, step: 0.01 } })).toBe('0.57 s');
+    expect(said({ x: { name: 'Frequency ratio', min: 0, max: 3 }, cursor: { x: 1.5, onMove, step: 0.5 } })).toBe('1.5');
+    expect(said({ x: { name: 'Speed', unit: 'rev/min', min: -90, max: 1200 }, cursor: { x: -30, onMove, step: 10 } })).toBe('−30 rev/min');
   });
   it('moves a line label that would cover another one, and leaves labels that have room where they were', () => {
     const labels = (lines: LinePlotProps['lines']) => {
@@ -144,5 +183,7 @@ describe('PlotTable', () => {
     expect(screen.getByRole('region', { name: 'Values along the time axis' }).getAttribute('tabindex')).toBe('0');
     expect(screen.getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['t (s)', 'x (mm)']);
     expect(screen.getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['0.00', '0.05']);
+    const caption = document.querySelector('table caption')!;
+    expect(caption.textContent).toBe('Values along the time axis'); // printed, not only an aria-label
   });
 });

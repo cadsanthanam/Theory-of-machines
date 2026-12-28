@@ -6,6 +6,7 @@ import { adviceFor } from '../../../src/shared/gears/lesson';
 import { markAll, markNumber, tolerance } from '../../../src/shared/learning/grade';
 import type { ChoiceField, NumberField } from '../../../src/shared/learning/grade';
 import { ASSESSMENT_NOTE, BOARD_SLIDE_DEG, CASES, MARGINS, CLOSE_FORCES, SMALL_PUSH, MARKING_NOTE, METHODS, METHODS_INTRO, PROBLEM_FIGURES, SIZES_NOTE, WAYS_OF_FIVE, items, solved } from '../content';
+import { ACTIVITIES, figureTexts, hiddenSettings, moreLines, observation } from '../view';
 import type { F01Problem } from '../content';
 import { glossary, lesson, neighbours } from '../lesson';
 import { metadata } from '../topic';
@@ -99,6 +100,10 @@ const REFERENCE: Readonly<Record<string, Ref>> = {
   },
 };
 
+/** The net force of Practice 2 as its line shows it: 90 N less the two values printed beside it, to three decimals. */
+const to3 = (x: number) => Number(Math.abs(x).toFixed(3));
+const NET_90 = 90 - to3(out('F18', 'frictionNeededN')) - to3(out('F18', 'frictionN', 2));
+
 /** The numbers each problem may print: its fixtures, its lesson values, its given data and the arithmetic on that data. */
 const tanDeg = (x: number) => Math.atan(x) * DEGREES;
 const ALLOWED: Readonly<Record<string, readonly number[]>> = {
@@ -106,7 +111,7 @@ const ALLOWED: Readonly<Record<string, readonly number[]>> = {
   'F01-P002': [...pool(['F15'], ['p002']), 60, G, 12, 0.25, 25, 0, -12],
   'F01-P003': [...pool(['F16']), 25, 8, 16, 15, G, 8 * G, (100 * out('F16', 'frictionN')) / out('F16', 'frictionLimitN')],
   'F01-P004': [...pool(['F17'], ['p004']), 25, 25 * G, 35, 0.4],
-  'F01-P005': [...pool(['F18'], ['p005']), 15, G, 15 * G, 10, 0.35, 0.3, 20, 90, 1.5],
+  'F01-P005': [...pool(['F18'], ['p005']), NET_90, 15, G, 15 * G, 10, 0.35, 0.3, 20, 90, 1.5],
   'F01-P006': [...pool(['F19'], ['p006']), 35, G, 35 * G, 10, 0.15, 30],
   'F01-P007': [...pool(['F20'], ['p007']), 0.62, 2.5, 30, G, 2.5 * G],
   'F01-P101': [...pool(['F21'], ['p101']), 30, G, 30 * G, 25, 0.55, 0.45, 50, 20, 0.5, 98.1],
@@ -151,6 +156,9 @@ describe('F01 problems against the reference', () => {
     expect(strangers([ASSESSMENT_NOTE], marked)).toEqual([]);
     expect(strangers([METHODS_INTRO, SIZES_NOTE, ...strings(METHODS, [])], [1, 2, 3, 4])).toEqual([]);
   });
+  it('prints a subtraction of the net force that repeats from the figures on the line', () => {
+    expect(byId('F01-P005').methods![0]!.steps[5]).toBe('Net force up the slope: 90 − 25.552 − 43.474 = 20.974 N. So a = 20.974 / 15 = 1.40 m/s² up the slope.');
+  });
   it('takes the least of the four ways of the fifth question from the same four forces as the fixtures', () => {
     [0, 1, 2, 3].forEach((i) => expect(WAYS_OF_FIVE()[i]).toBeCloseTo(out('F25', 'effortStartUpN', i), 9));
   });
@@ -179,6 +187,10 @@ describe('every number of the written sections', () => {
     // The shared page lists the outcomes from the manifest and prints the note straight under the guess, so neither is said here.
     expect(overview.paragraphs.join(' ')).not.toContain('By the end of this topic');
     expect(overview.guessNote).toBe('Write your guess down. The experiment will show you.');
+    // Nothing else on the Overview settles the guess: not the heading, a paragraph, the figure, the scope, the refresher or an outcome.
+    expect(overview.guess).toMatch(/Can the friction on the crate point down the slope\?$/);
+    const rest = [overview.question, ...overview.paragraphs, lesson.scope, ...overview.prior.map((p) => p.text), ...strings(figureTexts().loadingRamp), ...metadata.objectives.map((o) => o.title)];
+    expect(rest.join(' ')).not.toMatch(/down the slope|down the ramp|against (the|your) push/i);
   });
   it('symbols, scope, word list and neighbours', () => {
     expect(strangers([...strings(symbols), scope, ...strings(glossary), ...strings(neighbours)], [G, 0])).toEqual([]);
@@ -245,6 +257,18 @@ describe('marking', () => {
 });
 
 describe('words', () => {
+  const learner = [
+    ...strings(lesson), ...strings(glossary), ...strings(neighbours), ...strings(PROBLEM_FIGURES), ...strings(figureTexts()), ...strings(METHODS, []),
+    METHODS_INTRO, SIZES_NOTE, MARKING_NOTE, ASSESSMENT_NOTE, ...all.flatMap((p) => strings({ ...p, advice: p.advice ?? {} })),
+    ...Object.values(ACTIVITIES).flatMap((a) => [a.title, a.goal, a.instruction, a.endOfRange, a.guess.question, ...a.guess.options, a.handle.label, observation(a.id), ...moreLines(a.id), ...hiddenSettings(a.id).flat()]),
+  ];
+  it('keeps an underscore only where Unicode has no subscript letter', () => {
+    // There is a subscript u and a subscript m, i and n; there is none for f or d, so F_f, F_d and F_need stay.
+    expect([...new Set(learner.flatMap((text) => text.match(/\w+_\w+/g) ?? []))].sort()).toEqual(['F_d', 'F_f', 'F_need']);
+  });
+  it('calls the cards by their headings', () => {
+    for (const text of learner) expect(text).not.toMatch(/worked problem|practice problem \d|practice problems \d/i);
+  });
   it('has no word that belongs to the code, and a recap question for every objective', () => {
     const texts = [...strings(lesson), ...all.flatMap((p) => strings({ ...p, advice: p.advice ?? {} })), ...strings(glossary), ...strings(PROBLEM_FIGURES)];
     for (const text of texts) expect(text).not.toMatch(/undefined|NaN|infeasible|invalid|impending-|sliding-|\$\{|−0(\.0+)?\b/);

@@ -149,3 +149,14 @@ describe('the diagram and the drawing', () => {
     expect([view.lineLabelText(START), view.lineLabelText(right), view.lineLabelText(at({ lineMm: -10 }))]).toEqual(['in line', '10 mm to the right', '10 mm to the left']);
   });
 });
+
+describe('the state and extreme sentences', () => {
+  it('say the lift at the highest point, and where the drawn follower is lowest and highest', () => {
+    const right: Settings = { ...START, tip: 'knife', lineMm: 10 };
+    expect(view.stateSentence('lowest', view.discOf(START))).toBe('The follower is at its lowest point.');
+    expect(view.stateSentence('highest', view.discOf(START))).toBe('The follower is at its highest point, 20.00 mm above its lowest.');
+    expect(view.extremeSentence(START)).toBe('The roller is lowest, 40.00 mm above the turning centre, at 0.0°, and highest, 60.00 mm, at 180.0°.');
+    expect(view.extremeSentence(right)).toContain(`lowest, ${view.mmText(view.discOf(right).lowestHeight)} above the turning centre`);
+    expect(view.extremeSentence({ ...START, offCentreMm: 0 })).toBe(view.NO_LIFT);
+  });
+});
