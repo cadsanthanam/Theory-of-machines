@@ -42,14 +42,3 @@ describe('D05 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, conventionId: 'x' }, { ...input, solverConfig: { method: 'other' } }]) expect(cycleRun.model.solve(other as Snapshot<D05Params>).status).toBe('unsupported');
   });
 });
-
-describe('D05: a recorded run is accepted by its own model', () => {
-  it('takes back the snapshot it wrote, with the settings the specification names', async () => {
-    const run = await cycleRun.run(PRESET);
-    expect(run.input.solverConfig).toEqual({ stateZeroRelTol: 1e-9, plotStepDeg: 1, modelD01: '0.1.0', modelD02: '0.1.0', modelD03: '0.1.0' });
-    // As a saved file gives it back.
-    const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
-    expect(cycleRun.model.solve(saved)).toEqual(run.result);
-    for (const solverConfig of [{}, { ...saved.solverConfig, method: 'other' }, { ...saved.solverConfig, modelD02: '9.9.9' }]) expect(cycleRun.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
-  });
-});

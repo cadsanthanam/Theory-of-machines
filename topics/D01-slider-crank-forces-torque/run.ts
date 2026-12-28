@@ -28,6 +28,7 @@ export const sliderCrankForcesRun = defineStructuredSweptRun({
   },
   // Topic SSOT 2.8 and 4.1: closed form at each angle; the curve and the extremes of the run are sampled and refined.
   solver: {
+    method: { label: 'method', unitSI: '', value: 'closed form' },
     curveStepDeg: { label: 'step of the torque curve', unitSI: 'degree', value: 1 },
     extremaGrid: { label: 'grid for the greatest values over a turn', unitSI: '', value: 3600 },
     goldenMaxIter: { label: 'greatest number of refinement steps', unitSI: '', value: 200 },

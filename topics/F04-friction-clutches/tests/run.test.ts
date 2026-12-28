@@ -101,7 +101,7 @@ describe('F04 sizing runs', () => {
   it('keep a record of their own, apart from the clutch case', async () => {
     const a = await sizeRun.run(SIZE);
     expect(a.runId).toBe(hash(a.input));
-    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f04-friction-clutch-sizing', parametersSI: SIZE, solverConfig: { modelF03: '0.1.0' } });
+    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f04-friction-clutch-sizing', parametersSI: SIZE, solverConfig: { assumption: 'uniform wear', modelF03: '0.1.0' } });
     expect((await sizeRun.run({ ...SIZE, pairs: 4 })).runId).not.toBe(a.runId);
   });
 
@@ -120,12 +120,13 @@ describe('F04: a recorded run is accepted by its own model', () => {
     // As a saved file gives it back.
     const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
     expect(solve(saved)).toEqual(run.result);
-    for (const solverConfig of [{}, { modelF03: '0.1.0', assumption: 'uniform wear' }, { modelF03: '9.9.9' }]) expect(solve({ ...saved, solverConfig }).status).toBe('unsupported');
+    for (const solverConfig of [{}, { modelF03: '0.1.0', other: 1 }, { modelF03: '9.9.9' }]) expect(solve({ ...saved, solverConfig }).status).toBe('unsupported');
   });
   it('a sizing record goes back into its own model', async () => {
     const run = await sizeRun.run(SIZE);
+    expect(run.input.solverConfig).toEqual({ assumption: 'uniform wear', modelF03: '0.1.0' });
     const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
     expect(sizeRun.model.solve(saved)).toEqual(run.result);
-    for (const solverConfig of [{}, { modelF03: '0.1.0', assumption: 'uniform wear' }, { modelF03: '9.9.9' }]) expect(sizeRun.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
+    for (const solverConfig of [{}, { modelF03: '0.1.0' }, { assumption: 'uniform wear', modelF03: '9.9.9' }]) expect(sizeRun.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
   });
 });

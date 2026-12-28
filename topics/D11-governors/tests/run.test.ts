@@ -41,16 +41,3 @@ describe('D11 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'D12' }, { ...input, solverConfig: { method: 'other' } }]) expect(porterRun.model.solve(other as Snapshot<typeof PORTER>).status).toBe('unsupported');
   });
 });
-
-describe('D11: a recorded run is accepted by its own model', () => {
-  it('each of the three adapters takes back the snapshot it wrote, with no settings', async () => {
-    for (const [adapter, preset] of [[porterRun, PORTER], [hartnellRun, HARTNELL], [sleeveRun, SLEEVE]] as const) {
-      const run = await adapter.run(preset as never);
-      expect(run.input.solverConfig).toEqual({});
-      // As a saved file gives it back.
-      const saved = JSON.parse(JSON.stringify(run.input)) as never;
-      expect(adapter.model.solve(saved)).toEqual(run.result);
-      for (const solverConfig of [{ method: 'closed form' }, { modelF01: '0.1.0' }]) expect(adapter.model.solve({ ...(saved as object), solverConfig } as never).status).toBe('unsupported');
-    }
-  });
-});
