@@ -13,6 +13,9 @@ test('F01 Overview, Concepts and Recap: question, objectives, seven ideas with a
   await open(page, 'intro');
   await expect(page.getByRole('heading', { name: /Will the crate stay on the ramp/ })).toBeVisible();
   await expect(page.locator('.gear-goals li')).toHaveCount(3);
+  await expect(page.getByText('By the end of this topic')).toHaveCount(0);
+  await expect(page.getByText('Write your guess down. The experiment will show you.')).toBeVisible();
+  await expect(page.getByTestId('lesson-content')).not.toContainText('101.6 N'); // the guess is not answered above the experiment
   await expect(page.getByTestId('lesson-content')).toContainText('Draft content, faculty review pending.');
   await page.getByRole('link', { name: 'Read the concepts' }).click();
   await expect(page.locator('[data-concept]')).toHaveCount(7);
