@@ -6,7 +6,7 @@ import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { CASES, HINTS, RIMS, TITLES, items, practice, worked } from '../content';
+import { CASES, HINTS, RIMS, items, practice, worked } from '../content';
 import type { CaseId } from '../content';
 import { ACTIVITIES, FIGURES, REFERENCE_WITH_MOVING_MASS, lesson } from '../lesson';
 import { metadata } from '../topic';
@@ -177,7 +177,7 @@ const strings = (x: unknown, skip = /^(id|kind|lo|to|figure|topicId|objective)$/
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !skip.test(k)).flatMap(([, v]) => strings(v, skip)) : [];
 /** A problem's words: prompt, given, labels, options, steps, explanation, feedback and hints. Accepted values are checked above. */
 const words = (p: GearProblem) => [p.prompt, ...(p.given ?? []), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.methods), p.explanation, ...strings(p.hint),
-  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a])), TITLES[p.id]!];
+  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]))];
 
 const PROBLEM_FIXTURES: Readonly<Record<string, readonly string[]>> = {
   P001: ['F1'], P002: ['F8'], P003: ['F2b', 'F1'], P004: ['F9'], P005: ['F3', 'F2b', 'F1'], P006: ['F10'], P007: ['F2b', 'F2a', 'F1'], P008: ['F11', 'F1'], P009: ['F4', 'F2b', 'F1'], P010: ['F12', 'F9'],
@@ -218,7 +218,6 @@ describe('questions and feedback', () => {
     expect(items.map((p) => p.id.slice(4))).toEqual(['P101', 'P102', 'P106', 'P103', 'P104', 'P105', 'P109', 'P107', 'P108']);
     expect(items.map((p) => p.lo)).toEqual(['LO1', 'LO1', 'LO1', 'LO2', 'LO2', 'LO3', 'LO3', 'LO4', 'LO4']);
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
-    expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) { expect(p.methods![0]!.steps.at(-1)).toMatch(/^Check\./); expect(FIGURES).toHaveProperty(p.figure!); }
     for (const p of items) if (p.figure) expect(FIGURES).toHaveProperty(p.figure);
     for (const p of [...practice, ...items]) expect(p.methods![0]!.steps.length).toBeGreaterThan(1);

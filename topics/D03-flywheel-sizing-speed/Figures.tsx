@@ -25,7 +25,7 @@ function PairHidden() {
   // The Overview prints the figure's title above it, so there is no caption here.
   return <figure className="gear-figure" data-figure="energy-speed">
     <EnergyChart plot={energyPlot(completed(PRESETS[1]))} summary={words('energy-speed')} />
-    <p className="d03-hidden">The speed plot is hidden until you have made your guess.</p>
+    <p className="d03-hidden">The speed plot is hidden until your guess in the Experiment.</p>
   </figure>;
 }
 
@@ -41,10 +41,10 @@ function Pair({ k, run, unit, markers, banner }: { k: string; run: D03Run; unit?
   </Fig>;
 }
 
-const OMEGA_WORDS = ['ω_max', 'ω_min', 'ω_mid'] as const;
+const OMEGA_WORDS = ['ωₘₐₓ', 'ωₘᵢₙ', 'ω_mid'] as const;
 function BandFigure({ k, omega }: { k: 'band' | 'band-case'; omega: boolean }) {
   const plot = speedPlot(k === 'band' ? completed(PRESETS[2]) : runOfCase('P001'));
-  return <Fig k={k} note={omega ? 'C_s × ω_mid is the whole spread, from the line ω_min up to the line ω_max.' : undefined}>
+  return <Fig k={k} note={omega ? 'Cₛ × ω_mid is the whole spread, from the line ωₘᵢₙ up to the line ωₘₐₓ.' : undefined}>
     <SpeedChart plot={plot} markers={false} summary={words(k)} {...(omega ? { bandWords: OMEGA_WORDS } : {})} />
     <SpeedNote plot={plot} />
   </Fig>;
