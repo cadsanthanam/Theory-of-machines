@@ -333,6 +333,24 @@ export function observation(id: ActivityId, tried: readonly Tried[]): string {
   return id === 'A002' ? RING_FOUND : HOLE_FOUND;
 }
 
+/**
+ * Whether what answers the activity's guess may be shown: after a guess, or after the learner has done what the guess is about (chosen
+ * run-in faces; had the thin ring on both sides of the middle; made the hole as large as it goes). The guess stays optional.
+ */
+export function revealed(id: ActivityId, guessed: boolean, tried: readonly Tried[]): boolean {
+  if (guessed) return true;
+  if (id === 'A001') return tried.some((t) => t.shown === 'uniformWear');
+  if (id === 'A002') return explored(id, tried);
+  return tried.some((t) => t.innerRadiusM !== undefined && Math.abs(t.innerRadiusM - LARGEST_HOLE_M) < 1e-9);
+}
+const LARGEST_HOLE_M = ACTIVITIES.A003.handle!.max / 1000;
+/** The line beside what is held back, saying when it appears. */
+export const WAITING_LINES: Readonly<Record<ActivityId, string>> = {
+  A001: 'The curve for run-in faces is added after your guess, or once you choose run-in faces.',
+  A002: 'The table of the thin ring appears after your guess, or once you have slid the ring to both sides of the middle.',
+  A003: `The tables, the graph and the rule for the ratio of the two torques appear after your guess, or once you have made the hole ${ACTIVITIES.A003.handle!.max} mm.`,
+};
+
 // The lines of More
 
 /** The values of the lab's case: what never changes, and the hole and the face as chosen. */
