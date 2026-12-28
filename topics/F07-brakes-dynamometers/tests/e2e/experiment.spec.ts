@@ -10,7 +10,7 @@ const state = (page: Page) => page.getByTestId('f07-state');
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const slide = (page: Page, v: number) => page.getByTestId('f07-slider').fill(String(v));
 const more = (page: Page) => page.locator('.vel-more > summary').click();
-/** Results wait for the guess. */
+/** The optional guess, which opens the results as the action it is about does. */
 const guess = (page: Page, name: string) => page.getByRole('radio', { name }).check();
 
 test('F07 is not offered as a lesson in production', async ({ page }) => {
@@ -36,9 +36,9 @@ test('F07 entry: the block brake at rest, with no numbers', async ({ page }) => 
 test('F07 activity 1: both directions, then the height at which the brake grips by itself', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
-  await page.getByTestId('f07-reverse').click();
   await expect(state(page)).toHaveText('');
-  await guess(page, 'Smaller');
+  // the guess is optional: reversing the drum without one shows both torques
+  await page.getByTestId('f07-reverse').click();
   await expect(state(page)).toContainText('23.81 N·m');
   await page.screenshot({ path: 'w1-evidence/f07-block.png', fullPage: true });
   await slide(page, 4);

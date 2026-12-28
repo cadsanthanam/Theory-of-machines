@@ -202,7 +202,7 @@ export function BandDrawing({ input, label, testId, tensions, values, markerStep
   }}</Stage>;
 }
 
-export function RopeDrawing({ weightN, label, testId, hideReading }: { weightN: number; label: string; testId?: string | undefined; hideReading?: boolean }) {
+export function RopeDrawing({ weightN, label, testId }: { weightN: number; label: string; testId?: string | undefined }) {
   const l = ropeLayout(weightN), R = l.rope.radiusMm, floor = l.floorMm, D = l.drum.radiusMm;
   const box: Box = { left: -R - 420, right: R + 420, bottom: floor - 90, top: R + 90 };
   return <Stage box={box} label={label} testId={testId} maxHeight={460}>{(f, u) => {
@@ -219,7 +219,7 @@ export function RopeDrawing({ weightN, label, testId, hideReading }: { weightN: 
       <rect x={left[0] - 9 * u} y={ground[1] - 46 * u} width={18 * u} height={34 * u} rx={4 * u} fill="var(--surface)" stroke="var(--ground)" strokeWidth={1.6 * u} />
       <line x1={left[0]} x2={left[0]} y1={ground[1] - 12 * u} y2={ground[1]} stroke="var(--ground)" strokeWidth={2 * u} />
       <text data-label="weight" x={down[0] - box2 / 2 - 4 * u} y={down[1] + box2 / 2} fontSize={12 * u} fontWeight={700} textAnchor="end">{l.weight.label}</text>
-      <text data-label="spring" x={left[0] + 13 * u} y={ground[1] - 26 * u} fontSize={12 * u} fontWeight={700}>{hideReading ? 'S = ?' : l.balance.label}</text>
+      <text data-label="spring" x={left[0] + 13 * u} y={ground[1] - 26 * u} fontSize={12 * u} fontWeight={700}>{l.balance.label}</text>
       <text x={centre[0]} y={centre[1] + 18 * u} fontSize={11 * u} textAnchor="middle">{l.labels.drum}</text>
       {/* Below the drum, where the rope is straight and nothing crosses its name. */}
       <text x={left[0] + 8 * u} y={centre[1] + R * f.k + 16 * u} fontSize={11 * u}>{l.labels.rope}</text>

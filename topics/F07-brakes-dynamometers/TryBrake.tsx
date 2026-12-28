@@ -48,17 +48,20 @@ export function TryBrake() {
   const [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
 
   const activity = ACTIVITIES[key], faceMm = FACES[face]!;
-  // Nothing that answers a guess is on the screen before the guess: the controls work, and every result of an activity waits for it.
-  const open = guess !== null, told = acted && open;
+  // The guess is optional. What answers it appears once the learner has guessed or carried out the action it is about (reversed the drum,
+  // or hung another weight); it is never on the screen on entry.
+  const [tried, setTried] = useState(false);
+  const open = guess !== null || tried, told = acted && open;
   const restart = (next: ActivityId) => {
     setKey(next); setActed(false); setFace(START_FACE); setSense(EXPERIMENT.startSense.block); setSeen([]); setBand(EXPERIMENT.startSense.band); setBandSeen([]); setMarker(0); setMoved(false);
-    setWeight(EXPERIMENT.startWeightN); setWeights([]); setShown(false); setGuess(null);
+    setWeight(EXPERIMENT.startWeightN); setWeights([]); setShown(false); setGuess(null); setTried(false);
   };
 
   // ---- Activity 1: the block brake ----
   const act = (nextFace: number, nextSense: DrumSense) => {
     setSeen((all) => [...all, `${faceMm}:${sense}`, `${FACES[nextFace]!}:${nextSense}`]);
     setFace(nextFace); setSense(nextSense); setActed(true);
+    if (nextSense !== sense) setTried(true);
   };
   const seenBoth = (mm: number) => seen.includes(`${mm}:ccw`) && seen.includes(`${mm}:cw`);
   const block = blockCase(faceMm, sense), blockData = dataOf(block);
@@ -66,20 +69,19 @@ export function TryBrake() {
 
   // ---- Activity 2: the band brake ----
   const bandInput = bandCase(band);
-  const reverseBand = () => { setBandSeen((all) => [...all, band, reversed(band)]); setBand(reversed(band)); setMarker(0); setMoved(false); setActed(true); };
+  const reverseBand = () => { setBandSeen((all) => [...all, band, reversed(band)]); setBand(reversed(band)); setMarker(0); setMoved(false); setActed(true); setTried(true); };
   const toMarker = (step: number) => { setMarker(step); setMoved(true); setActed(true); };
   const bandBoth = bandSeen.includes('ccw') && bandSeen.includes('cw');
   const here = tensionAt(bandInput, marker);
 
   // ---- Activity 3: the rope brake ----
-  const toWeight = (w: number) => { setWeights((all) => [...all, weight, w]); setWeight(w); setActed(true); };
-  const rope = ropeMetrics(weight), revealed = (shown || acted) && open;
-  // The reading at another weight than the one shown on entry answers the guess about it.
-  const hidden = !open && weight !== EXPERIMENT.startWeightN;
+  const toWeight = (w: number) => { setWeights((all) => [...all, weight, w]); setWeight(w); setActed(true); setTried(true); };
+  // The power at the weight on the rope does not answer the guess about a heavier one; the table of all three weights does.
+  const rope = ropeMetrics(weight), revealed = shown || acted;
   const triedTwo = new Set(weights).size > 1;
 
-  const state = !open ? '' : key === 'A001' ? (acted ? blockObservation(faceMm, sense, seenBoth(faceMm)) : '')
-    : key === 'A002' ? (acted && !moved ? bandObservation(band, bandBoth) : acted ? `${bandObservation(band, bandBoth)} ${markerSentence(here.tensionN)}` : '')
+  const state = key === 'A001' ? (told ? blockObservation(faceMm, sense, seenBoth(faceMm)) : '')
+    : key === 'A002' ? (told && !moved ? bandObservation(band, bandBoth) : told ? `${bandObservation(band, bandBoth)} ${markerSentence(here.tensionN)}` : '')
     : revealed ? stateSentence(ropeCase(weight)) : '';
   const [nextKey, nextText] = NEXT[key];
 
@@ -88,23 +90,23 @@ export function TryBrake() {
     <p className="vel-instruction" data-testid="f07-instruction">{activity.instruction}</p>
 
     <div className="gear-controls"><Choice name={'f07-guess-' + key} legend={`My guess: ${activity.guess.question}`} options={activity.guess.options.map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
-      {open ? null : <p className="gear-note" data-testid="f07-waits">Numbers and sentences about what happens appear after your guess.</p>}</div>
+      {open || key === 'A003' ? null : <p className="gear-note" data-testid="f07-waits">Numbers and sentences about what happens appear after your guess, or after you reverse the drum.</p>}</div>
 
     <div className="f07-stage-row">
       <div>
         {key === 'A001' ? <>
           <BlockDrawing testId="f07-block" input={block as Parameters<typeof BlockDrawing>[0]['input']} box={frameAt(faceMm)} forces="all" values={told} directionsOnly={!open} turning={sense} label={told ? stageText(block) : 'Block brake on a turning drum: the lever with its pivot on the left, the block on top of the drum and the pull at the right end.'} />
           <p className="f07-under">{blockData.normalForceN === undefined ? `Arrow: F, the pull (solid).${open ? ' The brake grips by itself, so no other force is drawn.' : ''}`
-            : `Arrows: F, the pull (solid); N, the push of the block and drum (dashed); friction on the block and on the drum (dotted, ${frictionLabel(block)}).${open ? '' : ' Until your guess, N and friction are drawn at one length, to show their directions only.'}`}</p>
+            : `Arrows: F, the pull (solid); N, the push of the block and drum (dashed); friction on the block and on the drum (dotted, ${frictionLabel(block)}).${open ? '' : ' Until your guess or a reversal of the drum, N and friction are drawn at one length, to show their directions only.'}`}</p>
           {told ? <p className="f07-badge" data-testid="f07-badge">{BADGES[blockData.frictionRole!]}</p> : null}
         </> : key === 'A002' ? <>
           <BandDrawing testId="f07-band" input={bandInput as Parameters<typeof BandDrawing>[0]['input']} tensions={told} values={told} markerStep={open ? marker : undefined} turning={band} label={told ? stageText(bandInput) : 'Band brake on a turning drum: one end of the band on the lever’s pivot pin, the other on the lever, and the pull at the right end.'} />
-        </> : <RopeDrawing testId="f07-rope" weightN={weight} hideReading={hidden} label={hidden ? `Rope brake. The drum turns so as to lift the weight. Dead weight ${weight} N; the spring balance reading waits for your guess.` : stageText(ropeCase(weight))} />}
+        </> : <RopeDrawing testId="f07-rope" weightN={weight} label={stageText(ropeCase(weight))} />}
       </div>
       <div>
         {key === 'A001' && told ? <Tiles rows={[torqueRow(sense), ...(seenBoth(faceMm) ? [torqueRow(reversed(sense))] : [])]} /> : null}
         {key === 'A002' && told ? <Tiles rows={[...bandMetrics(band), ...(bandBoth ? [[`Braking torque, ${SENSE_WORDS[reversed(band)]}`, bandMetrics(reversed(band))[0]![1]] as Row] : [])]} /> : null}
-        {key === 'A003' ? <Tiles rows={[...(hidden ? [rope.readings[0]!, [rope.readings[1]![0], 'after your guess'] as Row] : rope.readings),
+        {key === 'A003' ? <Tiles rows={[...rope.readings,
           ...(revealed ? [rope.power, ['Torque', torqueText(numberOf(dataOf(ropeCase(weight)).brakingTorqueNm))] as Row] : [])]} /> : null}
       </div>
     </div>
@@ -122,7 +124,7 @@ export function TryBrake() {
         {open ? <label className="f07-range"><span>Marker: <span data-testid="f07-value">{here.psiDeg.toFixed(2)}° from the slack end{acted ? `, ${forceText(here.tensionN)}` : ''}</span></span>
           <input type="range" min={0} max={EXPERIMENT.markerSteps} step={1} value={marker} aria-valuetext={`${here.psiDeg.toFixed(2)} degrees from the slack end`} onChange={(e) => toMarker(Number(e.target.value))} data-testid="f07-slider" />
           <span className="f07-ends" aria-hidden="true"><span>slack end</span><span>tight end</span></span></label>
-          : <p className="gear-note">The marker on the band appears after your guess.</p>}
+          : <p className="gear-note">The marker on the band appears after your guess, or after you reverse the drum.</p>}
       </> : null}
       {key === 'A003' ? <>
         <Choice name="f07-weight" legend="Weight" options={EXPERIMENT.weightsN.map((w) => [String(w), `${w} N`] as const)} value={String(weight)} onPick={(w) => toWeight(Number(w))} />
@@ -131,7 +133,7 @@ export function TryBrake() {
     </div>
 
     <div data-testid="f07-state" role="status">{state ? <p className="vel-state">{state}</p> : null}</div>
-    <p className="vel-observation" role="status" data-testid="f07-says">{key === 'A003' && triedTwo && open ? weightsObservation() : ''}</p>
+    <p className="vel-observation" role="status" data-testid="f07-says">{key === 'A003' && triedTwo ? weightsObservation() : ''}</p>
 
     <div className="vel-controls">
       <Button onClick={() => restart(key)} data-testid="f07-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
@@ -143,7 +145,7 @@ export function TryBrake() {
       <ol>{activity.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       <p className="f07-head">Remember</p>
       <p className="gear-note">{activity.remember}</p>
-      {!open ? <p className="gear-note" data-testid="f07-more-waits">The numbers of this brake appear here after your guess.</p> : key === 'A001' ? <>
+      {!open && key !== 'A003' ? <p className="gear-note" data-testid="f07-more-waits">The numbers of this brake appear here after your guess, or after you reverse the drum.</p> : key === 'A001' ? <>
         <p className="f07-head">The lever at this height</p>
         <Values testId="f07-table" caption="Moments about the pivot and the forces they lead to" rows={blockMore(faceMm, sense)} />
       </> : key === 'A002' ? <>
@@ -155,8 +157,9 @@ export function TryBrake() {
         <PlotTable testId="f07-points" caption={PLOT_LABELS.title} columns={PLOT_LABELS.tableHead} rows={tensionTable(bandInput).map((t) => [`${t.psiDeg.toFixed(2)}°`, forceText(t.tensionN)])} />
       </> : <>
         <Values testId="f07-table" caption="The rope brake at this weight" rows={ropeMore(weight)} />
-        <PlotTable testId="f07-weights" caption="The three weights" columns={['Weight W', 'Spring balance S', 'W − S', 'Torque', 'Power']}
+        {open ? <PlotTable testId="f07-weights" caption="The three weights" columns={['Weight W', 'Spring balance S', 'W − S', 'Torque', 'Power']}
           rows={weightRows().map((r) => [`${r.weightN} N`, forceText(r.springN), forceText(r.netN), torqueText(r.torqueNm), `${kilowatts(r.powerW)} kW`])} />
+          : <p className="gear-note" data-testid="f07-more-waits">The table of the three weights appears after your guess, or after you choose another weight.</p>}
       </>}
       <Values caption="Values that stay the same" rows={valuesInForce(DEVICE[key])} />
     </div> : null}</details>
