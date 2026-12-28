@@ -14,12 +14,13 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
+import { PRESET } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import type { RigProps } from './Rig';
 import {
   AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
-  TRACE_COLUMNS, TUNED_SPRING, VALUE_TIMES_S, WEAK_AXIS_S, absorberExplored, curvePoint, equationText, fixed, freeOf, handOverSentence, mm, moreAbsorber, motionAt,
-  placeText, productForm, pulled, released, responsePoints, settingRow, sharesSentence, sig3, singleMassSentences, speeds, pairOf, springSentence, startSentence,
+  RESPONSE_COLUMNS, TRACE_COLUMNS, TUNED_SPRING, VALUE_TIMES_S, WEAK_AXIS_S, WEAK_SPRING, absorberExplored, curvePoint, endSentence, equationText, fixed, freeOf, handOverSentence, mm, moreAbsorber, motionAt,
+  placeText, productForm, pulled, released, responsePoints, responseRows, settingRow, sharesSentence, sig3, singleMassSentences, speeds, pairOf, springSentence, startSentence,
   steadyAt, stillSentence, trace, traceRows, traceUpTo, valueRows, visitedCurve,
 } from './view';
 import type { Start } from './view';
@@ -38,12 +39,11 @@ const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]>
   3: ['My guess: what will the small spring do?', ['A stiffer spring is always better', 'One setting is best', 'The spring makes no difference']],
 };
 const STARTS: readonly (readonly [Start, string])[] = [['together', 'Together'], ['opposite', 'Opposite']];
-const END = 'The trace has reached the end of the time axis. Press Reset this to start again.';
 /** How many times slower than real speed. */
 const RATES = [4, 2, 1] as const;
 type Rate = (typeof RATES)[number];
 const rateText = (r: Rate) => (r === 1 ? 'Real speed' : `Slowed ${r} times`);
-const WEAK_SPRING_LABEL = 'Weak middle spring (41 N/m)';
+const WEAK_SPRING_LABEL = `Weak middle spring (${WEAK_SPRING} N/m)`;
 
 function Choice<T extends string>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -164,13 +164,13 @@ export function TryTwoDof() {
     : step === 2 && pull === null ? 'Two masses at rest on a guide, joined by a middle spring and each held to a wall by a spring.'
       : `Mass 1 ${placeText(x1)}, mass 2 ${placeText(x2)}, ${fixed(now!.timeS, 2)} s after release.`;
   const rigProps: Omit<RigProps, 'u'> = steady
-    ? { x1Mm: x1, x2Mm: x2, masses: ['20.0 kg', '4.00 kg'], walls: 1, small: true, force: steady.force }
-    : { x1Mm: x1, x2Mm: x2, masses: ['2.00 kg', '2.00 kg'], springs: { left: '800 N/m' }, ...(more && step === 1 && start === 'opposite' ? { node: NODE_FRACTION } : {}) };
+    ? { x1Mm: x1, x2Mm: x2, masses: [`${sig3(MACHINE.mass1Kg)} kg`, `${sig3(MACHINE.mass2Kg)} kg`], walls: 1, small: true, force: steady.force }
+    : { x1Mm: x1, x2Mm: x2, masses: [`${sig3(PRESET.mass1Kg)} kg`, `${sig3(PRESET.mass2Kg)} kg`], springs: { left: `${PRESET.springLeftNPerM} N/m` }, ...(more && step === 1 && start === 'opposite' ? { node: NODE_FRACTION } : {}) };
   const rig = <div className="v05-rigside">
     <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={described} data-testid="v05-rig" data-x1={x1.toFixed(3)} data-x2={x2.toFixed(3)}>
       <Rig {...rigProps} u={stage.u} />
     </svg>
-    {step === 1 ? <p className="vel-note" data-testid="v05-start">{start === 'together' ? 'Both masses start 10 mm to the right.' : 'Mass 1 starts 10 mm to the right and mass 2 10 mm to the left.'}</p> : null}
+    {step === 1 ? <p className="vel-note" data-testid="v05-start">{start === 'together' ? `Both masses start ${fixed(mm(TOGETHER.x10M), 0)} mm to the right.` : `Mass 1 starts ${fixed(mm(OPPOSITE.x10M), 0)} mm to the right and mass 2 ${fixed(mm(Math.abs(OPPOSITE.x20M)), 0)} mm to the left.`}</p> : null}
     {step === 2 ? <>
       <p className="vel-note" data-testid="v05-start">{pull === null ? 'Both masses are at rest.' : `Mass 1 is pulled ${pull} mm and mass 2 is held at rest${freed ? '; both have been let go' : ''}.`}</p>
       <Stepper id="v05-pull" label="Pull on the left mass" shown={pull === null ? 'not pulled' : `${pull} mm`} spoken={pull === null ? 'not pulled' : `${pull} millimetres`} min={1} max={10} step={1} value={pull ?? 10}
@@ -210,7 +210,7 @@ export function TryTwoDof() {
 
     <div className={free ? 'v05-stage' : 'v05-stage v05-curvefirst'}>{free ? <>{rig}<div>{plot}</div></> : <>{plot}{rig}</>}</div>
     <p className="vel-observation" role="status" data-testid="v05-says">{says}</p>
-    {ended ? <p className="vel-note" role="status" data-testid="v05-end">{END}</p> : null}
+    {ended ? <p className="vel-note" role="status" data-testid="v05-end">{endSentence}</p> : null}
 
     <div className="vel-controls">
       <Button tone="primary" aria-disabled={ended || undefined} onClick={play} data-testid="v05-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
@@ -248,14 +248,14 @@ export function TryTwoDof() {
       </div>
       <dl className="vel-numbers" aria-label="The case on the stage">
         {free ? <>
-          <div><dt>Masses m₁, m₂</dt><dd>2 kg, 2 kg</dd></div>
-          <div><dt>End springs kA, kB</dt><dd>800 N/m, 800 N/m</dd></div>
+          <div><dt>Masses m₁, m₂</dt><dd>{PRESET.mass1Kg} kg, {PRESET.mass2Kg} kg</dd></div>
+          <div><dt>End springs kA, kB</dt><dd>{PRESET.springLeftNPerM} N/m, {PRESET.springRightNPerM} N/m</dd></div>
           <div><dt>Middle spring kc</dt><dd>{caseNow.springMiddleNPerM} N/m</dd></div>
           <div><dt>Start x₁, x₂</dt><dd>{fixed(mm(caseNow.x10M), 0)} mm, {fixed(mm(caseNow.x20M), 0)} mm</dd></div>
           <div><dt>Natural frequencies</dt><dd>{speeds(pairOf(caseNow)).map((w) => fixed(w, 1)).join(' and ')} rad/s</dd></div>
         </> : <>
-          <div><dt>Machine m₁, mounts kA</dt><dd>20 kg, 8000 N/m</dd></div>
-          <div><dt>Small mass m₂, spring</dt><dd>4 kg, {spring} N/m</dd></div>
+          <div><dt>Machine m₁, mounts kA</dt><dd>{MACHINE.mass1Kg} kg, {MACHINE.springLeftNPerM} N/m</dd></div>
+          <div><dt>Small mass m₂, spring</dt><dd>{MACHINE.mass2Kg} kg, {spring} N/m</dd></div>
           <div><dt>Shaking force F₀</dt><dd>{MACHINE.forceAmplitudeN} N</dd></div>
           <div><dt>Forcing speed ω</dt><dd>{MACHINE.forcingRadPerS} rad/s ({sig3((MACHINE.forcingRadPerS * 30) / Math.PI)} rev/min)</dd></div>
         </>}
@@ -277,9 +277,7 @@ function TwoWays({ pullMm, weak, axis, samples }: { pullMm: number; weak: boolea
     <LinePlot testId="v05-parts" height={260} x={{ name: 'Time', unit: 's', min: 0, max: axis, step: axis > 2 ? 1 : 0.2 }} y={{ name: 'Mass 1', unit: 'mm', min: -DISPLACEMENT_SCALE_MM, max: DISPLACEMENT_SCALE_MM, step: 5 }}
       series={[{ name: 'Mass 1', points: samples.map((q) => [q.timeS, mm(q.x1)] as const) }, { name: `Together part, ${fixed(mm(a), 2)} mm`, points: part(0) }, { name: `Opposite part, ${fixed(mm(b), 2)} mm`, points: part(1) }]}
       summary="The motion of mass 1 and the two parts that add up to it, one for each way of swinging." />
-    <p className="vel-note">Both masses at {VALUE_TIMES_S.map((t) => t.toFixed(2)).join(', ')} s:</p>
-    <PlotTable caption="Both masses at chosen times" columns={['t (s)', 'x₁ (mm)', 'x₂ (mm)']} rows={rows.map((r) => [r.t.toFixed(2), fixed(r.x1Mm, 2), fixed(r.x2Mm, 2)])} testId="v05-values" />
-    <p className="vel-note">The trace at every fiftieth point, up to {fixed(axis, 2)} s:</p>
+    <PlotTable caption={`Both masses at ${VALUE_TIMES_S.map((t) => t.toFixed(2)).join(', ')} s`} columns={['t (s)', 'x₁ (mm)', 'x₂ (mm)']} rows={rows.map((r) => [r.t.toFixed(2), fixed(r.x1Mm, 2), fixed(r.x2Mm, 2)])} testId="v05-values" />
     <PlotTable caption={`The trace at every fiftieth sample, up to ${fixed(axis, 2)} s`} columns={TRACE_COLUMNS} rows={traceRows(samples)} testId="v05-table" />
   </>;
 }
@@ -287,15 +285,14 @@ function TwoWays({ pullMm, weak, axis, samples }: { pullMm: number; weak: boolea
 function AbsorberMore({ spring, visited }: { spring: number; visited: readonly number[] }) {
   const points = useMemo(() => responsePoints(), []), [low, high] = pairOf({ ...pulled(0), mass1Kg: MACHINE.mass1Kg, mass2Kg: MACHINE.mass2Kg, springLeftNPerM: MACHINE.springLeftNPerM, springMiddleNPerM: TUNED_SPRING, springRightNPerM: 0 }).modes;
   return <>
-    <p className="vel-note">The swing at nine settings:</p>
     <PlotTable caption="The swing at nine settings" columns={SETTING_COLUMNS} rows={NINE_SETTINGS.map(settingRow)} testId="v05-nine" />
-    <p className="vel-note">The settings you have tried:</p>
     <PlotTable caption="The settings you have tried" columns={SETTING_COLUMNS} rows={[...visited].sort((x, y) => x - y).map(settingRow)} testId="v05-points" />
     {moreAbsorber().map((s) => <p key={s} data-testid="v05-remark">{s}</p>)}
     {spring === TUNED_SPRING ? <p data-testid="v05-still">{stillSentence}</p> : null}
     <LinePlot testId="v05-response" height={260} x={{ name: 'Forcing speed', unit: 'rad/s', min: AMPLITUDE_RANGE.from, max: AMPLITUDE_RANGE.to, step: 2 }} y={{ name: 'Machine swing', unit: 'mm', min: 0, max: CURVE_SCALE_MM, step: 5 }}
-      series={[{ name: 'With the 1600 N/m spring', points }]}
+      series={[{ name: `With the ${TUNED_SPRING} N/m spring`, points }]}
       lines={[{ axis: 'x', at: low.naturalFrequencyRadPerS, label: `${fixed(low.naturalFrequencyRadPerS, 1)} rad/s` }, { axis: 'x', at: MACHINE.forcingRadPerS, label: 'running' }, { axis: 'x', at: high.naturalFrequencyRadPerS, label: `${fixed(high.naturalFrequencyRadPerS, 1)} rad/s` }]}
-      summary="With the absorber the machine is still at the running speed, and has no steady swing at two new speeds, one below and one above it." />
+      summary="With the absorber the machine is still at the running speed, and has no steady swing at two new speeds, one below and one above it."
+      table={{ caption: 'The swing at chosen forcing speeds', columns: RESPONSE_COLUMNS, rows: responseRows(), testId: 'v05-response-table' }} />
   </>;
 }

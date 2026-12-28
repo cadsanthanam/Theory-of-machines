@@ -3,7 +3,7 @@
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { naturalFrequency } from '../V01-free-undamped-vibration/model';
 import { PRESET, evaluateDesign } from './model';
-import { dataOf, fixed, freeOf, pairOf, pulled, sig3, speeds, tunedDesign } from './view';
+import { MACHINE, WEAK_SPRING, dataOf, fixed, freeOf, pairOf, pulled, sig3, speeds, tunedDesign } from './view';
 
 const pair = pairOf(PRESET), [w1, w2] = speeds(pair);
 const weak = pairOf(pulled(10, true));
@@ -11,8 +11,8 @@ const handOver = freeOf(pulled(10)).handOverTimeS!, weakHandOver = freeOf(pulled
 const held = naturalFrequency(PRESET.springLeftNPerM + PRESET.springMiddleNPerM, PRESET.mass1Kg);
 const [a, b, c] = pair.frequencyEquation;
 const space = (x: number) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const tuned = tunedDesign(), tunedRpm = (20 * 30) / Math.PI;
-const absorber = dataOf(evaluateDesign({ machineMassKg: 20, machineStiffnessNPerM: 8000, forceAmplitudeN: 40, forcingRadPerS: 20, absorberMassKg: 4 }));
+const tuned = tunedDesign(), tunedRpm = (MACHINE.forcingRadPerS * 30) / Math.PI;
+const absorber = dataOf(evaluateDesign({ machineMassKg: MACHINE.mass1Kg, machineStiffnessNPerM: MACHINE.springLeftNPerM, forceAmplitudeN: MACHINE.forceAmplitudeN, forcingRadPerS: MACHINE.forcingRadPerS, absorberMassKg: MACHINE.mass2Kg }));
 const together = `${sig3(pair.modes[0].naturalFrequencyHz)} times a second (${fixed(w1, 1)} rad/s)`;
 const opposite = `${sig3(pair.modes[1].naturalFrequencyHz)} times a second (${fixed(w2, 1)} rad/s)`;
 
@@ -23,7 +23,6 @@ export const lesson: LessonData = {
     paragraphs: [
       'A machine on its mounts shakes hardest at its own natural frequency. If it has to run there, one way out is to fix a small mass on a spring to it. To see why that works, we first need to know how two masses joined by springs move.',
       'To start, you need two things from earlier lessons: one mass on one spring has one natural frequency, and a force at that frequency makes the swing grow when there is no damper. You also need to solve a quadratic equation, and two equations with two unknowns.',
-      'By the end you can write the two equations of motion, find the two natural frequencies and the shape that goes with each, write a free motion as a mix of the two ways of swinging, and design a tuned absorber. This takes about 50 minutes.',
     ],
     guess: 'Two equal masses, each on its own spring, are joined by a third spring. How many different rates can they swing at?',
     guessNote: 'Write your guess down. The answer is in the second concept.',
@@ -51,7 +50,7 @@ export const lesson: LessonData = {
     { id: 'together', title: 'Together and opposite', gist: 'There are two special ways to swing, and each has its own rate.', figure: 'pair',
       check: { task: 'Why is the opposite way faster?', options: ['Because the masses move further.', 'Because the middle spring is stretched and pushes too.', 'Because the masses are lighter.'], answer: 1,
         replies: ['The size of the swing does not change the rate.', 'Right.', 'The masses are the same in both.'] },
-      body: ['Take two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m. We call this the preset pair.',
+      body: [`Take two ${PRESET.mass1Kg} kg masses, end springs of ${PRESET.springLeftNPerM} N/m and a middle spring of ${PRESET.springMiddleNPerM} N/m. We call this the preset pair.`,
         `Start both masses the same way. They swing together at ${together}. The middle spring is never stretched.`,
         `Start them opposite ways. They swing at ${opposite}. Now the middle spring works too, so they swing faster.`,
         'These are the two natural frequencies of the preset pair. Each of these two special ways of swinging is called a mode: both masses move at one rate and pass their rest places together.'] },
@@ -79,7 +78,7 @@ export const lesson: LessonData = {
       check: { task: 'The middle spring is made weaker. Does the hand-over get faster or slower?', options: ['Faster.', 'Slower.', 'The same.'], answer: 1,
         replies: ['A weak spring passes the swing across slowly.', 'Right. The two frequencies come closer together.', 'The time is π ÷ (difference of the two frequencies), and that changes.'] },
       body: [`Take the preset pair, and pull mass 1 alone. After ${sig3(handOver)} s mass 1 is still and mass 2 is at the full pull. After twice that time the swing is back.`,
-        `With a weak middle spring of 41 N/m the two frequencies are close, ${fixed(speeds(weak)[0], 1)} and ${fixed(speeds(weak)[1], 1)} rad/s. The hand-over takes ten times as long, ${sig3(weakHandOver)} s.`,
+        `With a weak middle spring of ${WEAK_SPRING} N/m the two frequencies are close, ${fixed(speeds(weak)[0], 1)} and ${fixed(speeds(weak)[1], 1)} rad/s. The hand-over takes ten times as long, ${sig3(weakHandOver)} s.`,
         'This happens fully only when the two sides are equal. If they are not, the swing never passes across completely.'],
       equations: ['For equal sides, mass 1 is at zero at t = π/(ω₂ − ω₁)'] },
     { id: 'forcing', title: 'Shaking two masses', gist: 'A forced pair has two resonances, and between them a speed where mass 1 does not move.', figure: 'response',
@@ -93,7 +92,7 @@ export const lesson: LessonData = {
         replies: ['It was tuned to one speed only.', 'Right.', 'At one speed it is already still.'] },
       body: ['Fix a small mass on a spring to the machine. Choose them so that k₂/m₂ = ω² of the running speed. Now the small mass swings, F₀/k₂, and the machine stands still.',
         'Nothing is soaked up. At the tuned speed the machine does not move, so the force does no work on it. The small mass’s energy passes back and forth between its own spring and mass, and its spring pushes on the machine as hard as the force, the other way.',
-        `There is a cost: the pair now has two resonances, one below and one above the running speed. For example, take a 20 kg machine on 8000 N/m, shaken at 20 rad/s, with a 4 kg absorber on a ${space(tuned.absorberStiffnessNPerM)} N/m spring. The machine runs at ${sig3(tunedRpm)} rev/min and the new resonances are at ${sig3(absorber.newNaturalFrequenciesRevPerMin[0])} and ${sig3(absorber.newNaturalFrequenciesRevPerMin[1])} rev/min. Away from the tuned speed the machine moves again.`,
+        `There is a cost: the pair now has two resonances, one below and one above the running speed. For example, take a ${MACHINE.mass1Kg} kg machine on ${space(MACHINE.springLeftNPerM)} N/m, shaken at ${MACHINE.forcingRadPerS} rad/s, with a ${MACHINE.mass2Kg} kg absorber on a ${space(tuned.absorberStiffnessNPerM)} N/m spring. The machine runs at ${sig3(tunedRpm)} rev/min and the new resonances are at ${sig3(absorber.newNaturalFrequenciesRevPerMin[0])} and ${sig3(absorber.newNaturalFrequenciesRevPerMin[1])} rev/min. Away from the tuned speed the machine moves again.`,
         '“Stands still” means in the steady motion. Start from rest with no damping and the machine is not still.'],
       equations: ['For an absorber: mass 1 is the machine, kA its mounts, kc = k₂ the absorber spring, kB = 0', 'k₂ = m₂ ω² and X₂ = −F₀/k₂', 'Tuned to the machine’s own frequency, with μ = m₂/m₁: β² = 1 + μ/2 ∓ √(μ + μ²/4)'] },
   ],

@@ -105,7 +105,7 @@ describe('pulling one mass', () => {
     type('0.2');
     expect(says()).toBe('');
     type('0.4');
-    expect(says()).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full pull, 8 mm if you pulled 8 mm.');
+    expect(says()).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full 8 mm.');
     expect(root().getAttribute('data-explored')).toBe('true');
     click('v05-weak');
     expect(says()).toBe('');

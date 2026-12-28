@@ -40,7 +40,7 @@ test('V05 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('V05 Solved problems: steps one at a time, then a practice problem with a hint, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
-  const worked = page.getByTestId('gear-V05-W1'), practice = page.getByTestId('gear-V05-P2');
+  const worked = page.getByTestId('gear-V05-P001'), practice = page.getByTestId('gear-V05-P006');
   for (let i = 0; i < 6; i++) { await worked.getByTestId('gear-step').click(); await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(i + 1); }
   await expect(worked.getByTestId('gear-step')).toHaveText('All steps shown');
   await worked.getByTestId('gear-answers').click();
@@ -61,7 +61,7 @@ test('V05 Assessment: eight questions, feedback names the slip, and answers surv
   await open(page, 'assessment');
   await expect(page.locator('.gear-card')).toHaveCount(8);
   await expect(page.getByTestId('gear-solution-button')).toHaveCount(0);
-  const q = page.getByTestId('gear-V05-T1');
+  const q = page.getByTestId('gear-V05-P101');
   await q.locator('input[type=text]').nth(0).fill('38.7');
   await q.locator('input[type=text]').nth(1).fill('51.5');
   await q.getByTestId('gear-check').click();

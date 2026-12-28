@@ -103,6 +103,10 @@ export interface FreeOutput extends Modes {
   /** The size of each mode in this start: at mass 1, or at the only mass that moves in it. */
   readonly modeShares?: readonly [number, number];
   readonly handOverTimeS?: number;
+  /** An equal pair with only mass 1 pulled: x1 = amplitude × cos(slow t) × cos(fast t), slow and fast being half the difference and half the sum of the two frequencies. */
+  readonly productForm?: { readonly amplitudeM: number; readonly slowRadPerS: number; readonly fastRadPerS: number };
+  /** The starts of mass 2 that keep a start of x10 at mass 1 in one mode alone, the lower and the higher: each shape times x10. */
+  readonly pureModeX20M?: readonly [number, number];
   readonly notApplicable: Readonly<Record<string, string>>;
 }
 export interface FreeQuery {
@@ -375,6 +379,7 @@ export const SENTENCES = Object.freeze({
 const NO_NODE = 'No point of the middle spring stays still in this mode.';
 const NO_HAND_OVER = 'The swing does not pass wholly in this system.';
 const ONLY_MASS_2 = 'Only mass 2 moves.';
+const NO_PRODUCT_FORM = 'The product form is for an equal pair with only mass 1 pulled.';
 
 export function solve(input: FreeSnapshot): Outcome<FreeOutput> {
   const checked = checkSnapshot(input);
@@ -398,6 +403,12 @@ export function solve(input: FreeSnapshot): Outcome<FreeOutput> {
   const oneStart = (x10 === 0) !== (x20 === 0);
   const [first, second] = modes;
   if (!(symmetric && oneStart)) notApplicable.handOverTimeS = NO_HAND_OVER;
+  const form = symmetric && x10 !== 0 && x20 === 0
+    ? { amplitudeM: x10, slowRadPerS: (second.naturalFrequencyRadPerS - first.naturalFrequencyRadPerS) / 2, fastRadPerS: (second.naturalFrequencyRadPerS + first.naturalFrequencyRadPerS) / 2 } : undefined;
+  if (!form) notApplicable.productForm = NO_PRODUCT_FORM;
+  const pure = pair.state === 'coupled'
+    ? [(first.shapeRatio as { value: number }).value * x10 + 0, (second.shapeRatio as { value: number }).value * x10 + 0] as const : undefined;
+  if (!pure) notApplicable.pureModeX20M = SENTENCES.uncoupled;
   if (!shares) notApplicable.modeShares = diagnostics[0]!.message;
   if (pair.state !== 'coupled') notApplicable.orthogonalityCheck = SENTENCES.uncoupled;
   return {
@@ -407,6 +418,8 @@ export function solve(input: FreeSnapshot): Outcome<FreeOutput> {
       ...(pair.state === 'coupled' ? { orthogonalityCheck: m1 + m2 * (first.shapeRatio as { value: number }).value * (second.shapeRatio as { value: number }).value + 0 } : {}),
       ...(shares ? { modeShares: shares } : {}),
       ...(symmetric && oneStart ? { handOverTimeS: Math.PI / (second.naturalFrequencyRadPerS - first.naturalFrequencyRadPerS) } : {}),
+      ...(form ? { productForm: form } : {}),
+      ...(pure ? { pureModeX20M: pure } : {}),
       notApplicable,
     },
   };

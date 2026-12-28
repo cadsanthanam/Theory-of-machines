@@ -25,10 +25,10 @@ Sole topic SSOT for V05. It replaces the starter (revision 0.1-authoring). Maste
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| LO1 | Write the two equations of motion of two masses joined by springs, and find the two natural frequencies from the frequency equation | C1, C2, C3 | V05-A001 | P001, P003 (worked); P005, P006 (practice) | P101, P102 | F0, F1, F2, F7, F8, F10, F12, F14 to F16, F27 |
-| LO2 | Find the shape that goes with each frequency, say which is in step and which opposite, and locate the node | C2, C4 | V05-A001 (More) | P001, P003 (worked); P005, P006 (practice) | P103, P104 | F1, F3, F10, F12, F14, F16, F28, F29 |
-| LO3 | Write a free motion as the sum of the two modes, and explain the passing of the swing from one mass to the other | C5, C6 | V05-A002 | P002 (worked); P005 (practice) | P105, P106 | F3 to F6, F11, F13, F15, F30, F31, F34 |
-| LO4 | Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the two new resonances it brings | C7, C8 | V05-A003 | P004 (worked); P007 (practice) | P107, P108 | F17 to F26, F32, F33 |
+| LO1 | Write the two equations of motion of two masses joined by springs, and find the natural frequencies from the frequency equation | C1, C2, C3 | V05-A001 | P001, P003 (worked); P005, P006 (practice) | P101, P102 | F0, F1, F2, F7, F8, F10, F12, F14 to F16, F27 |
+| LO2 | Find the shape that goes with each frequency, say whether the masses move in step or opposite, and locate the node | C2, C4 | V05-A001 (More) | P001, P003 (worked); P005, P006 (practice) | P103, P104 | F1, F3, F10, F12, F14, F16, F28, F29 |
+| LO3 | Write a free motion as the sum of its modes, and explain the passing of the swing from one mass to the other | C5, C6 | V05-A002 | P002 (worked); P005 (practice) | P105, P106 | F3 to F6, F11, F13, F15, F30, F31, F34 |
+| LO4 | Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the new resonances it brings | C7, C8 | V05-A003 | P004 (worked); P007 (practice) | P107, P108 | F17 to F26, F32, F33 |
 
 Excluded content, and why (pending FV-4, FV-14 and VD-6, VD-7): damping of either mass or of the absorber, and a damped two-mass system, which does not in general separate into two independent damped modes (GV-07, VD-6); three or more masses or rotors and geared torsional systems; whirling of shafts and critical speed; springs in series and parallel and the torsionally equivalent shaft; the energy (Rayleigh) method and Dunkerley's method; a force on mass 2, or on both masses; a free motion that starts with a velocity (5.5-F13); the response to a rotating out-of-balance; two rotors with a shaft fixed at one end. The chapter plan leaves them out until faculty decide; none is designed here.
 
@@ -176,6 +176,8 @@ Display: three significant figures (VS4), ratios to three significant figures, n
 | `orthogonalityCheck` | m1 + m2 r1 r2 | kg | coupled; More only (a property, shown as "0") |
 | `modeShares` A1, A2 | (9) | m (mm) or rad | coupled and uncoupled with distinct frequencies |
 | `handOverTimeS` | π/(ω2 − ω1) | s | coupled, symmetric pair (m1 = m2, kA = kB), start at one mass only; omitted otherwise, "the swing does not pass wholly in this system" |
+| `productForm` | amplitude x10, slow (ω2 − ω1)/2, fast (ω2 + ω1)/2, with x1 = amplitude × cos(slow t) × cos(fast t) (10) | m, rad/s | m1 = m2, kA = kB, mass 1 pulled alone; omitted otherwise, "the product form is for an equal pair with only mass 1 pulled" |
+| `pureModeX20M` | the start of mass 2 that keeps a start x10 of mass 1 in one mode: each shape times x10, lower and higher | m (mm) | coupled; omitted otherwise, with the sentence of the unjoined pair |
 | query `x1`, `x2` (or `theta1`, `theta2`) at t | (9) | m (mm) or rad (degrees) | 0 ≤ t ≤ 60 s |
 | query `v1`, `v2` | derivatives of (9) | m/s or rad/s | as above |
 | query `middleSpringStretch` (or `shaftTwist`) | x2 − x1 (θ2 − θ1) | m (mm) or rad | as above |
@@ -386,7 +388,7 @@ A numerical answer is accepted when |answer − expected| ≤ atol + rtol·|expe
 
 | Quantity | atol | Quantity | atol |
 |---|---|---|---|
-| angular frequency | 0.01 rad/s | displacement, share, swing | 0.05 mm |
+| angular frequency | 0.01 rad/s | displacement, share, swing | 0.05 mm; 0.005 mm where the answer is under 1 mm |
 | frequency in Hz | 0.001 Hz | shape X2/X1 | 0.005 |
 | node fraction | 0.005 | node position | 1 mm |
 | stiffness | 1 N/m (1 N·m/rad) | mass | 0.01 kg |
@@ -556,6 +558,12 @@ Topic-level findings (not about the plan):
 | 5.5-F25 | Found in building the models (wave 1, draft and preview only). (a) Codes and sentences added in 2.5 for cases the table did not cover. (b) A solver setting that does not exist is `unsupported` with no code, as F35 has it. (c) A pair with no end springs rests on the masses as well as on rotors: the rigid-mode sentence of 2.5 names rotors, so the masses have the same sentence without that clause. (d) The sampled figures of F24 and F34 (largest swing from rest, chord gaps) depend on where the samples are taken, which 2.7 does not say; the model tests take the points the reference does: 200 per forcing period, the quarter points of each interval, and ten points in each 1 N/m. (e) The free model takes the start as required inputs; the defaults of 2.2 are the preset's | 2.2, 2.5, 2.7; F24, F34, F35 |
 | 5.5-F26 | Provisional choice (wave 2, stage A): the manifest keeps `simulation-first`, while activity A003 puts its curve first (section 4, "plot-first"). One manifest value cannot say both | Kept as written; the owner decides at review (4, `topic.ts`) |
 | 5.5-F27 | Stage A: the A003 remark "it swings up to 11.2 mm" needs the motion from rest, which the model did not give. `largestSwingFromRest` was added to `model.ts` and is checked by fixture F24. It adds no entry, output or snapshot field | Accepted for the preview draft; for review at T2 |
+| 5.5-F28 | Audit repair (28 December 2026). The Overview answered its own guess (how many rates) in a paragraph and in two objective titles. The paragraph is deleted (the page lists the objectives itself) and LO1 to LO4 are reworded without a count, in 1.2, the manifest and the manuscript | Changed; wording for review |
+| 5.5-F29 | Audit repair. The product form of the motion and the pure-mode starts of P106 were worked out outside the model. They are now the outputs `productForm` and `pureModeX20M` (2.4), checked against F5 and F31 | Changed; for review at T2 |
+| 5.5-F30 | Audit repair. Problem ids in the code are the stable ids of 3.4 and 3.5. An answer under 1 mm now has a fixed allowance of 0.005 mm (3.6) | Changed |
+| 5.5-F31 | Specified but not built, all provisional: dragging the left mass in A002 (slider and buttons only); a visible "explored" state (only an attribute); the assessment one item at a time with a navigator (one page); the second hint of each question; saving an observation, the notebook, JSON and CSV export and import; the Recap link back to the chapter page and the print sheet; A003 shows no sentence until the spring is moved | Owner decides at review |
+| 5.5-F32 | The screens write the spring names kA, kc, kB and the shaft stiffness kt without subscripts: Unicode has none for A, B or c, and kt is kept in the same form as the others | Kept; a limit of the shared pages for the owner's list |
+| 5.5-F33 | In `content.ts` the slips of the practice and assessment replies, and the two cosines printed in P002 (taken as part ÷ share), are arithmetic in the text file. A test checks that each slip is refused and draws its own reply. Some expected values in `model.test.ts` are built from model outputs, so they check the fixture's arithmetic as much as a model output. `content-reference.json` types in the content's own case numbers, and `content.test.ts` accepts a number that matches any value of a used fixture, not a named one | Kept; recorded |
 
 ## 6. Implementation and readiness
 
@@ -567,8 +575,8 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V05 last o
 |---|---|---|
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation. Depends on the V01 and V03 drafts, also unreviewed |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1, FV-2, FV-4, FV-5, FV-6 to FV-10, FV-14; every `[Memory]` statement (FV-7) |
-| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
-| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
+| Scientific and content tests | BLOCKED | A preview draft of the model, the screens and their tests exists (added after this revision's record). No run at a candidate commit is recorded as gate evidence, and no independent review |
+| Integrated browser/UX/accessibility | BLOCKED | A preview draft of the screens exists, admitted in no build. No gate run is recorded |
 | Performance/security/export | BLOCKED | Not executed: nothing built |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of V01 to V03, the chapter plan or its decisions VD-1 to VD-12 |
 
@@ -613,3 +621,5 @@ Proposals of this file that are not plan decisions and await the owner or facult
 **Revision 0.3 (24 December 2026):** Phase B on the owner's instruction of 24 December 2026. Added `draft/content.md`, `draft/fixtures.json` and `reference/make_fixtures.py`. Stated the condition under which the swing passes wholly at π/(ω2 − ω1) (2.3 (10), 5.5-F23). Recorded the reconciliation with the other drafts (5.5-F24). No model, equation or reference value changed.
 
 **Revision 0.4 (24 December 2026):** Repairs from an independent audit of the lesson manuscript. C8 said the energy passes between the force and the small mass; at the tuned speed the force does no work, and the energy passes between the absorber's own spring and mass. P002 restates its chain, P005 gives the direction of the pull, P007 states that the force and the absorber are unchanged at 42 rad/s, P108 has written choices. 5.5-F2, F3, F24, the section 7 row and the citations now describe V01 and V03 at revision 0.3. One slip value (10 584 N/m) added to the reference output as section 12; earlier lines unchanged. No model, equation or earlier reference value changed.
+
+**Revision 0.5 (28 December 2026):** repairs from an independent audit of the preview draft (5.5-F28 to F33). Model and screens of the preview draft exist and have their own tests; every gate of section 6 stays BLOCKED.

@@ -52,7 +52,7 @@ test('V05 activity 2: pull, release, and the weak middle spring', async ({ page 
   await page.getByTestId('v05-pull-down').click();
   await expect(page.getByTestId('v05-pull-text')).toHaveText('8 mm');
   await page.getByTestId('v05-release').click();
-  await expect(says(page)).toContainText('the second swings the full pull, 8 mm', { timeout: 15_000 });
+  await expect(says(page)).toContainText('the second swings the full 8 mm', { timeout: 15_000 });
   await expect(page.getByTestId('v05-experiment')).toHaveAttribute('data-explored', 'true');
   await more(page);
   await expect(page.getByTestId('v05-shares')).toHaveText('The motion is a mix of the two ways, with shares 4.00 mm and 4.00 mm.');
