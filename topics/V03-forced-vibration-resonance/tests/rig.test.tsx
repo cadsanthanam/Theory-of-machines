@@ -129,15 +129,17 @@ describe('watching the lag and starting from rest', () => {
     expect(screen.getByTestId('v03-off').textContent).toBe('The swing has gone off the scale and is still growing: 125 mm at 0.623 s.');
   });
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped'].filter((id) => screen.queryByTestId(id));
+    const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped', 'v03-table'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
     const activities = [
       ['1. Sweep the forcing speed', 'My guess: where will the swing be largest?', 'Below 20 rad/s', ['v03-peak', 'v03-heavier', 'v03-twice'], () => { speed(10); speed(30); speed(20); }],
-      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
-      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
+      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times', 'v03-table'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
+      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped', 'v03-table'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
     ] as const;
     for (const [name, legend, option, shown, act] of activities) {
       const first = open();
       step(name);
+      more();
       expect(screen.getByRole('group', { name: legend }).compareDocumentPosition(screen.getByTestId('v03-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       pick(legend, option);
@@ -145,6 +147,7 @@ describe('watching the lag and starting from rest', () => {
       first.unmount();
       const second = open();
       step(name);
+      more();
       expect(answers()).toEqual([]);
       act();
       expect(answers()).toEqual(shown);
