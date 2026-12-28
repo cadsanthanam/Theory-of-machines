@@ -23,7 +23,7 @@ const moreCollar = percent(valueOf(collar.percentMore)), moreSolid = percent(val
 export const lesson: LessonData = {
   topicId: 'F03',
   overview: {
-    question: 'A shaft presses on a ring and turns. Why do two engineers get two friction torques from the same dimensions?',
+    question: 'A shaft presses on a ring and turns. Can two engineers get two friction torques from the same dimensions?',
     paragraphs: [
       "A ship's propeller pushes its shaft along its own length. A ring on the shaft, the thrust collar, presses on a fixed ring and takes that push. The foot of a vertical shaft, the pivot, does the same job. So does the collar under the load cup of a screw jack.",
       'The two rings are pressed together and one of them turns. So they rub, and friction resists the turning. You need the size of that resisting torque to know what the drive must supply and how much power is lost.',

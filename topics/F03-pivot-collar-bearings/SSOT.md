@@ -651,3 +651,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.
 
 **Revision 0.3, runtime wave 2 stage B, 28 December 2026:** the six lesson screens, the drawings and their tests, built as a preview-only draft; Overview paragraphs trimmed so that the guess is not answered above the experiment; findings 5.5-F39 to 5.5-F41; section 6 brought up to date. No approval; status still draft; T0 and every gate BLOCKED.
+
+**Addition of 28 December 2026 (revision unchanged):** the Overview asks "Can two engineers get two friction torques from the same dimensions?" in place of "Why do…", which ruled out one choice of the guess below it (provisional presentation decision, for the owner; `draft/content.md` and the driving question above unchanged). The outcomes that the shared page lists beside the guess still name both assumptions.
