@@ -2,7 +2,7 @@
 // model; the rest checks the words, the drawing geometry, the marking rule and the fields of "Change the cam".
 import { describe, expect, it } from 'vitest';
 import ref from '../draft/fixtures.json';
-import { ACTIVITIES, angleSentence, curves, displacementCurve, done, dwellSentence, ground, inputOf, jumpSentence, lineText, markPoint, peaksOf, pitchSentence, profileSentence, read, START, STATIONS, stations, stationTarget, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, withTip } from '../view';
+import { ACTIVITIES, angleSentence, curves, displacementCurve, done, drawingText, dwellSentence, ground, inputOf, insideTurnBack, jumpSentence, lineText, markPoint, peaksOf, pitchSentence, pressureText, profileSentence, read, START, STATIONS, stations, stationTarget, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip } from '../view';
 import type { Settings } from '../view';
 
 const expected = <T,>(id: string): T => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
@@ -122,5 +122,32 @@ describe('activities', () => {
     a.forEach((p, i) => { expect(p[0]).toBeCloseTo(b[i]![0], 9); expect(p[1]).toBeCloseTo(b[i]![1], 9); });
     expect(lineText(0)).toBe('in line'); expect(lineText(-5)).toBe('5 mm to the left');
     expect(inputOf(START)).not.toHaveProperty('program.bottomDwell', 0);
+  });
+});
+
+describe('a flat face chosen during the pressure angle activity', () => {
+  it('has no pressure angle to report, and the sentences say nothing instead of failing', () => {
+    const tip = withTip(START, 'flat-face');
+    expect(angleSentence(tip)).toBe('');
+    expect(dwellSentence({ ...tip, offsetMm: 5 })).toBe('');
+  });
+});
+
+describe('a roller cam that turns back on itself', () => {
+  const short: Settings = { ...START, returnDeg: 30 };
+  it('says so instead of saying that the cam touches every roller circle', () => {
+    expect(profileSentence(short)).toContain('turns back on itself');
+    expect(profileSentence(short)).toContain('Between 180° and 183°');
+  });
+  it('knows which cam angles are on the turned-back part, and names it in the drawing text', () => {
+    expect([turnsBack(short), turnsBack(START)]).toEqual([true, false]);
+    expect([insideTurnBack(short, 181), insideTurnBack(short, 100), insideTurnBack(START, 181)]).toEqual([true, false, false]);
+    expect(drawingText(short, 0)).toContain('cannot be followed');
+    expect(drawingText(START, 0)).not.toContain('cannot be followed');
+  });
+  it('describes the pressure angle plot with its largest sizes', () => {
+    expect(pressureText(START)).toContain('17.0° on the rise');
+    expect(pressureText(START)).toContain('22.2° on the return');
+    expect(pressureText(withTip(START, 'flat-face'))).toContain('zero all the way round');
   });
 });

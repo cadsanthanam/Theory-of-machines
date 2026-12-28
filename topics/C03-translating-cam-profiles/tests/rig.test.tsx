@@ -28,6 +28,29 @@ function check(all: Label[], box: Box, px: number) {
 }
 const CAMS: readonly Settings[] = [START, { ...START, offsetMm: 10 }, CASES.P101, CASES.P103, { ...START, baseMm: 10, liftMm: 50 }];
 
+describe('the turned-back part of a cam on the drawing', () => {
+  const short: Settings = { ...START, returnDeg: 30 };
+  const draw = (theta: number) => render(<svg><CamStage s={short} thetaDeg={theta} u={1} show={{ cam: true, pitch: true, follower: true }} pressure /></svg>).container;
+  it('is labelled, and no follower or push is drawn while the cam is at it', () => {
+    const on = draw(181);
+    expect(on.textContent).toContain('cannot be followed');
+    expect(on.querySelector('[data-follower]')).toBeNull();
+    expect(on.querySelector('[data-pressure]')).toBeNull();
+    cleanup();
+    const off = draw(100);
+    expect(off.querySelector('[data-follower="live"]')).not.toBeNull();
+    expect(off.querySelector('[data-pressure]')).not.toBeNull();
+  });
+  for (const px of [270, 440]) it(`the label stays inside the drawing at ${px} px`, () => {
+    for (const s of [short, CASES.P008]) {
+      const box = frame(s);
+      const { container } = render(<svg><CamStage s={s} thetaDeg={0} u={box.w / px} show={{ cam: true, pitch: true, follower: false }} /></svg>);
+      check(labels(container, box, px), box, px);
+      cleanup();
+    }
+  });
+});
+
 describe('labels of the drawings', () => {
   for (const px of [270, 320, 440]) it(`station numbers stay inside and apart at ${px} px`, () => {
     for (const s of CAMS) {

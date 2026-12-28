@@ -5,7 +5,7 @@
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, DEG, num } from '../../src/shared/learning/authoring';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { flatFaceHeldOff, rollerContact, toCam, toGround } from './model';
+import { flatFaceHeldOff, rollerTouch, toCam, toGround } from './model';
 import type { Follower } from './model';
 import { bottomDeg, camOf, fig, mm, peaksOf, plain, solutionOf, START, wrapDeg } from './view';
 import type { Settings } from './view';
@@ -39,12 +39,14 @@ export type CaseId = keyof typeof CASES;
 export const P009 = { baseMm: 35, rollerMm: 10, camDeg: 40, sMm: 8, slopeMm: 20 } as const;
 
 const preset = CASES.preset, flat: Settings = { ...preset, tip: 'flat-face' }, knife: Settings = { ...preset, tip: 'knife-edge' };
+/** The model's prime circle radius in millimetres, without the noise of the change of unit. */
+export const primeOf = (s: Settings): number => Number(mm(camOf(s).primeRadius).toFixed(9));
 /** Displacement, slopes and places at one cam angle, in millimetres and degrees. */
 export function at(s: Settings, thetaDeg: number, side: 'before' | 'after' = 'after') {
   const p = camOf(s).at(wrapDeg(thetaDeg) * DEG, side), ground = toGround(p.profilePoint, p.angle);
   return {
     s: mm(p.s), s1: mm(p.slope), s2: mm(p.slope2), trace: mm(p.pitchRadius), traceX: mm(p.pitchPoint[0]), traceY: mm(p.pitchPoint[1]), height: mm(p.tracePoint[1]),
-    phi: p.pressureAngle / DEG, camX: mm(p.profilePoint[0]), camY: mm(p.profilePoint[1]), camR: mm(p.profileRadius), fixedX: mm(ground[0]), fixedY: mm(ground[1]),
+    normal: mm(p.normalLength), touch: p.touchAngle / DEG, phi: p.pressureAngle / DEG, camX: mm(p.profilePoint[0]), camY: mm(p.profilePoint[1]), camR: mm(p.profileRadius), fixedX: mm(ground[0]), fixedY: mm(ground[1]),
     rho: p.flatRadius === undefined ? NaN : mm(p.flatRadius),
   };
 }
@@ -66,21 +68,21 @@ const given = (s: Settings) => `lift ${s.liftMm} mm`;
 const rise = (s: Settings) => `rise ${s.riseDeg}°`, wait = (deg: number) => `dwell ${deg}°`;
 
 const p1 = preset, p1a = at(p1, 30), p1d = [0, 30, 60, 90].map((t) => at(p1, t)), p1stations = Array.from({ length: 12 }, (_, i) => at(p1, 30 * i).trace), p1pk = peaksOf(p1), p1k = peaksOf({ ...knife, baseMm: p1.baseMm });
-const p1prime = p1.baseMm + p1.rollerMm, p1normal = Math.hypot(p1a.s1, p1prime + p1a.s), p60 = at(p1, 60);
+const p1prime = primeOf(p1), p1normal = p1a.normal, p60 = at(p1, 60);
 const flat30 = face(flat), ft = [0, 30, 60, 90].map((t) => at(flat, t).s1), back = [210, 225, 240].map((t) => at(flat, t).s1);
 const rho = { r0: at(flat, 0).rho, r60: at(flat, 60).rho, r180: at(flat, 180).rho, r210: at(flat, 210).rho, r240: at(flat, 240).rho }, rhoS = at(flat, 0).s2;
-const p3 = CASES.P003, p3prime = p3.baseMm + p3.rollerMm, p3d = at(p3, 0).height, p3a = at(p3, 60), p3b = at(p3, 240), p3pk = peaksOf(p3), p3w = dwell(p3), p3slip = at({ ...p3, offsetMm: -p3.offsetMm }, 240).phi;
+const p3 = CASES.P003, p3prime = primeOf(p3), p3d = at(p3, 0).height, p3a = at(p3, 60), p3b = at(p3, 240), p3pk = peaksOf(p3), p3w = dwell(p3), p3slip = at({ ...p3, offsetMm: -p3.offsetMm }, 240).phi;
 const p4 = CASES.P004, p4pk = peaksOf(p4), p4after = at(p4, 0, 'after').phi, p4_30 = at(p4, 30), p4_60 = at(p4, 60), p4end = at(p4, 90, 'before').phi;
 const p5 = CASES.P005, p5d = at(p5, 0).height, p5a = at(p5, 60), p5touch = toCam([p5.offsetMm, 0], 60 * DEG), p5pk = peaksOf(p5), p5w = dwell(p5), p5ten = peaksOf({ ...preset, offsetMm: 10 });
 const p6 = CASES.P006, p6f = face(p6), p6rad = (deg: number) => deg * DEG;
 const p7 = CASES.P007, p7a = at(p7, 0), p7end = at(p7, 90, 'before'), p7f = face(p7), p7back = turnsBack(p7), p7held = flatFaceHeldOff(camOf(p7)), p7bigger = face({ ...p7, baseMm: 26 });
 const p7u = p7back[0]![0] / p7.riseDeg, p7half = p7.liftMm / 2, p7amp = p7a.s2 - p7half;
 const p8 = CASES.P008, p8s2 = at(p8, 45).s2, p8rho = at(p8, 30, 'after'), p8late = at(p8, 60, 'before'), p8back = turnsBack(p8), p8f = face(p8);
-const q = P009, q9prime = q.baseMm + q.rollerMm, q9height = q9prime + q.sMm, q9contact = rollerContact(q9prime / 1000, 0, q.sMm / 1000, q.slopeMm / 1000, q.rollerMm / 1000);
-const q9x = mm(q9contact[0]), q9y = mm(q9contact[1]), q9cam = toCam([q9x, q9y], q.camDeg * DEG), q9normal = Math.hypot(q.slopeMm, q9height);
+const q = P009, q9 = rollerTouch(q.baseMm / 1000, q.rollerMm / 1000, q.sMm / 1000, q.slopeMm / 1000), q9height = Number(mm(q9.height).toFixed(9));
+const q9x = mm(q9.contact[0]), q9y = mm(q9.contact[1]), q9r = mm(q9.contactRadius), q9cam = toCam([q9x, q9y], q.camDeg * DEG), q9normal = mm(q9.normalLength);
 
 export const solved: readonly ProfileProblem[] = ([
-  { id: 'C03-P001', kind: 'worked', prompt: 'A roller cam in line. Find the pitch curve and the cam at the stations, the pressure angle, and its largest value on each stroke (found by trying angles in the lab).',
+  { id: 'C03-P001', kind: 'worked', prompt: 'A roller cam in line. Find the pitch curve and the cam at the stations, the pressure angle, and its largest value on each stroke (found by trying angles: in the Experiment, open More and use Change the cam).',
     given: [`Base circle ${p1.baseMm} mm, roller ${p1.rollerMm} mm, ${given(p1)}`, `${rise(p1)} simple harmonic, ${wait(p1.topDeg)}, return ${p1.returnDeg}° simple harmonic, ${wait(bottomDeg(p1))}`, 'The follower’s line passes through the cam centre'], figure: 'stations-empty',
     fields: [len('r0', 'Distance from the centre at 0°', p1d[0]!.trace), len('r30', 'Distance from the centre at 30°', p1d[1]!.trace), len('r60', 'Distance from the centre at 60°', p1d[2]!.trace), len('r90', 'Distance from the centre at 90°', p1d[3]!.trace),
       len('cam30', 'Cam distance from the centre at 30°', p1a.camR), phi('phi30', 'Pressure angle at 30°', p1a.phi), phi('phi60', 'Pressure angle at 60°', p60.phi),
@@ -96,8 +98,25 @@ export const solved: readonly ProfileProblem[] = ([
       `Trying more angles, the largest pressure angle is ${f1(p1pk.rise)} at ${f1(p1pk.riseAt)} on the rise and ${f1(p1pk.fall)} at ${f1(p1pk.fallAt)} on the return.`,
       `A knife edge on the same base circle (Rp = ${p1.baseMm} mm) has its pitch curve as the cam; its angles grow to ${f1(p1k.rise)} and ${f1(p1k.fall)}, because the trace point is closer to the centre.`,
     ] }], slip: '', explanation: '' },
+  { id: 'C03-P004', kind: 'practice', prompt: 'A knife edge and a sudden change of speed. Find the cam’s distance from the centre at 30° and 60°; the pressure angle just after 0°, at 30°, at 60° and just before 90°; and the largest pressure angle on the return with its cam angle (found by trying angles: in the Experiment, open More and use Change the cam).',
+    given: [`Knife edge in line, base circle ${p4.baseMm} mm`, `${given(p4)}: ${rise(p4)} uniform velocity, ${wait(p4.topDeg)}, return ${p4.returnDeg}° simple harmonic, ${wait(bottomDeg(p4))}`],
+    fields: [len('r30', 'Distance from the centre at 30°', p4_30.trace), len('r60', 'Distance from the centre at 60°', p4_60.trace), phi('after0', 'Pressure angle just after 0°', p4after), phi('phi30', 'Pressure angle at 30°', p4_30.phi),
+      phi('phi60', 'Pressure angle at 60°', p4_60.phi), phi('before90', 'Pressure angle just before 90°', p4end), phi('fallmax', 'Largest on the return (size)', p4pk.fall), camAngle('fallat', 'Cam angle of the largest on the return', p4pk.fallAt)],
+    advice: {
+      r30: wrong('for a knife edge the distance is the base circle radius plus s.'), r60: wrong('for a knife edge the distance is the base circle radius plus s.'),
+      after0: wrong('just after 0° the follower has the speed of the rise and is at the base circle.'), phi30: wrong('tan φ = s′/(Rp + s).'), phi60: wrong('tan φ = s′/(Rp + s).'),
+      before90: wrong('use the distance of the trace point just before the rise ends.', [p4after, `just before 90° the follower is ${plain(p4.baseMm + p4.liftMm)} mm from the centre, so the angle is smaller.`]),
+      fallmax: wrong('look for the largest size over the whole return.'), fallat: wrong('the angle of the return runs from the end of the wait to its own end.'),
+    },
+    hints: ['For a knife edge Rp = Rb.', 'On the rise s′ = h/β everywhere.', 'At 0° and 90° the speed changes suddenly: give the value on each side.'],
+    methods: [{ name: 'Solution', steps: [
+      `Distances from the centre are ${p4.baseMm} + s.`,
+      `s′ = ${p4.liftMm}/(π/2) = ${f2(p4_30.s1)} mm/rad on the rise.`,
+      `φ: at 0° it jumps from 0° (waiting) to tan φ = ${f2(p4_30.s1)}/${p4.baseMm}, ${f1(p4after)}; at 30°, ${f2(p4_30.s1)}/${f2(p4_30.trace)}, ${f1(p4_30.phi)}; at 60°, ${f1(p4_60.phi)}; just before 90°, ${f2(p4_30.s1)}/${plain(p4.baseMm + p4.liftMm)}, ${f1(p4end)}, then 0°.`,
+      `Largest on the return ${f1(p4pk.fall)} at ${f1(p4pk.fallAt)}, found by trying angles in the lab.`,
+    ] }], slip: '', explanation: 'At uniform velocity the pressure angle jumps where the speed changes.' },
   { id: 'C03-P002', kind: 'worked', prompt: 'A flat face cam. Find where the face touches, the least width of face, and the radius of the cam outline.',
-    given: ['The motion of the problem above', `A flat face, base circle ${flat.baseMm} mm`],
+    given: ['The motion of worked example 1', `A flat face, base circle ${flat.baseMm} mm`],
     fields: [len('right', 'Furthest right of the follower’s line', flat30.right), len('left', 'Furthest left (size)', flat30.left), len('width', 'Least width of face', flat30.width),
       len('rho0', 'ρ at 0°', rho.r0), len('rho60', 'ρ at 60°', rho.r60), len('rholeast', 'Least ρ', flat30.least)],
     methods: [{ name: 'Solution', steps: [
@@ -107,7 +126,35 @@ export const solved: readonly ProfileProblem[] = ([
       `Radius ρ = Rb + s + s″: at 0° ${flat.baseMm} + 0 + ${f2(rhoS)} = ${m2(rho.r0)}; at 60° ${flat.baseMm} + ${plain(p60.s)} + ${plain(at(flat, 60).s2)} = ${m2(rho.r60)}; just after 180° ${flat.baseMm} + ${flat.liftMm} − ${plain(-at(flat, 180).s2)} = ${m2(rho.r180)}; at 210° ${m2(rho.r210)}; at 240° ${m2(rho.r240)}.`,
       `The least is ${m2(flat30.least)}, above zero: the face can follow. With a base circle of ${plain(flat30.baseLimit)} mm the cam would come to a point; any smaller and the face could not follow.`,
     ] }], slip: '', explanation: '' },
-  { id: 'C03-P003', kind: 'practice', prompt: 'An offset roller. Find the prime radius and start height; the pressure angle at 60°, at 240° and in each wait; and the largest on each stroke (found by trying angles in the lab). A pressure angle leaning left is positive.',
+  { id: 'C03-P006', kind: 'practice', prompt: 'Width of a flat face. Find how far the touching point moves to each side, the least width, and whether the face can follow.',
+    given: [`Flat face on a stem whose line passes through the cam centre, base circle ${p6.baseMm} mm`, `${given(p6)}: ${rise(p6)} cycloidal, ${wait(p6.topDeg)}, return ${p6.returnDeg}° simple harmonic, ${wait(bottomDeg(p6))}`],
+    fields: [len('right', 'Furthest right of the follower’s line', p6f.right), len('left', 'Furthest left (size)', p6f.left), len('width', 'Least width of face', p6f.width), len('rholeast', 'Least ρ', p6f.least), choice('follow', 'Can the face follow?', ['Yes', 'No'], turnsBack(p6).length ? 1 : 0)],
+    advice: {
+      right: wrong('the furthest right is the largest s′, on the rise.'), left: wrong('the furthest left is the most negative s′, on the return.'),
+      width: wrong('add the two sides.', [2 * p6f.right, `the face must reach ${f2(p6f.right)} mm one way and ${f2(p6f.left)} mm the other, not ${f2(p6f.right)} mm both ways.`]),
+      rholeast: wrong('find the least value of Rb + s + s″ over the whole turn.'),
+      follow: ['', 'check that Rb + s + s″ stays above zero all the way round.'],
+    },
+    hints: ['The line passes through the cam centre, so the touching point is s′ from it.', 'Cycloidal: largest s′ = 2h/β. Simple harmonic: (π/2)h/β.', 'Check that Rb + s + s″ stays above zero.'],
+    methods: [{ name: 'Solution', steps: [
+      `Right: 2 × ${p6.liftMm}/${fig(p6rad(p6.riseDeg), 3)} = ${m2(p6f.right)}, at ${plain(p6f.rightAt, 0)}°.`,
+      `Left: (π/2) × ${p6.liftMm}/${fig(p6rad(p6.returnDeg), 3)} = ${m2(p6f.left)}, at ${plain(p6f.leftAt, 0)}°.`,
+      `Width ${m2(p6f.width)}.`,
+      `The least Rb + s + s″ is ${m2(p6f.least)} at ${f1(p6f.leastAt)}: the face follows.`,
+    ] }], slip: '', explanation: 'The face reaches further on the side of the quicker or sharper stroke.' },
+  { id: 'C03-P005', kind: 'worked', prompt: 'Moving the follower’s line. Find the trace point at 60° and the pressure angles.',
+    given: [`The preset motion, a roller of ${p5.rollerMm} mm on a base circle of ${p5.baseMm} mm`, `The follower’s line ${p5.offsetMm} mm to the right`],
+    fields: [len('d', 'Start height d', p5d), len('r60', 'Trace point from the centre at 60°', p5a.trace), phi('phi60', 'Pressure angle at 60° (with its sign)', p5a.phi), phi('low', 'Pressure angle on the low dwell (with its sign)', p5w.low),
+      phi('risemax', 'Largest on the rise (size)', p5pk.rise), phi('fallmax', 'Largest on the return (size)', p5pk.fall)],
+    methods: [{ name: 'Solution', steps: [
+      `Rp = ${p1prime} mm, d = √(${p1prime}² − ${p5.offsetMm}²) = ${m2(p5d)}.`,
+      `Draw the offset circle, radius ${p5.offsetMm} mm. At the station for 60° the follower’s line touches it at (${f2(p5touch[0])}, ${f2(p5touch[1])}) mm.`,
+      `Along that line the prime circle is ${m2(p5d)} on. Step off s = ${m2(p5a.s)} beyond it: ${f2(p5d + p5a.s)} mm along the line, ${f2(p5a.trace)} mm from the centre.`,
+      `Pressure angle at 60°: tan φ = (${f2(p5a.s1)} − ${p5.offsetMm})/(${f2(p5d)} + ${f2(p5a.s)}), φ = ${f1(p5a.phi)}. The offset has lowered it from ${f1(p60.phi)}.`,
+      `On the low dwell: tan φ = −${p5.offsetMm}/${f2(p5d)}, φ = ${f1(p5w.low)}: the push leans right even at rest.`,
+      `Largest values: ${f1(p5pk.rise)} on the rise and ${f1(p5pk.fall)} on the return, against ${f1(p1pk.rise)} and ${f1(p1pk.fall)} in line. Moving the line 10 mm right helps the rise less than ${p5.offsetMm} mm does, ${f1(p5ten.rise)} at its very start, and the return grows to ${f1(p5ten.fall)}. These largest values are found by trying angles in the lab.`,
+    ] }], slip: '', explanation: '' },
+  { id: 'C03-P003', kind: 'practice', prompt: 'An offset roller. Find the prime radius and start height; the pressure angle at 60°, at 240° and in each wait; and the largest on each stroke (found by trying angles: in the Experiment, open More and use Change the cam). A pressure angle leaning left is positive.',
     given: [`Base circle ${p3.baseMm} mm, roller ${p3.rollerMm} mm, the follower’s line ${p3.offsetMm} mm to the right`, `${given(p3)}: ${rise(p3)} uniform acceleration and retardation, ${wait(p3.topDeg)}, return ${p3.returnDeg}° simple harmonic, ${wait(bottomDeg(p3))}`],
     fields: [len('prime', 'Prime circle radius', p3prime), len('d', 'Start height d', p3d), phi('phi60', 'Pressure angle at 60° (with its sign)', p3a.phi), phi('phi240', 'Pressure angle at 240° (with its sign)', p3b.phi),
       phi('low', 'Pressure angle on the low dwell (with its sign)', p3w.low), phi('high', 'Pressure angle on the high dwell (with its sign)', p3w.high),
@@ -130,51 +177,6 @@ export const solved: readonly ProfileProblem[] = ([
       `Largest: ${f1(p3pk.rise)} at ${plain(p3pk.riseAt, 1)}° on the rise, half way, where s″ changes sign; ${f1(p3pk.fall)} at ${f1(p3pk.fallAt)} on the return, both found by trying angles in the lab.`,
       'The return angle is above 30°. Cam design constraints takes that up.',
     ] }], slip: '', explanation: 'With the line to the right the push leans right even while the follower waits.' },
-  { id: 'C03-P004', kind: 'practice', prompt: 'A knife edge and a sudden change of speed. Find the cam’s distance from the centre at 30° and 60°; the pressure angle just after 0°, at 30°, at 60° and just before 90°; and the largest pressure angle on the return with its cam angle (found by trying angles in the lab).',
-    given: [`Knife edge in line, base circle ${p4.baseMm} mm`, `${given(p4)}: ${rise(p4)} uniform velocity, ${wait(p4.topDeg)}, return ${p4.returnDeg}° simple harmonic, ${wait(bottomDeg(p4))}`],
-    fields: [len('r30', 'Distance from the centre at 30°', p4_30.trace), len('r60', 'Distance from the centre at 60°', p4_60.trace), phi('after0', 'Pressure angle just after 0°', p4after), phi('phi30', 'Pressure angle at 30°', p4_30.phi),
-      phi('phi60', 'Pressure angle at 60°', p4_60.phi), phi('before90', 'Pressure angle just before 90°', p4end), phi('fallmax', 'Largest on the return (size)', p4pk.fall), camAngle('fallat', 'Cam angle of the largest on the return', p4pk.fallAt)],
-    advice: {
-      r30: wrong('for a knife edge the distance is the base circle radius plus s.'), r60: wrong('for a knife edge the distance is the base circle radius plus s.'),
-      after0: wrong('just after 0° the follower has the speed of the rise and is at the base circle.'), phi30: wrong('tan φ = s′/(Rp + s).'), phi60: wrong('tan φ = s′/(Rp + s).'),
-      before90: wrong('use the distance of the trace point just before the rise ends.', [p4after, `just before 90° the follower is ${plain(p4.baseMm + p4.liftMm)} mm from the centre, so the angle is smaller.`]),
-      fallmax: wrong('look for the largest size over the whole return.'), fallat: wrong('the angle of the return runs from the end of the wait to its own end.'),
-    },
-    hints: ['For a knife edge Rp = Rb.', 'On the rise s′ = h/β everywhere.', 'At 0° and 90° the speed changes suddenly: give the value on each side.'],
-    methods: [{ name: 'Solution', steps: [
-      `Distances from the centre are ${p4.baseMm} + s.`,
-      `s′ = ${p4.liftMm}/(π/2) = ${f2(p4_30.s1)} mm/rad on the rise.`,
-      `φ: at 0° it jumps from 0° (waiting) to tan φ = ${f2(p4_30.s1)}/${p4.baseMm}, ${f1(p4after)}; at 30°, ${f2(p4_30.s1)}/${f2(p4_30.trace)}, ${f1(p4_30.phi)}; at 60°, ${f1(p4_60.phi)}; just before 90°, ${f2(p4_30.s1)}/${plain(p4.baseMm + p4.liftMm)}, ${f1(p4end)}, then 0°.`,
-      `Largest on the return ${f1(p4pk.fall)} at ${f1(p4pk.fallAt)}, found by trying angles in the lab.`,
-    ] }], slip: '', explanation: 'At uniform velocity the pressure angle jumps where the speed changes.' },
-  { id: 'C03-P005', kind: 'worked', prompt: 'Moving the follower’s line. Find the trace point at 60° and the pressure angles.',
-    given: [`The preset motion, a roller of ${p5.rollerMm} mm on a base circle of ${p5.baseMm} mm`, `The follower’s line ${p5.offsetMm} mm to the right`],
-    fields: [len('d', 'Start height d', p5d), len('r60', 'Trace point from the centre at 60°', p5a.trace), phi('phi60', 'Pressure angle at 60° (with its sign)', p5a.phi), phi('low', 'Pressure angle on the low dwell (with its sign)', p5w.low),
-      phi('risemax', 'Largest on the rise (size)', p5pk.rise), phi('fallmax', 'Largest on the return (size)', p5pk.fall)],
-    methods: [{ name: 'Solution', steps: [
-      `Rp = ${p1prime} mm, d = √(${p1prime}² − ${p5.offsetMm}²) = ${m2(p5d)}.`,
-      `Draw the offset circle, radius ${p5.offsetMm} mm. At the station for 60° the follower’s line touches it at (${f2(p5touch[0])}, ${f2(p5touch[1])}) mm.`,
-      `Along that line the prime circle is ${m2(p5d)} on. Step off s = ${m2(p5a.s)} beyond it: ${f2(p5d + p5a.s)} mm along the line, ${f2(p5a.trace)} mm from the centre.`,
-      `Pressure angle at 60°: tan φ = (${f2(p5a.s1)} − ${p5.offsetMm})/(${f2(p5d)} + ${f2(p5a.s)}), φ = ${f1(p5a.phi)}. The offset has lowered it from ${f1(p60.phi)}.`,
-      `On the low dwell: tan φ = −${p5.offsetMm}/${f2(p5d)}, φ = ${f1(p5w.low)}: the push leans right even at rest.`,
-      `Largest values: ${f1(p5pk.rise)} on the rise and ${f1(p5pk.fall)} on the return, against ${f1(p1pk.rise)} and ${f1(p1pk.fall)} in line. Moving the line 10 mm right helps the rise less than ${p5.offsetMm} mm does, ${f1(p5ten.rise)} at its very start, and the return grows to ${f1(p5ten.fall)}. These largest values are found by trying angles in the lab.`,
-    ] }], slip: '', explanation: '' },
-  { id: 'C03-P006', kind: 'practice', prompt: 'Width of a flat face. Find how far the touching point moves to each side, the least width, and whether the face can follow.',
-    given: [`Flat face on a stem whose line passes through the cam centre, base circle ${p6.baseMm} mm`, `${given(p6)}: ${rise(p6)} cycloidal, ${wait(p6.topDeg)}, return ${p6.returnDeg}° simple harmonic, ${wait(bottomDeg(p6))}`],
-    fields: [len('right', 'Furthest right of the follower’s line', p6f.right), len('left', 'Furthest left (size)', p6f.left), len('width', 'Least width of face', p6f.width), len('rholeast', 'Least ρ', p6f.least), choice('follow', 'Can the face follow?', ['Yes', 'No'], turnsBack(p6).length ? 1 : 0)],
-    advice: {
-      right: wrong('the furthest right is the largest s′, on the rise.'), left: wrong('the furthest left is the most negative s′, on the return.'),
-      width: wrong('add the two sides.', [2 * p6f.right, `the face must reach ${f2(p6f.right)} mm one way and ${f2(p6f.left)} mm the other, not ${f2(p6f.right)} mm both ways.`]),
-      rholeast: wrong('find the least value of Rb + s + s″ over the whole turn.'),
-      follow: ['', 'check that Rb + s + s″ stays above zero all the way round.'],
-    },
-    hints: ['The line passes through the cam centre, so the touching point is s′ from it.', 'Cycloidal: largest s′ = 2h/β. Simple harmonic: (π/2)h/β.', 'Check that Rb + s + s″ stays above zero.'],
-    methods: [{ name: 'Solution', steps: [
-      `Right: 2 × ${p6.liftMm}/${fig(p6rad(p6.riseDeg), 3)} = ${m2(p6f.right)}, at ${plain(p6f.rightAt, 0)}°.`,
-      `Left: (π/2) × ${p6.liftMm}/${fig(p6rad(p6.returnDeg), 3)} = ${m2(p6f.left)}, at ${plain(p6f.leftAt, 0)}°.`,
-      `Width ${m2(p6f.width)}.`,
-      `The least Rb + s + s″ is ${m2(p6f.least)} at ${f1(p6f.leastAt)}: the face follows.`,
-    ] }], slip: '', explanation: 'The face reaches further on the side of the quicker or sharper stroke.' },
   { id: 'C03-P007', kind: 'worked', prompt: 'Can a flat face follow? Find whether it can, and the smallest base circle that works.',
     given: [`Flat face, base circle ${p7.baseMm} mm`, `${given(p7)}: ${rise(p7)} simple harmonic, ${wait(p7.topDeg)}, return ${p7.returnDeg}° simple harmonic, ${wait(bottomDeg(p7))}`],
     fields: [len('leasts', 'Least s + s″', p7f.least - p7.baseMm), len('rhoend', 'ρ at the end of the rise', p7end.rho), camAngle('from', 'Turns back from (on the rise)', p7back[0]![0]), camAngle('to', 'Turns back to (on the rise)', p7back[0]![1]), len('limit', 'The base circle must exceed', p7f.baseLimit)],
@@ -201,7 +203,7 @@ export const solved: readonly ProfileProblem[] = ([
     ] }], slip: '', explanation: 'The turned-back part starts where the acceleration of the follower changes sign.' },
   { id: 'C03-P009', kind: 'practice', prompt: 'Finding the touching point. Find where the cam touches the roller: its place in the fixed axes (x to the right, y up, from the cam centre), its distance from the centre, and its place in the cam’s axes.',
     given: [`Roller follower on a line through the cam centre: base circle ${q.baseMm} mm, roller ${q.rollerMm} mm`, `The cam has turned ${q.camDeg}°; the follower is ${m2(q.sMm)} up and s′ = ${f2(q.slopeMm)} mm/rad`],
-    fields: [len('height', 'Height of the trace point above the centre', q9height), len('x', 'Touching point, fixed axes, x', q9x), len('y', 'Touching point, fixed axes, y', q9y), len('r', 'Distance from the cam centre', Math.hypot(q9x, q9y)),
+    fields: [len('height', 'Height of the trace point above the centre', q9height), len('x', 'Touching point, fixed axes, x', q9x), len('y', 'Touching point, fixed axes, y', q9y), len('r', 'Distance from the cam centre', q9r),
       len('camx', 'Touching point, cam’s axes, x', q9cam[0]), len('camy', 'Touching point, cam’s axes, y', q9cam[1])],
     advice: {
       height: wrong('the trace point is the prime radius plus s above the centre.'), x: wrong('step the roller radius from the trace point along the normal.'), y: wrong('step the roller radius from the trace point along the normal.'),
@@ -213,15 +215,15 @@ export const solved: readonly ProfileProblem[] = ([
     methods: [{ name: 'Solution', steps: [
       `The trace point is at (0, ${q.baseMm} + ${q.rollerMm} + ${q.sMm}) = (0, ${q9height}) mm.`,
       `The normal passes through (${q.slopeMm}, 0). That point is √(${q.slopeMm}² + ${q9height}²) = ${m2(q9normal)} away, so the unit step along the normal is (${fig(q.slopeMm / q9normal, 3)}, ${fig(-q9height / q9normal, 3)}).`,
-      `Touching point: (0, ${q9height}) + ${q.rollerMm} × (${fig(q.slopeMm / q9normal, 3)}, ${fig(-q9height / q9normal, 3)}) = (${f2(q9x)}, ${f2(q9y)}) mm, which is ${f2(Math.hypot(q9x, q9y))} mm from the centre.`,
+      `Touching point: (0, ${q9height}) + ${q.rollerMm} × (${fig(q.slopeMm / q9normal, 3)}, ${fig(-q9height / q9normal, 3)}) = (${f2(q9x)}, ${f2(q9y)}) mm, which is ${f2(q9r)} mm from the centre.`,
       `In the cam’s axes, turn it ${q.camDeg}° clockwise: x = ${f2(q9x)} cos ${q.camDeg}° + ${f2(q9y)} sin ${q.camDeg}° = ${m2(q9cam[0])}, y = −${f2(q9x)} sin ${q.camDeg}° + ${f2(q9y)} cos ${q.camDeg}° = ${m2(q9cam[1])}.`,
     ] }], slip: '', explanation: 'The roller touches the cam along the normal, not along the follower’s line.' },
 ] as readonly ProfileProblem[]).map(withHint);
 
 const a1 = CASES.P101, a1d = [60, 210, 270].map((t) => at(a1, t).trace), a1next = [90, 240, 300].map((t) => at(a1, t).trace);
-const a2 = CASES.P102, a2p = at(a2, 60), a2prime = a2.baseMm + a2.rollerMm, a3 = CASES.P103, a4 = CASES.P104, a4p = at(a4, 45), a4prime = a4.baseMm + a4.rollerMm;
-const a4off = Math.atan2(a4p.fixedX, a4p.fixedY) / DEG;
-const a5 = CASES.P105, a5p = at(a5, 50), a5prime = a5.baseMm + a5.rollerMm, a5b = at(a5, 25);
+const a2 = CASES.P102, a2p = at(a2, 60), a2prime = primeOf(a2), a3 = CASES.P103, a4 = CASES.P104, a4p = at(a4, 45), a4prime = primeOf(a4);
+const a4off = a4p.touch;
+const a5 = CASES.P105, a5p = at(a5, 50), a5prime = primeOf(a5), a5b = at(a5, 25);
 // Using the base circle instead of the prime circle, or leaving the displacement out, give answers too close together to tell apart.
 const a5knife = at({ ...a5, tip: 'knife-edge' }, 50).phi;
 const a6 = CASES.P106, a6p = at(a6, 200), a6line = at({ ...a6, offsetMm: 0 }, 200).phi, a6other = at({ ...a6, offsetMm: -a6.offsetMm }, 200).phi, a6d = at(a6, 0).height, a6w = dwell(a6);
