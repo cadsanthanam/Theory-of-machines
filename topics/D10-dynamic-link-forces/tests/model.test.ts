@@ -1,12 +1,15 @@
 // D10 model against the topic's independent fixtures (draft/fixtures.json, written by the Python reference and read in place), the checks
 // of SSOT 2.4 as properties, and the input rules no fixture covers. Expected numbers never come from the model.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import file from '../draft/fixtures.json';
 import * as model from '../model';
 import type { D10Params, D10Query, D10Run, Vec } from '../model';
 
 type Tolerance = { rtol: number; atol: number };
 type Fixture = { id: string; inputs: Record<string, unknown>; status: string; codes?: string[]; expected?: Record<string, unknown> };
+// Several tests here search or sweep a whole cycle and take seconds; under a loaded machine the default 5 s limit is too short.
+vi.setConfig({ testTimeout: 30_000 });
+
 const fixtures = file.fixtures as unknown as Fixture[];
 const fixture = (id: string) => fixtures.find((f) => f.id === id)!;
 
