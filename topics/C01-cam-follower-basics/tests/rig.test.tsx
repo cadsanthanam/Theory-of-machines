@@ -85,6 +85,70 @@ describe('the three activities', () => {
     expect(screen.getByTestId('c01-cam').querySelector('[data-face]')).not.toBeNull();
     expect(screen.getByTestId('c01-diagram').querySelectorAll('[data-series]')).toHaveLength(3);
   });
+  // What answers a guess: absent on entry, shown after a guess, shown after the activity's action without one.
+  const curvePoints = () => [...screen.getByTestId('c01-diagram').querySelectorAll('[data-series] path')].map((p) => (p.getAttribute('d') ?? '').split('L').length);
+  const swap = () => { open(); fireEvent.click(screen.getByTestId('c01-next')); more(); };
+  const line = () => { open(); fireEvent.click(screen.getByRole('button', { name: '3. Move the follower off centre' })); pick('Follower’s line', '10 mm right'); more(); };
+  const nothingToCompare = (turnedTo = 0) => {
+    expect(screen.queryByTestId('c01-table')).toBeNull();
+    expect(screen.getByTestId('c01-held').textContent).toContain('appears after your guess');
+    expect(screen.getByTestId('c01-diagram').querySelectorAll('[data-series]')).toHaveLength(1);
+    expect(curvePoints()[0]).toBeLessThanOrEqual(turnedTo + 2);
+    expect(says()).toBe('');
+  };
+  const compared = () => {
+    expect(screen.getByTestId('c01-table').querySelectorAll('thead th')).toHaveLength(5);
+    expect(screen.getByTestId('c01-diagram').querySelectorAll('[data-series]')).toHaveLength(3);
+    expect(curvePoints()[0]).toBeGreaterThan(300);
+    expect(screen.queryByTestId('c01-held')).toBeNull();
+    expect(screen.queryByTestId('c01-partial')).toBeNull();
+  };
+  it('holds back the comparison of the followers on entry, also when another follower is picked', () => {
+    swap();
+    nothingToCompare();
+    pick('Follower', 'Flat face');
+    nothingToCompare();
+    step('Forward 30°', 2);
+    nothingToCompare(60);
+  });
+  it('shows the comparison after a guess', () => {
+    swap();
+    pick('My guess: Which follower will be highest at a quarter turn?', 'Roller');
+    compared();
+  });
+  it('shows the comparison after a quarter turn without a guess', () => {
+    swap();
+    step('Forward 30°', 3);
+    compared();
+  });
+  const flatHeld = () => {
+    expect(screen.getByTestId('c01-table').textContent).not.toContain('Flat face');
+    pick('Follower', 'Flat face');
+    expect(screen.queryByTestId('c01-extremes')).toBeNull();
+    expect(curvePoints()[0]).toBeLessThan(5);
+  };
+  const flatShown = () => {
+    expect(screen.getByTestId('c01-table').textContent).toContain('Flat face');
+    pick('Follower', 'Flat face');
+    expect(screen.getByTestId('c01-extremes').textContent).toContain('The flat face is lowest');
+    expect(curvePoints()[0]).toBeGreaterThan(300);
+  };
+  it('holds back the flat face’s values when the line is first moved', () => {
+    line();
+    flatHeld();
+    exact(180);
+    expect(screen.queryByTestId('c01-event')).toBeNull();
+  });
+  it('shows the flat face’s values after a guess', () => {
+    line();
+    pick('My guess: Will the flat face’s lift change?', 'No, it stays the same');
+    flatShown();
+  });
+  it('shows the flat face’s values after one turn without a guess', () => {
+    line();
+    step('Forward 30°', 14);
+    flatShown();
+  });
   it('moves the line and speaks after one turn', () => {
     open();
     fireEvent.click(screen.getByRole('button', { name: '3. Move the follower off centre' }));

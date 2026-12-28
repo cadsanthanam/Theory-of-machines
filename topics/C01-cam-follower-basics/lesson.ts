@@ -47,7 +47,7 @@ export const lesson: LessonData = {
     question: 'The roller runs on the cam’s edge. Is that edge the curve that decides how the follower moves?',
     paragraphs: [
       `A round disc is fixed to a shaft, but not through its own centre: the shaft passes through a point ${mm(pre.q)} from it. As the shaft turns, the disc pushes a small rod up and lets it down again, once every turn. Machines use this to drive a small pump. Shaped cams use the same idea to open the valves of an engine.`,
-      'The rod that the cam pushes is the follower. In this topic you will learn how to describe any follower in three words, how to name the circles and curves that a cam drawing shows, and why a follower with a small wheel moves differently from one with a sharp point, even on the same cam.',
+      'The rod that the cam pushes is the follower.',
     ],
     guess: 'The same disc pushes three different followers: one with a sharp point, one with a small wheel, and one with a flat plate. After a quarter turn, which one has been pushed up the most?',
     guessNote: 'Write your guess down. The experiment will show you.',
