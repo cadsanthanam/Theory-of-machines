@@ -2,7 +2,8 @@
 // models; the rest checks the words, the plot, the drawing and the fields of "Change the cam".
 import { describe, expect, it } from 'vitest';
 import ref from '../draft/fixtures.json';
-import { accelerationCurve, ACTIVITIES, camOf, changeSentence, CHAPTER, CHANGE_CHOICES, curves, done, findLeast, followerAt, lawSentence, lawValues, meetsLimit, onGround, peaksOf, pointedReturnDeg, pressureCurve, read, START, tableRows, textsOf, undercutSentence, verdictSentences } from '../view';
+import { CASES } from '../content';
+import { accelerationEnd, accelerationPeak, accelerationPieces, accelerationRows, ACTIVITIES, camOf, changeInstruction, changeSentence, CHAPTER, CHANGE_CHOICES, curves, done, findLeast, followerAt, lawSentence, lawValues, meetsLimit, onGround, peaksOf, pointedReturnDeg, pressureCurve, read, ruleSentence, START, tableRows, textsOf, undercutSentence, verdictSentences, fig, plain } from '../view';
 
 const expected = <T,>(id: string): T => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
 const deg = (rad: number) => (rad * 180) / Math.PI;
@@ -14,6 +15,27 @@ describe('the sentences of the activities', () => {
     expect(changeSentence(START, 'offset')).toBe('1.70 mm to the left brings the return to 30°, and the rise goes up to 18.9°.');
     expect(changeSentence(START, 'stroke-angle')).toBe('A return over 63.6° gives 30°, leaving 116.4° of dwell.');
     expect(changeSentence(START, 'roller-radius')).toBe('A roller of 12.9 mm brings the return to 30°, and leaves 12.97 mm for the cam.');
+  });
+  it('names the stroke that is over, and the rise when it is the worse one', () => {
+    expect(changeInstruction(START)).toBe('The return is over the 30° line. Choose one change and bring it under.');
+    expect(changeInstruction(CASES.P105)).toBe('The rise is over the 30° line. Choose one change and bring it under.');
+    expect(changeSentence(CASES.P105, 'base-radius')).toBe('A base circle of 12.8 mm brings the rise to 30°; the cam is 0.8 mm larger in radius.');
+    expect(changeSentence(CASES.P105, 'roller-radius')).toContain('brings the rise to 30°');
+    expect(changeSentence(CASES.P105, 'stroke-angle')).toMatch(/^A rise over /);
+  });
+  it('gives the model’s sentence, not a growth, for a cam already within the limit', () => {
+    const inside = { ...CASES.P105, baseMm: 15 };
+    expect(changeInstruction(inside)).toBe('No stroke is over the 30° line. Try a change and see what it does.');
+    expect(changeSentence(inside, 'base-radius')).toBe(findLeast(inside, 'base-radius').sentence);
+  });
+  it('names the rule that "Find the least" works to', () => {
+    expect(ruleSentence(START, 'base-radius')).toBe('The rule: the pressure angle on both strokes at or below 30°.');
+    expect(ruleSentence(START, 'offset')).toBe('The rule: the pressure angle on the return at or below 30°.');
+    expect(ruleSentence(CASES.P105, 'stroke-angle')).toBe('The rule: the pressure angle on the rise at or below 30°.');
+  });
+  it('does not compare simple harmonic with itself', () => {
+    expect(lawSentence(CHAPTER, 'simple-harmonic')).toMatch(/^Simple harmonic is the law the others are compared with/);
+    expect(lawSentence(CHAPTER, 'simple-harmonic')).not.toContain('against');
   });
   it('gives the model’s own sentence with "Find the least"', () => {
     expect(findLeast(START, 'base-radius')).toMatchObject({ state: 'found', whole: 33, sentence: 'The least base circle radius that meets the rule is 32.92 mm; in whole millimetres, 33 mm.' });
@@ -68,10 +90,27 @@ describe('the plot and the drawing', () => {
       expect(g[0]).toBeCloseTo(c[0], 9); expect(g[1]).toBeCloseTo(c[1], 9);
     }
   });
-  it('plots the acceleration over one turn', () => {
-    const a = accelerationCurve(CHAPTER);
-    expect(a).toHaveLength(361);
-    expect(Math.max(...a.filter((p) => p[0] <= CHAPTER.riseDeg).map((p) => Math.abs(p[1])))).toBeCloseTo(9.87, 2);
+  it('plots the acceleration over the rise and the top wait, with the motion topic’s peak', () => {
+    const byLaw = expected<{ byLaw: { law: string; peakAcceleration_m_per_s2: number }[] }>('C05-F16').byLaw;
+    for (const [name, law] of [['SHM', 'simple-harmonic'], ['CYC', 'cycloidal'], ['P345', 'polynomial-345']] as const) {
+      const s = { ...CHAPTER, riseLaw: law }, points = accelerationPieces(s).filter((p) => p !== null);
+      expect(accelerationPeak(s)).toBeCloseTo(byLaw.find((r) => r.law === name)!.peakAcceleration_m_per_s2, 6);
+      // The return has its own law and larger steps; nothing of it is drawn.
+      expect(Math.max(...points.map((p) => p[0]))).toBeCloseTo(accelerationEnd(s), 9);
+      expect(Math.max(...points.map((p) => Math.abs(p[1])))).toBeLessThanOrEqual(accelerationPeak(s) + 1e-9);
+    }
+  });
+  it('lists the same acceleration under the plot, with both sides of a step', () => {
+    const rows = accelerationRows({ ...CHAPTER, riseLaw: 'uniform-acceleration' }), peak = accelerationPeak({ ...CHAPTER, riseLaw: 'uniform-acceleration' });
+    expect(rows.map((r) => r[0])).toContain(`${plain(CHAPTER.riseDeg / 2)}°, just before`);
+    expect(rows.find((r) => r[0] === `${plain(CHAPTER.riseDeg / 2)}°, just before`)![1]).toBe(fig(peak, 2));
+    expect(rows.find((r) => r[0] === `${plain(CHAPTER.riseDeg / 2)}°, just after`)![1]).toBe(fig(-peak, 2));
+    expect(rows.at(-1)![0]).toBe(`${plain(accelerationEnd(CHAPTER))}°`);
+  });
+  it('steps by twice its peak half way up a uniform-acceleration rise', () => {
+    const want = expected<{ byLaw: { law: string; peakAcceleration_m_per_s2: number }[] }>('C05-F16').byLaw.find((r) => r.law === 'PAR')!;
+    expect(lawValues(CHAPTER, 'uniform-acceleration')!.midStep).toBeCloseTo(2 * want.peakAcceleration_m_per_s2, 6);
+    expect(lawValues(CHAPTER, 'cycloidal')!.midStep).toBe(0);
   });
 });
 

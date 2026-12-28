@@ -1,6 +1,7 @@
 // D06 reading text: Overview, Concepts (one quick check each), Recap, the figure captions and the words of the three activities.
-// The wording is the audited lesson manuscript (draft/content.md). Every number is computed from model.ts and compared with
-// draft/fixtures.json by tests/content.test.ts. What each activity shows after its first action is worded in view.ts.
+// The wording is the audited lesson manuscript (draft/content.md). Results come from model.ts; unit changes, a few givens of the quick
+// checks and REFERENCE_ASSUMPTIONS are written here. tests/content.test.ts compares every printed number with draft/fixtures.json.
+// What each activity shows after its first action is worded in view.ts.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { CASES } from './content';
@@ -37,7 +38,7 @@ const punchOf = (change: Partial<PunchOperation>) => {
 const press = solved(D06_PRESET);
 const energy = press.energyPerOperationJ, force = numberOf(press.largestForceN), share = press.dutyFraction;
 const E8 = punchOf({ plateThicknessM: 0.008 }).energyPerOperationJ, E16 = punchOf({ plateThicknessM: 0.016 }).energyPerOperationJ;
-const area = Math.PI * punch.holeDiameterM * punch.plateThicknessM;
+const area = punchOf({}).shearedAreaM2;
 const motor = press.motorPowerW, fromMotor = press.motorEnergyDuringOperationJ, flywheel = press.flywheelEnergyJ;
 const punchTime = numberOf(press.operationTimeS), cycle = numberOf(press.cycleTimeS);
 const punchPower = numberOf(d06During(press).operationPowerW);
@@ -64,9 +65,8 @@ export const lesson: LessonData = {
     question: 'This press must punch 30 holes a minute. How large a motor does it need, and how heavy must its flywheel be so that it does not slow down by more than 10 %?',
     paragraphs: [
       `A workshop press punches a hole in a steel plate once every ${fig(cycle, 0)} s. The punching needs a very large force for a small part of that time. Then nothing happens until the next hole.`,
-      'A motor big enough to punch the hole by itself would stand almost idle most of the time. A small motor and a flywheel do the job better. The motor turns all the time. The flywheel stores its work and gives it out when the punch goes through.',
-      'Here is the one idea of this topic. In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching.',
-      'The same idea works for any machine whose load comes in short pulses: a shearing machine, a riveter, a forging hammer or a stone crusher.',
+      'A motor big enough to punch the hole by itself would stand almost idle most of the time. A press uses a smaller motor and a flywheel instead. How can a small motor drive a press that needs such a large force?',
+      'The same question comes up for any machine whose load comes in short pulses: a shearing machine, a riveter, a forging hammer or a stone crusher.',
       `Three things to remember before you begin. Work is force times distance. Power is energy each second. A turning speed of ${STALL_SPEED_REV_MIN} rev/min is ${fig(w270, 2)} rad/s.`,
       'Before you start, also recall work, power and the area of a circle.',
     ],
@@ -86,20 +86,20 @@ export const lesson: LessonData = {
     ['t', 'Thickness of the plate', 'm'],
     ['τ', 'Shear strength of the plate', 'Pa'],
     ['s', 'Stroke of the ram (one way)', 'm'],
-    ['F_max', 'Largest punch force', 'N'],
+    ['Fₘₐₓ', 'Largest punch force', 'N'],
     ['E', 'Energy of one operation', 'J'],
     ['f', 'Share of the cycle taken by the operation', 'none'],
     ['t_c', 'Time of one cycle', 's'],
-    ['t_op', 'Time of the operation, when it is given in seconds', 's'],
+    ['tₒₚ', 'Time of the operation, when it is given in seconds', 's'],
     ['P', 'Motor power: the average over one cycle', 'W'],
-    ['T_m, T_p', 'Motor torque and punch torque on the flywheel shaft', 'N·m'],
+    ['Tₘ, Tₚ', 'Motor torque and punch torque on the flywheel shaft', 'N·m'],
     ['G', 'Flywheel turns for each operation', 'none'],
     ['ΔE', 'Energy the flywheel gives during the operation', 'J'],
     ['I', 'Moment of inertia of the flywheel', 'kg·m²'],
     ['ω', 'Speed of the flywheel', 'rad/s'],
     ['ω₁, ω₂', 'Speed before and after the operation', 'rad/s'],
     ['ω_mid', 'Middle speed: half of the highest plus lowest', 'rad/s'],
-    ['C_s', 'Coefficient of fluctuation of speed: (ω_max − ω_min)/ω_mid', 'none'],
+    ['Cₛ', 'Coefficient of fluctuation of speed: (ωₘₐₓ − ωₘᵢₙ)/ω_mid', 'none'],
     ['θ', 'Angle of the flywheel shaft in the cycle', 'degree for reading, rad in work'],
   ],
   concepts: [
@@ -109,7 +109,7 @@ export const lesson: LessonData = {
         'The punch cuts a round slug out of the plate. The metal is cut all round the edge of the hole, through the whole thickness.',
         'The area cut is the edge of the hole, π d, times the thickness t. It is not the flat face of the hole. The metal gives way when the stress on this area reaches its shear strength τ.',
       ],
-      equations: ['sheared area = π d t', 'F_max = τ π d t'],
+      equations: ['sheared area = π d t', 'Fₘₐₓ = τ π d t'],
       example: `A hole of 20 mm in a plate of 12 mm, with τ = 300 MPa. The sheared area is ${fig(area, 7)} m², and the largest force is ${sig(force / 1000)} kN.`,
       check: { task: 'The hole is made twice as wide in the same plate. What happens to the largest force?', options: ['It doubles.', 'It is four times as large.', 'It stays the same.'], answer: 0,
         replies: ['Right. The edge of the hole is twice as long.', 'Not quite. The force follows the edge, π d, not the flat face.', 'Not quite. A wider hole has a longer edge to cut.'] } },
@@ -119,7 +119,7 @@ export const lesson: LessonData = {
         'The force is largest at the start and falls to zero as the punch goes through the plate. We take it as a straight line. The work done is the area under that line, which is a triangle.',
         'The force grows with t, and the distance is also t. So the energy grows with t squared. Twice the plate takes four times the energy, not twice.',
       ],
-      equations: ['E = ½ F_max t = ½ τ π d t²'],
+      equations: ['E = ½ Fₘₐₓ t = ½ τ π d t²'],
       example: `The same hole takes ${sig(energy)} J in the 12 mm plate. In 8 mm plate it takes ${sig(E8)} J, and in 16 mm plate ${sig(E16)} J.`,
       check: { task: 'The plate is half as thick, and the hole is the same. What happens to the energy?', options: ['It is halved.', 'It is a quarter.', 'It stays the same.'], answer: 1,
         replies: ['Not quite. The force is halved and the distance is halved too.', 'Right. Half the force over half the distance is a quarter of the energy.', 'Not quite. Both the force and the distance have changed.'] } },
@@ -140,8 +140,9 @@ export const lesson: LessonData = {
       body: [
         'During the punch the motor gives a small part. The flywheel must give all the rest, and it slows down while it does so. Between holes the motor speeds it up again.',
         'So ΔE is the fluctuation of energy of this machine. Size the flywheel with the formula of the flywheel topic. ΔE is not the whole energy of a hole.',
+        'Here is the one idea of this topic. In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching.',
       ],
-      equations: ['ΔE = E (1 − f) (motor just big enough, steady torque)', 'I = ΔE / (ω_mid² C_s)'],
+      equations: ['ΔE = E (1 − f) (motor just big enough, steady torque)', 'I = ΔE / (ω_mid² Cₛ)'],
       example: `For the 12 mm plate, ΔE = ${sig(flywheel)} J. At a middle speed of ${STALL_SPEED_REV_MIN} rev/min, a change of 10 % in total needs I = ${sig(tenPercent)} kg·m². The speed falls from ${fig(before10, 1)} to ${fig(after10, 1)} rev/min during the punch.`,
       check: { task: 'A press has a motor just big enough, with a steady torque. A hole takes 1000 J and the punch takes 10 % of the cycle. How much does the flywheel give?', options: ['1000 J', `${fig(small.flywheelEnergyJ, 0)} J`, `${fig(small.motorEnergyDuringOperationJ, 0)} J`], answer: 1,
         replies: ['Not quite. The motor works during the punch too.', `Right. The motor gives ${fig(small.motorEnergyDuringOperationJ, 0)} J and the flywheel the other ${fig(small.flywheelEnergyJ, 0)} J.`, 'Not quite. That is the motor’s part.'] } },
@@ -150,9 +151,9 @@ export const lesson: LessonData = {
       body: [
         'With a motor just big enough, giving a steady torque, and a flat punch pulse, the flywheel loses speed and then gains it between the same two speeds. So the average speed is the same in both parts. A share of the angle is then the same share of the time.',
         `Always measure both angles on the same shaft. The crank and the flywheel turn at different rates. In this press the punch covers ${sig(punchDeg)}° of the flywheel’s ${sig(cycleDeg)}°. The flywheel turns nine times for each turn of the crank, so that is ${fig(punchDeg / turns, 1)}° of the crank’s 360°. Both are a share of ${fig(share, 2)}. Dividing a crank angle by a flywheel angle is wrong.`,
-        'A riveter is described in seconds instead. Its motor gives a steady power. Each rivet takes its energy in a stated time t_op. The motor gives P t_op during that time, and the flywheel gives the rest.',
+        'A riveter is described in seconds instead. Its motor gives a steady power. Each rivet takes its energy in a stated time tₒₚ. The motor gives P tₒₚ during that time, and the flywheel gives the rest.',
       ],
-      equations: ['press: punch time / cycle time = punch angle / cycle angle', 'riveter: ΔE = E − P t_op, and ½ I ω₂² = ½ I ω₁² − ΔE',
+      equations: ['press: punch time / cycle time = punch angle / cycle angle', 'riveter: ΔE = E − P tₒₚ, and ½ I ω₂² = ½ I ω₁² − ΔE',
         'time to refill the flywheel: ΔE / P (motor that gives a steady power)', 'most operations each second: P / E (motor that keeps giving P at a lower speed)'],
       example: `In the press the punch lasts ${fig(punchTime, 2)} s of the ${fig(cycle, 0)} s cycle, and covers ${sig(punchDeg)}° of ${sig(cycleDeg)}°.`,
       check: { task: 'A punch covers 27° of a crank’s turn, and the crank turns once in each cycle. What share of the cycle is that?', options: [`${fig(27 / 360, 3)}`, '0.27', '27'], answer: 0,
@@ -165,7 +166,7 @@ export const lesson: LessonData = {
         'A motor that keeps giving its power at a lower speed would instead let the press run on more slowly. Its power then sets the most holes a minute, P / E. The flywheel only stores the energy.',
       ],
       equations: ['motor: P t_c ≥ E', 'flywheel, speed before the punch known: ½ I ω₁² > ΔE'],
-      example: `A ${WEAK_MOTOR_W} W motor gives ${fig(WEAK_MOTOR_W * cycle, 0)} J in each ${fig(cycle, 0)} s cycle, but a hole takes ${sig(energy)} J: short by ${sig(short)} J every time. If it keeps giving ${WEAK_MOTOR_W} W at a lower speed, the press can keep up with at most ${sig(weakRate)} holes a minute. Now take the motor that is just big enough, with its steady torque, and a flywheel of only ${sig(stallInertia())} kg·m². If it is at ${STALL_SPEED_REV_MIN} rev/min when the punch starts, it stops after ${sig(stallDeg)}° of the punch’s ${sig(punchDeg)}°.`,
+      example: `A ${WEAK_MOTOR_W} W motor gives ${fig(d06During(weak).motorEnergyPerCycleJ, 0)} J in each ${fig(cycle, 0)} s cycle, but a hole takes ${fig(energy, 1)} J: short by ${sig(short)} J every time. If it keeps giving ${WEAK_MOTOR_W} W at a lower speed, the press can keep up with at most ${sig(weakRate)} holes a minute. Now take the motor that is just big enough, with its steady torque, and a flywheel of only ${sig(stallInertia())} kg·m². If it is at ${STALL_SPEED_REV_MIN} rev/min when the punch starts, it stops after ${sig(stallDeg)}° of the punch’s ${sig(punchDeg)}°.`,
       check: { task: 'A motor with a steady torque gives 900 J in a cycle and each operation takes 1000 J. What happens?', options: ['The machine runs, a little slower, for ever.', 'It slows at every operation until it stops.', 'Nothing, the flywheel makes up the difference.'], answer: 1,
         replies: ['Not quite. The shortfall adds up cycle after cycle.', 'Right. The flywheel loses a little more each cycle.', 'Not quite. A flywheel stores energy but makes none.'] } },
   ],
@@ -178,12 +179,12 @@ export const lesson: LessonData = {
       'A flywheel smooths the speed inside one cycle. A governor keeps the middle speed nearly the same when the load changes for good, by changing the energy supplied.',
     ],
     formulas: [
-      ['Largest punch force', 'F_max = τ π d t', 'Shear all round the hole'],
-      ['Energy of one hole', 'E = ½ F_max t', 'Force falls in a straight line to zero'],
+      ['Largest punch force', 'Fₘₐₓ = τ π d t', 'Shear all round the hole'],
+      ['Energy of one hole', 'E = ½ Fₘₐₓ t', 'Force falls in a straight line to zero'],
       ['Share of the cycle', 'f = t / (2s)', 'Steady ram speed'],
       ['Motor power', 'P = E / t_c', 'Motor just big enough; P is the average over one cycle'],
-      ['Flywheel’s share', 'ΔE = E − f E (press) or E − P t_op (riveter)', 'f E: motor just big enough, steady torque. P t_op: motor of steady power'],
-      ['Flywheel size', 'I = ΔE / (ω_mid² C_s) = 2 ΔE / (ω₁² − ω₂²)', 'ω in rad/s'],
+      ['Flywheel’s share', 'ΔE = E − f E (press) or E − P tₒₚ (riveter)', 'f E: motor just big enough, steady torque. P tₒₚ: motor of steady power'],
+      ['Flywheel size', 'I = ΔE / (ω_mid² Cₛ) = 2 ΔE / (ω₁² − ω₂²)', 'ω in rad/s'],
       ['Time to refill; most operations each second', 'ΔE / P; P / E', 'Motor that keeps giving P'],
       ['Gets through the operation', '½ I ω₁² > ΔE', 'Speed known just before a flat pulse'],
     ],
@@ -206,10 +207,8 @@ export const lesson: LessonData = {
 
 // ---- The figures of the written pages: a title and the words that replace the drawing for a reader who cannot see it.
 const cycleBefore = `A time line of one cycle of ${fig(cycle, 0)} s. The first ${fig(punchTime, 2)} s is shaded and labelled “punching”; the other ${fig(numberOf(press.rechargeTimeS), 2)} s is the motor refilling the flywheel. One bar shows the energy for one hole, ${sig(energy)} J.`;
-const cycleAfter = `Two more bars appear: ${sig(fromMotor)} J from the motor during the punch and ${sig(flywheel)} J from the flywheel.`;
 export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string }>> = {
   cycle: { title: 'Figure 1. One cycle of the press', text: cycleBefore },
-  'cycle-after': { title: 'Figure 1 after the first guess', text: cycleAfter },
   punch: { title: 'Figure 2. A punch through a plate', text: `A round punch 20 mm across goes down through a flat plate 12 mm thick. The surface that is cut is the thin wall of the hole, ${fig(1e6 * area, 1)} mm² in area, not the flat face of the hole.` },
   'force-travel': { title: 'Figure 3. Force against travel', text: `A straight line falls from ${sig(force / 1000)} kN at the start of the travel to zero at 12 mm. The shaded right-angled triangle under it has an area of ${sig(energy)} J, the energy of one hole.` },
   'cycle-again': { title: 'Figure 1 again. One cycle of the press', text: `The punch fills ${fig(punchTime, 2)} s of the time line of ${fig(cycle, 0)} s. The three bars read ${sig(energy)} J for one hole, ${sig(fromMotor)} J from the motor during the punch and ${sig(flywheel)} J from the flywheel.` },
@@ -239,6 +238,6 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
     start: `The press with a 12 mm plate. The flywheel is ${fig(sizedInertia, 0)} kg·m², at a middle speed of ${STALL_SPEED_REV_MIN} rev/min.`,
     predict: 'How light can the flywheel be before the press cannot punch at this speed?',
     act: 'Make the flywheel lighter: 16, 8, 4, 2 and then 1 kg·m².',
-    lookFor: 'The highest and lowest speeds, and C_s.',
+    lookFor: 'The highest and lowest speeds, and Cₛ.',
     why: `The flywheel must give the same ${sig(flywheel)} J every time. A lighter wheel can only do it with a much larger change of speed.` },
 };

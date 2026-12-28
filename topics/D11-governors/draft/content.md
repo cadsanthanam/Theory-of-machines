@@ -13,8 +13,6 @@ A small generator set must keep its speed when the lights in a hostel are switch
 
 A governor is the part that notices. It is a small linkage that spins with the engine. Its balls move out when the speed rises and move in when it falls. That movement slides a sleeve, and the sleeve moves the throttle.
 
-In this lesson you will find the speed at which a governor holds its balls at a given place, what friction and a spring do to that speed, and when you need a governor rather than a flywheel.
-
 **Your guess (not marked).** The lights go off and the engine starts to speed up. Will a heavier flywheel bring the speed back down? Write your guess down.
 
 **Before you start.** In *Links, joints and constrained motion* you met pinned links and a sleeve that slides on a shaft. In *Friction and inclined plane* you met friction that acts against the way a body slips, or is about to slip.

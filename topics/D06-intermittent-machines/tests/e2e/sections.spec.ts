@@ -14,9 +14,20 @@ test('D06 Overview, Concepts and Recap: the question, the ideas with their figur
   const figure = page.locator('[data-figure=cycle]');
   await expect(figure).toContainText('1357 J');
   await expect(figure).not.toContainText('1276 J');
+  await expect(figure.getByText('hidden until your guess in the Experiment')).toHaveCount(2);
+  await expect(page.getByTestId('gear-intro')).toContainText('How can a small motor drive a press that needs such a large force?');
+  await expect(page.getByTestId('gear-intro')).not.toContainText('does the punching');
   await page.getByRole('link', { name: 'Read the concepts' }).click();
   for (const key of ['punch', 'force-travel', 'cycle-again', 'press-plots', 'cycle-share', 'two-failures']) await expect(page.locator(`[data-figure=${key}]`).first(), key).toBeVisible();
   await expect(page.locator('[data-figure=press-plots] .plot')).toHaveCount(3);
+  for (const drawing of await page.locator('svg.vel-stage').all()) expect(await drawing.evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
+  await page.locator('[data-figure=press-plots] summary').click();
+  await expect(page.locator('[data-figure=press-plots] table')).toBeVisible();
+  // On a phone the table scrolls in its box rather than breaking its numbers.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const lines = await page.locator('[data-figure=press-plots] tbody tr').first().locator('th,td').evaluateAll((cells) => cells.map((c) => { const range = document.createRange(); range.selectNodeContents(c); return range.getClientRects().length; }));
+  expect(lines).toEqual([1, 1, 1, 1, 1]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await open(page, 'summary');
   await expect(page.getByRole('region', { name: 'Table of formulas' }).locator('tbody tr').first()).toBeVisible();
   expect(errors).toEqual([]);

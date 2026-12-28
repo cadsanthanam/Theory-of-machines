@@ -429,7 +429,7 @@ const CHECKS: Record<string, (f: Fixture) => void> = {
     const cam = brief({ rollerRadius: Rr }, { lift, ...spans(rad(120), rad(60), f.inputs.returnAngle_rad as number) });
     const reach = model.pointedNoseReach(Rr, at(cam, rad(180)).atJoin!.after.slope2);
     length(f, reach, f.expected.radiusToTip_m, 'reach');
-    length(f, reach - lift - Rr, f.expected.leastBaseRadius_m, 'base');
+    length(f, model.pointedBaseRadius(Rr, lift, at(cam, rad(180)).atJoin!.after.slope2), f.expected.leastBaseRadius_m, 'base');
     length(f, solved(design(cam)).search!.noUndercut!.value, f.expected.leastBaseRadius_m, 'the search agrees');
   },
   'C05-F31': (f) => {
@@ -628,5 +628,13 @@ describe('C05 properties', () => {
     expect(said(design(brief(), { searchFrom: 0.04, searchTo: 0.2 }))['already-meets']).toBe('The cam already meets the rule at 40.00 mm.');
     expect(said(design(brief(), { limit: rad(10), searchTo: 0.04 }))['not-in-range']).toBe('No base circle radius up to 40.00 mm meets the rule. Try another change.');
     expect(said(design(slide(byId('C05-F14').inputs)))['turns-back']).toContain('A flat face cannot follow this cam.');
+  });
+});
+
+describe('the limit', () => {
+  it('counts an angle at the limit, to rounding, as meeting it, on either side of the path', () => {
+    expect(model.overLimit(rad(30), rad(30))).toBe(false);
+    expect(model.overLimit(rad(29.999), rad(30))).toBe(false);
+    expect(model.overLimit(-rad(30.001), rad(30))).toBe(true);
   });
 });

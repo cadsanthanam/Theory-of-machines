@@ -40,12 +40,12 @@ test('D04 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('D04 Solved problems: the plot and table to read, steps one at a time, and a practice problem with its hints', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
-  const worked = page.getByTestId('gear-D04-W3');
+  const worked = page.getByTestId('gear-D04-P005');
   await worked.locator('.d04-read > summary').first().click();
   await expect(worked.locator('.d04-read').first().getByRole('table')).toBeVisible();
   await worked.getByTestId('gear-step').click();
   await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(1);
-  const practice = page.getByTestId('gear-D04-P4');
+  const practice = page.getByTestId('gear-D04-P012');
   for (let i = 0; i < 3; i++) await practice.getByTestId('d04-hint').click();
   await expect(practice.getByTestId('d04-hints').locator('li')).toHaveCount(3);
   await expect(practice.getByTestId('d04-hint')).toHaveCount(0);
@@ -62,7 +62,7 @@ test('D04 Assessment: eight questions, hints on request, and answers that surviv
   await expect(page.locator('.gear-card')).toHaveCount(8);
   await expect(page.getByTestId('d04-hint')).toHaveCount(8);
   await expect(page.getByTestId('d04-hints').locator('li')).toHaveCount(0);
-  const q = page.getByTestId('gear-D04-T1');
+  const q = page.getByTestId('gear-D04-P101');
   await q.locator('input[type=text]').fill('933.709');
   await q.getByTestId('gear-check').click();
   await expect(q.getByTestId('gear-result')).toContainText('the second cylinder is 360° behind');

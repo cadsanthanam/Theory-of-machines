@@ -425,3 +425,19 @@ describe('input rules not covered by a fixture', () => {
     expect(run({ ...porterPreset, sleeveFrictionN: 20 })).toMatchObject({ riseClass: 'stable', fallClass: 'stable' });
   });
 });
+
+describe('the figures that follow from the equations', () => {
+  const want = (id: string) => file.fixtures.find((f) => f.id === id)!.expected as unknown as Record<string, { value: number } & Record<string, { value: number }>>;
+  it('reads a Watt governor backwards to its height, and the rise between two speeds', () => {
+    const p4 = want('D11-F22'), w75 = (75 * Math.PI) / 30, w80 = (80 * Math.PI) / 30;
+    expect(model.wattHeightM(w75)).toBeCloseTo(p4['at75']!['heightM']!.value, 12);
+    expect(model.wattHeightM(w80)).toBeCloseTo(p4['at80']!['heightM']!.value, 12);
+    expect(model.wattRiseM(w75, w80)).toBeCloseTo(p4['riseM']!.value, 12);
+  });
+  it('gives the weight, the middle speed, the pull on a ball and the steps of ω²', () => {
+    expect(model.weightN(6)).toBeCloseTo(6 * 9.80665, 12);
+    expect(model.meanSpeed(10, 14)).toBe(12);
+    expect(model.ballPullN(2, 10, 0.1)).toBeCloseTo(20, 12);
+    expect(model.squaredSpeedShifts(5, 6, 4)).toEqual({ above: 11, below: 9 });
+  });
+});

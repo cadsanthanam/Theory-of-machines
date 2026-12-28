@@ -165,6 +165,7 @@ function MoreLoad({ load }: { load: Load }) {
     <p data-testid="d11-read">At {radiusMm} mm: the Porter governor runs at {fig(rpmOf(q.equilibriumSpeed), 1)} rev/min, the Watt governor at {fig(rpmOf(watt.equilibriumSpeed), 1)} rev/min.</p>
     <p>{figures.watt} {figures.wattSays}</p>
     <BallForces lower label="One ball of the Porter governor with the pulls of both arms and its weight, and their sum level, toward the spindle. The arrows are not to scale." />
+    <p className="vel-note">The arrows in this drawing are not to scale.</p>
     <dl className="vel-numbers" aria-label="The forces on one ball" data-testid="d11-forces">{ballForces(here).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
     <p>{figures.throttle}</p>
     <div className="d11-card"><p><strong>A heavier flywheel?</strong></p><p>{figures.flywheel.replace('A heavier flywheel? ', '')}</p></div>

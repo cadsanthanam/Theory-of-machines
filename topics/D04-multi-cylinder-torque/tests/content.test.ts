@@ -27,26 +27,26 @@ const DEG = 180 / Math.PI;
 type Row = readonly [problem: string, field: string, fixture: string, path: readonly (string | number)[], factor?: number];
 const delays = (p: string, prefix: string, f: string, path: readonly (string | number)[], n: number): Row[] => Array.from({ length: n }, (_, i) => [p, `${prefix}${i + 1}`, f, [...path, i], DEG] as const);
 const rows: readonly Row[] = [
-  ['W1', 'W', 'F2-2', ['workPerCycleJ']], ['W1', 'Tm', 'F2-2', ['meanTorqueNm']],
-  ['P1', 'W', 'F10', ['workPerCycleJ']], ['P1', 'Tm', 'F10', ['meanTorqueNm']], ['P1', 'dE', 'F10', ['fluctuationJ']], ['P1', 'T450', 'F10', ['largestAndSmallestTorqueNm', 0]],
-  ...delays('P2', 'd', 'F11', ['firingDelaysRad'], 6),
-  ['W3', 'dE1', 'F1', ['oneCylinderFluctuationJ']], ['W3', 'dE3', 'F1', ['fluctuationJ']], ['W3', 'dEeq', 'F1', ['equalBasisFluctuationJ']], ['W3', 'r', 'F1', ['equalBasisRatio']],
-  ['P3', 'dE2', 'F12', ['fluctuationJ']], ['P3', 'dE1', 'F12', ['oneCylinderFluctuationJ']], ['P3', 'r', 'F12', ['equalBasisRatio']],
-  ['W4', 'r2', 'F2-2', ['equalBasisRatio']], ['W4', 'r3', 'F2-3', ['equalBasisRatio']], ['W4', 'r4', 'F2-4', ['equalBasisRatio']], ['W4', 'r6', 'F2-6', ['equalBasisRatio']],
-  ['P4', 'dEeq', 'F10', ['equalBasisFluctuationJ']], ['P4', 'r', 'F10', ['equalBasisRatio']],
-  ['W5', 'Tm2', 'F4', ['meanTorqueNm']], ['W5', 'dE2', 'F4', ['fluctuationJ']], ['W5', 'r', 'F4', ['equalBasisRatio']],
-  ['W6', 'dE', 'F2-2u', ['fluctuationJ']], ['W6', 'CE', 'F2-2u', ['coefficientOfFluctuationOfEnergy']],
-  ['P5', 'dE', 'F9', ['fluctuationJ']], ['P5', 'CE', 'F9', ['coefficientOfFluctuationOfEnergy']],
-  ['W7', 'dE', 'F6', ['fluctuationJ']], ['W7', 'r', 'F6', ['equalBasisRatio']],
-  ['T1', 'T420', 'F13', ['torqueNm']], ['T2', 'W', 'F14', ['workPerCycleJ']], ['T2', 'Tm', 'F14', ['meanTorqueNm']],
-  ...delays('T3', 'd', 'F15', ['firingDelaysRad'], 5), ...delays('T4', 'a', 'F16', ['delaysOrder132Rad'], 3), ...delays('T4', 'b', 'F16', ['delaysOrder123Rad'], 3),
-  ['T5', 'dE', 'F14', ['fluctuationJ']], ['T5', 'CE', 'F14', ['coefficientOfFluctuationOfEnergy']], ['T6', 'r', 'F14', ['equalBasisRatio']],
-  ['T8', 'dE90', 'F17', ['at90Deg', 'fluctuationJ']], ['T8', 'dE180', 'F17', ['at180Deg', 'fluctuationJ']],
+  ['P001', 'W', 'F2-2', ['workPerCycleJ']], ['P001', 'Tm', 'F2-2', ['meanTorqueNm']],
+  ['P002', 'W', 'F10', ['workPerCycleJ']], ['P002', 'Tm', 'F10', ['meanTorqueNm']], ['P002', 'dE', 'F10', ['fluctuationJ']], ['P002', 'T450', 'F10', ['largestAndSmallestTorqueNm', 0]],
+  ...delays('P004', 'd', 'F11', ['firingDelaysRad'], 6),
+  ['P005', 'dE1', 'F1', ['oneCylinderFluctuationJ']], ['P005', 'dE3', 'F1', ['fluctuationJ']], ['P005', 'dEeq', 'F1', ['equalBasisFluctuationJ']], ['P005', 'r', 'F1', ['equalBasisRatio']],
+  ['P006', 'dE2', 'F12', ['fluctuationJ']], ['P006', 'dE1', 'F12', ['oneCylinderFluctuationJ']], ['P006', 'r', 'F12', ['equalBasisRatio']],
+  ['P007', 'r2', 'F2-2', ['equalBasisRatio']], ['P007', 'r3', 'F2-3', ['equalBasisRatio']], ['P007', 'r4', 'F2-4', ['equalBasisRatio']], ['P007', 'r6', 'F2-6', ['equalBasisRatio']],
+  ['P012', 'dEeq', 'F10', ['equalBasisFluctuationJ']], ['P012', 'r', 'F10', ['equalBasisRatio']],
+  ['P008', 'Tm2', 'F4', ['meanTorqueNm']], ['P008', 'dE2', 'F4', ['fluctuationJ']], ['P008', 'r', 'F4', ['equalBasisRatio']],
+  ['P009', 'dE', 'F2-2u', ['fluctuationJ']], ['P009', 'CE', 'F2-2u', ['coefficientOfFluctuationOfEnergy']],
+  ['P010', 'dE', 'F9', ['fluctuationJ']], ['P010', 'CE', 'F9', ['coefficientOfFluctuationOfEnergy']],
+  ['P011', 'dE', 'F6', ['fluctuationJ']], ['P011', 'r', 'F6', ['equalBasisRatio']],
+  ['P101', 'T420', 'F13', ['torqueNm']], ['P102', 'W', 'F14', ['workPerCycleJ']], ['P102', 'Tm', 'F14', ['meanTorqueNm']],
+  ...delays('P103', 'd', 'F15', ['firingDelaysRad'], 5), ...delays('P104', 'a', 'F16', ['delaysOrder132Rad'], 3), ...delays('P104', 'b', 'F16', ['delaysOrder123Rad'], 3),
+  ['P105', 'dE', 'F14', ['fluctuationJ']], ['P105', 'CE', 'F14', ['coefficientOfFluctuationOfEnergy']], ['P106', 'r', 'F14', ['equalBasisRatio']],
+  ['P108', 'dE90', 'F17', ['at90Deg', 'fluctuationJ']], ['P108', 'dE180', 'F17', ['at180Deg', 'fluctuationJ']],
 ];
 // Figures the fixtures do not hold: written by reference/make_content_reference.py.
 const others: readonly (readonly [string, string, number])[] = [
-  ['W1', 'T90', extra.values.pair_at_90], ['W1', 'T450', extra.values.pair_at_90], ['W1', 'T540', 0], ['W1', 'T630', extra.values.pair_at_630],
-  ['P5', 'times', extra.values.bunched_over_even], ['W6', 'extra', extra.values.close_less_one], ['T8', 'ratio', extra.values.ninety_over_half_turn],
+  ['P001', 'T90', extra.values.pair_at_90], ['P001', 'T450', extra.values.pair_at_90], ['P001', 'T540', 0], ['P001', 'T630', extra.values.pair_at_630],
+  ['P010', 'times', extra.values.bunched_over_even], ['P009', 'extra', extra.values.close_less_one], ['P108', 'ratio', extra.values.ninety_over_half_turn],
 ];
 
 describe('answers against the independent reference', () => {
@@ -65,12 +65,12 @@ describe('answers against the independent reference', () => {
   it('chooses what the reference gives', () => {
     const picked = (p: string, f: string) => { const c = byId(p).fields.find((x) => x.id === f)!; return c.kind === 'choice' ? c.options[c.answer]! : ''; };
     const degreesOf = (id: string, key: string, n: number) => Array.from({ length: n }, (_, i) => `${Math.round(val(id, key, i) * DEG)}°`).join(', ');
-    expect([picked('W2', 'a3'), picked('W2', 'a4'), picked('W2', 'a6')]).toEqual([degreesOf('F2-3', 'firingDelaysRad', 3), degreesOf('F2-4', 'firingDelaysRad', 4), degreesOf('F2-6', 'firingDelaysRad', 6)]);
-    expect([picked('W2', 'b3'), picked('W2', 'b2')]).toEqual(['0°, 120°, 240°', '0°, 180°']);
+    expect([picked('P003', 'a3'), picked('P003', 'a4'), picked('P003', 'a6')]).toEqual([degreesOf('F2-3', 'firingDelaysRad', 3), degreesOf('F2-4', 'firingDelaysRad', 4), degreesOf('F2-6', 'firingDelaysRad', 6)]);
+    expect([picked('P003', 'b3'), picked('P003', 'b2')]).toEqual(['0°, 120°, 240°', '0°, 180°']);
     const order = (fx('F3').expected as unknown as { delaysOrder1342Rad: { value: number[] } }).delaysOrder1342Rad.value;
-    expect(picked('W2', 'c')).toBe(order.map((r) => `${Math.round(r * DEG)}°`).join(', '));
-    expect(picked('T4', 'change')).toBe('no');
-    expect(picked('T7', 'pick')).toMatch(/^A\. /);
+    expect(picked('P003', 'c')).toBe(order.map((r) => `${Math.round(r * DEG)}°`).join(', '));
+    expect(picked('P104', 'change')).toBe('no');
+    expect(picked('P107', 'pick')).toMatch(/^A\. /);
     expect(val('F2-2', 'fluctuationJ')).toBeLessThan(val('F2-2u', 'fluctuationJ'));
   });
 });
