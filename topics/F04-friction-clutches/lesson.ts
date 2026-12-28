@@ -1,8 +1,8 @@
-// F04 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts, and every figure
-// name is one of view.ts's figureTexts(). The wording is the draft manuscript's.
+// F04 text of the Overview, Concepts and Recap sections. Computed values come from model.ts through view.ts, apart from a few working
+// values by arithmetic on given data and on model outputs (SSOT 5.5-F40); every figure name is one of view.ts's figureTexts(). The
+// wording is the draft manuscript's.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { size as sizeClutch } from './model';
-import { metadata } from './topic';
 import { DEG, RIG, coneInput, dataOf, energy, fig, force, gain, inWords, inputOf, mm, power, size, slipInput, speed, time, torque, trim, valueOf } from './view';
 import type { F04Input } from './model';
 
@@ -42,7 +42,6 @@ export const lesson: LessonData = {
       'The same idea appears in the many-disc clutch of a motorcycle and in the cone clutch of a small machine drive.',
       'You will count the faces that rub, find the torque they can carry, and follow the energy while the clutch slips.',
       'Skills you will use: torque as force times radius; power as torque times angular speed; rev/min to rad/s; the energy of a spinning rotor, ½ I ω²; angular momentum I ω; a steady torque gives a steady angular acceleration.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'While the clutch is let in, the faces slide on each other. Where does the energy go that the gearbox side does not get? The choices: It is stored in the springs / It becomes heat at the rubbing faces / It goes back into the engine.',
     guessNote: 'Write your guess down. The experiment will show you.',
@@ -57,15 +56,15 @@ export const lesson: LessonData = {
   symbols: [
     ['W', 'spring force: the push along the shaft that presses the faces', 'N'],
     ['n₁, n₂', 'parts with a rubbing face on the engine side and on the gearbox side', '—'],
-    ['n_p', 'pairs of rubbing faces', '—'],
-    ['r_i, r_o', 'inner and outer radius of each rubbing ring', 'mm'],
+    ['nₚ', 'pairs of rubbing faces', '—'],
+    ['rᵢ, rₒ', 'inner and outer radius of each rubbing ring', 'mm'],
     ['R_f', 'friction radius', 'mm'],
     ['μ', 'coefficient of friction of the faces', '—'],
     ['M', 'torque the clutch can carry', 'N·m'],
     ['M_d', 'torque the engine asks the clutch to pass', 'N·m'],
-    ['p, p_max', 'pressure on a face; the largest pressure allowed', 'MPa'],
+    ['p, pₘₐₓ', 'pressure on a face; the largest pressure allowed', 'MPa'],
     ['k', 'outer radius divided by inner radius', '—'],
-    ['R_m', 'mean radius of a cone face, halfway between its two edges', 'mm'],
+    ['Rₘ', 'mean radius of a cone face, halfway between its two edges', 'mm'],
     ['b', 'width of a cone face, measured along the face', 'mm'],
     ['β', 'half-angle between a cone face and the shaft axis', '°'],
     ['N', 'normal force: the push at right angles to a face', 'N'],
@@ -91,8 +90,8 @@ export const lesson: LessonData = {
         'With n₁ parts on the engine side and n₂ on the gearbox side, the stack has one place fewer than it has parts.',
         'A common mistake: "A single plate has one rubbing face." It is gripped from both sides, so it gives two pairs of faces.',
       ],
-      equations: ['n_p = n₁ + n₂ − 1, when the discs take turns'],
-      example: `Take one clutch to follow through this topic. It is a single-plate car clutch. Its rubbing rings run from ${inner} mm to ${outer} mm radius, its spring pushes with ${W} N, and μ = ${mu}. The flywheel and the pressure plate are on the engine side (n₁ = ${RIG.discsDrivingSide}). One friction plate is on the gearbox side (n₂ = ${RIG.discsDrivenSide}). So n_p = ${car.pairs} pairs.`,
+      equations: ['nₚ = n₁ + n₂ − 1, when the discs take turns'],
+      example: `Take one clutch to follow through this topic. It is a single-plate car clutch. Its rubbing rings run from ${inner} mm to ${outer} mm radius, its spring pushes with ${W} N, and μ = ${mu}. The flywheel and the pressure plate are on the engine side (n₁ = ${RIG.discsDrivingSide}). One friction plate is on the gearbox side (n₂ = ${RIG.discsDrivenSide}). So nₚ = ${car.pairs} pairs.`,
       check: {
         task: 'A friction plate is gripped between two plates. How many pairs of faces rub?',
         options: ['One', 'Two', 'Three'], answer: 1,
@@ -127,7 +126,7 @@ export const lesson: LessonData = {
     },
     {
       id: 'capacity', title: 'What the clutch can carry', figure: 'frictionRadii',
-      gist: 'Each pair can carry μ × W × R_f. A clutch with n_p pairs carries n_p times that.',
+      gist: 'Each pair can carry μ × W × R_f. A clutch with nₚ pairs carries nₚ times that.',
       body: [
         'One pair of faces works like a thrust collar. Its friction torque is at most μ W R_f.',
         'R_f is the friction radius you met for a collar: the radius where all the friction can be taken to act. It depends on how the faces press.',
@@ -139,7 +138,7 @@ export const lesson: LessonData = {
         'The torque a clutch can carry does not depend on its speed. This takes μ to be the same at every speed.',
         'A common mistake: "The torque a clutch can carry depends on its speed." With these faces it does not. The power it passes does grow with speed.',
       ],
-      equations: ['M = n_p μ W R_f, for flat faces', 'Uniform wear: R_f = (r_o + r_i) / 2, with p × r constant and p = W / (2π r (r_o − r_i)) at radius r', 'Uniform pressure: R_f = (2/3)(r_o³ − r_i³) / (r_o² − r_i²), with p = W / (π (r_o² − r_i²)) everywhere'],
+      equations: ['M = nₚ μ W R_f, for flat faces', 'Uniform wear: R_f = (rₒ + rᵢ) / 2, with p × r constant and p = W / (2π r (rₒ − rᵢ)) at radius r', 'Uniform pressure: R_f = (2/3)(rₒ³ − rᵢ³) / (rₒ² − rᵢ²), with p = W / (π (rₒ² − rᵢ²)) everywhere'],
       example: `This clutch has rings from ${inner} mm to ${outer} mm, W = ${W} N, μ = ${mu} and ${inWords(car.pairs)} pairs. Run in (uniform wear) it carries ${Muw} N·m. New (uniform pressure) it carries ${Mup} N·m.`,
       check: {
         task: 'Will this clutch carry more torque at 4000 rev/min than at 2000 rev/min?',
@@ -162,7 +161,7 @@ export const lesson: LessonData = {
         'With the pedal down the faces are apart. The clutch is out of action (disengaged) and passes nothing. With the pedal up the spring presses them together (engaged).',
         'A common mistake: "A clutch always passes its full torque." A clutch that holds passes only what is asked, which may be much less than it can carry.',
       ],
-      equations: ['holds: M_d < M', 'on the point of slipping: M_d = M', 'slips: M_d > M', 'spring force to hold M_d: W = M_d / (n_p μ R_f)', 'power passed while holding: P = M_d ω, with ω = 2π n / 60'],
+      equations: ['holds: M_d < M', 'on the point of slipping: M_d = M', 'slips: M_d > M', 'spring force to hold M_d: W = M_d / (nₚ μ R_f)', 'power passed while holding: P = M_d ω, with ω = 2π n / 60'],
       example: `This clutch is asked for ${asked} N·m. Run in (uniform wear) it can carry only ${Muw} N·m, so it slips. To hold ${asked} N·m it would need ${needed} N of spring force.`,
       check: {
         task: 'Which would make a slipping clutch hold?',
@@ -179,18 +178,18 @@ export const lesson: LessonData = {
       gist: 'The largest allowed pressure and the ratio of the radii fix the size for a wanted torque.',
       body: [
         'The faces cannot take any pressure you like. For run-in faces (uniform wear) the pressure is highest at the inner edge.',
-        'Set that inner-edge pressure equal to the largest allowed pressure, p_max. That fixes the spring force the faces can take.',
-        'Choose the ratio k = r_o / r_i. Then the wanted torque fixes r_i, and so the whole ring.',
+        'Set that inner-edge pressure equal to the largest allowed pressure, pₘₐₓ. That fixes the spring force the faces can take.',
+        'Choose the ratio k = rₒ / rᵢ. Then the wanted torque fixes rᵢ, and so the whole ring.',
         'A common mistake: "Twice the torque needs twice the radii." The torque grows with the cube of the size.',
       ],
-      equations: ['W = 2π p_max r_i (r_o − r_i), for uniform wear', 'M = n_p μ π p_max r_i (r_o² − r_i²)', 'with r_o = k r_i: M = n_p μ π p_max (k² − 1) r_i³'],
-      example: `For ${SIZING.targetTorqueNm} N·m, two pairs, μ = ${mu}, p_max = ${SIZING.pressureLimitPa / 1e6} MPa and k = ${SIZING.radiusRatio}: r_i = ${mm(s1.innerRadiusM)} mm and r_o = ${mm(s1.outerRadiusM)} mm.`,
+      equations: ['W = 2π pₘₐₓ rᵢ (rₒ − rᵢ), for uniform wear', 'M = nₚ μ π pₘₐₓ rᵢ (rₒ² − rᵢ²)', 'with rₒ = k rᵢ: M = nₚ μ π pₘₐₓ (k² − 1) rᵢ³'],
+      example: `For ${SIZING.targetTorqueNm} N·m, two pairs, μ = ${mu}, pₘₐₓ = ${SIZING.pressureLimitPa / 1e6} MPa and k = ${SIZING.radiusRatio}: rᵢ = ${mm(s1.innerRadiusM)} mm and rₒ = ${mm(s1.outerRadiusM)} mm.`,
       check: {
         task: 'To carry twice the torque at the same pressure and the same ratio k, how much larger must the radii be?',
         options: ['Twice as large', `About ${muchLarger} times as large`, 'The same'], answer: 1,
         replies: [
           'Twice the radii would carry eight times the torque.',
-          `Right. M grows with r_i³, so r_i grows with the cube root of 2, about ${muchLarger}. For ${2 * SIZING.targetTorqueNm} N·m the radii are ${mm(s2.innerRadiusM)} mm and ${mm(s2.outerRadiusM)} mm.`,
+          `Right. M grows with rᵢ³, so rᵢ grows with the cube root of 2, about ${muchLarger}. For ${2 * SIZING.targetTorqueNm} N·m the radii are ${mm(s2.innerRadiusM)} mm and ${mm(s2.outerRadiusM)} mm.`,
           'The same ring cannot carry twice the torque at the same pressure.',
         ],
       },
@@ -207,7 +206,7 @@ export const lesson: LessonData = {
         'The gain of a cone is how many times more torque it carries than a flat pair with the same rings and W: 1 / sin β.',
         'A common mistake: "A cone clutch carries more because it has more area." The area does not set the torque. The wedge shape raises the normal force.',
       ],
-      equations: ['N = W / sin β', 'M = μ W R_f / sin β', 'gain = 1 / sin β', 'the radii are measured at right angles to the shaft; for a mean radius R_m and face width b along the cone, r_i = R_m − (b/2) sin β and r_o = R_m + (b/2) sin β'],
+      equations: ['N = W / sin β', 'M = μ W R_f / sin β', 'gain = 1 / sin β', 'the radii are measured at right angles to the shaft; for a mean radius Rₘ and face width b along the cone, rᵢ = Rₘ − (b/2) sin β and rₒ = Rₘ + (b/2) sin β'],
       example: `On this clutch's rings with one pair, a flat face carries ${torque(flat.capacityNm.uniformWear)} N·m. At β = 12.5° the gain is ${gain(sharp.coneGain)} and the cone carries ${torque(sharp.capacityNm.uniformWear)} N·m (both with uniform wear).`,
       check: {
         task: 'Tilt the faces closer to the shaft (make β smaller). Does the torque the cone can carry go up or down?',
@@ -246,7 +245,7 @@ export const lesson: LessonData = {
   ],
   recap: {
     ideas: [
-      'Take-away: a clutch carries n_p × μ × W × the friction radius. While it slips, the missing energy is heat.',
+      'Take-away: a clutch carries nₚ × μ × W × the friction radius. While it slips, the missing energy is heat.',
       'Faces rub wherever an engine-side part touches a gearbox-side part: n₁ + n₂ − 1 pairs.',
       'Every pair carries the whole spring force.',
       'The clutch holds while the engine asks for less than it can carry.',
@@ -255,15 +254,15 @@ export const lesson: LessonData = {
       'A slipping clutch turns energy into heat. With no other torque, letting it in gently makes just as much.',
     ],
     formulas: [
-      ['Pairs', 'n_p = n₁ + n₂ − 1', 'discs taking turns; a single plate gives 2'],
+      ['Pairs', 'nₚ = n₁ + n₂ − 1', 'discs taking turns; a single plate gives 2'],
       ['Force on each pair', 'W, the whole spring force', 'discs free to slide on their shafts'],
-      ['Capacity', 'M = n_p μ W R_f', 'flat faces. R_f: uniform wear (r_o + r_i)/2; uniform pressure (2/3)(r_o³ − r_i³)/(r_o² − r_i²)'],
-      ['Pressure, run in', 'p = W / (2π r (r_o − r_i)), highest at r_i', 'uniform wear: p × r is the same everywhere'],
-      ['Pressure, new', 'p = W / (π (r_o² − r_i²))', 'uniform pressure: the same everywhere'],
+      ['Capacity', 'M = nₚ μ W R_f', 'flat faces. R_f: uniform wear (rₒ + rᵢ)/2; uniform pressure (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²)'],
+      ['Pressure, run in', 'p = W / (2π r (rₒ − rᵢ)), highest at rᵢ', 'uniform wear: p × r is the same everywhere'],
+      ['Pressure, new', 'p = W / (π (rₒ² − rᵢ²))', 'uniform pressure: the same everywhere'],
       ['State', 'holds if M_d < M; on the point of slipping if equal; slips if more', 'clutch engaged'],
-      ['Spring force for a torque', 'W = M / (n_p μ R_f)', '—'],
+      ['Spring force for a torque', 'W = M / (nₚ μ R_f)', '—'],
       ['Power passed', 'P = M_d ω, ω = 2π n / 60; the most it can pass at that speed is M ω', 'while it holds'],
-      ['Sizing', 'M = n_p μ π p_max r_i (r_o² − r_i²)', 'uniform wear; p_max at the inner edge'],
+      ['Sizing', 'M = nₚ μ π pₘₐₓ rᵢ (rₒ² − rᵢ²)', 'uniform wear; pₘₐₓ at the inner edge'],
       ['Cone', 'M = μ W R_f / sin β; normal force W / sin β', 'engaged cone; one pair'],
       ['Slip, both free', 'ω_c = (I₁ω₁ + I₂ω₂)/(I₁ + I₂); t = I₁I₂(ω₁ − ω₂)/((I₁ + I₂)M); heat ½ (I₁I₂/(I₁ + I₂))(ω₁ − ω₂)²', 'no other torque'],
       ['Slip, engine held', 't = I₂(ω₁ − ω₂)/M; heat ½ I₂(ω₁ − ω₂)²', 'engine keeps ω₁; nothing else resists the load. From rest, the heat equals the energy the load gains'],

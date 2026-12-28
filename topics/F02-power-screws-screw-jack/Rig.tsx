@@ -113,7 +113,7 @@ export function Ramp({ s, u, forces = true, dims = 'short', frictionLine = false
       {s.push ? <><Arrow from={s.push.from} to={s.push.to} u={u} kind="push" />
         {/* The grip mark: a short bar at the end where the hand is. */}
         <line x1={s.push.from[0]} y1={s.push.from[1] - 8 * u} x2={s.push.from[0]} y2={s.push.from[1] + 8 * u} stroke={STYLES.push.colour} strokeWidth={4 * u} data-grip="true" />
-        <Label x={s.push.from[0]} y={s.push.from[1] - 13 * u} u={u} anchor={fromLeft ? 'end' : 'start'}>F<tspan dy="0.25em" fontSize="75%">t</tspan></Label></> : null}
+        <Label x={s.push.from[0]} y={s.push.from[1] - 13 * u} u={u} anchor={fromLeft ? 'end' : 'start'}>Fₜ</Label></> : null}
       {s.friction ? <><Arrow from={s.friction.from} to={s.friction.to} u={u} kind="friction" />
         <Label x={tip(s.friction)[0]} y={tip(s.friction)[1] + 19 * u} u={u} anchor={s.friction.to[0] < s.friction.from[0] ? 'end' : 'start'}>friction</Label></> : null}
       <g data-scale="true">

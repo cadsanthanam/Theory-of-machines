@@ -213,9 +213,22 @@ export function moreLines(id: ActivityId): readonly string[] {
   if (id === 'A001') return [`The rule tan φs = μs, so φs = ${phi} for μs = ${fig(RIG.muStatic, 2)}.`, "While it is held, the ramp's total push leans by exactly the slope angle."];
   if (id === 'A002') {
     const d = effortsOf({ slopeDeg: A002_SLOPE_DEG });
-    return ['N = W cos α − F sin θ and F_need = W sin α − F cos θ.', `It just holds at ${newtons(valueOf(d.effortLimitDownN))}; friction is zero at ${newtons(d.weightN * Math.sin(A002_SLOPE_DEG * DEG))}.`];
+    // With no push the friction needed is the pull of the weight down the slope, so a push of that size needs none.
+    const zero = Math.abs(dataOf({ slopeDeg: A002_SLOPE_DEG }).frictionNeededN!);
+    return [
+      'N = W cos α − F sin θ and F_need = W sin α − F cos θ.',
+      'Three states: held, friction is what balance needs; about to slip, friction is μs N; sliding, friction is μk N against the sliding.',
+      `It just holds at ${newtons(valueOf(d.effortLimitDownN))}; friction is zero at ${newtons(zero)}.`,
+    ];
   }
-  return ['F = W sin(α + φs) / cos(θ − φs)', `The horizontal push for comparison: ${newtons(valueOf(effortsOf({ slopeDeg: A003_SLOPE_DEG }).horizontalStartUpN))}.`];
+  const normalAt = (ropeDeg: number) => newtons(dataOf(ACTIVITIES.A003.at(ropeDeg)).normalForceN!);
+  return ['F = W sin(α + φs) / cos(θ − φs)', `N falls as the rope tilts up: ${normalAt(0)} at 0°, ${normalAt(30)} at 30°.`, `The horizontal push for comparison: ${newtons(valueOf(effortsOf({ slopeDeg: A003_SLOPE_DEG }).horizontalStartUpN))}.`];
+}
+
+/** The settings of a run that the learner does not set: listed in More with m, μs, μk and g. */
+export function hiddenSettings(id: ActivityId): readonly (readonly [string, string])[] {
+  const force: Readonly<Record<ActivityId, string>> = { A001: 'none', A002: 'the size you set, along the ramp', A003: 'set by the lab to just start the crate up' };
+  return [['Run length', `${RIG.runLengthM} m`], ['Push or pull', force[id]]];
 }
 
 /** For a released crate, its acceleration and the speed at the end of its run. Empty when nothing slides. */

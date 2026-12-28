@@ -75,6 +75,16 @@ test('F02 Solved problems: steps one at a time, then the fourth practice problem
   await expect(practice.getByTestId('f02-hint').nth(0).locator('p')).toBeVisible();
   await expect(practice.getByTestId('f02-hint').nth(1).locator('p')).toBeHidden();
   await expect(practice.getByTestId('gear-solution-button')).toHaveCount(0);
+  // After a try: the choice is marked right, a mistake in one box gets its note, and the solution can be opened.
+  const lead = page.getByTestId('gear-F02-P005');
+  await lead.getByRole('radio', { name: 'It runs down' }).check();
+  await lead.getByRole('textbox', { name: /^Torque to raise/ }).fill('25.92');
+  for (const name of [/^Torque while lowering/, /^Efficiency/]) await lead.getByRole('textbox', { name }).fill('1');
+  await lead.getByRole('radio', { name: 'Hold it back' }).check();
+  await lead.getByTestId('gear-check').click();
+  await expect(lead.getByTestId('gear-result')).toContainText('tan(λ + φ) is not tan λ + tan φ. Add the angles first.');
+  await lead.getByTestId('gear-solution-button').click();
+  await expect(lead.getByTestId('gear-solution')).toBeVisible();
 });
 
 test('F02 Assessment: six questions with two hints, and answers survive a visit to the Experiment', async ({ page }) => {

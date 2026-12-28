@@ -28,7 +28,7 @@ const base = `/lab/${metadata.id}/`;
 function Solve() {
   return <div className="gear-page" data-testid="gear-solve">
     <h2>Worked examples and practice</h2>
-    <p>Study a worked example one step at a time. Then try the practice problem beside it without looking.</p>
+    <p>Study a worked example one step at a time. Then try, without looking, a practice problem that uses the same method. The list below says which.</p>
     <section className="panel f01-methods"><p>{METHODS_INTRO}</p>
       <ul>{METHODS.map((m) => <li key={m.name}><strong>{m.name}.</strong> {m.text}</li>)}</ul>
       <p>{SIZES_NOTE}</p>
@@ -36,7 +36,7 @@ function Solve() {
     </section>
     {worked.map((w, i) => <div key={w.id} className="gear-pair"><ProblemCard p={w} number={i + 1} figures={figures} />{practice[i] ? <ProblemCard p={practice[i]} number={i + 1} figures={figures} /> : null}</div>)}
     {practice.slice(worked.length).map((p, i) => <div key={p.id} className="gear-pair" data-testid="f01-extra">
-      <p className="gear-note">This practice problem has no worked example of its own. It uses the friction angle, as Worked example {worked.length} does.</p>
+      <p className="gear-note">Practice {worked.length + i + 1} has no worked example of its own. It uses the friction angle, as Worked example {worked.length} does.</p>
       <ProblemCard p={p} number={worked.length + i + 1} figures={figures} />
     </div>)}
     <div className="actions"><Link className="primary-link" to={base + 'assessment'}>Next: Assessment</Link><Link className="gear-link" to={base + 'experiment'}>Back to the experiment</Link></div>

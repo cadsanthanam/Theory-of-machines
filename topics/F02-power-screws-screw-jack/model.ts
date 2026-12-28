@@ -4,7 +4,7 @@
 // in the lowering sense (negative: hold it back). One turn of the thread is F01's ramp: the push along its base and the state with no
 // push come from F01's `perWeight` and are not written again here. No React, no drawing.
 import type { Diagnostic, Failure, Model, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
-import { ANGLE_TOLERANCE_RAD, perWeight } from '../F01-friction-inclined-plane/model';
+import { ANGLE_TOLERANCE_RAD, MODEL_VERSION as F01_MODEL_VERSION, perWeight } from '../F01-friction-inclined-plane/model';
 import type { NoPushState, Quantity } from '../F01-friction-inclined-plane/model';
 
 export type { Quantity };
@@ -91,6 +91,10 @@ export interface F02Data {
   readonly bestLeadAngleRad: Quantity;
   readonly bestEfficiency: Quantity;
   readonly efficiencyAtHoldingEdge: number;
+  /** The lead that would put a thread of this mean diameter and coefficient on the edge of holding: tan(lead angle) = mu. */
+  readonly leadOnHoldingEdgeM: number;
+  /** The state of a thread at the best lead angle; omitted when mu = 0, which has no best angle. */
+  readonly bestAngleThreadState?: ThreadState;
 }
 export interface F02Sample {
   readonly psiRad: number;
@@ -231,6 +235,13 @@ export function solveScrew(input: F02Input): Outcome<F02Data> {
   }
 
   const phi = Math.atan(mu);
+  // The best lead angle is below 45 degrees, so it is inside F01's slope domain: the state there is F01's no-push state again.
+  let atBest: Pick<F02Data, 'bestAngleThreadState'> = {};
+  if (mu !== 0) {
+    const bestRamp = perWeight(Math.PI / 4 - phi / 2, mu, phi / 2 - Math.PI / 4);
+    if (bestRamp.status !== 'valid') throw new Error('F01 gives a state on every ramp up to 45 degrees.');
+    atBest = { bestAngleThreadState: THREAD_STATE[bestRamp.data.noPushState] };
+  }
   const data: F02Data = {
     ...shape, frictionAngleRad: phi, threadState,
     threadForceRaiseN: raising(up, (t) => w * t, 'N'),
@@ -245,6 +256,8 @@ export function solveScrew(input: F02Input): Outcome<F02Data> {
     bestLeadAngleRad: mu === 0 ? no('unsupported', NO_BEST_ANGLE, 'rad') : ok(Math.PI / 4 - phi / 2, 'rad'),
     bestEfficiency: mu === 0 ? no('unsupported', NO_BEST_ANGLE, '1') : ok((1 - Math.sin(phi)) / (1 + Math.sin(phi)), '1'),
     efficiencyAtHoldingEdge: (1 - mu * mu) / 2,
+    leadOnHoldingEdgeM: shape.unwrappedBaseM * mu + 0,
+    ...atBest,
   };
   if (operation === 'raise' && wholeRaise.status !== 'valid')
     return { status: 'singular', data, diagnostics: [note(CANNOT_RAISE.code, CANNOT_RAISE.message, 'pitchM', 'starts', 'outsideDiameterM', 'muThread')] };
@@ -252,11 +265,13 @@ export function solveScrew(input: F02Input): Outcome<F02Data> {
 }
 
 const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
+/** The model has no solver setting of its own. A run records the version of the upstream F01 model, and nothing else. */
+const isSolverConfig = (c: unknown): boolean => isRecord(c) && Object.keys(c).join() === 'modelF01' && c.modelF01 === F01_MODEL_VERSION;
 
 export function solve(input: Snapshot<F02Input>): Outcome<F02Data> {
   const supported = isRecord(input) && Object.keys(input).sort().join() === SNAPSHOT_KEYS.join()
     && input.topicId === TOPIC_ID && input.modelId === MODEL_ID && input.modelVersion === MODEL_VERSION && input.schemaVersion === SCHEMA_VERSION
-    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).length === 0;
+    && input.conventionId === CONVENTION_ID && isSolverConfig(input.solverConfig);
   if (!supported) return { status: 'unsupported', diagnostics: [note('f02.unsupported-snapshot', 'This is not a run of this model.', 'input')] };
   return solveScrew(input.parametersSI);
 }

@@ -276,8 +276,9 @@ const checks: Record<string, (f: Fixture) => void> = {
   'C03-F24': (f) => {
     const t = f.inputs.theta as number, p = camOf(caseOf(f.inputs)).at(t), [x, y] = model.toGround(p.profilePoint, t);
     length(f, p.profileRadius, f.expected.distance, 'distance');
-    angle(f, Math.atan2(x, y), f.expected.offStationLine, 'off the station line');
-    expect(Math.abs(Math.atan2(x, y)) > 1e-6 ? 'no' : 'yes').toBe(f.expected.onStationLine);
+    angle(f, p.touchAngle, f.expected.offStationLine, 'off the station line');
+    expect(Math.atan2(x, y)).toBeCloseTo(p.touchAngle, 12);
+    expect(Math.abs(p.touchAngle) > 1e-6 ? 'no' : 'yes').toBe(f.expected.onStationLine);
   },
   'C03-F25': (f) => {
     const cam = camOf(caseOf(f.inputs));
@@ -393,8 +394,12 @@ const checks: Record<string, (f: Fixture) => void> = {
   },
   'C03-F41': (f) => {
     const i = f.inputs as Record<string, number>, d = i.baseRadius! + i.rollerRadius!;
-    const fixed = model.rollerContact(d, i.offset!, i.s!, i.slopePerRad!, i.rollerRadius!);
-    length(f, d + i.s!, f.expected.traceHeight, 'height');
+    const touch = model.rollerTouch(i.baseRadius!, i.rollerRadius!, i.s!, i.slopePerRad!), fixed = touch.contact;
+    expect(i.offset).toBe(0);
+    length(f, touch.height, f.expected.traceHeight, 'height');
+    length(f, touch.contactRadius, f.expected.distanceFromCentre, 'contact radius');
+    // The normal runs from the trace point to the point on the line through the centre that is one slope to the side.
+    length(f, touch.normalLength, Math.hypot(i.slopePerRad!, d + i.s!), 'normal length');
     vec(f, fixed, f.expected.touchingPointFixed, 'fixed axes');
     vec(f, model.toCam(fixed, i.camAngle!), f.expected.touchingPointCam, 'cam axes');
     length(f, radius(fixed), f.expected.distanceFromCentre, 'distance');
@@ -521,5 +526,13 @@ describe('properties over 3600 cam angles (SSOT 5.2)', () => {
       const all = [solved(input), ...[0, 1, 2.5, 4, 6].map((t) => model.query(input, t).data)];
       expect(JSON.stringify(all, (_, v) => (typeof v === 'number' && !Number.isFinite(v) ? 'bad' : v))).not.toContain('"bad"');
     }
+  });
+});
+
+describe('the normal the written problems print', () => {
+  it('runs from the trace point to the line through the centre: 44.22 mm at 30 degrees of the preset', () => {
+    const f = ref.fixtures.find((x) => x.id === 'C03-F1')!, want = (f.expected as unknown as Record<string, { slope: number; traceRadius: number }>)['30']!;
+    const cam = camOf(caseOf(f.inputs as unknown as Bag));
+    expect(cam.at(rad(30)).normalLength).toBeCloseTo(Math.hypot(want.slope, want.traceRadius), 12);
   });
 });

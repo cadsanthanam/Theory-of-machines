@@ -15,7 +15,7 @@ import { CamDrawing, CamStage, frame, Key } from './Rig';
 import { RETURNS } from './content';
 import {
   ACTIVITIES, bottomDeg, directionSentence, directionText, done, drawingText, dwellSentence, mm, pitchSentence, plain, pointAt, pressureCurve, pressureRange,
-  ratesSentence, read, reversed, solutionOf, SPEEDS, START, STATIONS, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, verdictSentence, wrapDeg,
+  ratesSentence, read, refusalOf, reversed, solutionOf, SPEEDS, START, STATIONS, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, turnsBack, verdictSentence, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
@@ -64,6 +64,12 @@ export function TrySwing() {
     if (!r.settings) { setBad(r); return; }
     hold(); setHeld(false); setVisited(new Set()); apply(r.settings);
   };
+  /** A return angle picked in activity 3 is used only if the follower still makes a cam. */
+  const pickReturn = (returnDeg: number) => {
+    const next = { ...s, returnDeg }, why = refusalOf(next);
+    if (why) { setBad({ settings: null, errors: {}, message: why }); return; }
+    apply(next);
+  };
   const scrub = (text: string) => {
     setAngle(text); setPlaying(false);
     const v = Number(text.trim().replace('−', '-'));
@@ -110,7 +116,7 @@ export function TrySwing() {
         <CamDrawing testId="c04-cam" box={box} label={drawingText(s, theta)} onPointer={pointer}>{(u) =>
           <CamStage s={s} thetaDeg={theta} u={u} show={show} pressure={key === 'reverse'} {...(held ? { held: { visited, now: station } } : {})} />}
         </CamDrawing>
-        <Key />
+        <Key pitch={show.pitch} turnsBack={show.cam && turnsBack(s)} />
         <div className="vel-handle">
           <label htmlFor="c04-angle">Cam angle: <span data-testid="c04-angle-text">{angleText}</span></label>
           <input id="c04-angle" type="range" min={0} max={360} step={1} value={theta} aria-valuetext={angleText} onKeyDown={rangeKeys} disabled={held}
@@ -154,11 +160,11 @@ export function TrySwing() {
         series={[{ name: `Turning ${directionText(s.direction)}`, points: pressure[0] }, { name: `Turning ${directionText(reversed(s).direction)}`, points: pressure[1] }]}
         lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary={directionSentence(s)} /> : null}
       {pressure ? <p className="vel-note">Above 0 the push leans away from the pivot; below 0 it leans toward it.</p> : null}
-      {key === 'reverse' ? <Choice name="c04-return" legend="Angle of the return" options={RETURNS.map((r) => [String(r), `${r}°`] as const)} value={String(s.returnDeg)} onPick={(v) => apply({ ...s, returnDeg: Number(v) })} /> : null}
+      {key === 'reverse' ? <Choice name="c04-return" legend="Angle of the return" options={RETURNS.map((r) => [String(r), `${r}°`] as const)} value={String(s.returnDeg)} onPick={(v) => pickReturn(Number(v))} /> : null}
       <p data-testid="c04-rates">{ratesSentence(s)}</p>
       <p>The cosine rule in the triangle of cam centre, pivot and roller’s centre gives the distance r of the roller’s centre from the cam centre: r² = c² + L² − 2cL cos ψ.</p>
       {key === 'carry' && more ? <Construct key={`${s.pivotMm}-${s.armMm}-${s.baseMm}-${s.rollerMm}-${s.swingDeg}-${s.riseDeg}-${s.returnDeg}-${s.direction}`} s={s} /> : null}
-      {more ? <PlotTable testId="c04-table" caption="At every 30 degrees" columns={['Cam angle', 'Swing (°)', 'Arm above the line (°)', 'Roller centre from cam centre (mm)', 'Pressure angle (°)', 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
+      {more ? <PlotTable testId="c04-table" caption="At every 30 degrees" columns={['Cam angle', 'Swing (°)', 'Arm above the line (°)', 'Roller centre from cam centre (mm)', 'Pressure angle (°, + away from the pivot, − toward it)', 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
         rows={table.map((r) => [`${r.thetaDeg}°`, ...r.cells])} /> : null}
       <label className="c04-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c04-exact" /></label>
       <div className="vel-controls">{[-SPEEDS.pageDeg, -SPEEDS.stepDeg, SPEEDS.stepDeg, SPEEDS.pageDeg].map((by) => <Button key={by} disabled={held} onClick={() => step(by)} data-testid={`c04-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}</div>

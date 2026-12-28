@@ -1,7 +1,7 @@
 // F01 written problems: three worked examples, four practice problems and six assessment questions, two for each objective.
-// Every answer a learner is marked against and every computed number in the text comes from model.ts through view.ts; only the given
-// data of a case, and arithmetic on it, is written here. tests/content.test.ts compares each number with draft/fixtures.json, which the
-// independent reference wrote without the model. All cases are newly authored; the wording is draft.
+// Every answer a learner is marked against comes from model.ts through view.ts. Some working lines of the solutions and some values of
+// the common slips are arithmetic written here, on model values and given data (SSOT 5.5-F38). tests/content.test.ts compares each
+// number with draft/fixtures.json, which the independent reference wrote without the model. All cases are newly authored; the wording is draft.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
@@ -39,11 +39,15 @@ const g = 9.81;
 
 // The cases. Slopes in degrees, forces in newtons.
 
+/** The slope at which the box of the board test starts to slide, and the coefficient at rest that the model reads from it. */
+export const BOARD_SLIDE_DEG = 25;
+const MU_BOARD = effortsOf({ slopeDeg: BOARD_SLIDE_DEG }).steepestSlopeCoefficient;
+
 /** Every case of the problems, so that a test can check each of them. */
 export const CASES = {
   P001: { slopeDeg: 20 },
   P002: { slopeDeg: 12, massKg: 60, muStatic: 0.25, muKinetic: 0.25, ropeDeg: 25 },
-  P003: { slopeDeg: 15, massKg: 8, muStatic: Math.tan(25 * DEG), muKinetic: Math.tan(25 * DEG) },
+  P003: { slopeDeg: 15, massKg: 8, muStatic: MU_BOARD, muKinetic: MU_BOARD },
   P004: { slopeDeg: 35, massKg: 25, muStatic: 0.4, muKinetic: 0.4 },
   P005: { slopeDeg: 10, massKg: 15, muStatic: 0.35, muKinetic: 0.3, runLengthM: 1.5 },
   P006: { slopeDeg: 10, massKg: 35, muStatic: 0.15, muKinetic: 0.15, ropeDeg: 30 },
@@ -56,9 +60,6 @@ export const CASES = {
   P105: { slopeDeg: 15, massKg: 45, muStatic: 0.36, muKinetic: 0.36 },
   P106: { slopeDeg: 26, massKg: 1, muStatic: 0.45, muKinetic: 0.45 },
 } as const satisfies Readonly<Record<string, Case>>;
-/** The slope at which the box of the board test starts to slide. */
-export const BOARD_SLIDE_DEG = 25;
-
 /** Forces along the ramp that hold and start a block, and the same for a horizontal push. */
 function efforts(c: Case) {
   const along = effortsOf({ ...c, ropeDeg: 0, pushN: 0 }), atRope = effortsOf({ ...c, pushN: 0 });
@@ -98,6 +99,9 @@ const c5 = CASES.P005, light = dataOf(pushed(c5, 20)), hard = dataOf(pushed(c5, 
 const accel5 = (patch: Partial<Case>) => size(dataOf({ ...pushed(c5, 90), ...patch }).accelerationMPerS2!);
 const a5 = accel5({}), smooth5 = accel5({ muStatic: 0, muKinetic: 0 });
 const e5 = efforts(c5);
+/** The net force with 90 N, taken from the two values as the line above it prints them, so that the printed subtraction repeats. */
+const printed3 = (x: number): number => Number(fixed(x, 3));
+const net5 = fixed(90 - printed3(free5.frictionNeededN!) - printed3(hard.frictionN!), 3);
 const c6 = CASES.P006, e6 = efforts(c6), rope6 = e6.upRope(), norope6 = dataOf(unpushed(c6));
 const c7 = CASES.P007, block = dataOf(c7), e7 = efforts(c7), flat7 = effortsOf({ ...c7, slopeDeg: 0 });
 
@@ -157,7 +161,7 @@ const worked: readonly F01Problem[] = [
       `Rope at θ = ${c2.ropeDeg}°, about to move up: friction μN acts down the slope.`,
       'Across the ramp: N = W cos α − F sin θ. Along it: F cos θ = W sin α + μ (W cos α − F sin θ).',
       `So F = W (sin α + μ cos α) / (cos θ + μ sin θ). With μ = tan φ this is F = W sin(α + φ) / cos(θ − φ) = ${N1(e2.weight)} × ${fixed(Math.sin(c2.slopeDeg * DEG + e2.phi), 5)} / ${fixed(Math.cos(c2.ropeDeg * DEG - e2.phi), 5)} = ${N1(frope2)} N.`,
-      `Then N = ${N1(e2.weight * Math.cos(c2.slopeDeg * DEG))} − ${N1(frope2)} × sin ${c2.ropeDeg}° = ${N1(e2.weight * Math.cos(c2.slopeDeg * DEG))} − ${N1(frope2 * Math.sin(c2.ropeDeg * DEG))} = ${N1(nrope2)} N. The rope carries part of the weight, so friction is smaller.`,
+      `Then N = ${N1(held2.normalForceN!)} − ${N1(frope2)} × sin ${c2.ropeDeg}° = ${N1(held2.normalForceN!)} − ${N1(frope2 * Math.sin(c2.ropeDeg * DEG))} = ${N1(nrope2)} N. The rope carries part of the weight, so friction is smaller.`,
       `Along the ramp (θ = 0): F = W sin(α + φ) / cos φ = ${N1(e2.upAlong)} N.`,
       `Horizontal push (θ = −α = −${c2.slopeDeg}°): F = W tan(α + φ) = ${N1(e2.weight)} × tan ${fixed(c2.slopeDeg + e2.phi / DEG, 3)}° = ${N1(e2.upHor)} N, the largest, because it presses the box onto the ramp.`,
       `Least pull: with θ = φ, cos(θ − φ) = 1, so F = W sin(α + φ) = ${N1(e2.least)} N, at ${deg(e2.leastAngle, 2)}° above the ramp.`,
@@ -242,7 +246,7 @@ const practices: readonly F01Problem[] = [
         [light.frictionLimitN!, 'That is the most friction could give, μs N. First find what balance needs: W sin α − 20 N.'],
         [size(free5.frictionNeededN!), 'Remember the 20 N push: it does part of the holding.'],
         [size(against.frictionNeededN!), 'The push acts up the slope and helps, so subtract it from W sin α.']),
-      dir20: ['', `Without friction the weight's ${N1(free5.frictionNeededN!)} N down the slope beats your 20 N push, so the box would slip down. Friction acts up.`],
+      dir20: ['', `Without friction the weight's ${N1(free5.frictionNeededN!)} N down the slope beats your 20 N push, so the box would slip down. Which way must friction act to stop that?`],
       state90: [`The need, ${N1(hard.frictionNeededN!)} N, is more than the limit ${N1(hard.frictionLimitN!)} N, so friction cannot hold it.`, 'The need is more than the limit, not equal to it.', ''],
       Ff90: wrong('Decide the state first, then use the rule for that state, with N = W cos α.',
         [hard.frictionLimitN!, 'That is μs N, the limit at rest. Decide the state first: it applies only on the point of slipping.'],
@@ -264,7 +268,7 @@ const practices: readonly F01Problem[] = [
       `With 20 N: friction needed = ${N1(free5.frictionNeededN!)} − 20 = ${N1(light.frictionNeededN!)} N, positive, so up the slope. ${N1(light.frictionNeededN!)} N is less than ${N1(light.frictionLimitN!)} N: held, friction ${N1(light.frictionN!)} N up the slope.`,
       `With 90 N: friction needed = ${N1(free5.frictionNeededN!)} − 90 = ${fig(hard.frictionNeededN!, 1)} N, so friction would have to act down the slope. ${N1(hard.frictionNeededN!)} N is more than ${N1(hard.frictionLimitN!)} N: the box slides up.`,
       `Sliding friction: μk N = ${fixed(c5.muKinetic, 2)} × ${N1(hard.normalForceN!)} = ${N1(hard.frictionN!)} N down the slope.`,
-      `Net force up the slope: 90 − ${fixed(free5.frictionNeededN!, 3)} − ${fixed(hard.frictionN!, 3)} = ${fixed(c5.massKg * a5, 3)} N. So a = ${fixed(c5.massKg * a5, 3)} / ${c5.massKg} = ${two(a5)} m/s² up the slope.`,
+      `Net force up the slope: 90 − ${fixed(free5.frictionNeededN!, 3)} − ${fixed(hard.frictionN!, 3)} = ${net5} N. So a = ${net5} / ${c5.massKg} = ${two(a5)} m/s² up the slope.`,
       `After ${c5.runLengthM} m from rest: v = √(2 × ${fixed(a5, 3)} × ${c5.runLengthM}) = ${two(size(hard.speedAtRunEndMPerS!))} m/s, reached in ${two(hard.timeToRunEndS!)} s.`,
       `Just starting up: push = ${N1(free5.frictionNeededN!)} + ${N1(free5.frictionLimitN!)} = ${N1(e5.upAlong)} N.`,
     ] }],
@@ -334,17 +338,17 @@ export const solved: readonly F01Problem[] = [...worked, ...practices];
 /** The four methods taught, and where each is practised. */
 export const METHODS_INTRO = 'Four methods are taught here.';
 export const METHODS: readonly { readonly name: string; readonly text: string }[] = [
-  { name: 'Friction state', text: 'Find N, compare the friction needed with the limit, name the state, and give friction with its direction. If the block slides, find the acceleration and the speed (Worked problems 1 and 3; Practice problems 2 and 4).' },
-  { name: 'Force along the ramp at the point of slipping', text: 'Worked problem 1; Practice problems 1 and 2.' },
-  { name: 'Force in another direction', text: 'A rope at an angle, a horizontal push, and the least force (Worked problem 2; Practice problems 1 and 3).' },
-  { name: 'Friction angle', text: 'The steepest slope from μs, and μs from the steepest slope (Worked problem 3; Practice problem 4).' },
+  { name: 'Friction state', text: 'Find N, compare the friction needed with the limit, name the state, and give friction with its direction. If the block slides, find the acceleration and the speed (Worked examples 1 and 3; Practice 2 and 4).' },
+  { name: 'Force along the ramp at the point of slipping', text: 'Worked example 1; Practice 1 and 2.' },
+  { name: 'Force in another direction', text: 'A rope at an angle, a horizontal push, and the least force (Worked example 2; Practice 1 and 3).' },
+  { name: 'Friction angle', text: 'The steepest slope from μs, and μs from the steepest slope (Worked example 3; Practice 4).' },
 ];
 export const SIZES_NOTE = 'Enter every number as a size: a positive number. Where a direction matters, you choose it separately. A worked solution may get a negative value from a formula; it says what the sign means.';
-export const MARKING_NOTE = 'How answers are marked. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration or a speed is accepted within 0.005 plus 1 %, an angle within 0.05° plus 0.2 %, and a coefficient within 0.0005 plus 0.5 %. Two forces in Practice problem 3, the least pull and the pull along the slope, are close together, so each is accepted within 0.05 N plus 0.3 %. The push down the ramp in Worked problem 2 is accepted within 0.2 N plus 1 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip. If two slips fit, you see the note for the closer one.';
+export const MARKING_NOTE = 'How answers are marked. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration or a speed is accepted within 0.005 plus 1 %, an angle within 0.05° plus 0.2 %, and a coefficient within 0.0005 plus 0.5 %. Two forces in Practice 3, the least pull and the pull along the slope, are close together, so each is accepted within 0.05 N plus 0.3 %. The push down the ramp in Worked example 2 is accepted within 0.2 N plus 1 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip. If two slips fit, you see the note for the closer one.';
 export const WORKED_LAB_LINK = LAB_LINK;
 
 // Assessment
-export const ASSESSMENT_NOTE = 'Answer the questions one at a time. Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit.';
+export const ASSESSMENT_NOTE = 'Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit.';
 
 const q1 = CASES.P101, d1 = dataOf(q1), free8 = dataOf(pushed(q1, 0)), opposed = dataOf(pushed(q1, -q1.pushN)), floor = CASES.P101b, dFloor = dataOf(floor);
 const q2 = CASES.P102, d2 = dataOf(q2), noPull = dataOf(unpushed(q2)), rope80 = q2.pushN;
@@ -375,10 +379,10 @@ export const items: readonly F01Problem[] = [
       state: ['', 'Compare the friction needed with the limit μs N: here the need is well below it.', 'Friction can give more than balance needs here, so nothing moves.'],
       Ff: wrong(`Friction needed = W sin α − ${q1.pushN} N.`,
         [d1.frictionLimitN!, 'That is the most friction could give, μs N. Unless the box is on the point of slipping or sliding, friction is only what balance needs.'],
-        [q1.muKinetic * d1.normalForceN!, 'μk N applies only while the box slides.'],
+        [size(opposed.frictionN!), 'μk N applies only while the box slides.'],
         [size(free8.frictionNeededN!), `Remember the ${q1.pushN} N push: friction need only make up W sin α − ${q1.pushN} N.`],
         [size(opposed.frictionNeededN!), 'The push helps hold the box, so subtract it.']),
-      dir: ['', `Without friction the box would slip down (${N1(free8.frictionNeededN!)} N down against ${q1.pushN} N up), so friction acts up.`],
+      dir: ['', `Without friction the box would slip down (${N1(free8.frictionNeededN!)} N down against ${q1.pushN} N up). Which way must friction act to stop that?`],
       state2: ['On a level floor N = W. Work out the most friction can give, μs N, and compare it with the push.', '', 'The push is equal to the limit, not more than it.'],
     },
     explanation: `(a) W = ${N1(d1.weightN)} N; N = W cos ${q1.slopeDeg}° = ${N1(d1.normalForceN!)} N; limit μs N = ${N1(d1.frictionLimitN!)} N. Friction needed = ${N1(free8.frictionNeededN!)} − ${q1.pushN} = ${N1(d1.frictionNeededN!)} N, up the slope. It is less than the limit: held, friction ${N1(d1.frictionN!)} N up the slope. (b) N = W = ${N1(dFloor.normalForceN!)} N, and μs N = ${fixed(floor.muStatic, 2)} × ${N1(dFloor.normalForceN!)} = ${N1(dFloor.frictionLimitN!)} N, exactly the push: about to slip.`,
@@ -402,7 +406,7 @@ export const items: readonly F01Problem[] = [
       a: wrong('Add the forces along the ramp, each with its direction, then divide by the mass.',
         [dataOf(flatPull2).accelerationMPerS2!, `The rope pulls partly away from the ramp, so N is less than W cos α: ${N1(across2)} − ${N1(lift2)} = ${N1(d2.normalForceN!)} N.`],
         [size(dataOf({ ...q2, muKinetic: q2.muStatic }).accelerationMPerS2!), `While sliding use μk = ${fixed(q2.muKinetic, 2)}, not μs.`]),
-      adir: ['', `The rope's ${N1(along2)} N along the ramp beats the weight's ${N1(pull2)} N, so it moves up.`],
+      adir: ['', `The rope's ${N1(along2)} N along the ramp beats the weight's ${N1(pull2)} N down the slope. The larger of the two sets the direction.`],
     },
     explanation: `W = ${fixed(d2.weightN, 2)} N. N = ${N1(across2)} − ${rope80} sin ${q2.ropeDeg}° = ${N1(across2)} − ${N1(lift2)} = ${N1(d2.normalForceN!)} N; limit ${fixed(q2.muStatic, 2)} × ${N1(d2.normalForceN!)} = ${N1(d2.frictionLimitN!)} N. Friction needed = ${N1(pull2)} − ${N1(along2)} = ${fig(d2.frictionNeededN!, 1)} N: it would have to act down the slope, and ${N1(d2.frictionNeededN!)} N is more than ${N1(d2.frictionLimitN!)} N, so the crate slides up. Friction μk N = ${N1(d2.frictionN!)} N down the slope; a = (${N1(along2)} − ${N1(pull2)} − ${N1(d2.frictionN!)}) / ${q2.massKg} = ${two(d2.accelerationMPerS2!)} m/s² up the slope.`,
   }),
@@ -454,7 +458,7 @@ export const items: readonly F01Problem[] = [
       F35: wrong('F = W sin(α + φs) / cos(θ − φs), with θ = 35°.',
         [e11.upAlong, 'That is the pull along the ramp. Here the rope is at 35°.'],
         [e11.upAlong / Math.cos(35 * DEG), 'The rope also lifts the crate, so N is less than W cos α.']),
-      Fmin: wrong(`F_min = W sin(α + φs), with φs = tan⁻¹ ${fixed(q5.muStatic, 2)}.`, [e11.upAlong, 'That is along the ramp. The least pull has the rope tilted by the friction angle.']),
+      Fmin: wrong(`Fₘᵢₙ = W sin(α + φs), with φs = tan⁻¹ ${fixed(q5.muStatic, 2)}.`, [e11.upAlong, 'That is along the ramp. The least pull has the rope tilted by the friction angle.']),
       thmin: wrong('The best angle above the ramp is φs = tan⁻¹ μs.',
         [q5.slopeDeg, `The best angle is set by friction, φs = tan⁻¹ ${fixed(q5.muStatic, 2)}, not by the slope.`],
         [20, `Close, but the best angle is exactly the friction angle, tan⁻¹ ${fixed(q5.muStatic, 2)}.`]),

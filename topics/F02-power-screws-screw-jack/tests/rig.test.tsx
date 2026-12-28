@@ -6,10 +6,11 @@ import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import { solved } from '../content';
 import Lab from '../Lab';
 import { Jack, Ramp } from '../Rig';
 import { TryScrew } from '../TryScrew';
-import { DEG, JACK_STAGE, RAMP_STAGE, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText } from '../view';
+import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText } from '../view';
 import type { Case } from '../view';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
@@ -206,6 +207,29 @@ describe('each section draws itself', () => {
     }
     expect(within(screen.getByTestId('f02-extra')).getByRole('heading').textContent).toBe('Practice 4');
     expect(screen.getAllByRole('link', { name: 'Open this case in the lab' })).toHaveLength(3);
+  });
+  it('gives the points of the efficiency graph of Concepts in a table under it', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const plot = container.querySelector('.f02-figplot')!;
+    expect(plot.querySelector('details summary')!.textContent).toBe('Table of values');
+    expect(plot.querySelectorAll('details tbody tr')).toHaveLength(curveRows().length);
+  });
+  it('after a try marks the answers, gives the note for one slip and offers the solution', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    const p = solved.find((x) => x.id === 'F02-P005')!, card = within(screen.getByTestId('gear-F02-P005'));
+    const box = (label: string) => card.getByRole('textbox', { name: new RegExp('^' + label.replace(/[()]/g, '\\$&')) });
+    for (const f of p.fields) {
+      if (f.kind === 'number') fireEvent.change(box(f.label), { target: { value: f.expected.toFixed(f.decimals) } });
+      else fireEvent.click(within(card.getByRole('group', { name: f.label })).getByRole('radio', { name: f.options[f.answer]! }));
+    }
+    fireEvent.click(card.getByTestId('gear-check'));
+    expect(card.getByTestId('gear-result').textContent).toBe(`Right. ${p.explanation}`);
+    const slip = (p.advice!.Mr as { slips: readonly { value: number; says: string }[] }).slips[0]!;
+    fireEvent.change(box('Torque to raise'), { target: { value: slip.value.toFixed(2) } });
+    fireEvent.click(card.getByTestId('gear-check'));
+    expect(card.getByTestId('gear-result').textContent).toContain(slip.says);
+    fireEvent.click(card.getByTestId('gear-solution-button'));
+    expect(card.getByTestId('gear-solution').querySelectorAll('li')).toHaveLength(p.methods![0]!.steps.length);
   });
 });
 

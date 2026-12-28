@@ -48,6 +48,15 @@ export function rollerContact(d: number, e: number, s: number, s1: number, Rr: n
 /** (7): where a flat face touches the cam, in ground axes. */
 export const flatContact = (Rb: number, s: number, s1: number): Vec => [s1, Rb + s];
 
+/**
+ * A roller on a follower whose line passes through the cam centre, from one position and slope and no motion program: the height of its
+ * centre, the normal's length, and where it touches the cam in the ground axes with that point's distance from the centre.
+ */
+export function rollerTouch(Rb: number, Rr: number, s: number, s1: number): { readonly height: number; readonly normalLength: number; readonly contact: Vec; readonly contactRadius: number } {
+  const d = Rb + Rr, contact = rollerContact(d, 0, s, s1, Rr);
+  return { height: d + s, normalLength: Math.hypot(d + s, s1), contact, contactRadius: Math.hypot(...contact) };
+}
+
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });
 const UNOPENABLE = 'This case cannot be opened. The preset is shown instead.';
 const KEYS: readonly string[] = ['program', 'follower', 'baseRadius', 'rollerRadius', 'offset'];
@@ -107,6 +116,10 @@ export interface CamPoint {
   readonly s: number; readonly slope: number; readonly slope2: number; readonly slope3: number;
   /** T in the ground axes and P in the cam's axes. */
   readonly tracePoint: Vec; readonly pitchPoint: Vec; readonly pitchRadius: number;
+  /** The length of the pitch curve's normal from the trace point to the line through the centre at right angles to the follower's line. */
+  readonly normalLength: number;
+  /** The angle of the touching point, seen from the cam centre, clockwise from the upward direction in the ground axes. */
+  readonly touchAngle: number;
   /** 0 for a flat face. */
   readonly pressureAngle: number;
   /** dphi/dtheta of the pitch curve. */
@@ -146,6 +159,7 @@ function camOf(input: CamInput, motion: Program): Cam {
       return {
         angle: theta, s, slope, slope2, slope3,
         tracePoint: trace, pitchPoint: pitch, pitchRadius: Math.hypot(...pitch),
+        normalLength: size, touchAngle: Math.atan2(ground[0], ground[1]) + 0,
         pressureAngle: flat ? 0 : pressureAngle(d, e, s, slope) + 0,
         pressureAngleRate: rate,
         profilePoint: [profile[0] + 0, profile[1] + 0], profileRadius: Math.hypot(...profile),

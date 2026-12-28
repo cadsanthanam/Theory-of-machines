@@ -45,7 +45,7 @@ export function Construct({ s }: { s: Settings }) {
           <Button onClick={() => setMarks(marks.slice(0, -1))} disabled={!marks.length}>Undo</Button>
           <Button onClick={() => { setMarks([]); setCurve(false); setCompare(false); }} disabled={!marks.length}>Clear</Button>
           <Button onClick={() => setCurve(!curve)} disabled={marks.length < FEWEST} data-testid="c04-draw">{curve ? 'Hide my curve' : 'Draw the pitch curve'}</Button>
-          <Button onClick={() => setCompare(!compare)} data-testid="c04-compare">{compare ? 'Hide the program’s curve' : 'Compare with the program’s curve'}</Button>
+          <Button onClick={() => setCompare(!compare)} data-testid="c04-compare">{compare ? 'Hide the true pitch curve' : 'Compare with the true pitch curve'}</Button>
         </div>
       </form>
     </div>

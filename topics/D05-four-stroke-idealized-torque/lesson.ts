@@ -2,13 +2,16 @@
 // model through view.ts and are checked by tests/content.test.ts. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { cyclesPerSecond, meanTorqueFromWork, powerFromWork } from './model';
-import { CRANK_SHAPE, extremes, fig4, flywheelOf, params, radPerS, runOf, whole, PRESET_WORKS } from './view';
+import { CRANK_SHAPE, extremes, fig4, flywheelOf, params, powerChoices, radPerS, runOf, whole, PRESET_WORKS } from './view';
 
 const preset = runOf(params()), crank = runOf(params(PRESET_WORKS, 1500, CRANK_SHAPE)), none = runOf(params([-30, -220, 300, -50])), motored = runOf(params([-30, -220, 280, -50]));
 const swing = extremes(preset)!, idle = extremes(none)!, peaks = preset.strokePeakTorquesNm.map(fig4);
 const mean = fig4(preset.meanTorqueNm), flywheel = fig4(flywheelOf(preset).inertiaKgM2), fast = fig4(flywheelOf(runOf(params(PRESET_WORKS, 3000))).inertiaKgM2);
 const at = (works: number, rpm: number) => whole(powerFromWork(works, radPerS(rpm)));
-const everyTurn = (work: number) => fig4(work / (2 * Math.PI));
+/** The mean torque of an engine with one such pulse in every turn: two pulses in each cycle. */
+const pulseEveryTurn = (work: number) => fig4(meanTorqueFromWork(2 * work));
+/** The slip of counting a cycle in every turn. */
+const everyTurn = whole(powerChoices(preset).everyTurn);
 
 export const lesson: LessonData = {
   topicId: 'D05',
@@ -18,7 +21,7 @@ export const lesson: LessonData = {
       'A small single-cylinder four-stroke engine drives a water pump. Only one stroke in four pushes the shaft round. In the other three, the shaft has to push the piston.',
       'The pump’s owner wants two numbers: the power of the engine, and the flywheel that keeps the pump running smoothly.',
       'You need three facts before you start: 1 rev/min = π/30 rad/s; power = work ÷ time; and the area of a triangle is ½ × base × height.',
-      'By the end you can place the four strokes on a 720° axis and say whether each one drives the crank; find the net work per cycle and the mean torque, and say why the mean is far below the peak; find the power from the work per cycle and the speed, and the reverse; and find the fluctuation of energy of the cycle and the flywheel it calls for. Results are shown to four figures. Each step is worked with the unrounded values, so the last figure can differ by one if you work from the rounded ones.',
+      'Results are shown to four figures. Each step is worked with the unrounded values, so the last figure can differ by one if you work from the rounded ones.',
     ],
     guess: 'The engine turns 25 times a second and does 750 J of work in each cycle. Is its power 25 × 750 W, or something else?',
     guessNote: 'Write your guess down.',
@@ -27,8 +30,8 @@ export const lesson: LessonData = {
   },
   scope: 'The work of each stroke is a given number. It is not worked out from burning fuel. The torque shape is a simple idealisation, not a measurement. Friction is not added separately. Draft content, faculty review pending.',
   symbols: [
-    ['θ', 'Crank angle from the start of suction', 'degrees or rad'], ['Θ', 'Crank angle of one whole cycle, two turns', 'degrees or rad'], ['W_k', 'Work done on the crank in stroke k', 'J'], ['W_net', 'Net work done on the crank in one cycle', 'J'],
-    ['T, T_m', 'Torque on the crank, and its mean over the cycle', 'N·m'], ['N, ω', 'Crank speed', 'rev/min, rad/s'], ['P', 'Power', 'W'], ['ΔE', 'Fluctuation of energy', 'J'], ['C_E', 'Fluctuation of energy ÷ work per cycle', '—'], ['C_s', 'Total spread of speed ÷ middle speed', '—'], ['I', 'Flywheel moment of inertia', 'kg·m²'],
+    ['θ', 'Crank angle from the start of suction', 'degrees or rad'], ['Θ', 'Crank angle of one whole cycle, two turns', 'degrees or rad'], ['Wₖ', 'Work done on the crank in stroke k', 'J'], ['Wₙₑₜ', 'Net work done on the crank in one cycle', 'J'],
+    ['T, Tₘ', 'Torque on the crank, and its mean over the cycle', 'N·m'], ['N, ω', 'Crank speed', 'rev/min, rad/s'], ['P', 'Power', 'W'], ['ΔE', 'Fluctuation of energy', 'J'], ['C_E', 'Fluctuation of energy ÷ work per cycle', '—'], ['Cₛ', 'Total spread of speed ÷ middle speed', '—'], ['I', 'Flywheel moment of inertia', 'kg·m²'],
   ],
   concepts: [
     { id: 'strokes', title: 'Four strokes, two turns', gist: 'One cycle of a four-stroke engine takes two turns of the crank, 720°.', figure: 'strokes',
@@ -54,22 +57,22 @@ export const lesson: LessonData = {
         'The area of the triangle must equal the work of the stroke. The base is half a turn, π rad. So the height is 2 × work ÷ π.',
         `For an engine with stroke works −30, −220, +1050 and −50 J the peaks are ${peaks[0]}, ${peaks[1]}, +${peaks[2]} and ${peaks[3]} N·m.`,
         `A real engine does not give exact triangles. If the same works come from a steady gas load in each stroke, acting through a crank of 40 mm and a rod of 140 mm, the expansion peak is ${fig4(crank.strokePeakTorquesNm[2]!)} N·m, at ${(crank.strokePeakAnglesRad[2]! * 180 / Math.PI).toFixed(1)}°. The work of each stroke is the same. The swing of stored energy is nearly the same: ${fig4(extremes(crank)!.swingJ)} J against ${fig4(swing.swingJ)} J for the triangles.`],
-      equations: ['½ × π × T_peak = W_k, so T_peak = 2 W_k / π'] },
+      equations: ['½ × π × Tₚₑₐₖ = Wₖ, so Tₚₑₐₖ = 2 Wₖ / π'] },
     { id: 'mean', title: 'Net work and mean torque', gist: 'Add the four works with their signs, then divide by 4π.', figure: 'bars',
       check: { task: 'Why is the mean torque so much smaller than the peak?', options: ['Because the peak is measured wrongly.', 'Because one stroke in four drives and the other three take work back.', 'Because a flywheel absorbs torque.'], answer: 1,
         replies: ['The peak is correct. It is simply short.', 'Right. One stroke in four drives, and the other three take work back.', 'The mean torque is found from the engine’s work alone. A flywheel does not change it.'] },
-      body: [`The net work per cycle is the work left over after the three other strokes have taken theirs back. For our engine W_net = −30 − 220 + 1050 − 50 = ${whole(preset.netWorkPerCycleJ)} J.`,
-        `The mean torque is the steady torque that would do the same work in one cycle. The cycle is two turns, so divide by 4π: T_m = ${whole(preset.netWorkPerCycleJ)} / 4π = ${mean} N·m.`,
+      body: [`The net work per cycle is the work left over after the three other strokes have taken theirs back. For our engine Wₙₑₜ = −30 − 220 + 1050 − 50 = ${whole(preset.netWorkPerCycleJ)} J.`,
+        `The mean torque is the steady torque that would do the same work in one cycle. The cycle is two turns, so divide by 4π: Tₘ = ${whole(preset.netWorkPerCycleJ)} / 4π = ${mean} N·m.`,
         `The peak is ${peaks[2]} N·m. The mean is less than a tenth of the peak, ${fig4(preset.meanTorqueNm / preset.strokePeakTorquesNm[2]!)} of it. The reason is not only the shape of the pulse. Only one stroke in four drives, and the other three take work back.`],
-      equations: ['W_net = W_1 + W_2 + W_3 + W_4', 'T_m = W_net / 4π'] },
+      equations: ['Wₙₑₜ = W₁ + W₂ + W₃ + W₄', 'Tₘ = Wₙₑₜ / 4π'] },
     { id: 'power', title: 'Power: count cycles, not turns', gist: 'Power is the net work per cycle times the number of cycles per second.', figure: 'bars',
       check: { task: 'An engine does 600 J of net work per cycle at 1200 rev/min. How many cycles does it finish each second?', options: ['20.', '10.', '5.'], answer: 1,
         replies: ['20 is the number of turns per second. A cycle takes two turns.', 'Right. 1200 / 120 = 10.', 'Each cycle takes two turns, not four.'] },
       body: [`At N rev/min the engine turns N/60 times a second. It finishes a cycle every two turns. So it completes N/120 cycles a second. At 1500 rev/min that is ${cyclesPerSecond(radPerS(1500)).toFixed(1)} cycles a second.`,
-        `P = 750 J × ${cyclesPerSecond(radPerS(1500)).toFixed(1)} = ${at(750, 1500)} W. The same answer comes from the mean torque: P = T_m × ω.`,
-        `A common mistake is to multiply the work by the turns per second, 25. That gives ${whole(750 * 25)} W, twice the true power.`,
-        `An engine that gave one working pulse of 1050 J in every turn would be a different machine. Its mean torque would be ${everyTurn(1050)} N·m and its power ${whole(powerFromWork(2 * 1050, radPerS(1500)))} W at 1500 rev/min. With one pulse in every two turns the figures are ${fig4(meanTorqueFromWork(1050))} N·m and ${at(1050, 1500)} W.`],
-      equations: ['P = W_net × N / 120 = T_m × ω'] },
+        `P = 750 J × ${cyclesPerSecond(radPerS(1500)).toFixed(1)} = ${at(750, 1500)} W. The same answer comes from the mean torque: P = Tₘ × ω.`,
+        `A common mistake is to multiply the work by the turns per second, 25. That gives ${everyTurn} W, twice the true power.`,
+        `An engine that gave one working pulse of 1050 J in every turn would be a different machine. Its mean torque would be ${pulseEveryTurn(1050)} N·m and its power ${whole(powerFromWork(2 * 1050, radPerS(1500)))} W at 1500 rev/min. With one pulse in every two turns the figures are ${fig4(meanTorqueFromWork(1050))} N·m and ${at(1050, 1500)} W.`],
+      equations: ['P = Wₙₑₜ × N / 120 = Tₘ × ω'] },
     { id: 'flywheel', title: 'Stored energy and the flywheel', gist: 'The flywheel stores the extra work of the working stroke and gives it back in the other three.', figure: 'energy',
       check: { task: 'The same cycle now runs at twice the speed, with the same 4 % band. What flywheel does it need?', options: ['The same as before.', 'Half as much.', 'A quarter as much.'], answer: 2,
         replies: ['The energy swing is the same, but a fast wheel stores it with a smaller inertia.', 'The speed is squared in the formula.', `Right: ${fast} kg·m² instead of ${flywheel} kg·m².`] },
@@ -77,18 +80,18 @@ export const lesson: LessonData = {
         `For our engine the stored energy is lowest, ${fig4(swing.lowest.energyJ)} J, at ${swing.lowest.deg.toFixed(1)}°. It is highest, +${fig4(swing.highest.energyJ)} J, at ${swing.highest.deg.toFixed(1)}°. The fluctuation of energy is the difference, ΔE = ${fig4(swing.swingJ)} J.`,
         'Both points are inside the working stroke. The energy is lowest just after that stroke starts, where the rising torque reaches the mean. It is highest where the falling torque drops back to the mean.',
         `A flywheel keeps the speed inside a band. For 4 % in total at 1500 rev/min, from 1470 to 1530 rev/min, it needs I = ${flywheel} kg·m².`],
-      equations: ['ΔE = E_highest − E_lowest', 'I = ΔE / (ω² C_s), with ω the middle speed and C_s the total spread as a fraction'] },
+      equations: ['ΔE = E_highest − E_lowest', 'I = ΔE / (ω² Cₛ), with ω the middle speed and Cₛ the total spread as a fraction'] },
     { id: 'no-pay', title: 'When the cycle does not pay', gist: 'If the three other strokes take as much as expansion gives, or more, the engine cannot run by itself.', figure: 'motored',
       check: { task: 'A cycle has a net work of zero. Is the fluctuation of energy also zero?', options: ['Yes.', 'No.'], answer: 1,
         replies: ['The work cancels over the whole cycle, but not at every moment.', 'Right. The energy still rises and falls inside the cycle.'] },
       body: [`No net work. Suppose the expansion stroke gives only 300 J, and the other three take 30, 220 and 50 J. The net work is zero. The mean torque is zero and the power is zero. The stored energy still swings, by ${whole(idle.swingJ)} J: it is lowest, ${whole(idle.lowest.energyJ)} J, at ${whole(idle.lowest.deg)}° and highest, +${whole(idle.highest.energyJ)} J, at ${whole(idle.highest.deg)}°. A cycle with no net work still needs a flywheel to turn smoothly.`,
         `Motored. Suppose expansion gives only 280 J. The net work is ${whole(motored.netWorkPerCycleJ)} J and the mean torque ${fig4(motored.meanTorqueNm)} N·m. At 1500 rev/min the power is ${whole(motored.powerW)} W. Something outside must drive the engine with ${whole(-motored.powerW)} W. This happens in a motoring test, when an electric machine turns an engine to measure its losses.`,
         'Keep the sign. A negative power is power that must be supplied to the engine.'],
-      equations: ['W_net = W_1 + W_2 + W_3 + W_4', 'P = W_net × N / 120'] },
+      equations: ['Wₙₑₜ = W₁ + W₂ + W₃ + W₄', 'P = Wₙₑₜ × N / 120'] },
   ],
   recap: {
     ideas: ['A four-stroke cylinder drives the crank in one stroke out of four, and its cycle takes two turns.', 'Add the four stroke works with their signs and divide by 4π for the mean torque.', 'Multiply the work by the cycles per second, half the turns per second, for the power.'],
-    formulas: [['One cycle', 'Θ = 4π = 720°', 'Four strokes, two turns'], ['Work on the crank in a stroke', 'W = load × distance the piston moves toward the shaft', 'A steady load'], ['Net work per cycle', 'W_net = W_1 + W_2 + W_3 + W_4', 'With their signs'], ['Mean torque', 'T_m = W_net / 4π', 'Over two turns'], ['Power', 'P = W_net × N / 120 = T_m ω', 'N in rev/min, ω in rad/s'], ['Fluctuation of energy and the flywheel', 'ΔE = E_highest − E_lowest; I = ΔE / (ω² C_s)', 'C_s is the total spread']],
+    formulas: [['One cycle', 'Θ = 4π = 720°', 'Four strokes, two turns'], ['Work on the crank in a stroke', 'W = load × distance the piston moves toward the shaft', 'A steady load'], ['Net work per cycle', 'Wₙₑₜ = W₁ + W₂ + W₃ + W₄', 'With their signs'], ['Mean torque', 'Tₘ = Wₙₑₜ / 4π', 'Over two turns'], ['Power', 'P = Wₙₑₜ × N / 120 = Tₘ ω', 'N in rev/min, ω in rad/s'], ['Fluctuation of energy and the flywheel', 'ΔE = E_highest − E_lowest; I = ΔE / (ω² Cₛ)', 'Cₛ is the total spread']],
     mistakes: [{ wrong: 'Counting turns instead of cycles.', right: 'A cycle takes two turns.' }, { wrong: 'Dividing by 2π instead of 4π.', right: 'One cycle is 4π rad.' }, { wrong: 'A plus sign on the compression work.', right: 'The piston moves against the gas, so it is negative.' }, { wrong: 'A positive power for a cycle that does not pay.', right: 'Keep the sign: the power is negative.' }],
     limits: 'The stroke works are given numbers, not the result of a combustion model. The triangle shape is an idealisation. There is no friction, the mean speed is steady, and the stroke shape leaves out the mass of the piston and rod.',
     recall: [
@@ -102,11 +105,11 @@ export const lesson: LessonData = {
 
 // ---- The figures of the written pages: a title, an optional note, and the words that replace the drawing for a reader who cannot see it.
 const c = (w: number) => fig4(w);
-export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; readonly note?: string }>> = {
+export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; readonly note?: string; readonly torqueText?: string }>> = {
   strokes: { title: 'Four strokes over two turns of the crank', note: '720° = one cycle, two turns.', text: 'Four strokes of 180° each along 720°. In suction and expansion the piston moves toward the shaft; in compression and exhaust it moves away. Only in expansion does the gas push in the direction the piston moves, so only expansion drives the crank.' },
   shape: { title: 'The same stroke works as triangles and through a real crank', note: `Triangle peaks ${preset.strokePeakTorquesNm.map(c).join(', ')} N·m.`, text: `A curve with three small dips and one tall pulse, for the triangles and for a crank of 40 mm with a rod of 140 mm. The triangle peaks are ${preset.strokePeakTorquesNm.map(c).join(', ')} N·m. The real-crank curve peaks lower, at ${c(crank.strokePeakTorquesNm[2]!)} N·m, earlier in the expansion stroke.` },
   bars: { title: 'The four stroke works, the net work and the mean torque', note: '1500 turns a minute = 750 cycles a minute.', text: `One tall positive bar and three short negative bars add up to ${whole(preset.netWorkPerCycleJ)} J. The mean torque line, ${mean} N·m, lies close to zero compared with the peak. Every two turns make one cycle.` },
-  energy: { title: 'The stored energy over one cycle', text: `The stored energy falls during suction, compression and the first few degrees of expansion, rises steeply through most of expansion, then falls again. The gap between its lowest and highest values is ${c(swing.swingJ)} J.` },
+  energy: { title: 'The stored energy over one cycle', torqueText: `Torque over two turns, with the mean line at ${mean} N·m: three small dips and one tall pulse in the expansion stroke.`, text: `The stored energy falls during suction, compression and the first few degrees of expansion, rises steeply through most of expansion, then falls again. The gap between its lowest and highest values is ${c(swing.swingJ)} J.` },
   motored: { title: 'A cycle that does not pay', note: `Net work ${whole(motored.netWorkPerCycleJ)} J per cycle.`, text: `The working triangle is small, the mean line is below zero, and a motor must supply ${whole(-motored.powerW)} W to keep the engine turning.` },
   motor: { title: 'The motor that drives the engine', text: `An electric motor turns the engine’s shaft and puts ${whole(-motored.powerW)} W into it.` },
 };
@@ -129,8 +132,8 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   2: { title: 'From work to power',
     start: `The engine runs at 1500 rev/min and gives ${whole(preset.netWorkPerCycleJ)} J of net work in each cycle.`,
     act: 'Find the power. Then change the speed with the slider.',
-    predict: `What is the power: ${at(750, 1500)} W or ${whole(750 * 25)} W? Or type your own value.`,
-    options: [`${at(750, 1500)} W`, `${whole(750 * 25)} W`],
+    predict: `What is the power: ${whole(preset.powerW)} W or ${everyTurn} W? Or type your own value.`,
+    options: [`${whole(preset.powerW)} W`, `${everyTurn} W`],
     lookFor: 'how the number of cycles per second compares with the number of turns per second.' },
   3: { title: 'What the flywheel must carry',
     start: 'The engine runs at 1500 rev/min. The stored-energy curve is hidden.',
