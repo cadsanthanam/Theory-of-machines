@@ -118,6 +118,8 @@ test('V02 More: the table of the trace, the curve through the tops, the time box
   if (mode !== 'preview') return;
   await open(page);
   await page.locator('.vel-more > summary').click();
+  await expect(page.getByTestId('v02-table')).toHaveCount(0);
+  await page.getByRole('group', { name: /^My guess/ }).locator('.gear-option').first().click();
   await expect(page.getByTestId('v02-table').locator('tbody tr')).toHaveCount(1001);
   await page.getByTestId('v02-time').locator('input[type=text]').fill('0.158');
   await expect.poll(() => rig(page)).toBeLessThan(-10);
