@@ -54,7 +54,7 @@ export const sizeRun = defineStaticRun({
     pressureLimitPa: { label: 'largest allowed pressure', unitSI: 'Pa' },
     radiusRatio: { label: 'outer radius divided by inner radius', unitSI: '1' },
   },
-  solver: { assumption: { label: 'pressure assumption', unitSI: '', value: 'uniform wear' } },
+  solver: {},
   refuse: (p: SizeRunInput) => {
     const r = size(p);
     return r.status === 'valid' ? null : r.diagnostics[0]!.message;
