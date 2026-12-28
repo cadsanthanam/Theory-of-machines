@@ -57,6 +57,10 @@ describe('sentences and tables are those of the manuscript', () => {
   it('the table of one tooth', () => {
     for (const row of v.toothTable()) printed(`| ${row.turned} | ${row.pin} | ${row.moved} | ${row.speed} | ${row.height} |`);
   });
+  it('the table of the three distances', () => {
+    for (const row of v.centresTable()) printed(`| ${row.wanted} | ${row.pitches} | ${row.links} | ${row.apart} |`);
+    expect(v.centresTable()).toHaveLength(v.EXPERIMENT.centreChoicesMm.length);
+  });
   it('the comparison of 9, 17 and 25 teeth, and the ripple table', () => {
     const [a, b, c] = v.compareTable();
     for (const [label, key] of [['Pitch-circle diameter', 'diameter'], ['Greatest chain speed', 'greatest'], ['Least chain speed', 'least'], ['Ripple', 'ripple'], ['Rise and fall', 'rise'], ['Ripples a second', 'rate']] as const)
@@ -83,11 +87,51 @@ describe('traces', () => {
     for (let k = 0; k < 3; k++) expect(trace[k * per + per / 2]!.share).toBeCloseTo(1, 12);
     for (const t of trace) expect(t.share).toBeGreaterThanOrEqual(v.EXPERIMENT.plotShareAxis[0]);
   });
-  it('stays on the fixed axis for every offered number of teeth, and exports one tooth', () => {
+  it('stays on the fixed axis for every offered number of teeth', () => {
     for (const z1 of v.EXPERIMENT.teethChoices) for (const t of v.speedTrace(v.driveCase({ z1 }))) expect(t.share).toBeGreaterThan(v.EXPERIMENT.plotShareAxis[0]);
-    const rows = v.exportRows(preset);
-    expect(rows).toHaveLength(v.EXPERIMENT.exportIntervals + 1);
-    expect(rows.at(-1)!.chiRad).toBeCloseTo(tooth, 12);
+  });
+});
+
+describe('export tables', () => {
+  const col = <T>(columns: readonly string[], row: readonly T[], name: string): T => row[columns.indexOf(name)]!;
+  it('have the columns of the specification', () => {
+    const spec = readFileSync(new URL('../SSOT.md', import.meta.url), 'utf8');
+    for (const columns of [v.RUN_COLUMNS, v.QUERY_COLUMNS]) expect(spec).toContain('`' + columns.join(',') + '`');
+  });
+  it('the query table: one tooth in 100 intervals, then the cursor, with the reference values', () => {
+    const rows = v.exportRows(preset, 0.75 * tooth);
+    expect(rows).toHaveLength(v.EXPERIMENT.exportIntervals + 2);
+    for (const row of rows) expect(row).toHaveLength(v.QUERY_COLUMNS.length);
+    expect([rows[0]![0], rows[100]![0], rows.at(-1)![0]]).toEqual([0, 100, 'cursor']);
+    // rows 0, 25, 50, 75 and 100 are the reference queries at the quarters of a tooth
+    for (const [i, c] of casesOf('F2').slice(0, 5).entries()) {
+      const row = rows[25 * i]!;
+      for (const [name, key] of [['psi_rad', 'psiRad'], ['strand_displacement_m', 'strandDisplacementM'], ['chain_speed_m_s', 'chainSpeedMPerS'], ['carrying_pin_height_m', 'carryingPinHeightM']] as const)
+        expect(col(v.QUERY_COLUMNS, row, name), `${name} ${i}`).toBeCloseTo(c.expected[key] as number, 9);
+      expect(col(v.QUERY_COLUMNS, row, 'status')).toBe('valid');
+    }
+    expect([col(v.QUERY_COLUMNS, rows[100]!, 'teeth_turned'), col(v.QUERY_COLUMNS, rows.at(-1)!, 'chi_rad')]).toEqual([1, 0.75 * tooth]);
+  });
+  it('the query table of a drive that is not solved has empty cells and the reason, never a number', () => {
+    const [row] = v.exportRows(v.driveCase({ z1: 6 }), 0);
+    expect(row!.slice(2, 7)).toEqual(['', '', '', '', '']);
+    expect([col(v.QUERY_COLUMNS, row!, 'status'), col(v.QUERY_COLUMNS, row!, 'reason')]).toEqual(['unsupported', expect.stringContaining('no drive to turn')]);
+  });
+  it('the run table: the reference values, and empty length cells with the reason', () => {
+    const want = casesOf('F6')[0]!.expected, ok = v.runRow(1, 'abc', v.centresCase(500)), short = v.runRow(2, 'def', v.linksCase(46));
+    for (const row of [ok, short]) expect(row).toHaveLength(v.RUN_COLUMNS.length);
+    expect(col(v.RUN_COLUMNS, ok, 'centre_distance_m')).toBe(0.5);
+    expect(col(v.RUN_COLUMNS, ok, 'links')).toBe('');
+    expect(col(v.RUN_COLUMNS, ok, 'pitches_short_formula')).toBeCloseTo(want.pitchesShortFormula as number, 9);
+    expect(col(v.RUN_COLUMNS, ok, 'links_chosen')).toBe(want.linksChosen);
+    expect(col(v.RUN_COLUMNS, ok, 'centre_distance_for_links_m')).toBeCloseTo(want.centreDistanceForLinksM as number, 9);
+    expect([col(v.RUN_COLUMNS, ok, 'status'), col(v.RUN_COLUMNS, ok, 'reason')]).toEqual(['valid', '']);
+    expect([col(v.RUN_COLUMNS, short, 'links'), col(v.RUN_COLUMNS, short, 'links_chosen'), col(v.RUN_COLUMNS, short, 'chain_length_m'), col(v.RUN_COLUMNS, short, 'centre_distance_for_links_m')]).toEqual([46, '', '', '']);
+    expect([col(v.RUN_COLUMNS, short, 'status'), col(v.RUN_COLUMNS, short, 'reason')]).toEqual(['infeasible', expect.stringContaining('46 links will not go round')]);
+    expect(col(v.RUN_COLUMNS, short, 'chain_speed_max_m_s')).toBeCloseTo(casesOf('F1')[0]!.expected.chainSpeedMaxMPerS as number, 9);
+  });
+  it('gives the sampling of one tooth', () => {
+    expect(v.samplingOf(preset)).toEqual({ coordinate: 'chi', unit: 'rad', start: 0, end: tooth, intervals: 100, endpointsIncluded: true });
   });
 });
 
@@ -124,7 +168,7 @@ describe('drawings', () => {
   it('the two sprockets stand at the distance for whole links, or unmarked before a distance is chosen', () => {
     const open = v.driveLayout(preset), chosen = v.driveLayout(v.centresCase(600));
     expect([open.centres.label, chosen.centres.label]).toEqual(['C', '604.9 mm']);
-    expect(open.centres.distanceMm).toBeCloseTo(509.2044566499118, 9);
+    expect(open.centres.distanceMm).toBeCloseTo(1000 * (casesOf('F6')[0]!.expected.centreDistanceForLinksM as number), 9);
     for (const s of [chosen.driver, chosen.driven]) {
       expect(s.pinsMm).toHaveLength(s.teeth);
       for (const pin of s.pinsMm) expect(gap(pin, s.centreMm)).toBeCloseTo(s.pitchRadiusMm, 9);
@@ -133,6 +177,9 @@ describe('drawings', () => {
     }
     expect(Math.max(...chosen.driver.chainPinsMm.map((q) => q[0]))).toBeLessThan(1e-5);
     expect(Math.min(...chosen.driven.chainPinsMm.map((q) => q[0]))).toBeGreaterThan(chosen.centres.distanceMm - 1e-5);
+  });
+  it('still draws a chain that cannot be had, with no distance written', () => {
+    for (const p of [v.linksCase(40), v.centresCase(100)]) expect(v.driveLayout(p).centres.label).toBe('C');
   });
   it('tells the teeth only of a counted sprocket', () => {
     expect(v.countStageText({ driver: false, driven: false })).not.toMatch(/17|38/);

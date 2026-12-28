@@ -9,6 +9,7 @@ import file from '../draft/fixtures.json';
 import { ASSESSMENT_NOTE, CASES, FIGURE_CASES, HINTS, RULE, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import { FIGURES, OUTCOMES, lesson } from '../lesson';
 import { metadata } from '../topic';
+import { fig } from '../view';
 
 type Case = { inputs: Record<string, unknown>; expected: Record<string, unknown> };
 type Answer = { name: string; quantity: string; answer: number; expected: number; atol: number; rtol: number; accept: boolean };
@@ -115,6 +116,8 @@ const SLIPS: Readonly<Record<string, readonly number[]>> = {
   'P003.d1': [slip('P003 driver diameter from the arc')], 'P003.d2': [slip('P003 driven diameter from the arc')],
   'P003.vmean': [out('F9', 'chainSpeedMaxMPerS')], 'P003.links': [slip('P003 links rounded down to 119')],
   'P006.teeth': [slip('P006 teeth 31')], 'P006.dA': [slip('P006 sprocket A diameter from the arc')],
+  // sprocket B has half the teeth at twice the pitch, so the pitch taken along the arc gives it the same diameter
+  'P006.dB': [slip('P006 sprocket A diameter from the arc')],
   'P101.d1': [slip('P101 driver diameter from the arc')], 'P101.d2': [slip('P101 driven diameter from the arc')],
   'P101.n2': [slip('P101 driven speed from diameters'), slip('P101 driven speed upside down')],
   'P102.z2': [slip('P102 teeth 5')], 'P102.d2': [slip('P102 diameter as 3 x driver, diameter rule'), slip('P102 diameter from the arc')],
@@ -164,6 +167,9 @@ describe('answers and tolerances', () => {
   it('the units of the boxes', () => {
     const unit: Record<string, readonly string[]> = { diameter: ['mm'], length: ['mm'], rise: ['mm'], shaft: ['rev/min'], speed: ['m/s'], ripple: ['%'], rate: ['per second'], count: ['teeth', 'links'] };
     for (const [p, fields] of Object.entries(WANT)) for (const [f, [, kind]] of Object.entries(fields)) expect(unit[kind], `${p} ${f}`).toContain((byId(p).fields.find((x) => x.id === f) as NumberField).unit);
+  });
+  it('the shared pages print each answer rounded as the working does', () => {
+    for (const p of all) for (const f of p.fields) if (f.kind === 'number') expect(f.expected.toFixed(f.decimals), `${p.id} ${f.id}`).toBe(fig(f.expected, f.decimals));
   });
   it('the choices', () => {
     const chosen = (p: string, f: string) => { const x = byId(p).fields.find((y) => y.id === f)!; return x.kind === 'choice' ? x.options[x.answer] : undefined; };
@@ -240,6 +246,27 @@ describe('every printed number is a number of the reference', () => {
   });
 });
 
+// The check above would pass a number of the right case but the wrong quantity, so the main sentences are pinned to their own values.
+describe('the Concepts quote the reference’s own quantity', () => {
+  const fx = (x: number, d: number) => x.toFixed(d), text = (i: number) => strings(lesson.concepts[i]).join(' ');
+  it('the preset, the ripples and the chain', () => {
+    const vmax = fx(out('F1', 'chainSpeedMaxMPerS'), 3), vmin = fx(out('F1', 'chainSpeedMinMPerS'), 3), pc = (id: string, at = 0) => fx(100 * out(id, 'rippleShare', at), 2);
+    expect(text(0)).toContain(`d = ${fx(diameterMm('F1', 0), 1)} mm`);
+    expect(text(1)).toContain(`The diameters here are ${fx(diameterMm('F1', 0), 1)} mm and ${fx(diameterMm('F1', 1), 1)} mm. Their ratio, ${fx(out('F1', 'pitchDiameterRatio'), 3)}, is close to the ratio of the teeth, ${fx(out('F1', 'toothRatio'), 3)}`);
+    expect(text(1)).toContain(`the driven sprocket makes ${fx(out('F1', 'drivenSpeedRadS') / RPM, 1)} rev/min, the same way round. This is the average speed.`);
+    expect(text(2)).toContain(`all of its speed goes along the chain: ${vmax} m/s`);
+    expect(text(2)).toContain(`and only ${vmin} m/s goes along the chain`);
+    expect(text(2)).toContain(`rises and falls ${fx(1000 * out('F1', 'strandRiseM'), 2)} mm`);
+    expect(text(3)).toContain(`9 teeth give a ripple of ${pc('F3', 0)} %, 17 teeth ${pc('F1')} % and 25 teeth ${pc('F3', 1)} %`);
+    expect(text(4)).toContain(`= ${fx(out('F1', 'chainSpeedMeanMPerS'), 3)} m/s. This is a little less than the greatest speed, ${vmax} m/s`);
+    expect(text(4)).toContain(`give ${out('F1', 'rippleRateHz').toFixed(0)} ripples a second`);
+    expect(text(5)).toContain(`needs ${fx(out('F6', 'pitchesShortFormula'), 2)} pitches. So use ${out('F6', 'linksChosen')} links and set the shafts ${fx(1000 * out('F6', 'centreDistanceForLinksM'), 1)} mm apart`);
+    expect(text(5)).toContain(`which gives ${fx(out('F6', 'touchingPitches'), 2)} pitches`);
+    const [links, apart] = written['lesson nearest even links']!.value as number[];
+    expect(text(5)).toContain(`would give ${links} links, with the shafts ${fx(apart!, 1)} mm apart`);
+  });
+});
+
 // ---- The arithmetic printed in the working is right for the figures it prints.
 function printedSums(line: string): { sum: string; got: number; want: number; places: number }[] {
   // sines, cosines, roots and squares are turned into single calls before the sums are read
@@ -284,7 +311,9 @@ describe('questions and feedback', () => {
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
     expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) expect(FIGURES).toHaveProperty(p.figure!);
-    for (const p of all) if (p.figure) { expect(FIGURES).toHaveProperty(p.figure); expect(FIGURE_CASES).toHaveProperty(p.figure); }
+    // a key `hints-…` holds the hints of a question that has no drawing; every other key is a drawing with a caption and a case
+    for (const p of all) if (p.figure && !p.figure.startsWith('hints-')) { expect(FIGURES).toHaveProperty(p.figure); expect(FIGURE_CASES).toHaveProperty(p.figure); }
+    for (const p of items) expect(p.figure, p.id).toBe(p.id === 'F08-P101' ? 'p101Drive' : `hints-${p.id}`);
     for (const p of [...practice, ...items]) for (const hint of HINTS[p.id]!) expect(p.hint).toContain(hint);
     expect(Object.keys(HINTS).sort()).toEqual([...practice, ...items].map((p) => p.id).sort());
     for (const p of [...practice, ...items]) expect(Object.keys(p.advice!).sort()).toEqual(p.fields.map((f) => f.id).sort());

@@ -30,7 +30,8 @@ const swept = defineStructuredSweptRun<Params, RunData, QueryData>({
   upstream: metadata.modelDependencies,
   conventionId: CONVENTION_ID,
   parameters: PARAMETERS,
-  solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },
+  // No setting: the model's solver configuration is the empty record, so the model accepts this run's snapshot as it is.
+  solver: {},
   coordinate: SPROCKET_ANGLE,
   read: (raw) => validate(raw),
   solve: (p) => solve(snapshotOf(p)),

@@ -155,7 +155,10 @@ export const FIGURE_CASES: Readonly<Record<string, { readonly input: Params; rea
   p101Drive: { input: driveCase(c101), teeth: 'shown', distance: 'none' },
 };
 
-/** Hints in order of help. A practice problem shows them on request; a question keeps them behind its hint control. */
+/**
+ * Hints in order of help. The shared pages show a practice problem's hints from its `hint`, but give a question no hint control: each
+ * question therefore has a figure key, `hints-` and its ID (the drawing's key where it has a drawing), where the screens put them.
+ */
 export const HINTS: Readonly<Record<string, readonly string[]>> = {
   'F08-P003': [`${PITCH_FORMULA} ${COUNT_TEETH}`, 'Round the pitches up to an even whole number, then solve for the distance. For the last part, find the pitches needed when C = R₁ + R₂.'],
   'F08-P004': ['Both drives have the same ratio, so they give the same driven speed.', 'The ripple depends on the driver’s teeth only.'],
@@ -338,7 +341,7 @@ export const practice: readonly GearProblem[] = [
     advice: {
       teeth: wrong('z must be greater than 180° divided by the angle whose cosine is 1 − limit.', [least6.teeth - 1, `The number of teeth must be greater than ${n(least6.bound, 2)}. Round up.`]),
       dA: wrong(PITCH_FORMULA, [arc(c6.a.pitchMm, c6.a.z1), NOT_AN_ARC]),
-      dB: wrong(PITCH_FORMULA),
+      dB: wrong(PITCH_FORMULA, [arc(c6.b.pitchMm, c6.b.z1), NOT_AN_ARC]),
       rippleA: wrong('The ripple is 1 − cos(180°/z).'),
       rippleB: wrong('The ripple is 1 − cos(180°/z).'),
       smooth: ['', bare6, `Size does not set the ripple. ${RIPPLE_SLIP}`],
@@ -349,7 +352,7 @@ export const practice: readonly GearProblem[] = [
 // ---- Assessment -------------------------------------------------------------------------------------------------------------------
 
 const question = (id: string, lo: string, prompt: string, fields: GearProblem['fields'], explanation: string, advice: Readonly<Record<string, Advice>>, figure?: string): GearProblem => ({
-  id, kind: 'item', lo, prompt, fields, explanation, advice, slip: HINTS[id]![0]!, hint: hintOf(id), ...(figure ? { figure } : {}),
+  id, kind: 'item', lo, prompt, fields, explanation, advice, slip: HINTS[id]![0]!, hint: hintOf(id), figure: figure ?? `hints-${id}`,
 });
 const usedPitch = c107.pitchMm * (s107.d.rippleShare);
 

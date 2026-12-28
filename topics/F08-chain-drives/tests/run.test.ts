@@ -42,11 +42,17 @@ describe('F08 runs', () => {
     const run = await adapter.run(PRESET);
     for (const chi of [-0.001, 2 * Math.PI + 0.001, Number.NaN]) expect(adapter.model.query(run, chi)).toMatchObject({ status: 'invalid-input', diagnostics: [{ code: 'outside-coordinate-range' }] });
   });
+  it('the model itself takes the snapshot of a run and gives the same answer', async () => {
+    for (const p of [PRESET, CENTRES, SHORT]) {
+      const run = await adapter.run(p);
+      expect(solve(run.input)).toEqual(run.result);
+    }
+  });
   it('the identity is the SHA-256 of the canonical snapshot, whatever the key order', async () => {
     const a = await adapter.run(CENTRES), b = await adapter.run(Object.fromEntries(Object.entries(CENTRES).reverse()) as unknown as Params);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f08-chain-drive', modelVersion: metadata.modelApiVersion, conventionId: 'F-xy-ccw-v1', parametersSI: CENTRES, solverConfig: { method: 'closed form' } });
+    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f08-chain-drive', modelVersion: metadata.modelApiVersion, conventionId: 'F-xy-ccw-v1', parametersSI: CENTRES, solverConfig: {} });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with the inputs', async () => {
@@ -66,7 +72,7 @@ describe('F08 runs', () => {
   });
   it('refuses the snapshot of another model or another solver setting', () => {
     const input = adapter.snapshot(PRESET);
-    for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'F07' }, { ...input, conventionId: 'other' }, { ...input, solverConfig: {} }])
+    for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'F07' }, { ...input, conventionId: 'other' }, { ...input, solverConfig: { method: 'closed form' } }])
       expect(adapter.model.solve(other as Snapshot<Params>).status).toBe('unsupported');
     expect(adapter.model.solve(input).status).toBe('valid');
   });

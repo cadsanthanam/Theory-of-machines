@@ -4,7 +4,7 @@
 // height above the lowest point on the magnified gauge and the angle of one tooth. No React and no SVG. Wording is draft.
 // The straight parts of the chain between the two sprockets are not placed: that needs the belt geometry link, which is not approved.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
-import { PRESET, query, snapshotOf, solve } from './model';
+import { MODEL_TEETH_MIN, PRESET, query, snapshotOf, solve, TOUCHING_BAND, WHOLE_STEP_BAND } from './model';
 import type { Params, Point, QueryData, RunData } from './model';
 
 export type { Point };
@@ -190,6 +190,16 @@ export function polygonMore(p: Params = driveCase()): readonly Row[] {
     ...(tooth === undefined ? [] : [['One tooth at the real speed', `${fig(tooth, 4)} s`], ['One tooth on this screen', `${fig(tooth * EXPERIMENT.slowdown, 2)} s`]] as Row[]),
   ];
 }
+/** The table of the third activity, one row for each distance the rig offers. */
+export function centresTable() {
+  return EXPERIMENT.centreChoicesMm.map((wanted) => {
+    const d = dataOf(centresCase(wanted));
+    return {
+      wanted: `${wanted} mm`, pitches: pitchesText(numberOf(d.pitchesShortFormula)), links: String(numberOf(d.linksChosen)),
+      apart: `${lengthNumber(numberOf(d.centreDistanceForLinksM))} mm`,
+    };
+  });
+}
 export function countMore(): readonly Row[] {
   const d = dataOf(driveCase());
   return [
@@ -213,11 +223,45 @@ export function speedTrace(p: Params): readonly TracePoint[] {
   const span = EXPERIMENT.plotTeeth * toothRad(p.driverTeeth);
   return Array.from({ length: n + 1 }, (_, i) => tracePoint(p, greatest, (span * i) / n));
 }
-/** The export grid: equal intervals over one tooth, both ends included (topic SSOT 2.8). The cursor row is added by the page. */
-export function exportRows(p: Params): readonly TracePoint[] {
-  const greatest = dataOf(p).chainSpeedMaxMPerS, n = EXPERIMENT.exportIntervals;
-  return Array.from({ length: n + 1 }, (_, i) => tracePoint(p, greatest, (toothRad(p.driverTeeth) * i) / n));
+// ---- Export (topic SSOT 4.1): the two CSV tables in SI at full precision, for the shared `csv`. A quantity without a value is an empty cell. --
+
+export type Cell = string | number;
+export const RUN_COLUMNS = ['row', 'run_id', 'pitch_m', 'driver_teeth', 'driven_teeth', 'driver_speed_rad_s', 'length_mode', 'centre_distance_m', 'links', 'ripple_target_share',
+  'pitch_radius_driver_m', 'pitch_radius_driven_m', 'speed_ratio', 'driven_speed_rad_s', 'chain_speed_max_m_s', 'chain_speed_min_m_s', 'chain_speed_mean_m_s', 'ripple_share',
+  'strand_rise_m', 'ripple_rate_hz', 'least_driver_teeth', 'pitches_short_formula', 'links_chosen', 'chain_length_m', 'centre_distance_for_links_m', 'status', 'reason'] as const;
+export const QUERY_COLUMNS = ['row', 'chi_rad', 'psi_rad', 'teeth_turned', 'strand_displacement_m', 'chain_speed_m_s', 'carrying_pin_height_m', 'status', 'reason'] as const;
+const value = (x: unknown): Cell => (typeof x === 'number' ? x : '');
+
+/** One committed run, in the order of RUN_COLUMNS. */
+export function runRow(row: number, runId: string, p: Params): Cell[] {
+  const r = solve(snapshotOf(p)), d: Partial<RunData> = r.data ?? {};
+  return [row, runId, p.pitchM, p.driverTeeth, p.drivenTeeth, p.driverSpeedRadS, p.lengthMode,
+    p.lengthMode === 'given-centres' ? p.centreDistanceM : '', p.lengthMode === 'given-links' ? p.links : '', value(p.rippleTargetShare),
+    value(d.pitchRadiusM?.[0]), value(d.pitchRadiusM?.[1]), value(d.speedRatio), value(d.drivenSpeedRadS), value(d.chainSpeedMaxMPerS), value(d.chainSpeedMinMPerS),
+    value(d.chainSpeedMeanMPerS), value(d.rippleShare), value(d.strandRiseM), value(d.rippleRateHz), value(d.leastDriverTeeth), value(d.pitchesShortFormula),
+    value(d.linksChosen), value(d.chainLengthM), value(d.centreDistanceForLinksM), r.status, r.status === 'valid' ? '' : r.diagnostics.map((x) => x.message).join(' ')];
 }
+/**
+ * The rows of QUERY_COLUMNS: equal intervals over one tooth, both ends included (topic SSOT 2.8), then the row at the cursor.
+ * A run that answers no query has its status and reason in place of the numbers.
+ */
+export function exportRows(p: Params, cursorRad: number): Cell[][] {
+  const run = { runId: '', input: snapshotOf(p), result: solve(snapshotOf(p)) }, n = EXPERIMENT.exportIntervals;
+  const at = (row: Cell, chiRad: number): Cell[] => {
+    const r = query(run, chiRad), q: Partial<QueryData> = r.data ?? {};
+    return [row, chiRad, value(q.psiRad), value(q.teethTurned), value(q.strandDisplacementM), value(q.chainSpeedMPerS), value(q.carryingPinHeightM),
+      r.status, r.diagnostics.map((x) => x.message).join(' ')];
+  };
+  return [...Array.from({ length: n + 1 }, (_, i) => at(i, (toothRad(p.driverTeeth) * i) / n)), at('cursor', cursorRad)];
+}
+/** The sampling entry of the JSON record. */
+export const samplingOf = (p: Params) => ({ coordinate: 'chi', unit: 'rad', start: 0, end: toothRad(p.driverTeeth), intervals: EXPERIMENT.exportIntervals, endpointsIncluded: true });
+/** The assumptions of the JSON record. */
+export const EXPORT_ASSUMPTIONS: readonly string[] = [
+  'rigid links and sprockets', 'pins on the polygon corners', 'strand parallel to the line of centres', 'driver at a steady speed',
+  'no slack, stretch, wear or backlash', 'two sprockets, the chain round both on the outside', 'driven ripple not modelled', 'length by the short formula',
+  `model’s lowest tooth count ${MODEL_TEETH_MIN}`, `rounding band ${WHOLE_STEP_BAND}`, `touching band ${TOUCHING_BAND}`,
+];
 
 // ---- Drawings, as data: millimetres, x to the right, y up ----------------------------------------------------------------------------
 
@@ -251,13 +295,16 @@ export function sprocketLayout(p: Params, chiRad: number) {
 
 /**
  * The two sprockets, the driver at the origin and the driven one to its right, each with its pins and the pins the chain lies on. With
- * no centre distance chosen the driven sprocket is placed for the middle choice and no distance is written. The straight parts of the
- * chain are not placed.
+ * no centre distance chosen (or none that can be had) the driven sprocket is placed for the middle choice and no distance is written.
+ * The straight parts of the chain are not placed; the pins the chain lies on are drawn as the half of each sprocket away from the
+ * other one, which is a sketch and not a length of wrap.
  */
 export function driveLayout(p: Params) {
   const d = dataOf(p), still = poseOf(p, 0), sense = senseOf(p);
   const given = p.lengthMode !== 'none' && typeof d.centreDistanceForLinksM === 'number';
-  const apart = mm(numberOf(given ? d.centreDistanceForLinksM : dataOf({ ...p, lengthMode: 'given-centres', centreDistanceM: EXPERIMENT.centreChoicesMm[1] / 1000 }).centreDistanceForLinksM));
+  const { pitchM, driverTeeth, drivenTeeth, driverSpeedRadS } = p;
+  const middle: Params = { pitchM, driverTeeth, drivenTeeth, driverSpeedRadS, lengthMode: 'given-centres', centreDistanceM: EXPERIMENT.centreChoicesMm[1] / 1000 };
+  const apart = mm(numberOf(given ? d.centreDistanceForLinksM : dataOf(middle).centreDistanceForLinksM));
   const driver = still.pinPositionsM.slice(0, p.driverTeeth).map(toMm);
   const driven = d.drivenPinOffsetsM.map(toMm).map(([x, y]): Point => [x + apart, y]);
   return {
