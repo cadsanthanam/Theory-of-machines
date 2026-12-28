@@ -10,7 +10,7 @@ const field = (label: string, unitSI: string) => ({ label, unitSI });
 export const shaftRun = defineStructuredSweptRun<D04Params, D04Run, D04Query>({
   topicId: metadata.id, modelId: MODEL_ID, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, conventionId: CONVENTION_ID,
   parameters: { cycleSpanRad: field('crank angle of one cycle', 'rad'), single: field('torque curve of one cylinder', ''), cylinders: field('number of cylinders', '1'), firing: field('how the cylinders fire', '') },
-  solver: { method: { label: 'method', unitSI: '', value: 'closed form and exact integration' } },
+  solver: { plotStepDeg: { label: 'step of the plotted curve', unitSI: 'degree', value: 1 } },
   // The model's own input rules. A request it cannot support is left for the run itself to report.
   read: (raw) => {
     const checked = d04Run(raw as D04Params);
