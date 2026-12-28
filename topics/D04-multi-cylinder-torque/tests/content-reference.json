@@ -63,6 +63,10 @@
       60.0,
       12.5
     ],
+    "surviving_energy_range_J": [
+      -4.427040687494786,
+      124.4270406874948
+    ],
     "surviving_energy_at_crossing": 64.42704068819155
   }
 }

@@ -295,3 +295,32 @@ describe('input rules not covered by a fixture', () => {
     expect(model.d04Query(r, Number.NaN).status).toBe('invalid-input');
   });
 });
+
+describe('the figures that follow from a run', () => {
+  const PI4 = 4 * Math.PI, works = [-30, -220, 1050, -50];
+  const curve = (model.d04FourStrokeCylinder(works) as { data: { curve: TorqueCurve } }).data.curve;
+  const of = (...delaysRad: number[]) => run({ cycleSpanRad: PI4, single: curve, cylinders: delaysRad.length, firing: { kind: 'delays', delaysRad } });
+  it('gives the work in each half turn: the strokes that fall in it', () => {
+    // A half turn holds, from each cylinder, the stroke its delay brings there.
+    for (const halves of [[0], [0, 1], [0, 1, 2], [0, 2]]) {
+      const want = [0, 1, 2, 3].map((k) => halves.reduce((a, d) => a + works[(k - d + 4) % 4]!, 0));
+      model.d04HalfTurnWorksJ(of(...halves.map((h) => h * Math.PI))).forEach((got, k) => expect(got).toBeCloseTo(want[k]!, 6));
+    }
+  });
+  it('compares the swing of one arrangement with another', () => {
+    const close_ = of(0, Math.PI), one = of(0), c = model.d04SwingComparison(close_, one);
+    const swing = (r: D04Run) => r.energy.fluctuationOfEnergyJ.valueSI!;
+    expect(c.extraJ).toBeCloseTo(swing(close_) - swing(one), 9);
+    expect(c.times.valueSI).toBeCloseTo(swing(close_) / swing(one), 12);
+  });
+  it('gives the sum of evenly spaced waves as the model adds the copies', () => {
+    const single = { kind: 'harmonic' as const, cycleSpanRad: 2 * Math.PI, meanTorqueNm: 400, harmonics: [[1, 0, 250], [2, -90, 0], [3, 0, 60], [6, 25, 0]].map(([order, cosNm, sinNm]) => ({ order: order!, cosNm: cosNm!, sinNm: sinNm! })) };
+    for (const n of [2, 3]) {
+      const sum = run({ cycleSpanRad: 2 * Math.PI, single, cylinders: n, firing: { kind: 'even' } }), formula = model.d04EvenSumOfWaves(single, n);
+      for (const angle of [0.1, 1, 2.5, 4, 6]) {
+        const want = formula.harmonics.reduce((a, h) => a + h.cosNm * Math.cos(h.order * angle) + h.sinNm * Math.sin(h.order * angle), formula.meanTorqueNm);
+        expect((model.d04Query(sum, angle) as { data: model.D04Query }).data.torqueNm.valueSI).toBeCloseTo(want, 6);
+      }
+    }
+  });
+});

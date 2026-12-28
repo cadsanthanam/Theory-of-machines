@@ -7,7 +7,7 @@ import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
 import type { D04Run } from './model';
 import { SwingBars, TorquePlot, ValuesTable, rangeFor } from './Plots';
-import { CYCLE_2, curve, delayed, delaysDeg, ordered, params, runOf, whole } from './view';
+import { CYCLE_2, curve, delayed, delaysDeg, evenSumText, ordered, params, runOf, wavesText, whole } from './view';
 
 const words = (k: string) => FIGURES[k]!.text;
 function Fig({ k, children }: { k: string; children: ReactNode }) {
@@ -28,9 +28,9 @@ const OrderFigure = () => <Fig k="order">
 const TimingFigure = () => <Fig k="timing"><TorquePlot run={close} summary={words('timing')} height={240} /></Fig>;
 const BarsFigure = () => <Fig k="bars"><SwingBars runs={numbers.groups} /></Fig>;
 const WavesFigure = () => <Fig k="waves">
-  <p className="d04-note">One cylinder: 400 + 250 sin θ − 90 cos 2θ + 60 sin 3θ + 25 cos 6θ N·m.</p>
+  <p className="d04-note">One cylinder: {wavesText(WAVES_THREE)} N·m.</p>
   <TorquePlot run={oneWave} y={waveRange} shade={false} summary="One cylinder: a curve with waves that repeat once, twice, three and six times a cycle." height={220} />
-  <p className="d04-note">Three cylinders 120° apart: 1200 + 180 sin 3θ + 75 cos 6θ N·m.</p>
+  <p className="d04-note">Three cylinders 120° apart: {evenSumText(WAVES_THREE, 3)} N·m.</p>
   <TorquePlot run={threeWaves} y={waveRange} shade={false} summary={words('waves')} height={220} />
 </Fig>;
 
@@ -42,12 +42,12 @@ function Read({ name, run }: { name: string; run: D04Run }) {
   </details>;
 }
 const READS: Readonly<Record<string, readonly (readonly [string, D04Run])[]>> = {
-  'D04-W3': [['one cylinder', numbers.w3one], ['three cylinders', numbers.w3]],
-  'D04-P3': [['one cylinder of the practice problem', numbers.p3one]],
-  'D04-W4': numbers.groups.map((r) => [`${r.params.cylinders} cylinder${r.params.cylinders === 1 ? '' : 's'}`, r] as const),
-  'D04-W5': [['one rig', numbers.rig], ['two rigs', numbers.rigs]],
-  'D04-T5': [['three cylinders', numbers.itemThree]],
-  'D04-T8': [['four cylinders 90° apart', numbers.itemNinety], ['four cylinders 180° apart', numbers.itemSpread]],
+  'D04-P005': [['one cylinder', numbers.w3one], ['three cylinders', numbers.w3]],
+  'D04-P006': [['one cylinder of the practice problem', numbers.p3one]],
+  'D04-P007': numbers.groups.map((r) => [`${r.params.cylinders} cylinder${r.params.cylinders === 1 ? '' : 's'}`, r] as const),
+  'D04-P008': [['one rig', numbers.rig], ['two rigs', numbers.rigs]],
+  'D04-P105': [['three cylinders', numbers.itemThree]],
+  'D04-P108': [['four cylinders 90° apart', numbers.itemNinety], ['four cylinders 180° apart', numbers.itemSpread]],
 };
 
 const placed = [...solved, ...items].filter((p) => p.figure);
