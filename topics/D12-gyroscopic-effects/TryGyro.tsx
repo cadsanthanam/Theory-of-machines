@@ -86,6 +86,8 @@ export function TryGyro() {
   // Activities 2 and 3: the case on the stage, what has been tried, and whether this activity has been acted on.
   const [shipCase, setCase] = useState<Case>(STRAIGHT), [chosen, setChosen] = useState<readonly Manoeuvre[]>([]), [tried, setTried] = useState<Tried>([]), [third, setThird] = useState<Tried>([]), [acted, setActed] = useState(false);
   const clock = useRef(0);
+  // What answers an open guess waits for a guess or for the action: a second spin let go (activity 1), a case changed (activity 3).
+  const revealed = guess !== null || (step === 1 ? spins.length > 1 : acted);
 
   const t = time ?? 0, out = time !== null, ended = out && t >= MAX_TIME_S - 1e-9;
   const steady = wheelRunOf(wheel.rpm, wheel.sense), period = steady.turnPeriodS, psi = wheelAt(wheel.rpm, t, wheel.sense).azimuthRad;
@@ -165,7 +167,7 @@ export function TryGyro() {
       </div>}
     {step !== 1 && acted ? <><p className="vel-note">The arrows as numbers, x forward, y to port, z up:</p>{table}</> : null}
     <p className="vel-observation" role="status" data-testid="d12-says">{says}</p>
-    {step === 3 && eitherSeen(tried) ? <p className="vel-observation" data-testid="d12-either">{EITHER_REVERSES}</p> : null}
+    {step === 3 && revealed && eitherSeen(tried) ? <p className="vel-observation" data-testid="d12-either">{EITHER_REVERSES}</p> : null}
     {step === 1 && !out ? <p className="vel-note" data-testid="d12-held">{NOT_RELEASED}</p> : null}
     {step === 1 && ended ? <p className="vel-note" role="status" data-testid="d12-end">{endSentence(wheel.rpm)}</p> : null}
 
@@ -187,7 +189,7 @@ export function TryGyro() {
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {more && step === 1 ? <>
-        <p data-testid="d12-formula">{formulaNumbers(wheel.rpm)}</p>
+        {revealed ? <p data-testid="d12-formula">{formulaNumbers(wheel.rpm)}</p> : <p data-testid="d12-wait">The formula appears here after you make a guess or let the wheel go at a second spin.</p>}
         <p>The weight couple points level, at right angles to the axle. It turns H, so the axle swings round instead of dropping.</p>
         <Check checked={wheel.sense === -1} onChange={(v) => pickWheel({ ...wheel, sense: v ? -1 : 1 })} testId="d12-other-way">Spin it the other way</Check>
         <p className="vel-note">The three arrows now:</p>
@@ -220,7 +222,8 @@ export function TryGyro() {
         {!acted ? <><p className="vel-note">The arrows as numbers:</p>{table}</> : null}
       </> : null}
       {more && step === 3 ? <>
-        <p data-testid="d12-rule">The couple on the rotor is M = Ω × H. Reversing the spin reverses H; turning the other way reverses Ω. Either one reverses M; both together leave it as it was.</p>
+        {revealed ? <p data-testid="d12-rule">The couple on the rotor is M = Ω × H. Reversing the spin reverses H; turning the other way reverses Ω. Either one reverses M; both together leave it as it was.</p>
+          : <p data-testid="d12-wait">The rule appears here after you make a guess or change a case.</p>}
         <Check checked={shipCase.manoeuvre === 'starboard'} onChange={(v) => pickCase({ ...shipCase, manoeuvre: v ? 'starboard' : 'port' })} testId="d12-other-turn">Turn to starboard instead</Check>
         {!acted ? <><p className="vel-note">The arrows as numbers:</p>{table}</> : null}
         <p className="vel-note">The four cases, filled in as you try them:</p>
