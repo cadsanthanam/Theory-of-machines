@@ -278,7 +278,7 @@ export function revealed(id: ActivityId, guessed: boolean, tried: readonly Case[
 export const WAITING_LINES: Readonly<Record<ActivityId, string>> = {
   A001: 'The lead and the length of the slope appear after your guess, or once you have unwrapped the thread with three starts.',
   A002: 'The torques, the push on the handle and the work over a turn appear after your guess, or once you have both raised and lowered the load.',
-  A003: 'The torques, the graph of efficiency and the table of states appear after your guess, or once you have let go with three starts.',
+  A003: 'The torques, the graph of efficiency with its points and the table of states appear after your guess, or once you have let go with three starts.',
 };
 
 /** The "What you found" sentence for the cases tried, or an empty string while there is nothing to say yet. */

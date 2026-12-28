@@ -214,7 +214,7 @@ export function TryScrew() {
         </> : null}
         {moreLines(id, { starts, collar }).map((line) => <p key={line} data-testid="f02-more-line">Thread efficiency at some lead angles: {line}</p>)}
         {show ? <PlotTable caption={collar ? 'One, two and three starts, with the collar' : 'One, two and three starts'} columns={STARTS_HEADERS} rows={startsRows(collar)} testId="f02-starts-table" /> : null}
-        <PlotTable caption={`Points of the graph, friction angle ${angle(dataOf({ starts }).frictionAngleRad)}`} columns={CURVE_HEADERS} rows={curveRows()} testId="f02-curve-table" />
+        {show ? <PlotTable caption={`Points of the graph, friction angle ${angle(dataOf({ starts }).frictionAngleRad)}`} columns={CURVE_HEADERS} rows={curveRows()} testId="f02-curve-table" /> : null}
       </> : null}
       <p>{rigLines(collar).join('. ')}.</p>
       {id !== 'A001' ? <p className="vel-note">The arrows of the ramp share one force scale; the bar stands for {SCALE_BAR.label}.</p> : null}

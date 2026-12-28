@@ -198,7 +198,7 @@ describe('the guesses', () => {
   const activities = [
     { n: 1, pick: 'The same', held: [/lead \d+ mm/, /sloping side/], act: () => { starts(3); action(); } },
     { n: 2, pick: 'More', held: [/Torque to lower/, /Raising: 151\.4 J/, /The push on the/], act: () => { turn(360); fireEvent.click(screen.getByTestId('f02-reset')); turn(-360); } },
-    { n: 3, pick: 'On the edge', held: [/Torque to lower/, /Efficiency against lead angle/, /Runs down/, /holds its load \(up to/], act: () => { starts(3); action(); } },
+    { n: 3, pick: 'On the edge', held: [/Torque to lower/, /Efficiency against lead angle/, /Points of the graph/, /Runs down/, /holds its load \(up to/], act: () => { starts(3); action(); } },
   ];
   const enter = (n: number) => { open(); if (n > 1) activity(n); more(); };
   const absent = (held: readonly RegExp[]) => { for (const x of held) expect(panel()).not.toMatch(x); expect(screen.getByTestId('f02-waiting').textContent).toContain('after your guess'); };
