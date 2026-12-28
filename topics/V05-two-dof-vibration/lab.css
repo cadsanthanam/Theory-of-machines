@@ -7,3 +7,5 @@
 .v05-step{display:flex;align-items:center;gap:8px}.v05-step button{flex:none;min-width:44px}.v05-step input{flex:1;min-width:0;min-height:44px}
 .v05-check{width:fit-content;max-width:100%;margin:4px 0;align-self:start;justify-self:start}
 .v05-sides{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:14px;color:var(--muted)}
+/* The lesson's drawings have no stage class, and an SVG label is black unless told otherwise: it must follow the theme. */
+.v05-figure svg text{fill:var(--text)}

@@ -20,7 +20,7 @@ export function RigPicture({ label, ...rig }: Omit<RigProps, 'u'> & { label: str
   return <Scaled w={RIG_W} h={RIG_H} label={label}>{(u) => <Rig {...rig} u={u} />}</Scaled>;
 }
 function Fig({ caption, children }: { caption: ReactNode; children: ReactNode }) {
-  return <figure className="gear-figure">{children}<figcaption>{caption}</figcaption></figure>;
+  return <figure className="gear-figure v05-figure">{children}<figcaption>{caption}</figcaption></figure>;
 }
 
 // ── A machine on its mounts with a small mass on top ─────────────────────────────────────────────────────────────────

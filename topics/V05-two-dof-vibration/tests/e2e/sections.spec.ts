@@ -75,3 +75,11 @@ test('V05 Assessment: eight questions, feedback names the slip, and answers surv
   await page.getByRole('link', { name: 'Assessment', exact: true }).click();
   await expect(page.getByTestId('gear-count')).toHaveText('1 of 8 right so far');
 });
+
+test('V05 in the dark theme: the labels of the drawings are in the text colour', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page, 'solve');
+  const text = await page.evaluate(() => getComputedStyle(document.body).color);
+  expect(await page.locator('.gear-figure svg[role=img]:not(.plot-svg) text').evaluateAll((all) => [...new Set(all.map((t) => getComputedStyle(t).fill))])).toEqual([text]);
+});
