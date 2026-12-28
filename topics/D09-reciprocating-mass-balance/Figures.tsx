@@ -35,7 +35,7 @@ const reachOf = (params: Params) => ({ along: solved(params).exactLargestForce.v
 // ---- The overview and the concepts --------------------------------------------------------------------------------------------------
 
 function Shaking() {
-  return <Fig k="shaking">
+  return <Fig k="shaking" note="On the right, z is in mm from the middle of the engine.">
     <div className="d09-two">
       <SidePicture data={sideView(PRESET, 0)} reach={reachOf(PRESET)} shake label="A one-cylinder engine on a test stand, with a two-headed arrow: shake along the cylinder." />
       <TopPicture data={topView(engineCase(4), 0)} label="Four cylinders in a row seen from above; the cranks are at 0, 180, 180 and 0 degrees." />
@@ -182,7 +182,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   rocking: <Rocking />,
   p001SideView: <><FirstWorked />{inLab('P001')}</>,
   p002Curves: <SecondWorked />,
-  p003Diagrams: <Fig k="p003Diagrams">
+  p003Diagrams: <Fig k="p003Diagrams" note="In the top view, z is in mm from the middle of the engine.">
     <TopPicture className="d09-row" data={topView(paramsOf(c3), 0)} label={`Seen from above: cylinders 1 and 2, ${c3.pitchMm} mm apart, cranks at ${fig(c3.cranks[0], 0)} and ${fig(c3.cranks[1], 0)} degrees.`} />
     <Pair params={paramsOf(c3)} />
   </Fig>,

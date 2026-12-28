@@ -59,10 +59,10 @@ describe('activity 1, two waves', () => {
   it('keeps the parts of the force, the gap and the table under More', () => {
     open('experiment');
     openMore();
-    expect(text('d09-harmonics')).toContain('once a turn 320 N, twice a turn 93.4 N');
-    expect(within(screen.getByTestId('d09-table')).getAllByRole('row')).toHaveLength(8);
     fireEvent.change(within(screen.getByTestId('d09-exact-angle')).getByRole('textbox'), { target: { value: '90' } });
     expect(text('d09-angle-text')).toBe('90°');
+    expect(text('d09-harmonics')).toContain('once a turn 320 N, twice a turn 93.4 N');
+    expect(within(screen.getByTestId('d09-table')).getAllByRole('row')).toHaveLength(8);
     click('d09-step-10');
     expect(text('d09-angle-text')).toBe('80°');
     expect(text('d09-values')).toContain('40 mm');
@@ -191,5 +191,73 @@ describe('the written sections', () => {
     expect(screen.getAllByTestId('d09-hint')).toHaveLength(6);
     expect(screen.queryByTestId('gear-solution-button')).toBeNull();
     expect(document.querySelector('[data-testid^=d09-open]')).toBeNull();
+  });
+});
+
+describe('what answers a guess', () => {
+  const guess = (option: string) => fireEvent.click(screen.getByRole('radio', { name: option }));
+  it('the guess stands above the stage', () => {
+    open('experiment');
+    const first = screen.getByRole('radio', { name: 'tiny' }), stage = screen.getByTestId('d09-side');
+    expect(first.compareDocumentPosition(stage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('activity 1 keeps the sizes of the two parts back until a guess or a run', () => {
+    open('experiment');
+    openMore();
+    expect(screen.queryByTestId('d09-more-waves')).toBeNull();
+    expect(screen.queryByTestId('d09-harmonics')).toBeNull();
+    expect(text('d09-more-wait')).toContain('once you have made your guess or');
+    guess('tiny');
+    expect(text('d09-harmonics')).toContain('twice a turn 93.4 N');
+    click('d09-reset');
+    openMore();
+    expect(screen.queryByTestId('d09-harmonics')).toBeNull();
+    turnTo(30);
+    expect(text('d09-harmonics')).toContain('twice a turn 93.4 N');
+  });
+  it('activity 2 keeps the table of all four shares back until a guess or a counterweight', () => {
+    open('experiment');
+    activity('2. Add a counterweight');
+    openMore();
+    expect(screen.queryByTestId('d09-residual')).toBeNull();
+    expect(screen.queryByTestId('d09-half')).toBeNull();
+    // what the stage shows may be read: no counterweight
+    expect(screen.getByTestId('d09-table')).toBeTruthy();
+    guess('removes the shake');
+    expect(screen.getByTestId('d09-residual')).toBeTruthy();
+    expect(screen.getByTestId('d09-half')).toBeTruthy();
+    click('d09-reset');
+    openMore();
+    expect(screen.queryByTestId('d09-residual')).toBeNull();
+    radio('1');
+    radio('0');
+    expect(screen.getByTestId('d09-residual')).toBeTruthy();
+  });
+});
+
+describe('small repairs on the screens', () => {
+  it('names a typed angle it cannot use, and says where the crank still is', () => {
+    open('experiment');
+    openMore();
+    const box = () => within(screen.getByTestId('d09-exact-angle')).getByRole('textbox');
+    fireEvent.change(box(), { target: { value: '45' } });
+    fireEvent.change(box(), { target: { value: '450' } });
+    expect(screen.getByTestId('d09-exact-angle').textContent).toContain('Type an angle from 0 to 360°. The crank is still at 45°.');
+    fireEvent.change(box(), { target: { value: '60' } });
+    expect(screen.getByTestId('d09-exact-angle').textContent).not.toContain('still at');
+  });
+  it('labels the middle cylinder without a sign', () => {
+    open('experiment');
+    activity('3. More cylinders');
+    radio('3 cylinders');
+    const z = [...screen.getByTestId('d09-top').querySelectorAll('[data-label=z]')].map((t) => t.textContent);
+    expect(z).toEqual(['z −100', 'z 0', 'z +100']);
+  });
+  it('names the card a lab case comes from', () => {
+    open('experiment', '?case=P001');
+    expect(text('d09-case')).toContain('Worked example 1');
+    cleanup();
+    open('experiment', '?case=P007');
+    expect(text('d09-case')).toContain('Practice 3');
   });
 });

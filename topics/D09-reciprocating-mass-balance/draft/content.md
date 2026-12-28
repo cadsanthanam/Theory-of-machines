@@ -1,9 +1,9 @@
 <!--
 Front matter (not learner text)
 topic: D09 Reciprocating mass balance
-content version: D09-content-0.2
-date: 24 December 2026
-SSOT revision: 0.4 (topics/D09-reciprocating-mass-balance/SSOT.md)
+content version: D09-content-0.3
+date: 28 December 2026
+SSOT revision: 0.7 (topics/D09-reciprocating-mass-balance/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -387,7 +387,7 @@ In every problem θ is measured counter-clockwise from the outer end of the stro
 
 Working values are shown to four or five figures but carried in full, so your last figure may differ by one.
 
-How answers are checked: a number is accepted if it differs from the correct value by no more than 0.5 % of that value plus a small fixed amount (the small amount lets values near zero pass). In Practice problem 1 the short form and the exact force are marked more closely, 0.1 % plus the small amount, so that the two are told apart. Type answers in the unit shown beside the box, with their sign where asked.
+How answers are checked: a number is accepted if it differs from the correct value by no more than 0.5 % of that value plus a small fixed amount (the small amount lets values near zero pass). In Practice 1 the short form and the exact force are marked more closely, 0.1 % plus the small amount, so that the two are told apart. Type answers in the unit shown beside the box, with their sign where asked.
 
 <!-- block: D09-P001 kind: worked -->
 ## Worked problem 1. One cylinder with a counterweight
@@ -405,7 +405,7 @@ Text alternative: "The crank points up and to the right, 30° counter-clockwise 
 **Steps.**
 
 1. n = 240 ÷ 60 = 4. ω = 600 × π ÷ 30 = 62.832 rad/s. P = 2.4 × 0.060 × 62.832² = 568.49 N. S = 568.49 ÷ 4 = 142.12 N.
-2. At 30°: primary 568.49 × cos 30° = 492.33 N; secondary 142.12 × cos 60° = 71.061 N. Short form 492.33 + 71.061 = 563.39 N, away from the shaft.
+2. At 30°: primary 568.49 × cos 30° = 492.33 N; secondary 142.122 × cos 60° = 71.061 N. Short form 492.33 + 71.061 = 563.39 N, away from the shaft.
 3. Exact force: n² cos 60° + sin⁴30° = 8.063; (n² − sin²30°)^1.5 = 62.51; their ratio is 0.129. So F = 568.49 × (cos 30° + 0.129) = 565.7 N. The short form is 0.40 % low here. At the two ends of the stroke the exact force is +710.6 N and −426.4 N.
 4. m_c r_c = ⅔ × 2.4 kg × 60 mm = 96 kg·mm. At 80 mm: m_c = 96 ÷ 80 = 1.20 kg.
 5. Once-a-turn force left at 30°: along (1 − ⅔) × 492.33 = 164.11 N; across −⅔ × 568.49 × sin 30° = −189.50 N, that is, downward. Together 250.7 N.
@@ -458,7 +458,7 @@ Text alternative: "Seen from above, cylinder 1 is 60 mm to one side of the middl
 
 **Steps.**
 
-1. ω = 125.66 rad/s. P = 1.5 × 0.050 × 125.66² = 1184.4 N. S = 1184.4 ÷ 4 = 296.1 N. The arms are z = −60 and +60 mm.
+1. ω = 125.664 rad/s. P = 1.5 × 0.050 × 125.664² = 1184.4 N. S = 1184.4 ÷ 4 = 296.1 N. The arms are z = −60 and +60 mm.
 2. Fill the table.
 
 | Cylinder | α | z (mm) | cos α | sin α | z cos α | z sin α |
@@ -526,7 +526,7 @@ Text alternative: "The once-a-turn arrows, at 0°, 120° and 240°, close into a
 
 - Forces about 1000 times too big: "Put r in metres."
 - Forces about 91 times too big: "Change rev/min to rad/s before you square the speed."
-- The same value for the short form and the exact force: "The exact force needs the full formula. Here it is 2.28 N more than the short form."
+- The same value for the short form and the exact force: "The exact force needs the full formula. The short form is not the same value."
 - Inner-end force positive: "At 180° the primary is negative and the secondary is positive, and the primary is the larger."
 
 For the author: fields and marking (SSOT 3.6). Primary 565.288 N, secondary 0 N, short form 565.288 N, exact 567.565 N, outer end 977.091 N, inner end −621.785 N; atol 0.05 N; rtol 0.005, except the short form and the exact force, rtol 0.001, which tells the two apart; signs required.
@@ -548,7 +548,7 @@ For the author: fields and marking (SSOT 3.6). Primary 565.288 N, secondary 0 N,
 1. m_c r_c = c m r; then divide by 60 mm.
 2. Along: (1 − c) P cos θ. Across: −c P sin θ.
 
-**Full solution.** ω = 125.66 rad/s; P = 2.0 × 0.045 × 125.66² = 1421.2 N; S = 355.31 N. m_c = 0.5 × 2.0 × 45 ÷ 60 = 0.750 kg. At 120°: along 0.5 × 1421.2 × (−0.5) = −355.3 N, toward the shaft; across −0.5 × 1421.2 × 0.86603 = −615.4 N, downward; together 710.6 N. With c = ½ the once-a-turn force left is 710.6 N, half of P, at every angle. (With the secondary, −177.7 N at 120°, the short form along the stroke is −533.0 N. With every part included the force along the stroke at 120° is −532.8 N, and over a whole turn the largest force left in any direction is 1065.9 N.)
+**Full solution.** ω = 125.664 rad/s; P = 2.0 × 0.045 × 125.664² = 1421.2 N; S = 355.31 N. m_c = 0.5 × 2.0 × 45 ÷ 60 = 0.750 kg. At 120°: along 0.5 × 1421.2 × (−0.5) = −355.3 N, toward the shaft; across −0.5 × 1421.2 × 0.86603 = −615.4 N, downward; together 710.6 N. With c = ½ the once-a-turn force left is 710.6 N, half of P, at every angle. (With the secondary, −177.7 N at 120°, the short form along the stroke is −533.0 N. With every part included the force along the stroke at 120° is −532.8 N, and over a whole turn the largest force left in any direction is 1065.9 N.)
 
 **Answers.** **0.750 kg**; **−355 N** (toward the shaft) and **−615 N** (downward); largest once-a-turn force left **711 N**.
 
@@ -617,7 +617,7 @@ For the author: marking. (a) Once-a-turn force 0 N and couple 0 N·m; twice-a-tu
 
 **If your answer is wrong.**
 
-- Once-a-turn couple zero: "The arrows cancel, but check the sum after you multiply each one by its arm."
+- Once-a-turn couple zero: "Check the sum after you multiply each arrow by its arm."
 
 For the author: fields and marking. Three exact choices "zero / not zero" for the two forces and two couples; once-a-turn couple 449.430 N·m, atol 0.05 N·m, rtol 0.005.
 
@@ -648,7 +648,7 @@ One cylinder: crank 55 mm, rod 220 mm, piston mass 1.5 kg, 1000 rev/min. Find th
 - S about 3620 N: "Divide P by n, do not multiply."
 - Secondary +113 N: "Twice 60° is 120°, and cos 120° is negative."
 
-**Short solution (after a correct answer).** P = 1.5 × 0.055 × 104.72² = 904.71 N; S = 904.71 ÷ 4 = 226.18 N. At 60°: primary 452.36 N, secondary −113.09 N, sum 339.27 N.
+**Short solution (after a correct answer).** P = 1.5 × 0.055 × 104.7198² = 904.71 N; S = 904.71 ÷ 4 = 226.18 N. At 60°: primary 452.36 N, secondary −113.09 N, sum 339.27 N.
 
 For the author: marking (SSOT 3.6). P 904.714 N, S 226.178 N, primary 452.357 N, secondary −113.089 N, sum 339.268 N; atol 0.05 N, rtol 0.005; sign required.
 
@@ -668,7 +668,7 @@ One cylinder: crank 40 mm, rod 120 mm, 1.0 kg, 1500 rev/min. At a quarter turn (
 
 **Feedback on common slips.**
 
-- −329 N given as the exact force: "That is the short form. The exact force is larger here: with a short rod the difference is 2 % of P."
+- −329 N given as the exact force: "That is the short form. With a rod this short the exact force is not the same."
 - About −2960 N: "S is P divided by n = 3."
 
 **Short solution (after a correct answer).** n = 3, ω = 157.08 rad/s, P = 986.96 N, S = 328.99 N. Short form −328.99 N. Exact: n² cos 180° + sin⁴90° = −8; (n² − 1)^1.5 = 22.627; F = 986.96 × (−0.35355) = −348.94 N. Apart by 2.02 % of P.
@@ -740,7 +740,7 @@ The change removes: the once-a-turn force / the once-a-turn couple / the twice-a
 **Feedback on common slips.**
 
 - Twice-a-turn force 0: "Twice 180° is 360°: all four twice-a-turn arrows point the same way."
-- Once-a-turn couple after not zero: "With 0°, 180°, 180°, 0° the z cos α values are −135, 45, −45, 135 mm: they add to 0."
+- Once-a-turn couple after not zero: "With 0°, 180°, 180°, 0° the z cos α values are −135, 45, −45, 135 mm: add them again, each with its sign."
 
 **Short solution (after a correct answer).** P = 2842.4 N, S = 852.73 N. Before: once-a-turn force 0, couple 511.6 N·m; twice-a-turn force 3411 N, couple 0. After: 0, 0, 3411 N, 0. The change removes the once-a-turn couple; the twice-a-turn force stays.
 
@@ -761,7 +761,7 @@ Two cylinders 100 mm apart, cranks at 0° and 120°; each 1.2 kg, crank 40 mm, r
 
 **Feedback on common slips.**
 
-- 9470 N: "The arrows are 120° apart: together they are only as long as one arrow, not two."
+- 9470 N: "The arrows are 120° apart, so their lengths do not simply add. Add them head to tail."
 - 821 N·m: "Each cylinder is 50 mm from the middle, not 100 mm."
 - 474 N·m: "The two arm arrows point different ways, so their lengths do not add to 100 mm. Add them head to tail: 86.6 mm."
 

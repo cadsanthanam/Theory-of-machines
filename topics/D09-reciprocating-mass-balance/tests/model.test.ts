@@ -286,6 +286,31 @@ describe('properties of one cylinder', () => {
     const quarter = model.exactFormulaParts(3, Math.PI / 2), half = model.exactFormulaParts(3, Math.PI);
     near(quarter.a, -8, 1e-12); near(quarter.b, 8 ** 1.5, 1e-12); near(half.a, 9, 1e-12); near(half.b, 27, 1e-12);
   });
+  it('gives what the short form misses, as a force and as a share of P and of the exact force (fixture F36)', () => {
+    const f36 = fixtures.find((f) => f.id === 'D09-F36')!, theta = (f36.inputs.query as { thetaRad: number }).thetaRad;
+    const c = queried(paramsOf(f36.inputs), theta).cylinders[0]!, want = f36.expected as { exactForce: number; shortForm: number; apartPercentOfP: number };
+    near(c.shortFormMiss.forceN, want.exactForce - want.shortForm, 1e-8);
+    near(c.shortFormMiss.percentOfP as number, want.apartPercentOfP, 1e-8);
+    near(c.shortFormMiss.percentOfExact as number, (100 * (want.exactForce - want.shortForm)) / want.exactForce, 1e-8);
+    expect(queried({ ...model.PRESET, reciprocatingMassKg: 0 }, 0).cylinders[0]!.shortFormMiss).toEqual({
+      forceN: 0, percentOfP: { valueSI: null, unitSI: '%', status: 'underdetermined', reason: model.REASONS.noShare },
+      percentOfExact: { valueSI: null, unitSI: '%', status: 'underdetermined', reason: model.REASONS.noExact },
+    });
+  });
+  it('gives the short form of the force left along the stroke: the once-a-turn part left and the secondary', () => {
+    const f32 = fixtures.find((f) => f.id === 'D09-F32')!, p = paramsOf(f32.inputs), theta = (f32.inputs.query as { thetaRad: number }).thetaRad;
+    const q = queried(p, theta);
+    near(q.counterweightLeft!.alongShort, q.counterweightLeft!.alongPrimary + q.cylinders[0]!.secondary, 1e-9);
+    // SSOT 3.4, practice 2: the short form left along is -533.0 N
+    near(q.counterweightLeft!.alongShort, -533.0, 0.05);
+  });
+  it('gives the best share, at which the two largest once-a-turn forces are equal (fixture F38)', () => {
+    const f38 = fixtures.find((f) => f.id === 'D09-F38')!, share = (f38.inputs.counterweight as { share: number }).share;
+    for (const from of [0, 0.3, 1]) expect(solved({ ...paramsOf(f38.inputs), counterweight: { share: from } }).bestShare).toBe(share);
+    const at = solved(paramsOf(f38.inputs)).primaryLeftLargest!;
+    near(at.along, at.across, 1e-9);
+    near(at.any, (f38.expected as { primaryLeftLargestAny: number }).primaryLeftLargestAny, 1e-8);
+  });
   it('the primary is the exact once-a-turn part, over 40 random cylinders', () => {
     const pick = seeded(7);
     for (let i = 0; i < 40; i++) {
