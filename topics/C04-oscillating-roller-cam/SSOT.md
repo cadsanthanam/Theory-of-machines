@@ -589,6 +589,9 @@ Found while writing the runtime draft (wave 1, 24 December 2026).
 | C04-T26 | Some view tests compare sentences and cells with values typed into the test | They agree with C04-F1, F2, F4, F6, F8 and F19; left as they are |
 | C04-T27 | Rb, Rr and Rp are written without subscripts | Unicode has no subscript b, so the three are written alike; a limit of the shared text pages |
 | C04-T28 | Some working lines of the written problems only combine printed figures: 90° − γ, the sum of two angles, L λ′ as arm times slope, arm times angular velocity or acceleration, a difference of two distances | Arithmetic in `content.ts`, not model outputs; `tests/content.test.ts` compares the printed figures with the fixtures and checks that the sums repeat |
+| C04-T29 | 3.3: activity 3 opens with an unmarked guess, but More drew both directions of turning before anything was done | The plot of the two directions is shown after a guess, or once the cam has been reversed. The guess stays optional |
+| C04-T30 | 3.6: points placed by the learner kept their verdicts when a law or the top wait was changed, so they described another cam | The construction starts again whenever anything that shapes the curve changes |
+| C04-T31 | 3.6: the construction panel told the learner to strike the arm's arc, which the drawing does itself | Reworded: the arc from the chosen pivot is drawn, and the learner marks the point on it |
 
 ## 6. Findings
 

@@ -277,7 +277,7 @@ export const items: readonly MotionProblem[] = ([
     hints: ['The jerk is not finite only where the acceleration jumps.', 'Cycloidal motion starts and ends with zero acceleration. Simple harmonic does not.'],
     slip: '', explanation: 'The acceleration jumps only at the two ends of the simple harmonic return.' },
   { id: 'C02-P106', kind: 'item', lo: 'LO3', prompt: `After a wait, a follower rises ${q6.liftMm} mm at uniform velocity while the cam turns ${q6.riseDeg}°, at ${q6.rpm} rev/min. By how much does its velocity jump as the rise starts, and which is right about its acceleration at that instant?`,
-    fields: [three('dv', '(a) Jump in velocity', 'm/s', q6J[0]!.steps.v), choice('acc', '(b) The acceleration at that instant', ['Very large but finite', 'Not a finite number, because the velocity changes in no time at all', 'Zero, because the velocity is constant on the rise', 'The same as the jerk'], 1)],
+    fields: [three('dv', '(a) Jump in velocity', 'm/s', q6J[0]!.steps.v), choice('acc', '(b) The acceleration at that instant', ['Very large but finite', 'Not a finite number, because the velocity changes in no time at all', 'Zero, because the velocity is constant on the rise', 'The same as the jerk'], q6J[0]!.class === 'velocity-step' ? 1 : 0)],
     advice: {
       dv: wrong('the velocity goes from 0 to h/T as the rise starts.', [q6J[0]!.steps.v * DEG, `change ${q6.riseDeg}° to radians before dividing.`]),
       acc: ['however large a number you pick, a change in no time at all is larger.', '', 'inside the rise, yes. At the instant it starts, the velocity is changing from 0.', 'if the acceleration is not finite, the jerk is not finite either, but they are not the same quantity.'],
@@ -287,7 +287,7 @@ export const items: readonly MotionProblem[] = ([
   { id: 'C02-P107', kind: 'item', lo: 'LO4', prompt: `A follower must rise ${q7.liftMm} mm while the cam turns ${q7.riseDeg}°, at ${q7.rpm} rev/min. Put simple harmonic, uniform acceleration and retardation, and cycloidal in order of largest acceleration, smallest first. Give the cycloidal value, say which of the three has no jump in acceleration where it meets the waits, and say where uniform velocity would go.`,
     fields: [...['smallest', 'middle', 'largest'].map((word, i) => choice(`place${i + 1}`, `(a) The ${word} of the three`, ORDER, rank[i]!)),
       three('cy', '(b) Largest cycloidal acceleration', 'm/s²', q7a.cy), choice('nojump', '(c) No jump in acceleration at the waits', ORDER, ORDER.indexOf(LAW_NAME.cycloidal)),
-      choice('uv', '(d) Where uniform velocity goes in the order', ['First', 'Last', 'Nowhere in the order'], 2)],
+      choice('uv', '(d) Where uniform velocity goes in the order', ['First', 'Last', 'Nowhere in the order'], joinsOf({ ...q7, riseLaw: 'uniform-velocity' }).some((j) => j.class === 'velocity-step') ? 2 : 0)],
     advice: {
       place1: orderReplies(0), place2: orderReplies(1), place3: orderReplies(2),
       cy: wrong('a cycloidal stroke has largest acceleration 2π h/T².', [q7a.sh, 'that is simple harmonic.'], [q7a.ua, 'that is uniform acceleration and retardation.']),

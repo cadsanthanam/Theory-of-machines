@@ -45,7 +45,9 @@ export function TrySwing() {
 
   const activity = activityOf(key), box = useMemo(() => frame(s), [s]);
   const swing = useMemo(() => swingCurve(s), [s]);
-  const pressure = useMemo(() => (more && key === 'reverse' ? ([pressureCurve(s), pressureCurve(reversed(s))] as const) : null), [more, key, s]);
+  // The two directions side by side answer the guess: they are drawn after a guess, or once the cam has been reversed.
+  const pressureHeld = key === 'reverse' && guess === null && reverses === 0;
+  const pressure = useMemo(() => (more && key === 'reverse' && !pressureHeld ? ([pressureCurve(s), pressureCurve(reversed(s))] as const) : null), [more, key, pressureHeld, s]);
   const table = useMemo(() => (more ? tableRows(s) : []), [more, s]);
 
   const hold = () => { setPlaying(false); setAngle(null); };
@@ -155,6 +157,7 @@ export function TrySwing() {
         <Choice name="c04-roller" legend="A short return of 30°: choose the roller (the prime circle stays at 40 mm)" options={ROLLERS.map((r) => [String(r), `${plain(r)} mm`] as const)}
           value={s.returnDeg === 30 ? String(s.rollerMm) : null} onPick={(v) => { hold(); setHeld(false); setVisited(new Set()); apply(rollerCase(Number(v))); }} />
       </div> : null}
+      {pressureHeld ? <p data-testid="c04-held">The plot of the two directions appears after your guess, or once you press Reverse the cam.</p> : null}
       {pressure ? <LinePlot testId="c04-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
         y={{ name: 'Pressure angle', unit: 'degrees', min: -range, max: range }}
         series={[{ name: `Turning ${directionText(s.direction)}`, points: pressure[0] }, { name: `Turning ${directionText(reversed(s).direction)}`, points: pressure[1] }]}
@@ -163,7 +166,7 @@ export function TrySwing() {
       {key === 'reverse' ? <Choice name="c04-return" legend="Angle of the return" options={RETURNS.map((r) => [String(r), `${r}°`] as const)} value={String(s.returnDeg)} onPick={(v) => pickReturn(Number(v))} /> : null}
       <p data-testid="c04-rates">{ratesSentence(s)}</p>
       <p>The cosine rule in the triangle of cam centre, pivot and roller’s centre gives the distance r of the roller’s centre from the cam centre: r² = c² + L² − 2cL cos ψ.</p>
-      {key === 'carry' && more ? <Construct key={`${s.pivotMm}-${s.armMm}-${s.baseMm}-${s.rollerMm}-${s.swingDeg}-${s.riseDeg}-${s.returnDeg}-${s.direction}`} s={s} /> : null}
+      {key === 'carry' && more ? <Construct key={JSON.stringify([s.pivotMm, s.armMm, s.baseMm, s.rollerMm, s.swingDeg, s.riseDeg, s.topDeg, s.returnDeg, s.riseLaw, s.returnLaw, s.direction])} s={s} /> : null}
       {more ? <PlotTable testId="c04-table" caption="At every 30 degrees" columns={['Cam angle', 'Swing (°)', 'Arm above the line (°)', 'Roller centre from cam centre (mm)', 'Pressure angle (°, + away from the pivot, − toward it)', 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
         rows={table.map((r) => [`${r.thetaDeg}°`, ...r.cells])} /> : null}
       <label className="c04-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c04-exact" /></label>
@@ -179,7 +182,7 @@ export function TrySwing() {
         <label className="c04-field">The cam turns<select value={s.direction} onChange={(e) => commit(texts, { ...s, direction: e.target.value as Settings['direction'] })} data-testid="c04-direction"><option value="counter-clockwise">anticlockwise</option><option value="clockwise">clockwise</option></select></label>
         <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn).</p>
         <Button type="submit">Use these values</Button>
-        {bad ? <p className="gear-error" role="alert" data-testid="c04-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}
+        {bad ? <p className="gear-error" role="alert" data-testid="c04-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam. So do the diagram and the values.</p> : null}
       </form>
       <p className="vel-note">On the drawing: pivot {s.pivotMm} mm, arm {s.armMm} mm, base circle {plain(s.baseMm)} mm, roller {plain(s.rollerMm)} mm; swing {s.swingDeg}°, rise {s.riseDeg}°, wait {s.topDeg}°, return {s.returnDeg}°, wait {bottomDeg(s)}°. Draft content, faculty review pending.</p>
     </div></details>
