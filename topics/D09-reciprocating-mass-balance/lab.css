@@ -1,0 +1,27 @@
+/* D09 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.d09-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.d09-case{margin:0 0 8px}.d09-case .gear-link{display:inline-flex;align-items:center;min-height:44px}
+/* The machine drawing and the activity's figure: side by side where there is room. */
+.d09-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.d09-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.d09-machine,.d09-panel{min-width:0}
+.d09-figure{margin:0;min-width:0}
+.d09-title{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;margin:0 0 4px;font-size:14px;font-weight:600}
+.d09-title span{font-weight:400}
+.try-velocity.d09-try .vel-stage{touch-action:auto}
+.d09-try .gear-options{margin-bottom:10px}
+.try-velocity.d09-try .d09-arrows{max-width:460px;margin:6px auto 0}
+.d09-done{margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--success);font-weight:600;font-size:15px;line-height:22px}
+/* The curve with no counterweight stays faint behind the others. */
+.d09-left .plot [data-series$="no counterweight"]{opacity:.45}
+.d09-try .gear-table :is(th,td),.gear-figure .gear-table :is(th,td){padding:6px}
+/* Figures: two drawings side by side where there is room. */
+.d09-two{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:end}
+.d09-two>*{min-width:0}
+.d09-named p{margin:0 0 4px;font-size:14px}
+.gear-figure svg.d09-arrows{max-width:320px;margin:0 auto}
+.d09-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start}
+.gear-figure svg.d09-row{margin-bottom:8px}
+.gear-figure svg text,.d09-try svg text{fill:var(--text)}
+.d09-try-link{margin:4px 0;font-size:15px;line-height:22px}.d09-try-link .gear-link{display:flex;width:fit-content;align-items:center;min-height:44px}
+.d09-hints ol{margin:0 0 8px;padding-left:22px}.d09-hints li{margin-bottom:4px}
