@@ -535,11 +535,49 @@ def pre_ripple(z):
     return 1.0 - math.cos(math.pi / z)
 
 
+def written():
+    """The working numbers the written sections print that no case above holds: half angles (degrees), sines, the
+    parts of the length formulas (pitches), and a few lengths in mm and ripples in percent. Appended after the
+    fixtures; each is computed here with the main script's functions, never typed from the model."""
+    half = lambda z: 180.0 / z
+    sine = lambda z: math.sin(math.pi / z)
+    mean = lambda z1, z2: (z1 + z2) / 2
+    square = lambda z1, z2: ((z2 - z1) / TWO_PI) ** 2
+    eight_b = lambda z1, z2: 8 * square(z1, z2)
+    C2 = R.a_C_for_K(P0, 17, 38, 92)
+    rest2 = 92 - mean(17, 38)
+    touch3 = R.a_radius(0.01905, 21) + R.a_radius(0.01905, 57)
+    z5, bound5 = R.a_least_teeth(0.02)
+    nearest = 2 * round(R.a_K(P0, 17, 38, 0.5) / 2)
+    values = {
+        "p001 half angles and sines": [half(17), half(38), sine(17), sine(38)],
+        "p001 driven speed from the diameters": 300.0 * R.a_radius(P0, 17) / R.a_radius(P0, 38),
+        "p002 parts of the length formula": [mean(17, 38), 2 * 500 / 15.875, square(17, 38), 15.875 / 500,
+                                             square(17, 38) * 15.875 / 500],
+        "p002 distance for the links": [rest2, eight_b(17, 38), math.sqrt(rest2 ** 2 - eight_b(17, 38)),
+                                        1e3 * C2 - 500],
+        "p005 limit and checks": [1 - 0.02, 180.0 / bound5, z5 - 1, 100 * pre_ripple(z5 - 1), half(z5)],
+        "p003 half angles and sines": [half(21), half(57), sine(21), sine(57)],
+        "p003 parts of the length formula": [mean(21, 57), 2 * 760 / 19.05, square(21, 57), 19.05 / 760,
+                                             120 - mean(21, 57), eight_b(21, 57)],
+        "p003 pitch circles touching": [2 * touch3 / 0.01905, square(21, 57) * 0.01905 / touch3],
+        "p004 half angles and sines": [half(11), half(25), sine(11), sine(25)],
+        "p006 limit and angles": [1 - 0.005, math.degrees(math.acos(1 - 0.005)),
+                                  100 * pre_ripple(R.a_least_teeth(0.005)[0] - 1), half(32), half(16)],
+        "p105 cosine": 1 - 0.015,
+        "p108 parts": [mean(19, 57), 110 - mean(19, 57)],
+        "lesson pitches along the sides and the circle (mm)": [17 * 15.875, 2e3 * math.pi * R.a_radius(P0, 17)],
+        "lesson double pitch (mm)": [2 * 15.875, 2e3 * R.a_radius(2 * P0, 17)],
+        "lesson nearest even links": [nearest, 1e3 * R.a_C_for_K(P0, 17, 38, nearest)],
+    }
+    return {key: {"value": value} for key, value in values.items()}
+
+
 def main():
     document = {
         "topic": "F08",
         "title": "Chain drives",
-        "ssotRevision": "0.5",
+        "ssotRevision": "0.6",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f08-chain-drive",
         "modelVersion": "0.1.0",
@@ -550,6 +588,7 @@ def main():
         "toleranceKey": "{rtol, atol}: |actual - expected| <= atol + rtol |expected| (SSOT 5.1; for answerRule the learner rule of 3.6); 'exact' for states, statuses, codes, whole numbers and values that are zero by rule",
         "encoding": "the string \"NaN\" stands for a non-finite number, which JSON cannot hold",
         "fixtures": build(),
+        "written": written(),
     }
     ids = [f["id"] for f in document["fixtures"]]
     if ids != ["F08-F%d" % i for i in range(34)]:
