@@ -2,7 +2,7 @@
 // Experiment. It also marks a learner's drawing of the m r polygon (topic SSOT 3.7). Every force and unbalance comes from model.ts;
 // this file scales, places, rounds, words and compares. No React and no SVG.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
-import { PRESET, query, snapshotOf, solve } from './model';
+import { PRESET, forceAtSpeed, query, snapshotOf, solve, unbalanceFromForce } from './model';
 import type { Params, PointMass, QueryData, RunData } from './model';
 
 export type Point = readonly [number, number];
@@ -123,17 +123,17 @@ export function stateSentences(params: Params): string[] {
   return said;
 }
 
-/** Activity 1, after a run at one speed. */
-export const speedSentence = (revPerMin: number): string =>
-  `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(discAt(revPerMin)).rotatingForce)}, turning with the disc.`;
+/** Activity 1, after a run at one speed. `disc` gives the case at a speed: the disc of the topic unless a solved problem's case is open. */
+export const speedSentence = (revPerMin: number, disc: (revPerMin: number) => Params = discAt): string =>
+  `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(disc(revPerMin)).rotatingForce)}, turning with the disc.`;
 const SPEED_WORDS: readonly (readonly [number, string, string])[] = [
   [2, 'twice', 'four times'], [0.5, 'half', 'a quarter of'], [4, 'four times', 'sixteen times'], [0.25, 'a quarter of', 'a sixteenth of'],
 ];
 /** Activity 1, after a run at a second speed. A repeated speed, or a ratio with no words, gets the one-speed sentence. */
-export function secondSpeedSentence(previousRevPerMin: number, revPerMin: number): string {
+export function secondSpeedSentence(previousRevPerMin: number, revPerMin: number, disc: (revPerMin: number) => Params = discAt): string {
   const words = SPEED_WORDS.find(([ratio]) => Math.abs(revPerMin / previousRevPerMin - ratio) < 1e-9);
-  if (!words) return speedSentence(revPerMin);
-  return `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(discAt(revPerMin)).rotatingForce)}: ${words[1]} the speed gives ${words[2]} the force.`;
+  if (!words) return speedSentence(revPerMin, disc);
+  return `At ${fig(revPerMin, 0)} rev/min the two bearings together feel ${forceText(solved(disc(revPerMin)).rotatingForce)}: ${words[1]} the speed gives ${words[2]} the force.`;
 }
 
 /** Activity 2, after each committed angle (and any case with a placed mass). */
@@ -167,10 +167,41 @@ const placeOf = (deg: number): string => PLACES.find(([a]) => Math.abs(wrapDeg(d
 export function textAlternative(params: Params, phiRad: number): string {
   const q = at(params, phiRad), heaviest = params.masses.reduce((a, b) => (b.massKg > a.massKg ? b : a));
   const turned = fig(wrapDeg(degrees(q.phiRad)), 0), place = placeOf(degrees(heaviest.angleRad + q.phiRad));
-  const push = typeof q.forceOnBearingsAngle === 'number' && q.forceOnBearings > 1e-9
-    ? `The two bearings together are pushed ${forceText(q.forceOnBearings)} toward ${fig(degrees(q.forceOnBearingsAngle), 0)}°.`
-    : 'The bearings feel no force.';
-  return `Disc turned ${turned}°. The ${massText(heaviest.massKg)} mass is ${place}. ${push}`;
+  // With a placed mass fitted, the force is the one that is left, and it points along the model's components of it.
+  const force = params.trialMass ? q.residualForceOnBearings! : q.forceOnBearings;
+  const toward = params.trialMass ? wrapDeg(degrees(Math.atan2(q.residualForceOnBearingsY!, q.residualForceOnBearingsX!))) : typeof q.forceOnBearingsAngle === 'number' ? degrees(q.forceOnBearingsAngle) : null;
+  const push = toward !== null && force > 1e-9 ? `The two bearings together are pushed ${forceText(force)} toward ${fig(toward, 0)}°.` : 'The bearings feel no force.';
+  const placed = params.trialMass ? ` The ${balanceMassText(params.trialMass.massKg)} balance mass is ${placeOf(degrees(params.trialMass.angleRad + q.phiRad))}.` : '';
+  return `Disc turned ${turned}°. The ${massText(heaviest.massKg)} mass is ${place}.${placed} ${push}`;
+}
+/** The text alternative of the disc on the knife edges: no force is shown there, only where the masses are. */
+export function knifeAlternative(params: Params, phiRad: number): string {
+  const all = [...params.masses, ...(params.trialMass ? [params.trialMass] : [])];
+  const where = all.map((m, i) => `the ${i < params.masses.length ? massText(m.massKg) + ' mass' : balanceMassText(m.massKg) + ' balance mass'} ${placeOf(degrees(m.angleRad + phiRad))}`);
+  return `Disc on knife edges, its 0° mark ${placeOf(degrees(phiRad))}: ${where.join(', ')}.`;
+}
+/** The heavy side of the disc as it stands, with any placed mass fitted, as an angle on the disc. Null when balanced. */
+export function heavySideDeg(params: Params): number | null {
+  const run = solved(params);
+  if (params.trialMass) return run.residualClosed ? null : wrapDeg(degrees(Math.atan2(run.residualY!, run.residualX!)));
+  return run.balanced ? null : degrees(numberOf(run.unbalanceAngle));
+}
+/**
+ * Activity 3: the rotor angle `seconds` after Release, turning at the fixed display rate toward the rest position the model gives.
+ * The turn and its sense are the model's; the timing is only for the screen. `done` once the disc is there.
+ */
+export function releaseAt(params: Params, seconds: number): { readonly phiRad: number; readonly done: boolean } {
+  const turn = at(params, 0).turnToRest;
+  if (typeof turn !== 'number' || turn === 0) return { phiRad: 0, done: true };
+  const whole = Math.abs(degrees(turn)), gone = Math.min(whole, seconds * EXPERIMENT.releaseDegPerSecond);
+  return { phiRad: radians(wrapDeg(Math.sign(turn) * gone)), done: gone >= whole };
+}
+/** The whole degree on the rim that a point of the disc drawing lies on (x right, y up). */
+export const rimAngleDeg = (x: number, y: number): number => wrapDeg(Math.round(degrees(Math.atan2(y, x))));
+/** The force against the speed for a force known at one speed, as points to draw. */
+export function forceCurve(forceN: number, revPerMin: number, maxRevPerMin: number, steps = 100): readonly Point[] {
+  const unbalance = numberOf(unbalanceFromForce(forceN, speedOf(revPerMin)));
+  return Array.from({ length: steps + 1 }, (_, i) => [(maxRevPerMin * i) / steps, forceAtSpeed(unbalance, speedOf((maxRevPerMin * i) / steps))] as const);
 }
 
 // ---- Drawing geometry, as data -------------------------------------------------------------------------------------------------------
@@ -208,8 +239,8 @@ export interface DiagramArrow {
   readonly label: string;
 }
 /** The arrow diagram in the disc's own frame, head to tail in the order of the masses, in drawing units. It never turns and never rescales. */
-export function phasorDrawing(params: Params) {
-  const run = solved(params), u = ARROW_UNIT_KGM;
+export function phasorDrawing(params: Params, unitKgm: number = ARROW_UNIT_KGM) {
+  const run = solved(params), u = unitKgm;
   let head: Point = [0, 0];
   const arrows: DiagramArrow[] = run.massRadius.map((mr, i) => {
     const from = head;
@@ -219,7 +250,7 @@ export function phasorDrawing(params: Params) {
   const gap = gapOf(run);
   return {
     title: 'On the disc',
-    scale: ARROW_SCALE_TEXT,
+    scale: unitKgm === ARROW_UNIT_KGM ? ARROW_SCALE_TEXT : `10 units = ${String(10000 * unitKgm)} kg·mm`,
     arrows,
     total: run.balanced ? null : { from: [0, 0] as Point, to: head, label: `total: ${unbalanceText(run)}` },
     balance: params.trialMass ? { from: head, to: [run.residualX! / u, run.residualY! / u] as Point, label: 'balance mass' } : null,
@@ -352,6 +383,20 @@ export function markReading(c: Construction, closing: Segment, sizeKgmm: number,
   const exactDeg = wrapDeg(c.exactDeg + (want === 'balance' ? 180 : 0));
   const miss = Math.hypot(sizeKgmm * Math.cos(radians(angleDeg)) - c.exactKgmm * Math.cos(radians(exactDeg)), sizeKgmm * Math.sin(radians(angleDeg)) - c.exactKgmm * Math.sin(radians(exactDeg)));
   return miss <= near(c.boundKgmm) ? null : 'Your reading is not close enough to the polygon of these masses. Check each arrow and measure the closing side again.';
+}
+/**
+ * The reading rule of SSOT 3.7 as numbers for the answer fields: the closing side the learner drew, in kg·mm and degrees, with the
+ * room each may be read with. It is only there once every arrow and the closing side (from the start to the last head) pass the
+ * geometry marking; otherwise the first fault is given.
+ */
+export type Reading =
+  | { readonly fault: DrawingFault }
+  | { readonly sizeKgmm: number; readonly sizeRoomKgmm: number; readonly angleDeg: number; readonly angleRoomDeg: number };
+export function readingOf(c: Construction, arrows: readonly Segment[], closing: Segment | null): Reading {
+  const fault = arrows.length ? markDrawing(c, arrows, closing, 'unbalance') : { arrow: 1, message: 'Draw the polygon in the drawing kit first.' };
+  if (fault || !closing) return { fault: fault ?? { arrow: 0, message: 'Draw the closing side from the start to the last head.' } };
+  const side = lengthOf(closing);
+  return { sizeKgmm: side * c.unitKgmm, sizeRoomKgmm: lengthRoom(side) * c.unitKgmm, angleDeg: directionOf(closing), angleRoomDeg: ANGLE_ROOM_DEG };
 }
 /** After Check: what the drawing gives and what is exact. */
 export const drawingSummary = (c: Construction, closing: Segment): string =>

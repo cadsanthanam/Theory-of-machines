@@ -1,0 +1,37 @@
+/* D07 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.d07-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.d07-case{margin:0 0 8px}.d07-case .gear-link{display:inline-flex;align-items:center;min-height:44px}
+.d07-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.d07-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.d07-stage>div,.d07-stage>figure{min-width:0;margin:0}
+.d07-stage.d07-one{grid-template-columns:minmax(0,480px);justify-content:center}
+.d07-stage.d07-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d07-still figcaption{text-align:center;font-weight:600;font-size:14px}.d07-still{margin:0}
+.d07-diagram figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.try-velocity.d07-try .vel-stage{touch-action:auto}
+.try-velocity .vel-stage .d07-hit{fill:transparent;cursor:grab;touch-action:none}.try-velocity .vel-stage .d07-hit:active{cursor:grabbing}
+.d07-done{margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--success);font-weight:600;font-size:15px;line-height:22px}
+.d07-why>summary,.d07-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+/* Figures: two drawings side by side where there is room. */
+.d07-two{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+.gear-figure svg text,.d07-kit svg text,.d07-try svg text{fill:var(--text)}
+.d07-try-link{margin:0}
+.d07-hints ol{margin:0 0 8px;padding-left:22px}.d07-hints li{margin-bottom:4px}
+/* The drawing kit. */
+.d07-kit{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0;padding:10px;border:1px solid var(--border);border-radius:8px}
+.d07-kit-title{margin:0;font-weight:600}
+.d07-kit-views{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:center;min-width:0}
+.gear-figure svg.d07-sketch,.d07-kit svg.d07-sketch{flex:1 1 150px}.gear-figure svg.d07-surface,.d07-kit svg.d07-surface{flex:3 1 260px;min-width:0}
+.d07-kit svg.d07-surface,.gear-figure svg.d07-surface,svg.d07-surface{display:block;width:100%;max-width:440px;height:auto;justify-self:center;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+svg.d07-surface.d07-live{touch-action:none;cursor:crosshair}
+.d07-kit svg.d07-sketch,.gear-figure svg.d07-sketch{display:block;width:100%;max-width:200px;height:auto;border:0;background:none}
+.d07-tools{display:flex;flex-wrap:wrap;gap:8px}.d07-tools [data-hint=true]{outline:3px solid var(--success);outline-offset:2px}
+.d07-tool{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0}
+.d07-tool label,.d07-row label{display:grid;gap:2px;font-size:14px;font-weight:600}
+.d07-tool input,.d07-row input{width:110px;min-height:44px;font-weight:400}.d07-tool select{min-height:44px;max-width:100%;font-weight:400}
+.d07-tool p{margin:0;align-self:center}
+.d07-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d07-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.d07-row span{flex:1 1 180px;align-self:center;font-size:14px}
+.d07-feedback{min-height:24px}.d07-feedback p{margin:0 0 4px;font-weight:600;font-size:15px;line-height:22px}
+.d07-rungs{margin:0;padding:8px 12px 8px 32px;border-left:4px solid var(--accent);font-size:15px;line-height:22px}
+[aria-disabled=true].ui-button{opacity:.6;cursor:default}
