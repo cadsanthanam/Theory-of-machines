@@ -165,7 +165,7 @@ export function TryProfile() {
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         {(['riseLaw', 'returnLaw'] as const).map((f) => <label key={f} className="c03-field">{f === 'riseLaw' ? 'Law of the rise' : 'Law of the return'}
           <select value={s[f]} onChange={(e) => commit(texts, { ...s, [f]: e.target.value as LawKey })} data-testid={`c03-${f}`}>{LAWS.map((l) => <option key={l} value={l}>{LAW_LABEL[l]}</option>)}</select></label>)}
-        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn).</p>
+        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn). For the position of the follower line, a number below 0 is to the left.</p>
         <Button type="submit">Use these values</Button>
         {bad ? <p className="gear-error" role="alert" data-testid="c03-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}
       </form>
