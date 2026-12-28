@@ -5,7 +5,7 @@ import type { VehicleInput, WheelInput } from './model';
 import { metadata } from './topic';
 
 const field = (label: string, unitSI: string) => ({ label, unitSI });
-const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, solver: { method: { label: 'method', unitSI: '', value: 'closed form' } } };
+const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, solver: {} };
 const VEHICLE = {
   rotorMassKg: field('mass of the rotor', 'kg'), radiusOfGyrationM: field('radius of gyration', 'm'), spinRateRadPerS: field('spin speed', 'rad/s'), spinSense: field('spin arrow: +1 forward, -1 backward', '1'),
   precessionRateRadPerS: field('rate at which the axis is turned', 'rad/s'), precessionAxis: field('axis of the turn', ''), bearingSpanM: field('distance between the bearings', 'm'),
