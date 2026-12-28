@@ -9,7 +9,7 @@ export const TORQUE_Y = { name: 'Torque', unit: 'N·m', min: -400, max: 1400, st
 export const ENERGY_Y = { name: 'Stored energy', unit: 'J', min: -1600, max: 1600 } as const;
 /** The bars run from this work to this one, so that a zero and every stroke the Experiment allows has its place. */
 export const BAR_RANGE = { min: -1500, max: 2000 } as const;
-const X = { name: 'Crank angle', unit: 'degrees', min: 0, max: 720, step: 90 } as const;
+const X = { name: 'Degrees: 720° = one cycle, two turns', min: 0, max: 720, step: 90 } as const;
 /** The stroke boundaries, as light lines; their names are in the strip under the plot. */
 const BOUNDS = [180, 360, 540].map((at) => ({ axis: 'x' as const, at }));
 
@@ -51,9 +51,10 @@ export function EnergyPlot({ traces, cursorDeg, testId, height = 220 }: { traces
   const main = traces[0]!.run, e = extremes(main);
   const series = traces.map((t, i) => ({ name: t.name, points: points(t.run, 'energyJ'), ...(e && i === 0 ? { dots: [[e.lowest.deg, e.lowest.energyJ], [e.highest.deg, e.highest.energyJ]] as PlotPoint[] } : {}) }));
   const at = cursorDeg === undefined ? undefined : curveAt(main, cursorDeg);
+  const wide = !!e && e.swingJ > (ENERGY_Y.max - ENERGY_Y.min) / 8; // two labels need room between their lines
   const summary = e ? `Stored energy against crank angle. Lowest ${fig4(e.lowest.energyJ)} J at ${e.lowest.deg.toFixed(1)}°, highest ${fig4(e.highest.energyJ)} J at ${e.highest.deg.toFixed(1)}°: a swing of ${fig4(e.swingJ)} J.` : 'Stored energy against crank angle. It does not change.';
   return <LinePlot {...(testId ? { testId } : {})} x={X} y={ENERGY_Y} height={height} series={series} summary={summary}
-    lines={[...BOUNDS, ...(e && e.swingJ > 0 ? [{ axis: 'y' as const, at: e.lowest.energyJ, label: 'lowest' }, { axis: 'y' as const, at: e.highest.energyJ, label: 'highest' }] : [])]}
+    lines={[...BOUNDS, ...(e && e.swingJ > 0 ? [{ axis: 'y' as const, at: e.lowest.energyJ, ...(wide ? { label: 'lowest' } : {}) }, { axis: 'y' as const, at: e.highest.energyJ, label: `${wide ? 'highest, ' : ''}ΔE ${fig4(e.swingJ)} J` }] : [])]}
     {...(at ? { cursor: { x: cursorDeg!, ys: [at.energyJ] } } : {})} />;
 }
 
