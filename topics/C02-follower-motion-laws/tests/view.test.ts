@@ -114,6 +114,13 @@ describe('the motion diagram', () => {
     expect(view.peaks(uv, 'v').map((p) => Math.round(p.deg))).toEqual([225]);
     view.peaks(START, 'v').forEach((p, i) => expect(p.size).toBeCloseTo(F12['simple-harmonic']!.peaks[i]!.velocity, 9));
   });
+  it('the figure of the jumps draws the two jumps of the preset rise, from the value before to the value after', () => {
+    const drawn = view.onRise(START, view.jumpLines(START, 'a')).filter((p) => p !== null);
+    const want = F12['simple-harmonic']!.joins.slice(0, 2);
+    expect(drawn.map((p) => Math.round(p[0]))).toEqual([0, 0, 120, 120]);
+    want.forEach((j, i) => expect(drawn[2 * i + 1]![1] - drawn[2 * i]![1]).toBeCloseTo(j.da, 9));
+    expect(view.onRise(START, view.marks(START, 'a')).every(([d]) => d <= START.riseDeg)).toBe(true);
+  });
   it('keeps fixed ranges for the experiment, and every value of its four laws fits inside them', () => {
     for (const s of [START, uv, ua, cyc]) for (const q of ['s', 'v', 'a', 'j'] as const) {
       const [low, high] = view.range(s, q, false);
@@ -184,5 +191,52 @@ describe('the activities', () => {
   it('the follower stands at the height the model gives', () => {
     expect(view.followerHeightMm(START, 60)).toBeCloseTo(1000 * F7['60']!.s, 9);
     expect(view.followerHeightMm(START, 150)).toBeCloseTo(20, 9);
+  });
+});
+
+describe('the lines and tables that carry numbers', () => {
+  const s = view.sig3;
+  it('the Time row under the diagram', () => {
+    const t = view.partTimes(START);
+    expect(t.angles).toEqual(['0°', '120°', '180°', '270°', '360°']);
+    expect(t.seconds).toEqual(['0', s(F6.riseTime), s(F6.riseTime + F6.topDwellTime), s(F6.riseTime + F6.topDwellTime + F6.returnTime), s(F6.turnTime)]);
+  });
+  it('the wait left over and the cam speed in rad/s', () => {
+    expect(view.bottomSentence(START)).toBe(`Wait at the bottom: 90° (what is left of the turn). Cam speed ${s(expected<{ camSpeed: number }>('C02-F6').camSpeed)} rad/s.`);
+  });
+  it('the table of the laws', () => {
+    const rows = view.lawRows(START);
+    for (const [i, law] of view.EXPERIMENT_LAWS.entries()) {
+      const peak = F12[law]!.peaks[0]!;
+      expect(rows[i]![1]).toBe(s(peak.velocity));
+      expect(rows[i]![2]!.startsWith(s(peak.acceleration))).toBe(true);
+    }
+    expect(rows.map((r) => r[2]!.replace(/^[^,]*/, ''))).toEqual([', not finite at the ends', '', '', '']);
+    expect(rows.map((r) => r[3]!.replace(/^[^,]*/, ''))).toEqual([', not finite at the ends', ', not finite at the ends', ', not finite at the ends and half way', '']);
+  });
+  it('the table of the joins', () => {
+    const rows = view.joinRows(START), want = F12['simple-harmonic']!.joins;
+    expect(rows.map((r) => r[0])).toEqual(want.map((j) => `${view.plain((j.angle * 180) / Math.PI, 1)}°`));
+    expect(rows.map((r) => r[1])).toEqual(want.map(() => 'the acceleration jumps'));
+  });
+  it('the rows of the big table: the time and the four values', () => {
+    for (const deg of ['30', '90']) {
+      const row = view.tableRows(START).find((r) => Math.abs(r.thetaDeg - Number(deg)) < 1e-6)!, want = F7[deg]!;
+      expect(row.cells).toEqual([view.fig(1000 * want.s, 2), s(want.v), s(want.a), s(want.j)]);
+      expect(row.time).toBe(s((Number(deg) / 360) * F6.turnTime));
+    }
+  });
+});
+
+describe('the law sentences follow the joins of the motion on the page', () => {
+  const half = { riseDeg: 180, topDeg: 0, returnDeg: 180 } as const;
+  it('a simple harmonic rise straight after a matching return does not jump as it starts', () => {
+    expect(view.lawSentence(at({ ...half }))).toContain('does not jump as the rise starts here');
+    expect(view.lawSentence(START)).toContain('jumps straight to');
+  });
+  it('a cycloidal rise with no waits meets a jump at its ends', () => {
+    expect(view.lawSentence(at({ ...half, riseLaw: 'cycloidal' }))).toContain('still jumps at both ends of the rise');
+    expect(view.lawSentence(cyc)).toContain('anywhere on the rise');
+    expect(view.lawSentence(at({ ...half, riseLaw: 'polynomial-345' }))).toContain('jumps at both ends of the rise');
   });
 });

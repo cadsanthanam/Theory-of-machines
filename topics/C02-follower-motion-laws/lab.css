@@ -10,6 +10,7 @@
 .c02-segments li[aria-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .c02-value{margin:0 0 4px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .c02-figure{max-width:560px}
+.c02-figure .vel-stage{touch-action:auto}
 .c02-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:center}
 @media(min-width:600px){.c02-pair{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}}
 .c02-pair .vel-stage{max-width:220px;margin:0 auto}

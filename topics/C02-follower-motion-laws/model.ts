@@ -9,6 +9,8 @@ export const CONVENTION_ID = 'C-xy-ccw-v1';
 
 const TWO_PI = 2 * Math.PI;
 const rad = (deg: number) => (deg * Math.PI) / 180;
+/** A cam speed in revolutions per minute, in rad/s. */
+export const camSpeedFromRpm = (rpm: number): number => (rpm * TWO_PI) / 60;
 /** Inclusive limits of the model domain (SSOT 2.6). The learner's fields are narrower. */
 export const LIMITS = {
   lift_m: { min: 0.001, max: 0.1 },
@@ -87,7 +89,7 @@ export interface MotionInput {
 }
 export const PRESET: MotionInput = Object.freeze({
   lift: 0.02, riseAngle: rad(120), topDwell: rad(60), returnAngle: rad(90), bottomDwell: rad(90),
-  riseLaw: 'simple-harmonic', returnLaw: 'simple-harmonic', camSpeed: (200 * TWO_PI) / 60,
+  riseLaw: 'simple-harmonic', returnLaw: 'simple-harmonic', camSpeed: camSpeedFromRpm(200),
 });
 
 export type SegmentKind = 'rise' | 'topDwell' | 'return' | 'bottomDwell';
@@ -242,6 +244,8 @@ export interface StrokePeaks {
   readonly stroke: 'rise' | 'return';
   readonly law: LawKey;
   readonly duration: number;
+  /** The stroke's sizes h/T, h/T² and h/T³, which every law multiplies by its own factors. */
+  readonly scales: readonly [number, number, number];
   /** Largest sizes: velocity, acceleration, and the largest jerk that is finite. */
   readonly velocity: number; readonly acceleration: number; readonly jerk: number;
   /** The cam angles where each is reached, or every angle of the stroke. */
@@ -261,7 +265,7 @@ function peaksOf({ input, segments }: Program): StrokePeaks[] {
     const key = s.law!, [v, a, j] = SHAPE_FACTORS[key], T = s.duration, h = input.lift;
     const angles = (u: Where): Where => (u === 'every' ? u : u.map((x) => s.start + x * s.beta));
     return {
-      stroke: s.kind as 'rise' | 'return', law: key, duration: T,
+      stroke: s.kind as 'rise' | 'return', law: key, duration: T, scales: [h / T, h / T ** 2, h / T ** 3],
       velocity: (h / T) * v.value, acceleration: (h / T ** 2) * a.value, jerk: (h / T ** 3) * j.value,
       velocityAt: angles(v.u), accelerationAt: angles(a.u), jerkAt: angles(j.u),
     };
