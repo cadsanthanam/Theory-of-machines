@@ -1,7 +1,7 @@
-// The drawings of F08: one sprocket with its chain riding on the corners, the two sprockets of a drive and the whole chain. view.ts
-// lays each one out in millimetres with y upward, from the model's pin positions; this file only turns that into shapes. The straight
-// parts of the chain between the two sprockets are placed only where the model's two sprockets let a straight line touch both pitch
-// circles; the pins on them are not drawn. `u` is stage units per screen pixel.
+// The drawings of F08: one sprocket with its chain riding on the corners, and the two sprockets of a drive with the pins the chain lies
+// on. view.ts lays each one out in millimetres with y upward, from the model's pin positions; this file only turns that into shapes. The
+// straight parts of the chain between the two sprockets are not drawn: that geometry belongs to the belt topic (topic SSOT 2.7). `u` is
+// stage units per screen pixel.
 import type { ReactNode } from 'react';
 import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
@@ -94,24 +94,31 @@ export interface DriveProps {
   readonly counted: { readonly driver: boolean; readonly driven: boolean };
   /** The distance between the centres as a number, as the letter C, or not at all. */
   readonly distance: 'value' | 'letter' | 'none';
-  /** Draw the straight parts of the chain too. */
-  readonly whole?: boolean;
+  /** The turning arrow of the driven sprocket. A problem drawing leaves it out: the sense is asked for. */
+  readonly drivenTurn?: boolean;
+  /** Plain circles with no pins to count, where the tooth numbers are the unknowns. */
+  readonly sketch?: boolean;
   readonly onPick?: ((which: 'driver' | 'driven') => void) | undefined;
 }
 
-export function DriveDrawing({ input, label, testId, counted, distance, whole, onPick }: DriveProps) {
+export function DriveDrawing({ input, label, testId, counted, distance, drivenTurn = true, sketch = false, onPick }: DriveProps) {
   const l = driveLayout(input), r1 = l.driver.pitchRadiusMm, r2 = l.driven.pitchRadiusMm, apart = l.centres.distanceMm;
   const box: Box = { left: -r1 - 24, right: apart + r2 + 16, bottom: -r2, top: r2 };
   return <Stage box={box} label={label} testId={testId} stageWidth={560} maxHeight={360} margins={(px) => ({ bottom: -r2 - 40 * px, top: r2 + 8 + 22 * px })}>{(f, u) => {
     const at = f.at;
-    /** The two straight lines that touch both pitch circles, on the outside. */
-    const lean = Math.asin((r2 - r1) / apart), touch = (centre: number, radius: number, side: 1 | -1): [number, number] => at([centre - radius * Math.sin(lean), side * radius * Math.cos(lean)]);
     const wheel = (which: 'driver' | 'driven', d: typeof l.driver) => {
       const c = at(d.centreMm), R = d.pitchRadiusMm * f.k;
       return <g data-sprocket={which} {...(onPick ? { onClick: () => onPick(which), style: { cursor: 'pointer' } } : {})}>
-        <Wheel f={f} u={u} centreMm={d.centreMm} radiusMm={d.pitchRadiusMm} pinsMm={d.pinsMm} pinMm={2.5} />
-        {d.chainPinsMm.map((p, i) => <circle key={i} data-pin="chain" cx={at(p)[0]} cy={at(p)[1]} r={Math.max(2 * u, 3.4 * f.k)} fill="var(--output)" />)}
-        <TurnArrow centreMm={[c[0], -c[1]]} radiusMm={R * 0.55} sense={d.sense === 'cw' ? -1 : 1} u={u} />
+        {sketch ? <>
+          <circle cx={c[0]} cy={c[1]} r={R} fill="var(--surface)" stroke="var(--coupler)" strokeWidth={2 * u} />
+          {/* the chain lies on the half of each circle away from the other sprocket */}
+          <path data-part="wrap" d={`M${xy([c[0], c[1] - R])}A${R} ${R} 0 0 ${which === 'driver' ? 0 : 1} ${xy([c[0], c[1] + R])}`} fill="none" stroke="var(--output)" strokeWidth={4 * u} />
+          <circle cx={c[0]} cy={c[1]} r={3 * u} fill="var(--ground)" />
+        </> : <>
+          <Wheel f={f} u={u} centreMm={d.centreMm} radiusMm={d.pitchRadiusMm} pinsMm={d.pinsMm} pinMm={2.5} />
+          {d.chainPinsMm.map((p, i) => <circle key={i} data-pin="chain" cx={at(p)[0]} cy={at(p)[1]} r={Math.max(2 * u, 3.4 * f.k)} fill="var(--output)" />)}
+        </>}
+        {which === 'driver' || drivenTurn ? <TurnArrow centreMm={[c[0], -c[1]]} radiusMm={R * 0.55} sense={d.sense === 'cw' ? -1 : 1} u={u} /> : null}
         <text data-label={which} x={c[0]} y={at([0, -r2])[1] + 18 * u} fontSize={13 * u} fontWeight={700} textAnchor="middle">{counted[which] ? `${d.teeth} teeth` : '? teeth'}</text>
         <text x={c[0]} y={at([0, -r2])[1] + 33 * u} fontSize={11 * u} textAnchor="middle">{which}</text>
       </g>;
@@ -120,7 +127,6 @@ export function DriveDrawing({ input, label, testId, counted, distance, whole, o
     return <>
       {wheel('driver', l.driver)}
       {wheel('driven', l.driven)}
-      {whole ? ([1, -1] as const).map((side) => <path key={side} data-part="straight" d={line([touch(0, r1, side), touch(apart, r2, side)])} stroke="var(--output)" strokeWidth={3 * u} fill="none" />) : null}
       {distance === 'none' ? null : <g data-centres="true" stroke="var(--muted)" strokeWidth={u}>
         <line x1={at([0, 0])[0]} x2={at([apart, 0])[0]} y1={y} y2={y} />
         {[0, apart].map((x) => <line key={x} x1={at([x, 0])[0]} x2={at([x, 0])[0]} y1={y - 5 * u} y2={y + 5 * u} />)}

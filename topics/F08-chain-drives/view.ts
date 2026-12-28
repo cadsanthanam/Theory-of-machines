@@ -92,7 +92,7 @@ export const stepRad = (teeth: number): number => toothRad(teeth) / EXPERIMENT.s
 
 // ---- Words of the activities ------------------------------------------------------------------------------------------------------------
 
-export const ACTIVITY_TITLES = ['A chain on a polygon', 'Fewer teeth, rougher drive', 'Count teeth, not diameters'] as const;
+export const ACTIVITY_TITLES = ['A chain on a polygon', 'Choose the number of teeth', 'Count teeth, not diameters'] as const;
 export const INSTRUCTIONS = [
   'Turn the sprocket slowly and watch the straight part of the chain.',
   'Choose 9, 17 or 25 teeth and compare.',
@@ -101,13 +101,20 @@ export const INSTRUCTIONS = [
 export const GUESSES = [
   { task: 'While the sprocket turns steadily, the speed of the chain will:', options: ['stay the same', 'change a little', 'change a lot'] },
   { task: 'With 9 teeth instead of 17, the ripple will be:', options: ['smaller', 'about the same', 'larger'] },
-  { task: 'To find the driven speed you need to:', options: ['count the teeth', 'measure the diameters'] },
+  { task: 'To set the shafts 100 mm further apart, the chain will need about:', options: ['6 more links', '12 more links', '25 more links'] },
 ] as const;
 export const REMEMBER = [
   'Only the part of the pin’s speed along the chain moves the chain.',
   'The graph shows each speed as a share of its own greatest value, so that you compare ripple with ripple.',
   'Count teeth for the speed. Count whole links for the length. A real drive has one shaft that can be moved, to suit the chain.',
 ] as const;
+/** Said where results will stand, until the learner has guessed or done what the guess is about: one line for each activity. */
+export const WAITING_WORDS = [
+  'The results of this drive appear here after your guess, or once you have turned the sprocket.',
+  'The comparison and the tables appear after your guess, or once you have played 9 teeth and one other number.',
+  'The results appear here after your guess, or once you have tried two distances between the shafts.',
+] as const;
+export const TURN_KEYS_WORDS = 'The sprocket. The right arrow key turns it by one tenth of a tooth.';
 export const SLOWED_WORDS = `Shown ${EXPERIMENT.slowdown} times slower`;
 export const PLOT_AXIS_WORDS = `The axis starts at ${trimmed(100 * EXPERIMENT.plotShareAxis[0], 0)} %`;
 export const TEETH_LIMIT_MESSAGE = `The sprockets on this rig have ${EXPERIMENT.teethChoices[0]}, ${EXPERIMENT.teethChoices[1]} or ${EXPERIMENT.teethChoices[2]} teeth.`;
@@ -223,6 +230,38 @@ export function speedTrace(p: Params): readonly TracePoint[] {
   const span = EXPERIMENT.plotTeeth * toothRad(p.driverTeeth);
   return Array.from({ length: n + 1 }, (_, i) => tracePoint(p, greatest, (span * i) / n));
 }
+/** A given speed is written as it was chosen (300 rev/min), not to the decimal of a result. */
+const givenSpeed = (p: Params): string => `${trimmed(Math.abs(rpmOf(p.driverSpeedRadS)), 1)} rev/min`;
+/** The drive the activities start from, as far as it is given: the pitch and the driver's speed. */
+export function givenRows(p: Params = driveCase()): readonly Row[] {
+  return [['Chain pitch', pitchText(p.pitchM)], ['Driver speed', `${givenSpeed(p)}, ${SENSE_WORDS[senseOf(p)]}`]];
+}
+export function startSentence(p: Params = driveCase()): string {
+  return `The driver turns at ${givenSpeed(p)} ${SENSE_WORDS[senseOf(p)]}, and the chain pitch is ${pitchText(p.pitchM)}.`;
+}
+/** How many teeth of the plot the sprocket has been turned through; every tooth of the plot once the whole trace may be shown. */
+export const traceUpTo = (trace: readonly TracePoint[], teethTurned: number): readonly TracePoint[] =>
+  trace.filter((_, i) => i / EXPERIMENT.plotPointsPerTooth <= teethTurned + 1e-9);
+const lowest = (trace: readonly TracePoint[]): string => percentNumber(Math.min(...trace.map((t) => t.share)));
+export interface TraceOf { readonly teeth: number; readonly points: readonly TracePoint[] }
+/** The text alternative of the speed plot. The dip of the present trace is said only once the whole of it is drawn. */
+export function traceSummary(now: TraceOf, whole: boolean, earlier: TraceOf | null): string {
+  const first = whole
+    ? `Chain speed over three teeth, as a share of its greatest value. With ${now.teeth} teeth it dips to ${lowest(now.points)} %.`
+    : `Chain speed as a share of its greatest value, with ${now.teeth} teeth, as far as the sprocket has been turned.`;
+  return earlier ? `${first} The earlier trace, with ${earlier.teeth} teeth, dips to ${lowest(earlier.points)} %.` : first;
+}
+/** The points of the speed plot as a table: a cell is empty where a trace has not been drawn yet. */
+export function traceTable(now: TraceOf, earlier: TraceOf | null) {
+  const all = earlier ? [now, earlier] : [now], length = Math.max(...all.map((t) => t.points.length));
+  return {
+    caption: 'The points of the speed graph',
+    columns: ['Teeth turned', ...all.flatMap((t) => [`Speed, ${t.teeth} teeth`, `Share, ${t.teeth} teeth`])],
+    rows: Array.from({ length }, (_, i) => [trimmed(i / EXPERIMENT.plotPointsPerTooth, 2),
+      ...all.flatMap((t) => { const q = t.points[i]; return q ? [`${speedNumber(q.speedMPerS)} m/s`, `${percentNumber(q.share)} %`] : ['', '']; })]),
+  };
+}
+
 // ---- Export (topic SSOT 4.1): the two CSV tables in SI at full precision, for the shared `csv`. A quantity without a value is an empty cell. --
 
 export type Cell = string | number;

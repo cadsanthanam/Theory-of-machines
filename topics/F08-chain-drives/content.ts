@@ -1,12 +1,14 @@
 // F08 written problems: three worked examples, three practice problems and eight questions. The wording is the audited lesson
-// manuscript (draft/content.md). Each case states its givens once; every other number a learner reads or is marked against is computed
-// from them by model.ts. The known slips (a pitch taken along the arc, a ratio of diameters, a pitch used as a radius and the like) are
-// plain arithmetic on the givens and on model values. tests/content.test.ts compares each number with draft/fixtures.json, which the
-// independent Python reference writes without the model. All cases are newly authored; wording is draft.
+// manuscript (draft/content.md). Each case states its givens once; every marked answer is computed from them by model.ts. Two kinds of
+// printed number are plain arithmetic here, on the givens and on model values: the intermediate figures of the working (parts, solveFor,
+// the half angle and its sine, a rate in turns a second) and the known slips (a pitch taken along the arc, a ratio of diameters, a pitch
+// used as a radius and the like). tests/content.test.ts compares each number with draft/fixtures.json, which the independent Python
+// reference writes without the model. All cases are newly authored; wording is draft.
 // The manuscript's comparison of worked problem 2 with a belt on the pitch circles is left out: F08's model does not compute it.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
+import { drivenTeethFor } from './model';
 import type { Params } from './model';
 import {
   centresCase, dataOf, driveCase, fig, linksCase, mm, numberOf, percentNumber, pitchesText, rateText, ratioText, rpmOf, speedNumber,
@@ -67,11 +69,11 @@ const c1 = CASES.P001, s1 = drive(c1);
 const c2 = { ...CASES.P001, ...CASES.P002 }, s2 = length(centresCase(c2.centreMm, c2));
 const c3 = CASES.P003, s3 = drive(c3), l3 = length(centresCase(c3.centreMm, c3)), short3 = length(linksCase(c3.links, c3));
 const c4 = CASES.P004, a4 = drive({ pitchMm: c4.pitchMm, rpm: c4.rpm, ...c4.a }), b4 = drive({ pitchMm: c4.pitchMm, rpm: c4.rpm, ...c4.b });
-const c5 = CASES.P005, least5 = least(c5.limit), z5 = least5.teeth, big5 = z5 * c5.reduction;
+const c5 = CASES.P005, least5 = least(c5.limit), z5 = least5.teeth, big5 = drivenTeethFor(z5, c5.reduction);
 const s5 = drive({ pitchMm: c5.pitchMm, rpm: c5.rpm, z1: z5, z2: big5 });
 const c6 = CASES.P006, least6 = least(c6.limit), a6 = drive(c6.a), b6 = drive(c6.b);
 const c101 = CASES.P101, s101 = drive(c101);
-const c102 = CASES.P102, z102 = (c102.z1 * c102.rpm) / c102.drivenRpm, s102 = drive({ pitchMm: c102.pitchMm, z1: c102.z1, z2: z102, rpm: c102.rpm });
+const c102 = CASES.P102, z102 = drivenTeethFor(c102.z1, c102.rpm / c102.drivenRpm), s102 = drive({ pitchMm: c102.pitchMm, z1: c102.z1, z2: z102, rpm: c102.rpm });
 const c103 = CASES.P103, s103 = drive(c103);
 const least105 = least(CASES.P105.limit);
 const c106 = CASES.P106, s106 = length(centresCase(c106.centreMm, c106));
@@ -93,6 +95,8 @@ const halfFixed = (z: number): string => n(180 / z, 3);
 const sine = (pitchMm: number, diameterMm: number): string => n(pitchMm / diameterMm, 5);
 const omega = (rpm: number, decimals: number): string => n(speedOf(rpm), decimals);
 const SENSES = ['counter-clockwise', 'clockwise'] as const;
+/** The option of SENSES that the model's driven speed gives. */
+const senseIndex = (s: ReturnType<typeof drive>): number => (s.d.drivenSpeedRadS > 0 ? 0 : 1);
 const sum = (g: { readonly z1: number; readonly z2: number }): number => (g.z1 + g.z2) / 2;
 /** The two other parts of the length formula, as the working prints them. */
 const parts = (g: { readonly pitchMm: number; readonly z1: number; readonly z2: number }, centreMm: number) => {
@@ -120,7 +124,7 @@ const rise = (id: string, label: string, value: number) => field(id, label, 'mm'
 const speed = (id: string, label: string, value: number) => field(id, label, 'm/s', 'speed', value, 3);
 const shaft = (id: string, label: string, value: number) => field(id, label, 'rev/min', 'shaft', value, 1);
 const ripple = (id: string, label: string, value: number) => field(id, label, '%', 'ripple', value, 2);
-const rate = (id: string, label: string, value: number) => field(id, label, 'per second', 'rate', value, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1);
+const rate = (id: string, label: string, value: number) => field(id, label, '', 'rate', value, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1);
 const count = (id: string, label: string, unit: 'teeth' | 'links', value: number) => num(id, label, unit, value, 0, { integer: true });
 
 const wrong = (otherwise: string, ...slips: readonly (readonly [number, string])[]): Advice => ({ otherwise, slips: slips.map(([value, says]) => ({ value, says })) });
@@ -129,22 +133,16 @@ const PITCH_FORMULA = 'd = p / sin(180°/z).';
 const COUNT_TEETH = 'Count teeth for the speed.';
 const NOT_AN_ARC = 'The pitch is a straight distance, not an arc round the circle. Use d = p / sin(180°/z).';
 
-export const TITLES: Readonly<Record<string, string>> = {
-  'F08-P001': 'One drive, from teeth to chain speed', 'F08-P002': 'How long is the chain?', 'F08-P005': 'How many teeth for a smooth enough drive?',
-  'F08-P003': 'A drive turning clockwise', 'F08-P004': 'Same ratio, different teeth', 'F08-P006': 'Teeth or size?',
-  'F08-P101': 'Diameters and driven speed', 'F08-P102': 'Teeth for a wanted speed', 'F08-P103': 'Three chain speeds', 'F08-P104': 'Why does the speed ripple?',
-  'F08-P105': 'Least number of teeth', 'F08-P106': 'Links, length and shaft distance', 'F08-P107': 'Rise, fall and ripples', 'F08-P108': 'A chain of a given length',
-};
 /** Said under a worked example: the activity of the Experiment that has the same drive. */
 export const TRY_IN_LAB: Readonly<Record<string, string>> = {
   'F08-P001': 'Try it in the lab. Activity 1 has this drive.',
   'F08-P002': 'Try it in the lab. Activity 3 has this drive.',
 };
 export const SOLVE_NOTE: readonly string[] = [
-  'Four methods are taught here, each with a worked problem and at least one practice problem: the pitch circle and the speed ratio from the tooth numbers; the greatest, least and mean chain speed, the ripple, and the rise and fall; the number of links and the distance between the shafts; the least number of teeth that keeps the ripple below a limit.',
+  'Four methods are taught here, each with a worked example and at least one practice problem: the pitch circle and the speed ratio from the tooth numbers; the greatest, least and mean chain speed, the ripple, and the rise and fall; the number of links and the distance between the shafts; the least number of teeth that keeps the ripple below a limit.',
   'How answers are checked: each number has a small allowance. Numbers of teeth and links must be exact. A direction or a choice is checked on its own. Type answers in the unit shown beside the box. Keep at least five figures in a sine while you work, and round only your final answer.',
 ];
-export const ASSESSMENT_NOTE = 'One question at a time. Type answers in the unit shown beside the box, and round only your final answer. You can ask for a hint and try again as often as you like.';
+export const ASSESSMENT_NOTE = 'Type answers in the unit shown beside the box, and round only your final answer. You can ask for a hint and try again as often as you like.';
 
 /** The drawing of each figure that shows a particular drive. `unknown` hides the tooth numbers, which are to be found. */
 export const FIGURE_CASES: Readonly<Record<string, { readonly input: Params; readonly teeth: 'shown' | 'unknown'; readonly distance: 'value' | 'letter' | 'none' }>> = {
@@ -185,7 +183,7 @@ export const worked: readonly GearProblem[] = [
     prompt: `Chain pitch p = ${P(c1.pitchMm)} mm. Driver z₁ = ${c1.z1} teeth, driven sprocket z₂ = ${c1.z2} teeth. The driver turns at ${c1.rpm} rev/min counter-clockwise. Find (a) both pitch-circle diameters; (b) the driven speed and its direction; (c) the greatest, least and mean chain speed, the ripple, and the rise and fall of the straight part; (d) how many times a second the speed ripples.`,
     fields: [
       diameter('d1', 'Driver pitch-circle diameter', s1.d1), diameter('d2', 'Driven pitch-circle diameter', s1.d2), shaft('n2', 'Driven speed', s1.n2),
-      choice('turn', 'The driven sprocket turns', SENSES, 0), speed('vmax', 'Greatest chain speed', s1.vmax), speed('vmin', 'Least chain speed', s1.vmin),
+      choice('turn', 'The driven sprocket turns', SENSES, senseIndex(s1)), speed('vmax', 'Greatest chain speed', s1.vmax), speed('vmin', 'Least chain speed', s1.vmin),
       speed('vmean', 'Mean chain speed', s1.vmean), ripple('ripple', 'Ripple', s1.ripple), rise('rise', 'Rise and fall', s1.rise), rate('rate', 'Ripples a second', s1.rate),
     ],
     methods: [{ name: 'Pitch circle, teeth, then the chain', steps: [
@@ -207,13 +205,13 @@ export const worked: readonly GearProblem[] = [
   },
   {
     id: 'F08-P002', kind: 'worked', figure: 'p002Drive', slip: 'Round the pitches up to an even whole number before you solve for the distance.',
-    prompt: `A chain of ${P(c2.pitchMm)} mm pitch joins a ${c2.z1}-tooth driver and a ${c2.z2}-tooth driven sprocket (the drive of worked problem 1). The shafts are to be about ${c2.centreMm} mm apart. Find how many links the chain needs, how long it is, and how far apart the shafts must be set.`,
+    prompt: `A chain of ${P(c2.pitchMm)} mm pitch joins a ${c2.z1}-tooth driver and a ${c2.z2}-tooth driven sprocket (the drive of Worked example 1). The shafts are to be about ${c2.centreMm} mm apart. Find how many links the chain needs, how long it is, and how far apart the shafts must be set.`,
     fields: [count('links', 'Number of links', 'links', s2.links), distance('chain', 'Chain length', s2.chain), distance('centres', 'Distance between the shafts', s2.centres)],
     methods: [{ name: 'Pitches, whole links, then the distance', steps: [
       'Principle. Find the pitches by the length formula, round up to an even whole number, then solve for the distance.',
-      `(z₁ + z₂)/2 = ${trimmed(sum(c2), 1)} and 2C/p = 2 × ${c2.centreMm}/${P(c2.pitchMm)} = ${n(par2.straight, 2)}.`,
+      `(z₁ + z₂)/2 = ${trimmed(sum(c2), 1)} and 2C/p = 2 × ${c2.centreMm}/${P(c2.pitchMm)} = ${n(par2.straight, 3)}.`,
       `((${c2.z2} − ${c2.z1})/(2π))² = ${n(par2.square, 2)}, and p/C = ${n(par2.ratio, 5)}. Their product is ${n(par2.slope, 3)}.`,
-      `K = ${trimmed(sum(c2), 1)} + ${n(par2.straight, 2)} + ${n(par2.slope, 3)} = ${pitchesText(s2.pitches)} pitches.`,
+      `K = ${trimmed(sum(c2), 1)} + ${n(par2.straight, 3)} + ${n(par2.slope, 3)} = ${pitchesText(s2.pitches)} pitches.`,
       `Round up to an even whole number: ${s2.links} links.`,
       `Length: ${s2.links} × ${P(c2.pitchMm)} = ${D(s2.chain)} mm.`,
       `Distance for ${s2.links} links: A = ${trimmed(sum(c2), 1)}, so K − A = ${trimmed(back2.rest, 1)}; 8B = ${n(back2.eightB, 2)}; √(${trimmed(back2.rest, 1)}² − ${n(back2.eightB, 2)}) = ${n(back2.root, 2)}.`,
@@ -267,11 +265,32 @@ const bare6 = `Smoothness is set by the number of teeth. ${RIPPLE_SLIP}`;
 
 export const practice: readonly GearProblem[] = [
   {
+    id: 'F08-P004', kind: 'practice', slip: 'The ripple depends on the driver’s teeth only.',
+    prompt: `Chain pitch ${P(c4.pitchMm)} mm. The driver turns at ${c4.rpm} rev/min, and the speed is to be reduced ${c4.reduction} to 1. Compare drive A, ${c4.a.z1} teeth driving ${c4.a.z2}, with drive B, ${c4.b.z1} teeth driving ${c4.b.z2}. For each find the pitch-circle diameter of the driver; the greatest, least and mean chain speed; the ripple; the rise and fall; how many times a second the speed ripples; and the driven speed. Which drive runs more smoothly?`,
+    fields: [...rows4, choice('smooth', 'Which drive runs more smoothly?', ['drive A', 'drive B', 'both the same'], a4.ripple < b4.ripple ? 0 : 1)],
+    hint: hintOf('F08-P004'),
+    methods: [{ name: 'Same ratio, different teeth', steps: [
+      `Drive A: d = ${P(c4.pitchMm)} / sin ${n(180 / c4.a.z1, 2)}° = ${P(c4.pitchMm)} / ${sine(c4.pitchMm, a4.d1)} = ${D(a4.d1)} mm, so R = ${n(a4.R1, 2)} mm.`,
+      `Drive B: d = ${P(c4.pitchMm)} / sin ${trimmed(180 / c4.b.z1, 2)}° = ${P(c4.pitchMm)} / ${sine(c4.pitchMm, b4.d1)} = ${D(b4.d1)} mm, so R = ${n(b4.R1, 2)} mm.`,
+      `ω = ${c4.rpm} × π/30 = ${omega(c4.rpm, 2)} rad/s, and there are ${c4.rpm / 60} turns a second.`,
+      `Drive A: greatest ${V(a4.vmax)} m/s, least ${V(a4.vmin)} m/s, mean ${c4.a.z1} × ${metres(c4.pitchMm)} × ${c4.rpm / 60} = ${V(a4.vmean)} m/s.`,
+      `Drive B: greatest ${V(b4.vmax)} m/s, least ${V(b4.vmin)} m/s, mean ${c4.b.z1} × ${metres(c4.pitchMm)} × ${c4.rpm / 60} = ${V(b4.vmean)} m/s.`,
+      `Ripple: A ${pc(a4.ripple)} %, B ${pc(b4.ripple)} %. Rise and fall: A ${n(a4.rise, 2)} mm, B ${n(b4.rise, 2)} mm.`,
+      `There is one ripple for every tooth: A ${c4.a.z1} × ${c4.rpm / 60} = ${rateText(a4.rate)} a second, B ${c4.b.z1} × ${c4.rpm / 60} = ${rateText(b4.rate)} a second.`,
+      `Driven speed: ${c4.rpm}/${c4.reduction} = ${n(a4.n2, 1)} rev/min for both, the same way as the driver.`,
+    ] }],
+    explanation: `A: ${D(a4.d1)} mm; ${V(a4.vmax)}, ${V(a4.vmin)}, ${V(a4.vmean)} m/s; ${pc(a4.ripple)} %; ${n(a4.rise, 2)} mm; ${rateText(a4.rate)} a second. B: ${D(b4.d1)} mm; ${V(b4.vmax)}, ${V(b4.vmin)}, ${V(b4.vmean)} m/s; ${pc(b4.ripple)} %; ${n(b4.rise, 2)} mm; ${rateText(b4.rate)} a second. Both ${n(a4.n2, 1)} rev/min. Drive B runs more smoothly: about a fifth of the ripple, although its chain moves more than twice as fast.`,
+    advice: {
+      ...advice4(a4), ...advice4(b4),
+      smooth: ['Smoothness here means a small ripple. Compare the ripples, not the speeds.', '', 'The two drives have the same ratio, but not the same number of teeth on the driver.'],
+    },
+  },
+  {
     id: 'F08-P003', kind: 'practice', figure: 'p003Drive', slip: 'Count teeth for the speed, and round the links up to an even number.',
     prompt: `Chain pitch ${P(c3.pitchMm)} mm. A ${c3.z1}-tooth driver and a ${c3.z2}-tooth driven sprocket. The driver turns at ${c3.rpm} rev/min clockwise. The shafts are to be about ${c3.centreMm} mm apart. Find both pitch-circle diameters; the driven speed and its direction; the greatest, least and mean chain speed; the ripple; the number of links; the distance between the shafts that suits them; and whether a chain of ${c3.links} links could go round these sprockets.`,
     fields: [
       diameter('d1', 'Driver pitch-circle diameter', s3.d1), diameter('d2', 'Driven pitch-circle diameter', s3.d2), shaft('n2', 'Driven speed', s3.n2),
-      choice('turn', 'The driven sprocket turns', SENSES, 1), speed('vmax', 'Greatest chain speed', s3.vmax), speed('vmin', 'Least chain speed', s3.vmin),
+      choice('turn', 'The driven sprocket turns', SENSES, senseIndex(s3)), speed('vmax', 'Greatest chain speed', s3.vmax), speed('vmin', 'Least chain speed', s3.vmin),
       speed('vmean', 'Mean chain speed', s3.vmean), ripple('ripple', 'Ripple', s3.ripple), count('links', 'Number of links', 'links', l3.links),
       distance('centres', 'Distance between the shafts', l3.centres), choice('short', `Could a chain of ${c3.links} links go round these sprockets?`, ['yes', 'no'], short3.links ? 0 : 1),
     ],
@@ -299,28 +318,7 @@ export const practice: readonly GearProblem[] = [
       ripple: wrong('The ripple is 1 − cos(180°/z).'),
       links: wrong('Round the pitches up to an even whole number.', [l3.links - 1, 'Round up, and to an even number.']),
       centres: wrong('Solve for the distance with the number of links you chose.'),
-      short: [`With the sprockets touching, the chain already needs ${pitchesText(short3.touchingPitches)} pitches.`, ''],
-    },
-  },
-  {
-    id: 'F08-P004', kind: 'practice', slip: 'The ripple depends on the driver’s teeth only.',
-    prompt: `Chain pitch ${P(c4.pitchMm)} mm. The driver turns at ${c4.rpm} rev/min, and the speed is to be reduced ${c4.reduction} to 1. Compare drive A, ${c4.a.z1} teeth driving ${c4.a.z2}, with drive B, ${c4.b.z1} teeth driving ${c4.b.z2}. For each find the pitch-circle diameter of the driver; the greatest, least and mean chain speed; the ripple; the rise and fall; how many times a second the speed ripples; and the driven speed. Which drive runs more smoothly?`,
-    fields: [...rows4, choice('smooth', 'Which drive runs more smoothly?', ['drive A', 'drive B', 'both the same'], a4.ripple < b4.ripple ? 0 : 1)],
-    hint: hintOf('F08-P004'),
-    methods: [{ name: 'Same ratio, different teeth', steps: [
-      `Drive A: d = ${P(c4.pitchMm)} / sin ${n(180 / c4.a.z1, 2)}° = ${P(c4.pitchMm)} / ${sine(c4.pitchMm, a4.d1)} = ${D(a4.d1)} mm, so R = ${n(a4.R1, 2)} mm.`,
-      `Drive B: d = ${P(c4.pitchMm)} / sin ${trimmed(180 / c4.b.z1, 2)}° = ${P(c4.pitchMm)} / ${sine(c4.pitchMm, b4.d1)} = ${D(b4.d1)} mm, so R = ${n(b4.R1, 2)} mm.`,
-      `ω = ${c4.rpm} × π/30 = ${omega(c4.rpm, 2)} rad/s, and there are ${c4.rpm / 60} turns a second.`,
-      `Drive A: greatest ${V(a4.vmax)} m/s, least ${V(a4.vmin)} m/s, mean ${c4.a.z1} × ${metres(c4.pitchMm)} × ${c4.rpm / 60} = ${V(a4.vmean)} m/s.`,
-      `Drive B: greatest ${V(b4.vmax)} m/s, least ${V(b4.vmin)} m/s, mean ${c4.b.z1} × ${metres(c4.pitchMm)} × ${c4.rpm / 60} = ${V(b4.vmean)} m/s.`,
-      `Ripple: A ${pc(a4.ripple)} %, B ${pc(b4.ripple)} %. Rise and fall: A ${n(a4.rise, 2)} mm, B ${n(b4.rise, 2)} mm.`,
-      `There is one ripple for every tooth: A ${c4.a.z1} × ${c4.rpm / 60} = ${rateText(a4.rate)} a second, B ${c4.b.z1} × ${c4.rpm / 60} = ${rateText(b4.rate)} a second.`,
-      `Driven speed: ${c4.rpm}/${c4.reduction} = ${n(a4.n2, 1)} rev/min for both, the same way as the driver.`,
-    ] }],
-    explanation: `A: ${D(a4.d1)} mm; ${V(a4.vmax)}, ${V(a4.vmin)}, ${V(a4.vmean)} m/s; ${pc(a4.ripple)} %; ${n(a4.rise, 2)} mm; ${rateText(a4.rate)} a second. B: ${D(b4.d1)} mm; ${V(b4.vmax)}, ${V(b4.vmin)}, ${V(b4.vmean)} m/s; ${pc(b4.ripple)} %; ${n(b4.rise, 2)} mm; ${rateText(b4.rate)} a second. Both ${n(a4.n2, 1)} rev/min. Drive B runs more smoothly: about a fifth of the ripple, although its chain moves more than twice as fast.`,
-    advice: {
-      ...advice4(a4), ...advice4(b4),
-      smooth: ['Smoothness here means a small ripple. Compare the ripples, not the speeds.', '', 'The two drives have the same ratio, but not the same number of teeth on the driver.'],
+      short: [`Find the pitches needed with the two pitch circles just touching, and compare that with ${c3.links}.`, ''],
     },
   },
   {
@@ -339,7 +337,7 @@ export const practice: readonly GearProblem[] = [
     ] }],
     explanation: `${least6.teeth} teeth. ${D(a6.d1)} mm and ${D(b6.d1)} mm; ${pc(a6.ripple)} % and ${pc(b6.ripple)} %. A runs more smoothly. The two sprockets are almost the same size, but A has a quarter of the ripple because it has twice the teeth.`,
     advice: {
-      teeth: wrong('z must be greater than 180° divided by the angle whose cosine is 1 − limit.', [least6.teeth - 1, `The number of teeth must be greater than ${n(least6.bound, 2)}. Round up.`]),
+      teeth: wrong('z must be greater than 180° divided by the angle whose cosine is 1 − limit.', [least6.teeth - 1, `${least6.teeth - 1} teeth ripple by ${rippleOf(least6.teeth - 1)} %, still above ${trimmed(100 * c6.limit, 2)} %. The ripple must be below the limit.`]),
       dA: wrong(PITCH_FORMULA, [arc(c6.a.pitchMm, c6.a.z1), NOT_AN_ARC]),
       dB: wrong(PITCH_FORMULA, [arc(c6.b.pitchMm, c6.b.z1), NOT_AN_ARC]),
       rippleA: wrong('The ripple is 1 − cos(180°/z).'),
@@ -359,7 +357,7 @@ const usedPitch = c107.pitchMm * (s107.d.rippleShare);
 export const items: readonly GearProblem[] = [
   question('F08-P101', 'LO1',
     `A chain of ${P(c101.pitchMm)} mm pitch runs on a ${c101.z1}-tooth driver and a ${c101.z2}-tooth driven sprocket. The driver turns at ${c101.rpm} rev/min counter-clockwise. Find both pitch-circle diameters and the driven speed. Which way does the driven sprocket turn?`,
-    [diameter('d1', 'Driver pitch-circle diameter', s101.d1), diameter('d2', 'Driven pitch-circle diameter', s101.d2), shaft('n2', 'Driven speed', s101.n2), choice('turn', 'The driven sprocket turns', SENSES, 0)],
+    [diameter('d1', 'Driver pitch-circle diameter', s101.d1), diameter('d2', 'Driven pitch-circle diameter', s101.d2), shaft('n2', 'Driven speed', s101.n2), choice('turn', 'The driven sprocket turns', SENSES, senseIndex(s101))],
     `d₁ = ${P(c101.pitchMm)} / sin(180°/${c101.z1}) = ${D(s101.d1)} mm, d₂ = ${P(c101.pitchMm)} / sin(180°/${c101.z2}) = ${D(s101.d2)} mm; n₂ = ${c101.rpm} × ${c101.z1}/${c101.z2} = ${n(s101.n2, 1)} rev/min, counter-clockwise.`,
     {
       d1: wrong(PITCH_FORMULA, [arc(c101.pitchMm, c101.z1), NOT_AN_ARC]),
@@ -405,14 +403,14 @@ export const items: readonly GearProblem[] = [
     [count('teeth', 'Least number of teeth', 'teeth', least105.teeth)],
     `z must be greater than 180° divided by the angle whose cosine is ${trimmed(1 - CASES.P105.limit, 3)}, which is ${n(least105.bound, 2)}, so ${least105.teeth} teeth.`,
     {
-      teeth: wrong(HINTS['F08-P105']![1]!, [least105.teeth - 1, `${least105.teeth - 1} teeth give ${rippleOf(least105.teeth - 1)} %, just above ${trimmed(100 * CASES.P105.limit, 2)} %. Take the next whole number above ${n(least105.bound, 2)}.`]),
+      teeth: wrong(HINTS['F08-P105']![1]!, [least105.teeth - 1, `${least105.teeth - 1} teeth give ${rippleOf(least105.teeth - 1)} %, just above ${trimmed(100 * CASES.P105.limit, 2)} %. The ripple must be below the limit.`]),
     }),
   question('F08-P106', 'LO3',
     `A chain of ${P(c106.pitchMm)} mm pitch joins a ${c106.z1}-tooth sprocket and a ${c106.z2}-tooth sprocket, with the shafts about ${c106.centreMm} mm apart. How many links should the chain have, how long is it, and how far apart must the shafts then be?`,
     [count('links', 'Number of links', 'links', s106.links), distance('chain', 'Chain length', s106.chain), distance('centres', 'Distance between the shafts', s106.centres)],
     `K = ${pitchesText(s106.pitches)}, so ${s106.links} links; length ${s106.links} × ${P(c106.pitchMm)} = ${D(s106.chain)} mm; C = ${D(s106.centres)} mm.`,
     {
-      links: wrong('Round up to an even whole number.', [s106.links - 1, `Round up, and to an even number: ${pitchesText(s106.pitches)} becomes ${s106.links}.`]),
+      links: wrong('Round up to an even whole number.', [s106.links - 1, 'Round the pitches up, not down, and finish on an even number of links.']),
       chain: wrong('The length is the number of links times the pitch.'),
       centres: wrong('Solve for the distance with the number of links you chose.'),
     }),
@@ -430,6 +428,6 @@ export const items: readonly GearProblem[] = [
     `(a) A = ${trimmed(sum(c108), 1)}, K − A = ${trimmed(solveFor(c108, c108.links).rest, 1)}, C = ${D(s108.centres)} mm. (b) No: with the pitch circles touching, ${D(too108.touching)} mm apart, the length formula already asks for ${pitchesText(too108.touchingPitches)} pitches.`,
     {
       centres: wrong('C = (p/4) × [(K − A) + √((K − A)² − 8B)].'),
-      short: [`With the sprockets touching, the chain already needs ${pitchesText(too108.touchingPitches)} pitches. ${c108.tooFew} links will not go round.`, ''],
+      short: [`Find the pitches needed with the two pitch circles just touching, and compare that with ${c108.tooFew}.`, ''],
     }),
 ];

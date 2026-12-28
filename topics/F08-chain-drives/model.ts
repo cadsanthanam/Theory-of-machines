@@ -100,6 +100,8 @@ export interface RunData {
 /** Equation (1). The pitch is a straight chord of the pitch circle, not an arc. */
 export const pitchRadiusM = (pitchM: number, teeth: number): number => pitchM / (2 * Math.sin(Math.PI / teeth));
 const rippleShareOf = (teeth: number): number => 1 - Math.cos(Math.PI / teeth);
+/** Equation (2) turned round: the teeth of a driven sprocket that turns `turnsSlower` times more slowly than the driver, z2 = z1 × ω1/ω2. */
+export const drivenTeethFor = (driverTeeth: number, turnsSlower: number): number => driverTeeth * turnsSlower;
 /** Equation (5): the smallest whole number above the bound π / arccos(1 − r). */
 function leastTeeth(share: number): { leastDriverTeeth: number; leastTeethBound: number } {
   const bound = Math.PI / Math.acos(1 - share);

@@ -38,6 +38,11 @@ test('F08 activity 1: Play runs, Pause holds, and after a tooth the observation 
   expect(await page.getByTestId('f08-experiment').getAttribute('data-turned')).toBe(turned);
   await page.getByTestId('f08-step').click();
   await expect(page.locator('[data-speed=along] line')).toHaveCount(1);
+  const before = await page.getByTestId('f08-experiment').getAttribute('data-turned');
+  await page.getByTestId('f08-turn').press('ArrowRight');
+  await expect(page.getByTestId('f08-experiment')).not.toHaveAttribute('data-turned', before!);
+  await page.getByTestId('f08-plot').locator('summary').click();
+  await expect(page.getByTestId('f08-plot').locator('details tbody tr').first()).toBeVisible();
   await page.screenshot({ path: 'w1-evidence/f08-polygon.png', fullPage: true });
   await more(page);
   await expect(page.getByTestId('f08-tooth').locator('tbody tr')).toHaveCount(3);
@@ -67,6 +72,8 @@ test('F08 activity 3: tap both sprockets, then choose the centres', async ({ pag
   await expect(state(page)).toContainText('134.2 rev/min');
   await page.getByRole('group', { name: 'Shafts about this far apart' }).getByText('500 mm').click();
   await expect(state(page)).toContainText('509.2 mm');
+  // nothing of this drawing is dragged, so a touch on it still scrolls the page
+  await expect(page.getByTestId('f08-drive')).toHaveCSS('touch-action', 'auto');
   await page.screenshot({ path: 'w1-evidence/f08-count.png', fullPage: true });
 });
 

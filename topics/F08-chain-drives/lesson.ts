@@ -1,7 +1,8 @@
 // F08 reading text: Overview, Concepts (one quick check each), Recap and the figure captions with their text alternatives.
 // The wording is the audited lesson manuscript (draft/content.md); the options and replies of the quick checks are written from the
-// manuscript's concepts, whose prompts it gives without options. Every number is computed from model.ts and compared with
-// draft/fixtures.json by tests/content.test.ts. Wording is draft and has had no faculty review.
+// manuscript's concepts, whose prompts it gives without options. The numbers come from model.ts, with a few simple figures worked out
+// here on its values (a half angle, the circumference, z × p, the touching and nearest-even cases); tests/content.test.ts compares each
+// with draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { CASES, FIGURE_CASES } from './content';
 import { centresCase, dataOf, driveCase, fig, mm, numberOf, percentNumber, pinWords, pitchText, poseOf, speedNumber, trimmed } from './view';
@@ -33,24 +34,18 @@ const pinAtTop = pinWords(0, 'ccw');
 
 /** Captions and text alternatives. The drawings themselves are made on screen from the data in view.ts and content.ts. */
 export const FIGURES: Readonly<Record<string, FigureText>> = {
-  drive: { title: 'A chain drive', text: 'A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise.' },
-  pins: { title: 'The pins on a sprocket', text: `A sprocket with ${z} pins at the corners of a polygon. The pitch p is one straight side of the polygon, not the arc. The pitch circle passes through all the pin centres.` },
+  drive: { title: 'A chain drive', text: 'A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise. The straight parts of the chain between them are not drawn.' },
+  pins: { title: 'The pins on a sprocket', text: `A sprocket with ${z} pins at the corners of a polygon. Each straight side of the polygon is one pitch p long; the pitch is not measured along the circle. The pitch circle passes through all the pin centres.` },
   counted: { title: 'Two sprockets, counted', text: `The driver with ${c.z1} teeth and the driven sprocket with ${c.z2} teeth. Both turn counter-clockwise. The distance between their centres is marked C.` },
-  carrying: { title: 'The carrying pin at two places', text: `With the driver turning counter-clockwise, the carrying pin ${pinAtTop} of the sprocket moves level, and the chain moves at ${vmax} m/s. Half a tooth later the pin’s velocity is tilted, and only ${vmin} m/s of it moves the chain. The speed trace dips once for every tooth.` },
-  three: { title: 'Three sprockets, three traces', text: `Sprockets with 9, ${z} and 25 teeth. The speed of the chain dips by ${rippleOf(9)} % with 9 teeth, ${rippleOf(z)} % with ${z} and ${rippleOf(25)} % with 25.` },
-  whole: { title: 'The whole chain', text: `A chain of ${links} links goes right round the ${c.z1}-tooth driver and the ${c.z2}-tooth driven sprocket. The shaft centres are ${apart} mm apart.` },
-  p001Drive: { title: 'The drive of worked problem 1', text: `A ${f1.driverTeeth}-tooth driver turning counter-clockwise at ${rpmIn(f1.driverSpeedRadS)} rev/min drives a ${f1.drivenTeeth}-tooth sprocket by a chain of ${pitchText(f1.pitchM)} pitch. The carrying pin is at the top of the driver, and its velocity points along the chain.` },
-  p002Drive: { title: 'The drive of worked problem 2', text: `A chain goes round a ${f2.driverTeeth}-tooth driver and a ${f2.drivenTeeth}-tooth driven sprocket. The distance between the shaft centres, C, is to be found.` },
-  p005Drive: { title: 'The drive of worked problem 3', text: `A chain joins a small driving sprocket, turning at ${c5.rpm} rev/min, to a larger conveyor sprocket that turns the same way, more slowly. The two tooth numbers are the unknowns.` },
+  carrying: { title: 'The carrying pin at two places', text: `With the driver turning counter-clockwise, the carrying pin is first ${halfTooth}° before the top: its velocity is tilted, and only ${vmin} m/s of it moves the chain. Half a tooth later it is ${pinAtTop} of the sprocket: it moves level, and the chain moves at ${vmax} m/s.` },
+  three: { title: 'Three sprockets, three traces', text: `The speed of the chain over three teeth, for sprockets of 9, ${z} and 25 teeth. It dips by ${rippleOf(9)} % with 9 teeth, ${rippleOf(z)} % with ${z} and ${rippleOf(25)} % with 25.` },
+  whole: { title: 'The whole chain', text: `A chain of ${links} links goes round the ${c.z1}-tooth driver and the ${c.z2}-tooth driven sprocket, whose shaft centres are ${apart} mm apart. The links on the sprockets are drawn; the straight parts between them are not.` },
+  p001Drive: { title: 'The drive of Worked example 1', text: `A ${f1.driverTeeth}-tooth driver turning counter-clockwise at ${rpmIn(f1.driverSpeedRadS)} rev/min drives a ${f1.drivenTeeth}-tooth sprocket by a chain of ${pitchText(f1.pitchM)} pitch.` },
+  p002Drive: { title: 'The drive of Worked example 2', text: `A chain goes round a ${f2.driverTeeth}-tooth driver and a ${f2.drivenTeeth}-tooth driven sprocket. The distance between the shaft centres, C, is to be found.` },
+  p005Drive: { title: 'The drive of Worked example 3', text: `A chain joins a small driving sprocket, turning at ${c5.rpm} rev/min, to a larger conveyor sprocket that turns the same way, more slowly. The two tooth numbers are the unknowns.` },
   p003Drive: { title: 'The drive of this problem', text: `A ${f3.driverTeeth}-tooth driver turning clockwise drives a ${f3.drivenTeeth}-tooth sprocket by a chain. A curved arrow on the driver shows the clockwise turning.` },
   p101Drive: { title: 'The drive of this question', text: `A ${f101.driverTeeth}-tooth driver turning counter-clockwise drives a ${f101.drivenTeeth}-tooth sprocket by a chain. A curved arrow on the driver shows the counter-clockwise turning.` },
 };
-
-export const OUTCOMES: readonly string[] = [
-  'Find the pitch-circle diameter of a sprocket from the chain pitch and the number of teeth, and find the speed and the direction of the driven sprocket.',
-  'Explain why the speed of the chain ripples although the sprocket turns steadily, and calculate the greatest, least and mean chain speed.',
-  'Choose a number of teeth that keeps the ripple small, and find how many links a chain needs and how far apart the shafts must be.',
-];
 
 export const lesson: LessonData = {
   topicId: 'F08',
@@ -69,7 +64,7 @@ export const lesson: LessonData = {
       { to: '/lab/G01/concepts', label: 'Gear terminology and ratio', text: 'You met the velocity ratio ω₂/ω₁, the speed ratio with its sign. A chain turns both sprockets the same way, so its ratio is positive, and you find it by counting teeth.' },
     ],
   },
-  scope: 'The links and sprockets are treated as perfectly rigid, and the straight part of the chain is kept level. The driven sprocket has a small ripple of its own, which is left out: only its average speed is given. The length formula is an estimate. Nothing here is about loads, wear, noise or life, and the chains and speeds are teaching values. Draft content, faculty review pending.',
+  scope: 'The links and sprockets are treated as perfectly rigid, and the straight part of the chain is kept level. For the driven sprocket only the speed found by counting teeth is given. The length formula is an estimate. Nothing here is about loads, wear, noise or life, and the chains and speeds are teaching values. Draft content, faculty review pending.',
   symbols: [
     ['p', 'Chain pitch, a straight distance', 'mm'],
     ['z', 'Number of teeth', 'none'],
