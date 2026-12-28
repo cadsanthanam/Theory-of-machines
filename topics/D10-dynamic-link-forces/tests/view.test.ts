@@ -2,10 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
-  DEG, N_PER_SQUARE, PRESETS, SQUARE_MM, accelerationArrows, appliedCouples, cursorObservation, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
+  DEG, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
   playbackLabel, poseOf, powerBars, queryOf, readouts, scaleNote, sig, slowObservation, solvedAt, speedCurve, speedObservation, stateSentence, tableRows, torquePlot, turnObservation, turnOf,
 } from '../view';
-import type { Settings } from '../view';
+import type { Activity, Settings } from '../view';
 
 const written = (file as unknown as { written: Record<string, { value: number | number[] }> }).written;
 const n = (key: string) => written[key]!.value as number, v = (key: string) => written[key]!.value as number[];
@@ -38,6 +38,20 @@ describe('the drawing', () => {
     expect(scaleNote(3)).toBe('Force scale: 50 N per grid square.');
     expect(inertiaArrows(q, 10).map((a) => [a.dashed, sig(a.size)])).toEqual([[true, '47.8'], [true, '24.5']]);
     expect(accelerationArrows(q).map((a) => a.label)).toEqual(['a_A: 300 m/s²', 'a_B: 205 m/s²', 'a_G₃: 239 m/s²', 'a_G₄: 102 m/s²']);
+  });
+  it('holds every arrow an activity can draw inside its frame at every crank angle', () => {
+    const cases: [Activity, Settings][] = [[1, loaded], [1, { ...loaded, plane: 'vertical' }], [3, fast]];
+    for (const speedRadS of [10, 50, 100] as const) for (const load of [false, true]) for (const plane of ['horizontal', 'vertical'] as const) cases.push([2, { speedRadS, load, plane, thetaDeg: 0 }]);
+    for (const [activity, s] of cases) {
+      const p = paramsOf(s), stage = STAGES[activity], per = N_PER_SQUARE[activity];
+      for (let deg = 0; deg < 360; deg += 2) {
+        const now = queryOf(p, deg * DEG);
+        const tips = [...pinArrows(now, per), ...(activity === 2 ? inertiaArrows(now, per) : [])].map((a) => [a.atMm[0] + a.vecMm[0], a.atMm[1] + a.vecMm[1]] as const);
+        for (const [x, y] of tips) {
+          expect(x >= stage.x && x <= stage.x + stage.width && y >= stage.y && y <= stage.y + stage.height, `${activity} ${s.speedRadS} ${s.load} ${s.plane} at ${deg}: ${x}, ${y}`).toBe(true);
+        }
+      }
+    }
   });
   it('says the sense of the torque and of the load', () => {
     expect(appliedCouples(q, params).map((c) => c.label)).toEqual(['Torque on the crank: 0.913 N·m counter-clockwise']);
@@ -79,6 +93,13 @@ describe('the torque over a turn', () => {
     expect(new Set(plot.bands.map((b) => b.above)).size).toBe(2);
     expect(plot.points.map(([, t]) => sig(t)).filter((_, i) => i % 30 === 0).slice(0, 4)).toEqual(['−1.48', '−1.80', '0.952', '0.913']);
   });
+  it('is drawn as far as Play has gone, from where it started and round past 360°', () => {
+    const covered = (start: number, turned: number) => drawnCurve(plot.points, start, turned).flatMap((pt) => (pt ? [pt[0]] : []));
+    expect(covered(90, 0)).toEqual([90]);
+    expect([covered(90, 45)[0], covered(90, 45).at(-1), covered(90, 45).length]).toEqual([90, 135, 46]);
+    expect([covered(300, 90)[0], covered(300, 90).at(-1), covered(300, 90).length]).toEqual([0, 360, 92]);
+    expect(drawnCurve(plot.points, 90, 360)).toBe(plot.points);
+  });
   it('lists the table every 30 degrees', () => {
     const rows = tableRows(params);
     expect(rows).toHaveLength(13);
@@ -94,6 +115,9 @@ describe('the sentences', () => {
   });
   it('activity 2', () => {
     expect(speedObservation(fast, 100)).toBe('At 100 rad/s the crank needs 0.913 N·m, and the pin at A carries 52.5 N.');
+    // Away from 90° the sentence says where the crank is.
+    expect(speedObservation({ ...fast, thetaDeg: 15 }, 100)).toMatch(/^With the crank at 15°: at 100 rad\/s the crank holds back with 2\.95 N·m/);
+    expect(speedObservation({ ...fast, thetaDeg: 15 }, 100, 10)).toMatch(/^With the crank at 15°: Ten times the speed/);
     expect(speedObservation(fast, 100, 10)).toBe('Ten times the speed, a hundred times the torque: 0.00913 N·m at 10 rad/s, 0.913 N·m at 100 rad/s.');
     expect(speedObservation(fast, 50, 10)).toBe('5 times the speed, 25 times the torque: 0.00913 N·m at 10 rad/s, 0.228 N·m at 50 rad/s.');
     expect(speedObservation({ ...fast, load: true }, 100, 10)).toMatch(/^0\.\d+ N·m at 10 rad\/s; 1\.45 N·m at 100 rad\/s\.$/);
