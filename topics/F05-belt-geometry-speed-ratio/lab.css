@@ -1,0 +1,26 @@
+/* F05 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f05-steps,.f05-extras{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f05-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f05-stage{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}}
+.f05-stage>div{min-width:0}
+.f05-strip{margin-top:8px}
+.f05-grab{cursor:grab}.f05-grab:active{cursor:grabbing}
+.f05-turns{margin:6px 0 0;font-size:13px;line-height:18px}
+.f05-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0;padding:0}
+.f05-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f05-tiles dt{font-size:12px;color:var(--muted)}.f05-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.f05-parts{margin:0;padding:0 0 0 20px;font-size:14px;line-height:22px;font-variant-numeric:tabular-nums}
+.f05-parts .f05-total{list-style:none}
+.f05-swatch{display:inline-block;width:14px;height:8px;margin-right:6px;border-radius:2px}
+.f05-range{display:grid;gap:4px;font-size:14px;font-weight:600}.f05-range input{min-height:44px;width:100%;max-width:460px}
+.f05-ends{display:flex;justify-content:space-between;max-width:460px;font-weight:400;color:var(--muted)}
+.f05-head{margin:4px 0 0;font-size:14px;font-weight:600}
+.f05-try .vel-more-body>:is(ol,ul){margin:0;padding-left:20px;font-size:14px;line-height:21px}
+.f05-try .vel-state{margin:0 0 4px}
+.f05-figure{max-width:560px}
+.f05-two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:600px){.f05-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f05-two>*{min-width:0;margin:0}.f05-two p{margin:4px 0 0;font-size:13px;text-align:center}
+.f05-predict{margin:0 0 4px}
+.f05-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f05-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f05-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.f05-words{margin-top:16px}

@@ -1,0 +1,160 @@
+// @vitest-environment jsdom
+// The belt drawing, the three activities and each section drawing itself.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import Lab from '../Lab';
+import { askFor, askedFor } from '../labCase';
+import { arcPath, covered, DriveDrawing } from '../Rig';
+import { TryBelt } from '../TryBelt';
+import { DRIVE_STAGE, dataOf, driveScene, fitInput, stepInput, CENTRE_STEPS_MM } from '../view';
+
+afterEach(() => { cleanup(); resetGearProblems(); });
+
+const numbers = (d: string) => (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+
+describe('the drawing agrees with the model', () => {
+  it('ends each curve where the next straight part starts', () => {
+    for (const p of [stepInput(1200), stepInput(1200, 'crossed'), stepInput(400, 'crossed'), fitInput()]) {
+      const belt = driveScene(p)!.belt!, [s1, s2] = belt.spans;
+      const ends = belt.arcs.map((a) => numbers(arcPath(a)).slice(-2));
+      expect(ends[0]![0]).toBeCloseTo(s2!.from[0], 1);
+      expect(ends[0]![1]).toBeCloseTo(s2!.from[1], 1);
+      expect(ends[1]![0]).toBeCloseTo(s1!.from[0], 1);
+      expect(ends[1]![1]).toBeCloseTo(s1!.from[1], 1);
+    }
+  });
+  it('lays the four parts down one after another', () => {
+    const p = stepInput(1200), d = dataOf(p);
+    expect(covered(p, 0)).toEqual([0, 0, 0, 0]);
+    expect(covered(p, d.spanLengthM)).toEqual([1, 0, 0, 0]);
+    expect(covered(p, d.beltLengthM)).toEqual([1, 1, 1, 1]);
+  });
+  it('keeps every step inside the frame', () => {
+    for (const c of CENTRE_STEPS_MM) for (const drive of ['open', 'crossed'] as const) {
+      const scene = driveScene(stepInput(c, drive));
+      for (const q of scene?.pulleys ?? []) {
+        expect(q.centre[0] - q.radius).toBeGreaterThanOrEqual(0);
+        expect(q.centre[0] + q.radius).toBeLessThanOrEqual(DRIVE_STAGE.width);
+        expect(q.centre[1] - q.radius).toBeGreaterThanOrEqual(0);
+        expect(q.centre[1] + q.radius).toBeLessThanOrEqual(DRIVE_STAGE.height);
+      }
+    }
+  });
+  it('draws the pulleys and no belt when they would touch', () => {
+    const { container } = render(createElement(DriveDrawing, { p: stepInput(340), label: 'no belt', values: true, speed: true }));
+    expect(container.querySelectorAll('[data-pulley]')).toHaveLength(2);
+    expect(container.querySelector('[data-belt]')).toBeNull();
+    expect(container.querySelector('[data-wrap]')).toBeNull();
+  });
+});
+
+const open = () => render(createElement(MemoryRouter, null, createElement(TryBelt)));
+const says = () => screen.getByTestId('f05-says').textContent;
+const state = () => screen.getByTestId('f05-state').textContent;
+const drive = () => screen.getByTestId('f05-drive');
+const belt = (name: 'Open' | 'Crossed') => fireEvent.click(within(screen.getByRole('group', { name: 'The belt' })).getByRole('radio', { name }));
+const more = () => { const d = document.querySelector('details.vel-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
+const to = (step: number) => fireEvent.change(screen.getByTestId('f05-slider'), { target: { value: String(step) } });
+
+describe('open or crossed', () => {
+  it('shows no numbers until the learner does something', () => {
+    open();
+    expect(drive().getAttribute('aria-label')).toContain('no values are shown yet');
+    expect(drive().textContent).toBe('driver (motor)driven (machine)');
+    expect(screen.queryByTestId('f05-tiles')).toBeNull();
+    expect(state()).toBe('');
+    expect(says()).toBe('');
+  });
+  it('says what it found once both belts have been played', () => {
+    open();
+    fireEvent.click(screen.getByTestId('f05-play'));
+    expect(state()).toContain('Open belt: both pulleys turn the same way.');
+    expect(state()).toContain('354.4 rev/min anticlockwise');
+    expect(drive().querySelector('[data-mark]')).not.toBeNull();
+    expect(says()).toBe('');
+    belt('Crossed');
+    expect(state()).toContain('Both are wrapped 213.9°.');
+    expect(drive().querySelector('[data-over]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('f05-play'));
+    expect(says()).toBe('Open: both pulleys turn the same way, and the small one is wrapped 165.6°. Crossed: they turn opposite ways, and both are wrapped 213.9°.');
+    expect(screen.getByTestId('f05-turns').textContent).toContain('Machine pulley: clockwise.');
+  });
+  it('moves the mark along the belt from More', () => {
+    open();
+    more();
+    fireEvent.change(screen.getByTestId('f05-scrub'), { target: { value: '1.2' } });
+    expect(drive().querySelector('[data-mark]')!.getAttribute('data-piece')).toBe('arc-driver');
+    expect(screen.getByTestId('f05-more').textContent).toContain('9.42 m/s');
+  });
+  it('opens at the drive a worked example asks for, once', () => {
+    askFor('crossed');
+    open();
+    expect(screen.getByTestId('f05-experiment').getAttribute('data-drive')).toBe('crossed');
+    expect(state()).toContain('Crossed belt');
+    expect(askedFor()).toBeNull();
+  });
+});
+
+describe('measuring the belt', () => {
+  it('lays the belt on the ruler and reads its four parts', () => {
+    const still = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes('reduce') })) as typeof window.matchMedia;
+    try {
+      open();
+      fireEvent.click(screen.getByRole('button', { name: '2. Measure the belt' }));
+      expect(screen.queryByTestId('f05-parts')).toBeNull();
+      fireEvent.click(screen.getByTestId('f05-unroll'));
+      expect(screen.getByTestId('f05-parts').textContent).toContain('straight part 1: 1190.59 mm');
+      expect(screen.getByTestId('f05-parts').textContent).toContain('3518.33 mm, that is 3.518 m');
+      expect(screen.getByTestId('f05-strip').querySelectorAll('[data-laid]')).toHaveLength(4);
+      expect([...drive().querySelectorAll('[data-number]')].map((n) => n.textContent)).toEqual(['1', '2', '3', '4']);
+      expect(drive().querySelector('[data-speed], [data-turn], [data-span]')).toBeNull();
+      expect(says()).toBe('Two straight parts of 1.191 m and two curved parts make 3.518 m of belt.');
+    } finally { window.matchMedia = still; }
+  });
+});
+
+describe('moving the shafts closer', () => {
+  const start = () => { open(); fireEvent.click(screen.getByRole('button', { name: '3. Move the shafts closer' })); };
+  it('follows the wrap down and refuses the pulleys that would touch', () => {
+    start();
+    expect(state()).toBe('');
+    to(2);
+    expect(says()).toBe('');
+    to(3);
+    expect(says()).toBe('The closer the shafts, the less the belt wraps the small pulley. At 400 mm it wraps only 136.0°.');
+    to(5);
+    expect(state()).toBe('The pulleys would touch. Move the shafts apart: they must be more than 350 mm apart.');
+    expect(drive().querySelector('[data-belt]')).toBeNull();
+    expect(screen.queryByTestId('f05-tiles')).toBeNull();
+  });
+  it('shows the crossed belt and the belt from stock under More', () => {
+    start();
+    more();
+    expect(screen.getByTestId('f05-table').querySelectorAll('tbody tr')).toHaveLength(5);
+    fireEvent.click(screen.getByTestId('f05-crossed'));
+    expect(state()).toContain('302.1°');
+    fireEvent.click(screen.getByTestId('f05-fit'));
+    expect(state()).toContain('A 3.000 m belt fits with the shafts 938.20 mm apart.');
+    expect(screen.getByTestId('f05-distance').textContent).toBe('938.20 mm');
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+    expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
+  });
+  it('pairs each worked example with its practice, with two hints', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    expect(screen.getAllByTestId(/^gear-F05-P00\d$/)).toHaveLength(6);
+    expect(screen.getAllByTestId('f05-hint')).toHaveLength(6);
+    expect(screen.getAllByTestId('f05-lab-link')).toHaveLength(2);
+    for (const id of ['P001', 'P002', 'P005']) expect(screen.getByTestId('gear-F05-' + id).querySelector('figure svg')).not.toBeNull();
+  });
+});
