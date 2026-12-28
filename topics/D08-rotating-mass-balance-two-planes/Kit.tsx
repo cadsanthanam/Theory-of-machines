@@ -12,7 +12,7 @@ import type { Given } from './content';
 import type { Params } from './model';
 import { Arrow, EndPicture, Label, SidePicture, TurnMark, onCircle } from './Rig';
 import {
-  DRAWING_SURFACE, TABLE_CELLS, arrowHint, balanceTarget, degrees, directionOf, fig, lengthOf, markBound, markDrawing, markTable, massText,
+  DRAWING_SURFACE, TABLE_CELLS, arrowFits, arrowHint, balanceFromCouple, balanceTarget, coupleReading, degrees, directionOf, fig, forceReading, lengthOf, markBound, markDrawing, markTable, massForRadius, massText, readingRoom,
   segmentAt, sig, wrapDeg,
 } from './view';
 import type { Construction, Point, Polygon, Segment, TargetArrow } from './view';
@@ -90,16 +90,16 @@ export interface Marked {
   readonly balanceL: { readonly size: number; readonly deg: number } | null;
 }
 export function markWork(k: KitCase, work: Work): Marked {
-  const { c, mode } = k, gap = c.gapMm;
+  const { c, mode } = k;
   // An empty polygon is answered without naming an arrow: the arrow itself is the first rung of the hint.
   const said = (made: Made, message: string) => (made.arrows.length ? message : 'Nothing is drawn yet. Draw one arrow for each mass, head to tail.');
   const t = markTable(c, work.table), table: Fault | null = t ? { step: 'table', arrow: Number(/mass (\d+)/.exec(t)?.[1] ?? 0), message: t } : null;
   const couple = segmentsOf(work.couple.now), force = segmentsOf(work.force.now);
   const cf = markDrawing(c, 'couple', c.couple, couple.arrows, couple.closing, mode === 'balance' ? 'closing' : 'total');
   const side = !cf && couple.closing ? couple.closing : null;
-  let uz = side ? { size: lengthOf(side) * c.unitKgmm2, deg: directionOf(side), units: lengthOf(side) } : null;
+  let uz = side ? coupleReading(c, side) : null;
   let coupleFault: Fault | null = cf ? { step: 'couple', arrow: cf.arrow, message: said(work.couple.now, cf.message) } : null;
-  let balanceM = mode === 'balance' && uz ? { size: uz.size / gap, deg: uz.deg } : null;
+  let balanceM = mode === 'balance' && uz ? balanceFromCouple(c, uz) : null;
   const bound = uz ? (mode === 'balance' ? markBound(balanceM!.size, balanceM!.deg, c.exact.balanceM, c.bounds.balanceM) : markBound(uz.size, uz.deg, c.exact.couple, c.bounds.couple)) : null;
   if (bound) { coupleFault = { step: 'couple', arrow: 0, message: bound }; uz = null; balanceM = null; }
 
@@ -110,7 +110,7 @@ export function markWork(k: KitCase, work: Work): Marked {
     const ff = markDrawing(c, 'force', forceTargets, force.arrows, force.closing, mode === 'balance' ? 'closing' : null);
     forceFault = ff ? { step: 'force', arrow: ff.arrow, message: said(work.force.now, ff.message) } : null;
     if (!ff && mode === 'balance' && force.closing) {
-      balanceL = { size: lengthOf(force.closing) * c.unitKgmm, deg: directionOf(force.closing) };
+      balanceL = forceReading(c, force.closing);
       const far = markBound(balanceL.size, balanceL.deg, c.exact.balanceL, c.bounds.balanceL);
       if (far) { forceFault = { step: 'force', arrow: 0, message: far }; balanceL = null; }
     }
@@ -123,7 +123,7 @@ const saying = (f: Fault): string => (f.step === 'table' ? f.message : `${POLYGO
 
 /**
  * The problem as the shared card marks it. A reading is checked against the side the learner drew, and only once the polygon it comes from
- * is right; until then the field answers with the first fault of that polygon.
+ * is right; until then the field answers with the first fault of that polygon. A reply never prints the reading it marks.
  */
 export function drawnProblem(p: GearProblem, k: KitCase, work: Work): GearProblem {
   const m = markWork(k, work), { c } = k;
@@ -136,11 +136,11 @@ export function drawnProblem(p: GearProblem, k: KitCase, work: Work): GearProble
     if (fault) return { field: { ...f, expected: Number.NaN, also: [] }, says: first };
     const turns = (deg: number, room: number) => ({ expected: deg, abs: room, also: [deg - 360, deg + 360] });
     const balance = f.id === 'massL' || f.id === 'angleL' ? m.balanceL : m.balanceM;
-    if (f.id === 'couple') return { field: { ...f, expected: m.uz!.size, abs: Math.max(0.01 * m.uz!.units, 0.5) * c.unitKgmm2 }, says: `It does not match your side from the start to the last head, which measures ${fig(m.uz!.units, 1)} units. Turn units into kg·mm² with the scale.` };
-    if (f.id === 'coupleAngle') return { field: { ...f, ...turns(m.uz!.deg, 1) }, says: `It does not match your side from the start to the last head, at ${fig(m.uz!.deg, 1)}°.` };
-    if (f.id === 'angleM' || f.id === 'angleL') return { field: { ...f, ...turns(balance!.deg, 1) }, says: `It does not match your closing side, at ${fig(balance!.deg, 1)}°.` };
+    if (f.id === 'couple') return { field: { ...f, expected: m.uz!.size, abs: readingRoom(m.uz!.units, c.unitKgmm2) }, says: 'It does not match your side from the start to the last head. Read its length with the Measure tool, then turn units into kg·mm² with the scale.' };
+    if (f.id === 'coupleAngle') return { field: { ...f, ...turns(m.uz!.deg, 1) }, says: 'It does not match your side from the start to the last head. Read its direction with the Measure tool.' };
+    if (f.id === 'angleM' || f.id === 'angleL') return { field: { ...f, ...turns(balance!.deg, 1) }, says: 'It does not match your closing side. Read its direction with the Measure tool.' };
     // The room of the answer rule (SSOT 3.6), about the value of the learner's own side.
-    const expected = balance!.size / k.params.correctionRadii.lM / 1000;
+    const expected = massForRadius(balance!.size, k.params.correctionRadii[f.id === 'massM' ? 'mM' : 'lM']);
     return { field: { ...f, expected }, says: f.id === 'massM' ? 'It does not match your closing side: turn its length into kg·mm², divide by the distance from L to M, then by the balance radius.' : 'It does not match your closing side: turn its length into kg·mm, then divide by the balance radius.' };
   };
   const all = p.fields.map(marked);
@@ -275,7 +275,7 @@ function Table({ id, k, work, mark }: { id: string; k: KitCase; work: Work; mark
 export interface DrawingKitProps {
   readonly id: string;
   readonly k: KitCase;
-  /** A practice problem shows the exact values after Check; a question keeps them for the right answer. */
+  /** A practice problem shows the exact values after a Check that the drawing passes; a question keeps them for the right answer. */
   readonly practice?: boolean;
   /** The second and third rungs of the hint ladder, as the problem words them. */
   readonly rungs?: readonly [string, string];
@@ -338,11 +338,10 @@ export function DrawingKit({ id, k, practice = false, rungs = DEFAULT_RUNGS }: D
   const missingBalance = which === 'force' && k.mode === 'balance' && !!fault && /M balance arrow/.test(fault.message) && fault.arrow === 0;
   const wantedArrow: TargetArrow | undefined = onThis ? (fault.arrow ? targets.find((t) => t.number === fault.arrow) : missingBalance ? targets.find((t) => t.number === 0) : undefined) : undefined;
   const wantsSide = onThis && !wantedArrow && /side from|closing side/.test(fault.message);
-  const fits = (a: Segment) => targets.some((x) => Math.abs(lengthOf(a) - x.lengthU) <= Math.max(0.01 * x.lengthU, 0.5) && Math.abs(wrapDeg(directionOf(a) - x.angleDeg + 180) - 180) <= 1);
   // The faint arrow of the third rung: from where the first wrong arrow starts, or from the end; for the closing side, start to last head.
   let faint: Segment | null = null;
   if (rung >= 3 && wantedArrow) {
-    const wrongAt = s.arrows.findIndex((a) => !fits(a));
+    const wrongAt = s.arrows.findIndex((a) => !targets.some((x) => arrowFits(a, x)));
     faint = segmentAt(wrongAt < 0 ? end : s.points[wrongAt]!, wantedArrow.lengthU, wantedArrow.angleDeg);
   } else if (rung >= 3 && wantsSide && s.arrows.length) {
     faint = k.mode === 'totals' ? { from: [0, 0], to: end } : { from: end, to: [0, 0] };
@@ -426,7 +425,8 @@ export function DrawingKit({ id, k, practice = false, rungs = DEFAULT_RUNGS }: D
     <div className="d08-feedback" role="status" data-testid="d08-kit-result">
       {stale ? null : <>
         <p>{fault ? saying(fault) : passes}</p>
-        {practice ? <p data-testid="d08-kit-exact">{exact}</p> : null}
+        {/* The exact values answer the practice problem: only for a drawing that passes. */}
+        {practice && !fault ? <p data-testid="d08-kit-exact">{exact}</p> : null}
       </>}
     </div>
     {rung > 0 ? <ol className="d08-rungs" data-testid="d08-rungs" aria-live="polite">

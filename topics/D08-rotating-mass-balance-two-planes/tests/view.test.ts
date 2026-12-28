@@ -6,7 +6,7 @@ import { CASES, paramsOf } from '../content';
 import {
   COUPLE_POLYGON_SCALE_TEXT, DIAGRAM_TITLE, EXPERIMENT, FORCE_POLYGON_SCALE_TEXT, FORCE_SCALE_TEXT, STATE_SENTENCES, arrowHint, atRestOnlySentence, balanceMassesKg,
   balanceTarget, balancedInL, closedSettings, constructionOf, coupleDrawing, derivedRight, directionOf, endView, exactBalanceSentence, feelSentence, fig, forceDrawing,
-  gapOf, lengthOf, markBound, markDrawing, markSideReading, massTable, nearBest, nudged, onePlaneSentence, onePlaneSentences, pairCase, pairSentences, playAngleRad,
+  gapOf, lengthOf, markBound, markDrawing, massForRadius, massTable, nearBest, nudged, onePlaneSentence, onePlaneSentences, pairCase, pairSentences, playAngleRad, readingRoom,
   radians, releaseSentence, residualSentence, segmentAt, sideView, sig, slowedBadge, solved, spinSentence, stateSentences, textAlternative, withBalancesAt,
   withExactBalance,
 } from '../view';
@@ -179,9 +179,10 @@ describe('the learner-built polygons', () => {
   });
   it('takes a reading of the learner’s own side, then holds it to the outer bound', () => {
     const size = lengthOf(sideU) * c102.unitKgmm2, deg = directionOf(sideU);
-    expect(markSideReading(sideU, c102.unitKgmm2, size, deg)).toBeNull();
-    expect(markSideReading(sideU, c102.unitKgmm2, size * 1.03, deg)).toContain('your reading gives');
-    expect(markSideReading(sideU, c102.unitKgmm2, size, deg + 1.5)).not.toBeNull();
+    // SSOT 3.7: within 1 % or half a drawing unit of the side drawn, whichever is larger.
+    expect([readingRoom(40, 500), readingRoom(63, 500)]).toEqual([250, 315]);
+    // 60 kg·mm at 120 mm is half a kilogram.
+    expect(massForRadius(60, 0.12)).toBeCloseTo(0.5, 12);
     expect(markBound(size, deg, c102.exact.couple, c102.bounds.couple)).toBeNull();
     expect(markBound(size + 1.1 * c102.bounds.couple, deg, c102.exact.couple, c102.bounds.couple)).toContain('not close enough');
     expect(derivedRight(61, 60.98, 0.05)).toBe(true);

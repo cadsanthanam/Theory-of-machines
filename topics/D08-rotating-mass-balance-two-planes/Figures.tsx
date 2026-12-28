@@ -99,7 +99,7 @@ function CloserPlanes() {
   </svg>;
 }
 
-// ---- The worked problems --------------------------------------------------------------------------------------------------------------
+// ---- The worked examples ---------------------------------------------------------------------------------------------------------------
 
 const c1 = CASES.P001, c2 = CASES.P002, c3 = CASES.P003, c4 = CASES.P004;
 const numbered = (n: number) => Array.from({ length: n }, (_, i) => String(i + 1));
@@ -166,7 +166,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   p001Shaft: <><Fig k="p001Shaft"><Views params={paramsOf(c1.masses, c1)} label={words('p001Shaft')} names={c1.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c1.masses.length)} /></Fig>{inLab('P001')}</>,
   p002Drawing: <Fig k="p002Drawing" note="The drawing grows as you show the steps.">
     <Views params={paramsOf(c2.masses, c2)} label={words('p002Drawing')} support="none" names={c2.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c2.masses.length)} />
-    <WorkedDrawing c={twoKit} label={'worked problem 2. ' + words('p002Drawing')} />
+    <WorkedDrawing c={twoKit} label={'worked example 2. ' + words('p002Drawing')} />
   </Fig>,
   p003Overhung: <><Fig k="p003Overhung"><Views params={paramsOf(c3.masses, c3)} label={words('p003Overhung')} names={c3.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c3.masses.length)} /></Fig>{inLab('P003')}</>,
   p004Pair: <Fig k="p004Pair" note={`Planes and bearings at ${c4.planes[0]} and ${fig(c4.planes[1], 0)} mm.`}><Views params={paramsOf(c4.masses, c4)} label={words('p004Pair')} names={c4.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c4.masses.length)} /></Fig>,
