@@ -122,13 +122,19 @@ export function stateSentence(c: Case | F02Input): string {
   return `The load drives the screw down. Hold the handle back with ${torque(-m)} N·m (${force(-d.handleForceLowerN)} N) to lower it slowly.`;
 }
 
-/** The text alternative of the stage (SSOT 4). */
-export function stageText(c: Case): string {
+/**
+ * The text alternative of the stage (SSOT 4). Before the learner has acted it does not say what the action will show: `ramp` false
+ * leaves the slope out, and `released` false leaves out whether a jack with no torque on it holds.
+ */
+export function stageText(c: Case, shown: { readonly ramp?: boolean; readonly released?: boolean } = {}): string {
+  const { ramp = true, released = true } = shown;
   const d = dataOf(c), slope = d.threadState === 'self-locking' ? 'gentler than' : d.threadState === 'edge' ? 'equal to' : 'steeper than';
-  const op = c.operation ?? 'let-go';
-  const end = op === 'raise' ? 'Raising: the load moves up.' : op === 'lower' ? 'Lowering: the load moves down.'
+  const op = c.operation ?? 'let-go', resting = op === 'let-go' && !released;
+  const end = op === 'raise' ? 'Raising: the load moves up.' : op === 'lower' ? 'Lowering: the load moves down.' : resting ? 'At rest, carrying its load.'
     : `Let go: ${d.jackState === 'holds' ? 'it holds its load' : d.jackState === 'edge' ? 'it is on the edge' : 'the load runs down'}.`;
-  return `Screw jack, ${startsWords(c.starts)}. One turn of the thread is a ramp of ${angle(d.leadAngleRad)}, ${slope} the friction angle of ${angle(d.frictionAngleRad)}.${c.collar ? " The collar's friction is added." : ''} ${end}`;
+  const turn = !ramp ? 'One turn of the thread is picked out.'
+    : `One turn of the thread is a ramp of ${angle(d.leadAngleRad)}${resting ? '' : `, ${slope} the friction angle of ${angle(d.frictionAngleRad)}`}.`;
+  return `Screw jack, ${startsWords(c.starts)}. ${turn}${c.collar ? " The collar's friction is added." : ''} ${end}`;
 }
 
 // Numbers beside the stage and the tables (in More)
@@ -289,8 +295,20 @@ export function moreLines(id: ActivityId, c: Case): readonly string[] {
       `The sloping side of the ramp is ${fig(1000 * d.unwrappedSlopeLengthM, 1)} mm long with ${startsWords(c.starts)}.`,
     ];
   }
-  if (id === 'A002') return [workLine('raise'), workLine('lower'), handleLine(), collarLine()];
-  return [curveSampleLine(), letGoSentence({ starts: 3, collar: true })];
+  // The collar is named only while its friction is added, and the work over a turn then includes the collar's, as the line beside the handle does.
+  // The collar's own line gives the push on the handle, so the thread-only push is left out then.
+  if (id === 'A002') {
+    const run: Case = { starts: 1, collar: c.collar ?? false };
+    return [workLine('raise', run), workLine('lower', run), c.collar ? collarLine() : handleLine()];
+  }
+  return [curveSampleLine()];
+}
+
+/** Where the handle has got to in a raise or lower case: the load's travel and the work so far, from the model's query. */
+export function travelLine(c: Case, psiDeg: number): string {
+  const s = sampleOf(c, psiDeg * DEG), raising = c.operation === 'raise';
+  return `Handle turned ${fig(psiDeg, 0)}°: the load has ${raising ? 'risen' : 'fallen'} ${mm(Math.abs(s.loadTravelM))} mm. Work put in ${joules(s.workInJ)} J; ${
+    raising ? `the load gains ${joules(s.workOnLoadJ)} J` : `the load gives ${joules(-s.workOnLoadJ)} J`}; ${joules(s.frictionWorkJ)} J goes to friction.`;
 }
 
 // Playback and export (SSOT 2.8)
@@ -320,7 +338,8 @@ export function jackScene(c: Case, psiDeg = 0) {
     const y = JACK_STAGE.nutTopY - k * pitch;
     return { points: [[cx - outer, y], [cx + outer, y - slant], [cx + outer, y - slant - pitch / 2], [cx - outer, y - pitch / 2]] as Vec[], start: k % c.starts, marked: k === 1 };
   });
-  const turn = psiDeg * DEG;
+  // Lowering turns the handle the other way from raising.
+  const turn = (c.operation === 'lower' ? -psiDeg : psiDeg) * DEG;
   return {
     core: { x: cx - core, y: headBottom, width: 2 * core, height: JACK_STAGE.nutTopY - headBottom },
     bands,
@@ -349,15 +368,25 @@ const times = (a: Vec, k: number): Vec => [a[0] * k, a[1] * k];
 /**
  * The unwrapped turn and the forces on it. A raise or lower case shows the thread's own forces: the level push, the normal force and
  * friction (the collar is not on the ramp). A let-go case has no push, and the model gives no normal force or friction for it, so
- * only the weight is drawn.
+ * only the weight is drawn. The level push stops at the face of the block and friction is drawn just under the surface, so that the
+ * short arrows are not hidden. `drawnSlopeRad` tilts the drawing more than the thread for a figure that says so; the sizes of the
+ * forces stay those of the model.
  */
-export function rampScene(c: Case) {
-  const d = dataOf(c), a = d.leadAngleRad, perM = RAMP_STAGE.baseLength / d.unwrappedBaseM;
+export function rampScene(c: Case, drawnSlopeRad?: number) {
+  const d = dataOf(c), a = drawnSlopeRad ?? d.leadAngleRad;
   const up: Vec = [Math.cos(a), -Math.sin(a)], out: Vec = [-Math.sin(a), -Math.cos(a)];
-  const foot = RAMP_STAGE.foot, end = add(foot, [RAMP_STAGE.baseLength, 0]), top = add(end, [0, -d.leadM * perM]);
-  const centre = add(add(foot, times(up, (d.unwrappedSlopeLengthM * perM) / 2)), times(out, RAMP_STAGE.blockSide / 2));
+  const foot = RAMP_STAGE.foot, end = add(foot, [RAMP_STAGE.baseLength, 0]), top = add(end, [0, -RAMP_STAGE.baseLength * Math.tan(a)]);
+  const half = RAMP_STAGE.blockSide / 2;
+  const centre = add(add(foot, times(up, RAMP_STAGE.baseLength / (2 * Math.cos(a)))), times(out, half));
   const arrow = (v: Vec): Arrow => ({ from: centre, to: add(centre, v) });
-  const pushing = (x_N: number): Arrow => ({ from: add(centre, [-x_N * UNITS_PER_N, 0]), to: centre });
+  const pushing = (x_N: number): Arrow => {
+    const to = add(centre, [-Math.sign(x_N) * half, 0]);
+    return { from: add(to, [-x_N * UNITS_PER_N, 0]), to };
+  };
+  const rubbing = (x_N: number): Arrow => {
+    const from = add(centre, times(out, -(half + 7)));
+    return { from, to: add(from, times(up, x_N * UNITS_PER_N)) };
+  };
   const op = c.operation ?? 'let-go', raising = op === 'raise' && d.threadForceRaiseN.valueSI !== null;
   // Horizontal force on the block, positive towards up the ramp; friction along the ramp, positive up the slope.
   const thread = raising ? { push: d.threadForceRaiseN.valueSI!, normal: d.threadNormalRaiseN.valueSI!, friction: -d.threadFrictionRaiseN.valueSI! }
@@ -368,14 +397,41 @@ export function rampScene(c: Case) {
     labels: {
       base: `π × ${mm(d.meanDiameterM)} mm = ${fig(1000 * d.unwrappedBaseM, 1)} mm`,
       rise: `lead ${mm(d.leadM)} mm`,
-      angle: `λ = ${angle(a)}`,
+      angle: `λ = ${angle(d.leadAngleRad)}`,
       slope: `${fig(1000 * d.unwrappedSlopeLengthM, 1)} mm`,
     },
+    run: `run ${mm(d.unwrappedBaseM)} mm`,
+    /** The line at the friction angle from the foot of the ramp. */
+    frictionLine: { to: add(end, [0, -RAMP_STAGE.baseLength * Math.tan(d.frictionAngleRad)]), label: `friction angle ${angle(d.frictionAngleRad)}` },
     weight: arrow([0, RIG.loadN * UNITS_PER_N]),
     push: thread && thread.push !== 0 ? pushing(thread.push) : null,
     normal: thread ? arrow(times(out, thread.normal * UNITS_PER_N)) : null,
-    friction: thread && thread.friction !== 0 ? arrow(times(up, thread.friction * UNITS_PER_N)) : null,
+    friction: thread && thread.friction !== 0 ? rubbing(thread.friction) : null,
     badge: BADGES[d.jackState],
+  };
+}
+
+// Three screws of one pitch with one, two and three starts, for the figure of the first idea. Side view, to one scale; half a turn shows.
+export const SCREW_STAGE = { width: 256, height: 236, left: 34, unitsPerMm: 3, top: 20, bottom: 218 } as const;
+export function screwScene(starts: number) {
+  const u = SCREW_STAGE.unitsPerMm, d = dataOf({ starts }), pitch = 1000 * RIG.pitchM * u, lead = 1000 * d.leadM * u, slant = lead / 2;
+  const x0 = SCREW_STAGE.left, x1 = x0 + 1000 * RIG.outsideDiameterM * u, { top, bottom } = SCREW_STAGE;
+  const count = Math.ceil((bottom - top + slant) / pitch) + 1;
+  const bands = Array.from({ length: count }, (_, k) => {
+    const y = bottom - k * pitch;
+    return { points: [[x0, y], [x1, y - slant], [x1, y - slant - pitch / 2], [x0, y - pitch / 2]] as Vec[], start: k % starts, k };
+  });
+  /** The height of the right-hand end of band `k`, where the dimensions are taken. */
+  const crest = (k: number): number => bottom - k * pitch - slant;
+  return {
+    x0, x1, core: { x: x0 + pitch / 2, width: x1 - x0 - pitch }, bands,
+    // One number beside each start, a pitch and more apart so that they can be told from each other.
+    numbers: Array.from({ length: starts }, (_, i) => {
+      const k = 8 - i * (starts + 1);
+      return { text: String((k % starts) + 1), x: x0 - 8, y: bottom - k * pitch - pitch / 4 };
+    }),
+    pitch: { x: x1 + 12, from: crest(7), to: crest(8), label: `pitch ${mm(RIG.pitchM)} mm` },
+    lead: { x: x1 + 12, from: crest(1), to: crest(1 + starts), label: `lead ${mm(d.leadM)} mm` },
   };
 }
 
