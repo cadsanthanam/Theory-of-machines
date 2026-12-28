@@ -75,7 +75,7 @@ const w1F = w1.bearingCouplePairN!, w1W = w1.weightSharePerBearingN!;
 
 export const solved: readonly GearProblem[] = [
   {
-    id: 'D12-W1', kind: 'worked', figure: 'ship',
+    id: 'D12-W1', kind: 'worked', figure: 'case-turbine',
     prompt: 'A ship turns to port. Find the gyroscopic couple on its turbine, which way it acts on the turbine and on the ship, what the bow does, and the loads on the two bearings.',
     given: ['Rotor mass 1800 kg, radius of gyration 0.35 m', '3600 rev/min, clockwise seen from the stern', 'The ship turns to port at 12 m/s on a circle of 240 m radius', 'Bearings 1.5 m apart, the rotor midway', AXES_NOTE],
     fields: [field('I', 'Moment of inertia', 'kg·m²', w1.inertiaKgM2, 1), field('H', 'Angular momentum', 'N·m·s', w1.angularMomentum.size, 0), field('Om', 'Turn rate', 'rad/s', w1.precession.size, 2), field('M', 'Size of the couple', 'N·m', w1.activeCouple.size, 0),
@@ -94,7 +94,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The rotor lifts at the front, as the bow does. This answer leaves out a sideways force: about 1080 N is needed to carry the rotor’s centre round the turn, 540 N on each bearing, toward port.',
   },
   {
-    id: 'D12-W2', kind: 'worked', figure: 'aircraft',
+    id: 'D12-W2', kind: 'worked', figure: 'case-aircraft',
     prompt: 'Find the gyroscopic couple on an aircraft’s engine and propeller in a right turn, and what it does to the aircraft.',
     given: ['Engine and propeller together: mass 40 kg, radius of gyration 0.25 m', '2400 rev/min, clockwise seen from the cockpit', 'The aircraft turns right at 60 m/s on a 150 m radius', 'The turn is taken as flat: the bank of a real turn is left out', 'Axes: x toward the nose, y to the left wing, z up'],
     fields: [field('I', 'Moment of inertia', 'kg·m²', w2.inertiaKgM2, 1), field('H', 'Angular momentum', 'N·m·s', w2.angularMomentum.size, 1), field('Om', 'Turn rate', 'rad/s', w2.precession.size, 1), field('M', 'Size of the couple', 'N·m', w2.activeCouple.size, 1),
@@ -109,7 +109,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'In this turn the pilot must hold the nose up a little.',
   },
   {
-    id: 'D12-W3', kind: 'worked', figure: 'wheel',
+    id: 'D12-W3', kind: 'worked', figure: 'case-string',
     prompt: 'A bicycle wheel’s axle is held level by a string tied near one end. Find how fast, and which way, the axle swings round the string, and how long one turn takes.',
     given: ['Wheel mass 2.2 kg, radius of gyration 0.30 m', 'Spin 240 rev/min. Seen from the string end, looking along the axle at the wheel, it turns clockwise', 'The string is tied 0.18 m from the wheel’s centre'],
     fields: [field('I', 'Moment of inertia', 'kg·m²', w3.inertiaKgM2, 3), field('H', 'Angular momentum', 'N·m·s', w3.angularMomentumSize, 3), field('Mw', 'Weight couple', 'N·m', w3.weightCoupleNm, 3), field('Om', 'Rate of turning round the string', 'rad/s', Math.abs(w3.precessionRateRadPerS), 3),
@@ -125,7 +125,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The weight does not pull the wheel down. It swings the axle round. A real wheel let go like this dips about 3° and nods as it goes round.',
   },
   {
-    id: 'D12-P1', kind: 'practice', figure: 'ship',
+    id: 'D12-P1', kind: 'practice', figure: 'case-pitch',
     prompt: 'The ship of the first worked problem pitches. At the moment the bow is rising fastest, it is pitching at 0.03 rad/s. Find the gyroscopic couple, what it does to the ship, and the extra force on each bearing with its direction.',
     given: [`H = ${big(p1.angularMomentum.size)} N·m·s along +x`, 'Bow rising at 0.03 rad/s', `Bearings 1.5 m apart, the rotor midway; ${big(p1.weightSharePerBearingN!)} N of weight on each`, AXES_NOTE],
     fields: [field('M', 'Size of the couple', 'N·m', p1.activeCouple.size, 0), axisField('axisRotor', 'Axis of the couple on the rotor', p1.activeCoupleAxis.value), choice('bow', 'What the bow does', BOW, ORDER.indexOf(p1.tendency)), field('F', 'Gyroscopic force on each bearing', 'N', p1.bearingCouplePairN!, 0), choice('frontWay', 'Which way the rotor pushes the front bearing', WAYS, wayIndex(p1.rotorOnFrontBearingN!))],
@@ -145,7 +145,7 @@ export const solved: readonly GearProblem[] = [
     hint: 'The bow rising is a turn about which axis? Use the right-hand rule on the bow going up. Then work out M = Ω × H with H along +x.', slip: '', explanation: 'Pitching turns the axis about the side-to-side axis, so the couple is about the vertical and the bow swings sideways.',
   },
   {
-    id: 'D12-P2', kind: 'practice', figure: 'bearings',
+    id: 'D12-P2', kind: 'practice', figure: 'case-turntable',
     prompt: 'A disc spins on a level axle in two bearings, and the frame stands on a turntable. Find the gyroscopic couple and its direction on the disc, the force each bearing must add, and the total vertical force between the axle and each bearing.',
     given: ['A uniform disc of 5 kg and radius 150 mm, at 1500 rev/min', 'Looking along the axle from the back bearing to the front bearing, the disc turns clockwise', 'Bearings 300 mm apart, the disc midway', 'The turntable turns at 30 rev/min, anticlockwise seen from above', 'Axes: x along the axle from the back bearing to the front bearing, z up, y level at right angles to the axle'],
     fields: [field('I', 'Moment of inertia', 'kg·m²', p2.inertiaKgM2, 5), field('H', 'Angular momentum', 'N·m·s', p2.angularMomentum.size, 3), field('Om', 'Turntable speed', 'rad/s', p2.precession.size, 3), field('M', 'Size of the couple', 'N·m', p2.activeCouple.size, 2), axisField('axisDisc', 'Axis of the couple on the disc', p2.activeCoupleAxis.value),
@@ -170,7 +170,7 @@ export const solved: readonly GearProblem[] = [
     explanation: 'Here the gyroscopic force is larger than the weight on the bearing. An open bearing would let the axle lift out.',
   },
   {
-    id: 'D12-P3', kind: 'practice', figure: 'wheel',
+    id: 'D12-P3', kind: 'practice', figure: 'case-gyro',
     prompt: 'A toy gyroscope rests with one end of its axle on a pivot and its axle level. It goes round the pivot at 0.5 rev/s, clockwise seen from above. Find its spin speed, and which way it spins seen from the outer end of the axle, looking toward the pivot.',
     given: ['Rotor mass 0.15 kg, radius of gyration 25 mm', 'The rotor’s centre is 40 mm from the pivot', 'It goes round at 0.5 rev/s, clockwise seen from above', 'Axes: x along the axle from the pivot to the rotor, z up, y level at right angles to the axle', `g = ${g} m/s²`],
     fields: [field('I', 'Moment of inertia', 'kg·m²', p3.I, 8), field('Om', 'Rate of going round', 'rad/s', CASES.P3.turnRadPerS, 3), field('Mw', 'Weight couple', 'N·m', p3.weightCouple, 5), field('w', 'Spin speed', 'rad/s', p3.spin, 1), field('N', 'Spin speed', 'rev/min', p3.rpm, 0), choice('sense', 'Spin seen from the outer end, looking toward the pivot', ['clockwise', 'anticlockwise'], 0)],
