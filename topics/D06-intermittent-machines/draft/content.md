@@ -12,11 +12,9 @@ Meta: SSOT 1.3 and 3.1; [Memory] statements: the refresher, the one idea, the mi
 
 A workshop press punches a hole in a steel plate once every 2 s. The punching needs a very large force for a small part of that time. Then nothing happens until the next hole.
 
-A motor big enough to punch the hole by itself would stand almost idle most of the time. A small motor and a flywheel do the job better. The motor turns all the time. The flywheel stores its work and gives it out when the punch goes through.
+A motor big enough to punch the hole by itself would stand almost idle most of the time. A press uses a smaller motor and a flywheel instead. How can a small motor drive a press that needs such a large force?
 
-Here is the one idea of this topic. In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching.
-
-The same idea works for any machine whose load comes in short pulses: a shearing machine, a riveter, a forging hammer or a stone crusher.
+The same question comes up for any machine whose load comes in short pulses: a shearing machine, a riveter, a forging hammer or a stone crusher.
 
 Three things to remember before you begin. Work is force times distance. Power is energy each second. A turning speed of 270 rev/min is 28.27 rad/s.
 
@@ -30,7 +28,7 @@ By the end you can:
 
 **Your guess.** During the punch, how much of the work comes from the motor? (a) Nearly all. (b) About half. (c) Very little. — **Note.** Write your guess down. The first experiment will test it.
 
-**Figure 1: One cycle of the press.** Draw: a time line from 0 s to 2 s, with the first 0.12 s shaded and labelled "punching" and the rest labelled "motor refills the flywheel". Beside it, three bars on one scale: energy for one hole, energy from the motor during the punch, energy from the flywheel. Hide the two last bars until the first guess. **Text alternative:** A time line of one cycle of 2 s. The first 0.12 s is shaded and labelled "punching"; the other 1.88 s is the motor refilling the flywheel. One bar shows the energy for one hole, 1357 J. **Text alternative added after the first guess:** Two more bars appear: 81.43 J from the motor during the punch and 1276 J from the flywheel.
+**Figure 1: One cycle of the press.** Draw: a time line from 0 s to 2 s, with the first 0.12 s shaded and labelled "punching" and the rest labelled "motor refills the flywheel". Beside it, three bars on one scale: energy for one hole, energy from the motor during the punch, energy from the flywheel. Hide the two last bars until the first guess, which is made in the Experiment: on the Overview they stay hidden and say so. **Text alternative:** A time line of one cycle of 2 s. The first 0.12 s is shaded and labelled "punching"; the other 1.88 s is the motor refilling the flywheel. One bar shows the energy for one hole, 1357 J.
 
 **Before you start.**
 - Turning moment and energy: the work a torque does, and the swing of stored energy in a cycle.
@@ -59,20 +57,20 @@ Meta: SSOT 2.1 Quantities and 2.5; FD-13
 | t | Thickness of the plate | m |
 | τ | Shear strength of the plate | Pa |
 | s | Stroke of the ram (one way) | m |
-| F_max | Largest punch force | N |
+| Fₘₐₓ | Largest punch force | N |
 | E | Energy of one operation | J |
 | f | Share of the cycle taken by the operation | none |
 | t_c | Time of one cycle | s |
-| t_op | Time of the operation, when it is given in seconds | s |
+| tₒₚ | Time of the operation, when it is given in seconds | s |
 | P | Motor power: the average over one cycle | W |
-| T_m, T_p | Motor torque and punch torque on the flywheel shaft | N·m |
+| Tₘ, Tₚ | Motor torque and punch torque on the flywheel shaft | N·m |
 | G | Flywheel turns for each operation | none |
 | ΔE | Energy the flywheel gives during the operation | J |
 | I | Moment of inertia of the flywheel | kg·m² |
 | ω | Speed of the flywheel | rad/s |
 | ω₁, ω₂ | Speed before and after the operation | rad/s |
 | ω_mid | Middle speed: half of the highest plus lowest | rad/s |
-| C_s | Coefficient of fluctuation of speed: (ω_max − ω_min)/ω_mid | none |
+| Cₛ | Coefficient of fluctuation of speed: (ωₘₐₓ − ωₘᵢₙ)/ω_mid | none |
 | θ | Angle of the flywheel shaft in the cycle | degree for reading, rad in work |
 <!-- /block -->
 
@@ -88,7 +86,7 @@ The area cut is the edge of the hole, π d, times the thickness t. It is not the
 
 **Equations.**
 - sheared area = π d t
-- F_max = τ π d t
+- Fₘₐₓ = τ π d t
 
 **Example.** A hole of 20 mm in a plate of 12 mm, with τ = 300 MPa. The sheared area is 0.0007540 m², and the largest force is 226.2 kN.
 
@@ -108,13 +106,13 @@ The force is largest at the start and falls to zero as the punch goes through th
 The force grows with t, and the distance is also t. So the energy grows with t squared. Twice the plate takes four times the energy, not twice.
 
 **Equations.**
-- E = ½ F_max t = ½ τ π d t²
+- E = ½ Fₘₐₓ t = ½ τ π d t²
 
 **Example.** The same hole takes 1357 J in the 12 mm plate. In 8 mm plate it takes 603.2 J, and in 16 mm plate 2413 J.
 
 **Quick check.** The plate is half as thick, and the hole is the same. What happens to the energy? Options: (a) It is halved. (b) It is a quarter. (c) It stays the same. Answer: (b). Replies: (a) Not quite. The force is halved and the distance is halved too. (b) Right. Half the force over half the distance is a quarter of the energy. (c) Not quite. Both the force and the distance have changed.
 
-**Figure 3: Force against travel.** Draw: a graph of force against punch travel, a straight line from F_max at zero travel to zero at travel t, with the triangle under it shaded and labelled "energy of one hole". **Text alternative:** A straight line falls from 226.2 kN at the start of the travel to zero at 12 mm. The shaded right-angled triangle under it has an area of 1357 J, the energy of one hole.
+**Figure 3: Force against travel.** Draw: a graph of force against punch travel, a straight line from Fₘₐₓ at zero travel to zero at travel t, with the triangle under it shaded and labelled "energy of one hole". **Text alternative:** A straight line falls from 226.2 kN at the start of the travel to zero at 12 mm. The shaded right-angled triangle under it has an area of 1357 J, the energy of one hole.
 <!-- /block -->
 
 <!-- block: D06-C3 kind: concept figure: D06-FIG3 -->
@@ -153,9 +151,11 @@ During the punch the motor gives a small part. The flywheel must give all the re
 
 So ΔE is the fluctuation of energy of this machine. Size the flywheel with the formula of the flywheel topic. ΔE is not the whole energy of a hole.
 
+Here is the one idea of this topic. In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching.
+
 **Equations.**
 - ΔE = E (1 − f) (motor just big enough, steady torque)
-- I = ΔE / (ω_mid² C_s)
+- I = ΔE / (ω_mid² Cₛ)
 
 **Example.** For the 12 mm plate, ΔE = 1276 J. At a middle speed of 270 rev/min, a change of 10 % in total needs I = 15.96 kg·m². The speed falls from 283.5 to 256.5 rev/min during the punch.
 
@@ -174,11 +174,11 @@ With a motor just big enough, giving a steady torque, and a flat punch pulse, th
 
 Always measure both angles on the same shaft. The crank and the flywheel turn at different rates. In this press the punch covers 194.4° of the flywheel's 3240°. The flywheel turns nine times for each turn of the crank, so that is 21.6° of the crank's 360°. Both are a share of 0.06. Dividing a crank angle by a flywheel angle is wrong.
 
-A riveter is described in seconds instead. Its motor gives a steady power. Each rivet takes its energy in a stated time t_op. The motor gives P t_op during that time, and the flywheel gives the rest.
+A riveter is described in seconds instead. Its motor gives a steady power. Each rivet takes its energy in a stated time tₒₚ. The motor gives P tₒₚ during that time, and the flywheel gives the rest.
 
 **Equations.**
 - press: punch time / cycle time = punch angle / cycle angle
-- riveter: ΔE = E − P t_op, and ½ I ω₂² = ½ I ω₁² − ΔE
+- riveter: ΔE = E − P tₒₚ, and ½ I ω₂² = ½ I ω₁² − ΔE
 - time to refill the flywheel: ΔE / P (motor that gives a steady power)
 - most operations each second: P / E (motor that keeps giving P at a lower speed)
 
@@ -205,7 +205,7 @@ A motor that keeps giving its power at a lower speed would instead let the press
 - motor: P t_c ≥ E
 - flywheel, speed before the punch known: ½ I ω₁² > ΔE
 
-**Example.** A 500 W motor gives 1000 J in each 2 s cycle, but a hole takes 1357 J: short by 357.2 J every time. If it keeps giving 500 W at a lower speed, the press can keep up with at most 22.10 holes a minute. Now take the motor that is just big enough, with its steady torque, and a flywheel of only 2.394 kg·m². If it is at 270 rev/min when the punch starts, it stops after 145.8° of the punch's 194.4°.
+**Example.** A 500 W motor gives 1000 J in each 2 s cycle, but a hole takes 1357.2 J: short by 357.2 J every time. If it keeps giving 500 W at a lower speed, the press can keep up with at most 22.10 holes a minute. Now take the motor that is just big enough, with its steady torque, and a flywheel of only 2.394 kg·m². If it is at 270 rev/min when the punch starts, it stops after 145.8° of the punch's 194.4°.
 
 **Quick check.** A motor with a steady torque gives 900 J in a cycle and each operation takes 1000 J. What happens? Options: (a) The machine runs, a little slower, for ever. (b) It slows at every operation until it stops. (c) Nothing, the flywheel makes up the difference. Answer: (b). Replies: (a) Not quite. The shortfall adds up cycle after cycle. (b) Right. The flywheel loses a little more each cycle. (c) Not quite. A flywheel stores energy but makes none.
 
@@ -228,7 +228,7 @@ Meta: Guided; preset: hole 20 mm, plate 12 mm, τ = 300 MPa, stroke 100 mm, 30 h
 
 **Why.** The motor works all the time, so over 0.12 s it can give only a small part. The flywheel gives the rest and slows down.
 
-**More.** The motor's power, 678.6 W, is its average over one cycle. While the punch lasts, it takes energy at 11.31 kW on average. Try a motor of 500 W with a steady torque: it gives less energy per cycle than one hole takes, and the flywheel slows down at every hole. Starting at 283.5 rev/min with 16 kg·m², the press punches 17 holes and then stops. Try a motor of 1000 W, again with a steady torque: it gives the flywheel its speed back at 2199° of 3240°, then runs light for 0.613 s. The whole cycle takes 1.970 s instead of 2 s, because the flywheel keeps its fastest speed while the motor runs light.
+**More.** The motor's power, 678.6 W, is its average over one cycle. While the punch lasts, it takes energy at 11.31 kW on average. In Explore, try a motor of 500 W with a steady torque: it gives less energy per cycle than one hole takes, and the flywheel slows down at every hole. Starting at 283.5 rev/min with 16 kg·m², the press punches 17 holes and then stops. Try a motor of 1000 W, again with a steady torque: it gives the flywheel its speed back at 2199° of 3240°, then runs light for 0.613 s. The whole cycle takes 1.970 s instead of 2 s, because the flywheel keeps its fastest speed while the motor runs light.
 <!-- /block -->
 
 <!-- block: D06-A002 kind: activity -->
@@ -237,13 +237,13 @@ Meta: Guided; preset as A001; handle: the plate thickness; SSOT 3.3
 
 **Start.** The same press, paused, with a 12 mm plate and a flywheel of 16 kg·m².
 
-**Predict (not marked).** The plate is twice as thick. Twice the energy, or more?
+**Predict (not marked).** The plate is twice as thick. Twice the energy, or more? Choices: about the same; twice as much; more than twice as much.
 
 **Do.** Set the plate to 8, then 12, 16 and 20 mm. Keep the flywheel at 16 kg·m².
 
 **Look for.** The energy of one hole, the largest force, and the change of speed.
 
-**What you should see.** The energy of one hole is 603.2, 1357, 2413 and 3770 J. Twice the plate, from 8 to 16 mm, takes four times the energy. With the same flywheel the speed swings more: C_s is 0.04527, 0.09974, 0.1735 and 0.2653. At 20 mm the speed runs from 305.8 down to 234.2 rev/min.
+**What you should see.** The energy of one hole is 603.2, 1357, 2413 and 3770 J. Twice the plate, from 8 to 16 mm, takes four times the energy. With the same flywheel the speed swings more: Cₛ is 0.04527, 0.09974, 0.1735 and 0.2653. At 20 mm the speed runs from 305.8 down to 234.2 rev/min.
 
 **Why.** The force grows with the thickness, and the punch travels further too. The energy grows with the thickness squared. A motor just big enough grows with it as well.
 
@@ -256,13 +256,13 @@ Meta: Guided; preset as A001; handle: the flywheel inertia; SSOT 3.3
 
 **Start.** The press with a 12 mm plate. The flywheel is 16 kg·m², at a middle speed of 270 rev/min.
 
-**Predict (not marked).** How light can the flywheel be before the press cannot punch at this speed?
+**Predict (not marked).** How light can the flywheel be before the press cannot punch at this speed? Choices: about 8 kg·m²; about 2 kg·m²; less than 1 kg·m².
 
 **Do.** Make the flywheel lighter: 16, 8, 4, 2 and then 1 kg·m².
 
-**Look for.** The highest and lowest speeds, and C_s.
+**Look for.** The highest and lowest speeds, and Cₛ.
 
-**What you should see.** C_s is 0.09974, 0.1995, 0.3989, 0.7979 and 1.596. With 1 kg·m² the speed goes from 485.4 down to 54.57 rev/min. Below 0.7979 kg·m² the flywheel cannot give the energy at this middle speed at all.
+**What you should see.** Cₛ is 0.09974, 0.1995, 0.3989, 0.7979 and 1.596. With 1 kg·m² the speed goes from 485.4 down to 54.57 rev/min. Below 0.7979 kg·m² the flywheel cannot give the energy at this middle speed at all.
 
 **Why.** The flywheel must give the same 1276 J every time. A lighter wheel can only do it with a much larger change of speed.
 
@@ -286,9 +286,9 @@ Meta: objective O1; fixture D06-F1; SSOT 3.4
 
 **Solution.**
 1. The sheared area is π d t = π × 0.020 × 0.012 = 0.0007540 m².
-2. The largest force is F_max = τ × area = 3 × 10⁸ × 0.0007540 N, that is 226.2 kN.
+2. The largest force is Fₘₐₓ = τ × area = 3 × 10⁸ × 0.0007540 N, that is 226.2 kN.
 3. The force falls to zero over 0.012 m, so the work is a triangle's area.
-4. The energy is E = ½ × 226.2 kN × 0.012 m = 1357 J.
+4. The energy is E = ½ × 226.2 kN × 0.012 m = 1.357 kJ = 1357 J.
 
 **Check.** Adding force times small distance over the travel gives the same 1357 J.
 <!-- /block -->
@@ -310,16 +310,16 @@ Meta: objective O1; fixture D06-F9; SSOT 3.4
 
 **Hints.** 1. Change millimetres to metres. 2. The area cut is π d t. 3. The energy is half the force times the thickness.
 
-**Feedback.** - Largest punch force, otherwise: "Use F_max = τ π d t, with d and t in metres." <!-- field: force -->
+**Feedback.** - Largest punch force, otherwise: "Use Fₘₐₓ = τ π d t, with d and t in metres." <!-- field: force -->
 - slip 137.4 kN: "You used the radius. The edge of the hole is π times the diameter." <!-- field: force -->
 - slip 171.8 kN: "That is the flat face of the hole. The metal is cut round the edge, π d t." <!-- field: force -->
-- Energy of one hole, otherwise: "Use E = ½ F_max t." <!-- field: energy -->
+- Energy of one hole, otherwise: "Use E = ½ Fₘₐₓ t." <!-- field: energy -->
 - slip 2749 J: "The half is missing. The force falls to zero as the punch goes through." <!-- field: energy -->
 
 **Full solution.**
 1. The sheared area is π × 0.025 × 0.010 = 0.0007854 m².
 2. The largest force is 3.5 × 10⁸ × 0.0007854 N, that is 274.89 kN.
-3. The energy is ½ × 274.89 kN × 0.010 m = 1374 J.
+3. The energy is ½ × 274.89 kN × 0.010 m = 1.374 kJ = 1374 J.
 
 **After a right answer.** This hole is wider but the plate is thinner than in the worked example, and the energy is about the same.
 <!-- /block -->
@@ -381,7 +381,7 @@ Meta: objective O3; fixture D06-F1; SSOT 3.4
 - E = 1357.2 J, t = 12 mm, s = 100 mm
 - 30 holes a minute, 9 flywheel turns a hole
 - ω_mid = 270 rev/min = 28.274 rad/s
-- C_s = 0.10
+- Cₛ = 0.10
 
 **Find.**
 - Share of the cycle spent punching — **answer 0.06** · tolerance within 0.0005 + 0.5 % <!-- field: share; digits: 4; source: d06:L25 -->
@@ -397,7 +397,7 @@ Meta: objective O3; fixture D06-F1; SSOT 3.4
 4. The flywheel gives ΔE = 1357.2 − 81.43 = 1276 J.
 5. The square of the middle speed is 799.44 rad²/s².
 6. The inertia is I = 1276 / (799.44 × 0.10) = 15.96 kg·m².
-7. The two speeds lie half the change above and below the middle speed: ω₁ = ω_mid (1 + C_s / 2) and ω₂ = ω_mid (1 − C_s / 2).
+7. The two speeds lie half the change above and below the middle speed: ω₁ = ω_mid (1 + Cₛ / 2) and ω₂ = ω_mid (1 − Cₛ / 2).
 8. So ω₁ = 28.274 × 1.05 = 29.69 rad/s and ω₂ = 28.274 × 0.95 = 26.86 rad/s, that is 283.5 and 256.5 rev/min.
 
 **Check.** The two speeds average to 270 rev/min, and they differ by 27 rev/min, which is 10 % of 270.
@@ -423,7 +423,7 @@ Meta: objective O3; fixture D06-F12; SSOT 3.4
 - Speed before the punch — **answer 312 rev/min** · tolerance within 0.05 rev/min + 0.5 % <!-- field: before; digits: 4; source: d06:L165 -->
 - Speed after the punch — **answer 288 rev/min** · tolerance within 0.05 rev/min + 0.5 % <!-- field: after; digits: 4; source: d06:L165 -->
 
-**Hints.** 1. The share is t / (2s). 2. The flywheel gives E (1 − f). 3. Use the flywheel formula with the speed in rad/s and C_s = 0.08.
+**Hints.** 1. The share is t / (2s). 2. The flywheel gives E (1 − f). 3. Use the flywheel formula with the speed in rad/s and Cₛ = 0.08.
 
 **Feedback.** - Share of the cycle, otherwise: "Use f = t / (2s)." <!-- field: share -->
 - slip 0.125: "The ram goes down and back up, so the travel is 2s." <!-- field: share -->
@@ -431,7 +431,7 @@ Meta: objective O3; fixture D06-F12; SSOT 3.4
 - slip 171.8 J: "The share was t / s. It is t / (2s)." <!-- field: motor -->
 - Energy the flywheel gives, otherwise: "Take the motor's part from the energy of the hole." <!-- field: flywheel -->
 - slip 1203 J: "The share was t / s. It is t / (2s)." <!-- field: flywheel -->
-- Flywheel inertia, otherwise: "Use I = ΔE / (ω² C_s), with ω in rad/s and C_s = 0.08." <!-- field: inertia -->
+- Flywheel inertia, otherwise: "Use I = ΔE / (ω² Cₛ), with ω in rad/s and Cₛ = 0.08." <!-- field: inertia -->
 - slip 17.41 kg·m²: "You gave the flywheel the whole energy of the hole. The motor gives part of it." <!-- field: inertia -->
 - slip 32.64 kg·m²: "That uses 4 % as the whole change. The change is 8 % in total." <!-- field: inertia -->
 - slip 0.1790 kg·m²: "The speed went in as rev/min. Turn it into rad/s." <!-- field: inertia -->
@@ -473,7 +473,7 @@ Meta: objective O3; fixture D06-F13; SSOT 3.4
 4. Their squares are 631.65 and 511.64 rad²/s².
 5. From ½ I (ω₁² − ω₂²) = ΔE, I = 2 × 1900 / 120.01 = 31.66 kg·m².
 
-**Check.** The middle speed is 228 rev/min and the change is 24 rev/min, so C_s = 24 / 228, which is 10.53 %. The flywheel formula with that C_s gives the same inertia.
+**Check.** The middle speed is 228 rev/min and the change is 24 rev/min, so Cₛ = 24 / 228, which is 10.53 %. The flywheel formula with that Cₛ gives the same inertia.
 <!-- /block -->
 
 <!-- block: D06-P008 kind: practice -->
@@ -520,7 +520,7 @@ Meta: objective O4; fixture D06-F5; SSOT 3.4
 **Problem.** A riveting machine has a 2.2 kW motor. Each rivet takes 8 kJ in 0.8 s. Its flywheel of 30 kg·m² runs at 320 rev/min before a rivet. Find the speed after the rivet, the time to refill the flywheel and the most rivets an hour.
 
 **Given.**
-- P = 2200 W, E = 8000 J, t_op = 0.8 s
+- P = 2200 W, E = 8000 J, tₒₚ = 0.8 s
 - I = 30 kg·m², ω₁ = 320 rev/min
 
 **Find.**
@@ -547,7 +547,7 @@ Meta: objective O4; fixture D06-F15; SSOT 3.4
 **Problem.** A riveting machine has a 1.5 kW motor. Each rivet takes 5 kJ in 0.5 s. Its flywheel of 20 kg·m² runs at 300 rev/min before a rivet. Find the energy from the flywheel, the speed after, the time to refill and the most rivets an hour.
 
 **Given.**
-- P = 1500 W, E = 5000 J, t_op = 0.5 s
+- P = 1500 W, E = 5000 J, tₒₚ = 0.5 s
 - I = 20 kg·m², ω₁ = 300 rev/min
 
 **Find.**
@@ -556,7 +556,7 @@ Meta: objective O4; fixture D06-F15; SSOT 3.4
 - Time to refill the flywheel — **answer 2.833 s** · tolerance within 0.005 s + 0.5 % <!-- field: recharge; digits: 4; source: d06:L184 -->
 - Most rivets an hour — **answer 1080** · tolerance within 0.5 + 0.5 % <!-- field: rate; digits: 4; source: d06:L185 -->
 
-**Hints.** 1. The motor gives P × t_op during the rivet. 2. The flywheel's energy gives the new speed. 3. The time to refill is the flywheel's energy divided by P.
+**Hints.** 1. The motor gives P × tₒₚ during the rivet. 2. The flywheel's energy gives the new speed. 3. The time to refill is the flywheel's energy divided by P.
 
 **Feedback.** - Energy the flywheel gives, otherwise: "Take the motor's energy during the rivet from E." <!-- field: flywheel -->
 - slip 5000 J: "The motor keeps working during the rivet." <!-- field: flywheel -->
@@ -668,7 +668,7 @@ Meta: objective O1; fixture D06-F17; SSOT 3.5
 **Full solution.**
 1. The sheared area is π × 0.016 × 0.008 = 0.0004021 m².
 2. The largest force is 4 × 10⁸ × 0.00040212 N, that is 160.85 kN.
-3. The energy is ½ × 160.85 kN × 0.008 m = 643.4 J.
+3. The energy is ½ × 160.85 kN × 0.008 m = 0.6434 kJ = 643.4 J.
 
 **After a right answer.** A thin plate and a small hole need little energy.
 <!-- /block -->
@@ -741,9 +741,9 @@ Meta: objective O3; fixture D06-F20; SSOT 3.5
 **Find.**
 - Flywheel inertia — **answer 67.83 kg·m²** · tolerance within 0.005 kg·m² + 0.5 % <!-- field: inertia; digits: 4; source: d06:L567 -->
 
-**Hints.** 1. Turn the speed into rad/s. 2. "6 % in total" means C_s = 0.06. 3. Use the flywheel formula with the flywheel's share of the energy.
+**Hints.** 1. Turn the speed into rad/s. 2. "6 % in total" means Cₛ = 0.06. 3. Use the flywheel formula with the flywheel's share of the energy.
 
-**Feedback.** - Flywheel inertia, otherwise: "Use I = ΔE / (ω² C_s)." <!-- field: inertia -->
+**Feedback.** - Flywheel inertia, otherwise: "Use I = ΔE / (ω² Cₛ)." <!-- field: inertia -->
 - slip 73.79 kg·m²: "The motor gives some of the energy during the punch. Use the flywheel's share." <!-- field: inertia -->
 - slip 135.7 kg·m²: "That uses 3 % as the whole change. The change is 6 % in total." <!-- field: inertia -->
 
@@ -789,7 +789,7 @@ Meta: objective O4; fixture D06-F22; SSOT 3.5
 **Problem.** A machine has a 1.8 kW motor. Each operation takes 6 kJ in 0.6 s. The flywheel of 25 kg·m² runs at 280 rev/min before it. Find the speed after the operation and the time to refill the flywheel.
 
 **Given.**
-- P = 1800 W, E = 6000 J, t_op = 0.6 s
+- P = 1800 W, E = 6000 J, tₒₚ = 0.6 s
 - I = 25 kg·m², ω₁ = 280 rev/min
 
 **Find.**
@@ -900,12 +900,12 @@ Meta: SSOT 3.7; [Memory] statements: the take-away, the common mistakes, the gov
 
 | Quantity | Formula | Condition |
 |---|---|---|
-| Largest punch force | F_max = τ π d t | Shear all round the hole |
-| Energy of one hole | E = ½ F_max t | Force falls in a straight line to zero |
+| Largest punch force | Fₘₐₓ = τ π d t | Shear all round the hole |
+| Energy of one hole | E = ½ Fₘₐₓ t | Force falls in a straight line to zero |
 | Share of the cycle | f = t / (2s) | Steady ram speed |
 | Motor power | P = E / t_c | Motor just big enough; P is the average over one cycle |
-| Flywheel's share | ΔE = E − f E (press) or E − P t_op (riveter) | f E: motor just big enough, steady torque. P t_op: motor of steady power |
-| Flywheel size | I = ΔE / (ω_mid² C_s) = 2 ΔE / (ω₁² − ω₂²) | ω in rad/s |
+| Flywheel's share | ΔE = E − f E (press) or E − P tₒₚ (riveter) | f E: motor just big enough, steady torque. P tₒₚ: motor of steady power |
+| Flywheel size | I = ΔE / (ω_mid² Cₛ) = 2 ΔE / (ω₁² − ω₂²) | ω in rad/s |
 | Time to refill; most operations each second | ΔE / P; P / E | Motor that keeps giving P |
 | Gets through the operation | ½ I ω₁² > ΔE | Speed known just before a flat pulse |
 

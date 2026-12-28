@@ -176,19 +176,20 @@ function checkParams(raw: unknown): Diagnostic[] {
       onlyKeys(found, speed, speed.kind === 'from-rate' ? ['kind'] : ['kind', 'speedRadS'], 'speed.');
       if (speed.kind === 'before-operation') number(found, speed.speedRadS, 'speed.speedRadS');
     }
-  } else if (timed && raw.inertiaKgM2 !== undefined) found.push(note('D06.not-finite', SENTENCES.mixedSpeed, ['speed']));
+  }
   return found;
 }
 
 const punchForce = (op: PunchOperation) => op.shearStrengthPa * Math.PI * op.holeDiameterM * op.plateThicknessM;
-/** The largest force of a punch and the energy of one hole, the force falling in a straight line through the plate. */
-export function d06Punch(operation: PunchOperation): Outcome<{ largestForceN: number; energyPerOperationJ: number }> {
+/** The sheared area of a punch, its largest force and the energy of one hole, the force falling in a straight line through the plate. */
+export function d06Punch(operation: PunchOperation): Outcome<{ shearedAreaM2: number; largestForceN: number; energyPerOperationJ: number }> {
   const faults: Diagnostic[] = [];
   checkOperation(faults, operation, '');
   if (!faults.length && operation.kind !== 'punch') faults.push(unknownKind('kind'));
   if (faults.length) return { status: 'invalid-input', diagnostics: faults };
   const largestForceN = punchForce(operation);
-  return { status: 'valid', data: { largestForceN, energyPerOperationJ: (largestForceN * operation.plateThicknessM) / 2 }, diagnostics: [] };
+  const shearedAreaM2 = Math.PI * operation.holeDiameterM * operation.plateThicknessM;
+  return { status: 'valid', data: { shearedAreaM2, largestForceN, energyPerOperationJ: (largestForceN * operation.plateThicknessM) / 2 }, diagnostics: [] };
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------------------ Run
@@ -201,8 +202,13 @@ function pulse(shape: 'rectangle' | 'triangle', span: number, angle: number, hei
     : straight(span, [[0, 0], [angle / 2, height], [angle, 0], [span, 0]]);
 }
 
-const idleNote = (rechargeS: number, punch: boolean): Diagnostic =>
-  note('D06.motor-idles', `The motor has power to spare. It refills the flywheel in ${rechargeS.toFixed(2)} s and then idles until the next ${punch ? 'hole' : 'operation'}.`);
+/** `followed`: the motor gives the whole operation while it lasts, so the flywheel has nothing to give and nothing to get back. */
+const idleNote = (rechargeS: number, punch: boolean, followed: boolean): Diagnostic => {
+  const next = punch ? 'hole' : 'operation';
+  return note('D06.motor-idles', followed
+    ? `The motor has power to spare. The flywheel gives nothing, and the motor idles until the next ${next}.`
+    : `The motor has power to spare. It refills the flywheel in ${rechargeS.toFixed(2)} s and then idles until the next ${next}.`);
+};
 
 /** The bookkeeping of one operation and, with a flywheel, its speeds. */
 export function d06Run(params: D06Params): Outcome<D06Run> {
@@ -216,7 +222,8 @@ export function d06Run(params: D06Params): Outcome<D06Run> {
   if (!(share < 1)) return { status: 'invalid-input', diagnostics: [note('D06.duty-fraction-out-of-range', SENTENCES.share, ['operation.operationTimeS', 'cycleTimeS'])] };
 
   if (timed ? motor.kind === 'steady-torque' : motor.kind === 'steady-power') return { status: 'unsupported', diagnostics: [note('D06.mixed-schedule', SENTENCES.mixedMotor, ['motor.kind'])] };
-  if (timed && params.speed?.kind === 'from-rate') return { status: 'unsupported', diagnostics: [note('D06.mixed-schedule', SENTENCES.mixedSpeed, ['speed.kind'])] };
+  // A timed operation turns the flywheel at a stated speed only: the speed from the rate, or none beside a flywheel, is the angle schedule's.
+  if (timed && (params.speed?.kind === 'from-rate' || (params.speed === undefined && params.inertiaKgM2 !== undefined))) return { status: 'unsupported', diagnostics: [note('D06.mixed-schedule', SENTENCES.mixedSpeed, ['speed.kind'])] };
 
   const power = motor.kind === 'balanced' ? energy / askedCycle : motor.powerW;
   const net = motor.kind === 'balanced' ? 0 : power * askedCycle - energy;
@@ -272,7 +279,7 @@ function angleSchedule(base: Base, cycle: number, spare: boolean): Outcome<D06Ru
     torqueCurve, flywheel: null, speedBeforeRadS: noFlywheel('rad/s'), speedAfterRadS: noFlywheel('rad/s'), energyHeldJ: noFlywheel('J'),
     smallestInertiaKgM2: noFlywheel('kg m2'), stallAngleRad: noFlywheel('rad'), stallTimeS: noFlywheel('s'),
   };
-  const done = (data: D06Run): Outcome<D06Run> => ({ status: 'valid', data, diagnostics: spare ? [idleNote(numberOf(data.rechargeTimeS), params.operation.kind === 'punch')] : [] });
+  const done = (data: D06Run): Outcome<D06Run> => ({ status: 'valid', data, diagnostics: spare ? [idleNote(numberOf(data.rechargeTimeS), params.operation.kind === 'punch', motorCurve === load)] : [] });
   if (params.inertiaKgM2 === undefined) return done(bookkeeping);
 
   const asked = params.speed ?? { kind: 'from-rate' };
@@ -316,7 +323,7 @@ function timeSchedule(base: Base, op: Extract<Operation, { kind: 'timed' }>, cyc
     torqueCurve: null, flywheel: null, speedBeforeRadS: noFlywheel('rad/s'), speedAfterRadS: noFlywheel('rad/s'), energyHeldJ: noFlywheel('J'),
     smallestInertiaKgM2: noFlywheel('kg m2'), stallAngleRad: noAngle('rad'), stallTimeS: noFlywheel('s'),
   };
-  const diagnostics = spare ? [idleNote(recharge, false)] : [];
+  const diagnostics = spare ? [idleNote(recharge, false, share === 0)] : [];
   if (params.inertiaKgM2 === undefined) return { status: 'valid', data: bookkeeping, diagnostics };
 
   const speed = (params.speed as { speedRadS: number }).speedRadS, inertia = params.inertiaKgM2;

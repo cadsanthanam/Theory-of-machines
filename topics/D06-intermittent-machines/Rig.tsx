@@ -116,12 +116,12 @@ export function CycleLine({ punchS, cycleS, label }: { punchS: number; cycleS: n
 }
 
 /** The energy of one hole and who gives it, to one scale. A bar that is `hidden` keeps its place, with no number and no length. */
-export function EnergyBars({ bars, maxJ, hidden = [], testId }: { bars: readonly Bar[]; maxJ: number; hidden?: readonly string[]; testId?: string }) {
+export function EnergyBars({ bars, maxJ, hidden = [], hiddenText = 'hidden until you guess or try it', testId }: { bars: readonly Bar[]; maxJ: number; hidden?: readonly string[]; hiddenText?: string; testId?: string }) {
   return <ul className="d06-bars" aria-label="Energy of one hole, to one scale" data-testid={testId}>
     {bars.map((b) => {
       const shown = !hidden.includes(b.id);
       return <li key={b.id} data-bar={b.id}>
-        <span>{b.label}</span><strong>{shown ? `${sig(b.valueJ)} J` : 'hidden until your guess'}</strong>
+        <span>{b.label}</span><strong>{shown ? `${sig(b.valueJ)} J` : hiddenText}</strong>
         <span className="d06-track" aria-hidden="true"><span className={`d06-fill d06-fill-${b.id}`} style={{ width: shown ? `${Math.min(100, (100 * b.valueJ) / maxJ)}%` : 0 }} /></span>
       </li>;
     })}
