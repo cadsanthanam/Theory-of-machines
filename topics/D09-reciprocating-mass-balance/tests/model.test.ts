@@ -26,7 +26,9 @@ function paramsOf(inputs: Bag): Params {
   return params as unknown as Params;
 }
 function runOf(params: Params, solverConfig: Bag = {}): Run<Params, RunData> {
-  const input = { ...model.snapshotOf(params), solverConfig };
+  const snapshot = model.snapshotOf(params);
+  // A fixture's empty solver configuration means no setting of its own; anything it adds reaches the model beside the model versions.
+  const input = { ...snapshot, solverConfig: { ...snapshot.solverConfig, ...solverConfig } };
   return { runId: 'test', input, result: model.solve(input) };
 }
 function solved(params: Params): RunData {
