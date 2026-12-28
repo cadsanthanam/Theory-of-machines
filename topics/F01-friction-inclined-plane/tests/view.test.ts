@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ACTIVITIES, BADGES, DEG, LAB_LINK, NO_FRICTION_NEEDED, PLAY_HELD, END_OF_RUN, STAGE, TABLE_HEADERS, UNITS_PER_N, SCALE_BAR,
   angle, dataOf, explored, familyOf, fig, figureTexts, force, holdMark, metrics, moreLines, motionAt, motionLine, observation, scene, slideEndS, slideLine, stageText, stateSentence, tableRow,
+  hiddenSettings,
 } from '../view';
 import { inputOfCase, lessonValue, out, pool, strangers, strings, word } from './reference';
 
@@ -55,6 +56,14 @@ describe('the numbers of the lab', () => {
     for (const c of cases) expect(strangers([stageText(c), ...metrics(c).map(([, v]) => v), ...tableRow(c)], allowed), JSON.stringify(c)).toEqual([]);
     for (const id of ['A001', 'A002', 'A003'] as const) expect(strangers(moreLines(id), allowed)).toEqual([]);
     expect(tableRow(A.A001.at(20))).toHaveLength(TABLE_HEADERS.length);
+  });
+  it('lists under More the three states, the zero of friction, the normal force under a tilted rope and the settings not chosen', () => {
+    expect(moreLines('A002').slice(1)).toEqual([
+      'Three states: held, friction is what balance needs; about to slip, friction is μs N; sliding, friction is μk N against the sliding.',
+      `It just holds at ${newtons(out('F14', 'effortLimitDownN'))} N; friction is zero at ${newtons(out('F14', 'frictionNeededN'))} N.`,
+    ]);
+    expect(moreLines('A003')[1]).toBe(`N falls as the rope tilts up: ${newtons(out('F13', 'normalAtStartUpN'))} N at 0°, ${newtons(out('F13', 'normalAtStartUpN', 6))} N at 30°.`);
+    expect(hiddenSettings('A003')).toEqual([['Run length', '2 m'], ['Push or pull', 'set by the lab to just start the crate up']]);
   });
   it('gives the acceleration and the speed of a released crate', () => {
     expect(slideLine(A.A001.at(15))).toBe('');

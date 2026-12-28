@@ -117,8 +117,8 @@ function StateBadges() {
   return <Fig caption="Each state has its own shape and word.">
     <div className="f01-grid" role="group" aria-label={TEXT.stateBadges!.alt}>
       {rows.map(([kind, slopeDeg, says]) => <div key={kind}><Badge kind={kind} />
-        <Stage box={LIFT_BOX} label={says}>{(u) => <Scene c={{ slopeDeg }} u={u} mass={false} scaleBar={false} />}</Stage><p>{says}</p></div>)}
-      <div><Badge kind="lost" /><Lifted label={lost} /><p>{lost}</p></div>
+        <Stage box={LIFT_BOX} label={says}>{(u) => <Scene c={{ slopeDeg }} u={u} mass={false} scaleBar={false} />}</Stage><p aria-hidden="true">{says}</p></div>)}
+      <div><Badge kind="lost" /><Lifted label={lost} /><p aria-hidden="true">{lost}</p></div>
     </div>
   </Fig>;
 }

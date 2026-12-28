@@ -19,11 +19,11 @@ The answer depends on friction, the grip between the crate and the ramp. Frictio
 The same ramp comes back later in this chapter. A screw thread is a ramp wrapped round a cylinder, so the screw jack in the next topic uses what you learn here.
 
 <!-- block: F01-intro.guess -->
-**Guess first.** The crate rests on a gentle ramp and does not move. Is there a friction force on it at all?
+**Guess first.** You push the crate up the ramp, but not hard enough to make it move up. Can the friction on the crate point down the slope?
 
 Options: Yes / No. <!-- not marked -->
 
-<!-- field: guessNote -->Yes. Without friction the crate would slide down, so friction must act up the slope. It is exactly as large as the pull of the weight down the slope. On the 15° ramp that is 101.6 N, less than the 113.7 N friction could give. <!-- src: f01:L27 -->
+<!-- field: guessNote -->Write your guess down. The experiment will show you. <!-- not learner text: yes it can, when the push is more than the pull of the weight down the slope and still too small to move the crate up. Activity 2 and idea 3 show it. -->
 
 <!-- block: F01-intro.figure -->
 **Figure 1 — The crate on the loading ramp.** <!-- figure F01-FIG1. Brief: Draw: a straight ramp rising to the right at 15° from a level ground line; a square crate resting on it, about a fifth of the ramp's length from its lower end; the slope angle marked "15°" at the foot of the ramp. At the crate, draw two short axis arrows: one along the ramp pointing up the slope, labelled "+ along the ramp"; one at right angles to the ramp pointing away from it, labelled "+ away from the ramp". Label the crate "40 kg". Scale/units: none (a picture, not a force diagram). Do not: no textbook figure, no copied drawing, no photograph. --> **Text alternative:** "A 40 kg crate rests on a ramp that rises to the right at 15°. Two small arrows at the crate show the positive directions: up the slope along the ramp, and away from the ramp at right angles to it."
@@ -52,9 +52,9 @@ The crate is treated as a small block that never tips over. The ramp is flat and
 | φs | friction angle, tan φs = μs; also the steepest slope the crate stays on | ° |
 | μ | one coefficient used both at rest and while sliding, μs = μk = μ | — |
 | φ | friction angle when there is one coefficient, tan φ = μ | ° |
-| F_min | the least force that can start the block up the ramp | N |
+| Fₘᵢₙ | the least force that can start the block up the ramp | N |
 | R | total push of the ramp: N and F_f together | N |
-| F_u, F_d | the force that just starts the crate up; the force that just holds it | N |
+| Fᵤ, F_d | the force that just starts the crate up; the force that just holds it | N |
 | a | acceleration along the ramp | m/s² |
 | s, v, t | distance slid, speed, time since release | m, m/s, s |
 
@@ -238,7 +238,7 @@ Answer: C.
 
 To start the crate up the ramp, your force must beat the weight's pull down the slope and friction at its limit, μs N, which now acts down the slope. A rope tilted above the ramp does two things. Only part of it pulls along the ramp. But it also lifts the crate a little, so N and the limit μs N get smaller.
 
-Balancing both directions gives one formula for the force that just starts the crate up, F_u. It is least when cos(θ − φs) = 1, that is, when the rope is tilted above the ramp by the friction angle.
+Balancing both directions gives one formula for the force that just starts the crate up, Fᵤ. It is least when cos(θ − φs) = 1, that is, when the rope is tilted above the ramp by the friction angle.
 
 A horizontal push is the worst of the three usual choices. It pushes the crate into the ramp, so N and friction grow. A horizontal push towards the ramp is aimed into the ramp by the slope angle, so θ = −α.
 
@@ -247,11 +247,11 @@ The force that just holds the crate, F_d, has the same form with the signs turne
 Two limits. A rope pulled so steeply that it is vertical, or steeper, lifts the crate off before it starts up. A push aimed too steeply into the ramp adds more friction than push, so no push in that direction can start it.
 
 **Equations.**
-- Start up: F_u = W sin(α + φs) / cos(θ − φs)
+- Start up: Fᵤ = W sin(α + φs) / cos(θ − φs)
 - Just hold: F_d = W sin(α − φs) / cos(θ + φs); negative means it stays by itself
-- Along the ramp (θ = 0): F_u = W (sin α + μs cos α), F_d = W (sin α − μs cos α)
+- Along the ramp (θ = 0): Fᵤ = W (sin α + μs cos α), F_d = W (sin α − μs cos α)
 - Horizontal push: W tan(α + φs) to start it up, W tan(α − φs) to hold it
-- Least pull: F_min = W sin(α + φs), with the rope at θ = φs above the ramp
+- Least pull: Fₘᵢₙ = W sin(α + φs), with the rope at θ = φs above the ramp
 
 **Example.** On the 20° ramp, a push along the ramp needs 244.8 N to start the crate up. A rope at 16.7° above the ramp needs only 234.5 N. A horizontal push needs 292.5 N, because it presses the crate onto the ramp. <!-- src: f01:L13, L15, L16; ch:L5, L7, L8 -->
 
@@ -377,7 +377,7 @@ Answer: A.
 
 **What you found.** "Friction first helps you hold the crate, then turns round and resists you. The crate starts up at 244.8 N." <!-- exact observation sentence, shown after a held push with friction up the slope, a held push with friction down the slope and a push that slides the crate up -->
 
-**More.** The two balances: N = W cos α − F sin θ and F_need = W sin α − F cos θ. The three states. "It just holds at 23.6 N; friction is zero at 134.2 N." <!-- src: f01:L97 -->
+**More.** The two balances: N = W cos α − F sin θ and F_need = W sin α − F cos θ. "Three states: held, friction is what balance needs; about to slip, friction is μs N; sliding, friction is μk N against the sliding." "It just holds at 23.6 N; friction is zero at 134.2 N." <!-- src: f01:L97 -->
 
 **At the ends of the range.** "The push goes up to 300 N on this rig."
 
@@ -408,7 +408,7 @@ Answer: A.
 
 **What you found.** "The least pull is 234.5 N, with the rope 16.7° above the ramp, between the 16° and 17° steps. That angle is the friction angle." <!-- exact observation sentence, shown after rope angles on both sides of 16.7° have been tried; src: f01:L15, L102, L103 -->
 
-**More.** F = W sin(α + φs) / cos(θ − φs). The horizontal push for comparison: 292.5 N. <!-- src: f01:L16 -->
+**More.** F = W sin(α + φs) / cos(θ − φs). "N falls as the rope tilts up: 368.7 N at 0°, 248.3 N at 30°." The horizontal push for comparison: 292.5 N. <!-- src: f01:L16 -->
 
 The hold mark compares the lab's own results. You do not have to calculate anything.
 
@@ -421,16 +421,16 @@ The hold mark compares the lab's own results. You do not have to calculate anyth
 <!-- block: F01-solve.methods -->
 Four methods are taught here. <!-- M1 to M4 of SSOT 3.4 -->
 
-- **Friction state.** Find N, compare the friction needed with the limit, name the state, and give friction with its direction. If the block slides, find the acceleration and the speed (Worked problems 1 and 3; Practice problems 2 and 4).
-- **Force along the ramp at the point of slipping** (Worked problem 1; Practice problems 1 and 2).
-- **Force in another direction:** a rope at an angle, a horizontal push, and the least force (Worked problem 2; Practice problems 1 and 3).
-- **Friction angle:** the steepest slope from μs, and μs from the steepest slope (Worked problem 3; Practice problem 4).
+- **Friction state.** Find N, compare the friction needed with the limit, name the state, and give friction with its direction. If the block slides, find the acceleration and the speed (Worked examples 1 and 3; Practice 2 and 4).
+- **Force along the ramp at the point of slipping** (Worked example 1; Practice 1 and 2).
+- **Force in another direction:** a rope at an angle, a horizontal push, and the least force (Worked example 2; Practice 1 and 3).
+- **Friction angle:** the steepest slope from μs, and μs from the steepest slope (Worked example 3; Practice 4).
 
 Enter every number as a size: a positive number. Where a direction matters, you choose it separately. A worked solution may get a negative value from a formula; it says what the sign means.
 
-**How answers are marked.** Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration or a speed is accepted within 0.005 plus 1 %, an angle within 0.05° plus 0.2 %, and a coefficient within 0.0005 plus 0.5 %. Two forces in Practice problem 3, the least pull and the pull along the slope, are close together, so each is accepted within 0.05 N plus 0.3 %. The push down the ramp in Worked problem 2 is accepted within 0.2 N plus 1 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip. If two slips fit, you see the note for the closer one. <!-- SSOT 3.6 -->
+**How answers are marked.** Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration or a speed is accepted within 0.005 plus 1 %, an angle within 0.05° plus 0.2 %, and a coefficient within 0.0005 plus 0.5 %. Two forces in Practice 3, the least pull and the pull along the slope, are close together, so each is accepted within 0.05 N plus 0.3 %. The push down the ramp in Worked example 2 is accepted within 0.2 N plus 1 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip. If two slips fit, you see the note for the closer one. <!-- SSOT 3.6 -->
 
-### Worked problem 1: The crate on the 20° ramp
+### Worked example 1: The crate on the 20° ramp
 <!-- block: F01-P001; kind worked; method M1, M2 -->
 **Problem.** A crate of 40 kg rests on a loading ramp at 20°. Between crate and ramp μs = 0.30 and μk = 0.25. (a) Will it stay with no push? (b) If not, what is its acceleration, and how fast is it moving after it has slid 2 m? (c) What push along the ramp just holds it? (d) What push along the ramp starts it up?
 
@@ -473,7 +473,7 @@ Options of `state`: held / about to slip / sliding. Options of `adir`: up the sl
 
 [Open this case in the lab](/#/lab/F01/experiment) <!-- preset: F01-A002, its starting state, the 20° ramp with a push of 0 N; part (b) is Play, parts (c) and (d) are the push arrow and More -->
 
-### Worked problem 2: A box and a rope
+### Worked example 2: A box and a rope
 <!-- block: F01-P002; kind worked; method M3 -->
 **Problem.** A box of 60 kg is on a ramp at 12°. Between box and ramp μ = 0.25, at rest and sliding. (a) Does it stay by itself? (b) A rope pulls it at 25° above the ramp. What pull starts it up, and what is the normal force then? (c) Compare a pull along the ramp and a horizontal push. (d) What is the least pull, and in which direction? (e) What push along the ramp starts it down?
 
@@ -516,7 +516,7 @@ Options of `state`: held / about to slip / sliding.
 
 **Meaning.** The rope at 25° is close to the best angle of 14.04°, so it needs only 4.8 N more than the least pull. The horizontal push needs about 29 N more than the least pull. <!-- src: ch:L16 to L21; f01:L122 to L133; 111.2 N, 26.04°, differences f01:L403 -->
 
-### Worked problem 3: The board test
+### Worked example 3: The board test
 <!-- block: F01-P003; kind worked; method M4, M1 -->
 **Problem.** A box is put on a board, and one end of the board is raised slowly. The box starts to slide when the board reaches 25°. (a) Find μs between box and board. (b) An 8 kg box of the same kind lies on the same board at 15°. What friction acts on it, and what is the most the board could give? (c) Would a 16 kg box start to slide at a different angle?
 
@@ -552,7 +552,7 @@ Options of `heavier`: at a gentler slope / at a steeper slope / at 25°, the sam
 
 **Meaning.** At 15° the board's total push on the box leans 15° from the normal, less than the friction angle of 25°. <!-- src: f01:L134 to L148 -->
 
-### Practice problem 1: Holding and starting a box on a steep plane
+### Practice 1: Holding and starting a box on a steep plane
 <!-- block: F01-P004; kind practice; method M2, M3 -->
 **Problem.** A box of 25 kg (W = 245.25 N) sits on a plane at 35°, with μs = 0.40. Find the push along the plane that just holds it and the push along the plane that starts it up. Then find the same two for a horizontal push.
 
@@ -592,7 +592,7 @@ Options of `heavier`: at a gentler slope / at a steeper slope / at 25°, the sam
 
 **After a right answer.** The horizontal push to start the box up is much larger than the push along the plane, because it presses the box onto the plane and so raises friction. <!-- src: ch:L22 to L25; f01:L149 to L157; slips and tangents f01:L404 -->
 
-### Practice problem 2: Two pushes on a gentle ramp
+### Practice 2: Two pushes on a gentle ramp
 <!-- block: F01-P005; kind practice; method M1, M2 -->
 **Problem.** A box of 15 kg is on a ramp at 10°, with μs = 0.35 and μk = 0.30. It is pushed up along the ramp with 20 N. Then, from rest again, it is pushed with 90 N. In each case, is it held or does it slide, and what is the friction force (size and direction)? With 90 N, if it moves, find its acceleration and its speed after it has moved 1.5 m. What push along the ramp would just start it up?
 
@@ -649,7 +649,7 @@ Options of the state fields: held / about to slip / sliding. Options of the dire
 
 **After a right answer.** A push of 20 N leaves friction only 5.6 N to supply. A push of 90 N is more than the 76.3 N needed to start the box, so it slides, and friction drops to μk N. <!-- src: ch:L26 to L31; f01:L158 to L171, L298 to L302; slips and net force f01:L405; 25.552 and 43.474 ch:L26, L29 -->
 
-### Practice problem 3: Pulling a sledge
+### Practice 3: Pulling a sledge
 <!-- block: F01-P006; kind practice; method M3 -->
 **Problem.** A sledge of 35 kg is on a snow slope at 10°, with μs = 0.15 (a teaching value). (a) A rope pulls it at 30° above the slope. What pull starts it up, and what is the normal force then? (b) What is the least pull, and in which direction? (c) How does it compare with a pull along the slope?
 
@@ -691,7 +691,7 @@ Options of the state fields: held / about to slip / sliding. Options of the dire
 
 **After a right answer.** The 30° rope needs 117.3 N, more than the 110.3 N along the slope: it tilts too far and loses more along the slope than it saves in friction. <!-- src: f01:L172 to L179; slips, 18.53°, 21.47°, 58.6 N f01:L406 -->
 
-### Practice problem 4: Wooden blocks
+### Practice 4: Wooden blocks
 <!-- block: F01-P007; kind practice; method M4, M1 -->
 **Problem.** Wooden blocks on a wooden ramp have μs = 0.62 (a teaching value). (a) What is the steepest slope a block stays on with no push? (b) A 2.5 kg block lies on this ramp at 30°. Is it held? What friction acts, and what is the most available?
 
@@ -888,7 +888,7 @@ Options of `best`: (a) a rope along the ramp / (b) a rope at 20° above the ramp
 **Feedback.**
 - `best`: If (a): "Tilting the rope a little lifts the crate and reduces friction." If (c): "At 35° you lift more than you save." If (d): "A horizontal push presses the crate onto the ramp, so it needs the most of the four."
 - `F35`: If 267.8 N: "That is the pull along the ramp. Here the rope is at 35°." If 326.9 N: "The rope also lifts the crate, so N is less than W cos α." Otherwise: "F = W sin(α + φs) / cos(θ − φs), with θ = 35°."
-- `Fmin`: If 267.8 N: "That is along the ramp. The least pull has the rope tilted by the friction angle." Otherwise: "F_min = W sin(α + φs), with φs = tan⁻¹ 0.36."
+- `Fmin`: If 267.8 N: "That is along the ramp. The least pull has the rope tilted by the friction angle." Otherwise: "Fₘᵢₙ = W sin(α + φs), with φs = tan⁻¹ 0.36."
 - `thmin`: If 15°: "The best angle is set by friction, φs = tan⁻¹ 0.36, not by the slope." If 20°: "Close, but the best angle is exactly the friction angle, tan⁻¹ 0.36." Otherwise: "The best angle above the ramp is φs = tan⁻¹ μs."
 
 **Short solution.** φs = tan⁻¹ 0.36 = 19.8°, so the rope at 20° is nearly the best: 251.9 N. At 35° the pull is 441.45 × sin 34.80° / cos 15.20° = 261.1 N. The least pull is W sin(α + φs) = 441.45 × sin 34.80° = 251.9 N, at 19.8° above the ramp. <!-- src: f01:L208 to L213; sin f01:L411; 15.20° and the slip 326.9 N f01:L420 -->
