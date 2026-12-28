@@ -144,6 +144,10 @@ export interface F04Sample {
   readonly speedDrivenRadPerS: number;
   readonly slipSpeedRadPerS: number;
   readonly heatSoFarJ: number;
+  /** Free rotors only: the kinetic energy of the two rotors at this time. */
+  readonly kineticEnergySoFarJ?: number;
+  /** Held only: the kinetic energy the driven side has gained by this time. */
+  readonly energyToDrivenSoFarJ?: number;
   /** Held only. */
   readonly workByEngineSoFarJ?: number;
   readonly state: SlipState;
@@ -413,16 +417,19 @@ export function query(run: Run<F04Input, F04Data>, tSI: number): Outcome<F04Samp
   const t = tSI + 0, slipping = t < ts, held = s.driving === 'held';
   const { inertiaDrivingKgM2: i1, speedDrivingRadPerS: w1, inertiaDrivenKgM2: i2, speedDrivenRadPerS: w2 } = s;
   const delta = w1 - w2;
+  // The load's gain while it slips, written without a difference of two nearly equal speeds.
+  const gained = slipping ? torque * t * (w2 + (torque * t) / (2 * i2)) : (i2 * delta * (w1 + w2)) / 2;
+  const now1 = held ? w1 : slipping ? w1 - (torque / i1) * t : common, now2 = slipping ? w2 + (torque / i2) * t : common;
   return {
     status: 'valid', diagnostics: [],
     data: {
       timeS: t,
-      speedDrivingRadPerS: held ? w1 : slipping ? w1 - (torque / i1) * t : common,
-      speedDrivenRadPerS: slipping ? w2 + (torque / i2) * t : common,
+      speedDrivingRadPerS: now1,
+      speedDrivenRadPerS: now2,
       slipSpeedRadPerS: slipping ? delta * (1 - t / ts) : 0,
       // torque times the integral of the slip speed, which falls linearly from delta to 0
       heatSoFarJ: slipping ? torque * delta * t * (1 - t / (2 * ts)) : heatJ.valueSI,
-      ...(held ? { workByEngineSoFarJ: torque * w1 * Math.min(t, ts) } : {}),
+      ...(held ? { energyToDrivenSoFarJ: gained, workByEngineSoFarJ: torque * w1 * Math.min(t, ts) } : { kineticEnergySoFarJ: (i1 * now1 * now1 + i2 * now2 * now2) / 2 }),
       state: slipping ? 'engaged-slipping' : 'engaged-no-slip',
     },
   };

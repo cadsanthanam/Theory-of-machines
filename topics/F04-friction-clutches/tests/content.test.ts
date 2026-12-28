@@ -9,7 +9,7 @@ import { ASSESSMENT_NOTE, CASES, P002_ROUNDED, P005, SIZES, SLIPS, items, solved
 import type { F04Problem, ProblemCase, SizeCase, SlipCase } from '../content';
 import { glossary, lesson, neighbours } from '../lesson';
 import { metadata } from '../topic';
-import { figureTexts } from '../view';
+import { ACTIVITIES, DEG, ENTRY_TEXT, addedPlateSentence, coneInput, figureTexts, flatSentence, foundSentence, moreLines, observeLines, rigLines, slipInput, slipSentences, stageText, stateSentences } from '../view';
 import { inputOfCase, lessonValue, out, pool, strangers, strings } from './reference';
 
 const all = [...solved, ...items];
@@ -115,8 +115,8 @@ const REFERENCE: Readonly<Record<string, Ref>> = {
   },
   'F04-P108': {
     t: time(out('F20', 'slipTimeS')), work: joules(out('F20', 'workByEngineJ'), [out('F20', 'energyToDrivenJ')]),
-    // one reply for any wrong heat: the margin of this answer is wide enough to take 225 J for a typed 0
-    q: joules(out('F20', 'heatJ')),
+    // the engine's whole work entered as heat; no reply for 0 J, because the margin of this answer would take 225 J for a typed 0
+    q: joules(out('F20', 'heatJ'), [out('F20', 'workByEngineJ')]),
   },
 };
 
@@ -255,7 +255,7 @@ const given = (c: ProblemCase, extra: readonly number[] = []): number[] => [
 const slipGiven = (c: SlipCase): number[] => [
   c.inertia1, c.speed1, c.inertia2, c.speed2, c.torqueNm, c.inertia1 + c.inertia2, c.inertia1 * c.speed1 + c.inertia2 * c.speed2, c.torqueNm / c.inertia1, c.torqueNm / c.inertia2,
 ];
-/** The limit in pascals, k² − 1 and the product under r_i³, as the working writes them. */
+/** The limit in pascals, k² − 1 and the product under rᵢ³, as the working writes them. */
 const sizeGiven = (c: SizeCase): number[] => [c.torqueNm, c.mu, c.allowedMPa, c.allowedMPa * 1e6, c.ratio, c.ratio ** 2 - 1, 2 * c.mu * Math.PI * c.allowedMPa * 1e6 * (c.ratio ** 2 - 1)];
 const sin = (deg: number) => Math.sin((deg * Math.PI) / 180);
 const PROBLEM_NUMBERS: Readonly<Record<string, number[]>> = {
@@ -311,7 +311,10 @@ describe('every number a learner reads', () => {
   });
 
   it('nothing a learner reads is broken or names an internal id', () => {
-    const texts = [...strings(all), ...strings(lesson), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), ASSESSMENT_NOTE];
+    const lab = (['A001', 'A002', 'A003'] as const).flatMap((id) => [...strings(ACTIVITIES[id]), ...moreLines(id), ...observeLines(id), ...rigLines(id), foundSentence(id)]);
+    const stage = [...stateSentences(), ...slipSentences(slipInput(), 0.1), ...slipSentences(slipInput('held'), 1), ...slipSentences(slipInput(), 0.6), addedPlateSentence(), flatSentence(coneInput(90 * DEG)), stageText(), ENTRY_TEXT];
+    const titles = [metadata.title, ...metadata.objectives.map((o) => o.title)];
+    const texts = [...strings(all), ...strings(lesson), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), ASSESSMENT_NOTE, ...lab, ...stage, ...titles];
     for (const text of texts) expect(text).not.toMatch(/undefined|NaN|Infinity|infeasible|invalid|\$\{|F0\d|−0(?![.\d])|\bLO\d|\bM-[a-e]\b/);
   });
 });
@@ -319,7 +322,8 @@ describe('every number a learner reads', () => {
 describe('the reading sections', () => {
   it('say that the content is a draft, how long the topic takes, and what comes before', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
-    expect(lesson.overview.paragraphs).toContain('About 45 minutes (an estimate).');
+    // the shared page prints the study time from topic.ts
+    expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/minutes/);
     expect(lesson.overview.prior.map((p) => [p.to, p.label])).toEqual([['/lab/F03/concepts', 'Pivot and collar bearings'], ['/lab/F01/concepts', 'Friction and inclined plane']]);
   });
 

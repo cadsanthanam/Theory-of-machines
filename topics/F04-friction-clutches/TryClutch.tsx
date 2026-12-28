@@ -12,7 +12,7 @@ import type { Driving } from './model';
 import { ClutchView, ConeView, EnergyBar, SpeedPlot, SpeedTable } from './Rig';
 import {
   ACTIVITIES, CONE_HEADERS, DEG, ENTRY_TEXT, HALF_ANGLES_DEG, PACKS, PACK_HEADERS, PACK_START, PLAY_SCREEN_S, TORQUE_DIRECTIONS,
-  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
+  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, flatSentence, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
 } from './view';
 import type { ActivityId, Tried } from './view';
 
@@ -77,7 +77,7 @@ export function TryClutch() {
   const says: string[] = [];
   if (acted) {
     if (activity === 'A001') says.push(...(added && engaged && pack === PACK_START + 1 ? [addedPlateSentence()] : stateSentences(packed)));
-    if (activity === 'A002') says.push(...(halfAngle === 90 ? [`Flat faces: β = 90°, and the normal force is the push itself, ${force(coned.springForceN)} N.`] : stateSentences(coned)));
+    if (activity === 'A002') says.push(...(halfAngle === 90 ? [flatSentence(coned)] : stateSentences(coned)));
     if (activity === 'A003') says.push(...slipSentences(slipping, timeS));
   }
   const found = observation(activity, tried);

@@ -1,6 +1,7 @@
 // F04 view: turns the model's SI results into the units, rounding, sentences and drawing geometry of the lesson screens.
 // Every pair count, force, pressure, torque, power, state, speed, time and energy comes from a model (this topic's, and F03's query for
-// the pressure along a face); this file only converts, places, rounds and words them.
+// the pressure along a face); this file only converts, places, rounds and words them. The one force it works out, the push at the
+// pressure limit of the sizing figure, is scaled from the model's pressure (SSOT 5.5-F35).
 // Rounding (topic SSOT 2.5): torques to 0.01 N·m below 100 N·m and to 0.1 N·m from there; forces to 0.1 N below 1000 N and to 1 N from
 // there; power to the whole watt below 1000 W and in kW to two decimals from there; pressure in MPa to three decimals; sizes in mm to one
 // decimal, two where two are compared; times to 0.001 s; angular speeds to 0.1 rad/s; energy to the whole joule; percentages to 0.1.
@@ -8,7 +9,7 @@ import type { Vec } from '../../src/shared/kinematics/arrows';
 import type { Run } from '../../src/shared/scientific-run';
 import { query as faceQuery, solveRubbingFace } from '../F03-pivot-collar-bearings/model';
 import type { F03Data, F03Input } from '../F03-pivot-collar-bearings/model';
-import { F04_DEFAULT_INPUT, leadingAssumption, query, solveClutch } from './model';
+import { F04_DEFAULT_INPUT, QUERY_SPAN, leadingAssumption, query, solveClutch } from './model';
 import type { Assumption, ClutchState, Driving, F04Data, F04Input, F04Sample, F04SlipCase, Quantity } from './model';
 
 export const DEG = Math.PI / 180;
@@ -134,6 +135,8 @@ function coneSentences(p: F04Input, d: F04Data): string[] {
   const line = `The cone presses its faces with ${force(d.normalForcePerPairN)} N, ${gain(d.coneGain)} times the ${force(p.springForceN)} N force along the shaft.`;
   return d.halfAngleRad! < d.frictionAngleRad! ? [line, releaseSentence(d)] : [line];
 }
+/** The second activity with the faces flat: the normal force is the push. */
+export const flatSentence = (p: F04Input): string => `Flat faces: β = 90°, and the normal force is the push itself, ${force(dataOf(p).normalForcePerPairN)} N.`;
 /** The sentences under the stage for a committed case that is not queried in time. */
 export function stateSentences(p: F04Input = F04_DEFAULT_INPUT): readonly string[] {
   const d = dataOf(p);
@@ -334,7 +337,7 @@ export function moreLines(id: ActivityId): readonly string[] {
   if (id === 'A001') {
     const d = dataOf(), fast = dataOf(inputOf({ speedRevPerMin: 2400 }));
     return [
-      `M = n_p μ W R_f, for flat faces. The same ${force(d.forcePerPairN)} N passes through every pair.`,
+      `M = nₚ μ W R_f, for flat faces. The same ${force(d.forcePerPairN)} N passes through every pair.`,
       `With ${inWords(d.pairs)} pairs, holding ${trim(torque(RIG.demandedTorqueNm))} N·m needs a spring force of ${force(valueOf(d.springForceForDemandN!.uniformWear))} N.`,
       `At 2400 rev/min this clutch could pass up to ${power(fast.powerAtCapacityW!.uniformWear)} (uniform wear).`,
     ];
@@ -351,7 +354,7 @@ export function moreLines(id: ActivityId): readonly string[] {
   return [
     `The starting energy, ${energy(valueOf(free.kineticEnergyBeforeJ))} J, falls to ${energy(valueOf(free.kineticEnergyAfterJ))} J; ${energy(valueOf(free.heatJ))} J is heat.`,
     `“Let the engine hold its speed”: the slip lasts ${time(valueOf(held.slipTimeS))} s. The engine puts in ${energy(valueOf(held.workByEngineJ))} J, the load gains ${energy(valueOf(held.energyToDrivenJ))} J and ${energy(valueOf(held.heatJ))} J becomes heat. The two are equal because the load starts from rest and nothing else resists it. At 1 s the load turns at ${speed(at1.speedDrivenRadPerS)} rad/s and the heat so far is ${energy(at1.heatSoFarJ)} J.`,
-    `The faces pass ${trim(torque(valueOf(free.slipTorqueNm)))} N·m while they slide. This is the torque that Worked problem 2 sizes a clutch for.`,
+    `The faces pass ${trim(torque(valueOf(free.slipTorqueNm)))} N·m while they slide. This is the torque that Worked example 2 sizes a clutch for.`,
   ];
 }
 
@@ -435,7 +438,7 @@ export function coneScene(halfAngleRad: number = Math.PI / 2, change: Partial<F0
 export const PLAY_SCREEN_S = 3;
 export const EXPORT_INTERVALS = 100;
 export function slipSeries(driving: Driving = 'free', intervals: number = EXPORT_INTERVALS) {
-  const p = slipInput(driving), d = dataOf(p), meetS = valueOf(d.slipTimeS), endS = 1.5 * meetS;
+  const p = slipInput(driving), d = dataOf(p), meetS = valueOf(d.slipTimeS), endS = QUERY_SPAN * meetS;
   return {
     meetS, endS, commonRadPerS: valueOf(d.commonSpeedRadPerS), topRadPerS: p.slip!.speedDrivingRadPerS,
     points: Array.from({ length: intervals + 1 }, (_, i) => sampleOf(p, (endS * i) / intervals)),
@@ -454,26 +457,26 @@ export interface EnergyPart {
   readonly label: string;
   /** Length of the segment as a share of the whole bar. */
   readonly share: number;
-  /** Null while the model gives no number for this part: the segment is the rest of the bar. */
+  /** Null until the speeds meet: the number is printed only then. */
   readonly joules: number | null;
 }
 /**
- * The energy bar at a time. Heat so far and the engine's work so far are queries; the energy still moving (free) and the energy of the
- * load (held) are the model's values at the meeting point, and before it the segment is only what is left of the bar.
+ * The energy bar at a time. Every energy is the model's query at that time; the energy still moving (free) and the energy of the load
+ * (held) are printed once the speeds have met.
  */
 export function energyBar(driving: Driving, tSI: number): { readonly total: string; readonly parts: readonly EnergyPart[] } {
   const p = slipInput(driving), d = dataOf(p), q = sampleOf(p, tSI), met = q.state === 'engaged-no-slip';
   if (driving === 'free') {
-    const before = valueOf(d.kineticEnergyBeforeJ), heat = q.heatSoFarJ / before;
+    const before = valueOf(d.kineticEnergyBeforeJ), moving = q.kineticEnergySoFarJ!;
     return {
       total: `${energy(before)} J at the start`,
-      parts: [{ label: 'still moving', share: 1 - heat, joules: met ? valueOf(d.kineticEnergyAfterJ) : null }, { label: 'heat', share: heat, joules: q.heatSoFarJ }],
+      parts: [{ label: 'still moving', share: moving / before, joules: met ? moving : null }, { label: 'heat', share: q.heatSoFarJ / before, joules: q.heatSoFarJ }],
     };
   }
-  const work = q.workByEngineSoFarJ!, whole = valueOf(d.workByEngineJ);
+  const work = q.workByEngineSoFarJ!, gained = q.energyToDrivenSoFarJ!, whole = valueOf(d.workByEngineJ);
   return {
     total: `engine’s work ${energy(work)} J`,
-    parts: [{ label: 'load gained', share: (work - q.heatSoFarJ) / whole, joules: met ? valueOf(d.energyToDrivenJ) : null }, { label: 'heat', share: q.heatSoFarJ / whole, joules: q.heatSoFarJ }],
+    parts: [{ label: 'load gained', share: gained / whole, joules: met ? gained : null }, { label: 'heat', share: q.heatSoFarJ / whole, joules: q.heatSoFarJ }],
   };
 }
 
@@ -552,7 +555,7 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
     p002: {
       title: 'The face to be sized',
       alt: 'The friction face, a ring whose outer radius is 1.5 times its inner radius. Both radii are unknown. The greatest pressure, 0.1 MPa, is at the inner edge.',
-      labels: ['r_i = ?', 'r_o = 1.5 r_i', 'greatest pressure 0.1 MPa'],
+      labels: ['rᵢ = ?', 'rₒ = 1.5 rᵢ', 'greatest pressure 0.1 MPa'],
     },
     p003: {
       title: 'Two rotors joined by a slipping clutch',
