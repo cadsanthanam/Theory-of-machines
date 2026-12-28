@@ -1,0 +1,46 @@
+/* F03 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f03-lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+/* The word list and the neighbours are as wide as the reading panels above them. */
+.f03-lesson>.gear-read{width:100%}
+.try-velocity.f03-try{max-width:960px;width:100%}
+.f03-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f03-stage{display:grid;gap:12px 20px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f03-stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.f03-stage>div{min-width:0}
+.f03-face .vel-stage{max-width:380px;margin:0 auto}
+/* Only the face that can be dragged holds the touch; elsewhere a swipe over a drawing scrolls the page. */
+.f03-try .vel-stage,.f03-cone .vel-stage{touch-action:auto}.f03-try .vel-stage.f03-drag{touch-action:none;cursor:grab}.f03-try .vel-stage.f03-drag:active{cursor:grabbing}
+.f03-empty{min-height:44px}
+.f03-metrics{margin:8px 0;font-weight:600}
+.f03-choice{margin:8px 0 4px}
+.f03-found{margin:4px 0 8px;font-size:15px;line-height:22px;font-weight:600}.f03-found:empty{margin:0}
+.f03-guess{margin:12px 0 0}
+.f03-check{width:fit-content;max-width:100%}
+.f03-equations{margin:0;padding-left:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.f03-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px}
+.f03-key li{display:inline-flex;align-items:center;gap:6px}.f03-key svg{flex:none}
+/* The shared figure rule stretches every drawing of a figure; the line samples of a key keep their size. */
+.gear-figure .f03-key svg{display:inline-block;width:34px;height:12px;border:0;border-radius:0;background:none}
+.f03-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:center}.f03-pair>*{min-width:0}
+.gear-figure .f03-ringfig svg{max-width:340px;margin:0 auto}
+.gear-figure.f03-small svg{max-width:360px;margin:0 auto}
+.f03-cone{margin:0}.f03-cone p.vel-note{margin:4px 0;font-size:14px;line-height:20px}.f03-cone .vel-stage{max-width:560px;margin:0 auto}
+.f03-figplot,.f03-strip,.f03-plot{min-width:0}
+.f03-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.f03-three>div{min-width:0}
+.gear-read .f03-three p{margin:0 0 4px;font-size:14px;line-height:20px}.f03-three p::first-letter{text-transform:uppercase}
+/* The key of a graph lists only the curves drawn: the first series is uniform pressure, the second uniform wear. */
+.f03-strip[data-curves=uniformPressure] .plot-legend li:nth-child(2),.f03-strip[data-curves=uniformWear] .plot-legend li:nth-child(1){display:none}
+/* The curve of the assumption chosen is drawn heavier. */
+.f03-strip[data-lead=uniformPressure] [data-series^="Uniform pressure"] path{stroke-width:4.5}
+.f03-strip[data-lead=uniformWear] [data-series^="Uniform wear"] path{stroke-width:4.5}
+.f03-bars{margin:6px 0}.f03-bars p{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:600}.f03-bars .vel-note{font-weight:400}
+.f03-bar{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) 5rem;gap:8px;align-items:center;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.f03-track{display:block;height:14px}.f03-track i{display:block;height:100%;border:1px solid var(--text)}
+.f03-bar[data-bar=uniformPressure] i{background:var(--moving)}
+.f03-bar[data-bar=uniformWear] i{background:repeating-linear-gradient(135deg,var(--output) 0 4px,var(--surface) 4px 7px)}
+.f03-track.f03-scale{height:8px}.f03-track.f03-scale i{border-width:0 2px 2px}
+@media(forced-colors:active){.f03-track i{forced-color-adjust:none}}
+.f03-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f03-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f03-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.f03-methods ul{margin:0 0 10px;padding-left:22px}.f03-methods summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}

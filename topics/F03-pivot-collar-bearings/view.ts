@@ -128,14 +128,35 @@ export function stateSentences(c: Case | F03Input = {}, shown?: Assumption): rea
 // Text alternative and the numbers beside the stage
 
 export const ENTRY_TEXT = 'A ring-shaped face seen along the shaft, with its hole and an arrow for the turning. Nothing is moving and no values are shown yet.';
-/** The text alternative of the stage (SSOT 4). */
-export function stageText(c: Case | F03Input = {}): string {
-  const p = asInput(c), d = dataOf(p), mm = (x: number) => fig(1000 * x, 1);
-  const face = isCone(p) ? `Cone with a half-angle of ${trim(fig(p.halfAngleRad! / DEG, 1))}°, from ${size(p.innerRadiusM)} to ${size(p.outerRadiusM)} mm.`
+/** The face of a case in words: its kind and sizes, no result. */
+function faceWords(p: F03Input, d: F03Data): string {
+  return isCone(p) ? `Cone with a half-angle of ${trim(fig(p.halfAngleRad! / DEG, 1))}°, from ${size(p.innerRadiusM)} to ${size(p.outerRadiusM)} mm.`
     : isSolid(d) ? `Solid face of ${size(p.outerRadiusM)} mm radius.` : `Collar from ${size(p.innerRadiusM)} to ${size(p.outerRadiusM)} mm.`;
+}
+/**
+ * The text alternative of the stage (SSOT 4). `shown` names the assumptions the learner has chosen: the text does not give the values of
+ * an assumption before it has been chosen.
+ */
+export function stageText(c: Case | F03Input = {}, shown: readonly Assumption[] = ASSUMPTIONS): string {
+  const p = asInput(c), d = dataOf(p), mm = (x: number) => fig(1000 * x, 1);
   const wear = isSolid(d) ? `no limit at the centre, ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge`
     : `${pressure(valueOf(d.innerEdgePressurePa.uniformWear))} MPa at the inner edge, ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge`;
-  return `${face} Uniform pressure: ${pressure(d.pressurePa.uniformPressure)} MPa everywhere, friction radius ${mm(d.frictionRadiusM.uniformPressure)} mm, ${torque(d.frictionTorqueNm.uniformPressure)} N·m. Uniform wear: ${wear}, friction radius ${mm(d.frictionRadiusM.uniformWear)} mm, ${torque(d.frictionTorqueNm.uniformWear)} N·m.`;
+  const said: Readonly<Record<Assumption, string>> = {
+    uniformPressure: `Uniform pressure: ${pressure(d.pressurePa.uniformPressure)} MPa everywhere, friction radius ${mm(d.frictionRadiusM.uniformPressure)} mm, ${torque(d.frictionTorqueNm.uniformPressure)} N·m.`,
+    uniformWear: `Uniform wear: ${wear}, friction radius ${mm(d.frictionRadiusM.uniformWear)} mm, ${torque(d.frictionTorqueNm.uniformWear)} N·m.`,
+  };
+  const parts = ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => said[a]);
+  return [faceWords(p, d), ...(parts.length ? parts : ['No values are shown yet.'])].join(' ');
+}
+/** The text alternative of the pressure graph, for the curves shown. */
+export function stripSummary(c: Case | F03Input = {}, shown: readonly Assumption[] = ASSUMPTIONS): string {
+  const p = asInput(c), d = dataOf(p);
+  const said: Readonly<Record<Assumption, string>> = {
+    uniformPressure: `Uniform pressure is a level line at ${pressure(d.pressurePa.uniformPressure)} MPa.`,
+    uniformWear: isSolid(d) ? `Uniform wear is ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge and rises without limit towards the centre.`
+      : `Uniform wear falls from ${pressure(valueOf(d.innerEdgePressurePa.uniformWear))} MPa at the inner edge to ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge.`,
+  };
+  return ['Pressure against radius.', ...ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => said[a])].join(' ');
 }
 /** The compact strip: both torques with their names. */
 export function metrics(c: Case | F03Input = {}): readonly (readonly [string, string])[] {
@@ -150,6 +171,11 @@ export function thinRing(radiusM: number, c: Case | F03Input = {}) {
   const per = (a: Assumption) => ({ loadPerMm_N: s.loadPerRadiusNPerM[a] / 1000, torquePerMm_Nm: s.torquePerRadiusN[a] / 1000 });
   return { radiusM: s.radiusM, uniformPressure: per('uniformPressure'), uniformWear: per('uniformWear') };
 }
+/** What the thin ring carries and gives for each millimetre of its width, under the assumption chosen. */
+export function ringSentence(radiusM: number, shown: Assumption, c: Case | F03Input = {}): string {
+  const t = thinRing(radiusM, c)[shown];
+  return `${ASSUMPTION_NAMES[shown]} (${FACE_NAMES[shown]}): the ring at ${size(radiusM)} mm carries ${force(t.loadPerMm_N)} N and gives ${torque(t.torquePerMm_Nm)} N·m for each millimetre of its width.`;
+}
 /** The radii of the table: the edges, two between them and the uniform-pressure friction radius. */
 export const ringTableRadii = (): readonly number[] => [0.03, 0.04, dataOf().frictionRadiusM.uniformPressure, 0.05, 0.06];
 export const RING_HEADERS = ['Radius', 'New faces: load', 'New faces: torque', 'Run-in faces: load', 'Run-in faces: torque'] as const;
@@ -163,8 +189,8 @@ export const ringRows = (): readonly (readonly string[])[] => ringTableRadii().m
 /** The inner radius from no hole to a narrow ring, in steps of 5 mm. */
 export const SWEEP_RADII_M: readonly number[] = Array.from({ length: 12 }, (_, i) => (5 * i) / 1000);
 export const SWEEP_HEADERS = ['Inner radius', 'Uniform pressure', 'Uniform wear', 'Uniform pressure gives more by'] as const;
-export const sweepRows = (): readonly (readonly string[])[] => SWEEP_RADII_M.map((innerRadiusM) => {
-  const d = dataOf({ innerRadiusM });
+export const sweepRows = (halfAngleRad?: number): readonly (readonly string[])[] => SWEEP_RADII_M.map((innerRadiusM) => {
+  const d = dataOf(halfAngleRad === undefined ? { innerRadiusM } : { innerRadiusM, halfAngleRad });
   return [`${size(innerRadiusM)} mm`, `${torque(d.frictionTorqueNm.uniformPressure)} N·m`, `${torque(d.frictionTorqueNm.uniformWear)} N·m`, `${percent(valueOf(d.percentMore))} %`];
 });
 /** The plot of More: the ratio of the two torques against the inner radius over the outer radius, at the same twelve cases. */
@@ -175,8 +201,8 @@ export const ratioRows = (): readonly (readonly string[])[] => ratioPoints().map
 
 /** The cones of More in the third activity. */
 export const CONE_ANGLES_DEG = [60, 30] as const;
-export const coneRows = () => CONE_ANGLES_DEG.map((deg) => {
-  const d = dataOf({ halfAngleRad: deg * DEG });
+export const coneRows = (innerRadiusM: number = RIG.innerRadiusM) => CONE_ANGLES_DEG.map((deg) => {
+  const d = dataOf({ innerRadiusM, halfAngleRad: deg * DEG });
   return { deg, normal: `${force(d.normalForceN)} N`, uniformPressure: `${torque(d.frictionTorqueNm.uniformPressure)} N·m`, uniformWear: `${torque(d.frictionTorqueNm.uniformWear)} N·m` };
 });
 
@@ -283,23 +309,33 @@ export function observation(id: ActivityId, tried: readonly Tried[]): string {
 
 // The lines of More
 
-/** The values that the lab keeps fixed. */
-export const rigLines = (): readonly string[] => [
-  `Load ${force(RIG.loadN)} N`, `Outer radius ${size(RIG.outerRadiusM)} mm`, `Coefficient of friction ${fig(RIG.mu, 2)}`,
-  `Shaft speed ${fig(RIG.speedRevPerMin, 0)} rev/min`, 'One collar, a flat face',
-];
-export function moreLines(id: ActivityId): readonly string[] {
-  const d = dataOf();
+/** The values of the lab's case: what never changes, and the hole and the face as chosen. */
+export const rigLines = (c: Case = {}): readonly string[] => {
+  const p = inputOf(c);
+  return [
+    `Load ${force(RIG.loadN)} N`, p.innerRadiusM === 0 ? 'No hole' : `Inner radius ${size(p.innerRadiusM)} mm`, `Outer radius ${size(RIG.outerRadiusM)} mm`,
+    `Coefficient of friction ${fig(RIG.mu, 2)}`, `Shaft speed ${fig(RIG.speedRevPerMin, 0)} rev/min`,
+    isCone(p) ? `One collar, a cone of half-angle ${trim(fig(p.halfAngleRad! / DEG, 1))}°` : 'One collar, a flat face',
+  ];
+};
+/** What is chosen on the page: the hole, the cone, and the assumptions that have been looked at. */
+export interface MoreState extends Case { readonly seen?: readonly Assumption[] }
+export const CHOOSE_FIRST = 'Choose an assumption to see its pressures here.';
+export function moreLines(id: ActivityId, state: MoreState = {}): readonly string[] {
+  const innerRadiusM = state.innerRadiusM ?? RIG.innerRadiusM, seen = state.seen ?? ASSUMPTIONS;
   if (id === 'A001') {
-    const closed = dataOf({ innerRadiusM: 0 });
-    return [
-      stripMarkLine(),
-      `Under uniform wear, p × r is the same everywhere: ${fig(d.pressureTimesRadiusNPerM.uniformWear / 1000, 2)} N/mm. Divide it by a radius in mm to get the pressure there in MPa.`,
-      `“Twice as hard” holds for this ring because ${size(RIG.outerRadiusM)} is twice ${size(RIG.innerRadiusM)}. In general the inner pressure is r_o / r_i times the outer one.`,
-      `“Close the hole”: with no hole, uniform pressure gives ${pressure(closed.pressurePa.uniformPressure)} MPa everywhere. Uniform wear gives ${pressure(closed.outerEdgePressurePa.uniformWear)} MPa at the edge, and the curve leaves the graph, labelled “${NO_LIMIT}”.`,
-    ];
+    const d = dataOf({ innerRadiusM }), lines: string[] = [];
+    const product = `Under uniform wear, p × r is the same everywhere: ${fig(d.pressureTimesRadiusNPerM.uniformWear / 1000, 2)} N/mm. Divide it by a radius in mm to get the pressure there in MPa.`;
+    if (seen.includes('uniformPressure')) lines.push(`Uniform pressure: ${pressure(d.pressurePa.uniformPressure)} MPa at every radius${innerRadiusM === 0 ? ' of the face with no hole' : ''}.`);
+    if (seen.includes('uniformWear')) {
+      if (innerRadiusM === 0) lines.push(`Uniform wear with no hole: ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge, and the curve leaves the graph, labelled “${NO_LIMIT}”.`, product);
+      else lines.push(`Uniform wear: ${stripMarkLine()}`, product,
+        `“Twice as hard” holds for this ring because ${size(RIG.outerRadiusM)} is twice ${size(RIG.innerRadiusM)}. In general the inner pressure is r_o / r_i times the outer one.`);
+    }
+    return lines.length ? lines : [CHOOSE_FIRST];
   }
   if (id === 'A002') {
+    const d = dataOf();
     const both = (text: (a: Assumption) => string) => ASSUMPTIONS.map((a) => `${text(a)} (${ASSUMPTION_NAMES[a].toLowerCase()})`).join(' and ');
     return [
       `Friction radii: ${both((a) => `${radiusFine(d.frictionRadiusM[a])} mm`)}.`,
@@ -307,11 +343,12 @@ export function moreLines(id: ActivityId): readonly string[] {
       `Power lost: ${both((a) => power(d.powerLostW[a]))}.`,
     ];
   }
-  const [sixty, thirty] = coneRows() as [ReturnType<typeof coneRows>[number], ReturnType<typeof coneRows>[number]];
-  return [
-    'The centre of a face with no hole: under uniform wear the pressure there has no limit. No highest value is drawn.',
-    `“Make it a cone”: the ${size(RIG.innerRadiusM)} to ${size(RIG.outerRadiusM)} mm ring as a cone. With half-angle ${sixty.deg}°: ${sixty.uniformPressure} (uniform pressure) and ${sixty.uniformWear} (uniform wear), faces pressed with ${sixty.normal}. With ${thirty.deg}°: ${thirty.uniformPressure} (uniform pressure) and ${thirty.uniformWear} (uniform wear), pressed with ${thirty.normal}. The difference stays ${percent(valueOf(d.percentMore))} %.`,
-  ];
+  const lines = innerRadiusM === 0 ? ['The centre of a face with no hole: under uniform wear the pressure there has no limit. No highest value is drawn.'] : [];
+  if (state.halfAngleRad !== undefined) {
+    const d = dataOf({ innerRadiusM, halfAngleRad: state.halfAngleRad }), ring = innerRadiusM === 0 ? 'solid face' : `${size(innerRadiusM)} to ${size(RIG.outerRadiusM)} mm ring`;
+    lines.push(`The ${ring} as a cone with half-angle ${trim(fig(state.halfAngleRad / DEG, 1))}°: the faces are pressed with ${force(d.normalForceN)} N, and the torques are ${torque(d.frictionTorqueNm.uniformPressure)} N·m (uniform pressure) and ${torque(d.frictionTorqueNm.uniformWear)} N·m (uniform wear). The difference stays ${percent(valueOf(d.percentMore))} %.`);
+  }
+  return lines;
 }
 
 // Geometry of the stage: the face seen along the shaft, drawn to scale. Stage units are those of the SVG view box, y downward.
