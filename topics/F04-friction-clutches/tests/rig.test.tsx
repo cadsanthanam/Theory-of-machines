@@ -34,6 +34,19 @@ function clock() {
 const FOUND_PAIRS = 'What you found. Each pair of rubbing faces carries the full spring force. Two pairs: 192.0 N·m (uniform wear).';
 const FOUND_SLIP = 'What you found. The speeds meet at 37.5 rad/s after 0.469 s. Three quarters of the starting energy became heat.';
 
+describe('the words written in the lab itself', () => {
+  it('name no internal id in any activity, with More open and after the main action', () => {
+    open();
+    const read = () => [root().textContent, ...[...root().querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label'))].join(' ');
+    for (const [name, main] of [['A001', 'f04-add'], ['A002', 'f04-smaller'], ['A003', 'f04-play']] as const) {
+      if (name !== 'A001') activity(`${name === 'A002' ? 2 : 3}. ${ACTIVITIES[name].title}`);
+      press(main);
+      more();
+      expect(read(), name).not.toMatch(/\bF0\d|\bLO\d|\bM-[a-e]\b|\bA00\d|\bP\d{3}\b|undefined|NaN/);
+    }
+  });
+});
+
 describe('activity 1: count the pairs', () => {
   it('shows no number on entry, then says the state after each change', () => {
     open();
@@ -147,15 +160,16 @@ describe('the problems', () => {
     for (const p of solved) expect(screen.getByTestId(`gear-${p.id}`), p.id).toBeTruthy();
     expect(screen.getAllByRole('link', { name: 'Open this case in the lab' })).toHaveLength(2);
   });
-  it('give one general reply to any wrong heat in the last question', () => {
+  it('name the engine’s whole work given as heat in the last question, and reply generally to any other wrong heat', () => {
     section('assessment');
     const p = items.at(-1)!, card = screen.getByTestId(`gear-${p.id}`), inputs = card.querySelectorAll('input[type=text]');
     const answers = p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : ''));
     expect(p.id).toBe('F04-P108');
-    for (const typed of ['0', '225', '45000']) {
+    const general = 'Not yet. Heat: Heat = engine’s work minus the energy the load gains. The engine keeps its speed, but the faces slide all the time the load is speeding up.';
+    for (const [typed, reply] of [['0', general], ['225', general], ['45000', 'Not yet. Heat: Half of the work goes into the load’s motion.']] as const) {
       answers.forEach((a, i) => fireEvent.change(inputs[i]!, { target: { value: i === 2 ? typed : a } }));
       fireEvent.click(within(card).getByTestId('gear-check'));
-      expect(within(card).getByTestId('gear-result').textContent, typed).toBe('Not yet. Heat: Heat = engine’s work minus the energy the load gains. The engine keeps its speed, but the faces slide all the time the load is speeding up.');
+      expect(within(card).getByTestId('gear-result').textContent, typed).toBe(reply);
     }
   });
 });
@@ -177,5 +191,7 @@ describe('each section draws itself', () => {
     expect(screen.getByTestId('gear-intro').textContent).toContain('Write your guess down. The experiment will show you.');
     expect(screen.getByTestId('gear-intro').textContent).not.toContain('three quarters');
     expect(screen.getByTestId('gear-intro').textContent).not.toContain('By the end of this topic');
+    // the choices of the guess are the only place the Overview may speak of heat
+    expect(screen.getByTestId('gear-intro').textContent!.replace(lesson.overview.guess, '')).not.toMatch(/heat/i);
   });
 });

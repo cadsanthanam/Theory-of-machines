@@ -66,6 +66,13 @@ const keys = () => [...screen.getByTestId('f03-strip').querySelectorAll('.plot-l
 const BOTH = ['Uniform pressure (new faces)', 'Uniform wear (run-in faces)'];
 const torques = () => screen.queryByTestId('f03-metrics')?.textContent ?? '';
 const all = () => screen.getByTestId('f03-experiment').textContent!;
+/** The text on the page while the table under the graph stays closed. */
+const visible = () => {
+  const copy = screen.getByTestId('f03-experiment').cloneNode(true) as HTMLElement;
+  for (const closed of copy.querySelectorAll('details.plot-values')) closed.remove();
+  return copy.textContent!;
+};
+const table = () => screen.getByTestId('f03-strip-table').textContent!;
 
 describe('the three activities', () => {
   it('open on the collar with no number, graph or value, and one instruction', () => {
@@ -87,7 +94,11 @@ describe('the three activities', () => {
     expect(plot()).toMatch(/Uniform pressure is a level line at 1\.415 MPa\. Drawn faint, for comparison: Uniform wear falls from 2\.122 MPa/);
     expect(screen.getByTestId('f03-strip').querySelectorAll('[data-faint="true"] path')).toHaveLength(1);
     expect(torques()).toContain('28.00 N·m');
-    expect(all()).not.toMatch(/27\.00|2\.122|1\.061/);
+    // The other curve is drawn faint, so the closed table lists it; its torque is not drawn and is nowhere.
+    expect(all()).not.toMatch(/27\.00/);
+    expect(visible()).not.toMatch(/2\.122|1\.061/);
+    expect(table()).toMatch(/Uniform pressure \(MPa\)Uniform wear \(MPa\)301\.4152\.122/);
+    expect((screen.getByTestId('f03-strip').querySelector('details.plot-values') as HTMLDetailsElement).open).toBe(false);
     expect(rig().getAttribute('aria-label')).not.toMatch(/Uniform wear/);
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(1);
     assume('wear');
@@ -97,6 +108,14 @@ describe('the three activities', () => {
     expect(plot()).toMatch(/Drawn faint, for comparison: Uniform pressure is a level line/);
     expect(torques()).toContain('27.00 N·m');
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(2);
+  });
+  it('puts the unmarked guess before the drawing and the controls, in every activity', () => {
+    open();
+    for (const n of [1, 2, 3]) {
+      activity(n);
+      const guess = document.querySelector('fieldset.f03-guess')!;
+      expect(guess.compareDocumentPosition(rig()) & Node.DOCUMENT_POSITION_FOLLOWING, `activity ${n}`).toBeTruthy();
+    }
   });
   it('closes the hole from More, and the drawing, the graph and More agree', () => {
     open();
@@ -182,6 +201,8 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+    // R_f and n_c stay: Unicode has no subscript f or c.
+    expect(container.textContent!.replace(/R_f|n_c/g, '')).not.toMatch(/\w_\w/);
     for (const svg of container.querySelectorAll('svg[role=img]')) expect(svg.getAttribute('aria-label')!.length).toBeGreaterThan(20);
   });
   it('does not answer the guess on the Overview', () => {

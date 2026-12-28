@@ -179,7 +179,7 @@ const checks: Record<string, (f: Fixture) => void> = {
     });
   },
   'C04-F12': (f) => {
-    const i = f.inputs as Record<string, number>, c = i.pivotDistance_m!, L = i.armLength_m!, swing = i.arcTravel_m! / L;
+    const i = f.inputs as Record<string, number>, c = i.pivotDistance_m!, L = i.armLength_m!, swing = model.swingFromArc(i.arcTravel_m!, L);
     const psi0 = model.startDirection(c, L, i.primeRadius_m!), full = model.centreDistance(c, L, psi0 + swing);
     angle(f, swing, f.expected.swing_rad, 'swing');
     angle(f, psi0, f.expected.startDirection_rad, 'start');
@@ -258,7 +258,7 @@ const checks: Record<string, (f: Fixture) => void> = {
     length(f, data.fullSwing.radius, f.expected.radiusAtFullSwing_m, 'full swing');
   },
   'C04-F23': (f) => {
-    const i = f.inputs as Record<string, number>, swing = i.arcTravel_m! / i.armLength_m!, psi0 = model.startDirection(i.pivotDistance_m!, i.armLength_m!, i.primeRadius_m!);
+    const i = f.inputs as Record<string, number>, swing = model.swingFromArc(i.arcTravel_m!, i.armLength_m!), psi0 = model.startDirection(i.pivotDistance_m!, i.armLength_m!, i.primeRadius_m!);
     angle(f, swing, f.expected.swing_rad, 'swing');
     angle(f, psi0, f.expected.startDirection_rad, 'start');
     length(f, model.centreDistance(i.pivotDistance_m!, i.armLength_m!, psi0 + swing), f.expected.radiusAtFullSwing_m, 'full swing');
@@ -500,6 +500,23 @@ describe('properties (SSOT 5.2)', () => {
     for (const direction of model.DIRECTIONS) {
       const all = [solved({ ...preset, direction }), ...[0, 1, 2.5, 4, 6].map((t) => model.query({ ...preset, direction }, t).data)];
       expect(JSON.stringify(all, (_, v) => (typeof v === 'number' && !Number.isFinite(v) ? 'bad' : v))).not.toContain('"bad"');
+    }
+  });
+});
+
+describe('the triangle the written problems print', () => {
+  const f = ref.fixtures.find((x) => x.id === 'C04-F1')!, cam = camOf(caseOf(f.inputs as unknown as Bag)), { armLength: L, pivotDistance: c } = cam.input;
+  it('the two legs give the pressure angle of a wait, and of a moving arm with the swing slope taken off', () => {
+    for (const deg of [0, 60, 150, 210]) {
+      const p = cam.at((deg * Math.PI) / 180), [along, across] = model.pressureLegs(c, L, p.armDirection);
+      expect(Math.atan2(along - L * p.swingSlope, across), String(deg)).toBeCloseTo(p.pressureAngle, 12);
+    }
+  });
+  it('the angle at the roller is the angle between the arm and the line to the cam centre', () => {
+    for (const deg of [0, 30, 90, 200]) {
+      const p = cam.at((deg * Math.PI) / 180), [x, y] = p.rollerCentre, toPivot = [-c - x, -y] as const;
+      const between = Math.acos((toPivot[0] * -x + toPivot[1] * -y) / (Math.hypot(...toPivot) * Math.hypot(x, y)));
+      expect(model.angleAtRoller(c, L, p.radius), String(deg)).toBeCloseTo(between, 9);
     }
   });
 });

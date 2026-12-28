@@ -5,8 +5,10 @@ import { DEG, NARROW_INNER_M, RIG, dataOf, fig, force, inputOf, percent, power, 
 
 const collar = dataOf(), solid = dataOf({ innerRadiusM: 0 }), narrow = dataOf({ innerRadiusM: NARROW_INNER_M });
 const cone = dataOf({ halfAngleRad: 60 * DEG }), two = dataOf({ ...inputOf(), collars: 2 });
+/** One of the two collars: the model run at half the load. */
+const oneOfTwo = dataOf({ ...inputOf(), loadN: RIG.loadN / 2 });
 
-const loadKN = fig(RIG.loadN / 1000, 0), loadN = fig(RIG.loadN, 0), eachN = fig(RIG.loadN / 2, 0), eachTorque = torque(two.frictionTorqueNm.uniformPressure / 2);
+const loadKN = fig(RIG.loadN / 1000, 0), loadN = fig(RIG.loadN, 0), eachN = fig(oneOfTwo.normalForceN, 0), eachTorque = torque(oneOfTwo.frictionTorqueNm.uniformPressure);
 const inner = size(RIG.innerRadiusM), outer = size(RIG.outerRadiusM), mu = fig(RIG.mu, 2), rev = fig(RIG.speedRevPerMin, 0);
 const Mup = torque(collar.frictionTorqueNm.uniformPressure), Muw = torque(collar.frictionTorqueNm.uniformWear);
 const up = pressure(collar.pressurePa.uniformPressure), wearIn = pressure(valueOf(collar.innerEdgePressurePa.uniformWear)), wearOut = pressure(collar.outerEdgePressurePa.uniformWear);
@@ -41,9 +43,9 @@ export const lesson: LessonData = {
   scope: 'Every coefficient of friction in this topic is a round number chosen for teaching, not data for a real pair of materials. Uniform pressure and uniform wear are two ideal assumptions, not measurements. Nothing here says whether a real bearing is strong, cool or long-lived. Draft content, faculty review pending.',
   symbols: [
     ['W', 'load along the shaft that presses the faces together', 'N'],
-    ['r_i, r_o', 'inner and outer radius of the rubbing ring', 'mm'],
+    ['rᵢ, rₒ', 'inner and outer radius of the rubbing ring', 'mm'],
     ['r', 'radius of a point or a thin ring on the face', 'mm'],
-    ['k', 'inner radius divided by outer radius, r_i / r_o', '—'],
+    ['k', 'inner radius divided by outer radius, rᵢ / rₒ', '—'],
     ['μ', 'coefficient of friction of the faces', '—'],
     ['p', 'pressure on the face', 'MPa'],
     ['R_f', 'friction radius', 'mm'],
@@ -88,11 +90,11 @@ export const lesson: LessonData = {
         'Once run in, every part of the face wears at the same rate. If one part wore faster for long, the faces would stop touching there, and the load would move to the parts still touching. So where a face rubs faster, it must press less. The pressure times the radius is the same everywhere.',
         'So under uniform wear the pressure is highest at the inner edge and lowest at the outer edge.',
         'A real face lies between these two ideals.',
-        'Why p × r = W / (2π (r_o − r_i)): at radius r each millimetre of radius carries p × 2π r of load. With p × r the same everywhere, every millimetre carries the same load, and the r_o − r_i millimetres together carry W. With r in mm, p × r comes out in N/mm, and p in MPa.',
+        'Why p × r = W / (2π (rₒ − rᵢ)): at radius r each millimetre of radius carries p × 2π r of load. With p × r the same everywhere, every millimetre carries the same load, and the rₒ − rᵢ millimetres together carry W. With r in mm, p × r comes out in N/mm, and p in MPa.',
         'A common mistake: "The pressure on a rubbing face is the same everywhere." That is one assumption, for new faces. A run-in face is taken to press harder near the hole.',
         'Another: "Uniform wear means uniform pressure." It means every part wears at the same rate. To do that, the pressure has to change with the radius.',
       ],
-      equations: ['Uniform pressure: p = W / (π (r_o² − r_i²)), the load divided by the area of the ring', 'Uniform wear: p × r = W / (2π (r_o − r_i))'],
+      equations: ['Uniform pressure: p = W / (π (rₒ² − rᵢ²)), the load divided by the area of the ring', 'Uniform wear: p × r = W / (2π (rₒ − rᵢ))'],
       example: `For the lesson's collar, uniform pressure gives ${up} MPa everywhere. Uniform wear gives ${wearIn} MPa at the inner edge and ${wearOut} MPa at the outer edge.`,
       check: {
         task: 'Under uniform wear, is the pressure higher at the inner edge or at the outer edge?',
@@ -135,11 +137,11 @@ export const lesson: LessonData = {
         'Under uniform wear every millimetre of radius carries the same load. So R_f is the mean radius, halfway between the two edges.',
         'Under uniform pressure the longer outer rings carry more. So R_f is farther out than the mean radius.',
         'The friction torque resists the turning. The power lost is that torque times the angular speed. It all becomes heat at the face.',
-        'Why, with new faces: add the rings. The load of a thin ring grows with its radius, and its torque grows with radius × radius. Added from r_i to r_o they give π p (r_o² − r_i²) for the load and (2/3) π μ p (r_o³ − r_i³) for the torque. Divide the torque by μ W to get R_f.',
+        'Why, with new faces: add the rings. The load of a thin ring grows with its radius, and its torque grows with radius × radius. Added from rᵢ to rₒ they give π p (rₒ² − rᵢ²) for the load and (2/3) π μ p (rₒ³ − rᵢ³) for the torque. Divide the torque by μ W to get R_f.',
         'Why, with run-in faces: every millimetre of radius carries the same load, so on average the load sits halfway between the two edges.',
         `A common mistake: "The friction torque is always μ × W × the mean radius." That is the uniform-wear result. With new faces (uniform pressure) it gives too little: ${Muw} N·m instead of ${Mup} N·m.`,
       ],
-      equations: ['M = μ W R_f, for one pair of flat faces', 'Uniform pressure: R_f = (2/3)(r_o³ − r_i³) / (r_o² − r_i²)', 'Uniform wear: R_f = (r_o + r_i) / 2', 'P = M ω, with ω = 2π n / 60'],
+      equations: ['M = μ W R_f, for one pair of flat faces', 'Uniform pressure: R_f = (2/3)(rₒ³ − rᵢ³) / (rₒ² − rᵢ²)', 'Uniform wear: R_f = (rₒ + rᵢ) / 2', 'P = M ω, with ω = 2π n / 60'],
       example: `For the lesson's collar R_f is ${rfUp} mm with new faces (uniform pressure) and ${rfUw} mm with run-in faces (uniform wear). The torques are ${Mup} N·m (uniform pressure) and ${Muw} N·m (uniform wear). At ${rev} rev/min the friction turns ${power(collar.powerLostW.uniformPressure)} (uniform pressure) or ${power(collar.powerLostW.uniformWear)} (uniform wear) into heat.`,
       check: {
         task: 'Compared with the mean radius, is the friction radius under uniform pressure larger or smaller?',
@@ -178,7 +180,7 @@ export const lesson: LessonData = {
       id: 'solidAndCone', title: 'A solid face, and a cone', figure: 'solidFace',
       gist: 'With no hole, uniform wear gives no limit to the pressure at the centre. A cone multiplies the torque by 1 / sin β.',
       body: [
-        'A solid face has r_i = 0. Under uniform wear p × r is still fixed, so the pressure grows without limit as r goes to 0.',
+        'A solid face has rᵢ = 0. Under uniform wear p × r is still fixed, so the pressure grows without limit as r goes to 0.',
         'The centre hardly moves, so it can only wear as fast as the rest if it presses very hard. No real material does this. It shows where the assumption stops being real.',
         'The load and the torque stay finite, because the very small area near the centre carries very little load.',
         'A conical face is a ring that is tilted. Its half-angle β is the angle between the face and the axis. At β = 90° the face is flat. When the face has a hole, the cone has its tip cut off: it is a truncated cone.',
@@ -186,7 +188,7 @@ export const lesson: LessonData = {
         'Friction grows with that force, so every torque is divided by sin β. The radii are still measured at right angles to the axis.',
         'A common mistake: "Even with no hole the pressure is the same everywhere." Under uniform wear it is far higher near the centre than at the edge.',
       ],
-      equations: ['Solid face: R_f = 2 r_o / 3 (uniform pressure), R_f = r_o / 2 (uniform wear)', 'Cone: N = W / sin β, and M = μ W R_f / sin β'],
+      equations: ['Solid face: R_f = 2 rₒ / 3 (uniform pressure), R_f = rₒ / 2 (uniform wear)', 'Cone: N = W / sin β, and M = μ W R_f / sin β'],
       example: `With no hole the collar's torques are ${torque(solid.frictionTorqueNm.uniformPressure)} N·m (uniform pressure) and ${torque(solid.frictionTorqueNm.uniformWear)} N·m (uniform wear). Make the ring from ${inner} mm to ${outer} mm a cone with β = 60°: N = ${force(cone.normalForceN)} N, and the uniform-pressure torque rises from ${Mup} N·m to ${torque(cone.frictionTorqueNm.uniformPressure)} N·m.`,
       check: {
         task: 'Tilt the ring into a cone, with the same load and radii. What happens to the friction torque?',
@@ -203,13 +205,13 @@ export const lesson: LessonData = {
       gist: 'Uniform pressure never gives less torque than uniform wear. The two nearly agree for a narrow ring.',
       body: [
         'Uniform pressure puts more of the load far from the axis, where the arm is longest. So it gives more torque.',
-        'How much more depends only on k = r_i / r_o, the inner radius divided by the outer radius. It does not depend on the load, on μ, on the speed or on the cone angle.',
+        'How much more depends only on k = rᵢ / rₒ, the inner radius divided by the outer radius. It does not depend on the load, on μ, on the speed or on the cone angle.',
         'A ring is narrow for its size when its inner radius is close to its outer radius. Then every part of the face is at almost the same radius, and where the load sits hardly matters.',
         'A face with no hole has the widest spread of radii, so the two answers are farthest apart there.',
         'Always say which assumption you used.',
         'A common mistake: "The mean radius is right for every bearing." It is the uniform-wear radius. For a solid face the uniform-pressure torque is a third more than the torque the mean radius gives.',
       ],
-      equations: ['torque ratio, uniform pressure to uniform wear = 4 (1 + k + k²) / (3 (1 + k)²), with k = r_i / r_o', 'the ratio is 4/3 for a solid face and falls towards 1 as the ring narrows'],
+      equations: ['torque ratio, uniform pressure to uniform wear = 4 (1 + k + k²) / (3 (1 + k)²), with k = rᵢ / rₒ', 'the ratio is 4/3 for a solid face and falls towards 1 as the ring narrows'],
       example: `Uniform pressure gives ${moreCollar} % more torque than uniform wear for the lesson's collar, ${moreSolid} % more with no hole, and only ${moreNarrow} % more for a narrow ring from ${size(NARROW_INNER_M)} mm to ${outer} mm.`,
       check: {
         task: 'Which ring gives the larger percentage difference between the two answers?',
@@ -233,10 +235,10 @@ export const lesson: LessonData = {
       'Uniform pressure gives the larger torque: 4/3 of the uniform-wear torque for a solid face, nearly the same for a narrow ring.',
     ],
     formulas: [
-      ['Pressure, uniform pressure', 'p = W / (π (r_o² − r_i²))', 'new faces; the same everywhere'],
-      ['Pressure, uniform wear', 'p × r = W / (2π (r_o − r_i))', 'run-in faces; in N/mm with radii in mm; highest at the inner edge; no limit at the centre of a solid face'],
-      ['Friction radius, uniform pressure', 'R_f = (2/3)(r_o³ − r_i³)/(r_o² − r_i²)', '2 r_o / 3 for a solid face'],
-      ['Friction radius, uniform wear', 'R_f = (r_o + r_i)/2', 'r_o / 2 for a solid face'],
+      ['Pressure, uniform pressure', 'p = W / (π (rₒ² − rᵢ²))', 'new faces; the same everywhere'],
+      ['Pressure, uniform wear', 'p × r = W / (2π (rₒ − rᵢ))', 'run-in faces; in N/mm with radii in mm; highest at the inner edge; no limit at the centre of a solid face'],
+      ['Friction radius, uniform pressure', 'R_f = (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²)', '2 rₒ / 3 for a solid face'],
+      ['Friction radius, uniform wear', 'R_f = (rₒ + rᵢ)/2', 'rₒ / 2 for a solid face'],
       ['Friction torque', 'M = μ W R_f', 'one pair of flat faces'],
       ['Cone of half-angle β', 'M = μ W R_f / sin β; normal force W / sin β', 'either assumption'],
       ['Power lost', 'P = M ω, ω = 2π n / 60', 'the shaft turning'],

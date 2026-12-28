@@ -95,6 +95,8 @@ export interface F03Sample {
   readonly loadPerRadiusNPerM: ByAssumption;
   /** The whole torque's share per metre of radius. */
   readonly torquePerRadiusN: ByAssumption;
+  /** The load carried between the inner edge and this radius, all collars together: 0 at the inner edge, the whole load at the outer. */
+  readonly loadInsideN: ByAssumption;
 }
 
 const CENTRE_PRESSURE = { code: 'f03.centre-pressure-unbounded', message: 'With no hole, run-in faces would press without limit at the very centre.' } as const;
@@ -248,7 +250,7 @@ export function solve(input: Snapshot<F03Input>): Outcome<F03Data> {
   return solveRubbingFace(input.parametersSI);
 }
 
-/** The pressures, the load and the torque per unit radius at radius r on the face. Three closed forms. */
+/** The pressures, the load and the torque per unit radius at radius r on the face, and the load carried inside r. Closed forms. */
 export function query(run: Run<F03Input, F03Data>, rSI: number): Outcome<F03Sample> {
   const { result } = run;
   if (result.status !== 'valid' && result.status !== 'event-limited') return { status: result.status, diagnostics: result.diagnostics };
@@ -262,6 +264,9 @@ export function query(run: Run<F03Input, F03Data>, rSI: number): Outcome<F03Samp
   const pressure = pair.pressurePa.uniformPressure;
   // Uniform wear: (C / r) 2 pi r on each collar is the same at every radius, the centre included.
   const load: ByAssumption = { uniformPressure: collars * pressure * 2 * Math.PI * r, uniformWear: w / width };
+  // Uniform pressure shares the load by area, (r^2 - ri^2) / (ro^2 - ri^2); uniform wear by radius.
+  const across = (r - ri) / width;
+  const inside: ByAssumption = { uniformPressure: w * across * ((r + ri) / (ro + ri)), uniformWear: w * across };
   return {
     status: 'valid', diagnostics: [],
     data: {
@@ -269,6 +274,7 @@ export function query(run: Run<F03Input, F03Data>, rSI: number): Outcome<F03Samp
       pressurePa: { uniformPressure: pressure, uniformWear: wearPressure(timesRadius, r) },
       loadPerRadiusNPerM: load,
       torquePerRadiusN: { uniformPressure: (mu * load.uniformPressure * r) / sin, uniformWear: (mu * load.uniformWear * r) / sin },
+      loadInsideN: inside,
     },
   };
 }

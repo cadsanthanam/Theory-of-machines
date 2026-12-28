@@ -68,6 +68,8 @@ export const meanTorqueFromWork = (netWorkJ: number): number => netWorkJ / CYCLE
 /** Keeps the sign of the work: a negative power has to be supplied from outside. */
 export const powerFromWork = (netWorkJ: number, crankSpeedRadS: number): number => netWorkJ * cyclesPerSecond(crankSpeedRadS);
 export const workFromPower = (powerW: number, crankSpeedRadS: number): number => powerW / cyclesPerSecond(crankSpeedRadS);
+/** The lowest and highest speed of a total band `coefficient` about `speed`, in whatever unit the speed is given. */
+export const speedBand = (speed: number, coefficient: number): { min: number; max: number } => ({ min: speed * (1 - coefficient / 2), max: speed * (1 + coefficient / 2) });
 /** The steady gas load on each stroke that does its work over a travel of twice the crank radius. */
 export const steadyLoadsFromWorks = (strokeWorksJ: readonly number[], crankRadiusM: number): number[] =>
   strokeWorksJ.map((work, k) => (TOWARD_SHAFT[k]! * work) / (2 * crankRadiusM) + 0);
@@ -137,7 +139,8 @@ export function validateD05Params(raw: unknown): D05Validation {
 
 const NO_WORK_REASON = 'Not defined: the work per cycle is zero.';
 const NEGATIVE_WORK_REASON = 'Not defined: this cycle gives no work to compare with.';
-const figure = (value: number) => String(Number(value.toPrecision(3)));
+/** Whole watts, as the readout prints them; a very small power keeps three figures. */
+const figure = (value: number) => (value >= 10 ? String(Math.round(value)) : String(Number(value.toPrecision(3))));
 
 /** Where each stroke's torque is largest in size, and what it is there. */
 function strokePeaks(works: readonly number[], shape: StrokeShape, engine: D01Params | undefined) {
@@ -218,6 +221,6 @@ export function d05Flywheel(run: D05Run, coefficient: number): Outcome<D05Flywhe
   if (found.status !== 'valid') return { status: found.status as 'invalid-input', diagnostics: found.diagnostics };
   return {
     status: 'valid', diagnostics: [],
-    data: { inertiaKgM2: (found.data as { inertiaKgM2: number }).inertiaKgM2, speedMinRadS: speed * (1 - coefficient / 2), speedMaxRadS: speed * (1 + coefficient / 2) },
+    data: { inertiaKgM2: (found.data as { inertiaKgM2: number }).inertiaKgM2, speedMinRadS: speedBand(speed, coefficient).min, speedMaxRadS: speedBand(speed, coefficient).max },
   };
 }

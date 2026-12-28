@@ -7,7 +7,7 @@ import { FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { AccelerationPlot, PressurePlot } from './PressurePlot';
 import { CamDrawing, CamStage, frame } from './Rig';
-import { CHAPTER, fig, lawName, lineText, plain, START } from './view';
+import { CHAPTER, fig, lawName, lineText, START } from './view';
 import type { Settings } from './view';
 
 function Fig({ name, children }: { name: FigureKey; children: ReactNode }) {
@@ -43,10 +43,7 @@ const leastBase = <Fig name="least-base"><ul className="c05-bars" aria-label="Le
 const laws = <Fig name="laws">{(['simple-harmonic', 'cycloidal', 'polynomial-345'] as const).map((law) =>
   <div key={law}><AccelerationPlot s={{ ...CHAPTER, riseLaw: law }} height={170} /><p className="gear-note">With a {lawName[law]} rise</p></div>)}</Fig>;
 
-const stage = <Fig name="stage">{still(START, 0, FIGURES.stage.text, { pitch: true, follower: true })}<PressurePlot s={START} thetaDeg={0} height={200} />
-  <p className="gear-note">The cam has a base circle of {plain(START.baseMm)} mm and a roller of {plain(START.rollerMm)} mm.</p></Fig>;
-
-export const figures: Readonly<Record<FigureKey, ReactNode>> = { overview, 'limit-plot': limitPlot, changes, bend, undercut, 'least-base': leastBase, laws, stage };
+export const figures: Readonly<Record<FigureKey, ReactNode>> = { overview, 'limit-plot': limitPlot, changes, bend, undercut, 'least-base': leastBase, laws };
 
 /** Hints, each opened by the learner, in order. */
 function Hints({ lines }: { lines: readonly string[] }) {

@@ -41,7 +41,7 @@ test('D04 activity 1 by keyboard: a second cylinder, the sum heavier than its pa
   expect(await width('Cylinder 1,')).toBe('1.5px');
   await cursor(page).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(cursor(page)).toHaveAttribute('aria-valuetext', '1 degrees');
+  await expect(cursor(page)).toHaveAttribute('aria-valuetext', /^At 1°: /);
   await page.getByTestId('d04-play').click();
   await expect(page.getByTestId('d04-play')).toHaveText('Play', { timeout: 12000 });
   await expect(page.getByTestId('d04-experiment')).toHaveAttribute('data-angle', '720');

@@ -291,6 +291,25 @@ describe('the entries for the screen', () => {
   const own = (key: string): number => (file as unknown as { written: Record<string, { value: number }> }).written[key]!.value;
   const punchTime = 0.12, mid = (270 * Math.PI) / 30;
 
+  it('gives the sheared area of the three punches, as the reference does', () => {
+    const area = (change: Partial<PunchOperation>) => model.d06Punch({ ...punch, ...change }).data!.shearedAreaM2;
+    expect(area({})).toBeCloseTo(own('sharedAreaPreset'), 12);
+    expect(area(fixture('D06-F9').inputs as unknown as PunchOperation)).toBeCloseTo(own('p002Area'), 12);
+    expect(area(fixture('D06-F17').inputs as unknown as PunchOperation)).toBeCloseTo(own('p101Area'), 12);
+  });
+  it('says what a motor with power to spare does: refills the flywheel, or leaves it nothing to give', () => {
+    const says = (p: D06Params) => model.d06Run(p).diagnostics.find((d) => d.code === 'D06.motor-idles')!.message;
+    // 1000 W refills and then idles; 12 kW follows the punch, so the flywheel neither gives nor gets anything.
+    expect(says(params(fixture('D06-F25').inputs))).toMatch(/It refills the flywheel in \d+\.\d\d s and then idles until the next hole\.$/);
+    expect(says({ ...press, motor: { kind: 'steady-torque', powerW: 12000 } })).toBe('The motor has power to spare. The flywheel gives nothing, and the motor idles until the next hole.');
+    expect(says(params(fixture('D06-F26-3').inputs))).toBe('The motor has power to spare. The flywheel gives nothing, and the motor idles until the next operation.');
+  });
+  it('asks a timed operation with a flywheel for its speed as a mixed schedule', () => {
+    const o = model.d06Run({ operation: { kind: 'timed', energyPerOperationJ: 1000, operationTimeS: 0.5 }, cycleTimeS: 2, inertiaKgM2: 5 });
+    expect(o.status).toBe('unsupported');
+    expect(o.diagnostics).toMatchObject([{ code: 'D06.mixed-schedule', message: model.SENTENCES.mixedSpeed, fields: ['speed.kind'] }]);
+  });
+
   it('states the results a page prints, as the reference does', () => {
     const balanced = model.d06During(call(press));
     expect(value(balanced.operationPowerW) / 1000).toBeCloseTo(own('sharedPunchPowerKW'), 9);

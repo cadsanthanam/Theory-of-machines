@@ -14,7 +14,7 @@ import { AlignedPlots, EnergyChart, SlowdownChart, SpeedChart, SpeedNote, Torque
 import { EnergyBars, PressDrawing } from './Rig';
 import {
   CONTROLS, EXPLORE_KEYS, INERTIA_STEPS_KGM2, PLAY_BADGE, PRESETS, SECONDS_PER_CYCLE, STALL_SPEED_REV_MIN, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, axesOf, changedInputs, compareRows, cursorMaxS, cursorRows, drawable,
-  energyBars, fig, moreObservation, moreReadouts, observation, paramsOf, playRate, read, reading, readouts, slowdownPlot, speedPlot, stallParams, stateSentence, tableRows, textsOf,
+  energyBars, fig, holesWords, moreObservation, moreReadouts, observation, paramsOf, playRate, read, reading, readouts, slowdownPlot, speedPlot, stallParams, stateSentence, tableRows, textsOf,
 } from './view';
 import type { Activity, Readout, SettingKey, Settings } from './view';
 
@@ -36,7 +36,21 @@ const SHOWN: Readonly<Record<Mode, readonly string[]>> = {
 };
 const HELD = 'The entry cannot be used. The plots and numbers still show the previous values.';
 const STALE = 'The plots, the bars, the drawing and the values at the cursor show the previous case, the last one with a steady cycle to draw.';
-const HIDDEN = 'hidden until your guess';
+const HIDDEN = 'hidden until you guess or try it';
+/**
+ * The guess is optional. What would answer it waits until the learner has guessed or has done what the guess is about: run the punch; tried
+ * plates from 8 to 20 mm; taken the flywheel down through the lighter ones to 1 kg·m². `tried` holds the times, thicknesses or inertias set.
+ */
+const TRY: Readonly<Record<Activity, string>> = { 1: 'run the punch', 2: 'try plates of 8 and 20 mm', 3: 'take the flywheel down step by step to 1 kg·m²' };
+const done = (mode: Activity, tried: readonly number[], punchEndS: number): boolean => (mode === 1 ? tried.some((t) => t >= punchEndS - 1e-6)
+  : mode === 2 ? tried.some((t) => t <= 8) && tried.some((t) => t >= 20)
+  : tried.some((i) => i <= 1) && tried.some((i) => i > 1 && i <= 8));
+/** What would answer a guided activity's guess. The plots show what the learner has tried. */
+const ANSWERS: Readonly<Record<Activity, { readonly rows: readonly string[]; readonly bars: readonly string[]; readonly stored: boolean }>> = {
+  1: { rows: ['share'], bars: ['motor', 'flywheel'], stored: true },
+  2: { rows: ['energy', 'power', 'share', 'coefficient'], bars: ['hole', 'motor', 'flywheel'], stored: true },
+  3: { rows: [], bars: [], stored: false },
+};
 
 function Choice({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly string[]; value: string | null; onPick: (v: string) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map((v) =>
@@ -64,7 +78,7 @@ const atTime = (t: number): Cursor => ({ t, text: String(Number(t.toFixed(2))) }
 export function TryPress() {
   const [mode, setMode] = useState<Mode>(1), [state, setState] = useState<State>(() => start(1)), [cursor, setCursor] = useState<Cursor>(AT_START);
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
-  const [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false);
+  const [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false), [tried, setTried] = useState<readonly number[]>([]);
   const run = useRef(0);
   const { texts, good, drawn, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode];
 
@@ -76,15 +90,20 @@ export function TryPress() {
   const further = useMemo(() => moreReadouts(asked), [asked]), sentence = useMemo(() => stateSentence(asked), [asked]);
   const stale = !drawable(asked);
   const compared = useMemo(() => (before ? compareRows(before.params, asked) : null), [before, asked]);
-  const says = useMemo(() => (mode === 'explore' || !acted ? '' : mode === 1 && guess === null ? 'Make your guess to see what you should see.' : observation(mode)), [mode, acted, guess]);
+  /** Explore asks for no guess; an activity is answered by its guess or by doing what the guess is about, whichever comes first. */
+  const answered = mode === 'explore' || guess !== null || done(mode, tried, speed.punchS[1]);
+  const says = useMemo(() => (mode === 'explore' || !acted ? '' : answered ? observation(mode) : `Guess, or ${TRY[mode]}, to see what you should see.`), [mode, acted, answered]);
+  const note = (value: number) => setTried((list) => (list.includes(value) ? list : [...list, value]));
 
   const max = cursorMaxS(p), t = Math.min(cursor.t, max), at = reading(p, t)!;
-  /** Who gives the energy stays hidden until the guess of the first activity: two bars, the flywheel's share and the stored energy. */
-  const open = mode !== 1 || guess !== null;
-  const rows = SHOWN[mode].map((id) => all.find((r) => r.id === id)!).map((r) => (!open && r.id === 'share' ? { ...r, value: HIDDEN, unit: '' } : r));
-  const here = cursorRows(p, t).filter((r) => open || r.id !== 'energy');
+  /** Until then what would answer the guess is hidden, and so are the explanations and the tables. */
+  const hides = mode === 'explore' || answered ? null : ANSWERS[mode];
+  const rows = SHOWN[mode].map((id) => all.find((r) => r.id === id)!).map((r) => (hides?.rows.includes(r.id) ? { ...r, value: HIDDEN, unit: '' } : r));
+  const here = cursorRows(p, t).filter((r) => !hides?.stored || r.id !== 'energy');
   const changed = kept !== null && changedInputs(kept, good) !== 'No input has changed.';
 
+  /** In the first activity, a time at or past the end of the punch: the punch has been run. */
+  const ran = (timeS: number) => { if (mode === 1 && timeS >= speed.punchS[1] - 1e-6) note(speed.punchS[1]); };
   const apply = (change: Partial<Record<SettingKey, string>>) => {
     setActed(true);
     setPlaying(false);
@@ -92,12 +111,13 @@ export function TryPress() {
     const accepted = r.settings ?? good;
     const shown = r.settings && drawable(paramsOf(accepted)) ? accepted : drawn;
     setState({ texts: next, good: accepted, drawn: shown, errors: r.errors });
+    if (r.settings && (mode === 2 || mode === 3)) note(mode === 2 ? accepted.thicknessMm : accepted.inertiaKgM2);
     // The cycle may now be shorter than the time the cursor stands at.
     const end = cursorMaxS(paramsOf(shown));
     if (cursor.t > end) setCursor(atTime(end));
   };
   const set = (key: SettingKey) => (text: string) => apply({ [key]: text });
-  const restart = (m: Mode = mode) => { setPlaying(false); setState(start(m)); setCursor(AT_START); setActed(false); setGuess(null); setKept(null); };
+  const restart = (m: Mode = mode) => { setPlaying(false); setState(start(m)); setCursor(AT_START); setActed(false); setGuess(null); setKept(null); setTried([]); };
   // Each activity starts with More closed: what stands in it belongs to that activity.
   const go = (m: Mode) => { if (m === mode) return; setMode(m); setMore(false); restart(m); };
   const typeTime = (text: string) => {
@@ -105,10 +125,10 @@ export function TryPress() {
     setPlaying(false);
     const x = parseNumber(text), end = Number(max.toFixed(2));
     if (x === null) setCursor({ t, text, error: 'Enter a number.' });
-    else if (x < 0 || x > end + 1e-9) setCursor({ t, text, error: `Use from 0 to ${end}.` });
-    else setCursor({ t: Math.min(x, max), text });
+    else if (x < 0 || x > end + 1e-9) setCursor({ t, text, error: `Enter a value from 0 to ${end}.` });
+    else { setCursor({ t: Math.min(x, max), text }); ran(x); }
   };
-  const moveTo = (value: number) => { setActed(true); setPlaying(false); setCursor(atTime(value)); };
+  const moveTo = (value: number) => { setActed(true); setPlaying(false); setCursor(atTime(value)); ran(value); };
   const play = () => {
     if (playing) { setPlaying(false); return; }
     run.current = t >= max - 1e-9 ? 0 : t;
@@ -119,6 +139,7 @@ export function TryPress() {
   usePlayClock(playing, (seconds) => {
     run.current = Math.min(max, run.current + seconds * playRate(drawn));
     setCursor(run.current >= max ? { t: max, text: String(Number(max.toFixed(2))) } : atTime(run.current));
+    ran(run.current);
     if (run.current >= max) setPlaying(false);
   });
 
@@ -142,6 +163,7 @@ export function TryPress() {
   const slow = useMemo(() => (more ? slowdownPlot(asked) : null), [more, asked]);
   const stall = useMemo(() => (more && mode === 3 ? speedPlot(stallParams()) : null), [more, mode]);
   const table = useMemo(() => (more ? tableRows(p) : []), [more, p]);
+  const stallTable = useMemo(() => (stall ? tableRows(stallParams()) : []), [stall]);
 
   return <section className="try-velocity d06-try" data-testid="d06-experiment" aria-label="Press, motor and flywheel" data-activity={mode} data-time={Number(t.toFixed(4))}>
     <nav className="d06-steps" aria-label="Activities">{MODES.map((m) => <Button key={m} tone={m === mode ? 'primary' : 'secondary'} aria-current={m === mode ? 'step' : undefined} onClick={() => go(m)}>{nameOf(m)}</Button>)}</nav>
@@ -161,7 +183,7 @@ export function TryPress() {
     <div className="d06-plots">
       <AlignedPlots plots={[
         { key: 'torque', y: axes?.torque ?? angle.torqueRange, height: 190, node: torque },
-        { key: 'energy', y: axes?.energy ?? angle.energyRange, height: 180, node: open ? energy : <p className="d06-hidden" data-testid="d06-hidden">The stored-energy plot appears once you answer “My guess”.</p> },
+        { key: 'energy', y: axes?.energy ?? angle.energyRange, height: 180, node: !hides?.stored ? energy : <p className="d06-hidden" data-testid="d06-hidden">The stored-energy plot appears once you answer “My guess” or {TRY[mode as Activity]}.</p> },
       ]} />
       <SpeedChart testId="d06-speed" plot={speed} kept={keptSpeed} {...(speedAxis ? { y: speedAxis } : {})} cursor={{ s: t, value: at.speedRevMin }} summary={`${speedWords(speed)} ${cursorSays} and turns at ${fig(at.speedRevMin, 1)} rev/min.`} />
       <SpeedNote plot={speed} />
@@ -187,12 +209,13 @@ export function TryPress() {
     <div className="d06-side">
       {Object.keys(errors).length ? <p className="d06-invalid" role="alert" data-testid="d06-invalid">{HELD}</p> : null}
       {stale ? <p className="d06-invalid" role="status" data-testid="d06-stale">{STALE}</p> : null}
-      <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(open ? {} : { hidden: ['motor', 'flywheel'] })} testId="d06-bars" />
+      <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(hides ? { hidden: hides.bars } : {})} testId="d06-bars" />
       <Readouts label="Values for one cycle" rows={rows} testId="d06-readouts" live="polite" />
       <Readouts label={`Values at the cursor, ${fig(t, 2)} s`} rows={here} testId="d06-cursor" live={playing ? 'off' : 'polite'} />
       {before && kept && compared ? <div data-testid="d06-compare">
         <p className="vel-note">{changedInputs(kept, good)}</p>
-        <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compared} />
+        {answered ? <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compared} />
+          : <p className="vel-note">The table of the two runs appears once you guess or {TRY[mode as Activity]}.</p>}
       </div> : null}
     </div>
 
@@ -218,24 +241,26 @@ export function TryPress() {
     </div>
 
     <details key={mode} className="vel-more d06-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
-      {words && mode !== 'explore' ? <>
-        {open ? <p data-testid="d06-further">{moreObservation(mode)}</p> : null}
+      {words && mode !== 'explore' && answered ? <>
+        <p data-testid="d06-further">{moreObservation(mode)}</p>
         <details className="d06-sub"><summary>Why?</summary><p>{words.why}</p></details>
       </> : null}
       {slow ? <div data-testid="d06-slowdown">
-        <p className="d06-note">This motor gives less energy than a hole takes, so each hole starts slower than the one before. The press punches {slow.holes} holes and stops in the next one.</p>
+        <p className="d06-note">This motor gives less energy than a hole takes, so each hole starts slower than the one before. The press {holesWords(slow.holes)}.</p>
         <SlowdownChart plot={slow} summary={slowdownWords(slow)} />
         <PlotTable caption="The speed at the start of each hole" columns={['Hole', 'Speed (rev/min)']} rows={slow.starts.map(([hole, v]) => [String(hole), fig(v, 1)])} />
       </div> : null}
-      {stall ? <div data-testid="d06-stall">
+      {stall && answered ? <div data-testid="d06-stall">
         <p className="d06-note">The speed just before the punch fixed at {STALL_SPEED_REV_MIN} rev/min, with a flywheel too light:</p>
-        <SpeedChart plot={stall} />
+        <SpeedChart plot={stall} table={{ caption: 'The flywheel too light, in numbers', columns: TABLE_HEAD, rows: stallTable }} />
         <SpeedNote plot={stall} />
       </div> : null}
-      {open ? <>
+      {answered ? <>
+        {stale ? <p className="d06-note" data-testid="d06-further-of">The further values are for the case you have entered.</p> : null}
         <Readouts label="Further values" rows={further} testId="d06-further-values" />
-        <PlotTable caption="At the start of each flywheel turn and at the end of the punch" columns={TABLE_HEAD} rows={table} testId="d06-table" />
-      </> : <p>The table appears after your guess.</p>}
+        {stale ? <p className="d06-note" data-testid="d06-no-table">The table is left out: this case has no steady cycle to draw.</p>
+          : <PlotTable caption="At the start of each flywheel turn and at the end of the punch" columns={TABLE_HEAD} rows={table} testId="d06-table" />}
+      </> : <p className="d06-note" data-testid="d06-wait">The explanation, the further values and the table appear once you guess or {TRY[mode as Activity]}.</p>}
       <p className="vel-note">The flywheel shaft is stiff, turns one way and has no friction but the punch. The motor gives a steady torque. The punch load is drawn as a flat pulse. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;

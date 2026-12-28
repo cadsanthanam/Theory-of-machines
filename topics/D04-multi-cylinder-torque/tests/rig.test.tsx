@@ -103,7 +103,7 @@ describe('activity 3: space them badly', () => {
     pick('180° after the first');
     expect(says()).toContain('The swing is now 1119 J, more than one cylinder alone (870.9 J), although the work has doubled. Both working strokes come in the second turn, and the first turn has none.');
     expect(says()).toContain('These delays are spaced for a 360° cycle.'); // 180° is half the step of two evenly spaced cylinders
-    expect(series('d04-energy').sort()).toEqual(['Now', 'Spaced evenly']);
+    expect(series('d04-energy').sort()).toEqual(['Now', 'Two cylinders, spaced evenly']);
   });
   it('takes any delay of the second cylinder, and refuses one outside the cycle', () => {
     open();
@@ -125,7 +125,7 @@ describe('activity 3: space them badly', () => {
 describe('the problems', () => {
   it('open the plot and table a question asks to be read, and its hints one at a time', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'assessment' })));
-    const card = screen.getByTestId('gear-D04-T5');
+    const card = screen.getByTestId('gear-D04-P105');
     const read = card.querySelector('.d04-read') as HTMLDetailsElement;
     expect(read.querySelector('summary')!.textContent).toBe('Plot and table: three cylinders');
     expect(read.textContent).toContain('Stored energy (J)');

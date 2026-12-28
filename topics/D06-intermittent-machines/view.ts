@@ -25,8 +25,7 @@ export interface Settings {
   readonly motorW: number | null;
 }
 const PUNCH = D06_PRESET.operation as PunchOperation;
-export const STROKE_MM = PUNCH.strokeM * 1000;
-export const TURNS_PER_HOLE = D06_PRESET.flywheelTurnsPerCycle!;
+const TURNS_PER_HOLE = D06_PRESET.flywheelTurnsPerCycle!;
 const BASE: Settings = { thicknessMm: 12, inertiaKgM2: 16, holeMm: 20, strengthMPa: 300, holesPerMinute: 30, motorW: null };
 export const PRESETS: Readonly<Record<Activity, Settings>> = { 1: BASE, 2: BASE, 3: BASE };
 
@@ -118,8 +117,9 @@ export function moreReadouts(p: D06Params): Readout[] {
     readout('idle', 'Time the motor runs light', 's', d?.idleTimeS),
     readout('highest', 'Highest speed', 'rev/min', flywheel?.speedMaxRadS, rpm),
     readout('lowest', 'Lowest speed', 'rev/min', flywheel?.speedMinRadS, rpm),
-    readout('coefficient', 'Coefficient of fluctuation of speed C_s', '', flywheel?.coefficientOfFluctuationOfSpeed),
+    readout('coefficient', 'Coefficient of fluctuation of speed Cₛ', '', flywheel?.coefficientOfFluctuationOfSpeed),
     readout('smallest', 'Inertia the flywheel must exceed', 'kg·m²', d?.smallestInertiaKgM2),
+    readout('motorTorque', 'Motor torque while it works', 'N·m', d?.motorTorqueNm),
     readout('most', 'Most holes a minute with this motor', '', d?.fastestSteadyRatePerS, (x) => 60 * x),
   ];
 }
@@ -166,6 +166,8 @@ const storedRun = (d: D06Run): D02CurveRun | null => {
   if (d.flywheel?.energyRun.kind === 'curve') return d.flywheel.energyRun;
   return d.torqueCurve ? (d02Run(d.torqueCurve).data as D02CurveRun) : null;
 };
+/** A stored energy that is nothing but rounding, set against the energy of one operation. */
+const settled = (joules: number, d: D06Run): number => (Math.abs(joules) <= 1e-9 * d.energyPerOperationJ ? 0 : joules);
 /** Sample angles: an even grid, more points through the punch, and every corner of the two torque lines. */
 function anglesOf(span: number, punch: number, corners: readonly number[], end = span): number[] {
   const all = [...Array.from({ length: 181 }, (_, i) => (span * i) / 180), ...Array.from({ length: 41 }, (_, i) => (punch * i) / 40), ...corners, end];
@@ -178,7 +180,7 @@ export function anglePlot(p: D06Params): AnglePlot | null {
   const motorCurve = d.torqueCurve.curve as PolylineCurve, load = (d.torqueCurve.load as { curve: PolylineCurve }).curve;
   const span = need(d.cycleAngleRad!), punch = need(d.operationAngleRad!);
   const corners = [...motorCurve.vertices, ...load.vertices].map(([angle]) => angle);
-  const energy = anglesOf(span, punch, corners).map((angle) => ({ deg: angle / DEG, value: need((d02Query(run, angle).data as D02Query).storedEnergyJ as Numeric) }));
+  const energy = anglesOf(span, punch, corners).map((angle) => ({ deg: angle / DEG, value: settled(need((d02Query(run, angle).data as D02Query).storedEnergyJ as Numeric), d) }));
   const motor = vertices(motorCurve), pulse = vertices(load);
   return {
     spanDeg: span / DEG, ticksDeg: Array.from({ length: Math.floor(span / (2 * Math.PI) + 1e-9) + 1 }, (_, i) => 360 * i), punchDeg: [0, punch / DEG],
@@ -259,7 +261,7 @@ export function reading(p: D06Params, timeS: number): Reading | null {
   const { angleRad, speedRadS } = q.data;
   const stored = d02Query(storedRun(d)!, angleRad).data as D02Query;
   return {
-    timeS, flywheelDeg: angleRad / DEG, speedRevMin: rpm(need(speedRadS)), torqueNm: need(stored.loadTorqueNm as Numeric), storedEnergyJ: need(stored.storedEnergyJ as Numeric),
+    timeS, flywheelDeg: angleRad / DEG, speedRevMin: rpm(need(speedRadS)), torqueNm: need(stored.loadTorqueNm as Numeric), storedEnergyJ: settled(need(stored.storedEnergyJ as Numeric), d),
     pose: pressPose(p, angleRad),
   };
 }
@@ -291,7 +293,7 @@ export function tableRows(p: D06Params): readonly (readonly string[])[] {
     const at = Math.min(angle, end);
     const q = d06Query(d, at).data as D03Query, e = d02Query(run, at).data as D02Query;
     const t = at >= end ? (numberOf(d.stallTimeS) ?? need(d.cycleTimeS)) : need(q.timeFromRefS);
-    return [fig(t, 3), fig(at / DEG, 1), sig(need(e.loadTorqueNm as Numeric)), sig(need(e.storedEnergyJ as Numeric)), sig(rpm(need(q.speedRadS)))];
+    return [fig(t, 3), fig(at / DEG, 1), sig(need(e.loadTorqueNm as Numeric)), sig(settled(need(e.storedEnergyJ as Numeric), d)), sig(rpm(need(q.speedRadS)))];
   });
 }
 /** The speed at the start of each hole with a motor too small, hole by hole until the press stops. */
@@ -313,8 +315,6 @@ export const CONTROLS: Readonly<Record<ControlKey, Control>> = {
   holesPerMinute: { label: 'Holes a minute', unit: '', min: 10, max: 60, step: 5, explore: true },
   motorW: { label: 'Motor power (empty: just big enough)', unit: 'W', min: 100, max: 3000, step: 50, explore: true },
 };
-/** The one control each guided activity hands over. The time cursor runs to the end of the cycle, `cursorMaxS`. */
-export const HANDLES: Readonly<Record<Activity, ControlKey>> = { 1: 'timeS', 2: 'thicknessMm', 3: 'inertiaKgM2' };
 export const EXPLORE_KEYS = (Object.keys(CONTROLS) as ControlKey[]).filter((k) => CONTROLS[k].explore);
 export type SettingKey = Exclude<ControlKey, 'timeS'>;
 const SETTING_KEYS = (Object.keys(CONTROLS) as ControlKey[]).filter((k): k is SettingKey => k !== 'timeS');
@@ -329,11 +329,14 @@ export function read(texts: Readonly<Record<SettingKey, string>>, kept: Settings
     if (key === 'motorW' && text === '') { next[key] = null; continue; }
     const x = parseNumber(text);
     if (x === null) errors[key] = 'Enter a number.';
-    else if (x < min || x > max) errors[key] = `Use from ${min} to ${max}.`;
+    else if (x < min || x > max) errors[key] = `Enter a value from ${min} to ${max}.`;
     else next[key] = x;
   }
   return Object.keys(errors).length ? { settings: null, errors } : { settings: next as unknown as Settings, errors };
 }
+
+/** What a press with a motor too small does before it stops, in words for any count of holes. */
+export const holesWords = (holes: number): string => (holes === 0 ? 'stops in the first hole' : `punches ${holes} ${holes === 1 ? 'hole' : 'holes'} and stops in the next one`);
 
 // ---- What each activity shows after its first action, and what More adds (the manuscript's words).
 const listed = (items: readonly string[]) => `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
@@ -349,18 +352,18 @@ export function observation(activity: Activity): string {
   if (activity === 2) {
     const runs = THICKNESS_STEPS_MM.map((thicknessMm) => at({ thicknessMm }));
     const thick = runs[runs.length - 1]!.flywheel!;
-    return `The energy of one hole is ${listed(runs.map((d) => sig(d.energyPerOperationJ)))} J. Twice the plate, from 8 to 16 mm, takes four times the energy. With the same flywheel the speed swings more: C_s is ${listed(runs.map(coefficient))}. At 20 mm the speed runs from ${fig(rpm(need(thick.speedMaxRadS)), 1)} down to ${fig(rpm(need(thick.speedMinRadS)), 1)} rev/min.`;
+    return `The energy of one hole is ${listed(runs.map((d) => sig(d.energyPerOperationJ)))} J. Twice the plate, from 8 to 16 mm, takes four times the energy. With the same flywheel the speed swings more: Cₛ is ${listed(runs.map(coefficient))}. At 20 mm the speed runs from ${fig(rpm(need(thick.speedMaxRadS)), 1)} down to ${fig(rpm(need(thick.speedMinRadS)), 1)} rev/min.`;
   }
   const runs = INERTIA_STEPS_KGM2.map((inertiaKgM2) => at({ inertiaKgM2 }));
   const lightest = runs[runs.length - 1]!.flywheel!;
-  return `C_s is ${listed(runs.map(coefficient))}. With ${INERTIA_STEPS_KGM2[INERTIA_STEPS_KGM2.length - 1]} kg·m² the speed goes from ${fig(rpm(need(lightest.speedMaxRadS)), 1)} down to ${sig(rpm(need(lightest.speedMinRadS)))} rev/min. Below ${sig(need(preset.smallestInertiaKgM2))} kg·m² the flywheel cannot give the energy at this middle speed at all.`;
+  return `Cₛ is ${listed(runs.map(coefficient))}. With ${INERTIA_STEPS_KGM2[INERTIA_STEPS_KGM2.length - 1]} kg·m² the speed goes from ${fig(rpm(need(lightest.speedMaxRadS)), 1)} down to ${sig(rpm(need(lightest.speedMinRadS)))} rev/min. Below ${sig(need(preset.smallestInertiaKgM2))} kg·m² the flywheel cannot give the energy at this middle speed at all.`;
 }
 export function moreObservation(activity: Activity): string {
   const preset = at({});
   if (activity === 1) {
     const weak = slowdownRows(paramsOf({ ...BASE, motorW: WEAK_MOTOR_W }))!, strong = at({ motorW: STRONG_MOTOR_W });
     return `The motor’s power, ${sig(preset.motorPowerW)} W, is its average over one cycle. While the punch lasts, it takes energy at ${sig(need(d06During(preset).operationPowerW) / 1000)} kW on average. `
-      + `Try a motor of ${WEAK_MOTOR_W} W with a steady torque: it gives less energy per cycle than one hole takes, and the flywheel slows down at every hole. Starting at ${fig(rpm(need(preset.speedBeforeRadS)), 1)} rev/min with ${BASE.inertiaKgM2} kg·m², the press punches ${weak.holes} holes and then stops. `
+      + `In Explore, try a motor of ${WEAK_MOTOR_W} W with a steady torque: it gives less energy per cycle than one hole takes, and the flywheel slows down at every hole. Starting at ${fig(rpm(need(preset.speedBeforeRadS)), 1)} rev/min with ${BASE.inertiaKgM2} kg·m², the press punches ${weak.holes} holes and then stops. `
       + `Try a motor of ${STRONG_MOTOR_W} W, again with a steady torque: it gives the flywheel its speed back at ${fig(need(strong.motorStopsAtAngleRad) / DEG, 0)}° of ${fig(need(strong.cycleAngleRad) / DEG, 0)}°, then runs light for ${fig(need(strong.idleTimeS), 3)} s. The whole cycle takes ${fig(need(strong.cycleTimeS), 3)} s instead of ${fig(need(preset.cycleTimeS), 0)} s, because the flywheel keeps its fastest speed while the motor runs light.`;
   }
   if (activity === 2) {

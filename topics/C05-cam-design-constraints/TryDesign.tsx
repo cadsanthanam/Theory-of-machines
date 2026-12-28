@@ -13,8 +13,8 @@ import { B5, returns } from './content';
 import { AccelerationPlot, PressurePlot } from './PressurePlot';
 import { CamDrawing, CamStage, frame, Key } from './Rig';
 import {
-  ACTIVITIES, bottomDeg, CHANGE_CHOICES, changeSentence, CHAPTER, DEG_AXIS, displacementCurve, done, drawingText, fig, findLeast, LAW_CHOICES, lawName, lawSentence, lawValues,
-  lineText, peaksOf, plain, RANGE, read, RETURN_RANGE, searchTrail, SPEEDS, START, SWEEP_HEADS, sweepRows, TABLE_HEADS, tableRows, textsOf, tiles, undercutSentence, verdictSentences, wrapDeg,
+  ACTIVITIES, bottomDeg, CHANGE_CHOICES, changeInstruction, changeSentence, CHAPTER, DEG_AXIS, displacementCurve, done, drawingText, fig, findLeast, LAW_CHOICES, lawName, lawSentence, lawValues,
+  lineText, peaksOf, plain, RANGE, read, RETURN_RANGE, ruleSentence, searchTrail, SPEEDS, START, SWEEP_HEADS, sweepRows, TABLE_HEADS, tableRows, textsOf, tiles, undercutSentence, verdictSentences, wrapDeg,
 } from './view';
 import type { ActivityKey, ChangeKey, Settings, Texts } from './view';
 import './lab.css';
@@ -32,7 +32,7 @@ function Choice<T extends string>({ name, legend, options, value, onPick }: { na
 export function TryDesign() {
   const [key, setKey] = useState<ActivityKey>('change'), [base, setBase] = useState<Settings>(START), [s, setS] = useState<Settings>(START), [theta, setTheta] = useState(0), [playing, setPlaying] = useState(false);
   const [change, setChange] = useState<ChangeKey>('base-radius'), [searched, setSearched] = useState<ChangeKey | null>(null), [touched, setTouched] = useState(false), [law, setLaw] = useState<LawKey | null>(null);
-  const [guess, setGuess] = useState<string | null>(null), [bend, setBend] = useState(false), [leastShown, setLeastShown] = useState(false);
+  const [bend, setBend] = useState(false), [leastShown, setLeastShown] = useState(false);
   const [texts, setTexts] = useState<Texts>(textsOf(START)), [bad, setBad] = useState<ReturnType<typeof read> | null>(null), [angle, setAngle] = useState<string | null>(null), [more, setMore] = useState(false);
   const drag = useRef<number | null>(null);
 
@@ -46,7 +46,7 @@ export function TryDesign() {
   const step = (by: number) => { hold(); setTheta((t) => wrapDeg(t + by)); };
   const forget = () => { setSearched(null); setTouched(false); setLaw(null); setLeastShown(false); };
   const use = (next: Settings) => { setBase(next); setS(next); setTexts(textsOf(next)); setBad(null); };
-  const start = (nextKey: ActivityKey) => { hold(); setKey(nextKey); use(startOf(nextKey)); setTheta(0); setChange('base-radius'); setGuess(null); setBend(false); forget(); };
+  const start = (nextKey: ActivityKey) => { hold(); setKey(nextKey); use(startOf(nextKey)); setTheta(0); setChange('base-radius'); setBend(false); forget(); };
 
   const slide = (v: number) => { hold(); setS({ ...base, [choice.field]: v }); };
   const find = () => {
@@ -91,7 +91,7 @@ export function TryDesign() {
   const says = key === 'change' ? (done.change(s, searched === change) ? changeSentence(base, change) : '')
     : key === 'undercut' ? (touched ? undercutSentence(s) : '')
       : law ? lawSentence(base, law) : '';
-  const trail = key === 'change' && searched === change ? [findLeast(base, change).sentence, searchTrail(base, change)].filter(Boolean).join(' ') : '';
+  const trail = key === 'change' && searched === change ? [ruleSentence(base, change), findLeast(base, change).sentence, searchTrail(base, change)].filter(Boolean).join(' ') : '';
   const verdicts = verdictSentences(s);
   const [nextKey, nextText] = NEXT[key];
   const angleText = plain(theta, 1) + '°';
@@ -99,7 +99,7 @@ export function TryDesign() {
 
   return <section className="try-velocity c05-try" data-testid="c05-experiment" aria-label="Judging a cam" data-activity={key} data-theta={theta.toFixed(2)}>
     <nav className="c05-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}</Button>)}</nav>
-    <p className="vel-instruction" data-testid="c05-instruction">{activity.instruction}</p>
+    <p className="vel-instruction" data-testid="c05-instruction">{key === 'change' ? changeInstruction(base) : activity.instruction}</p>
 
     <div className="c05-stage">
       <div className="c05-cam-side">
@@ -111,7 +111,7 @@ export function TryDesign() {
         </div>
       </div>
       <div>
-        {key === 'laws' ? <AccelerationPlot testId="c05-acceleration" s={s} thetaDeg={theta} /> : null}
+        {key === 'laws' ? <AccelerationPlot testId="c05-acceleration" s={s} thetaDeg={theta} values /> : null}
         <PressurePlot testId="c05-pressure" s={s} thetaDeg={theta} />
         {flat ? <p className="vel-note">A flat face has no pressure angle: the push always lies along the follower’s path.</p> : null}
         <dl className="c05-tiles" data-testid="c05-tiles">{tiles(s).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
@@ -144,8 +144,6 @@ export function TryDesign() {
       {nextKey ? <Button className="vel-next" onClick={() => start(nextKey)} data-testid="c05-next">{nextText}</Button> : <Link className="gear-link vel-next" to="/lab/C05/solve" data-testid="c05-next">{nextText}</Link>}
     </div>
 
-    {activity.guess ? <div className="gear-controls"><Choice name="c05-guess" legend={`My guess: ${activity.guess}`} options={[['yes', 'Yes'], ['no', 'No']]} value={guess} onPick={setGuess} /></div> : null}
-
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {key === 'change' && more ? <>
         <PlotTable testId="c05-sweep" caption={`${choice.label}: what each value does`} columns={[choice.label, ...SWEEP_HEADS]} rows={sweep.map((r) => [...r])} />
@@ -156,10 +154,11 @@ export function TryDesign() {
         <PlotTable testId="c05-returns" caption="The tip at quicker returns (base circle 30 mm, roller 10 mm)" columns={['Return angle', 'Radius at the tightest bend (mm)', 'Left for the cam (mm)']}
           rows={returns.map((r) => [`${r.returnDeg}°`, fig(r.tight, 2), r.camLeft < 0 ? 'none: cannot be cut' : fig(r.camLeft, 2)])} />
         <Button onClick={() => setLeastShown(true)} data-testid="c05-least">Find the least base circle for a 30° return</Button>
-        {leastShown ? <p role="status" data-testid="c05-least-says">To avoid undercutting the base circle must be at least {fig(B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(B5.forLimit, 2)} mm. The larger one governs: {B5.whole} mm in whole millimetres.</p> : null}
+        {leastShown ? <p role="status" data-testid="c05-least-says">On the first cam with a 30° return, to avoid undercutting the base circle must be at least {fig(B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(B5.forLimit, 2)} mm. The larger one governs: {B5.whole} mm in whole millimetres.</p> : null}
       </> : null}
-      {key === 'laws' && more ? <PlotTable testId="c05-laws" caption="The laws compared on the same rise" columns={['Law of the rise', 'Peak velocity (m/s)', 'Peak acceleration (m/s²)', 'Peak jerk (m/s³)', 'Step in acceleration (m/s²)', 'Pressure angle (°)', 'Tightest bend (mm)']}
-        rows={LAW_CHOICES.map((l) => { const v = lawValues(base, l); return v ? [capital(lawName[l]), fig(v.velocity, 3), fig(v.acceleration, 2), fig(v.jerk, 0), fig(v.step, 2), fig(v.pressureAngle, 1), v.radius === null ? 'no figure' : fig(v.radius, 2)] : [capital(lawName[l]), ...Array<string>(6).fill('cannot be drawn')]; })} /> : null}
+      {key === 'laws' && more ? <PlotTable testId="c05-laws" caption="The laws compared on the same rise" columns={['Law of the rise', 'Peak velocity (m/s)', 'Peak acceleration (m/s²)', 'Largest finite jerk (m/s³)', 'Step in acceleration (m/s²)', 'Pressure angle (°)', 'Tightest bend (mm)']}
+        rows={LAW_CHOICES.map((l) => { const v = lawValues(base, l); return v ? [capital(lawName[l]), fig(v.velocity, 3), fig(v.acceleration, 2), v.step > 1e-9 && v.jerk === 0 ? 'not finite at the joins' : fig(v.jerk, 0), fig(v.step, 2), fig(v.pressureAngle, 1), v.radius === null ? 'no figure' : fig(v.radius, 2)] : [capital(lawName[l]), ...Array<string>(6).fill('cannot be drawn')]; })} /> : null}
+      {key === 'laws' && more ? <p className="vel-note">A law with a step in acceleration has no finite jerk at the joins where it steps.</p> : null}
       {flat ? null : <Button onClick={() => setBend(!bend)} data-testid="c05-bend" aria-pressed={bend}>{bend ? 'Hide the tightest bend' : 'Show the tightest bend'}</Button>}
       {more ? <LinePlot testId="c05-diagram" height={200} x={DEG_AXIS} y={{ name: 'Displacement', unit: 'mm', min: 0, max: s.liftMm + 5 }} series={[{ name: 'Follower', points: displacementCurve(s) }]}
         cursor={{ x: theta, ys: [] }} summary={`The follower’s displacement: ${s.liftMm} mm up over ${s.riseDeg}°, a wait of ${s.topDeg}°, down over ${plain(s.returnDeg)}° and a wait of ${plain(bottomDeg(s))}°.`} /> : null}
@@ -175,7 +174,7 @@ export function TryDesign() {
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         <p className="vel-note">Wait at the bottom: {plain(bottomDeg(base))}° (what is left of the turn). For the position of the follower line, a number below 0 is to the left.</p>
         <Button type="submit">Use these values</Button>
-        {bad ? <p className="gear-error" role="alert" data-testid="c05-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}
+        {bad ? <p className="gear-error" role="alert" data-testid="c05-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam. So do the plot and the values.</p> : null}
       </form>
       <p className="vel-note">On the drawing: base circle {plain(s.baseMm)} mm{flat ? ', flat face' : `, roller ${plain(s.rollerMm)} mm, line ${lineText(s.offsetMm)}`}; lift {plain(s.liftMm)} mm, rise {plain(s.riseDeg)}°, wait {plain(s.topDeg)}°, return {plain(s.returnDeg)}°, wait {plain(bottomDeg(s))}°; cam speed {s.rpm} rev/min. Draft content, faculty review pending.</p>
     </div></details>

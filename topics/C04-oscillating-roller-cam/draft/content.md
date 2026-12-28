@@ -52,11 +52,11 @@ The line from the cam centre to the pivot is called the line of centres. Every f
 | Rb | Base circle radius | mm |
 | Rr | Roller radius | mm |
 | Rp | Prime circle radius, Rb + Rr | mm |
-| ψ0 | Arm's angle above the line of centres at the start | degrees |
+| ψ₀ | Arm's angle above the line of centres at the start | degrees |
 | λ | Swing from the start | degrees |
 | Λ | Full swing | degrees |
 | λ′ | Swing per radian of cam turn | rad/rad |
-| ψ | Arm's angle now, ψ0 + λ | degrees |
+| ψ | Arm's angle now, ψ₀ + λ | degrees |
 | r | Distance of the roller's centre from the cam centre | mm |
 | φ | Pressure angle | degrees |
 
@@ -70,9 +70,9 @@ The line from the cam centre to the pivot is called the line of centres. Every f
 
 **Gist.** The arm turns about a pivot; the cam's shape makes it swing up and back.
 
-**Body.** The pivot is a distance c from the cam centre and the arm is L long. When the follower is at its lowest, the roller's centre is on the prime circle. The arm then points ψ0 above the line of centres:
+**Body.** The pivot is a distance c from the cam centre and the arm is L long. When the follower is at its lowest, the roller's centre is on the prime circle. The arm then points ψ₀ above the line of centres:
 
-cos ψ0 = (c² + L² − Rp²) / (2cL).
+cos ψ₀ = (c² + L² − Rp²) / (2cL).
 
 On the preset, 40, 75 and 85 mm make a right triangle, so the arm starts square to the line from the cam centre to the roller's centre.
 
@@ -303,10 +303,10 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 **Text alternative.** The cam centre with the pivot 85 mm to its left on the pivot circle, the prime circle of 40 mm round the cam centre, and the 75 mm arm reaching from the pivot to the roller's centre, which sits on the prime circle above the line of centres.
 
 **Steps.**
-1. Prime radius Rp = 40 mm. cos ψ0 = (85² + 75² − 40²)/(2 × 85 × 75) = 0.8824, so ψ0 = 28.07°. Check: 40² + 75² = 85², so the angle at the roller's centre is a right angle.
+1. Prime radius Rp = 40 mm. cos ψ₀ = (85² + 75² − 40²)/(2 × 85 × 75) = 0.8824, so ψ₀ = 28.07°. Check: 40² + 75² = 85², so the angle at the roller's centre is a right angle.
 2. Station 60°: half way through the rise, so the swing is 7.50° and ψ = 35.57°. Distance from the cam centre: r² = 85² + 75² − 2 × 85 × 75 cos 35.57°, r = 49.79 mm.
 3. Hold the cam: the pivot is carried 60° clockwise round its circle. From there the arm points 35.57° up from the line to the cam centre; its end is the pitch point. Stations: 40.00, 42.87, 49.79, 56.65, 59.47, 59.47, 59.47, 54.65, 44.91, 40.00, 40.00, 40.00 mm.
-4. How fast it swings at 60°: λ′ = (π/2)(15/120) = 0.196 rad per rad, so Lλ′ = 14.73 mm.
+4. How fast it swings at 60°: λ′ = (π/2)(15/120) = 0.19635 rad per rad, so Lλ′ = 14.73 mm.
 5. Pressure angle at 60°: L − c cos ψ = 5.86 mm, c sin ψ = 49.45 mm, tan φ = (5.86 − 14.73)/49.45, φ = −10.2°: the push leans toward the pivot.
 6. In the top wait λ′ = 0 and ψ = 43.07°: tan φ = (75 − 62.09)/58.05, φ = 12.5°. It is not zero: only in the low wait, where the arm is square to the line from the cam centre to the roller's centre, is it zero.
 7. Largest: 12.6° at 41.0° on the rise and 27.4° at 222.2° on the quicker return.
@@ -315,7 +315,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 10. The pitch curve's tightest convex radius is 36.16 mm, at the start of the return; the cam's is 26.16 mm, above zero, so the roller follows.
 
 **Results.**
-- ψ0: answer: 28.07°
+- ψ₀: answer: 28.07°
 - distances at 30°, 60°, 90°: answer: 42.87 mm; answer: 49.79 mm; answer: 56.65 mm
 - φ at 60° (with sign, positive leans away from the pivot): answer: −10.2°
 - φ in the top wait (with sign): answer: 12.5°
@@ -337,8 +337,8 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 **Steps.**
 1. 200 rev/min = 20.94 rad/s. The rise takes 0.100 s, the return 0.075 s.
-2. The largest swing slope is (π/2)(Λ/β) = 0.196 rad per rad on the rise. Angular velocity 20.94 × 0.196 = 4.11 rad/s. Largest angular acceleration 129 rad/s².
-3. The roller's centre, along its arc: arm 0.075 m × 4.11 rad/s = 0.308 m/s, and 0.075 m × 129 rad/s² = 9.69 m/s².
+2. The largest swing slope is (π/2)(Λ/β) = 0.19635 rad per rad on the rise. Angular velocity 20.94 × 0.19635 = 4.11 rad/s. Largest angular acceleration 129 rad/s².
+3. The roller's centre, along its arc: arm 0.075 m × 4.11 rad/s = 0.308 m/s, and 0.075 m × 129.2 rad/s² = 9.69 m/s².
 4. Return: 5.48 rad/s, 230 rad/s², 0.411 m/s, 17.2 m/s².
 5. At 60°: the swing is 7.50°, the angular velocity is at its largest, 4.11 rad/s, and the angular acceleration is zero.
 
@@ -359,7 +359,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 
 **Fields.**
 - prime radius: answer: 47 mm
-- ψ0: answer: 22.39°
+- ψ₀: answer: 22.39°
 - swing at 60°: answer: 6.13°; at 90°: answer: 13.87°; at 240°: answer: 10.00°
 - distance at full swing: answer: 81.69 mm
 - arc travel: answer: 34.91 mm
@@ -379,7 +379,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 3. "In a wait use tan φ = (L − c cos ψ)/(c sin ψ)."
 
 **Solution.**
-1. Rp = 47 mm; ψ0 = 22.39°.
+1. Rp = 47 mm; ψ₀ = 22.39°.
 2. Swing 6.13°, 13.87° and 10.00°. Full swing ψ = 42.39°, distance 81.69 mm (gain 34.69 mm); arc 100 × 20° in radians = 34.91 mm.
 3. Low wait: tan φ = (100 − 120 cos 22.39°)/(120 sin 22.39°), φ = −13.5° (toward the pivot); high wait 8.0°.
 4. Largest 27.6° at 54.4° and 26.5° at 238.1°. The pitch curve's tightest convex radius is 47.00 mm, on the low wait; the cam's there is 35.00 mm.
@@ -398,7 +398,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 **Fields.**
 - swing: answer: 15.28°
   - slip: 0.27. "24/90 is in radians; turn it into degrees."
-- ψ0: answer: 23.37°
+- ψ₀: answer: 23.37°
 - distance at full swing: answer: 68.83 mm
   - any other value: "Add the swing to the starting angle and use the cosine rule; the roller's centre moves on an arc, so the arc is not added to the radius."
 
@@ -406,7 +406,7 @@ Stations are 30° apart and the cam turns anticlockwise unless a problem says ot
 1. "Arc = arm × swing in radians."
 2. "Then add the swing to the starting angle and use the cosine rule."
 
-**Solution.** Swing 24/90 = 0.2667 rad = 15.28°; ψ0 = 23.37°; at full swing 68.83 mm, a gain of 23.83 mm.
+**Solution.** Swing 24/90 = 0.2667 rad = 15.28°; ψ₀ = 23.37°; at full swing 68.83 mm, a gain of 23.83 mm.
 
 <!-- source: c04 L75 to L77 -->
 
@@ -623,7 +623,7 @@ One question at a time. You can retry as often as you like and ask for two hints
   - slip: anticlockwise. "Anticlockwise the rise reaches 27.4°; clockwise 15.9°."
 - (b): answer: 4.7°
   - slip: 0. "The arm is still, but the push leans unless the arm is square to the line from the cam centre to the roller's centre."
-  - slip: 15.9. "That is the low wait; in the top wait ψ = ψ0 + 18°."
+  - slip: 15.9. "That is the low wait; in the top wait ψ = ψ₀ + 18°."
 
 **Hints.**
 1. "Compare the rise with + Lλ′ and with − Lλ′."
@@ -667,7 +667,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Hints.**
 1. "A slower return lowers Lλ′."
-2. "Find the largest value near 230° in the lab."
+2. "To find it, use the Experiment: open More, change the follower to this one and read the cam angles near 230°."
 
 <!-- source: c04 L141 to L144 -->
 
@@ -705,7 +705,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 <!-- block: C04-RC kind: recap -->
 
-**Layout.** cos ψ0 = (c² + L² − Rp²)/(2cL); the roller's centre moves on an arc about the pivot; arc = L × swing; its distance from the cam centre follows from the cosine rule.
+**Layout.** cos ψ₀ = (c² + L² − Rp²)/(2cL); the roller's centre moves on an arc about the pivot; arc = L × swing; its distance from the cam centre follows from the cosine rule.
 
 **Inversion.** Hold the cam; carry the pivot round against the turning; strike the arm's arc; turn the arm up by the swing.
 

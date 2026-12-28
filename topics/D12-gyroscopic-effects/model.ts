@@ -46,6 +46,14 @@ export interface WheelInput {
   /** +1: spin vector from the pivot to the wheel; −1: toward the pivot. */
   readonly spinSense: SpinSense;
 }
+export interface SpinFromRateInput {
+  readonly wheelMassKg: number;
+  readonly radiusOfGyrationM: number;
+  readonly pivotDistanceM: number;
+  /** The size of the rate the wheel is seen to go round the stand. */
+  readonly precessionRateRadPerS: number;
+  readonly precessionSense: WheelRun['precessionSense'];
+}
 export interface TurnInput {
   readonly speedMPerS: number;
   readonly radiusM: number;
@@ -104,6 +112,13 @@ export interface WheelPoint {
   readonly angularMomentum: Vec3;
   readonly weightCouple: Vec3;
 }
+export interface SpinFromRate {
+  readonly inertiaKgM2: number;
+  readonly weightCoupleNm: number;
+  readonly spinRateRadPerS: number;
+  /** +1: spin vector from the pivot to the wheel; −1: toward the pivot. */
+  readonly spinSense: SpinSense;
+}
 export interface TurnRun {
   readonly turnRateRadPerS: number;
   /** Absent when the vehicle stands still. */
@@ -150,7 +165,7 @@ function check<T>(raw: unknown, numbers: Record<string, Entry>, choices: Record<
   for (const [key, list] of Object.entries(choices)) {
     const value = input[key];
     if (value === undefined || value === null) diagnostics.push(note('d12.not-valid', `Choose the ${key === 'spinSense' ? 'direction of spin' : 'turn'}.`, key));
-    else if (!list.includes(value)) diagnostics.push(note('d12.axis-not-supported', 'Choose the turn from the list: to port, to starboard, bow rising, bow falling or rolling.', key));
+    else if (!list.includes(value)) diagnostics.push(note('d12.axis-not-supported', key === 'precessionSense' ? 'Choose anticlockwise or clockwise seen from above.' : 'Choose the turn from the list: to port, to starboard, bow rising, bow falling or rolling.', key));
   }
   return diagnostics.length ? { ok: false, diagnostics } : { ok: true, value: input as unknown as T };
 }
@@ -169,6 +184,13 @@ export const validateWheel = (raw: unknown): Validation<WheelInput> => check(raw
   pivotDistanceM: { name: 'distance from the pivot to the wheel', limit: WHEEL_LIMITS.pivotDistanceM, kind: 'length', unit: 'm' },
   spinRateRadPerS: { name: 'spin speed', limit: WHEEL_LIMITS.spinRateRadPerS, kind: 'rate', unit: 'rad/s' },
 }, { spinSense: SENSES });
+const ROUND_SENSES = ['anticlockwise-from-above', 'clockwise-from-above'] as const;
+export const validateSpinFromRate = (raw: unknown): Validation<SpinFromRateInput> => check(raw, {
+  wheelMassKg: { name: "wheel's mass", limit: WHEEL_LIMITS.wheelMassKg, kind: 'mass', unit: 'kg' },
+  radiusOfGyrationM: { name: 'radius of gyration', limit: WHEEL_LIMITS.radiusOfGyrationM, kind: 'length', unit: 'm' },
+  pivotDistanceM: { name: 'distance from the pivot to the wheel', limit: WHEEL_LIMITS.pivotDistanceM, kind: 'length', unit: 'm' },
+  precessionRateRadPerS: { name: 'rate of going round', limit: VEHICLE_LIMITS.precessionRateRadPerS, kind: 'rate', unit: 'rad/s' },
+}, { precessionSense: ROUND_SENSES });
 export const validateTurn = (raw: unknown): Validation<TurnInput> => check(raw, {
   speedMPerS: { name: 'speed of the vehicle', limit: TURN_LIMITS.speedMPerS, kind: 'rate', unit: 'm/s' },
   radiusM: { name: 'radius of the path', limit: TURN_LIMITS.radiusM, kind: 'length', unit: 'm' },
@@ -272,6 +294,27 @@ export function queryWheel(input: WheelInput, timeS: number): Outcome<WheelPoint
       angularMomentum: vec(momentum * c, momentum * s, 0), weightCouple: vec(-couple * s, couple * c, 0),
     },
   };
+}
+
+/** The radius of gyration of a uniform disc of radius a about its axis: a/√2. */
+export const discRadiusOfGyrationM = (radiusM: number): number => radiusM / Math.SQRT2;
+
+/** The spin that gives the rate seen: Ω = m g d / (I ω) turned round. Going round anticlockwise needs the spin vector away from the pivot. */
+export function solveWheelSpin(input: SpinFromRateInput): Outcome<SpinFromRate> {
+  const checked = validateSpinFromRate(input);
+  if (!checked.ok) return { status: 'invalid-input', diagnostics: checked.diagnostics };
+  const p = checked.value;
+
+  const inertiaKgM2 = p.wheelMassKg * p.radiusOfGyrationM * p.radiusOfGyrationM, weightCoupleNm = p.wheelMassKg * STANDARD_GRAVITY * p.pivotDistanceM;
+  if (p.precessionRateRadPerS === 0) {
+    return { status: 'infeasible', diagnostics: [note('d12.wheel-not-going-round', 'With its weight on it, a spinning wheel held at one end must go round the stand.', 'precessionRateRadPerS')] };
+  }
+  const spinRateRadPerS = weightCoupleNm / (inertiaKgM2 * p.precessionRateRadPerS);
+  const data: SpinFromRate = { inertiaKgM2, weightCoupleNm, spinRateRadPerS, spinSense: p.precessionSense === 'anticlockwise-from-above' ? 1 : -1 };
+  if (p.precessionRateRadPerS / spinRateRadPerS > MAX_PRECESSION_RATIO || spinRateRadPerS > WHEEL_LIMITS.spinRateRadPerS[1]) {
+    return { status: 'unsupported', data, diagnostics: [note('d12.wheel-rate-not-supported', 'This rate needs a spin outside the range of the steady motion.', 'precessionRateRadPerS')] };
+  }
+  return { status: 'valid', data, diagnostics: [] };
 }
 
 /** The export's times: one turn round the stand in equal intervals, or the whole time axis when a turn takes longer than it. */

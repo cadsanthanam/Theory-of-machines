@@ -2,8 +2,8 @@
 // stage and the drawing geometry.
 import { describe, expect, it } from 'vitest';
 import {
-  ACTIVITIES, BADGES, COLLAR_EDGE, COLLAR_RUNS, CURVE, DEG, JACK_STAGE, LAB_LINKS, LOWER_IS_LESS, NO_TORQUE, ON_THE_EDGE, RAMP_STAGE, RIG, SCALE_BAR, STARTS_HEADERS, UNITS_PER_N,
-  collarLine, curveMarks, curveRows, curveSampleLine, efficiencyCurve, explored, fig, figureTexts, force, handleLine, inputOf, jackScene, joules, letGoSentence, metrics, mm,
+  ACTIVITIES, BADGES, CLOSE_TO_EDGE, COLLAR_EDGE, COLLAR_RUNS, CURVE, DEG, JACK_STAGE, LAB_LINKS, LOWER_IS_LESS, NO_TORQUE, ON_THE_EDGE, RAMP_STAGE, RIG, SCALE_BAR, STARTS_HEADERS, UNITS_PER_N,
+  collarLine, curveMarks, curveRows, curveSampleLine, edgeRemark, efficiencyCurve, explored, fig, figureTexts, force, handleLine, inputOf, jackScene, joules, letGoSentence, metrics, mm,
   moreLines, observation, percent, rampScene, rigLines, stageText, startsRows, stateSentence, torque, unwrapSentence, workLine,
 } from '../view';
 import type { Arrow, Case } from '../view';
@@ -109,8 +109,12 @@ describe('the efficiency graph', () => {
 describe('the activities', () => {
   it('start with one start and no collar, and set the handle over one turn', () => {
     expect(Object.values(ACTIVITIES).map((a) => [a.id, a.start.starts, a.start.collar ?? false, a.action])).toEqual([['A001', 1, false, 'Unwrap'], ['A002', 1, false, null], ['A003', 1, false, 'Let go']]);
-    expect([ACTIVITIES.A002.handle!.min, ACTIVITIES.A002.handle!.max, ACTIVITIES.A002.handle!.step]).toEqual([0, 360, 10]);
+    expect([ACTIVITIES.A002.handle!.min, ACTIVITIES.A002.handle!.max, ACTIVITIES.A002.handle!.step]).toEqual([-360, 360, 10]);
     expect(LAB_LINKS.map((l) => [l.problemId, l.activity, l.starts, l.collar])).toEqual([['F02-P001', 'A002', 1, false], ['F02-P002', 'A003', 3, true], ['F02-P003', 'A003', 1, false]]);
+  });
+  it('remarks on the edge only for a holding thread within a degree of it, without the collar', () => {
+    // One start holds with margin, two starts are 0.48 deg inside, three run back; the collar changes the margin of the jack.
+    expect([one, two, three, { starts: 2, collar: true }].map(edgeRemark)).toEqual(['', CLOSE_TO_EDGE, '', '']);
   });
   it('shows what was found only after the runs that show it', () => {
     expect([explored('A001', [one]), explored('A001', [one, three])]).toEqual([false, true]);

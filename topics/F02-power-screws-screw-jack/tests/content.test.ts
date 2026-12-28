@@ -8,6 +8,7 @@ import type { ChoiceField, NumberField } from '../../../src/shared/learning/grad
 import { ASSESSMENT_NOTE, CASES, MARGINS, MARKING_NOTE, METHODS, METHODS_INTRO, PROBLEM_FIGURES, SIZES_NOTE, TIGHT, TRAVEL, items, solved } from '../content';
 import type { F02Problem } from '../content';
 import { glossary, lesson, neighbours } from '../lesson';
+import { ACTIVITIES, figureTexts, moreLines, observation } from '../view';
 import { metadata } from '../topic';
 import { DEGREES, inputOfCase, lessonValue, out, pool, property, strangers, strings, word } from './reference';
 
@@ -275,6 +276,32 @@ describe('the words', () => {
   const texts = [...strings([solved, items, lesson, glossary, neighbours, METHODS, PROBLEM_FIGURES]), METHODS_INTRO, SIZES_NOTE, MARKING_NOTE, ASSESSMENT_NOTE];
   it('has no unfilled value and no internal word', () => {
     for (const text of texts) expect(text).not.toMatch(/undefined|NaN|Infinity|infeasible|invalid|overhaul(?!ing)|\$\{|−0(\.0+)?\b/);
+  });
+  it('keeps an underscore only for the subscript c, which Unicode does not have', () => {
+    const screen = [
+      ...texts, ...strings(figureTexts()),
+      ...Object.values(ACTIVITIES).flatMap((a) => [a.title, a.goal, a.instruction, ...a.guess.options, a.guess.question, observation(a.id, [{ starts: 1 }, { starts: 3 }]), ...moreLines(a.id, { starts: 1, collar: true })]),
+    ];
+    expect([...new Set(screen.flatMap((text) => text.match(/[\p{L}\p{N}]+_[\p{L}\p{N}]+/gu) ?? []))].sort()).toEqual(['M_c', 'R_c', 'd_c', 'μ_c']);
+  });
+  it('calls the cards by their headings', () => {
+    for (const text of texts) expect(text).not.toMatch(/worked problem|practice problems? \d/i);
+  });
+  // The shared card shows a reply under the answer boxes, so a reply must end before any marked answer of its problem.
+  const replies = all.flatMap((p) => Object.values(p.advice ?? {}).flatMap((a) => strings(a).map((text) => [p, text] as const)));
+  it('states no marked choice in a reply', () => {
+    for (const [p, text] of replies) {
+      expect(text, p.id).not.toMatch(/must turn|you turn (the screw )?down|so your hand holds|the load drives|(does|will) not (run down|hold)|steeper than friction can hold|already holds|is (far )?steeper|lets the load run|just under one half/i);
+    }
+  });
+  it('prints no marked number of the same problem in a reply', () => {
+    for (const [p, text] of replies) {
+      const printed = (text.match(/\d+(\.\d+)?/g) ?? []).map(Number);
+      for (const f of p.fields) {
+        if (f.kind !== 'number' || f.decimals === 0) continue;
+        expect(printed.filter((x) => Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals), `${p.id} ${f.id}: ${text}`).toEqual([]);
+      }
+    }
   });
   it('ends the scope with the draft sentence and recalls all three objectives', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);

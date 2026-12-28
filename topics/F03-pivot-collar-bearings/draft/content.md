@@ -42,9 +42,9 @@ Every coefficient of friction in this topic is a round number chosen for teachin
 | Symbol | Meaning | Unit |
 |---|---|---|
 | W | load along the shaft that presses the faces together | N |
-| r_i, r_o | inner and outer radius of the rubbing ring | mm |
+| rᵢ, rₒ | inner and outer radius of the rubbing ring | mm |
 | r | radius of a point or a thin ring on the face | mm |
-| k | inner radius divided by outer radius, r_i / r_o | — |
+| k | inner radius divided by outer radius, rᵢ / rₒ | — |
 | μ | coefficient of friction of the faces | — |
 | p | pressure on the face | MPa |
 | R_f | friction radius | mm |
@@ -113,10 +113,10 @@ So under uniform wear the pressure is highest at the inner edge and lowest at th
 A real face lies between these two ideals.
 
 **Equations.**
-- Uniform pressure: p = W / (π (r_o² − r_i²)), the load divided by the area of the ring
-- Uniform wear: p × r = W / (2π (r_o − r_i))
+- Uniform pressure: p = W / (π (rₒ² − rᵢ²)), the load divided by the area of the ring
+- Uniform wear: p × r = W / (2π (rₒ − rᵢ))
 
-Why the second one: at radius r each millimetre of radius carries p × 2π r of load. With p × r the same everywhere, every millimetre carries the same load, and the r_o − r_i millimetres together carry W. With r in mm, p × r comes out in N/mm, and p in MPa.
+Why the second one: at radius r each millimetre of radius carries p × 2π r of load. With p × r the same everywhere, every millimetre carries the same load, and the rₒ − rᵢ millimetres together carry W. With r in mm, p × r comes out in N/mm, and p in MPa.
 
 **Example.** For the lesson's collar, uniform pressure gives 1.415 MPa everywhere. Uniform wear gives 2.122 MPa at the inner edge and 1.061 MPa at the outer edge. <!-- src: f03:L8, L10; ch:L79, L80 -->
 
@@ -191,11 +191,11 @@ The friction torque resists the turning. The power lost is that torque times the
 
 **Equations.**
 - M = μ W R_f, for one pair of flat faces
-- Uniform pressure: R_f = (2/3)(r_o³ − r_i³) / (r_o² − r_i²)
-- Uniform wear: R_f = (r_o + r_i) / 2
+- Uniform pressure: R_f = (2/3)(rₒ³ − rᵢ³) / (rₒ² − rᵢ²)
+- Uniform wear: R_f = (rₒ + rᵢ) / 2
 - P = M ω, with ω = 2π n / 60
 
-Why, with new faces: add the rings. The load of a thin ring grows with its radius, and its torque grows with radius × radius. Added from r_i to r_o they give π p (r_o² − r_i²) for the load and (2/3) π μ p (r_o³ − r_i³) for the torque. Divide the torque by μ W to get R_f.
+Why, with new faces: add the rings. The load of a thin ring grows with its radius, and its torque grows with radius × radius. Added from rᵢ to rₒ they give π p (rₒ² − rᵢ²) for the load and (2/3) π μ p (rₒ³ − rᵢ³) for the torque. Divide the torque by μ W to get R_f.
 
 Why, with run-in faces: every millimetre of radius carries the same load, so on average the load sits halfway between the two edges.
 
@@ -254,7 +254,7 @@ Answer: C.
 <!-- block: F03-C6; maps to ConceptData -->
 **Gist.** With no hole, uniform wear gives no limit to the pressure at the centre. A cone multiplies the torque by 1 / sin β.
 
-**A solid face** has r_i = 0. Under uniform wear p × r is still fixed, so the pressure grows without limit as r goes to 0.
+**A solid face** has rᵢ = 0. Under uniform wear p × r is still fixed, so the pressure grows without limit as r goes to 0.
 
 The centre hardly moves, so it can only wear as fast as the rest if it presses very hard. No real material does this. It shows where the assumption stops being real.
 
@@ -267,7 +267,7 @@ The pressure acts at right angles to the face, so only part of it, the sine of �
 Friction grows with that force, so every torque is divided by sin β. The radii are still measured at right angles to the axis.
 
 **Equations.**
-- Solid face: R_f = 2 r_o / 3 (uniform pressure), R_f = r_o / 2 (uniform wear)
+- Solid face: R_f = 2 rₒ / 3 (uniform pressure), R_f = rₒ / 2 (uniform wear)
 - Cone: N = W / sin β, and M = μ W R_f / sin β
 
 **Example.** With no hole the collar's torques are 24.00 N·m (uniform pressure) and 18.00 N·m (uniform wear). Make the ring from 30 mm to 60 mm a cone with β = 60°: N = 13 856 N, and the uniform-pressure torque rises from 28.00 N·m to 32.33 N·m. <!-- src: f03:L13, L15, L49, L50; ch:L83, L84 -->
@@ -294,7 +294,7 @@ Answer: A.
 
 Uniform pressure puts more of the load far from the axis, where the arm is longest. So it gives more torque.
 
-How much more depends only on k = r_i / r_o, the inner radius divided by the outer radius. It does not depend on the load, on μ, on the speed or on the cone angle.
+How much more depends only on k = rᵢ / rₒ, the inner radius divided by the outer radius. It does not depend on the load, on μ, on the speed or on the cone angle.
 
 A ring is narrow for its size when its inner radius is close to its outer radius. Then every part of the face is at almost the same radius, and where the load sits hardly matters.
 
@@ -303,7 +303,7 @@ A face with no hole has the widest spread of radii, so the two answers are farth
 Always say which assumption you used.
 
 **Equations.**
-- torque ratio, uniform pressure to uniform wear = 4 (1 + k + k²) / (3 (1 + k)²), with k = r_i / r_o
+- torque ratio, uniform pressure to uniform wear = 4 (1 + k + k²) / (3 (1 + k)²), with k = rᵢ / rₒ
 - the ratio is 4/3 for a solid face and falls towards 1 as the ring narrows
 
 **Example.** Uniform pressure gives 3.7 % more torque than uniform wear for the lesson's collar, 33.3 % more with no hole, and only 0.06 % more for a narrow ring from 55 mm to 60 mm. <!-- src: f03:L11, L17, L23; ch:L81, L85, L89 -->
@@ -364,10 +364,12 @@ Answer: A.
 - Uniform wear: "Run-in faces press hardest at the inner edge, twice as hard there as at the outer edge: 2.122 MPa against 1.061 MPa." The strip is a falling curve.
 <!-- src: f03:L8, L10, L26; ch:L79, L80. The two quoted sentences are the exact observation sentences, each shown after its choice. -->
 
+**Table of values** (closed, under the pressure graph in the first two activities and the third): the curves drawn, at every 5 mm from the inner edge to the outer edge, and at the radius of the thin ring.
+
 **More.**
 - The strip with its values: 2.122 MPa at 30 mm, 1.592 MPa at 40 mm, 1.415 MPa at 45 mm, 1.273 MPa at 50 mm, 1.061 MPa at 60 mm. <!-- src: f03:L325, L326, L327, L328, L329 -->
 - Under uniform wear, p × r is the same everywhere: 63.66 N/mm. Divide it by a radius in mm to get the pressure there in MPa. <!-- src: f03:L10, L403 -->
-- "Twice as hard" holds for this ring because 60 is twice 30. In general the inner pressure is r_o / r_i times the outer one. <!-- src: f03:L26 -->
+- "Twice as hard" holds for this ring because 60 is twice 30. In general the inner pressure is rₒ / rᵢ times the outer one. <!-- src: f03:L26 -->
 - "Close the hole": with no hole, uniform pressure gives 1.061 MPa everywhere. Uniform wear gives 0.531 MPa at the edge, and the curve leaves the graph, labelled "no limit". <!-- src: f03:L14, L16; ch:L83, L84 -->
 
 <!-- Completion: explored after both choices have been shown; no score. Transfer: P101, P102. -->
@@ -462,21 +464,21 @@ Answer: A.
 
 <!-- block: F03-solve.methods --> <!-- methods M1 to M5 of SSOT 3.4, in order -->
 Five methods are taught here. Each result carries the name of its assumption.
-- Pressure on the face under each assumption: Worked problems 1 and 2; Practice problems 1 and 2.
-- Friction radius, torque and power of a flat face: Worked problems 1 and 2; Practice problems 1, 2 and 4.
-- Several collars, sharing the load and finding how many are needed: Worked problem 1; Practice problem 1.
-- A conical pivot, its normal force and torque: Worked problem 3; Practice problem 3.
-- Comparing the two assumptions: Worked problems 1 and 2; Practice problems 2 and 4.
+- Pressure on the face under each assumption: Worked examples 1 and 2; Practice 1 and 2.
+- Friction radius, torque and power of a flat face: Worked examples 1 and 2; Practice 1, 2 and 4.
+- Several collars, sharing the load and finding how many are needed: Worked example 1; Practice 1.
+- A conical pivot, its normal force and torque: Worked example 3; Practice 3.
+- Comparing the two assumptions: Worked examples 1 and 2; Practice 2 and 4.
 
 **How your answers are marked.** A number is right when it is close enough to the value worked out before any rounding: a torque within 0.005 N·m plus 1 % of that value, a power within 0.5 W (0.0005 kW) plus 1 %, a pressure within 0.0005 MPa plus 0.5 %, a force within 0.5 N plus 0.5 %, a length within 0.05 mm plus 0.2 %, and a percentage difference within 0.05 of a point plus 0.5 % of it. Where a percentage is asked to two decimals, it must be within 0.03 of a point. A number of collars must be exact. A choice is marked on its own, apart from the numbers. If your number is wrong but matches a common slip, you get a hint about that slip.
 
-### Worked problem 1: The thrust collar
+### Worked example 1: The thrust collar
 <!-- block: F03-P001; kind worked; method M1, M2, M3, M5 -->
 **Problem.** A thrust collar carries 12 kN on a ring from 30 mm to 60 mm radius; μ = 0.05; the shaft turns at 240 rev/min. (a) Find the pressure under each assumption. (b) Find the friction radius, the friction torque and the power lost under each. (c) If the pressure may not exceed 1.0 MPa under uniform pressure, how many such collars are needed, and what is then the pressure on each? (d) Which assumption would you use for a new bearing, and how much more torque does uniform pressure give than uniform wear, as a percentage of the uniform-wear torque?
 
 **Given.**
 - W = 12 000 N
-- r_i = 30 mm, r_o = 60 mm
+- rᵢ = 30 mm, rₒ = 60 mm
 - μ = 0.05, n = 240 rev/min
 
 **Find.** The pressures; R_f, M and P under each assumption; the number of collars and their pressure; the assumption for a new bearing and the difference.
@@ -516,13 +518,13 @@ Options of `lead`: Uniform pressure / Uniform wear.
 
 [Open this case in the lab](/#/lab/F03/experiment) <!-- preset: Activity 2 (F03-A002), its starting state: the lesson's collar, 12 kN, 30 to 60 mm, μ 0.05, 240 rev/min, uniform pressure, thin ring at the inner edge -->
 
-### Worked problem 2: A solid pivot under a shaft
+### Worked example 2: A solid pivot under a shaft
 <!-- block: F03-P002; kind worked; method M1, M2, M5 -->
 **Problem.** A vertical shaft 100 mm across ends in a solid flat pivot. It carries 20 kN; μ = 0.06; the speed is 150 rev/min. Find, under each assumption, the pressure (for uniform wear, at the edge), the friction radius, the friction torque and the power lost. What happens to the pressure at the centre under uniform wear?
 
 **Given.**
 - W = 20 000 N
-- r_i = 0, r_o = 50 mm (half of 100 mm)
+- rᵢ = 0, rₒ = 50 mm (half of 100 mm)
 - μ = 0.06, n = 150 rev/min
 
 **Find.** The pressures; R_f, M and P under each assumption; the centre pressure.
@@ -547,8 +549,8 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 **Solution.**
 1. The face is a full circle of radius 50 mm: area π × 50² = 7854 mm². (A diameter of 100 mm is a radius of 50 mm.)
-2. **Uniform pressure.** p = 20 000 / 7854 = **2.546 MPa**. R_f = 2 r_o / 3 = **33.33 mm**, which is 0.03333 m. M = 0.06 × 20 000 × 0.03333 = **40.00 N·m**.
-3. **Uniform wear.** R_f = r_o / 2 = **25.00 mm**, which is 0.025 m. M = 0.06 × 20 000 × 0.025 = **30.00 N·m**.
+2. **Uniform pressure.** p = 20 000 / 7854 = **2.546 MPa**. R_f = 2 rₒ / 3 = **33.33 mm**, which is 0.03333 m. M = 0.06 × 20 000 × 0.03333 = **40.00 N·m**.
+3. **Uniform wear.** R_f = rₒ / 2 = **25.00 mm**, which is 0.025 m. M = 0.06 × 20 000 × 0.025 = **30.00 N·m**.
 4. p × r = 20 000 / (2π × 50) = 63.662 N/mm. At the edge p = 63.662 / 50 = **1.273 MPa**. At the centre p has **no limit**.
 5. **Power.** ω = 2π × 150/60 = 15.71 rad/s. P = M ω: 40.00 × 15.71 = **628 W** (uniform pressure) and 30.00 × 15.71 = **471 W** (uniform wear).
 
@@ -556,13 +558,13 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 [See a face with no hole in the lab](/#/lab/F03/experiment) <!-- preset: Activity 1 (F03-A001), More, hole closed: the lesson's collar, 12 kN, outer radius 60 mm. The lab has no 20 kN, 50 mm case (SSOT 3.4). --> The lab shows the lesson's collar with its hole closed, not the numbers of this problem.
 
-### Worked problem 3: A truncated conical pivot
+### Worked example 3: A truncated conical pivot
 <!-- block: F03-P003; kind worked; method M4 -->
 **Problem.** A truncated conical pivot (a cone with its tip cut off) carries 15 kN. Its face runs from 25 mm to 50 mm radius at a half-angle of 60° to the axis; μ = 0.08; 200 rev/min. Find the normal force on the face, and the friction radius, friction torque and power lost under each assumption. Compare with the torques of a flat collar of the same radii.
 
 **Given.**
 - W = 15 000 N
-- r_i = 25 mm, r_o = 50 mm, β = 60°
+- rᵢ = 25 mm, rₒ = 50 mm, β = 60°
 - μ = 0.08, n = 200 rev/min
 
 **Find.** N; R_f, M and P under each assumption; the torques of the flat collar.
@@ -587,18 +589,18 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 1. **Normal force.** N = W / sin 60° = 15 000 / 0.8660 = **17 321 N**, more than the load.
 2. **Friction radii,** as for a flat ring: uniform pressure (2/3)(50³ − 25³)/(50² − 25²) = **38.89 mm**; uniform wear (50 + 25)/2 = **37.50 mm**.
 3. **Torque.** M = μ W R_f / sin β, with R_f in metres. Uniform pressure: 0.08 × 15 000 × 0.03889 / 0.8660 = **53.89 N·m**. Uniform wear: 0.08 × 15 000 × 0.0375 / 0.8660 = **51.96 N·m**.
-4. **Power.** ω = 2π × 200/60 = 20.94 rad/s. P = M ω: 53.89 × 20.94 = **1.13 kW** (uniform pressure) and 51.96 × 20.94 = **1.09 kW** (uniform wear).
+4. **Power.** ω = 2π × 200/60 = 20.944 rad/s. P = M ω: 53.89 × 20.944 = 1129 W = **1.13 kW** (uniform pressure) and 51.96 × 20.944 = 1088 W = **1.09 kW** (uniform wear).
 5. **Flat collar** of the same radii: **46.67 N·m** (uniform pressure) and **45.00 N·m** (uniform wear). The cone gives 1 / sin 60° = 1.155 times as much under either assumption. The difference between the assumptions, 3.7 %, does not change.
 
 **Meaning.** The wedge shape raises the force between the faces, and friction rises with it. <!-- src: f03:L80 to L92, L340 -->
 
-### Practice problem 1: A multi-collar thrust bearing
+### Practice 1: A multi-collar thrust bearing
 <!-- block: F03-P004; kind practice; method M1, M2, M3 -->
 **Problem.** A thrust bearing carries 30 kN on collars of 40 mm inner and 70 mm outer radius; μ = 0.04; 120 rev/min. The pressure may not exceed 0.4 MPa under uniform pressure. How many collars are needed, and what is the pressure on each? Find the friction torque and power lost under each assumption, and the uniform-wear pressures at the edges.
 
 **Given.**
 - W = 30 000 N
-- r_i = 40 mm, r_o = 70 mm, μ = 0.04, n = 120 rev/min
+- rᵢ = 40 mm, rₒ = 70 mm, μ = 0.04, n = 120 rev/min
 - allowed pressure 0.4 MPa (uniform pressure)
 
 **Find.** The number of collars; the pressure on each; M and P under each assumption; the uniform-wear edge pressures.
@@ -625,10 +627,10 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 - `pc`: If 2.894 MPa: "That is one collar carrying the whole load. Share it among all the collars." If 0.413 MPa: "That is with one collar too few." Otherwise: "p = (W / number of collars) / area of one collar."
 - `mup`: If 541.1 N·m: "The collars share the load. Do not multiply the torque by their number." If 8.45 N·m: "That is one collar. All the collars turn together: the total uses the whole load." If 66.00 N·m: "That is uniform wear." Otherwise: "M = μ W R_f, with R_f for uniform pressure."
 - `powup`: If 8116 W: "Change rev/min to rad/s first." If 829 W: "That is uniform wear." Otherwise: "P = M ω, ω = 2π n / 60."
-- `muw`: If 528.0 N·m: "The collars share the load. Do not multiply by their number." If 8.25 N·m: "That is one collar. Use the whole load for the total." If 67.64 N·m: "That is uniform pressure." Otherwise: "M = μ W (r_o + r_i)/2."
+- `muw`: If 528.0 N·m: "The collars share the load. Do not multiply by their number." If 8.25 N·m: "That is one collar. Use the whole load for the total." If 67.64 N·m: "That is uniform pressure." Otherwise: "M = μ W (rₒ + rᵢ)/2."
 - `powuw`: If 7920 W: "Change rev/min to rad/s first." Otherwise: "P = M ω, ω = 2π n / 60."
-- `pin`: If 3.979 MPa: "That is one collar carrying the whole load." If 0.284 MPa: "The inner edge presses harder, not less." Otherwise: "p × r = (W / number of collars) / (2π (r_o − r_i)), in N/mm with the radii in mm; divide by the inner radius."
-- `pout`: If 2.274 MPa: "That is one collar carrying the whole load." If 0.497 MPa: "The outer edge presses least." Otherwise: "p × r = (W / number of collars) / (2π (r_o − r_i)), in N/mm with the radii in mm; divide by the outer radius."
+- `pin`: If 3.979 MPa: "That is one collar carrying the whole load." If 0.284 MPa: "The inner edge presses harder, not less." Otherwise: "p × r = (W / number of collars) / (2π (rₒ − rᵢ)), in N/mm with the radii in mm; divide by the inner radius."
+- `pout`: If 2.274 MPa: "That is one collar carrying the whole load." If 0.497 MPa: "The outer edge presses least." Otherwise: "p × r = (W / number of collars) / (2π (rₒ − rᵢ)), in N/mm with the radii in mm; divide by the outer radius."
 
 **Full solution.**
 1. Area of one collar: π (70² − 40²) = 10 367 mm². One collar may carry 0.4 N/mm² × 10 367 mm² = 4147 N.
@@ -639,13 +641,13 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 **After a right answer.** The number of collars changes the pressures and no torque. Notice that after running in, the inner edge presses harder than the even value the collars were counted with. <!-- src: f03:L95 to L106, L343, L344, L403; ch:L95 to L99 -->
 
-### Practice problem 2: A collar bearing
+### Practice 2: A collar bearing
 <!-- block: F03-P005; kind practice; method M1, M2, M5 -->
 **Problem.** A collar carries 9 kN on a ring from 45 mm to 75 mm radius; μ = 0.05; 300 rev/min. Find, under each assumption, the pressure, the friction radius, the friction torque and the power lost. How much more torque does uniform pressure give than uniform wear, as a percentage of the uniform-wear torque? Give this percentage to two decimals.
 
 **Given.**
 - W = 9000 N
-- r_i = 45 mm, r_o = 75 mm, μ = 0.05, n = 300 rev/min
+- rᵢ = 45 mm, rₒ = 75 mm, μ = 0.05, n = 300 rev/min
 
 **Find.** Pressures, R_f, M, P under each assumption; the percentage difference.
 
@@ -664,18 +666,18 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 | `powuw` | Power lost, uniform wear | W | 848 | 0 | 0.5 W + 1 % |
 | `pct` | Uniform pressure gives more by | % | 2.08 | 2 | 0.03 point |
 
-**Hint 1.** Uniform pressure: p = W / area. Uniform wear: p × r = W / (2π (r_o − r_i)), in N/mm with the radii in mm; divide by a radius in mm to get MPa.
+**Hint 1.** Uniform pressure: p = W / area. Uniform wear: p × r = W / (2π (rₒ − rᵢ)), in N/mm with the radii in mm; divide by a radius in mm to get MPa.
 
 **Hint 2.** M = μ W R_f with R_f in metres, and P = M ω with ω in rad/s.
 
 **Feedback.**
-- `pup`: If 0.509 MPa: "Take away the area of the hole." If 0.199 MPa: "You doubled the radii. The area formula takes the radii as they are given." Otherwise: "p = W / (π (r_o² − r_i²))."
-- `pin`: If 0.637 MPa: "That is the outer edge. Under uniform wear the inner edge presses hardest." If 0.796 MPa: "That is uniform pressure." Otherwise: "p × r = W / (2π (r_o − r_i)); divide by the inner radius."
+- `pup`: If 0.509 MPa: "Take away the area of the hole." If 0.199 MPa: "You doubled the radii. The area formula takes the radii as they are given." Otherwise: "p = W / (π (rₒ² − rᵢ²))."
+- `pin`: If 0.637 MPa: "That is the outer edge. Under uniform wear the inner edge presses hardest." If 0.796 MPa: "That is uniform pressure." Otherwise: "p × r = W / (2π (rₒ − rᵢ)); divide by the inner radius."
 - `pout`: If 1.061 MPa: "That is the inner edge." If 0.796 MPa: "That is uniform pressure." Otherwise: "Divide p × r by the outer radius."
-- `rfup`: If 60.00 mm: "That is the mean radius, the uniform-wear value." Otherwise: "R_f = (2/3)(r_o³ − r_i³)/(r_o² − r_i²)."
-- `rfuw`: If 61.25 mm: "That is uniform pressure." Otherwise: "R_f = (r_o + r_i)/2."
+- `rfup`: If 60.00 mm: "That is the mean radius, the uniform-wear value." Otherwise: "R_f = (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²)."
+- `rfuw`: If 61.25 mm: "That is uniform pressure." Otherwise: "R_f = (rₒ + rᵢ)/2."
 - `mup`: If 27.00 N·m: "That is uniform wear." If 33.75 N·m: "That puts all the friction at the outer edge. Use the friction radius." Otherwise: "M = μ W R_f."
-- `muw`: If 27.56 N·m: "That is uniform pressure." If 33.75 N·m: "That puts all the friction at the outer edge." Otherwise: "M = μ W (r_o + r_i)/2."
+- `muw`: If 27.56 N·m: "That is uniform pressure." If 33.75 N·m: "That puts all the friction at the outer edge." Otherwise: "M = μ W (rₒ + rᵢ)/2."
 - `powup`: If 8269 W: "Change rev/min to rad/s first." If 848 W: "That is uniform wear." Otherwise: "P = M ω, ω = 2π n / 60."
 - `powuw`: If 8100 W: "Change rev/min to rad/s first." If 866 W: "That is uniform pressure." Otherwise: "P = M ω, ω = 2π n / 60."
 - `pct`: If 2.04 %: "Compare with the uniform-wear torque: divide the difference by the smaller torque." Otherwise: "100 × (uniform-pressure torque − uniform-wear torque) / uniform-wear torque. Keep two decimals."
@@ -690,13 +692,13 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 **After a right answer.** This ring is narrower, for its size, than the lesson's collar, so the two answers are closer. <!-- src: f03:L108 to L113, L346, L347, L401, L403; ch:L100 to L103 -->
 
-### Practice problem 3: A solid conical pivot
+### Practice 3: A solid conical pivot
 <!-- block: F03-P006; kind practice; method M4 -->
 **Problem.** A solid conical pivot of 40 mm outer radius and half-angle 45° carries 8 kN; μ = 0.10; 120 rev/min. Find the normal force, the friction torque and the power lost under each assumption.
 
 **Given.**
 - W = 8000 N
-- r_i = 0, r_o = 40 mm, β = 45°
+- rᵢ = 0, rₒ = 40 mm, β = 45°
 - μ = 0.10, n = 120 rev/min
 
 **Find.** N; M and P under each assumption.
@@ -717,9 +719,9 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 **Feedback.**
 - `N`: If 8000 N: "That is the load. The tilted faces press with more than the load." If 5657 N: "Divide by sin β, do not multiply." Otherwise: "N = W / sin β."
-- `mup`: If 21.33 N·m: "That is a flat pivot. Divide by sin 45°." If 15.08 N·m: "Divide by sin β, do not multiply." If 22.63 N·m: "That is uniform wear." Otherwise: "M = μ W R_f / sin β, with R_f = 2 r_o / 3."
+- `mup`: If 21.33 N·m: "That is a flat pivot. Divide by sin 45°." If 15.08 N·m: "Divide by sin β, do not multiply." If 22.63 N·m: "That is uniform wear." Otherwise: "M = μ W R_f / sin β, with R_f = 2 rₒ / 3."
 - `powup`: If 268 W: "That uses the flat pivot's torque." Otherwise: "P = M ω, ω = 2π n / 60."
-- `muw`: If 16.00 N·m: "That is a flat pivot. Divide by sin 45°." If 11.31 N·m: "Divide by sin β, do not multiply." If 30.17 N·m: "That is uniform pressure." Otherwise: "M = μ W R_f / sin β, with R_f = r_o / 2."
+- `muw`: If 16.00 N·m: "That is a flat pivot. Divide by sin 45°." If 11.31 N·m: "Divide by sin β, do not multiply." If 30.17 N·m: "That is uniform pressure." Otherwise: "M = μ W R_f / sin β, with R_f = rₒ / 2."
 - `powuw`: If 201 W: "That uses the flat pivot's torque." Otherwise: "P = M ω, ω = 2π n / 60."
 
 **Full solution.**
@@ -730,13 +732,13 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 
 **After a right answer.** A solid cone under uniform wear has the same pressure without limit at its tip as a solid flat face. <!-- src: f03:L115 to L121, L349, L350 -->
 
-### Practice problem 4: The collar of the screw jack
+### Practice 4: The collar of the screw jack
 <!-- block: F03-P007; kind practice; method M2, M5 -->
 **Problem.** Suppose the collar of the screw jack in Power screws and screw jack rubs on a ring from 15 mm to 25 mm radius under the 8000 N load, with μ = 0.12. Find its friction radius and friction torque under each assumption. That lesson gave the friction radius as 20 mm and named no assumption: which assumption gives 20 mm for this ring? How much more torque does uniform pressure give than uniform wear, as a percentage of the uniform-wear torque? Give this percentage to two decimals.
 
 **Given.**
 - W = 8000 N
-- r_i = 15 mm, r_o = 25 mm, μ = 0.12
+- rᵢ = 15 mm, rₒ = 25 mm, μ = 0.12
 
 **Find.** R_f and M under each assumption; the assumption that matches 20 mm; the percentage difference.
 
@@ -755,14 +757,14 @@ Options of `match`: Uniform wear / Uniform pressure.
 
 **Hint 1.** The friction radius under uniform wear is the mean radius.
 
-**Hint 2.** Under uniform pressure use (2/3)(r_o³ − r_i³)/(r_o² − r_i²). Put R_f in metres when you find the torque.
+**Hint 2.** Under uniform pressure use (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²). Put R_f in metres when you find the torque.
 
 **Feedback.**
-- `rfuw`: If 20.42 mm: "That is uniform pressure." Otherwise: "R_f = (r_o + r_i)/2."
+- `rfuw`: If 20.42 mm: "That is uniform pressure." Otherwise: "R_f = (rₒ + rᵢ)/2."
 - `muw`: If 19.60 N·m: "That is uniform pressure." Otherwise: "M = μ W R_f."
-- `rfup`: If 20.00 mm: "That is the mean radius, the uniform-wear value." Otherwise: "R_f = (2/3)(r_o³ − r_i³)/(r_o² − r_i²)."
+- `rfup`: If 20.00 mm: "That is the mean radius, the uniform-wear value." Otherwise: "R_f = (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²)."
 - `mup`: If 19.20 N·m: "That is uniform wear." Otherwise: "M = μ W R_f."
-- `match`: If Uniform pressure: "Uniform pressure gives 20.42 mm for this ring, not 20 mm."
+- `match`: If Uniform pressure: "Compare each of your two friction radii for this ring with the 20 mm of the screw jack lesson."
 - `pct`: If 2.04 %: "Divide the difference by the smaller torque, the uniform-wear one." Otherwise: "100 × (difference of the torques) / uniform-wear torque. Keep two decimals."
 
 **Full solution.**
@@ -776,14 +778,14 @@ Options of `match`: Uniform wear / Uniform pressure.
 ## 5. Assessment
 
 <!-- block: F03-assessment.rules -->
-Two questions for each of the three aims of this lesson, one at a time. Check your answer, ask for a hint, and try again as often as you like. A number is right when it is close enough to the value worked out before any rounding: a torque within 0.005 N·m plus 1 % of that value, a power within 0.5 W (0.0005 kW) plus 1 %, a pressure within 0.0005 MPa plus 0.5 %, a force within 0.5 N plus 0.5 %, and a percentage difference within 0.05 of a point plus 0.5 % of it. A choice is marked on its own, apart from the numbers. If your number is wrong but matches a common slip, you get a hint about that slip. <!-- every printed answer lies inside its window (SSOT 3.6) -->
+Two questions for each of the three aims of this lesson. Check your answer, ask for a hint, and try again as often as you like. A number is right when it is close enough to the value worked out before any rounding: a torque within 0.005 N·m plus 1 % of that value, a power within 0.5 W (0.0005 kW) plus 1 %, a pressure within 0.0005 MPa plus 0.5 %, a force within 0.5 N plus 0.5 %, and a percentage difference within 0.05 of a point plus 0.5 % of it. A choice is marked on its own, apart from the numbers. If your number is wrong but matches a common slip, you get a hint about that slip. <!-- every printed answer lies inside its window (SSOT 3.6) -->
 
 ### Question 1: Pressures on a new and a run-in collar
 <!-- block: F03-P101; kind item; lo LO1 -->
 **Question.** A collar carries 16 kN on a ring from 40 mm to 80 mm radius. Find the pressure if the faces are new (uniform pressure), and the pressures at the inner and outer edges once they have run in (uniform wear).
 
 **Given.**
-- W = 16 000 N, r_i = 40 mm, r_o = 80 mm
+- W = 16 000 N, rᵢ = 40 mm, rₒ = 80 mm
 
 **Answer fields.**
 
@@ -795,10 +797,10 @@ Two questions for each of the three aims of this lesson, one at a time. Check yo
 
 **Hint 1.** New faces: load divided by the area of the ring.
 
-**Hint 2.** Run in: p × r = W / (2π (r_o − r_i)). Then divide by each radius. With the radii in mm, p × r is in N/mm and p comes out in MPa.
+**Hint 2.** Run in: p × r = W / (2π (rₒ − rᵢ)). Then divide by each radius. With the radii in mm, p × r is in N/mm and p comes out in MPa.
 
 **Feedback.**
-- `pup`: If 0.265 MPa: "That uses twice the radii in the area. The sizes given are radii." Otherwise: "p = W / (π (r_o² − r_i²))."
+- `pup`: If 0.265 MPa: "That uses twice the radii in the area. The sizes given are radii." Otherwise: "p = W / (π (rₒ² − rᵢ²))."
 - `pin`: If 0.796 MPa: "Under uniform wear the pressure is highest at the inner edge, where the face rubs slowest." If 1.061 MPa: "Uniform wear does not mean uniform pressure: p × r is what stays the same." Otherwise: "Divide p × r by the inner radius."
 - `pout`: If 1.592 MPa: "That is the inner edge. The outer edge presses least." If 1.061 MPa: "Uniform wear does not mean uniform pressure: p × r is what stays the same." Otherwise: "Divide p × r by the outer radius."
 
@@ -809,7 +811,7 @@ Two questions for each of the three aims of this lesson, one at a time. Check yo
 **Question.** A solid flat pivot of 50 mm radius carries 10 kN and has run in (uniform wear). What is the pressure at the centre, at 10 mm radius and at the edge? How much of the load is carried inside 10 mm?
 
 **Given.**
-- W = 10 000 N, r_o = 50 mm, no hole
+- W = 10 000 N, rₒ = 50 mm, no hole
 
 **Answer fields.**
 
@@ -822,13 +824,13 @@ Two questions for each of the three aims of this lesson, one at a time. Check yo
 
 Options of `centre`: No limit / Zero / The same as at the edge.
 
-**Hint 1.** p × r = W / (2π r_o). With radii in mm, p × r is in N/mm and p comes out in MPa.
+**Hint 1.** p × r = W / (2π rₒ). With radii in mm, p × r is in N/mm and p comes out in MPa.
 
 **Hint 2.** Under uniform wear the load is spread evenly along the radius.
 
 **Feedback.**
-- `centre`: If Zero: "p = (p × r)/r. As r gets smaller, p gets larger, not smaller." If The same as at the edge: "That would be uniform pressure. Here p × r is what stays the same."
-- `p10`: If 1.273 MPa: "That is uniform pressure. A run-in face has uniform wear." If 6.366 MPa: "Keep the 2 in p × r = W / (2π r_o)." Otherwise: "p = W / (2π r_o r)."
+- `centre`: If Zero: "p = (p × r)/r. Put smaller and smaller values of r into it, and watch which way p goes." If The same as at the edge: "That would be uniform pressure. Here p × r is what stays the same."
+- `p10`: If 1.273 MPa: "That is uniform pressure. A run-in face has uniform wear." If 6.366 MPa: "Keep the 2 in p × r = W / (2π rₒ)." Otherwise: "p = W / (2π rₒ r)."
 - `pedge`: If 1.273 MPa: "That is uniform pressure." Otherwise: "Divide p × r by 50 mm."
 - `load`: If 400 N: "That is the share under uniform pressure, which goes with area. Under uniform wear each millimetre of radius carries the same load." If 10 000 N: "That is the whole load. Only the inner 10 mm of the 50 mm radius is asked." Otherwise: "10 mm is one fifth of the radius."
 
@@ -839,7 +841,7 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 **Question.** A collar of 35 mm inner and 65 mm outer radius carries 18 kN; μ = 0.06; 360 rev/min. It has run in. Find the friction torque and the power lost. Then suppose the shaft has three such collars, which share the same 18 kN equally. What is the total friction torque?
 
 **Given.**
-- W = 18 000 N, r_i = 35 mm, r_o = 65 mm, μ = 0.06, n = 360 rev/min
+- W = 18 000 N, rᵢ = 35 mm, rₒ = 65 mm, μ = 0.06, n = 360 rev/min
 - in the last part, 3 collars
 
 **Answer fields.**
@@ -850,12 +852,12 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 | `P` | Power lost | kW | 2.04 | 2 | 0.0005 kW + 1 % |
 | `Mn` | Total torque with three collars | N·m | 54.00 | 2 | 0.005 N·m + 1 % |
 
-**Hint 1.** Run in: the friction radius is (r_o + r_i)/2.
+**Hint 1.** Run in: the friction radius is (rₒ + rᵢ)/2.
 
 **Hint 2.** P = M ω, with ω = 2π × 360/60. For the last part, ask how much load each collar carries.
 
 **Feedback.**
-- `M`: If 55.62 N·m: "That is uniform pressure. A run-in collar is uniform wear." If 108.0 N·m: "The sizes given are radii. Do not double them." Otherwise: "M = μ W (r_o + r_i)/2."
+- `M`: If 55.62 N·m: "That is uniform pressure. A run-in collar is uniform wear." If 108.0 N·m: "The sizes given are radii. Do not double them." Otherwise: "M = μ W (rₒ + rᵢ)/2."
 - `P`: If 19.44 kW: "Change rev/min to rad/s first." If 2.10 kW: "That is uniform pressure." If 4.07 kW: "The sizes given are radii. Do not double them." Otherwise: "P = M ω, ω = 2π n / 60."
 - `Mn`: If 162.0 N·m: "The three collars share the 18 kN. They do not each carry all of it." If 18.00 N·m: "That is one collar. All three turn with the shaft, so add their torques." Otherwise: "Each collar carries one third of the load. Add the three torques."
 
@@ -866,7 +868,7 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 **Question.** A truncated conical pivot has a face from 30 mm to 60 mm radius at a half-angle of 75° to the axis. It carries 10 kN; μ = 0.07; 180 rev/min; the faces are new. Find the friction torque and the power lost.
 
 **Given.**
-- W = 10 000 N, r_i = 30 mm, r_o = 60 mm, β = 75°, μ = 0.07, n = 180 rev/min
+- W = 10 000 N, rᵢ = 30 mm, rₒ = 60 mm, β = 75°, μ = 0.07, n = 180 rev/min
 
 **Answer fields.**
 
@@ -890,7 +892,7 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 **Question.** Three bearings each carry 12 kN with μ = 0.05 and have an outer radius of 80 mm. Their inner radii are 12 mm, 32 mm and 44 mm. Without calculating, order them from the largest to the smallest difference between the uniform-pressure and the uniform-wear torques. Then, for each, find how much more torque uniform pressure gives than uniform wear, as a percentage of the uniform-wear torque.
 
 **Given.**
-- W = 12 000 N, μ = 0.05, r_o = 80 mm; r_i = 12, 32, 44 mm
+- W = 12 000 N, μ = 0.05, rₒ = 80 mm; rᵢ = 12, 32, 44 mm
 
 **Answer fields.**
 
@@ -905,10 +907,10 @@ Options of `order`: 12 mm, then 32 mm, then 44 mm / 44 mm, then 32 mm, then 12 m
 
 **Hint 1.** The two assumptions agree when every part of the face is at nearly the same radius.
 
-**Hint 2.** The torque ratio is 4 (1 + k + k²) / (3 (1 + k)²), with k = r_i / r_o.
+**Hint 2.** The torque ratio is 4 (1 + k + k²) / (3 (1 + k)²), with k = rᵢ / rₒ.
 
 **Feedback.**
-- `order`: If 44 mm, then 32 mm, then 12 mm: "A ring whose hole is large has all its face at nearly one radius, so the two answers nearly meet. A small hole gives the widest spread of radii." If 32 mm, then 12 mm, then 44 mm: "With the same outer radius, the smaller the hole, the larger the difference."
+- `order`: If 44 mm, then 32 mm, then 12 mm: "Look at how far apart the radii of each face are, from the hole to the outer edge, and ask what that does to the two answers." If 32 mm, then 12 mm, then 44 mm: "The three rings differ only in the size of the hole, so the difference follows the hole steadily from one ring to the next."
 - `d12`: If 15.4 %: "Divide the difference by the uniform-wear torque, the smaller one." Otherwise: "Use k = 12/80 in the ratio, then subtract 1 and multiply by 100."
 - `d32`: If 5.8 %: "Divide by the uniform-wear torque." Otherwise: "Use k = 32/80 in the ratio, then subtract 1 and multiply by 100."
 - `d44`: If 2.7 %: "Divide by the uniform-wear torque." Otherwise: "Use k = 44/80 in the ratio, then subtract 1 and multiply by 100."
@@ -920,7 +922,7 @@ Options of `order`: 12 mm, then 32 mm, then 44 mm / 44 mm, then 32 mm, then 12 m
 **Question.** A collar from 20 mm to 100 mm radius carries 5 kN with μ = 0.1. It has worn for a long time. Which assumption fits, what is the friction torque, and what would the other assumption give? Where is the pressure highest, and how large is it there?
 
 **Given.**
-- W = 5000 N, r_i = 20 mm, r_o = 100 mm, μ = 0.1
+- W = 5000 N, rᵢ = 20 mm, rₒ = 100 mm, μ = 0.1
 
 **Answer fields.**
 
@@ -936,14 +938,14 @@ Options of `which`: Uniform wear / Uniform pressure. Options of `where`: At the 
 
 **Hint 1.** After long wear every part of the face wears at the same rate, so the faces stay touching everywhere.
 
-**Hint 2.** Under uniform wear R_f = (r_o + r_i)/2 and p × r is the same everywhere. For the torque put R_f in metres; for the pressure keep the radii in mm.
+**Hint 2.** Under uniform wear R_f = (rₒ + rᵢ)/2 and p × r is the same everywhere. For the torque put R_f in metres; for the pressure keep the radii in mm.
 
 **Feedback.**
-- `which`: If Uniform pressure: "Uniform pressure fits new faces. A face that has worn for long fits uniform wear."
-- `M`: If 34.44 N·m: "That is uniform pressure, which fits new faces. A worn face has uniform wear." Otherwise: "M = μ W (r_o + r_i)/2."
-- `Mother`: If 30.00 N·m: "That is uniform wear. Give the uniform-pressure torque here." Otherwise: "Use R_f = (2/3)(r_o³ − r_i³)/(r_o² − r_i²)."
-- `where`: If At the outer edge: "Under uniform wear p × r is constant, so p is largest at the smallest radius." If The same everywhere: "That is uniform pressure."
-- `pmax`: If 0.099 MPa: "That is the outer edge, where the pressure is lowest." If 0.166 MPa: "That is the uniform-pressure value." Otherwise: "p × r = W / (2π (r_o − r_i)); divide by the inner radius."
+- `which`: If Uniform pressure: "Ask how long use changes the two faces, and which of the two assumptions describes faces in that state."
+- `M`: If 34.44 N·m: "That is uniform pressure, which fits new faces. A worn face has uniform wear." Otherwise: "M = μ W (rₒ + rᵢ)/2."
+- `Mother`: If 30.00 N·m: "That is uniform wear. Give the uniform-pressure torque here." Otherwise: "Use R_f = (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²)."
+- `where`: If At the outer edge: "Under uniform wear p × r is the same everywhere. Ask at which radius p must then be largest." If The same everywhere: "That is uniform pressure."
+- `pmax`: If 0.099 MPa: "That is the outer edge, where the pressure is lowest." If 0.166 MPa: "That is the uniform-pressure value." Otherwise: "p × r = W / (2π (rₒ − rᵢ)); divide by the inner radius."
 
 **Short solution.** Uniform wear: R_f = (100 + 20)/2 = 60 mm = 0.060 m, so M = 0.1 × 5000 × 0.060 = 30.00 N·m. The pressure is highest at the inner edge: p × r = 5000 / (2π × 80) = 9.947 N/mm, and 9.947 / 20 = 0.497 MPa. Uniform pressure would give 34.44 N·m, 14.8 % more than uniform wear. <!-- src: f03:L165 to L169, L366, L403 -->
 
@@ -963,10 +965,10 @@ Key ideas:
 <!-- block: F03-summary.formulas -->
 | Quantity | Formula | Condition |
 |---|---|---|
-| Pressure, uniform pressure | p = W / (π (r_o² − r_i²)) | new faces; the same everywhere |
-| Pressure, uniform wear | p × r = W / (2π (r_o − r_i)) | run-in faces; in N/mm with radii in mm; highest at the inner edge; no limit at the centre of a solid face |
-| Friction radius, uniform pressure | R_f = (2/3)(r_o³ − r_i³)/(r_o² − r_i²) | 2 r_o / 3 for a solid face |
-| Friction radius, uniform wear | R_f = (r_o + r_i)/2 | r_o / 2 for a solid face |
+| Pressure, uniform pressure | p = W / (π (rₒ² − rᵢ²)) | new faces; the same everywhere |
+| Pressure, uniform wear | p × r = W / (2π (rₒ − rᵢ)) | run-in faces; in N/mm with radii in mm; highest at the inner edge; no limit at the centre of a solid face |
+| Friction radius, uniform pressure | R_f = (2/3)(rₒ³ − rᵢ³)/(rₒ² − rᵢ²) | 2 rₒ / 3 for a solid face |
+| Friction radius, uniform wear | R_f = (rₒ + rᵢ)/2 | rₒ / 2 for a solid face |
 | Friction torque | M = μ W R_f | one pair of flat faces |
 | Cone of half-angle β | M = μ W R_f / sin β; normal force W / sin β | either assumption |
 | Power lost | P = M ω, ω = 2π n / 60 | the shaft turning |

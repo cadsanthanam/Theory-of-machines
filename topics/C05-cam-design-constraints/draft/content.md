@@ -23,6 +23,8 @@ A cam that must give the same lift in less time pushes harder sideways on the fo
 
 **Text alternative.** A cam and a graph whose second hump reaches above a dashed line marked 30°.
 
+**Predict first.** "If the cam will not work as it is, what would you change first?" Write your guess down. The experiment will show you.
+
 **What you need already.** In the last three topics you drew cams and found their pressure angle. Here you judge a cam, and change it until it works. <!-- links: C02, C03, C04 -->
 
 **What you will be able to do.**
@@ -47,7 +49,9 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 |---|---|---|
 | θ | Cam angle from the start of the rise | degrees |
 | Rb, Rr, Rp | Base circle, roller and prime circle radius; Rp = Rb + Rr | mm |
-| s, s′, s″ | Follower displacement and its first and second derivative with respect to cam angle | mm, mm/rad, mm/rad² |
+| s, s′, s″ | Follower displacement and its first and second derivative with respect to cam angle; a radian is a pure number, so working lines give s″ in mm | mm, mm/rad, mm/rad² |
+| d | Height of the roller’s centre at its lowest position | mm |
+| r | Distance of the roller’s centre from the cam centre | mm |
 | h | Lift | mm |
 | β | Angle of the stroke | degrees |
 | φ | Pressure angle | degrees |
@@ -218,7 +222,7 @@ The parts are perfect and always touch. Nothing here shows forces, springs, wear
 
 ### Bring the angle under the line
 
-**Instruction.** The return is over the 30° line. Choose one change and bring it under.
+**Instruction.** The return is over the 30° line. Choose one change and bring it under. (The screen names whichever stroke of the cam on the page is over.)
 
 **Steps.**
 1. Pick one: base circle, follower line, return angle or roller.
@@ -345,13 +349,13 @@ Cams turn anticlockwise; followers are in line unless a problem says otherwise; 
 - least base circle: answer: 29.39 mm
 - in whole millimetres: answer: 30 mm
   - slip: 29 mm. "29 mm leaves the rise just over 30°; round up."
-  - slip: 38.39 mm. "That is the prime circle; take off the roller."
+  - slip: 38.39 mm or 39 mm. "That is the prime circle; take off the roller."
 - tightest convex pitch radius: answer: 32.75 mm at answer: 73.1°
 - undercut: answer: no, the cam has 23.75 mm left
 
 **Hints.**
 1. "Check both strokes; the shorter one with the same lift is usually worse."
-2. "The lab's Find the least gives the base circle."
+2. "To find the base circle, use the Experiment: open More, change the cam to this one, then press Find the least."
 
 **Solution.** Rise 30.7° at 44.8° and return 26.4°: the rise is over. Least base 29.39 mm (prime 38.39 mm), so 30 mm; with 30 mm the return is 25.4°. Tightest convex pitch radius 32.75 mm at 73.1°, cam 23.75 mm: not undercut.
 
@@ -615,7 +619,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 ### The least base circle for the limit
 
-**Question.** A cam in line, roller 8 mm; lift 16 mm, simple harmonic rise over 90°, dwell 30°, simple harmonic return over 120°, dwell 120°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below 30°? Use the lab.
+**Question.** A cam in line, roller 8 mm; lift 16 mm, simple harmonic rise over 90°, dwell 30°, simple harmonic return over 120°, dwell 120°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below 30°? Use Find the least in the Experiment.
 
 **Fields.**
 - answer: 13 mm
@@ -623,7 +627,7 @@ One question at a time. You can retry as often as you like and ask for two hints
   - slip: 21 mm. "That is the prime circle."
 
 **Hints.**
-1. "Use Find the least."
+1. "In the Experiment, open More, change the cam to this one and press Find the least."
 2. "Round up."
 
 <!-- source: c05 L169 to L171 -->

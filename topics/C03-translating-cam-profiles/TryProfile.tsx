@@ -14,14 +14,14 @@ import type { LawKey } from '../C02-follower-motion-laws/model';
 import { LAWS } from '../C02-follower-motion-laws/model';
 import {
   ACTIVITIES, angleSentence, bottomDeg, displacementCurve, done, drawingText, dwellSentence, FLAT_BASES, jumpSentence, LINE_CHOICES, lineText, mm, pitchSentence, plain, pointAt, pressurePoints,
-  pressureRange, profileSentence, read, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, withTip, wrapDeg,
+  pressureRange, pressureText, profileSentence, read, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
 
 const NEXT: Record<ActivityKey, readonly [ActivityKey | null, string]> = { hold: ['profile', 'Next: from pitch curve to cam'], profile: ['angle', 'Next: the pressure angle'], angle: [null, 'Next: solved problems'] };
 const LAW_LABEL: Record<LawKey, string> = { 'uniform-velocity': 'Uniform velocity', 'simple-harmonic': 'Simple harmonic', 'uniform-acceleration': 'Uniform acceleration and retardation', cycloidal: 'Cycloidal', 'polynomial-345': '3-4-5 polynomial' };
-const FIELDS: readonly (readonly [keyof Texts, string])[] = [['base', 'Base circle radius (mm)'], ['roller', 'Roller radius (mm)'], ['offset', 'Follower’s line, to the right of the centre (mm)'], ['lift', 'Lift (mm)'], ['rise', 'Angle of the rise (degrees)'], ['top', 'Wait at the top (degrees)'], ['back', 'Angle of the return (degrees)']];
+const FIELDS: readonly (readonly [keyof Texts, string])[] = [['base', 'Base circle radius (mm)'], ['roller', 'Roller radius (mm)'], ['offset', 'Follower’s line, to the right of the centre (mm, a negative number is to the left)'], ['lift', 'Lift (mm)'], ['rise', 'Angle of the rise (degrees)'], ['top', 'Wait at the top (degrees)'], ['back', 'Angle of the return (degrees)']];
 const activityOf = (key: ActivityKey) => ACTIVITIES.find((a) => a.key === key)!;
 const lineLabel = (mm: number) => { const t = lineText(mm); return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -111,7 +111,7 @@ export function TryProfile() {
         <CamDrawing testId="c03-cam" box={box} label={drawingText(s, theta)} onPointer={pointer}>{(u) =>
           <CamStage s={s} thetaDeg={theta} u={u} show={show} pressure={key === 'angle' && !flat} {...(key === 'hold' && held ? { held: { stations: carried, visited, now: station } } : {})} />}
         </CamDrawing>
-        <Key offset={s.offsetMm !== 0} />
+        <Key offset={s.offsetMm !== 0} turnsBack={show.cam && turnsBack(s)} />
         <div className="vel-handle">
           <label htmlFor="c03-angle">Cam angle: <span data-testid="c03-angle-text">{angleText}</span></label>
           <input id="c03-angle" type="range" min={0} max={360} step={1} value={theta} aria-valuetext={angleText} onKeyDown={rangeKeys} disabled={held}
@@ -148,7 +148,7 @@ export function TryProfile() {
       {key === 'profile' && flat ? <Choice name="c03-flat-base" legend="Base circle for the flat face" options={FLAT_BASES.map((v) => [String(v), `${v} mm`] as const)} value={String(s.baseMm)} onPick={(v) => apply({ ...s, baseMm: Number(v) })} /> : null}
       {key === 'angle' && more ? <LinePlot testId="c03-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
         y={{ name: 'Pressure angle', unit: 'degrees', min: -range, max: range }} series={[{ name: 'Pressure angle', points: pressure }]}
-        lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary="The pressure angle against the cam angle." /> : null}
+        lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary={pressureText(s)} /> : null}
       {key === 'angle' && more ? <p className="vel-note">Above 0 the push leans left; below 0 it leans right.</p> : null}
       <p>The path of the trace point is the pitch curve. In line it is prime radius plus displacement from the centre; the pressure angle is given by tan φ = (s′ − e)/(d + s), where d is the start height.</p>
       {key === 'profile' && more ? <Construct key={`${s.baseMm}-${s.offsetMm}-${s.liftMm}-${s.riseDeg}-${s.returnDeg}`} s={s} /> : null}
@@ -165,7 +165,7 @@ export function TryProfile() {
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         {(['riseLaw', 'returnLaw'] as const).map((f) => <label key={f} className="c03-field">{f === 'riseLaw' ? 'Law of the rise' : 'Law of the return'}
           <select value={s[f]} onChange={(e) => commit(texts, { ...s, [f]: e.target.value as LawKey })} data-testid={`c03-${f}`}>{LAWS.map((l) => <option key={l} value={l}>{LAW_LABEL[l]}</option>)}</select></label>)}
-        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn).</p>
+        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn). For the position of the follower line, a number below 0 is to the left.</p>
         <Button type="submit">Use these values</Button>
         {bad ? <p className="gear-error" role="alert" data-testid="c03-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}
       </form>

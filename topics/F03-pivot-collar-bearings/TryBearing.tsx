@@ -1,7 +1,8 @@
 // F03 Experiment: one rubbing face and three activities (topic SSOT 3.3 and 4). Every radius, pressure, torque, ratio and sentence comes from
 // model.ts through view.ts; this file holds what the learner chose and lays it out. It solves nothing. Nothing is animated and nothing is
-// stored. The stage, its graph and the lines beside it never show the values of an assumption before the learner has chosen it in that
-// activity. More, which has to be opened, holds what the topic puts there.
+// stored. The unmarked guess stands before the stage and the controls. The drawing and the lines beside it show the values of an assumption
+// only after the learner has chosen it in that activity. The pressure graph, once it appears, draws both curves, the unchosen one faint,
+// and its closed table lists what it draws (SSOT 4). More, which has to be opened, holds what the topic puts there.
 import { useState } from 'react';
 import type { PointerEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -123,6 +124,10 @@ export function TryBearing() {
     <p className="vel-instruction" data-testid="f03-instruction">{a.instruction}</p>
     {link?.note ? <p className="vel-note" data-testid="f03-link-note">{link.note}</p> : null}
 
+    <fieldset className="gear-options f03-guess"><legend>My guess (not marked): {a.guess.question}</legend>
+      {a.guess.options.map((o) => <label key={o} className={guess[id] === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f03-guess" value={o} checked={guess[id] === o} onChange={() => setGuess({ ...guess, [id]: o })} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
+    </fieldset>
+
     <div className="f03-stage">
       <div className="f03-face">
         <Stage c={c} label={label} radii={radii} thinM={id === 'A002' ? radiusMm / 1000 : null} labels={acted} friction={acted} onRadius={id === 'A002' ? slideRing : undefined} />
@@ -151,10 +156,6 @@ export function TryBearing() {
           {id === 'A003' ? <Link className="gear-link vel-next" to="/lab/F03/solve" data-testid="f03-next">{NEXT[id]}</Link>
             : <Button className="vel-next" onClick={() => go(id === 'A001' ? 'A002' : 'A003')} data-testid="f03-next">{NEXT[id]}</Button>}
         </div>
-
-        <fieldset className="gear-options f03-guess"><legend>My guess (not marked): {a.guess.question}</legend>
-          {a.guess.options.map((o) => <label key={o} className={guess[id] === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f03-guess" value={o} checked={guess[id] === o} onChange={() => setGuess({ ...guess, [id]: o })} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
-        </fieldset>
       </div>
     </div>
 

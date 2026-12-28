@@ -1,6 +1,7 @@
 // D06 worked examples, practice and questions. The wording is the audited lesson manuscript (draft/content.md).
-// Every number a learner reads or is marked against is computed from model.ts (and D03's sizing and speed helpers) and compared with
-// draft/fixtures.json by tests/content.test.ts. A wrong answer quoted in feedback is the model or the same plain arithmetic on wrong inputs.
+// Every marked answer comes from model.ts (and D03's sizing and speed helpers) and is compared with draft/fixtures.json by
+// tests/content.test.ts, as is every printed number. Some lines of the working (unit changes, squares, products of the givens) and the
+// wrong answers quoted in feedback are plain arithmetic in this file.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { DEG, RPM, choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
@@ -94,25 +95,17 @@ const share = (id: string, label: string, expected: number) => field(id, label, 
 const wrong = (otherwise: string, ...slips: (readonly [number, string])[]): Advice => ({ otherwise, slips: slips.map(([v, says]) => ({ value: v, says })) });
 const solution = (steps: readonly string[]) => [{ name: 'Solution', steps }];
 
-export const TITLES: Readonly<Record<string, string>> = {
-  'D06-P001': 'The energy of one hole', 'D06-P002': 'A new hole and plate', 'D06-P003': 'The motor of a shearing machine', 'D06-P004': 'The motor for the new press',
-  'D06-P005': 'The flywheel of a press', 'D06-P006': 'Flywheel for the new press', 'D06-P007': 'A flywheel for an allowed drop', 'D06-P008': 'An allowed drop, new numbers',
-  'D06-P009': 'A riveting machine', 'D06-P010': 'A smaller riveter', 'D06-P011': 'Too light, and too weak', 'D06-P012': 'Will this press get through?',
-  'D06-P101': 'The energy of one hole', 'D06-P102': 'Motor power', 'D06-P103': 'Who supplies the energy?', 'D06-P104': 'Size the flywheel',
-  'D06-P105': 'A thicker plate', 'D06-P106': 'Speed after the operation', 'D06-P107': 'Will it get through?', 'D06-P108': 'Spot the error',
-};
-
 export const HINTS: Readonly<Record<string, readonly string[]>> = {
   'D06-P002': ['Change millimetres to metres.', 'The area cut is π d t.', 'The energy is half the force times the thickness.'],
   'D06-P004': ['Find the time of one cycle.', 'The motor gives the energy of one hole in each cycle.', 'Divide the energy by the time.'],
-  'D06-P006': ['The share is t / (2s).', 'The flywheel gives E (1 − f).', 'Use the flywheel formula with the speed in rad/s and C_s = 0.08.'],
+  'D06-P006': ['The share is t / (2s).', 'The flywheel gives E (1 − f).', 'Use the flywheel formula with the speed in rad/s and Cₛ = 0.08.'],
   'D06-P008': ['The motor’s energy during the cut is P × 0.4 s.', 'Change both speeds to rad/s.', 'Use I = 2 ΔE / (ω₁² − ω₂²).'],
-  'D06-P010': ['The motor gives P × t_op during the rivet.', 'The flywheel’s energy gives the new speed.', 'The time to refill is the flywheel’s energy divided by P.'],
+  'D06-P010': ['The motor gives P × tₒₚ during the rivet.', 'The flywheel’s energy gives the new speed.', 'The time to refill is the flywheel’s energy divided by P.'],
   'D06-P012': ['The energy held is ½ I ω², with ω in rad/s.', 'The net torque taking energy out is the punch torque less the motor torque.', 'Angle in radians = energy divided by net torque.'],
   'D06-P101': ['First find the largest force.', 'The area cut is π d t.', 'The force falls to zero as the punch goes through.'],
   'D06-P102': ['How many seconds are there for each hole?', 'The motor gives one hole’s energy in each cycle.', 'Divide energy by time.'],
   'D06-P103': ['The motor works all the time.', 'During the punch it gives its share of the energy.', 'The flywheel gives the rest.'],
-  'D06-P104': ['Turn the speed into rad/s.', '“6 % in total” means C_s = 0.06.', 'Use the flywheel formula with the flywheel’s share of the energy.'],
+  'D06-P104': ['Turn the speed into rad/s.', '“6 % in total” means Cₛ = 0.06.', 'Use the flywheel formula with the flywheel’s share of the energy.'],
   'D06-P105': ['What happens to the force?', 'What happens to the distance?', 'Multiply the two changes.'],
   'D06-P106': ['How much does the motor give during the operation?', 'The flywheel gives the rest.', 'Use the energy of the flywheel to find the new speed.', 'The motor puts that energy back at its power P.'],
   'D06-P107': ['Find ½ I ω².', 'Compare it with the energy the punch takes from the flywheel.', 'The net torque is the punch torque less the motor torque.', 'For part 2, find what the motor gives in one cycle.'],
@@ -124,8 +117,8 @@ const hintOf = (id: string) => HINTS[id]!.map((x, i) => `${i + 1}. ${x}`).join('
 const w = (revMinValue: number) => revMinValue * RPM;
 const squared = (x: number) => x * x;
 const p1 = force((CASES.P001.operation as PunchOperation)), run1 = run(press);
-const area1 = Math.PI * 0.02 * 0.012;
-const p2 = force(P002_PUNCH), area2 = Math.PI * 0.025 * 0.01;
+const area1 = p1.shearedAreaM2;
+const p2 = force(P002_PUNCH), area2 = p2.shearedAreaM2;
 const power3 = run(CASES.P003).motorPowerW, power4 = run(CASES.P004).motorPowerW;
 const speed5 = run1, mid5 = w(270);
 /** The flywheel sized for 10 % in total, run by the model for its speeds before and after the punch. */
@@ -139,13 +132,13 @@ const stall = run(CASES.P011a), weak = run(CASES.P011b);
 const short11 = -weak.netEnergyPerCycleJ, rate11 = 60 * value(weak.fastestSteadyRatePerS), stallNet = value(d06During(stall).netTorqueNm);
 const run12 = run(CASES.P012), inertia12 = CASES.P012.inertiaKgM2!;
 const held12 = value(run12.energyHeldJ), net12 = value(d06During(run12).netTorqueNm), stall12 = value(run12.stallAngleRad), smallest12 = value(run12.smallestInertiaKgM2);
-const p101 = force(CASES.P101.operation as PunchOperation), area101 = Math.PI * 0.016 * 0.008;
+const p101 = force(CASES.P101.operation as PunchOperation), area101 = p101.shearedAreaM2;
 const power102 = run(CASES.P102).motorPowerW;
 const run103 = run(CASES.P103), run104 = run(CASES.P104), mid104 = w(220);
 const inertia104 = inertia(run104.flywheelEnergyJ, mid104, 0.06);
 const factor105 = force(punchOf(20, 15, 300, 100)).energyPerOperationJ / force(punchOf(20, 10, 300, 100)).energyPerOperationJ;
 const run106 = run(CASES.P106), after106 = value(run106.speedAfterRadS), recharge106 = value(run106.rechargeTimeS);
-const run107 = run(CASES.P107a), short107 = -run(CASES.P107b).netEnergyPerCycleJ, w107 = w(230);
+const run107 = run(CASES.P107a), run107b = run(CASES.P107b), short107 = -run107b.netEnergyPerCycleJ, motor107b = d06During(run107b).motorEnergyPerCycleJ, w107 = w(230);
 const held107 = value(run107.energyHeldJ), stall107 = value(run107.stallAngleRad), smallest107 = value(run107.smallestInertiaKgM2), motor107 = value(run107.motorTorqueNm), punch107 = value(run107.pulseTorqueNm);
 const motor108 = run(CASES.P108).motorEnergyDuringOperationJ;
 
@@ -156,9 +149,9 @@ export const worked: readonly GearProblem[] = [
     fields: [field('force', 'Largest punch force', 'kN', p1.largestForceN / 1000, 0.05), joules('energy', 'Energy of one hole', p1.energyPerOperationJ)],
     methods: solution([
       `The sheared area is π d t = π × 0.020 × 0.012 = ${fig(area1, 7)} m².`,
-      `The largest force is F_max = τ × area = 3 × 10⁸ × ${fig(area1, 7)} N, that is ${sig(p1.largestForceN / 1000)} kN.`,
+      `The largest force is Fₘₐₓ = τ × area = 3 × 10⁸ × ${fig(area1, 7)} N, that is ${sig(p1.largestForceN / 1000)} kN.`,
       'The force falls to zero over 0.012 m, so the work is a triangle’s area.',
-      `The energy is E = ½ × ${sig(p1.largestForceN / 1000)} kN × 0.012 m = ${sig(p1.energyPerOperationJ)} J.`,
+      `The energy is E = ½ × ${sig(p1.largestForceN / 1000)} kN × 0.012 m = ${sig(p1.energyPerOperationJ / 1000)} kJ = ${sig(p1.energyPerOperationJ)} J.`,
       `Check. Adding force times small distance over the travel gives the same ${sig(p1.energyPerOperationJ)} J.`,
     ]), slip: '', explanation: '' },
   { id: 'D06-P003', kind: 'worked',
@@ -173,7 +166,7 @@ export const worked: readonly GearProblem[] = [
     ]), slip: '', explanation: '' },
   { id: 'D06-P005', kind: 'worked', figure: 'press-plots',
     prompt: `A press punches a 20 mm hole in a 12 mm plate, and each hole takes ${fig(run1.energyPerOperationJ, 1)} J. Its stroke is 100 mm and it makes 30 holes a minute. The motor is just big enough and gives a steady torque. The flywheel turns nine times for each hole, at a middle speed of 270 rev/min. Find the flywheel inertia so that the speed changes by no more than 10 % in total, and the speeds before and after the punch.`,
-    given: [`E = ${fig(run1.energyPerOperationJ, 1)} J, t = 12 mm, s = 100 mm`, '30 holes a minute, 9 flywheel turns a hole', `ω_mid = 270 rev/min = ${fig(mid5, 3)} rad/s`, 'C_s = 0.10'],
+    given: [`E = ${fig(run1.energyPerOperationJ, 1)} J, t = 12 mm, s = 100 mm`, '30 holes a minute, 9 flywheel turns a hole', `ω_mid = 270 rev/min = ${fig(mid5, 3)} rad/s`, 'Cₛ = 0.10'],
     fields: [share('share', 'Share of the cycle spent punching', speed5.dutyFraction), joules('flywheel', 'Energy the flywheel gives', speed5.flywheelEnergyJ),
       kgm2('inertia', 'Flywheel inertia', inertia(speed5.flywheelEnergyJ, mid5, 0.1)), revMin('before', 'Speed before the punch', fast5), revMin('after', 'Speed after the punch', slow5)],
     methods: solution([
@@ -183,7 +176,7 @@ export const worked: readonly GearProblem[] = [
       `The flywheel gives ΔE = ${fig(run1.energyPerOperationJ, 1)} − ${sig(run1.motorEnergyDuringOperationJ)} = ${sig(run1.flywheelEnergyJ)} J.`,
       `The square of the middle speed is ${fig(squared(mid5), 2)} rad²/s².`,
       `The inertia is I = ${sig(run1.flywheelEnergyJ)} / (${fig(squared(mid5), 2)} × 0.10) = ${sig(inertia(run1.flywheelEnergyJ, mid5, 0.1))} kg·m².`,
-      'The two speeds lie half the change above and below the middle speed: ω₁ = ω_mid (1 + C_s / 2) and ω₂ = ω_mid (1 − C_s / 2).',
+      'The two speeds lie half the change above and below the middle speed: ω₁ = ω_mid (1 + Cₛ / 2) and ω₂ = ω_mid (1 − Cₛ / 2).',
       `So ω₁ = ${fig(mid5, 3)} × 1.05 = ${fig(fast5, 2)} rad/s and ω₂ = ${fig(mid5, 3)} × 0.95 = ${fig(slow5, 2)} rad/s, that is ${fig(rpm(fast5), 1)} and ${fig(rpm(slow5), 1)} rev/min.`,
       'Check. The two speeds average to 270 rev/min, and they differ by 27 rev/min, which is 10 % of 270.',
     ]), slip: '', explanation: '' },
@@ -197,11 +190,11 @@ export const worked: readonly GearProblem[] = [
       `The speeds are ${fig(from7, 3)} and ${fig(to7, 3)} rad/s.`,
       `Their squares are ${fig(squared(from7), 2)} and ${fig(squared(to7), 2)} rad²/s².`,
       `From ½ I (ω₁² − ω₂²) = ΔE, I = 2 × ${fig(run7.flywheelEnergyJ, 0)} / ${fig(squared(from7) - squared(to7), 2)} = ${sig(inertia7)} kg·m².`,
-      `Check. The middle speed is 228 rev/min and the change is 24 rev/min, so C_s = 24 / 228, which is ${fig((100 * 24) / 228, 2)} %. The flywheel formula with that C_s gives the same inertia.`,
+      `Check. The middle speed is 228 rev/min and the change is 24 rev/min, so Cₛ = 24 / 228, which is ${fig((100 * 24) / 228, 2)} %. The flywheel formula with that Cₛ gives the same inertia.`,
     ]), slip: '', explanation: '' },
   { id: 'D06-P009', kind: 'worked',
     prompt: 'A riveting machine has a 2.2 kW motor. Each rivet takes 8 kJ in 0.8 s. Its flywheel of 30 kg·m² runs at 320 rev/min before a rivet. Find the speed after the rivet, the time to refill the flywheel and the most rivets an hour.',
-    given: ['P = 2200 W, E = 8000 J, t_op = 0.8 s', 'I = 30 kg·m², ω₁ = 320 rev/min'],
+    given: ['P = 2200 W, E = 8000 J, tₒₚ = 0.8 s', 'I = 30 kg·m², ω₁ = 320 rev/min'],
     fields: [revMin('after', 'Speed after the rivet', after9), seconds('recharge', 'Time to refill the flywheel', value(run9.rechargeTimeS)), field('rate', 'Most rivets an hour', '', rate9, 0.5)],
     methods: solution([
       `During the rivet the motor gives 2200 × 0.8 = ${fig(run9.motorEnergyDuringOperationJ, 0)} J.`,
@@ -241,15 +234,15 @@ export const practice: readonly GearProblem[] = [
     fields: [field('force', 'Largest punch force', 'kN', p2.largestForceN / 1000, 0.05), joules('energy', 'Energy of one hole', p2.energyPerOperationJ)],
     hint: hintOf('D06-P002'), slip: '',
     advice: {
-      force: wrong('Use F_max = τ π d t, with d and t in metres.',
+      force: wrong('Use Fₘₐₓ = τ π d t, with d and t in metres.',
         [force(punchOf(12.5, 10, 350, 80)).largestForceN / 1000, 'You used the radius. The edge of the hole is π times the diameter.'],
         [(350e6 * Math.PI * 0.025 * 0.025) / 4 / 1000, 'That is the flat face of the hole. The metal is cut round the edge, π d t.']),
-      energy: wrong('Use E = ½ F_max t.', [p2.largestForceN * 0.01, 'The half is missing. The force falls to zero as the punch goes through.']),
+      energy: wrong('Use E = ½ Fₘₐₓ t.', [p2.largestForceN * 0.01, 'The half is missing. The force falls to zero as the punch goes through.']),
     },
     methods: solution([
       `The sheared area is π × 0.025 × 0.010 = ${fig(area2, 7)} m².`,
       `The largest force is 3.5 × 10⁸ × ${fig(area2, 7)} N, that is ${fig(p2.largestForceN / 1000, 2)} kN.`,
-      `The energy is ½ × ${fig(p2.largestForceN / 1000, 2)} kN × 0.010 m = ${sig(p2.energyPerOperationJ)} J.`,
+      `The energy is ½ × ${fig(p2.largestForceN / 1000, 2)} kN × 0.010 m = ${sig(p2.energyPerOperationJ / 1000)} kJ = ${sig(p2.energyPerOperationJ)} J.`,
     ]), explanation: 'This hole is wider but the plate is thinner than in the worked example, and the energy is about the same.' },
   { id: 'D06-P004', kind: 'practice',
     prompt: `A press needs ${fig(E6, 1)} J for each hole and punches 20 holes a minute. Find the motor power.`,
@@ -275,7 +268,7 @@ export const practice: readonly GearProblem[] = [
       share: wrong('Use f = t / (2s).', [2 * P006_RUN.dutyFraction, 'The ram goes down and back up, so the travel is 2s.']),
       motor: wrong('A motor just big enough, with a steady torque, gives f E during the punch.', [2 * P006_RUN.motorEnergyDuringOperationJ, 'The share was t / s. It is t / (2s).']),
       flywheel: wrong('Take the motor’s part from the energy of the hole.', [run({ ...P006_PARAMS, operation: punchOf(25, 10, 350, 40) }).flywheelEnergyJ, 'The share was t / s. It is t / (2s).']),
-      inertia: wrong('Use I = ΔE / (ω² C_s), with ω in rad/s and C_s = 0.08.',
+      inertia: wrong('Use I = ΔE / (ω² Cₛ), with ω in rad/s and Cₛ = 0.08.',
         [inertia(E6, w(300), 0.08), 'You gave the flywheel the whole energy of the hole. The motor gives part of it.'],
         [inertia(P006_RUN.flywheelEnergyJ, w(300), 0.04), 'That uses 4 % as the whole change. The change is 8 % in total.'],
         [inertia(P006_RUN.flywheelEnergyJ, 300, 0.08), 'The speed went in as rev/min. Turn it into rad/s.']),
@@ -312,7 +305,7 @@ export const practice: readonly GearProblem[] = [
     ]), explanation: 'A smaller allowed drop, with the same energy, would need a heavier flywheel.' },
   { id: 'D06-P010', kind: 'practice',
     prompt: 'A riveting machine has a 1.5 kW motor. Each rivet takes 5 kJ in 0.5 s. Its flywheel of 20 kg·m² runs at 300 rev/min before a rivet. Find the energy from the flywheel, the speed after, the time to refill and the most rivets an hour.',
-    given: ['P = 1500 W, E = 5000 J, t_op = 0.5 s', 'I = 20 kg·m², ω₁ = 300 rev/min'],
+    given: ['P = 1500 W, E = 5000 J, tₒₚ = 0.5 s', 'I = 20 kg·m², ω₁ = 300 rev/min'],
     fields: [joules('flywheel', 'Energy the flywheel gives', run10.flywheelEnergyJ), revMin('after', 'Speed after the rivet', after10),
       seconds('recharge', 'Time to refill the flywheel', recharge10), field('rate', 'Most rivets an hour', '', rate10, 0.5)],
     hint: hintOf('D06-P010'), slip: '',
@@ -364,7 +357,7 @@ export const items: readonly GearProblem[] = [
     methods: solution([
       `The sheared area is π × 0.016 × 0.008 = ${fig(area101, 7)} m².`,
       `The largest force is 4 × 10⁸ × ${fig(area101, 8)} N, that is ${fig(p101.largestForceN / 1000, 2)} kN.`,
-      `The energy is ½ × ${fig(p101.largestForceN / 1000, 2)} kN × 0.008 m = ${sig(p101.energyPerOperationJ)} J.`,
+      `The energy is ½ × ${fig(p101.largestForceN / 1000, 2)} kN × 0.008 m = ${sig(p101.energyPerOperationJ / 1000)} kJ = ${sig(p101.energyPerOperationJ)} J.`,
     ]), explanation: 'A thin plate and a small hole need little energy.' },
   { id: 'D06-P102', kind: 'item', lo: 'LO2',
     prompt: 'Each hole takes 1.2 kJ. The press makes 45 holes a minute. Find the motor power.',
@@ -395,7 +388,7 @@ export const items: readonly GearProblem[] = [
     fields: [kgm2('inertia', 'Flywheel inertia', inertia104)],
     hint: hintOf('D06-P104'), slip: '',
     advice: {
-      inertia: wrong('Use I = ΔE / (ω² C_s).',
+      inertia: wrong('Use I = ΔE / (ω² Cₛ).',
         [inertia(2350, mid104, 0.06), 'The motor gives some of the energy during the punch. Use the flywheel’s share.'],
         [inertia(run104.flywheelEnergyJ, mid104, 0.03), 'That uses 3 % as the whole change. The change is 6 % in total.']),
     },
@@ -420,7 +413,7 @@ export const items: readonly GearProblem[] = [
     ]), explanation: 'A small step in thickness is a big step in energy.' },
   { id: 'D06-P106', kind: 'item', lo: 'LO4',
     prompt: 'A machine has a 1.8 kW motor. Each operation takes 6 kJ in 0.6 s. The flywheel of 25 kg·m² runs at 280 rev/min before it. Find the speed after the operation and the time to refill the flywheel.',
-    given: ['P = 1800 W, E = 6000 J, t_op = 0.6 s', 'I = 25 kg·m², ω₁ = 280 rev/min'],
+    given: ['P = 1800 W, E = 6000 J, tₒₚ = 0.6 s', 'I = 25 kg·m², ω₁ = 280 rev/min'],
     fields: [revMin('after', 'Speed after the operation', after106), seconds('recharge', 'Time to refill the flywheel', recharge106)],
     hint: hintOf('D06-P106'), slip: '',
     advice: {
@@ -455,8 +448,8 @@ export const items: readonly GearProblem[] = [
       `The punch takes ${fig(run107.flywheelEnergyJ, 1)} J from it, which is more, so it stops.`,
       `The net braking torque is ${fig(punch107, 0)} − ${fig(motor107, 0)} = ${fig(punch107 - motor107, 0)} N·m. It stops after ${fig(held107, 1)} / ${fig(punch107 - motor107, 0)} = ${fig(stall107, 3)} rad, that is ${sig(stall107 / DEG)}° of the ${fig(value(run107.operationAngleRad) / DEG, 1)}°.`,
       `From ½ I ω₁² > ΔE, the inertia must be more than 2 × ${fig(run107.flywheelEnergyJ, 1)} / ${fig(squared(w107), 2)} = ${sig(smallest107)} kg·m².`,
-      `In part 2 the motor gives 400 × 3 = ${fig(400 * 3, 0)} J a cycle, so it is short by 1400 − ${fig(400 * 3, 0)} = ${fig(short107, 0)} J.`,
-    ]), explanation: `The first press stops about ${fig(10 * Math.round((10 * stall107) / value(run107.operationAngleRad)), 0)} % of the way through the punch, so it needs a much heavier flywheel. The second needs a bigger motor, because no flywheel makes up its shortfall.` },
+      `In part 2 the motor gives 400 × 3 = ${fig(motor107b, 0)} J a cycle, so it is short by 1400 − ${fig(motor107b, 0)} = ${fig(short107, 0)} J.`,
+    ]), explanation: `The first press stops about ${fig(10 * Math.round(10 * value(d06During(run107).stallShare)), 0)} % of the way through the punch, so it needs a much heavier flywheel. The second needs a bigger motor, because no flywheel makes up its shortfall.` },
   { id: 'D06-P108', kind: 'item', lo: 'LO3',
     prompt: 'A press punches every 2.5 s with a motor just big enough, giving a steady torque. The punching takes 0.25 s. A hole takes 2 kJ. The flywheel turns 9 times a cycle. A solution says: “The punch covers 36° of the crank, and the cycle is 3240° of the flywheel, so the motor gives 2000 × 36/3240 = 22.2 J during the punch.” Find the error and the right value.',
     given: ['t_c = 2.5 s, punching 0.25 s', 'E = 2000 J', '9 flywheel turns a cycle'],

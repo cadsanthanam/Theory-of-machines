@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { Arrow, HeadOn, Label, PLANE, SHIP_H, SHIP_W, STAND_H, STAND_W, ShipDrawing, StandDrawing, Triad } from './Rig';
 import type { ShipDrawingProps, StandDrawingProps, ViewName } from './Rig';
-import { arrowIn, shipRun, shipSentence, sig3, wheelRunOf } from './view';
+import { numbers, CASES } from './content';
+import { arrowIn, senseWords, shipRun, shipSentence, sig3, turnSign, wheelRunOf } from './view';
 import type { Manoeuvre } from './view';
 
 /** A drawing measured on its own, so that its labels keep their size. */
@@ -28,13 +29,15 @@ function StandPicture({ label, ...p }: Omit<StandDrawingProps, 'u'> & { label: s
 /** The ship in both views with its turbine and bearings and the turn to port: the question, without its answer. */
 function turningShip(span?: string) {
   const label = 'A ship with its turbine along its length between two bearings, turning to port';
-  const views = (['above', 'starboard'] as const).map((view) => <ShipPicture key={view} view={view} label={label} manoeuvre="port" momentum={false} couple={false} turn="turn to port" {...(span ? { span } : {})} />);
-  return <Fig caption="Seen from above and from starboard, bow to the right. The turbine lies along the ship between two bearings; x is forward, y to port and z up."><Pair>{views}</Pair></Fig>;
+  const views = (['above', 'starboard'] as const).map((view) => <ShipPicture key={view} view={view} label={label} manoeuvre="port" momentum={false} couple={false} turn="turn to port" curved {...(span ? { span } : {})} />);
+  return <Fig caption="Seen from above and from starboard, bow to the right. The curved arrow in the view from above shows the turn to port. The turbine lies along the ship between two bearings; x is forward, y to port and z up."><Pair>{views}</Pair></Fig>;
 }
 
 // ── An aircraft, drawn in the same two views ────────────────────────────────────────────────────────────────────────
 function AircraftDrawing({ u, view, momentum, turn }: { u: number; view: ViewName; momentum?: boolean; turn?: boolean }) {
   const G = { x: 180, y: 125 };
+  // The way of the right turn is the model's: +1 is about +z, −1 about −z.
+  const about = Math.sign(numbers.w2.precession.vector[2]);
   return <g data-aircraft={view}>
     <g fill="none" stroke="var(--ground)" strokeWidth={2.5}>
       {view === 'above'
@@ -44,8 +47,8 @@ function AircraftDrawing({ u, view, momentum, turn }: { u: number; view: ViewNam
     <Label x={314} y={view === 'above' ? 172 : 176} u={u}>nose</Label>
     {momentum ? <><Arrow from={G} to={{ x: 284, y: G.y }} colour="var(--moving)" name="H" /><Label x={272} y={G.y - 11} u={u} name="H">H</Label></> : null}
     {turn ? (view === 'above'
-      ? <><HeadOn at={{ x: 90, y: 66 }} toward={false} colour="var(--coupler)" name="turn" /><Label x={90} y={46} u={u} name="turn">right turn</Label></>
-      : <><Arrow from={G} to={{ x: G.x, y: 200 }} colour="var(--coupler)" name="turn" dash="9 5" /><Label x={G.x + 9} y={205} u={u} anchor="start" name="turn">right turn</Label></>) : null}
+      ? <><HeadOn at={{ x: 90, y: 66 }} toward={about > 0} colour="var(--coupler)" name="turn" /><Label x={90} y={46} u={u} name="turn">right turn</Label></>
+      : <><Arrow from={G} to={{ x: G.x, y: G.y - about * 75 }} colour="var(--coupler)" name="turn" dash="9 5" /><Label x={G.x + 9} y={G.y - about * 80} u={u} anchor="start" name="turn">right turn</Label></>) : null}
     <Triad x={24} y={222} u={u} view={view} />
   </g>;
 }
@@ -74,19 +77,25 @@ const arrowFigure = <Fig caption="Curl the fingers of your right hand the way th
   </g>}</Scaled>
 </Fig>;
 
-const turnFigure = <Fig caption="Seen from above. As the ship turns to port, H swings a little toward port. Its tip moves toward port, and that is the direction of the couple M on the rotor.">
-  <Scaled w={360} h={220} label="Seen from above, the arrow H points forward, then swings a little toward port. The change of H at its tip points to port, the direction of the couple on the rotor.">{(u) => <g>
+/** H now and a little later, seen from above; which side H swings to, and the way of M, are the model's for a turn to port. */
+function TurnPicture({ u }: { u: number }) {
+  const run = shipRun('port'), [, side] = arrowIn(PLANE.above, run.activeCouple.vector)!;
+  const y = (rise: number) => 160 - side * rise;
+  return <g>
     <Arrow from={{ x: 60, y: 160 }} to={{ x: 260, y: 160 }} colour="var(--moving)" name="H" />
     <Label x={250} y={184} u={u}>H now</Label>
-    <Arrow from={{ x: 60, y: 160 }} to={{ x: 254, y: 111 }} colour="var(--moving)" name="H-later" dash="9 5" />
-    <Label x={250} y={96} u={u}>H later</Label>
-    <Arrow from={{ x: 260, y: 160 }} to={{ x: 254, y: 111 }} colour="var(--output)" name="change" />
-    <Label x={268} y={142} u={u} anchor="start">change</Label>
-    <Arrow from={{ x: 60, y: 160 }} to={{ x: 60, y: 88 }} colour="var(--output)" name="couple" dash="3 4" />
-    <Label x={60} y={76} u={u}>M</Label>
-    <HeadOn at={{ x: 136, y: 36 }} toward colour="var(--coupler)" name="turn" />
+    <Arrow from={{ x: 60, y: 160 }} to={{ x: 254, y: y(49) }} colour="var(--moving)" name="H-later" dash="9 5" />
+    <Label x={250} y={y(64)} u={u}>H later</Label>
+    <Arrow from={{ x: 260, y: 160 }} to={{ x: 254, y: y(49) }} colour="var(--output)" name="change" />
+    <Label x={268} y={y(18)} u={u} anchor="start">change</Label>
+    <Arrow from={{ x: 60, y: 160 }} to={{ x: 60, y: y(72) }} colour="var(--output)" name="couple" dash="3 4" />
+    <Label x={60} y={y(84)} u={u}>M</Label>
+    <HeadOn at={{ x: 136, y: 36 }} toward={run.precession.vector[2] > 0} colour="var(--coupler)" name="turn" />
     <Label x={154} y={41} u={u} anchor="start">Ω, turn to port</Label>
-  </g>}</Scaled>
+  </g>;
+}
+const turnFigure = <Fig caption="Seen from above. As the ship turns to port, H swings a little toward port. Its tip moves toward port, and that is the direction of the couple M on the rotor.">
+  <Scaled w={360} h={220} label="Seen from above, the arrow H points forward, then swings a little toward port. The change of H at its tip points to port, the direction of the couple on the rotor.">{(u) => <TurnPicture u={u} />}</Scaled>
 </Fig>;
 
 /** One body alone, with the couple on it as the model directs it. */
@@ -106,10 +115,10 @@ const bodiesFigure = <Fig caption="Two separate pictures, one body in each, seen
 </Fig>;
 
 const preset = wheelRunOf(3000);
-const wheelFigure = <Fig caption={`The wheel on its stand, from above and from the side. The couple of its weight is m g d = ${sig3(preset.weightCoupleNm)} N·m; at 3000 rev/min the axle swings round the stand at ${sig3(preset.precessionRevPerMin)} rev/min, anticlockwise seen from above.`}>
+const wheelFigure = <Fig caption={`The wheel on its stand, from above and from the side. The couple of its weight is m g d = ${sig3(preset.weightCoupleNm)} N·m; at 3000 rev/min the axle swings round the stand at ${sig3(preset.precessionRevPerMin)} rev/min, ${senseWords(preset.precessionSense)} seen from above.`}>
   <Pair>
-    <StandPicture label="The wheel on its stand seen from above, with H along the axle, the couple of the weight across it and the turning Ω." view="above" psi={0.6} momentum couple turn={1} />
-    <StandPicture label="The wheel on its stand seen from the side: the level axle, the weight at the wheel’s centre, its couple about the pivot and the turning Ω." view="side" momentum couple turn={1} spin length="d = 100 mm" />
+    <StandPicture label="The wheel on its stand seen from above, with H along the axle, the couple of the weight across it and the turning Ω." view="above" psi={0.6} momentum couple turn={turnSign(preset.precessionSense)} />
+    <StandPicture label="The wheel on its stand seen from the side: the level axle, the weight at the wheel’s centre, its couple about the pivot and the turning Ω." view="side" momentum couple turn={turnSign(preset.precessionSense)} spin length="d = 100 mm" />
   </Pair>
 </Fig>;
 
@@ -133,13 +142,13 @@ function BearingForces({ manoeuvre, view }: { manoeuvre: 'port' | 'bow-rising'; 
     <line x1={90} x2={270} y1={125} y2={125} stroke="var(--moving)" strokeWidth={4} />
     <rect x={150} y={104} width={60} height={42} rx={5} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} />
     {[90, 270].map((x) => <rect key={x} x={x - 6} y={107} width={12} height={36} rx={2} fill="var(--stage)" stroke="var(--text)" strokeWidth={2} />)}
-    {([[side ? 246 : 270, front, 'front'], [side ? 114 : 90, -front, 'back']] as const).map(([x, dir, end]) => <g key={end}>
+    {([[270, front, 'front'], [90, -front, 'back']] as const).map(([x, dir, end]) => <g key={end}>
       <Arrow from={{ x, y: 125 - dir * 22 }} to={{ x, y: 125 - dir * 78 }} colour="var(--output)" name={'pair-' + end} />
       <Label x={x} y={dir > 0 ? 34 : 222} u={u}>M / s</Label>
       <Label x={end === 'front' ? 296 : 64} y={dir > 0 ? 98 : 172} u={u}>{end}</Label>
     </g>)}
-    {side ? [45, 315].map((x) => <g key={x}><Arrow from={{ x, y: 196 }} to={{ x, y: 148 }} colour="var(--marker)" name="weight" dash="6 4" /><Label x={x} y={222} u={u}>m g / 2</Label></g>) : null}
-    {side ? null : <g stroke="var(--muted)" strokeWidth={1.2}><path d="M90 232V244M270 232V244M90 238H270" fill="none" /><Label x={180} y={230} u={u}>s</Label></g>}
+    {side ? [40, 320].map((x) => <g key={x}><Arrow from={{ x, y: 196 }} to={{ x, y: 148 }} colour="var(--marker)" name="weight" dash="6 4" /><Label x={x} y={222} u={u}>m g / 2</Label></g>) : null}
+    <g stroke="var(--muted)" strokeWidth={1.2}><path d="M90 232V244M270 232V244M90 238H270" fill="none" /><Label x={180} y={230} u={u}>s</Label></g>
   </g>}</Scaled>;
 }
 const bearingsFigure = <Fig caption="Forces on the rotor from its two bearings, a distance s apart. Turning to port, seen from starboard (left); bow rising, seen from above (right), where the forces are sideways.">
@@ -151,7 +160,7 @@ const stringFigure = <Fig caption="The wheel’s level axle, held by a string 0.
   <StandPicture label="A bicycle wheel on a level axle, held by a string tied to the axle beside it, seen from the side." view="side" hung spin length="0.18 m" />
 </Fig>;
 const gyroFigure = <Fig caption="A toy gyroscope with one end of its level axle on a pivot, its rotor’s centre 40 mm from the pivot. It goes round the pivot clockwise seen from above.">
-  <StandPicture label="A toy gyroscope seen from the side, its axle level on a pivot, going round the pivot at half a turn a second." view="side" turn={-1} turnText="0.5 rev/s" length="40 mm" />
+  <StandPicture label="A toy gyroscope seen from the side, its axle level on a pivot, going round the pivot at half a turn a second." view="side" turn={turnSign(CASES.P3.precessionSense)} turnText="0.5 rev/s" length="40 mm" />
 </Fig>;
 const pitchFigure = <Fig caption="Seen from starboard at the moment the bow is rising fastest. The turbine’s spin arrow H points forward; the bearings are 1.5 m apart.">
   <ShipPicture label="The ship with its bow rising, its turbine between two bearings" view="starboard" manoeuvre="bow-rising" turn={null} couple={false} rising span="1.5 m" />

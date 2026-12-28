@@ -4,8 +4,9 @@
 import type { ReactNode } from 'react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotLine, PlotPoint } from '../../src/shared/charts/LinePlot';
+import type { PlotTableProps } from '../../src/shared/charts/PlotTable';
 import { decimalsOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
-import { fig, roundRange, sig } from './view';
+import { fig, holesWords, roundRange, sig } from './view';
 import type { AnglePlot, Point, Range, SlowdownPlot, SpeedPlot } from './view';
 
 const points = (list: readonly Point[]): PlotPoint[] => list.map((p) => [p.deg, p.value]);
@@ -22,16 +23,23 @@ export interface TorqueChartProps {
   readonly height?: number;
   readonly summary?: string;
   readonly testId?: string;
+  readonly table?: PlotTableProps;
+}
+/** What the motor's curve does: it follows the punch, holds one torque, or holds it until the flywheel is full. */
+function motorWords({ motor, punch }: AnglePlot): string {
+  if (motor.length === punch.length && motor.every((m, i) => m.deg === punch[i]!.deg && m.value === punch[i]!.value)) return 'the motor has power to spare and gives the same torque as the punch asks, while it asks it';
+  const most = peakOf(motor);
+  return motor.every((m) => m.value === most) ? `the motor gives ${sig(most)} N·m` : `the motor gives ${sig(most)} N·m until the flywheel is full again, then nothing`;
 }
 export const torqueWords = (plot: AnglePlot) =>
-  `The torques on the flywheel shaft against its angle, over ${turnsOf(plot)} turns. The punch asks a flat pulse of ${sig(peakOf(plot.punch))} N·m over the first ${sig(plot.punchDeg[1])}° of ${sig(plot.spanDeg)}°; the motor gives ${sig(plot.motor[0]!.value)} N·m.`;
+  `The torques on the flywheel shaft against its angle, over ${turnsOf(plot)} turns. The punch asks a flat pulse of ${sig(peakOf(plot.punch))} N·m over the first ${sig(plot.punchDeg[1])}° of ${sig(plot.spanDeg)}°; ${motorWords(plot)}.`;
 /** The punch torque as its own corners give it, so that the pulse keeps its upright edges, and the motor torque dashed under it. */
-export function TorqueChart({ plot, cursor, y = plot.torqueRange, height = 190, summary, testId }: TorqueChartProps) {
+export function TorqueChart({ plot, cursor, y = plot.torqueRange, height = 190, summary, testId, table }: TorqueChartProps) {
   const punch = points(plot.punch);
   return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary ?? torqueWords(plot)} x={angleAxis(plot)} y={{ name: 'Torque', unit: 'N·m', ...y }}
     series={[{ name: 'Punch torque', points: punch }, { name: 'Motor torque', points: points(plot.motor) }]}
     areas={[{ points: punch, level: 0, above: 'the punch' }]} lines={[{ axis: 'x', at: plot.punchDeg[1], label: 'punch ends' }]}
-    {...(cursor ? { cursor: { x: cursor.deg, ys: [cursor.value] } } : {})} />;
+    {...(cursor ? { cursor: { x: cursor.deg, ys: [cursor.value] } } : {})} {...(table ? { table } : {})} />;
 }
 
 export interface EnergyChartProps {
@@ -44,8 +52,9 @@ export interface EnergyChartProps {
   readonly testId?: string;
 }
 const lowestOf = (plot: AnglePlot) => Math.min(...plot.energy.map((p) => p.value));
-export const energyWords = (plot: AnglePlot) =>
-  `The energy stored in the flywheel against its angle, from zero at the start of the punch. It falls fast through the punch to ${sig(lowestOf(plot))} J and climbs slowly back to zero.`;
+export const energyWords = (plot: AnglePlot) => (plot.energy.every((p) => p.value === 0)
+  ? 'The energy stored in the flywheel against its angle. It stays at zero: the motor gives what the punch takes as it takes it.'
+  : `The energy stored in the flywheel against its angle, from zero at the start of the punch. It falls fast through the punch to ${sig(lowestOf(plot))} J and climbs slowly back to zero.`);
 export function EnergyChart({ plot, cursor, kept, y = plot.energyRange, height = 180, summary, testId }: EnergyChartProps) {
   return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary ?? energyWords(plot)} x={angleAxis(plot)} y={{ name: 'Stored energy', unit: 'J', ...y }}
     series={[{ name: kept ? 'Now' : 'Stored energy', points: points(plot.energy) }, ...(kept ? [{ name: 'Kept', points: points(kept.energy) }] : [])]}
@@ -60,12 +69,16 @@ export interface SpeedChartProps {
   readonly height?: number;
   readonly summary?: string;
   readonly testId?: string;
+  readonly table?: PlotTableProps;
 }
+/** A motor that follows the punch leaves the flywheel at one speed. */
+const steady = (plot: SpeedPlot) => !plot.stop && plot.bandRevMin.max - plot.bandRevMin.min < 0.05;
 export const speedWords = (plot: SpeedPlot) => (plot.stop
   ? `The flywheel speed against time. It falls through the punch and reaches zero after ${fig(plot.stop.s, 2)} s, where the press stops.`
+  : steady(plot) ? `The flywheel speed against time over one cycle of ${sig(plot.endS)} s. It stays at ${fig(plot.bandRevMin.max, 1)} rev/min.`
   : `The flywheel speed against time over one cycle of ${sig(plot.endS)} s. It falls from ${fig(plot.bandRevMin.max, 1)} to ${fig(plot.bandRevMin.min, 1)} rev/min while the punch works, in the first ${fig(plot.punchS[1], 2)} s, and then climbs back.`);
 const timed = (plot: SpeedPlot) => plot.points.map((p): PlotPoint => [p.s, p.revMin]);
-export function SpeedChart({ plot, cursor, kept, y, height = 200, summary, testId }: SpeedChartProps) {
+export function SpeedChart({ plot, cursor, kept, y, height = 200, summary, testId, table }: SpeedChartProps) {
   const range = y ?? (plot.stop ? roundRange(0, plot.bandRevMin.max, 0) : roundRange(plot.bandRevMin.min, plot.bandRevMin.max, 0));
   const end = Math.max(plot.endS, kept?.endS ?? 0);
   // The band from the lowest to the highest speed; a stopped run has none.
@@ -78,12 +91,13 @@ export function SpeedChart({ plot, cursor, kept, y, height = 200, summary, testI
   ];
   return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary ?? speedWords(plot)} x={{ name: 'Time', unit: 's', min: 0, max: end }} y={{ name: 'Speed', unit: 'rev/min', ...range }}
     series={series} lines={lines} areas={[{ points: [[plot.punchS[0], range.max], [plot.punchS[1], range.max]], level: range.min, above: plot.stop ? 'the punch, not finished' : 'the punch' }]}
-    {...(cursor ? { cursor: { x: cursor.s, ys: [cursor.value] } } : {})} />;
+    {...(cursor ? { cursor: { x: cursor.s, ys: [cursor.value] } } : {})} {...(table ? { table } : {})} />;
 }
 
 /** What stands under a speed plot: the band in numbers, or where the curve ends. */
 export function SpeedNote({ plot }: { plot: SpeedPlot }) {
   if (plot.stop) return <p className="d06-note">The curve ends where the flywheel stops, {fig(plot.stop.s, 2)} s after the punch starts.</p>;
+  if (steady(plot)) return <p className="d06-note">The speed stays at {fig(plot.bandRevMin.max, 1)} rev/min. Shaded: the time of the punch, {fig(plot.punchS[1], 2)} s.</p>;
   return <p className="d06-note">Dashed: the lowest and highest speeds, {fig(plot.bandRevMin.min, 1)} and {fig(plot.bandRevMin.max, 1)} rev/min. Shaded: the time of the punch, {fig(plot.punchS[1], 2)} s.</p>;
 }
 
@@ -95,17 +109,17 @@ export function ForceChart({ forceKN, travelMm, summary }: { forceKN: number; tr
 }
 
 /** The speed at the start of each hole with a motor too small: it stays level until the next hole, a little lower each time. */
-export function SlowdownChart({ plot, summary, testId }: { plot: SlowdownPlot; summary: string; testId?: string }) {
+export function SlowdownChart({ plot, summary, testId, table }: { plot: SlowdownPlot; summary: string; testId?: string; table?: PlotTableProps }) {
   const last = plot.starts[plot.starts.length - 1]!, max = plot.starts[0]![1], end = Math.max(2, last[0] + 1);
   // Holes are counted: the axis steps in whole numbers.
   const step = end - 1 <= 25 ? 1 : niceStep(end - 1, 10);
   return <LinePlot {...(testId ? { testId } : {})} height={220} summary={summary} x={{ name: 'Hole number', min: 1, max: end, step }}
     y={{ name: 'Speed at the start', unit: 'rev/min', ...roundRange(0, max, 0) }}
     series={[{ name: 'Speed at the start of a hole', points: plot.steps.map(([a, b]): PlotPoint => [a, b]), dots: plot.starts.map(([a, b]): PlotPoint => [a, b]) }]}
-    lines={plot.cut ? [] : [{ axis: 'x', at: plot.holes + 1, label: 'stops here' }]} />;
+    lines={plot.cut ? [] : [{ axis: 'x', at: plot.holes + 1, label: 'stops here' }]} {...(table ? { table } : {})} />;
 }
 export const slowdownWords = (plot: SlowdownPlot) =>
-  `The speed at the start of each hole, in rev/min. It starts at ${fig(plot.starts[0]![1], 1)} and steps down at every hole: the press punches ${plot.holes} holes and stops in the next one.`;
+  `The speed at the start of each hole, in rev/min. It starts at ${fig(plot.starts[0]![1], 1)} and steps down at every hole: the press ${holesWords(plot.holes)}.`;
 
 /** The characters of the widest tick label LinePlot gives a vertical axis of this range and height: it sets how far in the plot starts. */
 function labelChars({ min, max }: Range, height: number): number {
