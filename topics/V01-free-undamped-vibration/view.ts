@@ -120,8 +120,6 @@ export function pushSentence(): string {
 /** Full scale of the energy bars, in J. */
 export const ENERGY_SCALE_J = 0.25;
 export const energyText = (q: FreeQuery): string => `Spring ${sig(q.springEnergyJ)} J, moving block ${sig(q.motionEnergyJ)} J, together ${sig(q.totalEnergyJ)} J.`;
-/** What the Experiment says in place of an observation until the guess of the activity is made. */
-export const GUESS_FIRST = 'Make your guess to see what you should see.';
 /** The lines under More, all of the rig as built. */
 export function rateOfRigSentence(): string {
   const out = solved(RIG);

@@ -14,7 +14,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { BARS_H, BARS_W, DragArea, EnergyBars, RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, AXIS_S, DRAG_MM, ENERGY_SCALE_J, GUESS_FIRST, PULLS_MM, PULL_STOP, PUSHED, RATES, RIG, WHAT_IFS, ZERO_PULL,
+  AXIS_END, AXIS_S, DRAG_MM, ENERGY_SCALE_J, PULLS_MM, PULL_STOP, PUSHED, RATES, RIG, WHAT_IFS, ZERO_PULL,
   at, caseName, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateOfRigSentence, rateText, ratiosSentence, releaseSentence, sharesSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
   tableColumns, tableRows, traceUpTo, whatIfCase, whatIfSentence,
 } from './view';
@@ -106,14 +106,15 @@ export function TryVibration() {
   const nameOf = (c: Case) => (step === 2 && sameCase(c, RIG) ? 'As built' : caseName(c));
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, limit = step === 1 ? 37.5 : 25;
   const pulls = released.filter((c) => c.v0MPerS === 0 && c.massKg === RIG.massKg && c.stiffnessNPerM === RIG.stiffnessNPerM).map((c) => Math.round(1000 * c.x0M));
-  // What the run has shown waits for the guess of the activity. The two sentences about the handle do not.
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || (step === 1 ? pulls.length >= 2 : step === 2 ? released.some((c) => !sameCase(c, RIG)) : released.length > 0);
   const seen = step === 3 ? (shown && time > 0 ? energySentence() : '')
     : step === 2 ? (heard ? whatIfSentence(whatIfOf(now)) : '')
       : now.v0MPerS !== 0 ? (heard ? pushSentence() : '')
         : heard && x0Mm !== 0 ? releaseSentence(pulls) : '';
   const says = step === 1 && now.v0MPerS === 0 && x0Mm === 0 ? ZERO_PULL
     : step === 1 && limitHit && !heard ? PULL_STOP
-      : seen && guess === null ? GUESS_FIRST : seen;
+      : seen;
 
   const trace = <LinePlot testId="v01-trace" height={230}
     x={{ name: 'Time', unit: 's', min: 0, max: AXIS_S, step: 0.25 }} y={{ name: 'Displacement', unit: 'mm', min: -limit, max: limit, step: 10 }}
@@ -163,13 +164,13 @@ export function TryVibration() {
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {step === 1 ? <>
         <p data-testid="v01-rate-of-rig">{rateOfRigSentence()}</p>
-        {guess === null ? null : <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>}
+        {!open ? null : <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>}
         <div className="v01-card"><p><strong>Pull and push.</strong> Start {fig(1000 * PUSHED.x0M, 0)} mm right of rest and moving right at {PUSHED.v0MPerS} m/s.</p>
           <Button onClick={() => choose(PUSHED)} data-testid="v01-push">Hold the block there</Button></div>
       </> : null}
-      {step === 2 && guess !== null ? <p data-testid="v01-ratios">{ratiosSentence()}</p> : null}
+      {step === 2 && open ? <p data-testid="v01-ratios">{ratiosSentence()}</p> : null}
       {step === 3 ? <>
-        {guess === null ? null : <>
+        {!open ? null : <>
           <p data-testid="v01-shares">{sharesSentence()}</p>
           <details className="v01-why"><summary>Why?</summary><p>The spring holds ½ k x² and the moving block holds ½ m v². With nothing to take energy away, the two always add up to the same total.</p></details>
         </>}

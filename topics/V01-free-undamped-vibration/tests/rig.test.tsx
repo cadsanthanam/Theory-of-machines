@@ -44,7 +44,6 @@ const timeBox = () => screen.getByTestId('v01-time').querySelector('input[type=t
 const goTo = (t: number) => fireEvent.change(timeBox(), { target: { value: String(t) } });
 const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
 const open = () => render(createElement(MemoryRouter, null, createElement(TryVibration)));
-const PROMPT = 'Make your guess to see what you should see.';
 const GUESSES = ['My guess: will a bigger pull take longer to come back?', 'My guess: with four times the mass, how long will one swing take?', 'My guess: where will the block be fastest?'] as const;
 const guess = (step: 1 | 2 | 3) => pick(GUESSES[step - 1]!, ['Longer', 'Twice as long', 'At the centre'][step - 1]!);
 
@@ -62,8 +61,6 @@ describe('the three activities', () => {
     goTo(0.2);
     expect(says()).toBe('');
     goTo(0.4);
-    expect(says()).toBe(PROMPT);
-    guess(1);
     expect(says()).toBe('The mass came back every 0.314 s.');
     fireEvent.click(screen.getByTestId('v01-reset'));
     expect(says()).toBe('');
@@ -110,10 +107,8 @@ describe('the three activities', () => {
     pick('What if', 'Four times the mass');
     expect(screen.getByTestId('v01-trace').textContent).toContain('Four times the mass');
     expect(screen.getByTestId('v01-trace').textContent).toContain('As built');
-    goTo(0.7);
-    expect(says()).toBe(PROMPT);
     expect(screen.queryByTestId('v01-ratios')).toBeNull();
-    guess(2);
+    goTo(0.7);
     expect(screen.getByTestId('v01-ratios').textContent).toContain('0.444 s');
     expect(says()).toBe('With four times the mass each swing takes twice as long: 0.628 s instead of 0.314 s.');
     pick('What if', 'Four times the stiffness');
@@ -134,15 +129,29 @@ describe('the three activities', () => {
     }
     expect(says()).toBe('The energy passes between the spring and the mass, and the two together always make 0.200 J.');
   });
-  it('puts the guess above the stage and keeps what answers it until the guess is made', () => {
-    open();
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
+    const answers = [/Why does the pull not matter\?/, /Twice the mass gives/, /fastest at the centre/];
+    const to = (step: 1 | 2 | 3) => { if (step > 1) fireEvent.click(screen.getByRole('button', { name: step === 2 ? '2. Change the mass or the spring' : '3. Follow the energy' })); };
+    const act = [
+      () => { goTo(0.4); pick('Pull to the right', '30 mm'); goTo(0.4); },
+      () => { pick('What if', 'Four times the mass'); goTo(0.7); },
+      () => { goTo(0.4); },
+    ];
     for (const step of [1, 2, 3] as const) {
-      if (step > 1) fireEvent.click(screen.getByRole('button', { name: step === 2 ? '2. Change the mass or the spring' : '3. Follow the energy' }));
+      const first = open();
+      to(step);
       const radios = screen.getByRole('group', { name: GUESSES[step - 1]! });
       expect(radios.compareDocumentPosition(screen.getByTestId('v01-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(document.body.textContent).not.toMatch(/Why|fastest at the centre|Twice the mass gives/);
       guess(step);
-      expect(document.body.textContent).toMatch([/Why does the pull not matter\?/, /Twice the mass gives/, /fastest at the centre/][step - 1]!);
+      expect(document.body.textContent).toMatch(answers[step - 1]!);
+      first.unmount();
+      const second = open();
+      to(step);
+      expect(document.body.textContent).not.toMatch(answers[step - 1]!);
+      act[step - 1]!();
+      expect(document.body.textContent).toMatch(answers[step - 1]!);
+      second.unmount();
     }
   });
   it('keeps a guess without marking it', () => {
