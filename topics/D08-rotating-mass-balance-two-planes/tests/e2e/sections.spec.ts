@@ -39,7 +39,7 @@ test('D08 Overview, Concepts and Recap: question, objectives, seven ideas with a
   expect(errors).toEqual([]);
 });
 
-test('D08 at 320 and 390 px: every label of a drawing is inside it, and no page scrolls sideways', async ({ page }) => {
+test('D08 at 320 and 390 px: every label of a drawing is inside it, no page scrolls sideways, kit targets of 44 px', async ({ page }) => {
   if (mode !== 'preview') return;
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 700 });
@@ -51,6 +51,8 @@ test('D08 at 320 and 390 px: every label of a drawing is inside it, and no page 
       if (section === 'solve') for (let i = 0; i < 9; i++) await page.getByTestId('gear-D08-P002').getByTestId('gear-step').click();
       await expect.poll(() => page.locator('[data-testid=lesson-content] svg[aria-label]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${section} at ${width}`).toBeLessThanOrEqual(0);
+      const small = await page.locator('.d08-kit :is(button,select,input)').evaluateAll((all) => all.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5); }).map((e) => e.outerHTML.slice(0, 80)));
+      expect(small, `${section} at ${width}`).toEqual([]);
     }
   }
 });

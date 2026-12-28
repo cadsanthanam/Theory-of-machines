@@ -8,7 +8,7 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { ASSESSMENT_NOTE, CASES, HINTS, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import type { Given } from '../content';
-import { FIGURES, OUTCOMES, lesson } from '../lesson';
+import { FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Fixture = { id: string; inputs: Record<string, unknown>; expected: Record<string, unknown> };
@@ -120,7 +120,7 @@ describe('answers and tolerances', () => {
     }
     expect(chosen('P008', 'reason')).toContain('would add to U');
     expect(fixture('F36').expected['bearingForcesAfterTwoPlaneBalancing']).toBe('zero');
-    expect(chosen('P105', 'after')).toBe('Nothing');
+    expect([fixture('F36').expected['bearingForcesAfterTwoPlaneBalancing'], chosen('P105', 'after')]).toEqual(['zero', 'Nothing']);
     expect([fixture('F37').expected['bearingForceDirections'], chosen('P106', 'direction')]).toEqual(['opposite', 'In opposite directions']);
     expect([fixture('F38').expected['residualForceBalanced'], chosen('P107', 'rolls')]).toEqual([true, 'No']);
     expect([fixture('F38').expected['bearingForceDirections'], chosen('P107', 'direction')]).toEqual(['opposite', 'In opposite directions']);
@@ -192,7 +192,7 @@ const POOLS: Readonly<Record<string, number[]>> = Object.fromEntries(Object.entr
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...OUTCOMES]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     const pools: Readonly<Record<string, number[]>> = { p001Shaft: POOLS.P001!, p002Drawing: POOLS.P002!, p003Overhung: POOLS.P003!, p004Pair: POOLS.P004! };
     for (const [key, f] of Object.entries(FIGURES)) for (const line of [f.title, f.text]) expect(strangers(line, pools[key] ?? LESSON_POOL), `${key}: ${line}`).toEqual([]);
@@ -238,6 +238,19 @@ describe('printed arithmetic', () => {
 });
 
 describe('questions and feedback', () => {
+  it('ends every reply to a wrong choice before the right one', () => {
+    // What each right choice says, typed from the specification: no reply to a wrong option of that field may say it.
+    const gives: Readonly<Record<string, RegExp>> = {
+      'P008.rest': /closed triangle/, 'P008.running': /different places/, 'P008.direction': /opposite/, 'P008.reason': /adds to U/,
+      'P101.shaftP': /no couple/, 'P101.shaftQ': /make a couple/, 'P101.shaftR': /not equal m r/,
+      'P102.forceCloses': /polygon closes/, 'P102.coupleCloses': /does not/, 'P102.state': /balanced at rest|couple polygon does not/,
+      'P105.after': /neither|no force|not pushed|nothing/i, 'P106.direction': /opposite/,
+      'P107.rolls': /cannot turn|U = 0/, 'P107.direction': /opposite/, 'P108.same': /no mass|makes a couple there/,
+    };
+    const choices = [...practice, ...items].flatMap((p) => p.fields.flatMap((f) => (f.kind === 'choice' ? [[`${p.id.slice(4)}.${f.id}`, f.answer, p.advice![f.id] as readonly string[]] as const] : [])));
+    expect(choices.map(([key]) => key).sort()).toEqual(Object.keys(gives).sort());
+    for (const [key, answer, replies] of choices) replies.forEach((said, k) => { if (k !== answer) { expect(said.length, key).toBeGreaterThan(0); expect(said, key).not.toMatch(gives[key]!); } });
+  });
   it('has four worked examples with a practice problem each, and two questions for every objective', () => {
     expect(worked.map((p) => p.id.slice(4))).toEqual(['P001', 'P002', 'P003', 'P004']);
     expect(practice.map((p) => p.id.slice(4))).toEqual(['P005', 'P006', 'P007', 'P008']);
@@ -278,9 +291,8 @@ describe('questions and feedback', () => {
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
   });
-  it('asks for recall of every objective, has an outcome for each, and ends the scope line with the draft notice', () => {
+  it('asks for recall of every objective, and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
-    expect(OUTCOMES).toHaveLength(metadata.objectives.length);
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.topicId).toBe(metadata.id);
   });

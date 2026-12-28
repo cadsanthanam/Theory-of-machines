@@ -190,6 +190,17 @@ export function onePlaneSentence(params: Params = balancedInL()): string {
   if (!run.residualForceBalanced || run.residualCoupleBalanced) throw new Error('D08 view: the one-plane rule should close the force polygon only');
   return `The shaft no longer rolls on knife edges, but at ${revText(params.speedRadPerS)} each bearing is still pushed ${forceText(numberOf(run.residualBearingForceA))}, in opposite directions.`;
 }
+/** The second activity after "Balance in L", until the learner has guessed or spun the shaft: no force is given. */
+export const spinToSee = (control: 'Play' | 'Run'): string => `The mass is in plane L. Press ${control} to spin the shaft.`;
+/** The text alternative of the turning shaft while its forces are held back for the guess. */
+export const withheldAlternative = (phiRad: number): string =>
+  `Shaft turned ${fig(wrapDeg(degrees(phiRad)), 0)}°. The forces on the bearings show once you spin the shaft or make your guess.`;
+/** Stands where the couple polygon of the second activity will be: its open gap would answer the guess. */
+export const COUPLE_WAITS = 'The couple polygon appears here once you make your guess, or balance in plane L and press Play.';
+/** The same, with reduced motion, where the control reads Run. */
+export const COUPLE_WAITS_STILL = 'The couple polygon appears here once you make your guess, or balance in plane L and press Run.';
+/** Stands where the diagram of the third activity will be while neither balance mass is picked: either polygon would favour a plane. */
+export const DIAGRAM_WAITS = 'The arrow diagram appears here once you pick the balance mass to turn, or make your guess.';
 /** The third activity, after each committed angle (and any case with trial masses). */
 export function residualSentence(params: Params): string {
   const run = solved(params);
@@ -477,7 +488,8 @@ const ANGLE_ROOM_DEG = 1;
 const JOINED_U = 0.05;
 const apart = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const near = (slack: number) => slack + 1e-9;
-const fits = (s: Segment, t: TargetArrow): boolean =>
+/** Whether a drawn arrow is this target, within the geometry rule of SSOT 3.7. */
+export const arrowFits = (s: Segment, t: TargetArrow): boolean =>
   Math.abs(lengthOf(s) - t.lengthU) <= near(lengthRoom(t.lengthU)) && angleApart(directionOf(s), t.angleDeg) <= near(ANGLE_ROOM_DEG);
 const units = (u: number): string => fig(u, 1);
 /** A given or a whole value without a trailing ".0". */
@@ -509,7 +521,7 @@ export interface DrawingFault {
 export function markDrawing(c: Construction, polygon: Polygon, targets: readonly TargetArrow[], arrows: readonly Segment[], closing: Segment | null, want: 'total' | 'closing' | null): DrawingFault | null {
   const open = targets.map((_, i) => i), wrong: Segment[] = [];
   for (const drawnArrow of arrows) {
-    const hit = open.find((i) => fits(drawnArrow, targets[i]!));
+    const hit = open.find((i) => arrowFits(drawnArrow, targets[i]!));
     if (hit === undefined) wrong.push(drawnArrow);
     else open.splice(open.indexOf(hit), 1);
   }
@@ -539,16 +551,20 @@ export function markDrawing(c: Construction, polygon: Polygon, targets: readonly
   return null;
 }
 
+/** What the learner's side of the couple polygon reads: U_z in kg·mm², its direction, and its length in units. */
+export const coupleReading = (c: Construction, side: Segment): Reading & { readonly units: number } =>
+  ({ size: lengthOf(side) * c.unitKgmm2, deg: directionOf(side), units: lengthOf(side) });
+/** The M balance arrow that such a reading gives: its m r is U_z over the distance from L to M, along U_z's closing side. */
+export const balanceFromCouple = (c: Construction, couple: Reading): Reading => ({ size: couple.size / c.gapMm, deg: couple.deg });
+/** What the learner's closing side of the force polygon reads: the L balance m r in kg·mm and its direction. */
+export const forceReading = (c: Construction, side: Segment): Reading => ({ size: lengthOf(side) * c.unitKgmm, deg: directionOf(side) });
+/** The mass in kg that an m r in kg·mm asks for at a radius in metres. */
+export const massForRadius = (sizeKgmm: number, radiusM: number): number => sizeKgmm / radiusM / 1000;
 /**
- * The primary reading rule: what the learner typed, turned back into drawing units, against the side they drew (±1 % or ±0.5 units, ±1°).
- * `perUnit` is the value of one drawing unit. Null when it passes.
+ * The primary reading rule of SSOT 3.7: a reading passes within ±1 % or ±0.5 units of the side the learner drew. Gives that room in the
+ * value's own unit, where `perUnit` is the value of one drawing unit.
  */
-export function markSideReading(closing: Segment, perUnit: number, size: number, angleDeg: number): string | null {
-  const side = lengthOf(closing), direction = directionOf(closing), read = size / perUnit;
-  if (Math.abs(read - side) > near(lengthRoom(side)) || angleApart(angleDeg, direction) > near(ANGLE_ROOM_DEG))
-    return `Your closing side measures ${units(side)} units at ${units(direction)}°; your reading gives ${units(read)} units at ${units(angleDeg)}°.`;
-  return null;
-}
+export const readingRoom = (units: number, perUnit: number): number => lengthRoom(units) * perUnit;
 /** The outer bound: a value, as a vector, within `bound` of the exact one. */
 export function markBound(size: number, angleDeg: number, exact: Reading, bound: number): string | null {
   const miss = Math.hypot(size * Math.cos(radians(angleDeg)) - exact.size * Math.cos(radians(exact.deg)), size * Math.sin(radians(angleDeg)) - exact.size * Math.sin(radians(exact.deg)));

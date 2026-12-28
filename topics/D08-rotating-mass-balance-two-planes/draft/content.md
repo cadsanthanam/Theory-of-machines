@@ -1,9 +1,9 @@
 <!--
 Front matter (not learner text)
 topic: D08 Rotating mass balance: two planes
-content version: D08-content-0.2 (audit repair)
-date: 24 December 2026
-SSOT revision: 0.4 (topics/D08-rotating-mass-balance-two-planes/SSOT.md)
+content version: D08-content-0.3 (audit repair)
+date: 28 December 2026
+SSOT revision: 0.7 (topics/D08-rotating-mass-balance-two-planes/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -20,6 +20,8 @@ markers: a line "block: ID kind: K" inside an HTML comment starts a block; a lin
 **Why it matters.** A long fan rotor or a crankshaft carries its masses at different places along the shaft. Such a shaft is spun on a balancing machine that measures the force at each bearing. A shaft can stay wherever you put it on knife edges and still shake its bearings when it runs. In this topic you find out why, and how to stop it.
 
 **The question.** The shaft does not roll on knife edges. Why does it still shake when it spins?
+
+**Make a guess first.** You will balance this shaft with one mass in plane L and one in plane M. Which would you set first: the mass in L, the mass in M, or either one? Write your guess down. The third activity will test it.
 
 **Before you start.** In *Rotating mass balance: one plane* you added m r as arrows and closed the polygon with one balance mass. Here the masses are spread along a shaft. You will also use two school ideas: the moment (turning effect) of a force about a point, and the way the two supports of a beam share a load.
 
@@ -286,6 +288,8 @@ For the author: one mode; an optional guess before Play or Release is never mark
 
 **Remember.** A closed force polygon does not mean a quiet shaft.
 
+For the author: the guess stands above the drawing. More gives what follows, with the couple polygon of the pair, only after a guess or after Play.
+
 **More.** The couple polygon about plane L: an arrow of 10000 kg·mm² at 0° and one of 50000 kg·mm² at 180°, so U_z = 40000 kg·mm²; the couple, 355 N·m at 900 rev/min. At rotor angle 0, bearing A is pushed toward 0° and bearing B toward 180°. "The pulls cancel, but they are at different places along the shaft, so together they try to tip it end over end."
 
 **Done when.** You have pressed Release and then Play. There is no score.
@@ -293,7 +297,7 @@ For the author: one mode; an optional guess before Play or Release is never mark
 <!-- block: D08-A002 kind: activity -->
 ## Activity 2. One plane is not enough
 
-**Starting state.** Paused, the three-mass shaft on its bearings, 900 rev/min. The observation reads "The bearings feel 490 N and 398 N." The arrow diagram shows the couple polygon about plane L at "10 units = 10000 kg·mm²": arrows of 12, 36 and 60 units, open.
+**Starting state.** Paused, the three-mass shaft on its bearings, 900 rev/min. The observation reads "The bearings feel 490 N and 398 N." In place of the arrow diagram: "The couple polygon appears here once you make your guess, or balance in plane L and press Play." Then the diagram shows the couple polygon about plane L at "10 units = 10000 kg·mm²": arrows of 12, 36 and 60 units, open.
 
 **Your task.** Balance the three-mass shaft in plane L only, as you did for one plane.
 
@@ -304,26 +308,26 @@ For the author: one mode; an optional guess before Play or Release is never mark
 1. Press Balance in L. A mass of 0.167 kg appears at 125 mm, 155°, in plane L. This is the one-plane rule: it closes the force polygon.
 2. Press Play.
 
-**What you see.** "The shaft no longer rolls on knife edges, but at 900 rev/min each bearing is still pushed 406 N, in opposite directions."
+**What you see.** After step 1, without a guess: "The mass is in plane L. Press Play to spin the shaft." No force on a bearing is drawn or written until you press Play or make your guess. Then: "The shaft no longer rolls on knife edges, but at 900 rev/min each bearing is still pushed 406 N, in opposite directions."
 
 **Remember.** The one-plane rule removes the force, not the couple.
 
-**More.** The couple polygon is still open: U_z = 36590 kg·mm² at 223.5°, which at 900 rev/min is a couple of 325 N·m. The force polygon is shown too, now closed. "The new mass is in plane L, so it has no arm about L: it cannot change the couple polygon about L."
+**More** (after your guess, or after Play). The couple polygon is still open: U_z = 36590 kg·mm² at 223.5°, which at 900 rev/min is a couple of 325 N·m. The force polygon is shown too, now closed. "The new mass is in plane L, so it has no arm about L: it cannot change the couple polygon about L."
 
 **Done when.** You have pressed Balance in L and then Play. There is no score.
 
 <!-- block: D08-A003 kind: activity -->
 ## Activity 3. Two planes
 
-**Starting state.** Paused, the three-mass shaft with a balance mass of the right size in each plane, both set at 0°: 0.571 kg in L and 0.488 kg in M, both at 125 mm. The plane selector reads M. The arrow diagram shows the couple polygon about plane L. The observation reads "The bearings feel 1080 N and 403 N."
+**Starting state.** Paused, the three-mass shaft with a balance mass of the right size in each plane, both set at 0°: 0.571 kg in L and 0.488 kg in M, both at 125 mm. The plane selector lists L and M and neither is picked. In place of the arrow diagram: "The arrow diagram appears here once you pick the balance mass to turn, or make your guess." After a guess the selector reads M and the diagram shows the couple polygon about plane L. The observation reads "The bearings feel 1080 N and 403 N."
 
-**Your task.** Turn the balance mass in plane M until the couple polygon closes, then the one in plane L until the force polygon closes.
+**Your task.** Turn the balance masses in planes L and M until both polygons close. After your guess, or after you have turned a mass once: "Turn the balance mass in plane M until the couple polygon closes, then the one in plane L until the force polygon closes."
 
 **Guess first (optional).** To balance the shaft, set first: the L mass / the M mass / either one.
 
 **What to do.**
 
-1. With the selector on M, drag the M mass round its circle, or use the arrow keys (1° a press; Shift for 10°), until a ring marked "closed" appears on the couple polygon.
+1. Set the selector to M. Drag the M mass round its circle, or use the arrow keys (1° a press; Shift for 10°), until a ring marked "closed" appears on the couple polygon.
 2. Set the selector to L. The diagram now shows the force polygon. Turn the L mass until the ring "closed" appears.
 3. Press Play at any time.
 
@@ -331,7 +335,7 @@ For the author: one mode; an optional guess before Play or Release is never mark
 
 **Remember.** Two balance masses in two planes can quieten both bearings.
 
-**More.** The exact balance is 0.571 kg at 207.7° in L and 0.488 kg at 43.5° in M. The angles are between whole degrees, so a few newtons are always left. The couple polygon shows "closed" with M at 43° or 44° (346 or 292 kg·mm² left). Both rings show together at three settings: L 208° with M 44° (2.33 N and 3.40 N), L 208° with M 43° (3.47 N and 4.88 N) and L 207° with M 43° (6.22 N and 3.55 N). Near the best setting, with M at 44°:
+**More** (after your guess, or after you have turned a mass once). The exact balance is 0.571 kg at 207.7° in L and 0.488 kg at 43.5° in M. The angles are between whole degrees, so a few newtons are always left. The couple polygon shows "closed" with M at 43° or 44° (346 or 292 kg·mm² left). Both rings show together at three settings: L 208° with M 44° (2.33 N and 3.40 N), L 208° with M 43° (3.47 N and 4.88 N) and L 207° with M 43° (6.22 N and 3.55 N). Near the best setting, with M at 44°:
 
 | Angle of the L mass | Force at A | Force at B |
 |---|---|---|
@@ -352,11 +356,11 @@ For the author: the handle moves in whole degrees, wrapping; a drag commits on r
 
 The methods of this topic, and where each is worked and practised:
 
-- two balance masses from a table of m r and m r × arm, by parts: worked problem 1, practice problem 1;
-- two balance masses by drawing the couple polygon, then the force polygon: worked problem 2, practice problem 2;
-- masses outside the planes, and moments about another plane: worked problem 3, practice problem 3;
-- the force on each bearing: by sharing each pull in Concept 6, and with the bearings in the balance planes in worked problems 1, 3 and 4 and practice problems 1 and 4;
-- telling whether a shaft is unbalanced, balanced at rest only, or fully balanced: worked problem 4, practice problem 4.
+- two balance masses from a table of m r and m r × arm, by parts: worked example 1, practice 1;
+- two balance masses by drawing the couple polygon, then the force polygon: worked example 2, practice 2;
+- masses outside the planes, and moments about another plane: worked example 3, practice 3;
+- the force on each bearing: by sharing each pull in Concept 6, and with the bearings in the balance planes in worked examples 1, 3 and 4 and practice 1 and 4;
+- telling whether a shaft is unbalanced, balanced at rest only, or fully balanced: worked example 4, practice 4.
 
 In every problem z is the position of a mass along the shaft, measured from z = 0 (at bearing A, where there are bearings), positive to the right; a mass to the left of that point has a negative z. The arm of a mass is its z minus the z of the reference plane. Angles are measured counter-clockwise from the 0° line, seen from the right-hand end.
 
@@ -365,7 +369,7 @@ Working values are shown to about four figures but carried in full, so your last
 How answers are checked: a number is accepted if it is within 0.5 % of the answer plus a small fixed amount; an angle within 0.5° either way. Type answers in the unit shown beside the box. Drawing readings are checked against your own drawing.
 
 <!-- block: D08-P001 kind: worked -->
-## Worked problem 1. Four masses, by parts
+## Worked example 1. Four masses, by parts
 
 **Given.** Four masses on a shaft:
 
@@ -402,13 +406,13 @@ Text alternative: "Side view: a shaft on bearings at 0 and 750 mm, with masses 1
 **Try it in the lab.** Open this case in the Experiment: the four masses, the planes and 600 rev/min are loaded, and the third activity works on it.
 
 <!-- block: D08-P002 kind: worked -->
-## Worked problem 2. Three masses, by drawing to scale
+## Worked example 2. Three masses, by drawing to scale
 
 **Given.** 1.0 kg at 120 mm, 30°, at z = 150 mm; 1.5 kg at 100 mm, 150°, at 300 mm; 1.2 kg at 90 mm, 260°, at 450 mm. Planes L at 0 and M at 600 mm. The balance masses go at 100 mm. Scales: couple polygon 10 units = 10000 kg·mm²; force polygon 10 units = 20 kg·mm.
 
 **Find.** The two balance masses, by drawing.
 
-**Diagram.** The side and end views of the three masses, and the drawing area with a grid every 10 units, "0°" to the right and a counter-clockwise arrow for angles. You draw on this with the **drawing kit**: a squared page on the screen on which you place arrows head to tail, by length and angle, and measure between points. In this worked problem it draws each step as it is shown.
+**Diagram.** The side and end views of the three masses, and the drawing area with a grid every 10 units, "0°" to the right and a counter-clockwise arrow for angles. You draw on this with the **drawing kit**: a squared page on the screen on which you place arrows head to tail, by length and angle, and measure between points. In this worked example it draws each step as it is shown.
 
 Text alternative: "Masses of 1.0 kg at 150 mm, 1.5 kg at 300 mm and 1.2 kg at 450 mm along the shaft, at 30°, 150° and 260°; balance planes at 0 and 600 mm; beside them an empty squared drawing page."
 
@@ -428,7 +432,7 @@ Text alternative: "Masses of 1.0 kg at 150 mm, 1.5 kg at 300 mm and 1.2 kg at 45
 **What it means.** A careful drawing comes close to the exact answer. If every arrow is within 1° and within 1 % (or half a drawing unit) of its length, the M mass's m r comes out within about 4 kg·mm of the exact value and the L mass's within about 12 kg·mm. Reading the closing sides adds a little to this. The errors of the first polygon pass into the second, so draw the couple polygon with care. Working by parts gives the values exactly.
 
 <!-- block: D08-P003 kind: worked -->
-## Worked problem 3. An overhung mass
+## Worked example 3. An overhung mass
 
 **Given.** 1.0 kg at 100 mm, 0°, at z = −100 mm (beyond the left bearing); 1.5 kg at 120 mm, 150°, at 250 mm. Balance planes and bearings at 0 and 500 mm. The balance masses go at 100 mm. Speed 1000 rev/min.
 
@@ -457,7 +461,7 @@ Text alternative: "Side view: bearings at 0 and 500 mm; mass 1 outside them, 100
 **Try it in the lab.** Open this case in the Experiment: the two masses, the planes and 1000 rev/min are loaded.
 
 <!-- block: D08-P004 kind: worked -->
-## Worked problem 4. Quiet on knife edges, not when running
+## Worked example 4. Quiet on knife edges, not when running
 
 **Given.** 0.6 kg at 125 mm, 40°, at z = 100 mm, and 0.5 kg at 150 mm, 220°, at 400 mm. Bearings and balance planes at 0 and 500 mm. The balance masses go at 100 mm. Speed 1500 rev/min.
 
@@ -483,7 +487,7 @@ Text alternative: "Side view: bearings at 0 and 500 mm; 0.6 kg at 100 mm and 0.5
 **What it means.** The knife-edge test passed, yet each bearing is pushed with 1110 N, and the direction of that push goes round 25 times a second.
 
 <!-- block: D08-P005 kind: practice -->
-## Practice problem 1. Three masses, by parts
+## Practice 1. Three masses, by parts
 
 **Given.** 0.9 kg at 150 mm, 45°, at z = 100 mm; 1.2 kg at 110 mm, 160°, at 350 mm; 0.7 kg at 130 mm, 280°, at 500 mm. Balance planes and bearings at 0 and 600 mm. The balance masses go at 120 mm. Speed 750 rev/min.
 
@@ -508,7 +512,7 @@ Text alternative: "Side view: bearings at 0 and 500 mm; 0.6 kg at 100 mm and 0.5
 For the author: fields and marking (rules of SSOT 3.6). L mass 0.740208 kg and M mass 0.450700 kg, atol 0.0005 kg, rtol 0.005; angles 249.918° and 36.8506°, atol 0.5°; bearing forces 547.917 N and 333.617 N, atol 0.05 N, rtol 0.005. The lab link appears only after a correct answer or an explicit reveal.
 
 <!-- block: D08-P006 kind: practice -->
-## Practice problem 2. Three masses, by drawing to scale
+## Practice 2. Three masses, by drawing to scale
 
 **Given.** 0.8 kg at 150 mm, 70°, at z = 100 mm; 1.1 kg at 100 mm, 190°, at 350 mm; 0.9 kg at 120 mm, 310°, at 550 mm. Planes L at 0 and M at 700 mm. The balance masses go at 120 mm. Scales: couple polygon 10 units = 10000 kg·mm²; force polygon 10 units = 20 kg·mm.
 
@@ -528,7 +532,7 @@ For the author: fields and marking (rules of SSOT 3.6). L mass 0.740208 kg and M
 For the author: construction marking (SSOT 3.7). Each arrow: direction within ±1°, length within ±1 % or ±0.5 units, whichever is larger; the couple arrow length is m r × arm ÷ 1000, the force arrow length m r ÷ 2; the M arrow in the force polygon is checked against the learner's own couple reading. Each reading must match the learner's own closing side within ±1 % or ±0.5 units in size and ±1° in angle. Outer bounds: the M mass's m r within 5.39 kg·mm of 58.7786 kg·mm at 96.0979°, the L mass's within 17.0 kg·mm of 69.4966 kg·mm at 273.390°, as vectors. Masses and m r are checked against the learner's own readings by the rule of SSOT 3.6. Exact masses 0.579138 kg (L) and 0.489821 kg (M).
 
 <!-- block: D08-P007 kind: practice -->
-## Practice problem 3. Take moments about plane M
+## Practice 3. Take moments about plane M
 
 **Given.** 1.2 kg at 100 mm, 20°, at z = 150 mm; 0.8 kg at 150 mm, 110°, at 400 mm; 0.6 kg at 120 mm, 240°, at 700 mm. Planes L at 50 and M at 550 mm. The balance masses go at 100 mm.
 
@@ -551,7 +555,7 @@ For the author: construction marking (SSOT 3.7). Each arrow: direction within ±
 For the author: marking. L mass 1.23106 kg and M mass 0.533251 kg, atol 0.0005 kg, rtol 0.005; angles 223.904° and 353.450°, atol 0.5°.
 
 <!-- block: D08-P008 kind: practice -->
-## Practice problem 4. Three equal masses
+## Practice 4. Three equal masses
 
 **Given.** Three 0.5 kg masses at 100 mm, at 0°, 120° and 240°, at z = 100, 300 and 500 mm. Balance planes and bearings at 0 and 600 mm. The balance masses go at 100 mm. Speed 1200 rev/min.
 
@@ -576,9 +580,11 @@ For the author: marking. L mass 1.23106 kg and M mass 0.533251 kg, atol 0.0005 k
 
 **If your answer is wrong.**
 
-- (b) yes: "The force polygon closes, but the masses are at different places along the shaft."
-- (c) 456 N in the same direction: "A couple pushes the two bearings opposite ways."
-- (d) choice 2 or 3: "Size and angle are not the trouble: any single mass adds to U and opens the force polygon again."
+- (a) no: "Draw the three m r arrows head to tail, and see where the last head lands."
+- (b) yes: "Running needs the couple polygon to close as well. Work out m r × arm for each mass and add the arrows."
+- (c) another force: "Work out the couple first, then divide it by the distance between the bearings."
+- (c) in the same direction: "The two bearing forces, added as arrows, make ω² times U. Work out U, then think what that says about their directions."
+- (d) choice 2 or 3: "Think what any one mass, of any size at any angle, does to U."
 
 **Try it in the lab.** After a correct answer, or after you show the solution, you can open this case in the Experiment.
 
@@ -588,7 +594,7 @@ For the author: marking. (a) and (b) exact choices; (c) 455.858 N each, atol 0.0
 <!-- block: D08-assessment kind: overview -->
 # Assessment
 
-Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
+Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
 
 <!-- block: D08-P101 kind: item -->
 ## Question 1. Three shafts
@@ -608,9 +614,9 @@ For each: unbalanced / balanced at rest only / fully balanced.
 
 **Feedback on common slips.**
 
-- Q as fully balanced: "The m r cancel, but the masses are 300 mm apart along the shaft: they make a couple."
-- R as balanced: "Equal masses, but not equal m r: 50 and 70 kg·mm."
-- P as balanced at rest only: "Both masses are in the same plane, so they make no couple."
+- Q as fully balanced: "Fully balanced needs the couple to vanish too. Look where the two masses are along the shaft."
+- R as balanced: "Equal masses are not enough: work out m r for each of the two."
+- P as balanced at rest only: "Look where the two masses are along the shaft, and work out the arm between them."
 
 **Short solution (after a correct answer).** P: m r 60 and 60 kg·mm, opposite and in one plane: fully balanced. Q: m r 60 and 60 kg·mm, opposite but 300 mm apart: balanced at rest only, with U_z = 18000 kg·mm². R: m r 50 and 70 kg·mm: unbalanced, U = 20 kg·mm at 180°.
 
@@ -637,7 +643,9 @@ Three masses: 0.9 kg at 100 mm, 30°, at z = 100 mm; 0.6 kg at 150 mm, 150°, at
 
 - Per arrow: "Couple arrow {k} should be {L} units at {θ}°; yours is {L′} units at {θ′}°."
 - Couple arrow 3 drawn at 90°: "Its arm is positive, so its arrow points along the mass, at 270°."
-- "Fully balanced": "The force polygon closes, but the couple polygon does not."
+- The couple polygon closes: "Draw the couple arrows head to tail, and see whether the last head comes back to the start."
+- "Unbalanced": "A shaft is unbalanced only if its force polygon does not close. Look at yours."
+- "Fully balanced": "Fully balanced needs both polygons to close. Look at your couple polygon."
 
 **Short solution (after a correct answer).** Force arrows 60, 60 and 60 units at 30°, 150° and 270°: they close. Couple arrows 18, 45 and 90 units, heads at (15.6, 9.0), (−23.4, 31.5) and (−23.4, −58.5) units: from the start to the last head is 63.0 units at 248.2°, so U_z = 31500 kg·mm². Balanced at rest only.
 
@@ -706,7 +714,7 @@ A shaft carries 0.6 kg at 150 mm, 0°, at z = 150 mm, and 0.9 kg at 100 mm, 100�
 
 - Swapped values: "The mass at 500 mm is near bearing B, so B takes most of its pull."
 - 1430 N each: "The pulls are not shared equally: it depends where each mass is."
-- Half as much, or the same, after balancing: "Balancing in two planes closes both polygons, so neither bearing is pushed at any speed."
+- Half as much, or the same, after balancing: "Balancing in two planes closes both polygons. Think what two closed polygons send to the bearings."
 
 **Short solution (after a correct answer).** m r 90 and 90 kg·mm. Shares on B: 0.250 and 0.833. Added as arrows, B carries an m r of 74.47 kg·mm and A 66.56 kg·mm. Times 157.1²: **1640 N at A, 1840 N at B**. After two-plane balancing each bearing feels **nothing**.
 
@@ -729,7 +737,7 @@ Two 0.25 kg masses at 160 mm, one at 0° at z = 100 mm and one at 180° at 500 m
 
 - About 86400 N: "Change rev/min to rad/s first."
 - 1421 N: "The couple arm is the distance between the masses, 400 mm; the bearing span is 600 mm."
-- Same direction: "A couple pushes the two bearings opposite ways."
+- Same direction: "The two bearing forces, added as arrows, make ω² times U. Work out U, then think what that says about their directions."
 
 **Short solution (after a correct answer).** m r = 40 kg·mm each; U_z = 40 × 400 = 16000 kg·mm². ω = 188.5 rad/s; couple 568 N·m; ÷ 0.6 m = **947 N** at each bearing, in opposite directions.
 
@@ -752,7 +760,7 @@ A shaft carries 1.0 kg at 100 mm, 0°, at z = 200 mm and 0.8 kg at 125 mm, 90°,
 **Feedback on common slips.**
 
 - 0 N·m: "The force polygon closes, but the masses are at different places along the shaft: a couple remains."
-- Bearings the same direction: "A couple pushes the two bearings opposite ways."
+- Bearings the same direction: "The two bearing forces, added as arrows, make ω² times U. Work out U, then think what that says about their directions."
 
 **Short solution (after a correct answer).** U = 0, so it does not roll. About L: m r × arm = 10000 kg·mm² at 0° and 40000 kg·mm² at 90°, U_z = 41230 kg·mm². ω = 104.7 rad/s; couple **452 N·m**; ÷ 0.7 m = **646 N** at each bearing, in opposite directions.
 
@@ -776,7 +784,7 @@ A shaft carries 0.5 kg at 100 mm, 0°, at z = 200 mm and 0.5 kg at 100 mm, 180°
 **Feedback on common slips.**
 
 - 0.167 kg: "The closer the planes, the larger the masses must be to make the same couple."
-- Choosing (b): "At one plane the arm between them is zero: no mass, however large, makes a couple there."
+- Choosing (b): "Think what arm the two balance masses would have between them if both stood in one plane."
 
 **Short solution (after a correct answer).** m r = 10000 ÷ 100 = 100 kg·mm in each plane: **1.00 kg**, six times as much. At 300 mm, no: answer (a).
 

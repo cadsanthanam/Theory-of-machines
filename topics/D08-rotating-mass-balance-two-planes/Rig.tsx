@@ -55,7 +55,9 @@ export function placeLabels(dots: readonly Dot[], labels: readonly string[], u: 
     const above = { x: held(d.x), y: d.y - d.r - 5 * u }, below = { x: held(d.x), y: d.y + d.r + 14 * u }, side = d.r + 5 * u + width / 2;
     const first = d.y <= 0 ? [above, below] : [below, above];
     const spots: Spot[] = [...first, { x: held(d.x + side), y: d.y + 4 * u }, { x: held(d.x - side), y: d.y + 4 * u },
-      ...first.map((s) => ({ x: s.x, y: s.y + (s.y < d.y ? -15 : 15) * u })), { x: held(d.x + side), y: d.y - 14 * u }, { x: held(d.x - side), y: d.y + 22 * u }];
+      ...first.map((s) => ({ x: s.x, y: s.y + (s.y < d.y ? -15 : 15) * u })), { x: held(d.x + side), y: d.y - 14 * u }, { x: held(d.x - side), y: d.y + 22 * u },
+      // Two rows out, for a narrow screen where two masses on the axis stand close and everything nearer is taken.
+      ...first.map((s) => ({ x: s.x, y: s.y + (s.y < d.y ? -30 : 30) * u }))];
     const spot = spots.find((s) => !taken.some((t) => overlaps(roomOf(s, text, u), t))) ?? spots[0]!;
     taken.push(roomOf(spot, text, u));
     return spot;
