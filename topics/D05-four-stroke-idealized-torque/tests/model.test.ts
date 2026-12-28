@@ -93,7 +93,8 @@ function checkLedger({ inputsSI: i, expected: e }: Fixture): void {
   near(ledger.coefficientOfFluctuationOfEnergy.valueSI, e.coefficientOfFluctuationOfEnergy);
   near(model.powerFromWork(work, speed), e.powerW);
   near(data<{ inertiaKgM2: number }>(inertiaFor(ledger.fluctuationOfEnergyJ.valueSI!, speed, C)).inertiaKgM2, e.inertiaKgM2);
-  near([speed * (1 - C / 2), speed * (1 + C / 2)], e.speedBandRadS);
+  const band = model.speedBand(speed, C);
+  near([band.min, band.max], e.speedBandRadS);
   // The slip leaves the angle scale in degrees.
   near(ledger.fluctuationMm2 * (i.newtonMetresPerMm as number) * (i.degreesPerMm as number), e.slipDegreesLeftIn);
 }

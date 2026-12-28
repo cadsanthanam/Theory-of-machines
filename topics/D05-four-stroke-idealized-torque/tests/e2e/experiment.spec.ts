@@ -71,6 +71,7 @@ test('D05 activity 3: the energy curve, a changed stroke beside the start, and t
   const compression = page.getByTestId('d05-work-1').locator('input[type=text]');
   await compression.fill('-320');
   await expect(page.getByTestId('d05-says')).toContainText('the swing grows to 893.8 J.');
+  await expect(page.getByTestId('d05-says')).toContainText('the flywheel needs 0.9056 kg·m².');
   await expect(page.getByTestId('d05-torque').locator('[data-series]')).toHaveCount(2);
   await page.getByRole('link', { name: 'Next: solved problems' }).click();
   await expect(page.getByTestId('gear-solve')).toBeVisible();

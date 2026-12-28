@@ -27,7 +27,7 @@ The four objectives are the plan's D05-O1 to D05-O4 (plan 6.4 heading 3), worded
 |---|---|---|---|---|---|---|
 | O1 | Place the four strokes on a 720° axis and give the sign of the work done on the crank in each, including from a steady gas load and the piston's direction of travel | C1, C2, C3 | D05-A001 | P001 (worked), P002 (practice) | P101, P102 | F1, F2, F9, F16 |
 | O2 | Find the net work per cycle and the mean torque (net work divided by 4π), and say why the mean is far below the peak | C3, C4 | D05-A001 | P003 (worked), P004 (practice) | P103, P104 | F1, F1b, F10, F17 |
-| O3 | Find the power from the net work per cycle and the speed (one working stroke in two turns), and the reverse; give the power its sign when the cycle does not pay | C5, C7 | D05-A002 | P005, P007 (worked), P006, P012 (practice) | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
+| O3 | Find the power from the net work per cycle and the speed, and the reverse; give the power its sign when the cycle does not pay | C5, C7 | D05-A002 | P005, P007 (worked), P006, P012 (practice) | P105, P106 | F0, F1, F3, F4, F5, F5m, F11, F12, F18, F19 |
 | O4 | Find the fluctuation of energy of the cycle and the flywheel it calls for | C6 | D05-A003 | P008, P010 (worked), P009, P011 (practice) | P107, P108 | F1, F1b, F2, F5, F6, F8, F10, F13, F14, F15, F17 |
 
 Excluded content, and why: combustion, gas pressures against crank angle and indicator diagrams of a real engine (DR11: "no measured combustion claims", the starter's critical boundary; the stroke works are given numbers); two-stroke engines and steam engines on a 360° cycle (plan 6.4 heading 6 hands them to D02 and D04; `unsupported` here, 2.6); valve timing, overlap and the angles at which valves open (not in the plan); the inertia of the reciprocating parts in the stroke shape (plan D05-F2 leaves it out; its size here is printed, 5.5-F8); several cylinders (D04); the speed curve inside the cycle, stall and the time-average speed (D03, which D05 consumes for the flywheel size only); engine efficiency, fuel and mean effective pressure (not in the plan or the catalogue row); friction losses other than those already inside the stroke works; clockwise rotation (DD-5).
@@ -456,7 +456,24 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F23 | Correction (revision 0.3). The consumer table of 2.7 named D04 as a user of the power relation E15. The D04 draft has no speed input and shows no power, so no consumer of E15 is proposed | 2.7 |
 | 5.5-F24 | Found in building the model (wave 1, draft and preview only). (a) D01, D02 and D03 are now built, so the condition of WD-8 and the "not built" notes of 2.3 and 5.5-F10 are met: the model runs the steady-load shape through D01 and D02, and F2 and F9 are model tests at the fixtures' tolerances. Whether the Experiment shows the shape choice is wave 2's. (b) 2.6 gave no code for an input the model does not take or for an unknown shape: `D05.unknown-field` and `D05.shape-unknown` added. (c) The manifest names D01, D02 and D03 as model dependencies | 2.2, 2.3, 2.6; WD-8, WD-9 |
 
+The lesson screens (stage B, 27 December 2026) and the repairs after the audit of 28 December 2026. All choices are provisional, for the owner.
+
+| ID | Finding | Affects |
+|---|---|---|
+| 5.5-F25 | Specified and not built: the choice of stroke shape in the Experiment (2.2, WD-8); saving a run or an observation, export, the print record and import (4.1); the glossary; the links from a problem into the lab (3.4); one question at a time with a navigator (3.5; all eight show on one page); a shown completed state of an activity; the stored energy read out at the cursor; hatching of the areas above and below the mean (4) | 2.2, 3, 4 |
+| 5.5-F26 | Words that differ from 3 and from the manuscript: "the work is 650 J" for "falls to 650 J"; "To keep this engine" for "the preset", because the flywheel is now that of the engine on the stage; "0.08929 of it" for "0.0893"; two recall prompts and the four answers added; the start line of Activity 1 leaves out "the engine is paused. The torque there is 0 N·m."; the Recap has no "Next"; the Overview shows the drawing of the four strokes, not the preset curve (3.1); it no longer lists the outcomes in prose, the shared page listing the objectives | 3.1, 3.3, 3.7 |
+| 5.5-F27 | Question P107 spoke of a plot that no screen shows, and a plot would mark the answer. The wording no longer mentions one; the tolerance stays at 1°. Its table row and 3.6 still say it is read from a plot | 3.5, 3.6 |
+| 5.5-F28 | The objective O3 no longer says "one working stroke in two turns", which answered the opening guess. The Overview's figure is titled "Four strokes over two turns of the crank", which the lesson cannot avoid | 1.2, 3.1 |
+| 5.5-F29 | The suction and exhaust sliders now have the ranges of 2.2; the speed is in rev/min with rad/s written under the slider | 2.2 |
+| 5.5-F30 | The written problems use the IDs of 1.1. Practice P012 stands fourth on the Solved-problems page, beside worked P007 | 1.1, 3.4 |
+| 5.5-F31 | Symbols: subscripts are true ones where Unicode has them; `C_E`, `E_highest` and `E_lowest` keep the underscore, a limit of the shared pages for the owner's list. This file and the manuscript keep the plain forms | 2, 3 |
+| 5.5-F32 | The text files work out some displayed values by arithmetic on model outputs and given data (ratios such as mean over peak, ω², sums written out). `tests/content.test.ts` holds every number of two digits or more to the fixtures. The stroke works, powers, mean torques and speed bands come from the model | 3 |
+| 5.5-F33 | The graphs of the reading pages have no table of values under them: the peaks, the mean and the energies are written beside them. The Experiment's graphs have their table under More | 4 |
+| 5.5-F34 | On entry the first activity shows the mean line and the mean torque, as 3.3 lays out, so its guess (where the mean line will lie) can be read off the screen before it is made; the power readout there also shows the answer of the second activity's guess. **Open**, for the owner | 3.3 |
+
 ## 6. Implementation and readiness
+
+**What exists (28 December 2026), a draft for preview builds only:** `topic.ts`, `model.ts`, `run.ts`, `view.ts`, `content.ts`, `lesson.ts`; the screens `Lab.tsx`, `TryCycle.tsx`, `Plots.tsx`, `Figures.tsx`, `Hints.tsx` and `lab.css` for all six sections; unit, drawing and browser tests in `tests/`. The paragraph below is the earlier plan of these files.
 
 Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, consuming D02, D01 and D03 through their declared APIs only), `Lab.tsx`, original figures D05-FIG1 to D05-FIG5 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. The plot pair only after D02 5.5-F12 is settled.
 
@@ -466,9 +483,9 @@ Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `top
 |---|---|---|
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. Numbers computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation or the scripts (FD-14) |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, X-3, FD-1); FD-5, FD-10, FD-13; every `[Memory]` statement |
-| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
-| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
-| Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
+| Scientific and content tests | BLOCKED | The draft model, run adapter, view, content, lesson and screens exist and their tests pass locally; no independent review of them; nothing is qualified |
+| Integrated browser/UX/accessibility | BLOCKED | The topic's browser tests and the accessibility sweeps were run locally in Chromium with a temporary preview admission; no other browser, no device, no user test |
+| Performance/security/export | BLOCKED | Not executed; export is not built |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on the D01, D02 and D03 drafts being approved and built (5.5-F2, F3, F4 and F10 are answered in the drafts) |
 
 Record of this revision: baseline `8a9f556`, branch `claude/content-d05` cut from the D02 draft head `f9bfdb7`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D05. Record of revision 0.3: baseline `eed47aa` (`integration/wave1-2026-12-22`), branch `claude/phase-b-governors`, master revision 0.11.
@@ -512,3 +529,5 @@ Faculty items the file relies on with the plan's proposal: FD-2 (extended stop a
 **Revision 0.4 (24 December 2026):** Repairs from an independent audit of the lesson manuscript. P104, P107 and P108 state their stroke works instead of pointing to another item; P101 and P105 have written choice lists; C3 states the crank and rod behind the 546.128 N·m peak; 3.6 records that learner text shows four significant figures. No model, equation, number or reference value changed.
 
 **Revision 0.4, upstream follow-up (24 December 2026):** brought into line with D01, D02 and D03 revision 0.3 (read on branch `claude/phase-b-engine`): the revisions cited, 2.1, 2.3, 2.5 to 2.7, 5.5-F2, F3, F4, F15, F20, the status row and WD-5 and WD-8. Adopted upstream: the half-turn gas load, the work between two angles, the 720° engine curve and `unsupported` for a negative net work. Refused upstream and not needed here: a free-segment load schedule and a reversing load built from D01's double-acting form. The steady-load shape stays reference-only until D01 and D02 are built. No model, equation, tolerance, fixture or reference value changed.
+
+**Revision 0.5, lesson screens (stage B) and audit repairs, 27 and 28 December 2026:** the screens of all six sections; the repairs of 5.5-F25 to 5.5-F34. No model equation, fixture or expected value changed; the model gained a speed-band helper. Still draft; no approval; every gate as before.
