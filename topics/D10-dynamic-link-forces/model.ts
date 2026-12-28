@@ -76,6 +76,8 @@ export interface D10Turn {
   readonly rockerStopsRad: readonly number[];
   /** The angle the rocker swings through between its two stops; null without two stops. */
   readonly rockerSwingRad: number | null;
+  /** The work the load couple takes while the rocker swings once from stop to stop, |M4| times the swing; null without two stops. */
+  readonly loadWorkPerSwingJ: number | null;
   /** The greatest size of each pin force over the angles of the 0.1° grid that were solved, and where; null if none was. */
   readonly peakPins: Readonly<Record<PinName, { readonly angleRad: number; readonly sizeN: number } | null>>;
   /** 2π for a whole turn; less where the turn meets an angle without forces. */
@@ -124,6 +126,12 @@ const KEYS = [...LENGTH_KEYS, 'branch', 'crankSpeedRadPerS', 'crankMassKg', 'cou
 const millimetres = (lengthM: number) => { const mm = lengthM * 1000, whole = Math.round(mm); return Math.abs(mm - whole) < 1e-9 ? whole : mm; };
 const lengthsMm = (p: D10Params): [number, number, number, number] => [millimetres(p.crankM), millimetres(p.couplerM), millimetres(p.rockerM), millimetres(p.frameM)];
 
+/** The inputs as a sentence names them. */
+const INPUT_NAMES: Readonly<Record<string, string>> = {
+  crankM: 'the crank length', couplerM: 'the coupler length', rockerM: 'the rocker length', frameM: 'the frame length', branch: 'the assembly of the linkage',
+  crankSpeedRadPerS: 'the crank speed', crankMassKg: 'the crank mass', couplerMassKg: 'the coupler mass', couplerInertiaKgM2: 'the inertia of the coupler',
+  rockerMassKg: 'the rocker mass', rockerInertiaKgM2: 'the inertia of the rocker', rockerLoadCoupleNm: 'the load couple on the rocker',
+};
 export function validateD10Params(raw: unknown): { ok: true; value: D10Params } | { ok: false; diagnostics: Diagnostic[] } {
   const bad: Diagnostic[] = [];
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, diagnostics: [note('d10.not-valid', 'Enter a number for each input.', ['parameters'])] };
@@ -131,7 +139,7 @@ export function validateD10Params(raw: unknown): { ok: true; value: D10Params } 
   for (const key of Object.keys(p)) if (!KEYS.includes(key)) bad.push(note('d10.not-valid', 'This input is not one the model takes.', [key]));
   for (const key of KEYS) {
     if (key === 'plane') { if (p.plane !== 'horizontal' && p.plane !== 'vertical') bad.push(note('d10.not-valid', SENTENCES.plane, [key])); }
-    else if (typeof p[key] !== 'number' || !Number.isFinite(p[key])) bad.push(note('d10.not-valid', `Enter a number for ${key}.`, [key]));
+    else if (typeof p[key] !== 'number' || !Number.isFinite(p[key])) bad.push(note('d10.not-valid', `Enter a number for ${INPUT_NAMES[key]}.`, [key]));
   }
   if (bad.length) return { ok: false, diagnostics: bad };
   const v = p as unknown as D10Params;
@@ -170,6 +178,29 @@ function force(vectorN: Vec): Force {
   return { vectorN, sizeN, directionRad: sizeN <= NO_FORCE_N ? failed('unsupported', 'rad', SENTENCES.zeroForce) : valid(Math.atan2(vectorN[1], vectorN[0]), 'rad') };
 }
 
+/** The moment equations of the rocker about O4 and the coupler about A, u × F43 = k1 and w × F43 = k2, with every term of them. */
+export interface RockerFirstTerms {
+  /** Weight plus inertia force on the coupler and on the rocker. */
+  readonly P3: Vec; readonly P4: Vec;
+  /** All couples on the coupler, and on the rocker (with the load). */
+  readonly C3: number; readonly C4: number;
+  /** O4, and the arrows from O4 to B, from A to B, from A to G3 and from O4 to G4, in metres. */
+  readonly O4: Vec; readonly u: Vec; readonly w: Vec; readonly G3: Vec; readonly G4: Vec;
+  readonly crossG3: number; readonly crossG4: number; readonly k1: number; readonly k2: number;
+  /** D = u × w, and the two numerators: F43 = (nx, ny) / D. */
+  readonly D: number; readonly nx: number; readonly ny: number;
+}
+function momentTerms(frameM: number, A: Vec, B: Vec, atG3: Vec, atG4: Vec, P3: Vec, P4: Vec, couple3: number, couple4: number, loadNm: number): RockerFirstTerms {
+  const O4: Vec = [frameM, 0], u = sub(B, O4), w = sub(B, A), G3 = sub(atG3, A), G4 = sub(atG4, O4);
+  const crossG3 = cross(G3, P3), crossG4 = cross(G4, P4), k1 = crossG4 + couple4 + loadNm, k2 = -(crossG3 + couple3);
+  return { P3, P4, C3: couple3, C4: couple4 + loadNm, O4, u, w, G3, G4, crossG3, crossG4, k1, k2, D: cross(u, w), nx: k1 * w[0] - u[0] * k2, ny: k1 * w[1] - u[1] * k2 };
+}
+/** The same terms for one solved crank angle, for the worked solutions that write them out. */
+export function rockerFirstTerms(params: D10Params, q: D10Query): RockerFirstTerms {
+  const P3 = add(q.weights.coupler, q.inertiaForce3.vectorN), P4 = add(q.weights.rocker, q.inertiaForce4.vectorN);
+  return momentTerms(params.frameM, q.A, q.B, q.G3, q.G4, P3, P4, q.inertiaCouple3Nm, q.inertiaCouple4Nm, params.rockerLoadCoupleNm);
+}
+
 /** Everything at one crank angle, for inputs already checked. */
 function solveAt(p: D10Params, angle: number): Outcome<D10Query> {
   const lengths = lengthsMm(p), omega2 = p.crankSpeedRadPerS, reference = omega2 || 1;
@@ -194,9 +225,8 @@ function solveAt(p: D10Params, angle: number): Outcome<D10Query> {
   const couple3 = -I3 * alpha3 + 0, couple4 = -I4 * alpha4 + 0;
   const P3 = add(scale(m3, g), inertiaForce3), P4 = add(scale(m4, g), inertiaForce4);
   // Rocker about O4, then coupler about A: u × F43 = k1 and w × F43 = k2.
-  const u = sub(B, O4), w = sub(B, A), D = cross(u, w);
-  const k1 = cross(sub(G4, O4), P4) + couple4 + M4, k2 = -(cross(sub(G3, A), P3) + couple3);
-  const F43: Vec = [(k1 * w[0] - u[0] * k2) / D + 0, (k1 * w[1] - u[1] * k2) / D + 0];
+  const { D, nx, ny } = momentTerms(p.frameM, A, B, G3, G4, P3, P4, couple3, couple4, M4);
+  const F43: Vec = [nx / D + 0, ny / D + 0];
   const F14 = sub(F43, P4), F32 = add(F43, P3), F12 = sub(scale(-1, F32), scale(m2, g));
   const torque = -cross(A, F32) + 0;
 
@@ -243,6 +273,19 @@ export function d10Query(run: Pick<D10Run, 'params'>, crankAngleRad: number): Ou
   return checked.ok ? solveAt(checked.value, crankAngleRad) : { status: 'invalid-input', diagnostics: checked.diagnostics };
 }
 
+/**
+ * The crank speed at which, at one crank angle, the torque of the inertia alone is as large as the torque of the weights alone: the weights of the
+ * upright linkage turned very slowly, the inertia of the flat one, which grows with the square of the speed (2.4.6). The load is left out of both.
+ */
+export function equalTorqueSpeed(params: D10Params, crankAngleRad: number): Numeric {
+  const only = (change: Partial<D10Params>) => d10Query({ params: { ...params, rockerLoadCoupleNm: 0, ...change } }, crankAngleRad);
+  const weights = only({ plane: 'vertical', crankSpeedRadPerS: 0 }), unit = only({ plane: 'horizontal', crankSpeedRadPerS: 1 });
+  if (weights.status !== 'valid' || unit.status !== 'valid') return failed((weights.status === 'valid' ? unit.status : weights.status) as Failure, 'rad/s', weights.diagnostics[0]?.message ?? unit.diagnostics[0]?.message ?? '');
+  const atRest = Math.abs((weights.data as D10Query).torqueNm), atOne = Math.abs((unit.data as D10Query).torqueNm);
+  if (atRest <= NO_FORCE_N || atOne <= NO_FORCE_N) return failed('unsupported', 'rad/s', 'Not defined: at this angle the weights or the inertia ask for no torque.');
+  return valid(Math.sqrt(atRest / atOne), 'rad/s');
+}
+
 // ------------------------------------------------------------------------------------------------------------------------------------------ Run
 /** The angle between the rocker's two stopped positions, from K01's stop angles and M03's poses. */
 function swingBetween(lengths: ReturnType<typeof lengthsMm>, stops: readonly number[]): number | null {
@@ -278,11 +321,11 @@ export function d10Run(params: D10Params): Outcome<D10Run> {
     if (!greatest || sample.torqueNm > greatest.torqueNm) greatest = sample;
     if (!least || sample.torqueNm < least.torqueNm) least = sample;
   }
-  const lengths = lengthsMm(p), stops = rockerStopAngles(lengths);
+  const lengths = lengthsMm(p), stops = rockerStopAngles(lengths), swing = swingBetween(lengths, stops);
   const turn: D10Turn = {
     curve, greatest, least, lastGoodAngleRad: last,
     meanTorqueNm: stopped ? failed('event-limited' as Failure, 'N m', 'Not defined: the turn does not go all the way round.') : valid(sum / EXTREME_INTERVALS, 'N m'),
-    rockerStopsRad: stops, rockerSwingRad: swingBetween(lengths, stops), peakPins,
+    rockerStopsRad: stops, rockerSwingRad: swing, loadWorkPerSwingJ: swing === null ? null : Math.abs(p.rockerLoadCoupleNm) * swing, peakPins,
   };
   const data: D10Run = { params: p, turn };
   if (!stopped) return { status: 'valid', data, diagnostics: [] };

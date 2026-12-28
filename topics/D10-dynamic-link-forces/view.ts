@@ -305,11 +305,3 @@ export function stateSentence(s: Settings): string {
   const q = solvedAt(s), sense = senseOf(q.torqueNm);
   return `Crank at ${degrees(s.thetaDeg)}°. Pin A carries ${sig(q.F32.sizeN)} N; the crank needs ${sig(Math.abs(q.torqueNm))} N·m${sense === 'none' ? '' : ' ' + sense}.`;
 }
-
-export type Rows = readonly (readonly [string, string])[];
-export function readouts(q: D10Query): Rows {
-  return [
-    ['Force at O₂', `${sig(q.F12.sizeN)} N`], ['Force at A', `${sig(q.F32.sizeN)} N`], ['Force at B', `${sig(q.F43.sizeN)} N`], ['Force at O₄', `${sig(q.F14.sizeN)} N`],
-    ['Torque on the crank', `${sig(q.torqueNm)} N·m`], ['Inertia force of the coupler', `${sig(q.inertiaForce3.sizeN)} N`], ['Inertia force of the rocker', `${sig(q.inertiaForce4.sizeN)} N`],
-  ];
-}

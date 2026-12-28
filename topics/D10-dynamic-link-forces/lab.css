@@ -1,7 +1,7 @@
 /* D10. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d10-.
-   The Experiment is one grid: on a phone the linkage, the torque graph, the instruction, what is seen, the controls and More; from 800 px the
-   instruction on top and the linkage beside the graph or the table of runs. */
-.d10-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "rig" "graph" "task" "said" "buttons" "handle" "runs" "more"}
+   The Experiment is one grid: on a phone the instruction with the guess, then the linkage, the torque graph, what is seen, the controls and More;
+   from 800 px the instruction on top and the linkage beside the graph or the table of runs. */
+.d10-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "rig" "graph" "said" "buttons" "handle" "runs" "more"}
 @media(min-width:800px){.d10-try{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nav nav" "task task" "rig graph" "rig said" "buttons buttons" "handle runs" "more more";grid-template-rows:auto auto auto 1fr auto auto auto;column-gap:16px}}
 .d10-try>*{min-width:0}
 .d10-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
@@ -24,6 +24,9 @@
 .d10-waiting{margin:0;padding:28px 12px;border:1px dashed var(--control-border);border-radius:8px;text-align:center;color:var(--muted);font-weight:600}
 .d10-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}.d10-toggles legend{float:left;width:100%;padding:0;margin-bottom:4px;font-weight:600;font-size:14px}
 .d10-h{margin:8px 0 0;font-size:16px}
+.d10-stops{display:flex;flex-wrap:wrap;gap:8px}
+/* The pages let long words break anywhere; a column of numbers must not. A wide table scrolls in its own box. */
+.d10-lesson .plot-table{overflow-wrap:normal}
 .d10-sub>summary,.d10-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .d10-hints:empty{display:none}
 .d10-hints ol{margin:0 0 8px;padding-left:22px}.d10-hints li{margin-bottom:4px}

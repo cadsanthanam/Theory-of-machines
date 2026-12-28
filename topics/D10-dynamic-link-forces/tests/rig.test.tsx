@@ -4,17 +4,18 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
-import { ACTIVITIES } from '../lesson';
+import { ACTIVITIES, lesson } from '../lesson';
+import { metadata } from '../topic';
 import { LINKAGE_BARS, SUPPORTS, Scene, bodyPose, bodyStages, linkagePose, svgBox } from '../Rig';
 import type { SceneProps } from '../Rig';
 import { TryLinkage } from '../TryLinkage';
 import { DEG, LINKS_MM, N_PER_SQUARE, PRESETS, STAGES, appliedCouples, freeBodies, inertiaArrows, paramsOf, pinArrows, poseOf, queryOf, sig } from '../view';
 import type { Activity, Box as Stage, Settings } from '../view';
 
-afterEach(() => { cleanup(); resetGearProblems(); });
+afterEach(() => { cleanup(); resetGearProblems(); vi.unstubAllGlobals(); });
 
 interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
 /** Label boxes in screen pixels for a drawing `px` wide. A letter of a 13 px label is at most 8 px wide on average. */
@@ -145,7 +146,7 @@ describe('the three activities', () => {
     toActivity(2);
     expect(screen.queryByTestId('d10-runs')).toBeNull();
   });
-  it('draws the torque curve only when Play is pressed, and gives the numbers only after it', () => {
+  it('draws the torque curve only when Play is pressed, and keeps the numbers of the turn until the turn is seen or guessed', () => {
     open();
     toActivity(3);
     expect(screen.getByTestId('d10-waiting')).toBeTruthy();
@@ -155,10 +156,118 @@ describe('the three activities', () => {
     expect(screen.getByTestId('d10-torque')).toBeTruthy();
     expect(screen.getByTestId('d10-play').textContent).toBe('Pause');
     expect(screen.getByTestId('d10-cursor').textContent).toContain('the crank');
-    expect(screen.getByTestId('d10-turn-numbers').textContent).toContain('1.81 N·m');
-    expect(screen.getByTestId('d10-table').querySelectorAll('tbody tr')).toHaveLength(13);
+    expect(screen.queryByTestId('d10-turn-numbers')).toBeNull();
+    expect(screen.queryByTestId('d10-table')).toBeNull();
     expect(screen.getByRole('slider', { name: 'Cursor on the curve (degrees)' })).toBeTruthy();
     expect(says()).toBe('');
+  });
+});
+
+/** Animation frames under the test's hand: each one a quarter of a second after the last. */
+function clock() {
+  const queue: FrameRequestCallback[] = [];
+  let now = 0;
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => queue.push(cb));
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  return (seconds: number) => { for (let i = 0; i <= 4 * seconds; i++) act(() => { now += 250; queue.splice(0).forEach((cb) => cb(now)); }); };
+}
+const guess = (n: Activity, option = 0) => fireEvent.click(screen.getByRole('radio', { name: ACTIVITIES[n].options[option]! }));
+const further = () => screen.queryByTestId('d10-further');
+const why = () => screen.queryByText('Why?');
+
+// The guess is never required: what answers it appears after the guess, or after the deed it is about, and never before both.
+describe('what answers a guess', () => {
+  for (const n of [1, 2, 3] as const) it(`activity ${n}: absent on entry, there after a guess alone`, () => {
+    open();
+    toActivity(n);
+    more();
+    expect(further()).toBeNull();
+    expect(why()).toBeNull();
+    expect(screen.queryByTestId('d10-turn-numbers')).toBeNull();
+    expect(screen.getByTestId('d10-until').textContent).toContain('after your guess, or once you ');
+    guess(n);
+    expect(further()!.textContent).toBe(ACTIVITIES[n].more);
+    expect(why()).not.toBeNull();
+    expect(screen.queryByTestId('d10-until')).toBeNull();
+    if (n === 3) expect(screen.getByTestId('d10-turn-numbers').textContent).toContain('1.81 N·m');
+    // A guess is not the deed: nothing is drawn or said on the stage.
+    expect(drawing().querySelectorAll('[data-arrow]')).toHaveLength(0);
+    expect(says()).toBe('');
+  });
+  it('activity 1: there once the slow turn is chosen, with no guess', () => {
+    open();
+    fireEvent.click(screen.getByTestId('d10-slow'));
+    more();
+    expect(further()).not.toBeNull();
+    expect(why()).not.toBeNull();
+  });
+  it('activity 2: there once two different speeds have run, with no guess; one speed does not show the ratio', () => {
+    open();
+    toActivity(2);
+    fireEvent.click(screen.getByTestId('d10-run'));
+    more();
+    expect(further()).toBeNull();
+    expect(why()).toBeNull();
+    // The values of the one run are there.
+    expect(screen.getByTestId('d10-two-ways').textContent).toContain('0.913');
+    expect(experimentBox().textContent).not.toMatch(/hundred times/);
+    fireEvent.click(screen.getByRole('radio', { name: '10 rad/s' }));
+    expect(further()).not.toBeNull();
+    expect(why()).not.toBeNull();
+  });
+  it('activity 3: there once one full turn has played, with no guess', () => {
+    const run = clock();
+    open();
+    toActivity(3);
+    fireEvent.click(screen.getByTestId('d10-play'));
+    more();
+    run(4);
+    expect(further()).toBeNull();
+    expect(screen.queryByTestId('d10-turn-numbers')).toBeNull();
+    expect(says()).toBe('');
+    run(5);
+    expect(says()).toContain('Over a whole turn the two balance.');
+    expect(further()).not.toBeNull();
+    expect(screen.getByTestId('d10-turn-numbers').textContent).toContain('0.000 N·m');
+    expect(screen.getByTestId('d10-table').querySelectorAll('tbody tr')).toHaveLength(13);
+    fireEvent.click(screen.getByTestId('d10-reset'));
+    expect(further()).toBeNull();
+  });
+});
+
+describe('the rocker stops of activity 1', () => {
+  it('are reached exactly by their own buttons, so the stop sentence appears at both', () => {
+    open();
+    fireEvent.click(screen.getByTestId('d10-slow'));
+    more();
+    const stops = screen.getByRole('group', { name: 'Crank angles where the rocker stops' });
+    expect([...stops.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Rocker stop at 48.19°', 'Rocker stop at 240°']);
+    for (const [name, at] of [['Rocker stop at 48.19°', '48.19'], ['Rocker stop at 240°', '240']] as const) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(angleBox().value).toBe(at);
+      expect(says()).toContain('the crank needs 0 N·m.');
+      expect(says()).toContain('The rocker stops here and turns back.');
+    }
+  });
+});
+
+describe('the Overview', () => {
+  it('asks its question without answering its guess, and does not repeat what the page prints by itself', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'intro' })));
+    const text = lesson.overview.paragraphs.join(' ');
+    expect(text).not.toMatch(/torque|over a turn|square of|Time:|By the end|In Four-bar acceleration/);
+    expect(metadata.objectives.map((o) => o.title).join(' ')).not.toMatch(/torque changes over/);
+  });
+});
+
+describe('the plots of the written pages', () => {
+  it('have their values in a table: torque against speed, and torque over a turn', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const rows = (key: string) => [...document.querySelector(`[data-figure=${key}]`)!.querySelectorAll('tbody tr')].map((r) => [...r.children].map((c) => c.textContent));
+    expect(rows('torque-speed')).toHaveLength(11);
+    expect(rows('torque-speed')).toContainEqual(['100', '0.913']);
+    expect(rows('turn')).toHaveLength(13);
+    expect(rows('turn')).toContainEqual(['90', '0.913']);
   });
 });
 

@@ -29,7 +29,7 @@ const uprightSlowLoad = at(flat, { plane: 'vertical', crankSpeedRadPerS: 0, rock
 const turn = turnOf(flat.params), slowTurn = turnOf(paramsOf({ speedRadS: 0, load: true, plane: 'horizontal' }));
 const peak = turn.peakPins.F32!;
 const stops = turn.rockerStopsRad.map((a) => a / DEG);
-const swing = turn.rockerSwingRad!, loadWork = Math.abs(load) * swing;
+const swing = turn.rockerSwingRad!, loadWork = slowTurn.loadWorkPerSwingJ!;
 const stopped = turn.rockerStopsRad.map((a) => queryOf(CASES.P005.params, a));
 const least = turn.least!, greatest = turn.greatest!;
 const everyThirty = Array.from({ length: 12 }, (_, i) => queryOf(flat.params, 30 * i * DEG).torqueNm);
@@ -43,13 +43,9 @@ export const lesson: LessonData = {
   overview: {
     question: 'How much harder must the pins work when the linkage runs fast?',
     paragraphs: [
-      'A packaging machine rocks an arm back and forth with a four-bar linkage. When it runs fast, its pins wear quickly. Its motor also needs more torque than the load alone would ask for.',
-      'The reason is that the links never move steadily. The coupler and the rocker speed up, slow down and turn back. Something must push them to do it, and that push comes through the pins.',
-      'Here is the one idea of this topic. A moving link needs a force to speed up its mass centre, and a couple to change how fast it turns. At a given crank angle, both grow with the square of the crank speed.',
+      'A packaging machine rocks an arm back and forth with a four-bar linkage. When it runs fast, its pins wear quickly.',
       'You will meet one linkage all the way through. The crank is 30 mm, the coupler 60 mm, the rocker 70 mm and the frame 80 mm. The crank turns at a steady 100 rad/s.',
-      `Time: about ${metadata.estimatedMinutes} minutes.`,
-      'By the end you can: find the inertia force and the inertia couple of each moving link; draw each link on its own and solve for the four pin forces and the driving torque; check the driving torque by a power balance; and say how the forces change with speed, and how the torque changes over a turn.',
-      'In Four-bar acceleration you found how fast each link speeds up and turns faster. Here those accelerations tell us what forces the pins must give. Before you start, also recall Newton’s second law, the turning effect (moment) of a force, and a free-body diagram of a body at rest.',
+      'Before you start, also recall Newton’s second law, the turning effect (moment) of a force, and a free-body diagram of a body at rest.',
     ],
     guess: 'The crank turns at a steady speed and nothing loads the rocker. What torque does the crank need? (a) None, because the speed is steady. (b) A torque that is the same all the way round. (c) A torque that changes all the way round.',
     guessNote: 'Write your guess down. The third experiment will answer it.',
@@ -74,7 +70,7 @@ export const lesson: LessonData = {
     ['a_G₃, a_G₄', 'Accelerations of the two mass centres', 'm/s²'],
     ['m₂, m₃, m₄', 'Masses of crank, coupler and rocker', 'kg'],
     ['I₃, I₄', 'Moments of inertia of coupler and rocker about their mass centres', 'kg·m²'],
-    ['F_ij', 'Force of link i on link j. Link 1 is the frame, 2 the crank, 3 the coupler, 4 the rocker', 'N'],
+    ['Fᵢⱼ', 'Force of link i on link j. Link 1 is the frame, 2 the crank, 3 the coupler, 4 the rocker', 'N'],
     ['T', 'Torque on the crank from its shaft, counter-clockwise positive', 'N·m'],
     ['M₄', 'Load couple on the rocker, counter-clockwise positive', 'N·m'],
     ['g', 'Gravity: an arrow of size 9.80665 m/s² that points straight down; zero when the linkage lies flat', 'm/s²'],
@@ -85,6 +81,8 @@ export const lesson: LessonData = {
   concepts: [
     { id: 'mass-centres', title: 'The mass centres move with the pins', gist: 'The middle of a link accelerates halfway between its two ends.', figure: 'accelerations',
       body: [
+        'The links of this linkage never move steadily. The coupler and the rocker speed up, slow down and turn back. Something must push them to do it, and that push comes through the pins.',
+        'Here is the one idea of this topic. A moving link needs a force to speed up its mass centre, and a couple to change how fast it turns. At a given crank angle, both grow with the square of the crank speed.',
         'The four-bar acceleration topic gave you the accelerations of A and B. It also gave how fast the turning of the coupler and of the rocker changes. Each link here has its mass centre G at its middle.',
         'A point halfway along a stiff link has the average of the accelerations of its ends. For the coupler the ends are A and B. For the rocker one end, O₄, is fixed, so its acceleration is zero.',
       ],
@@ -106,24 +104,24 @@ export const lesson: LessonData = {
     { id: 'free-bodies', title: 'One free-body diagram for each link', gist: 'Draw each link alone with every force on it, and give each pin one pair of equal and opposite forces.', figure: 'three-diagrams',
       body: [
         'Draw the crank, the coupler and the rocker apart. On each one put the pin forces at its two ends. Add its weight if the linkage stands upright. Add the load couple on the rocker. Add the inertia force and the inertia couple.',
-        'At a pin, two links push on each other. The force of link i on link j is F_ij. The force of link j on link i is F_ji, equal and opposite. So each pin gives one unknown force, not two.',
+        'At a pin, two links push on each other. The force of link i on link j is Fᵢⱼ. The force of link j on link i is Fⱼᵢ, equal and opposite. So each pin gives one unknown force, not two.',
         'The crank also has the torque T from its shaft. Count the unknowns: four pin forces with two parts each, and T. That makes nine. Three links with three balance equations each give nine equations.',
       ],
-      equations: ['F_ji = −F_ij at every pin', 'on each link: sum of forces = 0, sum of moments = 0, with the inertia force and couple included'],
+      equations: ['Fⱼᵢ = −Fᵢⱼ at every pin', 'on each link: sum of forces = 0, sum of moments = 0, with the inertia force and couple included'],
       example: 'At pin B the rocker pushes the coupler with F₄₃. The coupler pushes the rocker with F₃₄ = −F₄₃.',
       check: { task: 'At pin B the rocker pushes the coupler up and to the right. Which way does the coupler push the rocker?', options: ['Down and to the left.', 'Up and to the right.', 'It does not push back.'], answer: 0,
         replies: ['Right. The two forces are equal and opposite.', 'Not quite. That would leave the pin with a net force.', 'Not quite. A pin always acts on both links.'] } },
     { id: 'solution-order', title: 'Solve link by link, rocker first', gist: 'Two moment equations give the force at B; the force sums then give everything else.', figure: 'order',
       body: [
-        'Directions: x to the right, y up, counter-clockwise positive. For two arrows p and q in the plane, p × q = p_x q_y − p_y q_x. A force F at a place r from a point turns about that point with the moment r × F.',
+        'Directions: x to the right, y up, counter-clockwise positive. For two arrows p and q in the plane, p × q = pₓ q_y − p_y qₓ. A force F at a place r from a point turns about that point with the moment r × F.',
         'Places are measured from O₂. In a formula the letter of a point, such as A, G₃ or O₄, also stands for the arrow from O₂ to that point. So A × F₃₂ uses the arrow from O₂ to A, and G₄ − O₄ is the arrow from O₄ to G₄. The problems give lengths in mm; change them to metres in every moment.',
         'Start with the rocker. Take moments about O₄. The unknown force at O₄ has no moment there, so only F₄₃ is unknown.',
         'Go to the coupler. Take moments about A. The unknown force at A drops out, and again only F₄₃ is unknown.',
         'These are two equations for the two parts of F₄₃. After that each force sum gives one more pin force. The crank’s moment about O₂ gives the driving torque.',
         'More: the two equations fail only when the coupler and the rocker lie in one straight line. Then D = 0 and the pin forces have no single value. Our linkage never gets there.',
       ],
-      equations: ['P₄ = weight + inertia force of the rocker; C₄ = inertia couple + load couple', 'rocker about O₄: u × F₄₃ = k1, with k1 = (G₄ − O₄) × P₄ + C₄', 'coupler about A: w × F₄₃ = k2, with k2 = −[(G₃ − A) × P₃ + C₃]',
-        'D = u × w; F₄₃x = (k1 w_x − u_x k2) / D; F₄₃y = (k1 w_y − u_y k2) / D', 'F₁₄ = F₄₃ − P₄; F₃₂ = F₄₃ + P₃; F₁₂ = −F₃₂ − m₂ g; T = −A × F₃₂'],
+      equations: ['P₄ = weight + inertia force of the rocker; C₄ = inertia couple + load couple', 'rocker about O₄: u × F₄₃ = k₁, with k₁ = (G₄ − O₄) × P₄ + C₄', 'coupler about A: w × F₄₃ = k₂, with k₂ = −[(G₃ − A) × P₃ + C₃]',
+        'D = u × w; F₄₃ₓ = (k₁ wₓ − uₓ k₂) / D; F₄₃y = (k₁ w_y − u_y k₂) / D', 'F₁₄ = F₄₃ − P₄; F₃₂ = F₄₃ + P₃; F₁₂ = −F₃₂ − m₂ g; T = −A × F₃₂'],
       example: `At 100 rad/s with the crank at 90° and no load, F₄₃ has size ${sig(q.F43.sizeN)} N. The driving torque is +${sig(fast)} N·m.`,
       check: { task: 'Why start with the rocker and the coupler, not the crank?', options: ['Their moment equations leave only the force at B unknown.', 'The crank has no forces on it.', 'The rocker is always the heaviest link.'], answer: 0,
         replies: ['Right. Each moment centre removes one unknown force.', 'Not quite. The crank carries the force at A and the force at O₂.', 'Not quite. The order does not depend on the masses.'] } },
@@ -181,7 +179,7 @@ export const lesson: LessonData = {
       ['Inertia force and couple', '−m a_G at G; −I α', 'stiff link; a_G and α from the acceleration analysis'],
       ['Mass-centre acceleration', 'a_G₃ = (a_A + a_B)/2; a_G₄ = a_B/2', 'mass centre at mid-length'],
       ['Uniform bar', 'I = m L²/12', 'thin and uniform'],
-      ['Pin pairs', 'F_ji = −F_ij', 'every pin'],
+      ['Pin pairs', 'Fⱼᵢ = −Fᵢⱼ', 'every pin'],
       ['Order of solution', 'rocker about O₄, coupler about A, then F₁₄, F₃₂, F₁₂; T = −A × F₃₂', 'crank mass centre at O₂'],
       ['Power balance', 'T ω₂ + M₄ ω₄ + sum of m g · v_G = sum of (m a_G · v_G + I α ω)', 'pins without friction; steady crank with its mass centre at O₂'],
       ['Very slow turning', 'T = −M₄ ω₄/ω₂', 'flat linkage'],
@@ -238,16 +236,16 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
     options: ['O₂', 'A', 'B', 'O₄', 'They are all the same'],
     act: 'Choose Turn slowly. Then move the crank with the cursor.',
     lookFor: 'The force at each pin and the torque the crank needs.',
-    why: `Turning slowly, the links need no force to speed them up, and lying flat their weights do nothing here. The coupler is pushed only at its two ends, so the two forces lie along it and are equal. The crank puts in just the power the load takes: T = 1.5 × ${s4(slowLoad.omega4OverOmega2)} = ${sig(slowLoad.torqueNm)} N·m, where ${s4(slowLoad.omega4OverOmega2)} is ω₄ / ω₂.`,
-    more: `Move the cursor to ${stopList.replace(' and ', ' or ')}. The rocker stops there, and the crank needs no torque, although the pins still carry the load: ${sig(stopped[0]!.F32.sizeN)} N at ${s4(stops[0]!)}° and ${sig(stopped[1]!.F32.sizeN)} N at ${fig(stops[1]!, 0)}°. Over a turn the torque runs from ${sig(slowTurn.least!.torqueNm)} to +${sig(slowTurn.greatest!.torqueNm)} N·m. Stand the linkage upright: the weights alone ask for ${sig(weights.torqueNm)} N·m, so with the load the crank needs ${sig(uprightSlowLoad.torqueNm)} N·m at 90°, and the pins no longer carry equal forces.` },
+    why: `Turning slowly, the links need no force to speed them up. While the linkage lies flat their weights do nothing either, so the coupler is pushed only at its two ends: the two forces lie along it and are equal. The crank puts in just the power the load takes. At 90°, T = 1.5 × ${s4(slowLoad.omega4OverOmega2)} = ${sig(slowLoad.torqueNm)} N·m, where ${s4(slowLoad.omega4OverOmega2)} is ω₄ / ω₂.`,
+    more: `The two rocker stop buttons above set the crank to ${stopList}. With the linkage flat the rocker stops there and the crank needs no torque, although the pins still carry the load: ${sig(stopped[0]!.F32.sizeN)} N at ${s4(stops[0]!)}° and ${sig(stopped[1]!.F32.sizeN)} N at ${fig(stops[1]!, 0)}°. Over a turn the torque runs from ${sig(slowTurn.least!.torqueNm)} to +${sig(slowTurn.greatest!.torqueNm)} N·m. Stand the linkage upright: the weights alone ask for ${sig(weights.torqueNm)} N·m, so with the load the crank needs ${sig(uprightSlowLoad.torqueNm)} N·m at 90°, and the pins no longer carry equal forces.` },
   2: { title: 'Now fast',
     start: 'The same linkage, flat, crank at 90°, with no load.',
     predict: 'At 100 rad/s, how many times the torque of 10 rad/s: 10, 100 or 1000?',
     options: ['10', '100', '1000'],
     act: 'Run it at 10, then 50, then 100 rad/s.',
     lookFor: 'The torque and the force at pin A at each speed.',
-    why: 'At the same crank angle every acceleration grows with the square of the speed, and here only the accelerations call for force.',
-    more: `The dashed arrows are the inertia forces at the middles of the coupler and the rocker. Put the 1.5 N·m load back: at 100 rad/s the torque is ${s4(loaded.torqueNm)} N·m, which is ${sig(fast)} plus ${sig(slowLoad.torqueNm)}. With the load on, ten times the speed no longer gives a hundred times the torque. Stand the linkage upright at 10 rad/s with no load: the torque is ${sig(upright10.torqueNm)} N·m, so the crank holds back.` },
+    why: 'At the same crank angle every acceleration grows with the square of the speed. With no load and the linkage flat, only the accelerations call for force.',
+    more: `The inertia forces can be drawn dashed at the middles of the coupler and the rocker. Put the 1.5 N·m load back: at 100 rad/s the torque is ${s4(loaded.torqueNm)} N·m, which is ${sig(fast)} plus ${sig(slowLoad.torqueNm)}. With the load on, ten times the speed no longer gives a hundred times the torque. Stand the linkage upright at 10 rad/s with no load: the torque is ${sig(upright10.torqueNm)} N·m, so the crank holds back.` },
   3: { title: 'Round a turn',
     start: 'The linkage is at 90°, flat, with no load.',
     predict: 'Over one turn, does the crank put in energy, take it out, or neither?',
