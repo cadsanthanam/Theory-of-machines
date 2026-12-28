@@ -44,13 +44,15 @@ export function TryGovernor() {
   const settings = springSettings();
   const [force, setForce] = useState<number>(settings[0]!), [ran, setRan] = useState<readonly number[]>([]), [progress, setProgress] = useState<number | null>(null);
   const sleeve = path[path.length - 1]!, words = ACTIVITIES[activity];
+  // What answers an open guess waits for a guess or for the action: the load changed, a speed set, the strongest setting run.
+  const revealed = guess !== null || (activity === 3 ? ran.includes(settings[2]!) : acted);
 
   const restart = () => { setGuess(null); setLoad(100); setChosen([100]); setActed(false); setPath([stickyStart()]); setForce(settings[0]!); setRan([]); setProgress(null); };
   const go = (a: Activity) => { if (a === activity) return; setActivity(a); restart(); };
 
   const pickLoad = (l: Load) => { setLoad(l); setActed(true); setChosen((c) => (c.includes(l) ? c : [...c, l])); };
   const commit = (next: StickyState) => setPath((p) => [...p, next]);
-  const setSpeed = (rpm: number) => { const v = Math.min(SPEED_RANGE.max, Math.max(SPEED_RANGE.min, rpm)); if (v !== sleeve.rpm) commit(stickyStep(sleeve, v)); };
+  const setSpeed = (rpm: number) => { const v = Math.min(SPEED_RANGE.max, Math.max(SPEED_RANGE.min, rpm)); if (v !== sleeve.rpm) { setActed(true); commit(stickyStep(sleeve, v)); } };
   const setFriction = (on: boolean) => commit(stickyStep({ ...sleeve, frictionOn: on }, sleeve.rpm));
   const pageKeys = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'PageUp' && e.key !== 'PageDown') return;
@@ -80,14 +82,14 @@ export function TryGovernor() {
     if (acted) says = [loadSentence(load), ...(loadExplored(chosen) ? ['You have now tried all three loads.'] : [])];
   } else if (activity === 2) {
     const p = sticky(sleeve.frictionOn), q = pointOf(p, sleeve.radiusM), holding = sleeve.frictionOn && sleeve.response?.state !== 'rose' && sleeve.response?.state !== 'fell';
-    drawing = <PorterDrawing p={p} radiusM={sleeve.radiusM} label={description(sleeve.radiusM, q.liftM!, sleeve.rpm, holding)} testId="d11-governor" />;
+    drawing = <PorterDrawing p={p} radiusM={sleeve.radiusM} label={description(sleeve.radiusM, q.liftM!, sleeve.rpm, holding && revealed)} testId="d11-governor" />;
     readouts = [['Balls from the spindle', `${fig(mmOf(sleeve.radiusM), 1)} mm`], ['Sleeve raised', `${fig(mmOf(q.liftM!), 1)} mm`], ['Speed you set', speedText(sleeve.rpm)]];
     const dots = path.map((s): PlotPoint => [mmOf(s.radiusM), s.rpm]);
     graph = <LinePlot testId="d11-graph" x={PORTER_X} y={PORTER_Y} lines={STOPS} series={[{ name: 'Speeds set', points: [], dots }]} cursor={{ x: mmOf(sleeve.radiusM), ys: [sleeve.rpm] }}
       summary={`Speed against ball radius, one dot for each speed set. Now ${fig(sleeve.rpm)} rev/min with the balls ${fig(mmOf(sleeve.radiusM), 1)} mm out.`} />;
     table = <PlotTable testId="d11-points" caption="The speeds you have set" columns={['Step', 'Speed (rev/min)', 'Ball radius (mm)', 'What the sleeve did']}
-      rows={path.map((s, i) => [String(i), fig(s.rpm), fig(mmOf(s.radiusM), 1), s.response ? STATE_WORDS[s.response.state] : s.frictionOn ? 'held by friction' : 'in balance'])} />;
-    state = stateSentence(sleeve);
+      rows={path.map((s, i) => [String(i), fig(s.rpm), fig(mmOf(s.radiusM), 1), s.response ? STATE_WORDS[s.response.state] : !revealed ? 'start' : s.frictionOn ? 'held by friction' : 'in balance'])} />;
+    state = revealed ? stateSentence(sleeve) : '';
     says = [sleeve.rose, sleeve.fell, stickyExplored(sleeve) ? bandSentence() : ''].filter(Boolean);
   } else {
     const p = spring(force), done = ran.includes(force), radius = progress !== null ? p.radiusLowM + progress * (p.radiusHighM - p.radiusLowM) : done ? p.radiusHighM : p.radiusLowM;
@@ -144,13 +146,21 @@ export function TryGovernor() {
     </div>
 
     <details className="vel-more d11-more" open={more} onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
-      {activity === 1 ? <MoreLoad load={load} /> : null}
-      {activity === 2 ? <MoreSticky sleeve={sleeve} canUndo={path.length > 1} onUndo={() => setPath((p) => p.slice(0, -1))} /> : null}
-      {activity === 3 ? <MoreSpring force={force} /> : null}
+      {!revealed ? <p data-testid="d11-wait">{WAIT[activity]}</p> : <>
+        {activity === 1 ? <MoreLoad load={load} /> : null}
+        {activity === 2 ? <MoreSticky sleeve={sleeve} canUndo={path.length > 1} onUndo={() => setPath((p) => p.slice(0, -1))} /> : null}
+        {activity === 3 ? <MoreSpring force={force} /> : null}
+      </>}
       <p className="vel-note">The arms have no mass, the engine’s torque is not modelled, and these are settled speeds, not how the engine gets there. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;
 }
+
+const WAIT: Readonly<Record<Activity, string>> = {
+  1: 'The curves and figures appear here after you make a guess or change the load.',
+  2: 'The dead band and its plot appear here after you make a guess or change the speed.',
+  3: 'The controlling force and the rule appear here after you make a guess or run the strongest setting.',
+};
 
 function MoreLoad({ load }: { load: Load }) {
   const figures = loadFigures(), here = loadState(load).radiusM;
