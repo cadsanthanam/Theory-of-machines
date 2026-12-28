@@ -98,7 +98,7 @@ describe('the two ways it swings', () => {
 
 describe('the guess stays optional', () => {
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides'].filter((id) => screen.queryByTestId(id));
+    const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides', 'v05-table'].filter((id) => screen.queryByTestId(id));
     const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
     const names = ['1. Find the two ways it swings', '2. Pull one mass only', '3. Tune the absorber'];
     const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(names[activity - 1]!); more(); };
@@ -108,7 +108,7 @@ describe('the guess stays optional', () => {
       () => { fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } }); type('0.4'); },
       () => { for (const k of [1100, 1700, 1600]) spring(k); },
     ];
-    const shown = [['v05-equation', 'v05-node'], ['v05-shares', 'v05-parts'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
+    const shown = [['v05-equation', 'v05-node', 'v05-table'], ['v05-shares', 'v05-parts', 'v05-table'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
     for (const activity of [1, 2, 3] as const) {
       const first = open();
       to(activity);
