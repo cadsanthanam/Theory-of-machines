@@ -19,6 +19,10 @@
 .plot-table-box{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px}
 .plot-table-box:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .plot-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.plot-table caption{caption-side:top;padding:6px 8px;text-align:left;font-weight:600}
 .plot-table :is(th,td){padding:4px 8px;text-align:right;border-bottom:1px solid var(--border);font-weight:400}
 .plot-table thead th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}
+.plot-values{margin-top:6px}
+.plot-values summary{min-height:44px;line-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.plot-values summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media print{.plot-slider{display:none}.plot-table-box{max-height:none;overflow:visible}}
