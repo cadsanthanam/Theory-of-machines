@@ -93,3 +93,21 @@ test('F03 Assessment: six questions with two hints, and answers survive a visit 
   await page.getByRole('link', { name: 'Assessment', exact: true }).click();
   await expect(q.getByTestId('gear-result')).toHaveText(said!);
 });
+
+test('F03 Assessment: a wrong answer gets advice without the value, the right answer the solution line', async ({ page }) => {
+  if (mode !== 'preview') return;
+  // The three pressures of the first question as the independent reference gives them.
+  const { fixtures } = JSON.parse(readFileSync('topics/F03-pivot-collar-bearings/draft/fixtures.json', 'utf8')) as { fixtures: { id: string; expected: { output: string; value: number }[] }[] };
+  const first = fixtures.find((f) => f.id === 'F03-F17')!;
+  const right = ['pressurePa.uniformPressure', 'innerEdgePressurePa.uniformWear', 'outerEdgePressurePa.uniformWear'].map((output) => (first.expected.find((e) => e.output === output)!.value / 1e6).toFixed(3));
+  await open(page, 'assessment');
+  const q = page.getByTestId('gear-F03-P101'), boxes = q.locator('input[type=text]'), said = q.getByTestId('gear-result');
+  await expect(boxes).toHaveCount(3);
+  for (let i = 0; i < 3; i++) await boxes.nth(i).fill('1');
+  await q.getByTestId('gear-check').click();
+  await expect(said).toContainText('Not yet.');
+  for (const value of right) await expect(said).not.toContainText(value);
+  for (const [i, value] of right.entries()) await boxes.nth(i).fill(value);
+  await q.getByTestId('gear-check').click();
+  await expect(said).toContainText('Right. New:');
+});

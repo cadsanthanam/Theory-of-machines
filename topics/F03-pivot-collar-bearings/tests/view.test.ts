@@ -174,6 +174,28 @@ describe('the drawing', () => {
   });
 });
 
+describe('the table under the pressure graph', () => {
+  const lesson = (r: number, key: 'up' | 'uw') => L(`strip.r${r}.${key}`).toFixed(3);
+
+  it('lists the curves that are drawn and no other, with the pressures of the reference', () => {
+    const both = view.stripTable();
+    expect(both.columns).toEqual(['Radius (mm)', 'Uniform pressure (MPa)', 'Uniform wear (MPa)']);
+    expect(both.rows.map((r) => r[0])).toEqual(['30', '35', '40', '45', '50', '55', '60']);
+    for (const r of [30, 40, 45, 50, 60]) expect(both.rows.find((row) => row[0] === String(r))).toEqual([String(r), lesson(r, 'up'), lesson(r, 'uw')]);
+    const one = view.stripTable({}, ['uniformPressure']);
+    expect(one.columns).toEqual(['Radius (mm)', 'Uniform pressure (MPa)']);
+    expect(one.rows.every((row) => row.length === 2 && row[1] === lesson(30, 'up'))).toBe(true);
+  });
+
+  it('has a row for each edge and for the thin ring, and says where the pressure has no limit', () => {
+    expect(view.stripTableRadiiMm({ innerRadiusM: 0.055 })).toEqual([55, 60]);
+    expect(view.stripTableRadiiMm({ innerRadiusM: 0.03 }, 0.042)).toEqual([30, 35, 40, 42, 45, 50, 55, 60]);
+    const solid = view.stripTable({ innerRadiusM: 0 });
+    expect(solid.rows[0]).toEqual(['0', L('solid.up').toFixed(3), view.NO_LIMIT]);
+    expect(solid.rows.at(-1)).toEqual(['60', L('solid.up').toFixed(3), L('solid.uwEdge').toFixed(3)]);
+  });
+});
+
 describe('figures and links', () => {
   it('have a title and words in place of each picture, with no broken text', () => {
     for (const [key, figure] of Object.entries(view.figureTexts())) {

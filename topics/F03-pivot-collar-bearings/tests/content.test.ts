@@ -227,8 +227,17 @@ describe('marking', () => {
   });
 });
 
-/** Constants of the formulas and counting words that the text writes as figures. */
-const CONSTANTS = [1, 2, 3, 4, 5, 60, 90, 100];
+/** The places where a figure belongs to a formula or names a card. Only there is it taken out before the rest of a text is checked. */
+const PLACES: readonly (readonly [RegExp, string])[] = [
+  [/2π (× \d+|n) ?\/ ?60\b/g, ' $1'], // ω = 2π n / 60; the speed stays
+  [/2π/g, ''], // p × r = W / (2π ...)
+  [/\(2\/3\)/g, ''], [/\b2 rₒ \/ 3\b/g, ''], [/\brₒ \/ 2\b/g, ''], [/(?<=\))\/2\b/g, ''], // the friction radii
+  [/\b2 × (\d+) \/ 3\b/g, '$1'], // the same with the radius put in
+  [/4 \(1 \+ k \+ k²\) \/ \(3 \(1 \+ k\)²\)/g, ''], [/\b4\/3\b/g, ''], // the torque ratio
+  [/\b100 × |\bmultiply by 100\b/g, ''], // a percentage
+  [/\b(?:Worked examples?|Practice) [1-4](?:(?:, | and )[1-4])*/g, ''], // the cards by their names
+];
+const unplaced = (texts: readonly string[]) => texts.map((text) => PLACES.reduce((t, [place, rest]) => t.replace(place, rest), text));
 /** Given data of a case and the plain arithmetic on it that the text prints. */
 const given = (c: ProblemCase, extra: readonly number[] = []): number[] => [
   c.loadN, c.loadN / 1000, c.innerMm, c.outerMm, 2 * c.outerMm, c.outerMm - c.innerMm, c.mu, c.revPerMin,
@@ -259,28 +268,38 @@ describe('every number a learner reads', () => {
   it.each(all)('$id', (p) => {
     // The problem's figure shows given data only.
     const figure = p.figure ? figureTexts()[p.figure]! : null;
-    expect(strangers([...strings({ ...p, advice: p.advice ?? {} }), ...strings(figure)], [...CONSTANTS, ...PROBLEM_NUMBERS[p.id]!])).toEqual([]);
+    expect(strangers(unplaced([...strings({ ...p, advice: p.advice ?? {} }), ...strings(figure)]), PROBLEM_NUMBERS[p.id]!)).toEqual([]);
   });
 
   it('the figures of the written sections', () => {
     const { p001: _a, p002: _b, p003: _c, ...reading } = figureTexts();
     void _a; void _b; void _c;
-    const allowed = [...CONSTANTS, ...pool(['F1', 'F2', 'F3', 'F4', 'F6', 'F8'], ['strip', 'ring', 'preset', 'solid', 'narrow', 'two', 'sweep', 'cone60']),
+    const allowed = [...pool(['F1', 'F2', 'F3', 'F4', 'F6', 'F8'], ['strip', 'ring', 'preset', 'solid', 'narrow', 'two', 'sweep', 'cone60']),
       // the thin ring of the figure is drawn at 40 mm; a half of the 12 kN load on each of two collars; the 10 kN scale bar
       40, L('two.load') / 1000, 10];
-    expect(strangers(strings(reading), allowed)).toEqual([]);
+    expect(strangers(unplaced(strings(reading)), allowed)).toEqual([]);
   });
 
   it('the notes beside the problems', () => {
     // the margins of SSOT 3.6
     const margins = [TORQUE, POWER, KW, PRESSURE, RADIUS, FORCE, PCT, PCT2].flatMap(([fixed, part]) => [fixed!, 100 * part!]);
-    expect(strangers([METHODS_INTRO, ...strings(METHODS, []), MARKING_NOTE, ASSESSMENT_NOTE], [...CONSTANTS, ...margins])).toEqual([]);
+    expect(strangers(unplaced([METHODS_INTRO, ...strings(METHODS, []), MARKING_NOTE, ASSESSMENT_NOTE]), margins)).toEqual([]);
   });
 
   it('the Overview, Concepts and Recap', () => {
     // 40 and 50 mm are two radii of the thin-ring table
-    const allowed = [...CONSTANTS, 40, 50, ...pool(['F1', 'F2', 'F3', 'F4', 'F6', 'F7', 'F8'], ['strip', 'ring', 'preset', 'solid', 'narrow', 'two', 'sweep', 'cone60']), metadata.estimatedMinutes];
-    expect(strangers([...strings(lesson), ...strings(glossary, []), ...strings(neighbours, ['to'])], allowed)).toEqual([]);
+    const allowed = [40, 50, ...pool(['F1', 'F2', 'F3', 'F4', 'F6', 'F7', 'F8'], ['strip', 'ring', 'preset', 'solid', 'narrow', 'two', 'sweep', 'cone60']), metadata.estimatedMinutes];
+    expect(strangers(unplaced([...strings(lesson), ...strings(glossary, []), ...strings(neighbours, ['to'])]), allowed)).toEqual([]);
+  });
+
+  it('a figure outside its place in a formula is still a stranger', () => {
+    expect(strangers(unplaced(['It gives 4 N and 60 mm.', 'ω = 2π × 240/60, p = W / (2π r), R_f = 2 rₒ / 3.']), [240])).toEqual(['4 in "It gives 4 N and 60 mm."', '60 in "It gives 4 N and 60 mm."']);
+  });
+
+  it('no symbol is written with a raw underscore where Unicode has the subscript', () => {
+    // R_f and n_c stay: Unicode has no subscript f or c, and the shared pages print plain text.
+    const texts = [...strings(all), ...strings(lesson), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), METHODS_INTRO, MARKING_NOTE, ASSESSMENT_NOTE];
+    for (const text of texts) expect(text.replace(/\bR_f\b|\bn_c\b/g, '')).not.toMatch(/\w_\w/);
   });
 
   it('nothing a learner reads is broken or names an internal id', () => {

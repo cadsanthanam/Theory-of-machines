@@ -231,6 +231,31 @@ export const STRIP_MARKS_M = [0.03, 0.04, 0.045, 0.05, 0.06] as const;
 export const stripMarkLine = (): string =>
   STRIP_MARKS_M.map((r) => `${pressure(valueOf(sampleOf({}, r).pressurePa.uniformWear))} MPa at ${size(r)} mm`).join(', ') + '.';
 
+// The table under the pressure graph (SSOT 4): the curves that are drawn, at radii a learner can read
+
+export const STRIP_TABLE_CAPTION = 'Pressure on the face at radii';
+export const STRIP_TABLE_STEP_MM = 5;
+/** Every 5 mm from the inner edge to the outer edge, both edges, and the radius of the thin ring where there is one. In mm. */
+export function stripTableRadiiMm(c: Case | F03Input = {}, cursorM?: number): readonly number[] {
+  const p = asInput(c), tidy = (x: number) => Math.round(x * 1e6) / 1e6;
+  const inner = tidy(1000 * p.innerRadiusM), outer = tidy(1000 * p.outerRadiusM), step = STRIP_TABLE_STEP_MM;
+  const steps = Array.from({ length: Math.ceil(outer / step) }, (_, i) => i * step).filter((mm) => mm > inner);
+  return [...new Set([inner, ...steps, outer, ...(cursorM === undefined ? [] : [tidy(1000 * cursorM)])])].sort((a, b) => a - b);
+}
+export function stripTable(c: Case | F03Input = {}, drawn: readonly Assumption[] = ASSUMPTIONS, cursorM?: number) {
+  const p = asInput(c), curves = ASSUMPTIONS.filter((a) => drawn.includes(a));
+  return {
+    columns: ['Radius (mm)', ...curves.map((a) => `${ASSUMPTION_NAMES[a]} (MPa)`)],
+    rows: stripTableRadiiMm(p, cursorM).map((mm): readonly string[] => {
+      const at = sampleOf(p, mm / 1000).pressurePa;
+      return [size(mm / 1000), ...curves.map((a) => {
+        if (a === 'uniformPressure') return pressure(at.uniformPressure);
+        return at.uniformWear.valueSI === null ? NO_LIMIT : pressure(at.uniformWear.valueSI);
+      })];
+    }),
+  };
+}
+
 // The three activities of the Experiment
 
 export type ActivityId = 'A001' | 'A002' | 'A003';
@@ -331,7 +356,7 @@ export function moreLines(id: ActivityId, state: MoreState = {}): readonly strin
     if (seen.includes('uniformWear')) {
       if (innerRadiusM === 0) lines.push(`Uniform wear with no hole: ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge, and the curve leaves the graph, labelled “${NO_LIMIT}”.`, product);
       else lines.push(`Uniform wear: ${stripMarkLine()}`, product,
-        `“Twice as hard” holds for this ring because ${size(RIG.outerRadiusM)} is twice ${size(RIG.innerRadiusM)}. In general the inner pressure is r_o / r_i times the outer one.`);
+        `“Twice as hard” holds for this ring because ${size(RIG.outerRadiusM)} is twice ${size(RIG.innerRadiusM)}. In general the inner pressure is rₒ / rᵢ times the outer one.`);
     }
     return lines.length ? lines : [CHOOSE_FIRST];
   }
@@ -425,7 +450,8 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
   const d = dataOf(), solid = dataOf({ innerRadiusM: 0 }), narrow = dataOf({ innerRadiusM: NARROW_INNER_M }), cone = dataOf({ halfAngleRad: 60 * DEG });
   const ring40 = thinRing(0.04);
   const inner = size(RIG.innerRadiusM), outer = size(RIG.outerRadiusM), narrowInner = size(NARROW_INNER_M);
-  const loadKN = trim(fig(RIG.loadN / 1000, 2)), eachKN = trim(fig(RIG.loadN / 2 / 1000, 2));
+  // One of two equal collars: the model run at half the load, whose face is pressed with that half.
+  const loadKN = trim(fig(RIG.loadN / 1000, 2)), eachKN = trim(fig(dataOf({ ...inputOf(), loadN: RIG.loadN / 2 }).normalForceN / 1000, 2));
   const up = pressure(d.pressurePa.uniformPressure), wearIn = pressure(valueOf(d.innerEdgePressurePa.uniformWear)), wearOut = pressure(d.outerEdgePressurePa.uniformWear);
   const solidUp = pressure(solid.pressurePa.uniformPressure), solidEdge = pressure(solid.outerEdgePressurePa.uniformWear);
   const rfUp = radiusFine(d.frictionRadiusM.uniformPressure), rfUw = radiusFine(d.frictionRadiusM.uniformWear);
@@ -451,7 +477,7 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
     thinRing: {
       title: 'One thin ring',
       alt: `A thin ring of the face at 40 mm radius. For each millimetre of its width it carries ${load('uniformPressure')} N and gives ${turn('uniformPressure')} N·m with new faces, and carries ${load('uniformWear')} N and gives ${turn('uniformWear')} N·m with run-in faces.`,
-      labels: ['thin ring at radius 40 mm', 'for each mm of width', 'uniform pressure', 'uniform wear'],
+      labels: ['thin ring at radius 40 mm', 'for each mm of width', 'uniform pressure', 'uniform wear', 'Load and torque of the thin ring'],
     },
     frictionRadii: {
       title: 'The two friction radii',

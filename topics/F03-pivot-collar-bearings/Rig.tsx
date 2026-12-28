@@ -8,7 +8,7 @@ import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import {
   ASSUMPTIONS, ASSUMPTION_NAMES, CONE_STAGE, DEG, FACE_NAMES, FORCE_SCALE, NO_LIMIT, RING_STAGE, SLIDING_BADGE, TORQUE_STRIP,
-  coneScene, dataOf, inputOf, sampleOf, size, stripPoints, stripSummary, torqueBars,
+  STRIP_TABLE_CAPTION, coneScene, dataOf, inputOf, sampleOf, size, stripPoints, stripSummary, stripTable, torqueBars,
 } from './view';
 import type { Case, ringScene } from './view';
 import type { Assumption, F03Input } from './model';
@@ -198,6 +198,8 @@ export interface StripProps {
   /** The radius of the thin ring, marked on the graph. */
   readonly cursorM?: number | undefined;
   readonly summary?: string;
+  /** The heading of the table of values; its own where a page shows more than one graph. */
+  readonly caption?: string;
   readonly testId?: string;
 }
 /** The series names; lab.css finds the leading curve by them. */
@@ -205,7 +207,7 @@ export const SERIES: Readonly<Record<Assumption, string>> = {
   uniformPressure: `${ASSUMPTION_NAMES.uniformPressure} (${FACE_NAMES.uniformPressure})`,
   uniformWear: `${ASSUMPTION_NAMES.uniformWear} (${FACE_NAMES.uniformWear})`,
 };
-export function PressureStrip({ c, shown, faint = [], top, lead = null, cursorM, summary, testId }: StripProps) {
+export function PressureStrip({ c, shown, faint = [], top, lead = null, cursorM, summary, caption = STRIP_TABLE_CAPTION, testId }: StripProps) {
   const p = 'outerRadiusM' in c ? c : inputOf(c), points = stripPoints(p);
   const series = ASSUMPTIONS.map((a) => ({
     name: SERIES[a],
@@ -221,6 +223,7 @@ export function PressureStrip({ c, shown, faint = [], top, lead = null, cursorM,
     <LinePlot summary={summary ?? stripSummary(p, shown, faint)} height={230}
       x={{ name: 'Radius', unit: 'mm', min: 0, max: 1000 * p.outerRadiusM, step: 10 }} y={{ name: 'Pressure', unit: 'MPa', min: 0, max: top, step: top > 3 ? 2 : 0.5 }}
       series={series}
+      table={{ caption, ...stripTable(p, [...shown, ...faint], cursorM), ...(testId ? { testId: testId + '-table' } : {}) }}
       {...(noLimit ? { lines: [{ axis: 'x' as const, at: 0, label: NO_LIMIT }] } : {})}
       {...(at ? { cursor: { x: 1000 * cursorM!, ys: ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => (a === 'uniformPressure' ? at.uniformPressure : at.uniformWear.valueSI!) / 1e6) } } : {})} />
   </div>;
