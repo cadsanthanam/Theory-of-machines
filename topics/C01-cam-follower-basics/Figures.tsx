@@ -100,8 +100,8 @@ export const figures: Readonly<Record<FigureKey, ReactNode>> = {
   diagram: <Fig name="diagram"><Diagram name="diagram" s={START} tips={['knife', 'roller', 'flat']} /></Fig>,
   offset: still('offset', right, { thetaDeg: lowAt, marks: [{ deg: lowAt, text: 'lowest' }, { deg: highAt, text: 'highest' }] }),
   'preset-curves': still('preset-curves', START, { curves: true, centreNames: true }),
-  letters: still('letters', START, { letters: true }),
-  'offset-case': <Fig name="offset-case"><Diagram name="offset-case" s={CASES.P106} tips={['roller', 'flat']} /></Fig>,
+  letters: still('letters', CASES.P104, { letters: true }),
+  'offset-case': still('offset-case', CASES.P106),
 };
 
 /** Hints, each opened by the learner, in order. */
