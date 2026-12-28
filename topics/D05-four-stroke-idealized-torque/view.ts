@@ -117,7 +117,7 @@ export function stateSentence(run: D05Run): string | null {
 export const coefficientText = (run: D05Run): string =>
   run.coefficientOfFluctuationOfEnergy.status === 'valid' ? fig4(run.coefficientOfFluctuationOfEnergy.valueSI!) : run.coefficientOfFluctuationOfEnergy.reason!;
 
-export function description(run: D05Run): string {
+export function description(run: D05Run, mean = true): string {
   const rows = strokeRows(run).map((r) => `${r.name} ${whole(r.workJ)} J`).join(', ');
-  return `Torque on the crank over two turns. Stroke works: ${rows}. Net work ${whole(run.netWorkPerCycleJ)} J; mean torque ${fig4(run.meanTorqueNm)} N·m.`;
+  return `Torque on the crank over two turns. Stroke works: ${rows}. Net work ${whole(run.netWorkPerCycleJ)} J${mean ? `; mean torque ${fig4(run.meanTorqueNm)} N·m` : ''}.`;
 }
