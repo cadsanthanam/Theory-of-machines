@@ -18,8 +18,13 @@
 // order of line styles, so it is still told apart by its dashes. A label that would cover another one moves to a free place.
 //
 // The axis range is the caller's: keep it fixed while a case runs, so that two runs can be compared. The height is in CSS pixels,
-// the width follows the page. A plot is a picture: give the exact values beside it, for example with PlotTable or as text.
+// the width follows the page. A plot is a picture: give its exact values beside it, as text or with PlotTable, or pass them as
+// table={{ caption, columns, rows }} and they sit under the picture, closed until the reader opens them.
+//
+// The slider reads out cursor.text; without it, the position of the cursor with the unit of the x axis.
 import { useEffect, useId, useRef, useState } from 'react';
+import { PlotTable } from './PlotTable';
+import type { PlotTableProps } from './PlotTable';
 import { decimalsOf, niceStep, tickText, ticksOf } from './ticks';
 import './charts.css';
 
@@ -76,6 +81,8 @@ export interface LinePlotProps {
   readonly cursor?: PlotCursor;
   /** The text alternative of the picture. */
   readonly summary: string;
+  /** The exact values of the plot, formatted by the caller, shown under it in a closed block. */
+  readonly table?: PlotTableProps;
   readonly height?: number;
   readonly testId?: string;
 }
@@ -88,7 +95,8 @@ const STYLES = [
   { colour: 'var(--ground)', dash: '10 4 2 4' },
 ] as const;
 const styleOf = (i: number) => STYLES[i % STYLES.length]!;
-const FAINT_OPACITY = 0.55;
+// The least that keeps every line colour at 3 to 1 against the stage in the light theme (master U6).
+const FAINT_OPACITY = 0.8;
 const strokeOf = (faint: boolean | undefined) => (faint ? { strokeWidth: 1.5, strokeOpacity: FAINT_OPACITY } : { strokeWidth: 2.5 });
 
 interface Spot { readonly x: number; readonly y: number; readonly end: boolean }
@@ -96,6 +104,11 @@ interface Box { readonly x0: number; readonly x1: number; readonly y0: number; r
 const boxOf = (s: Spot, chars: number): Box => ({ x0: s.end ? s.x - chars * CHAR : s.x, x1: s.end ? s.x : s.x + chars * CHAR, y0: s.y - 11, y1: s.y + 4 });
 const meets = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const titleOf = (a: PlotAxis) => (a.unit ? `${a.name} (${a.unit})` : a.name);
+/** A cursor position as the slider says it: as many decimals as its step needs, then the axis unit. */
+function positionText(value: number, step: number, unit: string | undefined) {
+  const exact = decimalsOf(step), decimals = exact < 6 ? exact : Math.max(0, Math.ceil(-Math.log10(step)));
+  return tickText(value, decimals) + (unit ? ` ${unit}` : '');
+}
 
 function useWidth() {
   const ref = useRef<SVGSVGElement>(null), [width, setWidth] = useState(640);
@@ -120,7 +133,7 @@ function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled
   return values.map((v) => ({ v, text: Math.round(v / step) % every === 0 ? tickText(v, decimals) : '' }));
 }
 
-export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary, height = 240, testId }: LinePlotProps) {
+export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary, table, height = 240, testId }: LinePlotProps) {
   const [ref, width] = useWidth(), id = useId().replace(/:/g, '');
   const top = 28, bottom = height - 42;
   const yTicks = axisTicks(y, bottom - top, 34, () => LABEL_ROW);
@@ -157,6 +170,7 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
     placed.push(boxOf(spot, chars));
     return spot;
   });
+  const sliderStep = cursor?.step ?? (x.max - x.min) / 200;
   const named = series.length > 1, fills = areas.flatMap((a) => [[a.above, 'above'], [a.below, 'below']] as const).filter(([name]) => name);
   return <div className="plot" data-testid={testId}>
     <svg ref={ref} className="plot-svg" width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={summary}>
@@ -212,7 +226,8 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
       {fills.map(([name, side]) => <li key={side + name}><span className={`plot-swatch plot-fill-${side}`} aria-hidden="true" />{name}</li>)}
     </ul> : null}
     {cursor?.onMove ? <label className="plot-slider">{cursor.label ?? titleOf(x)}
-      <input type="range" min={x.min} max={x.max} step={cursor.step ?? (x.max - x.min) / 200} value={cursor.x} aria-valuetext={cursor.text} onChange={(e) => cursor.onMove!(Number(e.target.value))} />
+      <input type="range" min={x.min} max={x.max} step={sliderStep} value={cursor.x} aria-valuetext={cursor.text ?? positionText(cursor.x, sliderStep, x.unit)} onChange={(e) => cursor.onMove!(Number(e.target.value))} />
     </label> : null}
+    {table ? <details className="plot-values"><summary>Table of values</summary><PlotTable {...table} /></details> : null}
   </div>;
 }
