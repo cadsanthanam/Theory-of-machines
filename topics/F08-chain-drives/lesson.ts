@@ -58,7 +58,7 @@ export const lesson: LessonData = {
     question: 'Is the speed a chain delivers perfectly steady?',
     paragraphs: [
       'The chain of a bicycle or a motorcycle carries the drive from the pedals or the engine to the back wheel. In a factory, chains drive conveyors. A chain gives up friction altogether and grips with teeth, so it cannot slip.',
-      'A chain cannot slip, so is the speed it delivers perfectly steady? Why do sprockets with few teeth run rough?',
+      'A chain cannot slip, so is the speed it delivers perfectly steady? Does the number of teeth on a sprocket make any difference?',
       'You will also use these school skills: changing rev/min to rad/s (multiply by π/30); the speed of a point on a turning body = ω × radius; sine and cosine of an angle; finding an angle from its cosine (the cos⁻¹ key on a calculator); the part of a velocity along a given direction (velocity × the cosine of the angle between them); squares and square roots; rounding up to a whole number.',
       'The chains and speeds in this topic are round numbers chosen for teaching. Nothing here says how much a real chain can carry, how long it lasts or how loud it runs.',
     ],
