@@ -96,25 +96,36 @@ describe('the two ways it swings', () => {
   });
 });
 
-describe('the guess comes first', () => {
-  it('stands above the stage and keeps what answers it until it is made', () => {
-    open();
+describe('the guess stays optional', () => {
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
     const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides'].filter((id) => screen.queryByTestId(id));
     const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
-    const waits = 'Make your guess to see what you should see.';
     const names = ['1. Find the two ways it swings', '2. Pull one mass only', '3. Tune the absorber'];
+    const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(names[activity - 1]!); more(); };
+    const spring = (k: number) => fireEvent.change(screen.getByTestId('v05-spring'), { target: { value: String(k) } });
+    const act = [
+      () => { type('1.257'); fireEvent.click(within(screen.getByRole('group', { name: 'Start' })).getByRole('radio', { name: 'Opposite' })); type('1.257'); },
+      () => { fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } }); type('0.4'); },
+      () => { for (const k of [1100, 1700, 1600]) spring(k); },
+    ];
+    const shown = [['v05-equation', 'v05-node'], ['v05-shares', 'v05-parts'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
     for (const activity of [1, 2, 3] as const) {
-      if (activity > 1) step(names[activity - 1]!);
-      more();
+      const first = open();
+      to(activity);
       expect(screen.getByRole('group', { name: GUESSES[activity - 1]![0] }).compareDocumentPosition(screen.getByTestId('v05-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      if (activity === 1) type('1.257');
-      else if (activity === 2) { fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } }); type('0.4'); }
-      else for (const k of [1100, 1600]) fireEvent.change(screen.getByTestId('v05-spring'), { target: { value: String(k) } });
-      expect(says()).toBe(waits);
       expect(answers()).toEqual([]);
+      act[activity - 1]!();
+      expect(answers()).toEqual(shown[activity - 1]);
+      first.unmount();
+      const second = open();
+      to(activity);
+      expect(answers()).toEqual([]);
+      if (activity === 2) fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } });
+      if (activity === 3) { spring(1100); spring(1600); }
       guess(activity);
-      expect(says()).not.toBe(waits);
-      expect(answers()).toEqual([['v05-equation', 'v05-node'], ['v05-shares', 'v05-parts'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']][activity - 1]);
+      // The two sides of the still mark belong to the learner's own setting, so they need the action.
+      expect(answers()).toEqual(shown[activity - 1]);
+      second.unmount();
     }
   });
 });

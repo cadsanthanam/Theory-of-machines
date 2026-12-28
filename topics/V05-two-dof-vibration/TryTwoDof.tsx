@@ -18,7 +18,7 @@ import { PRESET } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import type { RigProps } from './Rig';
 import {
-  AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, GUESS_FIRST, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
+  AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, MORE_WAITS, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
   RESPONSE_COLUMNS, TRACE_COLUMNS, TUNED_SPRING, VALUE_TIMES_S, WEAK_AXIS_S, WEAK_SPRING, absorberExplored, curvePoint, endSentence, equationText, fixed, freeOf, handOverSentence, mm, moreAbsorber, motionAt,
   placeText, productForm, pulled, released, responsePoints, responseRows, settingRow, sharesSentence, sig3, singleMassSentences, speeds, pairOf, springSentence, startSentence,
   steadyAt, stillSentence, trace, traceRows, traceUpTo, valueRows, visitedCurve,
@@ -152,12 +152,11 @@ export function TryTwoDof() {
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const explored = step === 1 ? done.length === 2 : step === 2 ? out : absorberExplored(visited);
-  // What a run has shown waits for the guess of its activity. The nudge to pull first does not wait.
-  const open = guess !== null;
-  const seenSays = step === 1 ? (done.includes(start) && furthest >= axis - 1e-9 ? startSentence(start) : '')
-    : step === 2 ? (freed && pull !== null && released(furthest, weak) ? handOverSentence(pull, weak) : '')
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || explored;
+  const says = step === 1 ? (done.includes(start) && furthest >= axis - 1e-9 ? startSentence(start) : '')
+    : step === 2 ? (freed && pull !== null && released(furthest, weak) ? handOverSentence(pull, weak) : nudge ? BEFORE_PULL : '')
       : moved ? springSentence(spring) : '';
-  const says = seenSays ? (open ? seenSays : GUESS_FIRST) : step === 2 && nudge && !(freed && pull !== null) ? BEFORE_PULL : '';
 
   // ── The rig ───────────────────────────────────────────────────────────────────────────────────────────────────────
   const steady = step === 3 ? steadyAt(spring, t) : null;
@@ -202,9 +201,9 @@ export function TryTwoDof() {
     : <div>
       <LinePlot testId="v05-curve" height={300} x={{ name: 'Absorber spring', unit: 'N/m', min: SPRINGS[0]!, max: SPRINGS.at(-1)!, step: 200 }} y={{ name: 'Machine swing', unit: 'mm', min: 0, max: CURVE_SCALE_MM, step: 5 }}
         series={[{ name: 'Your points', points: visitedCurve(visited), dots: visitedCurve(visited).filter((q): q is PlotPoint => q !== null) }]}
-        lines={open && visited.includes(TUNED_SPRING) ? [{ axis: 'x', at: TUNED_SPRING, label: 'still' }] : []} cursor={{ x: spring, ys: [curvePoint(spring).swingMm] }}
-        summary={`The size of the machine’s swing for each absorber spring you have tried.${open ? ' ' + springSentence(spring) : ''}`} />
-      {open && visited.includes(TUNED_SPRING) ? <p className="v05-sides" data-testid="v05-sides"><span>← in step with the force</span><span>opposite to the force →</span></p> : null}
+        lines={visited.includes(TUNED_SPRING) ? [{ axis: 'x', at: TUNED_SPRING, label: 'still' }] : []} cursor={{ x: spring, ys: [curvePoint(spring).swingMm] }}
+        summary={`The size of the machine’s swing for each absorber spring you have tried.${' ' + springSentence(spring)}`} />
+      {visited.includes(TUNED_SPRING) ? <p className="v05-sides" data-testid="v05-sides"><span>← in step with the force</span><span>opposite to the force →</span></p> : null}
     </div>;
 
   return <section className="try-velocity" data-testid="v05-experiment" aria-label="Two masses joined by springs" data-step={step} data-time={t.toFixed(4)} data-explored={explored} onKeyDown={space}>
@@ -232,7 +231,7 @@ export function TryTwoDof() {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {more && !open ? <p data-testid="v05-more-waits">{GUESS_FIRST}</p> : null}
+      {more && !open ? <p data-testid="v05-more-waits">{MORE_WAITS}</p> : null}
       {more && open && step === 1 ? <>
         <p data-testid="v05-equation">The frequency equation: {equationText()}</p>
         <p>The shape X₂/X₁ is +1 when the masses move together and −1 when they move opposite ways.</p>

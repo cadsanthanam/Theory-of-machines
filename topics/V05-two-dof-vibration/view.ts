@@ -59,8 +59,8 @@ export function singleMassSentences(): string[] {
 
 // ── Activity 2 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const BEFORE_PULL = 'Pull the left mass first.';
-/** What the Experiment says in place of an observation until the guess of the activity is made. */
-export const GUESS_FIRST = 'Make your guess to see what you should see.';
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
 export function handOverSentence(pullMm: number, weak: boolean): string {
   const time = freeOf(pulled(pullMm, weak)).handOverTimeS!;
   if (!weak) return `The swing passes to the other mass and back: after ${sig3(time)} s the first is still and the second swings the full ${pullMm} mm.`;
