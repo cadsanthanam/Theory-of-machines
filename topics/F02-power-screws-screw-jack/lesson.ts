@@ -21,7 +21,7 @@ export const lesson: LessonData = {
   overview: {
     question: 'When you let go of the handle, does the load stay up or run back down?',
     paragraphs: [
-      'You stop turning the handle of a screw jack that is holding up a beam. Why does the load not come back down? And what does that cost you in effort?',
+      'You stop turning the handle of a screw jack that is holding up a beam. What happens to the load next? And what does it cost you in effort?',
       'A screw jack lifts a heavy load with a small push on a long handle. A screw thread does the work. Screw threads also do the clamping in a bench vice and the pressing in a press screw.',
       'One turn of a screw thread, laid out flat, is a ramp. You already know how a crate behaves on a ramp. In this topic you wrap that ramp round a screw, and find the torque to raise a load, the torque to lower it, and whether the screw holds by itself.',
       'Skills you will use: torque as force times radius; work as torque times the angle turned; tangent and inverse tangent in degrees; the friction angle φ, with tan φ = μ.',

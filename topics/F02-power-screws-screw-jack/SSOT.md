@@ -689,3 +689,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.
 
 **Revision 0.3, runtime wave 2 stage B, 28 December 2026:** the six screens built as a preview-only draft; no approval. Findings 5.5-F39 to 5.5-F42; section 6 brought up to date. Status still draft; T0 and every gate BLOCKED.
+
+**Revision 0.3, addition of 28 December 2026:** the Overview opens with "What happens to the load next?" in place of "Why does the load not come back down?", which half answered the guess below it (provisional presentation decision, as 5.5-F39; `draft/content.md` unchanged).
