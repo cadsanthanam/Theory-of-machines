@@ -23,7 +23,7 @@ function only<T extends { governorType: string }>(type: T['governorType'], read:
     return value.governorType === type ? { ok: true, value } : { ok: false, diagnostics: [{ code: 'other-governor', message: 'This case is for another kind of governor.', fields: ['governorType'] }] };
   };
 }
-const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, conventionId: CONVENTION_ID, solver: { method: { label: 'method', unitSI: '', value: 'closed form' } } };
+const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, conventionId: CONVENTION_ID, solver: {} };
 
 export const porterRun = defineStructuredStaticRun({ ...shared, modelId: 'd11-governor', parameters: PORTER, read: only<PorterInput>('porter', validateGovernor), solve: (p) => solveGovernor(p) });
 export const hartnellRun = defineStructuredStaticRun({ ...shared, modelId: 'd11-governor', parameters: HARTNELL, read: only<HartnellInput>('hartnell', validateGovernor), solve: (p) => solveGovernor(p) });
