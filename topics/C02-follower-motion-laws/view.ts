@@ -1,8 +1,8 @@
 // C02 view: turns the model's SI results into millimetres, degrees and rev/min for the diagram and the sentences of the Experiment.
 // Every motion quantity comes from model.ts; this file converts, orders, rounds and words. Rates are shown to three significant figures.
-import { DEG, RPM } from '../../src/shared/learning/authoring';
+import { DEG } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
-import { LAWS, prepare, query, solve } from './model';
+import { camSpeedFromRpm, LAWS, prepare, query, solve } from './model';
 import type { Join, LawKey, MotionData, MotionInput, MotionPosition, Program } from './model';
 
 /** The motion on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -33,7 +33,7 @@ export const wrapDeg = (deg: number): number => ((deg % 360) + 360) % 360;
 
 export const inputOf = (s: Settings): MotionInput => ({
   lift: s.liftMm / 1000, riseAngle: s.riseDeg * DEG, topDwell: s.topDeg * DEG, returnAngle: s.returnDeg * DEG, bottomDwell: bottomDeg(s) * DEG,
-  riseLaw: s.riseLaw, returnLaw: s.returnLaw, camSpeed: s.rpm * RPM,
+  riseLaw: s.riseLaw, returnLaw: s.returnLaw, camSpeed: camSpeedFromRpm(s.rpm),
 });
 /** The model's answers for settings known to be valid. Throws otherwise, so a bad constant fails a test and never reaches a learner. */
 export function motionOf(s: Settings): MotionData {
@@ -129,15 +129,30 @@ export function timesSentence(s: Settings): string {
   const parts = [`the rise takes ${sec(time('rise')!)}`, ...(top === undefined ? [] : [`the wait ${sec(top)}`]), `the return ${sec(time('return')!)}`, ...(bottom === undefined ? [] : [`the last wait ${sec(bottom)}`])];
   return `At ${plain(s.rpm, 1)} rev/min ${parts.join(', ').replace(/, ([^,]*)$/, ' and $1')}; one turn takes ${sec(d.turnTime)}.`;
 }
-/** What choosing a law for the rise shows. The words about "the four" hold for the four laws of the experiment on one rise. */
+/** The line under the program's fields: the wait left over, and the cam speed in the other unit. */
+export const bottomSentence = (s: Settings): string => `Wait at the bottom: ${bottomDeg(s)}° (what is left of the turn). Cam speed ${sig3(inputOf(s).camSpeed)} rad/s.`;
+/** The cam angles where the parts of the turn end, with the time of each. */
+export function partTimes(s: Settings): { readonly angles: readonly string[]; readonly seconds: readonly string[] } {
+  const d = motionOf(s), ends = [0, s.riseDeg, s.riseDeg + s.topDeg, s.riseDeg + s.topDeg + s.returnDeg];
+  return { angles: [...ends, 360].map((a) => plain(a) + '°'), seconds: [...ends.map((a) => (a === 0 ? '0' : sig3(positionAt(s, a).time))), sig3(d.turnTime)] };
+}
+const acceleratesAtOnce = (j: Join) => j.class === 'velocity-step' || j.class === 'acceleration-step';
+/** What choosing a law for the rise shows. The words about "the four" hold for the four laws of the experiment on one rise. What happens
+    where the rise meets its neighbours is read from the joins, because it depends on the waits and on the return. */
 export function lawSentence(s: Settings): string {
-  const rise = stroke(s, 'rise'), first = motionOf(s).joins.find((j) => joinDeg(j) === 0)!;
+  const d = motionOf(s), rise = stroke(s, 'rise'), first = d.joins.find((j) => joinDeg(j) === 0)!;
+  const ends = d.joins.filter((j) => joinDeg(j) === 0 || Math.abs(joinDeg(j) - s.riseDeg) < 1e-6).filter(acceleratesAtOnce);
+  const jumpsSomewhere = ends.length === 0 ? '' : ends.length === 2 ? 'at both ends of the rise' : joinDeg(ends[0]!) === 0 ? 'as the rise starts' : 'as the rise ends';
   switch (s.riseLaw) {
     case 'uniform-velocity': return `The smallest peak speed of the four, ${sig3(rise.velocity)} m/s, but the velocity jumps at both ends of the rise, so the acceleration there is not a finite number.`;
-    case 'simple-harmonic': return `A peak speed of ${sig3(rise.velocity)} m/s, and the acceleration jumps straight to ${sig3(first.after.a)} m/s² as the rise starts.`;
+    case 'simple-harmonic': return first.class === 'acceleration-step'
+      ? `A peak speed of ${sig3(rise.velocity)} m/s, and the acceleration jumps straight to ${sig3(first.after.a)} m/s² as the rise starts.`
+      : `A peak speed of ${sig3(rise.velocity)} m/s. The acceleration does not jump as the rise starts here, because the return before it ends at the same ${sig3(first.after.a)} m/s².`;
     case 'uniform-acceleration': return `The lowest peak acceleration of the four, ${sig3(rise.acceleration)} m/s², but it flips from plus to minus half way up.`;
-    case 'cycloidal': return `No jump in velocity or acceleration anywhere on the rise, and it pays for that with the largest peak acceleration of the four, ${sig3(rise.acceleration)} m/s².`;
-    case 'polynomial-345': return `A peak speed of ${sig3(rise.velocity)} m/s and a peak acceleration of ${sig3(rise.acceleration)} m/s², with no jump in velocity or acceleration on the rise.`;
+    case 'cycloidal': return jumpsSomewhere
+      ? `No jump in velocity or acceleration inside the rise, and the largest peak acceleration of the four, ${sig3(rise.acceleration)} m/s². Here the acceleration still jumps ${jumpsSomewhere}, because the neighbouring return starts or ends with a value that is not zero.`
+      : `No jump in velocity or acceleration anywhere on the rise, and it pays for that with the largest peak acceleration of the four, ${sig3(rise.acceleration)} m/s².`;
+    case 'polynomial-345': return `A peak speed of ${sig3(rise.velocity)} m/s and a peak acceleration of ${sig3(rise.acceleration)} m/s², ${jumpsSomewhere ? `and the acceleration jumps ${jumpsSomewhere}` : 'with no jump in velocity or acceleration on the rise'}.`;
   }
 }
 /** What happens at the start of the rise, where the third activity stops. */
@@ -248,12 +263,19 @@ export const joinRows = (s: Settings): readonly (readonly [string, string])[] =>
 /** The largest values on the rise for each of the four laws of the experiment, as text. A rate that is not finite at the ends says so. */
 export function lawRows(s: Settings): readonly (readonly string[])[] {
   return EXPERIMENT_LAWS.map((riseLaw) => {
-    const d = motionOf({ ...s, riseLaw }), p = d.strokePeaks.find((x) => x.stroke === 'rise')!, start = d.joins.find((j) => joinDeg(j) === 0)!.class;
-    const a = start === 'velocity-step' ? `${sig3(p.acceleration)}, not finite at the ends` : sig3(p.acceleration);
-    const j = start === 'velocity-step' || start === 'acceleration-step' ? `${sig3(p.jerk)}, not finite at the ends` : sig3(p.jerk);
-    return [LAW_NAME[riseLaw], sig3(p.velocity), a, j];
+    const d = motionOf({ ...s, riseLaw }), p = d.strokePeaks.find((x) => x.stroke === 'rise')!;
+    // Where on the rise a join of one of these classes lies, in words; empty when there is none.
+    const where = (classes: readonly Join['class'][]): string => {
+      const on = (deg: number) => d.joins.some((j) => Math.abs(joinDeg(j) - deg) < 1e-6 && classes.includes(j.class));
+      const start = on(0), end = on(s.riseDeg), middle = riseLaw === 'uniform-acceleration' && on(s.riseDeg / 2);
+      const places = [...(start && end ? ['at the ends'] : start ? ['at the start'] : end ? ['at the end'] : []), ...(middle ? ['half way'] : [])];
+      return places.length ? `, not finite ${places.join(' and ')}` : '';
+    };
+    return [LAW_NAME[riseLaw], sig3(p.velocity), sig3(p.acceleration) + where(['velocity-step']), sig3(p.jerk) + where(['velocity-step', 'acceleration-step'])];
   });
 }
+/** The parts of a list of plot points that lie on the rise. */
+export const onRise = <P extends readonly [number, number] | null>(s: Settings, points: readonly P[]): P[] => points.filter((p) => p === null || p[0] <= s.riseDeg);
 /** The dial and follower beside the diagram, said in words. */
 export const followerText = (s: Settings, thetaDeg: number): string => `Cam turned ${plain(thetaDeg, 1)}°. The follower is ${fig(followerHeightMm(s, thetaDeg), 2)} mm above its lowest position, out of a lift of ${s.liftMm} mm. The cam’s shape is not drawn here.`;
 

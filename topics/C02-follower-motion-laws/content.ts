@@ -1,10 +1,10 @@
 // C02 written problems: four worked examples, four practice problems and eight questions, two for each objective.
-// The wording is that of draft/content.md. Every number a learner reads or is marked against is computed here from model.ts (through view.ts)
-// from the given sizes. tests/content.test.ts compares each one with draft/fixtures.json, which the reference scripts write without the model.
+// The wording is that of draft/content.md. Every marked answer is an output of model.ts, reached here through view.ts from the given sizes;
+// the working lines and the slips also do small sums on those outputs, such as a return's 1 − f. tests/content.test.ts compares each one with draft/fixtures.json, which the reference scripts write without the model.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, DEG, num, RPM } from '../../src/shared/learning/authoring';
 import type { LawKey } from './model';
-import { bottomDeg, fig, LAW_NAME, motionOf, plain, positionAt, sig, sig3, START } from './view';
+import { bottomDeg, fig, inputOf, LAW_NAME, motionOf, plain, positionAt, sig, sig3, START } from './view';
 import type { Settings } from './view';
 
 /** A problem with its hints in order. The shared cards show `hint`, which holds them all; a screen may show them one at a time. */
@@ -36,13 +36,13 @@ export const CASES = {
 } as const;
 export type CaseId = keyof typeof CASES;
 
-const omega = (s: Settings) => s.rpm * RPM;
+const omega = (s: Settings) => inputOf(s).camSpeed;
 const stroke = (s: Settings, which: 'rise' | 'return' = 'rise') => motionOf(s).strokePeaks.find((p) => p.stroke === which)!;
 const time = (s: Settings, kind: 'rise' | 'topDwell' | 'return' | 'bottomDwell') => motionOf(s).segments.find((g) => g.kind === kind)!.duration;
 /** Displacement in millimetres and the rates in SI, at one cam angle. */
 export function at(s: Settings, deg: number) {
   const p = positionAt(s, deg);
-  return { s: 1000 * p.displacement.valueSI!, v: p.velocity.status === 'valid' ? p.velocity.valueSI : NaN, a: p.acceleration.status === 'valid' ? p.acceleration.valueSI : NaN };
+  return { shape: p.shape, s: 1000 * p.displacement.valueSI!, v: p.velocity.status === 'valid' ? p.velocity.valueSI : NaN, a: p.acceleration.status === 'valid' ? p.acceleration.valueSI : NaN };
 }
 export const joinsOf = (s: Settings) => motionOf(s).joins.map((j) => ({ deg: j.angle / DEG, ...j }));
 /** The same program with each law in turn on the rise, for one stroke's largest values. */
@@ -61,14 +61,14 @@ const three = (id: string, label: string, unit: Unit, value: number) =>
 const wrong = (otherwise: string, ...slips: readonly (readonly [number, string])[]): Advice => ({ otherwise, slips: slips.map(([value, says]) => ({ value, says })) });
 
 const mm2 = (x: number) => fig(x, 2) + ' mm', d = (x: number) => plain(x, 1) + '°';
-const p1 = CASES.P001, p1p = stroke(p1), p1a = at(p1, 50), p1T = time(p1, 'rise'), p1h = p1.liftMm / 1000;
-const p2 = CASES.P002, p2p = stroke(p2), p2a = at(p2, 30), p2b = at(p2, 60), p2m = joinsOf(p2), p2T = time(p2, 'rise'), p2h = p2.liftMm / 1000;
-const p3 = CASES.P003, p3p = stroke(p3), p3a = at(p3, 25), p3T = time(p3, 'rise'), p3h = p3.liftMm / 1000;
+const p1 = CASES.P001, p1p = stroke(p1), p1a = at(p1, 50), p1T = time(p1, 'rise'), p1h = p1.liftMm / 1000, [p1v, p1w] = p1p.scales;
+const p2 = CASES.P002, p2p = stroke(p2), p2a = at(p2, 30), p2b = at(p2, 60), p2m = joinsOf(p2), p2T = time(p2, 'rise'), [p2v, p2w] = p2p.scales;
+const p3 = CASES.P003, p3p = stroke(p3), p3a = at(p3, 25), p3T = time(p3, 'rise'), [p3v, p3w, p3x] = p3p.scales;
 const p4 = CASES.P004, p4r = stroke(p4), p4f = stroke(p4, 'return'), p4a = at(p4, 60), p4b = at(p4, 120), p4c = at(p4, 180), p4e = at(p4, 240);
 const sh = CASES.preset, cy: Settings = { ...START, riseLaw: 'cycloidal', returnLaw: 'cycloidal' }, shJ = joinsOf(sh), cyJ = joinsOf(cy);
 const p6 = CASES.P006, p6J = joinsOf(p6), p6p = stroke(p6), p6T = time(p6, 'rise');
-const p7 = CASES.P007, p7T = time(p7, 'rise'), p7h = p7.liftMm / 1000, four7 = FOUR.map((law) => onRise(p7, law));
-const p8 = CASES.P008, p8T = time(p8, 'rise'), p8h = p8.liftMm / 1000, four8 = FOUR.map((law) => onRise(p8, law)), p8half = onRise({ ...p8, rpm: p8.rpm / 2 }, 'cycloidal');
+const p7 = CASES.P007, p7T = time(p7, 'rise'), [p7v, p7w] = stroke(p7).scales, four7 = FOUR.map((law) => onRise(p7, law));
+const p8 = CASES.P008, p8T = time(p8, 'rise'), [p8v, p8w] = stroke(p8).scales, four8 = FOUR.map((law) => onRise(p8, law)), p8half = onRise({ ...p8, rpm: p8.rpm / 2 }, 'cycloidal');
 
 export const solved: readonly MotionProblem[] = ([
   { id: 'C02-P001', kind: 'worked', prompt: 'A simple harmonic rise. Find the cam speed and stroke time, the displacement, velocity and acceleration at a cam angle of 50°, and the largest velocity and acceleration.',
@@ -78,12 +78,12 @@ export const solved: readonly MotionProblem[] = ([
     methods: [{ name: 'Solution', steps: [
       `Cam speed: ω = 2π × ${p1.rpm}/60 = ${sig(omega(p1), 4)} rad/s.`,
       `Stroke angle in radians: ${p1.riseDeg}° = ${sig(p1.riseDeg * DEG, 4)} rad. Stroke time T = β/ω = ${sig(p1.riseDeg * DEG, 4)}/${sig(omega(p1), 4)} = ${sig(p1T, 4)} s.`,
-      `Sizes: h/T = ${fig(p1h, 3)}/${sig(p1T, 4)} = ${sig(p1h / p1T, 4)} m/s; h/T² = ${sig(p1h / p1T ** 2, 4)} m/s².`,
+      `Sizes: h/T = ${fig(p1h, 3)}/${sig(p1T, 4)} = ${sig(p1v, 4)} m/s; h/T² = ${sig(p1w, 4)} m/s².`,
       `Fraction done at 50°: u = 50/${p1.riseDeg} = 1/3, so πu = 60°.`,
-      `Displacement: s = h(1 − cos 60°)/2 = ${p1.liftMm} × ${plain(p1a.s / p1.liftMm)} = ${mm2(p1a.s)}.`,
+      `Displacement: s = h(1 − cos 60°)/2 = ${p1.liftMm} × ${plain(p1a.shape)} = ${mm2(p1a.s)}.`,
       `Velocity: v = (h/T)(π/2) sin 60° = ${sig3(p1a.v)} m/s, upward.`,
       `Acceleration: a = (h/T²)(π²/2) cos 60° = ${sig3(p1a.a)} m/s², upward: the follower is speeding up.`,
-      `Largest velocity at u = 1/2 (75°): ${sig(p1h / p1T, 4)} × π/2 = ${sig3(p1p.velocity)} m/s. Largest acceleration at the ends: ${sig(p1h / p1T ** 2, 4)} × π²/2 = ${sig3(p1p.acceleration)} m/s².`,
+      `Largest velocity at u = 1/2 (75°): ${sig(p1v, 4)} × π/2 = ${sig3(p1p.velocity)} m/s. Largest acceleration at the ends: ${sig(p1w, 4)} × π²/2 = ${sig3(p1p.acceleration)} m/s².`,
       'What it means. The acceleration is largest at the very start and end, which is exactly where it jumps from or to zero.',
     ] }], slip: '', explanation: '' },
   { id: 'C02-P003', kind: 'practice', prompt: 'A cycloidal rise. Find ω and T; at 25°, the displacement, velocity and acceleration; and the largest velocity, acceleration and jerk.',
@@ -99,16 +99,16 @@ export const solved: readonly MotionProblem[] = ([
     },
     hints: [`u = 25/${p3.riseDeg}.`, 'f′ = 1 − cos 2πu and f″ = 2π sin 2πu.', 'The largest jerk is at the ends: (h/T³) × 4π².'],
     methods: [{ name: 'Solution', steps: [
-      `ω = ${sig(omega(p3), 4)} rad/s; T = ${sig(p3.riseDeg * DEG, 4)}/${sig(omega(p3), 4)} = ${sig3(p3T)} s; h/T = ${sig3(p3h / p3T)} m/s; h/T² = ${sig3(p3h / p3T ** 2)} m/s²; h/T³ = ${sig(p3h / p3T ** 3, 4)} m/s³.`,
-      `u = 0.25: f = 0.25 − 1/(2π) = ${sig3(p3a.s / p3.liftMm)}, so s = ${mm2(p3a.s)}. f′ = 1, so v = ${sig3(p3a.v)} m/s. f″ = 2π, so a = ${sig3(p3a.a)} m/s², the largest.`,
-      `Largest velocity 2 × ${sig3(p3h / p3T)} = ${sig3(p3p.velocity)} m/s at 50°. Largest jerk 4π² × ${sig(p3h / p3T ** 3, 4)} = ${sig3(p3p.jerk)} m/s³.`,
+      `ω = ${sig(omega(p3), 4)} rad/s; T = ${sig(p3.riseDeg * DEG, 4)}/${sig(omega(p3), 4)} = ${sig3(p3T)} s; h/T = ${sig3(p3v)} m/s; h/T² = ${sig3(p3w)} m/s²; h/T³ = ${sig(p3x, 4)} m/s³.`,
+      `u = 0.25: f = 0.25 − 1/(2π) = ${sig3(p3a.shape)}, so s = ${mm2(p3a.s)}. f′ = 1, so v = ${sig3(p3a.v)} m/s. f″ = 2π, so a = ${sig3(p3a.a)} m/s², the largest.`,
+      `Largest velocity 2 × ${sig3(p3v)} = ${sig3(p3p.velocity)} m/s at 50°. Largest jerk 4π² × ${sig(p3x, 4)} = ${sig3(p3p.jerk)} m/s³.`,
     ] }], slip: '', explanation: 'A quarter of the way up, the cycloidal follower has moved much less than a quarter of the lift.' },
   { id: 'C02-P002', kind: 'worked', prompt: 'Uniform acceleration and retardation. Find the displacement, velocity and acceleration at 30° and at 60°, and the largest velocity.',
     given: [`A rise of ${p2.liftMm} mm with uniform acceleration and retardation`, `Cam angle of the rise ${p2.riseDeg}°`, `Cam speed ω = ${plain(omega(p2))} rad/s`],
     fields: [val('T', 'Stroke time T', 's', p2T, 3), val('s30', 's at 30°', 'mm', p2a.s, 2), three('v30', 'v at 30°', 'm/s', p2a.v), three('a30', 'a at 30°', 'm/s²', p2a.a),
       val('s60', 's at 60°', 'mm', p2b.s, 2), three('v60', 'v at 60°', 'm/s', p2b.v), three('a60', 'a at 60°', 'm/s²', p2b.a), three('vmax', 'Largest velocity', 'm/s', p2p.velocity), ang('vmaxat', 'Cam angle of the largest velocity', (p2p.velocityAt as readonly number[])[0]! / DEG)],
     methods: [{ name: 'Solution', steps: [
-      `T = (π/2)/${plain(omega(p2))} = ${sig(p2T, 4)} s; h/T = ${sig(p2h / p2T, 4)} m/s; h/T² = ${sig(p2h / p2T ** 2, 4)} m/s².`,
+      `T = (π/2)/${plain(omega(p2))} = ${sig(p2T, 4)} s; h/T = ${sig(p2v, 4)} m/s; h/T² = ${sig(p2w, 4)} m/s².`,
       `At 30°, u = 1/3, in the first half: s = 2u²h = ${p2.liftMm} × 2/9 = ${mm2(p2a.s)}. v = (h/T) × 4u = ${sig3(p2a.v)} m/s. a = +4 h/T² = +${sig3(p2a.a)} m/s².`,
       `At 60°, u = 2/3, in the second half: s = ${p2.liftMm} × (1 − 2 × (1/3)²) = ${mm2(p2b.s)}. v = (h/T) × 4(1 − u) = ${sig3(p2b.v)} m/s. a = −4 h/T² = ${sig3(p2b.a)} m/s².`,
       `Largest velocity half way (45°): 2 h/T = ${sig3(p2p.velocity)} m/s. There the acceleration jumps from +${sig3(p2m[1]!.before.a)} to ${sig3(p2m[1]!.after.a)} m/s².`,
@@ -141,7 +141,7 @@ export const solved: readonly MotionProblem[] = ([
       `At 60°: u = 2/3; s = ${p4.liftMm} × (1 − cos 120°)/2 = ${mm2(p4a.s)}; v = ${sig3(p4a.v)} m/s; a = ${sig3(p4a.a)} m/s².`,
       `At 120°: the wait at the top: s = ${mm2(p4b.s)}, at rest.`,
       `At 180°: u = 1/3; f = 2/9; s = ${p4.liftMm} × (1 − 2/9) = ${mm2(p4c.s)}; v = −(${fig(p4.liftMm / 1000, 3)}/${sig(time(p4, 'return'), 4)}) × 4/3 = ${sig3(p4c.v)} m/s; a = −4 h/T² = ${sig3(p4c.a)} m/s².`,
-      `At 240°: u = 7/9; f = 1 − 2 × (2/9)² = ${sig3(1 - p4e.s / p4.liftMm)}; s = ${mm2(p4e.s)}; v = ${sig3(p4e.v)} m/s; a = +${sig3(p4e.a)} m/s², because the follower is slowing down.`,
+      `At 240°: u = 7/9; f = 1 − 2 × (2/9)² = ${sig3(1 - p4e.shape)}; s = ${mm2(p4e.s)}; v = ${sig3(p4e.v)} m/s; a = +${sig3(p4e.a)} m/s², because the follower is slowing down.`,
       `Peaks: rise ${sig3(p4r.velocity)} m/s and ${sig3(p4r.acceleration)} m/s²; return ${sig3(p4f.velocity)} m/s (at ${d((p4f.velocityAt as readonly number[])[0]! / DEG)}) and ${sig3(p4f.acceleration)} m/s².`,
     ] }], slip: '', explanation: 'Each stroke has its own time, so each has its own largest values.' },
   { id: 'C02-P005', kind: 'worked', prompt: 'Joins of the motion of this topic, first with simple harmonic motion on both strokes, then with cycloidal motion on both. Find every join, what jumps there, and by how much.',
@@ -150,9 +150,9 @@ export const solved: readonly MotionProblem[] = ([
       ...cyJ.map((j, i) => three(`cyc${i + 1}`, `Cycloidal: jump in jerk at ${d(j.deg)}`, 'm/s³', j.steps.j))],
     methods: [{ name: 'Solution', steps: [
       `The joins are at ${shJ.map((j) => d(j.deg)).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
-      `Rise: h/T² = ${sig3(sh.liftMm / 1000 / time(sh, 'rise') ** 2)} m/s². Simple harmonic ends with f″ = ±π²/2, so the acceleration just inside the rise is +${sig3(shJ[0]!.after.a)} m/s² at its start and ${sig3(shJ[1]!.before.a)} m/s² at its end.`,
+      `Rise: h/T² = ${sig3(stroke(sh).scales[1])} m/s². Simple harmonic ends with f″ = ±π²/2, so the acceleration just inside the rise is +${sig3(shJ[0]!.after.a)} m/s² at its start and ${sig3(shJ[1]!.before.a)} m/s² at its end.`,
       `At 0°: from 0 to +${sig3(shJ[0]!.after.a)}, a jump of +${sig3(shJ[0]!.steps.a)} m/s². At ${d(shJ[1]!.deg)}: from ${sig3(shJ[1]!.before.a)} to 0, a jump of +${sig3(shJ[1]!.steps.a)} m/s².`,
-      `Return: h/T² = ${sig3(sh.liftMm / 1000 / time(sh, 'return') ** 2)} m/s². On a return the signs reverse: ${sig3(shJ[2]!.after.a)} m/s² just after ${d(shJ[2]!.deg)} and +${sig3(shJ[3]!.before.a)} m/s² just before ${d(shJ[3]!.deg)}. So the jumps are ${sig3(shJ[2]!.steps.a)} m/s² at ${d(shJ[2]!.deg)} and ${sig3(shJ[3]!.steps.a)} m/s² at ${d(shJ[3]!.deg)}.`,
+      `Return: h/T² = ${sig3(stroke(sh, 'return').scales[1])} m/s². On a return the signs reverse: ${sig3(shJ[2]!.after.a)} m/s² just after ${d(shJ[2]!.deg)} and +${sig3(shJ[3]!.before.a)} m/s² just before ${d(shJ[3]!.deg)}. So the jumps are ${sig3(shJ[2]!.steps.a)} m/s² at ${d(shJ[2]!.deg)} and ${sig3(shJ[3]!.steps.a)} m/s² at ${d(shJ[3]!.deg)}.`,
       'Simple harmonic strokes start and end at rest, so the velocity never jumps. At all four joins the jerk is not a finite number.',
       `Cycloidal on both strokes: velocity and acceleration are zero at both ends, so neither jumps. The jerk just inside the rise is (h/T³) × 4π² = ${sig3(cyJ[0]!.after.j)} m/s³, and inside the return ${sig3(cyJ[2]!.after.j)} m/s³. So the jerk jumps by +${sig3(cyJ[0]!.steps.j)}, ${sig3(cyJ[1]!.steps.j)}, ${sig3(cyJ[2]!.steps.j)} and +${sig3(cyJ[3]!.steps.j)} m/s³ at ${cyJ.map((j) => d(j.deg)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Every jump is a finite number.`,
       'What it means. The cycloidal law removes every jump that makes something not finite. It does not remove the jump in jerk.',
@@ -187,15 +187,15 @@ export const solved: readonly MotionProblem[] = ([
     fields: [...FOUR.map((law, i) => three(`v${i + 1}`, `Largest velocity: ${LAW_NAME[law]}`, 'm/s', four7[i]!.velocity)),
       ...[2, 1, 3].map((i) => three(`a${i + 1}`, `Largest acceleration: ${LAW_NAME[FOUR[i]!]}`, 'm/s²', four7[i]!.acceleration))],
     methods: [{ name: 'Solution', steps: [
-      `T = ${sig3(p7T)} s, so h/T = ${sig3(p7h / p7T)} m/s and h/T² = ${sig3(p7h / p7T ** 2)} m/s².`,
-      `Largest velocity = ${sig3(p7h / p7T)} × (1, π/2, 2, 2).`,
-      `Largest acceleration = ${sig3(p7h / p7T ** 2)} × (π²/2, 4, 2π) for the simple harmonic, uniform acceleration and cycloidal laws. Uniform velocity has no acceleration inside the stroke, but at the ends it is not a finite number, so it does not belong in the order at all.`,
+      `T = ${sig3(p7T)} s, so h/T = ${sig3(p7v)} m/s and h/T² = ${sig3(p7w)} m/s².`,
+      `Largest velocity = ${sig3(p7v)} × (1, π/2, 2, 2).`,
+      `Largest acceleration = ${sig3(p7w)} × (π²/2, 4, 2π) for the simple harmonic, uniform acceleration and cycloidal laws. Uniform velocity has no acceleration inside the stroke, but at the ends it is not a finite number, so it does not belong in the order at all.`,
       'Jumps: uniform velocity in velocity; simple harmonic and uniform acceleration in acceleration; cycloidal in neither.',
       'What it means. No law is best at everything. At twice the speed every acceleration would be four times as large, and the order would not change.',
     ] }], slip: '', explanation: '' },
   { id: 'C02-P008', kind: 'practice', prompt: 'A faster cam. Rank the four laws by largest velocity and by largest acceleration. Then give the largest cycloidal acceleration at half the speed.',
     given: [`A lift of ${p8.liftMm} mm over ${p8.riseDeg}° of cam turn`, `Cam speed ${p8.rpm} rev/min`],
-    fields: [three('hT', 'h/T', 'm/s', p8h / p8T), three('hT2', 'h/T²', 'm/s²', p8h / p8T ** 2),
+    fields: [three('hT', 'h/T', 'm/s', p8v), three('hT2', 'h/T²', 'm/s²', p8w),
       ...FOUR.map((law, i) => three(`v${i + 1}`, `Largest velocity: ${LAW_NAME[law]}`, 'm/s', four8[i]!.velocity)),
       ...[2, 1, 3].map((i) => three(`a${i + 1}`, `Largest acceleration: ${LAW_NAME[FOUR[i]!]}`, 'm/s²', four8[i]!.acceleration)),
       three('half', `Largest cycloidal acceleration at ${plain(p8.rpm / 2)} rev/min`, 'm/s²', p8half.acceleration)],
@@ -207,7 +207,7 @@ export const solved: readonly MotionProblem[] = ([
     },
     hints: ['Work out h/T and h/T² once. Each law only multiplies them by its number.'],
     methods: [{ name: 'Solution', steps: [
-      `T = ${sig3(p8T)} s, h/T = ${sig3(p8h / p8T)} m/s, h/T² = ${sig3(p8h / p8T ** 2)} m/s². Velocities ${four8.map((p) => sig3(p.velocity)).join(', ').replace(/, ([^,]*)$/, ' and $1')} m/s.`,
+      `T = ${sig3(p8T)} s, h/T = ${sig3(p8v)} m/s, h/T² = ${sig3(p8w)} m/s². Velocities ${four8.map((p) => sig3(p.velocity)).join(', ').replace(/, ([^,]*)$/, ' and $1')} m/s.`,
       `Accelerations ${sig3(four8[2]!.acceleration)} (uniform acceleration), ${sig3(four8[1]!.acceleration)} (simple harmonic) and ${sig3(four8[3]!.acceleration)} m/s² (cycloidal); uniform velocity is not finite at the ends.`,
       `At ${plain(p8.rpm / 2)} rev/min the speed is halved, so every acceleration is a quarter: cycloidal ${sig3(p8half.acceleration)} m/s².`,
     ] }], slip: '', explanation: 'The order of the laws does not depend on the speed.' },
@@ -244,7 +244,7 @@ export const items: readonly MotionProblem[] = ([
   { id: 'C02-P102', kind: 'item', lo: 'LO1', prompt: `A rise must take ${sig(time(q2, 'rise'), 2)} s and fill ${q2.riseDeg}° of cam turn. At what speed must the cam turn, and how long does the ${q2.topDeg}° wait that follows last?`,
     fields: [val('rpm', '(a) Cam speed', 'rev/min', q2.rpm, 0), val('wait', '(b) Time of the wait', 's', time(q2, 'topDwell'), 3)],
     advice: {
-      rpm: wrong('find the time of one whole turn first.', [omega(q2), 'that is in rad/s. The box asks for rev/min.'], [4 * q2.rpm, `that is four times too large: one turn takes 4 × ${sig(time(q2, 'rise'), 2)} = ${sig(motionOf(q2).turnTime, 3)} s, so 60/${sig(motionOf(q2).turnTime, 3)} = ${q2.rpm}.`]),
+      rpm: wrong('find the time of one whole turn first.', [omega(q2), 'that is in rad/s. The box asks for rev/min.'], [4 * q2.rpm, `that is four times too large: one turn takes 4 × ${sig(time(q2, 'rise'), 2)} = ${sig(motionOf(q2).turnTime, 3)} s.`]),
       wait: wrong('the cam turns at a steady speed, so time goes with angle.', [time(q2, 'rise'), 'the wait is half as long as the rise in angle, so it takes half the time.']),
     },
     hints: [`${q2.riseDeg}° is a quarter turn, so a whole turn takes four times ${sig(time(q2, 'rise'), 2)} s.`, 'Revolutions per minute = 60 divided by the time for one turn.'],
@@ -262,7 +262,7 @@ export const items: readonly MotionProblem[] = ([
     fields: [three('v', '(a) Largest velocity', 'm/s', q4p.velocity), ang('at', '(b) Cam angle of the largest velocity', (q4p.velocityAt as readonly number[])[0]! / DEG), three('a', '(c) Size of the acceleration', 'm/s²', q4p.acceleration), val('s', '(d) Displacement at 105°', 'mm', q4s.s, 2)],
     advice: {
       v: wrong('the largest velocity of this law is 2h/T.', [q4p.velocity / 2, 'that is h/T, the value for uniform velocity. This law peaks at twice it.']),
-      at: wrong('the follower speeds up for the first half of the stroke and then slows down.', [q4.riseDeg, `the velocity is largest half way, at ${d(q4.riseDeg / 2)}.`]),
+      at: wrong('the follower speeds up for the first half of the stroke and then slows down.', [q4.riseDeg, 'the velocity is largest half way through the rise, not at its end.']),
       a: wrong('the acceleration has the size 4h/T² all the way.', [q4p.acceleration / 2, 'the acceleration is 4h/T², not 2h/T².']),
       s: wrong('which half of the stroke is 105° in?', [2 * (105 / q4.riseDeg) ** 2 * q4.liftMm, '105° is in the second half: use 1 − 2(1 − u)².']),
     },
@@ -294,7 +294,7 @@ export const items: readonly MotionProblem[] = ([
       nojump: ['simple harmonic motion starts and ends with a non-zero acceleration.', 'uniform acceleration and retardation starts and ends with a non-zero acceleration.', ''],
       uv: ['its acceleration is zero inside the stroke but not a finite number at the ends.', 'its acceleration is zero inside the stroke but not a finite number at the ends.', ''],
     },
-    hints: ['Compare the numbers 4, π²/2 and 2π.', `Here h/T² = ${sig(q7.liftMm / 1000 / time(q7, 'rise') ** 2, 4)} m/s².`],
+    hints: ['Compare the numbers 4, π²/2 and 2π.', `Here h/T² = ${sig(stroke(q7).scales[1], 4)} m/s².`],
     slip: '', explanation: 'The law with no jump in acceleration has the largest peak. Uniform velocity has no place: its acceleration is not finite at the ends.' },
   { id: 'C02-P108', kind: 'item', lo: 'LO4', prompt: `Same lift, ${qa.liftMm} mm, and same cam speed, ${qa.rpm} rev/min. Design A is a simple harmonic rise over ${qa.riseDeg}°. Design B is a cycloidal rise over ${qb.riseDeg}° (the wait after it is ${qb.riseDeg - qa.riseDeg}° shorter). Give the largest acceleration of each, say which needs less, and give the largest acceleration of B when the cam is run at ${plain(1.5 * qb.rpm)} rev/min.`,
     fields: [three('a', '(a) Largest acceleration of A', 'm/s²', q8a), three('b', '(b) Largest acceleration of B', 'm/s²', q8b), choice('less', '(c) The design that needs less', ['A', 'B'], q8a < q8b ? 0 : 1), three('fast', `(d) Largest acceleration of B at ${plain(1.5 * qb.rpm)} rev/min`, 'm/s²', q8fast)],

@@ -12,8 +12,8 @@ import { DIAL, FollowerDrawing, STAGE_W } from './Rig';
 import { LAWS } from './model';
 import type { LawKey } from './model';
 import {
-  ACTIVITIES, bottomDeg, done, EXPERIMENT_LAWS, FIFTH_LAW_CHOICE, fig, joinDeg, joinRows, jumpLines, jumps, jumpSentence, LAW_NAME, lawRows, lawSentence,
-  marks, motionOf, NEXT_QUANTITY, plain, plotPoints, QUANTITY_NAME, range, read, readSentence, segmentBands, sig3, slowedText, snap, SPEEDS, START, stateSentence, stepTo,
+  ACTIVITIES, bottomDeg, bottomSentence, done, EXPERIMENT_LAWS, FIFTH_LAW_CHOICE, fig, joinDeg, joinRows, jumpLines, jumps, jumpSentence, LAW_NAME, lawRows, lawSentence,
+  marks, motionOf, NEXT_QUANTITY, plain, plotPoints, QUANTITY_NAME, range, read, readSentence, segmentBands, slowedText, snap, SPEEDS, START, stateSentence, stepTo,
   tableRows, textsOf, tile, timesSentence, UNIT, wrapDeg,
 } from './view';
 import type { ActivityKey, Quantity, Reading, Settings, Texts } from './view';
@@ -100,7 +100,8 @@ export function TryMotion() {
   const angleText = plain(theta, 1) + '°';
   const segment = segmentBands(s).findIndex((b) => theta >= b.fromDeg - 1e-6 && theta < b.toDeg - 1e-6);
   const notFinite = jumps(s, q).filter((j) => j.notFinite);
-  const summary = `${QUANTITY_NAME[q]} against cam angle. ${readSentence(s)} At ${angleText}: ${now.text}.`;
+  // Each plot describes its own quantity, and only the one with the cursor says where the cursor is.
+  const summary = (quantity: Quantity, cursor: boolean) => `${QUANTITY_NAME[quantity]} against cam angle. ${readSentence(s)}${cursor ? ` At ${angleText}: ${tile(s, theta, quantity).text}.` : ''}`;
 
   const diagram = (quantity: Quantity, series: readonly (readonly [number, number] | null)[], testId: string, extra: boolean) => {
     const [lo, hi] = range(s, quantity, typed);
@@ -108,7 +109,7 @@ export function TryMotion() {
       x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: QUANTITY_NAME[quantity], unit: UNIT[quantity], min: lo, max: hi }}
       series={[{ name: QUANTITY_NAME[quantity], points: series, dots: extra ? dots : [] }, ...(extra && connectors.length ? [{ name: 'Jump', points: connectors }] : [])]}
       lines={jumps(s, quantity).filter((j) => j.notFinite).map((j) => ({ axis: 'x' as const, at: j.deg }))}
-      {...(extra ? { cursor: { x: theta, ys: now.value !== null && now.value >= low && now.value <= high ? [now.value] : [] } } : {})} summary={summary} />;
+      {...(extra ? { cursor: { x: theta, ys: now.value !== null && now.value >= low && now.value <= high ? [now.value] : [] } } : {})} summary={summary(quantity, extra)} />;
   };
 
   return <section className="try-velocity c02-try" data-testid="c02-experiment" aria-label="The motion of a follower" data-activity={key} data-theta={theta.toFixed(2)} data-quantity={q} onKeyDown={space}>
@@ -158,7 +159,7 @@ export function TryMotion() {
       </> : null}
       {more ? <PlotTable testId="c02-table" caption="The motion every 30 degrees, at every join and at every largest value"
         columns={['Cam angle', 'Time (s)', 'Side', 's (mm)', 'v (m/s)', 'a (m/s²)', 'j (m/s³)']}
-        rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', r.time, r.side, ...r.cells])} /> : null}
+        rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', r.time, r.side ? `just ${r.side}` : '', ...r.cells])} /> : null}
 
       <label className="c02-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c02-exact" /></label>
       {key !== 'jumps' ? <div className="vel-controls"><Button onClick={() => step(-SPEEDS.stepDeg)} data-testid="c02-more-back">Back {SPEEDS.stepDeg}°</Button><Button onClick={() => step(SPEEDS.stepDeg)} data-testid="c02-more-forward">Forward {SPEEDS.stepDeg}°</Button></div> : null}
@@ -169,7 +170,7 @@ export function TryMotion() {
         {FIELDS.map(([f, label]) => <label key={f} className="c02-field">{label}
           <input type="text" inputMode="numeric" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c02-field-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
-        <p className="vel-note" data-testid="c02-bottom">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn). Cam speed {sig3((s.rpm * Math.PI) / 30)} rad/s.</p>
+        <p className="vel-note" data-testid="c02-bottom">{bottomSentence(s)}</p>
         {(['riseLaw', 'returnLaw'] as const).map((f) => <label key={f} className="c02-field">{f === 'riseLaw' ? 'Law of the rise' : 'Law of the return'}
           <select value={s[f]} onChange={(e) => apply({ ...s, [f]: e.target.value as LawKey }, true)} data-testid={`c02-${f}`}>{LAWS.map((l) => <option key={l} value={l}>{l === 'polynomial-345' ? FIFTH_LAW_CHOICE : capital(LAW_NAME[l])}</option>)}</select></label>)}
         <Button type="submit">Use these values</Button>

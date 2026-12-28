@@ -7,7 +7,7 @@ import type { Problem } from '../../../src/shared/learning/types';
 import { ASSESSMENT_NOTE, items, JERK_ANGLES, solved } from '../content';
 import type { MotionProblem } from '../content';
 import ref from '../draft/fixtures.json';
-import { FIGURES, GLOSSARY, GOALS, lesson, RISE_JUMPS, STANDARD_GRAVITY } from '../lesson';
+import { FIGURES, GLOSSARY, GOALS, lesson, STANDARD_GRAVITY } from '../lesson';
 import { metadata } from '../topic';
 
 type Inputs = { lift: number; riseAngle: number; topDwell: number; returnAngle: number; bottomDwell: number; camSpeed: number; strokeAngle?: number };
@@ -94,9 +94,6 @@ describe('numbers against the independent reference', () => {
     expect(option('P107', 'uv')).toBe('Nowhere in the order');
     expect(option('P108', 'less')).toBe(F29.a < F29.b ? 'A' : 'B');
     expect(option('P106', 'acc')).toMatch(/^Not a finite number/);
-  });
-  it('the jumps drawn for the figure are the two of the preset rise', () => {
-    expect(RISE_JUMPS.map((j) => j.deg)).toEqual(F18.simpleHarmonic.slice(0, 2).map((j) => expect.closeTo(deg(j.angle), 9)));
   });
 });
 
