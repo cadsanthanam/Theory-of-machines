@@ -1,0 +1,266 @@
+// @vitest-environment jsdom
+// The screens of D07: the three activities, the case opened from a solved problem, the drawing kit and its marking, and each section drawing
+// itself. Forces and angles are those of the manuscript; the numbers themselves are checked against the reference in the other test files.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import { resetDrawings } from '../Kit';
+import Lab from '../Lab';
+
+afterEach(() => { cleanup(); resetGearProblems(); resetDrawings(); vi.unstubAllGlobals(); });
+type Section = 'intro' | 'concepts' | 'experiment' | 'solve' | 'assessment' | 'summary';
+const open = (section: Section, search = '') => render(createElement(MemoryRouter, { initialEntries: ['/lab/D07/' + section + search] }, createElement(Lab, { section })));
+const click = (id: string, inside: HTMLElement = document.body) => fireEvent.click(within(inside).getByTestId(id));
+const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
+const says = () => screen.getByTestId('d07-says').textContent;
+const discName = () => screen.getByTestId('d07-disc').getAttribute('aria-label');
+const slider = () => screen.getByTestId('d07-angle') as HTMLInputElement;
+const commitAt = (deg: number) => { fireEvent.change(slider(), { target: { value: String(deg) } }); fireEvent.pointerUp(slider()); };
+const reducedMotion = () => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }));
+
+describe('activity 1, spin it', () => {
+  it('starts paused with an empty arrow diagram and says nothing until the disc is run', () => {
+    open('experiment');
+    expect(discName()).toBe('Disc turned 0°. The 0.20 kg mass is on the right. The two bearings together are pushed 268 N toward 32°.');
+    expect(screen.getByTestId('d07-phasor').querySelector('[data-arrow]')).toBeNull();
+    expect(says()).toBe('');
+    expect(screen.getByTestId('d07-badge').textContent).toBe('Shown slowed: the real disc turns at 1200 rev/min.');
+    click('d07-play');
+    expect(says()).toBe('At 1200 rev/min the two bearings together feel 268 N, turning with the disc.');
+    expect(screen.getByTestId('d07-phasor').querySelectorAll('[data-arrow]')).toHaveLength(3);
+    expect(screen.getByTestId('d07-play').textContent).toBe('Pause');
+    expect(screen.queryByTestId('d07-done')).toBeNull();
+  });
+  it('compares a second speed with the first and then counts the activity as explored', () => {
+    open('experiment');
+    click('d07-play');
+    pick('Speed (rev/min)', '2400');
+    expect(screen.getByTestId('d07-play').textContent).toBe('Play');
+    click('d07-play');
+    expect(says()).toBe('At 2400 rev/min the two bearings together feel 1070 N: twice the speed gives four times the force.');
+    expect(screen.getByTestId('d07-before').textContent).toBe('Speed changed from 1200 to 2400 rev/min. Before: 268 N at 1200 rev/min.');
+    expect(screen.getByTestId('d07-done').textContent).toContain('square of the speed');
+    click('d07-reset');
+    expect([says(), screen.queryByTestId('d07-done')]).toEqual(['', null]);
+  });
+  it('turns the disc to a typed rotor angle and in steps of 5 degrees', () => {
+    open('experiment');
+    fireEvent.change(screen.getByTestId('d07-rotor').querySelector('input[type=text]')!, { target: { value: '90' } });
+    expect(discName()).toBe('Disc turned 90°. The 0.20 kg mass is at the top. The two bearings together are pushed 268 N toward 122°.');
+    click('d07-forward');
+    expect(screen.getByTestId('d07-disc').getAttribute('data-phi')).toBe('95.00');
+  });
+});
+
+describe('activity 2, place the balance mass', () => {
+  const toSecond = () => { open('experiment'); click('d07-next'); };
+  it('says what is left after each committed angle, and closes only at 212 degrees', () => {
+    toSecond();
+    expect(says()).toBe('');
+    expect(discName()).toContain('The 0.106 kg balance mass is on the right. The two bearings together are pushed 516 N');
+    expect(screen.getByTestId('d07-phasor').querySelector('[data-total]')).toBeNull();
+    fireEvent.change(slider(), { target: { value: '180' } });
+    expect(says()).toBe(''); // a drag is not committed until it is released
+    fireEvent.pointerUp(slider());
+    expect(says()).toBe('The two bearings together still feel 148 N: 55.1 % of the shake is left.');
+    commitAt(212);
+    expect(says()).toBe('The two bearings together still feel 0.0714 N: 0.0266 % of the shake is left. The arrows close.');
+    expect(screen.getByTestId('d07-phasor').querySelector('[data-closed]')!.textContent).toBe('closed');
+    expect(screen.getByTestId('d07-done').textContent).toContain('opposite the unbalance');
+    click('d07-undo');
+    expect(slider().value).toBe('180');
+    expect(says()).toContain('148 N');
+  });
+  it('moves by 1 degree with an arrow key and 10 with Shift, wrapping round the rim', () => {
+    toSecond();
+    fireEvent.keyDown(slider(), { key: 'ArrowLeft', shiftKey: true });
+    expect(slider().value).toBe('350');
+    fireEvent.keyDown(slider(), { key: 'ArrowRight' });
+    expect(slider().value).toBe('351');
+    expect(says()).toBe('');
+    fireEvent.keyUp(slider(), { key: 'ArrowRight' });
+    expect(says()).toContain('The two bearings together still feel');
+    expect(slider().getAttribute('aria-valuetext')).toBe('351 degrees');
+  });
+  it('counts as explored after five committed angles', () => {
+    toSecond();
+    for (const a of [10, 20, 30, 40]) commitAt(a);
+    expect(screen.queryByTestId('d07-done')).toBeNull();
+    commitAt(50);
+    expect(screen.getByTestId('d07-done')).toBeTruthy();
+  });
+});
+
+describe('activity 3, the knife edges', () => {
+  it('rests the disc with its heavy side down, and leaves the balanced disc where it is', () => {
+    reducedMotion();
+    open('experiment');
+    fireEvent.click(screen.getByRole('button', { name: '3. Rest it on knife edges' }));
+    expect(says()).toBe('');
+    click('d07-release');
+    expect(says()).toBe('The disc turns clockwise by 122° until its heavy side, the 32° line, is at the bottom.');
+    expect(screen.getByTestId('d07-knife').getAttribute('data-phi')).toBe('238.02');
+    expect(screen.getByText('Before')).toBeTruthy(); // with reduced motion: before and after, no turning
+    expect(screen.queryByTestId('d07-done')).toBeNull();
+    pick('The disc', 'With balance mass');
+    expect(says()).toBe('');
+    click('d07-release');
+    expect(says()).toBe('The disc stays where it is put.');
+    expect(screen.getByTestId('d07-done').textContent).toContain('gravity cannot turn it');
+  });
+  it('with reduced motion offers no Play in the second activity and no turning in the first', () => {
+    reducedMotion();
+    open('experiment');
+    expect(screen.getByTestId('d07-play').textContent).toBe('Run');
+    click('d07-play');
+    expect(screen.getByTestId('d07-play').textContent).toBe('Run');
+    expect(says()).toContain('268 N');
+    click('d07-next');
+    expect(screen.queryByTestId('d07-play')).toBeNull();
+  });
+});
+
+describe('a case opened from a solved problem', () => {
+  it('runs the four masses at their own speed and at another', () => {
+    open('experiment', '?case=P001');
+    expect(screen.getByTestId('d07-case').textContent).toContain('Four masses, by parts');
+    expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+    click('d07-play');
+    expect(says()).toBe('At 450 rev/min the two bearings together feel 138 N, turning with the disc.');
+    expect(screen.getByTestId('d07-phasor').querySelectorAll('[data-arrow]')).toHaveLength(4);
+    pick('Speed (rev/min)', '600');
+    click('d07-play');
+    expect(says()).toContain('At 600 rev/min');
+  });
+  it('is reached from worked problem 1 and practice problem 1', () => {
+    open('solve');
+    expect(screen.getByTestId('d07-open-P001').getAttribute('href')).toBe('/lab/D07/experiment?case=P001');
+    expect(screen.getByTestId('d07-open-P005').getAttribute('href')).toBe('/lab/D07/experiment?case=P005');
+  });
+});
+
+describe('the drawing kit', () => {
+  const card = (id: string) => screen.getByTestId('gear-' + id);
+  const arrow = (q: HTMLElement, angle: number, length: number) => {
+    fireEvent.change(within(q).getByTestId('d07-draw-angle'), { target: { value: String(angle) } });
+    fireEvent.change(within(q).getByTestId('d07-draw-length'), { target: { value: String(length) } });
+    click('d07-place', q);
+  };
+  const tool = (q: HTMLElement, name: string) => fireEvent.click(within(within(q).getByRole('group', { name: 'Tools' })).getByRole('button', { name }));
+  const answer = (q: HTMLElement, values: readonly string[]) => {
+    values.forEach((v, i) => fireEvent.change(q.querySelectorAll('.gear-field input[type=text]')[i]!, { target: { value: v } }));
+    click('gear-check', q);
+    return within(q).getByTestId('gear-result').textContent!;
+  };
+  const draw = (q: HTMLElement) => { for (const [a, l] of [[40, 80], [130, 72], [215, 70]] as const) arrow(q, a, l); tool(q, 'Closing side'); click('d07-close', q); };
+
+  it('does not mark a reading before there is a drawing', () => {
+    open('assessment');
+    const q = card('D07-P102');
+    expect(answer(q, ['78.8', '122.5'])).toContain('Check your drawing first. Draw the polygon in the drawing kit first.');
+  });
+  it('marks the reading against the side the learner drew', () => {
+    open('assessment');
+    const q = card('D07-P102');
+    draw(q);
+    click('d07-kit-check', q);
+    expect(within(q).getByTestId('d07-kit-result').textContent).toContain('Your arrows and closing side are right.');
+    expect(within(q).getByTestId('d07-kit-result').textContent).not.toContain('exact unbalance'); // a question keeps it for the right answer
+    tool(q, 'Measure');
+    expect(within(q).getByTestId('d07-measure').textContent).toBe('Closing side: length 78.8 units, direction 122.5°.');
+    expect(answer(q, ['80.3', '122.5'])).toContain('It does not match your closing side, which measures 78.8 units at 122.5°.');
+    const right = answer(q, ['78.5', '122']);
+    expect(right).toContain('Right.');
+    expect(right).toContain('Your polygon gives 78.8 kg·mm at 122.5°. The exact unbalance is 78.8 kg·mm at 122.5°.');
+    expect(screen.getByTestId('gear-count').textContent).toBe('1 of 8 right so far');
+  });
+  it('names the first arrow that is off and gives three rungs of help', () => {
+    open('assessment');
+    const q = card('D07-P102');
+    for (const [a, l] of [[40, 80], [130, 72], [145, 70]] as const) arrow(q, a, l);
+    click('d07-kit-check', q);
+    expect(within(q).getByTestId('d07-kit-result').textContent).toBe('215° is measured counter-clockwise from the 0° line; 145° is measured the other way.');
+    expect(q.querySelector('[data-faint]')).toBeNull();
+    click('d07-kit-hint', q);
+    expect(within(q).getByTestId('d07-rungs').textContent).toBe('Arrow 3 is the 0.50 kg mass: 70 kg·mm, so 70 units at 215°.');
+    click('d07-kit-hint', q);
+    expect(q.querySelector('[data-highlight]')).not.toBeNull();
+    expect(within(q).getByRole('button', { name: 'Arrow' }).getAttribute('data-hint')).toBe('true');
+    click('d07-kit-hint', q);
+    expect(q.querySelector('[data-faint]')).not.toBeNull();
+    expect(within(q).getByTestId('d07-rungs').querySelectorAll('li')).toHaveLength(3);
+  });
+  it('can be edited in the list, undone, redone and cleared', () => {
+    open('assessment');
+    const q = card('D07-P102'), arrows = () => q.querySelectorAll('[data-testid=d07-surface] [data-arrow=mass]').length;
+    arrow(q, 40, 80);
+    arrow(q, 130, 60);
+    const length = within(q).getAllByLabelText('Length (units)', { selector: '.d07-row input' })[1]!;
+    fireEvent.change(length, { target: { value: '72' } });
+    fireEvent.blur(length);
+    expect(q.querySelector('.d07-list')!.textContent).toContain('Arrow 2, from (61.3, 51.4)');
+    expect((length as HTMLInputElement).value).toBe('72');
+    click('d07-kit-undo', q);
+    expect(arrows()).toBe(2);
+    click('d07-kit-undo', q);
+    expect(arrows()).toBe(1);
+    click('d07-kit-redo', q);
+    expect(arrows()).toBe(2);
+    click('d07-clear', q);
+    expect(arrows()).toBe(2);
+    click('d07-clear-yes', q);
+    expect(arrows()).toBe(0);
+  });
+  it('places an arrow from the keyboard on the surface', () => {
+    open('assessment');
+    const q = card('D07-P102'), surface = within(q).getByTestId('d07-surface');
+    for (let i = 0; i < 4; i++) fireEvent.keyDown(surface, { key: 'ArrowLeft', shiftKey: true });
+    for (let i = 0; i < 16; i++) fireEvent.keyDown(surface, { key: 'ArrowUp', shiftKey: true });
+    fireEvent.keyDown(surface, { key: 'Enter' });
+    expect(q.querySelector('.d07-list')!.textContent).toContain('Arrow 1, from (0.0, 0.0)');
+    expect((q.querySelector('.d07-row input') as HTMLInputElement).value).toBe('40');
+  });
+  it('shows the exact value of the practice drawing after Check, and marks the balance from it', () => {
+    open('solve');
+    const q = card('D07-P006');
+    for (const [a, l] of [[300, 56], [10, 60], [100, 60]] as const) arrow(q, a, l);
+    tool(q, 'Closing side');
+    click('d07-close', q);
+    click('d07-kit-check', q);
+    expect(within(q).getByTestId('d07-kit-result').textContent).toContain('The exact unbalance is 119 kg·mm at 15.3°.');
+    expect(answer(q, ['119.2', '15.3', '1.19', '195.3'])).toContain('Right.');
+  });
+  it('draws worked problem 2 one step at a time', async () => {
+    open('solve');
+    const q = card('D07-P002'), drawing = () => within(q).getByTestId('d07-worked-drawing').getAttribute('data-arrows');
+    expect(drawing()).toBe('0');
+    for (let i = 0; i < 3; i++) click('gear-step', q);
+    await vi.waitFor(() => expect(drawing()).toBe('1'));
+    for (let i = 0; i < 3; i++) click('gear-step', q);
+    await vi.waitFor(() => expect(q.querySelector('[data-arrow=closing]')).not.toBeNull());
+    expect(drawing()).toBe('3');
+  });
+});
+
+describe('hints', () => {
+  it('opens them one at a time, and the card offers no second hint button', () => {
+    open('solve');
+    const q = screen.getByTestId('gear-D07-P005');
+    expect(within(q).queryByTestId('gear-hint-button')).toBeNull();
+    click('d07-hint', q);
+    expect(within(q).getByTestId('d07-hints').querySelectorAll('li')).toHaveLength(1);
+    click('d07-hint', q);
+    expect(within(q).getByTestId('d07-hints').querySelectorAll('li')).toHaveLength(2);
+    expect(within(q).queryByTestId('d07-hint')).toBeNull();
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = open(section);
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.innerHTML).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
