@@ -16,8 +16,8 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, GUESS_SPEED, HEAVIER_C, LAG_AXIS_S, LAG_SPEEDS, RATES, RIG, SCALE_MM, FORCE_SCALE_N, SPEED_MAX, START_AXIS_S, SWEPT_PAST, TABLE_SPEEDS, ZERO_SPEED,
-  at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestVisited, leftSentence, lineOf,
+  AXIS_END, GUESS_FIRST, GUESS_SPEED, HEAVIER_C, LAG_AXIS_S, LAG_SPEEDS, RATES, RIG, SCALE_MM, FORCE_SCALE_N, SPEED_MAX, START_AXIS_S, SWEPT_PAST, TABLE_SPEEDS, ZERO_SPEED,
+  at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestFactor, largestVisited, leftSentence, lineOf,
   noDamperSentence, offSentence, peakSentence, pointColumns, pointRow, rateText, response, settleSentence, sig, solved, startEnd, startSamples, steadyAt, sweepSentence, sweepText,
   tableColumns, tableRows, twiceForceSentence, undampedSentence, visitedCurve, withCase,
 } from './view';
@@ -28,7 +28,7 @@ type Step = 1 | 2 | 3;
 const STEPS: readonly (readonly [Step, string])[] = [[1, '1. Sweep the forcing speed'], [2, '2. Watch the lag'], [3, '3. Start from rest']];
 const INSTRUCTION: Record<Step, string> = {
   1: 'Raise the forcing speed step by step and watch how far the mass swings.',
-  2: 'Choose a slow, a matching and a fast forcing speed, and compare the force arrow with the mass.',
+  2: 'Choose a slow forcing speed, the matching speed (20 rad/s, the rig’s own natural frequency) and a fast one, and compare the force arrow with the mass.',
   3: 'Switch the force on at 20 rad/s and watch the swing grow.',
 };
 const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]> = {
@@ -114,9 +114,10 @@ export function TryForcing() {
   const described = step === 1 ? sweepText(speed) : now ? instantText(shownCase, now) : 'The block at rest, the force not yet switched on.';
 
   const largest = largestVisited(visited), passed = [...visited].some((w) => w > GUESS_SPEED), swept = [...visited].some((w) => w > SWEPT_PAST);
-  const says = step === 1 ? (speed === 0 ? ZERO_SPEED : passed ? sweepSentence() : '')
-    : step === 2 ? (seen ? lagSentence(lagW) : '')
-      : !on ? '' : seen ? (noDamper ? noDamperSentence() : settleSentence()) : '';
+  // What a run has shown waits for the guess of its activity.
+  const open = guess !== null;
+  const seenSays = step === 1 ? (passed ? sweepSentence(visited) : '') : step === 2 ? (seen ? lagSentence(lagW) : '') : on && seen ? (noDamper ? noDamperSentence() : settleSentence()) : '';
+  const says = step === 1 && speed === 0 ? ZERO_SPEED : seenSays && !open ? GUESS_FIRST : seenSays;
   const atEnd = time >= end;
 
   const upTo = <T extends { timeS: number }>(all: readonly T[], here: T): T[] => (time > 0 ? [...all.filter((q) => q.timeS < time), here] : []);
@@ -125,9 +126,9 @@ export function TryForcing() {
     const factor = speed > 0 ? response(sweepCase!).factor : null;
     plots = <LinePlot testId="v03-curve" height={300} x={SPEED_X} y={FACTOR_Y}
       series={[{ name: 'Your points', points: curve, dots: curve.filter((p) => p !== null) }]}
-      lines={[{ axis: 'x', at: solved(RIG).naturalFrequencyRadPerS, label: 'natural frequency' }, ...(largest > 0 ? [{ axis: 'y' as const, at: largest / (1000 * solved(RIG).slowPushDisplacementM), label: `largest so far ${sig(largest)} mm` }] : [])]}
+      lines={[{ axis: 'x', at: solved(RIG).naturalFrequencyRadPerS, label: 'natural frequency' }, ...(largest > 0 && open ? [{ axis: 'y' as const, at: largestFactor(visited), label: `largest so far ${sig(largest)} mm` }] : [])]}
       {...(factor !== null ? { cursor: { x: speed, ys: [factor] } } : {})}
-      summary={largest > 0 ? `The swing at each speed you have tried, as a multiple of the slow push. The largest so far is ${sig(largest)} mm.` : 'An empty graph of the swing against the forcing speed. Each speed you try adds one point.'} />;
+      summary={largest > 0 ? `The swing at each speed you have tried, as a multiple of the slow push.${open ? ` The largest so far is ${sig(largest)} mm.` : ''}` : 'An empty graph of the swing against the forcing speed. Each speed you try adds one point.'} />;
   } else {
     const all = step === 2 ? lagAll : startAll, here = step === 2 ? steadyAt(lagCase, time) : on ? at(startCase, time) : null;
     const shown = here ? upTo<{ timeS: number; displacement: number; force: number; steadyPart?: number; startPart?: number }>(all, here) : [];
@@ -140,12 +141,13 @@ export function TryForcing() {
     </>;
   }
   const table = more && step !== 1 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(step === 2 ? lagAll : startAll)} testId="v03-table" /> : null;
-  const full = more && step === 1 && whole ? [fullCurve(RIG.dampingNsPerM), fullCurve(HEAVIER_C)] : null;
-  const phase = more && step === 2 ? fullCurve(RIG.dampingNsPerM).lag : null;
+  const full = more && open && step === 1 && whole ? [fullCurve(RIG.dampingNsPerM), fullCurve(HEAVIER_C)] : null;
+  const phase = more && open && step === 2 ? fullCurve(RIG.dampingNsPerM).lag : null;
 
   return <section className="try-velocity" data-testid="v03-experiment" aria-label="A mass pushed by a force that repeats" data-step={step} data-time={time.toFixed(4)} data-swept={swept} onKeyDown={space}>
     <nav className="v03-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v03-instruction">{INSTRUCTION[step]}</p>
+    <div className="gear-controls"><Choice name="v03-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className="v03-stage">
       <div>{plots}</div>
@@ -167,7 +169,7 @@ export function TryForcing() {
       </div>
     </div>
     <p className="vel-observation" role="status" data-testid="v03-says">{says}</p>
-    {step === 3 && noDamper && on && atEnd ? <p className="vel-note" role="status" data-testid="v03-off">{offSentence(startCase)}</p>
+    {step === 3 && noDamper && on && atEnd && open ? <p className="vel-note" role="status" data-testid="v03-off">{offSentence(startCase)}</p>
       : atEnd ? <p className="vel-note" role="status" data-testid="v03-end">{AXIS_END}</p> : null}
 
     <div className="vel-controls">
@@ -183,11 +185,11 @@ export function TryForcing() {
     <div className="gear-controls">
       {step === 2 ? <Choice name="v03-lag" legend="Forcing speed" options={LAG_SPEEDS.map((w) => [w, `${w} rad/s`] as const)} value={lagW} onPick={(w) => { if (w !== lagW) { commit({ lagW: w }); hold(); } }} /> : null}
       {step === 3 ? <label className={noDamper ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={noDamper} onChange={(e) => { commit({ noDamper: e.target.checked }); hold(); }} data-testid="v03-no-damper" /><span className="gear-dot" aria-hidden="true" />Remove the damper</label> : null}
-      <Choice name="v03-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {step === 1 ? <>
+      {!open ? <p data-testid="v03-more-waits">{GUESS_FIRST}</p> : null}
+      {step === 1 && open ? <>
         <p data-testid="v03-peak">{peakSentence()}</p>
         <p data-testid="v03-heavier">{heavierSentence()}</p>
         <p data-testid="v03-twice">{twiceForceSentence()}</p>
@@ -201,17 +203,19 @@ export function TryForcing() {
         {more ? <PlotTable caption="The rig at twelve forcing speeds" columns={pointColumns} rows={TABLE_SPEEDS.map(pointRow)} testId="v03-speeds" /> : null}
         {more && visited.size ? <PlotTable caption="Your points" columns={pointColumns} rows={[...visited].sort((a, b) => a - b).map(pointRow)} testId="v03-points" /> : null}
       </> : null}
-      {step === 2 ? <>
+      {step === 2 && open ? <>
         <p data-testid="v03-lag-times">{lagTimesSentence()}</p>
         {phase ? <LinePlot testId="v03-phase" height={200} x={SPEED_X} y={LAG_Y} series={[{ name: 'Lag', points: phase, dots: LAG_SPEEDS.map((w) => [w, response(withCase({ forcingRadPerS: w })).lagDeg] as const) }]}
           lines={[{ axis: 'y', at: 90, label: '90°' }]} summary={`The phase curve of the rig with the three speeds marked: ${LAG_SPEEDS.map((w) => `${fig(response(withCase({ forcingRadPerS: w })).lagDeg, 1)}° at ${w} rad/s`).join(', ')}.`} /> : null}
       </> : null}
       {step === 3 ? <>
         <label className={parts ? 'gear-option picked v03-check' : 'gear-option v03-check'}><input type="checkbox" checked={parts} disabled={noDamper} onChange={(e) => setParts(e.target.checked)} data-testid="v03-parts" /><span className="gear-dot" aria-hidden="true" />Show the steady part and the start part</label>
-        <p data-testid="v03-died">{diedSentence()}</p>
-        <p>{leftSentence()}</p>
-        <p data-testid="v03-undamped">{undampedSentence()}</p>
-        <p>{beatSentence()}</p>
+        {open ? <>
+          <p data-testid="v03-died">{diedSentence()}</p>
+          <p>{leftSentence()}</p>
+          <p data-testid="v03-undamped">{undampedSentence()}</p>
+          <p>{beatSentence()}</p>
+        </> : null}
       </> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v03-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: time, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>

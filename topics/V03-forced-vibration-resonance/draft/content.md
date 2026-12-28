@@ -13,17 +13,15 @@ How to read this file. Each block starts with a marker comment of the form `bloc
 
 **Question.** A small force pushes steadily, again and again. At what rate does the swing become large, and does the mass keep in step with the force?
 
-Some machines shake their own frame badly at one speed, and run smoothly above and below it. The push that shakes them is small. It is the timing that matters.
-
 **Guess first.** A force of 20 N pushes the mass to and fro. You will choose how fast it repeats. Will the swing be largest when the force repeats very slowly, very fast, or somewhere between? Write your guess down.
 
 **Before you start.** In Free damped vibration the same mass, spring and damper swung and died away. Now a force pushes the mass to and fro, again and again, at a rate you choose.
 
 **You will be able to:**
 - find how far the mass swings and how far behind the force it is, from the mass, spring, damper, force and forcing speed;
-- describe the response curve: slow forcing, forcing near the natural frequency and fast forcing, and how the lag goes from 0 through 90° to 180°;
-- find where the swing is largest and how large, tell that place from the natural frequency and the damped frequency, and say when there is no peak at all;
-- tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the matching speed, which means forcing at the natural frequency (ω = ωn).
+- describe how the swing and the lag change from very slow forcing to very fast forcing;
+- find at which forcing speed the swing is largest and how large it is, and say when there is no peak at all;
+- tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the natural frequency.
 
 About 50 minutes.
 
