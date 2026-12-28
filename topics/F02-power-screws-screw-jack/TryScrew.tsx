@@ -14,8 +14,8 @@ import { Badge, Grab, Jack, Key, Ramp } from './Rig';
 import type { ForceKind } from './Rig';
 import {
   ACTIVITIES, ADD_COLLAR, CURVE_HEADERS, JACK_STAGE, LAB_LINKS, NOT_ANIMATED, ONE_TURN, PLAYBACK_NOTE, PLAY_SECONDS, RAMP_STAGE,
-  REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
-  moreLines, observation, rampScene, rigLines, runStaysNote, stageText, startsRows, stateSentence, travelLine, unwrapSentence, valueOf,
+  REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, WAITING_LINES, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
+  moreLines, observation, rampScene, revealed, rigLines, runStaysNote, stageText, startsRows, stateSentence, travelLine, unwrapSentence, valueOf,
 } from './view';
 import type { ActivityId, Case } from './view';
 
@@ -141,6 +141,8 @@ export function TryScrew() {
     : observation(id, tried[id]);
   const label = stageText(c, { ramp: id !== 'A001' || unwrapped, released: released || operation !== 'let-go' })
     + (id === 'A002' && op ? ` Handle turned ${Math.round(psi)}°.` : '');
+  // What under More answers the guess waits for the guess, or for the learner to have done what it is about. The guess stays optional.
+  const show = revealed(id, guess !== null, tried[id]);
   const signed = op === 'lower' ? -psi : psi;
   const valueText = !op ? '0°, not turned yet' : `${Math.round(psi)}°, ${op === 'raise' ? 'raising' : 'lowering'}`;
   const collarBox = <label className="gear-option f02-check"><input type="checkbox" checked={collar} onChange={(e) => addCollar(e.target.checked)} data-testid="f02-collar" /><span className="gear-dot" aria-hidden="true" />{ADD_COLLAR}</label>;
@@ -148,6 +150,9 @@ export function TryScrew() {
   return <section className="try-velocity f02-try" data-testid="f02-experiment" aria-label="A screw jack" data-activity={ORDER.indexOf(id) + 1}>
     <nav className="f02-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f02-instruction">{a.instruction}</p>
+    <fieldset className="gear-options f02-guess"><legend>My guess (not marked): {a.guess.question}</legend>
+      {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f02-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
+    </fieldset>
 
     <div className="f02-stage">
       <div className="f02-jack">
@@ -186,10 +191,6 @@ export function TryScrew() {
           {id === 'A003' ? <Link className="gear-link vel-next" to="/lab/F02/solve" data-testid="f02-next">{NEXT[id]}</Link>
             : <Button className="vel-next" onClick={() => go(id === 'A001' ? 'A002' : 'A003')} data-testid="f02-next">{NEXT[id]}</Button>}
         </div>
-
-        <fieldset className="gear-options f02-guess"><legend>My guess (not marked): {a.guess.question}</legend>
-          {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f02-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
-        </fieldset>
       </div>
     </div>
 
@@ -198,18 +199,21 @@ export function TryScrew() {
       {id !== 'A001' ? <>
         {collarBox}
         <dl className="vel-numbers" aria-label="The numbers of this case" data-testid="f02-numbers">
-          {metrics({ starts, collar }).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+          {metrics({ starts, collar }, show).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
         </dl>
       </> : null}
-      {id !== 'A003' ? moreLines(id, { starts, collar }).map((line) => <p key={line} data-testid="f02-more-line">{line}</p>) : null}
+      {id !== 'A003' ? moreLines(id, { starts, collar }, show).map((line) => <p key={line} data-testid="f02-more-line">{line}</p>) : null}
+      {show ? null : <p className="vel-note" data-testid="f02-waiting">{WAITING_LINES[id]}</p>}
       {id === 'A002' && collar ? <p className="vel-note">The collar is not on the ramp: the arrows there are the thread&rsquo;s own.</p> : null}
       {id === 'A002' ? (op ? <NumberControl label="Handle angle" unit="°" text={typed ?? String(Math.round(psi))} onText={scrub} min={0} max={FULL} step={SCRUB_STEP_DEG} testId="f02-scrub" />
         : <p className="vel-note">{TURN_FIRST}</p>) : null}
       {id === 'A003' ? <>
-        <p><strong>Efficiency against lead angle.</strong> The dot is the thread with the starts you chose.</p>
-        <EfficiencyPlot run={{ starts }} />
+        {show ? <>
+          <p><strong>Efficiency against lead angle.</strong> The dot is the thread with the starts you chose.</p>
+          <EfficiencyPlot run={{ starts }} />
+        </> : null}
         {moreLines(id, { starts, collar }).map((line) => <p key={line} data-testid="f02-more-line">Thread efficiency at some lead angles: {line}</p>)}
-        <PlotTable caption={collar ? 'One, two and three starts, with the collar' : 'One, two and three starts'} columns={STARTS_HEADERS} rows={startsRows(collar)} testId="f02-starts-table" />
+        {show ? <PlotTable caption={collar ? 'One, two and three starts, with the collar' : 'One, two and three starts'} columns={STARTS_HEADERS} rows={startsRows(collar)} testId="f02-starts-table" /> : null}
         <PlotTable caption={`Points of the graph, friction angle ${angle(dataOf({ starts }).frictionAngleRad)}`} columns={CURVE_HEADERS} rows={curveRows()} testId="f02-curve-table" />
       </> : null}
       <p>{rigLines(collar).join('. ')}.</p>

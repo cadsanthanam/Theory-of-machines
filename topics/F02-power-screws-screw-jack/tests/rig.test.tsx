@@ -127,6 +127,7 @@ describe('the three activities', () => {
     open();
     activity(2);
     turn(360);
+    fireEvent.click(screen.getByRole('radio', { name: 'Less' }));
     more();
     const lines = () => screen.getAllByTestId('f02-more-line').map((e) => e.textContent).join(' ');
     expect(lines()).toContain('Raising: 151.4 J in, 48 J to the load, 103.4 J to friction.');
@@ -169,6 +170,13 @@ describe('the three activities', () => {
     expect(screen.getByTestId('f02-starts-table').querySelectorAll('tbody tr')).toHaveLength(3);
     expect(screen.getByTestId('f02-next').getAttribute('href')).toBe('/lab/F02/solve');
   });
+  it('asks above the jack, before the action', () => {
+    open();
+    for (const n of [1, 2, 3]) {
+      activity(n);
+      expect(document.querySelector('.f02-guess')!.compareDocumentPosition(rig()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
   it('opens at the case of a worked problem from its link', () => {
     open({ problemId: 'F02-P002' });
     expect(screen.getByRole('button', { name: '3. Will it run back?' }).getAttribute('aria-current')).toBe('step');
@@ -181,6 +189,36 @@ describe('the three activities', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Steeper' }));
     expect((screen.getByRole('radio', { name: 'Steeper' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+// What answers each guess under More: absent on entry, shown after a guess, shown after the action without one.
+describe('the guesses', () => {
+  const panel = () => document.querySelector('details.vel-more')!.textContent!;
+  const activities = [
+    { n: 1, pick: 'The same', held: [/lead \d+ mm/, /sloping side/], act: () => { starts(3); action(); } },
+    { n: 2, pick: 'More', held: [/Torque to lower/, /Raising: 151\.4 J/, /The push on the/], act: () => { turn(360); fireEvent.click(screen.getByTestId('f02-reset')); turn(-360); } },
+    { n: 3, pick: 'On the edge', held: [/Torque to lower/, /Efficiency against lead angle/, /Runs down/, /holds its load \(up to/], act: () => { starts(3); action(); } },
+  ];
+  const enter = (n: number) => { open(); if (n > 1) activity(n); more(); };
+  const absent = (held: readonly RegExp[]) => { for (const x of held) expect(panel()).not.toMatch(x); expect(screen.getByTestId('f02-waiting').textContent).toContain('after your guess'); };
+  const present = () => expect(screen.queryByTestId('f02-waiting')).toBeNull();
+  for (const a of activities) describe(`of activity ${a.n}`, () => {
+    it('holds the answer on entry', () => { enter(a.n); absent(a.held); });
+    it('shows it after a guess', () => { enter(a.n); fireEvent.click(screen.getByRole('radio', { name: a.pick })); present(); expect(panel()).toMatch(a.held[0]!); });
+    it('shows it after the action without a guess', () => { enter(a.n); a.act(); present(); expect(panel()).toMatch(a.held[0]!); });
+  });
+  it('waits for both ways of turning before it shows the torques', () => {
+    enter(2);
+    turn(360);
+    absent(activities[1]!.held);
+  });
+  it('holds the answer also when a worked problem opens More', () => {
+    open({ problemId: 'F02-P002' });
+    absent(activities[2]!.held);
+    action();
+    present();
+    expect(screen.getByTestId('f02-starts-table').textContent).toContain('Holds its load');
   });
 });
 

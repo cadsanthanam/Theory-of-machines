@@ -139,14 +139,11 @@ export function stageText(c: Case, shown: { readonly ramp?: boolean; readonly re
 
 // Numbers beside the stage and the tables (in More)
 
-export function metrics(c: Case): readonly (readonly [string, string])[] {
+export function metrics(c: Case, show = true): readonly (readonly [string, string])[] {
   const d = dataOf(c);
-  return [
-    ['Lead angle', angleFine(d.leadAngleRad)],
-    ['Friction angle', angleFine(d.frictionAngleRad)],
-    ['Torque to raise', `${torque(valueOf(raiseTorque(d)))} N·m`],
-    ['Torque to lower', lowerWords(lowerTorque(d))],
-  ];
+  const angles: readonly (readonly [string, string])[] = [['Lead angle', angleFine(d.leadAngleRad)], ['Friction angle', angleFine(d.frictionAngleRad)]];
+  // The two torques answer the guesses of the second and third activities.
+  return show ? [...angles, ['Torque to raise', `${torque(valueOf(raiseTorque(d)))} N·m`], ['Torque to lower', lowerWords(lowerTorque(d))]] : angles;
 }
 
 export const STARTS_CHOICES = [1, 2, 3] as const;
@@ -267,6 +264,23 @@ export function explored(id: ActivityId, tried: readonly Case[]): boolean {
   const states = tried.map((c) => dataOf({ starts: c.starts }).threadState);
   return states.includes('self-locking') && states.includes('overhauling');
 }
+/**
+ * Whether what answers the activity's guess may be shown: after a guess, or after the learner has done what the guess is about (seen the
+ * slope with three starts or with two numbers of starts; raised and lowered; let go with three starts). The guess stays optional.
+ */
+export function revealed(id: ActivityId, guessed: boolean, tried: readonly Case[]): boolean {
+  if (guessed) return true;
+  if (id === 'A002') return explored(id, tried);
+  return tried.some((c) => c.starts === 3) || explored(id, tried);
+}
+
+/** The line under More while the answer waits. */
+export const WAITING_LINES: Readonly<Record<ActivityId, string>> = {
+  A001: 'The lead and the length of the slope appear after your guess, or once you have unwrapped the thread with three starts.',
+  A002: 'The torques, the push on the handle and the work over a turn appear after your guess, or once you have both raised and lowered the load.',
+  A003: 'The torques, the graph of efficiency and the table of states appear after your guess, or once you have let go with three starts.',
+};
+
 /** The "What you found" sentence for the cases tried, or an empty string while there is nothing to say yet. */
 export function observation(id: ActivityId, tried: readonly Case[]): string {
   const last = tried[tried.length - 1];
@@ -293,20 +307,23 @@ export function collarLine(starts = 1): string {
   const d = dataOf({ starts, collar: true });
   return `With the collar: raising ${torque(valueOf(d.totalTorqueRaiseNm!))} N·m (${force(valueOf(d.handleForceRaiseN))} N on the handle), lowering ${torque(Math.abs(d.totalTorqueLowerNm!))} N·m (${force(Math.abs(d.handleForceLowerN))} N), overall efficiency ${percent(valueOf(d.overallEfficiency!))} %.`;
 }
-export function moreLines(id: ActivityId, c: Case): readonly string[] {
+/** With `show` false, what answers the activity's guess is left out; the rule stays. */
+export function moreLines(id: ActivityId, c: Case, show = true): readonly string[] {
   const d = dataOf(c);
   if (id === 'A001') {
     return [
       `tan λ = L / (π dₘ), with dₘ = dₒ − p/2 = ${mm(d.meanDiameterM)} mm.`,
-      `Pitch ${mm(RIG.pitchM)} mm, lead ${mm(d.leadM)} mm with ${startsWords(c.starts)}.`,
-      `The sloping side of the ramp is ${fig(1000 * d.unwrappedSlopeLengthM, 1)} mm long with ${startsWords(c.starts)}.`,
+      ...(show ? [
+        `Pitch ${mm(RIG.pitchM)} mm, lead ${mm(d.leadM)} mm with ${startsWords(c.starts)}.`,
+        `The sloping side of the ramp is ${fig(1000 * d.unwrappedSlopeLengthM, 1)} mm long with ${startsWords(c.starts)}.`,
+      ] : []),
     ];
   }
   // The collar is named only while its friction is added, and the work over a turn then includes the collar's, as the line beside the handle does.
   // The collar's own line gives the push on the handle, so the thread-only push is left out then.
   if (id === 'A002') {
     const run: Case = { starts: 1, collar: c.collar ?? false };
-    return [workLine('raise', run), workLine('lower', run), c.collar ? collarLine() : handleLine()];
+    return show ? [workLine('raise', run), workLine('lower', run), c.collar ? collarLine() : handleLine()] : [];
   }
   return [curveSampleLine()];
 }
