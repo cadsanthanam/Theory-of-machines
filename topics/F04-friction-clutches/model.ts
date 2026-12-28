@@ -4,7 +4,7 @@
 // The friction radius, the pressures and the cone factor of one pair of faces are F03's, through `onePair` (SSOT 2.7); none of them is
 // written here. The friction states are F01's in words only. Closed forms only: nothing is iterated or searched. No React, no drawing.
 import type { Diagnostic, Failure, Model, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
-import { onePair, type ByAssumption, type Quantity } from '../F03-pivot-collar-bearings/model';
+import { MODEL_VERSION as F03_MODEL_VERSION, onePair, type ByAssumption, type Quantity } from '../F03-pivot-collar-bearings/model';
 
 export type { ByAssumption, Quantity };
 
@@ -396,7 +396,9 @@ const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI'
 export function solve(input: Snapshot<F04Input>): Outcome<F04Data> {
   const supported = isRecord(input) && Object.keys(input).sort().join() === SNAPSHOT_KEYS.join()
     && input.topicId === TOPIC_ID && input.modelId === MODEL_ID && input.modelVersion === MODEL_VERSION && input.schemaVersion === SCHEMA_VERSION
-    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).length === 0;
+    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).join() === 'modelF03'
+    // the run records the version of the F03 model it was solved with
+    && input.solverConfig.modelF03 === F03_MODEL_VERSION;
   if (!supported) return { status: 'unsupported', diagnostics: [note('f04.unsupported-snapshot', 'This is not a run of this model.', 'input')] };
   return solveClutch(input.parametersSI);
 }

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { canonicalJson, type Run, type Snapshot } from '../../../src/shared/scientific-run';
 import { solveRubbingFace } from '../../F03-pivot-collar-bearings/model';
 import * as M from '../model';
+import { clutchRun } from '../run';
 import type { F04Data, F04Input, F04SizeInput, F04SlipCase, Quantity } from '../model';
 
 interface Entry { output: string; value?: number | string; unit?: string; atol?: number; rtol?: number; source: string; status?: string; code?: string; atTimeS?: number }
@@ -36,7 +37,7 @@ const UNITS: Record<string, string | null> = {
 
 const inputOf = (c: { inputs: Record<string, unknown> }) => Object.fromEntries(Object.entries(c.inputs).map(([k, v]) => [k, v === 'NaN' ? NaN : v])) as unknown as F04Input;
 const snapshot = (parametersSI: F04Input): Snapshot<F04Input> =>
-  ({ topicId: 'F04', modelId: 'f04-friction-clutch', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-axial-v1', parametersSI, solverConfig: {} });
+  ({ topicId: 'F04', modelId: 'f04-friction-clutch', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-axial-v1', parametersSI, solverConfig: { modelF03: '0.1.0' } });
 const runOf = (p: F04Input): Run<F04Input, F04Data> => ({ runId: 'test', input: snapshot(p), result: M.solve(snapshot(p)) });
 const solved = (p: F04Input): F04Data => {
   const r = M.solve(snapshot(p));
@@ -501,9 +502,14 @@ describe('input rules and refusals that the fixtures do not cover', () => {
     expect(r.ok && badNumbers(r.value)).toEqual([]);
     expect(badNumbers(solved(p))).toEqual([]);
   });
+  it('solves the snapshot that a run records', async () => {
+    const run = await clutchRun.run(P);
+    expect(run.input.solverConfig).toEqual({ modelF03: '0.1.0' });
+    expect(M.solve(run.input)).toEqual(run.result);
+  });
   it('refuses a snapshot of another model, version, convention or solver setting', () => {
     const good = snapshot(P);
-    for (const other of [{ ...good, topicId: 'F03' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'F-xy-ccw-v1' }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
+    for (const other of [{ ...good, topicId: 'F03' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'F-xy-ccw-v1' }, { ...good, solverConfig: {} }, { ...good, solverConfig: { modelF03: '0.2.0' } }, { ...good, solverConfig: { modelF03: '0.1.0', method: 'x' } }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
       const r = M.solve(other as Snapshot<F04Input>);
       expect([r.status, r.diagnostics.map((d) => d.code), r.data]).toEqual(['unsupported', ['f04.unsupported-snapshot'], undefined]);
     }
