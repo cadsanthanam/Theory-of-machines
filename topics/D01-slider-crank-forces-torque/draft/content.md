@@ -17,9 +17,9 @@ Meta: SSOT 1.3 and 3.1; [Memory] statements: the three-line refresher under "Bef
 
 A small single-cylinder engine stands on a test bench, with its cylinder horizontal. We call it the engine rig. Its crank is 40 mm long and its connecting rod 140 mm. The piston and the parts that move with it have a mass of 0.8 kg. The crank turns at 100 rad/s, and the gas pushes on the piston with a steady 1200 N. A belt from the shaft drives a load.
 
-An engineer wants to know what turning push the shaft really gets. It is not simply the gas force.
+An engineer wants to know what turning push the shaft really gets.
 
-Here is the one idea of this topic. The crank does not feel the gas force. It feels what is left after the piston has been speeded up or slowed down. And only the part of that force which acts across the crank turns the shaft.
+Here is the one idea of this topic. The crank does not feel the gas force. It feels what is left after the piston has been speeded up or slowed down.
 
 Time: about 50 minutes.
 
@@ -77,7 +77,7 @@ Meta: SSOT 2.1 Convention D-xy-ccw-v1, 2.5; textbook names: faculty decision FD-
 | F_T | Crank-pin effort: the part of the rod's push across the crank, counter-clockwise positive | N |
 | F_R | Radial force: the part of the rod's push along the crank, positive toward the shaft | N |
 | T | Crank torque, counter-clockwise positive | N·m |
-| ω_rev | Reversal speed: the crank speed at which the piston effort is zero at a given angle | rad/s |
+| ωᵣₑᵥ | Reversal speed: the crank speed at which the piston effort is zero at a given angle | rad/s |
 
 Other books use other names. The extended stop is the inner (or top) dead centre, and the folded stop is the outer (or bottom) dead centre. The crank-pin effort is the crank effort or tangential force, and the crank torque is the turning moment. The rod force is the thrust in the connecting rod, and the side thrust is the thrust on the cylinder wall.
 <!-- /block -->
@@ -120,7 +120,7 @@ Where the piston is fastest, its acceleration is zero, and so is the inertia for
 
 **Equations.**
 - F_I = −m_R a
-- Exact: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² − sin² θ)^(3/2)], with n = l / r
+- Exact: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / √((n² − sin² θ)³)], with n = l / r
 - Short form, approximate: a ≈ −r ω² (cos θ + cos 2θ / n)
 - At the extended stop a = −r ω² (1 + r / l); at the folded stop a = +r ω² (1 − r / l)
 
@@ -260,15 +260,15 @@ Meta: SSOT 3.2 C8, 2.4.9; [Memory] statements: inertia grows with the square of 
 
 At an angle where the piston accelerates toward the shaft, the inertia force takes away from a gas load that pushes toward the shaft. At low speed it takes a little; as the speed rises it takes more, in proportion to ω².
 
-At one speed, the reversal speed ω_rev, it takes all of it. The piston effort is zero. Above that speed the effort changes sign: the rod is pulled, and the shaft drags the piston along.
+At one speed, the reversal speed ωᵣₑᵥ, it takes all of it. The piston effort is zero. Above that speed the effort changes sign: the rod is pulled, and the shaft drags the piston along.
 
 Where the piston accelerates away from the shaft, the inertia force adds to such a load. When the gas load and weight push toward the shaft, no speed can make the effort zero there. And where the acceleration is zero, the speed does not change the effort at all.
 
 **Equations.**
 - F_P = (F_L + W) + m_R × (d²x/dθ²) × ω², where d²x/dθ² = a / ω²
-- ω_rev = √(−(F_L + W) / (m_R × d²x/dθ²)), only where the inside of the root is positive
+- ωᵣₑᵥ = √(−(F_L + W) / (m_R × d²x/dθ²)), only where the inside of the root is positive
 
-**Example.** At the extended stop of the engine rig, ω_rev = 170.8 rad/s. At 120° the piston accelerates away from the shaft, so there is no reversal speed.
+**Example.** At the extended stop of the engine rig, ωᵣₑᵥ = 170.8 rad/s. At 120° the piston accelerates away from the shaft, so there is no reversal speed.
 
 **Quick check.** At 1.1 times the reversal speed, what is the piston effort? Options: (a) Zero. (b) A little more than the gas load. (c) A little less than zero: the rod is pulled. Answer: (c). Replies: (a) Not quite. It is zero only at the reversal speed itself. (b) Not quite. Above the reversal speed the inertia takes more than the whole load. (c) Right. On the engine rig it is −252.0 N: the rod is pulled.
 <!-- /block -->
@@ -296,13 +296,13 @@ Meta: mode Guided; preset r 0.040 m, l 0.140 m, m_R 0.8 kg, ω 0 rad/s, F_L 1200
 
 <!-- block: D01-A002 kind: activity -->
 ### Activity 2. What the piston's mass takes away
-Meta: mode Guided; preset r 0.040 m, l 0.140 m, m_R 0.8 kg, ω 100 rad/s, F_L 1200 N, β 0, cursor θ 0°, paused; handle: crank speed in steps 0, 50, 100, 150, 200 rad/s, then free; SSOT 3.3
+Meta: mode Guided; preset r 0.040 m, l 0.140 m, m_R 0.8 kg, ω 100 rad/s, F_L 1200 N, β 0, cursor θ 0°, paused; the screen opens at ω = 0, so that nothing answers the guess on entry (SSOT 5.5-F44); handle: crank speed in steps 0, 50, 100, 150, 200 rad/s, then free; SSOT 3.3
 
-**Start.** The crank of the engine rig is at the extended end, where the crank and rod lie in one line.
+**Start.** The crank of the engine rig is at the extended end, where the crank and rod lie in one line. It is not turning yet.
 
 **Predict (not marked).** The crank now turns fast. At the extended end, will the push on the crank pin be more than, equal to or less than the gas load? Then: find the speed at which the rod stops pushing.
 
-**Do.** Set the speed to 0, then raise it in steps to 200 rad/s. Then move the speed freely until the piston effort reads zero.
+**Do.** The speed starts at 0. Raise it in steps to 200 rad/s. Then move the speed until the piston effort changes sign. Under More, “At the reversal speed” sets the speed where it is zero.
 
 **Look for.** The piston effort at the extended end, and the dashed inertia arrow.
 
@@ -583,11 +583,11 @@ Meta: objective O4; fixtures D01-F5a, D01-F5d, D01-F5e; SSOT 3.4
 **Solution.**
 1. At the extended stop, d²x/dθ² = −r (1 + r / l) = −0.051429 m.
 2. Set F_P = 1200 + 0.8 × (−0.051429) × ω² = 0, with m_R × d²x/dθ² = −0.041143 kg·m.
-3. So ω_rev = √(1200 / 0.041143) = 170.8 rad/s, which is 1631 rev/min.
-4. Check at 0.9 ω_rev: F_P = 1200 × (1 − 0.81) = +228.0 N.
-5. Check at 1.1 ω_rev: F_P = 1200 × (1 − 1.21) = −252.0 N: the rod is pulled.
+3. So ωᵣₑᵥ = √(1200 / 0.041143) = 170.8 rad/s, which is 1631 rev/min.
+4. Check at 0.9 ωᵣₑᵥ: F_P = 1200 × (1 − 0.81) = +228.0 N.
+5. Check at 1.1 ωᵣₑᵥ: F_P = 1200 × (1 − 1.21) = −252.0 N: the rod is pulled.
 6. At 60° the exact acceleration gives d²x/dθ² = a / ω² = −0.014295 m.
-7. So m_R × d²x/dθ² = −0.011436 kg·m, and ω_rev = √(1200 / 0.011436) = 323.9 rad/s.
+7. So m_R × d²x/dθ² = −0.011436 kg·m, and ωᵣₑᵥ = √(1200 / 0.011436) = 323.9 rad/s.
 8. It is higher than at the stop, because the piston accelerates less toward the shaft at 60°.
 9. At 120°, d²x/dθ² = +0.025705 m: the piston accelerates away from the shaft.
 10. Its inertia force then points toward the shaft and adds to the gas load, so no speed gives zero.
@@ -630,7 +630,7 @@ Meta: objective O4; fixture D01-F12; SSOT 3.4; the short form gives a rod force 
 **Full solution.**
 1. From the exact acceleration formula at 20°: d²x/dθ² = a / ω² = −0.056677 m.
 2. So m_R × d²x/dθ² = −0.068012 kg·m.
-3. ω_rev = √(900 / 0.068012) = 115.0 rad/s, which is 1098 rev/min.
+3. ωᵣₑᵥ = √(900 / 0.068012) = 115.0 rad/s, which is 1098 rev/min.
 4. At 1500 rev/min, ω = 157.08 rad/s, above the reversal speed.
 5. F_P = 900 − 0.068012 × (157.08)² = −778.1 N.
 6. The rod slant gives cos φ = 0.99634, so F_Q = −778.14 / 0.99634 = −781.0 N.
@@ -892,7 +892,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 **Full solution.**
 1. At the extended stop, d²x/dθ² = −0.060 × (1 + 60 / 210) = −0.077143 m.
 2. m_R × d²x/dθ² = 1.4 × (−0.077143) = −0.10800 kg·m.
-3. ω_rev = √(1500 / 0.10800) = 117.85 rad/s.
+3. ωᵣₑᵥ = √(1500 / 0.10800) = 117.85 rad/s.
 4. In rev/min: 117.85 × 60 / 2π = 1125 rev/min.
 
 **After a right answer.** Above 1125 rev/min this engine's rod is pulled at the extended stop.
@@ -928,7 +928,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 1. At 40° and 320°, d²x/dθ² = −0.036629 m: the piston accelerates toward the shaft.
 2. At 100°, d²x/dθ² = +0.018699 m: it accelerates away, so there is no reversal speed.
 3. At 320°, m_R × d²x/dθ² = −0.036629 kg·m.
-4. ω_rev = √(1000 / 0.036629) = 165.2 rad/s.
+4. ωᵣₑᵥ = √(1000 / 0.036629) = 165.2 rad/s.
 
 **After a right answer.** The engine mirrors about the stroke line, so 40° and 320° give the same reversal speed.
 <!-- /block -->
@@ -953,7 +953,7 @@ Meta: SSOT 3.7; [Memory] statements: the take-away and the formulas, faculty rev
 | Crank-pin effort; radial force | F_T = F_Q sin(θ + φ), F_R = F_Q cos(θ + φ) | F_R positive toward the shaft |
 | Torque arm | r sin(θ + φ) / cos φ = −dx/dθ | in-line engine |
 | Crank torque | T = F_T r = F_P × torque arm | any speed, including rest |
-| Reversal speed | ω_rev = √(−(F_L + W) / (m_R × d²x/dθ²)) | only where the root is real |
+| Reversal speed | ωᵣₑᵥ = √(−(F_L + W) / (m_R × d²x/dθ²)) | only where the root is real |
 | Short-form torque | T ≈ F_P,short r (sin θ + sin 2θ / (2n)) | approximate; F_P,short uses the short-form acceleration |
 
 **Mistakes.**

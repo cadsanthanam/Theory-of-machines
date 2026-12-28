@@ -19,6 +19,8 @@ export const curveOf = (curve: CurveChoice): TorqueCurve => {
   return { kind: 'harmonic', cycleSpanRad: 2 * Math.PI, meanTorqueNm: 1000, harmonics: [{ order: 2, cosNm: 0, sinNm: 400 }, { order: 4, cosNm: -150, sinNm: 0 }] };
 };
 export const energyParamsOf = (curve: CurveChoice): D02Params => ({ curve: curveOf(curve), load: { kind: 'mean' } });
+/** The rig's torque curve carries the inertia forces of its own speed, which the speed control of Explore does not change. */
+export const ENGINE_NOTE = `The engine rig’s torque curve is worked out at ${(ENGINE_RIG.crankSpeedRadS / RPM).toFixed(1)} rev/min and is used unchanged at whatever speed you set.`;
 
 // ---- What the learner can set.
 export type Statement = 'midpoint' | 'at-angle';
@@ -127,8 +129,8 @@ export function readouts(outcome: Outcome<D03Run>): Rows {
   ];
 }
 
-/** The further readings: the two kinds of average, the time and what the flywheel holds. */
-export function moreReadouts(outcome: Outcome<D03Run>): Rows {
+/** The further readings: the two kinds of average, the time and what the flywheel holds. The smallest inertia is left out where it would answer an open guess. */
+export function moreReadouts(outcome: Outcome<D03Run>, smallest = true): Rows {
   const run = outcome.data as Partial<D03Run> | undefined;
   if (!run) return [];
   const rows: (readonly [string, string])[] = [];
@@ -141,7 +143,7 @@ export function moreReadouts(outcome: Outcome<D03Run>): Rows {
     rows.push(['Energy the flywheel holds at the middle speed', `${sig(held.valueSI!)} J`]);
     rows.push(['Swing as a share of that energy', `${sig((100 * run.fluctuationOfEnergyJ!) / held.valueSI!)} %`]);
   }
-  rows.push(['The flywheel must have more than', `${sig(run.smallestInertiaKgM2!)} kg·m²`]);
+  if (smallest) rows.push(['The flywheel must have more than', `${sig(run.smallestInertiaKgM2!)} kg·m²`]);
   return rows;
 }
 
@@ -346,6 +348,12 @@ export function speedPlot(run: D03Run, options: { readonly y?: Range; readonly u
   };
 }
 
+/** The plot with its curves drawn only as far as an angle: what a learner has traced while a guess about the fastest point is open. The band's levels stay. */
+export function tracedTo(plot: SpeedPlot, deg: number): SpeedPlot {
+  const cut = (pieces: readonly (readonly Point[])[]) => pieces.map((piece) => piece.filter((p) => p.deg <= deg + 1e-6)).filter((piece) => piece.length > 0);
+  return { ...plot, exact: cut(plot.exact), estimate: cut(plot.estimate), markers: [], gap: plot.gap && { ...plot.gap, points: cut(plot.gap.points) } };
+}
+
 /** The largest gap of the estimate about the middle speed, as words; empty where the model gives none. */
 export function gapSentence(run: D03Run): string {
   const gap = largestEstimateGapRadS(run), mid = run.speedMidRadS;
@@ -381,17 +389,16 @@ export const tableRows = (run: D03Run): readonly (readonly string[])[] =>
 
 // ---- The controls. Guided activities show their own handles; Explore shows all.
 export type Key = 'thetaDeg' | 'inertiaKgM2' | 'speedRevMin' | 'allowedPct' | 'angleDeg';
-export interface Control { readonly label: string; readonly unit: string; readonly min: number; readonly max: number; readonly step: number; readonly explore: boolean }
+export interface Control { readonly label: string; readonly unit: string; readonly min: number; readonly max: number; readonly step: number }
 export const CONTROLS: Readonly<Record<Key, Control>> = {
-  thetaDeg: { label: 'Crank angle', unit: 'degrees', min: 0, max: 360, step: 1, explore: false },
-  inertiaKgM2: { label: 'Flywheel inertia', unit: 'kg·m²', min: 0.1, max: 40, step: 1, explore: false },
-  speedRevMin: { label: 'Speed', unit: 'rev/min', min: 60, max: 600, step: 10, explore: true },
-  allowedPct: { label: 'Allowed change of speed, in total', unit: '%', min: 0.5, max: 10, step: 0.5, explore: false },
-  angleDeg: { label: 'Angle where the speed is stated', unit: 'degrees', min: 0, max: 359, step: 1, explore: true },
+  thetaDeg: { label: 'Crank angle', unit: 'degrees', min: 0, max: 360, step: 1 },
+  inertiaKgM2: { label: 'Flywheel inertia', unit: 'kg·m²', min: 0.1, max: 40, step: 1 },
+  speedRevMin: { label: 'Speed', unit: 'rev/min', min: 60, max: 600, step: 10 },
+  allowedPct: { label: 'Allowed change of speed, in total', unit: '%', min: 0.5, max: 10, step: 0.5 },
+  angleDeg: { label: 'Angle where the speed is stated', unit: 'degrees', min: 0, max: 359, step: 1 },
 };
 /** The inertia steps by tenths below 1 and by ones from there. */
 export const inertiaStep = (value: number): number => (value < 1 ? 0.1 : 1);
-export const HANDLES: Readonly<Record<Activity, readonly Key[]>> = { 1: ['inertiaKgM2', 'allowedPct'], 2: ['thetaDeg'], 3: ['inertiaKgM2'] };
 export const EXPLORE_KEYS: readonly Key[] = ['thetaDeg', 'inertiaKgM2', 'speedRevMin', 'allowedPct', 'angleDeg'];
 
 export type Texts = Readonly<Record<Key, string>>;
@@ -443,7 +450,7 @@ export function observation(activity: Activity): string {
     const run = completed(PRESETS[1]), band = bandOf(completed({ ...PRESETS[1], inertiaKgM2: SIZED_INERTIA }));
     const steps = INERTIA_STEPS.map((inertiaKgM2) => coefficientText({ ...PRESETS[1], inertiaKgM2 }));
     const [tight, wide, rated] = ALLOWED_STEPS.map(sizedFor);
-    return `The swing of energy stays ${sig(run.fluctuationOfEnergyJ)} J. C_s falls: ${listed(steps)}. For ${RATED_PCT} % in total you need ${sig(rated!)} kg·m², which keeps the speed between ${fig(band.low, 1)} and ${fig(band.high, 1)} rev/min. `
+    return `The swing of energy stays ${sig(run.fluctuationOfEnergyJ)} J. Cₛ falls: ${listed(steps)}. For ${RATED_PCT} % in total you need ${sig(rated!)} kg·m², which keeps the speed between ${fig(band.low, 1)} and ${fig(band.high, 1)} rev/min. `
       + `For ${ALLOWED_STEPS[0]} % you need ${sig(tight!)} kg·m², and for ${ALLOWED_STEPS[1]} % you need ${sig(wide!)} kg·m².`;
   }
   if (activity === 2) {

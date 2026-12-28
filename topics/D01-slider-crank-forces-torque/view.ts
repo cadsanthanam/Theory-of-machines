@@ -3,7 +3,7 @@
 import { parseNumber } from '../../src/shared/learning/grade';
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import type { Vec } from '../../src/shared/kinematics/arrows';
-import { REVERSAL_SENTENCES, d01ForcesAt, d01Run, d01ShortFormError } from './model';
+import { CRANK_SPEED_MAX_RAD_S, REVERSAL_SENTENCES, d01ForcesAt, d01Run, d01ShortFormError } from './model';
 import type { D01Forces, D01Params, D01RunData, StrokeElevationDeg } from './model';
 
 export interface Settings {
@@ -13,7 +13,7 @@ export interface Settings {
 export const RIG: Settings = { crankMm: 40, rodMm: 140, massKg: 0.8, speedRadS: 100, gasN: 1200, betaDeg: 0, thetaDeg: 0 };
 export type Activity = 1 | 2 | 3;
 /** Where each activity starts, and the range of its crank-angle cursor in degrees. */
-export const PRESETS: Readonly<Record<Activity, Settings>> = { 1: { ...RIG, speedRadS: 0 }, 2: RIG, 3: RIG };
+export const PRESETS: Readonly<Record<Activity, Settings>> = { 1: { ...RIG, speedRadS: 0 }, 2: { ...RIG, speedRadS: 0 }, 3: RIG };
 export const CURSOR: Readonly<Record<Activity, { readonly min: number; readonly max: number }>> = { 1: { min: 0, max: 180 }, 2: { min: 0, max: 360 }, 3: { min: 0, max: 360 } };
 export const SPEED_STEPS = [0, 50, 100, 150, 200] as const;
 /** Play turns the crank once in this many seconds on screen; the page says it is slowed. */
@@ -61,7 +61,7 @@ export const CONTROLS: Readonly<Record<Key, Control>> = {
   rodMm: { label: 'Rod length', unit: 'mm', min: 21, max: 300, step: 1, explore: true },
 };
 export const GAS_EXPLORE_MIN_N = -3000;
-export const SPEED_TYPED_MAX_RAD_S = 1000;
+export const SPEED_TYPED_MAX_RAD_S = CRANK_SPEED_MAX_RAD_S;
 export type Texts = Readonly<Record<Key, string>>;
 export const textsOf = (s: Settings): Texts => ({ thetaDeg: String(s.thetaDeg), speedRadS: String(s.speedRadS), gasN: String(s.gasN), massKg: String(s.massKg), crankMm: String(s.crankMm), rodMm: String(s.rodMm) });
 export interface Entry { readonly settings: Settings | null; readonly errors: Partial<Record<Key, string>>; readonly message: string }
@@ -74,7 +74,7 @@ export function read(texts: Texts, betaDeg: StrokeElevationDeg, explore: boolean
     const min = key === 'gasN' && explore ? GAS_EXPLORE_MIN_N : c.min, max = key === 'speedRadS' ? SPEED_TYPED_MAX_RAD_S : c.max;
     if (x === null) errors[key] = 'Enter a number.';
     // Lengths are judged by the model, so that its own sentence names the fault.
-    else if (key !== 'crankMm' && key !== 'rodMm' && (x < min || x > max)) errors[key] = `Use from ${signed(min)} to ${signed(max)}.`;
+    else if (key !== 'crankMm' && key !== 'rodMm' && (x < min || x > max)) errors[key] = `Enter a value from ${signed(min)} to ${signed(max)}.`;
     else value[key] = x;
   }
   if (Object.keys(errors).length) return { settings: null, errors, message: '' };
@@ -161,17 +161,20 @@ const shown = (x: number): string => (Math.abs(x) < 0.005 ? '0' : sig(x));
 export const readouts = (d: D01Forces): Rows => [
   ['Piston effort, toward the shaft positive', shown(d.pistonEffortTowardShaftN) + ' N'],
   ['Rod force, compression positive', shown(d.rodForceCompressionN) + ' N'],
-  ['Side thrust on the piston', shown(d.wallForceOnPistonYN) + ' N'],
+  ['Side thrust on the piston, positive toward the side the crank pin is on from 0° to 180°', shown(d.wallForceOnPistonYN) + ' N'],
   ['Crank torque, counter-clockwise positive', shown(d.crankTorqueNm) + ' N·m'],
 ];
 export const twoWays = (s: Settings, d: D01Forces): Rows => [
   ['Crank-pin effort × crank radius', `${sig(d.crankPinEffortN)} N × ${fig(s.crankMm / 1000, 3)} m = ${sig(d.crankTorqueNm)} N·m`],
   ['Piston effort × torque arm', `${sig(d.pistonEffortTowardShaftN)} N × ${sig(d.torqueArmM)} m = ${sig(d.crankTorqueNm)} N·m`],
 ];
-export function reversalText(d: D01Forces): string {
-  const r = d.reversalSpeedRadS;
+export function reversalText(s: Settings): string {
+  const out = d01ForcesAt(paramsOf(s), s.thetaDeg * DEG);
+  if (out.status !== 'valid') throw new Error('D01 view: ' + (out.diagnostics[0]?.message ?? out.status));
+  const r = out.data!.reversalSpeedRadS;
   if (r.status !== 'valid') return REVERSAL_SENTENCES[r.reason ?? ''] ?? '';
-  return `${sig(r.valueSI)} rad/s (${sig(rpmOf(r.valueSI))} rev/min)` + (r.valueSI > SPEED_TYPED_MAX_RAD_S ? '. This speed is higher than the model allows, so the Experiment cannot reach it.' : '');
+  const above = out.diagnostics.find((x) => x.code === 'D01.reversal-above-speed-range');
+  return `${sig(r.valueSI)} rad/s (${sig(rpmOf(r.valueSI))} rev/min)` + (above ? '. ' + above.message : '');
 }
 /** What is special about the state on screen, or nothing. */
 export function stateSentence(s: Settings, d: D01Forces): string {
@@ -179,8 +182,11 @@ export function stateSentence(s: Settings, d: D01Forces): string {
   if (s.speedRadS === 0) said.push('The crank is at rest. Nothing is being speeded up, so the piston effort equals the gas load.');
   if (Math.abs(Math.sin(d.crankAngleRad)) < 1e-9) said.push('The rod lies along the crank. However large the force, it cannot turn the shaft here.');
   if (s.massKg === 0) said.push('With no mass to speed up, the piston effort equals the gas load at every speed.');
-  if (Math.abs(d.pistonEffortTowardShaftN) < 0.05) said.push('At this speed the gas load is just enough to speed up or slow down the piston. Nothing is left for the crank.');
-  else if (d.pistonEffortTowardShaftN < 0) said.push('The rod is now being pulled: the shaft is dragging the piston along.');
+  // The words about the gas load and the shaft hold only while the load pushes toward the shaft.
+  const load = d.gasLoadTowardShaftN + d.weightTowardShaftN;
+  if (Math.abs(d.pistonEffortTowardShaftN) < 0.05) {
+    if (load > 0) said.push('At this speed the gas load is just enough to speed up or slow down the piston. Nothing is left for the crank.');
+  } else if (d.pistonEffortTowardShaftN < 0) said.push(load > 0 ? 'The rod is now being pulled: the shaft is dragging the piston along.' : 'The rod is being pulled.');
   return said.join(' ');
 }
 
@@ -198,7 +204,7 @@ export const curveOf = (s: Settings): readonly CurveRow[] => Array.from({ length
 /** Piston effort at one crank angle as the speed rises, for the plot of effort against speed. */
 export const effortAgainstSpeed = (s: Settings, thetaRad: number, speedsRadS: readonly number[]): readonly (readonly [number, number])[] =>
   speedsRadS.map((speedRadS) => [speedRadS, forcesOf({ ...s, speedRadS }, thetaRad).pistonEffortTowardShaftN] as const);
-export interface Series { readonly key: string; readonly name: string; readonly values: readonly number[]; readonly line: 'solid' | 'dashed' | 'faint' }
+export interface Series { readonly key: string; readonly name: string; readonly values: readonly number[]; /** Kept only to compare with: drawn thin and pale. */ readonly faint?: boolean }
 export interface Band { readonly from: number; readonly to: number; readonly kind: 'driving' | 'resisting' }
 /** The stretches of the turn in which the torque drives the crank or resists it. */
 export function bandsOf(values: readonly number[]): readonly Band[] {
@@ -218,26 +224,24 @@ export function niceLimit(values: readonly number[], least: number): number {
 }
 /** Printed torque axis of each activity, in N·m; a curve that would leave it (Explore) gets a larger round one. */
 export const TORQUE_AXIS: Readonly<Record<Activity, number>> = { 1: 60, 2: 120, 3: 120 };
-export const X_TICKS = Array.from({ length: 13 }, (_, i) => 30 * i);
-export const STOPS = [[0, 'extended stop'], [180, 'folded stop'], [360, 'extended stop']] as const;
 export interface PlotData { readonly series: readonly Series[]; readonly limit: number; readonly bands: readonly Band[]; readonly unit: string; readonly title: string }
 /** Crank torque over a turn: the present curve, the gas load alone (crank at rest) and, when asked, the short form. */
 export function torquePlot(s: Settings, rows: readonly CurveRow[], activity: Activity, short: boolean): PlotData {
   const torque = rows.map((r) => r.torque);
   // At rest the torque is the gas load's own (with the weight), so a second line would only lie on the first.
   const series: Series[] = [
-    { key: 'torque', name: 'Crank torque', values: torque, line: 'solid' },
-    ...(short ? [{ key: 'short', name: 'Short form, approximate', values: rows.map((r) => r.short), line: 'dashed' } as const] : []),
-    ...(s.speedRadS === 0 ? [] : [{ key: 'alone', name: 'Gas load alone (crank at rest)', values: runOf({ ...s, speedRadS: 0 }).torqueCurve.torqueNm, line: 'faint' } as const]),
+    { key: 'torque', name: 'Crank torque', values: torque },
+    ...(short ? [{ key: 'short', name: 'Short form, approximate', values: rows.map((r) => r.short) }] : []),
+    ...(s.speedRadS === 0 ? [] : [{ key: 'alone', name: 'Gas load alone (crank at rest)', values: runOf({ ...s, speedRadS: 0 }).torqueCurve.torqueNm, faint: true }]),
   ];
   return { series, limit: niceLimit(series.flatMap((x) => x.values), TORQUE_AXIS[activity]), bands: bandsOf(torque), unit: 'N·m', title: 'Crank torque against crank angle' };
 }
 export function forcePlot(rows: readonly CurveRow[]): PlotData {
   const series: Series[] = [
-    { key: 'effort', name: 'Piston effort, on the rod', values: rows.map((r) => r.effort), line: 'solid' },
-    { key: 'inertia', name: 'Inertia force, on the piston', values: rows.map((r) => r.inertia), line: 'dashed' },
-    { key: 'rod', name: 'Rod force, on the piston and the crank pin', values: rows.map((r) => r.rod), line: 'faint' },
-    { key: 'side', name: 'Side thrust, on the piston', values: rows.map((r) => r.side), line: 'solid' },
+    { key: 'effort', name: 'Piston effort, on the rod', values: rows.map((r) => r.effort) },
+    { key: 'inertia', name: 'Inertia force, on the piston', values: rows.map((r) => r.inertia) },
+    { key: 'rod', name: 'Rod force, on the piston and the crank pin', values: rows.map((r) => r.rod) },
+    { key: 'side', name: 'Side thrust, on the piston', values: rows.map((r) => r.side) },
   ];
   return { series, limit: niceLimit(series.flatMap((x) => x.values), 500), bands: [], unit: 'N', title: 'Forces against crank angle' };
 }

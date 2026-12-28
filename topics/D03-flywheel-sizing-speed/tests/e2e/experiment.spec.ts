@@ -13,6 +13,12 @@ const typed = (page: Page, id: string) => page.getByTestId(id).locator('input[ty
 const more = (page: Page) => page.locator('.d03-more > summary').click();
 const guess = (page: Page, text: string) => page.locator('.d03-task .gear-option', { hasText: text }).click();
 const step = (page: Page, id: string, name: string) => page.getByTestId(id).getByRole('button', { name, exact: true }).click();
+/** Table cells of one word, such as a number, that are printed over two lines. */
+const brokenCells = (page: Page) => page.locator('.d03-lesson .plot-table tbody :is(th,td)').evaluateAll((all) => all.filter((c) => {
+  const text = c.textContent!.trim(), r = document.createRange();
+  r.selectNodeContents(c);
+  return text !== '' && !text.includes(' ') && new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+}).map((c) => c.textContent));
 /** Where a tick of the angle axis stands across the page, in each of the two plots of the pair. */
 const tickX = async (page: Page, id: string, text: string) => (await page.getByTestId(id).locator('svg text', { hasText: new RegExp(`^${text}$`) }).first().boundingBox())!.x;
 
@@ -22,7 +28,7 @@ test('D03 is not offered as a lesson in production', async ({ page }) => {
   await expect(page.getByTestId(mode === 'preview' ? 'topic-placeholder' : 'd03-experiment')).toHaveCount(0);
 });
 
-test('D03 entry: paused at 0° with the energy curve drawn and the speed plot hidden until a guess', async ({ page }) => {
+test('D03 entry: paused at 0° with the energy curve drawn and the speed plot hidden until a guess or a change of flywheel', async ({ page }) => {
   if (mode !== 'preview') return;
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
@@ -32,8 +38,12 @@ test('D03 entry: paused at 0° with the energy curve drawn and the speed plot hi
   await expect(page.getByTestId('d03-says')).toHaveText('');
   await expect(page.getByTestId('d03-speed')).toHaveCount(0);
   await expect(page.getByTestId('d03-energy').getByRole('img')).toHaveAccessibleName(/stored energy/i);
-  await guess(page, 'Neither changes');
+  await more(page);
+  await expect(page.locator('.d03-more .d03-sub')).toHaveCount(0);
+  await step(page, 'd03-inertia-steps', '40');
   await expect(page.getByTestId('d03-speed')).toBeVisible();
+  await expect(page.locator('.d03-more .d03-sub')).toHaveCount(1);
+  await expect(page.getByTestId('d03-says')).toContainText('The swing of energy stays');
   expect(errors).toEqual([]);
 });
 
@@ -59,6 +69,11 @@ test('D03 activity 2 by keyboard: the cursor degree by degree, the estimate with
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
+  await expect(page.getByTestId('d03-speed')).not.toContainText('fastest');
+  await typed(page, 'd03-thetaDeg').fill('270');
+  await expect(page.getByTestId('d03-speed')).toContainText('fastest');
+  await page.getByTestId('d03-reset').click();
+  await expect(page.getByTestId('d03-speed')).not.toContainText('fastest');
   await guess(page, 'Where the stored energy is highest');
   const slider = page.getByRole('slider', { name: /Crank angle/ });
   await slider.focus();
@@ -121,6 +136,13 @@ test('D03 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       if (n === 4) { await page.locator('.gear-option', { hasText: 'The speed at a named angle' }).click(); await typed(page, 'd03-angleDeg').fill('81'); await typed(page, 'd03-speedRevMin').fill('60'); }
       await more(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${n} at ${width}`).toBeLessThanOrEqual(0);
+      if (n < 4) {
+        await expect(page.getByTestId('d03-table')).toBeVisible();
+        const top = async (part: string) => (await page.locator(part).boundingBox())!.y;
+        expect(await top('.d03-task'), `${n} at ${width}`).toBeLessThan(await top('.d03-plots'));
+      }
+      expect(await brokenCells(page), `${n} at ${width}`).toEqual([]);
+      for (const drawing of await page.locator('.d03-lesson .vel-stage').all()) expect(await drawing.evaluate((x) => getComputedStyle(x).touchAction)).toBe('auto');
       await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
       const small = await page.getByTestId('d03-experiment').locator('button:visible, input:visible:not([type=radio]):not([type=checkbox]), .gear-option:visible, select:visible, summary:visible, a:visible').evaluateAll((all) => all.filter((e) => e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5).map((e) => e.outerHTML.slice(0, 80)));
       expect(small).toEqual([]);
