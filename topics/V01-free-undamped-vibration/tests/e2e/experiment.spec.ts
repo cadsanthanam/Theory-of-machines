@@ -125,6 +125,8 @@ test('V01 More: the table of the trace, the time box and Undo', async ({ page })
   if (mode !== 'preview') return;
   await open(page);
   await page.locator('.vel-more > summary').click();
+  await expect(page.getByTestId('v01-table')).toHaveCount(0);
+  await page.getByRole('group', { name: /^My guess/ }).locator('.gear-option').first().click();
   await expect(page.getByTestId('v01-table').locator('tbody tr')).toHaveCount(1001);
   await page.getByTestId('v01-time').locator('input[type=text]').fill('0.157');
   await expect.poll(() => rig(page)).toBeCloseTo(-20, 1);

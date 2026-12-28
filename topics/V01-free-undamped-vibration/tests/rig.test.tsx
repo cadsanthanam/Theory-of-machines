@@ -137,20 +137,28 @@ describe('the three activities', () => {
       () => { pick('What if', 'Four times the mass'); goTo(0.7); },
       () => { goTo(0.4); },
     ];
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const table = () => screen.queryByTestId('v01-table');
     for (const step of [1, 2, 3] as const) {
       const first = open();
       to(step);
+      more();
+      expect(table()).toBeNull();
       const radios = screen.getByRole('group', { name: GUESSES[step - 1]! });
       expect(radios.compareDocumentPosition(screen.getByTestId('v01-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(document.body.textContent).not.toMatch(/Why|fastest at the centre|Twice the mass gives/);
       guess(step);
       expect(document.body.textContent).toMatch(answers[step - 1]!);
+      expect(table()).not.toBeNull();
       first.unmount();
       const second = open();
       to(step);
+      more();
       expect(document.body.textContent).not.toMatch(answers[step - 1]!);
+      expect(table()).toBeNull();
       act[step - 1]!();
       expect(document.body.textContent).toMatch(answers[step - 1]!);
+      expect(table()).not.toBeNull();
       second.unmount();
     }
   });
