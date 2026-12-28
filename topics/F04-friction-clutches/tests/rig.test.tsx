@@ -70,6 +70,7 @@ describe('activity 1: count the pairs', () => {
   it('gives the force path, the table of packs and the fixed values under More', () => {
     open();
     more();
+    press('f04-add');
     expect(rows('f04-packs')).toBe(6);
     expect(document.querySelector('.f04-more')!.textContent).toContain('Spring force 3200 N');
   });
@@ -194,4 +195,24 @@ describe('each section draws itself', () => {
     // the choices of the guess are the only place the Overview may speak of heat
     expect(screen.getByTestId('gear-intro').textContent!.replace(lesson.overview.guess, '')).not.toMatch(/heat/i);
   });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const guess = () => fireEvent.click(screen.getAllByRole('radio')[0]!);
+  const acts = { A001: () => press('f04-add'), A002: () => press('f04-smaller'), A003: () => press('f04-play') } as const;
+  const gated = { A001: 'f04-packs', A002: 'f04-cones', A003: 'f04-slip-table' } as const;
+  for (const id of ['A001', 'A002', 'A003'] as const) {
+    it(`${id}: nothing on entry, then after a guess, or after the action`, () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }));
+      const check = () => { more(); return [screen.queryByTestId(gated[id]) !== null, document.querySelector('.f04-more')!.textContent!.includes('What to observe')]; };
+      open({ activity: id });
+      expect(check()).toEqual([false, false]);
+      guess();
+      expect(check()).toEqual([true, true]);
+      cleanup();
+      open({ activity: id });
+      acts[id]();
+      expect(check()).toEqual([true, true]);
+    });
+  }
 });
