@@ -6,8 +6,8 @@ import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll, tolerance } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { ASSESSMENT_NOTE, CASES, FIGURE_CASES, HINTS, RULE, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
-import { FIGURES, OUTCOMES, lesson } from '../lesson';
+import { ASSESSMENT_NOTE, CASES, FIGURE_CASES, HINTS, RULE, SOLVE_NOTE, TRY_IN_LAB, items, practice, worked } from '../content';
+import { FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 import { fig } from '../view';
 
@@ -165,7 +165,7 @@ describe('answers and tolerances', () => {
     expect(Math.abs(Number(field.expected.toFixed(field.decimals)) - want)).toBeLessThanOrEqual(tolerance(field));
   });
   it('the units of the boxes', () => {
-    const unit: Record<string, readonly string[]> = { diameter: ['mm'], length: ['mm'], rise: ['mm'], shaft: ['rev/min'], speed: ['m/s'], ripple: ['%'], rate: ['per second'], count: ['teeth', 'links'] };
+    const unit: Record<string, readonly string[]> = { diameter: ['mm'], length: ['mm'], rise: ['mm'], shaft: ['rev/min'], speed: ['m/s'], ripple: ['%'], rate: [''], count: ['teeth', 'links'] };
     for (const [p, fields] of Object.entries(WANT)) for (const [f, [, kind]] of Object.entries(fields)) expect(unit[kind], `${p} ${f}`).toContain((byId(p).fields.find((x) => x.id === f) as NumberField).unit);
   });
   it('the shared pages print each answer rounded as the working does', () => {
@@ -223,7 +223,7 @@ const strings = (x: unknown, skip = /^(id|kind|lo|to|figure|topicId|objective)$/
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !skip.test(k)).flatMap(([, v]) => strings(v, skip)) : [];
 /** A problem's words: prompt, labels, options, steps, explanation, feedback, hints and title. */
 const words = (p: GearProblem) => [p.prompt, p.slip, ...(p.given ?? []), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.methods), p.explanation, ...strings(p.hint),
-  ...strings(HINTS[p.id]), ...strings(TRY_IN_LAB[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a])), TITLES[p.id]!];
+  ...strings(HINTS[p.id]), ...strings(TRY_IN_LAB[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]))];
 
 const PROBLEM: Readonly<Record<string, readonly string[]>> = {
   P001: ['F1'], P002: ['F6'], P005: ['F11'], P003: ['F9'], P004: ['F10'], P006: ['F12'],
@@ -235,7 +235,7 @@ const FIGURE_POOL: Readonly<Record<string, number[]>> = { p001Drive: POOLS.P001!
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...OUTCOMES]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     for (const [key, f] of Object.entries(FIGURES)) for (const line of [f.title, f.text]) expect(strangers(line, FIGURE_POOL[key] ?? LESSON_POOL), `${key}: ${line}`).toEqual([]);
   });
@@ -305,11 +305,11 @@ describe('printed arithmetic', () => {
 describe('questions and feedback', () => {
   it('has three worked examples, three practice problems, and questions for every objective', () => {
     expect(worked.map((p) => p.id.slice(4))).toEqual(['P001', 'P002', 'P005']);
-    expect(practice.map((p) => p.id.slice(4))).toEqual(['P003', 'P004', 'P006']);
+    // the shared page sets each practice problem beside the worked example in the same place: M1 and M2, then M3, then M4 (SSOT 3.4)
+    expect(practice.map((p) => p.id.slice(4))).toEqual(['P004', 'P003', 'P006']);
     expect(items.map((p) => p.lo)).toEqual(['LO1', 'LO1', 'LO2', 'LO2', 'LO3', 'LO3', 'LO2', 'LO3']);
     expect(new Set(items.map((p) => p.lo))).toEqual(new Set(metadata.objectives.map((o) => o.id)));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
-    expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) expect(FIGURES).toHaveProperty(p.figure!);
     // a key `hints-…` holds the hints of a question that has no drawing; every other key is a drawing with a caption and a case
     for (const p of all) if (p.figure && !p.figure.startsWith('hints-')) { expect(FIGURES).toHaveProperty(p.figure); expect(FIGURE_CASES).toHaveProperty(p.figure); }
@@ -318,8 +318,6 @@ describe('questions and feedback', () => {
     expect(Object.keys(HINTS).sort()).toEqual([...practice, ...items].map((p) => p.id).sort());
     for (const p of [...practice, ...items]) expect(Object.keys(p.advice!).sort()).toEqual(p.fields.map((f) => f.id).sort());
   });
-  /** The manuscript's own sentence for one link too few says the number to use; kept as audited. */
-  const AUDITED_GIVES_ANSWER = ['F08-P106 links'];
   it.each([...practice, ...items].map((p) => [p.id, p] as const))('%s: the printed answers are right, and every slip is wrong and is named by its own reply', (_, p) => {
     const good = answers(p);
     expect(markAll(good, p.fields).allRight).toBe(true);
@@ -334,13 +332,45 @@ describe('questions and feedback', () => {
       if (!('slips' in advice)) throw new Error('A number needs its slips');
       // a reply does not hand over the answer; a number the question itself states is not a secret
       const hidden = (said: string) => {
-        if (!p.prompt.includes(good[i]!) && !AUDITED_GIVES_ANSWER.includes(`${p.id} ${f.id}`)) expect(said.replace(f.label, '')).not.toMatch(new RegExp(`(?<![\\d.])${good[i]!.replace('.', '\\.')}(?![\\d]|\\.\\d)`));
+        if (!p.prompt.includes(good[i]!)) expect(said.replace(f.label, '')).not.toMatch(new RegExp(`(?<![\\d.])${good[i]!.replace('.', '\\.')}(?![\\d]|\\.\\d)`));
       };
       for (const s of advice.slips) { const said = reply(String(s.value)); expect(said).toContain(s.says); hidden(said); }
       const other = reply(String(Math.round(f.expected * 1.7 + 13)));
       expect(other).toContain(advice.otherwise);
       hidden(other);
     });
+  });
+  /** The reply to a wrong value or option of one field, with every other field right. */
+  const replyTo = (id: string, fieldId: string, typed: string): string => {
+    const p = byId(id), i = p.fields.findIndex((f) => f.id === fieldId), values = answers(p).map((v, k) => (k === i ? typed : v));
+    return adviceFor(p, values, markAll(values, p.fields));
+  };
+  it('a reply ends before the value: no figure that is the answer or gives it at a glance', () => {
+    // one link too few: neither the 102 links nor the 101.51 pitches it is rounded from
+    expect(replyTo('P106', 'links', '101')).toBe('Not yet. Number of links: Round the pitches up, not down, and finish on an even number of links.');
+    // one tooth too few: the bound (18.12, 31.40) is the answer but for rounding up
+    expect(replyTo('P105', 'teeth', '18')).toContain('18 teeth give 1.52 %, just above 1.5 %.');
+    expect(replyTo('P105', 'teeth', '18')).not.toMatch(/18\.12|19/);
+    expect(replyTo('P006', 'teeth', '31')).toContain('31 teeth ripple by 0.51 %, still above 0.5 %.');
+    expect(replyTo('P006', 'teeth', '31')).not.toMatch(/31\.40|32/);
+    // the yes-or-no questions: the reply says what to work out, not the figure that settles it
+    for (const [id, links] of [['P003', 60], ['P108', 64]] as const) {
+      const said = replyTo(id, 'short', '0');
+      expect(said).toContain(`Find the pitches needed with the two pitch circles just touching, and compare that with ${links}.`);
+      expect(said).not.toMatch(/\d\.\d|will not|already needs/);
+    }
+  });
+  it('the working prints figures that give its result', () => {
+    // 27.5 + 62.99 + 0.355 would be 90.845; three decimals in 2C/p give the printed 90.85 (SSOT 3.4)
+    expect(words(byId('P002')).join(' ')).toContain('K = 27.5 + 62.992 + 0.355 = 90.85 pitches.');
+    expect((27.5 + 62.992 + 0.355).toFixed(2)).toBe('90.85');
+  });
+  it('does not promise one question at a time, since the page lists all eight', () => {
+    expect(ASSESSMENT_NOTE).not.toMatch(/at a time/);
+  });
+  it('says nothing on the Overview that settles its opening guess or its question', () => {
+    const shown = [...metadata.objectives.map((o) => o.title), lesson.scope, lesson.overview.figureTitle, FIGURES.drive!.text];
+    for (const line of shown) expect(line).not.toMatch(/ripple|steadi|speed variation|not steady|smooth|uneven/i);
   });
   it('each concept check has one reply for each option, and only the right one says so', () => {
     expect(lesson.concepts).toHaveLength(6);
@@ -351,9 +381,8 @@ describe('questions and feedback', () => {
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
   });
-  it('asks for recall of every objective, has an outcome for each, and ends the scope line with the draft notice', () => {
+  it('asks for recall of every objective and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
-    expect(OUTCOMES).toHaveLength(metadata.objectives.length);
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.topicId).toBe(metadata.id);
     expect(lesson.overview.prior.map((p) => p.label)).toEqual(['Gear terminology and ratio']);

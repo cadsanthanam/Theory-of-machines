@@ -177,6 +177,16 @@ const at = (chiRad: number, patch: Record<string, unknown> = {}): QueryData => {
 const TEETH = [7, 8, 11, 17, 25, 38, 60, 150];
 const close = (got: number, want: number, what = '') => expect(Math.abs(got - want), what).toBeLessThanOrEqual(1e-9 * Math.abs(want) + 1e-12);
 
+describe('the teeth of a driven sprocket that must turn more slowly', () => {
+  // equation (2) turned round, against the two drives of the reference that are built this way: P102 (F14) and P005 (F11)
+  it.each([['F08-F14', 0, 3, 45], ['F08-F11', 1, 2.5, 40]] as const)('%s', (id, at, turnsSlower, teeth) => {
+    const c = casesOf(fixtures.find((f) => f.id === id)!)[at]!;
+    expect(c.inputs.drivenTeeth).toBe(teeth);
+    expect(model.drivenTeethFor(c.inputs.driverTeeth as number, turnsSlower)).toBe(teeth);
+    expect(runOf(c.inputs).result.data!.toothRatio).toBeCloseTo(turnsSlower, 12);
+  });
+});
+
 describe('properties of SSOT 5.2', () => {
   it('the mean of v over any whole number of teeth is z p n', () => {
     for (const z of [7, 17, 38]) for (const teeth of [1, 3, z]) {

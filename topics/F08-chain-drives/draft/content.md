@@ -3,7 +3,7 @@ Front matter (not learner text)
 topic: F08 Chain drives
 content version: F08-content-0.2
 date: 24 December 2026
-SSOT revision: 0.4 (topics/F08-chain-drives/SSOT.md)
+SSOT revision: 0.7 (topics/F08-chain-drives/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -29,8 +29,8 @@ markers: a line "block: ID kind: K" inside an HTML comment starts a block; a lin
 **What you will be able to do.**
 
 - Find the pitch-circle diameter of a sprocket from the chain pitch and the number of teeth, and find the speed and the direction of the driven sprocket.
-- Explain why the speed of the chain ripples although the sprocket turns steadily, and calculate the greatest, least and mean chain speed.
-- Choose a number of teeth that keeps the ripple small, and find how many links a chain needs and how far apart the shafts must be.
+- Explain how the pin that carries a chain moves it as the sprocket turns, and calculate the speed of the chain and the movement of its straight part.
+- Choose the number of teeth on a sprocket to meet a stated requirement, and find how many links a chain needs and how far apart the shafts must be.
 
 **A note on the numbers.** The chains and speeds in this topic are round numbers chosen for teaching. Nothing here says how much a real chain can carry, how long it lasts or how loud it runs.
 
@@ -43,7 +43,7 @@ markers: a line "block: ID kind: K" inside an HTML comment starts a block; a lin
 
 For the author (brief): an original procedural drawing, seen along the shafts. A small driving sprocket on the left with 17 teeth and a larger driven sprocket on the right with 38 teeth, joined by a chain that wraps both on the outside. One curved arrow on each sprocket, both counter-clockwise, with the words "driver" and "driven". The top straight part of the chain labelled "straight part". No numbers.
 
-Text alternative: "A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise."
+Text alternative: "A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise. The straight parts of the chain between them are not drawn."
 
 <!-- section: F08-concepts route: concepts -->
 # Concepts
@@ -76,14 +76,14 @@ For 17 teeth and a pitch of 15.875 mm, d = 86.4 mm.
 
 **A common wrong idea.** "The pitch is measured along the circle." In gears you met a circular pitch, measured along the arc. A chain's pitch is straight. For our sprocket, 17 pitches add up to 269.9 mm, but the pitch circle is 271.4 mm round.
 
-**Predict.** Is the circumference of the pitch circle more or less than 17 pitches?
+**Quick check.** Is the circumference of the pitch circle more or less than 17 pitches?
 
 <!-- block: F08-FIG2 kind: figure -->
 **Figure: the pins on a sprocket.**
 
 For the author (brief): original procedural drawing of one 17-tooth sprocket. The pins drawn as small circles at the corners of a 17-sided polygon; the pitch circle dashed through the pin centres; one side of the polygon marked "p" with a straight dimension line; a curved arc between the same two pins crossed out; one radius R and the half angle 180°/z shown in the triangle. The teeth are a sketch.
 
-Text alternative: "A sprocket with 17 pins at the corners of a polygon. The pitch p is one straight side of the polygon, not the arc. The pitch circle passes through all the pin centres."
+Text alternative: "A sprocket with 17 pins at the corners of a polygon. Each straight side of the polygon is one pitch p long; the pitch is not measured along the circle. The pitch circle passes through all the pin centres."
 
 <!-- block: F08-C2 kind: concept -->
 ## 2. Count teeth for the speed ratio
@@ -100,7 +100,7 @@ This is the average speed. It is exact over any whole number of teeth.
 
 **Where else.** Counting teeth also gives the ratio of a pair of gears. A flat belt or a V-belt has no teeth to count, so its ratio comes from the pulley diameters.
 
-**Predict.** Would the two diameters give the same driven speed as the two tooth numbers?
+**Quick check.** Would the two diameters give the same driven speed as the two tooth numbers?
 
 <!-- block: F08-FIG3 kind: figure -->
 **Figure: two sprockets, counted.**
@@ -134,14 +134,14 @@ We take the straight part of the chain to stay level while it rises and falls.
 
 **Where else.** A track or a step chain made of stiff pieces shows the same corner effect where it runs round its wheel.
 
-**Predict.** Where is the carrying pin when the chain moves fastest?
+**Quick check.** Where is the carrying pin when the chain moves fastest?
 
 <!-- block: F08-FIG4 kind: figure -->
 **Figure: the carrying pin at two places.**
 
 For the author (brief): original procedural drawing of the top of the driver, twice. Left: the carrying pin at the top, its velocity arrow level, lying along the chain, labelled "1.357 m/s". Right: the pin half a tooth past the top, its velocity arrow tilted down at right angles to the radius, with the part along the chain drawn as a second arrow on the chain, labelled "1.334 m/s". Both arrows on one speed scale with a bar "1 m/s". Below, the chain speed against the driver's angle over three teeth, on an axis from 90 % to 100 % of the greatest speed, marked "The axis starts at 90 %".
 
-Text alternative: "With the driver turning counter-clockwise, the carrying pin at the top of the sprocket moves level, and the chain moves at 1.357 m/s. Half a tooth later the pin's velocity is tilted, and only 1.334 m/s of it moves the chain. The speed trace dips once for every tooth."
+Text alternative: "With the driver turning counter-clockwise, the carrying pin is first 10.6° before the top: its velocity is tilted, and only 1.334 m/s of it moves the chain. Half a tooth later it is at the top of the sprocket: it moves level, and the chain moves at 1.357 m/s."
 
 <!-- block: F08-C4 kind: concept -->
 ## 4. More teeth, less ripple
@@ -164,14 +164,14 @@ Doubling the teeth cuts the ripple to about a quarter: 15 teeth give 2.19 % and 
 
 **Where else.** A polygon with many sides is close to a circle. That is why a sprocket with many teeth behaves almost like a smooth wheel.
 
-**Predict.** If you keep the number of teeth and double the pitch, does the ripple change?
+**Quick check.** If you keep the number of teeth and double the pitch, does the ripple change?
 
 <!-- block: F08-FIG5 kind: figure -->
 **Figure: three sprockets, three traces.**
 
 For the author (brief): original procedural drawing of sprockets with 9, 17 and 25 teeth at the same pitch, side by side, each with its pin polygon and pitch circle. Below them, three speed traces on one axis from 90 % to 100 % of the greatest speed, each labelled with its tooth number.
 
-Text alternative: "Sprockets with 9, 17 and 25 teeth. The speed of the chain dips by 6.03 % with 9 teeth, 1.70 % with 17 and 0.79 % with 25."
+Text alternative: "The speed of the chain over three teeth, for sprockets of 9, 17 and 25 teeth. It dips by 6.03 % with 9 teeth, 1.70 % with 17 and 0.79 % with 25."
 
 <!-- block: F08-C5 kind: concept -->
 ## 5. The mean speed, and how often it ripples
@@ -192,7 +192,7 @@ At 300 rev/min our 17 teeth give 85 ripples a second.
 
 **Where else.** Anything that happens once per tooth repeats at this rate.
 
-**Predict.** How many ripples are there in one turn of the sprocket?
+**Quick check.** How many ripples are there in one turn of the sprocket?
 
 <!-- block: F08-C6 kind: concept -->
 ## 6. A whole number of links
@@ -223,19 +223,19 @@ For shafts 500 mm apart our drive needs 90.85 pitches. So use 92 links and set t
 
 **Where else.** A toothed belt also comes only in whole numbers of teeth.
 
-**Predict.** Why not use 91 links?
+**Quick check.** Why not use 91 links?
 
 <!-- block: F08-FIG6 kind: figure -->
 **Figure: the whole chain.**
 
 For the author (brief): original procedural drawing of the drive with all 92 links round both sprockets, the two shaft centres marked and the dimension "509.2 mm" between them.
 
-Text alternative: "A chain of 92 links goes right round the 17-tooth driver and the 38-tooth driven sprocket. The shaft centres are 509.2 mm apart."
+Text alternative: "A chain of 92 links goes round the 17-tooth driver and the 38-tooth driven sprocket, whose shaft centres are 509.2 mm apart. The links on the sprockets are drawn; the straight parts between them are not."
 
 <!-- section: F08-experiment route: experiment -->
 # Experiment
 
-For the author: one mode; an optional guess is never marked. The activity is chosen with one selector. On entry: the 17-tooth driver with a few links of chain leaving it along a straight part, at rest, no numbers, nothing moving, one instruction sentence. Play is offered in activities 1 and 2 only, slowed 100 times, with the words "Shown 100 times slower"; the numbers shown are always those of the real speed. With reduced motion, Step takes the place of Play. Every number below is a model value.
+For the author: one mode; an optional guess is never marked. The activity is chosen with one selector. On entry: the 17-tooth driver with a few links of chain leaving it along a straight part, at rest, no numbers, nothing moving, one instruction sentence. Play is offered in activities 1 and 2 only, slowed 100 times, with the words "Shown 100 times slower"; the numbers shown are always those of the real speed. With reduced motion the Play button reads "Step a whole tooth". The guess sits above the drawing and is optional: what answers it appears once the learner has guessed or done what the guess is about, and never on entry. Every number below is a model value.
 
 <!-- block: F08-A001 kind: activity -->
 ## Activity 1. A chain on a polygon
@@ -265,14 +265,16 @@ For the author: one mode; an optional guess is never marked. The activity is cho
 
 **Remember.** Only the part of the pin's speed along the chain moves the chain.
 
+**Before a guess or a turn.** More gives the chain pitch, 15.875 mm, and the driver speed, 300 rev/min, counter-clockwise, and then only: "The results of this drive appear here after your guess, or once you have turned the sprocket."
+
 **More.** v = ω R × cos(angle of the pin from the top). The mean speed is z p n / 60 = 1.349 m/s. One tooth takes 0.0118 s at the real speed, and 1.18 s on this screen. A graph of the chain speed against the driver's angle over three teeth, as a share of the greatest speed, on an axis that starts at 90 %, with the same points in a table.
 
 **Done when.** One whole tooth has passed and the speed trace shows a whole ripple. There is no score.
 
-For the author: controls: Play/Pause, Step, Reset this, More, Next. The arrow keys do the same as Step. Text alternative of the stage, from the model, for example at three quarters of a tooth: "Driver turning counter-clockwise. The carrying pin is 5.3° past the top. The chain moves at 1.351 m/s, between 1.334 and 1.357 m/s."
+For the author: controls: Play/Pause, Step, Reset this, More, Next. With the drawing in focus, the right arrow key does the same as Step. Text alternative of the stage, from the model, for example at three quarters of a tooth: "Driver turning counter-clockwise. The carrying pin is 5.3° past the top. The chain moves at 1.351 m/s, between 1.334 and 1.357 m/s."
 
 <!-- block: F08-A002 kind: activity -->
-## Activity 2. Fewer teeth, rougher drive
+## Activity 2. Choose the number of teeth
 
 **Starting state.** The same chain pitch, 15.875 mm, and the same speed, 300 rev/min. The driver has 17 teeth and is at rest.
 
@@ -301,6 +303,8 @@ For the author: controls: Play/Pause, Step, Reset this, More, Next. The arrow ke
 
 **Remember.** The graph shows each speed as a share of its own greatest value, so that you compare ripple with ripple.
 
+**Before a guess, or 9 teeth and one other.** More gives the chain pitch and the driver speed, and then only: "The comparison and the tables appear after your guess, or once you have played 9 teeth and one other number." The same sentence stands in place of the comparison if 17 and 25 teeth alone have been played.
+
 **More.** The mean speeds are 0.714, 1.349 and 1.984 m/s. They rise with the number of teeth because each turn carries more pitches. The ripple is 1 − cos(180°/z):
 
 | Teeth | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 30 | 40 |
@@ -314,11 +318,11 @@ For the author: controls: teeth (9, 17, 25), Play/Pause, Reset this, More, Next.
 <!-- block: F08-A003 kind: activity -->
 ## Activity 3. Count teeth, not diameters
 
-**Starting state.** Two sprockets for a 15.875 mm chain, the driver at 300 rev/min counter-clockwise, shown still. The tooth numbers are not given, and the distance between the shafts is not yet chosen.
+**Starting state.** Two sprockets for a 15.875 mm chain, the driver at 300 rev/min counter-clockwise, shown still. The tooth numbers are not given, and the distance between the shafts is not yet chosen. The page says: "The driver turns at 300 rev/min counter-clockwise, and the chain pitch is 15.875 mm."
 
 **Your task.** Count the teeth on both sprockets and find the driven speed. Then choose how far apart the shafts are.
 
-**Guess first (optional).** To find the driven speed you need to: count the teeth / measure the diameters.
+**Guess first (optional).** To set the shafts 100 mm further apart, the chain will need about: 6 more links / 12 more links / 25 more links.
 
 **What to do.**
 
@@ -339,6 +343,8 @@ For the author: controls: teeth (9, 17, 25), Play/Pause, Reset this, More, Next.
 
 **Remember.** Count teeth for the speed. Count whole links for the length. A real drive has one shaft that can be moved, to suit the chain.
 
+**Before a guess, or two distances.** More gives the chain pitch and the driver speed, and then only: "The results appear here after your guess, or once you have tried two distances between the shafts."
+
 **More.** The pitch-circle diameters are 86.4 and 192.2 mm. Their ratio is 2.225, not 2.235; using the diameters would give 134.8 rev/min, which is wrong. The chain lengths are 1270.0, 1460.5 and 1651.0 mm.
 
 **Done when.** You have counted both sprockets and chosen one distance. There is no score.
@@ -348,7 +354,7 @@ For the author: controls: tap a sprocket (the count is shown and announced to a 
 <!-- section: F08-solve route: solve -->
 # Solved problems
 
-Four methods are taught here, each with a worked problem and at least one practice problem:
+Four methods are taught here, each with a worked example and at least one practice problem:
 
 - the pitch circle, and the speed ratio from the tooth numbers;
 - the greatest, least and mean chain speed, the ripple, and the rise and fall;
@@ -358,13 +364,13 @@ Four methods are taught here, each with a worked problem and at least one practi
 How answers are checked: each number has a small allowance. Numbers of teeth and links must be exact. A direction or a choice is checked on its own. Type answers in the unit shown beside the box. Keep at least five figures in a sine while you work, and round only your final answer.
 
 <!-- block: F08-P001 kind: worked -->
-## Worked problem 1. One drive, from teeth to chain speed
+## Worked example 1. One drive, from teeth to chain speed
 
 **Given.** Chain pitch p = 15.875 mm. Driver z₁ = 17 teeth, driven sprocket z₂ = 38 teeth. The driver turns at 300 rev/min counter-clockwise.
 
 **Find.** (a) Both pitch-circle diameters. (b) The driven speed and its direction. (c) The greatest, least and mean chain speed, the ripple, and the rise and fall of the straight part. (d) How many times a second the speed ripples.
 
-**Diagram.** Two sprockets with their turning arrows; the carrying pin at the top of the driver with its velocity.
+**Diagram.** The two sprockets, with a turning arrow on the driver.
 
 For the author: this drawing is F08-FIG7.
 
@@ -390,16 +396,16 @@ For the author: this drawing is F08-FIG7.
 **Try it in the lab.** Activity 1 has this drive.
 
 <!-- block: F08-FIG7 kind: figure -->
-**Figure: the drive of worked problem 1.**
+**Figure: the drive of Worked example 1.**
 
 For the author (brief): original procedural drawing of the 17-tooth driver and the 38-tooth driven sprocket joined by a chain, a counter-clockwise arrow on each, the pitch 15.875 mm and the driver speed 300 rev/min written as given, and the carrying pin at the top of the driver with a level velocity arrow. No answer is written on it.
 
-Text alternative: "A 17-tooth driver turning counter-clockwise at 300 rev/min drives a 38-tooth sprocket by a chain of 15.875 mm pitch. The carrying pin is at the top of the driver, and its velocity points along the chain."
+Text alternative: "A 17-tooth driver turning counter-clockwise at 300 rev/min drives a 38-tooth sprocket by a chain of 15.875 mm pitch."
 
 <!-- block: F08-P002 kind: worked -->
-## Worked problem 2. How long is the chain?
+## Worked example 2. How long is the chain?
 
-**Given.** A chain of 15.875 mm pitch joins a 17-tooth driver and a 38-tooth driven sprocket (the drive of worked problem 1). The shafts are to be about 500 mm apart.
+**Given.** A chain of 15.875 mm pitch joins a 17-tooth driver and a 38-tooth driven sprocket (the drive of Worked example 1). The shafts are to be about 500 mm apart.
 
 **Find.** How many links the chain needs, how long it is, and how far apart the shafts must be set.
 
@@ -411,9 +417,9 @@ For the author: this drawing is F08-FIG8.
 
 **Steps.**
 
-1. (z₁ + z₂)/2 = 27.5 and 2C/p = 2 × 500/15.875 = 62.99.
+1. (z₁ + z₂)/2 = 27.5 and 2C/p = 2 × 500/15.875 = 62.992.
 2. ((38 − 17)/(2π))² = 11.17, and p/C = 0.03175. Their product is 0.355.
-3. K = 27.5 + 62.99 + 0.355 = **90.85 pitches**.
+3. K = 27.5 + 62.992 + 0.355 = **90.85 pitches**.
 4. Round up to an even whole number: **92 links**.
 5. Length: 92 × 15.875 = **1460.5 mm**.
 6. Distance for 92 links: A = 27.5, so K − A = 64.5; 8B = 89.37; √(64.5² − 89.37) = 63.80.
@@ -426,14 +432,14 @@ For the author: this drawing is F08-FIG8.
 **Try it in the lab.** Activity 3 has this drive.
 
 <!-- block: F08-FIG8 kind: figure -->
-**Figure: the drive of worked problem 2.**
+**Figure: the drive of Worked example 2.**
 
 For the author (brief): original procedural drawing of the 17-tooth driver and the 38-tooth driven sprocket with the chain round both, and the distance between the shaft centres marked with the letter C only. No answer is written on it.
 
 Text alternative: "A chain goes round a 17-tooth driver and a 38-tooth driven sprocket. The distance between the shaft centres, C, is to be found."
 
 <!-- block: F08-P003 kind: practice -->
-## Practice 1. A drive turning clockwise
+## Practice 2. A drive turning clockwise
 
 **Given.** Chain pitch 19.05 mm. A 21-tooth driver and a 57-tooth driven sprocket. The driver turns at 480 rev/min clockwise. The shafts are to be about 760 mm apart.
 
@@ -471,10 +477,10 @@ Text alternative: "A chain goes round a 17-tooth driver and a 38-tooth driven sp
 
 **Answers.** **127.8 mm**, **345.8 mm**; **176.8 rev/min** clockwise; **3.212**, **3.176**, **3.200 m/s**; ripple **1.12 %**; **120 links**; **763.7 mm**; 60 links: **no**.
 
-For the author (marking): diameters in mm, atol 0.06 mm, rtol 0; shaft speed atol 0.05 rev/min, rtol 0.002; chain speeds atol 0.0005 m/s, rtol 0.001; ripple atol 0.005 percentage points, rtol 0.002; links exact (120); distance atol 0.05 mm, rtol 0.002; direction and yes or no marked on their own. Slips: 127.3 mm or 345.6 mm: "The pitch is a straight distance, not an arc round the circle. Use d = p / sin(180°/z)." "Yes" for 60: "With the sprockets touching, the chain already needs 66.50 pitches." counter-clockwise: "A chain turns both sprockets the same way as each other." 119 links: "Round up, and to an even number." A greatest speed typed as the mean: "The mean is z p n / 60, not ω R."
+For the author (marking): diameters in mm, atol 0.06 mm, rtol 0; shaft speed atol 0.05 rev/min, rtol 0.002; chain speeds atol 0.0005 m/s, rtol 0.001; ripple atol 0.005 percentage points, rtol 0.002; links exact (120); distance atol 0.05 mm, rtol 0.002; direction and yes or no marked on their own. Slips: 127.3 mm or 345.6 mm: "The pitch is a straight distance, not an arc round the circle. Use d = p / sin(180°/z)." "Yes" for 60: "Find the pitches needed with the two pitch circles just touching, and compare that with 60." counter-clockwise: "A chain turns both sprockets the same way as each other." 119 links: "Round up, and to an even number." A greatest speed typed as the mean: "The mean is z p n / 60, not ω R."
 
 <!-- block: F08-P004 kind: practice -->
-## Practice 2. Same ratio, different teeth
+## Practice 1. Same ratio, different teeth
 
 **Given.** Chain pitch 12.7 mm. The driver turns at 600 rev/min, and the speed is to be reduced 3 to 1. Compare drive A, 11 teeth driving 33, with drive B, 25 teeth driving 75.
 
@@ -490,7 +496,7 @@ For the author (marking): diameters in mm, atol 0.06 mm, rtol 0; shaft speed ato
 | Mean chain speed | ______ | ______ | m/s |
 | Ripple | ______ | ______ | % |
 | Rise and fall | ______ | ______ | mm |
-| Ripples a second | ______ | ______ | per second |
+| Ripples a second | ______ | ______ | |
 | Driven speed | ______ | ______ | rev/min |
 
 Which drive runs more smoothly? drive A / drive B / both the same
@@ -514,13 +520,13 @@ Which drive runs more smoothly? drive A / drive B / both the same
 For the author (marking): diameter atol 0.06 mm, rtol 0; chain speeds atol 0.0005 m/s, rtol 0.001; ripple atol 0.005 percentage points, rtol 0.002; rise and fall atol 0.005 mm, rtol 0.002; ripples a second atol 0.05 per second, rtol 0.002; driven speed atol 0.05 rev/min, rtol 0.002; the choice marked on its own. Slips: "Drive A, because it is slower": "Smoothness here means a small ripple. Compare the ripples, not the speeds."
 
 <!-- block: F08-P005 kind: worked -->
-## Worked problem 3. How many teeth for a smooth enough drive?
+## Worked example 3. How many teeth for a smooth enough drive?
 
 **Given.** The speed of a conveyor's drive chain must ripple by less than 2 %. The chain pitch is 12.7 mm and the driver turns at 200 rev/min. The conveyor shaft must turn 2.5 times slower than the driver.
 
 **Find.** (a) The least number of teeth on the driver. (b) Its pitch-circle diameter and the greatest, least and mean chain speed. (c) The teeth and the speed of the conveyor sprocket.
 
-**Diagram.** The two sprockets with their turning arrows.
+**Diagram.** The two sprockets, with a turning arrow on the driver.
 
 For the author: this drawing is F08-FIG9.
 
@@ -540,7 +546,7 @@ For the author: this drawing is F08-FIG9.
 **What it means.** A limit on the ripple is a limit on the number of teeth of the driving sprocket. Changing the pitch or the speed would not have helped.
 
 <!-- block: F08-FIG9 kind: figure -->
-**Figure: the drive of worked problem 3.**
+**Figure: the drive of Worked example 3.**
 
 For the author (brief): original procedural drawing of a small driving sprocket and a larger conveyor sprocket joined by a chain, turning the same way, the driver marked 200 rev/min and the pitch 12.7 mm. The teeth are a sketch that cannot be counted; the tooth numbers are labelled z₁ = ? and z₂ = ? until the answers are revealed.
 
@@ -574,7 +580,7 @@ Text alternative: "A chain joins a small driving sprocket, turning at 200 rev/mi
 
 **Answers.** **32 teeth**. **259.1 mm** and **260.4 mm**; **0.48 %** and **1.92 %**. A runs more smoothly. The two sprockets are almost the same size, but A has a quarter of the ripple because it has twice the teeth.
 
-For the author (marking): teeth exact (32); diameters atol 0.06 mm, rtol 0; ripples atol 0.005 percentage points, rtol 0.002; the choice marked on its own. Slips: 258.7 mm: "The pitch is a straight distance, not an arc round the circle. Use d = p / sin(180°/z)." 31: "The number of teeth must be greater than 31.40. Round up." "They are equally smooth, being the same size": "Size does not set the ripple. Put each number of teeth into 1 − cos(180°/z)."
+For the author (marking): teeth exact (32); diameters atol 0.06 mm, rtol 0; ripples atol 0.005 percentage points, rtol 0.002; the choice marked on its own. Slips: 258.7 mm: "The pitch is a straight distance, not an arc round the circle. Use d = p / sin(180°/z)." 31: "31 teeth ripple by 0.51 %, still above 0.5 %. The ripple must be below the limit." "They are equally smooth, being the same size": "Size does not set the ripple. Put each number of teeth into 1 − cos(180°/z)."
 
 <!-- section: F08-assessment route: assessment -->
 # Assessment
@@ -661,7 +667,7 @@ The speed of a chain must ripple by less than 1.5 %. What is the least number of
 
 **Hint 2.** z must be greater than 180° divided by the angle whose cosine is 0.985.
 
-For the author (marking): 19, exact. Slips: 18: "18 teeth give 1.52 %, just above 1.5 %. Take the next whole number above 18.12."
+For the author (marking): 19, exact. Slips: 18: "18 teeth give 1.52 %, just above 1.5 %. The ripple must be below the limit."
 
 **Short solution.** z must be greater than 180° divided by the angle whose cosine is 0.985, which is 18.12, so 19 teeth.
 
@@ -678,7 +684,7 @@ A chain of 12.7 mm pitch joins a 15-tooth sprocket and a 45-tooth sprocket, with
 
 **Hint 2.** Round up to an even whole number, then solve for the distance.
 
-For the author (marking): 102 links, exact; chain length 1295.4 mm, atol 0.05 mm, rtol 0.002; distance 453.1 mm, atol 0.05 mm, rtol 0.002. Slips: 101: "Round up, and to an even number: 101.51 becomes 102."
+For the author (marking): 102 links, exact; chain length 1295.4 mm, atol 0.05 mm, rtol 0.002; distance 453.1 mm, atol 0.05 mm, rtol 0.002. Slips: 101: "Round the pitches up, not down, and finish on an even number of links."
 
 **Short solution.** K = 101.51, so 102 links; length 102 × 12.7 = 1295.4 mm; C = 453.1 mm.
 
@@ -710,7 +716,7 @@ A chain of 15.875 mm pitch joins a 19-tooth sprocket and a 57-tooth sprocket. (a
 
 **Hint 2.** Work out the pitches needed when the two pitch circles just touch.
 
-For the author (marking): distance 563.3 mm, atol 0.05 mm, rtol 0.002; (b) no, marked on its own. Slips: "Yes" for 64: "With the sprockets touching, the chain already needs 65.25 pitches. 64 links will not go round."
+For the author (marking): distance 563.3 mm, atol 0.05 mm, rtol 0.002; (b) no, marked on its own. Slips: "Yes" for 64: "Find the pitches needed with the two pitch circles just touching, and compare that with 64."
 
 **Short solution.** (a) A = 38, K − A = 72, C = 563.3 mm. (b) No: with the pitch circles touching, 192.3 mm apart, the length formula already asks for 65.25 pitches.
 
