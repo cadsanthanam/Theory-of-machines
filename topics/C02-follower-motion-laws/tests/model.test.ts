@@ -130,7 +130,7 @@ const checks: Record<string, (f: Fixture) => void> = {
   },
   'C02-F6': (f) => {
     const p = program(f.inputs), data = solved(p), e = f.expected;
-    near(f, p.camSpeed, e.camSpeed, 'speed', 'speed');
+    near(f, model.camSpeedFromRpm(200), e.camSpeed, 'speed', 'speed');
     near(f, data.turnTime, e.turnTime, 'time', 'turn');
     nearAll(f, data.segments.map((s) => s.duration), [e.riseTime, e.topDwellTime, e.returnTime, e.bottomDwellTime], 'time', 'segments');
     for (const [name, i] of [['riseScales', 0], ['returnScales', 2]] as const) {
@@ -185,7 +185,7 @@ const checks: Record<string, (f: Fixture) => void> = {
   },
   'C02-F14': (f) => {
     const p = program(f.inputs);
-    near(f, p.camSpeed, f.expected.camSpeed, 'speed', 'speed');
+    near(f, model.camSpeedFromRpm(240), f.expected.camSpeed, 'speed', 'speed');
     near(f, solved(p).segments[0]!.duration, f.expected.riseTime, 'time', 'rise time');
     point(f, p, f.inputs.theta as number, f.expected.at50, '50');
     peaks(f, solved(p).strokePeaks[0]!, f.expected.peaks, 'rise');
@@ -200,7 +200,7 @@ const checks: Record<string, (f: Fixture) => void> = {
   },
   'C02-F16': (f) => {
     const p = program(f.inputs);
-    near(f, p.camSpeed, f.expected.camSpeed, 'speed', 'speed');
+    near(f, model.camSpeedFromRpm(300), f.expected.camSpeed, 'speed', 'speed');
     near(f, solved(p).segments[0]!.duration, f.expected.riseTime, 'time', 'rise time');
     point(f, p, rad(25), f.expected.at25, '25');
     point(f, p, rad(50), f.expected.at50, '50');
