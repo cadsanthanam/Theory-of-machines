@@ -127,23 +127,32 @@ describe('the dampers and the mounts', () => {
   });
 });
 
-describe('the guess comes first', () => {
-  it('stands above the stage and keeps what answers it until it is made', () => {
-    open();
+describe('the guess stays optional', () => {
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
     const answers = () => ['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor', 'v04-parts', 'v04-both', 'v04-mounts', 'v04-sink', 'v04-rule', 'v04-compare'].filter((id) => screen.queryByTestId(id));
     const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(activity === 2 ? '2. Add damping' : '3. Choose the mounts'); more(); };
+    const forward = () => fireEvent.click(screen.getByTestId('v04-forward'));
+    const act = [
+      () => speed(610),
+      () => { forward(); pick('Damper', 'Heavy damper (2000 N·s/m)'); forward(); pick('Speed', '600 rev/min'); forward(); pick('Damper', 'Light damper (400 N·s/m)'); forward(); },
+      () => { pick('Mounts', 'Stiff (160 kN/m)'); forward(); pick('Mounts', 'Medium (40 kN/m)'); forward(); pick('Mounts', 'Soft (25 kN/m)'); forward(); },
+    ];
     const shown = [['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor'], ['v04-parts', 'v04-both'], ['v04-mounts', 'v04-sink', 'v04-rule']];
     for (const activity of [1, 2, 3] as const) {
-      if (activity > 1) step(activity === 2 ? '2. Add damping' : '3. Choose the mounts');
-      more();
+      const first = open();
+      to(activity);
       expect(screen.getByRole('group', { name: GUESSES[activity - 1]![0] }).compareDocumentPosition(screen.getByTestId('v04-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
-      if (activity === 1) speed(190);
-      else fireEvent.click(screen.getByTestId('v04-forward'));
-      expect(says()).toBe('Make your guess to see what you should see.');
       guess(activity);
       expect(answers()).toEqual(shown[activity - 1]);
-      expect(says()).not.toBe('Make your guess to see what you should see.');
+      first.unmount();
+      const second = open();
+      to(activity);
+      expect(answers()).toEqual([]);
+      act[activity - 1]!();
+      expect(answers()).toEqual(activity === 2 ? [...shown[1]!, 'v04-compare'] : shown[activity - 1]);
+      second.unmount();
     }
   });
 });

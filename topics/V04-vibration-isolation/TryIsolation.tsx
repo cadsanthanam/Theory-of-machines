@@ -19,7 +19,7 @@ import { CROSSOVER_RATIO } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
   BENCH_SPEEDS, DAMPERS, HEAVY_C, LIGHT_C, MOUNTS, NOT_RUNNING, RATES, RIG, RUN_SPEEDS, SPEED_MAX_RPM, SPEED_STEP_RPM, SWEPT_PAST_RPM, TABLE_RPM,
-  GUESS_FIRST, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, crossoverRpm, curvePoints, cycle, damperSentence, fig, floorSentence, instrument, isolationArea,
+  MORE_WAITS, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, crossoverRpm, curvePoints, cycle, damperSentence, fig, floorSentence, instrument, isolationArea,
   largestVisited, machine, machineText, mountColumns, mountRow, mountSentence, naturalRpm, newtons, partsSentence, peakSentence, periodOf, quickRuleSentence, rateText, ratioLine,
   restText, sig, solved, speedColumns, speedRow, traceOf, visitedCurve,
 } from './view';
@@ -115,10 +115,10 @@ export function TryIsolation() {
 
   const largest = largestVisited(visited);
   const explored = step === 1 ? [...visited].some((v) => v > SWEPT_PAST_RPM) : step === 2 ? played.size === 4 : played.size === MOUNTS.length;
-  // What a run has shown waits for the guess of its activity.
-  const open = guess !== null;
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || explored;
   const seenSays = step === 1 ? (rpm === 0 ? '' : floorSentence(atRpm(rpm))) : !watched ? '' : step === 2 ? damperSentence(caseOf(2, inputs)) : mountSentence(MOUNTS.find((m) => m.id === mount)!.k);
-  const says = step === 1 && rpm === 0 ? NOT_RUNNING : seenSays && !open ? GUESS_FIRST : seenSays;
+  const says = step === 1 && rpm === 0 ? NOT_RUNNING : seenSays;
   const stageCase = p ?? RIG, mm = now ? 1000 * now.displacement! : 0;
   const described = p ? machineText(p, t % period) : restText;
   const [scaleN, markN] = SCALE[step];
@@ -161,7 +161,7 @@ export function TryIsolation() {
 
     <div className={step === 1 ? 'v04-stage v04-two' : 'v04-stage'}>{plot ? <div>{plot}</div> : null}{rig}</div>
     <p className="vel-observation" role="status" data-testid="v04-says">{says}</p>
-    {step === 2 && played.size === 4 && open ? <p className="vel-observation" role="status" data-testid="v04-compare">{compareSentence()}</p> : null}
+    {step === 2 && played.size === 4 ? <p className="vel-observation" role="status" data-testid="v04-compare">{compareSentence()}</p> : null}
 
     <div className="vel-controls">
       <Button tone="primary" aria-disabled={!running || undefined} onClick={play} data-testid="v04-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
@@ -181,7 +181,7 @@ export function TryIsolation() {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {!open ? <p data-testid="v04-more-waits">{GUESS_FIRST}</p> : null}
+      {!open ? <p data-testid="v04-more-waits">{MORE_WAITS}</p> : null}
       {step === 1 && open ? <>
         <p data-testid="v04-begin">{beginSentence()}</p>
         <p data-testid="v04-peak">{peakSentence()}</p>

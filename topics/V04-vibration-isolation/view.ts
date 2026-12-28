@@ -86,8 +86,8 @@ export function largestVisited(visited: ReadonlySet<number>): { rpm: number; for
 }
 
 export const NOT_RUNNING = 'The machine is not running yet: raise the speed.';
-/** What the Experiment says in place of an observation until the guess of the activity is made. */
-export const GUESS_FIRST = 'Make your guess to see what you should see.';
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
 /** How far the weight squeezes the mounts against the isolation at 600 rev/min, for stiffnesses from stiff to very soft with the rig's damper: the three mounts lie on this line. */
 export function sinkCurve(): PlotPoint[] {
   return Array.from({ length: 121 }, (_, i) => solved(machine({ stiffnessNPerM: 160_000 * (10_000 / 160_000) ** (i / 120) })))
