@@ -29,7 +29,7 @@ describe('D09 runs', () => {
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
     expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd09-reciprocating-balance', modelVersion: metadata.modelApiVersion, conventionId: 'D-xy-ccw-v1', parametersSI: PRESET });
-    expect(a.input.solverConfig).toMatchObject({ modelD01: '0.1.0', modelK06: '0.1.0', modelD07: '0.1.0', modelD08: '0.1.0' });
+    expect(a.input.solverConfig).toMatchObject({ zeroRule: 1e-12, modelD01: '0.1.0', modelK06: '0.1.0', modelD07: '0.1.0', modelD08: '0.1.0' });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with every input', async () => {
@@ -63,15 +63,16 @@ describe('D09 runs', () => {
       const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<Params>;
       expect(solve(read)).toEqual(run.result);
       expect(adapter.model.solve(read)).toEqual(run.result);
-      // The four models whose equations are used, and no setting of this topic.
-      expect(read.solverConfig).toEqual({ modelD01: '0.1.0', modelK06: '0.1.0', modelD07: '0.1.0', modelD08: '0.1.0' });
-      expect(read.solverConfig).toEqual(Object.fromEntries(metadata.modelDependencies.map((u) => ['model' + u.topicId, u.apiVersion])));
+      // The settings the calculation uses and the four models whose equations it uses (SSOT 2.2).
+      expect(Object.keys(read.solverConfig).sort()).toEqual(['harmonicPointsMax', 'harmonicPointsMin', 'method', 'modelD01', 'modelD07', 'modelD08', 'modelK06', 'zeroRule']);
+      expect(read.solverConfig).toMatchObject({ zeroRule: 1e-12, harmonicPointsMin: 360, harmonicPointsMax: 131072 });
+      expect(read.solverConfig).toMatchObject(Object.fromEntries(metadata.modelDependencies.map((u) => ['model' + u.topicId, u.apiVersion])));
       expect(snapshotOf(params).solverConfig).toEqual(read.solverConfig);
     });
-  it('the model refuses any other record of the models used', () => {
+  it('the model refuses any other record of how a run was solved', () => {
     const snapshot = snapshotOf(PRESET), config = snapshot.solverConfig;
-    const three = Object.fromEntries(Object.entries(config).filter(([key]) => key !== 'modelD08'));
-    for (const solverConfig of [{}, three, { ...config, modelD07: '9.9.9' }, { ...config, modelM04: '0.1.0' }, { ...config, method: 'closed form' }])
+    const without = (name: string) => Object.fromEntries(Object.entries(config).filter(([key]) => key !== name));
+    for (const solverConfig of [{}, without('modelD08'), without('zeroRule'), { ...config, modelD07: '9.9.9' }, { ...config, zeroRule: 1e-9 }, { ...config, method: 'other' }, { ...config, modelM04: '0.1.0' }])
       expect(solve({ ...snapshot, solverConfig }), JSON.stringify(solverConfig)).toMatchObject({ status: 'unsupported', diagnostics: [{ code: 'd09.unsupported-snapshot' }] });
   });
 });
