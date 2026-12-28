@@ -496,6 +496,7 @@ Errors or gaps found in the plans and starters. The plans are not edited; each f
 | 5.5-F46 | A few displayed working values are arithmetic done in `content.ts` on model results: the short-form inertia force, the products m_R × d²x/dθ² and one percentage. Each is compared with the fixtures | 3.4, 3.5 |
 | 5.5-F47 | Unicode has no capital subscript letters, so F_P, F_L, F_I, F_Q, F_N, F_T, F_R and m_R keep the underscore in running text on the shared pages; ωᵣₑᵥ uses true subscripts, and the drawings and keys set the letters as subscripts. A limit of the shared pages, for the owner’s list | 4 |
 | 5.5-F48 | The graphs of the reading pages have no table of values under them: the values a reader needs are in the captions and the text | 4 |
+| 5.5-F49 | Each run record goes back into its own model (tested), so replay is not affected and the adapter is unchanged. Beside the settings 4.1 names, the record carries `method: "closed form"` and the consumed versions `modelM04` 0.1.0, `modelK02` 0.2.0 and `modelK06` 0.1.0 | 4.1 |
 
 ## 6. Implementation and readiness
 

@@ -45,3 +45,14 @@ describe('D04 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, conventionId: 'x' }, { ...input, solverConfig: { method: 'other' } }]) expect(shaftRun.model.solve(other as Snapshot<D04Params>).status).toBe('unsupported');
   });
 });
+
+describe('D04: a recorded run is accepted by its own model', () => {
+  it('takes back the snapshot it wrote', async () => {
+    const run = await shaftRun.run(PRESET);
+    expect(run.input.solverConfig).toEqual({ method: 'closed form and exact integration', modelD02: '0.1.0', modelD05: '0.1.0' });
+    // As a saved file gives it back.
+    const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
+    expect(shaftRun.model.solve(saved)).toEqual(run.result);
+    for (const solverConfig of [{}, { ...saved.solverConfig, method: 'other' }, { ...saved.solverConfig, modelD05: '9.9.9' }]) expect(shaftRun.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
+  });
+});

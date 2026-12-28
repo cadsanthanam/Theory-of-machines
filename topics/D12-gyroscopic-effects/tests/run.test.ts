@@ -41,3 +41,16 @@ describe('D12 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, conventionId: 'x' }, { ...input, solverConfig: { method: 'other' } }]) expect(vehicleRun.model.solve(other as Snapshot<VehicleInput>).status).toBe('unsupported');
   });
 });
+
+describe('D12: a recorded run is accepted by its own model', () => {
+  it('both adapters take back the snapshot they wrote', async () => {
+    for (const [adapter, preset] of [[vehicleRun, SHIP], [wheelRun, WHEEL]] as const) {
+      const run = await adapter.run(preset as never);
+      expect(run.input.solverConfig).toEqual({ method: 'closed form' });
+      // As a saved file gives it back.
+      const saved = JSON.parse(JSON.stringify(run.input)) as never;
+      expect(adapter.model.solve(saved)).toEqual(run.result);
+      for (const solverConfig of [{}, { method: 'other' }, { method: 'closed form', other: 1 }]) expect(adapter.model.solve({ ...(saved as object), solverConfig } as never).status).toBe('unsupported');
+    }
+  });
+});
