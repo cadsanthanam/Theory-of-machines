@@ -56,8 +56,8 @@ describe('C05 runs', () => {
     const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<DesignInput>;
     expect(designRun.model.solve(read)).toEqual(run.result);
     expect(solve(read.parametersSI)).toEqual(run.result);
-    // The three models the search calls, and no setting of this topic.
-    expect(read.solverConfig).toEqual({ modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0' });
-    for (const solverConfig of [{}, { modelC02: '0.1.0', modelC03: '0.1.0' }, { modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '9.9.9' }, { modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0', method: 'closed form' }]) expect(designRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+    // What the calculation records about itself: its method and the models it is built on.
+    expect(read.solverConfig).toEqual({ method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0' });
+    for (const solverConfig of [{}, { method: 'other', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0' }, { method: 'grid and bisection' }, { method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '9.9.9' }, { method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0', modelC01: '0.1.0' }]) expect(designRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
   });
 });
