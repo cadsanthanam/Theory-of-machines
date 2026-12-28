@@ -2,7 +2,6 @@
 // name is one of view.ts's figureTexts(). The wording is the draft manuscript's.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { wrapRatio } from './model';
-import { metadata } from './topic';
 import {
   GROOVE_DEG, LIMIT_N, MORE_LOAD_W, PIECE_CENTRE_DEG, PIECE_WIDTH_DEG, PRESET, V_BELT, dataOf, degrees, fig, figureTexts, force,
   given, kilowatts, limitInput, pairInput, pieceScene, power, ratio, requiredInput, speed,
@@ -28,7 +27,7 @@ const ratioAt = (wrapRad: number): number => {
   return r.limitingRatio;
 };
 const L = preset.limitingRatio, tc = preset.centrifugalTensionN, T1 = preset.tightTensionN!, T2 = preset.slackTensionN!;
-const wrap = `${degrees(theta)}°`, halfPull = MORE_LOAD_W / v / 2, load = `${given(MORE_LOAD_W / 1000)} kW`;
+const wrap = `${degrees(theta)}°`, halfPull = range.halfRimPullN!, load = `${given(MORE_LOAD_W / 1000)} kW`;
 const driven = ratioAt(PRESET.wrapDrivenRad!), crossedHolds = ratioAt(CROSSED_WRAP_RAD);
 const gripping = (pair: readonly [number, number], value: number): string =>
   `(${pair[0]} − ${force(tc)})/(${pair[1]} − ${force(tc)}) = ${ratio(value)}`;
@@ -43,7 +42,6 @@ export const lesson: LessonData = {
       'Friction has a limit, so the difference has a limit too. In this topic you find that limit and see what changes it: the wrap, the initial tension, the speed of the belt and the shape of the belt.',
       'By the end you can say whether a given load will run, and how many belts it needs.',
       'Skills you will use: splitting a force into two parts at right angles; sin x is nearly x for a small angle x; the exponential function e^x and its inverse ln; degrees to radians; power = force × speed.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'You run the same belt faster. Can it carry more power every time? The choices: Yes, every time / No, only up to a certain speed / Speed makes no difference.',
     guessNote: 'Write your guess down. The third activity of the experiment shows it.',
@@ -56,8 +54,8 @@ export const lesson: LessonData = {
   },
   scope: 'The coefficients of friction, belt masses, speeds and tension limits in this topic are round numbers chosen for teaching. The tension limit is a given number, not the strength of a real belt. The belt is taken as perfectly flexible, running at one speed, with one coefficient of friction everywhere. Nothing here says how long a belt lasts or whether a drive is safe. Draft content, faculty review pending.',
   symbols: [
-    ['T_1', 'tension on the tight side', 'N'],
-    ['T_2', 'tension on the slack side', 'N'],
+    ['T₁', 'tension on the tight side', 'N'],
+    ['T₂', 'tension on the slack side', 'N'],
     ['T', 'tension in the belt at any point', 'N'],
     ['m', 'mass of the belt per metre of length', 'kg/m'],
     ['v', 'belt speed', 'm/s'],
@@ -65,13 +63,13 @@ export const lesson: LessonData = {
     ['T − T_c', 'gripping tension: the part of the tension that presses the belt on the pulley', 'N'],
     ['μ', 'coefficient of friction between belt and pulley', '—'],
     ['2β', 'angle of the V groove', '°'],
-    ['μ_e', 'effective coefficient: μ for a flat belt, μ/sin β for a V-belt', '—'],
+    ['μₑ', 'effective coefficient: μ for a flat belt, μ/sin β for a V-belt', '—'],
     ['θ', 'angle of wrap (radians in formulas, degrees on screen)', 'rad or °'],
     ['ψ', 'angle round the wrap, measured from the slack end', 'rad or °'],
-    ['T_max', 'greatest tension allowed in the belt', 'N'],
-    ['T_0', 'initial tension: the tension in both sides before the drive is loaded', 'N'],
+    ['Tₘₐₓ', 'greatest tension allowed in the belt', 'N'],
+    ['T₀', 'initial tension: the tension in both sides before the drive is loaded', 'N'],
     ['P', 'power carried by the belt', 'W or kW'],
-    ['P_s', 'slip power: the load at which the belt starts to slip', 'W or kW'],
+    ['Pₛ', 'slip power: the load at which the belt starts to slip', 'W or kW'],
   ],
   concepts: [
     {
@@ -122,12 +120,12 @@ export const lesson: LessonData = {
         'This is a limit, not a rule for every load. With a lighter load, friction supplies less, and the ratio is smaller.',
         'The same ratio also holds while a band slips steadily on a turning drum. The next topic uses this.',
         `A common mistake: "The tight side is always e^(μθ) times the slack side." Only at the point of slipping. Also, it is the gripping tensions that are in that ratio. Here the whole tensions are in the ratio ${ratio(T1 / T2)}, not ${ratio(L)}.`,
-        'Can these two tensions happen? Work out the ratio of the gripping tensions, (T_1 − T_c)/(T_2 − T_c), and compare it with the limiting ratio.',
+        'Can these two tensions happen? Work out the ratio of the gripping tensions, (T₁ − T_c)/(T₂ − T_c), and compare it with the limiting ratio.',
         'Below the limiting ratio: the belt holds. Equal to it: the belt is on the point of slipping. Above it: the pair is impossible. The belt would slip before those tensions could arise.',
-        'A pair with T_2 at or below T_c and T_1 larger is impossible too.',
+        'A pair with T₂ at or below T_c and T₁ larger is impossible too.',
         `On the drive, T_c = ${force(tc)} N. With ${HOLDING_PAIR[0]} N and ${HOLDING_PAIR[1]} N: ${gripping(HOLDING_PAIR, holding.grippingRatio!)}, below ${ratio(L)}, so the belt holds. With ${IMPOSSIBLE_PAIR[0]} N and ${IMPOSSIBLE_PAIR[1]} N: ${gripping(IMPOSSIBLE_PAIR, impossible.grippingRatio!)}, above ${ratio(L)}, so the pair is impossible.`,
       ],
-      equations: ['at the point of slipping: (T_1 − T_c)/(T_2 − T_c) = e^(μθ)', 'at the point of slipping, at an angle ψ from the slack end: T = T_c + (T_2 − T_c) e^(μψ)'],
+      equations: ['at the point of slipping: (T₁ − T_c)/(T₂ − T_c) = e^(μθ)', 'at the point of slipping, at an angle ψ from the slack end: T = T_c + (T₂ − T_c) e^(μψ)'],
       example: `The drive’s small pulley is wrapped ${wrap} and μ = ${fig(mu, 2)}. The limiting ratio of the gripping tensions is ${ratio(L)}. Half that wrap allows ${ratio(ratioAt(theta / 2))}, and twice that wrap would allow ${ratio(ratioAt(2 * theta))}.`,
       check: {
         task: 'You double the angle of wrap. What happens to the limiting ratio?',
@@ -167,8 +165,8 @@ export const lesson: LessonData = {
       body: [
         'A belt moving round a pulley must be pulled inwards to turn. This needs the tension T_c = m v², the centrifugal tension.',
         'That part does not press on the pulley. So only T − T_c grips.',
-        'Before it is loaded, the belt is set up with the same tension T_0 in both sides.',
-        'Under load, the tight side stretches and the slack side shortens. If the belt keeps its length, the tight side gains about what the slack side loses. So T_0 is about half way between them. This is approximate.',
+        'Before it is loaded, the belt is set up with the same tension T₀ in both sides.',
+        'Under load, the tight side stretches and the slack side shortens. If the belt keeps its length, the tight side gains about what the slack side loses. So T₀ is about half way between them. This is approximate.',
         'The more initial tension, the more load the belt can carry before it slips. But the tight side also carries more, and it has a limit.',
         'A common mistake: "Tightening a belt raises its power without limit." The tight side would pass its limit.',
         'Another: "Centrifugal tension only pulls the belt off the pulley." It also uses part of the tension the belt is allowed to carry.',
@@ -176,10 +174,10 @@ export const lesson: LessonData = {
         `For ${load} on the drive, P/(2v) = ${MORE_LOAD_W}/(2 × ${fig(v, 3)}) = ${force(halfPull)} N. Least: ${fig(tc, 2)} + ${fig(halfPull, 3)} × ${fig(L + 1, 4)}/${fig(L - 1, 4)} = ${force(range.leastInitialTensionN!)} N. Most: ${LIMIT_N} − ${force(halfPull)} = ${force(range.mostInitialTensionN!)} N.`,
       ],
       equations: [
-        'T_c = m v²', 'T_0 = (T_1 + T_2)/2 (approximate)', 'P = (T_1 − T_2) v, where T_1 − T_2 is the rim pull',
-        'least: T_0 = T_c + (P/(2v)) × (e^(μθ) + 1)/(e^(μθ) − 1)', 'most: T_0 = T_max − P/(2v)',
+        'T_c = m v²', 'T₀ = (T₁ + T₂)/2 (approximate)', 'P = (T₁ − T₂) v, where T₁ − T₂ is the rim pull',
+        'least: T₀ = T_c + (P/(2v)) × (e^(μθ) + 1)/(e^(μθ) − 1)', 'most: T₀ = Tₘₐₓ − P/(2v)',
       ],
-      example: `The drive’s belt has a mass of ${fig(PRESET.beltMassPerMetre, 2)} kg per metre and runs at ${speed(v)} m/s: T_c = ${force(tc)} N. At its limit the tight side is ${force(T1)} N and the slack side ${force(T2)} N. The difference, ${force(preset.rimPullN!)} N, times the speed gives ${kilowatts(preset.powerW!)} kW. The initial tension that goes with this is ${force(preset.initialTensionN!)} N. Leave out the belt’s mass and you would wrongly get ${kilowatts(preset.powerMassIgnoredW!)} kW.`,
+      example: `The drive’s belt has a mass of ${fig(PRESET.beltMassPerMetre, 2)} kg per metre and runs at ${speed(v)} m/s: T_c = ${force(tc)} N. At its limit the tight side is ${force(T1)} N and the slack side ${force(T2)} N. The difference, ${fig(preset.rimPullN!, 2)} N, times the speed, ${fig(v, 4)} m/s, gives ${fig(preset.powerW!, 0)} W, that is ${kilowatts(preset.powerW!)} kW. The initial tension that goes with this is ${force(preset.initialTensionN!)} N. Leave out the belt’s mass and you would wrongly get ${kilowatts(preset.powerMassIgnoredW!)} kW.`,
       check: {
         task: 'A heavier belt has the same tension limit and runs at the same speed. Can it carry more or less power?',
         options: ['More', 'Less', 'The same'], answer: 1,
@@ -200,7 +198,7 @@ export const lesson: LessonData = {
         'Faster than that, the power falls. When T_c equals the whole limit, the belt can carry nothing.',
         'A common mistake: "A faster belt always carries more power." Only up to the best speed.',
       ],
-      equations: ['P = (T_max − m v²)(1 − e^(−μθ)) v, with the tight side at T_max', 'most power: v = √(T_max/(3m))', 'no power: v = √(T_max/m)'],
+      equations: ['P = (Tₘₐₓ − m v²)(1 − e^(−μθ)) v, with the tight side at Tₘₐₓ', 'most power: v = √(Tₘₐₓ/(3m))', 'no power: v = √(Tₘₐₓ/m)'],
       example: `The drive’s belt, its tight side kept at ${LIMIT_N} N: it carries the most, ${power(preset.bestPowerW!)}, at ${speed(preset.bestSpeedMPerS!)} m/s, where ${force(best.centrifugalTensionN)} N goes into carrying the belt. At ${speed(preset.noPowerSpeedMPerS!)} m/s it carries nothing.`,
       check: {
         task: `The same belt runs at ${FAST_M_PER_S} m/s instead of ${speed(preset.bestSpeedMPerS!)} m/s, set again so that its tight side is at the limit. What happens to the power it can carry?`,
@@ -219,10 +217,10 @@ export const lesson: LessonData = {
         'A V-belt sits in a V-shaped groove and touches only its two sides.',
         'Each side pushes on the belt at a slant. Only part of each push points outwards. So the two pushes must be larger than for a flat belt.',
         'Friction acts on both sides, and it grows with the pushes. The belt behaves as if μ were μ/sin β, where 2β is the angle of the groove.',
-        'All the other formulas stay the same, with μ_e in place of μ.',
+        'All the other formulas stay the same, with μₑ in place of μ.',
         'A common mistake: "Use the whole groove angle in μ/sin β." Use β, which is half the groove angle.',
       ],
-      equations: ['μ_e = μ / sin β', 'at the point of slipping: (T_1 − T_c)/(T_2 − T_c) = e^(μ_e θ)'],
+      equations: ['μₑ = μ / sin β', 'at the point of slipping: (T₁ − T_c)/(T₂ − T_c) = e^(μₑ θ)'],
       example: `A groove of ${GROOVE_DEG}° turns μ = ${fig(mu, 2)} into ${ratio(vee.effectiveCoefficient)}. On the same wrap the ratio becomes ${ratio(vee.limitingRatio)} instead of ${ratio(L)}, and the same tension limit gives ${power(vee.powerW!)} instead of ${power(preset.powerW!)}. For ${load} the belt needs at least ${force(veeRange.leastInitialTensionN!)} N of initial tension, against ${force(range.leastInitialTensionN!)} N for the flat belt.`,
       check: {
         task: 'For the same load, which belt needs less initial tension?',
@@ -246,15 +244,15 @@ export const lesson: LessonData = {
       'A V-belt grips harder than a flat belt.',
     ],
     formulas: [
-      ['Limiting ratio', '(T_1 − T_c)/(T_2 − T_c) = e^(μθ)', 'at the point of slipping only, or while slipping steadily; θ in rad; with the same μ on both pulleys the smaller wrap governs'],
+      ['Limiting ratio', '(T₁ − T_c)/(T₂ − T_c) = e^(μθ)', 'at the point of slipping only, or while slipping steadily; θ in rad; with the same μ on both pulleys the smaller wrap governs'],
       ['Centrifugal tension', 'T_c = m v²', 'm in kg/m'],
       ['V-belt', 'μ → μ / sin β', '2β the groove angle'],
-      ['Power', 'P = (T_1 − T_2) v', 'any load'],
-      ['Power at a limit', 'P = (T_max − m v²)(1 − e^(−μθ)) v', 'tight side at T_max'],
-      ['Best and no-power speeds', 'v = √(T_max/(3m)); v = √(T_max/m)', 'tight side kept at T_max at every speed; exact for a perfectly flexible belt'],
-      ['Initial tension', 'T_0 = (T_1 + T_2)/2', 'approximate: a belt that keeps its length'],
-      ['Slip power at T_0', '2(T_0 − T_c)(e^(μθ) − 1)/(e^(μθ) + 1) × v', 'below it the belt holds'],
-      ['Range of T_0 for a load', 'from T_c + (P/(2v)) × (e^(μθ) + 1)/(e^(μθ) − 1) up to T_max − P/(2v)', 'none when the least is more than the most'],
+      ['Power', 'P = (T₁ − T₂) v', 'any load'],
+      ['Power at a limit', 'P = (Tₘₐₓ − m v²)(1 − e^(−μθ)) v', 'tight side at Tₘₐₓ'],
+      ['Best and no-power speeds', 'v = √(Tₘₐₓ/(3m)); v = √(Tₘₐₓ/m)', 'tight side kept at Tₘₐₓ at every speed; exact for a perfectly flexible belt'],
+      ['Initial tension', 'T₀ = (T₁ + T₂)/2', 'approximate: a belt that keeps its length'],
+      ['Slip power at T₀', '2(T₀ − T_c)(e^(μθ) − 1)/(e^(μθ) + 1) × v', 'below it the belt holds'],
+      ['Range of T₀ for a load', 'from T_c + (P/(2v)) × (e^(μθ) + 1)/(e^(μθ) − 1) up to Tₘₐₓ − P/(2v)', 'none when the least is more than the most'],
     ],
     mistakes: [
       { wrong: 'The tight side is always e^(μθ) times the slack side.', right: 'Only at the point of slipping, and for the gripping tensions.' },
@@ -273,34 +271,24 @@ export const lesson: LessonData = {
   },
 };
 
-/** The questions to think about before each idea, by concept id; never marked. The shared lesson shape has no place for them. */
-export const predictions: Readonly<Record<string, string>> = {
-  piece: 'Which end of the piece is pulled harder, the end nearer the tight side or the end nearer the slack side?',
-  wrap: 'If you double the angle of wrap, does the ratio of the tensions double?',
-  'first-to-slip': 'A small pulley and a large one share one belt, with the same friction on both. Which one will the belt slip on first?',
-  'mass-and-initial-tension': 'At high speed, does a heavier belt grip better or worse?',
-  speed: 'Does a belt always carry more if it runs faster?',
-  'v-belt': 'For the same load, does a V-belt need more or less initial tension than a flat belt?',
-};
-
 /** The words of the topic: plain words, the engineering word and its unit. The shared lesson shape has no glossary yet. */
 export const glossary: readonly (readonly [plain: string, word: string, unit: string])[] = [
   ['how much of the pulley the belt covers', 'angle of wrap, θ', '° or rad'],
-  ['the straight part running onto the driver, pulled harder', 'tight side, tension T_1', 'N'],
-  ['the straight part running off the driver', 'slack side, tension T_2', 'N'],
-  ['the difference that turns the machine', 'rim pull, T_1 − T_2', 'N'],
+  ['the straight part running onto the driver, pulled harder', 'tight side, tension T₁', 'N'],
+  ['the straight part running off the driver', 'slack side, tension T₂', 'N'],
+  ['the difference that turns the machine', 'rim pull, T₁ − T₂', 'N'],
   ['the tension that only keeps the moving belt on its curve', 'centrifugal tension, T_c', 'N'],
   ['the part of the tension that presses on the pulley', 'gripping tension, T − T_c', 'N'],
-  ['the tension in both sides before any load', 'initial tension, T_0', 'N'],
+  ['the tension in both sides before any load', 'initial tension, T₀', 'N'],
   ['the largest ratio of gripping tensions the wrap can hold', 'limiting ratio, e^(μθ)', '—'],
   ['the belt sliding on the pulley', 'slip', '—'],
-  ['the load at which sliding starts', 'slip power, P_s', 'W or kW'],
-  ['the friction a belt in a groove behaves as if it had', 'effective coefficient, μ_e', '—'],
+  ['the load at which sliding starts', 'slip power, Pₛ', 'W or kW'],
+  ['the friction a belt in a groove behaves as if it had', 'effective coefficient, μₑ', '—'],
 ];
 
 /** The topics before and after this one, by title. */
 export const neighbours = {
-  next: { title: 'Brakes and dynamometers', note: 'Which uses this ratio for a band brake. Coming soon.' },
+  next: { title: 'Brakes and dynamometers', note: 'It uses this ratio for a band brake. Coming soon.' },
   later: { title: 'Chain drives', note: 'Coming soon.' },
   back: [{ to: '/lab/F05/concepts', title: 'Belt geometry and speed ratio', note: 'For the wraps and the belt speed.' }],
 } as const;

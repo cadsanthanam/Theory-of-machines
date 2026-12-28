@@ -7,9 +7,9 @@ import { markAll, markNumber, tolerance } from '../../../src/shared/learning/gra
 import type { ChoiceField, NumberField } from '../../../src/shared/learning/grade';
 import { ASSESSMENT_NOTE, CASES, items, solved } from '../content';
 import type { F06Problem } from '../content';
-import { glossary, lesson, neighbours, predictions } from '../lesson';
+import { glossary, lesson, neighbours } from '../lesson';
 import { metadata } from '../topic';
-import { figureTexts } from '../view';
+import { ACTIVITIES, figureTexts, foundSentence, moreLines, observeLines, startLines } from '../view';
 import { inputOfCase, lessonValue as L, out, pool, property, strangers, strings } from './reference';
 
 const all = [...solved, ...items];
@@ -247,22 +247,63 @@ describe('every number a learner reads', () => {
 
   it('the Overview, Concepts and Recap', () => {
     // the given data of the lesson's drive; the piece of 1° at 90°; the pairs 900 and 500, 900 and 300; the 3 kW load; the 40° groove;
-    // the quick check at 40 m/s; and the study time
-    const givens = [0.3, 0.35, 900, 500, 300, 1, 90, 3, 3000, 40, metadata.estimatedMinutes];
+    // the quick check at 40 m/s
+    const givens = [0.3, 0.35, 900, 500, 300, 1, 90, 3, 3000, 40];
     const allowed = [...CONSTANTS, ...givens, ...pool(['F1', 'F2', 'F3', 'F4', 'F7', 'F13'], ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'])];
-    expect(strangers([...strings(lesson), ...strings(predictions), ...strings(glossary, []), ...strings(neighbours, ['to'])], allowed)).toEqual([]);
+    expect(strangers([...strings(lesson), ...strings(glossary, []), ...strings(neighbours, ['to'])], allowed)).toEqual([]);
   });
 
   it('nothing a learner reads is broken or names an internal id', () => {
-    const texts = [...strings(all), ...strings(lesson), ...strings(predictions, []), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), ASSESSMENT_NOTE];
+    const texts = [...strings(all), ...strings(lesson), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), ASSESSMENT_NOTE];
     for (const text of texts) expect(text).not.toMatch(/undefined|NaN|Infinity|infeasible|invalid|\$\{|F0\d|−0(?![.\d])|\bLO\d|\bM-[a-e]\b/);
+  });
+
+  it('writes subscripts as subscripts; only T_c, which has no subscript letter, keeps the underscore', () => {
+    const ids = ['A001', 'A002', 'A003'] as const;
+    const lab = ids.flatMap((id) => [...startLines(id), ...observeLines(id), ...moreLines(id), foundSentence(id), ...strings(ACTIVITIES[id], ['id'])]);
+    const texts = [...strings(all), ...strings(lesson), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']),
+      ...strings(metadata.objectives, ['id']), ...lab, ASSESSMENT_NOTE];
+    for (const text of texts) expect(text.replace(/T_c\b/g, '')).not.toMatch(/\w_\w|[μ]_\w/);
+  });
+
+  it('prints every product in the watts it comes out in, and the figures beside it repeat it', () => {
+    const texts = [...strings(all), ...strings(lesson)];
+    let products = 0;
+    for (const text of texts) {
+      // a product is never set equal to kilowatts
+      expect(text).not.toMatch(/×[\d ().×−+/]*= [\d.]+ kW/);
+      for (const [, left, watts, kilo] of text.matchAll(/([\d(][\d().×−+/ ]*?×[\d().×−+/ ]*?) = (\d+) W = ([\d.]+) kW/g)) {
+        const code = left!.replace(/×/g, '*').replace(/−/g, '-').replace(/\)\s*\(/g, ')*(');
+        expect(Math.abs(Number(Function(`return ${code}`)()) - Number(watts)), text).toBeLessThanOrEqual(0.51);
+        expect((Number(watts) / 1000).toFixed(2), text).toBe(kilo);
+        products++;
+      }
+    }
+    expect(products).toBeGreaterThanOrEqual(10);
+  });
+
+  it('no reply prints the marked answer', () => {
+    for (const p of all) {
+      for (const field of p.fields) {
+        const advice = p.advice?.[field.id];
+        if (!advice) continue;
+        const replies: readonly string[] = 'otherwise' in advice ? [advice.otherwise, ...advice.slips.map((s) => s.says)] : advice;
+        for (const reply of replies) {
+          // a choice or a count: a reply that carries a figure would give it away
+          if (field.kind === 'choice') expect(reply, `${p.id} ${field.id}`).not.toMatch(/\d\.\d|does not slip|so this pair is/);
+          else if (field.decimals === 0) expect(reply, `${p.id} ${field.id}`).not.toContain(` ${field.expected.toFixed(0)} belts`);
+          else expect(reply, `${p.id} ${field.id}`).not.toContain(field.expected.toFixed(field.decimals));
+        }
+      }
+    }
   });
 });
 
 describe('the reading sections', () => {
   it('say that the content is a draft, how long the topic takes, and what comes before', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
-    expect(lesson.overview.paragraphs).toContain('About 45 minutes (an estimate).');
+    // the shared Overview prints the time itself, so the lesson does not
+    expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/minutes/);
     expect(lesson.overview.prior.map((p) => [p.to, p.label])).toEqual([['/lab/F01/concepts', 'Friction and inclined plane'], ['/lab/F05/concepts', 'Belt geometry and speed ratio']]);
     expect(neighbours.next.title).toBe('Brakes and dynamometers');
   });
@@ -271,8 +312,6 @@ describe('the reading sections', () => {
     expect(lesson.concepts).toHaveLength(7);
     const figures = figureTexts();
     expect(figures[lesson.overview.figure]).toBeDefined();
-    // "Which side is tight" has no line to predict of its own.
-    expect(Object.keys(predictions)).toEqual(lesson.concepts.map((c) => c.id).filter((id) => id !== 'tight-side'));
     for (const c of lesson.concepts) {
       expect(figures[c.figure!], c.id).toBeDefined();
       expect(c.check!.replies, c.id).toHaveLength(c.check!.options.length);
