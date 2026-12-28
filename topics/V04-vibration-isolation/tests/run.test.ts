@@ -62,3 +62,16 @@ describe('V04 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'V03' }, { ...input, solverConfig: { method: 'other' } }]) expect(isolationRun.model.solve(other as Snapshot<IsolationRunInput>).status).toBe('unsupported');
   });
 });
+
+describe('V04: a recorded run is accepted by its own model (R35)', () => {
+  for (const [name, preset] of [['a shaking force', PRESET_FORCE], ['a moving support', PRESET_BASE]] as const) {
+    it(`solves and queries the snapshot that the adapter records, for ${name}`, async () => {
+      const run = await isolationRun.run(preset as IsolationRunInput), recorded = run.input as unknown as Parameters<typeof solve>[0];
+      const again = solve(recorded);
+      expect(again.status).toBe('valid');
+      expect(again.data).toEqual(run.result.data);
+      expect(query({ input: recorded }, 0.01).status).toBe('valid');
+      expect(run.input.solverConfig).toEqual({ modelV01: '0.1.0', modelV03: '0.1.0' });
+    });
+  }
+});

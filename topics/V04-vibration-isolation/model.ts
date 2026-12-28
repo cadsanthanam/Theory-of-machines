@@ -45,7 +45,7 @@ export interface BaseParameters extends MountParameters { readonly variant: 'bas
 export type IsolationParameters = ForceParameters | BaseParameters;
 export const PRESET_FORCE: ForceParameters = Object.freeze({ variant: 'force', massKg: 100, stiffnessNPerM: 40_000, dampingNsPerM: 400, forceAmplitudeN: 200, speedRadPerS: 20 * Math.PI });
 export const PRESET_BASE: BaseParameters = Object.freeze({ variant: 'base', massKg: 2, stiffnessNPerM: 800, dampingNsPerM: 16, baseAmplitudeM: 0.002, speedRadPerS: 50 });
-export type IsolationSnapshot = Snapshot<IsolationParameters> & { readonly variant: IsolationParameters['variant']; readonly phaseConventionId: string; readonly consumedModels: Readonly<Record<string, string>> };
+export type IsolationSnapshot = Snapshot<IsolationParameters>;
 
 export type Region = 'below-crossover' | 'crossover' | 'isolating';
 export interface IsolationOutput {
@@ -192,13 +192,14 @@ export function validate(rawSI: unknown): v01.Validation<IsolationParameters> {
   return r.ok ? { ok: true, value: r.value } : r;
 }
 
+/** The version of each model of another topic that this one calls: all that a snapshot's solver configuration holds. */
+const upstreamVersions = (): Record<string, string> => ({ modelV01: v01.MODEL_VERSION, modelV03: v03.MODEL_VERSION });
 export function makeSnapshot(parametersSI: IsolationParameters): IsolationSnapshot {
   return {
-    topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: {},
-    variant: parametersSI.variant, phaseConventionId: PHASE_CONVENTION_ID, consumedModels: { [v03.STATIC_MODEL_ID]: v03.MODEL_VERSION, [v01.MODEL_ID]: v01.MODEL_VERSION },
+    topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: upstreamVersions(),
   };
 }
-const SNAPSHOT_KEYS = ['conventionId', 'consumedModels', 'modelId', 'modelVersion', 'parametersSI', 'phaseConventionId', 'schemaVersion', 'solverConfig', 'topicId', 'variant'];
+const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
 type Checked =
   | { readonly ok: true; readonly value: IsolationSnapshot; readonly steady: v03.SteadyOutput }
   | { readonly ok: false; readonly status: 'invalid-input' | 'unsupported'; readonly diagnostics: Diagnostic[] };
@@ -208,13 +209,11 @@ function checkSnapshot(raw: unknown): Checked {
   const strange = Object.keys(raw).find((key) => !SNAPSHOT_KEYS.includes(key));
   if (strange !== undefined) return unsupported(strange);
   const wanted = makeSnapshot(PRESET_FORCE);
-  for (const key of ['topicId', 'modelId', 'modelVersion', 'schemaVersion', 'conventionId', 'phaseConventionId'] as const) if (raw[key] !== wanted[key]) return unsupported(key);
-  if (!isRecord(raw.solverConfig) || Object.keys(raw.solverConfig).length) return unsupported('solverConfig');
-  const used = raw.consumedModels;
-  if (!isRecord(used) || Object.keys(used).length !== 2 || used[v03.STATIC_MODEL_ID] !== v03.MODEL_VERSION || used[v01.MODEL_ID] !== v01.MODEL_VERSION) return unsupported('consumedModels');
+  for (const key of ['topicId', 'modelId', 'modelVersion', 'schemaVersion', 'conventionId'] as const) if (raw[key] !== wanted[key]) return unsupported(key);
+  const config = raw.solverConfig, needed = Object.entries(upstreamVersions());
+  if (!isRecord(config) || Object.keys(config).length !== needed.length || needed.some(([key, version]) => config[key] !== version)) return unsupported('solverConfig');
   const r = check(raw.parametersSI);
   if (!r.ok) return { ok: false, status: 'invalid-input', diagnostics: r.diagnostics };
-  if (raw.variant !== r.value.variant) return unsupported('variant');
   return { ok: true, value: makeSnapshot(r.value), steady: r.steady! };
 }
 export function validateSnapshot(raw: unknown): IsolationSnapshot {
