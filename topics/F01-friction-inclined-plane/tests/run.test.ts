@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
 import type { Snapshot } from '../../../src/shared/scientific-run';
-import { F01_DEFAULT_INPUT, QUERY_CAP_S, solveBlock } from '../model';
+import { F01_DEFAULT_INPUT, QUERY_CAP_S, solveBlock, solve as modelSolve } from '../model';
 import type { F01Data, F01Input } from '../model';
 import { blockRun } from '../run';
 import { metadata } from '../topic';
@@ -75,5 +75,15 @@ describe('F01 runs', () => {
   it('refuses the snapshot of another model or another solver setting', () => {
     const input = blockRun.snapshot(INPUT);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'F02' }, { ...input, solverConfig: { method: 'other' } }]) expect(blockRun.model.solve(other as Snapshot<F01Input>).status).toBe('unsupported');
+  });
+
+  // The adapter records the run; the model's own snapshot check, which a replay goes through, has to accept it.
+  it('a run recorded by the adapter is accepted by its own model', async () => {
+    const run = await blockRun.run(INPUT);
+    expect(run.input.solverConfig).toEqual({});
+    const again = modelSolve(run.input);
+    expect(again.status).not.toBe('unsupported');
+    expect(again).toEqual(run.result);
+    for (const solverConfig of [{ modelF01: '0.1.0' }, { method: 'other' }]) expect(modelSolve({ ...run.input, solverConfig }).status).toBe('unsupported');
   });
 });
