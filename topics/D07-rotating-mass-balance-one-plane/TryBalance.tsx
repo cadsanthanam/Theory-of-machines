@@ -11,7 +11,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { CASES, TITLES, paramsOf } from './content';
 import { lesson } from './lesson';
-import { Disc, KnifePicture, PhasorPicture, TOPIC_DIAGRAM, boxOfArrows, onCircle, stageBox, viewBoxOf } from './Rig';
+import { Disc, KnifePicture, PhasorPicture, TOPIC_DIAGRAM, boxOfArrows, forceArrowFits, onCircle, stageBox, viewBoxOf } from './Rig';
 import type { Params } from './model';
 import {
   ARROW_SCALE_TEXT, EXPERIMENT, RELEASE_BADGE, balanceMassKg, balanceMassText, degrees, discAt, discDrawing, fig, forceText, kgmm, knifeAlternative,
@@ -46,6 +46,8 @@ const STEP_DEG = 5;
 const CASE_UNIT_KGM = 2e-3;
 const LAB_CASES = ['P001', 'P005'] as const;
 type LabCase = (typeof LAB_CASES)[number];
+/** The cards these cases come from, by the headings the solved problems give them. */
+const CASE_CARD: Record<LabCase, string> = { P001: 'Worked example 1', P005: 'Practice 1' };
 
 const useReducedMotion = (): boolean => {
   const query = () => (typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null);
@@ -99,7 +101,8 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
   const own = labCase ? CASES[labCase] : null;
   const discOf = own ? (rpm: number): Params => paramsOf(own.masses, { kind: 'add', given: 'radius', radiusM: own.balanceMm / 1000 }, rpm) : discAt;
   const startRpm = own ? own.rpm : EXPERIMENT.startRevPerMin;
-  const speeds: readonly number[] = own ? [own.rpm, ...EXPERIMENT.speedsRevPerMin] : EXPERIMENT.speedsRevPerMin;
+  // A solved problem's case offers only the speeds at which its force arrow, at the printed scale, stays on the drawing.
+  const speeds: readonly number[] = own ? [own.rpm, ...EXPERIMENT.speedsRevPerMin].filter((n) => forceArrowFits(discOf(n))) : EXPERIMENT.speedsRevPerMin;
 
   const reduced = useReducedMotion();
   const [step, setStep] = useState<Step>(1), [rpm, setRpm] = useState<number>(startRpm), [phi, setPhi] = useState(0), [playing, setPlaying] = useState(false);
@@ -180,6 +183,11 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
       : turn?.done ? releaseSentence(knife) : '';
   const done = step === 1 ? new Set(runs).size >= 2 : step === 2 ? closedSeen || tries >= EXPERIMENT.triesToExplore : released.includes(false) && released.includes(true);
   const states = step === 1 ? stateSentences(discOf(rpm)) : [];
+  // What answers a step's guess shows once the learner has guessed, or has done what the guess is about: run the disc at two speeds,
+  // placed the balance mass, released the disc. A solved problem's case asks for no guess.
+  const answered = !!labCase || guess !== null || (step === 1 ? new Set(runs).size >= 2 : step === 2 ? tries > 0 : released.length > 0);
+  // Whether the disc on the stage carries the balance mass, which the unbalance and the table of the three masses leave out.
+  const fitted = step === 2 || (step === 3 && withMass);
 
   const unit = own ? CASE_UNIT_KGM : undefined;
   const phasor = step === 3 ? null : step === 2 ? phasorDrawing(params) : ran === undefined ? null : phasorDrawing(discOf(rpm), unit);
@@ -191,9 +199,10 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
   const exactDeg = numberOf(solved(discAt()).correctionAngle);
 
   return <section className="try-velocity d07-try" data-testid="d07-experiment" aria-label="A disc with masses on a shaft" data-step={step}>
-    {labCase ? <p className="d07-case" data-testid="d07-case">Worked case: <strong>{TITLES['D07-' + labCase]}</strong>, at its own speed or another. <Link className="gear-link" to="/lab/D07/experiment">Back to the disc of this topic</Link></p>
+    {labCase ? <p className="d07-case" data-testid="d07-case">{CASE_CARD[labCase]}: <strong>{TITLES['D07-' + labCase]}</strong>, at its own speed or another. <Link className="gear-link" to="/lab/D07/experiment">Back to the disc of this topic</Link></p>
       : <nav className="d07-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>}
     <p className="vel-instruction" data-testid="d07-instruction">{INSTRUCTION[step]}</p>
+    {labCase ? null : <div className="gear-controls"><Choice name={`d07-guess-${step}`} legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>}
 
     {step === 3 ? <div className={reduced && turn?.done ? 'd07-stage d07-pair' : 'd07-stage d07-one'}>
       {reduced && turn?.done ? <figure className="d07-still"><KnifePicture className="vel-stage" params={knife} phiRad={0} label={'Before: ' + knifeAlternative(knife, 0)} /><figcaption>Before</figcaption></figure> : null}
@@ -234,28 +243,34 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
             : <Link className="gear-link vel-next" to="/lab/D07/solve" data-testid="d07-next">Next: solved problems</Link>}
     </div>
 
-    <div className="gear-controls">
+    {step === 2 ? null : <div className="gear-controls">
       {step === 1 ? <Choice name="d07-speed" legend="Speed (rev/min)" options={speeds.map((n) => [n, String(n)] as const)} value={rpm} onPick={chooseSpeed} /> : null}
       {step === 3 ? <Choice name="d07-knife-mass" legend="The disc" options={[['without', 'Without balance mass'], ['with', 'With balance mass']] as const} value={withMass ? 'with' : 'without'} onPick={(v) => { setWithMass(v === 'with'); setReleaseSec(null); }} /> : null}
-      {labCase ? null : <Choice name={`d07-guess-${step}`} legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />}
-    </div>
+    </div>}
 
     <details className="vel-more"><summary>More</summary><div className="vel-more-body">
       {step === 1 ? <>
         <p data-testid="d07-unbalance">U = {unbalanceText(why)}.</p>
-        <p data-testid="d07-forces">The force at each speed: {speeds.map((n) => `${forceText(solved(discOf(n)).rotatingForce)} at ${n} rev/min`).join('; ')}.</p>
-        <p>{WHY_SQUARE}</p>
+        {answered ? <>
+          <p data-testid="d07-forces">The force at each speed: {speeds.map((n) => `${forceText(solved(discOf(n)).rotatingForce)} at ${n} rev/min`).join('; ')}.</p>
+          <p>{WHY_SQUARE}</p>
+        </> : null}
       </> : null}
       {step === 2 ? <>
-        <p data-testid="d07-exact">The exact balance: {balanceMassText(balanceMassKg())} at {fig(degrees(exactDeg), 1)}° ({fig(degrees(exactDeg), 3)}°), on a {fig(1000 * EXPERIMENT.balanceRadiusM, 0)} mm circle.</p>
-        <p data-testid="d07-near">Force left near it: {[210, 211, 213, 215].map((a) => `${forceText(solved(withBalanceAt(a)).residualForce!)} at ${a}°`).join('; ')}.</p>
-        <p>{WHY_NOT_HEAVIEST}</p>
+        {answered ? <>
+          <p data-testid="d07-exact">The exact balance: {balanceMassText(balanceMassKg())} at {fig(degrees(exactDeg), 1)}° ({fig(degrees(exactDeg), 3)}°), on a {fig(1000 * EXPERIMENT.balanceRadiusM, 0)} mm circle.</p>
+          <p data-testid="d07-near">Force left near it: {[210, 211, 213, 215].map((a) => `${forceText(solved(withBalanceAt(a)).residualForce!)} at ${a}°`).join('; ')}.</p>
+          <p>{WHY_NOT_HEAVIEST}</p>
+        </> : null}
         <div className="vel-controls"><Button disabled={!placed.length} onClick={undo} data-testid="d07-undo">Undo</Button></div>
       </> : null}
       {step === 3 ? <>
-        {momentSentences(discAt()).map((s) => <p key={s}>{s}</p>)}
-        <p>{STATIC_BALANCE}</p>
-        <details className="d07-why"><summary>Why?</summary><p>{KNIFE_IDEA}</p></details>
+        {answered ? <>
+          {/* The disc on the knife edges, with or without the balance mass. */}
+          {momentSentences(knife).map((s) => <p key={s} data-testid="d07-moment">{s}</p>)}
+          <p>{STATIC_BALANCE}</p>
+          <details className="d07-why"><summary>Why?</summary><p>{KNIFE_IDEA}</p></details>
+        </> : null}
       </> : <>
         <NumberControl label="Rotor angle" unit="°" text={typed ?? fig(degrees(phi), 0)} onText={scrub} min={0} max={360} step={1} testId="d07-rotor" />
         <div className="vel-controls">
@@ -264,14 +279,15 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
         </div>
       </>}
       <div className="gear-scroll" role="region" aria-label="Table of the masses" tabIndex={0}><table className="gear-table" data-testid="d07-masses">
+        {fitted ? <caption>The three masses, without the balance mass</caption> : null}
         <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, k) => (k ? <td key={k}>{c}</td> : <th key={k} scope="row">{c}</th>))}</tr>)}</tbody>
       </table></div>
       <dl className="vel-numbers" aria-label="The case on the disc">
-        <div><dt>Unbalance U</dt><dd>{table.total}</dd></div>
-        <div><dt>Sum of m r</dt><dd>{sig(kgmm(why.sumMassRadius))} kg·mm</dd></div>
+        {step === 2 && !answered ? null : <div><dt>{fitted ? 'U of the three masses, without the balance mass' : 'Unbalance U'}</dt><dd>{table.total}</dd></div>}
+        <div><dt>{fitted ? 'Sum of m r, without the balance mass' : 'Sum of m r'}</dt><dd>{sig(kgmm(why.sumMassRadius))} kg·mm</dd></div>
         <div><dt>Speed</dt><dd>{step === 3 ? 'at rest' : `${step === 2 ? EXPERIMENT.startRevPerMin : rpm} rev/min`}</dd></div>
-        {labCase ? null : <div><dt>Balance mass</dt><dd>{balanceMassText(balanceMassKg())} at {fig(1000 * EXPERIMENT.balanceRadiusM, 0)} mm</dd></div>}
+        {labCase ? null : <div><dt>{fitted ? 'Balance mass' : 'Balance mass, not on the disc now'}</dt><dd>{balanceMassText(balanceMassKg())} at {fig(1000 * EXPERIMENT.balanceRadiusM, 0)} mm</dd></div>}
       </dl>
       <p>One rigid disc with point masses, all in one plane, at a constant speed. The force is the turning part only, on the two bearings together. Draft content, faculty review pending.</p>
     </div></details>

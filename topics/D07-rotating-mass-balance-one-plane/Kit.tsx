@@ -9,7 +9,7 @@ import type { Field } from '../../src/shared/learning/grade';
 import { Button } from '../../src/shared/ui/Button';
 import { Arrow, Label, TurnMark, onCircle } from './Rig';
 import {
-  DRAWING_SURFACE, arrowHint, degrees, directionOf, drawingSummary, fig, lengthOf, markDrawing, readingOf, segmentAt, sig, wrapDeg,
+  DRAWING_SURFACE, arrowFits, arrowHint, degrees, directionOf, drawingSummary, fig, lengthOf, markDrawing, readingOf, segmentAt, sig, wrapDeg,
 } from './view';
 import type { Construction, Point, Segment } from './view';
 
@@ -47,19 +47,20 @@ const redo = (id: string) => { const h = historyOf(id), [next, ...rest] = h.futu
 
 /**
  * The problem as the shared card marks it: a reading is checked against the side the learner drew (±1 % or ±0.5 units, ±1°), and only
- * once every arrow and the closing side are right. Until then each reading field answers with the first fault of the drawing.
+ * once every arrow and the closing side are right. Until then each reading field answers with the first fault of the drawing. A reply
+ * never prints the reading it marks: it sends the learner back to the Measure tool.
  */
 export function drawnProblem(p: GearProblem, c: Construction, made: Made, balanceMm?: number): GearProblem {
-  const s = segmentsOf(made), r = readingOf(c, s.arrows, s.closing), fault = 'fault' in r ? r.fault.message : null;
-  const side = 'fault' in r ? '' : `${fig(r.sizeKgmm / c.unitKgmm, 1)} units at ${fig(r.angleDeg, 1)}°`;
+  const s = segmentsOf(made), r = readingOf(c, s.arrows, s.closing, balanceMm === undefined ? undefined : balanceMm / 1000), fault = 'fault' in r ? r.fault.message : null;
   const marked = (f: Field): { field: Field; says: string } => {
     if (f.kind !== 'number' || !['unbalance', 'unbalanceAngle', 'balanceMass', 'balanceAngle'].includes(f.id)) return { field: f, says: '' };
     if ('fault' in r) return { field: { ...f, expected: Number.NaN, also: [] }, says: `Check your drawing first. ${fault!}` };
     const turns = (deg: number) => ({ expected: deg, abs: r.angleRoomDeg, also: [deg - 360, deg + 360] });
-    if (f.id === 'unbalance') return { field: { ...f, expected: r.sizeKgmm, abs: r.sizeRoomKgmm }, says: `It does not match your closing side, which measures ${side}. Turn units into kg·mm with the scale.` };
-    if (f.id === 'unbalanceAngle') return { field: { ...f, ...turns(r.angleDeg) }, says: `It does not match your closing side, which measures ${side}.` };
-    if (f.id === 'balanceMass') return { field: { ...f, expected: r.sizeKgmm / balanceMm!, abs: r.sizeRoomKgmm / balanceMm! }, says: 'Only m r is fixed: divide your reading of U by the balance radius.' };
-    return { field: { ...f, ...turns(wrapDeg(r.angleDeg + 180)) }, says: 'The balance goes opposite your closing side: turn its direction through 180°.' };
+    if (f.id === 'unbalance') return { field: { ...f, expected: r.sizeKgmm, abs: r.sizeRoomKgmm }, says: 'It does not match your closing side. Read its length with the Measure tool, then turn units into kg·mm with the scale.' };
+    if (f.id === 'unbalanceAngle') return { field: { ...f, ...turns(r.angleDeg) }, says: 'It does not match your closing side. Read its direction with the Measure tool.' };
+    // Only the drawing that asks for a balance has these two fields, and it gives the radius.
+    if (f.id === 'balanceMass') return { field: { ...f, expected: r.balance!.massKg, abs: r.balance!.massRoomKg }, says: 'Only m r is fixed: divide your reading of U by the balance radius.' };
+    return { field: { ...f, ...turns(r.balance!.angleDeg) }, says: 'The balance goes opposite your closing side: turn its direction through 180°.' };
   };
   const all = p.fields.map(marked), summary = s.closing && !fault ? drawingSummary(c, s.closing) + ' ' : '';
   return {
@@ -239,7 +240,7 @@ export function DrawingKit({ id, c, practice = false, rungs = ['The arrow and th
   const fault = markDrawing(c, s.arrows, s.closing, 'unbalance');
   // The faint arrow of the third rung: from where the first wrong arrow starts, or from the end; for the closing side, start to last head.
   const faint = rung < 3 || !fault ? null : fault.arrow ? (() => {
-    const t = c.targets[fault.arrow - 1]!, wrongAt = s.arrows.findIndex((a) => !c.targets.some((x) => Math.abs(lengthOf(a) - x.lengthU) <= Math.max(0.01 * x.lengthU, 0.5) && Math.abs(wrapDeg(directionOf(a) - x.angleDeg + 180) - 180) <= 1));
+    const t = c.targets[fault.arrow - 1]!, wrongAt = s.arrows.findIndex((a) => !c.targets.some((x) => arrowFits(a, x)));
     return segmentAt(wrongAt < 0 ? end : s.points[wrongAt]!, t.lengthU, t.angleDeg);
   })() : { from: [0, 0] as Point, to: end };
   const wanted: Tool | null = rung >= 2 && fault ? (fault.arrow ? 'arrow' : 'closing') : null;
@@ -300,7 +301,8 @@ export function DrawingKit({ id, c, practice = false, rungs = ['The arrow and th
     <div className="d07-feedback" role="status" data-testid="d07-kit-result">
       {stale ? null : <>
         <p>{fault ? fault.message : 'Your arrows and closing side are right. Measure the closing side, turn units into kg·mm with the scale, and type your answers below.'}</p>
-        {practice && s.closing ? <p>{drawingSummary(c, s.closing)}</p> : null}
+        {/* The exact value is an answer of the practice problem: only for a drawing that passes. */}
+        {practice && !fault && s.closing ? <p>{drawingSummary(c, s.closing)}</p> : null}
       </>}
     </div>
     {rung > 0 ? <ol className="d07-rungs" data-testid="d07-rungs" aria-live="polite">
