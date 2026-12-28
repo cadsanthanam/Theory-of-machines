@@ -112,6 +112,8 @@ export function whatIfSentence(w: WhatIf): string {
     : w === 'stiffness' ? `With a spring four times as stiff each swing takes half as long: ${now} s instead of ${built} s.`
       : `As built, each swing takes ${built} s.`;
 }
+/** Under More in place of the table and the answers, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'The table of the motion, and the other answers to your guess, appear here once you have made your guess or tried it yourself.';
 export const energySentence = (): string => `The energy passes between the spring and the mass, and the two together always make ${sig(solved(RIG).totalEnergyJ)} J.`;
 export function pushSentence(): string {
   const out = solved(PUSHED);
