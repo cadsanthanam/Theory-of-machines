@@ -202,7 +202,7 @@ describe('questions and feedback', () => {
     // The shared page sets the n-th worked example beside the n-th practice problem.
     const ids = (kind: string) => solved.filter((p) => p.kind === kind).map((p) => p.id.slice(4));
     expect(ids('worked')).toEqual(['P001', 'P002', 'P005', 'P007', 'P009']);
-    expect(ids('practice')).toEqual(['P003', 'P004', 'P006', 'P008', 'P010']);
+    expect(ids('practice')).toEqual(['P003', 'P010', 'P006', 'P008', 'P004']);
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
     for (const p of all) expect(new Set(p.fields.map((f) => f.id)).size, p.id).toBe(p.fields.length);
@@ -227,7 +227,7 @@ describe('questions and feedback', () => {
   });
   // Values of wrong methods, worked out here from the reference and not from the slips listed in content.ts.
   it.each<[string, string, string, number]>([
-    ['P003', 'whole', 'rounded down', F18.leastWholeMillimetre - 1], ['P003', 'whole', 'the prime circle', mm(F18.leastBaseRadius_m + 0.009)],
+    ['P003', 'whole', 'rounded down', F18.leastWholeMillimetre - 1], ['P003', 'whole', 'the prime circle', 38.39], ['P003', 'whole', 'the prime circle', 39],
     ['P102', 'ret', 'left in line', deg(F2.return.pressureAngle_rad)], ['P102', 'rise', 'left in line', deg(F2.rise.pressureAngle_rad)],
     ['P103', 'b', 'the pitch radius', mm(F27.noseRadius_m)],
     ['P105', 'a', 'rounded down', F29.leastWholeMillimetre - 1], ['P105', 'a', 'the prime circle', Math.ceil(mm(F29.leastBaseRadius_m) + 8)],

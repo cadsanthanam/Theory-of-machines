@@ -2,11 +2,11 @@
 // verdicts, searches) comes from the models; this file converts, rounds, words and lays out.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
-import { query as motionAt } from '../C02-follower-motion-laws/model';
+import { query as motionAt, solve as solveMotion } from '../C02-follower-motion-laws/model';
 import type { LawKey } from '../C02-follower-motion-laws/model';
 import { prepare, pressurePeaks, toGround } from '../C03-translating-cam-profiles/model';
 import type { Cam, CamInput, Follower, Vec } from '../C03-translating-cam-profiles/model';
-import { pointedStrokeAngle, solve } from './model';
+import { overLimit, pointedStrokeAngle, solve } from './model';
 import type { Change, DesignData, DesignInput, LawRow, SearchResult } from './model';
 
 /** The cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -26,7 +26,6 @@ export function fig(x: number, decimals: number): string {
 export const plain = (x: number, decimals = 2): string => fig(x, decimals).replace(/\.0+$|(\.\d*?)0+$/, '$1');
 export const mm = (metres: number): number => 1000 * metres;
 export const wrapDeg = (deg: number): number => ((deg % 360) + 360) % 360;
-export const strokeName = (stroke: 'rise' | 'return'): string => stroke;
 export const lawName: Record<LawKey, string> = { 'uniform-velocity': 'uniform velocity', 'simple-harmonic': 'simple harmonic', 'uniform-acceleration': 'uniform acceleration', cycloidal: 'cycloidal', 'polynomial-345': '3-4-5 polynomial' };
 
 export function inputOf(s: Settings): CamInput {
@@ -67,15 +66,15 @@ export function peaksOf(s: Settings): { readonly rise: number; readonly riseAt: 
   const rows = pressurePeaks(camOf(s)), one = (stroke: 'rise' | 'return') => rows.find((r) => r.stroke === stroke)!;
   return { rise: one('rise').size / DEG, riseAt: one('rise').camAngle / DEG, fall: one('return').size / DEG, fallAt: one('return').camAngle / DEG };
 }
-/** Both strokes at or under the limit, to the model's own rounding. */
-export const meetsLimit = (s: Settings): boolean => { const p = peaksOf(s), top = s.limitDeg + 1e-9; return p.rise <= top && p.fall <= top; };
+/** Both strokes at or under the limit, as the model judges them. A flat face has no pressure angle to judge. */
+export const meetsLimit = (s: Settings): boolean => solutionOf(s, 'law').data.limitCheck.every((r) => r.meets);
 
 // Activities.
 export type ActivityKey = 'change' | 'undercut' | 'laws';
-export interface Activity { readonly key: ActivityKey; readonly name: string; readonly instruction: string; readonly guess?: string }
+export interface Activity { readonly key: ActivityKey; readonly name: string; readonly instruction: string }
 export const ACTIVITIES: readonly Activity[] = [
   { key: 'change', name: 'Bring the angle under the line', instruction: 'The return is over the 30° line. Choose one change and bring it under.' },
-  { key: 'undercut', name: 'Find the cam that cannot be made', instruction: 'Shorten the return and watch the tip of the cam.', guess: 'Will a sharper return always leave room for the roller?' },
+  { key: 'undercut', name: 'Find the cam that cannot be made', instruction: 'Shorten the return and watch the tip of the cam.' },
   { key: 'laws', name: 'What a smoother law costs', instruction: 'Swap the law and compare the peaks.' },
 ];
 export type ChangeKey = Exclude<Change, 'law'>;
@@ -117,15 +116,36 @@ export function findLeast(s: Settings, change: ChangeKey): Found {
 }
 
 const lim = (s: Settings) => `${s.limitDeg}°`;
+/** What the first activity asks of the cam on the page. */
+export function changeInstruction(s: Settings): string {
+  const over = solutionOf(s, 'law').data.limitCheck.filter((r) => !r.meets).map((r) => r.stroke);
+  if (!over.length) return `No stroke is over the ${lim(s)} line. Try a change and see what it does.`;
+  if (over.length > 1) return `Both strokes are over the ${lim(s)} line. Choose one change and bring them under.`;
+  return `The ${over[0]} is over the ${lim(s)} line. Choose one change and bring it under.`;
+}
+/** The stroke the search's answer is about: the one the model searched on, or the larger of the two at the value found. */
+function strokeOfAnswer(s: Settings, change: ChangeKey): 'rise' | 'return' {
+  const { search, costs } = solutionOf(s, change).data;
+  return search?.stroke ?? (costs && costs.rise > costs.return ? 'rise' : 'return');
+}
 /** The observation of the first activity, at the value that brings the larger stroke to the limit. */
 export function changeSentence(s: Settings, change: ChangeKey): string {
-  const found = findLeast(s, change), costs = solutionOf(s, change).data.costs;
-  if (found.state !== 'found' || !costs) return found.sentence;
-  const v = found.value!;
-  if (change === 'base-radius') return `A base circle of ${fig(v, 1)} mm brings the return to ${lim(s)}; the cam is ${fig(mm(costs.sizeChange!), 1)} mm larger in radius.`;
-  if (change === 'offset') return `${fig(Math.abs(v), 2)} mm to the ${v < 0 ? 'left' : 'right'} brings the return to ${lim(s)}, and the rise goes up to ${fig(costs.rise / DEG, 1)}°.`;
-  if (change === 'stroke-angle') return `A return over ${fig(v, 1)}° gives ${lim(s)}, leaving ${fig(costs.bottomDwell! / DEG, 1)}° of dwell.`;
-  return `A roller of ${fig(v, 1)} mm brings the return to ${lim(s)}, and leaves ${fig(mm(costs.camRadiusThere!), 2)} mm for the cam.`;
+  const found = findLeast(s, change), { costs, search } = solutionOf(s, change).data;
+  // A cam already within the limit, or one that must grow to avoid undercutting, gets the model's own sentence.
+  if (found.state !== 'found' || !costs || meetsLimit(s) || search?.combined?.governs === 'undercut') return found.sentence;
+  const v = found.value!, stroke = strokeOfAnswer(s, change);
+  if (change === 'base-radius') return `A base circle of ${fig(v, 1)} mm brings the ${stroke} to ${lim(s)}; the cam is ${fig(mm(costs.sizeChange!), 1)} mm larger in radius.`;
+  if (change === 'offset') {
+    const other = stroke === 'rise' ? 'return' : 'rise', after = (other === 'rise' ? costs.rise : costs.return) / DEG, before = peaksOf(s)[other === 'rise' ? 'rise' : 'fall'];
+    return `${fig(Math.abs(v), 2)} mm to the ${v < 0 ? 'left' : 'right'} brings the ${stroke} to ${lim(s)}, and the ${other} goes ${after > before ? 'up' : 'down'} to ${fig(after, 1)}°.`;
+  }
+  if (change === 'stroke-angle') return `A ${stroke} over ${fig(v, 1)}° gives ${lim(s)}, leaving ${fig(costs.bottomDwell! / DEG, 1)}° of dwell.`;
+  return `A roller of ${fig(v, 1)} mm brings the ${stroke} to ${lim(s)}, and leaves ${fig(mm(costs.camRadiusThere!), 2)} mm for the cam.`;
+}
+/** The rule that "Find the least" works to, named for the screen. */
+export function ruleSentence(s: Settings, change: ChangeKey): string {
+  const stroke = solutionOf(s, change).data.search?.stroke;
+  return `The rule: the pressure angle on ${stroke ? `the ${stroke}` : 'both strokes'} at or below ${lim(s)}.`;
 }
 
 /** The second activity: where the tip becomes a point, and what a flat face needs. */
@@ -147,38 +167,33 @@ export function lawValues(s: Settings, law: LawKey) {
   const row = lawRow(s, law);
   if (row.refused) return null;
   const rise = row.strokes!.find((x) => x.stroke === 'rise')!, step = row.stepsInAcceleration!.find((x) => x.angle === 0)!.step;
+  const middle = row.stepsInAcceleration!.find((x) => Math.abs(x.angle - (s.riseDeg / 2) * DEG) < 1e-9);
   return {
-    velocity: rise.velocity, acceleration: rise.acceleration, jerk: rise.jerk!, step: Math.abs(step), pressureAngle: rise.pressureAngle! / DEG,
+    velocity: rise.velocity, acceleration: rise.acceleration, jerk: rise.jerk!, step: Math.abs(step), midStep: middle ? Math.abs(middle.step) : 0, pressureAngle: rise.pressureAngle! / DEG,
     radius: rise.leastPitchCurveRadius === undefined ? null : mm(rise.leastPitchCurveRadius),
   };
 }
 export function lawSentence(s: Settings, law: LawKey): string {
   const v = lawValues(s, law)!, base = lawValues(s, 'simple-harmonic')!;
   const name = lawName[law].replace(/^./, (c) => c.toUpperCase()), does = v.step < 1e-9 ? 'removes' : 'keeps';
+  if (law === 'simple-harmonic') return `Simple harmonic is the law the others are compared with: it has a step in acceleration, a peak of ${fig(base.acceleration, 2)} m/s² and ${fig(base.pressureAngle, 1)}° of pressure angle on the rise.`;
   return `${name} ${does} the step in acceleration, with a peak of ${fig(v.acceleration, v.acceleration < 10 ? 2 : 1)} m/s² against ${fig(base.acceleration, 2)} m/s², and the pressure angle on the rise becomes ${fig(v.pressureAngle, 1)}° against ${fig(base.pressureAngle, 1)}°.`;
 }
 
 /** The model's verdict sentences for the cam on the page. */
 export const verdictSentences = (s: Settings): readonly string[] => solutionOf(s, 'law').messages.map((m) => m.message);
 
-/** The acceleration of the chosen law over one turn, m/s² against degrees, asked of the motion topic at every degree. */
-export function accelerationCurve(s: Settings): Vec[] {
-  const { program } = inputOf(s);
-  return Array.from({ length: 361 }, (_, d) => {
-    const at = motionAt(program, d * DEG);
-    if (at.status !== 'valid' && at.status !== 'event-limited') throw new Error('C05 view: the program gives no position');
-    return [d, at.data.acceleration.valueSI ?? 0] as Vec;
-  });
-}
-
 export interface PlotPiece { readonly over: boolean; readonly points: readonly Vec[] }
 /** The size of the pressure angle over one turn, cut into the parts at or under the line and over it. */
 export function pressureCurve(s: Settings): PlotPiece[] {
   const cam = camOf(s), angles = [...new Set([...Array.from({ length: 361 }, (_, i) => i), ...cam.joins.map((j) => j / DEG)])].sort((a, b) => a - b);
-  const points = angles.map((d): Vec => [d, s.tip === 'flat-face' ? 0 : Math.abs(cam.at((d % 360) * DEG).pressureAngle) / DEG]);
+  const samples = angles.map((d) => {
+    const phi = s.tip === 'flat-face' ? 0 : cam.at((d % 360) * DEG).pressureAngle;
+    return { p: [d, Math.abs(phi) / DEG] as Vec, over: overLimit(phi, s.limitDeg * DEG) };
+  });
   const out: { over: boolean; points: Vec[] }[] = [];
-  points.forEach((p) => {
-    const over = p[1] > s.limitDeg + 1e-9, last = out.at(-1);
+  samples.forEach(({ p, over }) => {
+    const last = out.at(-1);
     if (last && last.over === over) last.points.push(p);
     else out.push({ over, points: last ? [last.points.at(-1)!, p] : [p] });
   });
@@ -249,8 +264,6 @@ export function read(texts: Texts, from: Settings): Read {
   const made = prepare(inputOf(s));
   return made.ok ? { settings: s, errors, message: '' } : { settings: null, errors, message: made.diagnostics[0]!.message };
 }
-/** The speed of the cam in radians per second. */
-export const omegaOf = (s: Settings): number => s.rpm * RPM;
 
 // The screens' own views of the same results.
 export type Point = readonly [number, number];
@@ -271,15 +284,41 @@ export function fittedCircle(s: Settings): { readonly at: Point; readonly centre
   return { at: [mm(p[0]), mm(p[1])], centre: [mm(p[0]) + n[0] * radius, mm(p[1]) + n[1] * radius], radius, thetaDeg: t / DEG };
 }
 
-/** The acceleration over one turn with the line broken where two pieces of the motion meet, so that a step is not drawn as a slope. */
+/** How far the acceleration plot runs: the rise and the wait after it. */
+export const accelerationEnd = (s: Settings): number => s.riseDeg + s.topDeg;
+/** The largest acceleration of the rise, m/s², as the motion topic states it. */
+export function accelerationPeak(s: Settings): number {
+  const run = solveMotion(inputOf(s).program);
+  if (run.status !== 'valid' && run.status !== 'event-limited') throw new Error('C05 view: the program is refused');
+  return run.data.strokePeaks.find((p) => p.stroke === 'rise')!.acceleration;
+}
+/** The acceleration at every 10 degrees of the same stretch and on both sides of a step, for the values under the plot. */
+export function accelerationRows(s: Settings): string[][] {
+  const { program } = inputOf(s), end = accelerationEnd(s);
+  const joins = camOf(s).joins.map((j) => Math.round((j / DEG) * 1e9) / 1e9).filter((d) => d > 0 && d < end);
+  const angles = [...new Set([...Array.from({ length: Math.floor(end / 10) + 1 }, (_, i) => 10 * i), ...joins, end])].sort((a, b) => a - b);
+  return angles.flatMap((d) => {
+    const r = motionAt(program, d * DEG);
+    if (r.status !== 'valid' && r.status !== 'event-limited') throw new Error('C05 view: the program gives no position');
+    const { atJoin, acceleration } = r.data, at = `${plain(d, 1)}°`;
+    if (atJoin && d > 0 && d < end && Math.abs(atJoin.steps.a) > 1e-9) return [[`${at}, just before`, fig(atJoin.before.a, 2)], [`${at}, just after`, fig(atJoin.after.a, 2)]];
+    return [[at, fig((atJoin && d === end ? atJoin.before.a : acceleration.valueSI) ?? 0, 2)]];
+  });
+}
+/** The acceleration over the rise and the wait at the top, asked of the motion topic, broken where two pieces meet so that a step is not drawn as a slope. */
 export function accelerationPieces(s: Settings): (Point | null)[] {
-  const cam = camOf(s), w2 = omegaOf(s) ** 2;
-  const edges = [...new Set([0, ...cam.joins.map((j) => j / DEG), 360].map((d) => Math.round(d * 1e9) / 1e9))].sort((a, b) => a - b);
+  const { program } = inputOf(s), end = accelerationEnd(s);
+  const at = (d: number) => {
+    const r = motionAt(program, d * DEG);
+    if (r.status !== 'valid' && r.status !== 'event-limited') throw new Error('C05 view: the program gives no position');
+    return r.data;
+  };
+  const edges = [...new Set([0, ...camOf(s).joins.map((j) => Math.round((j / DEG) * 1e9) / 1e9).filter((d) => d > 0 && d < end), end])].sort((a, b) => a - b);
   return edges.slice(0, -1).flatMap((from, i) => {
     const to = edges[i + 1]!, count = Math.max(2, Math.ceil(to - from));
     const piece = Array.from({ length: count + 1 }, (_, k): Point => {
-      const d = from + ((to - from) * k) / count;
-      return [d, cam.at((d % 360) * DEG, k === count ? 'before' : 'after').slope2 * w2];
+      const d = from + ((to - from) * k) / count, now = at(d);
+      return [d, (k === count && now.atJoin ? now.atJoin.before.a : now.acceleration.valueSI) ?? 0];
     });
     return i ? [null, ...piece] : piece;
   });

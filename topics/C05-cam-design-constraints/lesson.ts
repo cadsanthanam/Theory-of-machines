@@ -1,12 +1,12 @@
 // C05 reading content: Overview, Concepts and Recap, with the words of draft/content.md. Numbers come from the models through view.ts and
 // content.ts and are checked against draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { baseSizeChange, B5, flat, L, least, offsetCosts, P, returns, rollers, S, shape, strokeCosts } from './content';
-import { fig, pointedReturnDeg, START } from './view';
+import { baseSizeChange, B5, flat, L, least, offsetCosts, P, returns, rollers, S, strokeCosts } from './content';
+import { camOf, fig, mm, pointedReturnDeg, START } from './view';
 
 const limit = `${START.limitDeg}°`;
 const d1 = (x: number) => fig(x, 1) + '°', m2 = (x: number) => fig(x, 2) + ' mm', f2 = (x: number) => fig(x, 2), a1 = (x: number) => fig(x, x < 10 ? 2 : 1);
-const prime = START.baseMm + START.rollerMm, atTop = prime + START.liftMm, sharp = returns.find((r) => r.returnDeg === 30)!, thirty = rollers.find((r) => r.rollerMm === 30)!;
+const prime = Number(mm(camOf(START).primeRadius).toFixed(9)), atTop = prime + START.liftMm, sharp = returns.find((r) => r.returnDeg === 30)!, thirty = rollers.find((r) => r.rollerMm === 30)!;
 const pointed = pointedReturnDeg(START)!;
 
 /** The words for each figure: a caption where the drawing has one, and the text that a screen reader hears. */
@@ -20,8 +20,6 @@ export const FIGURES = {
   undercut: { title: 'A cam that cannot be cut', caption: 'The dotted stretch is labelled “cannot be cut”.', text: 'An outline that crosses itself at the tip.' },
   'least-base': { title: 'Two least base circles', caption: 'One bar for each rule, on one scale.', text: 'A short bar for undercutting and a long bar for the pressure angle.' },
   laws: { title: 'The acceleration of three laws', caption: 'Simple harmonic, cycloidal and the 3-4-5 polynomial.', text: 'Three acceleration graphs; one jumps at its ends and two start and end at zero.' },
-  stage: { title: 'The cam and the pressure angle plot', caption: 'The part of the plot over the line is drawn thicker and marked “over”.',
-    text: `A cam with its follower, and beside it a graph of the size of the pressure angle over one turn, with a dashed limit line at ${limit} labelled as a guide figure. A dot on the graph follows the cam. Parts of the graph above the line are drawn thicker and marked “over”. An undercut stretch of the cam is dotted and labelled “cannot be cut”, and a pointed tip is ringed. A table of the plot’s values is available from More.` },
 } as const;
 export type FigureKey = keyof typeof FIGURES;
 
@@ -38,7 +36,7 @@ export const lesson: LessonData = {
   overview: {
     question: 'The return must now be done in 60° of cam turn instead of 90°. The drawing can still be made. Will the cam still work?',
     paragraphs: ['A cam that must give the same lift in less time pushes harder sideways on the follower and bends round more tightly at its tip.'],
-    guess: 'The return is made in less time than the rise. Which stroke will push the follower further sideways?',
+    guess: 'If the cam will not work as it is, what would you change first?',
     guessNote: 'Write your guess down. The experiment will show you.',
     figure: 'overview', figureTitle: FIGURES.overview.title,
     prior: [
@@ -49,8 +47,8 @@ export const lesson: LessonData = {
   },
   scope: 'The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. The 30° figure for a sliding follower is a guide figure. Draft content, faculty review pending.',
   symbols: [
-    ['θ', 'Cam angle from the start of the rise', 'degrees'], ['Rb, Rr, Rp', 'Base circle, roller and prime circle radius; Rp = Rb + Rr', 'mm'], ['s, s′, s″', 'Follower displacement and its first and second derivative with respect to cam angle', 'mm, mm/rad, mm/rad²'],
-    ['h', 'Lift', 'mm'], ['β', 'Angle of the stroke', 'degrees'], ['φ', 'Pressure angle', 'degrees'], ['ρ', 'Radius of curvature of the pitch curve where it is convex', 'mm'], ['κ', 'Curvature, 1/ρ', '1/mm'], ['e', 'Offset of the follower line', 'mm'],
+    ['θ', 'Cam angle from the start of the rise', 'degrees'], ['Rb, Rr, Rp', 'Base circle, roller and prime circle radius; Rp = Rb + Rr', 'mm'], ['s, s′, s″', 'Follower displacement and its first and second derivative with respect to cam angle; a radian is a pure number, so working lines give s″ in mm', 'mm, mm/rad, mm/rad²'],
+    ['d', 'Height of the roller’s centre at its lowest position', 'mm'], ['r', 'Distance of the roller’s centre from the cam centre', 'mm'], ['h', 'Lift', 'mm'], ['β', 'Angle of the stroke', 'degrees'], ['φ', 'Pressure angle', 'degrees'], ['ρ', 'Radius of curvature of the pitch curve where it is convex', 'mm'], ['κ', 'Curvature, 1/ρ', '1/mm'], ['e', 'Offset of the follower line', 'mm'],
   ],
   concepts: [
     { id: 'limit', title: 'A limit on the push', gist: 'The more the push leans, the harder it presses the follower sideways.', figure: 'limit-plot',
@@ -118,6 +116,3 @@ export const lesson: LessonData = {
 export const GLOSSARY: readonly (readonly [string, string])[] = [
   ['wait', 'dwell'], ['angle of the push', 'pressure angle'], ['the cam turning back on itself', 'undercutting'], ['radius of the best-fitting circle', 'radius of curvature'],
 ];
-
-/** The drawing of the cam that cannot be cut, for the figure. */
-export const SHARP = shape({ ...START, returnDeg: 30 });
