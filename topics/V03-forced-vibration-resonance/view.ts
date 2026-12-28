@@ -117,8 +117,8 @@ export function sweepSentence(visited: ReadonlySet<number>): string {
   const best = tried.reduce((a, b) => (response(withCase({ forcingRadPerS: b })).mm > response(withCase({ forcingRadPerS: a })).mm ? b : a));
   return `Of the speeds you have tried, ${best} rad/s gives the largest swing: ${sig(response(withCase({ forcingRadPerS: best })).mm)} mm.`;
 }
-/** What the Experiment says in place of an observation until the guess of the activity is made. */
-export const GUESS_FIRST = 'Make your guess to see what you should see.';
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
 export function lagSentence(w: number): string {
   const lag = response(withCase({ forcingRadPerS: w })).lagDeg;
   if (Math.abs(lag - 90) < 1) return 'At the matching speed the mass is a quarter of a cycle behind the force.';

@@ -16,7 +16,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, GUESS_FIRST, GUESS_SPEED, HEAVIER_C, LAG_AXIS_S, LAG_SPEEDS, RATES, RIG, SCALE_MM, FORCE_SCALE_N, SPEED_MAX, START_AXIS_S, SWEPT_PAST, TABLE_SPEEDS, ZERO_SPEED,
+  AXIS_END, MORE_WAITS, GUESS_SPEED, HEAVIER_C, LAG_AXIS_S, LAG_SPEEDS, RATES, RIG, SCALE_MM, FORCE_SCALE_N, SPEED_MAX, START_AXIS_S, SWEPT_PAST, TABLE_SPEEDS, ZERO_SPEED,
   at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestFactor, largestVisited, leftSentence, lineOf,
   noDamperSentence, offSentence, peakSentence, pointColumns, pointRow, rateText, response, settleSentence, sig, solved, startEnd, startSamples, steadyAt, sweepSentence, sweepText,
   tableColumns, tableRows, twiceForceSentence, undampedSentence, visitedCurve, withCase,
@@ -54,7 +54,7 @@ const START: Inputs = { speed: 0, lagW: LAG_SPEEDS[0], noDamper: false };
 export function TryForcing() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
-  const [visited, setVisited] = useState<ReadonlySet<number>>(new Set()), [on, setOn] = useState(false), [seen, setSeen] = useState(false);
+  const [visited, setVisited] = useState<ReadonlySet<number>>(new Set()), [on, setOn] = useState(false), [seen, setSeen] = useState(false), [acted, setActed] = useState(false);
   const [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
   const [parts, setParts] = useState(false), [whole, setWhole] = useState(false);
   const clock = useRef({ from: 0, screen: 0 });
@@ -70,7 +70,7 @@ export function TryForcing() {
   /** When a run has been watched far enough to speak about it: one period, or the settling, or the edge of the scale. */
   const ready = step === 2 ? (2 * Math.PI) / lagW : step === 3 ? (noDamper ? end : solved(RIG).startDiedAwayTimeS!.valueSI!) : 0;
 
-  const moveTo = (t: number) => { setTime(t); if (!seen && t >= ready - 1e-9) setSeen(true); };
+  const moveTo = (t: number) => { setTime(t); if (seen || t < ready - 1e-9) return; setSeen(true); if (step !== 3 || on) setActed(true); };
   usePlayClock(playing, (seconds) => {
     clock.current.screen += seconds;
     const t = Math.min(end, clock.current.from + clock.current.screen / rate);
@@ -89,7 +89,7 @@ export function TryForcing() {
     if (next > 0) setVisited(new Set([...visited, next]));
     else setPlaying(false);
   };
-  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setParts(false); setWhole(false); };
+  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setParts(false); setWhole(false); setActed(false); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(); };
   const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setInputs(last); if (step !== 1) hold(); };
   const blocked = (step === 1 && speed === 0) || (step === 3 && !on) || time >= end;
@@ -114,10 +114,10 @@ export function TryForcing() {
   const described = step === 1 ? sweepText(speed) : now ? instantText(shownCase, now) : 'The block at rest, the force not yet switched on.';
 
   const largest = largestVisited(visited), passed = [...visited].some((w) => w > GUESS_SPEED), swept = [...visited].some((w) => w > SWEPT_PAST);
-  // What a run has shown waits for the guess of its activity.
-  const open = guess !== null;
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || (step === 1 ? swept : acted);
   const seenSays = step === 1 ? (passed ? sweepSentence(visited) : '') : step === 2 ? (seen ? lagSentence(lagW) : '') : on && seen ? (noDamper ? noDamperSentence() : settleSentence()) : '';
-  const says = step === 1 && speed === 0 ? ZERO_SPEED : seenSays && !open ? GUESS_FIRST : seenSays;
+  const says = step === 1 && speed === 0 ? ZERO_SPEED : seenSays;
   const atEnd = time >= end;
 
   const upTo = <T extends { timeS: number }>(all: readonly T[], here: T): T[] => (time > 0 ? [...all.filter((q) => q.timeS < time), here] : []);
@@ -188,7 +188,7 @@ export function TryForcing() {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {!open ? <p data-testid="v03-more-waits">{GUESS_FIRST}</p> : null}
+      {!open ? <p data-testid="v03-more-waits">{MORE_WAITS}</p> : null}
       {step === 1 && open ? <>
         <p data-testid="v03-peak">{peakSentence()}</p>
         <p data-testid="v03-heavier">{heavierSentence()}</p>

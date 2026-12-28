@@ -128,23 +128,29 @@ describe('watching the lag and starting from rest', () => {
     expect(says()).toBe('With no damper the swing never settles: it grows by 200 mm every second.');
     expect(screen.getByTestId('v03-off').textContent).toBe('The swing has gone off the scale and is still growing: 125 mm at 0.623 s.');
   });
-  it('puts the guess above the stage and keeps what answers it until the guess is made', () => {
-    open();
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
     const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped'].filter((id) => screen.queryByTestId(id));
-    const activities = [['1. Sweep the forcing speed', 'My guess: where will the swing be largest?', 'Below 20 rad/s', ['v03-peak', 'v03-heavier', 'v03-twice']],
-      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times']],
-      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped']]] as const;
-    for (const [name, legend, option, shown] of activities) {
+    const activities = [
+      ['1. Sweep the forcing speed', 'My guess: where will the swing be largest?', 'Below 20 rad/s', ['v03-peak', 'v03-heavier', 'v03-twice'], () => { speed(10); speed(30); speed(20); }],
+      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
+      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
+    ] as const;
+    for (const [name, legend, option, shown, act] of activities) {
+      const first = open();
       step(name);
       expect(screen.getByRole('group', { name: legend }).compareDocumentPosition(screen.getByTestId('v03-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       pick(legend, option);
       expect(answers()).toEqual(shown);
+      first.unmount();
+      const second = open();
+      step(name);
+      expect(answers()).toEqual([]);
+      act();
+      expect(answers()).toEqual(shown);
+      expect(says()).not.toBe('');
+      second.unmount();
     }
-    step('1. Sweep the forcing speed');
-    speed(10); speed(30); speed(20);
-    expect(says()).toBe('Make your guess to see what you should see.');
-    expect(screen.getByTestId('v03-curve').textContent).not.toContain('largest so far');
   });
   it('keeps a guess without marking it', () => {
     open();
