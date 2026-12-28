@@ -3,7 +3,7 @@
 // a part of a cam that cannot be followed is dotted in the warning colour. `u` is millimetres per screen pixel.
 import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { camOf, circles, curves, faceReach, followerAt, ground, mm, pushDirection, stations } from './view';
+import { camOf, circles, curves, faceReach, followerAt, ground, insideTurnBack, mm, pushDirection, stations } from './view';
 import type { Point, Settings } from './view';
 
 export interface Box { readonly x0: number; readonly y0: number; readonly w: number; readonly h: number }
@@ -48,7 +48,9 @@ export interface CamStageProps {
 export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamStageProps) {
   const turn = held || extra ? 0 : thetaDeg, c = circles(s), { pitch, cam } = curves(s, 2), size = 12 * u;
   const spin = (p: Point) => ground(p, turn), live = followerAt(s, held ? 0 : thetaDeg);
-  const push = pressure ? pushDirection(s, thetaDeg) : null, [cx, cy] = [live.contact[0], -live.contact[1]];
+  // Where the cam turns back on itself there is nothing the follower can rest on, so none is drawn there.
+  const blocked = show.cam && insideTurnBack(s, thetaDeg);
+  const push = pressure && !blocked ? pushDirection(s, thetaDeg) : null, [cx, cy] = [live.contact[0], -live.contact[1]];
   return <g data-stage="true">
     <circle r={c.base} fill="none" stroke="var(--ground)" strokeWidth={0.8 * u} data-curve="base" />
     <circle r={c.prime} fill="none" stroke="var(--ground)" strokeWidth={0.8 * u} strokeDasharray={`${5 * u} ${4 * u}`} data-curve="prime" />
@@ -57,7 +59,8 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
     {show.cam ? <g data-curve="cam">{cam.map((piece, i) => <path key={i} d={path(piece.points.map(spin))} fill="none" stroke={piece.cannotBeFollowed ? 'var(--error)' : 'var(--moving)'}
       strokeWidth={(piece.cannotBeFollowed ? 2 : 2.8) * u} strokeDasharray={piece.cannotBeFollowed ? `${2 * u} ${3 * u}` : undefined} data-back={piece.cannotBeFollowed || undefined} />)}</g> : null}
     {show.cam ? cam.filter((piece) => piece.cannotBeFollowed).map((piece, i) => { const p = spin(piece.points[Math.floor(piece.points.length / 2)]!); // the stretch can be too short to see
-      return <circle key={i} cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />; }) : null}
+      return <g key={i}><circle cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />
+        {i === 0 ? <text x={0.55 * p[0]} y={-0.55 * p[1]} fontSize={size} textAnchor="middle" fill="var(--error)" data-label="turnback">cannot be followed</text> : null}</g>; }) : null}
     <line x1={0} y1={0} x2={0} y2={-(c.prime + s.liftMm + 4)} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${2 * u} ${3 * u}`} />
     <circle r={2.2 * u} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.4 * u} />
     <g stroke="none">
@@ -65,11 +68,11 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
         {held.stations.filter((st) => held.visited.has(st.thetaDeg) && st.thetaDeg !== held.now).map((st) => <g key={st.thetaDeg}>
           <FollowerShape s={s} at={st.trace} along={st.along} touch={st.trace} faint rod={CARRIED_ROD} /></g>)}
         {held.stations.filter((st) => held.visited.has(st.thetaDeg)).map((st) => <circle key={st.thetaDeg} cx={st.trace[0]} cy={-st.trace[1]} r={3 * u} fill="var(--marker)" data-station={st.thetaDeg} />)}
-        {held.stations.filter((st) => st.thetaDeg === held.now).map((st) => <g key="now">
+        {held.stations.filter((st) => st.thetaDeg === held.now && !blocked).map((st) => <g key="now">
           <line x1={st.touches[0]} y1={-st.touches[1]} x2={st.trace[0]} y2={-st.trace[1]} stroke="var(--muted)" strokeWidth={u} />
           <FollowerShape s={s} at={st.trace} along={st.along} touch={st.trace} rod={CARRIED_ROD} /></g>)}
       </> : null}
-      {!held && show.follower ? <FollowerShape s={s} at={live.trace} along={[0, 1]} touch={live.contact} /> : null}
+      {!held && show.follower && !blocked ? <FollowerShape s={s} at={live.trace} along={[0, 1]} touch={live.contact} /> : null}
       {push && s.tip !== 'flat-face' ? <g data-pressure="true">
         <line x1={cx} y1={cy} x2={cx + push[0] * 30} y2={cy - push[1] * 30} stroke="var(--marker)" strokeWidth={2 * u} />
         <line x1={cx} y1={cy} x2={cx} y2={cy - 30} stroke="var(--muted)" strokeWidth={1.4 * u} strokeDasharray={`${4 * u} ${3 * u}`} />
@@ -94,9 +97,9 @@ export function CamDrawing({ testId, box, label, children, onPointer }: { testId
   </svg>;
 }
 /** The names of the curves and how each is drawn. */
-export function Key({ offset }: { offset: boolean }) {
-  const items: readonly (readonly [string, number, string | undefined])[] = [['Base circle', 1, undefined], ['Prime circle', 1, '5 4'], ...(offset ? [['Offset circle', 1.4, '8 3 2 3'] as const] : []), ['Pitch curve', 2, '1.5 3'], ['Cam', 3, undefined]];
-  return <ul className="c03-key" aria-label="The curves">{items.map(([name, w, dash]) => <li key={name}><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" strokeWidth={w} strokeDasharray={dash} strokeLinecap="round" /></svg>{name}</li>)}</ul>;
+export function Key({ offset, turnsBack }: { offset: boolean; turnsBack?: boolean }) {
+  const items: readonly (readonly [string, number, string | undefined])[] = [['Base circle', 1, undefined], ['Prime circle', 1, '5 4'], ...(offset ? [['Offset circle', 1.4, '8 3 2 3'] as const] : []), ['Pitch curve', 2, '1.5 3'], ['Cam', 3, undefined], ...(turnsBack ? [['Cannot be followed', 2, '2 3'] as const] : [])];
+  return <ul className="c03-key" aria-label="The curves">{items.map(([name, w, dash]) => <li key={name} className={name === 'Pitch curve' || name === 'Cam' ? 'moving' : name === 'Cannot be followed' ? 'back' : undefined}><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" strokeWidth={w} strokeDasharray={dash} strokeLinecap="round" /></svg>{name}</li>)}</ul>;
 }
 
 /** A frame for the drawings of a construction: the circles, the station lines and their numbers. */

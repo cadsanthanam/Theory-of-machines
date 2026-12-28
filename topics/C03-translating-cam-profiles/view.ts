@@ -3,8 +3,8 @@
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { prepare, solve, toCam, toGround, validate } from './model';
-import type { Cam, CamData, CamInput, Follower, Vec } from './model';
+import { prepare, query, solve, toCam, toGround, validate } from './model';
+import type { Cam, CamData, CamInput, CamPosition, Follower, Vec } from './model';
 
 /** The cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
 export interface Settings {
@@ -88,16 +88,22 @@ export function pitchSentence(s: Settings): string {
   const cam = camOf(s);
   return `The twelve dots are the pitch curve: ${plain(mm(cam.at(0).pitchRadius))} mm from the centre on the low dwell and ${plain(mm(cam.at(s.riseDeg * DEG).pitchRadius))} mm on the high one.`;
 }
-/** What Show the cam says for the tip chosen. A flat face that cannot follow gives the model's own sentence. */
+/** Whether the cam has a part that turns back on itself, and whether this cam angle is on it: the model's verdict and query. */
+export const turnsBack = (s: Settings): boolean => solutionOf(s).data.profileVerdict.turnBackIntervals.length > 0;
+export function insideTurnBack(s: Settings, thetaDeg: number): boolean {
+  const r = query(inputOf(s), wrapDeg(thetaDeg) * DEG);
+  return r.status === 'valid' && (r.data as CamPosition).insideTurnBack;
+}
+/** What Show the cam says for the tip chosen. A cam that comes to a point or turns back gives the model's own sentence. */
 export function profileSentence(s: Settings): string {
+  const { data, message } = solutionOf(s);
+  // The model's sentence, with its cam angles to the nearest degree.
+  if (message) return message.replace(/\d+\.\d°/g, (a) => `${Math.round(parseFloat(a))}°`);
   if (s.tip === 'knife-edge') return 'For a knife edge the cam is the pitch curve itself.';
   if (s.tip === 'roller') {
     const p = pointAt(s, 30);
     return `The cam touches every roller circle from inside, along the line at right angles to the pitch curve. At 30° it is ${fig(mm(p.pitchRadius - p.profileRadius), 2)} mm inside the roller’s centre measured from the cam centre, not ${s.rollerMm} mm.`;
   }
-  const { data, message } = solutionOf(s);
-  // The model's sentence, with its cam angles to the nearest degree.
-  if (message) return message.replace(/\d+\.\d°/g, (a) => `${Math.round(parseFloat(a))}°`);
   const face = data.flatFace!;
   return `The cam touches the face up to ${fig(mm(face.furthestRight.offset), 2)} mm to one side and ${fig(mm(Math.abs(face.furthestLeft.offset)), 2)} mm to the other, so the face must be ${fig(mm(face.faceWidth), 2)} mm wide.`;
 }
@@ -107,15 +113,23 @@ export function peaksOf(s: Settings): { readonly rise: number; readonly fall: nu
 }
 /** The largest angles for the follower line chosen, compared with a line through the centre. */
 export function angleSentence(s: Settings): string {
+  // A flat face set at right angles to its line has no pressure angle to report.
+  if (s.tip === 'flat-face') return '';
   const now = peaksOf(s), d = (x: number) => fig(x, 1) + '°';
   if (s.offsetMm === 0) return `The angle reaches ${d(now.rise)} on the rise and ${d(now.fall)} on the ${s.returnDeg < s.riseDeg ? 'quicker ' : ''}return.`;
   const line = peaksOf({ ...s, offsetMm: 0 }), moves = (a: number, b: number) => (a < b ? 'drops' : 'grows'), rise = moves(now.rise, line.rise), fall = moves(now.fall, line.fall);
   return `The rise ${rise} to ${d(now.rise)} and the return ${fall} to ${d(now.fall)}.` + (rise === fall ? '' : ' Moving the line helps one stroke and hurts the other.');
 }
 export function dwellSentence(s: Settings): string {
-  if (s.offsetMm === 0) return '';
+  if (s.offsetMm === 0 || s.tip === 'flat-face') return '';
   const dwell = solutionOf(s).data.dwellPressureAngles!;
   return `Even at rest the push is off the follower’s line: ${fig(Math.abs(dwell.low) / DEG, 1)}° in the low wait and ${fig(Math.abs(dwell.high) / DEG, 1)}° in the high wait.`;
+}
+/** The pressure angle plot, in words. */
+export function pressureText(s: Settings): string {
+  if (s.tip === 'flat-face') return 'The pressure angle against the cam angle: zero all the way round, as for any flat face set at right angles to its line.';
+  const p = peaksOf(s);
+  return `The pressure angle against the cam angle. Its largest size is ${fig(p.rise, 1)}° on the rise, at a cam angle of ${fig(p.riseAt, 0)}°, and ${fig(p.fall, 1)}° on the return, at ${fig(p.fallAt, 0)}°.`;
 }
 /** The sentence where a knife edge’s pressure angle jumps; empty elsewhere. */
 export function jumpSentence(s: Settings, thetaDeg: number): string {
@@ -281,6 +295,6 @@ export const fromPolar = (distanceMm: number, directionDeg: number): Point => [d
 export function drawingText(s: Settings, thetaDeg: number): string {
   const p = pointAt(s, thetaDeg);
   const tip = TIP_CHOICES.find((c) => c.tip === s.tip)!.label.toLowerCase();
-  return `A cam with a ${tip} follower, the cam turned ${plain(thetaDeg, 1)}°. Base circle ${s.baseMm} mm, follower line ${s.offsetMm ? lineText(s.offsetMm) : 'through the centre'}. The follower has risen ${fig(mm(p.s), 2)} mm of ${s.liftMm} mm.`;
+  return `A cam with a ${tip} follower, the cam turned ${plain(thetaDeg, 1)}°. Base circle ${s.baseMm} mm, follower line ${s.offsetMm ? lineText(s.offsetMm) : 'through the centre'}. The follower has risen ${fig(mm(p.s), 2)} mm of ${s.liftMm} mm.${turnsBack(s) ? ' The dotted part of the cam cannot be followed.' : ''}`;
 }
 
