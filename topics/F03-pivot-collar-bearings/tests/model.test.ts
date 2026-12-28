@@ -332,6 +332,22 @@ describe('properties (SSOT 5.2)', () => {
       for (const r of exportRadii(p).filter((x) => x > 0)) near(value(sampled(run, r).pressurePa.uniformWear) * r, d.pressureTimesRadiusNPerM.uniformWear, 0, 1e-9, `p r at ${r}`);
     }
   });
+  it('the load carried inside a radius: the value of the reference, the two edges, and the sum of the load per unit radius', () => {
+    const f18 = fixtures.find((f) => f.id === 'F03-F18')!, wanted = f18.properties!.find((n) => n.property === 'load inside 10 mm radius, N')!;
+    const at10 = sampled(runOf(inputOf(f18)), 0.01).loadInsideN;
+    near(at10.uniformWear, wanted.value!, wanted.atol!, wanted.rtol!, wanted.property);
+    const share = (file as unknown as { lesson: { key: string; value: number }[] }).lesson.find((e) => e.key === 'p102.slipAreaShare')!;
+    same(at10.uniformPressure, share.value, 'uniform pressure inside 10 mm');
+    for (const p of grid) {
+      const run = runOf(p);
+      for (const a of ['uniformPressure', 'uniformWear'] as const) {
+        same(sampled(run, p.innerRadiusM).loadInsideN[a], 0, `${a} at the inner edge`);
+        same(sampled(run, p.outerRadiusM).loadInsideN[a], p.loadN, `${a} at the outer edge`);
+        const middle = (p.innerRadiusM + p.outerRadiusM) / 2;
+        near(sampled(run, middle).loadInsideN[a], integral((r) => sampled(run, r).loadPerRadiusNPerM[a], p.innerRadiusM, middle), 0, 1e-9, `${a} inside the middle`);
+      }
+    }
+  });
   it('the centre pressure of a solid face under uniform wear is never a number', () => {
     const centre = { valueSI: null, unitSI: 'Pa', status: 'singular', code: 'f03.centre-pressure-unbounded' };
     for (const p of grid.filter((x) => x.innerRadiusM === 0)) {

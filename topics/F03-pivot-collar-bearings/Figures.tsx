@@ -8,12 +8,16 @@ import { CASES, inputFor, items, solved } from './content';
 import { Arrow, CONE_VIEW, Cone, ConeSection, Key, Label, PressureStrip, RING_VIEW, Ring, THIN_ROW, coneHeight, radiusRows } from './Rig';
 import type { Point, RingProps } from './Rig';
 import {
-  ASSUMPTIONS, ASSUMPTION_NAMES, DEG, LAB_LINKS, NARROW_INNER_M, coneScene, figureTexts, force, frictionArrow, ringScene, thinRing, torque,
+  ASSUMPTIONS, ASSUMPTION_NAMES, DEG, LAB_LINKS, NARROW_INNER_M, STRIP_TABLE_CAPTION, coneScene, figureTexts, force, frictionArrow, ringScene, thinRing, torque,
 } from './view';
 import type { Case } from './view';
 import type { F03Input } from './model';
 
 const TEXT = figureTexts();
+/** The tables of the pressure graphs have a name each, as one page shows several. */
+const STRIP_CAPTIONS = { collar: `${STRIP_TABLE_CAPTION}: the lesson’s collar`, solid: `${STRIP_TABLE_CAPTION}: a face with no hole` } as const;
+/** The drawing of the third worked example, inside a group that already carries its text alternative. */
+const P003_DRAWING = 'The section of the pivot, with the load and the direction of the normal force.';
 
 /** A drawing on a stage of its own, so that its labels keep their size. */
 function Stage({ box: [x, y, w, h], label, children }: { box: readonly [number, number, number, number]; label: string; children: (u: number) => ReactNode }) {
@@ -93,7 +97,7 @@ function FrictionArrows() {
 // The pressure graphs.
 
 const pressureStrip = <Fig caption={`${TEXT.pressureStrip!.title}, for the lesson’s collar.`} className="f03-figplot">
-  <PressureStrip c={{}} shown={ASSUMPTIONS} top={3} summary={TEXT.pressureStrip!.alt} />
+  <PressureStrip c={{}} shown={ASSUMPTIONS} top={3} summary={TEXT.pressureStrip!.alt} caption={STRIP_CAPTIONS.collar} />
 </Fig>;
 
 function ThinRingFigure() {
@@ -103,6 +107,7 @@ function ThinRingFigure() {
       <RingPicture thinM={0.04} labels={false} friction={false} label="The face seen along the shaft, with one thin ring marked." />
       <Key rows={[{ ...THIN_ROW, text: mark }]} />
       <div className="gear-scroll"><table className="gear-table">
+        <caption>{t.labels![4]}</caption>
         <thead><tr><th scope="col">{per}</th>{ASSUMPTIONS.map((a) => <th key={a} scope="col">{ASSUMPTION_NAMES[a].toLowerCase()}</th>)}</tr></thead>
         <tbody>
           <tr><th scope="row">load</th>{ASSUMPTIONS.map((a) => <td key={a}>{force(r[a].loadPerMm_N)} N</td>)}</tr>
@@ -116,7 +121,7 @@ function ThinRingFigure() {
 function FrictionRadii() {
   const t = TEXT.frictionRadii!;
   return <Fig caption={`${t.title} of the lesson’s collar. They lie close together.`}>
-    <div role="group" aria-label={t.alt}>
+    <div>
       <RingPicture labels={false} friction={false} radii={ASSUMPTIONS} label={t.alt} />
       <Key rows={radiusRows(ringScene(), ASSUMPTIONS)} />
     </div>
@@ -147,7 +152,7 @@ function Collars() {
 
 const solidFace = <>
   <Fig caption={`${TEXT.solidFace!.title}: its pressure.`} className="f03-figplot">
-    <PressureStrip c={{ innerRadiusM: 0 }} shown={ASSUMPTIONS} top={3} summary={TEXT.solidFace!.alt} />
+    <PressureStrip c={{ innerRadiusM: 0 }} shown={ASSUMPTIONS} top={3} summary={TEXT.solidFace!.alt} caption={STRIP_CAPTIONS.solid} />
   </Fig>
   <Fig caption={`${TEXT.cone!.title}: the lesson’s collar tilted into a cone.`}><ConeSection innerM={0.03} deg={60} /></Fig>
 </>;
@@ -157,7 +162,7 @@ const threeRings = (() => {
   return <Fig caption={`${t.title}, on one pressure scale.`} className="f03-figplot">
     <div className="f03-three" role="group" aria-label={t.alt}>{rings.map((c, i) => <div key={t.labels![i]}>
       <p><strong>{t.labels![i]}</strong></p>
-      <PressureStrip c={c} shown={ASSUMPTIONS} top={8} />
+      <PressureStrip c={c} shown={ASSUMPTIONS} top={8} caption={`${STRIP_TABLE_CAPTION}: ${t.labels![i]}`} />
     </div>)}</div>
   </Fig>;
 })();
@@ -198,7 +203,7 @@ function Third() {
   const [, , angleText, , normalText] = TEXT.p003!.labels as [string, string, string, string, string];
   const c = inputFor(CASES.P003), s = coneScene(CASES.P003.halfAngleDeg * DEG, c);
   return <CaseFig id="p003" problemId="F03-P003" caption="The arrows of the forces are not to scale.">
-    <Stage box={[CONE_VIEW.x, 0, CONE_VIEW.width, coneHeight(s)]} label={TEXT.p003!.alt}>{(u) => <Cone s={s} u={u} halfAngleRad={CASES.P003.halfAngleDeg * DEG} inner={c.innerRadiusM} outer={c.outerRadiusM} unknown />}</Stage>
+    <Stage box={[CONE_VIEW.x, 0, CONE_VIEW.width, coneHeight(s)]} label={P003_DRAWING}>{(u) => <Cone s={s} u={u} halfAngleRad={CASES.P003.halfAngleDeg * DEG} inner={c.innerRadiusM} outer={c.outerRadiusM} unknown />}</Stage>
     <Key rows={[{ colour: 'var(--coupler)', dash: [8, 5], text: `${angleText}; N, dashed: ${normalText}` }]} />
   </CaseFig>;
 }

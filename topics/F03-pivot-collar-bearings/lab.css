@@ -14,7 +14,7 @@
 .f03-metrics{margin:8px 0;font-weight:600}
 .f03-choice{margin:8px 0 4px}
 .f03-found{margin:4px 0 8px;font-size:15px;line-height:22px;font-weight:600}.f03-found:empty{margin:0}
-.f03-guess{margin:12px 0 0}
+.f03-guess{margin:0 0 12px}
 .f03-check{width:fit-content;max-width:100%}
 .f03-equations{margin:0;padding-left:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .f03-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px}
