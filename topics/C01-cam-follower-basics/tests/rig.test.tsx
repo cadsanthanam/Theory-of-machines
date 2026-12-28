@@ -72,7 +72,7 @@ describe('the three activities', () => {
     exact(179);
     fireEvent.keyDown(slider, { key: 'ArrowRight' });
     expect(theta()).toBe(180);
-    expect(screen.getByTestId('c01-event').textContent).toBe('The follower is at its highest.');
+    expect(screen.getByTestId('c01-event').textContent).toBe('The follower is at its highest point, 20.00 mm above its lowest.');
   });
   it('compares the followers at a quarter turn', () => {
     open();
