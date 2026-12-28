@@ -78,8 +78,9 @@ export const solved: readonly GearProblem[] = [
       `ω = ${fixed(w1w[0], 1)} rad/s (${sig3(w1.modes[0].naturalFrequencyHz)} Hz) and ${fixed(w1w[1], 1)} rad/s (${sig3(w1.modes[1].naturalFrequencyHz)} Hz). Each mass alone would swing at ${sig3(w1alone[0])} rad/s; neither pair frequency is that.`,
       `Shapes X₂/X₁ = (3600 − 3ω²)/1200: ${plus(shape(w1, 0), fixed(shape(w1, 0), 2))} (in step) and ${fixed(shape(w1, 1), 2)} (opposite).`,
       `Node of the second mode: 1/(1 − (${fixed(shape(w1, 1), 0)})) = ${fixed(w1.modes[1].nodeFraction!, 3)}, the middle of the second spring.`,
+      'The two frequencies belong to the pair, not to either mass on its own.',
     ),
-    slip: '', explanation: 'The two frequencies belong to the pair, not to either mass on its own.',
+    slip: '', explanation: '',
   },
   {
     id: 'V05-P002', kind: 'worked', figure: 'case-W1',
@@ -91,8 +92,9 @@ export const solved: readonly GearProblem[] = [
       'So x₁ = 2 cos 20t + 4 cos 40t and x₂ = 4 cos 20t − 4 cos 40t, in mm.',
       `At 0.05 s (cos 1 = ${fixed(w2a.modeParts![0][0] / w2shares[0], 4)}, cos 2 = ${fixed(w2a.modeParts![1][0] / w2shares[1], 4)}): x₁ = ${sig3(mm(w2a.x1))} mm and x₂ = ${plus(w2a.x2, sig3(mm(w2a.x2)))} mm.`,
       `At 0.10 s: x₁ = ${sig3(mm(w2b.x1))} mm and x₂ = ${plus(w2b.x2, sig3(mm(w2b.x2)))} mm.`,
+      'Mass 2 was held at rest, yet a moment later it is the one moving most. Because the two shares are unequal, the swing never passes across completely.',
     ),
-    slip: '', explanation: 'Mass 2 was held at rest, yet a moment later it is the one moving most. Because the two shares are unequal, the swing never passes across completely.',
+    slip: '', explanation: '',
   },
   {
     id: 'V05-P003', kind: 'worked', figure: 'case-W3',
@@ -104,8 +106,9 @@ export const solved: readonly GearProblem[] = [
       `The other: ω² = kt (J₁ + J₂)/(J₁ J₂) = ${whole(w3shaft.torsionalStiffnessNmPerRad)} × 8/12 = ${whole(w3.naturalFrequencySquared)}, so ω = ${sig3(w3.naturalFrequencyRadPerS)} rad/s (${sig3(w3.naturalFrequencyHz)} Hz).`,
       `θ₂/θ₁ = −J₁/J₂ = ${fixed((w3.shapeRatio as { value: number }).value, 3)}. The rotors twist opposite ways, the light one three times as far.`,
       `The node is J₂/(J₁ + J₂) = ${fixed(w3.nodeFraction!, 3)} of the length from rotor 1: ${fixed(w3.nodePositionM!, 3)} m from rotor 1.`,
+      'The still point is near the heavy rotor, which hardly moves.',
     ),
-    slip: '', explanation: 'The still point is near the heavy rotor, which hardly moves.',
+    slip: '', explanation: '',
   },
   {
     id: 'V05-P004', kind: 'worked', figure: 'case-W4',
@@ -118,8 +121,9 @@ export const solved: readonly GearProblem[] = [
       `The absorber is tuned to the machine’s own frequency, so β² = 1 + μ/2 ∓ √(μ + μ²/4) = ${fixed(w4.tunedClosedFormRatios![0] ** 2, 3)} or ${fixed(w4.tunedClosedFormRatios![1] ** 2, 3)}.`,
       `The new natural frequencies are ${fixed(w4.newNaturalFrequenciesRadPerS[0], 1)} and ${fixed(w4.newNaturalFrequenciesRadPerS[1], 1)} rad/s (${sig3(w4.newNaturalFrequenciesRevPerMin[0])} and ${sig3(w4.newNaturalFrequenciesRevPerMin[1])} rev/min).`,
       `Nothing is soaked up: the ${sig3(w4.absorberMassKg)} kg mass swings 4 mm opposite to the force, and its spring pushes on the machine with 180 N against the shaking force.`,
+      `While the machine speeds up it must pass the new resonance at ${sig3(w4.newNaturalFrequenciesRevPerMin[0])} rev/min.`,
     ),
-    slip: '', explanation: `While the machine speeds up it must pass the new resonance at ${sig3(w4.newNaturalFrequenciesRevPerMin[0])} rev/min.`,
+    slip: '', explanation: '',
   },
   {
     id: 'V05-P005', kind: 'practice', figure: 'case-P1',

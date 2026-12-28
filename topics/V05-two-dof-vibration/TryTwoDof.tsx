@@ -18,7 +18,7 @@ import { PRESET } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import type { RigProps } from './Rig';
 import {
-  AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
+  AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, GUESS_FIRST, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
   RESPONSE_COLUMNS, TRACE_COLUMNS, TUNED_SPRING, VALUE_TIMES_S, WEAK_AXIS_S, WEAK_SPRING, absorberExplored, curvePoint, endSentence, equationText, fixed, freeOf, handOverSentence, mm, moreAbsorber, motionAt,
   placeText, productForm, pulled, released, responsePoints, responseRows, settingRow, sharesSentence, sig3, singleMassSentences, speeds, pairOf, springSentence, startSentence,
   steadyAt, stillSentence, trace, traceRows, traceUpTo, valueRows, visitedCurve,
@@ -152,9 +152,12 @@ export function TryTwoDof() {
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const explored = step === 1 ? done.length === 2 : step === 2 ? out : absorberExplored(visited);
-  const says = step === 1 ? (done.includes(start) && furthest >= axis - 1e-9 ? startSentence(start) : '')
-    : step === 2 ? (freed && pull !== null && released(furthest, weak) ? handOverSentence(pull, weak) : nudge ? BEFORE_PULL : '')
+  // What a run has shown waits for the guess of its activity. The nudge to pull first does not wait.
+  const open = guess !== null;
+  const seenSays = step === 1 ? (done.includes(start) && furthest >= axis - 1e-9 ? startSentence(start) : '')
+    : step === 2 ? (freed && pull !== null && released(furthest, weak) ? handOverSentence(pull, weak) : '')
       : moved ? springSentence(spring) : '';
+  const says = seenSays ? (open ? seenSays : GUESS_FIRST) : step === 2 && nudge && !(freed && pull !== null) ? BEFORE_PULL : '';
 
   // ── The rig ───────────────────────────────────────────────────────────────────────────────────────────────────────
   const steady = step === 3 ? steadyAt(spring, t) : null;
@@ -165,7 +168,7 @@ export function TryTwoDof() {
       : `Mass 1 ${placeText(x1)}, mass 2 ${placeText(x2)}, ${fixed(now!.timeS, 2)} s after release.`;
   const rigProps: Omit<RigProps, 'u'> = steady
     ? { x1Mm: x1, x2Mm: x2, masses: [`${sig3(MACHINE.mass1Kg)} kg`, `${sig3(MACHINE.mass2Kg)} kg`], walls: 1, small: true, force: steady.force }
-    : { x1Mm: x1, x2Mm: x2, masses: [`${sig3(PRESET.mass1Kg)} kg`, `${sig3(PRESET.mass2Kg)} kg`], springs: { left: `${PRESET.springLeftNPerM} N/m` }, ...(more && step === 1 && start === 'opposite' ? { node: NODE_FRACTION } : {}) };
+    : { x1Mm: x1, x2Mm: x2, masses: [`${sig3(PRESET.mass1Kg)} kg`, `${sig3(PRESET.mass2Kg)} kg`], springs: { left: `${PRESET.springLeftNPerM} N/m` }, ...(more && open && step === 1 && start === 'opposite' ? { node: NODE_FRACTION } : {}) };
   const rig = <div className="v05-rigside">
     <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={described} data-testid="v05-rig" data-x1={x1.toFixed(3)} data-x2={x2.toFixed(3)}>
       <Rig {...rigProps} u={stage.u} />
@@ -199,14 +202,15 @@ export function TryTwoDof() {
     : <div>
       <LinePlot testId="v05-curve" height={300} x={{ name: 'Absorber spring', unit: 'N/m', min: SPRINGS[0]!, max: SPRINGS.at(-1)!, step: 200 }} y={{ name: 'Machine swing', unit: 'mm', min: 0, max: CURVE_SCALE_MM, step: 5 }}
         series={[{ name: 'Your points', points: visitedCurve(visited), dots: visitedCurve(visited).filter((q): q is PlotPoint => q !== null) }]}
-        lines={visited.includes(TUNED_SPRING) ? [{ axis: 'x', at: TUNED_SPRING, label: 'still' }] : []} cursor={{ x: spring, ys: [curvePoint(spring).swingMm] }}
-        summary={`The size of the machine’s swing for each absorber spring you have tried. ${springSentence(spring)}`} />
-      {visited.includes(TUNED_SPRING) ? <p className="v05-sides" data-testid="v05-sides"><span>← in step with the force</span><span>opposite to the force →</span></p> : null}
+        lines={open && visited.includes(TUNED_SPRING) ? [{ axis: 'x', at: TUNED_SPRING, label: 'still' }] : []} cursor={{ x: spring, ys: [curvePoint(spring).swingMm] }}
+        summary={`The size of the machine’s swing for each absorber spring you have tried.${open ? ' ' + springSentence(spring) : ''}`} />
+      {open && visited.includes(TUNED_SPRING) ? <p className="v05-sides" data-testid="v05-sides"><span>← in step with the force</span><span>opposite to the force →</span></p> : null}
     </div>;
 
   return <section className="try-velocity" data-testid="v05-experiment" aria-label="Two masses joined by springs" data-step={step} data-time={t.toFixed(4)} data-explored={explored} onKeyDown={space}>
     <nav className="v05-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v05-instruction">{INSTRUCTION[step]}</p>
+    <div className="gear-controls"><Choice name="v05-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className={free ? 'v05-stage' : 'v05-stage v05-curvefirst'}>{free ? <>{rig}<div>{plot}</div></> : <>{plot}{rig}</>}</div>
     <p className="vel-observation" role="status" data-testid="v05-says">{says}</p>
@@ -225,19 +229,19 @@ export function TryTwoDof() {
     <div className="gear-controls">
       {step === 1 ? <Choice name="v05-way" legend="Start" options={STARTS} value={start} onPick={pickStart} /> : null}
       {step === 2 ? <label className={weak ? 'gear-option picked v05-check' : 'gear-option v05-check'}><input type="checkbox" checked={weak} onChange={(e) => pickWeak(e.target.checked)} data-testid="v05-weak" /><span className="gear-dot" aria-hidden="true" />{WEAK_SPRING_LABEL}</label> : null}
-      <Choice name="v05-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {more && step === 1 ? <>
+      {more && !open ? <p data-testid="v05-more-waits">{GUESS_FIRST}</p> : null}
+      {more && open && step === 1 ? <>
         <p data-testid="v05-equation">The frequency equation: {equationText()}</p>
         <p>The shape X₂/X₁ is +1 when the masses move together and −1 when they move opposite ways.</p>
         <p data-testid="v05-node">In the opposite way the middle of the middle spring stays still: it is the node, marked on the drawing when Opposite is chosen.</p>
         {singleMassSentences().map((s) => <p key={s} data-testid="v05-single">{s}</p>)}
       </> : null}
-      {more && step === 2 && pull !== null ? <TwoWays pullMm={pull} weak={weak} axis={axis} samples={samples} /> : null}
+      {more && open && step === 2 && pull !== null ? <TwoWays pullMm={pull} weak={weak} axis={axis} samples={samples} /> : null}
       {more && step === 2 && pull === null ? <p>{BEFORE_PULL}</p> : null}
-      {more && step === 3 ? <AbsorberMore spring={spring} visited={visited} /> : null}
+      {more && open && step === 3 ? <AbsorberMore spring={spring} visited={visited} /> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v05-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: t, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
       <NumberControl label={free ? 'Time after release' : 'Time within the steady swing'} unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(axis.toFixed(3))} step={0.001} testId="v05-time" />
