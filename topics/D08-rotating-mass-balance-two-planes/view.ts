@@ -90,16 +90,16 @@ export function balancedInL(): Params {
   if (!l) throw new Error('D08 view: no one-plane balance mass');
   return { ...PRESET, trial: { l } };
 }
-/** The two balance masses of the right size, as the model finds them for the shaft of the topic. */
-export function balanceMassesKg(): { readonly l: number; readonly m: number } {
-  const run = solved(PRESET);
+/** The two balance masses of the right size, as the model finds them: for the shaft of the topic, or for the case a solved problem opens. */
+export function balanceMassesKg(base: Params = PRESET): { readonly l: number; readonly m: number } {
+  const run = solved(base);
   return { l: numberOf(run.correctionMassL), m: numberOf(run.correctionMassM) };
 }
 const trialAt = (massKg: number, angleDeg: number): TrialMass => ({ massKg, angleRad: radians(wrapDeg(angleDeg)) });
 /** The third activity: both balance masses of the right size, each at a whole number of degrees. */
-export function withBalancesAt(lDeg: number, mDeg: number): Params {
-  const size = balanceMassesKg();
-  return { ...PRESET, trial: { l: trialAt(size.l, lDeg), m: trialAt(size.m, mDeg) } };
+export function withBalancesAt(lDeg: number, mDeg: number, base: Params = PRESET): Params {
+  const size = balanceMassesKg(base);
+  return { ...base, trial: { l: trialAt(size.l, lDeg), m: trialAt(size.m, mDeg) } };
 }
 /** Both balance masses at their exact angles. */
 export function withExactBalance(): Params {
@@ -246,6 +246,12 @@ export function textAlternative(params: Params, phiRad: number): string {
   return `Shaft turned ${turned}°. Bearing A is pushed ${push(a, aAngle)}, bearing B ${push(b, bAngle)}.`;
 }
 
+/** The text alternative of the shaft on the knife edges: nothing turns it, and the bearings are not yet in use. */
+export function knifeAlternative(params: Params): string {
+  const masses = params.masses.map((m) => `${massText(m.massKg)} at ${fig(degrees(m.angleRad), 0)}°, ${fig(mm(m.axialM), 0)} mm along`);
+  return `The shaft rests on two level knife edges and does not turn. Its masses: ${masses.join('; ')}.`;
+}
+
 // ---- Drawing geometry, as data ---------------------------------------------------------------------------------------------------
 
 export interface DrawnMass {
@@ -319,7 +325,8 @@ export interface DiagramArrow {
 const ORIGIN: Point = [0, 0];
 /**
  * The couple polygon about the reference plane (plane L), in the shaft's own frame, head to tail in the order of the masses, in drawing
- * units. A mass in the reference plane draws no arrow. The balance mass in L has no arm there, so only the one in M appears.
+ * units. A mass in the reference plane draws no arrow. The balance mass in L has no arm there, so only the one in M appears
+ * (about plane M, only the one in L).
  */
 export function coupleDrawing(params: Params) {
   const run = solved(params), u = COUPLE_UNIT_KGM2;
@@ -331,12 +338,13 @@ export function coupleDrawing(params: Params) {
     return [{ from, to: head, label: couplePhasorText(Math.abs(value)) }];
   });
   const gap = gapOf(run);
+  const armed = params.referenceM !== undefined && Math.abs(params.referenceM - params.planes.mM) < 1e-9 ? 'l' : 'm';
   return {
     title: DIAGRAM_TITLE,
     scale: COUPLE_POLYGON_SCALE_TEXT,
     arrows,
     total: run.coupleBalanced ? null : { from: ORIGIN, to: head, label: `U_z = ${couplePhasorText(run.couple)} at ${angleText(numberOf(run.coupleAngle))}` },
-    balance: params.trial?.m ? [{ from: head, to: [run.residualCoupleX! / u, run.residualCoupleY! / u] as Point, label: 'M balance' }] : [],
+    balance: params.trial?.[armed] ? [{ from: head, to: [run.residualCoupleX! / u, run.residualCoupleY! / u] as Point, label: `${armed.toUpperCase()} balance` }] : [],
     gapUnits: gap.coupleUnits,
     closedMarker: params.trial && gap.coupleClosed ? 'closed' : null,
   };
@@ -433,6 +441,26 @@ export function constructionOf(params: Params, unitKgmm: number, unitKgmm2: numb
 }
 /** The arrow of plane M in the force polygon, from the learner's own reading of m r (kg·mm) and its angle. */
 export const balanceTarget = (c: Construction, sizeKgmm: number, angleDeg: number): TargetArrow => ({ number: 0, angleDeg, lengthU: sizeKgmm / c.unitKgmm });
+
+/** The columns of the table the learner fills before drawing: the three worked out from the givens. */
+export const TABLE_CELLS = [['arm', 'Arm (mm)', 0.5], ['mr', 'm r (kg·mm)', 0.05], ['mrArm', 'm r × arm (kg·mm²)', 5]] as const;
+/**
+ * The table step of SSOT 3.7: each typed cell by the answer rule of 3.6, and the sign of the arm exactly. `typed` holds one row of three
+ * texts for each mass. Gives the first fault, or null.
+ */
+export function markTable(c: Construction, typed: readonly (readonly string[])[]): string | null {
+  for (const [i, row] of c.rows.entries()) {
+    for (const [k, [key, name, atol]] of TABLE_CELLS.entries()) {
+      const text = (typed[i]?.[k] ?? '').trim().replace(/\u2212/g, '-').replace(',', '.'), value = Number(text), want = key === 'arm' ? row.armMm : row[key];
+      const where = `Table, mass ${i + 1}, ${name}`;
+      if (text === '') return `${where}: fill this cell.`;
+      if (!Number.isFinite(value)) return `${where}: type a number only.`;
+      if (key === 'arm' && Math.sign(value) !== Math.sign(row.armMm)) return `${where}: check the sign. It is the z of the mass minus the z of the reference plane.`;
+      if (!derivedRight(value, want, atol)) return `${where}: check this value.`;
+    }
+  }
+  return null;
+}
 
 /** An item the learner drew, in drawing units. */
 export interface Segment { readonly from: Point; readonly to: Point }
