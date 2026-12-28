@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import { DEG } from '../../../src/shared/learning/authoring';
 import {
-  CONTROLS, ENGINE_RIG, LEDGER, LINES_CORNERS, PRESET, angleLabel, axesOf, changedInputs, compareRows, crossingRows, cursorRows, curveOf, decimalsFor, energyPlot, enginePose, fig, keysOf,
-  ledgerView, loadObservation, moreObservation, observation, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot,
+  CONTROLS, ENGINE_RIG, LEDGER, LINES_CORNERS, PRESET, angleLabel, axesOf, changedInputs, compareRows, crossingLabels, crossingRows, cursorRows, curveOf, decimalsFor, energyPlot, enginePose, fig, isLoadStep, keysOf,
+  ledgerPlot, ledgerReadouts, ledgerRows, netPoints, ledgerView, loadObservation, moreObservation, observation, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot,
 } from '../view';
 
 type Value = { value: unknown };
@@ -98,8 +98,8 @@ describe('plots', () => {
     expect(axesOf(3).energy.min).toBeLessThanOrEqual(value('F7', 'netWorkPerCycleJ'));
   });
   it('names the angle axis by the cycle, and ticks it', () => {
-    expect(angleLabel(360)).toBe('Crank angle (degrees); one turn = 6.283 rad');
-    expect(angleLabel(720)).toBe('Crank angle (degrees); one cycle of 2.000 turns = 12.57 rad');
+    expect(angleLabel(360)).toBe('Crank angle; 360° = 6.283 rad');
+    expect(angleLabel(720)).toBe('Crank angle; 720° = 12.57 rad');
     expect([ticksOf(360).length, ticksOf(720).length, ticksOf(3240).length]).toEqual([13, 13, 10]);
     expect(rangeOf([-12, 412])).toEqual({ min: -12, max: 500 });
   });
@@ -126,6 +126,26 @@ describe('controls and sentences', () => {
     expect(state({ loadNm: 1600 })).toContain('The load takes more work per cycle than the engine gives.');
     expect(state({ loadNm: 500 })).toContain('The engine gives more work per cycle than the load takes.');
     expect(stateSentence(runOf(PRESET))).toBe('');
+  });
+  it('puts a word at each crossing, and the first letters where the words would meet', () => {
+    expect(crossingLabels(energyPlot(runOf(PRESET)).markers, 360)).toEqual(['low', 'high', 'low', 'high']);
+    const close = list('F2', 'crossingsRad').map((x, i) => ({ deg: x / DEG, kind: i % 2 ? 'high' as const : 'low' as const }));
+    expect(crossingLabels(close, 360)).toEqual(['L', 'H', 'L', 'H', 'L', 'H']);
+  });
+  it('lays the ledger out as bars and a step line, and reads it out', () => {
+    expect(ledgerPlot(LEDGER, 0)).toMatchObject({ steps: [], bars: [], marks: [], x: { min: 0.5, max: 6.5 }, y: { min: -500, max: 500 } });
+    const two = ledgerPlot(LEDGER, 2);
+    expect(two.steps).toEqual([[0.5, 0], [0.5, 320], [1.5, 320], [1.5, -90], [2.5, -90]]);
+    expect(two.bars.map((b) => b.areaMm2)).toEqual([320, -410]);
+    expect(ledgerPlot().marks.map((m) => m.label)).toEqual(['highest total +330', 'lowest total −160']);
+    expect(ledgerRows(ledgerView(LEDGER, 1))).toEqual([['start', '', '0'], ['1', '+320', '+320']]);
+    expect(ledgerReadouts(3)).toEqual([['Areas added', '3 of 6'], ['Running total', '+190 mm²']]);
+    expect(ledgerReadouts(6).at(-1)).toEqual(['Fluctuation of energy', '17104 J']);
+  });
+  it('gives the torque less the load, and knows the last step of the third activity', () => {
+    const net = netPoints(runOf(PRESET));
+    expect(net[0]!.value).toBeCloseTo(-150, 9);
+    expect([isLoadStep(PRESET), isLoadStep({ ...PRESET, loadNm: 1600 }), isLoadStep({ ...PRESET, loadNm: 1600, curve: 'lines' })]).toEqual([false, true, false]);
   });
   it('names what changed between the kept run and the present one', () => {
     const now = { ...PRESET, sin2Nm: 600 };
