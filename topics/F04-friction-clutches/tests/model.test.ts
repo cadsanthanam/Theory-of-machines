@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { canonicalJson, type Run, type Snapshot } from '../../../src/shared/scientific-run';
 import { solveRubbingFace } from '../../F03-pivot-collar-bearings/model';
 import * as M from '../model';
+import { clutchRun } from '../run';
 import type { F04Data, F04Input, F04SizeInput, F04SlipCase, Quantity } from '../model';
 
 interface Entry { output: string; value?: number | string; unit?: string; atol?: number; rtol?: number; source: string; status?: string; code?: string; atTimeS?: number }
@@ -30,13 +31,13 @@ const UNITS: Record<string, string | null> = {
   outerEdgePressurePa: 'Pa', clutchState: null, clutchStateOtherAssumption: null, springForceForDemandN: 'N', powerAtCapacityW: 'W',
   powerTransmittedW: 'W', halfAngleRad: 'rad', frictionAngleRad: 'rad', commonSpeedRadPerS: 'rad/s', slipTimeS: 's', kineticEnergyBeforeJ: 'J',
   kineticEnergyAfterJ: 'J', heatJ: 'J', heatFraction: '1', workByEngineJ: 'J', energyToDrivenJ: 'J', speedDrivingRadPerS: 'rad/s',
-  speedDrivenRadPerS: 'rad/s', slipSpeedRadPerS: 'rad/s', heatSoFarJ: 'J', workByEngineSoFarJ: 'J', state: null,
+  speedDrivenRadPerS: 'rad/s', slipSpeedRadPerS: 'rad/s', heatSoFarJ: 'J', kineticEnergySoFarJ: 'J', energyToDrivenSoFarJ: 'J', workByEngineSoFarJ: 'J', state: null,
   innerRadiusM: 'm', outerRadiusM: 'm', springForceN: 'N',
 };
 
 const inputOf = (c: { inputs: Record<string, unknown> }) => Object.fromEntries(Object.entries(c.inputs).map(([k, v]) => [k, v === 'NaN' ? NaN : v])) as unknown as F04Input;
 const snapshot = (parametersSI: F04Input): Snapshot<F04Input> =>
-  ({ topicId: 'F04', modelId: 'f04-friction-clutch', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-axial-v1', parametersSI, solverConfig: {} });
+  ({ topicId: 'F04', modelId: 'f04-friction-clutch', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-axial-v1', parametersSI, solverConfig: { modelF03: '0.1.0' } });
 const runOf = (p: F04Input): Run<F04Input, F04Data> => ({ runId: 'test', input: snapshot(p), result: M.solve(snapshot(p)) });
 const solved = (p: F04Input): F04Data => {
   const r = M.solve(snapshot(p));
@@ -343,7 +344,13 @@ describe('properties (SSOT 5.2)', () => {
         if (held) {
           expect(q.speedDrivingRadPerS).toBe(s.speedDrivingRadPerS);
           near(q.workByEngineSoFarJ!, torque * s.speedDrivingRadPerS * Math.min(t, ts), 0, 1e-9, 'work so far');
-        } else expect(q).not.toHaveProperty('workByEngineSoFarJ');
+          near(q.energyToDrivenSoFarJ! + q.heatSoFarJ, q.workByEngineSoFarJ!, 1e-12 * work, 1e-9, `work so far at ${t}`);
+          expect(q).not.toHaveProperty('kineticEnergySoFarJ');
+        } else {
+          near(q.kineticEnergySoFarJ! + q.heatSoFarJ, before, 1e-12 * before, 1e-9, `energy still moving at ${t}`);
+          expect(q).not.toHaveProperty('workByEngineSoFarJ');
+          expect(q).not.toHaveProperty('energyToDrivenSoFarJ');
+        }
         near(q.heatSoFarJ, t < ts ? heat * (1 - (1 - t / ts) ** 2) : heat, 1e-9 * heat, 0, `heat at ${t}`);
       }
       const end = sampled(run, ts);
@@ -351,6 +358,19 @@ describe('properties (SSOT 5.2)', () => {
       if (delta === 0) expect([ts, value(d.commonSpeedRadPerS), heat]).toEqual([0, s.speedDrivingRadPerS, 0]);
     }
   });
+  it('the running energies are those of the fixtures: at the start, at a time on the way and at the meeting point', () => {
+    const of = (id: string) => fixtures.find((f) => f.id === `F04-${id}`)!;
+    const want = (id: string, output: string, atTimeS?: number) => of(id).expected.find((e) => e.output === output && e.atTimeS === atTimeS)!.value as number;
+    const at = (id: string, t: number) => sampled(runOf(inputOf(of(id))), t);
+    const before = want('F12', 'kineticEnergyBeforeJ');
+    near(at('F12', 0).kineticEnergySoFarJ!, before, 0, 1e-9, 'moving at the start');
+    near(at('F12', 0.1).kineticEnergySoFarJ!, before - want('F12', 'heatSoFarJ', 0.1), 0, 1e-9, 'moving at 0.1 s');
+    near(at('F12', want('F12', 'slipTimeS')).kineticEnergySoFarJ!, want('F12', 'kineticEnergyAfterJ'), 0, 1e-9, 'moving at the meeting point');
+    expect(at('F17', 0).energyToDrivenSoFarJ).toBe(0);
+    near(at('F17', 1).energyToDrivenSoFarJ!, want('F17', 'workByEngineSoFarJ', 1) - want('F17', 'heatSoFarJ', 1), 0, 1e-9, 'load at 1 s');
+    near(at('F17', want('F17', 'slipTimeS')).energyToDrivenSoFarJ!, want('F17', 'energyToDrivenJ'), 0, 1e-9, 'load at the meeting point');
+  });
+
   it('a single pair of F04 carries F03\'s torque for the same ring and load', () => {
     for (const p of grid.filter((x) => x.clutch === 'plate' && x.discsDrivingSide === 1 && x.discsDrivenSide === 1)) {
       const r = solveRubbingFace({ loadN: p.springForceN, innerRadiusM: p.innerRadiusM, outerRadiusM: p.outerRadiusM, mu: p.mu, speedRevPerMin: 0, face: 'flat', collars: 1 });
@@ -482,9 +502,14 @@ describe('input rules and refusals that the fixtures do not cover', () => {
     expect(r.ok && badNumbers(r.value)).toEqual([]);
     expect(badNumbers(solved(p))).toEqual([]);
   });
+  it('solves the snapshot that a run records', async () => {
+    const run = await clutchRun.run(P);
+    expect(run.input.solverConfig).toEqual({ modelF03: '0.1.0' });
+    expect(M.solve(run.input)).toEqual(run.result);
+  });
   it('refuses a snapshot of another model, version, convention or solver setting', () => {
     const good = snapshot(P);
-    for (const other of [{ ...good, topicId: 'F03' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'F-xy-ccw-v1' }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
+    for (const other of [{ ...good, topicId: 'F03' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'F-xy-ccw-v1' }, { ...good, solverConfig: {} }, { ...good, solverConfig: { modelF03: '0.2.0' } }, { ...good, solverConfig: { modelF03: '0.1.0', method: 'x' } }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
       const r = M.solve(other as Snapshot<F04Input>);
       expect([r.status, r.diagnostics.map((d) => d.code), r.data]).toEqual(['unsupported', ['f04.unsupported-snapshot'], undefined]);
     }

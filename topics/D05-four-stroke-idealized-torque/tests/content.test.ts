@@ -8,7 +8,7 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import extra from './content-reference.json';
 import { items, solved, HINTS } from '../content';
-import { lesson } from '../lesson';
+import { ACTIVITIES, FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 const fx = (id: string) => file.fixtures.find((f) => f.id === `D05-${id}`)!;
@@ -32,46 +32,48 @@ const band = (p: string, f: string): Row[] => [[p, 'N1', f, ['speedBandRadS', 0]
 const angles = (p: string, f: string): Row[] => [[p, 'th_lo', f, ['lowestStoredEnergyAngleRad'], DEG], [p, 'th_hi', f, ['highestStoredEnergyAngleRad'], DEG]];
 const ledger = (p: string, f: string): Row[] => [[p, 'dE', f, ['fluctuationJ']], [p, 'P', f, ['powerW']], [p, 'I', f, ['inertiaKgM2']], ...band(p, f)];
 const rows: readonly Row[] = [
-  ...works('W1', 'F2'), net('W1', 'F2'), ...works('P1', 'F9'), net('P1', 'F9'), tm('P1', 'F9'),
-  net('W2', 'F1'), tm('W2', 'F1'), ...[0, 1, 2, 3].map((k): Row => ['W2', `T${k + 1}`, 'F1', ['strokePeakTorquesNm', k]]),
-  net('P2', 'F10'), tm('P2', 'F10'), ['P2', 'T3', 'F10', ['strokePeakTorquesNm', 2]],
-  ['W3', 'Pa', 'F1', ['powerW']], ['W3', 'Wb', 'F11', ['netWorkPerCycleJ']], ['W3', 'Tb', 'F11', ['meanTorqueNm']],
-  ['P3', 'f', 'F12', ['cyclesPerSecond']], net('P3', 'F12'), tm('P3', 'F12'),
-  net('W4', 'F3'), tm('W4', 'F3'), ['W4', 'P', 'F3', ['powerW']],
-  net('P4', 'F5m'), tm('P4', 'F5m'), ['P4', 'P', 'F5m', ['powerW']], ['P4', 'supply', 'F5m', ['powerW'], -1],
-  ...angles('W6', 'F1'), ['W6', 'dE', 'F1', ['fluctuationJ']], ['W6', 'I', 'F1', ['flywheelInertia4pctKgM2']], ...band('W6', 'F1'),
-  ...angles('P5', 'F10'), ['P5', 'dE', 'F10', ['fluctuationJ']], ['P5', 'I', 'F13', ['inertiaKgM2']], ...band('P5', 'F13'),
-  ...ledger('W5', 'F14'), ['W5', 'CE', 'F14', ['coefficientOfFluctuationOfEnergy']], ...ledger('P6', 'F15'),
-  ...works('T2', 'F16'), net('T3', 'F17'), tm('T3', 'F17'), ['T6', 'Wnet', 'F19', ['netWorkPerCycleJ']], ['T6', 'Tm', 'F19', ['meanTorqueNm']],
-  ['T7', 'th', 'F17', ['lowestStoredEnergyAngleRad'], DEG], ['T8', 'dE', 'F17', ['fluctuationJ']],
+  ...works('P001', 'F2'), net('P001', 'F2'), ...works('P002', 'F9'), net('P002', 'F9'), tm('P002', 'F9'),
+  net('P003', 'F1'), tm('P003', 'F1'), ...[0, 1, 2, 3].map((k): Row => ['P003', `T${k + 1}`, 'F1', ['strokePeakTorquesNm', k]]),
+  net('P004', 'F10'), tm('P004', 'F10'), ['P004', 'T3', 'F10', ['strokePeakTorquesNm', 2]],
+  ['P005', 'Pa', 'F1', ['powerW']], ['P005', 'Wb', 'F11', ['netWorkPerCycleJ']], ['P005', 'Tb', 'F11', ['meanTorqueNm']],
+  ['P006', 'f', 'F12', ['cyclesPerSecond']], net('P006', 'F12'), tm('P006', 'F12'),
+  net('P007', 'F3'), tm('P007', 'F3'), ['P007', 'P', 'F3', ['powerW']],
+  net('P012', 'F5m'), tm('P012', 'F5m'), ['P012', 'P', 'F5m', ['powerW']], ['P012', 'supply', 'F5m', ['powerW'], -1],
+  ...angles('P008', 'F1'), ['P008', 'dE', 'F1', ['fluctuationJ']], ['P008', 'I', 'F1', ['flywheelInertia4pctKgM2']], ...band('P008', 'F1'),
+  ...angles('P009', 'F10'), ['P009', 'dE', 'F10', ['fluctuationJ']], ['P009', 'I', 'F13', ['inertiaKgM2']], ...band('P009', 'F13'),
+  ...ledger('P010', 'F14'), ['P010', 'CE', 'F14', ['coefficientOfFluctuationOfEnergy']], ...ledger('P011', 'F15'),
+  ...works('P102', 'F16'), net('P103', 'F17'), tm('P103', 'F17'), ['P106', 'Wnet', 'F19', ['netWorkPerCycleJ']], ['P106', 'Tm', 'F19', ['meanTorqueNm']],
+  ['P107', 'th', 'F17', ['lowestStoredEnergyAngleRad'], DEG], ['P108', 'dE', 'F17', ['fluctuationJ']],
 ];
 
 describe('answers against the independent reference', () => {
   it.each(rows.map((r) => [r[0], r[1], r] as const))('%s %s', (_p, _f, [problem, field, fixture, path, factor]) => {
     const want = val(fixture, ...path) * (factor ?? 1), got = (byId(problem).fields.find((f) => f.id === field) as NumberField).expected;
     // The fixtures print angles to 0.0001° and peaks and energies to six decimals.
-    expect(Math.abs(got - want)).toBeLessThanOrEqual(2e-6 * Math.max(1, Math.abs(want)));
+    // The two ledger powers are marked at the four figures the pages print (topic SSOT 3.6).
+    const shown = field === 'P' && (fixture === 'F14' || fixture === 'F15') ? Number(want.toPrecision(4)) : want;
+    expect(Math.abs(got - shown)).toBeLessThanOrEqual(2e-6 * Math.max(1, Math.abs(shown)));
   });
   it('has a reference for every number asked', () => {
-    const listed = [...rows.map(([p, f]) => `D05-${p} ${f}`), 'D05-T8 I'];
+    const listed = [...rows.map(([p, f]) => `D05-${p} ${f}`), 'D05-P108 I'];
     expect(listed.sort()).toEqual(all.flatMap((p) => p.fields.filter((f) => f.kind === 'number').map((f) => `${p.id} ${f.id}`)).sort());
-    expect((byId('T8').fields.find((f) => f.id === 'I') as NumberField).expected).toBeCloseTo(extra.values.t8_inertia, 6);
+    expect((byId('P108').fields.find((f) => f.id === 'I') as NumberField).expected).toBeCloseTo(extra.values.t8_inertia, 6);
   });
   it('chooses what the reference gives', () => {
     const picked = (p: string, f: string) => { const c = byId(p).fields.find((x) => x.id === f)!; return c.kind === 'choice' ? c.options[c.answer] : ''; };
-    expect(['s1', 's2', 's3', 's4'].map((f) => picked('T1', f))).toEqual([0, 1, 2, 3].map((k) => (val('F1', 'strokePeakTorquesNm', k) > 0 ? '+' : '−')));
-    expect(picked('T1', 'order')).toBe('suction, compression, expansion, exhaust');
-    expect(picked('W4', 'run')).toBe(val('F3', 'powerW') > 0 ? 'yes' : 'no');
-    expect(picked('T5', 'right')).toBe(`${val('F18', 'powerW')} W`);
-    expect([picked('T5', 'error'), val('F18', 'slipPowerRevolutionsW')]).toEqual(['counted one cycle in every turn', 2 * val('F18', 'powerW')]);
-    expect(picked('T4', 'why')).toMatch(/^B\. /);
+    expect(['s1', 's2', 's3', 's4'].map((f) => picked('P101', f))).toEqual([0, 1, 2, 3].map((k) => (val('F1', 'strokePeakTorquesNm', k) > 0 ? '+' : '−')));
+    expect(picked('P101', 'order')).toBe('suction, compression, expansion, exhaust');
+    expect(picked('P007', 'run')).toBe(val('F3', 'powerW') > 0 ? 'yes' : 'no');
+    expect(picked('P105', 'right')).toBe(`${val('F18', 'powerW')} W`);
+    expect([picked('P105', 'error'), val('F18', 'slipPowerRevolutionsW')]).toEqual(['counted one cycle in every turn', 2 * val('F18', 'powerW')]);
+    expect(picked('P104', 'why')).toMatch(/^B\. /);
   });
 });
 
 const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
 const { topicId: _topic, overview: { prior, ...overview }, recap: { recall, ...recap }, ...rest } = lesson; void _topic;
 const learner = [
-  ...strings({ overview, recap, ...rest }), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((r) => [r.prompt, r.answer]),
+  ...strings({ overview, recap, ...rest }), ...strings(FIGURES), ...strings(ACTIVITIES), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((r) => [r.prompt, r.answer]),
   ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice), ...(HINTS[p.id] ?? [])]),
 ];
 

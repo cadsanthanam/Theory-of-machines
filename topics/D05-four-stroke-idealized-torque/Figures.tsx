@@ -61,7 +61,7 @@ const BarsFigure = () => <Fig k="bars">
   <StrokeStrip />
 </Fig>;
 const EnergyFigure = () => <Fig k="energy">
-  <TorquePlot traces={[{ name: 'Torque', run: preset }]} summary={words('energy')} height={220} />
+  <TorquePlot traces={[{ name: 'Torque', run: preset }]} summary={FIGURES['energy']!.torqueText!} height={220} />
   <EnergyPlot traces={[{ name: 'Stored energy', run: preset }]} />
   <StrokeStrip />
 </Fig>;

@@ -689,7 +689,7 @@ D. Because the mean torque is measured over one turn only.
 
 <!-- block: D05-P107 | kind: item | objective: LO4 | fixture: D05-F17 -->
 
-**Question.** An engine's stroke works are −25, −180, +950 and −45 J, drawn as triangles. The plot shows its stored energy against a steady load equal to its mean torque. At what crank angle is the stored energy lowest?
+**Question.** An engine's stroke works are −25, −180, +950 and −45 J, drawn as triangles. Its stored energy is reckoned against a steady load equal to its mean torque. At what crank angle is the stored energy lowest?
 
 | Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
