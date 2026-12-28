@@ -199,7 +199,7 @@ export const ACTIVITIES: Readonly<Record<ActivityId, Activity>> = {
   A001: {
     id: 'A001', title: 'Count the pairs', goal: 'Count the pairs of rubbing faces, and see what one more pair does.',
     instruction: 'Add a plate and count the pairs of faces that rub.',
-    guess: { question: 'If you add a plate, can the clutch carry more, less or the same?', options: ['More', 'Less', 'The same'] },
+    guess: { question: 'If you add a plate, can the clutch carry more, less or the same?', options: ['More torque', 'Less torque', 'The same'] },
     steps: [
       'Count the pairs of faces on the drawing.',
       'Press Add plate. Count again, and read the state sentence.',
@@ -210,7 +210,7 @@ export const ACTIVITIES: Readonly<Record<ActivityId, Activity>> = {
   A002: {
     id: 'A002', title: 'Flat or cone', goal: 'See how tilting the faces changes the normal force and the torque.',
     instruction: 'Tilt the faces closer to the shaft (make β smaller) and watch the normal force.',
-    guess: { question: 'As the faces tilt closer to the shaft, is the normal force more, less or the same?', options: ['More', 'Less', 'The same'] },
+    guess: { question: 'As the faces tilt closer to the shaft, is the normal force more, less or the same?', options: ['More force', 'Less force', 'The same'] },
     steps: [
       'Step the half-angle β down from 90°: 60°, 45°, 30°, 20°, 12.5°, 10°.',
       'Watch the push W and the normal force N.',
@@ -220,7 +220,7 @@ export const ACTIVITIES: Readonly<Record<ActivityId, Activity>> = {
   A003: {
     id: 'A003', title: 'Let the clutch slip', goal: 'Watch two speeds meet, and find where the lost energy goes.',
     instruction: 'Press Play and watch the two speeds meet.',
-    guess: { question: 'Is the energy turned to heat more, less or the same as the energy still moving at the end?', options: ['More', 'Less', 'The same'] },
+    guess: { question: 'Is the energy turned to heat more, less or the same as the energy still moving at the end?', options: ['More heat', 'Less heat', 'The same'] },
     steps: [
       'Press Play.',
       'Follow the two speed lines until they meet.',
