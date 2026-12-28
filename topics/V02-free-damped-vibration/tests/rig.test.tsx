@@ -176,6 +176,37 @@ describe('the three activities', () => {
   });
 });
 
+describe('what the screen refuses and takes back', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    const box = within(screen.getByTestId('v02-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v02-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v02-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v02-time').textContent).not.toContain('Type a time');
+  });
+  it('takes the pull-limit sentence away with Undo', () => {
+    open();
+    pick('Pull to the right', '10 mm');
+    pick('Pull to the right', '20 mm');
+    fireEvent.keyDown(document.getElementById('v02-pull')!, { key: 'ArrowRight' });
+    expect(says()).toBe('The pull stops at 20 mm on this rig.');
+    fireEvent.click(screen.getByTestId('v02-undo'));
+    expect(screen.getByTestId('v02-pull-text').textContent).toBe('10 mm right of rest');
+    expect(says()).not.toContain('stops at 20 mm');
+  });
+});
+
 describe('each section draws itself', () => {
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
