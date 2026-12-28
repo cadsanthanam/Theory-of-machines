@@ -10,7 +10,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { figures } from './Figures';
 import { ACTIVITIES } from './lesson';
-import { AlignedPlots, EnergyChart, EnergyNote, LedgerChart, TorqueChart } from './Plots';
+import { AlignedPlots, EnergyChart, EnergyNote, LedgerChart, SIDE_FILLS, TorqueChart } from './Plots';
 import { EngineDrawing } from './Rig';
 import {
   CONTROLS, CROSSING_HEAD, CURVE_CHOICES, LEDGER, LEDGER_HEAD, PLAY_BADGE, PRESET, SECONDS_PER_CYCLE, TABLE_HEAD,
@@ -29,7 +29,11 @@ const GUESSES: Readonly<Record<Activity, readonly string[]>> = {
   2: ['Neither changes', 'Only the work per turn changes', 'Only the fluctuation changes', 'Both change'],
   3: LEDGER.signedAreasMm2.map((_, i) => `After area ${i + 1}`),
 };
-const HELD = 'The entry cannot be used. The plots and numbers still show the previous values.';
+const HELD = 'The entry cannot be used. The plots, the numbers and any drawing still show the previous values.';
+/** Activity 1 asks about angles up to this one: a cursor taken this far has done what the guess is about. */
+const PAST_DEG = 90;
+/** The two answers to the guess of the last step of activity 3. */
+const THEN_OPTIONS = [['yes', 'Yes, it can'], ['no', 'No, it cannot']] as const;
 
 function Choice<T extends string>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -47,7 +51,9 @@ const start = (): State => ({ curve: PRESET.curve, texts: textsOf(PRESET), good:
 export function TryEnergy() {
   const [mode, setMode] = useState<Mode>(1), [state, setState] = useState<State>(start);
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
-  const [kept, setKept] = useState<Settings | null>(null), [added, setAdded] = useState(0), [then, setThen] = useState<string | null>(null), [more, setMore] = useState(false);
+  const [kept, setKept] = useState<Settings | null>(null), [added, setAdded] = useState(0), [then, setThen] = useState<'yes' | 'no' | null>(null), [more, setMore] = useState(false);
+  /** The action a guess is about has been carried out; the last step of activity 3 goes on in Explore. */
+  const [tried, setTried] = useState(false), [step, setStep] = useState(false);
   const turned = useRef(0);
   const { curve, texts, good, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode], ledger = mode === 3;
 
@@ -66,8 +72,13 @@ export function TryEnergy() {
   }, [kept]);
 
   const at = readingAt(run, good.thetaDeg), spanDeg = Math.round(torque.spanDeg);
-  /** The stored energy stays hidden until the first guess of the first activity. */
-  const shown = mode !== 1 || guess !== null;
+  const view = ledger ? ledgerView(LEDGER, added) : null, done = added === AREA_COUNT;
+  const doneNow = mode === 1 ? good.thetaDeg >= PAST_DEG : mode === 2 ? good.sin2Nm !== PRESET.sin2Nm || good.cos4Nm !== PRESET.cos4Nm : done;
+  if (doneNow && !tried) setTried(true);
+  /** What answers a guess waits until the learner has guessed or has done what the guess is about. The guess is never required. */
+  const answered = mode === 'explore' || guess !== null || tried || doneNow;
+  /** Only the first activity asks about the stored energy before anything has been done, so only there is its plot held back. */
+  const shown = mode !== 1 || answered;
   const changed = kept !== null && changedInputs(kept, settings) !== 'No input has changed.';
 
   /** Takes new typed values or another curve; the plots move only when the model accepts them. */
@@ -79,8 +90,14 @@ export function TryEnergy() {
     });
   };
   const set = (key: Key) => (text: string) => { setPlaying(false); apply({ [key]: text }); };
-  const restart = () => { setPlaying(false); setState(start()); setActed(false); setGuess(null); setKept(null); setAdded(0); setThen(null); };
-  const go = (m: Mode) => { if (m === mode) return; setMode(m); restart(); };
+  const restart = () => { setPlaying(false); setState(start()); setActed(false); setTried(false); setGuess(null); setKept(null); setAdded(0); setThen(null); };
+  const go = (m: Mode) => {
+    if (m === mode) return;
+    // After the last area, activity 3 has one more step, in Explore: its instruction and its guess go there with the learner.
+    const carry = mode === 3 && m === 'explore' && added === AREA_COUNT, guessed = then;
+    setMode(m); restart(); setStep(carry);
+    if (carry) setThen(guessed);
+  };
   const turnTo = (deg: number) => setState((now) => {
     const left = { ...now.errors };
     delete left.thetaDeg;
@@ -102,14 +119,14 @@ export function TryEnergy() {
   const number = (key: Key) => <NumberControl label={CONTROLS[key].label} unit={CONTROLS[key].unit} text={texts[key]} onText={set(key)}
     min={CONTROLS[key].min} max={CONTROLS[key].max} step={CONTROLS[key].step} error={errors[key]} testId={`d02-${key}`} />;
 
-  const view = ledger ? ledgerView(LEDGER, added) : null, done = added === AREA_COUNT;
   const says = view ? (done ? observation(3) : added ? view.alt : '')
-    : mode === 1 ? (!acted ? '' : guess === null ? 'Make your guess to see the stored-energy plot and what you should see.' : observation(1))
-      : mode === 2 ? (acted ? observation(2) : '')
+    : mode === 1 ? (!acted ? '' : !answered ? `Guess, or move the cursor to ${PAST_DEG}° or beyond, to see the stored-energy plot and what you should see.` : observation(1))
+      : mode === 2 ? (acted && answered ? observation(2) : '')
         : isLoadStep(good) ? loadObservation() : '';
+  const last = ACTIVITIES[3].then!;
 
   const angle = plain(good.thetaDeg);
-  const torqueChart = <TorqueChart testId="d02-torque" plot={torque} cursor={{ deg: good.thetaDeg, value: at.torqueNm }} {...(shown ? { crossingsDeg: energy.markers.map((m) => m.deg) } : {})}
+  const torqueChart = <TorqueChart testId="d02-torque" plot={torque} cursor={{ deg: good.thetaDeg, value: at.torqueNm }} {...(shown ? { crossingsDeg: energy.markers.map((m) => m.deg) } : { fills: SIDE_FILLS })}
     {...(before && changed ? { kept: before.torque, name: 'Now' } : {})} summary={`${torque.alt} At the cursor, ${angle}°, the torque is ${sig(at.torqueNm)} N·m.`} height={230} />;
   const energyChart = <EnergyChart testId="d02-energy" plot={energy} cursor={{ deg: good.thetaDeg, value: at.energyJ }}
     {...(before && changed ? { kept: before.energy } : {})} summary={`${energy.alt} At the cursor, ${angle}°, it is ${sig(at.energyJ)} J.`} height={230} />;
@@ -123,6 +140,10 @@ export function TryEnergy() {
         <p className="vel-instruction" data-testid="d02-instruction">{words.act}</p>
         <Choice name={`d02-guess-${mode}`} legend={`My guess (not marked): ${words.predict}`} options={GUESSES[mode].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
         <p className="vel-note">Look for: {words.lookFor.charAt(0).toLowerCase() + words.lookFor.slice(1)}</p>
+      </> : step ? <>
+        <p className="vel-step">Explore. The last step of activity 3.</p>
+        <p className="vel-instruction" data-testid="d02-instruction">{last.act}</p>
+        <Choice name="d02-then" legend={`My guess (not marked): ${last.predict}`} options={THEN_OPTIONS} value={then} onPick={setThen} />
       </> : <>
         <p className="vel-step">Explore. All the controls.</p>
         <p className="vel-instruction" data-testid="d02-instruction">Choose a curve, change its terms or the load, and watch the two plots.</p>
@@ -134,7 +155,7 @@ export function TryEnergy() {
         : <>
           <AlignedPlots plots={[
             { key: 'torque', y: torque.y, height: 230, node: torqueChart },
-            { key: 'energy', y: energy.y, height: 230, node: shown ? energyChart : <p className="d02-hidden" data-testid="d02-hidden">The stored-energy plot appears after your guess.</p> },
+            { key: 'energy', y: energy.y, height: 230, node: shown ? energyChart : <p className="d02-hidden" data-testid="d02-hidden">The stored-energy plot appears after your guess, or once the cursor has reached {PAST_DEG}°.</p> },
           ]} />
           {shown ? <EnergyNote plot={energy} /> : null}
         </>}
@@ -175,9 +196,9 @@ export function TryEnergy() {
     <div className="d02-said">
       {view ? null : <p className="vel-state" role="status" data-testid="d02-state">{sentencesOf(settings)}</p>}
       <p className="vel-observation" role="status" data-testid="d02-says">{says}</p>
-      {view && done && ACTIVITIES[3].then ? <div className="d02-then" data-testid="d02-then">
-        <Choice name="d02-then" legend={`One more step. My guess (not marked): ${ACTIVITIES[3].then.predict}`} options={[['yes', 'Yes, it can'], ['no', 'No, it cannot']]} value={then as 'yes' | 'no' | null} onPick={setThen} />
-        <p>{ACTIVITIES[3].then.act}</p>
+      {view && done ? <div className="d02-then" data-testid="d02-then">
+        <Choice name="d02-then" legend={`One more step. My guess (not marked): ${last.predict}`} options={THEN_OPTIONS} value={then} onPick={setThen} />
+        <p>{last.go} {last.act}</p>
         <Button tone="primary" onClick={() => go('explore')} data-testid="d02-to-explore">Open Explore</Button>
       </div> : null}
     </div>
@@ -194,16 +215,16 @@ export function TryEnergy() {
 
     <details className="vel-more d02-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       {words && mode !== 'explore' ? <>
-        {shown && (!view || done) ? <p>{moreObservation(mode)}</p> : null}
-        <details className="d02-sub"><summary>Why?</summary><p>{words.why}</p></details>
+        {answered && mode !== 3 ? <p>{moreObservation(mode)}</p> : null}
+        {answered ? <details className="d02-sub"><summary>Why?</summary><p>{words.why}</p></details> : null}
       </> : null}
       {view ? <>
-        <p>{ACTIVITIES[3].then!.more}</p>
+        <p>{last.more}</p>
         {figures.engine}
       </> : shown ? <>
         {run.crossingsRad.length ? <PlotTable caption="Where the curve crosses the load" columns={CROSSING_HEAD} rows={crossingRows(run)} testId="d02-crossings" /> : <p>The torque curve does not cross the load.</p>}
         <PlotTable caption="The values at every degree, and at each crossing" columns={TABLE_HEAD} rows={tableRows(run)} testId="d02-table" />
-      </> : <p>The tables appear after your guess.</p>}
+      </> : <p>The tables appear after your guess, or once the cursor has reached {PAST_DEG}°.</p>}
       <p className="vel-note">The torque is given against crank angle and repeats every cycle; the small change of speed inside a turn does not change it. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;

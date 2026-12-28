@@ -9,12 +9,13 @@ import { Button } from '../../src/shared/ui/Button';
 import { CASES, HINTS, items, practice } from './content';
 import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
-import { AlignedPlots, EnergyChart, EnergyNote, LedgerChart, NetChart, TorqueChart } from './Plots';
+import { AlignedPlots, EnergyChart, EnergyNote, LedgerChart, NetChart, SIDE_FILLS, TorqueChart } from './Plots';
 import { EngineDrawing } from './Rig';
 import {
-  HIGH_LOAD_NM, LEDGER, LEDGER_HEAD, PRESET, energyPlot, ledgerRows, ledgerView, netPoints, plain, rangeOf, readingAt, runOf, sig, solve, torquePlot,
+  CROSSING_HEAD, HIGH_LOAD_NM, LEDGER, LEDGER_HEAD, PRESET, crossingRows, energyPlot, ledgerRows, ledgerView, netPoints, plain, rangeOf, readingAt, runOf, sig, solve, torquePlot,
 } from './view';
 import type { TorquePlot } from './view';
+import type { D02CurveRun } from './model';
 
 function Fig({ k, note, children }: { k: string; note?: ReactNode; children: ReactNode }) {
   return <figure className="gear-figure" data-figure={k}>{children}<figcaption>{FIGURES[k]!.title}.{note ? <> {note}</> : null}</figcaption></figure>;
@@ -23,13 +24,17 @@ const words = (k: string) => FIGURES[k]!.text;
 const xOf = (plot: TorquePlot, step = 30) => ({ name: plot.xLabel, min: 0, max: plot.spanDeg, step });
 const pointsOf = (plot: TorquePlot) => plot.torque.map((p) => [p.deg, p.value] as const);
 
-/** The Overview's figure: the upper plot alone, until the learner has made a guess in the Experiment. */
+/** The exact values at the crossings, to stand closed under a stored-energy plot. */
+const crossingsOf = (run: D02CurveRun) => ({ caption: 'Where the curve crosses the load', columns: CROSSING_HEAD, rows: crossingRows(run) });
+
+/** The Overview's figure: the upper plot alone, until the learner has made a guess in the Experiment. The words for its two areas say only
+    where the curve lies, because what happens to the energy there answers that guess. */
 function PairHidden() {
   const plot = torquePlot(runOf(PRESET));
   // The Overview prints the figure's title above it, so there is no caption here.
   return <figure className="gear-figure" data-figure="energy-pair">
-    <TorqueChart plot={plot} summary={words('energy-pair')} />
-    <p className="d02-hidden">The stored-energy plot is hidden until you have made your guess.</p>
+    <TorqueChart plot={plot} fills={SIDE_FILLS} summary={words('energy-pair')} />
+    <p className="d02-hidden">The stored-energy plot is hidden until your guess in the Experiment.</p>
   </figure>;
 }
 
@@ -51,7 +56,7 @@ function PairFigure({ k, bracket }: { k: 'pair-crossings' | 'pair-bracket'; brac
   return <Fig k={k}>
     <AlignedPlots plots={[
       { key: 'torque', y: torque.y, height: 220, node: <TorqueChart plot={torque} crossingsDeg={energy.markers.map((m) => m.deg)} height={220} /> },
-      { key: 'energy', y: energy.y, height: 220, node: <EnergyChart plot={energy} bracket={bracket} summary={words(k)} height={220} /> },
+      { key: 'energy', y: energy.y, height: 220, node: <EnergyChart plot={energy} bracket={bracket} summary={words(k)} height={220} table={crossingsOf(run)} /> },
     ]} />
     {bracket ? <EnergyNote plot={energy} /> : null}
   </Fig>;
@@ -97,7 +102,7 @@ function EngineLoadFigure() {
     <AlignedPlots plots={[
       { key: 'torque', y: torque.y, height: 220, node: <TorqueChart plot={torque} height={220} /> },
       { key: 'net', y: netY, height: 220, node: <NetChart values={net} y={netY} like={torque} height={220} summary={`The engine torque less the load torque, in newton metres, against crank angle. It is zero at ${run.crossingsRad.map((a) => sig(a / DEG) + '°').join(', ')}.`} /> },
-      { key: 'energy', y: energy.y, height: 220, node: <EnergyChart plot={energy} bracket={false} summary={words('engine-load')} height={220} /> },
+      { key: 'energy', y: energy.y, height: 220, node: <EnergyChart plot={energy} bracket={false} summary={words('engine-load')} height={220} table={crossingsOf(run)} /> },
     ]} />
     <EnergyNote plot={{ ...energy, bracket: null }} />
   </Fig>;

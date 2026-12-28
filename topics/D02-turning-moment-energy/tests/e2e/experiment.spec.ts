@@ -12,6 +12,12 @@ const readout = (page: Page, i: number) => page.getByTestId('d02-readouts').loca
 const typed = (page: Page, id: string) => page.getByTestId(id).locator('input[type=text]');
 const more = (page: Page) => page.locator('.d02-more > summary').click();
 const guess = (page: Page, text: string) => page.locator('.d02-task .gear-option', { hasText: text }).click();
+/** The body cells of the value tables whose one word stands on more than one line, such as a number broken between its digits. */
+const brokenCells = (page: Page) => page.locator('.d02-lesson .plot-table tbody :is(th,td)').evaluateAll((all) => all.filter((c) => {
+  const text = c.textContent!.trim(), r = document.createRange();
+  r.selectNodeContents(c);
+  return text !== '' && !text.includes(' ') && new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+}).map((c) => c.textContent));
 /** Where a tick of the angle axis stands across the page, in each of the two plots of the pair. */
 const tickX = async (page: Page, id: string, text: string) => (await page.getByTestId(id).locator('svg text', { hasText: new RegExp(`^${text}$`) }).first().boundingBox())!.x;
 
@@ -92,7 +98,10 @@ test('D02 activity 3: the areas one at a time, then Explore with a load the engi
   await expect(page.getByTestId('d02-says')).toContainText('J');
   await more(page);
   await expect(page.locator('.d02-more [data-figure=engine] [data-piston]')).toHaveCount(1);
+  await page.locator('.d02-then .gear-option', { hasText: 'No, it cannot' }).click();
   await page.getByTestId('d02-to-explore').click();
+  await expect(page.getByTestId('d02-instruction')).toContainText('set the load to 1600 N·m');
+  await expect(page.getByRole('radio', { name: 'No, it cannot' })).toBeChecked();
   await typed(page, 'd02-loadNm').fill('1600');
   await expect(page.getByTestId('d02-state')).toContainText('The load takes more work per cycle');
   await expect(page.getByTestId('d02-energy')).toContainText('where the turn ends');
@@ -125,6 +134,12 @@ test('D02 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       if (n === 4) await page.locator('.gear-option', { hasText: 'The engine rig, driven on both strokes' }).click();
       await more(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${n} at ${width}`).toBeLessThanOrEqual(0);
+      expect(await brokenCells(page), `${n} at ${width}`).toEqual([]);
+      // The instruction with its guess stands above the plots.
+      const top = async (part: string) => (await page.locator(part).boundingBox())!.y;
+      expect(await top('.d02-task'), `${n} at ${width}`).toBeLessThan(await top('.d02-plots'));
+      // A drawing that is not dragged lets a finger scroll the page.
+      for (const drawing of await page.locator('.d02-lesson .vel-stage').all()) expect(await drawing.evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
       await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
       const small = await page.getByTestId('d02-experiment').locator('button:visible, input:visible:not([type=radio]):not([type=checkbox]), .gear-option:visible, select:visible, summary:visible, a:visible').evaluateAll((all) => all.filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => e.outerHTML.slice(0, 80)));
       expect(small).toEqual([]);

@@ -3,6 +3,7 @@
 // one under the other so that an angle is at the same place across the page in each.
 import type { ReactNode } from 'react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
+import type { PlotTableProps } from '../../src/shared/charts/PlotTable';
 import type { PlotArea, PlotLine, PlotPoint } from '../../src/shared/charts/LinePlot';
 import { decimalsOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
 import { crossingLabels, ledgerPlot, signed } from './view';
@@ -40,6 +41,8 @@ export interface TorqueChartProps {
   readonly testId?: string;
 }
 export const LOAD_FILLS = ['+ above the load: energy taken in', '− below the load: energy given back'] as const;
+/** The two sides named without what happens to the energy there, for where that would answer a guess still open. */
+export const SIDE_FILLS = ['+ above the load', '− below the load'] as const;
 export function TorqueChart({ plot, name = 'Engine torque', cursor, crossingsDeg = [], kept, fills = LOAD_FILLS, stepDeg, height = 230, summary, testId }: TorqueChartProps) {
   const torque = points(plot.torque);
   // A level load is a labelled line with the two areas against it; a load that changes is a second curve.
@@ -67,9 +70,11 @@ export interface EnergyChartProps {
   readonly endLabel?: string;
   readonly height?: number;
   readonly summary?: string;
+  /** The exact values, closed under the plot. */
+  readonly table?: PlotTableProps;
   readonly testId?: string;
 }
-export function EnergyChart({ plot, cursor, kept, crossings = true, bracket = true, endLabel = 'where the turn ends', height = 230, summary, testId }: EnergyChartProps) {
+export function EnergyChart({ plot, cursor, kept, crossings = true, bracket = true, endLabel = 'where the turn ends', height = 230, summary, table, testId }: EnergyChartProps) {
   const words = crossings ? crossingLabels(plot.markers, plot.spanDeg) : [];
   const lines: PlotLine[] = [
     ...(crossings ? plot.markers.map((m, i): PlotLine => ({ axis: 'x', at: m.deg, ...(words[i] ? { label: words[i] } : {}) })) : []),
@@ -80,7 +85,7 @@ export function EnergyChart({ plot, cursor, kept, crossings = true, bracket = tr
     { name: kept ? 'Now' : 'Stored energy', points: points(plot.energy), ...(crossings ? { dots: plot.markers.map((m): PlotPoint => [m.deg, m.value]) } : {}) },
     ...(kept ? [{ name: kept.name, points: points(kept.points) }] : []),
   ];
-  return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary ?? plot.alt} x={angleAxis(plot)} y={{ name: 'Stored energy', unit: 'J', ...plot.y }}
+  return <LinePlot {...(testId ? { testId } : {})} {...(table ? { table } : {})} height={height} summary={summary ?? plot.alt} x={angleAxis(plot)} y={{ name: 'Stored energy', unit: 'J', ...plot.y }}
     series={series} lines={lines} {...(cursor ? { cursor: { x: cursor.deg, ys: [cursor.value] } } : {})} />;
 }
 
