@@ -135,7 +135,7 @@ export const worked: readonly GearProblem[] = [
       `The fluctuation is ${fig(highest('P003').value, 2)} + ${fig(-lowest('P003').value, 2)} = ${fig(swingJ('P003'), 2)}, that is ${sig(swingJ('P003'))} J.`,
       `Check. At 180° the net torque goes from positive to negative, so 180° is a high, even though its energy is ${sig(E('P003', 180), 2)} J.`,
     ]), slip: '', explanation: '' },
-  { id: 'D02-P005', kind: 'worked', figure: 'energy-pair',
+  { id: 'D02-P005', kind: 'worked', figure: 'pair-crossings',
     prompt: 'An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m. The load is steady and equal to the mean torque. Find the fluctuation of energy and its coefficient, the coefficient to at least three significant figures.',
     given: ['T = 1000 + 400 sin 2θ − 150 cos 4θ N·m', 'Steady load equal to the mean torque', 'One cycle is one turn', 'This is the curve of Figure 1: torque above, stored energy below.'],
     fields: [field('dE', SWING, 'J', swingJ('P005'), ENERGY), field('CE', COEFFICIENT, '', coefficientOf('P005'), RATIO)],

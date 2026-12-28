@@ -8,5 +8,8 @@ Expected values come from `../draft/fixtures.json`, written by `../reference/d02
 - `run.test.ts`: the run adapter: the model's own numbers, a stable identity and refusals.
 - `view.test.ts`: what the screens will print and draw: rounding, typed values, geometry and sentences.
 - `content.test.ts`: every marked answer and printed number of the written sections against the fixtures, the wrong methods they refuse, and the wording rules.
+- `rig.test.tsx`: the screens without a browser: the engine drawing's labels, the shared angle axis, the three activities and Explore, the hints and the marker of the questions, and every section drawing itself.
+- `e2e/experiment.spec.ts`: the Experiment in a browser, by pointer and keyboard, at phone widths and with reduced motion.
+- `e2e/sections.spec.ts`: the written sections in a browser.
 
-There are no screen or browser tests yet: the screens are not built.
+The browser specs run only while the topic is on the preview review list; otherwise they check nothing but the production placeholder.

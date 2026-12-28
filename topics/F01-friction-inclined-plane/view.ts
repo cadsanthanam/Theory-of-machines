@@ -4,8 +4,9 @@
 // accelerations, speeds and times to two decimals; coefficients to three.
 import { DEG } from '../../src/shared/learning/authoring';
 import type { Vec } from '../../src/shared/kinematics/arrows';
-import { F01_DEFAULT_INPUT, solveBlock } from './model';
-import type { BlockState, F01Data, F01Input, Quantity } from './model';
+import type { Run } from '../../src/shared/scientific-run';
+import { F01_DEFAULT_INPUT, query, solveBlock } from './model';
+import type { BlockState, F01Data, F01Input, F01Sample, Quantity } from './model';
 
 export { DEG };
 
@@ -224,7 +225,26 @@ export function slideLine(c: Case): string {
   return `Acceleration ${two(Math.abs(d.accelerationMPerS2!))} m/s² ${upOrDown(d.accelerationMPerS2!)}. After ${RIG.runLengthM} m, reached in ${two(d.timeToRunEndS)} s, the speed is ${two(Math.abs(d.speedAtRunEndMPerS!))} m/s.`;
 }
 
-/** Playback of a sliding crate is slowed by this factor, and the scrubber moves in these steps. */
+// The released slide
+
+/** The time at which a released crate reaches the end of its run, or null when nothing slides. */
+export function slideEndS(c: Case): number | null {
+  const d = dataOf(c);
+  return familyOf(d.state) === 'sliding' ? d.queryEndS! : null;
+}
+/** Position and velocity along the ramp at time `timeS` after release, up the slope positive: the model's own query. */
+export function motionAt(c: Case, timeS: number): F01Sample {
+  const r = query({ result: solveBlock(inputOf(c)) } as Run<F01Input, F01Data>, timeS);
+  if (r.status !== 'valid' || !r.data) throw new Error('F01 view: ' + (r.diagnostics[0]?.message ?? r.status));
+  return r.data as F01Sample;
+}
+/** The line under the stage while a crate slides. */
+export function motionLine(c: Case, timeS: number): string {
+  const s = motionAt(c, timeS);
+  return `After ${two(s.timeS)} s: slid ${two(Math.abs(s.displacementM))} m ${upOrDown(s.velocityMPerS)}, moving at ${two(Math.abs(s.velocityMPerS))} m/s.`;
+}
+
+/** Playback of a sliding crate can be slowed by this factor, and the scrubber moves in these steps. */
 export const PLAYBACK_SLOWDOWN = 4;
 export const SCRUB_STEP_S = 0.01;
 export const PLAYBACK_NOTE = `Slowed ${PLAYBACK_SLOWDOWN} times`;
@@ -248,8 +268,9 @@ export function scene(c: Case, slidM = 0) {
   const arrow = (v: Vec): Arrow => ({ from: centre, to: add(centre, v) });
   const normal = times(out, d.normalForceN! * UNITS_PER_N), friction = times(up, d.frictionN! * UNITS_PER_N);
   const applied = d.appliedForceN ?? 0, effort = times(add(times(up, Math.cos(theta)), times(out, Math.sin(theta))), applied * UNITS_PER_N);
-  // A push along the ramp ends at the crate, so that its tail can be dragged. A rope starts at the crate.
-  const rope = c.mode !== undefined || theta !== 0;
+  // A push along the ramp ends at the lower face of the crate, so that a small push is not hidden inside it and its tail can be dragged.
+  // A rope starts at the centre of the crate.
+  const rope = c.mode !== undefined || theta !== 0, face = add(centre, times(up, -STAGE.crateSide / 2));
   return {
     foot: STAGE.foot,
     top: add(STAGE.foot, times(up, STAGE.rampLength)),
@@ -262,7 +283,7 @@ export function scene(c: Case, slidM = 0) {
     /** Zero friction is drawn as a small ring marked "0", not as an arrow. */
     friction: d.frictionN === 0 ? null : arrow(friction),
     reaction: arrow(add(normal, friction)),
-    effort: applied === 0 ? null : rope ? arrow(effort) : ({ from: add(centre, times(effort, -1)), to: centre } satisfies Arrow),
+    effort: applied === 0 ? null : rope ? arrow(effort) : ({ from: add(face, times(effort, -1)), to: face } satisfies Arrow),
   };
 }
 

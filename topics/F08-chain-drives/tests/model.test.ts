@@ -423,3 +423,24 @@ describe('input and state rules', () => {
     }
   });
 });
+
+describe('the carrying pin among the pins returned', () => {
+  it('is the one at the reference angle and height of every query of the preset, and of one whole turn', () => {
+    type Query = { inputs: Record<string, unknown>; query: { chiRad: number }; expected: { psiRad: number; carryingPinHeightM: number } };
+    const all = file.fixtures as unknown as { id: string; cases?: Query[]; expected?: { pitchRadiusM: number[] } }[];
+    const radius = all.find((f) => f.id === 'F08-F1')!.expected!.pitchRadiusM[0]!, cases = all.find((f) => f.id === 'F08-F2')!.cases!;
+    const at = (inputs: Record<string, unknown>, chiRad: number) => {
+      const { solverConfig: _, ...p } = inputs; void _;
+      const input = model.snapshotOf(p as unknown as model.Params);
+      const data = model.query({ runId: '', input, result: model.solve(input) }, chiRad).data as model.QueryData;
+      return { data, pin: data.pinPositionsM[data.carryingPinIndex]! };
+    };
+    for (const c of cases) {
+      const { data, pin } = at(c.inputs, c.query.chiRad);
+      expect(data.carryingPinIndex).toBeLessThan(17);
+      expect(pin[0]).toBeCloseTo(-radius * Math.sin(c.expected.psiRad), 9);
+      expect(pin[1]).toBeCloseTo(c.expected.carryingPinHeightM, 9);
+    }
+    expect(at(cases[0]!.inputs, 2 * Math.PI).data.carryingPinIndex).toBe(0);
+  });
+});

@@ -175,6 +175,9 @@ describe('every number of the written sections', () => {
   it('Overview, with the study time of the topic', () => {
     expect(strangers(strings(overview), [...pool(['F6']), 40, 0.3, 0.25, 15, 2, metadata.estimatedMinutes])).toEqual([]);
     expect(overview.paragraphs).toContain('About 45 minutes (an estimate).');
+    // The shared page lists the outcomes from the manifest and prints the note straight under the guess, so neither is said here.
+    expect(overview.paragraphs.join(' ')).not.toContain('By the end of this topic');
+    expect(overview.guessNote).toBe('Write your guess down. The experiment will show you.');
   });
   it('symbols, scope, word list and neighbours', () => {
     expect(strangers([...strings(symbols), scope, ...strings(glossary), ...strings(neighbours)], [G, 0])).toEqual([]);

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ACTIVITIES, BADGES, DEG, LAB_LINK, NO_FRICTION_NEEDED, PLAY_HELD, END_OF_RUN, STAGE, TABLE_HEADERS, UNITS_PER_N, SCALE_BAR,
-  angle, dataOf, explored, familyOf, fig, figureTexts, force, holdMark, metrics, moreLines, observation, scene, slideLine, stageText, stateSentence, tableRow,
+  angle, dataOf, explored, familyOf, fig, figureTexts, force, holdMark, metrics, moreLines, motionAt, motionLine, observation, scene, slideEndS, slideLine, stageText, stateSentence, tableRow,
 } from '../view';
 import { inputOfCase, lessonValue, out, pool, strangers, strings, word } from './reference';
 
@@ -87,6 +87,16 @@ describe('the activities', () => {
   });
 });
 
+describe('the released slide', () => {
+  it('ends where the model says, and only for a crate that slides', () => {
+    expect(slideEndS(A.A001.at(15))).toBeNull();
+    expect(slideEndS(A.A001.at(20))).toBeCloseTo(out('F14', 'timeToRunEndS'), 9);
+    const end = slideEndS(A.A001.at(20))!, last = motionAt(A.A001.at(20), end);
+    expect([last.displacementM, last.velocityMPerS].map((v) => Number(v.toFixed(9)))).toEqual([-2, Number(out('F14', 'speedAtRunEndMPerS').toFixed(9))]);
+    expect(motionLine(A.A001.at(20), end)).toBe('After 1.95 s: slid 2.00 m down the slope, moving at 2.05 m/s.');
+  });
+});
+
 describe('the drawing', () => {
   const length = (a: { from: readonly number[]; to: readonly number[] }) => Math.hypot(a.to[0]! - a.from[0]!, a.to[1]! - a.from[1]!);
   it('draws every force to one scale, 400 N being 40 percent of the ramp', () => {
@@ -96,7 +106,9 @@ describe('the drawing', () => {
     expect(length(s.normal)).toBeCloseTo(d.normalForceN! * UNITS_PER_N, 9);
     expect(length(s.friction!)).toBeCloseTo(Math.abs(d.frictionN!) * UNITS_PER_N, 9);
     expect(length(s.effort!)).toBeCloseTo(200 * UNITS_PER_N, 9);
-    expect(s.effort!.to).toEqual(s.crate.centre); // a push ends at the crate
+    // a push ends at the lower face of the crate, half a side down the slope from its centre, so that a small one still shows
+    const gap = [s.crate.centre[0] - s.effort!.to[0], s.crate.centre[1] - s.effort!.to[1]] as const;
+    expect([Math.hypot(...gap), Math.atan2(-gap[1], gap[0]) / DEG].map((v) => Number(v.toFixed(9)))).toEqual([STAGE.crateSide / 2, 20]);
     expect(scene(A.A003.at(20)).effort!.from).toEqual(s.crate.centre); // a rope starts at it
   });
   it('closes the force polygon of a held crate, and leaves out what is zero', () => {
