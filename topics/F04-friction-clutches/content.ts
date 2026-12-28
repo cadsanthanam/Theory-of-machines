@@ -531,8 +531,7 @@ export const items: readonly F04Problem[] = [
     advice: {
       t: wrong(`The load speeds up at M / I₂ until it reaches ${SLIPS.P108.speed1} rad/s.`),
       work: wrong('Work = M ω₁ t.', [valueOf(h108.energyToDrivenJ), 'That is what the load gains. The engine also feeds the heat.']),
-      q: wrong('Heat = engine’s work minus the load’s gain.', [0, `The engine keeps its speed, but the faces still slide for ${trim(time(valueOf(h108.slipTimeS)))} s: half its work becomes heat.`],
-        [valueOf(h108.workByEngineJ), 'Half of the work goes into the load’s motion.']),
+      q: wrong('Heat = engine’s work minus the energy the load gains. The engine keeps its speed, but the faces slide all the time the load is speeding up.'),
     },
     explanation: `The load speeds up at ${SLIPS.P108.torqueNm / SLIPS.P108.inertia2} rad/s², so t = ${time(valueOf(h108.slipTimeS))} s; work = ${SLIPS.P108.torqueNm} × ${SLIPS.P108.speed1} × ${trim(time(valueOf(h108.slipTimeS)))} = ${energy(valueOf(h108.workByEngineJ))} J; the load gains ${energy(valueOf(h108.energyToDrivenJ))} J, and ${energy(q(h108))} J is heat.`,
   }),
