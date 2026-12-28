@@ -118,7 +118,13 @@ export function snap(d: DiscCamData, deg: number): number {
   const at = wrapDeg(deg), near = eventAngles(d).find((e) => Math.min(wrapDeg(e.deg - at), wrapDeg(at - e.deg)) <= SNAP_DEG);
   return near ? near.deg : at;
 }
-export const STATE_SENTENCE = { lowest: 'The follower is at its lowest.', highest: 'The follower is at its highest.' } as const;
+export const stateSentence = (kind: 'lowest' | 'highest', d: DiscCamData): string => (kind === 'lowest' ? 'The follower is at its lowest point.' : `The follower is at its highest point, ${fig(toMm(d.lift), 2)} mm above its lowest.`);
+/** The lowest and highest heights of the follower on the drawing, and the cam angles at which it has them. */
+export function extremeSentence(s: Settings): string {
+  const d = discOf(s);
+  if (d.lowestAngle === undefined || d.highestAngle === undefined) return NO_LIFT;
+  return `The ${TIP_NAME[s.tip]} is lowest, ${mmText(d.lowestHeight)} above the turning centre, at ${degText(d.lowestAngle)}, and highest, ${mmText(d.highestHeight)}, at ${degText(d.highestAngle)}.`;
+}
 export const NO_LIFT = 'This disc turns about its own centre, so the follower does not move.';
 
 // The sentence under the stage after each activity.

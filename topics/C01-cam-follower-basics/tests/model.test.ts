@@ -165,11 +165,11 @@ const checks: Record<string, (f: Fixture) => void> = {
     length(f, data.pitchCurve!.radius, f.expected.pitchCircleRadius, 'pitch circle');
     // The disc's farthest point from the turning centre is where a flat face stands highest.
     length(f, solved(caseOf(f.inputs, 'flat')).highestHeight, f.expected.largestCamRadius, 'largest cam radius');
+    length(f, data.largestRadius, f.expected.largestCamRadius, 'the model’s largest radius');
   },
   'C01-F20': (f) => {
     // The item gives the pitch circle: the disc is one roller radius smaller.
     const { pitchCircleRadius, q, Rr } = f.inputs, data = solved(disc('roller', pitchCircleRadius - Rr, q, 0, Rr));
-    length(f, data.pitchCurve!.radius, pitchCircleRadius, 'pitch circle');
     length(f, data.pitchCurve!.radius - Rr, f.expected.R, 'disc radius');
     outputs(f, data, only(f.expected, ['baseRadius', 'primeRadius']));
   },
@@ -334,5 +334,20 @@ describe('properties at 3600 cam angles (SSOT 5.2)', () => {
       const numbers = [solved(c), ...every5.map((t) => at(c, t))].flatMap((o) => JSON.stringify(o, (_, v) => (typeof v === 'number' && !Number.isFinite(v) ? 'bad' : v)));
       expect(numbers.join()).not.toContain('bad');
     }
+  });
+});
+
+describe('the distances the worked steps print', () => {
+  it('the nearest and farthest the trace point comes give the reference’s lowest and highest heights', () => {
+    let seen = 0;
+    for (const f of fixtures) {
+      const want = f.expected as Bag;
+      if (typeof want.lowestHeight !== 'number' || f.inputs.tip === undefined || f.inputs.tip === 'flat') continue;
+      const c = caseOf(f.inputs), [nearest, farthest] = solved(c).traceDistance!;
+      length(f, Math.sqrt(nearest * nearest - c.e * c.e), want.lowestHeight, 'lowest height');
+      length(f, Math.sqrt(farthest * farthest - c.e * c.e), want.highestHeight, 'highest height');
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(2);
   });
 });

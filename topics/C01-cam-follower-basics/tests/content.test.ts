@@ -109,7 +109,7 @@ describe('every printed number comes from the reference or from the given sizes'
     // angles of the offset steps: 360 less the lowest angle and 180 less the highest angle
     ...[F17, F18.knife, F18.roller].flatMap((t) => [360 - deg(t.lowestAngle), 180 - deg(t.highestAngle)]),
     // intermediate values: squares, roots and differences of heights
-    mm(F15.displacement['60']!) + mm(F15.lowestHeight) - (mm(F15.displacement['90']!) * 0) , 8.66, 5, 2500, 75, 100, 3375, 4959, 1219, 3619, 6.93, 4,
+    mm(F15.displacement['60']!) + mm(F15.lowestHeight), 8.66, 5, 2500, 75, 100, 3375, 4959, 1219, 3619, 6.93, 4,
   ];
   sums.forEach(add);
   // values that are a height less or plus the y of the disc centre, or a length squared: taken from reference heights
