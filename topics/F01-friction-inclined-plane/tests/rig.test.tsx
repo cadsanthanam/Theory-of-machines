@@ -141,6 +141,14 @@ describe('the three activities', () => {
     expect(rig().querySelector('[data-mark]')!.getAttribute('data-mark')).toBe('10');
     expect(screen.getByTestId('f01-next').getAttribute('href')).toBe('/lab/F01/solve');
   });
+  it('lists under More the settings the learner does not choose', () => {
+    open();
+    activity(3);
+    more();
+    const numbers = screen.getByTestId('f01-numbers').textContent;
+    expect(numbers).toContain('Run length2 m');
+    expect(numbers).toContain('Push or pullset by the lab to just start the crate up');
+  });
   it('opens at the push activity from the link of the first worked example', () => {
     open({ activity: 'A002' });
     expect(screen.getByRole('button', { name: '2. Push it up' }).getAttribute('aria-current')).toBe('step');
@@ -148,6 +156,9 @@ describe('the three activities', () => {
   });
   it('keeps a guess without marking it', () => {
     open();
+    // the guess stands before the action: above the stage and its handle, and above the slider
+    const guess = document.querySelector('.f01-guess')!;
+    for (const after of [rig(), handle()]) expect(guess.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: 'Slides' }));
     expect((screen.getByRole('radio', { name: 'Slides' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
@@ -160,6 +171,16 @@ describe('each section draws itself', () => {
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
     for (const svg of container.querySelectorAll('svg[role=img]')) expect(svg.getAttribute('aria-label')!.length).toBeGreaterThan(20);
+  });
+  it('reads each state drawing once: its name is heard, the same words under it are only seen', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const cells = [...container.querySelectorAll('.f01-grid > div')];
+    expect(cells).toHaveLength(4);
+    for (const cell of cells) {
+      const said = cell.querySelector('p')!;
+      expect(said.getAttribute('aria-hidden')).toBe('true');
+      expect(cell.querySelector('svg[role=img]')!.getAttribute('aria-label')).toBe(said.textContent);
+    }
   });
   it('shows all four practice problems with two hints, and a solution only after a try', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));

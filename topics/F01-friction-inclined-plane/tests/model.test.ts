@@ -325,6 +325,12 @@ describe('properties (SSOT 5.2)', () => {
     }
     expect(pairs).toBeGreaterThan(200);
   });
+  it('reads the coefficient of a board test from the slope at which sliding starts', () => {
+    // fixture F16: the box of the board test starts to slide at 25 degrees, and its coefficient at rest is the fixture's input
+    const board = casesOf(fixtures.find((f) => f.id === 'F01-F16')!)[2]!, p = inputOf(board);
+    expect(p.slopeRad).toBeCloseTo(25 * RAD, 12);
+    near(solved({ ...p, muStatic: 0.3, muKinetic: 0.25 }).steepestSlopeCoefficient, p.muStatic, 1e-12, 1e-9, 'coefficient from the slope');
+  });
   it('the three modes give the same state and forces at the same force', () => {
     for (const p of grid) for (const effortMode of ['start-up', 'limit-down'] as const) {
       const r = M.solve(snapshot({ ...noForce(p), effortMode }));

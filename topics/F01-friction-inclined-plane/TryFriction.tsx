@@ -15,7 +15,7 @@ import { Badge, Handle, Key, Scene, add, axes, times } from './Rig';
 import type { Point } from './Rig';
 import {
   ACTIVITIES, DEG, END_OF_RUN, LAB_LINK, PLAYBACK_NOTE, PLAYBACK_SLOWDOWN, PLAY_HELD, RIG, SCRUB_STEP_S, STAGE, TABLE_HEADERS, UNITS_PER_N,
-  dataOf, explored, familyOf, fig, handleDeg, holdMark, metrics, motionAt, motionLine, moreLines, newtons, observation, scene, slideEndS, slideLine,
+  dataOf, explored, familyOf, fig, handleDeg, hiddenSettings, holdMark, metrics, motionAt, motionLine, moreLines, newtons, observation, scene, slideEndS, slideLine,
   stageText, stateSentence, tableRow,
 } from './view';
 import type { ActivityId } from './view';
@@ -114,6 +114,9 @@ export function TryFriction() {
   return <section className="try-velocity f01-try" data-testid="f01-experiment" aria-label="A crate on a ramp" data-activity={ORDER.indexOf(id) + 1} data-time={time.toFixed(4)} onKeyDown={space}>
     <nav className="f01-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f01-instruction">{a.instruction}</p>
+    <fieldset className="gear-options f01-guess"><legend>My guess (not marked): {a.guess.question}</legend>
+      {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f01-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
+    </fieldset>
 
     <div className="f01-stage">
       <div>
@@ -147,9 +150,6 @@ export function TryFriction() {
             : <Button className="vel-next" onClick={() => go(id === 'A001' ? 'A002' : 'A003')} data-testid="f01-next">{NEXT[id]}</Button>}
         </div>
 
-        <fieldset className="gear-options f01-guess"><legend>My guess (not marked): {a.guess.question}</legend>
-          {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f01-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
-        </fieldset>
       </div>
     </div>
 
@@ -161,6 +161,7 @@ export function TryFriction() {
         <div><dt>Coefficient at rest μs</dt><dd>{fig(RIG.muStatic, 2)}</dd></div>
         <div><dt>Coefficient while sliding μk</dt><dd>{fig(RIG.muKinetic, 2)}</dd></div>
         <div><dt>g</dt><dd>{RIG.gravityMPerS2} m/s²</dd></div>
+        {hiddenSettings(id).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
       </dl>
       {moreLines(id).map((line) => <p key={line} data-testid="f01-more-line">{line}</p>)}
       {time > 0 ? <p data-testid="f01-slide">{slideLine(c)}</p> : null}
