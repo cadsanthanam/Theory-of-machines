@@ -57,4 +57,22 @@ describe('D09 runs', () => {
       expect(adapter.model.solve(other as Snapshot<Params>).status).toBe('unsupported');
     expect(adapter.model.solve(input).status).toBe('valid');
   });
+  for (const [name, params] of [['the preset', PRESET], ['with a counterweight', WEIGHTED], ['four cylinders', FOUR]] as const)
+    it(`${name}: the recorded run is accepted by its own model, also after being read back from a file`, async () => {
+      const run = await adapter.run(params);
+      const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<Params>;
+      expect(solve(read)).toEqual(run.result);
+      expect(adapter.model.solve(read)).toEqual(run.result);
+      // The settings the calculation uses and the four models whose equations it uses (SSOT 2.2).
+      expect(Object.keys(read.solverConfig).sort()).toEqual(['harmonicPointsMax', 'harmonicPointsMin', 'method', 'modelD01', 'modelD07', 'modelD08', 'modelK06', 'zeroRule']);
+      expect(read.solverConfig).toMatchObject({ zeroRule: 1e-12, harmonicPointsMin: 360, harmonicPointsMax: 131072 });
+      expect(read.solverConfig).toMatchObject(Object.fromEntries(metadata.modelDependencies.map((u) => ['model' + u.topicId, u.apiVersion])));
+      expect(snapshotOf(params).solverConfig).toEqual(read.solverConfig);
+    });
+  it('the model refuses any other record of how a run was solved', () => {
+    const snapshot = snapshotOf(PRESET), config = snapshot.solverConfig;
+    const without = (name: string) => Object.fromEntries(Object.entries(config).filter(([key]) => key !== name));
+    for (const solverConfig of [{}, without('modelD08'), without('zeroRule'), { ...config, modelD07: '9.9.9' }, { ...config, zeroRule: 1e-9 }, { ...config, method: 'other' }, { ...config, modelM04: '0.1.0' }])
+      expect(solve({ ...snapshot, solverConfig }), JSON.stringify(solverConfig)).toMatchObject({ status: 'unsupported', diagnostics: [{ code: 'd09.unsupported-snapshot' }] });
+  });
 });

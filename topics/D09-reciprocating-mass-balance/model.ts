@@ -4,12 +4,12 @@
 // topic SSOT section 2. No React, no drawing.
 // The force at a crank angle is D01's inertia force, the short acceleration is K06's, the arrow sum is D07's and the arm-weighted sum is
 // D08's; none of them is written again here.
-import { CONVENTION_ID as SLIDER_FRAME, CRANK_RADIUS_MAX_M, CRANK_RADIUS_MIN_M, CRANK_SPEED_MAX_RAD_S, MASS_MAX_KG, ROD_CLEARANCE_MIN_M, ROD_LENGTH_MAX_M, ROD_LENGTH_MIN_M, d01InertiaForceAt } from '../D01-slider-crank-forces-torque/model';
+import { CONVENTION_ID as SLIDER_FRAME, CRANK_RADIUS_MAX_M, CRANK_RADIUS_MIN_M, CRANK_SPEED_MAX_RAD_S, MASS_MAX_KG, ROD_CLEARANCE_MIN_M, ROD_LENGTH_MAX_M, ROD_LENGTH_MIN_M, MODEL_VERSION as D01_MODEL_VERSION, d01InertiaForceAt } from '../D01-slider-crank-forces-torque/model';
 import type { D01MechanismParams } from '../D01-slider-crank-forces-torque/model';
 import { shortFormulaAccel } from '../K06-slider-crank-acceleration/model';
-import { isZeroOnScale, sumArrows } from '../D07-rotating-mass-balance-one-plane/model';
+import { MODEL_VERSION as D07_MODEL_VERSION, ZERO_FACTOR, isZeroOnScale, sumArrows } from '../D07-rotating-mass-balance-one-plane/model';
 import type { ArrowSum } from '../D07-rotating-mass-balance-one-plane/model';
-import { sumCouple } from '../D08-rotating-mass-balance-two-planes/model';
+import { MODEL_VERSION as D08_MODEL_VERSION, sumCouple } from '../D08-rotating-mass-balance-two-planes/model';
 import type { Diagnostic, Model, Numeric, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
 
 export { CRANK_RADIUS_MAX_M, CRANK_RADIUS_MIN_M, CRANK_SPEED_MAX_RAD_S, MASS_MAX_KG, ROD_CLEARANCE_MIN_M, ROD_LENGTH_MAX_M, ROD_LENGTH_MIN_M };
@@ -191,8 +191,16 @@ export function validate(rawSI: unknown): Validation {
   return diagnostics.length ? { ok: false, diagnostics } : { ok: true, value: { ...mechanism, cylinders, ...(counterweight ? { counterweight } : {}) } };
 }
 
+// What a run records about how it was solved (SSOT 2.2): the settings the calculation uses and the versions of the four models whose
+// equations it uses. The K06 model exports no version of its own.
+const RECORD = {
+  method: 'closed form at each crank angle; harmonics by the trapezoid rule; largest values by grid and golden section',
+  zeroRule: ZERO_FACTOR, harmonicPointsMin: HARMONIC_POINTS_MIN, harmonicPointsMax: HARMONIC_POINTS_MAX,
+  modelD01: D01_MODEL_VERSION, modelK06: '0.1.0', modelD07: D07_MODEL_VERSION, modelD08: D08_MODEL_VERSION,
+} as const;
+
 export function snapshotOf(parametersSI: Params): Snapshot<Params> {
-  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: {} };
+  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: { ...RECORD } };
 }
 
 // ---------------------------------------------------------------------------------------------- one cylinder (SSOT 2.4)
@@ -469,7 +477,9 @@ export function solve(input: Snapshot<Params>): Outcome<RunData> {
   const { topicId, modelId, modelVersion, schemaVersion, conventionId, solverConfig } = input;
   const expected = snapshotOf(input.parametersSI);
   const same = topicId === expected.topicId && modelId === expected.modelId && modelVersion === expected.modelVersion && schemaVersion === expected.schemaVersion && conventionId === expected.conventionId;
-  if (!same || !isBag(solverConfig) || Object.keys(solverConfig).length) {
+  const sameRecord = isBag(solverConfig) && Object.keys(solverConfig).sort().join() === Object.keys(RECORD).sort().join()
+    && Object.entries(RECORD).every(([key, value]) => solverConfig[key] === value);
+  if (!same || !sameRecord) {
     return { status: 'unsupported', diagnostics: [note('d09.unsupported-snapshot', 'This saved case was made for a model, version or setting that this page does not have.', same ? 'solverConfig' : 'modelId')] };
   }
   const checked = validate(input.parametersSI);
