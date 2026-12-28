@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import type { SectionId } from '../../src/shared/catalogue';
-import { AssessmentPage, ProblemCard, SolvePage } from '../../src/shared/gears/Problems';
+import { AssessmentPage, ProblemCard } from '../../src/shared/gears/Problems';
 import { Reading } from '../../src/shared/gears/Reading';
 import { ASSESSMENT_NOTE, SOLVE_NOTE } from './content';
-import { PREDICTIONS, cardFigures, lessonFigures, questions, solveProblems } from './Figures';
+import { cardFigures, lessonFigures, questions, solveProblems } from './Figures';
 import { lesson } from './lesson';
 import { metadata } from './topic';
 import { TryBrake } from './TryBrake';
@@ -10,28 +11,28 @@ import '../../src/shared/kinematics/lab.css';
 import '../../src/shared/gears/gears.css';
 import './lab.css';
 
-// The shared page shows each worked example beside a practice problem. A practice problem with no worked partner is shown under it.
-const workedCount = solveProblems.filter((p) => p.kind === 'worked').length, spare = solveProblems.filter((p) => p.kind === 'practice').slice(workedCount);
+const worked = solveProblems.filter((p) => p.kind === 'worked'), practice = solveProblems.filter((p) => p.kind === 'practice');
 
-// Each idea has its own "Predict first" line above its drawing. Two ideas share a drawing, so each gets a figure of its own name.
-const page = { ...lesson, concepts: lesson.concepts.map((c) => (c.figure ? { ...c, figure: 'idea-' + c.id } : c)) };
-const figures = {
-  ...lessonFigures,
-  ...Object.fromEntries(lesson.concepts.filter((c) => c.figure).map((c) => ['idea-' + c.id, <div key={c.id}>
-    <p className="f07-predict"><strong>Predict first.</strong> {PREDICTIONS[c.id]}</p>{lessonFigures[c.figure!]}</div>])),
-};
+// The layout of the shared Solved page, with the practice problem that has no worked partner above the way on: the shared page
+// pairs them one to one and would leave the fourth out.
+function Solve() {
+  const base = `/lab/${metadata.id}/`;
+  return <div className="gear-page" data-testid="gear-solve">
+    <h2>Worked examples and practice</h2>
+    <p>Study a worked example one step at a time. Then try its practice problem without looking.</p>
+    {SOLVE_NOTE.map((s) => <p key={s} className="gear-note">{s}</p>)}
+    {worked.map((w, i) => <div key={w.id} className="gear-pair"><ProblemCard p={w} number={i + 1} figures={cardFigures} />{practice[i] ? <ProblemCard p={practice[i]} number={i + 1} figures={cardFigures} /> : null}</div>)}
+    <h2>One more to try</h2>
+    <div data-testid="f07-spare">{practice.slice(worked.length).map((p, i) => <ProblemCard key={p.id} p={p} number={worked.length + i + 1} figures={cardFigures} />)}</div>
+    <div className="actions"><Link className="primary-link" to={base + 'assessment'}>Next: Assessment</Link><Link className="gear-link" to={base + 'experiment'}>Back to the experiment</Link></div>
+  </div>;
+}
 
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="gear-lesson" data-testid="lesson-content">
     {section === 'experiment' ? <TryBrake />
-      : section === 'solve' ? <>
-        <SolvePage topicId={metadata.id} problems={solveProblems} figures={cardFigures} />
-        <div className="gear-page" data-testid="f07-spare">
-          {spare.length ? <><h2>One more to try</h2>{spare.map((p, i) => <ProblemCard key={p.id} p={p} number={workedCount + i + 1} figures={cardFigures} />)}</> : null}
-          {SOLVE_NOTE.map((s) => <p key={s} className="gear-note">{s}</p>)}
-        </div>
-      </>
+      : section === 'solve' ? <Solve />
       : section === 'assessment' ? <AssessmentPage items={questions} note={ASSESSMENT_NOTE} figures={cardFigures} />
-      : <Reading key={section} section={section} lesson={page} meta={metadata} figures={figures} />}
+      : <Reading key={section} section={section} lesson={lesson} meta={metadata} figures={lessonFigures} />}
   </div>;
 }

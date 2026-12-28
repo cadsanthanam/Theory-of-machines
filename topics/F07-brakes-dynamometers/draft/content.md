@@ -3,7 +3,7 @@ Front matter (not learner text)
 topic: F07 Brakes and dynamometers
 content version: F07-content-0.2
 date: 24 December 2026
-SSOT revision: 0.4 (topics/F07-brakes-dynamometers/SSOT.md)
+SSOT revision: 0.7 (topics/F07-brakes-dynamometers/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -22,6 +22,8 @@ typesetting: in e^(μθ), e^(μψ) and e^x the part after ^ is to be typeset as 
 
 **The question.** Does it matter to a brake which way the drum turns?
 
+**Guess first (optional).** Reverse the drum of a band brake and keep the same pull. Does the braking torque go up, go down or stay the same? Nothing is marked. The second activity of the experiment shows it.
+
 A band brake is a belt wrapped part of the way round such a drum and pulled by a lever. In this topic you find out how hard it holds, and what that depends on.
 
 **Before you start.**
@@ -34,8 +36,8 @@ A band brake is a belt wrapped part of the way round such a drum and pulled by a
 
 - Say which way friction acts on a brake block and on the drum, and find the braking torque, the force on the lever and the rate at which heat is made.
 - Say when friction helps the lever, and find when a brake grips by itself.
-- Find the tight end of a band brake from the way the drum turns, and find the tensions, the braking torque and the pull on the lever.
-- Find the torque and the power taken by a rope brake from its two readings and the speed.
+- Find which end of a simple band brake is tight, and find the tensions, the braking torque and the pull on the lever.
+- Find the torque and the power taken by a rope brake from its two readings and the speed, and say what the readings tell about the rope's grip.
 
 **A note on the numbers.** Every coefficient of friction in this topic is a round number chosen for teaching, not data for a real lining. Nothing here says whether a real brake is strong enough, stays cool or is safe.
 
@@ -84,7 +86,7 @@ A slipping clutch makes heat at its faces in the same way. We give only the rate
 | θ | angle of wrap (radians in formulas, degrees on drawings) | rad or degrees |
 | ψ | angle round the band, measured from the slack end | rad or degrees |
 
-**Predict.** Where does the drum's energy go when the brake stops it?
+**Quick check.** Where does the drum's energy go when the brake stops it?
 
 <!-- block: F07-FIG2 kind: figure -->
 **Figure: the block brake and the two friction forces.**
@@ -110,7 +112,7 @@ The friction on the block and the friction on the drum are a pair: the same size
 
 **Moving or held.** While the drum turns under the block, the block is sliding over it, and friction is the full μN. If the drum is held still and only trying to turn, friction is only as large as the load needs, and it can grow up to μN and no further. So the torque we calculate is also the largest load torque the brake can hold.
 
-**Predict.** The drum turns counter-clockwise. Which way does it drag the block?
+**Quick check.** The drum turns counter-clockwise. Which way does it drag the block?
 
 <!-- block: F07-C3 kind: concept -->
 ## 3. The lever's balance
@@ -142,7 +144,7 @@ If the face were level with the pivot (c = 0), friction would have no moment, an
 
 **Where else.** The same balance of moments works for any lever with a sliding contact: write every force, its distance and the way it turns the lever.
 
-**Predict.** If the rubbing face were level with the pivot, would the direction of rotation matter?
+**Quick check.** If the rubbing face were level with the pivot, would the direction of rotation matter?
 
 <!-- block: F07-FIG3 kind: figure -->
 **Figure: the lever alone, with its forces.**
@@ -171,7 +173,7 @@ A brake can grip by itself only on the helping side. Turned the other way, it si
 
 **A common wrong idea.** "A brake that helps itself is always better." A brake that helps itself too much can jam. A small change of lining can do it.
 
-**Predict.** Is more help from friction always better?
+**Quick check.** Is more help from friction always better?
 
 <!-- block: F07-C5 kind: concept -->
 ## 5. A band round the drum
@@ -203,7 +205,7 @@ Here r is the radius of the drum. The band is thin, and we leave its thickness o
 
 **Where else.** A rope wound a few times round a post lets one person hold a large pull, for the same reason.
 
-**Predict.** Which end of the band is tight: the one on the lever, or the one where the drum runs in?
+**Quick check.** Which end of the band is tight: the one on the lever, or the one where the drum runs in?
 
 <!-- block: F07-FIG4 kind: figure -->
 **Figure: the band brake, both ways.**
@@ -234,7 +236,7 @@ A simple band brake **never grips by itself**: the lever end always needs some p
 
 **Where else.** A hoist brake must hold the load, and the load tries to turn the drum one way only. So the designer chooses the way round that makes the pull small for that direction.
 
-**Predict.** Reverse the drum. Does the braking torque go up or down?
+**Quick check.** Reverse the drum. Does the braking torque go up or down?
 
 <!-- block: F07-C7 kind: concept -->
 ## 7. Measuring power with a rope
@@ -255,7 +257,7 @@ If you know how many turns the rope makes, the two readings also tell you the gr
 
 **A common wrong idea.** "A dynamometer measures power." It measures two forces and a speed. The power is worked out from them.
 
-**Predict.** With the same two readings, would a thicker rope mean more power or less?
+**Quick check.** With the same two readings, would a thicker rope mean more power or less?
 
 <!-- block: F07-FIG5 kind: figure -->
 **Figure: the rope brake.**
@@ -267,7 +269,7 @@ Text alternative: "Rope brake. A rope is wound one and a half turns round a flyw
 <!-- section: F07-experiment route: experiment -->
 # Experiment
 
-For the author: one mode; an optional guess is never marked; there is no Play, because every device is in balance while the drum turns steadily (the drum's turning is shown by a curved arrow). The activity is chosen with one selector. On entry: the block brake at rest with the turning arrow, lever and block drawn, no numbers. Friction arrows are labelled "sliding". Pull, push and friction arrows share one force scale per activity, printed as a bar ("200 N" in activity 1, "500 N" in activity 2). Every number below is a model value.
+For the author: one mode; the guess of an activity is never marked, and every result of the activity (numbers, sentences, the state badge, the sizes of the force arrows, the marker and More's numbers) waits for it; there is no Play, because every device is in balance while the drum turns steadily (the drum's turning is shown by a curved arrow). The activity is chosen with one selector. On entry: the block brake at rest with the turning arrow, lever and block drawn, no numbers. Friction arrows are labelled "sliding". Pull, push and friction arrows share one force scale per activity, printed as a bar ("200 N" in activity 1, "500 N" in activity 2). Every number below is a model value.
 
 <!-- block: F07-A001 kind: activity -->
 ## Activity 1. Which way does friction push the lever?
@@ -276,7 +278,7 @@ For the author: one mode; an optional guess is never marked; there is no Play, b
 
 **Your task.** Reverse the drum and watch the friction arrow on the block. Then lower the block's face below the pivot.
 
-**Guess first (optional).** With the drum reversed, the braking torque will be: larger / smaller / the same.
+**Guess first.** With the drum reversed, the braking torque will be: larger / smaller / the same.
 
 **What to do.**
 
@@ -303,7 +305,7 @@ For the author: one mode; an optional guess is never marked; there is no Play, b
 
 **Remember.** First find which way the drum's surface moves. That tells you whether friction helps the lever or fights it.
 
-**More.** The lever with its three forces and their moments about the pivot. At 40 mm, counter-clockwise: the pull gives 108 N·m, the push N gives 114.69 N·m and friction 6.69 N·m. The arm b − μ c is 0.226 m (0.254 m reversed). The brake grips by itself at c = 685.7 mm. The pivot pin holds the lever with 341.6 N (286.8 N reversed), and the drum's bearing holds the drum with 506.3 N (450.5 N reversed). Heat rate: 841 W (748 W reversed).
+**More.** The lever with its three forces and their moments about the pivot. At 40 mm, counter-clockwise: the pull gives 108 N·m, the push N gives 114.69 N·m and friction 6.69 N·m. The arm b − μ c is 0.226 m (b + μ c = 0.254 m reversed). Where friction helps, the brake grips by itself at c = 685.7 mm. The pivot pin holds the lever with 341.6 N (286.8 N reversed), and the drum's bearing holds the drum with 506.3 N (450.5 N reversed). Heat rate: 841 W (748 W reversed).
 
 **Done when.** You have seen both directions at one face height, and the 700 mm height. There is no score.
 
@@ -316,12 +318,12 @@ For the author: the face height is changed in the steps 0, 40, 200, 400, 600, 70
 
 **Your task.** Reverse the drum and see which end of the band goes tight. Then move the marker round the band.
 
-**Guess first (optional).** The tight end will be: the lever end / the pin end.
+**Guess first.** The tight end will be: the lever end / the pin end.
 
 **What to do.**
 
 1. Read the torque and the two tensions.
-2. Drag the marker (or use the arrow keys, 2.25° a press) from the slack end to the tight end and read the tension on the way.
+2. Move the marker, by dragging or with the arrow keys (2.25° a press), from the slack end to the tight end and read the tension on the way.
 3. Press **Reverse the drum** and do the same again.
 
 **What you see.**
@@ -345,7 +347,7 @@ For the author: controls: Reverse the drum, the marker, Reset this, More, Next. 
 
 **Your task.** Hang the weight, read the spring balance, and work out the power.
 
-**Guess first (optional).** With a heavier weight the spring balance will read: more / less / the same.
+**Guess first.** With a heavier weight the spring balance will read: more / less / the same.
 
 **What to do.**
 
@@ -374,7 +376,7 @@ For the author: the weights are 200, 400 and 600 N only; at the ends: "The weigh
 <!-- section: F07-solve route: solve -->
 # Solved problems
 
-Five methods are taught here, each with a worked problem and at least one practice problem:
+Five methods are taught here, each with a worked example and at least one practice problem:
 
 - the block brake: which way friction acts, moments about the pivot, braking torque, both directions;
 - when a block brake grips by itself;
@@ -439,7 +441,7 @@ Text alternative: "Block brake: the pivot at the left end of the lever, the bloc
 4. M = (1601.47 − 600.00) × 0.200 = **200.3 N·m**.
 5. (b) Reversed, the lever end is tight: T₁ = **600.0 N**, T₂ = 600.0 / 2.66912 = **224.8 N**, M = (600.0 − 224.8) × 0.200 = **75.04 N·m**.
 6. (c) For 150 N·m, T₁ − T₂ = M / r = 750 N. Then T₂ = 750 / (2.66912 − 1) = 449.3 N and T₁ = 1199 N. Slack end on the lever: F = 449.3 × 0.100 / 0.500 = **89.9 N**. Tight end on the lever: F = 1199.3 × 0.100 / 0.500 = **239.9 N**.
-7. (d) M × ω: 200.3 × 31.42 = **6.29 kW** clockwise, and 75.04 × 31.42 = **2.36 kW** counter-clockwise.
+7. (d) M × ω: 200.29 × 31.416 = 6292 W = **6.29 kW** clockwise, and 75.04 × 31.416 = 2357 W = **2.36 kW** counter-clockwise.
 
 **Answers.** Clockwise: pin end tight, T₁ = **1601 N**, T₂ = **600.0 N**, M = **200.3 N·m**. Reversed: lever end tight, T₁ = **600.0 N**, T₂ = **224.8 N**, M = **75.04 N·m**. For 150 N·m: **89.9 N** or **239.9 N**. Heat: **6.29 kW** or **2.36 kW**.
 
@@ -462,9 +464,9 @@ Text alternative: "Block brake: the pivot at the left end of the lever, the bloc
 **Steps.**
 
 1. Net pull on the rope: 400 − 35 = 365 N. It acts at the middle of the rope: (1.2 + 0.02)/2 = 0.610 m. So M = 365 × 0.610 = **222.7 N·m**.
-2. ω = 250 × π/30 = 26.18 rad/s. P = 222.65 × 26.18 = **5.83 kW**, all turned into heat.
+2. ω = 250 × π/30 = 26.18 rad/s. P = 222.65 × 26.18 = 5829 W = **5.83 kW**, all turned into heat.
 3. Check another way: one turn of the drum does 365 × π × 1.22 = 1399 J of work, and there are 4.167 turns a second.
-4. Without the rope's thickness: 365 × 0.600 × 26.18 = **5.73 kW**, which is 1.6 % low.
+4. Without the rope's thickness: 365 × 0.600 × 26.18 = 5733 W = **5.73 kW**, which is 1.6 % low.
 5. θ = 1.5 × 2π = 9.425 rad. μ = ln(400/35) / 9.425 = ln(11.43) / 9.425 = **0.258**.
 
 **Answers.** M = **222.7 N·m**, P = **5.83 kW** (**5.73 kW** without the rope's thickness), μ = **0.258**.
@@ -543,7 +545,7 @@ For the author: fields and marking. T₁ expected 2114.26984 N, T₂ 514.26984 N
 1. The radius to the middle of the rope is (D + d)/2.
 2. P = M ω, and μ = ln(W/S)/θ with θ in radians.
 
-**Full solution.** W − S = 602 N; (D + d)/2 = 0.7625 m; M = 602 × 0.7625 = 459.0 N·m. ω = 180 × π/30 = 18.85 rad/s; P = 459.025 × 18.850 = 8.65 kW. Without the thickness: 602 × 0.750 × 18.850 = 8.51 kW. μ = ln(650/48) / (2π) = 0.415.
+**Full solution.** W − S = 602 N; (D + d)/2 = 0.7625 m; M = 602 × 0.7625 = 459.0 N·m. ω = 180 × π/30 = 18.8496 rad/s; P = 459.025 × 18.8496 = 8652 W = 8.65 kW. Without the thickness: 602 × 0.750 × 18.8496 = 8511 W = 8.51 kW. μ = ln(650/48) / (2π) = 0.415.
 
 **Answers.** M = **459.0 N·m**; P = **8.65 kW** (**8.51 kW** without the thickness); μ = **0.415**.
 
@@ -561,8 +563,8 @@ For the author: fields and marking. M expected 459.025 N·m (atol 0.005 N·m, rt
 
 **Find.** (a) N and the torque both ways. (b) How far below the pivot would the face have to be for the brake to grip by itself? What μ would make it grip by itself with the face at 80 mm? (c) The face is lowered to 600 mm below the pivot. Find the torque with the drum counter-clockwise, and compare it with a face level with the pivot. What happens if a new lining raises μ to 0.42?
 
-- (a) Counter-clockwise: N ______ N, torque ______ N·m
-- (a) Clockwise: N ______ N, torque ______ N·m
+- (a) Counter-clockwise: normal force ______ N, torque ______ N·m
+- (a) Clockwise: normal force ______ N, torque ______ N·m
 - (b) Height: ______ mm; μ: ______
 - (c) Torque: ______ N·m; how many times the torque with a level face: ______
 - (c) With μ = 0.42: still needs a pull / grips by itself
@@ -587,7 +589,7 @@ For the author: fields and marking. N 321.10092 N and 248.22695 N (atol 0.05 N, 
 <!-- section: F07-assessment route: assessment -->
 # Assessment
 
-Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
+Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
 
 <!-- block: F07-P101 kind: item -->
 ## Question 1. Friction, torque and heat
@@ -610,7 +612,7 @@ A block brake: pull 200 N at 800 mm from the pivot, block at 300 mm, face 60 mm 
 - Block: "toward the pivot": "That is the friction on the drum. On the block, friction acts the way the drum's surface moves."
 - 34.04 N·m or 567.4 N: "You took friction as helping. Clockwise, the drum drags the block away from the pivot, which eases it off."
 
-**Short solution (after a correct answer).** Friction on the block acts away from the pivot, and on the drum toward the pivot, against its turning. N = 160 / (0.300 + 0.018) = 503.1 N; M = 0.30 × 503.1 × 0.200 = 30.19 N·m; heat rate 30.19 × 41.89 = 1.26 kW.
+**Short solution (after a correct answer).** Friction on the block acts away from the pivot, and on the drum toward the pivot, against its turning. N = 160 / (0.300 + 0.018) = 503.1 N; M = 0.30 × 503.1 × 0.200 = 30.19 N·m; heat rate, keeping more figures, 30.1887 × 41.888 = 1264.5 W = 1.26 kW.
 
 For the author: marking (SSOT 3.6). N 503.14465 N (atol 0.05 N, rtol 0.01); M 30.188679 N·m (atol 0.005 N·m, rtol 0.01); heat rate 1.26454 kW (atol 0.0005 kW, rtol 0.01); the two directions marked on their own. Printed answers 503.1, 30.19 and 1.26 kW are accepted. Slip values 567.4 N, 34.04 N·m.
 

@@ -34,6 +34,9 @@ describe('the drawings agree with the model', () => {
       const tight = dataOf(bandCase(sense)).tightEnd!, slack = tight === 'pin' ? 'lever' : 'pin';
       expect(width(tight)).toBeGreaterThan(width(slack));
       expect(c.querySelector(`[data-label=${tight}]`)!.textContent).toBe('tight');
+      expect(c.querySelector(`[data-label=${slack}]`)!.textContent).toBe('slack');
+      // both ends stay named with the tensions on (SSOT 4)
+      for (const end of ['pin', 'lever']) expect(c.querySelector(`[data-end=${end}]`)!.textContent).toBe(`${end} end`);
       cleanup();
     }
   });
@@ -47,6 +50,89 @@ const reverse = () => fireEvent.click(screen.getByTestId('f07-reverse'));
 const more = () => { const d = document.querySelector('details.vel-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
 const activity = (name: string) => fireEvent.click(within(screen.getByRole('navigation', { name: 'Activities' })).getByRole('button', { name }));
 
+const tableText = (id: string) => screen.getByTestId(id).textContent!;
+const guess = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
+const words = (id: string) => [...screen.getByTestId(id).querySelectorAll('text')].map((t) => t.textContent);
+const length = (key: string) => {
+  const g = screen.getByTestId('f07-block').querySelector(`[data-force=${key}] line`)!, n = (k: string) => Number(g.getAttribute(k));
+  return Math.hypot(n('x2') - n('x1'), n('y2') - n('y1'));
+};
+const rows = () => [...screen.getByTestId('f07-weights').querySelectorAll('tbody th')].map((t) => t.textContent);
+
+/** Nothing that answers a guess is on the screen before it is made, in any of the three activities. */
+describe('before the guess', () => {
+  it('asks above the drawing in every activity', () => {
+    open();
+    for (const [name, drawing] of [['1. Which way does friction push the lever?', 'f07-block'], ['2. Wrap a band', 'f07-band'], ['3. Measure the power', 'f07-rope']] as const) {
+      activity(name);
+      const question = screen.getByText(/^My guess:/);
+      expect(question.compareDocumentPosition(screen.getByTestId(drawing)) & Node.DOCUMENT_POSITION_FOLLOWING, name).toBeTruthy();
+      expect(screen.getByTestId('f07-waits').textContent).toContain('after your guess');
+    }
+  });
+  it('gives no torque, sentence, badge or arrow size of the block brake, whatever is tried', () => {
+    open();
+    more();
+    const before = length('normal');
+    reverse();
+    slide(2);
+    expect(screen.getByTestId('f07-sense').textContent).toBe('Drum turning clockwise');
+    expect(screen.queryByTestId('f07-tiles')).toBeNull();
+    expect(screen.queryByTestId('f07-badge')).toBeNull();
+    expect(screen.queryByTestId('f07-table')).toBeNull();
+    expect(state()).toBe('');
+    expect(screen.getByTestId('f07-block').textContent).not.toMatch(/N·m|\d N/);
+    expect(screen.getByTestId('f07-block').getAttribute('aria-label')).not.toMatch(/\d/);
+    // the push and the friction are drawn at one length, the same however hard the block is pressed on
+    expect(length('normal')).toBeCloseTo(before, 6);
+    expect(length('frictionOnBlock')).toBeCloseTo(before, 6);
+    guess('Smaller');
+    expect(tiles()).toContain('Braking torque, clockwise');
+    expect(screen.getByTestId('f07-badge').textContent).toBe('Friction fights the pull');
+    expect(tableText('f07-table')).toContain('reversed');
+    expect(length('frictionOnBlock')).toBeLessThan(length('normal'));
+    expect(screen.queryByTestId('f07-waits')).toBeNull();
+  });
+  it('says nothing of which end of the band is tight', () => {
+    open();
+    activity('2. Wrap a band');
+    more();
+    reverse();
+    expect(words('f07-band')).toEqual(expect.arrayContaining(['pin end', 'lever end']));
+    expect(words('f07-band').join(' ')).not.toMatch(/tight|slack/);
+    expect(screen.getByTestId('f07-band').querySelector('[data-marker]')).toBeNull();
+    expect(screen.queryByTestId('f07-slider')).toBeNull();
+    expect(screen.queryByTestId('f07-tiles')).toBeNull();
+    expect(screen.queryByTestId('f07-table')).toBeNull();
+    expect(screen.queryByTestId('f07-plot')).toBeNull();
+    expect(screen.queryByTestId('f07-points')).toBeNull();
+    expect(state()).toBe('');
+    guess('The lever end');
+    expect(words('f07-band')).toContain('tight');
+    expect(screen.getByTestId('f07-band').querySelector('[data-marker]')).not.toBeNull();
+    expect(tiles()).toContain('Tight tension (lever end)');
+    expect(screen.getByTestId('f07-points')).toBeTruthy();
+  });
+  it('gives no reading of the spring balance for another weight', () => {
+    open();
+    activity('3. Measure the power');
+    more();
+    expect(tiles()).toBe('Dead weight, W400 NSpring balance, S35.0 N');
+    fireEvent.click(screen.getByRole('radio', { name: '600 N' }));
+    expect(tiles()).toBe('Dead weight, W600 NSpring balance, Safter your guess');
+    expect(screen.getByTestId('f07-experiment').textContent).not.toContain('52.5');
+    expect(screen.getByTestId('f07-rope').getAttribute('aria-label')).not.toContain('52.5');
+    expect(words('f07-rope')).toContain('S = ?');
+    expect(screen.queryByTestId('f07-weights')).toBeNull();
+    expect(state()).toBe('');
+    expect(screen.getByTestId('f07-says').textContent).toBe('');
+    guess('More');
+    expect(tiles()).toContain('52.5 N');
+    expect(words('f07-rope')).toContain('S = 52.5 N');
+    expect(rows()).toEqual(['200 N', '400 N', '600 N']);
+  });
+});
+
 describe('the block brake', () => {
   it('shows no numbers on entry', () => {
     open();
@@ -56,20 +142,28 @@ describe('the block brake', () => {
   });
   it('compares the two directions, then finds the height at which it grips by itself', () => {
     open();
+    guess('Smaller');
     reverse();
     expect(state()).toContain('26.76 N·m');
     expect(state()).toContain('23.81 N·m');
     expect(tiles()).toContain('Braking torque, clockwise23.81 N·m');
     reverse();
     slide(5);
+    // no force but the pull is given, so the key names no other arrow
+    expect(screen.getByTestId('f07-experiment').textContent).toContain('Arrow: F, the pull (solid). The brake grips by itself');
+    expect(screen.getByTestId('f07-experiment').textContent).not.toContain('N, the push of the block');
     expect(screen.getByTestId('f07-badge').textContent).toBe('Grips by itself');
     expect(state()).toContain('No pull is needed');
     expect(tiles()).toContain('no value');
   });
-  it('lists the moments under More', () => {
+  it('lists the moments under More, for the state on the stage', () => {
     open();
+    guess('Larger');
     more();
-    expect(screen.getByTestId('f07-table').textContent).toContain('Moment of friction');
+    expect(tableText('f07-table')).toContain('Moment of friction');
+    expect(tableText('f07-table')).toContain('(748 W reversed)');
+    reverse();
+    expect(tableText('f07-table')).toContain('(841 W reversed)');
   });
 });
 
@@ -77,12 +171,18 @@ describe('the band brake', () => {
   it('reverses, and reads the tension at the marker', () => {
     open();
     activity('2. Wrap a band');
+    guess('The lever end');
+    more();
     slide(100);
     expect(state()).toContain('Here the band pulls with 1601 N.');
+    expect(tableText('f07-points')).toContain('1601 N');
     reverse();
     expect(screen.getByTestId('f07-value').textContent).toContain('0.00°');
     expect(state()).toContain('only 75.04 N·m');
     expect(tiles()).toContain('Braking torque, clockwise200.3 N·m');
+    // the table beside the plot is of the drum as it turns now
+    expect(tableText('f07-points')).toContain('224.8 N');
+    expect(tableText('f07-points')).not.toContain('1601 N');
   });
 });
 
@@ -92,16 +192,22 @@ describe('the rope brake', () => {
     activity('3. Measure the power');
     expect(tiles()).toContain('35.0 N');
     expect(tiles()).not.toContain('kW');
+    guess('More');
+    expect(tiles()).not.toContain('kW');
     fireEvent.click(screen.getByRole('radio', { name: '600 N' }));
     expect(tiles()).toContain('8.74 kW');
     expect(screen.getByTestId('f07-says').textContent).toContain('8.75 %');
   });
-  it('shows the power once More is opened', () => {
+  it('shows the power once More is opened, for the weight on the rope', () => {
     open();
     activity('3. Measure the power');
+    guess('The same');
     more();
     expect(tiles()).toContain('5.83 kW');
-    expect(screen.getByTestId('f07-weights').querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(tableText('f07-table')).toContain('222.7 N·m');
+    expect(rows()).toHaveLength(3);
+    fireEvent.click(screen.getByRole('radio', { name: '200 N' }));
+    expect(tableText('f07-table')).toContain('2.91 kW');
   });
   it('opens at the activity a worked example asks for, once', () => {
     askFor('A003');
@@ -112,18 +218,40 @@ describe('the rope brake', () => {
 });
 
 describe('each section draws itself', () => {
+  it('checks the fourth practice problem and shows its solution', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    const card = within(screen.getByTestId('gear-F07-P007')), boxes = screen.getByTestId('gear-F07-P007').querySelectorAll('input[type=text]');
+    // the answers of the manuscript (draft/content.md, F07-P007)
+    ['321.1', '19.27', '248.2', '14.89', '625', '3.125', '420.0', '25'].forEach((value, i) => fireEvent.change(boxes[i]!, { target: { value } }));
+    expect(boxes).toHaveLength(8);
+    fireEvent.click(card.getByRole('radio', { name: 'grips by itself' }));
+    fireEvent.click(card.getByTestId('gear-check'));
+    expect(card.getByTestId('gear-result').textContent).toContain('Right.');
+    fireEvent.click(card.getByTestId('gear-solution-button'));
+    expect(card.getByTestId('gear-solution').textContent).toContain('N = 7000 N');
+  });
+  it('asks each question of the Concepts once, and marks the drawing that grips by itself', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    expect(container.textContent).not.toContain('Predict first');
+    expect(container.textContent!.split('Where does the drum’s energy go when the brake stops it?')).toHaveLength(2);
+    expect(container.querySelector('[data-figure=leverForces]')!.textContent).toContain('Grips by itself');
+  });
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
     expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
   });
-  it('shows all four practice problems, with drawings, stepped hints and lab links', () => {
+  it('shows all four practice problems above the way on, with drawings, stepped hints and lab links', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
     expect(screen.getAllByTestId(/^gear-F07-P00\d$/)).toHaveLength(7);
     expect(within(screen.getByTestId('f07-spare')).getByTestId('gear-F07-P007')).toBeTruthy();
     expect(screen.getAllByTestId('f07-hint')).toHaveLength(8);
     expect(screen.getAllByTestId('f07-lab-link')).toHaveLength(3);
+    // one way on, after the fourth practice problem
+    const next = screen.getByRole('link', { name: 'Next: Assessment' });
+    expect(screen.getByTestId('gear-F07-P007').compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(next.getAttribute('href')).toBe('/lab/F07/assessment');
     for (const id of ['P001', 'P002', 'P003', 'P004', 'P007']) expect(screen.getByTestId('gear-F07-' + id).querySelector('figure svg')).not.toBeNull();
   });
 });

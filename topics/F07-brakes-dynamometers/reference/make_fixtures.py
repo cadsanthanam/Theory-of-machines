@@ -553,7 +553,7 @@ def main():
     data = {
         "topic": "F07",
         "title": "Brakes and dynamometers",
-        "ssotRevision": "0.6",
+        "ssotRevision": "0.7",
         "status": "draft; T0 BLOCKED; not reviewed",
         "modelId": "f07-brake-dynamometer",
         "modelVersion": "0.1.0",

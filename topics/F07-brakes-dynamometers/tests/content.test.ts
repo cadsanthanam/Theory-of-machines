@@ -1,13 +1,15 @@
 // F07 written sections against draft/fixtures.json, which the Python reference writes without the model: the givens, every answer and
 // slip, every number printed in the text, the printed arithmetic, and the rules for questions and feedback.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { ASSESSMENT_NOTE, CASES, FIGURE_CASES, HINTS, RULE, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
-import { FIGURES, OUTCOMES, lesson } from '../lesson';
+import { ASSESSMENT_NOTE, CASES, FIGURE_CASES, HINTS, RULE, SOLVE_NOTE, TRY_IN_LAB, items, practice, worked } from '../content';
+import { ACTIVITIES } from '../activities';
+import { FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Case = { inputs: Record<string, unknown>; expected: Record<string, unknown>; name?: string; tolerance: Record<string, unknown> };
@@ -220,7 +222,7 @@ const strings = (x: unknown, skip = /^(id|kind|lo|to|figure|topicId|objective)$/
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !skip.test(k)).flatMap(([, v]) => strings(v, skip)) : [];
 /** A problem's words: prompt, labels, options, steps, explanation, feedback, hints and title. */
 const words = (p: GearProblem) => [p.prompt, p.slip, ...(p.given ?? []), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.methods), p.explanation, ...strings(p.hint),
-  ...strings(HINTS[p.id]), ...strings(TRY_IN_LAB[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a])), TITLES[p.id]!];
+  ...strings(HINTS[p.id]), ...strings(TRY_IN_LAB[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]))];
 
 const PROBLEM: Readonly<Record<string, readonly string[]>> = {
   P001: ['F1', 'F2', 'F3'], P002: ['F6', 'F7', 'F8'], P003: ['F10'], P004: ['F12'], P005: ['F13'], P006: ['F14'], P007: ['F15'],
@@ -231,7 +233,7 @@ const LESSON_POOL = poolOf(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F10'], [/
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...OUTCOMES]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...metadata.objectives.map((o) => o.title)]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     for (const [key, f] of Object.entries(FIGURES)) {
       const pool = key in FIGURE_CASES ? POOLS[key.slice(0, 4).toUpperCase()]! : LESSON_POOL;
@@ -246,11 +248,14 @@ describe('every printed number is a number of the reference', () => {
   });
 });
 
-// ---- The arithmetic printed in the working is right for the figures it prints.
+// ---- The arithmetic printed in the working is right for the figures it prints. A product is stated in the unit it comes out in (watts,
+// never kilowatts straight after the sum), and a change of watts into kilowatts is checked on its own.
 function printedSums(line: string): { sum: string; got: number; want: number; places: number }[] {
-  const flat = line.replace(/°/g, '');
+  const flat = line.replace(/°/g, '').replace(/\*/g, '');
+  const changes = [...flat.matchAll(/(\d+(?:\.\d+)?) W = (\d+\.(\d+)) kW/g)]
+    .map((m) => ({ sum: m[0], got: Number(m[1]) / 1000, want: Number(m[2]), places: m[3]!.length }));
   // a right-hand side that is itself a product or a fraction is not a result
-  return [...flat.matchAll(/ = (−?\d+(?:\.(\d+))?)(?!\.?\d| ?[×/])( kW)?/g)].flatMap((m) => {
+  return [...changes, ...[...flat.matchAll(/ = (−?\d+(?:\.(\d+))?)(?!\.?\d| ?[×/])/g)].flatMap((m) => {
     const before = flat.slice(0, m.index);
     let left = /(?:[\d.π×/+−() ]|ln|e\^)*$/.exec(before)![0].trim();
     // a bracket straight after a symbol is a product with that symbol, which the figures alone cannot repeat
@@ -260,13 +265,14 @@ function printedSums(line: string): { sum: string; got: number; want: number; pl
     while (left && (unbalanced() || /^(?:[+×/)]|\.(?!\d))/.test(left))) left = left.slice(1).trim();
     if (!/\d.*[×/+−].*|ln|e\^/.test(left)) return [];
     const code = left.replace(/×/g, '*').replace(/−/g, '-').replace(/(\d)π/g, '$1*π').replace(/π/g, 'Math.PI').replace(/ln/g, 'Math.log').replace(/e\^/g, 'Math.exp');
-    const got = Function(`"use strict"; return (${code});`)() as number, kilo = m[3] ? 1000 : 1;
-    return [{ sum: `${left} = ${m[1]}`, got: got / kilo, want: Number(m[1]!.replace('−', '-')), places: m[2]?.length ?? 0 }];
-  });
+    const got = Function(`"use strict"; return (${code});`)() as number;
+    return [{ sum: `${left} = ${m[1]}`, got, want: Number(m[1]!.replace('−', '-')), places: m[2]?.length ?? 0 }];
+  })];
 }
-/** Working values are shown to about four figures but carried in full, so the last figure may differ by one. */
-const offBy = (s: { got: number; want: number; places: number }) =>
-  Math.abs(s.got - s.want) > Math.max(1.5 * 10 ** -s.places * (s.want / s.got > 100 ? 1000 : 1), 0.002 * Math.abs(s.want));
+/** The figures as printed give the result as printed: no more than half a unit of its last place apart. */
+const offBy = (s: { got: number; want: number; places: number }) => Math.abs(s.got - s.want) > 0.5 * 10 ** -s.places + 1e-9;
+
+const manuscript = readFileSync(new URL('../draft/content.md', import.meta.url), 'utf8');
 
 describe('printed arithmetic', () => {
   const lines = [...all.flatMap(words), ...strings(lesson)];
@@ -275,11 +281,46 @@ describe('printed arithmetic', () => {
     expect(sums.length).toBeGreaterThan(50);
     expect(sums.filter(offBy)).toEqual([]);
   });
+  it('is right in the manuscript wherever a power is printed', () => {
+    const sums = manuscript.split('\n').filter((l) => / k?W\b/.test(l)).flatMap(printedSums);
+    expect(sums.length).toBeGreaterThan(8);
+    expect(sums.filter(offBy)).toEqual([]);
+  });
   it('the check would see a wrong one', () => {
     expect(printedSums('M = 0.35 × 477.9 × 0.160 = 27.76 N·m').filter(offBy)).toHaveLength(1);
-    expect(printedSums('P = 222.65 × 26.18 = 5.93 kW').filter(offBy)).toHaveLength(1);
+    expect(printedSums('P = 222.65 × 26.18 = 5829 W = 5.93 kW').filter(offBy)).toHaveLength(1);
+    // watts labelled as kilowatts
+    expect(printedSums('P = 222.65 × 26.18 = 5.83 kW').filter(offBy)).toHaveLength(1);
+    expect(printedSums('P = 200.3 × 31.42 = 6292 W').filter(offBy)).toHaveLength(1);
     expect(printedSums('μ = ln(11.43) / 9.425 = 0.268').filter(offBy)).toHaveLength(1);
     expect(printedSums('F = 1333.3 × (0.300 − 0.015) / 0.750 = 506.7 and e^(0.25 × 3.927) = 2.669 and 8 − 3 = 5').filter(offBy)).toEqual([]);
+  });
+});
+
+describe('the words shared with the specification', () => {
+  it('lists as objectives the manuscript’s "What you will be able to do", none of which answers the opening guess', () => {
+    const block = manuscript.split('**What you will be able to do.**')[1]!.split('**A note')[0]!;
+    const bullets = block.split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2).replace(/\.$/, ''));
+    const titles = metadata.objectives.map((o) => o.title);
+    expect(titles).toEqual(bullets);
+    for (const t of titles) expect(t).not.toMatch(/rotation|way the drum turns|drum turns/i);
+  });
+  it('prints in the manuscript the opening guess of the Overview and the question of each quick check', () => {
+    const plain = manuscript.replace(/’/g, "'");
+    expect(plain).toContain(lesson.overview.guess.replace(/’/g, "'"));
+    expect(manuscript.match(/\*\*Quick check\.\*\*/g)).toHaveLength(lesson.concepts.length);
+    // the second check says which layout it means, and the sixth first states that the lever end is slack
+    for (const c of lesson.concepts) expect(plain).toContain(c.check!.task.replace(', in the layout drawn', '').replace('The band brake has its lever end slack. ', '').replace(/’/g, "'"));
+  });
+  it('gives each activity the instruction, guess, steps and line to remember of the manuscript', () => {
+    const plain = manuscript.replace(/\*\*/g, '').replace(/’/g, "'");
+    const said = (s: string) => expect(plain).toContain(s.replace(/’/g, "'"));
+    for (const a of Object.values(ACTIVITIES)) {
+      said(`Your task. ${a.instruction}`);
+      said(`Guess first. ${a.guess.question} ${a.guess.options.join(' / ').toLowerCase()}.`);
+      a.steps.forEach((step, i) => said(`${i + 1}. ${step}`));
+      said(`Remember. ${a.remember}`);
+    }
   });
 });
 
@@ -289,7 +330,6 @@ describe('questions and feedback', () => {
     expect(practice.map((p) => p.id.slice(4))).toEqual(['P004', 'P005', 'P006', 'P007']);
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
-    expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) expect(FIGURES).toHaveProperty(p.figure!);
     for (const p of all) if (p.figure) { expect(FIGURES).toHaveProperty(p.figure); expect(FIGURE_CASES).toHaveProperty(p.figure); }
     for (const p of [...practice, ...items]) for (const hint of HINTS[p.id]!) expect(p.hint).toContain(hint);
@@ -325,9 +365,8 @@ describe('questions and feedback', () => {
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
   });
-  it('asks for recall of every objective, has an outcome for each, and ends the scope line with the draft notice', () => {
+  it('asks for recall of every objective and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
-    expect(OUTCOMES).toHaveLength(metadata.objectives.length);
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.topicId).toBe(metadata.id);
     expect(lesson.overview.prior.map((p) => p.label)).toEqual(['Friction and inclined plane', 'Belt tension and power']);

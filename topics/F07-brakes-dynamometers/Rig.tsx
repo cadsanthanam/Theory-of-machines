@@ -67,6 +67,9 @@ const COLOUR: Readonly<Record<ForceArrow['key'], string>> = {
 };
 const SHORT: Readonly<Record<ForceArrow['key'], string>> = { pull: 'F', normal: 'N', frictionOnBlock: 'on block', frictionOnDrum: 'on drum', pivot: 'pin' };
 
+/** The length of an arrow that shows a direction only. */
+const PLAIN_MM = 50;
+
 export interface BlockProps {
   readonly input: BlockInput;
   readonly label: string;
@@ -76,11 +79,13 @@ export interface BlockProps {
   /** `all`: every force to the one scale. `lever`: the forces on the lever. `none`: only the pull, at a fixed length and with no value. */
   readonly forces: 'all' | 'lever' | 'none';
   readonly values?: boolean;
+  /** Draw N and the friction at one length, so that the drawing shows which way they act and not how large they are. */
+  readonly directionsOnly?: boolean;
   readonly dims?: boolean;
   readonly turning: Turning;
 }
 
-export function BlockDrawing({ input, label, testId, box, forces, values, dims, turning }: BlockProps) {
+export function BlockDrawing({ input, label, testId, box, forces, values, directionsOnly, dims, turning }: BlockProps) {
   const l = blockLayout(input), lever = forces === 'lever', own = box ?? l.bounds;
   const reach = Math.max(120, l.pullPointMm[0] * 0.12);
   const wanted: Box = {
@@ -92,7 +97,8 @@ export function BlockDrawing({ input, label, testId, box, forces, values, dims, 
     const at = f.at, pivot = at(l.pivotMm), contact = at(l.contactMm), end = at(l.pullPointMm);
     const top = at([0, l.blockTopMm])[1], half = Math.max(16 * u, l.drum.radiusMm * f.k * 0.34), blockHeight = contact[1] - top;
     const shoe = 60 * f.k;
-    const shown = forces === 'none' ? [] : l.arrows.filter((a) => !lever || a.key !== 'frictionOnDrum');
+    const shown = forces === 'none' ? [] : l.arrows.filter((a) => !lever || a.key !== 'frictionOnDrum').map((q) => (!directionsOnly || q.key === 'pull' ? q
+      : { ...q, toMm: [q.fromMm[0] + PLAIN_MM * Math.sign(q.toMm[0] - q.fromMm[0]), q.fromMm[1] + PLAIN_MM * Math.sign(q.toMm[1] - q.fromMm[1])] as const }));
     /** The dimension lines stand above the brake: the longest highest. */
     const row = (i: number) => at([0, Math.max(l.blockTopMm, 0)])[1] - (16 + 20 * i) * u;
     const [a, b, c] = l.dimensions;
@@ -109,10 +115,11 @@ export function BlockDrawing({ input, label, testId, box, forces, values, dims, 
         const from = at(q.fromMm), to = at(q.toMm), rightward = to[0] >= from[0];
         const name = values ? (q.key === 'pull' ? `F = ${q.newtons} N` : q.key === 'normal' ? `N = ${forceText(q.newtons)}` : `${SHORT[q.key]} ${forceText(q.newtons)}`) : SHORT[q.key];
         // The friction labels start outside the block, one above its face and one below, clear of the lever.
-        const spot: { x: number; y: number; anchor: 'start' | 'end' | 'middle' } = q.key === 'pull' ? { x: to[0] - 6 * u, y: to[1] + 4 * u, anchor: 'end' }
-          : q.key === 'normal' ? { x: to[0] + 6 * u, y: to[1] + 2 * u, anchor: 'start' }
+        // On a narrow screen the pull's name stands above its end of the lever and N's above the friction names, so that none covers another.
+        const spot: { x: number; y: number; anchor: 'start' | 'end' | 'middle' } = q.key === 'pull' ? { x: from[0] + 4 * u, y: from[1] - 9 * u, anchor: 'end' }
+          : q.key === 'normal' ? { x: to[0] + 6 * u, y: Math.min(to[1] + 2 * u, contact[1] - 17 * u), anchor: 'start' }
           : { x: contact[0] + (rightward ? 1 : -1) * (half + 6 * u), y: from[1] + (q.key === 'frictionOnBlock' ? -1 * u : 13 * u), anchor: rightward ? 'start' : 'end' };
-        return <g key={q.key} data-force={q.key} data-newtons={q.newtons}>
+        return <g key={q.key} data-force={q.key} data-newtons={directionsOnly ? undefined : q.newtons}>
           <Force from={from} to={to} u={u} kind={q.line} colour={COLOUR[q.key]} />
           <text x={spot.x} y={spot.y} fontSize={12 * u} textAnchor={spot.anchor}>{name}</text>
         </g>;
@@ -175,13 +182,13 @@ export function BandDrawing({ input, label, testId, tensions, values, markerStep
         <text x={at(q.toMm)[0] - 6 * u} y={at(q.toMm)[1] + 6 * u} fontSize={12 * u} textAnchor="end">{values ? `F = ${q.newtons} N` : 'F'}</text></g>)}
       {l.arrows.length === 0 ? <><Force from={at(l.pullPointMm)} to={[at(l.pullPointMm)[0], at(l.pullPointMm)[1] + 26 * u]} u={u} kind="solid" colour={COLOUR.pull} />
         <text x={at(l.pullPointMm)[0] - 6 * u} y={at(l.pullPointMm)[1] + 26 * u} fontSize={12 * u} textAnchor="end">F</text></> : null}
+      {/* Both ends are always named; with the tensions on, each name has "tight" or "slack" under it. */}
+      <text data-end="pin" x={pinMid[0] - (tensions ? 16 : 6) * u} y={pinMid[1] + (tensions ? 16 : 14) * u} fontSize={12 * u} textAnchor="end">pin end</text>
+      <text data-end="lever" x={leverMid[0] + (tensions ? 10 : 8) * u} y={leverMid[1]} fontSize={12 * u}>lever end</text>
       {tensions ? <>
-        <text data-label="pin" x={pinMid[0] - 16 * u} y={pinMid[1] + 16 * u} fontSize={12 * u} fontWeight={700} textAnchor="end">{l.pinRun.label}</text>
-        <text data-label="lever" x={leverMid[0] + 10 * u} y={leverMid[1]} fontSize={12 * u} fontWeight={700}>{l.leverRun.label}</text>
-      </> : <>
-        <text x={pinMid[0] - 6 * u} y={pinMid[1] + 14 * u} fontSize={12 * u} textAnchor="end">pin end</text>
-        <text x={leverMid[0] + 8 * u} y={leverMid[1]} fontSize={12 * u}>lever end</text>
-      </>}
+        <text data-label="pin" x={pinMid[0] - 16 * u} y={pinMid[1] + 30 * u} fontSize={12 * u} fontWeight={700} textAnchor="end">{l.pinRun.label}</text>
+        <text data-label="lever" x={leverMid[0] + 10 * u} y={leverMid[1] + 14 * u} fontSize={12 * u} fontWeight={700}>{l.leverRun.label}</text>
+      </> : null}
       {marker && spot ? <g data-marker={marker.psiDeg.toFixed(2)}>
         <line x1={centre[0]} y1={centre[1]} x2={spot[0]} y2={spot[1]} stroke="var(--marker)" strokeWidth={1.4 * u} />
         <circle cx={spot[0]} cy={spot[1]} r={6 * u} fill="var(--marker)" stroke="var(--stage)" strokeWidth={1.5 * u} />
@@ -195,7 +202,7 @@ export function BandDrawing({ input, label, testId, tensions, values, markerStep
   }}</Stage>;
 }
 
-export function RopeDrawing({ weightN, label, testId }: { weightN: number; label: string; testId?: string | undefined }) {
+export function RopeDrawing({ weightN, label, testId, hideReading }: { weightN: number; label: string; testId?: string | undefined; hideReading?: boolean }) {
   const l = ropeLayout(weightN), R = l.rope.radiusMm, floor = l.floorMm, D = l.drum.radiusMm;
   const box: Box = { left: -R - 420, right: R + 420, bottom: floor - 90, top: R + 90 };
   return <Stage box={box} label={label} testId={testId} maxHeight={460}>{(f, u) => {
@@ -212,9 +219,10 @@ export function RopeDrawing({ weightN, label, testId }: { weightN: number; label
       <rect x={left[0] - 9 * u} y={ground[1] - 46 * u} width={18 * u} height={34 * u} rx={4 * u} fill="var(--surface)" stroke="var(--ground)" strokeWidth={1.6 * u} />
       <line x1={left[0]} x2={left[0]} y1={ground[1] - 12 * u} y2={ground[1]} stroke="var(--ground)" strokeWidth={2 * u} />
       <text data-label="weight" x={down[0] - box2 / 2 - 4 * u} y={down[1] + box2 / 2} fontSize={12 * u} fontWeight={700} textAnchor="end">{l.weight.label}</text>
-      <text data-label="spring" x={left[0] + 13 * u} y={ground[1] - 26 * u} fontSize={12 * u} fontWeight={700}>{l.balance.label}</text>
+      <text data-label="spring" x={left[0] + 13 * u} y={ground[1] - 26 * u} fontSize={12 * u} fontWeight={700}>{hideReading ? 'S = ?' : l.balance.label}</text>
       <text x={centre[0]} y={centre[1] + 18 * u} fontSize={11 * u} textAnchor="middle">{l.labels.drum}</text>
-      <text x={left[0] + 8 * u} y={centre[1] + 44 * u} fontSize={11 * u}>{l.labels.rope}</text>
+      {/* Below the drum, where the rope is straight and nothing crosses its name. */}
+      <text x={left[0] + 8 * u} y={centre[1] + R * f.k + 16 * u} fontSize={11 * u}>{l.labels.rope}</text>
     </>;
   }}</Stage>;
 }
