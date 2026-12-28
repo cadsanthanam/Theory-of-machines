@@ -10,7 +10,7 @@ const nRpm = fig(naturalRpm, 0), xRpm = fig(crossoverRpm, 0), floor = (s: { floo
 const spring = sig(rig.springPartN!), damper = sig(rig.damperPartN!), total = sig(rig.floorForceAmplitudeN!), plain = sig(rig.springPartN! + rig.damperPartN!);
 const [stiff, , soft] = MOUNTS.map((m) => solved(machine({ stiffnessNPerM: m.k })));
 /** The short form at 600 rev/min for a mount, in newtons. */
-const short = (r: number) => sig(RIG.forceAmplitudeN / (r * r - 1));
+const short = (s: { transmissibilityShortForm?: number }) => sig(s.transmissibilityShortForm! * RIG.forceAmplitudeN);
 const moving = solved(INSTRUMENT), stretchMm = sig(1000 * moving.mountStretchM!), moveMm = sig(1000 * moving.instrumentSwingM!), benchMm = fig(1000 * INSTRUMENT.baseAmplitudeM, 0);
 const wrongStretch = sig(1000 * (INSTRUMENT.baseAmplitudeM - moving.instrumentSwingM!));
 const lightlyDamped = sig(ratiosAt(designFor(0).requiredRatio, 0.05).transmissibility);
@@ -22,7 +22,6 @@ export const lesson: LessonData = {
     question: 'Do spring mounts always keep a machine’s shaking away from the floor?',
     paragraphs: [
       'A machine with a small out-of-balance stands on four mounts on a workshop floor. Below it, people work at a bench that must stay still. The mounts act as springs and dampers. It seems sensible to stand a shaking machine on springs. Does that always help?',
-      'You will find the share of the shaking force that reaches the floor, say when mounts reduce it and when damping helps or hurts, choose mounts that give the reduction you need, and, for a floor that moves, find how much the mounted mass moves and how much the mount stretches.',
     ],
     guess: `The machine shakes with a force of ${RIG.forceAmplitudeN} N. You will run it up from rest. Will the floor feel less than ${RIG.forceAmplitudeN} N at every speed, only above some speed, or at no speed?`,
     guessNote: 'Write your guess down. The experiment will show you.',
@@ -36,7 +35,7 @@ export const lesson: LessonData = {
     ['r, ζ', 'frequency ratio ω/ωn and damping ratio c/cc', 'none'], ['TR', 'transmissibility: the share of the shaking force that reaches the floor', 'none'],
     ['isolation', 'the share kept away from the floor, (1 − TR) × 100 %, quoted only when TR is below 1', '%'],
     ['MF', 'magnification factor of Forced vibration and resonance, 1/√((1 − r²)² + (2ζr)²)', 'none'], ['X₀', 'slow-push displacement F₀/k', 'm (mm)'],
-    ['mu e', 'out-of-balance: a small mass mu times its distance e from the axis', 'kg·m'], ['FT', 'size of the force on the floor, on top of the weight', 'N'],
+    ['mᵤe', 'out-of-balance: a small mass mᵤ times its distance e from the axis', 'kg·m'], ['FT', 'size of the force on the floor, on top of the weight', 'N'],
     ['X', 'size of the machine’s swing', 'm (mm)'], ['δst', 'how far the weight squeezes the mounts', 'm (mm)'], ['Y, Z', 'size of the floor’s motion; size of the mount’s stretch', 'm (mm)'],
   ],
   concepts: [
@@ -70,8 +69,8 @@ export const lesson: LessonData = {
         replies: ['Not quite. That is what happens below 1.41.', 'Right. It ties the machine more firmly to the floor.'] } },
     { id: 'choosing', title: 'Choosing mounts', figure: 'sink', gist: 'To isolate, the machine must run well above its natural frequency on the mounts, so the mounts must be soft.',
       body: [
-        `With damping neglected, and r above 1, TR = 1/(r² − 1), so for a required TR you need r = √(1 + 1/TR). Then ωn = ω/r and k = m ωn². The weight squeezes softer mounts further: δst = g/ωn². At 600 rev/min this short form gives ${short(stiff!.frequencyRatio)} N for stiff mounts of 160 kN/m and ${short(soft!.frequencyRatio)} N for soft mounts of 25 kN/m. With dampers of ${LIGHT_C} N·s/m the true values are ${floor(stiff!)} and ${floor(soft!)}. The weight of the machine squeezes the soft mounts ${sig(1000 * soft!.staticDeflectionM)} mm.`,
-        `Damping makes the mounts pass a little more than the short form says when it is light, and much more when it is heavier and the machine is far above resonance. For TR = 0.1 with ζ = 0.05 the true TR is ${lightlyDamped}. The soft mounts above have ζ = ${sig(soft!.dampingRatio)} and pass ${floor(soft!)}, not ${short(soft!.frequencyRatio)} N.`,
+        `With damping neglected, and r above 1, TR = 1/(r² − 1), so for a required TR you need r = √(1 + 1/TR). Then ωn = ω/r and k = m ωn². The weight squeezes softer mounts further: δst = g/ωn². At 600 rev/min this short form gives ${short(stiff!)} N for stiff mounts of 160 kN/m and ${short(soft!)} N for soft mounts of 25 kN/m. With dampers of ${LIGHT_C} N·s/m the true values are ${floor(stiff!)} and ${floor(soft!)}. The weight of the machine squeezes the soft mounts ${sig(1000 * soft!.staticDeflectionM)} mm.`,
+        `Damping makes the mounts pass a little more than the short form says when it is light, and much more when it is heavier and the machine is far above resonance. For TR = 0.1 with ζ = 0.05 the true TR is ${lightlyDamped}. The soft mounts above have ζ = ${sig(soft!.dampingRatio)} and pass ${floor(soft!)}, not ${short(soft!)} N.`,
       ],
       equations: ['TR = 1/(r² − 1), so r = √(1 + 1/TR)', 'ωn = ω/r; k = m ωn²; δst = g/ωn²'],
       check: { task: 'A machine runs well above its natural frequency on its mounts. If the mounts are made a little stiffer, will they pass more shaking to the floor or less?', options: ['More.', 'Less.'], answer: 0,

@@ -49,6 +49,9 @@ const step = (name: string) => fireEvent.click(screen.getByRole('button', { name
 const open = () => render(createElement(MemoryRouter, null, createElement(TryIsolation)));
 const dots = () => screen.getByTestId('v04-curve').querySelectorAll('[data-dot]').length;
 const explored = () => screen.getByTestId('v04-experiment').getAttribute('data-explored');
+const GUESSES = [['My guess: when will the floor feel less than 200 N?', 'At no speed'], ['My guess: where will the heavier damper pass less force?', 'At neither'],
+  ['My guess: which mounts will keep it under 20 N?', 'Stiff']] as const;
+const guess = (activity: 1 | 2 | 3) => { const [legend, option] = GUESSES[activity - 1]!; pick(legend, option); };
 
 describe('running the machine up', () => {
   it('starts at rest, with an empty curve and Play switched off', () => {
@@ -61,6 +64,7 @@ describe('running the machine up', () => {
   });
   it('adds one point for each speed and says what the floor feels', () => {
     open();
+    guess(1);
     speed(190);
     expect(screen.getByTestId('v04-rig').querySelector('[data-force]')!.getAttribute('data-force'), 'held with the shaking force largest upward').toBe('200.000');
     expect(dots()).toBe(1);
@@ -94,6 +98,7 @@ describe('the dampers and the mounts', () => {
   it('speaks for each case once it has been played and compares after all four', () => {
     open();
     step('2. Add damping');
+    guess(2);
     expect(says()).toBe('');
     fireEvent.click(screen.getByTestId('v04-forward'));
     expect(says()).toBe('About 1020 N, 5.10 times the shaking force.');
@@ -113,11 +118,33 @@ describe('the dampers and the mounts', () => {
   it('judges the mounts and shows how far the weight squeezes them', () => {
     open();
     step('3. Choose the mounts');
+    guess(3);
     pick('Mounts', 'Soft (25 kN/m)');
     fireEvent.click(screen.getByTestId('v04-forward'));
     expect(says()).toBe('The soft mounts pass 19.1 N, and the weight of the machine squeezes them 39.2 mm.');
     expect(screen.getByTestId('v04-values').textContent).toContain('The weight squeezes the mounts 39.2 mm.');
     expect(screen.getByTestId('v04-rig').textContent).toContain('25 kN/m');
+  });
+});
+
+describe('the guess comes first', () => {
+  it('stands above the stage and keeps what answers it until it is made', () => {
+    open();
+    const answers = () => ['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor', 'v04-parts', 'v04-both', 'v04-mounts', 'v04-sink', 'v04-rule', 'v04-compare'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const shown = [['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor'], ['v04-parts', 'v04-both'], ['v04-mounts', 'v04-sink', 'v04-rule']];
+    for (const activity of [1, 2, 3] as const) {
+      if (activity > 1) step(activity === 2 ? '2. Add damping' : '3. Choose the mounts');
+      more();
+      expect(screen.getByRole('group', { name: GUESSES[activity - 1]![0] }).compareDocumentPosition(screen.getByTestId('v04-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(answers()).toEqual([]);
+      if (activity === 1) speed(190);
+      else fireEvent.click(screen.getByTestId('v04-forward'));
+      expect(says()).toBe('Make your guess to see what you should see.');
+      guess(activity);
+      expect(answers()).toEqual(shown[activity - 1]);
+      expect(says()).not.toBe('Make your guess to see what you should see.');
+    }
   });
 });
 

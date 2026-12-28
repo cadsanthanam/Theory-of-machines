@@ -21,7 +21,7 @@ A machine with a small out-of-balance stands on four mounts on a workshop floor.
 
 **You will be able to:**
 - find the share of the shaking force that reaches the floor, the force on the floor and the isolation (the share kept away from the floor), for a machine on spring and damper mounts at a given speed;
-- say when mounts reduce the force (only above 1.41 times the natural frequency, at any damping) and when more damping helps or hurts;
+- say at which running speeds mounts reduce the force on the floor, and when more damping helps or hurts;
 - choose mount stiffness, or a static deflection, that gives the reduction you need at a given speed;
 - for a floor that moves, find how much the mounted mass moves and, separately, how much the mount stretches.
 
@@ -42,7 +42,7 @@ The machine here moves only up and down, on ideal spring and damper mounts, on a
 | isolation | the share kept away from the floor, (1 − TR) × 100 %, quoted only when TR is below 1 | % |
 | MF | magnification factor of Forced vibration and resonance, 1/√((1 − r²)² + (2ζr)²) | none |
 | X0 | slow-push displacement F0/k | m (mm) |
-| mu e | out-of-balance: a small mass mu times its distance e from the axis | kg·m |
+| mᵤe | out-of-balance: a small mass mᵤ times its distance e from the axis | kg·m |
 | FT | size of the force on the floor, on top of the weight | N |
 | X | size of the machine's swing | m (mm) |
 | δst | how far the weight squeezes the mounts | m (mm) |
@@ -261,12 +261,12 @@ Upward is positive. All running is steady.
 <!-- block: V04-P001 kind: worked -->
 [method M1; lab link; source v04:L133 to L139]
 
-**A machine on mounts.** A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance mu e of 0.02 kg·m (a small mass mu at a distance e from the axis). Find the shaking force, the transmissibility and the force on the floor.
+**A machine on mounts.** A machine of 200 kg stands on mounts of total stiffness 320 kN/m and total damping 800 N·s/m. It runs at 1500 rev/min and has an out-of-balance mᵤe of 0.02 kg·m (a small mass mᵤ at a distance e from the axis). Find the shaking force, the transmissibility and the force on the floor.
 
-Given: m = 200 kg; k = 320 kN/m; c = 800 N·s/m; 1500 rev/min; mu e = 0.02 kg·m.
+Given: m = 200 kg; k = 320 kN/m; c = 800 N·s/m; 1500 rev/min; mᵤe = 0.02 kg·m.
 
 1. ω = 1500 × 2π/60 = 157.1 rad/s (25.0 Hz).
-2. The shaking force of an out-of-balance is mu e ω² = 0.02 × 157.1² = 493 N. (Where this comes from is taught with balancing; here it only gives the size of the force.)
+2. The shaking force of an out-of-balance is mᵤe ω² = 0.02 × 157.1² = 493 N. (Where this comes from is taught with balancing; here it only gives the size of the force.)
 3. ωn = √(320 000/200) = 40.0 rad/s; cc = 2√(k m) = 16 000 N·s/m; ζ = 800/16 000 = 0.0500; r = 157.1/40.0 = 3.93, above √2, so the mounts isolate.
 4. 2ζr = 0.393 and 1 − r² = −14.42, so TR = √(1 + 0.393²)/√(14.42² + 0.393²) = 1.074/14.43 = 0.0745.
 5. FT = TR × F0 = 0.0745 × 493 = 36.7 N; isolation (1 − 0.0745) × 100 = 93 %.
