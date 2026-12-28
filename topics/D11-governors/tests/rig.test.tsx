@@ -180,7 +180,7 @@ describe('activity 3: set the spring', () => {
 describe('the hints', () => {
   it('open one at a time on a question and on a practice problem, and a practice problem keeps its drawing', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'assessment' })));
-    const card = screen.getByTestId('gear-D11-T1');
+    const card = screen.getByTestId('gear-D11-P101');
     expect(within(card).queryByTestId('gear-hint-button')).toBeNull();
     fireEvent.click(within(card).getByTestId('d11-hint'));
     expect(within(card).getByTestId('d11-hints').querySelectorAll('li')).toHaveLength(1);

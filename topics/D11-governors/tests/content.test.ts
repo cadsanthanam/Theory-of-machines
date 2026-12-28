@@ -10,6 +10,7 @@ import extra from './content-reference.json';
 import { HINTS, items, numbers, solved, w3Middle } from '../content';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
+import { PORTER, WATT_SAME_ARMS, pointOf, rpmOf, runOf } from '../view';
 
 const fx = (id: string) => file.fixtures.find((f) => f.id === `D11-${id}`)!;
 const val = (id: string, ...path: (string | number)[]) => (path.reduce((o, k) => (o as Record<string | number, unknown>)[k], fx(id).expected as unknown) as { value: number | string }).value;
@@ -22,15 +23,15 @@ describe('answers against the independent reference', () => {
   const M = 1000;
   type Row = readonly [problem: string, field: string, fixture: string, path: readonly (string | number)[], factor?: number];
   const rows: readonly Row[] = [
-    ['W1', 'h1', 'F19', ['low', 'heightM'], M], ['W1', 'h2', 'F19', ['high', 'heightM'], M], ['W1', 'N1', 'F19', ['low', 'speed']], ['W1', 'N2', 'F19', ['high', 'speed']], ['W1', 'lift', 'F19', ['sleeveLiftM'], M], ['W1', 'range', 'F19', ['speedRange']], ['W1', 'sens', 'F19', ['sensitiveness']], ['W1', 'watt', 'F19', ['wattSpeedAtLow']],
-    ['W2', 'Nr', 'F20', ['at_0_18', 'rise', 'speed']], ['W2', 'Nf', 'F20', ['at_0_18', 'fall', 'speed']], ['W2', 'band', 'F20', ['at_0_18', 'deadBand']], ['W2', 'share', 'F20', ['at_0_18', 'deadBandShare']],
-    ['W3', 'S1', 'F21', ['springForceLowN']], ['W3', 'S2', 'F21', ['springForceHighN']], ['W3', 'lift', 'F21', ['liftM'], M], ['W3', 'k', 'F21', ['springStiffnessNPerM']],
-    ['P1', 'h75', 'F22', ['at75', 'heightM'], M], ['P1', 'r75', 'F22', ['at75', 'radiusM'], M], ['P1', 'h80', 'F22', ['at80', 'heightM'], M], ['P1', 'r80', 'F22', ['at80', 'radiusM'], M], ['P1', 'rise', 'F22', ['riseM'], M],
-    ['P2', 'h', 'F23', ['heightM'], M], ['P2', 'Nr', 'F23', ['rise', 'speed']], ['P2', 'Nf', 'F23', ['fall', 'speed']], ['P2', 'band', 'F23', ['deadBand']], ['P2', 'share', 'F23', ['deadBandShare']],
-    ['P3', 'S1', 'F24', ['springForceLowN']], ['P3', 'S2', 'F24', ['springForceHighN']], ['P3', 'lift', 'F24', ['liftM'], M], ['P3', 'k', 'F24', ['springStiffnessNPerM']],
-    ['T1', 'N', 'F25', ['speed']], ['T2', 'N1', 'F26', ['low', 'speed']], ['T2', 'N2', 'F26', ['high', 'speed']], ['T2', 'range', 'F26', ['speedRange']], ['T2', 'sens', 'F26', ['sensitiveness']],
-    ['T3', 'Nr', 'F27', ['rise', 'speed']], ['T3', 'Nf', 'F27', ['fall', 'speed']], ['T4', 'Nr', 'F28', ['riseSpeed']], ['T4', 'Nf', 'F28', ['fallSpeed']],
-    ['T5', 'S1', 'F29', ['springForceLowN']], ['T5', 'S2', 'F29', ['springForceHighN']], ['T5', 'k', 'F29', ['springStiffnessNPerM']], ['T6', 'Siso', 'F30', ['isochronousSpringForceN']],
+    ['P001', 'h1', 'F19', ['low', 'heightM'], M], ['P001', 'h2', 'F19', ['high', 'heightM'], M], ['P001', 'N1', 'F19', ['low', 'speed']], ['P001', 'N2', 'F19', ['high', 'speed']], ['P001', 'lift', 'F19', ['sleeveLiftM'], M], ['P001', 'range', 'F19', ['speedRange']], ['P001', 'sens', 'F19', ['sensitiveness']], ['P001', 'watt', 'F19', ['wattSpeedAtLow']],
+    ['P002', 'Nr', 'F20', ['at_0_18', 'rise', 'speed']], ['P002', 'Nf', 'F20', ['at_0_18', 'fall', 'speed']], ['P002', 'band', 'F20', ['at_0_18', 'deadBand']], ['P002', 'share', 'F20', ['at_0_18', 'deadBandShare']],
+    ['P003', 'S1', 'F21', ['springForceLowN']], ['P003', 'S2', 'F21', ['springForceHighN']], ['P003', 'lift', 'F21', ['liftM'], M], ['P003', 'k', 'F21', ['springStiffnessNPerM']],
+    ['P004', 'h75', 'F22', ['at75', 'heightM'], M], ['P004', 'r75', 'F22', ['at75', 'radiusM'], M], ['P004', 'h80', 'F22', ['at80', 'heightM'], M], ['P004', 'r80', 'F22', ['at80', 'radiusM'], M], ['P004', 'rise', 'F22', ['riseM'], M],
+    ['P005', 'h', 'F23', ['heightM'], M], ['P005', 'Nr', 'F23', ['rise', 'speed']], ['P005', 'Nf', 'F23', ['fall', 'speed']], ['P005', 'band', 'F23', ['deadBand']], ['P005', 'share', 'F23', ['deadBandShare']],
+    ['P006', 'S1', 'F24', ['springForceLowN']], ['P006', 'S2', 'F24', ['springForceHighN']], ['P006', 'lift', 'F24', ['liftM'], M], ['P006', 'k', 'F24', ['springStiffnessNPerM']],
+    ['P101', 'N', 'F25', ['speed']], ['P102', 'N1', 'F26', ['low', 'speed']], ['P102', 'N2', 'F26', ['high', 'speed']], ['P102', 'range', 'F26', ['speedRange']], ['P102', 'sens', 'F26', ['sensitiveness']],
+    ['P103', 'Nr', 'F27', ['rise', 'speed']], ['P103', 'Nf', 'F27', ['fall', 'speed']], ['P104', 'Nr', 'F28', ['riseSpeed']], ['P104', 'Nf', 'F28', ['fallSpeed']],
+    ['P105', 'S1', 'F29', ['springForceLowN']], ['P105', 'S2', 'F29', ['springForceHighN']], ['P105', 'k', 'F29', ['springStiffnessNPerM']], ['P106', 'Siso', 'F30', ['isochronousSpringForceN']],
   ];
   it.each(rows.map((r) => [r[0], r[1], r] as const))('%s %s', (_p, _f, row) => {
     const [problem, field, fixture, path, factor = 1] = row;
@@ -42,13 +43,16 @@ describe('answers against the independent reference', () => {
   });
   it('chooses the classes and devices of the reference', () => {
     const picked = (p: string, f: string) => { const c = byId(p).fields.find((x) => x.id === f)!; return c.kind === 'choice' ? c.options[c.answer] : ''; };
-    expect(picked('W3', 'class')).toBe(val('F21', 'designClass'));
-    expect(picked('P3', 'class')).toBe(val('F24', 'designClass'));
-    expect([picked('T6', 'a'), picked('T6', 'b')]).toEqual([val('F30', 'cases', 0, 'stabilityClass'), val('F30', 'cases', 2, 'stabilityClass')]);
-    expect(CLASSES).toContain(picked('T6', 'a'));
-    expect([picked('W4', 'ripple'), picked('W4', 'mean'), picked('P4', 'mean'), picked('P4', 'ripple')]).toEqual(['the flywheel', 'the governor', 'the governor', 'the flywheel']);
-    expect([picked('T7', 'dev'), picked('T8', 'dev'), picked('T8', 'fly')]).toEqual(['a heavier flywheel', 'a governor', 'no']);
+    expect(picked('P003', 'class')).toBe(val('F21', 'designClass'));
+    expect(picked('P006', 'class')).toBe(val('F24', 'designClass'));
+    expect([picked('P106', 'a'), picked('P106', 'b')]).toEqual([val('F30', 'cases', 0, 'stabilityClass'), val('F30', 'cases', 2, 'stabilityClass')]);
+    expect(CLASSES).toContain(picked('P106', 'a'));
+    expect([picked('P007', 'ripple'), picked('P007', 'mean'), picked('P008', 'mean'), picked('P008', 'ripple')]).toEqual(['the flywheel', 'the governor', 'the governor', 'the flywheel']);
+    expect([picked('P107', 'dev'), picked('P108', 'dev'), picked('P108', 'fly')]).toEqual(['a heavier flywheel', 'a governor', 'no']);
     expect(w3Middle).toBeCloseTo(val('F21', 'speedAt0_135') as number, 8);
+    // The text says the Watt governor with the same arms runs three times slower, in the lesson's example and in the first worked problem.
+    expect(numbers.w1.N1 / numbers.w1watt).toBeCloseTo(3, 9);
+    expect(rpmOf(runOf(PORTER).speedLow) / rpmOf(pointOf(WATT_SAME_ARMS, PORTER.radiusLowM).equilibriumSpeed)).toBeCloseTo(3, 9);
     expect(numbers.t6.high).toBeCloseTo(val('F30', 'cases', 0, 'speed_0_11') as number, 8);
   });
 });
