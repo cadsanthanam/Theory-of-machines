@@ -3,8 +3,8 @@
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { armPoint, prepare, solve, toCam, validate } from './model';
-import type { Direction, SwingCam, SwingCamData, SwingCamInput, Vec } from './model';
+import { armPoint, prepare, query, solve, toCam, validate } from './model';
+import type { Direction, SwingCam, SwingCamData, SwingCamInput, SwingPosition, Vec } from './model';
 
 /** The follower and cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
 export interface Settings {
@@ -43,6 +43,13 @@ export function solutionOf(s: Settings): { readonly data: SwingCamData; readonly
 }
 /** The follower at one cam angle, in degrees. 360° is the start again. */
 export const pointAt = (s: Settings, thetaDeg: number) => camOf(s).at(wrapDeg(thetaDeg) * DEG);
+
+/** Whether the cam has a part that turns back on itself, and whether this cam angle is on it: the model's verdict and query. */
+export const turnsBack = (s: Settings): boolean => solutionOf(s).data.profileVerdict.turnBackIntervals.length > 0;
+export function insideTurnBack(s: Settings, thetaDeg: number): boolean {
+  const r = query(inputOf(s), wrapDeg(thetaDeg) * DEG);
+  return r.status === 'valid' && (r.data as SwingPosition).insideTurnBack;
+}
 
 // Activities.
 export type ActivityKey = 'watch' | 'carry' | 'reverse';
@@ -215,10 +222,14 @@ export function read(texts: Texts, choices: Pick<Settings, 'riseLaw' | 'returnLa
   }
   if (Object.keys(errors).length) return { settings: null, errors, message: '' };
   const settings: Settings = { ...choices, swingDeg: v.swing!, pivotMm: v.pivot!, armMm: v.arm!, baseMm: v.base!, rollerMm: v.roller!, riseDeg: v.rise!, topDeg: v.top!, returnDeg: v.back! };
-  if (bottomDeg(settings) < 0) return { settings: null, errors, message: 'There is no room left for the wait at the bottom. Make the other three parts shorter.' };
-  // The rules that join two values are the model's, with its own sentences.
-  const checked = validate(inputOf(settings));
-  return checked.ok ? { settings, errors, message: '' } : { settings: null, errors, message: checked.diagnostics[0]!.message };
+  const message = refusalOf(settings);
+  return message ? { settings: null, errors, message } : { settings, errors, message: '' };
+}
+/** Why a follower cannot be used; empty when it can. The rules that join two values are the model's, with its own sentences. */
+export function refusalOf(s: Settings): string {
+  if (bottomDeg(s) < 0) return 'There is no room left for the wait at the bottom. Make the other three parts shorter.';
+  const checked = validate(inputOf(s));
+  return checked.ok ? '' : checked.diagnostics[0]!.message;
 }
 
 // What the drawing needs beyond the curves.

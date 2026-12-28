@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
+import file from '../draft/fixtures.json';
 import { solved } from '../content';
 import { figures } from '../Figures';
 import Lab from '../Lab';
@@ -34,7 +35,7 @@ function clear(px: number, width: number, height: number, name: string, drawing:
 }
 const SHIPS: Omit<ShipDrawingProps, 'u'>[] = [
   ...(['above', 'starboard'] as const).flatMap((view) => MANOEUVRES.flatMap((manoeuvre) => ([1, -1] as const).map((sense) => ({ view, manoeuvre, sense })))),
-  ...(['above', 'starboard'] as const).map((view) => ({ view, manoeuvre: 'port', momentum: false, couple: false, turn: 'turn to port', span: '1.5 m' }) as const),
+  ...(['above', 'starboard'] as const).map((view) => ({ view, manoeuvre: 'port', momentum: false, couple: false, turn: 'turn to port', curved: true, span: '1.5 m' }) as const),
   { view: 'starboard', manoeuvre: 'bow-rising', turn: null, couple: false, rising: true, span: '1.5 m' },
 ];
 const STANDS: Omit<StandDrawingProps, 'u'>[] = [
@@ -101,6 +102,73 @@ describe('the arrows follow the model', () => {
   });
 });
 
+// The direction table of the specification, from the reference: [spin sense, turn axis] to the couple on the rotor and what the vehicle does.
+const table = (file.fixtures.find((f) => f.id === 'D12-F28')!.expected as unknown as { rows: { sense: number; axis: string; M_active_axis: string; tendency: string }[] }).rows;
+const row = (sense: 1 | -1, axis: string) => table.find((r) => r.sense === sense && r.axis === axis)!;
+const moves = (sense: 1 | -1, axis: string) => ({ 'pitch-up': 'rises', 'pitch-down': 'falls', 'yaw-port': 'swings to port', 'yaw-starboard': 'swings to starboard', none: 'nothing' })[row(sense, axis).tendency]!;
+
+describe('the directions written into the lesson and its drawings', () => {
+  const words = (id: string) => lesson.concepts.find((c) => c.id === id)!.body.join(' ');
+  it('agree with the table for the ship', () => {
+    expect([moves(1, '+z'), moves(1, '-z'), moves(1, '-y'), moves(1, '+y'), moves(1, '+x')]).toEqual(['rises', 'falls', 'swings to starboard', 'swings to port', 'nothing']);
+    expect(words('ships')).toContain(`Turning to port, the bow ${moves(1, '+z')}. Turning to starboard, it ${moves(1, '-z')}.`);
+    expect(words('ships')).toContain(`As the bow rises, it ${moves(1, '-y')}. As it falls, it ${moves(1, '+y')}.`);
+    expect(lesson.recap.ideas.join(' ')).toContain(`turning to port the bow ${moves(1, '+z')}; turning to starboard it ${moves(1, '-z')}.`);
+    expect(lesson.recap.ideas.join(' ')).toContain(`as the bow rises it ${moves(1, '-y')}, as it falls it ${moves(1, '+y')}`);
+    expect(row(1, '+z').M_active_axis).toBe('+y');
+    expect(lesson.recap.recall.find((r) => r.objective === 'LO3')!.answer).toContain('about the port side axis');
+  });
+  it('agree with the table for the aircraft', () => {
+    // A right turn is about −z, a left turn about +z, and pulling the nose up about −y. The nose moves as the bow does.
+    expect([moves(1, '-z'), moves(1, '+z'), moves(1, '-y')]).toEqual(['falls', 'rises', 'swings to starboard']);
+    expect(words('aircraft')).toContain('Turning right, the nose drops. Turning left, the nose rises. Pulling the nose up, the nose swings to the right.');
+  });
+  it('draw the turn, the change of H and the two couples that way', () => {
+    const draw = (key: string) => render(createElement('div', null, figures[key])).container;
+    const turn = draw('turn');
+    expect(tip(turn, 'change')!.dy).toBeLessThan(0);
+    expect(tip(turn, 'couple')!.dy).toBeLessThan(0);
+    expect(mark(turn, 'turn')).toBe('toward');
+    cleanup();
+    const [rotor, hull] = [...draw('bodies').querySelectorAll('svg')];
+    expect(tip(rotor!, 'couple')!.dy).toBeLessThan(0);
+    expect(rotor!.getAttribute('aria-label')).toContain('toward port');
+    expect(tip(hull!, 'couple')!.dy).toBeGreaterThan(0);
+    expect(hull!.getAttribute('aria-label')).toContain('toward starboard');
+    cleanup();
+    const [from, above] = [...draw('case-aircraft').querySelectorAll('svg')];
+    expect(mark(from!, 'turn')).toBe('away');
+    expect(tip(above!, 'turn')!.dy).toBeGreaterThan(0);
+    cleanup();
+    for (const key of ['setup', 'case-turbine']) {
+      expect(draw(key).querySelector('[data-curve]')!.getAttribute('data-curve'), key).toBe('anticlockwise');
+      cleanup();
+    }
+  });
+  it('draw each bearing’s push on the rotor against the rotor’s push on it', () => {
+    const c = render(createElement('div', null, figures['bearings'])).container, [turning, rising] = [...c.querySelectorAll('svg')];
+    const pushed = (id: string, i: number) => (file.fixtures.find((f) => f.id === id)!.expected as unknown as { rotorOnFront: { value: number[] } }).rotorOnFront.value[i]!;
+    // Turning to port the rotor lifts on the front bearing: its push there, without the weight, is up, so the bearing pushes it down.
+    const pair = pushed('D12-F6', 2) + (file.fixtures.find((f) => f.id === 'D12-F6')!.expected as unknown as { weightShare: { value: number } }).weightShare.value;
+    expect(Math.sign(tip(turning!, 'pair-front')!.dy)).toBe(Math.sign(pair));
+    expect(Math.sign(tip(turning!, 'pair-back')!.dy)).toBe(-Math.sign(pair));
+    expect(turning!.getAttribute('aria-label')).toContain('the front one down and the back one up');
+    // Bow rising: the rotor pushes the front bearing to starboard, so the bearing pushes it to port, which is up in the view from above.
+    expect(pushed('D12-F15', 1)).toBeLessThan(0);
+    expect(tip(rising!, 'pair-front')!.dy).toBeLessThan(0);
+    expect(rising!.getAttribute('aria-label')).toContain('the front one to port and the back one to starboard');
+  });
+  it('draws the spin by the right-hand rule, and the arrow H with it', () => {
+    for (const sense of [1, -1] as const) {
+      // Turning about +x, the near side of the wheel moves down.
+      const c = render(<svg><StandDrawing view="side" sense={sense} momentum spin u={1} /></svg>).container;
+      expect(Math.sign(tip(c, 'spin')!.dy)).toBe(sense);
+      expect(Math.sign(tip(c, 'H')!.dx)).toBe(sense);
+      cleanup();
+    }
+  });
+});
+
 const says = () => screen.getByTestId('d12-says').textContent;
 const root = () => screen.getByTestId('d12-experiment');
 const open = () => render(createElement(MemoryRouter, null, createElement(TryGyro)));
@@ -136,7 +204,7 @@ describe('the wheel that does not fall', () => {
     open();
     expect(screen.queryByTestId('d12-table')).toBeNull();
     openMore();
-    expect(screen.getByTestId('d12-formula').textContent).toContain('1.18 N·m');
+    expect(screen.queryByTestId('d12-formula')).toBeNull();
     click('d12-forward');
     expect(Number(root().getAttribute('data-time'))).toBeCloseTo(3.62 / 72, 2);
     expect(within(screen.getByTestId('d12-angle')).getByRole('textbox')).toHaveProperty('value', '5');
@@ -209,8 +277,44 @@ describe('each section draws itself', () => {
       for (const name of ['couple', 'push', 'pair-front', 'weight']) expect(container.querySelector(`[data-arrow="${name}"]`), `${p.id} ${name}`).toBeNull();
       expect(container.querySelector('[data-push]'), p.id).toBeNull();
       // The toy gyroscope is asked for its spin: its drawing has no spin arrow of either kind.
-      if (p.id === 'D12-P3') { expect(container.querySelector('[data-spin]')).toBeNull(); expect(container.querySelector('[data-arrow="H"]')).toBeNull(); }
+      if (p.id === 'D12-P006') { expect(container.querySelector('[data-spin]')).toBeNull(); expect(container.querySelector('[data-arrow="H"]')).toBeNull(); }
       cleanup();
     }
+  });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const formula = () => screen.queryByTestId('d12-formula');
+  it('activity 1: the formula comes with a guess, or with a second spin let go', () => {
+    open();
+    openMore();
+    expect(formula()).toBeNull();
+    click('d12-release');
+    expect(formula()).toBeNull();
+    pick('My guess: at another spin it will go round', 'slower');
+    expect(formula()!.textContent).toContain('1.18 N·m');
+    cleanup();
+    open();
+    openMore();
+    click('d12-release');
+    pick('Spin (rev/min)', '6000');
+    expect(formula()).toBeNull();
+    click('d12-release');
+    expect(formula()!.textContent).toContain('1.18 N·m');
+  });
+  it('activity 3: the rule comes with a guess, or with a changed case', () => {
+    const rule = () => screen.queryByTestId('d12-rule');
+    open();
+    step('3. Reverse the spin');
+    openMore();
+    expect(rule()).toBeNull();
+    pick('My guess with the spin reversed', 'bow down');
+    expect(rule()).not.toBeNull();
+    cleanup();
+    open();
+    step('3. Reverse the spin');
+    openMore();
+    pick('Rotor spin, seen from the stern', 'Anticlockwise');
+    expect(rule()).not.toBeNull();
   });
 });

@@ -63,6 +63,9 @@ values["swing_one_alone"] = [stored(S, (0,)), stored(I, (0,))]
 values["one_over_four_swing"] = one / stored(P, [k * math.pi for k in range(4)])
 # The waves: half of each fixed figure of the stored energy of the two surviving waves, E = -60 cos 3θ + 12.5 sin 6θ.
 values["surviving_energy_amplitudes"] = [180 / 3, 75 / 6]
+# Lowest and highest stored energy of the two surviving waves, E = 60(1 - cos 3θ) + 12.5 sin 6θ, on a fine grid.
+surviving = [60 * (1 - math.cos(3 * t)) + 12.5 * math.sin(6 * t) for t in (2 * math.pi * i / 720000 for i in range(720001))]
+values["surviving_energy_range_J"] = [min(surviving), max(surviving)]
 s3 = values["sin3_at_crossing"]
 values["surviving_energy_at_crossing"] = abs((-60 + 25 * s3) * math.sqrt(1 - s3 ** 2))
 

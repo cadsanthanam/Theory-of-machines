@@ -1,8 +1,9 @@
 // F07 written problems: three worked examples, four practice problems and eight questions, two for each objective.
-// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; every other number a learner reads
-// or is marked against is computed from them by model.ts (a moment as a force times its arm and the net pull W - S are plain
-// arithmetic on those). tests/content.test.ts compares each one with draft/fixtures.json, which the independent Python reference writes
-// without the model. All cases are newly authored; wording is draft.
+// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; the forces, tensions, torques,
+// powers and states a learner reads or is marked against come from model.ts. Some printed steps are plain arithmetic on givens and
+// model values (a moment as a force times its arm, W - S, the radius to the middle of a rope, the angle of a rope from its turns, and
+// a few ratios; topic SSOT 5.5-F37). tests/content.test.ts compares them with draft/fixtures.json, which the independent Python
+// reference writes without the model. All cases are newly authored; wording is draft.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
@@ -145,12 +146,6 @@ const SENSES = ['counter-clockwise', 'clockwise'] as const;
 const SIDES = ['toward the pivot', 'away from the pivot'] as const;
 const YES_NO = ['Yes', 'No'] as const;
 
-export const TITLES: Readonly<Record<string, string>> = {
-  'F07-P001': 'A block brake, both directions', 'F07-P002': 'A band brake, both directions', 'F07-P003': 'A rope brake dynamometer',
-  'F07-P004': 'The pull for a wanted torque', 'F07-P005': 'A band brake for a wanted torque', 'F07-P006': 'A rope brake', 'F07-P007': 'Close to gripping by itself',
-  'F07-P101': 'Friction, torque and heat', 'F07-P102': 'The pull for a torque', 'F07-P103': 'How much does friction help?', 'F07-P104': 'The pivot below the face',
-  'F07-P105': 'Which end is tight?', 'F07-P106': 'The pull each way', 'F07-P107': 'Torque and power from a rope brake', 'F07-P108': 'What does the dynamometer measure?',
-};
 /** Said under a worked example: the activity of the Experiment that has the same machine. */
 export const TRY_IN_LAB: Readonly<Record<string, string>> = {
   'F07-P001': 'Try it in the lab. Activity 1 has this brake.',
@@ -233,7 +228,7 @@ export const worked: readonly GearProblem[] = [
       `M = (${n(s2.cw.T1, 2)} − ${n(s2.cw.T2, 2)}) × ${m3(c2.r)} = ${T(s2.cw.M)} N·m.`,
       `(b) Reversed, the lever end is tight: T₁ = ${F(s2.ccw.T1)} N, T₂ = ${F(s2.ccw.T1)} / ${n(s2.ccw.ratio, 5)} = ${F(s2.ccw.T2)} N, M = (${F(s2.ccw.T1)} − ${F(s2.ccw.T2)}) × ${m3(c2.r)} = ${T(s2.ccw.M)} N·m.`,
       `(c) For ${c2.wanted} N·m, T₁ − T₂ = M / r = ${product(c2.wanted / (c2.r / 1000))} N. Then T₂ = ${product(c2.wanted / (c2.r / 1000))} / (${n(s2.cw.ratio, 5)} − 1) = ${n(numberOf(want2.cw.slackTensionN), 1)} N and T₁ = ${F(numberOf(want2.cw.tightTensionN))} N. Slack end on the lever: F = ${n(numberOf(want2.cw.slackTensionN), 1)} × ${m3(c2.b)} / ${m3(c2.a)} = ${F(numberOf(want2.cw.pullN))} N. Tight end on the lever: F = ${n(numberOf(want2.ccw.tightTensionN), 1)} × ${m3(c2.b)} / ${m3(c2.a)} = ${F(numberOf(want2.ccw.pullN))} N.`,
-      `(d) M × ω: ${T(s2.cw.M)} × ${n(speedOf(c2.rpm), 2)} = ${kW(s2.cw.heat)} kW clockwise, and ${T(s2.ccw.M)} × ${n(speedOf(c2.rpm), 2)} = ${kW(s2.ccw.heat)} kW counter-clockwise.`,
+      `(d) M × ω: ${n(s2.cw.M, 2)} × ${n(speedOf(c2.rpm), 3)} = ${n(s2.cw.heat, 0)} W = ${kW(s2.cw.heat)} kW clockwise, and ${n(s2.ccw.M, 2)} × ${n(speedOf(c2.rpm), 3)} = ${n(s2.ccw.heat, 0)} W = ${kW(s2.ccw.heat)} kW counter-clockwise.`,
       `Answer. Clockwise: pin end tight, T₁ = ${F(s2.cw.T1)} N, T₂ = ${F(s2.cw.T2)} N, M = ${T(s2.cw.M)} N·m. Reversed: lever end tight, T₁ = ${F(s2.ccw.T1)} N, T₂ = ${F(s2.ccw.T2)} N, M = ${T(s2.ccw.M)} N·m. For ${c2.wanted} N·m: ${F(numberOf(want2.cw.pullN))} N or ${F(numberOf(want2.ccw.pullN))} N. Heat: ${kW(s2.cw.heat)} kW or ${kW(s2.ccw.heat)} kW.`,
       `What it means. Reversing the drum from clockwise to counter-clockwise divides the torque by ${ratio(s2.cw.ratio)}, the tension ratio. To get the same torque counter-clockwise you need ${ratio(s2.cw.ratio)} times the pull.`,
     ] }],
@@ -249,9 +244,9 @@ export const worked: readonly GearProblem[] = [
     methods: [{ name: 'Two readings and the speed', steps: [
       'Principle. M = (W − S)(D + d)/2, P = M ω, and W/S = e^(μθ) for a rope that is slipping.',
       `Net pull on the rope: ${spring3} = ${s3.net} N. It acts at the middle of the rope: (${c3.D} + ${n(c3.d / 1000, 2)})/2 = ${n(s3.arm, 3)} m. So M = ${s3.net} × ${n(s3.arm, 3)} = ${T(s3.M)} N·m.`,
-      `ω = ${c3.rpm} × π/30 = ${n(s3.omega, 2)} rad/s. P = ${n(s3.M, 2)} × ${n(s3.omega, 2)} = ${kW(s3.P)} kW, all turned into heat.`,
+      `ω = ${c3.rpm} × π/30 = ${n(s3.omega, 2)} rad/s. P = ${n(s3.M, 2)} × ${n(s3.omega, 2)} = ${n(s3.P, 0)} W = ${kW(s3.P)} kW, all turned into heat.`,
       `Check another way: one turn of the drum does ${s3.net} × π × ${n(2 * s3.arm, 2)} = ${n(numberOf(w3.workPerTurnJ), 0)} J of work, and there are ${n(c3.rpm / 60, 3)} turns a second.`,
-      `Without the rope’s thickness: ${s3.net} × ${n(c3.D / 2, 3)} × ${n(s3.omega, 2)} = ${kW(s3.thin)} kW, which is ${n((100 * (s3.P - s3.thin)) / s3.P, 1)} % low.`,
+      `Without the rope’s thickness: ${s3.net} × ${n(c3.D / 2, 3)} × ${n(s3.omega, 2)} = ${n(s3.thin, 0)} W = ${kW(s3.thin)} kW, which is ${n((100 * (s3.P - s3.thin)) / s3.P, 1)} % low.`,
       `θ = ${c3.turns} × 2π = ${n(s3.theta, 3)} rad. μ = ln(${c3.W}/${c3.S}) / ${n(s3.theta, 3)} = ln(${n(c3.W / c3.S, 2)}) / ${n(s3.theta, 3)} = ${mu(numberOf(w3.inferredMu))}.`,
       `Answer. M = ${T(s3.M)} N·m, P = ${kW(s3.P)} kW (${kW(s3.thin)} kW without the rope’s thickness), μ = ${mu(numberOf(w3.inferredMu))}.`,
       'What it means. The dynamometer gave two forces and a speed. The power came from a calculation. Leaving out the thickness of the rope makes a small but real error.',
@@ -315,7 +310,7 @@ export const practice: readonly GearProblem[] = [
     hint: hintOf('F07-P006'),
     methods: [{ name: 'Two readings and the speed', steps: [
       `W − S = ${s6.net} N; (D + d)/2 = ${n(s6.arm, 4)} m; M = ${s6.net} × ${n(s6.arm, 4)} = ${T(s6.M)} N·m.`,
-      `ω = ${c6.rpm} × π/30 = ${n(s6.omega, 2)} rad/s; P = ${n(s6.M, 3)} × ${n(s6.omega, 3)} = ${kW(s6.P)} kW. Without the thickness: ${s6.net} × ${n(c6.D / 2, 3)} × ${n(s6.omega, 3)} = ${kW(s6.thin)} kW.`,
+      `ω = ${c6.rpm} × π/30 = ${n(s6.omega, 4)} rad/s; P = ${n(s6.M, 3)} × ${n(s6.omega, 4)} = ${n(s6.P, 0)} W = ${kW(s6.P)} kW. Without the thickness: ${s6.net} × ${n(c6.D / 2, 3)} × ${n(s6.omega, 4)} = ${n(s6.thin, 0)} W = ${kW(s6.thin)} kW.`,
       `μ = ln(${c6.W}/${c6.S}) / (2π) = ${mu(numberOf(s6.d.inferredMu))}.`,
     ] }],
     explanation: `M = ${T(s6.M)} N·m; P = ${kW(s6.P)} kW (${kW(s6.thin)} kW without the thickness); μ = ${mu(numberOf(s6.d.inferredMu))}.`,
@@ -330,8 +325,8 @@ export const practice: readonly GearProblem[] = [
     id: 'F07-P007', kind: 'practice', figure: 'p007Block', slip: 'Work out b − μ c for each case first.',
     prompt: `A block brake: pull ${c7.F} N at ${c7.a} mm, block at ${c7.b} mm, face ${c7.c} mm below the pivot, drum radius ${c7.r} mm, μ = ${c7.mu.toFixed(2)}. ${layout} (a) Find N and the torque both ways. (b) How far below the pivot would the face have to be for the brake to grip by itself? What μ would make it grip by itself with the face at ${c7.c} mm? (c) The face is lowered to ${c7.lowered} mm below the pivot. Find the torque with the drum counter-clockwise, and compare it with a face level with the pivot. What happens if a new lining raises μ to ${c7.newMu}?`,
     fields: [
-      force('normalCcw', '(a) Counter-clockwise: N', s7.ccw.N), torque('torqueCcw', '(a) Counter-clockwise: torque', s7.ccw.M),
-      force('normalCw', '(a) Clockwise: N', s7.cw.N), torque('torqueCw', '(a) Clockwise: torque', s7.cw.M),
+      force('normalCcw', '(a) Counter-clockwise: normal force', s7.ccw.N), torque('torqueCcw', '(a) Counter-clockwise: torque', s7.ccw.M),
+      force('normalCw', '(a) Clockwise: normal force', s7.cw.N), torque('torqueCw', '(a) Clockwise: torque', s7.cw.M),
       field('height', '(b) Height below the pivot', 'mm', 'length', mm(height(s7.ccw.d)), 0),
       coefficient('mu', '(b) μ', numberOf(s7.ccw.d.selfLockMu)),
       torque('torqueLow', `(c) Torque, face at ${c7.lowered} mm`, numberOf(low7.brakingTorqueNm)),
@@ -359,9 +354,9 @@ export const practice: readonly GearProblem[] = [
 
 // ---- Assessment ----------------------------------------------------------------------------------------------------------------------
 
-export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
+export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
 export const SOLVE_NOTE: readonly string[] = [
-  'Five methods are taught here, each with a worked problem and at least one practice problem: the block brake (which way friction acts, moments about the pivot, braking torque, both directions); when a block brake grips by itself; the band brake (the tight end, the tensions, the torque and the pull); the rope brake (torque, power, and the coefficient of friction from two readings); and the rate at which heat is made.',
+  'Five methods are taught here, each with a worked example and at least one practice problem: the block brake (which way friction acts, moments about the pivot, braking torque, both directions); when a block brake grips by itself; the band brake (the tight end, the tensions, the torque and the pull); the rope brake (torque, power, and the coefficient of friction from two readings); and the rate at which heat is made.',
   'How answers are checked: each number has a small allowance (about 1 % for forces, torques and powers). A direction or a yes/no is checked on its own. Type answers in the unit shown beside the box.',
 ];
 
@@ -385,7 +380,7 @@ export const items: readonly GearProblem[] = [
       force('normal', 'Normal force', s101.cw.N), torque('torque', 'Braking torque', s101.cw.M), power('heat', 'Heat rate', s101.cw.heat),
     ],
     'Find which way the top of the drum moves, then take moments about the pivot.',
-    `Friction on the block acts away from the pivot, and on the drum toward the pivot, against its turning. N = ${product(c101.F * (c101.a / 1000))} / (${m3(c101.b)} + ${m3(c101.mu * c101.c)}) = ${F(s101.cw.N)} N; M = ${c101.mu.toFixed(2)} × ${F(s101.cw.N)} × ${m3(c101.r)} = ${T(s101.cw.M)} N·m; heat rate ${T(s101.cw.M)} × ${n(speedOf(c101.rpm), 2)} = ${kW(s101.cw.heat)} kW.`,
+    `Friction on the block acts away from the pivot, and on the drum toward the pivot, against its turning. N = ${product(c101.F * (c101.a / 1000))} / (${m3(c101.b)} + ${m3(c101.mu * c101.c)}) = ${F(s101.cw.N)} N; M = ${c101.mu.toFixed(2)} × ${F(s101.cw.N)} × ${m3(c101.r)} = ${T(s101.cw.M)} N·m; heat rate, keeping more figures, ${n(s101.cw.M, 4)} × ${n(speedOf(c101.rpm), 3)} = ${n(s101.cw.heat, 1)} W = ${kW(s101.cw.heat)} kW.`,
     {
       onBlock: ['That is the friction on the drum. On the block, friction acts the way the drum’s surface moves.', ''],
       onDrum: ['', 'Friction on the drum acts against its turning, the opposite way to the friction on the block.'],

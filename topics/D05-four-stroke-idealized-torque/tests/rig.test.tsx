@@ -28,7 +28,7 @@ const cursor = (deg: number) => fireEvent.change(screen.getByRole('slider', { na
 describe('the fixed axes', () => {
   it('hold every curve and bar the sliders can make', () => {
     const range = (c: { min: number; max: number }) => [c.min, c.max] as const;
-    for (const compression of range(CONTROLS.compressionJ)) for (const expansion of range(CONTROLS.expansionJ)) for (const suction of [-500, 0]) for (const exhaust of [-500, 0]) {
+    for (const compression of range(CONTROLS.compressionJ)) for (const expansion of range(CONTROLS.expansionJ)) for (const suction of range(CONTROLS.suctionJ)) for (const exhaust of range(CONTROLS.exhaustJ)) {
       const run = runOf(params([suction, compression, expansion, exhaust]));
       for (const p of curve(run, 2)) {
         expect(p.torqueNm).toBeGreaterThanOrEqual(TORQUE_Y.min); expect(p.torqueNm).toBeLessThanOrEqual(TORQUE_Y.max);
@@ -76,7 +76,7 @@ describe('activity 2: from work to power', () => {
   it('keeps the power back until there is a guess or a move, then says why a cycle takes two turns', () => {
     open();
     activity(2);
-    expect(readout()[2]).toBe('Make your guess first');
+    expect(readout()[2]).toBe('Guess or change the speed');
     fireEvent.click(screen.getByRole('radio', { name: '18750 W' }));
     expect(readout()[2]).toBe('9375 W (9.375 kW)');
     expect(says()).toBe('');
@@ -92,7 +92,7 @@ describe('activity 2: from work to power', () => {
     expect(readout()[2]).toBe('9375 W (9.375 kW)');
     fireEvent.click(screen.getByTestId('d05-reset'));
     expect(screen.queryByTestId('d05-invalid')).toBeNull();
-    expect(readout()[2]).toBe('Make your guess first');
+    expect(readout()[2]).toBe('Guess or change the speed');
   });
   it('takes a value of the learner’s own as a guess', () => {
     open();
@@ -115,6 +115,9 @@ describe('activity 3: what the flywheel must carry', () => {
     type('d05-work-1', '-320');
     expect(says()).toContain('With compression at −320 J the work is 650 J (8125 W) and the swing grows to 893.8 J.');
     expect(screen.getByTestId('d05-torque').querySelectorAll('[data-series]')).toHaveLength(2);
+    // the flywheel is that of the engine on the stage, not of the starting one
+    expect(says()).toContain('the flywheel needs 0.9056 kg·m².');
+    expect(says()).not.toContain('0.8824');
     type('d05-work-1', '-220');
     type('d05-work-2', '300');
     expect(screen.getByTestId('d05-state').textContent).toContain('It can keep turning only if nothing is connected to it.');
@@ -134,7 +137,7 @@ describe('activity 3: what the flywheel must carry', () => {
 describe('the hints', () => {
   it('open one at a time on a question', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'assessment' })));
-    const card = screen.getByTestId('gear-D05-T8');
+    const card = screen.getByTestId('gear-D05-P108');
     fireEvent.click(within(card).getByTestId('d05-hint'));
     fireEvent.click(within(card).getByTestId('d05-hint'));
     fireEvent.click(within(card).getByTestId('d05-hint'));
@@ -153,5 +156,37 @@ describe('each section draws itself', () => {
   it('has a drawing for every figure the lesson names', () => {
     const keys = [lesson.overview.figure, ...lesson.concepts.flatMap((c) => (c.figure ? [c.figure] : []))];
     for (const key of keys) { expect(figures[key], key).toBeTruthy(); expect(FIGURES[key], key).toBeTruthy(); }
+  });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const meanLine = () => screen.getByTestId('d05-torque').textContent!.includes('mean ');
+  const guess = () => fireEvent.click(screen.getAllByRole('radio')[0]!);
+  it('activity 1: no mean line, mean torque or table of means on entry', () => {
+    const check = () => { more(); return [meanLine(), readout()[1] !== 'Guess or move the cursor', screen.queryByTestId('d05-table') !== null]; };
+    open();
+    expect(check()).toEqual([false, false, false]);
+    expect(screen.getByTestId('d05-torque').querySelector('svg')!.getAttribute('aria-label')).not.toContain('mean');
+    guess();
+    expect(check()).toEqual([true, true, true]);
+    cleanup();
+    open();
+    cursor(400);
+    expect(check()).toEqual([true, true, true]);
+  });
+  it('activity 2: no power under More until a guess or a change of speed, and the cursor alone does not count', () => {
+    const shown = () => { more(); return document.querySelector('.d05-more')!.textContent!.includes('the power is 3750 W'); };
+    open();
+    activity(2);
+    expect(shown()).toBe(false);
+    cursor(400);
+    expect([shown(), readout()[2]]).toEqual([false, 'Guess or change the speed']);
+    guess();
+    expect(shown()).toBe(true);
+    cleanup();
+    open();
+    activity(2);
+    type('d05-rpm', '3000');
+    expect(shown()).toBe(true);
   });
 });

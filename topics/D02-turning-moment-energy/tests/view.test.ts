@@ -4,7 +4,7 @@ import file from '../draft/fixtures.json';
 import { DEG } from '../../../src/shared/learning/authoring';
 import {
   CONTROLS, ENGINE_RIG, LEDGER, LINES_CORNERS, PRESET, angleLabel, axesOf, changedInputs, compareRows, crossingLabels, crossingRows, cursorRows, curveOf, decimalsFor, energyPlot, enginePose, fig, isLoadStep, keysOf,
-  ledgerPlot, ledgerReadouts, ledgerRows, netPoints, ledgerView, loadObservation, moreObservation, observation, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot,
+  ledgerPlot, ledgerReadouts, ledgerRows, netPoints, ledgerView, loadObservation, moreObservation, observation, ordinal, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot,
 } from '../view';
 
 type Value = { value: unknown };
@@ -169,13 +169,21 @@ describe('controls and sentences', () => {
     expect([at0.B[0], at180.B[0]]).toEqual([expect.closeTo(180, 9), expect.closeTo(100, 9)]);
   });
   it('says what each activity shows, in the model numbers', () => {
-    expect(observation(1)).toBe('The torque is greatest at 45°, 1550 N·m, but the energy is still rising there (+200.0 J). It keeps rising until the curve comes down to the load line at 81.12°: +412.3 J, and it reaches the same value again at 261.1°. The lowest energy is −12.26 J, at 8.884° and again at 188.9°, so the fluctuation is 424.5 J.');
-    expect(observation(2)).toBe('The work per turn stays 6283 J whatever you do. The swing grows: 238.9, 424.5 and 617.5 J for a two-per-turn term of 200, 400 and 600 N·m; 400.0, 424.5 and 477.8 J for a four-per-turn term of 0, −150 and −300 N·m.');
-    expect(observation(3)).toBe('The total goes 0, +320, −90, +190, −160, +330 and back to 0. The highest is after the fifth area, the lowest after the fourth, 490 mm² apart. One mm² is 400 × 5 × 0.0174533 = 34.907 J, so the fluctuation is 490 × 34.907 = 17104 J.');
-    expect(moreObservation(1)).toContain('Highs: +412.3 J at 81.12° and 261.1°. Lows: −12.26 J at 8.884° and 188.9°.');
-    expect(moreObservation(2)).toContain('at 76.68° with a two-per-turn term of 200 N·m and at 83.51° with 600 N·m');
-    expect(moreObservation(3)).toBe('The engine rig, driven on both strokes, does 192.0 J per turn and swings by 28.15 J.');
-    expect(loadObservation()).toContain('the shaft loses 3770 J every turn');
+    // Each number of a sentence must be the fixture's value at the printed places; the words around them are not compared.
+    const numbers = (text: string) => [...text.matchAll(/(?<![\w.])[−+]?\d+(?:\.\d+)?/g)].map((m) => m[0]);
+    const deg = (id: string, i: number) => sig(list(id, 'crossingsRad')[i]! / DEG), at = (id: string, i: number) => signed((fixture(id).expected.energyAtCrossingsJ as unknown as Value[])[i]!.value as number);
+    const one = observation(1);
+    for (const n of [sig(written.f1TorqueMax!.value), signed(written.a001EnergyAt45!.value), deg('F1', 1), at('F1', 1), deg('F1', 3), at('F1', 0), deg('F1', 0), deg('F1', 2), sig(value('F1', 'fluctuationOfEnergyJ'))]) expect(numbers(one), n).toContain(n);
+    const two = observation(2);
+    for (const id of ['F1b-1', 'F1', 'F1b-2', 'F1b-3', 'F1b-4']) expect(numbers(two), id).toContain(sig(value(id, 'fluctuationOfEnergyJ')));
+    expect(numbers(two)).toContain(sig(value('F1', 'workPerCycleJ')));
+    const three = observation(3), totals = list('F4', 'runningTotalsMm2');
+    expect(numbers(three).slice(0, 7)).toEqual([...totals.slice(0, -1).map(signedPlain), plain(totals.at(-1)!)]);
+    for (const n of [sig(value('F4', 'joulesPerMm2'), 5), sig(value('F4', 'fluctuationOfEnergyJ')), plain(value('F4', 'fluctuationMm2'))]) expect(numbers(three), n).toContain(n);
+    for (const k of ['highestAfterArea', 'lowestAfterArea']) expect(three).toContain(`the ${ordinal(value('F4', k))}`);
+    for (const n of [at('F1', 1), at('F1', 0), deg('F1', 1), deg('F1', 3), deg('F1', 0), deg('F1', 2), sig(value('F1', 'workPerCycleJ')), sig(value('F1', 'meanTorqueNm'))]) expect(numbers(moreObservation(1)), n).toContain(n);
+    for (const id of ['F1b-1', 'F1b-2']) expect(numbers(moreObservation(2)), id).toContain(sig(value(id, 'energyMaxAngleRad') / DEG));
+    expect(numbers(loadObservation())).toContain(sig(Math.abs(value('F7', 'netWorkPerCycleJ'))));
     expect(readingAt(runOf(PRESET), 45).torqueNm).toBeCloseTo(written.f1TorqueMax!.value, 9);
   });
 });

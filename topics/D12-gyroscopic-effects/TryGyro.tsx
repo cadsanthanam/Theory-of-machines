@@ -19,7 +19,7 @@ import type { ViewName } from './Rig';
 import {
   COMPONENT_COLUMNS, EITHER_REVERSES, FOUR_COLUMNS, MANOEUVRE_NAMES, NOD_NOTE, NO_SPIN, REVERSED_WHEEL, SPINS_RPM, SPIN_SEEN, altText, bearingSentence,
   coupleSentence, eitherSeen, endSentence, formulaNumbers, fourCases, radPerS, released as enoughReleases, releaseSentence, reversalExplored, reversalSentence, ship,
-  shipExplored, shipRows, shipRun, shipSentence, sig3, standRows, timeOfDeg, turnedDeg, twoReleasesSentence, wheelAt, wheelRunOf,
+  senseWords, shipExplored, shipRows, shipRun, shipSentence, sig3, standRows, timeOfDeg, turnSign, turnedDeg, twoReleasesSentence, wheel as wheelCase, wheelAt, wheelRunOf,
 } from './view';
 import type { BowGuess, Manoeuvre, SpinRpm, Tried } from './view';
 import './lab.css';
@@ -27,7 +27,7 @@ import './lab.css';
 type Step = 1 | 2 | 3;
 const STEPS: readonly (readonly [Step, string])[] = [[1, '1. The wheel that does not fall'], [2, '2. Turn the ship'], [3, '3. Reverse the spin']];
 const INSTRUCTION: Record<Step, string> = {
-  1: 'Spin the wheel, hold it out on the stand and let it go.',
+  1: 'Spin the wheel, hold it out on the stand and let it go. Then let it go again at another spin.',
   2: 'Turn the ship to port, then to starboard, and watch the bow.',
   3: 'Make the rotor spin the other way, then turn to port again.',
 };
@@ -36,6 +36,7 @@ const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]>
   2: ['My guess about the bow', ['bow up', 'bow down', 'bow to port', 'bow to starboard', 'nothing'] satisfies readonly BowGuess[]],
   3: ['My guess with the spin reversed', ['bow up', 'bow down']],
 };
+const wheel3 = wheelCase(3000);
 const NOT_RELEASED = 'The wheel is held level. It has not been let go.';
 const TURNS = [['port', 'Turn to port'], ['starboard', 'Turn to starboard']] as const;
 const OTHERS: readonly Manoeuvre[] = ['straight', 'bow-rising', 'bow-falling', 'rolling'];
@@ -60,12 +61,12 @@ function ShipView({ view, title, manoeuvre, sense }: { view: ViewName; title: st
   </figure>;
 }
 /** One view of the wheel on its stand. */
-function StandView({ view, title, label, psi, sense, shown }: { view: 'above' | 'side'; title: string; label: string; psi: number; sense: SpinSense; shown: boolean }) {
+function StandView({ view, title, label, psi, sense, turn, shown }: { view: 'above' | 'side'; title: string; label: string; psi: number; sense: SpinSense; turn: 1 | -1; shown: boolean }) {
   const stage = useStageScale(STAND_W);
   return <figure className="d12-view">
     <figcaption>{title}</figcaption>
     <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${STAND_W} ${STAND_H}`} role="img" aria-label={label} data-testid={'d12-view-' + view} data-psi={psi.toFixed(4)}>
-      <StandDrawing u={stage.u} view={view} psi={psi} sense={sense} momentum={shown} couple={shown} turn={shown ? sense : 0} spin />
+      <StandDrawing u={stage.u} view={view} psi={psi} sense={sense} momentum={shown} couple={shown} turn={shown ? turn : 0} spin />
     </svg>
   </figure>;
 }
@@ -85,9 +86,12 @@ export function TryGyro() {
   // Activities 2 and 3: the case on the stage, what has been tried, and whether this activity has been acted on.
   const [shipCase, setCase] = useState<Case>(STRAIGHT), [chosen, setChosen] = useState<readonly Manoeuvre[]>([]), [tried, setTried] = useState<Tried>([]), [third, setThird] = useState<Tried>([]), [acted, setActed] = useState(false);
   const clock = useRef(0);
+  // What answers an open guess waits for a guess or for the action: a second spin let go (activity 1), a case changed (activity 3).
+  const revealed = guess !== null || (step === 1 ? spins.length > 1 : acted);
 
   const t = time ?? 0, out = time !== null, ended = out && t >= MAX_TIME_S - 1e-9;
-  const period = wheelRunOf(wheel.rpm, wheel.sense).turnPeriodS, psi = wheelAt(wheel.rpm, t, wheel.sense).azimuthRad;
+  const steady = wheelRunOf(wheel.rpm, wheel.sense), period = steady.turnPeriodS, psi = wheelAt(wheel.rpm, t, wheel.sense).azimuthRad;
+  const rotorCase = ship(shipCase.manoeuvre);
   usePlayClock(playing, (seconds) => {
     clock.current += seconds;
     if (clock.current >= MAX_TIME_S) { setPlaying(false); setTime(MAX_TIME_S); } else setTime(clock.current);
@@ -143,7 +147,7 @@ export function TryGyro() {
     ? (!out ? '' : wheel.sense === -1 ? REVERSED_WHEEL : spins.length > 1 && spins.includes(wheel.rpm) ? twoReleasesSentence(spins.find((r) => r !== wheel.rpm)!, wheel.rpm) : releaseSentence(wheel.rpm, wheel.sense))
     : step === 2 ? shipSentence(shipCase.manoeuvre, shipCase.sense)
       : shipCase.manoeuvre === 'port' || shipCase.manoeuvre === 'starboard' ? reversalSentence(shipCase.manoeuvre, shipCase.sense) : shipSentence(shipCase.manoeuvre, shipCase.sense);
-  const spoken = out ? `The wheel has gone ${sig3(turnedDeg(wheel.rpm, t, wheel.sense))} degrees round the post, ${wheel.sense === 1 ? 'anticlockwise' : 'clockwise'} seen from above.` : NOT_RELEASED;
+  const spoken = out ? `The wheel has gone ${sig3(turnedDeg(wheel.rpm, t, wheel.sense))} degrees round the post, ${senseWords(steady.precessionSense)} seen from above.` : NOT_RELEASED;
   const table = step === 1
     ? <PlotTable caption="The three arrows of the wheel" columns={COMPONENT_COLUMNS} rows={standRows(wheel.rpm, wheel.sense, t)} testId="d12-table" />
     : <PlotTable caption="The arrows of the ship and the pushes on its bearings" columns={COMPONENT_COLUMNS} rows={shipRows(shipCase.manoeuvre, shipCase.sense)} testId="d12-table" />;
@@ -154,8 +158,8 @@ export function TryGyro() {
 
     {step === 1
       ? <div className="d12-stage" role="group" aria-label="Wheel on its stand. Space releases or pauses; arrow keys step it round when paused." tabIndex={0} data-testid="d12-stage">
-        <StandView view="above" title="Seen from above" label={'The wheel on its stand seen from above. ' + spoken} psi={psi} sense={wheel.sense} shown={more} />
-        <StandView view="side" title="Seen from the side, turning with the axle" label={`The wheel on its stand seen from the side, the axle level, ${wheel.rpm} rev/min.`} psi={psi} sense={wheel.sense} shown={more} />
+        <StandView view="above" title="Seen from above" label={'The wheel on its stand seen from above. ' + spoken} psi={psi} sense={wheel.sense} turn={turnSign(steady.precessionSense)} shown={more} />
+        <StandView view="side" title="Seen from the side, turning with the axle" label={`The wheel on its stand seen from the side, the axle level, ${wheel.rpm} rev/min.`} psi={psi} sense={wheel.sense} turn={turnSign(steady.precessionSense)} shown={more} />
       </div>
       : <div className="d12-stage">
         <ShipView view="above" title="Seen from above" manoeuvre={shipCase.manoeuvre} sense={shipCase.sense} />
@@ -163,7 +167,7 @@ export function TryGyro() {
       </div>}
     {step !== 1 && acted ? <><p className="vel-note">The arrows as numbers, x forward, y to port, z up:</p>{table}</> : null}
     <p className="vel-observation" role="status" data-testid="d12-says">{says}</p>
-    {step === 3 && eitherSeen(tried) ? <p className="vel-observation" data-testid="d12-either">{EITHER_REVERSES}</p> : null}
+    {step === 3 && revealed && eitherSeen(tried) ? <p className="vel-observation" data-testid="d12-either">{EITHER_REVERSES}</p> : null}
     {step === 1 && !out ? <p className="vel-note" data-testid="d12-held">{NOT_RELEASED}</p> : null}
     {step === 1 && ended ? <p className="vel-note" role="status" data-testid="d12-end">{endSentence(wheel.rpm)}</p> : null}
 
@@ -185,7 +189,7 @@ export function TryGyro() {
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {more && step === 1 ? <>
-        <p data-testid="d12-formula">{formulaNumbers(wheel.rpm)}</p>
+        {revealed ? <p data-testid="d12-formula">{formulaNumbers(wheel.rpm)}</p> : <p data-testid="d12-wait">The formula appears here after you make a guess or let the wheel go at a second spin.</p>}
         <p>The weight couple points level, at right angles to the axle. It turns H, so the axle swings round instead of dropping.</p>
         <Check checked={wheel.sense === -1} onChange={(v) => pickWheel({ ...wheel, sense: v ? -1 : 1 })} testId="d12-other-way">Spin it the other way</Check>
         <p className="vel-note">The three arrows now:</p>
@@ -204,9 +208,9 @@ export function TryGyro() {
         <p data-testid="d12-no-spin">No spin: {NO_SPIN}</p>
         <p data-testid="d12-nod">{NOD_NOTE}</p>
         <dl className="vel-numbers" aria-label="The case on the stage">
-          <div><dt>Mass of the wheel m</dt><dd>1.2 kg</dd></div>
-          <div><dt>Radius of gyration k</dt><dd>42.4 mm (a 60 mm disc)</dd></div>
-          <div><dt>Pivot to wheel d</dt><dd>100 mm</dd></div>
+          <div><dt>Mass of the wheel m</dt><dd>{wheel3.wheelMassKg} kg</dd></div>
+          <div><dt>Radius of gyration k</dt><dd>{(wheel3.radiusOfGyrationM * 1000).toFixed(1)} mm (a 60 mm disc)</dd></div>
+          <div><dt>Pivot to wheel d</dt><dd>{wheel3.pivotDistanceM * 1000} mm</dd></div>
           <div><dt>Spin ω</dt><dd>{wheel.rpm} rev/min ({sig3(radPerS(wheel.rpm))} rad/s)</dd></div>
           <div><dt>Time since release</dt><dd>{t.toFixed(2)} s</dd></div>
         </dl>
@@ -214,11 +218,12 @@ export function TryGyro() {
       {more && step === 2 ? <>
         <Choice name="d12-other" legend="Other motions" options={OTHERS.map((m) => [m, MANOEUVRE_NAMES[m]] as const)} value={shipCase.manoeuvre} onPick={(m) => pickCase({ ...shipCase, manoeuvre: m })} />
         <p data-testid="d12-couple">{coupleSentence(shipCase.manoeuvre, shipCase.sense)}</p>
-        <p data-testid="d12-bearings">{shipCase.manoeuvre === 'straight' ? bearingSentence('straight') : `Going straight, each bearing carries ${sig3(shipRun('straight').weightSharePerBearingN!)} N. ${bearingSentence(shipCase.manoeuvre, shipCase.sense)}`}</p>
+        <p data-testid="d12-bearings">{shipCase.manoeuvre === 'straight' ? bearingSentence('straight') : shipCase.manoeuvre === 'rolling' ? `Rolling, each bearing still carries ${sig3(shipRun('rolling').weightSharePerBearingN!)} N.` : `Going straight, each bearing carries ${sig3(shipRun('straight').weightSharePerBearingN!)} N. ${bearingSentence(shipCase.manoeuvre, shipCase.sense)}`}</p>
         {!acted ? <><p className="vel-note">The arrows as numbers:</p>{table}</> : null}
       </> : null}
       {more && step === 3 ? <>
-        <p data-testid="d12-rule">The couple on the rotor is M = Ω × H. Reversing the spin reverses H; turning the other way reverses Ω. Either one reverses M; both together leave it as it was.</p>
+        {revealed ? <p data-testid="d12-rule">The couple on the rotor is M = Ω × H. Reversing the spin reverses H; turning the other way reverses Ω. Either one reverses M; both together leave it as it was.</p>
+          : <p data-testid="d12-wait">The rule appears here after you make a guess or change a case.</p>}
         <Check checked={shipCase.manoeuvre === 'starboard'} onChange={(v) => pickCase({ ...shipCase, manoeuvre: v ? 'starboard' : 'port' })} testId="d12-other-turn">Turn to starboard instead</Check>
         {!acted ? <><p className="vel-note">The arrows as numbers:</p>{table}</> : null}
         <p className="vel-note">The four cases, filled in as you try them:</p>
@@ -227,11 +232,11 @@ export function TryGyro() {
       {more && step !== 1 ? <>
         <div className="vel-controls"><Button disabled={!past.length} onClick={undo} data-testid="d12-undo">Undo</Button></div>
         <dl className="vel-numbers" aria-label="The case on the stage">
-          <div><dt>Rotor mass m</dt><dd>{ship(shipCase.manoeuvre).rotorMassKg} kg</dd></div>
-          <div><dt>Radius of gyration k</dt><dd>0.35 m</dd></div>
+          <div><dt>Rotor mass m</dt><dd>{rotorCase.rotorMassKg} kg</dd></div>
+          <div><dt>Radius of gyration k</dt><dd>{rotorCase.radiusOfGyrationM} m</dd></div>
           <div><dt>Spin ω</dt><dd>3600 rev/min, {SPIN_SEEN[shipCase.sense]} seen from the stern</dd></div>
-          <div><dt>Turn rate Ω</dt><dd>{ship(shipCase.manoeuvre).precessionRateRadPerS} rad/s</dd></div>
-          <div><dt>Bearings apart s</dt><dd>1.5 m</dd></div>
+          <div><dt>Turn rate Ω</dt><dd>{rotorCase.precessionRateRadPerS} rad/s</dd></div>
+          <div><dt>Bearings apart s</dt><dd>{rotorCase.bearingSpanM} m</dd></div>
         </dl>
       </> : null}
       <p>A rigid rotor on rigid bearings, turned steadily. The rotor’s spin is drawn as a fixed arrow, and the arrows show direction only. The values belong to this model, not to a measured machine. Draft content, faculty review pending.</p>

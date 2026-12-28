@@ -29,19 +29,21 @@ export interface TorquePlotProps {
   readonly onMove?: (deg: number) => void;
   readonly peaks?: boolean;
   readonly shade?: boolean;
+  /** The mean line. Left out while a guess about it is open. */
+  readonly mean?: boolean;
   readonly summary: string;
   readonly testId?: string;
   readonly height?: number;
 }
-export function TorquePlot({ traces, cursorDeg, onMove, peaks = false, shade = true, summary, testId, height = 260 }: TorquePlotProps) {
+export function TorquePlot({ traces, cursorDeg, onMove, peaks = false, shade = true, mean = true, summary, testId, height = 260 }: TorquePlotProps) {
   const main = traces[0]!.run, series = traces.map((t, i) => ({
     name: t.name, points: points(t.run, 'torqueNm'),
     ...(peaks && i === 0 ? { dots: strokeRows(main).map((r): PlotPoint => [r.peakDeg, r.peakNm]) } : {}),
   }));
   const at = cursorDeg === undefined ? undefined : curveAt(main, cursorDeg);
   return <LinePlot {...(testId ? { testId } : {})} x={X} y={TORQUE_Y} height={height} series={series} summary={summary}
-    lines={[...BOUNDS, { axis: 'y', at: main.meanTorqueNm, label: `mean ${fig4(main.meanTorqueNm)}` }]}
-    {...(shade ? { areas: [{ points: series[0]!.points, level: main.meanTorqueNm, above: 'above the mean', below: 'below the mean' }] } : {})}
+    lines={mean ? [...BOUNDS, { axis: 'y', at: main.meanTorqueNm, label: `mean ${fig4(main.meanTorqueNm)}` }] : BOUNDS}
+    {...(shade && mean ? { areas: [{ points: series[0]!.points, level: main.meanTorqueNm, above: 'above the mean', below: 'below the mean' }] } : {})}
     {...(at ? { cursor: { x: cursorDeg!, ys: [at.torqueNm], ...(onMove ? { onMove: (v: number) => onMove(Math.round(v)), step: 1, label: 'Crank angle from the start of suction', text: `${Math.round(cursorDeg!)} degrees` } : {}) } } : {})} />;
 }
 /** The value at a whole degree; the end of the cycle is its start. */

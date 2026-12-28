@@ -1,6 +1,7 @@
 // F07 reading text: Overview, Concepts (one quick check each), Recap and the figure captions with their text alternatives.
-// The wording is the audited lesson manuscript (draft/content.md). Every number is computed from model.ts and compared with
-// draft/fixtures.json by tests/content.test.ts. Wording is draft and has had no faculty review.
+// The wording is the audited lesson manuscript (draft/content.md). The numbers come from model.ts, apart from a few steps of plain
+// arithmetic on givens and model values (topic SSOT 5.5-F37), and tests/content.test.ts compares them with draft/fixtures.json. Wording is
+// draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { CASES, FIGURE_CASES, bandInput, blockInput } from './content';
 import type { BlockInput } from './model';
@@ -50,13 +51,6 @@ export const FIGURES: Readonly<Record<string, FigureText>> = {
   p103Block: { title: 'The block brake of this question', text: blockText('p103Block') },
   p104Cranked: { title: 'The cranked lever of this question', text: blockText('p104Cranked') },
 };
-
-export const OUTCOMES: readonly string[] = [
-  'Say which way friction acts on a brake block and on the drum, and find the braking torque, the force on the lever and the rate at which heat is made.',
-  'Say when friction helps the lever, and find when a brake grips by itself.',
-  'Find the tight end of a band brake from the way the drum turns, and find the tensions, the braking torque and the pull on the lever.',
-  'Find the torque and the power taken by a rope brake from its two readings and the speed.',
-];
 
 export const lesson: LessonData = {
   topicId: 'F07',

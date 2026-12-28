@@ -53,6 +53,7 @@ test('D11 activity 2 by keyboard: friction holds the sleeve until the rising and
   await open(page);
   await activity(page, 2);
   const slider = page.getByRole('slider', { name: /Speed of the engine/ });
+  await expect(page.getByTestId('d11-state')).toHaveCount(0);
   await slider.focus();
   await page.keyboard.press('ArrowRight');
   await expect(slider).toHaveAttribute('aria-valuetext', '213 rev/min');

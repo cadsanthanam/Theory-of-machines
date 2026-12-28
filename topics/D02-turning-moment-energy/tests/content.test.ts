@@ -6,7 +6,7 @@ import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { CASES, HINTS, TITLES, items, practice, worked } from '../content';
+import { CASES, HINTS, items, practice, worked } from '../content';
 import type { CaseId } from '../content';
 import { ACTIVITIES, FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
@@ -157,7 +157,7 @@ const strings = (x: unknown, skip = /^(id|kind|lo|to|figure|topicId|objective)$/
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !skip.test(k)).flatMap(([, v]) => strings(v, skip)) : [];
 /** A problem's words: prompt, given, labels, options, steps, explanation, feedback and hints. Accepted values are checked above. */
 const words = (p: GearProblem) => [p.prompt, ...(p.given ?? []), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.methods), p.explanation, ...strings(p.hint),
-  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a])), TITLES[p.id]!];
+  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]))];
 
 /** Beside its fixture and its written numbers, a text may name the coefficients of the worked integrals. */
 const PROBLEM_POOLS: Readonly<Record<string, number[]>> = {
@@ -189,7 +189,7 @@ const LESSON_POOL = poolOf(['F1', 'F1b-1', 'F1b-2', 'F2', 'F3', 'F4', 'F5', 'F7'
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const text of words(p)) expect(strangers(text, PROBLEM_POOLS[id.slice(4)]!), text).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const text of strings(lesson)) expect(strangers(text, [...LESSON_POOL, metadata.estimatedMinutes]), text).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const text of strings(lesson)) expect(strangers(text, LESSON_POOL), text).toEqual([]); });
   it('the figure captions', () => {
     const pools: Readonly<Record<string, number[]>> = {
       corners: PROBLEM_POOLS.P001!, 'engine-load': PROBLEM_POOLS.P003!, 'two-turns': PROBLEM_POOLS.P102!, mark: PROBLEM_POOLS.P104!, 'stored-energy': PROBLEM_POOLS.P108!,
@@ -207,10 +207,10 @@ describe('every printed number is a number of the reference', () => {
 describe('questions and feedback', () => {
   it('has five worked examples, six practice problems and two questions for every objective', () => {
     expect(worked.map((p) => p.id.slice(4))).toEqual(['P001', 'P003', 'P005', 'P007', 'P009']);
-    expect(practice.map((p) => p.id.slice(4))).toEqual(['P002', 'P011', 'P004', 'P006', 'P008', 'P010']);
+    // In the order of the worked examples whose method they use; the sixth, over two turns, has no worked example of its own.
+    expect(practice.map((p) => p.id.slice(4))).toEqual(['P002', 'P004', 'P006', 'P008', 'P010', 'P011']);
     expect(items.map((p) => p.lo)).toEqual(metadata.objectives.flatMap((o) => [o.id, o.id]));
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
-    expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of worked) { expect(p.methods![0]!.steps.at(-1)).toMatch(/^Check\./); expect(FIGURES).toHaveProperty(p.figure!); }
     for (const p of items) if (p.figure) expect(FIGURES).toHaveProperty(p.figure);
     for (const p of [...practice, ...items]) expect(p.methods![0]!.steps.length).toBeGreaterThan(2);
@@ -243,6 +243,20 @@ describe('questions and feedback', () => {
     }
     expect(lesson.concepts).toHaveLength(7);
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
+  });
+  it('marks as right the values of the reference in the quick checks that have numbers', () => {
+    const right = (id: string) => { const c = lesson.concepts.find((x) => x.id === id)!.check!; return c.options[c.answer]!; };
+    expect(right('mean')).toBe(`${slip('c2QuickMean').toFixed(0)} N·m`);
+    expect(right('fluctuation')).toBe(`${slip('c5QuickSwing').toFixed(0)} J`);
+    expect(right('ledger')).toBe(`${slip('c6Quick').toFixed(2)} J`);
+  });
+  it('does not answer the guess of the Overview on the Overview, in its words, its figure or its objectives', () => {
+    // The guess asks where the shaft holds the most energy: nothing above it may say that energy comes in above the load and goes out below.
+    const shown = [lesson.overview.question, ...lesson.overview.paragraphs, lesson.overview.figureTitle, FIGURES[lesson.overview.figure]!.text, ...metadata.objectives.map((o) => o.title)].join(' ');
+    expect(shown).not.toMatch(/takes? in|taken in|gives? (it |energy )?back|given back|go(es)? into the moving parts and they speed|cross(es|ing)? the load line, and say/i);
+    expect(metadata.objectives[1].title).not.toMatch(/cross|load/i);
+    // The estimated time, the list of objectives and the reminder of the earlier topic are printed once, by the shared page.
+    expect(shown).not.toMatch(/Time: about|By the end you can|Before you start/);
   });
   it('asks for recall of every objective and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));

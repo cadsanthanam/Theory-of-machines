@@ -14,14 +14,14 @@ import type { LawKey } from '../C02-follower-motion-laws/model';
 import { LAWS } from '../C02-follower-motion-laws/model';
 import {
   ACTIVITIES, angleSentence, bottomDeg, displacementCurve, done, drawingText, dwellSentence, FLAT_BASES, jumpSentence, LINE_CHOICES, lineText, mm, pitchSentence, plain, pointAt, pressurePoints,
-  pressureRange, profileSentence, read, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, withTip, wrapDeg,
+  pressureRange, pressureText, profileSentence, read, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
 
 const NEXT: Record<ActivityKey, readonly [ActivityKey | null, string]> = { hold: ['profile', 'Next: from pitch curve to cam'], profile: ['angle', 'Next: the pressure angle'], angle: [null, 'Next: solved problems'] };
 const LAW_LABEL: Record<LawKey, string> = { 'uniform-velocity': 'Uniform velocity', 'simple-harmonic': 'Simple harmonic', 'uniform-acceleration': 'Uniform acceleration and retardation', cycloidal: 'Cycloidal', 'polynomial-345': '3-4-5 polynomial' };
-const FIELDS: readonly (readonly [keyof Texts, string])[] = [['base', 'Base circle radius (mm)'], ['roller', 'Roller radius (mm)'], ['offset', 'Follower’s line, to the right of the centre (mm)'], ['lift', 'Lift (mm)'], ['rise', 'Angle of the rise (degrees)'], ['top', 'Wait at the top (degrees)'], ['back', 'Angle of the return (degrees)']];
+const FIELDS: readonly (readonly [keyof Texts, string])[] = [['base', 'Base circle radius (mm)'], ['roller', 'Roller radius (mm)'], ['offset', 'Follower’s line, to the right of the centre (mm, a negative number is to the left)'], ['lift', 'Lift (mm)'], ['rise', 'Angle of the rise (degrees)'], ['top', 'Wait at the top (degrees)'], ['back', 'Angle of the return (degrees)']];
 const activityOf = (key: ActivityKey) => ACTIVITIES.find((a) => a.key === key)!;
 const lineLabel = (mm: number) => { const t = lineText(mm); return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -41,7 +41,9 @@ export function TryProfile() {
   const activity = activityOf(key), box = useMemo(() => (key === 'hold' ? padded(frame(s), 8) : frame(s)), [key, s]);
   const carried = useMemo(() => (key === 'hold' ? stations(s) : []), [key, s]);
   const lift = useMemo(() => displacementCurve(s), [s]);
-  const pressure = useMemo(() => (more && key === 'angle' ? pressurePoints(s) : []), [more, key, s]);
+  // What answers the guess about the two strokes is shown after a guess, or once the cam has been turned through both.
+  const pressureHeld = key === 'angle' && guess === null && lines.size === 0;
+  const pressure = useMemo(() => (more && key === 'angle' && !pressureHeld ? pressurePoints(s) : []), [more, key, pressureHeld, s]);
   const table = useMemo(() => (more ? tableRows(s) : []), [more, s]);
   const strokes = s.riseDeg + s.topDeg + s.returnDeg;
 
@@ -111,7 +113,7 @@ export function TryProfile() {
         <CamDrawing testId="c03-cam" box={box} label={drawingText(s, theta)} onPointer={pointer}>{(u) =>
           <CamStage s={s} thetaDeg={theta} u={u} show={show} pressure={key === 'angle' && !flat} {...(key === 'hold' && held ? { held: { stations: carried, visited, now: station } } : {})} />}
         </CamDrawing>
-        <Key offset={s.offsetMm !== 0} />
+        <Key offset={s.offsetMm !== 0} turnsBack={show.cam && turnsBack(s)} />
         <div className="vel-handle">
           <label htmlFor="c03-angle">Cam angle: <span data-testid="c03-angle-text">{angleText}</span></label>
           <input id="c03-angle" type="range" min={0} max={360} step={1} value={theta} aria-valuetext={angleText} onKeyDown={rangeKeys} disabled={held}
@@ -146,14 +148,15 @@ export function TryProfile() {
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {key === 'profile' && flat ? <Choice name="c03-flat-base" legend="Base circle for the flat face" options={FLAT_BASES.map((v) => [String(v), `${v} mm`] as const)} value={String(s.baseMm)} onPick={(v) => apply({ ...s, baseMm: Number(v) })} /> : null}
-      {key === 'angle' && more ? <LinePlot testId="c03-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
+      {pressureHeld ? <p data-testid="c03-held">The pressure angle plot and the table’s pressure angles appear after your guess, or once you have turned the cam through both strokes.</p> : null}
+      {key === 'angle' && more && !pressureHeld ? <LinePlot testId="c03-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
         y={{ name: 'Pressure angle', unit: 'degrees', min: -range, max: range }} series={[{ name: 'Pressure angle', points: pressure }]}
-        lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary="The pressure angle against the cam angle." /> : null}
-      {key === 'angle' && more ? <p className="vel-note">Above 0 the push leans left; below 0 it leans right.</p> : null}
+        lines={[{ axis: 'y', at: 0 }]} cursor={{ x: theta, ys: [] }} summary={pressureText(s)} /> : null}
+      {key === 'angle' && more && !pressureHeld ? <p className="vel-note">Above 0 the push leans left; below 0 it leans right.</p> : null}
       <p>The path of the trace point is the pitch curve. In line it is prime radius plus displacement from the centre; the pressure angle is given by tan φ = (s′ − e)/(d + s), where d is the start height.</p>
-      {key === 'profile' && more ? <Construct key={`${s.baseMm}-${s.offsetMm}-${s.liftMm}-${s.riseDeg}-${s.returnDeg}`} s={s} /> : null}
-      {more ? <PlotTable testId="c03-table" caption="At every 30 degrees" columns={['Cam angle', 's (mm)', 'Trace point from centre (mm)', 'Pressure angle (°)', 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
-        rows={table.map((r) => [`${r.thetaDeg}°`, ...r.cells])} /> : null}
+      {key === 'profile' && more ? <Construct key={JSON.stringify([s.tip, s.baseMm, s.rollerMm, s.offsetMm, s.liftMm, s.riseDeg, s.topDeg, s.returnDeg, s.riseLaw, s.returnLaw])} s={s} /> : null}
+      {more ? <PlotTable testId="c03-table" caption="At every 30 degrees" columns={['Cam angle', 's (mm)', 'Trace point from centre (mm)', ...(pressureHeld ? [] : ['Pressure angle (°)']), 'Cam x (mm)', 'Cam y (mm)', 'Cam from centre (mm)']}
+        rows={table.map((r) => [`${r.thetaDeg}°`, ...r.cells.filter((_, i) => !(pressureHeld && i === 2))])} /> : null}
       <label className="c03-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c03-exact" /></label>
       <div className="vel-controls">{[-SPEEDS.pageDeg, -SPEEDS.stepDeg, SPEEDS.stepDeg, SPEEDS.pageDeg].map((by) => <Button key={by} disabled={held} onClick={() => step(by)} data-testid={`c03-step${by}`}>{by < 0 ? 'Back' : 'Forward'} {Math.abs(by)}°</Button>)}</div>
 
@@ -165,9 +168,9 @@ export function TryProfile() {
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         {(['riseLaw', 'returnLaw'] as const).map((f) => <label key={f} className="c03-field">{f === 'riseLaw' ? 'Law of the rise' : 'Law of the return'}
           <select value={s[f]} onChange={(e) => commit(texts, { ...s, [f]: e.target.value as LawKey })} data-testid={`c03-${f}`}>{LAWS.map((l) => <option key={l} value={l}>{LAW_LABEL[l]}</option>)}</select></label>)}
-        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn).</p>
+        <p className="vel-note">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn). For the position of the follower line, a number below 0 is to the left.</p>
         <Button type="submit">Use these values</Button>
-        {bad ? <p className="gear-error" role="alert" data-testid="c03-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam.</p> : null}
+        {bad ? <p className="gear-error" role="alert" data-testid="c03-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam. So do the diagram and the values.</p> : null}
       </form>
       <p className="vel-note">On the drawing: base circle {s.baseMm} mm{s.tip === 'roller' ? `, roller ${s.rollerMm} mm` : ''}, follower’s line {s.offsetMm ? lineText(s.offsetMm) : 'through the centre'}; lift {s.liftMm} mm, rise {s.riseDeg}°, wait {s.topDeg}°, return {s.returnDeg}°, wait {bottomDeg(s)}°. The cam turns anticlockwise. Draft content, faculty review pending.</p>
     </div></details>

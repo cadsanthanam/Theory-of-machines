@@ -5,10 +5,10 @@ import { HINTS, items, practice } from './content';
 import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
 import { D06_PRESET } from './model';
-import type { PunchOperation } from './model';
+import type { D06Params, PunchOperation } from './model';
 import { AlignedPlots, EnergyChart, ForceChart, SlowdownChart, SpeedChart, SpeedNote, TorqueChart } from './Plots';
 import { CycleLine, EnergyBars, PunchSection } from './Rig';
-import { PRESETS, WEAK_MOTOR_W, anglePlot, energyBars, paramsOf, slowdownPlot, speedPlot, solved, stallParams, tenPercentInertia } from './view';
+import { PRESETS, TABLE_HEAD, WEAK_MOTOR_W, anglePlot, energyBars, fig, paramsOf, sig, slowdownPlot, speedPlot, solved, stallParams, tableRows, tenPercentInertia } from './view';
 
 function Fig({ k, note, children }: { k: string; note?: ReactNode; children: ReactNode }) {
   return <figure className="gear-figure" data-figure={k}>{children}<figcaption>{FIGURES[k]!.title}.{note ? <> {note}</> : null}</figcaption></figure>;
@@ -21,17 +21,17 @@ const press = () => {
 };
 
 /** The time line of one cycle with its energy bars. */
-function CycleDrawing({ label, hidden }: { label: string; hidden?: readonly string[] }) {
+function CycleDrawing({ label, hidden, hiddenText }: { label: string; hidden?: readonly string[]; hiddenText?: string }) {
   const { punchS, cycleS } = press(), bars = energyBars(D06_PRESET)!;
   return <>
     <CycleLine punchS={punchS} cycleS={cycleS} label={label} />
-    <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(hidden ? { hidden } : {})} />
+    <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(hidden ? { hidden } : {})} {...(hiddenText ? { hiddenText } : {})} />
   </>;
 }
-/** The Overview's figure: the two shares stay hidden until the learner has made a guess. The Overview prints the title, so there is no caption. */
+/** The Overview's figure: the two shares stay hidden until the learner has guessed, which is done in the Experiment. The Overview prints the title, so there is no caption. */
 function CycleHidden() {
   return <figure className="gear-figure" data-figure="cycle">
-    <CycleDrawing label={words('cycle')} hidden={['motor', 'flywheel']} />
+    <CycleDrawing label={words('cycle')} hidden={['motor', 'flywheel']} hiddenText="hidden until your guess in the Experiment" />
   </figure>;
 }
 function CycleAgain() {
@@ -46,6 +46,11 @@ function ForceFigure() {
   return <Fig k="force-travel"><ForceChart forceKN={d.largestForceN.valueSI! / 1000} travelMm={punch.plateThicknessM * 1000} summary={words('force-travel')} /></Fig>;
 }
 
+/** The exact values of a press at the turns of its flywheel, to stand closed under a plot. */
+const numbers = (caption: string, p: D06Params) => ({ caption, columns: TABLE_HEAD, rows: tableRows(p) });
+/** The one value of the plots the columns leave out. Short, so that it can be read above a table that scrolls on a phone. */
+const motorTorque = (p: D06Params) => `Motor torque ${sig(solved(p).motorTorqueNm.valueSI!)} N·m, steady`;
+
 /** The press on the flywheel shaft, with the flywheel that keeps it within 10 %: torque, stored energy and, against time, the speed. */
 function PlotsFigure() {
   const p = { ...D06_PRESET, inertiaKgM2: tenPercentInertia() };
@@ -55,7 +60,7 @@ function PlotsFigure() {
       { key: 'torque', y: angle.torqueRange, height: 190, node: <TorqueChart plot={angle} summary={words('press-plots')} /> },
       { key: 'energy', y: angle.energyRange, height: 180, node: <EnergyChart plot={angle} /> },
     ]} />
-    <SpeedChart plot={speed} />
+    <SpeedChart plot={speed} table={numbers(motorTorque(p), p)} />
     <SpeedNote plot={speed} />
   </Fig>;
 }
@@ -65,7 +70,7 @@ function ShareFigure() {
   const { punchS, cycleS } = press();
   return <Fig k="cycle-share">
     <CycleLine punchS={punchS} cycleS={cycleS} label={words('cycle-share')} />
-    <TorqueChart plot={anglePlot(D06_PRESET)!} />
+    <TorqueChart plot={anglePlot(D06_PRESET)!} table={numbers(motorTorque(D06_PRESET), D06_PRESET)} />
   </Fig>;
 }
 
@@ -74,9 +79,9 @@ function FailuresFigure() {
   const slow = slowdownPlot(paramsOf({ ...PRESETS[1], motorW: WEAK_MOTOR_W }))!, stall = speedPlot(stallParams())!;
   return <Fig k="two-failures">
     <p className="d06-note">A motor too small:</p>
-    <SlowdownChart plot={slow} summary={words('two-failures')} />
+    <SlowdownChart plot={slow} summary={words('two-failures')} table={{ caption: 'The motor too small, in numbers', columns: ['Hole', 'Speed at its start (rev/min)'], rows: slow.starts.map(([hole, v]) => [String(hole), fig(v, 1)]) }} />
     <p className="d06-note">A flywheel too light:</p>
-    <SpeedChart plot={stall} />
+    <SpeedChart plot={stall} table={numbers('The flywheel too light, in numbers', stallParams())} />
     <SpeedNote plot={stall} />
   </Fig>;
 }

@@ -1,5 +1,5 @@
-// D05 view: what the Experiment prints. Printed numbers are compared with draft/fixtures.json (written without the model); the rest
-// checks the sentences of the three activities and the data handed to the drawings.
+// D05 view: the sentences of the three activities and the data handed to the drawings. The expected numbers are typed here;
+// model.test.ts is where the model is compared with draft/fixtures.json (written without the model).
 import { describe, expect, it } from 'vitest';
 import * as view from '../view';
 
@@ -10,11 +10,9 @@ describe('Activity 1', () => {
     expect(view.strokeSentence(preset())).toBe('Only the expansion stroke drives the crank: +1050 J. Suction, compression and exhaust take back 30, 220 and 50 J. That leaves 750 J per cycle, so the mean torque is 750 ÷ 4π = 59.68 N·m, less than a tenth of the 668.5 N·m peak.');
     expect(view.strokeRows(preset()).map((r) => [r.fromDeg, r.toDeg, r.drives, view.fig4(r.peakNm)])).toEqual([[0, 180, false, '−19.10'], [180, 360, false, '−140.1'], [360, 540, true, '668.5'], [540, 720, false, '−31.83']]);
   });
-  it('reads the cursor and counts the strokes visited', () => {
+  it('reads the cursor', () => {
     expect(view.cursorSentence(preset(), 0)).toBe('At 0°, in suction, the torque on the crank is 0 N·m.');
     expect(view.cursorSentence(preset(), 450)).toBe('At 450°, in expansion, the torque on the crank is 668.5 N·m.');
-    expect(view.strokesVisited([10, 200, 400])).toBe(false);
-    expect(view.strokesVisited([10, 200, 400, 600])).toBe(true);
   });
 });
 
@@ -43,8 +41,6 @@ describe('Activity 3', () => {
     expect(view.stateSentence(nothing)).toBe('Nothing happens in this cycle.');
     expect(view.flywheelSentence(nothing)).toBe('No flywheel is needed: the stored energy does not change.');
     expect(view.stateSentence(preset())).toBeNull();
-    expect(view.flywheelExplored(true, view.PRESET_WORKS)).toBe(false);
-    expect(view.flywheelExplored(true, view.withStroke(view.PRESET_WORKS, 1, -320))).toBe(true);
   });
 });
 

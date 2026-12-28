@@ -13,9 +13,9 @@ import { ACTIVITIES } from './lesson';
 import { AlignedPlots, EnergyChart, GapChart, SpeedChart, SpeedNote } from './Plots';
 import { FlywheelDrawing } from './Rig';
 import {
-  ALLOWED_STEPS, CONTROLS, CURVE_CHOICES, INERTIA_STEPS, LIGHT_INERTIA, PLAY_BADGE, PRESETS, SECONDS_PER_CYCLE, SIZED_INERTIA, STATEMENT_CHOICES, TABLE_HEAD, TOO_LIGHT_STEPS,
+  ALLOWED_STEPS, CONTROLS, CURVE_CHOICES, ENGINE_NOTE, INERTIA_STEPS, LIGHT_INERTIA, PLAY_BADGE, PRESETS, SECONDS_PER_CYCLE, SIZED_INERTIA, STATEMENT_CHOICES, TABLE_HEAD, TOO_LIGHT_STEPS,
   axesOf, changedInputs, compareRows, cursorRows, energyPlot, gapSentence, inertiaStep, moreObservation, moreReadouts, observation, plain, read, readingAt, readouts, runOf,
-  rpm, sig, signed, sizingOf, speedPlot, stateSentence, tableRows, textsOf,
+  rpm, sig, signed, sizingOf, speedPlot, stateSentence, tableRows, textsOf, tracedTo,
 } from './view';
 import type { Activity, CurveChoice, Key, Range, Rows, Settings, SpeedPlot, Statement, Texts } from './view';
 import type { D03Run } from './model';
@@ -30,7 +30,11 @@ const GUESSES: Readonly<Record<Activity, readonly string[]>> = {
   3: ['About 2 kg·m²', 'About 5 kg·m²', 'About 10 kg·m²'],
 };
 const HELD = 'The entry cannot be used. The plots and numbers still show the previous values.';
-const STALE = 'The plots show the previous flywheel, the last one that can run.';
+const STALE = 'The plots, the drawing, the values at the cursor and the table show the previous case, the last one that can run.';
+/** Activity 2 asks where in the turn the shaft is fastest: a cursor taken this far has passed both fastest and both slowest points. */
+export const TURN_SEEN_DEG = 270;
+/** What each activity's guess is about, for the words shown while the learner has neither guessed nor done it. */
+const UNTIL: Readonly<Record<Activity, string>> = { 1: 'change the flywheel', 2: `move the cursor to ${TURN_SEEN_DEG}°`, 3: 'go on to lighter flywheels' };
 
 function Choice<T extends string>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -59,6 +63,7 @@ export function TryFlywheel() {
   const [mode, setMode] = useState<Mode>(1), [state, setState] = useState<State>(() => start(1));
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
   const [estimate, setEstimate] = useState(false), [averages, setAverages] = useState(false), [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false);
+  const [tried, setTried] = useState(false), [reached, setReached] = useState(0);
   const turned = useRef(0);
   const { texts, good, drawn, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode];
 
@@ -75,12 +80,20 @@ export function TryFlywheel() {
     return axes && fits(free, axes.speed) ? { ...free, y: axes.speed } : free;
   }, [run, axes]);
   const before = useMemo(() => (kept ? { outcome: runOf(kept), plot: speedPlot(runOf(kept).data as D03Run) } : null), [kept]);
-  const says = useMemo(() => (mode === 'explore' || !acted ? '' : mode === 1 && guess === null ? 'Make your guess to see the speed plot and what you should see.' : observation(mode)), [mode, acted, guess]);
+
+  if (mode === 2 && good.thetaDeg > reached) setReached(good.thetaDeg);
+  const doneNow = mode === 1 ? good.inertiaKgM2 !== PRESETS[1].inertiaKgM2 : mode === 2 ? reached >= TURN_SEEN_DEG : mode === 3 && outcome.status === 'event-limited';
+  if (doneNow && !tried) setTried(true);
+  /** What answers a guess waits until the learner has guessed or has done what the guess is about. The guess is never required. */
+  const answered = mode === 'explore' || guess !== null || tried || doneNow;
+  const says = useMemo(() => (mode === 'explore' || !acted ? ''
+    : answered ? observation(mode) : `Guess, or ${UNTIL[mode]}, to see ${mode === 1 ? 'the speed plot and ' : ''}what you should see.`), [mode, acted, answered]);
 
   const spanDeg = Math.round(energy.spanDeg), deg = good.thetaDeg;
   const at = readingAt(run, deg), stale = !drawable(settings);
-  /** The speed curve stays hidden until the first guess of the first activity; the fastest and slowest lines until the guess of the second. */
-  const shown = mode !== 1 || guess !== null, marked = mode !== 2 || guess !== null;
+  // Activity 1 hides the speed plot until then; activity 2 draws the curve only as far as the cursor has been, without the fastest and slowest lines.
+  const shown = mode !== 1 || answered, marked = mode !== 2 || answered;
+  const drawnSpeed = marked ? speed : tracedTo(speed, reached);
   const changed = before !== null && kept !== null && changedInputs(kept, settings) !== 'No input has changed.';
   const stallDeg = run.stallAngleRad === undefined ? null : run.stallAngleRad / DEG;
 
@@ -106,7 +119,7 @@ export function TryFlywheel() {
       return { texts: { ...now.texts, ...changedTexts }, good: next, drawn: drawable(next) ? next : now.drawn, errors: left };
     });
   };
-  const restart = (m: Mode = mode) => { setPlaying(false); setState(start(m)); setActed(false); setGuess(null); setKept(null); setEstimate(false); setAverages(false); };
+  const restart = (m: Mode = mode) => { setPlaying(false); setState(start(m)); setActed(false); setGuess(null); setTried(false); setReached(0); setKept(null); setEstimate(false); setAverages(false); };
   const go = (m: Mode) => { if (m === mode) return; setMode(m); restart(m); };
   const turnTo = (value: number) => setState((now) => {
     const left = { ...now.errors };
@@ -141,9 +154,9 @@ export function TryFlywheel() {
   const cursorValues = at.speedRadS === null ? [] : [rpm(at.speedRadS)];
   const energyChart = <EnergyChart testId="d03-energy" plot={energy} cursor={{ deg, values: [at.energyJ] }} markers={marked}
     summary={`${marked ? energy.alt : 'The stored energy over one turn.'} At the cursor, ${angle}°, it is ${signed(at.energyJ)} J.`} />;
-  const speedChart = <SpeedChart testId="d03-speed" plot={speed} cursor={{ deg, values: cursorValues }} markers={marked} estimate={estimate} averages={averages} name={before && changed ? 'Now' : 'Exact speed'}
+  const speedChart = <SpeedChart testId="d03-speed" plot={drawnSpeed} cursor={{ deg, values: cursorValues }} markers={marked} estimate={estimate} averages={averages} name={before && changed ? 'Now' : 'Exact speed'}
     {...(before && changed ? { other: { name: 'Kept', plot: before.plot } } : {})}
-    summary={`${marked ? speed.alt : 'The speed over one turn.'} At the cursor, ${angle}°, ${at.speedRadS === null ? 'the machine has stopped' : `it is ${sig(cursorValues[0]!)} rev/min`}.`} />;
+    summary={`${marked ? speed.alt : `The speed, drawn as far as ${sig(reached)}° of the turn.`} At the cursor, ${angle}°, ${at.speedRadS === null ? 'the machine has stopped' : `it is ${sig(cursorValues[0]!)} rev/min`}.`} />;
 
   return <section className="try-velocity d03-try" data-testid="d03-experiment" aria-label="Flywheel and speed of the shaft" data-activity={mode} data-angle={deg}>
     <nav className="d03-steps" aria-label="Activities">{MODES.map((m) => <Button key={m} tone={m === mode ? 'primary' : 'secondary'} aria-current={m === mode ? 'step' : undefined} onClick={() => go(m)}>{nameOf(m)}</Button>)}</nav>
@@ -163,12 +176,12 @@ export function TryFlywheel() {
     <div className="d03-plots">
       <AlignedPlots plots={[
         { key: 'energy', y: energy.y, height: 220, node: energyChart },
-        { key: 'speed', y: speed.y, height: 230, node: shown ? speedChart : <p className="d03-hidden" data-testid="d03-hidden">The speed plot appears once you answer “My guess”.</p> },
+        { key: 'speed', y: speed.y, height: 230, node: shown ? speedChart : <p className="d03-hidden" data-testid="d03-hidden">The speed plot appears after your guess, or once you {UNTIL[1]}.</p> },
       ]} />
       {shown && marked && speed.markers.length ? <p className="d03-note">The upright lines join the highest and lowest energy to the fastest and slowest points of the speed.</p> : null}
       {shown ? <SpeedNote plot={speed} /> : null}
       {shown && estimate ? <>
-        <GapChart plot={speed} testId="d03-gap" />
+        <GapChart plot={drawnSpeed} testId="d03-gap" />
         <p className="d03-note" data-testid="d03-gap-says">{gapSentence(run)}</p>
       </> : null}
 
@@ -191,6 +204,7 @@ export function TryFlywheel() {
       </div> : null}
       {mode === 'explore' ? <div className="d03-handle">
         <Choice name="d03-curve" legend="Torque curve" options={CURVE_CHOICES} value={curve} onPick={(c) => { setPlaying(false); apply({}, { curve: c }); }} />
+        {curve === 'engine' ? <p className="d03-note" data-testid="d03-engine-note">{ENGINE_NOTE}</p> : null}
         <Choice name="d03-statement" legend="Which speed is given" options={STATEMENT_CHOICES} value={statement} onPick={(s) => { setPlaying(false); apply({}, { statement: s }); }} />
         <div className="gear-controls">
           <div>{number('inertiaKgM2')}</div>
@@ -236,15 +250,16 @@ export function TryFlywheel() {
     </div>
 
     <details className="vel-more d03-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
-      {words && mode !== 'explore' ? <>
-        {shown && marked ? <p data-testid="d03-further">{moreObservation(mode)}</p> : null}
+      {words && mode !== 'explore' && answered ? <>
+        <p data-testid="d03-further">{moreObservation(mode)}</p>
         <details className="d03-sub"><summary>Why?</summary><p>{words.why}</p></details>
       </> : null}
       {shown ? <>
-        <Readouts label="Further values" rows={moreReadouts(outcome)} testId="d03-further-values" />
+        <Readouts label="Further values" rows={moreReadouts(outcome, answered)} testId="d03-further-values" />
         {speed.timeMean !== null ? <div className="d03-row"><Button aria-pressed={averages} onClick={() => setAverages(!averages)} data-testid="d03-averages">{averages ? 'Hide the time-average speed' : 'Draw the time-average speed on the speed plot'}</Button></div> : null}
-        <PlotTable caption="The values every 10 degrees, and at each highest and lowest point" columns={TABLE_HEAD} rows={tableRows(run)} testId="d03-table" />
-      </> : <p>The table appears after your guess.</p>}
+      </> : null}
+      {mode !== 'explore' && !answered ? <p>The table appears after your guess, or once you {UNTIL[mode]}.</p>
+        : <PlotTable caption="The values every 10 degrees, and at each highest and lowest point" columns={TABLE_HEAD} rows={tableRows(run)} testId="d03-table" />}
       <p className="vel-note">The shaft is stiff and turns one way. The torque curve is taken as it is at a steady speed, and all the turning inertia is one constant number. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;

@@ -4,7 +4,7 @@
 // The friction radius, the pressures and the cone factor of one pair of faces are F03's, through `onePair` (SSOT 2.7); none of them is
 // written here. The friction states are F01's in words only. Closed forms only: nothing is iterated or searched. No React, no drawing.
 import type { Diagnostic, Failure, Model, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
-import { onePair, type ByAssumption, type Quantity } from '../F03-pivot-collar-bearings/model';
+import { MODEL_VERSION as F03_MODEL_VERSION, onePair, type ByAssumption, type Quantity } from '../F03-pivot-collar-bearings/model';
 
 export type { ByAssumption, Quantity };
 
@@ -144,6 +144,10 @@ export interface F04Sample {
   readonly speedDrivenRadPerS: number;
   readonly slipSpeedRadPerS: number;
   readonly heatSoFarJ: number;
+  /** Free rotors only: the kinetic energy of the two rotors at this time. */
+  readonly kineticEnergySoFarJ?: number;
+  /** Held only: the kinetic energy the driven side has gained by this time. */
+  readonly energyToDrivenSoFarJ?: number;
   /** Held only. */
   readonly workByEngineSoFarJ?: number;
   readonly state: SlipState;
@@ -392,7 +396,9 @@ const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI'
 export function solve(input: Snapshot<F04Input>): Outcome<F04Data> {
   const supported = isRecord(input) && Object.keys(input).sort().join() === SNAPSHOT_KEYS.join()
     && input.topicId === TOPIC_ID && input.modelId === MODEL_ID && input.modelVersion === MODEL_VERSION && input.schemaVersion === SCHEMA_VERSION
-    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).length === 0;
+    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).join() === 'modelF03'
+    // the run records the version of the F03 model it was solved with
+    && input.solverConfig.modelF03 === F03_MODEL_VERSION;
   if (!supported) return { status: 'unsupported', diagnostics: [note('f04.unsupported-snapshot', 'This is not a run of this model.', 'input')] };
   return solveClutch(input.parametersSI);
 }
@@ -413,16 +419,19 @@ export function query(run: Run<F04Input, F04Data>, tSI: number): Outcome<F04Samp
   const t = tSI + 0, slipping = t < ts, held = s.driving === 'held';
   const { inertiaDrivingKgM2: i1, speedDrivingRadPerS: w1, inertiaDrivenKgM2: i2, speedDrivenRadPerS: w2 } = s;
   const delta = w1 - w2;
+  // The load's gain while it slips, written without a difference of two nearly equal speeds.
+  const gained = slipping ? torque * t * (w2 + (torque * t) / (2 * i2)) : (i2 * delta * (w1 + w2)) / 2;
+  const now1 = held ? w1 : slipping ? w1 - (torque / i1) * t : common, now2 = slipping ? w2 + (torque / i2) * t : common;
   return {
     status: 'valid', diagnostics: [],
     data: {
       timeS: t,
-      speedDrivingRadPerS: held ? w1 : slipping ? w1 - (torque / i1) * t : common,
-      speedDrivenRadPerS: slipping ? w2 + (torque / i2) * t : common,
+      speedDrivingRadPerS: now1,
+      speedDrivenRadPerS: now2,
       slipSpeedRadPerS: slipping ? delta * (1 - t / ts) : 0,
       // torque times the integral of the slip speed, which falls linearly from delta to 0
       heatSoFarJ: slipping ? torque * delta * t * (1 - t / (2 * ts)) : heatJ.valueSI,
-      ...(held ? { workByEngineSoFarJ: torque * w1 * Math.min(t, ts) } : {}),
+      ...(held ? { energyToDrivenSoFarJ: gained, workByEngineSoFarJ: torque * w1 * Math.min(t, ts) } : { kineticEnergySoFarJ: (i1 * now1 * now1 + i2 * now2 * now2) / 2 }),
       state: slipping ? 'engaged-slipping' : 'engaged-no-slip',
     },
   };

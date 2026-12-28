@@ -11,16 +11,6 @@ import { DriveDrawing, SprocketDrawing } from './Rig';
 import { EXPERIMENT, centresCase, driveCase, speedTrace, stageText, toothRad } from './view';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 
-/** The "Predict first" line of each idea, from the manuscript. */
-export const PREDICTIONS: Readonly<Record<string, string>> = {
-  pitch: 'Is the circumference of the pitch circle more or less than 17 pitches?',
-  ratio: 'Would the two diameters give the same driven speed as the two tooth numbers?',
-  corners: 'Where is the carrying pin when the chain moves fastest?',
-  teeth: 'If you keep the number of teeth and double the pitch, does the ripple change?',
-  mean: 'How many ripples are there in one turn of the sprocket?',
-  links: 'Why not use 91 links?',
-};
-
 const text = (key: string): string => FIGURES[key]!.text;
 function Fig({ name, children }: { name: string; children: ReactNode }) {
   return <figure className="gear-figure f08-figure" data-figure={name}>{children}<figcaption>{text(name)}</figcaption></figure>;
@@ -37,19 +27,20 @@ function Traces() {
 
 /** The drawings of the six ideas and of the Overview. */
 export const lessonFigures: Readonly<Record<string, ReactNode>> = {
-  drive: <Fig name="drive"><DriveDrawing input={driveCase()} counted={both} distance="none" whole label={text('drive')} /></Fig>,
+  drive: <Fig name="drive"><DriveDrawing input={driveCase()} counted={both} distance="none" label={text('drive')} /></Fig>,
   pins: <Fig name="pins"><SprocketDrawing input={driveCase()} chiRad={0} values={false} label={text('pins')} /></Fig>,
   counted: <Fig name="counted"><DriveDrawing input={driveCase()} counted={both} distance="letter" label={text('counted')} /></Fig>,
   carrying: <Fig name="carrying"><div className="f08-two">{[0, half()].map((chi) =>
     <SprocketDrawing key={chi} input={driveCase()} chiRad={chi} values label={stageText(driveCase(), chi)} />)}</div></Fig>,
   three: <Fig name="three"><Traces /></Fig>,
-  whole: <Fig name="whole"><DriveDrawing input={centresCase(EXPERIMENT.centreChoicesMm[1])} counted={both} distance="value" whole label={text('whole')} /></Fig>,
+  whole: <Fig name="whole"><DriveDrawing input={centresCase(EXPERIMENT.centreChoicesMm[1])} counted={both} distance="value" label={text('whole')} /></Fig>,
 };
 
 function problemDrawing(name: string): ReactNode {
   const { input, teeth, distance } = FIGURE_CASES[name]!;
   const shown = teeth === 'shown';
-  return <Fig name={name}><DriveDrawing input={input} counted={{ driver: shown, driven: shown }} distance={distance} label={text(name)} /></Fig>;
+  // The sense of the driven sprocket is asked for, so no problem drawing marks it; unknown tooth numbers leave no pins to count.
+  return <Fig name={name}><DriveDrawing input={input} counted={{ driver: shown, driven: shown }} distance={distance} drivenTurn={false} sketch={!shown} label={text(name)} /></Fig>;
 }
 
 /** Hints, each opened by the learner, in order. */

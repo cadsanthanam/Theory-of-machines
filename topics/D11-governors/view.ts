@@ -1,7 +1,7 @@
 // D11 view: turns the model's SI results into millimetres and rev/min for the drawing and the graph, holds the steps of the three
 // activities, and words what they show. Every speed, radius, lift and class comes from model.ts; this file scales, places, rounds and words.
 import {
-  RAD_S_PER_REV_MIN, STANDARD_GRAVITY, armHeight, queryGovernor, radiusAtLift, solveGovernor, solveSleeveResponse, travelGrid,
+  RAD_S_PER_REV_MIN, armHeight, hartnellControllingLineN, queryGovernor, radiusAtLift, solveGovernor, solveSleeveResponse, squaredSpeedShifts, travelGrid, weightN,
 } from './model';
 import type { GovernorInput, GovernorPoint, GovernorRun, HartnellInput, PorterInput, SleeveResponse, StabilityClass } from './model';
 import type { Outcome } from '../../src/shared/scientific-run';
@@ -113,7 +113,7 @@ export const description = (radiusM: number, liftM: number, rpm: number, holding
 export function bandFigures() {
   const q = pointOf(sticky(true), START_RADIUS_M), low = pointOf(sticky(true), PORTER.radiusLowM);
   return {
-    band: `Dead band at ${fig(mm(START_RADIUS_M))} mm: ${fig(rpmOf(q.deadBand!.valueSI!), 1)} rev/min, ${fig(q.deadBandShare!.valueSI!, 3)} of the average speed.`,
+    band: `Dead band at ${fig(mm(START_RADIUS_M))} mm: ${fig(rpmOf(q.deadBand!.valueSI!), 1)} rev/min, ${fig(q.deadBandShare!.valueSI!, 3)} of the average speed. For this governor the share is the same wherever the balls are.`,
     stop: `On the bottom stop the rising speed is ${fig(rpmOf(low.riseSpeed!), 1)} rev/min and the falling speed ${fig(rpmOf(low.fallSpeed!.valueSI!), 1)} rev/min.`,
     stopSays: 'On the bottom stop the sleeve cannot fall anyway, so the lower speed is only seen once the sleeve has lifted.',
   };
@@ -173,9 +173,8 @@ export function hartnellShape(p: HartnellInput, radiusM: number) {
 /** The controlling force of a Hartnell setting is a straight line against radius. It is carried on past the travel, down to the axis of the
  *  spindle, to show where it meets the radius axis: that is what the class of the setting looks like. */
 export function controllingLine(forceN: number, toMm = 150): readonly (readonly [radiusMm: number, forceN: number])[] {
-  const p = spring(forceN), low = pointOf(p, p.radiusLowM).controllingForceN, high = pointOf(p, p.radiusHighM).controllingForceN;
-  const perMm = (high - low) / (mm(p.radiusHighM) - mm(p.radiusLowM));
-  return [0, toMm].map((x) => [x, low + perMm * (x - mm(p.radiusLowM))] as const);
+  const p = spring(forceN);
+  return [0, toMm].map((x) => [x, hartnellControllingLineN(p, x / 1000)] as const);
 }
 
 // ── Values for the readouts, tables and More. ────────────────────────────────────────────────────────────────────────────
@@ -184,14 +183,14 @@ export const speedText = (rpm: number): string => `${fig(rpm)} rev/min (${fig(ra
 export function ballForces(radiusM: number) {
   const q = pointOf(PORTER, radiusM);
   return [
-    ['Weight of the ball, m g', `${fig(PORTER.ballMassKg * STANDARD_GRAVITY, 1)} N`], ['Pull of the upper arm', `${fig(q.upperArmTensionN!, 1)} N`],
+    ['Weight of the ball, m g', `${fig(weightN(PORTER.ballMassKg), 1)} N`], ['Pull of the upper arm', `${fig(q.upperArmTensionN!, 1)} N`],
     ['Pull of the lower arm', `${fig(q.lowerArmTensionN!, 1)} N`], ['Sum, toward the spindle, m ω² r', `${fig(q.controllingForceN, 1)} N`],
   ] as const;
 }
 /** How far the squares of the rising and falling speeds stand from the square of the balance speed: the same each way. */
 export function squares(radiusM: number) {
-  const q = pointOf(sticky(true), radiusM), w0 = q.equilibriumSpeed, rise = q.riseSpeed!, fall = q.fallSpeed!.valueSI!;
-  return `At ${fig(mm(radiusM), 1)} mm: ω² is ${fig(rise * rise - w0 * w0, 1)} rad²/s² above the balance value when rising, and ${fig(w0 * w0 - fall * fall, 1)} rad²/s² below it when falling.`;
+  const q = pointOf(sticky(true), radiusM), shift = squaredSpeedShifts(q.equilibriumSpeed, q.riseSpeed!, q.fallSpeed!.valueSI!);
+  return `At ${fig(mm(radiusM), 1)} mm: ω² is ${fig(shift.above, 1)} rad²/s² above the balance value when rising, and ${fig(shift.below, 1)} rad²/s² below it when falling.`;
 }
 /** A committed speed of Activity 2 in a few words, for the table of steps. */
 export const STATE_WORDS = {

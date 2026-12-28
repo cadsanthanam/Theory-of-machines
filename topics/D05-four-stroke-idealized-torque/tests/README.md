@@ -1,2 +1,2 @@
 # D05 qualification
-No executable tests yet. Independent candidate data may be drafted in draft/fixtures.json; T2/T3 testing only after approval. Never claim unexecuted PASS.
+The unit tests check the draft model, run adapter, view and written text against `../draft/fixtures.json` and `content-reference.json`; `rig.test.tsx` draws the activities and sections; `e2e/` holds the browser tests, which run against a preview build that admits D01, D02, D03 and D05. All of it is preview-only draft evidence: it qualifies nothing and every readiness gate stays BLOCKED. Never claim unexecuted PASS.

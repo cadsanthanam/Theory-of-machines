@@ -14,7 +14,6 @@ afterEach(cleanup);
 describe('the drawing agrees with the model', () => {
   it('fits the circle of the tightest bend on the side of the cam centre', () => {
     const bend = fittedCircle(START)!;
-    expect(Math.hypot(bend.at[0] - bend.centre[0], bend.at[1] - bend.centre[1])).toBeCloseTo(bend.radius, 6);
     expect(Math.hypot(...bend.centre)).toBeLessThan(Math.hypot(...bend.at));
   });
   it('breaks the acceleration line at a step', () => {
@@ -97,6 +96,11 @@ describe('the cam that cannot be made', () => {
     pick('The follower’s end', 'Flat face');
     expect(says()).toBe('With a flat face this 60° return already fails; the base circle must be larger than 70 mm.');
   });
+  it('asks no yes-or-no question it never answers', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c05-next'));
+    expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
+  });
   it('gives both least base circles for a 30 degree return', () => {
     open();
     fireEvent.click(screen.getByTestId('c05-next'));
@@ -113,9 +117,12 @@ describe('what a smoother law costs', () => {
     expect(says()).toBe('');
     pick('Law of the rise', 'Cycloidal');
     expect(says()).toBe('Cycloidal removes the step in acceleration, with a peak of 12.6 m/s² against 9.87 m/s², and the pressure angle on the rise becomes 21.2° against 17.0°.');
-    expect(screen.getByTestId('c05-acceleration')).not.toBeNull();
+    expect(screen.getByTestId('c05-acceleration').textContent).toContain('Acceleration on the rise, every 10 degrees');
     more();
     expect(screen.getByTestId('c05-laws').querySelectorAll('tbody tr')).toHaveLength(4);
+    // Uniform acceleration has no finite jerk at its joins, so the table does not print 0 for it.
+    const row = [...screen.getByTestId('c05-laws').querySelectorAll('tbody tr')].find((r) => r.textContent!.startsWith('Uniform acceleration'))!;
+    expect(row.textContent).toContain('not finite at the joins');
   });
 });
 

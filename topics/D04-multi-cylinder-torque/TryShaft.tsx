@@ -14,7 +14,7 @@ import { d04Run } from './model';
 import type { D04Run } from './model';
 import { ENERGY_Y, EnergyPlot, TORQUE_Y, TorquePlot, ValuesTable, WAVES_ENERGY_Y, WAVES_TORQUE_Y } from './Plots';
 import {
-  COUNTS, addSentence, at, countSentence, countsTried, degOf, delayed, delaysDeg, description, fig4, otherCurve, params, partsSentence, ratioText, runOf, sameOrderSentence, spaced, spacingSentence, stateSentences, swing, whole,
+  COUNTS, addSentence, countSentence, countsTried, degOf, delayed, delaysDeg, description, fig4, otherCurve, params, ratioText, runOf, sameOrderSentence, spaced, spacingSentence, stateAt, stateSentences, swing, whole,
 } from './view';
 
 const ACTIVITY_LIST: readonly Activity[] = [1, 2, 3];
@@ -74,7 +74,7 @@ export function TryShaft() {
   const readouts: readonly (readonly [string, string])[] = [
     ['Work per cycle', `${whole(e.workPerCycleJ)} J`], ['Mean torque', `${fig4(e.meanTorqueNm)} N·m`],
     ['Fluctuation of energy', `${fig4(swing(run))} J`], ['Coefficient of fluctuation', coefficient.status === 'valid' ? fig4(coefficient.valueSI!) : coefficient.reason!],
-    ['One cylinder doing the same work', `${fig4(run.equalBasis.singleFluctuationJ)} J`], ['Times this swing', ratioText(run)],
+    ['One cylinder doing the same work', `${fig4(run.equalBasis.singleFluctuationJ)} J`], ['Its swing ÷ this swing', ratioText(run)],
   ];
   const states = stateSentences(run);
   const observation: string[] = [];
@@ -87,10 +87,9 @@ export function TryShaft() {
   if (activity === 3 && acted) {
     observation.push(ninety ? `Four cylinders 90° apart swing by ${fig4(swing(run))} J.` : spacingSentence(delay), ...states);
   }
-  const now = at(run, cursor);
-  const state = n > 1 ? partsSentence(run, cursor) : `At ${whole(cursor)}°: the torque on the shaft is ${fig4(now.torqueNm)} N·m.`;
+  const state = stateAt(run, cursor);
   const handleOptions = activity === 1 ? [1, 2] : other ? [2, 3] : [2, ...COUNTS];
-  const compareName = activity === 3 ? 'Spaced evenly' : `${start.params.cylinders} cylinder${start.params.cylinders === 1 ? '' : 's'} (the start)`;
+  const compareName = activity === 3 ? 'Two cylinders, spaced evenly' : `${start.params.cylinders} cylinder${start.params.cylinders === 1 ? '' : 's'} (the start)`;
 
   return <section className="try-velocity d04-try" data-testid="d04-experiment" aria-label="Several cylinders on one shaft" data-activity={activity} data-angle={cursor} data-cylinders={n}>
     <nav className="d04-steps" aria-label="Activities">{ACTIVITY_LIST.map((a) => <Button key={a} tone={a === activity ? 'primary' : 'secondary'} aria-current={a === activity ? 'step' : undefined} onClick={() => go(a)}>{a}. {ACTIVITIES[a].title}</Button>)}</nav>

@@ -61,6 +61,13 @@ test('F07 Assessment: eight questions, a right answer is counted and survives a 
   await open(page, 'assessment');
   await expect(page.locator('.gear-card')).toHaveCount(8);
   const q = page.getByTestId('gear-F07-P107');
+  // a wrong answer is said to be wrong and is not counted
+  await q.locator('input[type=text]').nth(0).fill('202.0');
+  await q.locator('input[type=text]').nth(1).fill('6.22');
+  await q.getByTestId('gear-check').click();
+  await expect(q.getByTestId('gear-result')).not.toContainText('Right.');
+  await expect(q).toContainText('Include the rope’s thickness');
+  await expect(page.getByTestId('gear-count')).toHaveText('0 of 8 right so far');
   await q.locator('input[type=text]').nth(0).fill('202.0');
   await q.locator('input[type=text]').nth(1).fill('6.34');
   await q.getByTestId('gear-check').click();

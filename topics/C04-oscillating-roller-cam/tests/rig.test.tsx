@@ -8,8 +8,8 @@ import Lab from '../Lab';
 import { CamStage, frame, PivotStations, stationFrame } from '../Rig';
 import type { Box } from '../Rig';
 import { TrySwing } from '../TrySwing';
-import { CASES } from '../content';
-import { fromStart, ground, pushAt, START, stationTarget } from '../view';
+import { CASES, thirty } from '../content';
+import { fromStart, ground, markPoint, pushAt, solutionOf, START, stationTarget } from '../view';
 import type { Settings } from '../view';
 
 afterEach(cleanup);
@@ -61,9 +61,9 @@ describe('the drawing agrees with the model', () => {
     const [ax, ay] = ground([1, 0], 90, START), [cx, cy] = ground([1, 0], 90, { ...START, direction: 'clockwise' });
     expect([ax, ay, cx, cy].map((v) => Math.round(v * 1e6) / 1e6 + 0)).toEqual([0, 1, 0, -1]);
   });
-  it('a typed distance and direction is read back as that point', () => {
+  it('a typed distance and direction is marked as the point it names', () => {
     const want = stationTarget(START, 90), point = fromStart(want.distanceMm, want.directionDeg);
-    expect(Math.hypot(...point)).toBeCloseTo(want.distanceMm, 9);
+    expect(markPoint(START, 90, point)).toBe('right');
   });
 });
 
@@ -130,7 +130,51 @@ describe('the three activities', () => {
   });
 });
 
+// What answers the guess: absent on entry, shown after a guess, shown after the activity's action without one.
+describe('the guess about the direction', () => {
+  const activity3 = () => { open(); fireEvent.click(screen.getByRole('button', { name: /^3\./ })); more(); };
+  const absent = () => {
+    expect(screen.queryByTestId('c04-pressure')).toBeNull();
+    expect(screen.getByTestId('c04-held').textContent).toContain('after your guess');
+    expect(says()).toBe('');
+  };
+  const present = () => {
+    expect(screen.getByTestId('c04-pressure').querySelectorAll('[data-series]')).toHaveLength(2);
+    expect(screen.queryByTestId('c04-held')).toBeNull();
+  };
+  it('holds back the plot of the two directions on entry, also while the cam is turned', () => {
+    activity3();
+    absent();
+    fireEvent.change(slider(), { target: { value: '300' } });
+    absent();
+  });
+  it('shows it after a guess', () => {
+    activity3();
+    fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: 'Clockwise' }));
+    present();
+  });
+  it('shows it once the cam is reversed, without a guess', () => {
+    activity3();
+    fireEvent.click(screen.getByTestId('c04-reverse'));
+    present();
+  });
+});
+
 describe('placing your own points', () => {
+  it('starts again when the law of the rise changes, so no point keeps a verdict from another cam', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c04-next'));
+    more();
+    const target = stationTarget(START, 60);
+    fireEvent.change(screen.getByTestId('c04-mark-station'), { target: { value: '60' } });
+    fireEvent.change(screen.getByTestId('c04-mark-distance'), { target: { value: String(target.distanceMm) } });
+    fireEvent.change(screen.getByTestId('c04-mark-direction'), { target: { value: String(target.directionDeg) } });
+    fireEvent.click(screen.getByTestId('c04-mark'));
+    expect(screen.getByTestId('c04-mark-says').textContent).toBe('Station 60°: That is the point.');
+    fireEvent.change(screen.getByTestId('c04-riseLaw'), { target: { value: 'cycloidal' } });
+    expect(screen.getByTestId('c04-mark-says').textContent).toBe('');
+  });
+
   it('says what is wrong with a point and draws your curve from six points', () => {
     open();
     fireEvent.click(screen.getByTestId('c04-next'));
@@ -159,5 +203,49 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('the return angle choice of activity 3 after the follower has been changed', () => {
+  it('refuses a return that leaves no wait at the bottom, keeping the cam, instead of failing', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: /^3\./ }));
+    more();
+    for (const [field, value] of [['rise', '200'], ['top', '60'], ['back', '90']] as const) fireEvent.change(screen.getByTestId(`c04-field-${field}`), { target: { value } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Change the follower' }));
+    pick('Angle of the return', '120°');
+    expect(screen.getByTestId('c04-error').textContent).toContain('no room left for the wait at the bottom');
+    expect(screen.getByTestId('c04-experiment')).toBeTruthy();
+  });
+});
+
+describe('the turned-back part of a cam on the drawing', () => {
+  const [from, to] = solutionOf(thirty).data.profileVerdict.turnBackIntervals[0]!, on = ((from + to) / 2 * 180) / Math.PI;
+  const draw = (theta: number, u = 1) => render(<svg><CamStage s={thirty} thetaDeg={theta} u={u} show={{ cam: true, pitch: false, arm: true }} pressure /></svg>).container;
+  it('is labelled, and no roller or push is drawn while the cam is at it', () => {
+    const there = draw(on);
+    expect(there.textContent).toContain('cannot be followed');
+    expect(there.querySelector('[data-arm="live"]')).not.toBeNull();
+    expect(there.querySelector('[data-roller]')).toBeNull();
+    expect(there.querySelector('[data-pressure]')).toBeNull();
+    cleanup();
+    const off = draw(60);
+    expect(off.querySelector('[data-roller]')).not.toBeNull();
+    expect(off.querySelector('[data-pressure]')).not.toBeNull();
+  });
+  for (const px of [270, 440]) it(`the label stays inside the drawing at ${px} px`, () => {
+    const box = frame(thirty), u = box.w / px, container = draw(on, u);
+    const label = container.querySelector('[data-label="turnback"]')!, size = Number(label.getAttribute('font-size')) / u, w = (label.textContent!.length * 7 * size) / 13, x = (Number(label.getAttribute('x')) - box.x0) / u;
+    expect(x - w / 2).toBeGreaterThanOrEqual(0);
+    expect(x + w / 2).toBeLessThanOrEqual(px);
+  });
+});
+
+describe('the key of the curves', () => {
+  it('names the pitch curve only while it is drawn', () => {
+    open();
+    expect(screen.getByRole('list', { name: 'The curves' }).textContent).not.toContain('Pitch curve');
+    more();
+    expect(screen.getByRole('list', { name: 'The curves' }).textContent).toContain('Pitch curve');
   });
 });

@@ -47,6 +47,10 @@ export const noseRadius = (r: number, s2: number): number => (r * r) / (r - s2);
 export const pointedNoseReach = (rollerRadius: number, s2: number): number => (rollerRadius + Math.sqrt(rollerRadius * rollerRadius - 4 * rollerRadius * s2)) / 2;
 /** The cam's own radius where the pitch curve is convex with radius `rho`. */
 export const camRadius = (rho: number, rollerRadius: number): number => rho - rollerRadius;
+/** The least base circle of an in-line cam that only just comes to a point at its tip: the pointed radius less the lift and the roller. */
+export const pointedBaseRadius = (rollerRadius: number, lift: number, s2: number): number => pointedNoseReach(rollerRadius, s2) - lift - rollerRadius;
+/** Whether a pressure angle is over the limit. An angle at the limit, to rounding, meets it. */
+export const overLimit = (angle: number, limit: number): boolean => Math.abs(angle) > limit + 1e-12;
 /** The cam's curvature from the pitch curve's. */
 export const camCurvature = (kappa: number, rollerRadius: number): number => kappa / (1 - rollerRadius * kappa);
 
@@ -519,5 +523,5 @@ export function query(input: DesignInput, theta: number): Outcome<DesignPosition
   const run = design.camModel === 'c03-translating-cam' ? translating.query(design.cam, theta) : swinging.query(design.cam, theta);
   if (run.status !== 'valid' && run.status !== 'event-limited') return { status: run.status, diagnostics: run.diagnostics };
   const phi = run.data.pressureAngle.valueSI;
-  return { status: 'valid', diagnostics: [], data: { cam: run.data, overLimit: phi !== null && Math.abs(phi) > design.limit + 1e-12 } };
+  return { status: 'valid', diagnostics: [], data: { cam: run.data, overLimit: phi !== null && overLimit(phi, design.limit) } };
 }

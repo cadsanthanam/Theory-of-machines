@@ -1,10 +1,10 @@
 // C03 reading content: Overview, Concepts and Recap, with the words of draft/content.md. Numbers come from the model through view.ts and
 // content.ts and are checked against draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { at, CASES, face } from './content';
+import { at, CASES, face, primeOf } from './content';
 import { fig, lineText, mm, peaksOf, plain, pointAt, START } from './view';
 
-const pre = START, roller = pre.rollerMm, prime = pre.baseMm + roller, p30 = pointAt(pre, 30), at60 = at(pre, 60), peaks = peaksOf(pre);
+const pre = START, roller = pre.rollerMm, prime = primeOf(pre), p30 = pointAt(pre, 30), at60 = at(pre, 60), peaks = peaksOf(pre);
 const flat = { ...pre, tip: 'flat-face' as const }, deg = (x: number) => plain(x, 1) + '°';
 const riseEnd = pre.riseDeg, returnStart = riseEnd + pre.topDeg, returnEnd = returnStart + pre.returnDeg;
 const inside = fig(mm(p30.pitchRadius - p30.profileRadius), 2);

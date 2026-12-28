@@ -49,7 +49,7 @@ test('D05 activity 2: the speed changes the power and a zero speed is refused', 
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
-  await expect(readout(page, 2)).toHaveText('Make your guess first');
+  await expect(readout(page, 2)).toHaveText('Guess or change the speed');
   await page.getByRole('radio', { name: '18750 W' }).check();
   await expect(readout(page, 2)).toHaveText('9375 W (9.375 kW)');
   const speed = page.getByTestId('d05-rpm').locator('input[type=text]');
@@ -71,6 +71,7 @@ test('D05 activity 3: the energy curve, a changed stroke beside the start, and t
   const compression = page.getByTestId('d05-work-1').locator('input[type=text]');
   await compression.fill('-320');
   await expect(page.getByTestId('d05-says')).toContainText('the swing grows to 893.8 J.');
+  await expect(page.getByTestId('d05-says')).toContainText('the flywheel needs 0.9056 kg·m².');
   await expect(page.getByTestId('d05-torque').locator('[data-series]')).toHaveCount(2);
   await page.getByRole('link', { name: 'Next: solved problems' }).click();
   await expect(page.getByTestId('gear-solve')).toBeVisible();

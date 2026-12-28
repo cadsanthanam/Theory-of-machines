@@ -23,7 +23,7 @@ You will count the faces that rub, find the torque they can carry, and follow th
 
 Options: It is stored in the springs / It becomes heat at the rubbing faces / It goes back into the engine. <!-- not marked -->
 
-<!-- field: guessNote -->It becomes heat at the rubbing faces. In the case you will study, three quarters of the starting energy does. <!-- src: f04:L61 -->
+<!-- field: guessNote -->Write your guess down. The experiment will show you. <!-- the answer is in idea 7 and in the third activity, not on the Overview -->
 
 <!-- block: F04-intro.figure -->
 **Figure 1 — A single-plate clutch in section.** <!-- figure F04-FIG1. Brief: Draw: a section through the shaft axis. On the left a flywheel on the engine shaft. Against it a friction plate on the gearbox shaft. Behind the plate a pressure plate, pushed by coil springs that turn with the flywheel. A release bearing near the springs. Label "flywheel", "friction plate", "pressure plate", "spring", "release bearing", "gearbox shaft", "engine side", "gearbox side", and one arrow along the shaft labelled "spring force W". Draw the two rubbing faces heavy. Scale/units: none needed; keep the proportions of the preset rings, 80 mm and 120 mm. Do not: no textbook figure, no copied drawing, no photograph. --> **Text alternative:** "A single-plate clutch. Springs push a pressure plate, which squeezes a friction plate against the flywheel. The friction plate rubs on both of its sides."
@@ -69,7 +69,7 @@ By the end of this topic you can:
 - Count the pairs of rubbing faces in a single-plate or multi-plate clutch, and explain why every pair carries the whole spring force.
 - Find the torque a plate clutch can carry under a named assumption. Say whether it holds, is on the point of slipping or slips. Find the spring force for a wanted torque and the power at a speed. Size a clutch within a pressure limit.
 - Find the torque of a cone clutch and the normal force on its face, and explain the gain from the half-angle.
-- Find how long a clutch slips, the speed at which the two sides meet and the energy that becomes heat.
+- Find how long a clutch slips, the speed at which the two sides meet and the energy that does not reach the load.
 
 ## 2. Concepts
 
@@ -408,6 +408,8 @@ Answer: B.
 
 **Your task.** "Tilt the faces closer to the shaft (make β smaller) and watch the normal force." <!-- exact instruction sentence -->
 
+**With the faces flat** (after a step back to 90°): "Flat faces: β = 90°, and the normal force is the push itself, 3200 N." <!-- exact sentence; the force is the model’s -->
+
 **Optional guess.** "As the faces tilt closer to the shaft, is the normal force more, less or the same?" Options: More force / Less force / The same. <!-- not marked -->
 
 **What to do.**
@@ -468,7 +470,7 @@ Answer: B.
 **More.**
 - The starting energy, 5625 J, falls to 1406 J; 4219 J is heat. <!-- src: f04:L61 -->
 - "Let the engine hold its speed": the slip lasts 1.875 s. The engine puts in 33750 J, the load gains 16875 J and 16875 J becomes heat. The two are equal because the load starts from rest and nothing else resists it. At 1 s the load turns at 80.0 rad/s and the heat so far is 13200 J. <!-- src: f04:L63, L169, L170 -->
-- The faces pass 120 N·m while they slide. This is the torque that Worked problem 2 sizes a clutch for. <!-- src: f04:L54, L256 -->
+- The faces pass 120 N·m while they slide. This is the torque that Worked example 2 sizes a clutch for. <!-- src: f04:L54, L256 -->
 
 <!-- Completion: explored after Play reaches the meeting point once; no score. Transfer: P003, P006, P107, P108. -->
 

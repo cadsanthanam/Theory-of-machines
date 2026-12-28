@@ -27,7 +27,7 @@ export function Construct({ s }: { s: Settings }) {
 
   return <div className="c04-construct" data-testid="c04-construct">
     <h2>Place your own points</h2>
-    <p className="vel-note">The cam is held still, with the pivot’s starting place on the left. Choose a station, strike the arm’s arc from that pivot, and mark where the roller’s centre is: how far from the cam centre, and in what direction, anticlockwise from the line to the starting place. The curve can be drawn once six points are marked.</p>
+    <p className="vel-note">The cam is held still, with the pivot’s starting place on the left. Choose a station and the arm’s arc from that pivot is drawn. Mark where the roller’s centre is on it: how far from the cam centre, and in what direction, anticlockwise from the line to the starting place. The curve can be drawn once six points are marked.</p>
     <div className="c04-construct-grid">
       <CamDrawing box={box} label={`Twelve places for the pivot with ${marks.length} of your points marked.`} testId="c04-construct-drawing">{(u) => <>
         <PivotStations s={s} u={u} />
@@ -45,7 +45,7 @@ export function Construct({ s }: { s: Settings }) {
           <Button onClick={() => setMarks(marks.slice(0, -1))} disabled={!marks.length}>Undo</Button>
           <Button onClick={() => { setMarks([]); setCurve(false); setCompare(false); }} disabled={!marks.length}>Clear</Button>
           <Button onClick={() => setCurve(!curve)} disabled={marks.length < FEWEST} data-testid="c04-draw">{curve ? 'Hide my curve' : 'Draw the pitch curve'}</Button>
-          <Button onClick={() => setCompare(!compare)} data-testid="c04-compare">{compare ? 'Hide the program’s curve' : 'Compare with the program’s curve'}</Button>
+          <Button onClick={() => setCompare(!compare)} data-testid="c04-compare">{compare ? 'Hide the true pitch curve' : 'Compare with the true pitch curve'}</Button>
         </div>
       </form>
     </div>

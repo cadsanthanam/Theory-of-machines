@@ -3,7 +3,7 @@
 // and the pivot's circle dotted; a part of a cam that cannot be followed is dotted in the warning colour. `u` is millimetres per pixel.
 import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { armAt, circles, curves, ground, pushAt, reachOf, stations } from './view';
+import { armAt, circles, curves, ground, insideTurnBack, pushAt, reachOf, stations } from './view';
 import type { Point, Settings } from './view';
 
 export interface Box { readonly x0: number; readonly y0: number; readonly w: number; readonly h: number }
@@ -15,11 +15,11 @@ export function frame(s: Settings): Box {
 export const curvePath = (points: readonly Point[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${(-y).toFixed(2)}`).join(' ');
 
 /** The arm from its pivot to the roller's centre, with the roller. */
-export function ArmShape({ s, pivot, centre, faint }: { s: Settings; pivot: Point; centre: Point; faint?: boolean }) {
+export function ArmShape({ s, pivot, centre, faint, bare }: { s: Settings; pivot: Point; centre: Point; faint?: boolean; bare?: boolean }) {
   return <g opacity={faint ? 0.35 : 1} data-arm={faint ? 'faint' : 'live'}>
     <line x1={pivot[0]} y1={-pivot[1]} x2={centre[0]} y2={-centre[1]} stroke="var(--coupler)" strokeWidth={3} strokeLinecap="round" />
     <circle cx={pivot[0]} cy={-pivot[1]} r={3.4} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.8} />
-    <circle cx={centre[0]} cy={-centre[1]} r={s.rollerMm} fill="var(--accent-soft)" stroke="var(--coupler)" strokeWidth={1.2} />
+    {bare ? null : <circle cx={centre[0]} cy={-centre[1]} r={s.rollerMm} fill="var(--accent-soft)" stroke="var(--coupler)" strokeWidth={1.2} data-roller="true" />}
     <circle cx={centre[0]} cy={-centre[1]} r={1.3} fill="var(--marker)" />
   </g>;
 }
@@ -36,7 +36,9 @@ export interface CamStageProps {
 export function CamStage({ s, thetaDeg, u, show, held, pressure }: CamStageProps) {
   const turn = held ? 0 : thetaDeg, c = circles(s), { pitch, cam } = curves(s, 2), size = 12 * u;
   const spin = (p: Point) => ground(p, turn, s), live = armAt(s, held ? 0 : thetaDeg);
-  const push = pressure ? pushAt(s, thetaDeg) : null;
+  // Where the cam turns back on itself there is nothing the roller can rest on, so it is not drawn there.
+  const blocked = show.cam && insideTurnBack(s, held ? held.now : thetaDeg);
+  const push = pressure && !blocked ? pushAt(s, thetaDeg) : null;
   const carried = held ? stations(s) : [];
   return <g data-stage="true">
     <circle r={c.pivot} fill="none" stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${u} ${3 * u}`} strokeLinecap="round" data-curve="pivot" />
@@ -46,15 +48,16 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure }: CamStageProps
     {show.cam ? <g data-curve="cam">{cam.map((piece, i) => <path key={i} d={curvePath(piece.points.map(spin))} fill="none" stroke={piece.cannotBeFollowed ? 'var(--error)' : 'var(--moving)'}
       strokeWidth={(piece.cannotBeFollowed ? 2 : 2.8) * u} strokeDasharray={piece.cannotBeFollowed ? `${2 * u} ${3 * u}` : undefined} data-back={piece.cannotBeFollowed || undefined} />)}</g> : null}
     {show.cam ? cam.filter((piece) => piece.cannotBeFollowed).map((piece, i) => { const p = spin(piece.points[Math.floor(piece.points.length / 2)]!); // the stretch can be too short to see
-      return <circle key={i} cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />; }) : null}
+      return <g key={i}><circle cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />
+        {i === 0 ? <text x={0.55 * p[0]} y={-0.55 * p[1]} fontSize={size} textAnchor="middle" fill="var(--error)" data-label="turnback">cannot be followed</text> : null}</g>; }) : null}
     <line x1={-c.pivot} y1={0} x2={0} y2={0} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${2 * u} ${3 * u}`} />
     <circle r={2.2 * u} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.4 * u} />
     {held ? <>
       {carried.filter((st) => held.visited.has(st.thetaDeg) && st.thetaDeg !== held.now).map((st) => <ArmShape key={st.thetaDeg} s={s} pivot={st.pivot} centre={st.end} faint />)}
-      {carried.filter((st) => st.thetaDeg === held.now).map((st) => <ArmShape key="now" s={s} pivot={st.pivot} centre={st.end} />)}
+      {carried.filter((st) => st.thetaDeg === held.now).map((st) => <ArmShape key="now" s={s} pivot={st.pivot} centre={st.end} bare={blocked} />)}
       {carried.filter((st) => held.visited.has(st.thetaDeg)).map((st) => <circle key={st.thetaDeg} cx={st.end[0]} cy={-st.end[1]} r={3 * u} fill="var(--marker)" data-station={st.thetaDeg} />)}
     </> : null}
-    {!held && show.arm ? <ArmShape s={s} pivot={live.pivot} centre={live.centre} /> : null}
+    {!held && show.arm ? <ArmShape s={s} pivot={live.pivot} centre={live.centre} bare={blocked} /> : null}
     {push ? <g data-pressure="true">
       <line x1={push.contact[0]} y1={-push.contact[1]} x2={push.contact[0] + push.push[0] * 32} y2={-(push.contact[1] + push.push[1] * 32)} stroke="var(--marker)" strokeWidth={2 * u} />
       <line x1={push.centre[0]} y1={-push.centre[1]} x2={push.centre[0] + push.travel[0] * 26} y2={-(push.centre[1] + push.travel[1] * 26)} stroke="var(--muted)" strokeWidth={1.4 * u} strokeDasharray={`${4 * u} ${3 * u}`} />
@@ -97,7 +100,7 @@ export function CamDrawing({ testId, box, label, children, onPointer }: { testId
   </svg>;
 }
 /** The names of the curves and how each is drawn. */
-export function Key() {
-  const items: readonly (readonly [string, number, string | undefined, string])[] = [['Base circle', 1, undefined, 'ground'], ['Prime circle', 1, '4 3', 'ground'], ['Pivot circle', 1.4, '1 3', 'ground'], ['Pitch curve', 1.6, '9 3 2 3', 'moving'], ['Cam', 3, undefined, 'moving']];
+export function Key({ pitch, turnsBack }: { pitch: boolean; turnsBack: boolean }) {
+  const items: readonly (readonly [string, number, string | undefined, string])[] = [['Base circle', 1, undefined, 'ground'], ['Prime circle', 1, '4 3', 'ground'], ['Pivot circle', 1.4, '1 3', 'ground'], ...(pitch ? [['Pitch curve', 1.6, '9 3 2 3', 'moving'] as const] : []), ['Cam', 3, undefined, 'moving'], ...(turnsBack ? [['Cannot be followed', 2, '2 3', 'back'] as const] : [])];
   return <ul className="c04-key" aria-label="The curves">{items.map(([name, w, dash, tone]) => <li key={name} data-tone={tone}><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" strokeWidth={w} strokeDasharray={dash} strokeLinecap="round" /></svg>{name}</li>)}</ul>;
 }

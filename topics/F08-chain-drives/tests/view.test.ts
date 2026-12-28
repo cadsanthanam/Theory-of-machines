@@ -69,6 +69,11 @@ describe('sentences and tables are those of the manuscript', () => {
     printed(`| Teeth | ${v.rippleTable().map(([z]) => z).join(' | ')} |`);
     printed(`| Ripple (%) | ${v.rippleTable().map(([, r]) => r).join(' | ')} |`);
   });
+  it('the given pitch and speed, and the lines said while results wait', () => {
+    expect(v.givenRows()).toEqual([['Chain pitch', '15.875 mm'], ['Driver speed', '300 rev/min, counter-clockwise']]);
+    printed(v.startSentence());
+    for (const s of v.WAITING_WORDS) printed(s);
+  });
   it('More', () => {
     const polygon = v.polygonMore();
     expect(polygon.map(([, value]) => value).slice(1)).toEqual(['1.349 m/s', '0.0118 s', '1.18 s']);
@@ -89,6 +94,32 @@ describe('traces', () => {
   });
   it('stays on the fixed axis for every offered number of teeth', () => {
     for (const z1 of v.EXPERIMENT.teethChoices) for (const t of v.speedTrace(v.driveCase({ z1 }))) expect(t.share).toBeGreaterThan(v.EXPERIMENT.plotShareAxis[0]);
+  });
+});
+
+describe('the speed plot so far, and its table', () => {
+  const trace = v.speedTrace(preset), nine = v.speedTrace(v.driveCase({ z1: 9 }));
+  it('goes only as far as the sprocket has been turned, 20 points a tooth', () => {
+    expect(v.traceUpTo(trace, 0)).toHaveLength(1);
+    expect(v.traceUpTo(trace, 0.1)).toHaveLength(3);
+    expect(v.traceUpTo(trace, 1)).toHaveLength(21);
+    expect(v.traceUpTo(trace, 3)).toHaveLength(61);
+  });
+  it('says the dip only of a whole trace, and names the earlier trace', () => {
+    const part = v.traceSummary({ teeth: 17, points: v.traceUpTo(trace, 0.1) }, false, null);
+    expect(part).not.toMatch(/dips|1\.70|98\.30/);
+    expect(v.traceSummary({ teeth: 17, points: trace }, true, null)).toContain('With 17 teeth it dips to 98.30 %.');
+    expect(v.traceSummary({ teeth: 17, points: trace }, true, { teeth: 9, points: nine })).toContain('The earlier trace, with 9 teeth, dips to 93.97 %.');
+  });
+  it('has the reference speeds at the quarters of the first tooth, and empty cells for what is not drawn', () => {
+    const table = v.traceTable({ teeth: 17, points: trace }, null);
+    expect(table.columns).toEqual(['Teeth turned', 'Speed, 17 teeth', 'Share, 17 teeth']);
+    expect(table.rows).toHaveLength(61);
+    for (const [i, c] of casesOf('F2').slice(0, 5).entries())
+      expect(table.rows[5 * i]).toEqual([['0', '0.25', '0.5', '0.75', '1'][i], `${(c.expected.chainSpeedMPerS as number).toFixed(3)} m/s`, expect.stringMatching(/ %$/)]);
+    const both = v.traceTable({ teeth: 9, points: v.traceUpTo(nine, 0) }, { teeth: 17, points: trace });
+    expect(both.rows).toHaveLength(61);
+    expect([both.rows[0]!.length, both.rows[60]!.slice(1, 3)]).toEqual([5, ['', '']]);
   });
 });
 

@@ -12,7 +12,7 @@ import type { Driving } from './model';
 import { ClutchView, ConeView, EnergyBar, SpeedPlot, SpeedTable } from './Rig';
 import {
   ACTIVITIES, CONE_HEADERS, DEG, ENTRY_TEXT, HALF_ANGLES_DEG, PACKS, PACK_HEADERS, PACK_START, PLAY_SCREEN_S, TORQUE_DIRECTIONS,
-  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
+  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, flatSentence, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
 } from './view';
 import type { ActivityId, Tried } from './view';
 
@@ -31,6 +31,9 @@ export function TryClutch() {
   const asked = (useLocation().state as { activity?: ActivityId } | null)?.activity;
   const [activity, setActivity] = useState<ActivityId>(asked && ORDER.includes(asked) ? asked : 'A001');
   const [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false), [acted, setActed] = useState(false);
+  /** The action the guess is about has been carried out: a plate added or removed, the faces tilted, the run played or moved through. */
+  const [done, setDone] = useState(false);
+  const revealed = done || guess !== null;
   const [tried, setTried] = useState<readonly Tried[]>([]);
   const keep = (t: Tried) => setTried((all) => [...all, t]);
   // The pack
@@ -44,20 +47,20 @@ export function TryClutch() {
   const words = ACTIVITIES[activity];
 
   const still = () => { setPlaying(false); setTime(0); clock.current = 0; };
-  const restart = () => { still(); setGuess(null); setActed(false); setPack(PACK_START); setEngaged(true); setAdded(false); setStep(0); setDriving('free'); };
+  const restart = () => { still(); setGuess(null); setActed(false); setDone(false); setPack(PACK_START); setEngaged(true); setAdded(false); setStep(0); setDriving('free'); };
   // Changing the activity keeps what was found; Reset this forgets it too.
   const go = (a: ActivityId) => { if (a === activity) return; setActivity(a); restart(); };
   const reset = () => { restart(); setTried((all) => all.filter((t) => (activity === 'A001' ? t.pack : activity === 'A002' ? t.halfAngleDeg : t.met) === undefined)); };
 
   // The first action on the pack also counts the clutch that was there before it.
-  const showPack = (i: number, wasAdded: boolean) => { setActed(true); setPack(i); setAdded(wasAdded); if (!acted) keep({ pack }); if (engaged) keep({ pack: i }); };
+  const showPack = (i: number, wasAdded: boolean) => { setActed(true); setDone(true); setPack(i); setAdded(wasAdded); if (!acted) keep({ pack }); if (engaged) keep({ pack: i }); };
   const pedal = () => { setActed(true); setAdded(false); setEngaged(!engaged); if (!acted || !engaged) keep({ pack }); };
-  const tilt = (i: number) => { setActed(true); setStep(i); keep({ halfAngleDeg: HALF_ANGLES_DEG[i]! }); };
+  const tilt = (i: number) => { setActed(true); setDone(true); setStep(i); keep({ halfAngleDeg: HALF_ANGLES_DEG[i]! }); };
 
   const setClock = (t: number) => { clock.current = t; setTime(t); if (t >= run.meetS - 1e-9) setTried((all) => (all.some((x) => x.met) ? all : [...all, { met: true }])); };
   const play = () => {
     if (playing) { setPlaying(false); return; }
-    setActed(true);
+    setActed(true); setDone(true);
     const from = clock.current >= run.endS - 1e-9 ? 0 : clock.current;
     // Reduced motion: no movement; the run jumps to the meeting point and, at the next press, to the end.
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setClock(from < run.meetS - 1e-9 ? run.meetS : run.endS); return; }
@@ -77,7 +80,7 @@ export function TryClutch() {
   const says: string[] = [];
   if (acted) {
     if (activity === 'A001') says.push(...(added && engaged && pack === PACK_START + 1 ? [addedPlateSentence()] : stateSentences(packed)));
-    if (activity === 'A002') says.push(...(halfAngle === 90 ? [`Flat faces: β = 90°, and the normal force is the push itself, ${force(coned.springForceN)} N.`] : stateSentences(coned)));
+    if (activity === 'A002') says.push(...(halfAngle === 90 ? [flatSentence(coned)] : stateSentences(coned)));
     if (activity === 'A003') says.push(...slipSentences(slipping, timeS));
   }
   const found = observation(activity, tried);
@@ -137,13 +140,13 @@ export function TryClutch() {
     <div className="vel-controls f04-controls">{controls}</div>
     <details className="vel-more f04-more" onToggle={(e) => setMore(e.currentTarget.open)}>
       <summary>More</summary>
-      {more ? <More activity={activity} driving={driving} timeS={timeS} endS={run.endS} onHold={hold} onScrub={(t) => { setPlaying(false); setActed(true); setClock(t); }} /> : null}
+      {more ? <More activity={activity} revealed={revealed} driving={driving} timeS={timeS} endS={run.endS} onHold={hold} onScrub={(t) => { setPlaying(false); setActed(true); setDone(true); setClock(t); }} /> : null}
     </details>
   </section>;
 }
 
-interface MoreProps { readonly activity: ActivityId; readonly driving: Driving; readonly timeS: number; readonly endS: number; readonly onHold: (d: Driving) => void; readonly onScrub: (t: number) => void }
-function More({ activity, driving, timeS, endS, onHold, onScrub }: MoreProps) {
+interface MoreProps { readonly activity: ActivityId; readonly revealed: boolean; readonly driving: Driving; readonly timeS: number; readonly endS: number; readonly onHold: (d: Driving) => void; readonly onScrub: (t: number) => void }
+function More({ activity, revealed, driving, timeS, endS, onHold, onScrub }: MoreProps) {
   const sample = activity === 'A003' ? sampleOf(slipInput(driving), timeS) : null;
   return <>
     <p><strong>Steps.</strong></p><ol>{ACTIVITIES[activity].steps.map((s) => <li key={s}>{s}</li>)}</ol>
@@ -154,12 +157,14 @@ function More({ activity, driving, timeS, endS, onHold, onScrub }: MoreProps) {
           onChange={(e) => onScrub((Number(e.target.value) * endS) / SCRUB_STEPS)} data-testid="f04-scrub" />
       </label>
       {sample ? <p data-testid="f04-cursor">At {time(sample.timeS)} s: engine side {speed(sample.speedDrivingRadPerS)} rad/s, gearbox side {speed(sample.speedDrivenRadPerS)} rad/s, heat so far {energy(sample.heatSoFarJ)} J.</p> : null}
-      <SpeedTable driving={driving} />
+      {revealed ? <SpeedTable driving={driving} /> : null}
     </> : null}
-    <ul>{moreLines(activity).map((l) => <li key={l}>{l}</li>)}</ul>
-    {activity === 'A001' ? <PlotTable testId="f04-packs" caption="Packs from one pair to six" columns={[...PACK_HEADERS]} rows={packRows().map((r) => [...r])} /> : null}
-    {activity === 'A002' ? <PlotTable testId="f04-cones" caption="One pair at each half-angle" columns={[...CONE_HEADERS]} rows={coneRows().map((r) => [...r])} /> : null}
-    <p><strong>What to observe.</strong></p><ul>{observeLines(activity).map((l) => <li key={l}>{l}</li>)}</ul>
+    {revealed ? <>
+      <ul>{moreLines(activity).map((l) => <li key={l}>{l}</li>)}</ul>
+      {activity === 'A001' ? <PlotTable testId="f04-packs" caption="Packs from one pair to six" columns={[...PACK_HEADERS]} rows={packRows().map((r) => [...r])} /> : null}
+      {activity === 'A002' ? <PlotTable testId="f04-cones" caption="One pair at each half-angle" columns={[...CONE_HEADERS]} rows={coneRows().map((r) => [...r])} /> : null}
+      <p><strong>What to observe.</strong></p><ul>{observeLines(activity).map((l) => <li key={l}>{l}</li>)}</ul>
+    </> : <p data-testid="f04-wait">The formulas, tables and observations appear here after you make a guess or try the activity.</p>}
     <p><strong>Values kept fixed.</strong></p><ul>{rigLines(activity).map((l) => <li key={l}>{l}</li>)}</ul>
     <p className="vel-note">Draft content, faculty review pending.</p>
   </>;

@@ -54,7 +54,8 @@ describe('Activity 2', () => {
     expect(view.stateSentence(view.stickyStep(view.stickyStart(false), 220))).toMatch(/^Without friction the sleeve follows every change of speed\. The balls move out to \d+ mm/);
     expect(view.stickyStep(view.stickyStart(false), 220).rose).toBe('');
     const six = fx('F6').expected;
-    expect(view.bandFigures().band).toBe(`Dead band at 175 mm: ${f(at(six, 'deadBand', 'value') as number, 1)} rev/min, ${f(at(six, 'deadBandShare', 'value') as number, 3)} of the average speed.`);
+    expect(view.bandFigures().band).toBe(`Dead band at 175 mm: ${f(at(six, 'deadBand', 'value') as number, 1)} rev/min, ${f(at(six, 'deadBandShare', 'value') as number, 3)} of the average speed. For this governor the share is the same wherever the balls are.`);
+    for (const r of [0.15, 0.175, 0.2]) expect(view.pointOf(view.sticky(true), r).deadBandShare!.valueSI).toBeCloseTo(val(at(fx('F5').expected, 'deadBandShare')), 12);
     expect(view.bandFigures().stop).toBe('On the bottom stop the rising speed is 215.2 rev/min and the falling speed 184.8 rev/min.');
   });
 });
@@ -77,6 +78,47 @@ describe('Activity 3', () => {
     expect(view.tryASpeed(a).map((t) => t.says.replace(/^At [\d.]+ rev\/min /, '').replace(/[\d.]+ mm/, 'x mm'))).toEqual(['the balls move out to x mm.', 'the balls move in to x mm.']);
     for (const s of [b, c]) for (const t of view.tryASpeed(s)) expect(t.says).toContain('stop');
     expect(view.springExplored([a, c])).toBe(false);
+  });
+});
+
+describe('the figures under More', () => {
+  it('gives the forces on one ball as the fixtures have them', () => {
+    const q = (at(fx('F1').expected, 'queries') as Record<string, unknown>[])[1]!;
+    expect(view.ballForces(0.175).map(([, value]) => value)).toEqual([
+      `${f(view.PORTER.ballMassKg * 9.80665, 1)} N`, `${f(val(q['upperArmTensionN']), 1)} N`, `${f(val(q['lowerArmTensionN']), 1)} N`, `${f(val(q['controllingForceN']), 1)} N`,
+    ]);
+  });
+  it('gives the steps of ω² above and below the balance value', () => {
+    const five = fx('F5').expected, six = fx('F6').expected;
+    for (const [r, x] of [[0.15, five], [0.175, six]] as const) {
+      expect(view.squares(r)).toBe(`At ${f(r * 1000, 1)} mm: ω² is ${f(val(at(x, 'omegaSquaredAbove')), 1)} rad²/s² above the balance value when rising, and ${f(val(at(x, 'omegaSquaredBelow')), 1)} rad²/s² below it when falling.`);
+    }
+  });
+  it('gives a speed in rev/min with rad/s beside it', () => {
+    const q = (at(fx('F1').expected, 'queries') as Record<string, unknown>[])[0]!;
+    expect(view.speedText(val(q['speed']))).toBe(`${f(val(q['speed']))} rev/min (${f(val(q['omega']), 1)} rad/s)`);
+  });
+  it('gives each spring setting its speeds at the stops and half way, and where a try ends', () => {
+    view.springSettings().forEach((s, i) => {
+      const speeds = (at(fx(['F12', 'F13', 'F14'][i]!).expected, 'speed') as { value: number[] }).value;
+      expect(view.springRow(s)).toEqual(speeds.map((v) => f(v, 1)));
+    });
+    // At 1 rev/min above and below the middle speed the balls of the stable setting go to the radii of the fixture.
+    const cases = at(fx('F17').expected, 'cases') as Record<string, unknown>[];
+    expect(view.tryASpeed(1000)).toEqual([1, 2].map((i) => {
+      const c = cases[i]! as { speedRevPerMin: number; newRadiusM: Leaf; state: { value: string } };
+      return { rpm: expect.closeTo(c.speedRevPerMin, 6) as number, says: `At ${f(c.speedRevPerMin, 1)} rev/min the balls move ${c.state.value === 'rose' ? 'out' : 'in'} to ${f(c.newRadiusM.value * 1000, 1)} mm.` };
+    }));
+  });
+  it('carries the controlling-force line through the fixtures’ forces at the stops, straight down to the axis', () => {
+    view.springSettings().forEach((s, i) => {
+      const forces = (at(fx(['F12', 'F13', 'F14'][i]!).expected, 'controllingForceN') as { value: number[] }).value;
+      const [zero, end] = view.controllingLine(s) as [readonly [number, number], readonly [number, number]];
+      const at100 = zero[1] + (end[1] - zero[1]) * (100 / end[0]), at140 = zero[1] + (end[1] - zero[1]) * (140 / end[0]);
+      expect([at100, at140]).toEqual([expect.closeTo(forces[0]!, 6), expect.closeTo(forces[1]!, 6)]);
+      // Stable: the line meets the radius axis beyond the spindle; unstable: the other side; one speed: through the origin.
+      expect(Math.sign(Math.round(zero[1] * 1e6))).toBe([-1, 0, 1][i]);
+    });
   });
 });
 

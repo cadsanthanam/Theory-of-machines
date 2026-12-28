@@ -381,3 +381,21 @@ describe('further readings of a run', () => {
     for (const [stress, rho] of [[0, density], [Number.NaN, density], [6e6, 10]] as const) expect(model.rimSpeedAtStress(stress, rho).status).toBe('invalid-input');
   });
 });
+describe('the time average of a stated cycle time', () => {
+  const written = (key: string) => (file.written as Record<string, { value: number }>)[key]!.value;
+  const W200 = (200 * Math.PI) / 30, W300 = (300 * Math.PI) / 30;
+  it('gives the speed and its distance below the middle speed, from the times the problems print', () => {
+    const q = model.timeMeanFromCycle(TURN, 0.30483, W200);
+    expect(q.status).toBe('valid');
+    expect(q.data!.timeMeanSpeedRadS).toBeCloseTo(written('p109GivenTimeMean'), 9);
+    expect(100 * q.data!.shortfallShare!).toBeCloseTo(written('p109GivenTimeShare'), 9);
+    expect(W300 - model.timeMeanFromCycle(TURN, 0.200441, W300).data!.timeMeanSpeedRadS!).toBeCloseTo(written('p008GapGivenTime'), 9);
+  });
+  it('refuses a time, an angle or a speed that is not positive', () => {
+    for (const [span, time, mid] of [[TURN, 0, W200], [TURN, -1, W200], [0, 0.3, W200], [TURN, Number.NaN, W200], [TURN, 0.3, 0]] as const) {
+      const q = model.timeMeanFromCycle(span, time, mid);
+      expect(q.status, `${span} ${time} ${mid}`).toBe('invalid-input');
+      expect(q).not.toHaveProperty('data');
+    }
+  });
+});

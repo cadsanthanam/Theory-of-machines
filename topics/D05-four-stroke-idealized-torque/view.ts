@@ -31,6 +31,7 @@ export const CRANK_SHAPE: StrokeShape = { kind: 'steady-load-through-crank', cra
 export const CONTROLS = {
   angleDeg: { min: 0, max: 720, step: 1, preset: 0 }, expansionJ: { min: 0, max: 2000, step: 50, preset: 1050 },
   compressionJ: { min: -500, max: 0, step: 10, preset: -220 }, rpm: { min: 600, max: 3000, step: 100, preset: PRESET_RPM },
+  suctionJ: { min: -100, max: 0, step: 5, preset: -30 }, exhaustJ: { min: -200, max: 0, step: 5, preset: -50 },
 } as const;
 
 export const params = (works: readonly number[] = PRESET_WORKS, rpm: number = PRESET_RPM, shape: StrokeShape = { kind: 'triangle' }): D05Params =>
@@ -41,9 +42,9 @@ export const flywheelOf = (run: D05Run, coefficient: number = BAND): D05Flywheel
 
 const LABELS: Record<StrokeName, string> = { suction: 'Suction', compression: 'Compression', expansion: 'Expansion', exhaust: 'Exhaust' };
 export const strokeLabel = (name: StrokeName): string => LABELS[name];
-export interface StrokeRow { name: StrokeName; label: string; fromDeg: number; toDeg: number; workJ: number; towardShaft: boolean; drives: boolean; peakNm: number; peakDeg: number }
+export interface StrokeRow { name: StrokeName; label: string; fromDeg: number; toDeg: number; workJ: number; drives: boolean; peakNm: number; peakDeg: number }
 export const strokeRows = (run: D05Run): StrokeRow[] => run.strokes.map((s, k) => ({
-  name: s.name, label: LABELS[s.name], fromDeg: degOf(s.fromRad), toDeg: degOf(s.toRad), workJ: s.workJ, towardShaft: k % 2 === 0, drives: s.workJ > 0,
+  name: s.name, label: LABELS[s.name], fromDeg: degOf(s.fromRad), toDeg: degOf(s.toRad), workJ: s.workJ, drives: s.workJ > 0,
   peakNm: run.strokePeakTorquesNm[k]!, peakDeg: degOf(run.strokePeakAnglesRad[k]!),
 }));
 
@@ -56,17 +57,16 @@ export const cursorSentence = (run: D05Run, angleDeg: number): string => {
   return `At ${Math.round(angleDeg)}°, in ${at.strokeName}, the torque on the crank is ${fig4(at.torqueNm)} N·m.`;
 };
 /** The points of a plot over the whole cycle, at whole degrees. */
-export function curve(run: D05Run, stepDeg = 2): { deg: number; torqueNm: number; energyJ: number }[] {
-  const points = [];
+export function curve(run: D05Run, stepDeg = 2) {
+  const points: { deg: number; torqueNm: number; energyJ: number; stroke: StrokeName }[] = [];
   for (let deg = 0; deg <= degOf(CYCLE_SPAN_RAD) + 1e-9; deg += stepDeg) {
     const at = cursorAt(run, Math.min(deg, 720 - 1e-9));
-    points.push({ deg, torqueNm: at.torqueNm, energyJ: at.storedEnergyJ });
+    points.push({ deg, torqueNm: at.torqueNm, energyJ: at.storedEnergyJ, stroke: at.strokeName });
   }
   return points;
 }
 
 // ── Activity 1 ───────────────────────────────────────────────────────────────────────────────────────────────────────
-export const strokesVisited = (angles: readonly number[]): boolean => new Set(angles.map((a) => Math.min(3, Math.floor((a % 720) / 180)))).size === STROKE_NAMES.length;
 export function strokeSentence(run: D05Run): string {
   const w = run.strokes.map((s) => s.workJ), back = [w[0]!, w[1]!, w[3]!].map((x) => whole(Math.abs(x))), peak = run.strokePeakTorquesNm[2]!;
   const how = run.meanTorqueNm < peak / 10 ? 'less than a tenth of' : 'against';
@@ -74,7 +74,6 @@ export function strokeSentence(run: D05Run): string {
 }
 
 // ── Activity 2 ───────────────────────────────────────────────────────────────────────────────────────────────────────
-export const PREDICTION_RPM = PRESET_RPM;
 /** The right power, and the one found by counting a cycle in every turn. */
 export function powerChoices(run: D05Run): { right: number; everyTurn: number } {
   return { right: run.powerW, everyTurn: powerFromWork(run.netWorkPerCycleJ, 2 * run.params.crankSpeedRadS) };
@@ -117,10 +116,8 @@ export function stateSentence(run: D05Run): string | null {
 }
 export const coefficientText = (run: D05Run): string =>
   run.coefficientOfFluctuationOfEnergy.status === 'valid' ? fig4(run.coefficientOfFluctuationOfEnergy.valueSI!) : run.coefficientOfFluctuationOfEnergy.reason!;
-/** Activity 3 is explored once the curve is shown and one stroke has been changed. */
-export const flywheelExplored = (shown: boolean, works: readonly number[]): boolean => shown && works.some((w, k) => w !== PRESET_WORKS[k]);
 
-export function description(run: D05Run): string {
+export function description(run: D05Run, mean = true): string {
   const rows = strokeRows(run).map((r) => `${r.name} ${whole(r.workJ)} J`).join(', ');
-  return `Torque on the crank over two turns. Stroke works: ${rows}. Net work ${whole(run.netWorkPerCycleJ)} J; mean torque ${fig4(run.meanTorqueNm)} N·m.`;
+  return `Torque on the crank over two turns. Stroke works: ${rows}. Net work ${whole(run.netWorkPerCycleJ)} J${mean ? `; mean torque ${fig4(run.meanTorqueNm)} N·m` : ''}.`;
 }

@@ -1,11 +1,12 @@
 // D02 reading text: Overview, Concepts (one quick check each), Recap, the figure captions and the words of the three activities.
-// The wording is the audited lesson manuscript (draft/content.md). Every number is computed from model.ts and compared with
-// draft/fixtures.json by tests/content.test.ts. What each activity shows after its first action is worded in view.ts.
+// The wording is the audited lesson manuscript (draft/content.md). The right options of the quick checks and the values of the examples come
+// from model.ts; wrong options and a few lines of working are arithmetic on them (topic SSOT 5.5-F45). tests/content.test.ts compares every
+// number with draft/fixtures.json. What each activity shows after its first action is worded in view.ts.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { DEG } from '../../src/shared/learning/authoring';
 import { CASES } from './content';
 import { metadata } from './topic';
-import { ENGINE_RIG, HIGH_LOAD_NM, LEDGER, PRESET, fig, ledgerRunOf, ledgerView, plain, readingAt, runOf, sig, signed, signedPlain, solve, torquePlot } from './view';
+import { ENGINE_RIG, HIGH_LOAD_NM, LEDGER, PRESET, fig, ledgerRunOf, ledgerView, ordinal, plain, readingAt, runOf, sig, signed, signedPlain, solve, torquePlot } from './view';
 import type { Activity } from './view';
 import type { PolylineCurve } from './model';
 
@@ -26,15 +27,18 @@ const ledger = ledgerView(), loss = fig(Math.abs(never.netWorkPerCycleJ), 0);
 const cornersOf = (curve: PolylineCurve) => curve.vertices.map(([a, t]) => ({ deg: Math.round(a / DEG), t }));
 const lines = cornersOf(CASES.P001.curve as PolylineCurve), two = cornersOf(CASES.P102.curve as PolylineCurve), mark = cornersOf(CASES.P104.curve as PolylineCurve);
 const t = (x: number) => fig(x, 0);
-/** Work of a steady torque through an angle in degrees: the model's own work of a level curve. */
-const levelWork = (torqueNm: number, turns: number) => solve({ curve: { kind: 'harmonic', cycleSpanRad: turns * TWO_PI, meanTorqueNm: torqueNm, harmonics: [] } }).workPerCycleJ;
+/** A steady torque over a cycle of whole turns: the model's own run of a level curve, with its work and its mean torque. */
+const levelRun = (torqueNm: number, turns: number) => solve({ curve: { kind: 'harmonic', cycleSpanRad: turns * TWO_PI, meanTorqueNm: torqueNm, harmonics: [] } });
 const ramp = solve({ curve: { kind: 'polyline', cycleSpanRad: TWO_PI, vertices: [[0, 0], [60 * DEG, 900], [120 * DEG, 0], [TWO_PI, 0]] }, load: { kind: 'constant', torqueNm: 0 } });
 /** A straight piece from −100 to +300 N·m over 80°, closed back to make a cycle, to find where it crosses zero. */
 const straight = solve({ curve: { kind: 'polyline', cycleSpanRad: TWO_PI, vertices: [[0, -100], [80 * DEG, 300], [TWO_PI, -100]] }, load: { kind: 'constant', torqueNm: 0 } });
 /** A curve that touches its load line at 90° and turns back. */
 const touching = solve({ curve: { kind: 'polyline', cycleSpanRad: TWO_PI, vertices: [[0, 1000], [45 * DEG, 1400], [90 * DEG, 1000], [135 * DEG, 1400], [180 * DEG, 1000], [270 * DEG, 600], [TWO_PI, 1000]] }, load: { kind: 'mean' } });
 const noLoad = solve({ curve: { kind: 'harmonic', cycleSpanRad: TWO_PI, meanTorqueNm: 0, harmonics: [{ order: 2, cosNm: 0, sinNm: 140 }] } });
-const second = levelWork(200, 2), checkWork = levelWork(160, 2), fullTurn = levelWork(100, 1);
+const second = levelRun(200, 2), checkRun = levelRun(160, 2), fullTurn = levelRun(100, 1).workPerCycleJ;
+/** What one mm² is worth on the diagram of the quick check, and the swing of the energy of its two stored values, both from the model's ledger. */
+const checkAreaJ = ledgerRunOf({ kind: 'areas', signedAreasMm2: [1, -1], torqueScaleNmPerMm: 200, angleScaleRadPerMm: 3 * DEG }).joulesPerMm2;
+const checkSwingJ = ledgerRunOf({ kind: 'areas', signedAreasMm2: [350, -400, 50], torqueScaleNmPerMm: 1, angleScaleRadPerMm: 1 }).fluctuationOfEnergyJ.valueSI!;
 const steadyRun = solve({ curve: { kind: 'harmonic', cycleSpanRad: TWO_PI, meanTorqueNm: 250, harmonics: [] } });
 
 export const lesson: LessonData = {
@@ -44,12 +48,10 @@ export const lesson: LessonData = {
     paragraphs: [
       `In the last topic you found the torque that an engine puts on its crankshaft. The engine there was a small single-cylinder engine on a test bench, with its cylinder horizontal; we call it the engine rig. It had a ${t(1000 * ENGINE_RIG.crankRadiusM)} mm crank, a ${t(1000 * ENGINE_RIG.rodLengthM)} mm rod and ${ENGINE_RIG.reciprocatingMassKg} kg of parts that move to and fro, and it ran at ${t(ENGINE_RIG.crankSpeedRadS)} rad/s. Now it drives a machine through a belt, at a steady average speed.`,
       'The engine’s turning moment (its torque) rises and falls within each turn. The machine asks for a steady torque. Sometimes the engine gives more than the machine takes, and sometimes less.',
-      'The spare energy goes into the moving parts, and they speed up a little. When the engine falls short, the parts give it back, and they slow down a little. An engineer who wants to choose a flywheel first needs to know how much energy goes in and out in each turn.',
+      'The difference does not disappear. It goes into the moving parts or comes out of them, so their speed changes a little within each turn. An engineer who wants to choose a flywheel first needs to know how much energy goes in and out in each turn.',
       'To study this, we use a simple torque curve written as a formula. The engine rig appears later, as one of the curves you can try.',
-      'Here is the one idea of this topic. The area under the torque curve is work. Where the torque is above the load the shaft takes in energy, and where it is below, the shaft gives it back. The fluctuation of energy is the gap between the most and the least energy the shaft holds in one cycle.',
-      `Time: about ${metadata.estimatedMinutes} minutes.`,
-      'By the end you can: find the work done in one cycle and the mean torque; find where the torque curve crosses the load line, and say if the stored energy is at a high or a low there; find the fluctuation of energy, by integration or from a table of areas; and say when there is no steady fluctuation, and why.',
-      `Before you start, recall the work of a torque: torque × angle turned, with the angle in radians. One turn, 360°, is ${sig(TWO_PI)} rad, and 1° is ${sig(DEG)} rad. The area under a graph: a triangle is half of base × height, and a trapezium is the average of its two sides × width.`,
+      'Here is the one idea to start from: the area under the torque curve is work.',
+      `Two facts to have ready. The work of a torque is torque × angle turned, with the angle in radians. One turn, 360°, is ${sig(TWO_PI)} rad, and 1° is ${sig(DEG)} rad. The area under a graph: a triangle is half of base × height, and a trapezium is the average of its two sides × width.`,
       'Recall also the integrals of waves. The sign ∫ from 0 to θ means: add up the small pieces from 0 to θ. For a whole number k, ∫ sin kθ dθ = (1 − cos kθ) / k and ∫ cos kθ dθ = (sin kθ) / k, both from 0 to θ. Over a whole number of waves both are zero.',
     ],
     guess: 'Picture a torque that rises and falls twice in each turn. Where in the turn does the shaft hold the most energy: (a) where the torque is greatest, (b) where the torque has fallen back to the load, or (c) where the torque is smallest?',
@@ -66,7 +68,7 @@ export const lesson: LessonData = {
     ['T', 'Engine torque on the crankshaft, positive when it drives the shaft', 'N·m'],
     ['T_L', 'Load torque of the driven machine, positive when it opposes the turning', 'N·m'],
     ['W', 'Work done by the engine torque in one cycle', 'J'],
-    ['T_m', 'Mean torque, W / Θ', 'N·m'],
+    ['Tₘ', 'Mean torque, W / Θ', 'N·m'],
     ['E', 'Stored energy: the energy taken in by the turning parts since θ = 0', 'J'],
     ['ΔE', 'Fluctuation of energy: the highest E less the lowest E', 'J'],
     ['C_E', 'Coefficient of fluctuation of energy, ΔE / W', 'none'],
@@ -92,10 +94,10 @@ export const lesson: LessonData = {
         `Watch the cycle angle. It is ${sig(TWO_PI)} rad for one turn, and ${sig(2 * TWO_PI)} rad for a cycle of two turns. Dividing a two-turn cycle by one turn doubles the answer. A two-stroke engine repeats every turn (Θ = 2π); a four-stroke engine repeats every two turns (Θ = 4π).`,
         'Over a whole turn a sine or cosine term of a torque formula does no work, because it gives as much as it takes. So only the constant part of the formula does work.',
       ],
-      equations: ['T_m = W / Θ', 'Θ = 2π for one turn, 4π for two turns'],
-      example: `The curve T = 1000 + 400 sin 2θ − 150 cos 4θ does ${sig(mean)} × ${sig(TWO_PI)} = ${sig(work)} J in a turn, so T_m = ${sig(work)} / ${sig(TWO_PI)} = ${sig(mean)} N·m. A second curve does ${sig(second)} J in a cycle of two turns, so its mean is ${sig(second)} / ${sig(2 * TWO_PI, 5)} = ${sig(second / (2 * TWO_PI))} N·m. Dividing by one turn would give ${sig(second / TWO_PI)}.`,
-      check: { task: `An engine does ${sig(checkWork)} J in a cycle of two turns. What is its mean torque?`, options: [`${t(checkWork / TWO_PI)} N·m`, `${t(checkWork / (2 * TWO_PI))} N·m`, `${t(checkWork / (4 * TWO_PI))} N·m`], answer: 1,
-        replies: ['Not quite. That divides by one turn, but the cycle has two.', `Right. ${sig(checkWork)} / ${sig(2 * TWO_PI, 5)} = ${sig(checkWork / (2 * TWO_PI))} N·m.`, 'Not quite. Two turns are 4π radians, not 8π.'] } },
+      equations: ['Tₘ = W / Θ', 'Θ = 2π for one turn, 4π for two turns'],
+      example: `The curve T = 1000 + 400 sin 2θ − 150 cos 4θ does ${sig(mean)} × ${sig(TWO_PI)} = ${sig(work)} J in a turn, so Tₘ = ${sig(work)} / ${sig(TWO_PI)} = ${sig(mean)} N·m. A second curve does ${sig(second.workPerCycleJ)} J in a cycle of two turns, so its mean is ${sig(second.workPerCycleJ)} / ${sig(2 * TWO_PI, 5)} = ${sig(second.meanTorqueNm)} N·m. Dividing by one turn would give ${sig(second.workPerCycleJ / TWO_PI)}.`,
+      check: { task: `An engine does ${sig(checkRun.workPerCycleJ)} J in a cycle of two turns. What is its mean torque?`, options: [`${t(checkRun.workPerCycleJ / TWO_PI)} N·m`, `${t(checkRun.meanTorqueNm)} N·m`, `${t(checkRun.workPerCycleJ / (4 * TWO_PI))} N·m`], answer: 1,
+        replies: ['Not quite. That divides by one turn, but the cycle has two.', `Right. ${sig(checkRun.workPerCycleJ)} / ${sig(2 * TWO_PI, 5)} = ${sig(checkRun.meanTorqueNm)} N·m.`, 'Not quite. Two turns are 4π radians, not 8π.'] } },
     { id: 'load-line', title: 'Above the load line, below the load line', figure: 'torque-load',
       gist: 'Above the load line the shaft takes in energy; below it, the shaft gives energy back.',
       body: [
@@ -119,7 +121,7 @@ export const lesson: LessonData = {
       ],
       equations: ['E(θ) = ∫₀^θ (T − T_L) dθ', 'At a high or a low, T = T_L', 'On a straight piece: crossing = start angle + width × (gap at the start) / (gap at the start + gap at the end), with the two gaps on opposite sides of the line and taken as sizes'],
       example: `For T = 1000 + 400 sin 2θ − 150 cos 4θ with a load of ${sig(mean)} N·m, the lows are ${sig(low.valueJ)} J at ${sig(crossDeg[0]!)}° and ${sig(crossDeg[2]!)}°. The highs are ${signed(high.valueJ)} J at ${sig(crossDeg[1]!)}° and ${sig(crossDeg[3]!)}°. In another case, an engine torque of 1500 + 450 sin 3θ against a load of 1500 + 180 sin θ has a high at 180°, where E = ${sig(readingAt(engineAndLoad, 180).energyJ, 2)} J. In a third case the curve is made of straight lines through (0°, 1000), (45°, 1400), (90°, 1000), (135°, 1400), (180°, 1000), (270°, 600) and (360°, 1000 N·m), with a steady load of ${sig(touching.meanTorqueNm)} N·m. It touches the load line at 90° without crossing; E there is ${sig(readingAt(touching, 90).energyJ)} J, and it is neither a high nor a low.`,
-      check: { task: 'Where is the stored energy highest, for a curve that is above the load from 9° to 81° and below it from 81° to 189°?', options: ['At the angle of greatest torque.', 'At 81°.', 'At 189°.'], answer: 1,
+      check: { task: 'Where is the stored energy highest, for a curve that is above the load from 9° to 81° and below it from 81° to 189°?', options: ['At the angle of greatest torque.', `At ${fig(crossDeg[1]!, 0)}°.`, 'At 189°.'], answer: 1,
         replies: ['Not quite. The torque is still above the load after its peak, so energy is still coming in.', 'Right. E climbs until the curve goes down through the load line.', 'Not quite. E has been falling since 81°; 189° is a low.'] } },
     { id: 'fluctuation', title: 'Fluctuation of energy and its coefficient', figure: 'pair-bracket',
       gist: 'The fluctuation of energy is the highest stored energy less the lowest; its coefficient compares it with the work of one cycle.',
@@ -128,9 +130,9 @@ export const lesson: LessonData = {
         'ΔE tells you how much energy a flywheel must be able to take in and give back.',
         'The coefficient C_E = ΔE / W says what share of the work of a cycle swings back and forth. It has a value only when the work per cycle is positive.',
       ],
-      equations: ['ΔE = E_max − E_min', 'C_E = ΔE / W'],
+      equations: ['ΔE = Eₘₐₓ − Eₘᵢₙ', 'C_E = ΔE / W'],
       example: `For T = 1000 + 400 sin 2θ − 150 cos 4θ: ΔE = ${fig(high.valueJ, 2)} + ${fig(-low.valueJ, 2)} = ${sig(swing)} J and C_E = ${sig(swing)} / ${sig(work)} = ${sig(ratio)}.`,
-      check: { task: 'The highest stored energy is +350 J and the lowest is −50 J. What is ΔE?', options: ['300 J', '350 J', '400 J'], answer: 2,
+      check: { task: 'The highest stored energy is +350 J and the lowest is −50 J. What is ΔE?', options: ['300 J', '350 J', `${fig(checkSwingJ, 0)} J`], answer: 2,
         replies: ['Not quite. That adds the two with their signs. ΔE is highest less lowest.', 'Not quite. That takes the lowest as zero, but it is below zero.', 'Right. Taking away a negative number adds its size.'] } },
     { id: 'ledger', title: 'Reading a printed diagram', figure: 'ledger',
       gist: 'Add the signed areas one at a time; the running total is the stored energy, in mm², at each crossing.',
@@ -141,8 +143,8 @@ export const lesson: LessonData = {
       ],
       equations: ['1 mm² = k_T × k_θ joules, with k_θ in radians per mm', 'ΔE = (highest total − lowest total) × k_T × k_θ'],
       example: ledgerExample(),
-      check: { task: 'A diagram has 1 mm = 200 N·m and 1 mm = 3°. What is one mm² of area worth?', options: [`${t(200 * 3)} J`, `${sig(200 * 3 * DEG)} J`, '200 J'], answer: 1,
-        replies: ['Not quite. The 3° must be turned into radians first.', `Right. 200 × 3 × ${sig(DEG, 6)} = ${sig(200 * 3 * DEG)} J.`, 'Not quite. That is only the torque scale; the angle scale is also needed.'] } },
+      check: { task: 'A diagram has 1 mm = 200 N·m and 1 mm = 3°. What is one mm² of area worth?', options: [`${t(200 * 3)} J`, `${sig(checkAreaJ)} J`, '200 J'], answer: 1,
+        replies: ['Not quite. The 3° must be turned into radians first.', `Right. 200 × 3 × ${sig(DEG, 6)} = ${sig(checkAreaJ)} J.`, 'Not quite. That is only the torque scale; the angle scale is also needed.'] } },
     { id: 'no-steady', title: 'When there is no steady fluctuation', figure: 'never-met',
       gist: 'A steady fluctuation exists only when the work in equals the work out over a cycle.',
       body: [
@@ -167,11 +169,11 @@ export const lesson: LessonData = {
     ],
     formulas: [
       ['Work per cycle', 'W = ∫₀^Θ T dθ', 'θ in radians'],
-      ['Mean torque', 'T_m = W / Θ', 'Θ = 2π for one turn, 4π for two'],
+      ['Mean torque', 'Tₘ = W / Θ', 'Θ = 2π for one turn, 4π for two'],
       ['Stored energy', 'E(θ) = ∫₀^θ (T − T_L) dθ', 'E = 0 at θ = 0'],
       ['High or low', 'T = T_L', 'High: curve goes down through the line. Low: it goes up'],
       ['Crossing on a straight piece', 'start angle + width × g₁ / (g₁ + g₂)', 'gaps g₁, g₂ to the load line, on opposite sides'],
-      ['Fluctuation of energy', 'ΔE = E_max − E_min', 'The cycle balances'],
+      ['Fluctuation of energy', 'ΔE = Eₘₐₓ − Eₘᵢₙ', 'The cycle balances'],
       ['Coefficient of fluctuation of energy', 'C_E = ΔE / W', 'The work per cycle is positive'],
       ['Area on a printed diagram', '1 mm² = k_T × k_θ', 'k_θ in radians per mm'],
     ],
@@ -200,12 +202,12 @@ function ledgerExample(): string {
 // ---- The figures of the written pages: a title and the words that replace the drawing for a reader who cannot see it.
 const torqueSpan = `between about ${fig(least, 0)} and ${sig(greatest)} N·m`;
 export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string }>> = {
-  'energy-pair': { title: 'Figure 1. Torque above, stored energy below', text: `The upper curve runs ${torqueSpan} and crosses the level load line at ${sig(mean)} N·m four times in a turn, at ${degs1}. The lower plot of the stored energy is hidden until you have made your guess.` },
+  'energy-pair': { title: 'Figure 1. Torque above, stored energy below', text: `The upper curve runs ${torqueSpan} and crosses the level load line at ${sig(mean)} N·m four times in a turn, at ${degs1}. The lower plot of the stored energy is hidden until your guess in the Experiment.` },
   torque: { title: 'Figure 2. The torque curve over one turn', text: `The torque goes up and down twice in a turn, ${torqueSpan}, about a mean of ${sig(mean)} N·m. The area under it over the whole turn is ${sig(work)} J.` },
   'torque-load': { title: 'Figure 2 with the load line', text: `The load line is level at ${sig(mean)} N·m. Two areas above it, marked plus, where the torque reaches ${sig(greatest)} N·m, alternate with two areas below it, marked minus, where the torque falls to about ${fig(least, 0)} N·m.` },
   'pair-crossings': { title: 'Figure 1 with the crossings', text: `The stored energy starts at 0 and has ${list([0, 1, 2, 3].map(kindsWith))}. Each of these lies straight below a point where the torque curve crosses the load line.` },
   'pair-bracket': { title: 'Figure 1 with the bracket', text: `A vertical bracket spans the energy curve from its lowest value, ${one(low.valueJ)} J at ${fig(low.angleRad / DEG, 1)}°, to its highest, ${one(high.valueJ)} J at ${fig(high.angleRad / DEG, 1)}°. It is labelled ΔE = ${sig(swing)} J.` },
-  ledger: { title: 'Figure 3. The ledger', text: `Six bars in turn: ${list(ledger.bars.map((b) => b.areaText))} mm². The step line of running totals reads ${list(ledger.bars.map((b) => b.totalText))} mm². It is highest, ${signedPlain(ledger.highest!.totalMm2)} mm², after the fifth bar and lowest, ${plain(ledger.lowest!.totalMm2)} mm², after the fourth.` },
+  ledger: { title: 'Figure 3. The ledger', text: `Six bars in turn: ${list(ledger.bars.map((b) => b.areaText))} mm². The step line of running totals reads ${list(ledger.bars.map((b) => b.totalText))} mm². It is highest, ${signedPlain(ledger.highest!.totalMm2)} mm², after the ${ordinal(ledger.highest!.after)} bar and lowest, ${plain(ledger.lowest!.totalMm2)} mm², after the ${ordinal(ledger.lowest!.after)}.` },
   'never-met': { title: 'Figure 4. A load the engine never reaches', text: `The whole torque curve, ${torqueSpan}, lies under the load line at ${t(HIGH_LOAD_NM)} N·m. The stored energy goes down and ends each turn ${loss} J lower than it began.` },
   engine: { title: 'Figure 5. The engine rig beside its torque curve', text: `The torque of the engine rig, with both strokes driving, has two humps in each turn. Its mean torque line is at ${sig(rig.meanTorqueNm)} N·m, its work per turn is ${sig(rig.workPerCycleJ)} J and its energy swings by ${sig(rig.fluctuationOfEnergyJ.valueSI!)} J.` },
   corners: { title: 'Figure 6. The torque diagram', text: `The torque rises from ${t(lines[0]!.t)} to ${t(lines[1]!.t)} N·m at ${lines[1]!.deg}°, falls to ${t(lines[2]!.t)} N·m at ${lines[2]!.deg}° and to ${t(lines[3]!.t)} at ${lines[3]!.deg}°, goes down to ${t(lines[4]!.t)} N·m at ${lines[4]!.deg}°, comes back to ${t(lines[5]!.t)} N·m at ${lines[5]!.deg}° and to ${t(lines[6]!.t)} at ${lines[6]!.deg}°.` },
@@ -219,7 +221,7 @@ export const FIGURES: Readonly<Record<string, { readonly title: string; readonly
 export interface ActivityText {
   readonly title: string; readonly mode: 'Guided' | 'Explore'; readonly start: string; readonly predict: string; readonly act: string; readonly lookFor: string; readonly why: string;
   /** A last step of the third activity: its own unmarked prediction and instruction. */
-  readonly then?: { readonly predict: string; readonly act: string; readonly more: string };
+  readonly then?: { readonly predict: string; readonly go: string; readonly act: string; readonly more: string };
 }
 const curveText = 'T = 1000 + 400 sin 2θ − 150 cos 4θ';
 export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
@@ -243,7 +245,8 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
     why: 'The running total is the stored energy at each crossing. The fluctuation is the gap between its highest and lowest values.',
     then: {
       predict: 'If the load is set far above the mean torque, can a fluctuation still be given?',
-      act: `Now switch to Explore, the mode that shows all the controls. Put back the first torque curve, 1000 + 400 sin 2θ − 150 cos 4θ N·m, and set the load to ${t(HIGH_LOAD_NM)} N·m.`,
+      go: 'Now switch to Explore, the mode that shows all the controls.',
+      act: `Put back the first torque curve, 1000 + 400 sin 2θ − 150 cos 4θ N·m, and set the load to ${t(HIGH_LOAD_NM)} N·m.`,
       more: `In Explore you can also pick a curve made of straight lines, or the torque of the engine rig with a gas load of 1200 N driving it on both strokes. That engine does ${sig(rig.workPerCycleJ)} J per turn and swings by ${sig(rig.fluctuationOfEnergyJ.valueSI!)} J.`,
     } },
 };

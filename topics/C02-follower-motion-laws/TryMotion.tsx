@@ -12,8 +12,8 @@ import { DIAL, FollowerDrawing, STAGE_W } from './Rig';
 import { LAWS } from './model';
 import type { LawKey } from './model';
 import {
-  ACTIVITIES, bottomDeg, done, EXPERIMENT_LAWS, FIFTH_LAW_CHOICE, fig, joinDeg, joinRows, jumpLines, jumps, jumpSentence, LAW_NAME, lawRows, lawSentence,
-  marks, motionOf, NEXT_QUANTITY, plain, plotPoints, QUANTITY_NAME, range, read, readSentence, segmentBands, sig3, slowedText, snap, SPEEDS, START, stateSentence, stepTo,
+  ACTIVITIES, bottomDeg, bottomSentence, done, EXPERIMENT_LAWS, FIFTH_LAW_CHOICE, fig, joinDeg, joinRows, jumpLines, jumps, jumpSentence, LAW_NAME, lawRows, lawSentence,
+  marks, motionOf, NEXT_QUANTITY, plain, plotPoints, QUANTITY_NAME, range, read, readSentence, segmentBands, slowedText, snap, SPEEDS, START, stateSentence, stepTo,
   tableRows, textsOf, tile, timesSentence, UNIT, wrapDeg,
 } from './view';
 import type { ActivityKey, Quantity, Reading, Settings, Texts } from './view';
@@ -37,7 +37,7 @@ export function TryMotion() {
   const [key, setKey] = useState<ActivityKey>('read'), [s, setS] = useState<Settings>(START), [theta, setTheta] = useState(0), [q, setQ] = useState<Quantity>('s');
   const [turned, setTurned] = useState(0), [playing, setPlaying] = useState(false), [seen, setSeen] = useState<ReadonlySet<LawKey>>(new Set()), [stepped, setStepped] = useState<ReadonlySet<LawKey>>(new Set());
   const [guess, setGuess] = useState<string | null>(null), [texts, setTexts] = useState<Texts>(textsOf(START)), [typed, setTyped] = useState(false), [bad, setBad] = useState<Reading | null>(null);
-  const [angle, setAngle] = useState<string | null>(null), [more, setMore] = useState(false);
+  const [angle, setAngle] = useState<string | null>(null), [more, setMore] = useState(false), [walked, setWalked] = useState(false);
   const drag = useRef<number | null>(null);
 
   const activity = activityOf(key), motion = useMemo(() => motionOf(s), [s]);
@@ -49,6 +49,11 @@ export function TryMotion() {
   // What counts for the activities is what has been on the screen.
   if (key === 'laws' && q !== 's' && !seen.has(s.riseLaw)) setSeen(new Set([...seen, s.riseLaw]));
   if (key === 'jumps' && q === 'a' && turned > 0 && atStart && !stepped.has(s.riseLaw)) setStepped(new Set([...stepped, s.riseLaw]));
+  if (key === 'jumps' && turned > 0 && atStart && !walked) setWalked(true);
+
+  // What answers a guess is shown after a guess, or after the activity's own action: showing a law's velocity, or stepping onto the start of the rise.
+  const lawsHeld = key === 'laws' && guess === null && seen.size === 0;
+  const riseHeld = key === 'jumps' && guess === null && !walked && s.riseLaw === 'cycloidal';
 
   const hold = () => { setPlaying(false); setAngle(null); };
   /** Move by so many degrees, stopping on a join that would be passed. */
@@ -58,7 +63,7 @@ export function TryMotion() {
   const apply = (next: Settings, isTyped: boolean) => { setS(next); setTexts(textsOf(next)); setTyped(isTyped); setBad(null); };
   const start = (nextKey: ActivityKey) => {
     const a = activityOf(nextKey);
-    hold(); setKey(nextKey); apply(START, false); setTheta(a.startDeg); setQ(a.quantity); setTurned(0); setSeen(new Set()); setStepped(new Set()); setGuess(null);
+    hold(); setKey(nextKey); apply(START, false); setTheta(a.startDeg); setQ(a.quantity); setTurned(0); setSeen(new Set()); setStepped(new Set()); setWalked(false); setGuess(null);
   };
   const commit = () => {
     const r = read(texts, s);
@@ -68,7 +73,7 @@ export function TryMotion() {
   const scrub = (text: string) => {
     setAngle(text); setPlaying(false);
     const v = Number(text.trim().replace('−', '-'));
-    if (text.trim() !== '' && Number.isFinite(v) && v >= 0 && v <= 360) setTheta(v);
+    if (text.trim() !== '' && Number.isFinite(v) && v >= 0 && v <= 360) { setTurned((n) => n + Math.abs(v - theta)); setTheta(v); }
   };
 
   // The hand on the dial: the cam angle follows the angle the pointer sweeps about the dial's centre.
@@ -95,20 +100,24 @@ export function TryMotion() {
   const says = key === 'read' ? (done.read(turned) ? readSentence(s) : '')
     : key === 'laws' ? (q !== 's' ? lawSentence(s) : '')
       : turned > 0 && atStart ? jumpSentence(s) : '';
-  const state = key === 'jumps' && atStart && turned > 0 ? '' : stateSentence(s, theta);
+  const state = (key === 'jumps' && atStart && turned > 0) || (riseHeld && theta <= s.riseDeg + 1e-6) ? '' : stateSentence(s, theta);
   const [nextKey, nextText] = NEXT[key];
   const angleText = plain(theta, 1) + '°';
   const segment = segmentBands(s).findIndex((b) => theta >= b.fromDeg - 1e-6 && theta < b.toDeg - 1e-6);
   const notFinite = jumps(s, q).filter((j) => j.notFinite);
-  const summary = `${QUANTITY_NAME[q]} against cam angle. ${readSentence(s)} At ${angleText}: ${now.text}.`;
+  // Each plot describes its own quantity, and only the one with the cursor says where the cursor is.
+  const summary = (quantity: Quantity, cursor: boolean) => `${QUANTITY_NAME[quantity]} against cam angle. ${readSentence(s)}${cursor ? ` At ${angleText}: ${tile(s, theta, quantity).text}.` : ''}`;
 
   const diagram = (quantity: Quantity, series: readonly (readonly [number, number] | null)[], testId: string, extra: boolean) => {
     const [lo, hi] = range(s, quantity, typed);
+    // While the guess about the cycloidal jump is open, its acceleration and jerk are not drawn over the rise.
+    const open = (deg: number) => !(riseHeld && (quantity === 'a' || quantity === 'j') && (deg <= s.riseDeg + 1e-6 || deg >= 360 - 1e-6));
+    const cut = (list: readonly (readonly [number, number] | null)[]) => list.map((p) => (p && open(p[0]) ? p : null));
     return <LinePlot testId={testId} height={260}
       x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: QUANTITY_NAME[quantity], unit: UNIT[quantity], min: lo, max: hi }}
-      series={[{ name: QUANTITY_NAME[quantity], points: series, dots: extra ? dots : [] }, ...(extra && connectors.length ? [{ name: 'Jump', points: connectors }] : [])]}
+      series={[{ name: QUANTITY_NAME[quantity], points: cut(series), dots: extra ? dots.filter(([deg]) => open(deg)) : [] }, ...(extra && cut(connectors).some(Boolean) ? [{ name: 'Jump', points: cut(connectors) }] : [])]}
       lines={jumps(s, quantity).filter((j) => j.notFinite).map((j) => ({ axis: 'x' as const, at: j.deg }))}
-      {...(extra ? { cursor: { x: theta, ys: now.value !== null && now.value >= low && now.value <= high ? [now.value] : [] } } : {})} summary={summary} />;
+      {...(extra ? { cursor: { x: theta, ys: now.value !== null && now.value >= low && now.value <= high ? [now.value] : [] } } : {})} summary={summary(quantity, extra)} />;
   };
 
   return <section className="try-velocity c02-try" data-testid="c02-experiment" aria-label="The motion of a follower" data-activity={key} data-theta={theta.toFixed(2)} data-quantity={q} onKeyDown={space}>
@@ -120,6 +129,7 @@ export function TryMotion() {
         <p className="c02-value" data-testid="c02-value">{QUANTITY_NAME[q]} at {angleText}: {now.text}</p>
         {diagram(q, points, 'c02-diagram', true)}
         <ul className="c02-segments" aria-label="The four parts of the turn">{segmentBands(s).map((b, i) => <li key={i} aria-current={i === segment || undefined}>{b.name} {plain(b.fromDeg, 1)}° to {plain(b.toDeg, 1)}°</li>)}</ul>
+        {riseHeld && (q === 'a' || q === 'j') ? <p className="vel-note" data-testid="c02-held">The cycloidal rise is left blank until you make a guess or step onto its start.</p> : null}
         {notFinite.length ? <p className="vel-note" data-testid="c02-not-finite">Dashed upright lines mark where the {QUANTITY_NAME[q].toLowerCase()} is not finite: {notFinite.map((j) => plain(j.deg, 1) + '°').join(', ')}.</p> : null}
       </div>
       <div className="c02-side">
@@ -150,15 +160,17 @@ export function TryMotion() {
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       <p data-testid="c02-times">{timesSentence(s)}</p>
-      {key === 'laws' && more ? <PlotTable testId="c02-laws" caption="Largest values on the rise for each law" columns={['Law', 'Velocity (m/s)', 'Acceleration (m/s²)', 'Jerk (m/s³)']} rows={lawRows(s)} /> : null}
-      {key === 'jumps' && more ? <>
+      {lawsHeld ? <p data-testid="c02-tables-held">The tables appear after your guess, or once you have shown the velocity.</p> : null}
+      {riseHeld ? <p data-testid="c02-tables-held">The jerk diagram and the tables appear after your guess, or once you have stepped onto the start of the rise.</p> : null}
+      {key === 'laws' && more && !lawsHeld ? <PlotTable testId="c02-laws" caption="Largest values on the rise for each law" columns={['Law', 'Velocity (m/s)', 'Acceleration (m/s²)', 'Jerk (m/s³)']} rows={lawRows(s)} /> : null}
+      {key === 'jumps' && more && !riseHeld ? <>
         {diagram('j', jerkPoints, 'c02-jerk', false)}
         <p>Acceleration is the rate at which velocity changes, and jerk the rate at which acceleration changes. A jump takes no time, so the rate across it is not a finite number.</p>
         <PlotTable testId="c02-joins" caption="Where the parts of the turn join" columns={['Cam angle', 'What happens']} rows={joinRows(s)} />
       </> : null}
-      {more ? <PlotTable testId="c02-table" caption="The motion every 30 degrees, at every join and at every largest value"
+      {more && !lawsHeld && !riseHeld ? <PlotTable testId="c02-table" caption="The motion every 30 degrees, at every join and at every largest value"
         columns={['Cam angle', 'Time (s)', 'Side', 's (mm)', 'v (m/s)', 'a (m/s²)', 'j (m/s³)']}
-        rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', r.time, r.side, ...r.cells])} /> : null}
+        rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', r.time, r.side ? `just ${r.side}` : '', ...r.cells])} /> : null}
 
       <label className="c02-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c02-exact" /></label>
       {key !== 'jumps' ? <div className="vel-controls"><Button onClick={() => step(-SPEEDS.stepDeg)} data-testid="c02-more-back">Back {SPEEDS.stepDeg}°</Button><Button onClick={() => step(SPEEDS.stepDeg)} data-testid="c02-more-forward">Forward {SPEEDS.stepDeg}°</Button></div> : null}
@@ -169,11 +181,11 @@ export function TryMotion() {
         {FIELDS.map(([f, label]) => <label key={f} className="c02-field">{label}
           <input type="text" inputMode="numeric" value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c02-field-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
-        <p className="vel-note" data-testid="c02-bottom">Wait at the bottom: {bottomDeg(s)}° (what is left of the turn). Cam speed {sig3((s.rpm * Math.PI) / 30)} rad/s.</p>
+        <p className="vel-note" data-testid="c02-bottom">{bottomSentence(s)}</p>
         {(['riseLaw', 'returnLaw'] as const).map((f) => <label key={f} className="c02-field">{f === 'riseLaw' ? 'Law of the rise' : 'Law of the return'}
           <select value={s[f]} onChange={(e) => apply({ ...s, [f]: e.target.value as LawKey }, true)} data-testid={`c02-${f}`}>{LAWS.map((l) => <option key={l} value={l}>{l === 'polynomial-345' ? FIFTH_LAW_CHOICE : capital(LAW_NAME[l])}</option>)}</select></label>)}
         <Button type="submit">Use these values</Button>
-        {bad ? <p className="gear-error" role="alert" data-testid="c02-error">{bad.message ? bad.message + ' ' : ''}The diagram shows the previous motion.</p> : null}
+        {bad ? <p className="gear-error" role="alert" data-testid="c02-error">{bad.message ? bad.message + ' ' : ''}The diagram shows the previous motion. So do the drawing and the numbers.</p> : null}
       </form>
       <p className="vel-note">On the diagram: lift {s.liftMm} mm; rise {s.riseDeg}° {LAW_NAME[s.riseLaw]}, wait {s.topDeg}°, return {s.returnDeg}° {LAW_NAME[s.returnLaw]}, wait {bottomDeg(s)}°; {s.rpm} rev/min; one turn {fig(motion.turnTime, 3)} s; joins at {motion.joins.map((j) => plain(joinDeg(j), 1) + '°').join(', ')}.</p>
       <p className="vel-note">The follower’s motion only; the cam’s shape is the next topic. Draft content, faculty review pending.</p>

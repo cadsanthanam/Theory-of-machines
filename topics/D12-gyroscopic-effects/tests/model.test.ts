@@ -336,3 +336,32 @@ describe('input rules and states not covered by a fixture', () => {
     expect(model.turnTimes(500).at(-1)).toBe(model.MAX_TIME_S);
   });
 });
+
+describe('the spin from the rate seen, and a uniform disc', () => {
+  const fx = (id: string) => file.fixtures.find((f) => f.id === id)!;
+  const inputs = (id: string) => fx(id).inputs as unknown as Record<string, number>;
+  const want = (id: string, key: string) => (fx(id).expected as unknown as Record<string, { value: number }>)[key]!.value;
+  const p6 = inputs('D12-F20');
+  const asked: model.SpinFromRateInput = { wheelMassKg: p6['m']!, radiusOfGyrationM: p6['k']!, pivotDistanceM: p6['d']!, precessionRateRadPerS: Math.abs(p6['Omega_z']!), precessionSense: p6['Omega_z']! > 0 ? 'anticlockwise-from-above' : 'clockwise-from-above' };
+
+  it('gives the spin and its direction', () => {
+    const r = model.solveWheelSpin(asked);
+    expect(r.status).toBe('valid');
+    if (r.status !== 'valid') return;
+    expect(r.data.spinRateRadPerS / want('D12-F20', 'omega')).toBeCloseTo(1, 9);
+    expect(r.data.inertiaKgM2 / want('D12-F20', 'I')).toBeCloseTo(1, 9);
+    expect(r.data.weightCoupleNm / want('D12-F20', 'weightCouple')).toBeCloseTo(1, 9);
+    expect(r.data.spinSense).toBe(p6['sense']);
+    const other = model.solveWheelSpin({ ...asked, precessionSense: 'anticlockwise-from-above' });
+    expect(other.status === 'valid' && other.data.spinSense).toBe(1);
+  });
+  it('refuses a wheel that does not go round, a rate too fast for the spin, and inputs that are not numbers', () => {
+    expect(model.solveWheelSpin({ ...asked, precessionRateRadPerS: 0 }).status).toBe('infeasible');
+    expect(model.solveWheelSpin({ ...asked, precessionRateRadPerS: 10 }).status).toBe('unsupported');
+    expect(model.solveWheelSpin({ ...asked, precessionRateRadPerS: -1 }).status).toBe('invalid-input');
+    expect(model.solveWheelSpin({ ...asked, precessionSense: 'level' as never }).diagnostics[0]!.message).toContain('seen from above');
+  });
+  it('gives a disc the radius of gyration of the turntable case', () => {
+    expect(model.discRadiusOfGyrationM(0.15)).toBeCloseTo(inputs('D12-F18')['k']!, 12);
+  });
+});

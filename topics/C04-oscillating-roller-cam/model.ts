@@ -55,9 +55,17 @@ export function pitchTangent(c: number, L: number, psi: number, slope: number, d
   const cx = -c + L * Math.cos(psi), cy = L * Math.sin(psi);
   return [-L * slope * Math.sin(psi) + delta * cy, L * slope * Math.cos(psi) - delta * cx];
 }
+/** The two legs of (3) with the arm at psi and at rest: L - c cos psi, along the arm from the foot of the perpendicular dropped from the cam centre, and c sin psi, that perpendicular. */
+export const pressureLegs = (c: number, L: number, psi: number): Vec => [L - c * Math.cos(psi), c * Math.sin(psi)];
+/** The angle at the roller's centre between the arm and the line to the cam centre, with the centre r from the cam centre. */
+export const angleAtRoller = (c: number, L: number, r: number): number => Math.acos((L * L + r * r - c * c) / (2 * L * r));
+/** The swing that carries the roller's centre a given length along its arc. */
+export const swingFromArc = (arc: number, L: number): number => arc / L;
 /** (3), from the way the roller's centre can move: positive leans away from the pivot. */
-export const pressureAngle = (c: number, L: number, psi: number, slope: number, delta: number): number =>
-  Math.atan2(L - c * Math.cos(psi) - delta * L * slope, c * Math.sin(psi));
+export const pressureAngle = (c: number, L: number, psi: number, slope: number, delta: number): number => {
+  const [along, across] = pressureLegs(c, L, psi);
+  return Math.atan2(along - delta * L * slope, across);
+};
 
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });
 const UNOPENABLE = 'This case cannot be opened. The preset is shown instead.';

@@ -6,7 +6,7 @@ import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { niceStep } from '../../src/shared/charts/ticks';
 import type { D04Run } from './model';
-import { curve, degOf, delaysDeg, fig4, swing, table, whole } from './view';
+import { curve, degOf, delaysDeg, fig4, stateAt, swing, table, whole } from './view';
 
 export interface Range { readonly min: number; readonly max: number; readonly step?: number }
 /** Four-stroke cylinders of the Experiment. */
@@ -48,7 +48,7 @@ export function TorquePlot({ run, y, cursorDeg, onMove, shade = true, summary, t
   return <LinePlot {...(testId ? { testId } : {})} x={xOf(run)} y={{ name: 'Torque', unit: 'N·m', ...axis }} height={height} series={series} summary={summary}
     lines={[...bounds(run), { axis: 'y', at: mean, label: `mean ${fig4(mean)}` }]}
     {...(shade ? { areas: [{ points: sum, level: mean, above: 'sum above the mean', below: 'sum below the mean' }] } : {})}
-    {...(at ? { cursor: { x: cursorDeg!, ys: n > 1 ? [at.torqueNm, ...at.partsNm] : [at.torqueNm], ...(onMove ? { onMove: (v: number) => onMove(Math.round(v)), step: 1, label: 'Crank angle of the cursor', text: `${Math.round(cursorDeg!)} degrees` } : {}) } } : {})} />;
+    {...(at ? { cursor: { x: cursorDeg!, ys: n > 1 ? [at.torqueNm, ...at.partsNm] : [at.torqueNm], ...(onMove ? { onMove: (v: number) => onMove(Math.round(v)), step: 1, label: 'Crank angle of the cursor', text: stateAt(run, Math.round(cursorDeg!)) } : {}) } } : {})} />;
 }
 
 export function EnergyPlot({ run, compare, compareName, y, cursorDeg, testId, height = 220 }: {
