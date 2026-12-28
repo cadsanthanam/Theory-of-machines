@@ -1,7 +1,7 @@
 // D11 view: turns the model's SI results into millimetres and rev/min for the drawing and the graph, holds the steps of the three
 // activities, and words what they show. Every speed, radius, lift and class comes from model.ts; this file scales, places, rounds and words.
 import {
-  RAD_S_PER_REV_MIN, armHeight, queryGovernor, radiusAtLift, solveGovernor, solveSleeveResponse, travelGrid,
+  RAD_S_PER_REV_MIN, STANDARD_GRAVITY, armHeight, queryGovernor, radiusAtLift, solveGovernor, solveSleeveResponse, travelGrid,
 } from './model';
 import type { GovernorInput, GovernorPoint, GovernorRun, HartnellInput, PorterInput, SleeveResponse, StabilityClass } from './model';
 import type { Outcome } from '../../src/shared/scientific-run';
@@ -160,7 +160,7 @@ export function tryASpeed(forceN: number): readonly { readonly rpm: number; read
 // ── The drawing: front view, millimetres, x out from the spindle and y up, for the right-hand ball. ──────────────────────
 export type Point = readonly [x: number, y: number];
 /** Porter (and Watt, without its sleeve): top pivot at the origin. */
-export function porterShape(p: PorterInput, radiusM: number) {
+export function porterShape(p: { readonly armLengthM: number }, radiusM: number) {
   const h = armHeight(p.armLengthM, radiusM);
   return { pivot: [0, 0] as Point, ball: [mm(radiusM), -mm(h)] as Point, sleeve: [0, -2 * mm(h)] as Point };
 }
@@ -168,4 +168,38 @@ export function porterShape(p: PorterInput, radiusM: number) {
 export function hartnellShape(p: HartnellInput, radiusM: number) {
   const turn = pointOf(p, radiusM).crankTurnRad!, a = mm(p.ballArmM), b = mm(p.sleeveArmM), f = mm(p.fulcrumRadiusM);
   return { fulcrum: [f, 0] as Point, ball: [f + a * Math.sin(turn), a * Math.cos(turn)] as Point, sleeveEnd: [f - b * Math.cos(turn), b * Math.sin(turn)] as Point };
+}
+
+/** The controlling force of a Hartnell setting is a straight line against radius. It is carried on past the travel, down to the axis of the
+ *  spindle, to show where it meets the radius axis: that is what the class of the setting looks like. */
+export function controllingLine(forceN: number, toMm = 150): readonly (readonly [radiusMm: number, forceN: number])[] {
+  const p = spring(forceN), low = pointOf(p, p.radiusLowM).controllingForceN, high = pointOf(p, p.radiusHighM).controllingForceN;
+  const perMm = (high - low) / (mm(p.radiusHighM) - mm(p.radiusLowM));
+  return [0, toMm].map((x) => [x, low + perMm * (x - mm(p.radiusLowM))] as const);
+}
+
+// ── Values for the readouts, tables and More. ────────────────────────────────────────────────────────────────────────────
+export const speedText = (rpm: number): string => `${fig(rpm)} rev/min (${fig(radPerS(rpm), 1)} rad/s)`;
+/** The forces on one ball of the Porter governor at a radius, without friction, and their sum toward the spindle. */
+export function ballForces(radiusM: number) {
+  const q = pointOf(PORTER, radiusM);
+  return [
+    ['Weight of the ball, m g', `${fig(PORTER.ballMassKg * STANDARD_GRAVITY, 1)} N`], ['Pull of the upper arm', `${fig(q.upperArmTensionN!, 1)} N`],
+    ['Pull of the lower arm', `${fig(q.lowerArmTensionN!, 1)} N`], ['Sum, toward the spindle, m ω² r', `${fig(q.controllingForceN, 1)} N`],
+  ] as const;
+}
+/** How far the squares of the rising and falling speeds stand from the square of the balance speed: the same each way. */
+export function squares(radiusM: number) {
+  const q = pointOf(sticky(true), radiusM), w0 = q.equilibriumSpeed, rise = q.riseSpeed!, fall = q.fallSpeed!.valueSI!;
+  return `At ${fig(mm(radiusM), 1)} mm: ω² is ${fig(rise * rise - w0 * w0, 1)} rad²/s² above the balance value when rising, and ${fig(w0 * w0 - fall * fall, 1)} rad²/s² below it when falling.`;
+}
+/** A committed speed of Activity 2 in a few words, for the table of steps. */
+export const STATE_WORDS = {
+  'held-by-friction': 'held by friction', 'in-balance': 'in balance', rose: 'rose', fell: 'fell', 'at-upper-stop': 'on the top stop',
+  'at-lower-stop': 'on the bottom stop', 'unstable-balance': 'unstable balance', 'neutral-balance': 'can rest anywhere',
+} as const;
+/** The speeds of one spring setting at the two stops and half way between. */
+export function springRow(forceN: number): readonly string[] {
+  const p = spring(forceN);
+  return [p.radiusLowM, (p.radiusLowM + p.radiusHighM) / 2, p.radiusHighM].map((r) => fig(rpmOf(pointOf(p, r).equilibriumSpeed), 1));
 }
