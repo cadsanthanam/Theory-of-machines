@@ -47,15 +47,22 @@ export function numberOf(value: unknown): number {
   return value;
 }
 
+/** Each case object is solved once: a turning drawing asks about the same case at every frame, and a solve searches a whole turn. */
+const runs = new WeakMap<Params, ReturnType<typeof solve>>();
+function resultOf(params: Params): ReturnType<typeof solve> {
+  let r = runs.get(params);
+  if (!r) { r = solve(snapshotOf(params)); runs.set(params, r); }
+  return r;
+}
 /** The model's data for a case that is known to be valid. */
 export function solved(params: Params): RunData {
-  const r = solve(snapshotOf(params));
+  const r = resultOf(params);
   if (r.status !== 'valid' || !r.data) throw new Error('D09 view: ' + (r.diagnostics[0]?.message ?? r.status));
   return r.data;
 }
-/** A query function for one valid case, solved once, so that a curve of 361 angles does not solve the case 361 times. */
+/** A query function for one valid case, so that a curve of 361 angles does not solve the case 361 times. */
 export function queryOf(params: Params): (thetaRad: number) => QueryData {
-  const run = { runId: '', input: snapshotOf(params), result: solve(snapshotOf(params)) };
+  const run = { runId: '', input: snapshotOf(params), result: resultOf(params) };
   return (thetaRad) => {
     const r = query(run, thetaRad);
     if (r.status !== 'valid' || !r.data) throw new Error('D09 view: ' + (r.diagnostics[0]?.message ?? r.status));
