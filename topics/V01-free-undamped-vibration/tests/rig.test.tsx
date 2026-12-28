@@ -44,6 +44,9 @@ const timeBox = () => screen.getByTestId('v01-time').querySelector('input[type=t
 const goTo = (t: number) => fireEvent.change(timeBox(), { target: { value: String(t) } });
 const pick = (group: string, option: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name: option }));
 const open = () => render(createElement(MemoryRouter, null, createElement(TryVibration)));
+const PROMPT = 'Make your guess to see what you should see.';
+const GUESSES = ['My guess: will a bigger pull take longer to come back?', 'My guess: with four times the mass, how long will one swing take?', 'My guess: where will the block be fastest?'] as const;
+const guess = (step: 1 | 2 | 3) => pick(GUESSES[step - 1]!, ['Longer', 'Twice as long', 'At the centre'][step - 1]!);
 
 describe('the three activities', () => {
   it('starts held 20 mm to the right with an empty time axis and five controls at most', () => {
@@ -59,11 +62,15 @@ describe('the three activities', () => {
     goTo(0.2);
     expect(says()).toBe('');
     goTo(0.4);
+    expect(says()).toBe(PROMPT);
+    guess(1);
     expect(says()).toBe('The mass came back every 0.314 s.');
     fireEvent.click(screen.getByTestId('v01-reset'));
     expect(says()).toBe('');
     pick('Pull to the right', '30 mm');
+    expect(says(), 'an offered pull is not the end of the travel').toBe('');
     goTo(0.4);
+    guess(1);
     expect(says()).toBe('The mass comes back every 0.314 s, whether you pull it 20 mm or 30 mm.');
     expect(screen.getByTestId('v01-trace').textContent).toContain('Pull 20 mm');
     expect(screen.getByTestId('v01-trace').textContent).toContain('Pull 30 mm');
@@ -93,6 +100,7 @@ describe('the three activities', () => {
     fireEvent.click(screen.getByTestId('v01-push'));
     expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('12.000');
     goTo(0.4);
+    guess(1);
     expect(says()).toBe('Pulled 12 mm and pushed outward at 0.32 m/s, the mass swings 20.0 mm each way, in the same 0.314 s.');
   });
   it('compares each change of mass or spring with the rig as built', () => {
@@ -103,6 +111,10 @@ describe('the three activities', () => {
     expect(screen.getByTestId('v01-trace').textContent).toContain('Four times the mass');
     expect(screen.getByTestId('v01-trace').textContent).toContain('As built');
     goTo(0.7);
+    expect(says()).toBe(PROMPT);
+    expect(screen.queryByTestId('v01-ratios')).toBeNull();
+    guess(2);
+    expect(screen.getByTestId('v01-ratios').textContent).toContain('0.444 s');
     expect(says()).toBe('With four times the mass each swing takes twice as long: 0.628 s instead of 0.314 s.');
     pick('What if', 'Four times the stiffness');
     goTo(0.2);
@@ -114,12 +126,24 @@ describe('the three activities', () => {
     const bars = () => screen.getByTestId('v01-bars');
     expect(bars().querySelector('[data-bar]')).toBeNull();
     fireEvent.click(screen.getByTestId('v01-show'));
+    guess(3);
     for (const t of [0.039, 0.079, 0.2]) {
       goTo(t);
       const [spring, motion] = [...bars().querySelectorAll('[data-bar]')].map((b) => Number(b.getAttribute('data-joule'))) as [number, number];
       expect(spring + motion).toBeCloseTo(0.2, 3);
     }
     expect(says()).toBe('The energy passes between the spring and the mass, and the two together always make 0.200 J.');
+  });
+  it('puts the guess above the stage and keeps what answers it until the guess is made', () => {
+    open();
+    for (const step of [1, 2, 3] as const) {
+      if (step > 1) fireEvent.click(screen.getByRole('button', { name: step === 2 ? '2. Change the mass or the spring' : '3. Follow the energy' }));
+      const radios = screen.getByRole('group', { name: GUESSES[step - 1]! });
+      expect(radios.compareDocumentPosition(screen.getByTestId('v01-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(document.body.textContent).not.toMatch(/Why|fastest at the centre|Twice the mass gives/);
+      guess(step);
+      expect(document.body.textContent).toMatch([/Why does the pull not matter\?/, /Twice the mass gives/, /fastest at the centre/][step - 1]!);
+    }
   });
   it('keeps a guess without marking it', () => {
     open();

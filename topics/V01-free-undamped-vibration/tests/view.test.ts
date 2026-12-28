@@ -66,6 +66,8 @@ describe('text for readers who cannot see the drawings', () => {
     expect(stageText(at(RIG, 0))).toBe('Block 20.0 mm right of rest, held still, at 0 s.');
     expect(stageText(at(RIG, solved(RIG).naturalPeriodS / 4))).toContain('at its rest position');
     expect(stageText(at(RIG, solved(RIG).naturalPeriodS / 2))).toContain('at rest for an instant');
+    // A block that was never pulled is at rest, not at the turn of a swing.
+    expect(stageText(at({ ...RIG, x0M: 0 }, 0.1))).toBe('Block at its rest position, at rest, at 0.100 s.');
     expect([pullText(0), pullText(12), pullText(-7)]).toEqual(['At the rest position', '12 mm right of rest', '7 mm left of rest']);
   });
   it('describes the plot, and names the run it is compared with', () => {

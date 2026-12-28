@@ -84,7 +84,7 @@ function values(f: Fixture): Got {
     }
     case 'V01-F27': {
       const got = read(rig(i.massKg!, i.stiffnessNPerM!, i.x0M!, i.v0MPerS!), f.queriesSI);
-      got.firstLeftmostTimeS = (got.firstPeakTimeS! + got.naturalPeriodS! / 2) % got.naturalPeriodS!;
+      got.firstLeftmostTimeS = solved(rig(i.massKg!, i.stiffnessNPerM!, i.x0M!, i.v0MPerS!)).firstTroughTimeS.valueSI!;
       expect(at(rig(i.massKg!, i.stiffnessNPerM!, i.x0M!, i.v0MPerS!), got.firstLeftmostTimeS).displacement).toBeCloseTo(-got.amplitude!, 14);
       return got;
     }
@@ -98,8 +98,10 @@ function values(f: Fixture): Got {
     }
     case 'V01-F31': {
       const p = rig(i.massKg!, i.stiffnessNPerM!, i.amplitudeM!), out = solved(p), shares = at(p, out.naturalPeriodS / 8);
+      // The solve states what a query at an eighth of a period after release finds.
       expect(shares.motionEnergyJ).toBeCloseTo(shares.springEnergyJ, 14);
-      return { totalEnergyJ: out.totalEnergyJ, eachShareJ: shares.springEnergyJ, equalSharePositionM: shares.displacement };
+      expect([shares.displacement, shares.springEnergyJ]).toEqual([expect.closeTo(out.equalShareDisplacement, 14), expect.closeTo(out.equalShareEnergyJ, 14)]);
+      return { totalEnergyJ: out.totalEnergyJ, eachShareJ: out.equalShareEnergyJ, equalSharePositionM: out.equalShareDisplacement };
     }
     case 'V01-F32': {
       expect(i.samplesPerPeriod).toBe(model.SAMPLES_PER_PERIOD);

@@ -7,6 +7,7 @@ const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics
 const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/V01/experiment'); await expect(page.getByTestId('v01-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('v01-says');
+const guess = (page: Page, option: string) => page.getByTestId('v01-experiment').locator('.gear-option', { hasText: option }).click();
 const rig = async (page: Page) => Number(await page.getByTestId('v01-rig').getAttribute('data-x'));
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const play = (page: Page) => page.getByTestId('v01-play').click();
@@ -36,12 +37,14 @@ test('V01 activity 1: two releases of different size take the same time', async 
   if (mode !== 'preview') return;
   await open(page);
   await realSpeed(page);
+  await guess(page, 'Longer');
   await play(page);
   await expect(says(page)).toHaveText('The mass came back every 0.314 s.');
   await expect(page.getByTestId('v01-end')).toBeVisible({ timeout: 8000 });
   await expect(page.getByTestId('v01-play')).toHaveText('Play');
   await page.getByTestId('v01-reset').click();
   await page.getByRole('group', { name: 'Pull to the right' }).getByText('30 mm').click();
+  await guess(page, 'Longer');
   await play(page);
   await expect(says(page)).toHaveText('The mass comes back every 0.314 s, whether you pull it 20 mm or 30 mm.');
   await expect(page.getByTestId('v01-trace')).toContainText('Pull 20 mm');
@@ -94,6 +97,7 @@ test('V01 activity 2: four times the mass, beside the rig as built', async ({ pa
   await activity(page, 2);
   await realSpeed(page);
   await page.getByRole('group', { name: 'What if' }).getByText('Four times the mass').click();
+  await guess(page, 'Twice as long');
   await play(page);
   await expect(says(page)).toHaveText('With four times the mass each swing takes twice as long: 0.628 s instead of 0.314 s.');
   await expect(page.getByTestId('v01-rig')).toContainText('10.0 kg');
@@ -107,6 +111,7 @@ test('V01 activity 3: the energy bars and their total', async ({ page }) => {
   await activity(page, 3);
   await expect(page.getByTestId('v01-bars').locator('[data-bar]')).toHaveCount(0);
   await page.getByTestId('v01-show').click();
+  await guess(page, 'At the centre');
   const label = await page.getByTestId('v01-bars').locator('text').first().boundingBox();
   expect(label!.height).toBeGreaterThan(13); // a 13 px label on screen: the drawing that appears later is measured too
   await play(page);
