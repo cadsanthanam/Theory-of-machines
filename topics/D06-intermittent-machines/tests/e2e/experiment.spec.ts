@@ -11,7 +11,7 @@ const activity = (page: Page, n: number) => page.getByRole('navigation', { name:
 const row = (page: Page, id: string, key: string) => page.getByTestId(id).locator(`[data-row=${key}] dd`);
 const typed = (page: Page, id: string) => page.getByTestId(id).locator('input[type=text]');
 const more = (page: Page) => page.locator('.d06-more > summary').click();
-const guess = (page: Page, text: string) => page.locator('.d06-task .gear-option', { hasText: text }).click();
+const guess = (page: Page, text: string) => page.locator('.d06-task .gear-option', { hasText: new RegExp(`^${text}`) }).click();
 const step = (page: Page, id: string, name: string) => page.getByTestId(id).getByRole('button', { name, exact: true }).click();
 /** Where a tick of the angle axis stands across the page, in each of the two plots of the pair. */
 const tickX = async (page: Page, id: string, text: string) => (await page.getByTestId(id).locator('svg text[data-tick=x]', { hasText: new RegExp(`^${text}$`) }).first().boundingBox())!.x;
@@ -31,7 +31,7 @@ test('D06 entry: paused at 0 s, the pulse with upright edges over nine turns, an
   expect(await time(page)).toBe(0);
   await expect(row(page, 'd06-readouts', 'energy')).toHaveText('1357 J');
   await expect(row(page, 'd06-readouts', 'power')).toHaveText('678.6 W');
-  await expect(row(page, 'd06-readouts', 'share')).toHaveText('hidden until your guess');
+  await expect(row(page, 'd06-readouts', 'share')).toHaveText('hidden until you guess or try it');
   await expect(row(page, 'd06-readouts', 'before')).toHaveText('283.5 rev/min');
   await expect(row(page, 'd06-readouts', 'after')).toHaveText('256.5 rev/min');
   await expect(page.getByTestId('d06-play')).toHaveText('Play');
@@ -46,6 +46,24 @@ test('D06 entry: paused at 0 s, the pulse with upright edges over nine turns, an
   await expect(row(page, 'd06-readouts', 'share')).toHaveText('1276 J');
   for (const text of ['0', '1440', '2880']) expect(Math.abs((await tickX(page, 'd06-torque', text)) - (await tickX(page, 'd06-energy', text))), text).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
+});
+
+test('D06 activity 1 without a guess: Play runs the punch, and then what it shows is told', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await expect(row(page, 'd06-readouts', 'share')).toHaveText('hidden until you guess or try it');
+  await page.getByTestId('d06-play').click();
+  await expect(page.getByTestId('d06-says')).toContainText('81.43 J');
+  await expect(row(page, 'd06-readouts', 'share')).toHaveText('1276 J');
+});
+
+test('D06 on a phone: the guess stands above the plots, and a finger on the press scrolls the page', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 375, height: 700 });
+  await open(page);
+  const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
+  expect(await top('.d06-task .gear-option')).toBeLessThan(await top('[data-testid=d06-torque]'));
+  expect(await page.getByTestId('d06-press').evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
 });
 
 test('D06 activity 1 by keyboard: the cursor moves by hundredths of a second, through the punch and the nine turns', async ({ page }) => {
@@ -90,6 +108,11 @@ test('D06 activity 3: a lighter flywheel, the stall in More, then Explore and th
   await open(page);
   await activity(page, 3);
   await step(page, 'd06-inertia-steps', '1');
+  await more(page);
+  await expect(page.getByTestId('d06-wait')).toBeVisible();
+  await expect(page.getByTestId('d06-stall')).toHaveCount(0);
+  await more(page);
+  await guess(page, 'Less than 1');
   await expect(row(page, 'd06-readouts', 'highest')).toHaveText('485.4 rev/min');
   await expect(row(page, 'd06-readouts', 'lowest')).toHaveText('54.57 rev/min');
   await expect(page.getByTestId('d06-says')).toContainText('0.7979');
@@ -138,8 +161,8 @@ test('D06 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       await open(page);
       await activity(page, n);
       if (n === 1) { await guess(page, 'Very little'); await page.getByTestId('d06-to-end').click(); }
-      if (n === 2) { await page.getByTestId('d06-keep').click(); await step(page, 'd06-thickness-steps', '20'); }
-      if (n === 3) await step(page, 'd06-inertia-steps', '1');
+      if (n === 2) { await guess(page, 'Twice as much'); await page.getByTestId('d06-keep').click(); await step(page, 'd06-thickness-steps', '20'); }
+      if (n === 3) { await guess(page, 'Less than 1'); await step(page, 'd06-inertia-steps', '1'); }
       if (n === 4) await typed(page, 'd06-motorW').fill('500');
       await more(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${n} at ${width}`).toBeLessThanOrEqual(0);

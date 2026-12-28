@@ -14,7 +14,7 @@ import { TorqueChart } from '../Plots';
 import { CycleLine, EnergyBars, PressDrawing, PunchSection } from '../Rig';
 import { TryPress } from '../TryPress';
 import { ACTIVITIES } from '../lesson';
-import { anglePlot, energyBars, observation, pressPose, sig } from '../view';
+import { anglePlot, energyBars, moreObservation, observation, pressPose, sig } from '../view';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
 type Fixture = { id: string; expected: Record<string, unknown> };
@@ -116,18 +116,18 @@ const guess = (name: string) => fireEvent.click(screen.getByRole('radio', { name
 const time = () => Number(screen.getByTestId('d06-experiment').getAttribute('data-time'));
 
 describe('the activities', () => {
-  it('starts at 0 s with who gives the energy hidden until an unmarked guess', () => {
+  it('starts at 0 s with who gives the energy hidden until an unmarked guess or the punch', () => {
     open();
     expect(time()).toBe(0);
     expect(row('d06-readouts', 'energy')).toBe(energy());
-    expect(row('d06-readouts', 'share')).toBe('hidden until your guess');
+    expect(row('d06-readouts', 'share')).toBe('hidden until you guess or try it');
     expect(row('d06-readouts', 'before')).toBe(`${sig(value('F1', 'experimentInitialState.speedBeforeRadS') / RPM)} rev/min`);
     expect(screen.queryByTestId('d06-energy')).toBeNull();
     expect(screen.getByTestId('d06-bars').textContent).not.toContain(share());
     expect(row('d06-cursor', 'energy')).toBeUndefined();
     expect(says()).toBe('');
     slide('d06-timeS', '0.06');
-    expect(says()).toContain('Make your guess');
+    expect(says()).toBe('Guess, or run the punch, to see what you should see.');
     guess('Very little');
     expect(document.body.textContent).not.toMatch(/Right\.|Not quite|correct answer/);
     expect(says()).toBe(observation(1));
@@ -151,7 +151,7 @@ describe('the activities', () => {
     expect(row('d06-cursor', 'turn')).toBe('9 of 9');
     expect(screen.getByTestId('d06-speed').querySelector('[data-cursor]')!.getAttribute('data-cursor')).toBe('2');
     type('d06-timeS', '3');
-    expect(screen.getByText('Use from 0 to 2.')).toBeTruthy();
+    expect(screen.getByText('Enter a value from 0 to 2.')).toBeTruthy();
     expect(time()).toBe(2);
     type('d06-timeS', '0.5');
     expect(time()).toBe(0.5);
@@ -161,6 +161,7 @@ describe('the activities', () => {
     fireEvent.click(screen.getByTestId('d06-next'));
     expect(row('d06-readouts', 'force')).toBe(`${sig(value('F1', 'largestForceN') / 1000)} kN`);
     expect(says()).toBe('');
+    guess('More than twice as much');
     fireEvent.click(screen.getByTestId('d06-keep'));
     step('d06-thickness-steps', '16');
     expect(says()).toBe(observation(2));
@@ -169,7 +170,7 @@ describe('the activities', () => {
     expect(series('d06-energy').sort()).toEqual(['Kept', 'Now']);
     type('d06-thicknessMm', '40');
     expect(screen.getByTestId('d06-invalid').textContent).toContain('still show the previous values');
-    expect(screen.getByText('Use from 4 to 20.')).toBeTruthy();
+    expect(screen.getByText('Enter a value from 4 to 20.')).toBeTruthy();
     fireEvent.click(screen.getByTestId('d06-reset'));
     expect(screen.queryByTestId('d06-compare')).toBeNull();
     expect(screen.queryByTestId('d06-invalid')).toBeNull();
@@ -179,6 +180,7 @@ describe('the activities', () => {
     open();
     toActivity(3);
     expect(screen.queryByTestId('d06-timeS')).toBeNull();
+    guess('Less than 1 kg·m²');
     step('d06-inertia-steps', '1');
     expect(says()).toBe(observation(3));
     expect(row('d06-readouts', 'coefficient')).toBe('1.596');
@@ -228,6 +230,120 @@ describe('the activities', () => {
 
 const lab = (section: 'intro' | 'concepts' | 'experiment' | 'solve' | 'assessment' | 'summary') => render(createElement(MemoryRouter, null, createElement(Lab, { section })));
 
+/** Everything on the Experiment, the closed blocks of More with it. */
+const everything = () => screen.getByTestId('d06-experiment').textContent!;
+
+describe('what answers a guess waits for the guess or for the action it is about', () => {
+  const after = ['d06-further', 'd06-further-values', 'd06-table'] as const;
+  /** Part of the way, and then what the guess is about, as each activity asks for it. */
+  const part = (n: 1 | 2 | 3) => (n === 1 ? slide('d06-timeS', '0.06') : n === 2 ? step('d06-thickness-steps', '20') : step('d06-inertia-steps', '8'));
+  const rest = (n: 1 | 2 | 3) => (n === 1 ? fireEvent.click(screen.getByTestId('d06-to-end')) : n === 2 ? step('d06-thickness-steps', '8') : step('d06-inertia-steps', '1'));
+  const absent = (n: 1 | 2 | 3) => {
+    for (const id of after) expect(screen.queryByTestId(id), id).toBeNull();
+    expect(screen.queryByTestId('d06-stall')).toBeNull();
+    expect(screen.queryByText('Why?')).toBeNull();
+    expect(everything()).not.toContain(ACTIVITIES[n].why);
+    expect(everything()).not.toContain(moreObservation(n));
+    expect(everything()).not.toContain(observation(n));
+    expect(everything()).not.toContain('Inertia the flywheel must exceed');
+    expect(screen.getByTestId('d06-wait').textContent).toContain('once you guess or ');
+  };
+  const present = (n: 1 | 2 | 3) => {
+    for (const id of after) expect(screen.getByTestId(id), id).toBeTruthy();
+    expect(screen.getByText('Why?')).toBeTruthy();
+    expect(everything()).toContain(ACTIVITIES[n].why);
+    expect(screen.queryByTestId('d06-wait')).toBeNull();
+  };
+  for (const n of [1, 2, 3] as const) describe(`activity ${n}`, () => {
+    const start = () => { open(); toActivity(n); more(); };
+    it('shows none of it on entry, nor part of the way', () => {
+      start();
+      absent(n);
+      expect(says()).toBe('');
+      part(n);
+      absent(n);
+      expect(says()).toMatch(/^Guess, or .+, to see what you should see\.$/);
+    });
+    it('shows it after a guess alone', () => {
+      start();
+      fireEvent.click(document.querySelector('.d06-task input[type=radio]')!);
+      present(n);
+      part(n);
+      expect(says()).toBe(observation(n));
+    });
+    it('shows it after the action alone, with no guess, until Reset', () => {
+      start();
+      part(n);
+      rest(n);
+      expect(document.querySelector('.d06-task input[type=radio]:checked')).toBeNull();
+      present(n);
+      expect(says()).toBe(observation(n));
+      fireEvent.click(screen.getByTestId('d06-reset'));
+      more();
+      absent(n);
+    });
+  });
+  it('takes a time typed past the punch for the punch run', () => {
+    open();
+    more();
+    type('d06-timeS', '1');
+    expect(says()).toBe(observation(1));
+    expect(row('d06-readouts', 'share')).toBe(share());
+  });
+  it('holds back the energies of a thicker plate until the guess of the second activity', () => {
+    open();
+    toActivity(2);
+    fireEvent.click(screen.getByTestId('d06-keep'));
+    step('d06-thickness-steps', '16');
+    const thick = sig(value('F1', 'energyPerOperationJ') * (16 / 12) ** 2);
+    for (const key of ['energy', 'power', 'share', 'coefficient']) expect(row('d06-readouts', key), key).toBe('hidden until you guess or try it');
+    expect(row('d06-cursor', 'energy')).toBeUndefined();
+    expect(screen.queryByTestId('d06-energy')).toBeNull();
+    expect(screen.getByTestId('d06-compare').querySelector('table')).toBeNull();
+    expect(screen.getByTestId('d06-bars').textContent).not.toMatch(/\d J/);
+    expect(everything()).not.toContain(thick);
+    // What the learner has set is on the stage: the force and the speeds.
+    expect(row('d06-readouts', 'force')).toBe(`${sig(value('F1', 'largestForceN') / 750)} kN`);
+    guess('Twice as much');
+    expect(row('d06-readouts', 'energy')).toBe(`${thick} J`);
+    expect(screen.getByTestId('d06-compare').querySelector('table')).not.toBeNull();
+    expect(screen.getByTestId('d06-energy')).toBeTruthy();
+  });
+});
+
+describe('a case that cannot be drawn', () => {
+  it('leaves the table out and keeps the further values of the case entered', () => {
+    open();
+    nav('Explore');
+    more();
+    expect(screen.getByTestId('d06-table')).toBeTruthy();
+    expect(screen.queryByTestId('d06-further-of')).toBeNull();
+    expect(screen.queryByTestId('d06-no-table')).toBeNull();
+    type('d06-motorW', '500');
+    expect(screen.queryByTestId('d06-table')).toBeNull();
+    expect(screen.getByTestId('d06-no-table').textContent).toContain('no steady cycle to draw');
+    expect(screen.getByTestId('d06-further-of').textContent).toContain('the case you have entered');
+    expect(row('d06-further-values', 'most')).toBe(sig(60 * value('F4', 'fastestSteadyRatePerS')));
+    type('d06-motorW', '1000');
+    expect(screen.getByTestId('d06-table')).toBeTruthy();
+    expect(screen.queryByTestId('d06-no-table')).toBeNull();
+  });
+});
+
+describe('the exact values under the plots of the written pages', () => {
+  it('stand closed under each plot that prints them nowhere else', () => {
+    lab('concepts');
+    const tables = (key: string) => [...document.querySelectorAll(`[data-figure=${key}] details`)];
+    for (const [key, count] of [['press-plots', 1], ['cycle-share', 1], ['two-failures', 2]] as const) {
+      expect(tables(key), key).toHaveLength(count);
+      expect(tables(key).every((d) => !(d as HTMLDetailsElement).open), key).toBe(true);
+    }
+    expect(tables('press-plots')[0]!.textContent).toContain(`Motor torque ${sig(value('F1', 'motorTorqueNm'))} N·m, steady`);
+    expect(tables('press-plots')[0]!.querySelectorAll('tbody tr')).toHaveLength(11);
+    expect(tables('two-failures')[0]!.querySelectorAll('tbody tr')).toHaveLength(value('F4', 'holesBeforeStoppingFromSizedSpeed') + 1);
+  });
+});
+
 describe('the hints', () => {
   it('offers hints only after a wrong check, one at a time, and then the full solution', async () => {
     lab('assessment');
@@ -270,6 +386,6 @@ describe('each section draws itself', () => {
     const figure = document.querySelector('[data-figure=cycle]')!;
     expect(figure.textContent).toContain(energy());
     expect(figure.textContent).not.toContain(share());
-    expect(figure.textContent).toContain('hidden until your guess');
+    expect(figure.textContent!.match(/hidden until your guess in the Experiment/g)).toHaveLength(2);
   });
 });

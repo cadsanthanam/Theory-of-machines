@@ -4,10 +4,11 @@ import file from '../draft/fixtures.json';
 import { D06_PRESET } from '../model';
 import type { D06Params } from '../model';
 import {
-  CONTROLS, EXPLORE_KEYS, HANDLES, INERTIA_STEPS_KGM2, PRESETS, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, cursorMaxS, cursorRows, decimalsFor, energyBars, fig, moreObservation, moreReadouts, observation, paramsOf, pressPose,
+  CONTROLS, EXPLORE_KEYS, INERTIA_STEPS_KGM2, PRESETS, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, cursorMaxS, cursorRows, decimalsFor, energyBars, fig, moreObservation, moreReadouts, observation, paramsOf, pressPose,
   read, reading, readouts, sig, slowdownRows, speedPlot, stallInertia, stallParams, stateSentence, tableRows, textsOf,
-  axesOf, changedInputs, compareRows, drawable, playRate, roundRange, slowdownPlot,
+  axesOf, changedInputs, compareRows, drawable, holesWords, playRate, roundRange, slowdownPlot,
 } from '../view';
+import { energyWords, speedWords, torqueWords } from '../Plots';
 
 type Fixture = { id: string; expected: Record<string, unknown> };
 function value(id: string, path: string): number {
@@ -127,8 +128,7 @@ describe('the Experiment', () => {
 });
 
 describe('the controls', () => {
-  it('hands over one control to each activity and the rest to Explore', () => {
-    expect([HANDLES[1], HANDLES[2], HANDLES[3]]).toEqual(['timeS', 'thicknessMm', 'inertiaKgM2']);
+  it('keeps the rest of the controls for Explore', () => {
     expect(EXPLORE_KEYS).toEqual(['holeMm', 'strengthMPa', 'holesPerMinute', 'motorW']);
     for (const s of THICKNESS_STEPS_MM) expect(s).toBeLessThanOrEqual(CONTROLS.thicknessMm.max);
     for (const i of INERTIA_STEPS_KGM2) expect(i).toBeGreaterThanOrEqual(CONTROLS.inertiaKgM2.min);
@@ -140,7 +140,7 @@ describe('the controls', () => {
   it('refuses a value out of range or not a number', () => {
     const bad = read({ ...textsOf(PRESETS[1]), inertiaKgM2: '50', holeMm: 'wide' }, PRESETS[1]);
     expect(bad.settings).toBeNull();
-    expect(bad.errors).toEqual({ inertiaKgM2: 'Use from 1 to 40.', holeMm: 'Enter a number.' });
+    expect(bad.errors).toEqual({ inertiaKgM2: 'Enter a value from 1 to 40.', holeMm: 'Enter a number.' });
   });
 });
 
@@ -211,5 +211,44 @@ describe('what the screens add', () => {
     expect(slowdownPlot(P)).toBeNull();
     expect([drawable(P), drawable(stallParams()), drawable(WEAK)]).toEqual([true, true, false]);
     expect(playRate(PRESETS[1]) * 8).toBeCloseTo(2, 12);
+  });
+});
+
+describe('a motor with power to spare', () => {
+  // 12 kW is above the 400 N·m pulse at 30 holes a minute: the motor follows the punch.
+  const follows = paramsOf({ ...PRESETS[1], motorW: 12000 }), idles = paramsOf({ ...PRESETS[1], motorW: 1000 });
+  it('says what the motor gives in the text of the torque plot', () => {
+    const pulse = `${sig(value('F1', 'pulseTorqueNm'))} N·m`;
+    expect(torqueWords(anglePlot(P)!)).toContain(`the motor gives ${sig(value('F1', 'motorTorqueNm'))} N·m.`);
+    expect(torqueWords(anglePlot(idles)!)).toContain(`the motor gives ${sig(value('F25', 'motorTorqueNm'))} N·m until the flywheel is full again, then nothing.`);
+    const followed = torqueWords(anglePlot(follows)!);
+    expect(followed).toContain(`flat pulse of ${pulse}`);
+    expect(followed).toContain('gives the same torque as the punch asks');
+    expect(followed).not.toContain('gives 0 N·m');
+  });
+  it('says that the stored energy and the speed stay as they are when the motor follows the punch', () => {
+    expect(shown(follows).share).toBe('0');
+    expect(energyWords(anglePlot(follows)!)).toContain('stays at zero');
+    expect(energyWords(anglePlot(P)!)).toContain(`${sig(value('F1', 'lowestStoredEnergyJ'))} J`);
+    expect(speedWords(speedPlot(follows)!)).toContain('It stays at 270.0 rev/min.');
+    expect(speedWords(speedPlot(P)!)).toContain('and then climbs back');
+  });
+  it('prints no rounding residue where the stored energy is back to nothing', () => {
+    for (const p of [P, idles, paramsOf({ ...PRESETS[1], thicknessMm: 4, holeMm: 10, holesPerMinute: 10, inertiaKgM2: 1 })]) {
+      const rows = tableRows(p);
+      expect(rows.at(-1)![3]).toBe('0');
+      expect(rows.flat().join()).not.toMatch(/0\.000000/);
+      expect(cursorRows(p, cursorMaxS(p)).find((r) => r.id === 'energy')!.value).toBe('0');
+      expect(anglePlot(p)!.energy.filter((e) => e.value !== 0 && Math.abs(e.value) < 1e-6)).toEqual([]);
+    }
+  });
+  it('gives the motor’s torque under More', () => {
+    expect(Object.fromEntries(moreReadouts(P).map((r) => [r.id, r.value])).motorTorque).toBe(sig(value('F1', 'motorTorqueNm')));
+  });
+});
+
+describe('a motor too small, in words', () => {
+  it('counts no hole, one hole and more in good English', () => {
+    expect([holesWords(0), holesWords(1), holesWords(17)]).toEqual(['stops in the first hole', 'punches 1 hole and stops in the next one', 'punches 17 holes and stops in the next one']);
   });
 });

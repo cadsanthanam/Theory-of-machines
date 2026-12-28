@@ -6,7 +6,7 @@ import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { CASES, HINTS, TITLES, items, practice, worked } from '../content';
+import { CASES, HINTS, items, practice, worked } from '../content';
 import type { CaseId } from '../content';
 import { ACTIVITIES, FIGURES, REFERENCE_ASSUMPTIONS, lesson } from '../lesson';
 import { metadata } from '../topic';
@@ -174,7 +174,7 @@ const strings = (x: unknown, skip = /^(id|kind|lo|to|figure|topicId|objective)$/
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !skip.test(k)).flatMap(([, v]) => strings(v, skip)) : [];
 /** A problem's words: prompt, given, labels, options, steps, explanation, feedback and hints. Accepted values are checked above. */
 const words = (p: GearProblem) => [p.prompt, ...(p.given ?? []), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.methods), p.explanation, ...strings(p.hint),
-  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a])), TITLES[p.id]!];
+  ...strings(HINTS[p.id]), ...Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]))];
 
 /** The fixtures each problem's words may quote, and the numbers its statement gives that no fixture holds. */
 const PROBLEM: Readonly<Record<string, { readonly ids: readonly string[]; readonly given?: readonly number[] }>> = {
@@ -222,6 +222,21 @@ describe('every printed number is a number of the reference', () => {
     expect(REFERENCE_ASSUMPTIONS.flywheelShareMoreAtMidStroke).toBeCloseTo(value('F8', 'centredOnMidStroke.flywheelEnergyJ') / value('F8', 'uniformSpeed.flywheelEnergyJ') - 1, 3);
     expect(REFERENCE_ASSUMPTIONS.fallingForceStallDeg).toBeCloseTo(own('fallingForceStallDeg'), 0);
   });
+  it('prints the energy of a punch as the product of its printed force and travel, in kilojoules and then joules', () => {
+    for (const id of ['P001', 'P002', 'P101']) {
+      const line = byId(id).methods![0]!.steps.find((s) => s.includes('½ ×'))!;
+      const m = line.match(/½ × ([\d.]+) kN × ([\d.]+) m = ([\d.]+) kJ = ([\d.]+) J\.$/)!;
+      expect(m, line).not.toBeNull();
+      const [kN, metres, kJ, J] = m.slice(1).map(Number) as [number, number, number, number];
+      expect(Math.abs(0.5 * kN * metres - kJ), line).toBeLessThanOrEqual(0.5 * 10 ** -(m[3]!.split('.')[1]!.length));
+      expect(kJ * 1000).toBeCloseTo(J, 6);
+    }
+  });
+  it('writes a subscript as a subscript wherever there is one', () => {
+    const texts = [...strings(lesson), ...strings(FIGURES), ...strings(ACTIVITIES), ...all.flatMap(words)];
+    for (const text of texts) expect(text).not.toMatch(/F_max|t_op|C_s|T_m|T_p|ω_max|ω_min/);
+    expect(texts.join(' ')).toContain('Fₘₐₓ = τ π d t');
+  });
   it('the check would see a wrong figure', () => {
     expect(strangers('F = 226.2 kN and E = 1358 J', problemPool('P001'))).toEqual(['1358']);
     expect(strangers('I = 15.96 kg·m², speed 283.6 rev/min', problemPool('P005'))).toEqual(['283.6']);
@@ -236,7 +251,6 @@ describe('questions and feedback', () => {
     expect(items.map((p) => p.id.slice(4))).toEqual(['P101', 'P102', 'P103', 'P104', 'P105', 'P106', 'P107', 'P108']);
     expect(items.map((p) => p.lo)).toEqual(['LO1', 'LO2', 'LO2', 'LO3', 'LO1', 'LO4', 'LO4', 'LO3']);
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
-    expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of all) if (p.figure) expect(FIGURES).toHaveProperty(p.figure);
     for (const p of worked) expect(p.methods![0]!.steps.length).toBeGreaterThan(2);
     for (const p of [...practice, ...items]) expect(p.methods![0]!.steps.length).toBeGreaterThan(1);
@@ -268,6 +282,12 @@ describe('questions and feedback', () => {
     }
     expect(lesson.concepts).toHaveLength(6);
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
+  });
+  it('leaves the answer to the opening guess off the Overview and gives it in the Concepts', () => {
+    const overview = [lesson.overview.question, ...lesson.overview.paragraphs].join(' ');
+    expect(overview).not.toMatch(/does the punching|gives it out|stores (its|the motor)|steady power/);
+    expect(overview).toContain('How can a small motor drive a press that needs such a large force?');
+    expect(lesson.concepts.find((c) => c.id === 'flywheel')!.body.join(' ')).toContain('The flywheel does the punching.');
   });
   it('asks for recall of every objective and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
