@@ -7,6 +7,7 @@ const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics
 const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/V02/experiment'); await expect(page.getByTestId('v02-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('v02-says');
+const guess = (page: Page, option: string) => page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: option }).click();
 const rig = async (page: Page) => Number(await page.getByTestId('v02-rig').getAttribute('data-x'));
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const play = (page: Page) => page.getByTestId('v02-play').click();
@@ -37,6 +38,7 @@ test('V02 activity 1: the tops die away by a fixed fraction', async ({ page }) =
   if (mode !== 'preview') return;
   await open(page);
   await realSpeed(page);
+  await guess(page, 'No pattern');
   await play(page);
   await expect(says(page)).toHaveText('Each top is 0.532 of the one before: just over half.');
   await expect(page.getByTestId('v02-end')).toBeVisible({ timeout: 8000 });
@@ -50,6 +52,7 @@ test('V02 activity 2: three dampers, and the critical one is soonest', async ({ 
   await open(page);
   await activity(page, 2);
   await realSpeed(page);
+  await guess(page, 'Light');
   await play(page);
   await expect(says(page)).toContainText('only after 1.45 s', { timeout: 8000 });
   await damper(page, 'Critical, 100 N·s/m');

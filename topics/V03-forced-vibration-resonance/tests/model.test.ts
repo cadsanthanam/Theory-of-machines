@@ -406,3 +406,28 @@ describe('input rules that no fixture covers', () => {
     expect(slow.firstReach95S!.status).not.toBe('valid');
   });
 });
+
+describe('the damper from one swing at the natural frequency, and the bound of the growing swing', () => {
+  it.each([['F22 rig: 8 kg, 7200 N/m, 18 N, 30 mm', 8, 7200, 18, 0.03], ['8 N·m case: 5 kg, 2000 N/m, 10 N, 40 mm', 5, 2000, 10, 0.04]] as const)('%s', (_, massKg, stiffnessNPerM, forceAmplitudeN, amplitudeM) => {
+    const got = ok(model.dampingFromResonance({ massKg, stiffnessNPerM, forceAmplitudeN, amplitudeM }));
+    // Put back into the model at the natural frequency, the damper gives the swing that was measured.
+    const back = ok(model.evaluate({ massKg, stiffnessNPerM, dampingNsPerM: got.dampingNsPerM, forceAmplitudeN, forcingRadPerS: Math.sqrt(stiffnessNPerM / massKg) }));
+    expect(back.steadyAmplitudeM!).toBeCloseTo(amplitudeM, 12);
+    expect(got.dampingRatio).toBeCloseTo(back.dampingRatio, 12);
+    expect(got.magnificationFactor).toBeCloseTo(back.magnificationFactor!, 10);
+  });
+  it('rejects a swing that is not a measurement, and a wrong input', () => {
+    const good = { massKg: 5, stiffnessNPerM: 2000, forceAmplitudeN: 10, amplitudeM: 0.04 };
+    for (const bad of [{ amplitudeM: 0 }, { amplitudeM: 2 }, { amplitudeM: Number.NaN }, { massKg: 0 }, { stiffnessNPerM: -1 }, { forceAmplitudeN: 0 }])
+      expect(model.dampingFromResonance({ ...good, ...bad }).status).toBe('invalid-input');
+  });
+  it('bounds the motion with no damper at the natural frequency', () => {
+    const free = rig({ dampingNsPerM: 0 });
+    for (const t of [0, 0.1, 0.37, 0.75, 1.2, 1.5]) {
+      const q = ok(model.query({ input: model.makeSnapshot(free) }, t));
+      expect(Math.abs(q.displacement)).toBeLessThanOrEqual(q.swingBoundM! + 1e-12);
+    }
+    const q = ok(model.query({ input: model.makeSnapshot(rig()) }, 1));
+    expect(q.swingBoundM).toBeUndefined();
+  });
+});

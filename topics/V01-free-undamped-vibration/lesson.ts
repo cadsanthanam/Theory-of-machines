@@ -8,9 +8,8 @@ import { PUSHED, RIG, fig, sig, solved as of, whatIfCase } from './view';
 const rig = of(RIG), pushed = of(PUSHED), w = rig.naturalFrequencyRadPerS, X = rig.amplitude, k = RIG.stiffnessNPerM, m = RIG.massKg;
 const runAway = runAwayDoublingTime({ massKg: m, stiffnessNPerM: -k }).data!.doublingTimeS!;
 const sink = run({ variant: 'translational', ...RIG }).staticDeflectionIfHungM!;
-const equal = X / Math.SQRT2, centre = speedAtPosition(w, X, 0);
-const quarterShare = when({ variant: 'translational', ...RIG }, rig.naturalPeriodS / 8);
-const force = (xM: number) => fig(k * xM, 0);
+const centre = speedAtPosition(w, X, 0);
+const force = (xM: number) => fig(Math.abs(when({ variant: 'translational', ...RIG, x0M: xM }, 0).restoringForce), 0);
 
 export const lesson: LessonData = {
   topicId: 'V01',
@@ -35,7 +34,7 @@ export const lesson: LessonData = {
     ['θ', 'twist angle of the disc, counter-clockwise positive', 'rad (shown in degrees)'], ['G, d, L', 'shear modulus, diameter and length of a solid round shaft', 'Pa, m, m'],
   ],
   concepts: [
-    { id: 'pull', title: 'What pulls the mass back', figure: 'pull-back', gist: 'When you pull the block to one side, the spring pulls it back toward its rest position. Pull twice as far and the spring pulls twice as hard.',
+    { id: 'pull', title: 'What pulls the mass back', figure: 'pull-back', gist: 'When you pull the block to one side, the spring pulls it back toward its rest position. The further you pull, the harder it pulls.',
       check: { task: 'If you pull the block 30 mm instead of 20 mm, how hard does the spring pull?', options: [`${force(0.02)} N, the same as before.`, `${force(0.03)} N.`, '45 N.'], answer: 1,
         replies: ['Not quite. The spring pulls harder the further it is stretched.', `Right. ${k} N/m × 0.030 m = ${force(0.03)} N, toward the wall.`, 'Not quite. The force grows in step with the stretch, not faster: 1.5 times the pull gives 1.5 times the force.'] },
       body: [`The rest position is where the spring is neither stretched nor squashed, so it pushes nothing. Pull the block 20 mm to the right and the spring is stretched by 20 mm. A spring of ${k} N/m then pulls with ${k} × 0.020 = ${force(0.02)} N, toward the wall. Push the block 20 mm to the left and the spring is squashed; it pushes with ${force(0.02)} N, to the right. Either way the force points back toward the rest position.`,
@@ -46,7 +45,7 @@ export const lesson: LessonData = {
         replies: ['Not quite. 3 is the number of swings in one second, the frequency.', 'Right. Tn = 1/fn = 1/3 s.', 'Not quite. That divides by 2π as well. The period is simply 1/fn.'] },
       body: ['Let the block go and it moves to the other side, stops for an instant, and comes back to where it started. That whole trip is one swing. Its time is the period Tn, in seconds. If one swing takes 0.25 s, the block makes 4 swings every second: its frequency is 4 Hz. So fn = 1/Tn.',
         `The formulas of vibration use a third way of saying the same thing: the angular frequency ωn, in radians per second. One swing is one full turn of 2π radians, so ωn = 2π fn. For the rig of this topic ωn is ${sig(w)} rad/s, which is ${sig(rig.naturalFrequencyHz)} Hz.`,
-        `Watch out. √(k/m) gives ωn, in rad/s, not the frequency in hertz: fn = ωn/2π. A formula that needs ωn, such as the x = x0 cos ωn t of Concept 4, must not be given a value in Hz. Putting ${sig(rig.naturalFrequencyHz)} where ${sig(w)} belongs gives an answer more than six times too small.`],
+        `Watch out. √(k/m) gives ωn, in rad/s, not the frequency in hertz: fn = ωn/2π. A formula that needs ωn, such as the x = x0 cos ωn t of Concept 4, must not be given a value in Hz. Putting ${sig(rig.naturalFrequencyHz)} where ${sig(w)} belongs in that formula describes a block that swings more than six times too slowly.`],
       equations: ['fn = 1/Tn', 'ωn = 2π fn', 'Tn = 2π/ωn'] },
     { id: 'rate', title: 'Natural frequency, and why the pull is not in it', figure: 'pulls', gist: 'A stiffer spring makes the block swing faster. A heavier block swings slower. The size of the pull does not change the time of a swing.',
       check: { task: 'You hang four times the mass on the same spring. How long does one swing take now?', options: ['Four times as long.', 'Twice as long.', 'The same time.'], answer: 1,
@@ -74,7 +73,7 @@ export const lesson: LessonData = {
         'This gives the speed anywhere without any time: |v| = ωn √(X² − x²). At the centre, x = 0, the speed is the greatest, ωn X. At the ends, x = ±X, it is zero.',
         'The shares are equal where ½ k x² is half the total, at x = X/√2, about 0.707 of the way out. Half way out is not where the energy is half and half: there the spring holds only a quarter of it.'],
       equations: ['E = ½ m v² + ½ k x² = ½ k X²', '|v| = ωn √(X² − x²)', 'greatest speed ωn X'],
-      example: `On the rig released from ${fig(1000 * X, 0)} mm: E = ½ × ${k} × ${fig(X, 3)}² = ${sig(rig.totalEnergyJ)} J. At the centre the block moves at ${fig(w, 0)} × ${fig(X, 3)} = ${sig(centre)} m/s. At ${sig(1000 * equal)} mm from the centre each share is ${sig(quarterShare.springEnergyJ)} J.` },
+      example: `On the rig released from ${fig(1000 * X, 0)} mm: E = ½ × ${k} × ${fig(X, 3)}² = ${sig(rig.totalEnergyJ)} J. At the centre the block moves at ${fig(w, 0)} × ${fig(X, 3)} = ${sig(centre)} m/s. At ${sig(1000 * rig.equalShareDisplacement)} mm from the centre each share is ${sig(rig.equalShareEnergyJ)} J.` },
     { id: 'hanging', title: 'The hanging mass and the static deflection', figure: 'hanging', gist: 'Hang the block on the spring and it settles lower. It swings about that new rest position at exactly the same rate.',
       check: { task: 'Will the hanging block swing faster, slower or at the same rate as the same block on the table?', options: ['Faster, because gravity helps pull it down.', 'Slower, because it has to lift its weight.', 'At the same rate.'], answer: 2,
         replies: ['Not quite. Gravity is the same at every point of the swing, so it only shifts the centre.', 'Not quite. At rest the spring already holds the weight; the swing about that point is unchanged.', 'Right. ωn = √(k/m) either way; gravity moves the rest position down by m g/k.'] },

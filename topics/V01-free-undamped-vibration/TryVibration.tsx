@@ -15,7 +15,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { BARS_H, BARS_W, DragArea, EnergyBars, RIG_H, RIG_W, Rig } from './Rig';
 import {
   AXIS_END, AXIS_S, DRAG_MM, ENERGY_SCALE_J, PULLS_MM, PULL_STOP, PUSHED, RATES, RIG, WHAT_IFS, ZERO_PULL,
-  at, caseName, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateText, releaseSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
+  at, caseName, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateOfRigSentence, rateText, ratiosSentence, releaseSentence, sharesSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
   tableColumns, tableRows, traceUpTo, whatIfCase, whatIfSentence,
 } from './view';
 import type { Case, Rate, WhatIf } from './view';
@@ -35,7 +35,6 @@ const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]>
   3: ['My guess: where will the block be fastest?', ['At the ends', 'At the centre', 'Half way']],
 };
 const STEP_S = 0.01;
-const built = solved(RIG);
 const whatIfOf = (c: Case): WhatIf => (c.massKg !== RIG.massKg ? 'mass' : c.stiffnessNPerM !== RIG.stiffnessNPerM ? 'stiffness' : 'built');
 
 /** The two bars as their own drawing: it is measured when it appears, so its labels keep their size. */
@@ -55,6 +54,8 @@ export function TryVibration() {
   const [step, setStep] = useState<Step>(1), [now, setNow] = useState<Case>(RIG), [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
   const [released, setReleased] = useState<readonly Case[]>([]), [heard, setHeard] = useState(false), [past, setPast] = useState<readonly Case[]>([]);
   const [shown, setShown] = useState(false), [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
+  // Whether the block was brought to the end of its travel by the drag or the slider, not by one of the offered pulls.
+  const [limitHit, setLimitHit] = useState(false);
   const clock = useRef({ from: 0, screen: 0 });
   const rigStage = useStageScale(RIG_W);
 
@@ -79,9 +80,10 @@ export function TryVibration() {
   });
 
   const stop = () => { setPlaying(false); setTyped(null); };
-  const hold = (next: Case) => { stop(); setNow(next); setTime(0); setHeard(false); };
+  const hold = (next: Case) => { stop(); setNow(next); setTime(0); setHeard(false); setLimitHit(false); };
   const choose = (next: Case) => { if (sameCase(next, now)) { if (time > 0) hold(next); return; } setPast([...past, now]); hold(next); };
   const pull = (mm: number) => choose({ ...RIG, x0M: mm / 1000 });
+  const pullByHand = (mm: number) => { pull(mm); setLimitHit(Math.abs(mm) === DRAG_MM); };
   const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); hold(last); };
   const reset = () => { hold(RIG); setPast([]); setShown(false); setGuess(null); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(); setReleased([]); };
@@ -104,12 +106,15 @@ export function TryVibration() {
   const nameOf = (c: Case) => (step === 2 && sameCase(c, RIG) ? 'As built' : caseName(c));
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, limit = step === 1 ? 37.5 : 25;
   const pulls = released.filter((c) => c.v0MPerS === 0 && c.massKg === RIG.massKg && c.stiffnessNPerM === RIG.stiffnessNPerM).map((c) => Math.round(1000 * c.x0M));
-  const says = step === 3 ? (shown && time > 0 ? energySentence() : '')
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || (step === 1 ? pulls.length >= 2 : step === 2 ? released.some((c) => !sameCase(c, RIG)) : released.length > 0);
+  const seen = step === 3 ? (shown && time > 0 ? energySentence() : '')
     : step === 2 ? (heard ? whatIfSentence(whatIfOf(now)) : '')
       : now.v0MPerS !== 0 ? (heard ? pushSentence() : '')
-        : x0Mm === 0 ? ZERO_PULL
-          : Math.abs(x0Mm) === DRAG_MM && !heard ? PULL_STOP
-            : heard ? releaseSentence(pulls) : '';
+        : heard && x0Mm !== 0 ? releaseSentence(pulls) : '';
+  const says = step === 1 && now.v0MPerS === 0 && x0Mm === 0 ? ZERO_PULL
+    : step === 1 && limitHit && !heard ? PULL_STOP
+      : seen;
 
   const trace = <LinePlot testId="v01-trace" height={230}
     x={{ name: 'Time', unit: 's', min: 0, max: AXIS_S, step: 0.25 }} y={{ name: 'Displacement', unit: 'mm', min: -limit, max: limit, step: 10 }}
@@ -119,16 +124,19 @@ export function TryVibration() {
   return <section className="try-velocity" data-testid="v01-experiment" aria-label="A block on a spring" data-step={step} data-time={time.toFixed(4)} onKeyDown={space}>
     <nav className="v01-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v01-instruction">{INSTRUCTION[step]}</p>
+    <div className="gear-controls">
+      <Choice name="v01-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
+    </div>
 
     <div className="v01-stage">
       <div>
-        <svg ref={rigStage.svg} className="vel-stage" viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(q)} data-testid="v01-rig" data-x={xMm.toFixed(3)}>
+        <svg ref={rigStage.svg} className={step === 1 && time === 0 ? 'vel-stage v01-drag-stage' : 'vel-stage'} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(q)} data-testid="v01-rig" data-x={xMm.toFixed(3)}>
           <Rig xMm={xMm} mass={massText(now.massKg)} spring={stiffnessText(now.stiffnessNPerM)} u={rigStage.u} />
-          {step === 1 && time === 0 ? <DragArea xMm={xMm} limitMm={DRAG_MM} onPull={pull} /> : null}
+          {step === 1 && time === 0 ? <DragArea xMm={xMm} limitMm={DRAG_MM} onPull={pullByHand} /> : null}
         </svg>
         {step === 1 ? <div className="vel-handle">
           <label htmlFor="v01-pull">Pull of the block: <span data-testid="v01-pull-text">{pullText(x0Mm)}</span></label>
-          <input id="v01-pull" type="range" min={-DRAG_MM} max={DRAG_MM} step={1} value={x0Mm} aria-valuetext={pullText(x0Mm)} onChange={(e) => pull(Number(e.target.value))} />
+          <input id="v01-pull" type="range" min={-DRAG_MM} max={DRAG_MM} step={1} value={x0Mm} aria-valuetext={pullText(x0Mm)} onChange={(e) => pullByHand(Number(e.target.value))} />
         </div> : null}
       </div>
       <div>
@@ -151,20 +159,21 @@ export function TryVibration() {
     <div className="gear-controls">
       {step === 1 ? <Choice name="v01-pulls" legend="Pull to the right" options={PULLS_MM.map((mm) => [mm, `${mm} mm`] as const)} value={now.v0MPerS === 0 && (PULLS_MM as readonly number[]).includes(x0Mm) ? x0Mm : null} onPick={pull} /> : null}
       {step === 2 ? <Choice name="v01-what-if" legend="What if" options={WHAT_IFS} value={whatIfOf(now)} onPick={(w) => choose(whatIfCase(w))} /> : null}
-      <Choice name="v01-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {step === 1 ? <>
-        <p data-testid="v01-rate-of-rig">ωn = √(k/m) = {sig(built.naturalFrequencyRadPerS)} rad/s = {sig(built.naturalFrequencyHz)} Hz.</p>
-        <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>
+        <p data-testid="v01-rate-of-rig">{rateOfRigSentence()}</p>
+        {!open ? null : <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>}
         <div className="v01-card"><p><strong>Pull and push.</strong> Start {fig(1000 * PUSHED.x0M, 0)} mm right of rest and moving right at {PUSHED.v0MPerS} m/s.</p>
           <Button onClick={() => choose(PUSHED)} data-testid="v01-push">Hold the block there</Button></div>
       </> : null}
-      {step === 2 ? <p data-testid="v01-ratios">Twice the mass gives {sig(solved({ ...RIG, massKg: 2 * RIG.massKg }).naturalPeriodS)} s and half the mass {sig(solved({ ...RIG, massKg: RIG.massKg / 2 }).naturalPeriodS)} s. The time of one swing grows with √(m/k).</p> : null}
+      {step === 2 && open ? <p data-testid="v01-ratios">{ratiosSentence()}</p> : null}
       {step === 3 ? <>
-        <p data-testid="v01-shares">The block is fastest at the centre, {sig(built.greatestSpeed)} m/s, which is ωn X. The spring and the block hold equal shares one eighth of a period after release, {sig((1000 * built.amplitude) / Math.SQRT2)} mm from the centre, {sig(built.totalEnergyJ / 2)} J each.</p>
-        <details className="v01-why"><summary>Why?</summary><p>The spring holds ½ k x² and the moving block holds ½ m v². With nothing to take energy away, the two always add up to the same total.</p></details>
+        {!open ? null : <>
+          <p data-testid="v01-shares">{sharesSentence()}</p>
+          <details className="v01-why"><summary>Why?</summary><p>The spring holds ½ k x² and the moving block holds ½ m v². With nothing to take energy away, the two always add up to the same total.</p></details>
+        </>}
         {trace}
       </> : null}
 

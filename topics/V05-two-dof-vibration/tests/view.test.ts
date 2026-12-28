@@ -23,7 +23,7 @@ describe('Activity 1', () => {
 
 describe('Activity 2', () => {
   it('says where the swing has passed, and how long it takes with a weak spring', () => {
-    expect(view.handOverSentence(10, false)).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full pull, 10 mm if you pulled 10 mm.');
+    expect(view.handOverSentence(10, false)).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full 10 mm.');
     expect(view.handOverSentence(10, true)).toBe('With a weak middle spring the hand-over takes ten times as long, 3.14 s.');
     expect(view.WEAK_AXIS_S).toBeCloseTo(6.28318530717959, 9);
     expect(view.intervals(view.pulled(10, true), view.WEAK_AXIS_S)).toBe(4200);
@@ -32,7 +32,7 @@ describe('Activity 2', () => {
   });
   it('gives the shares, the product form and the values of the table', () => {
     expect(view.sharesSentence(10)).toBe('The motion is a mix of the two ways, with shares 5.00 mm and 5.00 mm.');
-    expect(view.productForm(10)).toBe('x₁ = 10 cos 5.00t cos 25.0t mm');
+    expect(view.productForm(10)).toBe('x₁ = 10 cos 5t cos 25t mm');
     expect(view.valueRows(10).map((r) => [r.t, view.fixed(r.x1Mm, 2), view.fixed(r.x2Mm, 2)])).toEqual([[0.05, '3.06', '2.35'], [0.1, '−7.03', '2.87'], [0.2, '1.53', '−8.07'], [0.5, '−7.99', '−0.40']]);
   });
 });
@@ -57,3 +57,19 @@ describe('Activity 3', () => {
     ]);
   });
 });
+
+describe('the values under the drawings', () => {
+  it('lists the two parts and both masses at every fiftieth sample, and the parts add up to the motion', () => {
+    const pull = view.trace(view.pulled(10)), parts = view.partRows(pull), both = view.bothRows(pull);
+    expect(parts).toHaveLength(Math.ceil(pull.length / view.TABLE_EVERY));
+    expect([parts[0], both[0]]).toEqual([['0.000', '10.00', '5.00', '5.00'], ['0.000', '10.00', '0.00']]);
+    pull.filter((_, i) => i % view.TABLE_EVERY === 0).forEach((q) => expect(q.modeParts![0][0] + q.modeParts![1][0]).toBeCloseTo(q.x1, 12));
+  });
+  it('gives the tuned machine’s swing every 2 rad/s, with no value at a new resonance and none at the running speed', () => {
+    const rows = view.responseRows(), at = (w: string) => rows.find((row) => row[0] === w)![1];
+    expect([rows.length, rows[0]![0], rows.at(-1)![0]]).toEqual([12, '10', '32']);
+    expect([at('16'), at('20')]).toEqual(['no steady value', '0']);
+  });
+  it('words the product form of the weak pair from the model too', () => expect(view.productForm(8, true)).toBe('x₁ = 8 cos 0.5t cos 20.5t mm'));
+});
+

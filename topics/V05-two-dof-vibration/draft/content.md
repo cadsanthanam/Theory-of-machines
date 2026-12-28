@@ -9,6 +9,8 @@
 
 **Question.** A machine must run at a speed where it shakes badly. Can a small mass on a spring, fixed to the machine, make it stand still?
 
+A machine on its mounts shakes hardest at its own natural frequency. If it has to run there, one way out is to fix a small mass on a spring to it. To see why that works, we first need to know how two masses joined by springs move.
+
 **Your guess (not marked).** Two equal masses, each on its own spring, are joined by a third spring. How many different rates can they swing at? Write down your guess.
 
 **Before you start.**
@@ -17,10 +19,10 @@
 - You need to solve a quadratic equation, and two equations with two unknowns.
 
 **What you will be able to do.**
-1. Write the two equations of motion and find the two natural frequencies.
-2. Find the shape that goes with each frequency, say which is in step and which opposite, and find the point that stays still.
-3. Write a free motion as a mix of the two ways of swinging.
-4. Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the two new resonances it brings.
+1. Write the two equations of motion and find the natural frequencies.
+2. Find the shape that goes with each frequency, say whether the masses move in step or opposite, and find the point that stays still.
+3. Write a free motion as a mix of its ways of swinging.
+4. Explain how a tuned absorber holds a machine still at one speed, find its spring and mass, and name the new resonances it brings.
 
 **Time.** About 50 minutes.
 
@@ -300,7 +302,7 @@ Nothing is soaked up. At the tuned speed the machine does not move, so the force
 |---|---|---|---|---|
 | A1 | Share of the lower mode at mass 1 | mm | 2.00 | 1 % + 0.05 mm |
 | A2 | Share of the higher mode at mass 1 | mm | 4.00 | 1 % + 0.05 mm |
-| x1 | Mass 1 at 0.05 s | mm | -0.584 | 1 % + 0.05 mm |
+| x1 | Mass 1 at 0.05 s | mm | -0.584 | 1 % + 0.005 mm |
 | x2 | Mass 2 at 0.05 s | mm | 3.83 | 1 % + 0.05 mm |
 
 **Result.** Mass 2 was held at rest, yet a moment later it is the one moving most. Because the two shares are unequal, the swing never passes across completely.
@@ -570,7 +572,7 @@ D. m1x1″ + (kA + kc)x1 − kc x2 = 0 and m2x2″ + (kc + kB)x2 = 0
 | Key (not shown) | Quantity | Unit | Answer | Accepted |
 |---|---|---|---|---|
 | a | At 63.2 rad/s | choice | stands still | exact |
-| b | At 66 rad/s | mm | 0.478 | 1 % + 0.05 mm |
+| b | At 66 rad/s | mm | 0.478 | 1 % + 0.005 mm |
 | c | At the lower new frequency | choice | no steady swing | exact |
 
 **Hints.** (1) Tuned: X1 = 0 only when k2/m2 = ω². (2) The absorber adds two resonances, one on each side.

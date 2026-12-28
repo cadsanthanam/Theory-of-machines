@@ -41,7 +41,7 @@ export const periodOf = (p: IsolationParameters): number => (2 * Math.PI) / p.sp
 /** The mounts and mass of a case, at rest: the natural frequency does not depend on the speed. */
 export const naturalRpm = toRpm(solved(RIG).naturalFrequencyRadPerS);
 export const crossoverRpm = CROSSOVER_RATIO * naturalRpm;
-export const weightN = solved(RIG).staticDeflectionM * RIG.stiffnessNPerM;
+export const weightN = solved(RIG).weightN;
 
 export const SPEED_MAX_RPM = 760, SPEED_STEP_RPM = 10, SWEPT_PAST_RPM = 600;
 export const LIGHT_C = 400, HEAVY_C = 2000;
@@ -86,6 +86,14 @@ export function largestVisited(visited: ReadonlySet<number>): { rpm: number; for
 }
 
 export const NOT_RUNNING = 'The machine is not running yet: raise the speed.';
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
+/** How far the weight squeezes the mounts against the isolation at 600 rev/min, for stiffnesses from stiff to very soft with the rig's damper: the three mounts lie on this line. */
+export function sinkCurve(): PlotPoint[] {
+  return Array.from({ length: 121 }, (_, i) => solved(machine({ stiffnessNPerM: 160_000 * (10_000 / 160_000) ** (i / 120) })))
+    .filter((s) => s.isolationPercent !== undefined && s.staticDeflectionM <= 0.05).map((s) => [s.isolationPercent!, 1000 * s.staticDeflectionM]);
+}
+export const mountPoints = (): PlotPoint[] => MOUNTS.map((m): PlotPoint => { const s = solved(machine({ stiffnessNPerM: m.k })); return [s.isolationPercent!, 1000 * s.staticDeflectionM]; });
 const percent = (s: IsolationOutput) => fig(s.isolationPercent!, 0);
 /** The sentence of SSOT 2.5 for a shaken machine: what the floor feels, or that the mounts make it worse. */
 export function floorSentence(p: ForceParameters): string {
@@ -126,8 +134,8 @@ export function machineText(p: ForceParameters, timeS: number): string {
 export const restText = 'The machine at rest on its mounts. No force is acting.';
 
 export function peakSentence(): string {
-  const s = solved(RIG), top = s.largestTransmissibilityRatio! * s.naturalFrequencyRadPerS;
-  return `The true largest floor force is ${newtons(s.largestTransmissibility! * RIG.forceAmplitudeN)} at ${fig(toRpm(top), 0)} rev/min; resonance is at ${fig(naturalRpm, 0)} rev/min.`;
+  const s = solved(RIG);
+  return `The true largest floor force is ${newtons(s.largestFloorForceAmplitudeN!)} at ${fig(toRpm(s.largestTransmissibilitySpeedRadPerS!), 0)} rev/min; resonance is at ${fig(naturalRpm, 0)} rev/min.`;
 }
 export const beginSentence = (): string => `Isolation begins above ${sig(crossoverRpm)} rev/min.`;
 export function partsSentence(): string {

@@ -79,6 +79,7 @@ export function fullCurve(dampingNsPerM: number): { factor: PlotPoint[]; lag: Pl
 export function visitedCurve(visited: ReadonlySet<number>, what: 'factor' | 'lagDeg'): (PlotPoint | null)[] {
   return Array.from({ length: SPEED_MAX + 1 }, (_, w) => (w > 0 && visited.has(w) ? [w, response(withCase({ forcingRadPerS: w }))[what]] : null));
 }
+export const largestFactor = (visited: ReadonlySet<number>): number => Math.max(0, ...[...visited].filter((w) => w > 0).map((w) => response(withCase({ forcingRadPerS: w })).factor));
 export const largestVisited = (visited: ReadonlySet<number>): number => Math.max(0, ...[...visited].filter((w) => w > 0).map((w) => response(withCase({ forcingRadPerS: w })).mm));
 
 /** The steady motion of a case over the axis of the second activity. */
@@ -105,10 +106,19 @@ export const lineOf = (all: readonly { timeS: number; displacement: number; forc
 export const ZERO_SPEED = 'No force is acting yet: raise the speed.';
 export const AXIS_END = 'The trace has reached the end of the time axis. Press Reset this to start again.';
 const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-export function sweepSentence(): string {
-  const top = response(RIG);
-  return `The swing is largest near ${RIG.forcingRadPerS} rad/s: ${sig(top.mm)} mm, ${WORD[Math.round(top.factor)]} times what the same force does when it is applied slowly.`;
+/** Said once the learner has passed 20 rad/s. The top is named only if 20 rad/s has been tried; otherwise only the speeds tried are compared. */
+export function sweepSentence(visited: ReadonlySet<number>): string {
+  if (visited.has(RIG.forcingRadPerS)) {
+    const top = response(RIG);
+    return `The swing is largest near ${RIG.forcingRadPerS} rad/s: ${sig(top.mm)} mm, ${WORD[Math.round(top.factor)]} times what the same force does when it is applied slowly.`;
+  }
+  const tried = [...visited].filter((w) => w > 0);
+  if (tried.length < 2) return '';
+  const best = tried.reduce((a, b) => (response(withCase({ forcingRadPerS: b })).mm > response(withCase({ forcingRadPerS: a })).mm ? b : a));
+  return `Of the speeds you have tried, ${best} rad/s gives the largest swing: ${sig(response(withCase({ forcingRadPerS: best })).mm)} mm.`;
 }
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
 export function lagSentence(w: number): string {
   const lag = response(withCase({ forcingRadPerS: w })).lagDeg;
   if (Math.abs(lag - 90) < 1) return 'At the matching speed the mass is a quarter of a cycle behind the force.';
@@ -153,7 +163,7 @@ export const TABLE_SPEEDS = [5, 10, 15, 18, 19, 20, 21, 22, 25, 30, 40, 60] as c
 /** The sentences of More. */
 export function peakSentence(): string {
   const s = solved(RIG);
-  return `The true peak is at ${sig(s.peakFrequencyRadPerS!)} rad/s, ${sig(1000 * s.peakAmplitudeM!)} mm; the damped frequency of a free swing is ${sig(s.dampedFrequencyRadPerS!)} rad/s.`;
+  return `The true peak is at ${sig(s.peakFrequencyRadPerS!)} rad/s, ${fig(1000 * s.peakAmplitudeM!, 1)} mm; the damped frequency of a free swing is ${sig(s.dampedFrequencyRadPerS!)} rad/s.`;
 }
 export function heavierSentence(): string {
   const s = steady(withCase({ dampingNsPerM: HEAVIER_C }));

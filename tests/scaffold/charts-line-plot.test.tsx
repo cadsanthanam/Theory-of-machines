@@ -87,6 +87,10 @@ describe('LinePlot', () => {
       expect((hi + 0.05) / (lo + 0.05), token).toBeGreaterThanOrEqual(3);
     }
   });
+  it('keeps each number of a table whole, whatever the page around it breaks', () => {
+    // The style sheet is not loaded here, so the rule itself is read; the layout is checked in a browser.
+    expect(readFileSync('src/shared/charts/charts.css', 'utf8')).toMatch(/\.plot-table\{[^}]*overflow-wrap:normal/);
+  });
   it('shows the values it is given in a closed block under the picture, and nothing when given none', () => {
     const without = render(<LinePlot {...base} />);
     expect(without.container.querySelector('details')).toBeNull();

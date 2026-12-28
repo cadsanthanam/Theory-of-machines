@@ -7,6 +7,7 @@ const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics
 const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/V03/experiment'); await expect(page.getByTestId('v03-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('v03-says');
+const guess = (page: Page, option: string) => page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: option }).click();
 const rig = async (page: Page) => Number(await page.getByTestId('v03-rig').getAttribute('data-x'));
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const play = (page: Page) => page.getByTestId('v03-play').click();
@@ -36,6 +37,7 @@ test('V03 entry: the rig at rest and an empty curve', async ({ page }) => {
 test('V03 activity 1: each speed adds a point, the swing is largest near 20 rad/s, and Play moves the block', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
+  await guess(page, 'Below 20 rad/s');
   for (const w of [5, 15, 20]) await speed(page, w);
   await expect(dots(page)).toHaveCount(3);
   await expect(says(page)).toHaveText('');
@@ -61,6 +63,7 @@ test('V03 activity 2: the lag at three speeds', async ({ page }) => {
   await open(page);
   await activity(page, 2);
   await realSpeed(page);
+  await guess(page, 'In step');
   await play(page);
   await expect(says(page)).toHaveText('The mass moves almost in step with the force, 8° behind.', { timeout: 8000 });
   await page.getByRole('group', { name: 'Forcing speed' }).getByText('20 rad/s').click();
@@ -79,6 +82,7 @@ test('V03 activity 3: the swing builds up and settles; with no damper it leaves 
   await activity(page, 3);
   await expect(page.getByTestId('v03-play')).toHaveAttribute('aria-disabled', 'true');
   await realSpeed(page);
+  await guess(page, 'It grows for ever');
   await page.getByTestId('v03-switch').click();
   await play(page);
   await expect(says(page)).toHaveText('The swing grows for about a second and a half and then stays at 100 mm.', { timeout: 8000 });

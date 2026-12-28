@@ -74,6 +74,11 @@ export interface FreeOutput {
   readonly phaseRad: Numeric;
   /** The first time the displacement reaches +amplitude. Underdetermined when nothing moves. */
   readonly firstPeakTimeS: Numeric;
+  /** The first time the displacement reaches −amplitude. Underdetermined when nothing moves. */
+  readonly firstTroughTimeS: Numeric;
+  /** Where the spring and the moving block hold the same energy: this far from rest on either side (m, or rad), each with half of the total. */
+  readonly equalShareDisplacement: number;
+  readonly equalShareEnergyJ: number;
   /** Translational only. */
   readonly staticDeflectionIfHungM?: number;
 }
@@ -85,6 +90,8 @@ export interface FreeQuery {
   readonly velocity: number;
   /** m/s², or rad/s². */
   readonly acceleration: number;
+  /** What the spring puts on the block, back toward rest (N), or the shaft on the disc (N·m): −k x. */
+  readonly restoringForce: number;
   readonly springEnergyJ: number;
   readonly motionEnergyJ: number;
   readonly totalEnergyJ: number;
@@ -211,6 +218,9 @@ export function solve(input: Snapshot<FreeParameters>): Outcome<FreeOutput> {
     totalEnergyJ: 0.5 * stiffness * amplitude * amplitude,
     phaseRad: amplitude ? { valueSI: psi, unitSI: 'rad', status: 'valid' } : undetermined('rad'),
     firstPeakTimeS: amplitude ? { valueSI: (psi < 0 ? psi + 2 * Math.PI : psi) / wn, unitSI: 's', status: 'valid' } : undetermined('s'),
+    firstTroughTimeS: amplitude ? { valueSI: ((psi + Math.PI) % (2 * Math.PI)) / wn, unitSI: 's', status: 'valid' } : undetermined('s'),
+    equalShareDisplacement: amplitude / Math.SQRT2,
+    equalShareEnergyJ: 0.25 * stiffness * amplitude * amplitude,
     ...(p.variant === 'translational' ? { staticDeflectionIfHungM: (p.massKg * GRAVITY_M_S2) / p.stiffnessNPerM } : {}),
   };
   return { status: 'valid', data, diagnostics: [] };
@@ -225,7 +235,7 @@ export function query(run: { readonly input: Snapshot<FreeParameters> }, tSI: nu
   const [inertia, stiffness, x0, v0] = parts(checked.value.parametersSI), wn = naturalFrequency(stiffness, inertia);
   const c = Math.cos(wn * tSI), s = Math.sin(wn * tSI);
   const x = x0 * c + (v0 / wn) * s + 0, v = -x0 * wn * s + v0 * c + 0, spring = 0.5 * stiffness * x * x, motion = 0.5 * inertia * v * v;
-  return { status: 'valid', diagnostics: [], data: { timeS: tSI, displacement: x, velocity: v, acceleration: -wn * wn * x + 0, springEnergyJ: spring, motionEnergyJ: motion, totalEnergyJ: spring + motion } };
+  return { status: 'valid', diagnostics: [], data: { timeS: tSI, displacement: x, velocity: v, acceleration: -wn * wn * x + 0, restoringForce: -stiffness * x + 0, springEnergyJ: spring, motionEnergyJ: motion, totalEnergyJ: spring + motion } };
 }
 
 export const v01Model = Object.freeze({ kind: 'swept', validate, solve, query } as const);

@@ -72,13 +72,13 @@ describe('sentences of the Experiment', () => {
 describe('text for readers who cannot see the drawings', () => {
   it('says where the block is, how it moves and which damper it has', () => {
     expect(stageText(RIG, at(RIG, 0.1))).toBe('Block 5.16 mm left of rest, moving left at 0.301 m/s, at 0.100 s; light damper.');
-    expect(stageText(withDamper(16), at(withDamper(16), 0))).toBe('Block 20.0 mm right of rest, held still, at 0 s; 16.0 N·s/m damper.');
+    expect(stageText(withDamper(16), at(withDamper(16), 0))).toBe('Block 20.0 mm right of rest, held still, at 0 s; 16 N·s/m damper.');
     expect([pullText(0), pullText(12), pullText(-7)]).toEqual(['At the rest position', '12 mm right of rest', '7 mm left of rest']);
   });
   it('describes the plot and names the dampers', () => {
     expect(plotSummary(RIG, 0, null)).toBe('Displacement against time, from 0 to 1.57 s, on a scale of 25 mm each way. No line is drawn yet.');
     expect(plotSummary(withDamper(100), 0.5, RIG)).toBe('Displacement against time, from 0 to 1.57 s, on a scale of 25 mm each way. The line for the critical damper is drawn up to 0.500 s. The dashed line is the light damper.');
-    expect([10, 100, 200, 16].map((c) => damperName(withDamper(c)))).toEqual(['Light damper', 'Critical damper', 'Heavy damper', '16.0 N·s/m damper']);
+    expect([10, 100, 200, 16].map((c) => damperName(withDamper(c)))).toEqual(['Light damper', 'Critical damper', 'Heavy damper', '16 N·s/m damper']);
   });
   it('gives the table of the trace with fixed decimals', () => {
     expect(tableRows([at(RIG, 0)])).toEqual([['0.0000', '20.00', '0.000', '−8.00']]);

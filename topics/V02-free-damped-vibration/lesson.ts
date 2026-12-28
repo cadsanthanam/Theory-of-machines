@@ -2,14 +2,15 @@
 // faculty review. Numbers in the examples come from model.ts and are checked against draft/fixtures.json by tests/content.test.ts.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { decrementFromTops } from './model';
-import { DAMPERS, MEASURE_C, RIG, at, bandTime, falls, sig, solved, tops, withDamper } from './view';
+import { DAMPERS, MEASURE_C, RIG, at, bandTime, falls, measured, sig, solved, tops, withDamper } from './view';
 
 const light = solved(RIG), crit = solved(withDamper(DAMPERS.critical)), measure = solved(withDamper(MEASURE_C)), half = solved(withDamper(50));
 const height = tops(RIG).slice(0, 4).map((t) => sig(1000 * t.displacementM)), [fall1, fall2, fall3] = falls(RIG).map(sig);
 const ratio = sig(light.nextTopFraction!), cc = sig(light.criticalDampingNsPerM);
 const [tLight, tCritical, tHeavy] = [DAMPERS.light, DAMPERS.critical, DAMPERS.heavy].map((c) => sig(bandTime(withDamper(c))));
-const undampedTd = sig((2 * Math.PI) / light.naturalFrequencyRadPerS), lightTd = sig(light.dampedPeriodS!);
-const lower = (zeta: number) => 100 * (1 - Math.sqrt(1 - zeta * zeta));
+const undampedTd = sig(light.undampedPeriodS), lightTd = sig(light.dampedPeriodS!);
+// The damper of 30 N·s/m gives the rig a damping ratio of 0.3; the short form is judged from two of its tops.
+const heavier = tops(withDamper(30)), shortTooHigh = measured(heavier[0]!, heavier[1]!, 1).shortFormErrorPercent;
 const short = decrementFromTops({ firstTopM: 0.02, laterTopM: at(withDamper(MEASURE_C), measure.dampedPeriodS!).displacement, cycles: 1 }).data!;
 
 export const lesson: LessonData = {
@@ -18,7 +19,6 @@ export const lesson: LessonData = {
     question: 'How much damping stops the mass soonest?',
     paragraphs: [
       'The pointer of a spring scale has to settle quickly, or you cannot read it. A door must close without banging back and forth. A car’s shock absorber stops the body bouncing after a bump. In each case something takes the energy out of the motion, and the question is how strongly it should do it.',
-      'You will find the critical damping coefficient and the damping ratio, work out the damping of a real system from two tops of its trace, say how high each top will be, and compare how a light, a critical and a heavy damper bring the mass back to rest.',
     ],
     guess: 'You will try three dampers: a light one, a heavy one and one in between, called the critical damper. Which do you think brings the mass back to rest soonest?',
     guessNote: 'Write your guess down. The experiment will show you.',
@@ -79,7 +79,7 @@ export const lesson: LessonData = {
     { id: 'frequency', title: 'The damped frequency, and how little it differs', figure: 'periods', gist: 'A damped mass swings a little more slowly, but for light damping the difference is very small.',
       body: [
         'With damping the angular frequency of the swing is ωd = ωn √(1 − ζ²), and the damped period is Td = 2π/ωd.',
-        `For the rig with ζ = 0.1, ωd is ${sig(light.dampedFrequencyRadPerS!)} rad/s instead of ${sig(light.naturalFrequencyRadPerS)} rad/s, only ${sig(lower(light.dampingRatio))} % lower. One swing takes ${lightTd} s instead of ${undampedTd} s. The damper mostly changes how fast the swing dies, not how fast the mass swings. Only when ζ is large does the frequency drop much; at ζ = 0.5 it is ${sig(lower(half.dampingRatio))} % lower.`,
+        `For the rig with ζ = 0.1, ωd is ${sig(light.dampedFrequencyRadPerS!)} rad/s instead of ${sig(light.naturalFrequencyRadPerS)} rad/s, only ${sig(light.frequencyLoweringPercent!)} % lower. One swing takes ${lightTd} s instead of ${undampedTd} s. The damper mostly changes how fast the swing dies, not how fast the mass swings. Only when ζ is large does the frequency drop much; at ζ = 0.5 it is ${sig(half.frequencyLoweringPercent!)} % lower.`,
       ],
       equations: ['ωd = ωn √(1 − ζ²)', 'Td = 2π/ωd (for ζ < 1)'],
       check: { task: 'With a light damper (ζ = 0.1), does one swing take much longer, a little longer, or the same time as with no damper?', options: ['Much longer.', 'A little longer.', 'Exactly the same time.'], answer: 1,
@@ -94,7 +94,7 @@ export const lesson: LessonData = {
         replies: ['Not quite. That is for two tops one cycle apart.', 'Right. δ = (1/2) ln(x1/x3).', 'Not quite. Each cycle shares the log, so you divide by 2.'] } },
     { id: 'no-tops', title: 'Where the decrement cannot be used', figure: 'no-tops', gist: 'The decrement needs two tops. With critical or heavier damping there are none to compare.',
       body: [
-        `If ζ is 1 or more, the mass does not swing, so there is no second top and δ is not defined. The short form also gets worse as the damping grows: at ζ = 0.3 it is ${sig(100 * (1 / Math.sqrt(1 - 0.09) - 1))} % too high. For such damping use the exact formula, or measure the motion another way.`,
+        `If ζ is 1 or more, the mass does not swing, so there is no second top and δ is not defined. The short form also gets worse as the damping grows: at ζ = 0.3 it is ${sig(shortTooHigh)} % too high. For such damping use the exact formula, or measure the motion another way.`,
       ],
       check: { task: 'Could you measure the damping of the heavy damper (200 N·s/m) with two tops?', options: ['Yes, with more care.', 'No, there are no tops to compare.', 'Yes, with the short form.'], answer: 1,
         replies: ['Not quite. The mass never swings past the centre, so there is no second top.', 'Right. The decrement needs an under-damped motion.', 'Not quite. The short form also needs two tops.'] } },

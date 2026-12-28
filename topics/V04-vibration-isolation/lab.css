@@ -9,3 +9,5 @@
 .v04-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .v04-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .v04-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+/* The drawings of the lesson and the problems carry their labels in the colour of the text, in both themes. */
+.v04-figure svg text:not([fill]){fill:var(--text)}.v04-figure svg [data-arrow] text{fill:currentColor}

@@ -37,6 +37,7 @@ test('V04 entry: the machine at rest and an empty curve', async ({ page }) => {
 test('V04 activity 1: each speed adds a point, Play moves the machine, and More shows the whole curve and a moving floor', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
+  await page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: 'At no speed' }).click();
   for (const w of [100, 190, 400]) await speed(page, w);
   await expect(dots(page)).toHaveCount(3);
   await expect(page.getByTestId('v04-curve')).toContainText('largest so far: about 1020 N');
@@ -63,6 +64,7 @@ test('V04 activity 2: the two dampers at two speeds', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
+  await page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: 'At neither' }).click();
   await expect(says(page)).toHaveText('');
   await play(page);
   await expect(says(page)).toHaveText('About 1020 N, 5.10 times the shaking force.');
@@ -85,6 +87,7 @@ test('V04 activity 3: the three mounts', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 3);
+  await page.getByRole('group', { name: /^My guess/ }).locator('.gear-option', { hasText: 'Stiff' }).click();
   for (const [option, text] of [['Stiff (160 kN/m)', 'These mounts pass 137 N'], ['Medium (40 kN/m)', 'not yet under 20 N'], ['Soft (25 kN/m)', 'squeezes them 39.2 mm']] as const) {
     await pick(page, 'Mounts', option);
     await play(page);
