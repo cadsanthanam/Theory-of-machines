@@ -15,7 +15,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { BARS_H, BARS_W, DragArea, EnergyBars, RIG_H, RIG_W, Rig } from './Rig';
 import {
   AXIS_END, AXIS_S, DRAG_MM, ENERGY_SCALE_J, PULLS_MM, PULL_STOP, PUSHED, RATES, RIG, WHAT_IFS, ZERO_PULL,
-  at, caseName, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateOfRigSentence, rateText, ratiosSentence, releaseSentence, sharesSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
+  at, caseName, MORE_WAITS, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateOfRigSentence, rateText, ratiosSentence, releaseSentence, sharesSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
   tableColumns, tableRows, traceUpTo, whatIfCase, whatIfSentence,
 } from './view';
 import type { Case, Rate, WhatIf } from './view';
@@ -169,6 +169,7 @@ export function TryVibration() {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
+      {!open ? <p data-testid="v01-more-waits">{MORE_WAITS}</p> : null}
       {step === 1 ? <>
         <p data-testid="v01-rate-of-rig">{rateOfRigSentence()}</p>
         {!open ? null : <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>}

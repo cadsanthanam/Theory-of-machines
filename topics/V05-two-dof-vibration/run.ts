@@ -8,7 +8,8 @@ import { metadata } from './topic';
 
 const field = (label: string, unitSI: string) => ({ label, unitSI });
 const identity = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, upstream: metadata.modelDependencies, conventionId: CONVENTION_ID };
-const solver = { method: { label: 'method', unitSI: '', value: 'closed form' } };
+// No setting of the topic's own: the adapter adds the versions of the upstream models.
+const solver = {};
 const masses = { mass1Kg: field('mass 1', 'kg'), mass2Kg: field('mass 2', 'kg'), springLeftNPerM: field('left spring stiffness', 'N/m'), springMiddleNPerM: field('middle spring stiffness', 'N/m'), springRightNPerM: field('right spring stiffness', 'N/m') };
 
 /** The model's own input rules: what it calls invalid never becomes a run. */

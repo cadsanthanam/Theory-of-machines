@@ -15,7 +15,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { DragArea, RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, AXIS_S, DAMPERS, DAMPER_CHOICES, DRAG_MM, MEASURE_C, positionTable, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
+  AXIS_END, AXIS_S, MORE_WAITS, DAMPERS, DAMPER_CHOICES, DRAG_MM, MEASURE_C, positionTable, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
   at, bandColumns, bandRows, compareSentence, damperOf, damperSentence, falls, fig, justUnderSentence, legendName, lineOf, measureSentence, plotSummary, pullText, rateText, sameCase, samples,
   shortFormSentence, sig, solved, stageText, tableColumns, tableRows, topCurve, topDots, topText, topsListSentence, topsSentence, traceUpTo, watchedAfter, withDamper,
 } from './view';
@@ -174,6 +174,7 @@ export function TryDamping() {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
+      {!open ? <p data-testid="v02-more-waits">{MORE_WAITS}</p> : null}
       {step === 1 ? <>
         <p data-testid="v02-ratio">The critical damper for this rig is cc = 2√(k m) = {sig(solved(RIG).criticalDampingNsPerM)} N·s/m, so this damper has ζ = {sig(solved(RIG).dampingRatio)}. δ = {sig(solved(RIG).logDecrement!)}.</p>
         {open && fall.length === 3 ? <>

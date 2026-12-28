@@ -43,3 +43,17 @@ describe('V05 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, conventionId: 'x' }, { ...input, solverConfig: { method: 'other' } }]) expect(freeRun.model.solve(other as Snapshot<TranslationalParameters>).status).toBe('unsupported');
   });
 });
+
+describe('V05: a recorded run is accepted by its own model (R35)', () => {
+  it('solves the snapshot of a free motion that the adapter records', async () => {
+    const run = await freeRun.run(PRESET), again = solve(run.input as unknown as Parameters<typeof solve>[0]);
+    expect(again.status).toBe('valid');
+    expect(again.data).toEqual(run.result.data);
+  });
+  it('takes the recorded settings of a forced run and of a design', async () => {
+    const forced = await forcedRun.run(MACHINE), design = await designRun.run(DESIGN);
+    for (const run of [forced, design]) expect(run.input.solverConfig).toEqual({ modelV01: '0.1.0', modelV03: '0.1.0' });
+    expect(evaluateForced(forced.input.parametersSI, forced.input.solverConfig).status).toBe('valid');
+    expect(evaluateDesign(design.input.parametersSI, design.input.solverConfig).status).toBe('valid');
+  });
+});

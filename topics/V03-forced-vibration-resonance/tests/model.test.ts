@@ -396,7 +396,7 @@ describe('input rules that no fixture covers', () => {
   });
   it('refuses another snapshot and a time that is not a number', () => {
     const snapshot = model.makeSnapshot(model.PRESET);
-    for (const patch of [{ modelVersion: '0.2.0' }, { phaseConventionId: 'cos' }, { solverConfig: { steps: 1 } }]) expect(model.solve({ ...snapshot, ...patch }).status).toBe('unsupported');
+    for (const patch of [{ modelVersion: '0.2.0' }, { phaseConventionId: 'cos' }, { solverConfig: { steps: 1 } }, { solverConfig: {} }, { solverConfig: { modelV01: '0.1.0' } }, { solverConfig: { modelV01: '0.1.0', modelV02: '9' } }, { solverConfig: { ...snapshot.solverConfig, steps: 1 } }]) expect(model.solve({ ...snapshot, ...patch }).status).toBe('unsupported');
     expect(model.validateSnapshot(snapshot)).toEqual(snapshot);
     expect(codes(model.query({ input: snapshot }, NaN))).toEqual(['v03.not-valid']);
   });

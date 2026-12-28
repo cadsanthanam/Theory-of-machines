@@ -294,7 +294,7 @@ const checks: Record<string, (f: Fixture) => void> = {
       const clean = Object.fromEntries(Object.entries(without(inputs, 'solverConfig')).map(([k, v]) => [k, v === 'NaN' ? Number.NaN : v]));
       const r = 'machineMassKg' in clean ? model.evaluateDesign(clean)
         : 'forceAmplitudeN' in clean ? model.evaluateForced(clean)
-          : model.solve({ ...model.makeSnapshot(label.startsWith('torsional') ? (clean as unknown as FreeParameters) : freeParams(clean)), solverConfig: (inputs.solverConfig ?? {}) as Bag });
+          : model.solve({ ...model.makeSnapshot(label.startsWith('torsional') ? (clean as unknown as FreeParameters) : freeParams(clean)), solverConfig: (inputs.solverConfig ?? model.makeSnapshot(model.PRESET).solverConfig) as Bag });
       const e = wanted[i]!;
       expect(e.label).toBeDefined();
       if (isLeaf(e.label)) near(label, e.label);
@@ -431,7 +431,11 @@ describe('input rules not covered by a fixture', () => {
   it('refuses a case that was not made for this model', () => {
     const made = model.makeSnapshot(model.PRESET);
     expect(model.solve({ ...made, modelVersion: '0.0.9' }).status).toBe('unsupported');
-    expect(model.solve({ ...made, consumedModels: {} }).status).toBe('unsupported');
+    for (const solverConfig of [{}, { modelV01: '0.1.0' }, { modelV01: '0.1.0', modelV03: '9' }, { ...made.solverConfig, method: 'closed form' }]) {
+      expect(model.solve({ ...made, solverConfig }).status).toBe('unsupported');
+      expect(model.evaluateForced(made.parametersSI, solverConfig).status).toBe('unsupported');
+      expect(model.evaluateDesign(made.parametersSI, solverConfig).status).toBe('unsupported');
+    }
     expect(model.validateSnapshot(made)).toEqual(made);
     expect(model.query({ input: made }, Number.NaN).status).toBe('invalid-input');
   });
