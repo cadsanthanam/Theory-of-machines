@@ -236,7 +236,7 @@ describe('questions and feedback', () => {
     ['P009', 'r', 'straight down the line', mm(F41.traceHeight) - 10], ['P009', 'camx', 'left in the fixed axes', mm(F41.touchingPointFixed[0])],
     ['P101', 'r60', 'from the base circle', mm(F21.radius['60']!) - 10],
     ['P102', 'height', 'offset ignored', 40 + mm(F22.height) - Math.sqrt(40 ** 2 - 8 ** 2)],
-    ['P104', 'distance', 'straight in', mm(preset(0).traceRadius) - 3],
+    ['P104', 'distance', 'straight in', mm(inputs('C03-F24').baseRadius as number) + mm(inputs('C03-F24').program.lift as number) / 2],
     ['P105', 'at50', 'base circle instead of prime', deg(Math.atan(Math.tan(F25.at50) * (30 + 7.5) / (22 + 7.5)))],
     ['P105', 'at50', 'displacement left out', deg(Math.atan(Math.tan(F25.at50) * (30 + 7.5) / 30))],
     ['P106', 'at200', 'offset ignored', deg(F26.inLineAt200)], ['P106', 'low', 'no lean at rest', 0],
@@ -252,7 +252,7 @@ describe('questions and feedback', () => {
     if (id !== 'P104') expect(advice.slips.map((s) => s.says).some((says) => adviceFor(p, values, res).includes(says))).toBe(true);
   });
   it('P104: the straight-in distance is named', () => {
-    const p = byId('P104'), good = answers(p), straight = String(40 - 3);
+    const p = byId('P104'), good = answers(p), straight = String(Number((mm(inputs('C03-F24').baseRadius as number) + mm(inputs('C03-F24').program.lift as number) / 2).toFixed(2)));
     const values = [straight, good[1]!], res = markAll(values, p.fields), advice = p.advice!.distance!;
     if (!('slips' in advice)) throw new Error('A number needs its slips');
     expect(res.marks[0]).toBe('wrong'); expect(adviceFor(p, values, res)).toContain(advice.slips[0]!.says);
