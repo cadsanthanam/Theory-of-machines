@@ -165,6 +165,37 @@ describe('the three activities', () => {
   });
 });
 
+// What answers each guess under More: absent on entry, shown after a guess, shown after the action without one.
+describe('the guesses', () => {
+  const lines = () => screen.queryAllByTestId('f01-more-line').map((p) => p.textContent).join(' ');
+  const activities = [
+    { n: 1, pick: 'Held', held: /φs = 16\.7°/, short: 18, enough: 20 },
+    { n: 2, pick: 'No friction', held: /friction is zero at 134/, short: 130, enough: 200 },
+    { n: 3, pick: 'The same', held: /N falls as the rope tilts up|horizontal push/, short: 10, enough: 15 },
+  ];
+  const enter = (n: number) => { open(); if (n > 1) activity(n); more(); };
+  const absent = (held: RegExp) => { expect(lines()).not.toMatch(held); expect(screen.getByTestId('f01-waiting').textContent).toContain('after your guess'); };
+  const present = (held: RegExp) => { expect(lines()).toMatch(held); expect(screen.queryByTestId('f01-waiting')).toBeNull(); };
+  for (const a of activities) describe(`of activity ${a.n}`, () => {
+    it('holds the answer on entry', () => { enter(a.n); absent(a.held); });
+    it('shows it after a guess', () => { enter(a.n); fireEvent.click(screen.getByRole('radio', { name: a.pick })); present(a.held); });
+    it('shows it after the action without a guess, and not before the asked setting is reached', () => {
+      enter(a.n);
+      // A001: 18° slides, but the guess asks about 20° and nothing held has been committed
+      set(a.short);
+      absent(a.held);
+      set(a.enough);
+      present(a.held);
+    });
+  });
+  it('shows the friction angle once the finding is on screen', () => {
+    enter(1);
+    set(10);
+    set(17);
+    present(/φs = 16\.7°/);
+  });
+});
+
 describe('each section draws itself', () => {
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));

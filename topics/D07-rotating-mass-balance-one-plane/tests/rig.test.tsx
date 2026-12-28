@@ -134,10 +134,93 @@ describe('a case opened from a solved problem', () => {
     click('d07-play');
     expect(says()).toContain('At 600 rev/min');
   });
-  it('is reached from worked problem 1 and practice problem 1', () => {
+  const card = () => screen.getByTestId('gear-D07-P005');
+  const tryWith = (values: readonly string[]) => {
+    values.forEach((v, i) => fireEvent.change(card().querySelectorAll('.gear-field input[type=text]')[i]!, { target: { value: v } }));
+    click('gear-check', card());
+  };
+  it('is reached from worked example 1 at once, and from practice problem 1 only after a right answer', async () => {
     open('solve');
     expect(screen.getByTestId('d07-open-P001').getAttribute('href')).toBe('/lab/D07/experiment?case=P001');
-    expect(screen.getByTestId('d07-open-P005').getAttribute('href')).toBe('/lab/D07/experiment?case=P005');
+    expect(screen.queryByTestId('d07-open-P005')).toBeNull();
+    tryWith(['1', '1', '1', '1', '1']);
+    expect(within(card()).getByTestId('gear-result').textContent).not.toContain('Right.');
+    expect(screen.queryByTestId('d07-open-P005')).toBeNull(); // a wrong answer opens nothing
+    tryWith(['21.5', '246.8', '191', '0.119', '66.8']);
+    await vi.waitFor(() => expect(screen.getByTestId('d07-open-P005').getAttribute('href')).toBe('/lab/D07/experiment?case=P005'));
+  });
+  it('is reached from practice problem 1 once its solution is shown', async () => {
+    open('solve');
+    tryWith(['1', '1', '1', '1', '1']);
+    expect(screen.queryByTestId('d07-open-P005')).toBeNull();
+    click('gear-solution-button', card());
+    await vi.waitFor(() => expect(screen.getByTestId('d07-open-P005')).toBeTruthy());
+  });
+  it('offers only the speeds at which the force arrow stays on the drawing', () => {
+    const speeds = () => within(screen.getByRole('group', { name: 'Speed (rev/min)' })).getAllByRole('radio').map((r) => (r as HTMLInputElement).value);
+    open('experiment', '?case=P001'); // 3920 N at 2400 rev/min would reach far above the disc
+    expect(speeds()).toEqual(['450', '600', '1200']);
+    cleanup();
+    open('experiment', '?case=P005');
+    expect(speeds()).toEqual(['900', '600', '1200', '2400']);
+    expect(screen.getByTestId('d07-case').textContent).toContain('Practice 1: ');
+  });
+});
+
+describe('what answers a guess', () => {
+  const guess = (option: string) => fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: option }));
+  const more = (id: string) => screen.queryAllByTestId(id).map((e) => e.textContent);
+  const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+  it('has its guess above the stage', () => {
+    open('experiment');
+    const set = screen.getByRole('group', { name: /^My guess/ });
+    expect(set.compareDocumentPosition(screen.getByTestId('d07-disc')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('in the first activity waits for the guess or for a second speed', () => {
+    open('experiment');
+    expect(more('d07-forces')).toEqual([]);
+    click('d07-play');
+    expect(more('d07-forces')).toEqual([]); // one speed does not say what doubling does
+    pick('Speed (rev/min)', '2400');
+    click('d07-play');
+    expect(more('d07-forces')).toEqual(['The force at each speed: 67.1 N at 600 rev/min; 268 N at 1200 rev/min; 1070 N at 2400 rev/min.']);
+    click('d07-reset');
+    expect(more('d07-forces')).toEqual([]);
+    guess('the same');
+    expect(more('d07-forces')).toHaveLength(1);
+  });
+  it('in the second activity waits for the guess or for a placed mass', () => {
+    open('experiment');
+    step('2. Place the balance mass');
+    const numbers = () => screen.getByTestId('d07-experiment').querySelector('dl')!.textContent!;
+    expect([more('d07-exact'), more('d07-near')]).toEqual([[], []]);
+    expect(numbers()).not.toContain('32.0°');
+    expect(screen.queryByText(/Why not opposite the heaviest mass/)).toBeNull();
+    commitAt(10);
+    expect(more('d07-exact')[0]).toContain('at 212.0°');
+    expect(numbers()).toContain('U of the three masses, without the balance mass17.0 kg·mm at 32.0°');
+    click('d07-reset');
+    expect(more('d07-exact')).toEqual([]);
+    guess('somewhere else');
+    expect(more('d07-near')).toHaveLength(1);
+    expect(screen.getByText('The three masses, without the balance mass').tagName).toBe('CAPTION');
+  });
+  it('in the third activity waits for the guess or for a release, and then speaks of the disc on the knife edges', () => {
+    reducedMotion();
+    open('experiment');
+    step('3. Rest it on knife edges');
+    expect(more('d07-moment')).toEqual([]);
+    expect(screen.queryByText(/Static balance means/)).toBeNull();
+    expect(screen.queryByText('Why?')).toBeNull();
+    click('d07-release');
+    expect(more('d07-moment')).toEqual(['Turning moment at release: 0.141 N·m clockwise.', 'Largest turning moment: 0.167 N·m.']);
+    pick('The disc', 'With balance mass');
+    expect(more('d07-moment')).toEqual(['Turning moment at release: 0 N·m.', 'Largest turning moment: 0 N·m.']);
+    click('d07-reset');
+    expect(more('d07-moment')).toEqual([]);
+    guess('stop anywhere');
+    expect(more('d07-moment')).toHaveLength(2);
+    expect(screen.getByText('Why?')).toBeTruthy();
   });
 });
 
@@ -170,7 +253,9 @@ describe('the drawing kit', () => {
     expect(within(q).getByTestId('d07-kit-result').textContent).not.toContain('exact unbalance'); // a question keeps it for the right answer
     tool(q, 'Measure');
     expect(within(q).getByTestId('d07-measure').textContent).toBe('Closing side: length 78.8 units, direction 122.5°.');
-    expect(answer(q, ['80.3', '122.5'])).toContain('It does not match your closing side, which measures 78.8 units at 122.5°.');
+    const wrong = answer(q, ['80.3', '122.5']);
+    expect(wrong).toContain('It does not match your closing side. Read its length with the Measure tool');
+    expect(wrong).not.toContain('78.8'); // a reply does not print the reading it marks
     const right = answer(q, ['78.5', '122']);
     expect(right).toContain('Right.');
     expect(right).toContain('Your polygon gives 78.8 kg·mm at 122.5°. The exact unbalance is 78.8 kg·mm at 122.5°.');
@@ -231,6 +316,22 @@ describe('the drawing kit', () => {
     click('d07-kit-check', q);
     expect(within(q).getByTestId('d07-kit-result').textContent).toContain('The exact unbalance is 119 kg·mm at 15.3°.');
     expect(answer(q, ['119.2', '15.3', '1.19', '195.3'])).toContain('Right.');
+  });
+  it('keeps the exact value of the practice drawing back while the drawing is wrong', () => {
+    open('solve');
+    const q = card('D07-P006');
+    for (const [a, l] of [[300, 56], [10, 60], [280, 60]] as const) arrow(q, a, l);
+    tool(q, 'Closing side');
+    click('d07-close', q);
+    click('d07-kit-check', q);
+    const result = within(q).getByTestId('d07-kit-result').textContent;
+    expect(result).toBe('Arrow 3 should be 60 units at 100°; yours is 60.0 units at 280.0°.');
+    expect(result).not.toContain('119');
+  });
+  it('lists the marked points of the force graph in a table', () => {
+    open('solve');
+    const rows = [...card('D07-P004').querySelectorAll('.plot-values tbody tr')].map((r) => [...r.children].map((c) => c.textContent));
+    expect(rows).toEqual([['600', '20.0'], ['900', '45.0'], ['1500', '125'], ['1800', '180']]);
   });
   it('draws worked problem 2 one step at a time', async () => {
     open('solve');

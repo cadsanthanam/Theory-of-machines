@@ -1,7 +1,8 @@
 // D08 written problems: four worked examples, four practice problems and eight questions, two for each objective.
-// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; every other number a learner reads
-// or is marked against is computed from them by model.ts. tests/content.test.ts compares each one with draft/fixtures.json, which the
-// independent Python reference writes without the model. All cases are newly authored; wording is draft.
+// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once. Every marked answer is computed from
+// them by model.ts; some working figures and slip values are arithmetic in this file on the givens and the model's values.
+// tests/content.test.ts compares the numbers with draft/fixtures.json, which the independent Python reference writes without the model.
+// All cases are newly authored; wording is draft.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
@@ -139,6 +140,9 @@ const c104 = CASES.P104, s104 = shaft(c104.masses, { ...c104, referenceMm: c104.
 /** Every arm taken as positive from plane M: each mass moved to the far side of M by its distance from it. */
 const slip104 = balance(shaft(c104.masses.map((g) => given(g.kg, g.mm, g.deg, c104.planes[1] + Math.abs(g.z - c104.planes[1]))), c104));
 const c105 = CASES.P105, s105 = shaft(c105.masses, c105), f105 = loads(s105);
+/** Question 5 after balancing: the same shaft with the model's two balance masses on it. */
+const b105 = balance(s105);
+const after105 = solved({ ...s105.p, trial: { l: { massKg: b105.L.kg, angleRad: radians(b105.L.deg) }, m: { massKg: b105.M.kg, angleRad: radians(b105.M.deg) } } });
 const c106 = CASES.P106, s106 = shaft(c106.masses, c106), f106 = loads(s106);
 /** rev/min put in as rad/s: the force goes with the square of the speed. */
 const slip106Speed = f106.a * (c106.rpm / speedOf(c106.rpm)) ** 2;
@@ -150,6 +154,8 @@ const c108 = CASES.P108;
 const wide108 = balance(shaft(c108.masses, { planes: c108.wide, balanceMm: c108.balanceMm }));
 const close108 = balance(shaft(c108.masses, { planes: c108.close, balanceMm: c108.balanceMm }));
 const s108 = shaft(c108.masses, { planes: c108.close, balanceMm: c108.balanceMm });
+/** Both planes at one place: the model gives no balance mass there. */
+const middle108 = (c108.close[0] + c108.close[1]) / 2, one108 = shaft(c108.masses, { planes: [middle108, middle108], bearings: c108.wide, balanceMm: c108.balanceMm });
 
 // ---- Words from the numbers ------------------------------------------------------------------------------------------------------------
 
@@ -193,9 +199,14 @@ const loadFields = (f: { a: number; b: number }): NumberField[] => [forceField('
 const DIRECTIONS = ['In the same direction', 'In opposite directions'] as const;
 const YES_NO = ['Yes', 'No'] as const;
 const yesNo = (yes: boolean): number => (yes ? 0 : 1);
+/** The two bearing forces add to ω² U, so where the model finds the forces balanced they are equal and opposite. */
+const directionIndex = (forcesBalanced: boolean | undefined): number => (forcesBalanced ? 1 : 0);
 const STATES = ['Unbalanced', 'Balanced at rest only', 'Fully balanced'] as const;
 const stateIndex = (state: string): number => (state === 'unbalanced' ? 0 : state === 'balanced-at-rest-only' ? 1 : 2);
 
+/** Replies to a wrong choice end before the right one (the page never states it for the learner). */
+const DIRECTION_HELP = 'The two bearing forces, added as arrows, make ω² times U. Work out U, then think what that says about their directions.';
+const ONE_MASS_HELP = 'Think what any one mass, of any size at any angle, does to U.';
 const wrong = (otherwise: string, ...slips: readonly (readonly [number, string])[]): Advice => ({ otherwise, slips: slips.map(([value, says]) => ({ value, says })) });
 const MASS_HELP = 'Fill the table first, then close the couple polygon for the M mass and the force polygon for the L mass.';
 const ANGLE_HELP = 'The balance arrow closes its polygon: take the quarter from the signs of its two parts, counter-clockwise from the 0° line.';
@@ -302,7 +313,7 @@ export const worked: readonly GearProblem[] = [
     fields: [
       choice('rest', 'Is it balanced at rest?', YES_NO, yesNo(s4.d.forceBalanced)),
       choice('running', 'Is it balanced when running?', YES_NO, yesNo(s4.d.forceBalanced && s4.d.coupleBalanced)),
-      forceField('force', 'Force on each bearing', f4.a), choice('direction', 'The two forces are', DIRECTIONS, 1),
+      forceField('force', 'Force on each bearing', f4.a), choice('direction', 'The two forces are', DIRECTIONS, directionIndex(s4.d.forceBalanced)),
       ...balanceFields(b4),
     ],
     methods: [{ name: 'Polygons first', steps: [
@@ -390,7 +401,7 @@ export const practice: readonly GearProblem[] = [
     fields: [
       choice('rest', '(a) Is it balanced at rest?', YES_NO, yesNo(s8.d.forceBalanced)),
       choice('running', '(b) Is it balanced when running?', YES_NO, yesNo(s8.d.forceBalanced && s8.d.coupleBalanced)),
-      forceField('force', '(c) Force on each bearing', f8.a), choice('direction', '(c) The two forces are', DIRECTIONS, 1),
+      forceField('force', '(c) Force on each bearing', f8.a), choice('direction', '(c) The two forces are', DIRECTIONS, directionIndex(s8.d.forceBalanced)),
       ...balanceFields(b8).map((f) => ({ ...f, label: `(d) ${f.label}` })),
       choice('reason', '(d) Why would one mass not do?', [
         'One mass would add to U, so the force polygon, now closed, would open again.',
@@ -407,25 +418,27 @@ export const practice: readonly GearProblem[] = [
     ] }],
     explanation: 'Balanced at rest but not running: a pure couple, which needs two balance masses.',
     advice: {
-      rest: ['', 'Three equal m r 120° apart: the force polygon is a closed triangle.'],
-      running: ['The force polygon closes, but the masses are at different places along the shaft.', ''],
-      force: wrong('A shaft balanced at rest sends a pure couple: divide the couple by the distance between the bearings.'),
-      direction: ['A couple pushes the two bearings opposite ways.', ''],
+      rest: ['', 'Draw the three m r arrows head to tail, and see where the last head lands.'],
+      running: ['Running needs the couple polygon to close as well. Work out m r × arm for each mass and add the arrows.', ''],
+      force: wrong('Work out the couple first, then divide it by the distance between the bearings.'),
+      direction: [DIRECTION_HELP, ''],
       ...balanceAdvice(),
-      reason: ['', 'Size and angle are not the trouble: any single mass adds to U and opens the force polygon again.', 'Size and angle are not the trouble: any single mass adds to U and opens the force polygon again.'],
+      reason: ['', ONE_MASS_HELP, ONE_MASS_HELP],
     },
   },
 ];
 
 // ---- Assessment ------------------------------------------------------------------------------------------------------------------------
 
-export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
+export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
 export const SOLVE_NOTE: readonly string[] = [
-  'The methods of this topic, and where each is worked and practised: two balance masses from a table of m r and m r × arm, by parts (worked problem 1, practice problem 1); two balance masses by drawing the couple polygon, then the force polygon (worked problem 2, practice problem 2); masses outside the planes, and moments about another plane (worked problem 3, practice problem 3); the force on each bearing, by sharing each pull in Concept 6, and with the bearings in the balance planes (worked problems 1, 3 and 4, practice problems 1 and 4); telling whether a shaft is unbalanced, balanced at rest only, or fully balanced (worked problem 4, practice problem 4).',
+  'The methods of this topic, and where each is worked and practised: two balance masses from a table of m r and m r × arm, by parts (worked example 1, practice 1); two balance masses by drawing the couple polygon, then the force polygon (worked example 2, practice 2); masses outside the planes, and moments about another plane (worked example 3, practice 3); the force on each bearing, by sharing each pull in Concept 6, and with the bearings in the balance planes (worked examples 1, 3 and 4, practice 1 and 4); telling whether a shaft is unbalanced, balanced at rest only, or fully balanced (worked example 4, practice 4).',
   'In every problem z is the position of a mass along the shaft, measured from z = 0 (at bearing A, where there are bearings), positive to the right; a mass to the left of that point has a negative z. The arm of a mass is its z minus the z of the reference plane. Angles are measured counter-clockwise from the 0° line, seen from the right-hand end.',
   'Working values are shown to about four figures but carried in full, so your last figure may differ by one.',
   'How answers are checked: a number is accepted if it is within 0.5 % of the answer plus a small fixed amount; an angle within 0.5° either way. Type answers in the unit shown beside the box. Drawing readings are checked against your own drawing.',
 ];
+
+const AFTER_HELP = 'Balancing in two planes closes both polygons. Think what two closed polygons send to the bearings.';
 
 const question = (id: string, lo: string, prompt: string, fields: GearProblem['fields'], slip: string, explanation: string, advice: NonNullable<GearProblem['advice']>, given?: string[]): GearProblem =>
   ({ id, kind: 'item', lo, prompt, fields, slip, explanation, advice, hint: hintOf(id), ...(given ? { given } : {}) });
@@ -441,9 +454,9 @@ const COMPARE_FIRST = 'Compare the m r first: does the force polygon close?';
 /** One reply for each wrong option of a shaft of question 1; the right one has none. */
 const shaftReplies = (name: 'P' | 'Q' | 'R'): readonly string[] => {
   const replies = {
-    P: [COMPARE_FIRST, 'Both masses are in the same plane, so they make no couple.', ''],
-    Q: [COMPARE_FIRST, '', `The m r cancel, but the masses are ${c101.Q[1].z - c101.Q[0].z} mm apart along the shaft: they make a couple.`],
-    R: ['', `Equal masses, but not equal m r: ${list(s101.R.mr.map((v) => fig(v, 0)))} kg·mm.`, `Equal masses, but not equal m r: ${list(s101.R.mr.map((v) => fig(v, 0)))} kg·mm.`],
+    P: [COMPARE_FIRST, 'Look where the two masses are along the shaft, and work out the arm between them.', ''],
+    Q: [COMPARE_FIRST, '', 'Fully balanced needs the couple to vanish too. Look where the two masses are along the shaft.'],
+    R: ['', 'Equal masses are not enough: work out m r for each of the two.', 'Equal masses are not enough: work out m r for each of the two.'],
   };
   return replies[name];
 };
@@ -470,12 +483,12 @@ export const items: readonly GearProblem[] = [
     `Force arrows ${list(k102.force.map((t) => fig(t.lengthU, 0)))} units at ${list(c102.masses.map((g) => `${g.deg}°`))}: they close. Couple arrows ${list(k102.couple.map((t) => fig(t.lengthU, 0)))} units, heads at ${list(k102.coupleHeads.map((h) => `(${fig(h[0], 1)}, ${fig(h[1], 1)})`))} units: from the start to the last head is ${fig(s102.uz / c102.unitKgmm2, 1)} units at ${deg1(s102.uzDeg)}°, so U_z = ${fig(s102.uz, 0)} kg·mm². Balanced at rest only.`,
     {
       forceCloses: ['', 'Add the three m r arrows head to tail and see where the last head lands.'],
-      coupleCloses: ['The force polygon closes, but the couple polygon does not.', ''],
+      coupleCloses: ['Draw the couple arrows head to tail, and see whether the last head comes back to the start.', ''],
       couple: wrong('Check each couple arrow: its length is m r × arm, and it is turned round only for a negative arm.',
         [slip102.uz, `Its arm is positive, so its arrow points along the mass, at ${c102.masses[c102.slipArrow - 1]!.deg}°.`]),
       coupleAngle: wrong('Measure from the start to the last head, counter-clockwise from the 0° line.',
         [slip102.uzDeg, `Its arm is positive, so its arrow points along the mass, at ${c102.masses[c102.slipArrow - 1]!.deg}°.`]),
-      state: ['A shaft whose force polygon closes is balanced at rest.', '', 'The force polygon closes, but the couple polygon does not.'],
+      state: ['A shaft is unbalanced only if its force polygon does not close. Look at yours.', '', 'Fully balanced needs both polygons to close. Look at your couple polygon.'],
     },
     massLines(c102.masses)),
   question('D08-P103', 'LO2',
@@ -506,7 +519,7 @@ export const items: readonly GearProblem[] = [
     `A shaft on bearings at ${c105.bearings[0]} and ${c105.bearings[1]} mm runs at ${c105.rpm} rev/min. Find the force on each bearing. After the shaft is balanced in two planes, what does each bearing feel at the same speed?`,
     [
       forceField('forceA', `Force on bearing A (at ${c105.bearings[0]})`, f105.a), forceField('forceB', `Force on bearing B (at ${c105.bearings[1]} mm)`, f105.b),
-      choice('after', 'After balancing in two planes, each bearing feels', ['Nothing', 'Half as much', 'The same as before'], 0),
+      choice('after', 'After balancing in two planes, each bearing feels', ['Nothing', 'Half as much', 'The same as before'], after105.residualForceBalanced && after105.residualCoupleBalanced ? 0 : 2),
     ],
     'Share each pull between the two bearings like a load on a beam.',
     `m r ${list(s105.mr.map((v) => fig(v, 0)))} kg·mm. Shares on B: ${list(c105.masses.map((g) => fig((g.z - c105.bearings[0]) / (c105.bearings[1] - c105.bearings[0]), 3)))}. Added as arrows, B carries an m r of ${sig(kgmm(f105.b / speedOf(c105.rpm) ** 2), 4)} kg·mm and A ${sig(kgmm(f105.a / speedOf(c105.rpm) ** 2), 4)} kg·mm. Times ${omega(c105.rpm, 1)}²: ${sig(f105.a)} N at A, ${sig(f105.b)} N at B. After two-plane balancing each bearing feels nothing.`,
@@ -517,19 +530,19 @@ export const items: readonly GearProblem[] = [
       forceB: wrong(FORCE_HELP,
         [f105.a, `The mass at ${c105.masses[1].z} mm is near bearing B, so B takes most of its pull.`],
         [f105.total / 2, 'The pulls are not shared equally: it depends where each mass is.']),
-      after: ['', 'Balancing in two planes closes both polygons, so neither bearing is pushed at any speed.', 'Balancing in two planes closes both polygons, so neither bearing is pushed at any speed.'],
+      after: ['', AFTER_HELP, AFTER_HELP],
     },
     massLines(c105.masses)),
   question('D08-P106', 'LO3',
     `Two equal masses are on a shaft with bearings at ${c106.bearings[0]} and ${c106.bearings[1]} mm. Find the force on each bearing at ${c106.rpm} rev/min, and say how the two forces are directed.`,
-    [forceField('force', 'Force on each bearing', f106.a), choice('direction', 'The two forces are', DIRECTIONS, 1)],
+    [forceField('force', 'Force on each bearing', f106.a), choice('direction', 'The two forces are', DIRECTIONS, directionIndex(s106.d.forceBalanced))],
     'The m r cancel: only a couple is left.',
     `m r = ${fig(s106.mr[0]!, 0)} kg·mm each; U_z = ${fig(s106.mr[0]!, 0)} × ${c106.masses[1].z - c106.masses[0].z} = ${fig(s106.uz, 0)} kg·mm². ω = ${omega(c106.rpm, 1)} rad/s; couple ${fig(s106.d.coupleMoment, 0)} N·m; ÷ ${fig((c106.bearings[1] - c106.bearings[0]) / 1000, 1)} m = ${fig(f106.a, 0)} N at each bearing, in opposite directions.`,
     {
       force: wrong('Each bearing force is the couple divided by the distance between the bearings.',
         [slip106Speed, 'Change rev/min to rad/s first.'],
         [slip106Arm, `The couple arm is the distance between the masses, ${c106.masses[1].z - c106.masses[0].z} mm; the bearing span is ${c106.bearings[1] - c106.bearings[0]} mm.`]),
-      direction: ['A couple pushes the two bearings opposite ways.', ''],
+      direction: [DIRECTION_HELP, ''],
     },
     massLines(c106.masses)),
   question('D08-P107', 'LO4',
@@ -538,16 +551,16 @@ export const items: readonly GearProblem[] = [
       choice('rolls', 'Does the shaft now roll on knife edges?', YES_NO, yesNo(!after107.residualForceBalanced)),
       field('couple', 'Couple that is left', 'N·m', q107.residualCoupleVector!, 0, ATOL.newtonMetres),
       forceField('force', 'Force on each bearing', numberOf(after107.residualBearingForceA)),
-      choice('direction', 'The two forces are', DIRECTIONS, 1),
+      choice('direction', 'The two forces are', DIRECTIONS, directionIndex(after107.residualForceBalanced)),
     ],
     'The one-plane rule removes the force, not the couple.',
     `U = 0, so it does not roll. About L: m r × arm = ${list(s107.mrArm.map((v, i) => `${fig(v, 0)} kg·mm² at ${c107.masses[i]!.deg}°`))}, U_z = ${sig(kgmm2(after107.residualCouple!), 4)} kg·mm². ω = ${omega(c107.rpm, 1)} rad/s; couple ${fig(q107.residualCoupleVector!, 0)} N·m; ÷ ${fig((c107.bearings[1] - c107.bearings[0]) / 1000, 1)} m = ${fig(numberOf(after107.residualBearingForceA), 0)} N at each bearing, in opposite directions.`,
     {
-      rolls: ['The one-plane mass closes the force polygon, so U = 0 and gravity cannot turn the shaft.', ''],
+      rolls: ['Gravity can turn a shaft only if its m r arrows leave a total. Think what the one-plane mass does to that total.', ''],
       couple: wrong('Take the couple about L, where the new mass has no arm, then multiply U_z by ω².',
         [0, 'The force polygon closes, but the masses are at different places along the shaft: a couple remains.']),
       force: wrong('Each bearing force is the couple divided by the distance between the bearings.'),
-      direction: ['A couple pushes the two bearings opposite ways.', ''],
+      direction: [DIRECTION_HELP, ''],
     },
     massLines(c107.masses)),
   question('D08-P108', 'LO4',
@@ -557,13 +570,13 @@ export const items: readonly GearProblem[] = [
       choice('same', `Can the two planes both be at ${(c108.close[0] + c108.close[1]) / 2} mm?`, [
         'No: two masses in one plane can only add a force there; they cannot make a couple.',
         'Yes, with large enough masses.',
-      ], 0),
+      ], typeof one108.d.correctionMassL === 'number' ? 1 : 0),
     ],
     'The closer the planes, the larger the masses must be to make the same couple.',
     `m r = ${sig(s108.uz, 4)} ÷ ${c108.close[1] - c108.close[0]} = ${fig(close108.L.mr, 0)} kg·mm in each plane: ${fig(close108.L.kg, 2)} kg, ${fig(close108.L.kg / wide108.L.kg, 0) === '6' ? 'six' : fig(close108.L.kg / wide108.L.kg, 0)} times as much. At ${(c108.close[0] + c108.close[1]) / 2} mm, no: the first answer.`,
     {
       mass: wrong('U_z must now be made over the shorter distance between the planes.', [wide108.L.kg, 'The closer the planes, the larger the masses must be to make the same couple.']),
-      same: ['', 'At one plane the arm between them is zero: no mass, however large, makes a couple there.'],
+      same: ['', 'Think what arm the two balance masses would have between them if both stood in one plane.'],
     },
     massLines(c108.masses)),
 ];

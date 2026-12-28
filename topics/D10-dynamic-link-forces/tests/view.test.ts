@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
   DEG, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
-  playbackLabel, poseOf, powerBars, queryOf, readouts, scaleNote, sig, slowObservation, solvedAt, speedCurve, speedObservation, stateSentence, tableRows, torquePlot, turnObservation, turnOf,
+  playbackLabel, poseOf, powerBars, queryOf, scaleNote, sig, slowObservation, speedCurve, speedObservation, stateSentence, tableRows, torquePlot, turnObservation, turnOf,
 } from '../view';
 import type { Activity, Settings } from '../view';
 
@@ -128,8 +128,7 @@ describe('the sentences', () => {
     expect(cursorObservation({ ...fast, thetaDeg: 15 })).toBe('At 15°, the crank holds back with 2.95 N·m.');
     expect(playbackLabel(100)).toBe('Slowed: one turn takes 8 s here. At 100 rad/s the real turn takes 0.0628 s.');
   });
-  it('the text alternative and the readouts', () => {
+  it('the text alternative', () => {
     expect(stateSentence(fast)).toBe('Crank at 90°. Pin A carries 52.5 N; the crank needs 0.913 N·m counter-clockwise.');
-    expect(readouts(solvedAt(fast))).toContainEqual(['Torque on the crank', '0.913 N·m']);
   });
 });

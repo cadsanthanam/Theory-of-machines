@@ -52,7 +52,9 @@ test('D08 activity 2: one mass in plane L leaves the couple', async ({ page }) =
   await activity(page, 2);
   await expect(says(page)).toHaveText('The bearings feel 490 N and 398 N.');
   await page.getByTestId('d08-balance').click();
+  await expect(page.getByTestId('d08-polygon')).toHaveCount(0);
   await play(page);
+  await expect(page.getByTestId('d08-polygon')).toHaveAccessibleName(/Couple polygon.*It does not close/);
   await expect(says(page)).toContainText('each bearing is still pushed 406 N, in opposite directions');
   await expect(page.getByTestId('d08-done')).toContainText('removes the force, not the couple');
 });
@@ -62,6 +64,8 @@ test('D08 activity 3 by keyboard and by dragging: both polygons close', async ({
   await open(page);
   await activity(page, 3);
   await expect(says(page)).toHaveText('The bearings feel 1080 N and 403 N.');
+  await expect(page.getByTestId('d08-polygon')).toHaveCount(0);
+  await page.getByRole('radio', { name: 'In plane M' }).check({ force: true });
   await slider(page).focus();
   await page.keyboard.press('Shift+ArrowRight');
   await page.keyboard.press('Shift+ArrowRight');
@@ -117,7 +121,8 @@ test('D08 at 320 and 390 px: no sideways scroll, labels inside the drawings, tar
       await open(page);
       await activity(page, n);
       if (n === 1) { await page.getByTestId('d08-release').click(); await play(page); await play(page); }
-      if (n === 2) await page.getByTestId('d08-balance').click();
+      if (n === 2) { await page.getByTestId('d08-balance').click(); await play(page); await play(page); }
+      if (n === 3) await page.getByRole('radio', { name: 'In plane M' }).check({ force: true });
       await page.getByText('More', { exact: true }).click();
       await expect.poll(() => page.locator('[data-testid=d08-experiment] svg[aria-label]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `activity ${n} at ${width}`).toBeLessThanOrEqual(0);

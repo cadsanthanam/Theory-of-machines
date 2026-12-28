@@ -1,7 +1,7 @@
 <!--
 Front matter (not learner text)
 topic: D10 Dynamic link forces, lesson manuscript
-draft revision 0.3 for SSOT revision 0.3, 24 December 2026; audit repair of 0.3 the same day
+draft revision 0.3 for SSOT revision 0.3, 24 December 2026; audit repair of 0.3 the same day; repair of the screens 28 December 2026
 status: draft, written on the owner's instruction of 24 December 2026; no faculty review, no source check. Draft content; faculty review pending.
 not learner text: every HTML comment (block markers, field keys, source lines) and every line starting with "Meta:".
 digits: in the comment after a field line, digits is the number of significant figures shown (a port turns it into the app's decimals).
@@ -15,27 +15,15 @@ Meta: SSOT 1.3 and 3.1; [Memory] statements: the idea of an inertia force, the w
 
 **Question.** How much harder must the pins work when the linkage runs fast?
 
-A packaging machine rocks an arm back and forth with a four-bar linkage. When it runs fast, its pins wear quickly. Its motor also needs more torque than the load alone would ask for.
-
-The reason is that the links never move steadily. The coupler and the rocker speed up, slow down and turn back. Something must push them to do it, and that push comes through the pins.
-
-Here is the one idea of this topic. A moving link needs a force to speed up its mass centre, and a couple to change how fast it turns. At a given crank angle, both grow with the square of the crank speed.
+A packaging machine rocks an arm back and forth with a four-bar linkage. When it runs fast, its pins wear quickly.
 
 You will meet one linkage all the way through. The crank is 30 mm, the coupler 60 mm, the rocker 70 mm and the frame 80 mm. The crank turns at a steady 100 rad/s.
-
-Time: about 50 minutes.
-
-By the end you can:
-- find the inertia force and the inertia couple of each moving link;
-- draw each link on its own and solve for the four pin forces and the driving torque;
-- check the driving torque by a power balance;
-- say how the forces change with speed, and how the torque changes over a turn.
 
 **Your guess.** The crank turns at a steady speed and nothing loads the rocker. What torque does the crank need? (a) None, because the speed is steady. (b) A torque that is the same all the way round. (c) A torque that changes all the way round. — **Note.** Write your guess down. The third experiment will answer it.
 
 **Figure 1: The linkage.** Draw: the linkage to scale, with the fixed pivots O2 and O4 80 mm apart on a level frame line. The crank O2A is 30 mm long and points straight up. The coupler AB is 60 mm and the rocker O4B is 70 mm, with B above the frame line. Label "crank", "coupler", "rocker", "100 rad/s", and an arrow for x to the right and y up. **Text alternative:** A level frame with two fixed pivots 80 mm apart, O2 on the left and O4 on the right. The 30 mm crank stands straight up at O2, labelled 100 rad/s. The 60 mm coupler goes right and up from A to B. The 70 mm rocker goes from B down to O4.
 
-**Before you start.** In Four-bar acceleration you found how fast each link speeds up and turns faster. Here those accelerations tell us what forces the pins must give.
+**Before you start.**
 - Four-bar chain: which link is the crank, the coupler, the rocker and the frame.
 - Relative velocity of the four-bar: the speeds of A and B and how fast each link turns.
 - Four-bar acceleration: the accelerations of A and B and how fast the turning of each link changes.
@@ -86,6 +74,10 @@ Places are measured from O2. In a formula the letter of a point, such as A, G3 o
 Meta: SSOT 3.2 C1; [Memory] statements: the acceleration of the middle point of a rigid link (2.3); figure D10-FIG2
 
 **In one line.** The middle of a link accelerates halfway between its two ends.
+
+The links of this linkage never move steadily. The coupler and the rocker speed up, slow down and turn back. Something must push them to do it, and that push comes through the pins.
+
+Here is the one idea of this topic. A moving link needs a force to speed up its mass centre, and a couple to change how fast it turns. At a given crank angle, both grow with the square of the crank speed.
 
 The four-bar acceleration topic gave you the accelerations of A and B. It also gave how fast the turning of the coupler and of the rocker changes. Each link here has its mass centre G at its middle.
 
@@ -283,9 +275,9 @@ Meta: preset: linkage 30, 60, 70, 80 mm, open assembly, flat, crank 90°, load c
 
 **What you should see.** At 90° every pin carries the same 21.7 N, and the crank needs 0.541 N·m.
 
-**Why.** Turning slowly, the links need no force to speed them up, and lying flat their weights do nothing here. The coupler is pushed only at its two ends, so the two forces lie along it and are equal. The crank puts in just the power the load takes: T = 1.5 × 0.3606 = 0.541 N·m, where 0.3606 is ω4 / ω2.
+**Why.** Turning slowly, the links need no force to speed them up. While the linkage lies flat their weights do nothing either, so the coupler is pushed only at its two ends: the two forces lie along it and are equal. The crank puts in just the power the load takes. At 90°, T = 1.5 × 0.3606 = 0.541 N·m, where 0.3606 is ω4 / ω2.
 
-**More.** Move the cursor to 48.19° or 240°. The rocker stops there, and the crank needs no torque, although the pins still carry the load: 25.2 N at 48.19° and 21.7 N at 240°. Over a turn the torque runs from −0.914 to +0.651 N·m. Stand the linkage upright: the weights alone ask for −0.0234 N·m, so with the load the crank needs 0.517 N·m at 90°, and the pins no longer carry equal forces.
+**More.** The two rocker stop buttons above set the crank to 48.19° and 240°. With the linkage flat the rocker stops there and the crank needs no torque, although the pins still carry the load: 25.2 N at 48.19° and 21.7 N at 240°. Over a turn the torque runs from −0.914 to +0.651 N·m. Stand the linkage upright: the weights alone ask for −0.0234 N·m, so with the load the crank needs 0.517 N·m at 90°, and the pins no longer carry equal forces.
 <!-- /block -->
 
 <!-- block: D10-A002 kind: activity -->
@@ -302,9 +294,9 @@ Meta: preset as A001 but no load, speed selector 10, 50, 100 rad/s with 100 sele
 
 **What you should see.** At 10 rad/s the crank needs 0.00913 N·m and pin A carries 0.525 N. At 50 rad/s the values are 0.228 N·m and 13.1 N. At 100 rad/s they are 0.913 N·m and 52.5 N. Ten times the speed gives a hundred times the torque.
 
-**Why.** At the same crank angle every acceleration grows with the square of the speed, and here only the accelerations call for force.
+**Why.** At the same crank angle every acceleration grows with the square of the speed. With no load and the linkage flat, only the accelerations call for force.
 
-**More.** The dashed arrows are the inertia forces at the middles of the coupler and the rocker. Put the 1.5 N·m load back: at 100 rad/s the torque is 1.454 N·m, which is 0.913 plus 0.541. With the load on, ten times the speed no longer gives a hundred times the torque. Stand the linkage upright at 10 rad/s with no load: the torque is −0.0142 N·m, so the crank holds back.
+**More.** The inertia forces can be drawn dashed at the middles of the coupler and the rocker. Put the 1.5 N·m load back: at 100 rad/s the torque is 1.454 N·m, which is 0.913 plus 0.541. With the load on, ten times the speed no longer gives a hundred times the torque. Stand the linkage upright at 10 rad/s with no load: the torque is −0.0142 N·m, so the crank holds back.
 <!-- /block -->
 
 <!-- block: D10-A003 kind: activity -->
@@ -372,15 +364,12 @@ Meta: objectives LO1, LO2, LO3; fixture D10-F2; SSOT 3.4
 18. Coupler forces: F32 = F43 + P3 = (30.43, 42.80) N, size 52.51 N.
 19. Crank forces: F12 = −F32 = (−30.43, −42.80) N, size 52.51 N.
 20. Crank moment: T = −A × F32 = +0.9129 N·m, counter-clockwise.
-
-**Solution, another way.**
-1. Power check: the velocities of the mass centres are v_G3 = (−2.640, −0.5416) m/s and v_G4 = (−1.140, −0.5416) m/s.
-2. Coupler terms: 58.33 W for moving and −4.030 W for turning.
-3. Rocker terms: 27.74 W for moving and 9.248 W for turning.
-4. The four add to 91.29 W.
-5. No load and no weight, so T = 91.29 / 100 = 0.9129 N·m.
-
-**Check.** With no load at all the crank needs 0.913 N·m here, and pin A carries 52.5 N, only because the links are accelerating.
+21. Check by power, without the pin forces. The velocities of the mass centres are v_G3 = (−2.640, −0.5416) m/s and v_G4 = (−1.140, −0.5416) m/s.
+22. Coupler terms: 58.33 W for moving and −4.030 W for turning.
+23. Rocker terms: 27.74 W for moving and 9.248 W for turning.
+24. The four add to 91.29 W.
+25. No load and no weight, so T = 91.29 / 100 = 0.9129 N·m, the same as from the forces.
+26. With no load at all the crank needs 0.913 N·m here, and pin A carries 52.5 N, only because the links are accelerating.
 <!-- /block -->
 
 <!-- block: D10-P002 kind: worked -->
@@ -420,14 +409,11 @@ Meta: objectives LO2, LO4; fixture D10-F8; SSOT 3.4
 16. F14 = (−0.7528, 2.590) N, size 2.698 N.
 17. T = −0.02337 + 0.009129 = −0.01424 N·m.
 18. Compare: 0.02337 / 0.009129 = 2.56, so the weights matter more.
-
-**Solution, another way.**
-1. Power check: the links gain kinetic energy at 0.09129 W.
-2. Gravity gives them 0.2337 W as they move down.
-3. So T ω2 = 0.09129 − 0.2337 = −0.1424 W.
-4. Then T = −0.1424 / 10 = −0.01424 N·m.
-
-**Check.** The torque is negative: the falling links push the crank round, and its shaft holds it back. The two parts would be equal in size at 16.0 rad/s.
+19. Check by power. The links gain kinetic energy at 0.09129 W.
+20. Gravity gives them 0.2337 W as they move down.
+21. So T ω2 = 0.09129 − 0.2337 = −0.1424 W.
+22. Then T = −0.1424 / 10 = −0.01424 N·m, the same as from the forces.
+23. The torque is negative: the falling links push the crank round, and its shaft holds it back. The two parts would be equal in size at 16.0 rad/s.
 <!-- /block -->
 
 <!-- block: D10-P003 kind: practice -->
@@ -459,7 +445,7 @@ Meta: objectives LO1, LO2, LO3; fixture D10-F9; SSOT 3.4
 - Size of F14, otherwise: "F14 = F43 − the rocker's inertia force." <!-- field: f14 -->
 - slip 14.4 N (size of F14): "You left out the inertia couples. Each link needs −I α in its moment equation." <!-- field: f14 -->
 - Driving torque T, otherwise: "T = −A × F32, with A in metres." <!-- field: torque -->
-- slip 0.794 N·m (driving torque): "Check the sign. The links are giving back energy, so the crank holds back." <!-- field: torque -->
+- slip 0.794 N·m (driving torque): "Check the sign. Are the links gaining kinetic energy here, or giving it back?" <!-- field: torque -->
 - slip −0.775 N·m (driving torque): "You left out the inertia couples." <!-- field: torque -->
 
 **Full solution.**
@@ -555,17 +541,13 @@ Meta: objectives LO2, LO3; fixture D10-F3; SSOT 3.4
 **Solution.**
 1. Turning very slowly there are no inertia forces or couples, and lying flat no weights act.
 2. Power balance: T ω2 + M4 ω4 = 0.
-3. So T = 1.5 × 0.36055 = +0.5408 N·m.
-
-**Solution, another way.**
-1. The coupler has forces only at A and B, so they lie along AB.
-2. Rocker about O4: the force at B times its arm equals the load couple.
-3. So the force is 1.5 / (0.070 × 0.9897) = 21.65 N.
-4. It points from A to B: F43 = (18.03, 11.99) N.
-5. Then F14 = F43, F32 = F43 and F12 = −F32, so every pin carries 21.65 N.
-6. Crank moment: T = −A × F32 = 0.5408 N·m.
-
-**Check.** Both ways give the same torque. The crank puts in exactly the power the load takes.
+3. So T = 1.5 × 0.36055 = +0.5408 N·m. The crank puts in exactly the power the load takes.
+4. Now the pin forces. The coupler has forces only at A and B, so they lie along AB.
+5. Rocker about O4: the force at B times its arm equals the load couple.
+6. So the force is 1.5 / (0.070 × 0.9897) = 21.65 N.
+7. It points from A to B: F43 = (18.03, 11.99) N.
+8. Then F14 = F43, F32 = F43 and F12 = −F32, so every pin carries 21.65 N.
+9. Check. The crank moment gives T = −A × F32 = 0.5408 N·m, the same as the power balance.
 <!-- /block -->
 
 <!-- block: D10-P006 kind: practice -->
@@ -624,13 +606,13 @@ Meta: objective LO1; fixture D10-F17; SSOT 3.5
 - Inertia force, y part, otherwise: "Use −m a_G with m in kilograms." <!-- field: fy -->
 - slip 7.50 N (y part): "The inertia force points against the acceleration: −m a_G." <!-- field: fy -->
 - Inertia couple, otherwise: "Find I first, then use −I α." <!-- field: couple -->
-- slip −0.304 N·m (inertia couple): "α is clockwise, so the inertia couple is counter-clockwise." <!-- field: couple -->
+- slip −0.304 N·m (inertia couple): "Check the sign: the inertia couple turns against α." <!-- field: couple -->
 - slip 1.215 N·m (inertia couple): "That uses m L²/3, the inertia about one end. Use the mass centre: m L²/12." <!-- field: couple -->
 
 **Full solution.**
 1. I = 0.30 × 0.090² / 12 = 0.0002025 kg·m².
-2. Fx = −0.30 × (−40) = 12.0 N.
-3. Fy = −0.30 × 25 = −7.50 N.
+2. Force, x part: −0.30 × (−40) = 12.0 N.
+3. Force, y part: −0.30 × 25 = −7.50 N.
 4. Couple: −I α = −0.0002025 × (−1500) = +0.3038 N·m, counter-clockwise.
 
 **After a right answer.** The force has size 14.15 N and acts at the middle of the bar.
@@ -658,7 +640,7 @@ Meta: objective LO1; fixture D10-F18; SSOT 3.5
 - slip 0.167 N·m (inertia couple): "The inertia couple turns against α." <!-- field: couple -->
 - Inertia force, x part, otherwise: "Use −m a_G." <!-- field: fx -->
 - Inertia force, y part, otherwise: "Use −m a_G." <!-- field: fy -->
-- Where the inertia force acts: (a) "The inertia force acts at the mass centre, the middle of a uniform bar, not at a pin." (c) "The inertia force acts at the mass centre, the middle of a uniform bar, not at a pin." <!-- field: place -->
+- Where the inertia force acts: (a) "A pin is where the next link pushes. The inertia force belongs to the mass of the bar: where is its mass centre?" (c) "A pin is where the next link pushes. The inertia force belongs to the mass of the bar: where is its mass centre?" <!-- field: place -->
 
 **Full solution.**
 1. I = 0.25 × 0.100² / 12 = 0.0002083 kg·m².
@@ -796,7 +778,7 @@ Meta: objective LO3; fixture D10-F22; SSOT 3.5
 
 **Feedback.** - Driving torque T, otherwise: "T = −M4 × ω4 / ω2." <!-- field: torque -->
 - slip 32.6 N·m (driving torque): "Multiply by the speed ratio, do not divide." <!-- field: torque -->
-- slip −0.491 N·m (driving torque): "The load is clockwise and the rocker turns counter-clockwise, so the crank must push: T is positive." <!-- field: torque -->
+- slip −0.491 N·m (driving torque): "Check the sign. The load acts clockwise while the rocker turns counter-clockwise: must the crank push, or hold back?" <!-- field: torque -->
 
 **Full solution.**
 1. ω4 / ω2 = 0.9813 / 8 = 0.1226625.
@@ -849,8 +831,8 @@ Meta: objective LO4; fixture D10-F24; SSOT 3.5
 **Hints.** 1. After a turn the linkage is back where it started, with the same kinetic energy and the same rocker angle. 2. A negative T means the shaft is being pushed round and holds back.
 
 **Feedback.** - Average torque over one turn, otherwise: "Ask how much work the load does over one whole turn." <!-- field: mean -->
-- slip 0.541 N·m (average torque): "A steady couple on the rocker resists on one swing and helps on the way back. Over a whole turn its work is zero." <!-- field: mean -->
-- Where the crank holds back: (b) "At 330° the torque is positive, so the crank pushes." <!-- field: hold -->
+- slip 0.541 N·m (average torque): "That is the torque at one crank angle. A steady couple on the rocker resists on one swing and helps on the way back: add its work over both swings." <!-- field: mean -->
+- Where the crank holds back: (b) "Look at the sign of the torque at each angle: where it is positive the crank pushes." <!-- field: hold -->
 
 **Full solution.**
 1. After a turn the links have the same speeds and the rocker is at the same angle.

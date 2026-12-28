@@ -48,6 +48,12 @@ function Choice<T extends string | number>({ name, legend, options, value, onPic
     <label key={v} className={value === v ? 'gear-option picked' : 'gear-option'}><input type="radio" name={name} value={v} checked={value === v} onChange={() => onPick(v)} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>;
 }
 
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
+
 export function TryDamping() {
   const [step, setStep] = useState<Step>(1), [now, setNow] = useState<Case>(RIG), [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
   const [watched, setWatched] = useState<readonly Case[]>([]), [seen, setSeen] = useState(false), [past, setPast] = useState<readonly Case[]>([]);
@@ -83,7 +89,7 @@ export function TryDamping() {
   const hold = (next: Case) => { stop(); setNow(next); setTime(0); setSeen(false); };
   const choose = (next: Case) => { if (sameCase(next, now)) { if (time > 0) hold(next); return; } setPast([...past, now]); hold(next); };
   const pull = (mm: number, pastLimit = false) => { setStopped(pastLimit); choose({ ...now, x0M: mm / 1000 }); };
-  const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); hold(last); };
+  const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setStopped(false); hold(last); };
   const clearMarks = () => { setFirst(null); setSecond(null); setCompared(''); };
   const reset = (s: Step = step) => { hold(startOf(s)); setPast([]); setGuess(null); setStopped(false); setThrough(false); clearMarks(); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(s); setWatched([]); };
@@ -96,10 +102,11 @@ export function TryDamping() {
   };
   const jump = (t: number) => { setPlaying(false); setTyped(null); moveTo(Math.max(0, Math.min(AXIS_S, t))); };
   const scrub = (text: string) => {
-    const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+    const t = timeIn(text, AXIS_S);
     setPlaying(false); setTyped(text);
-    if (text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= AXIS_S + 5e-4) moveTo(Math.min(AXIS_S, t));
+    if (t !== null) moveTo(t);
   };
+  const timeError = typed === null || timeIn(typed, AXIS_S) !== null ? undefined : `Type a time from 0 to ${AXIS_S.toFixed(3)} s. The drawing still shows ${time.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, damper = damperOf(now);
@@ -184,7 +191,7 @@ export function TryDamping() {
       {step !== 2 ? <label className={through ? 'gear-option picked v02-check' : 'gear-option v02-check'}><input type="checkbox" checked={through} onChange={(e) => setThrough(e.target.checked)} data-testid="v02-through" /><span className="gear-dot" aria-hidden="true" />Show the curve through the tops</label> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v02-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: time, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(AXIS_S.toFixed(3))} step={0.001} testId="v02-time" />
+      <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(AXIS_S.toFixed(3))} step={0.001} error={timeError} testId="v02-time" />
       <div className="vel-controls">
         <Button onClick={() => jump(time - STEP_S)} data-testid="v02-back">Back {STEP_S} s</Button>
         <Button onClick={() => jump(time + STEP_S)} data-testid="v02-forward">Forward {STEP_S} s</Button>
@@ -198,7 +205,7 @@ export function TryDamping() {
         <div><dt>Velocity at release v0</dt><dd>{now.v0MPerS} m/s</dd></div>
         <div><dt>Settling band</dt><dd>{fig(1000 * now.bandM, 0)} mm each side</dd></div>
       </dl>
-      {table}
+      {open ? table : null}
       <p>Ideal damper whose force grows with speed, a spring with no mass and no dry friction. Draft content, faculty review pending.</p>
     </div></details>
   </section>;

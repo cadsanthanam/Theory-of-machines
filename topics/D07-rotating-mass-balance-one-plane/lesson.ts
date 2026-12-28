@@ -6,7 +6,7 @@ import { DEG } from '../../src/shared/learning/authoring';
 import { STANDARD_GRAVITY_M_S2 } from './model';
 import { CASES, FORCE_GRAPH, paramsOf } from './content';
 import {
-  ARROW_SCALE_TEXT, EXPERIMENT, balanceMassKg, constructionOf, degrees, discAt, fig, kgmm, massText, mm, numberOf, sig, solved, speedOf, wrapDeg,
+  ARROW_SCALE_TEXT, EXPERIMENT, at, balanceMassKg, constructionOf, degrees, discAt, fig, kgmm, massText, mm, numberOf, sig, solved, speedOf, wrapDeg,
 } from './view';
 
 const disc = discAt(), run = solved(disc), masses = disc.masses;
@@ -22,7 +22,8 @@ const omega = speedOf(EXPERIMENT.startRevPerMin);
 const LEARNER_G = 9.81;
 const deg0 = (rad: number) => fig(rad / DEG, 0);
 const radiusText = (m: number) => `${fig(mm(m), 0)} mm`;
-const turnClockwise = wrapDeg(uDeg - 270);
+/** How far the disc turns from the position of the drawing until it rests, as the model gives it. */
+const turnClockwise = Math.abs(degrees(numberOf(at(disc, 0).turnToRest)));
 const two = CASES.P002.masses, drawn = constructionOf(paramsOf(two), CASES.P002.unitKgmm), three = CASES.P003;
 
 export interface FigureText { readonly title: string; readonly text: string }
@@ -34,19 +35,11 @@ export const FIGURES: Readonly<Record<string, FigureText>> = {
   closed: { title: 'The polygon closed by the balance', text: `The three arrows and a fourth, dashed arrow from the last head back to the start: ${sig(size)} kg·mm at ${fig(balanceDeg, 1)}°. The polygon is closed. Either ${sig(at160)} kg at 160 mm or ${sig(at80)} kg at 80 mm, both on the ${fig(balanceDeg, 1)}° line, gives that arrow.` },
   knife: { title: 'The disc on knife edges', text: `Left: the disc on knife edges as it is released, its heavy side ${fig(uDeg, 0)}° above the right-hand horizontal. Gravity turns it clockwise. Right: it has turned ${fig(turnClockwise, 0)}° clockwise and rests with its heavy side straight down.` },
   twoPlanes: { title: 'Balanced on knife edges, but not when it spins', text: 'Side view of a shaft with two equal masses at the same radius, one pointing up near one end and one pointing down near the other end. Their pulls cancel as forces but still tip the shaft end over end.' },
-  fourMasses: { title: 'The four masses of worked problem 1', text: `End view of a disc with four masses: ${CASES.P001.masses.map((g, i) => `${g.kg} kg at ${g.mm} mm ${i === 0 ? 'on the ' + g.deg + '° line' : 'at ' + g.deg + '°'} (${['up and to the right', 'nearly straight up, a little left', 'left, a little down', 'down and to the right'][i]})`).join('; ')}.` },
-  drawnPolygon: { title: 'The drawing of worked problem 2', text: `End view of three masses: ${two.map((g) => `${g.kg === 1 ? '1.0' : g.kg} kg at ${g.mm} mm at ${g.deg}°`).join(', ')}. Beside it a grid. When all the steps are shown it holds three arrows head to tail, ${drawn.targets.map((t, i) => `${fig(t.lengthU, 0)} units at ${two[i]!.deg}°`).join(', ').replace(/, ([^,]*)$/, ' and $1')}, ending at (${fig(drawn.heads[2]![0], 1)}, ${fig(drawn.heads[2]![1], 1)}), and a dashed closing side from the start to that point, ${fig(drawn.exactKgmm / drawn.unitKgmm, 1)} units at ${fig(drawn.exactDeg, 1)}°.` },
+  fourMasses: { title: 'The four masses of worked example 1', text: `End view of a disc with four masses: ${CASES.P001.masses.map((g, i) => `${g.kg} kg at ${g.mm} mm ${i === 0 ? 'on the ' + g.deg + '° line' : 'at ' + g.deg + '°'} (${['up and to the right', 'nearly straight up, a little left', 'left, a little down', 'down and to the right'][i]})`).join('; ')}.` },
+  drawnPolygon: { title: 'The drawing of worked example 2', text: `End view of three masses: ${two.map((g) => `${g.kg === 1 ? '1.0' : g.kg} kg at ${g.mm} mm at ${g.deg}°`).join(', ')}. Beside it a grid. When all the steps are shown it holds three arrows head to tail, ${drawn.targets.map((t, i) => `${fig(t.lengthU, 0)} units at ${two[i]!.deg}°`).join(', ').replace(/, ([^,]*)$/, ' and $1')}, ending at (${fig(drawn.heads[2]![0], 1)}, ${fig(drawn.heads[2]![1], 1)}), and a dashed closing side from the start to that point, ${fig(drawn.exactKgmm / drawn.unitKgmm, 1)} units at ${fig(drawn.exactDeg, 1)}°.` },
   addOrRemove: { title: 'Drill here or add there', text: `End view of a rotor. An arrow U points at ${three.deg}°, nearly straight up and a little to the right. On the same line, a mark on the ${three.removeMm} mm circle says drill here. Opposite, at ${fig(wrapDeg(three.deg + 180), 0)}°, a mark on the ${three.addMm} mm circle says add here.` },
   forceGraph: { title: 'The force against the speed', text: `Graph of force against speed. The curve passes through ${FORCE_GRAPH.map((p) => `${sig(p.newtons)} N at ${fig(p.rpm, 0)} rev/min`).join(', ').replace(/, ([^,]*)$/, ' and $1')}, rising more steeply as the speed grows.` },
 };
-
-/** The outcomes in the learner's words, one for each objective. */
-export const OUTCOMES: readonly string[] = [
-  'Find the shake of several masses fixed in one plane of a disc, its size and its direction, by adding arrows, both by numbers and by drawing to scale.',
-  'Find the balance mass for a given radius (or the radius for a given mass), and the angle where it goes, and check that the arrows close.',
-  'Find the force the spinning disc puts on its two bearings together, and say how it changes when the speed changes.',
-  'Explain why a balanced disc rests in any position on level knife edges, and find how hard gravity turns a disc that is not balanced.',
-];
 
 export const lesson: LessonData = {
   topicId: 'D07',
@@ -67,7 +60,7 @@ export const lesson: LessonData = {
     ['θ', 'Angle of a mass on the disc, from the 0° mark, counter-clockwise as you look at the end of the shaft, as in every drawing here. Clockwise and counter-clockwise are always seen from that end.', 'degrees'],
     ['m', 'A mass', 'kg'], ['r', 'Its distance from the axis of the shaft', 'm or mm'], ['ω', 'How fast the disc turns', 'rad/s'],
     ['m r', 'The mass times its distance (1 kg·m = 1000 kg·mm); g·mm for small ones', 'kg·mm'],
-    ['U', 'The unbalance: all the m r of the disc added as arrows. It has a size and a direction.', 'kg·mm'], ['|U|', 'The size of U alone', 'kg·mm'], ['U_x, U_y', 'The parts of U to the right and upward', 'kg·mm'],
+    ['U', 'The unbalance: all the m r of the disc added as arrows. It has a size and a direction.', 'kg·mm'], ['|U|', 'The size of U alone', 'kg·mm'], ['Uₓ, U_y', 'The parts of U to the right and upward', 'kg·mm'],
     ['m_c, r_c', 'The balance mass and its distance from the axis (c for correction)', 'kg, mm'],
     ['F', 'Force on the bearings: from the turning masses on the two bearings, both together', 'N'],
     ['g', `Pull of gravity on each kilogram. Use ${LEARNER_G} in your working. The experiment uses ${STANDARD_GRAVITY_M_S2}, which gives the same answers to three figures.`, 'm/s²'],
@@ -136,8 +129,8 @@ export const lesson: LessonData = {
   recap: {
     ideas: ['Add up every m r as an arrow. The balance mass closes the arrows, and then a stiff disc is quiet at every speed.'],
     formulas: [
-      ['Unbalance', 'U = Σ m r, added as arrows: U_x = Σ m r cos θ, U_y = Σ m r sin θ', 'All the masses are in one plane'],
-      ['Its size and angle', '|U| = √(U_x² + U_y²); the angle from U_x and U_y, in the right quarter', 'Any case with U not zero'],
+      ['Unbalance', 'U = Σ m r, added as arrows: Uₓ = Σ m r cos θ, U_y = Σ m r sin θ', 'All the masses are in one plane'],
+      ['Its size and angle', '|U| = √(Uₓ² + U_y²); the angle from Uₓ and U_y, in the right quarter', 'Any case with U not zero'],
       ['Balance', 'm_c r_c = |U|, at the angle of U + 180°; or remove m r = |U| at the angle of U', 'Any radius'],
       ['Force on the two bearings together', 'F = ω² |U|, turning with the disc', 'ω in rad/s, |U| in kg·m'],
       ['Knife edges', 'Largest moment g |U|; rests with U pointing down; a balanced disc stays anywhere', 'Level knife edges'],

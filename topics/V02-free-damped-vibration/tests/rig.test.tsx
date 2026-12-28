@@ -134,8 +134,9 @@ describe('the three activities', () => {
     expect(screen.getByTestId('v02-trace').textContent).toContain('Curve through the tops');
   });
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v02-falls', 'v02-tops', 'v02-under', 'v02-band-table', 'v02-three', 'v02-compare'].filter((id) => screen.queryByTestId(id));
-    const to = (activity: 1 | 2) => { if (activity === 2) step('2. Try three dampers'); };
+    const answers = () => ['v02-falls', 'v02-tops', 'v02-under', 'v02-band-table', 'v02-three', 'v02-compare', 'v02-table'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const to = (activity: 1 | 2) => { if (activity === 2) step('2. Try three dampers'); more(); };
     for (const activity of [1, 2] as const) {
       const first = open();
       to(activity);
@@ -143,16 +144,24 @@ describe('the three activities', () => {
       expect(radios.compareDocumentPosition(screen.getByTestId('v02-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       guess(activity);
-      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under']);
+      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops', 'v02-table'] : ['v02-under', 'v02-band-table', 'v02-three', 'v02-table']);
       first.unmount();
       const second = open();
       to(activity);
       expect(answers()).toEqual([]);
       if (activity === 1) goTo(1);
       else { goTo(1.5); pick('Damper', 'Critical, 100 N·s/m'); goTo(0.3); pick('Damper', 'Heavy, 200 N·s/m'); goTo(0.6); }
-      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under', 'v02-compare']);
+      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops', 'v02-table'] : ['v02-under', 'v02-band-table', 'v02-three', 'v02-compare', 'v02-table']);
       second.unmount();
     }
+  });
+  it('has the table from the start in the third activity, which asks for no guess', () => {
+    open();
+    step('3. Measure the damping');
+    const summary = screen.getByText('More');
+    (summary.parentElement as HTMLDetailsElement).open = true;
+    fireEvent(summary.parentElement!, new Event('toggle'));
+    expect(screen.getByTestId('v02-table')).toBeTruthy();
   });
   it('lists the tops and the falls of the pull on the rig, and lets Play take the stop sentence away', () => {
     open();
@@ -173,6 +182,37 @@ describe('the three activities', () => {
     pick('My guess: how does each top compare with the one before?', 'No pattern');
     expect((screen.getByRole('radio', { name: 'No pattern' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('what the screen refuses and takes back', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    const box = within(screen.getByTestId('v02-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v02-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v02-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v02-time').textContent).not.toContain('Type a time');
+  });
+  it('takes the pull-limit sentence away with Undo', () => {
+    open();
+    pick('Pull to the right', '10 mm');
+    pick('Pull to the right', '20 mm');
+    fireEvent.keyDown(document.getElementById('v02-pull')!, { key: 'ArrowRight' });
+    expect(says()).toBe('The pull stops at 20 mm on this rig.');
+    fireEvent.click(screen.getByTestId('v02-undo'));
+    expect(screen.getByTestId('v02-pull-text').textContent).toBe('10 mm right of rest');
+    expect(says()).not.toContain('stops at 20 mm');
   });
 });
 

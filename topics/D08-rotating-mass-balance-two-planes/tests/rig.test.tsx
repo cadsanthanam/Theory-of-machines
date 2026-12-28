@@ -6,7 +6,12 @@ import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
-import { resetDrawings } from '../Kit';
+import { drawnProblem, resetDrawings } from '../Kit';
+import { placeLabels, sideBox, square } from '../Rig';
+import type { KitCase, Work } from '../Kit';
+import file from '../draft/fixtures.json';
+import { CASES, paramsOf, practice } from '../content';
+import { constructionOf, sideView, withBalancesAt } from '../view';
 import Lab from '../Lab';
 
 afterEach(() => { cleanup(); resetGearProblems(); resetDrawings(); vi.unstubAllGlobals(); });
@@ -20,6 +25,11 @@ const commitAt = (deg: number) => { fireEvent.change(slider(), { target: { value
 const plane = (name: 'In plane L' | 'In plane M') => fireEvent.click(screen.getByRole('radio', { name }));
 const activity = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const polygon = () => screen.getByTestId('d08-polygon');
+const guess = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
+const room = () => screen.getByTestId('d08-experiment');
+const has = (id: string) => screen.queryByTestId(id) !== null;
+/** Everything the experiment says, in words on screen or for a screen reader; drawing coordinates are not words. */
+const readable = () => [room().textContent, ...[...room().querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label'))].join(' ');
 const reducedMotion = () => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }));
 
 describe('activity 1, balanced at rest', () => {
@@ -61,22 +71,22 @@ describe('activity 2, one plane is not enough', () => {
     open('experiment');
     activity('2. One plane only');
     expect(says()).toBe('The bearings feel 490 N and 398 N.');
-    expect(polygon().querySelectorAll('[data-arrow=mass]')).toHaveLength(3);
-    expect(polygon().querySelector('[data-total]')).not.toBeNull();
     click('d08-balance');
     expect(text('d08-added')).toBe('A mass of 0.167 kg is now in plane L, 125 mm from the axis, at 155°.');
-    expect(says()).toContain('406 N');
+    expect(says()).toBe('The mass is in plane L. Press Play to spin the shaft.');
     expect(screen.queryByTestId('d08-done')).toBeNull();
     click('d08-play');
     expect(says()).toBe('The shaft no longer rolls on knife edges, but at 900 rev/min each bearing is still pushed 406 N, in opposite directions.');
     expect(text('d08-before')).toBe('Before: 490 N at A and 398 N at B. With the mass in plane L: 406 N at A and 406 N at B.');
     expect(text('d08-done')).toContain('removes the force, not the couple');
+    expect(polygon().querySelectorAll('[data-arrow=mass]')).toHaveLength(3);
+    expect(polygon().querySelector('[data-total]')).not.toBeNull();
     expect(screen.getByTestId('d08-other').getAttribute('aria-label')).toContain('It closes.');
   });
 });
 
 describe('activity 3, two planes', () => {
-  const toThird = () => { open('experiment'); activity('3. Two planes'); };
+  const toThird = () => { open('experiment'); activity('3. Two planes'); plane('In plane M'); };
   it('says what the bearings feel after each committed angle, and marks each polygon when it closes', () => {
     toThird();
     expect(says()).toBe('The bearings feel 1080 N and 403 N.');
@@ -115,6 +125,7 @@ describe('activity 3, two planes', () => {
   });
   it('lists the near-best settings and the exact balance under More', () => {
     toThird();
+    commitAt(10);
     expect(text('d08-exact')).toContain('0.571 kg');
     expect(screen.getByTestId('d08-near').querySelectorAll('tbody tr')).toHaveLength(6);
     expect(text('d08-settings')).toContain('L 208° with M 44°');
@@ -133,16 +144,201 @@ describe('activity 3, two planes', () => {
   });
 });
 
+describe('what answers a guess waits for the guess or the action', () => {
+  const ORDER = 'Turn the balance mass in plane M until the couple polygon closes, then the one in plane L until the force polygon closes.';
+  const NEUTRAL = 'Turn the balance masses in planes L and M until both polygons close.';
+  const pairAnswers = () => [has('d08-more-pair'), has('d08-other'), room().textContent!.includes('444 N'), room().textContent!.includes('Couple polygon total')];
+
+  it('stands above the drawing it is about', () => {
+    open('experiment');
+    const picked = screen.getByRole('radio', { name: 'the bearings will feel nothing' });
+    expect(picked.compareDocumentPosition(screen.getByTestId('d08-side')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('activity 1 says nothing of the bearings until a guess or Play, and keeps it once shown', () => {
+    open('experiment');
+    expect(pairAnswers()).toEqual([false, false, false, false]);
+    expect(has('d08-state')).toBe(false);
+    click('d08-release');
+    expect(pairAnswers()).toEqual([false, false, false, false]);
+    guess('the bearings will feel nothing');
+    expect(pairAnswers()).toEqual([true, true, true, true]);
+    click('d08-reset');
+    expect(pairAnswers()).toEqual([false, false, false, false]);
+    click('d08-play');
+    click('d08-release'); // back on the knife edges: what was seen stays
+    expect(pairAnswers()).toEqual([true, true, true, true]);
+  });
+  it('activity 2 draws and says no force on the mass in plane L until the shaft is spun', () => {
+    open('experiment');
+    activity('2. One plane only');
+    click('d08-balance');
+    expect(says()).toBe('The mass is in plane L. Press Play to spin the shaft.');
+    for (const view of ['d08-side', 'd08-end']) expect(screen.getByTestId(view).querySelector('[data-force]')).toBeNull();
+    expect([has('d08-before'), has('d08-more-one')]).toEqual([false, false]);
+    expect(readable()).not.toContain('406');
+    click('d08-play');
+    expect(says()).toContain('406 N');
+    expect(screen.getByTestId('d08-side').querySelectorAll('[data-force]')).toHaveLength(2);
+    expect([has('d08-before'), has('d08-more-one')]).toEqual([true, true]);
+  });
+  it('activity 2 shows them at once to a learner who has guessed', () => {
+    open('experiment');
+    activity('2. One plane only');
+    guess('quiet');
+    expect(readable()).not.toContain('406');
+    click('d08-balance');
+    expect(says()).toContain('406 N');
+    expect([has('d08-before'), has('d08-more-one')]).toEqual([true, true]);
+  });
+  it('activity 2 names the run control that reduced motion shows', () => {
+    reducedMotion();
+    open('experiment');
+    activity('2. One plane only');
+    click('d08-balance');
+    expect(says()).toBe('The mass is in plane L. Press Run to spin the shaft.');
+  });
+  it('activity 3 gives the order of the two masses after a guess or a turned mass', () => {
+    open('experiment');
+    activity('3. Two planes');
+    expect(text('d08-instruction')).toBe(NEUTRAL);
+    expect([has('d08-exact'), has('d08-near')]).toEqual([false, false]);
+    guess('either one');
+    expect(text('d08-instruction')).toBe(ORDER);
+    expect([has('d08-exact'), has('d08-near')]).toEqual([true, true]);
+    click('d08-reset');
+    expect(text('d08-instruction')).toBe(NEUTRAL);
+    plane('In plane M');
+    expect(text('d08-instruction')).toBe(NEUTRAL); // picking a mass gives no order; turning it does
+    commitAt(10);
+    expect(text('d08-instruction')).toBe(ORDER);
+    expect(has('d08-exact')).toBe(true);
+  });
+  // The couple polygon of the second activity: its open gap says the running shaft still shakes.
+  const gapShown = () => [has('d08-polygon'), has('d08-more-one'), readable().includes('Couple polygon about plane L'), readable().includes('Couple polygon total'), readable().includes('36590')];
+  const WAITS = 'The couple polygon appears here once you make your guess, or balance in plane L and press Play.';
+  it('activity 2 shows no couple polygon or total on entry, nor after Balance in L alone', () => {
+    open('experiment');
+    activity('2. One plane only');
+    expect(gapShown()).toEqual([false, false, false, false, false]);
+    expect(text('d08-wait')).toBe(WAITS);
+    click('d08-balance');
+    expect(gapShown()).toEqual([false, false, false, false, false]);
+    expect(text('d08-wait')).toBe(WAITS);
+  });
+  it('activity 2 shows the couple polygon after a guess', () => {
+    open('experiment');
+    activity('2. One plane only');
+    guess('still shaking');
+    expect(has('d08-wait')).toBe(false);
+    expect(polygon().getAttribute('aria-label')).toContain('It does not close');
+    expect([has('d08-more-one'), readable().includes('Couple polygon total'), readable().includes('36590')]).toEqual([true, true, true]);
+  });
+  it('activity 2 shows the couple polygon after Play, and holds it again after Reset', () => {
+    open('experiment');
+    activity('2. One plane only');
+    click('d08-play'); // before the mass is in plane L this is not the action the guess is about
+    expect(has('d08-polygon')).toBe(false);
+    click('d08-balance');
+    click('d08-play');
+    expect(polygon().getAttribute('aria-label')).toContain('It does not close');
+    expect([has('d08-wait'), has('d08-more-one')]).toEqual([false, true]);
+    click('d08-reset');
+    expect(gapShown()).toEqual([false, false, false, false, false]);
+  });
+  // The third activity: which plane is selected, and what is drawn of either polygon.
+  const radios = () => ['In plane L', 'In plane M'].map((name) => (screen.getByRole('radio', { name }) as HTMLInputElement).checked);
+  const drawn = () => [has('d08-polygon'), has('d08-other'), has('d08-angle'), has('d08-drag'), /polygon about plane L|Force polygon, on the shaft|balance arrow|Couple polygon total/.test(readable())];
+  const nothing = () => { expect(radios()).toEqual([false, false]); expect(drawn()).toEqual([false, false, false, false, false]); };
+  it('activity 3 favours neither plane on entry', () => {
+    open('experiment');
+    activity('3. Two planes');
+    nothing();
+    expect(text('d08-wait')).toBe('The arrow diagram appears here once you pick the balance mass to turn, or make your guess.');
+    // The two planes are listed in the order of the guess and of the shaft, L first.
+    expect(screen.getAllByRole('radio', { name: /^In plane/ }).map((r) => (r as HTMLInputElement).value)).toEqual(['l', 'm']);
+  });
+  it('activity 3 starts on plane M once a guess is made, and waits again after Reset', () => {
+    open('experiment');
+    activity('3. Two planes');
+    guess('the L mass');
+    expect(radios()).toEqual([false, true]);
+    expect(drawn()).toEqual([true, true, true, true, true]);
+    expect(polygon().getAttribute('aria-label')).toContain('Couple polygon about plane L');
+    click('d08-reset');
+    nothing();
+  });
+  it.each([['In plane L', 'Force polygon', [true, false]], ['In plane M', 'Couple polygon', [false, true]]] as const)('activity 3 shows the diagram of the mass the learner picks: %s', (name, diagram, checked) => {
+    open('experiment');
+    activity('3. Two planes');
+    plane(name);
+    expect(radios()).toEqual(checked);
+    expect(has('d08-wait')).toBe(false);
+    expect(polygon().getAttribute('aria-label')).toContain(diagram);
+    expect([has('d08-angle'), has('d08-drag'), has('d08-other')]).toEqual([true, true, true]);
+    commitAt(10);
+    expect(radios()).toEqual(checked);
+    expect(says()).not.toBe('The bearings feel 1080 N and 403 N.');
+  });
+  it('the Overview asks the guess of the third activity, which the page above it does not answer', () => {
+    open('intro');
+    const page = document.body.textContent!;
+    expect(page).toContain('Which would you set first: the mass in L, the mass in M, or either one?');
+    expect(page).toContain('The third activity will test it.');
+    expect(page).not.toContain('balancing in plane L alone');
+    // Nothing on the page gives the order: which polygon is drawn first.
+    expect(page).not.toMatch(/then the force polygon|couple polygon first/i);
+  });
+});
+
+describe('numbers that leave out the balance masses say so', () => {
+  it('heads the table and the totals, and drops the sentence about the shaft without them', () => {
+    open('experiment');
+    activity('2. One plane only');
+    expect(text('d08-state')).toContain('This shaft rolls on knife edges');
+    expect(screen.getByTestId('d08-masses').querySelector('caption')).toBeNull();
+    click('d08-balance');
+    click('d08-play');
+    expect(has('d08-state')).toBe(false);
+    expect(screen.getByTestId('d08-masses').querySelector('caption')!.textContent).toBe('Without the balance mass');
+    expect(room().textContent).toContain('Unbalance U, without the balance mass');
+    expect(room().textContent).toContain('Couple polygon total U_z about L, without the balance mass');
+    activity('3. Two planes');
+    expect(has('d08-state')).toBe(false);
+    expect(room().textContent).toContain('Unbalance U, without the balance masses');
+  });
+});
+
+describe('the labels of the side view on a narrow screen', () => {
+  // The start of the third activity: the 1.2 kg mass and the mass in plane L both stand on the axis, 100 mm apart.
+  it.each([320, 345, 360])('do not print one mass over another at %i px of drawing', (px) => {
+    const params = withBalancesAt(0, 0), d = sideView(params, 0), box = sideBox(params), u = (box.x1 - box.x0) / px;
+    const dots = [...d.masses, ...d.balance.map((m) => ({ ...m, label: `${m.plane} ${m.label}` }))].map((m) => ({ x: m.zMm, y: -m.yMm, r: Math.max(5 * u, m.dotMm), label: m.label }));
+    const keep = [...d.planes.map((p) => square(p.zMm, -d.rimMm - 8 * u, 8 * u)), ...d.bearings.map((b) => square(b.zMm, 28 * u, 9 * u))];
+    const spots = placeLabels(dots, dots.map((m) => m.label), u, box.x0, box.x1, keep);
+    // A 13 px label is about 7 px a character wide and 12 px high.
+    const at = (i: number) => ({ x: spots[i]!.x / u, y: spots[i]!.y / u, half: (dots[i]!.label.length * 7) / 2 });
+    for (let i = 0; i < dots.length; i++) for (let j = 0; j < i; j++) {
+      const a = at(i), b = at(j);
+      expect(Math.abs(a.x - b.x) >= a.half + b.half || Math.abs(a.y - b.y) >= 12, `${dots[i]!.label} over ${dots[j]!.label}`).toBe(true);
+    }
+  });
+});
+
 describe('a case opened from a solved problem', () => {
   it('puts the masses of worked problem 1 on the shaft, at its own speed, in the third activity', () => {
     open('experiment', '?case=P001');
-    expect(text('d08-case')).toContain('Four masses, by parts');
+    expect(text('d08-case')).toContain('Worked example 1: Four masses, by parts');
+    expect(text('d08-instruction')).toContain('in plane M until the couple polygon closes');
     expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
     expect(text('d08-badge')).toBe('Shown slowed: the real shaft turns at 600 rev/min.');
     expect(polygon().querySelectorAll('[data-arrow=mass]')).toHaveLength(4);
     const before = says();
     commitAt(90);
     expect(says()).not.toBe(before);
+  });
+  it('calls a practice case by the heading of its card', () => {
+    open('experiment', '?case=P005');
+    expect(text('d08-case')).toContain('Practice 1: Three masses, by parts');
   });
   it('is linked from worked problems 1 and 3 at once, and from practice 1 only after a right answer or the solution', async () => {
     open('solve');
@@ -195,7 +391,7 @@ describe('the drawing kit', () => {
     open('assessment');
     expect(answer102(card('D08-P102'), '31500', '248.2')).toContain('Check your drawing first. Force polygon: Nothing is drawn yet.');
   });
-  it('marks the readings of question 2 against the side the learner drew', () => {
+  it('marks the readings of question 2 against the side the learner drew, without printing them', () => {
     open('assessment');
     const q = card('D08-P102');
     fill(q, TABLE_102);
@@ -207,7 +403,12 @@ describe('the drawing kit', () => {
     click('d08-tab-couple', q);
     tool(q, 'Measure');
     expect(within(q).getByTestId('d08-measure').textContent).toBe('Closing side: length 63.0 units, direction 248.2°.');
-    expect(answer102(q, '33000', '248.2')).toContain('It does not match your side from the start to the last head, which measures 63.0 units.');
+    const wrong = answer102(q, '33000', '248.2');
+    expect(wrong).toContain('It does not match your side from the start to the last head. Read its length with the Measure tool');
+    expect(wrong).not.toContain('63');
+    const turned = answer102(q, '31500', '200');
+    expect(turned).toContain('Read its direction with the Measure tool.');
+    expect(turned).not.toContain('248');
     expect(answer102(q, '31500', '248.2')).toContain('Right.');
     expect(screen.getByTestId('gear-count').textContent).toBe('1 of 8 right so far');
   });
@@ -230,7 +431,7 @@ describe('the drawing kit', () => {
     expect(q.querySelector('[data-faint]')).not.toBeNull();
     expect(within(q).getByTestId('d08-rungs').querySelectorAll('li')).toHaveLength(3);
   });
-  it('builds both polygons of practice problem 2 and shows the exact values after Check', () => {
+  it('builds both polygons of practice problem 2 and shows the exact values only for a drawing that passes', () => {
     open('solve');
     const q = card('D08-P006'), result = () => within(q).getByTestId('d08-kit-result').textContent;
     fill(q, [[100, 120, 12000], [350, 110, 38500], [550, 108, 59400]]);
@@ -240,6 +441,7 @@ describe('the drawing kit', () => {
     for (const [a, l] of [[70, 60], [190, 55], [310, 54]] as const) arrow(q, a, l);
     click('d08-kit-check', q);
     expect(result()).toContain('Force polygon: Add the M balance arrow to the force polygon before you close it.');
+    expect(within(q).queryByTestId('d08-kit-exact')).toBeNull();
     arrow(q, 96.1, 29.4);
     side(q, 4, 0);
     click('d08-kit-check', q);
@@ -247,6 +449,20 @@ describe('the drawing kit', () => {
     expect(result()).toContain('Exact values from the model: U_z = 41140 kg·mm² at 276.1°');
     expect(typed(q, ['0.579', '273.4', '0.55', '96.1'])).toContain('It does not match your closing side');
     expect(typed(q, ['0.579', '273.4', '0.490', '96.1'])).toContain('Right.');
+  });
+  it('works out each balance mass with the radius of its own plane', () => {
+    // Practice 2 with the two balance radii made different; the two m r are those of the reference.
+    const g = CASES.P006, expected = (file.fixtures as unknown as { id: string; expected: Record<string, number> }[]).find((f) => f.id === 'D08-F29')!.expected;
+    const params = { ...paramsOf(g.masses, g), correctionRadii: { lM: 0.1, mM: 0.2 } }, c = constructionOf(params, g.unitKgmm, g.unitKgmm2);
+    const as = (t: { angleDeg: number; lengthU: number }) => ({ angleDeg: t.angleDeg, lengthU: t.lengthU });
+    const drawing = (arrows: { angleDeg: number; lengthU: number }[]) => ({ past: [], now: { arrows, closing: { from: arrows.length, to: 0 } }, future: [] });
+    const balanceM = { angleDeg: (expected.correctionAngleM! * 180) / Math.PI, lengthU: (expected.correctionM! * 1000) / g.unitKgmm };
+    const work: Work = { couple: drawing(c.couple.map(as)), force: drawing([...c.force.map(as), balanceM]), table: c.rows.map((row) => [String(row.armMm), String(row.mr), String(row.mrArm)]) };
+    const kit: KitCase = { c, params, masses: g.masses, planes: [g.planes[0], g.planes[1]], mode: 'balance' };
+    const marked = drawnProblem(practice.find((p) => p.id === 'D08-P006')!, kit, work);
+    const expectedOf = (id: string) => { const f = marked.fields.find((x) => x.id === id)!; return f.kind === 'number' ? f.expected : NaN; };
+    expect(expectedOf('massM')).toBeCloseTo(expected.correctionM! / 0.2, 6);
+    expect(expectedOf('massL')).toBeCloseTo(expected.correctionL! / 0.1, 6);
   });
   it('can be edited in the list, undone, redone and cleared', () => {
     open('assessment');

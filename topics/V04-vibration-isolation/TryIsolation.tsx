@@ -59,6 +59,12 @@ const caseOf = (step: Step, i: Inputs) => step === 1 ? atRpm(i.rpm)
   : step === 2 ? machine({ dampingNsPerM: i.damper === 'light' ? LIGHT_C : HEAVY_C, speedRadPerS: RUN_SPEEDS.find((s) => s.id === i.speed)!.speedRadPerS })
     : machine({ stiffnessNPerM: MOUNTS.find((m) => m.id === i.mount)!.k });
 
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
+
 export function TryIsolation() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState<number | null>(null), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
@@ -107,16 +113,19 @@ export function TryIsolation() {
   };
   const jump = (to: number) => { if (!running) return; setPlaying(false); setTyped(null); seen(); setTime(Math.max(0, Math.min(period, to))); };
   const scrub = (text: string) => {
-    const value = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+    const value = timeIn(text, period);
     setPlaying(false); setTyped(text);
-    if (running && text.trim() !== '' && Number.isFinite(value) && value >= 0 && value <= period + 5e-4) { seen(); setTime(Math.min(period, value)); }
+    if (running && value !== null) { seen(); setTime(value); }
   };
+  const timeError = typed === null || timeIn(typed, period) !== null ? undefined : `Type a time from 0 to ${period.toFixed(3)} s. The drawing still shows ${t.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const largest = largestVisited(visited);
   const explored = step === 1 ? [...visited].some((v) => v > SWEPT_PAST_RPM) : step === 2 ? played.size === 4 : played.size === MOUNTS.length;
   // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
   const open = guess !== null || explored;
+  // The floor force of the case on the stage can also be read once that case has been played.
+  const forceShown = open || watched;
   const seenSays = step === 1 ? (rpm === 0 ? '' : floorSentence(atRpm(rpm))) : !watched ? '' : step === 2 ? damperSentence(caseOf(2, inputs)) : mountSentence(MOUNTS.find((m) => m.id === mount)!.k);
   const says = step === 1 && rpm === 0 ? NOT_RUNNING : seenSays;
   const stageCase = p ?? RIG, mm = now ? 1000 * now.displacement! : 0;
@@ -128,7 +137,7 @@ export function TryIsolation() {
       <Rig u={stage.u} mass="100 kg" spring={step === 3 ? `${stageCase.stiffnessNPerM / 1000} kN/m` : '40 kN/m'} yMm={mm} sinkMm={step === 3 ? 1000 * solved(stageCase).staticDeflectionM : 0}
         forceN={now?.force} floorN={now?.floorForce} scaleN={scaleN} markN={markN} />
     </svg>
-    <p className="vel-note" data-testid="v04-values">{out ? `Shaking force 200 N. Force on the floor up to ${newtons(out.floorForceAmplitudeN!)}. Machine swing ${sig(1000 * out.machineSwingM!)} mm.` : 'No force yet.'}
+    <p className="vel-note" data-testid="v04-values">{out ? `Shaking force 200 N. ${step === 1 || forceShown ? `Force on the floor up to ${newtons(out.floorForceAmplitudeN!)}. ` : ''}Machine swing ${sig(1000 * out.machineSwingM!)} mm.` : 'No force yet.'}
       {step === 3 && out ? ` The weight squeezes the mounts ${sig(1000 * out.staticDeflectionM)} mm.` : ''}</p>
     {step === 1 ? <div className="vel-handle">
       <label htmlFor="v04-speed">Running speed: <span data-testid="v04-speed-text">{rpm} rev/min</span></label>
@@ -214,9 +223,9 @@ export function TryIsolation() {
         {open ? <LinePlot testId="v04-both" height={260} x={R_X} y={TR_Y} lines={[{ axis: 'y', at: 1, label: 'TR = 1' }, { axis: 'x', at: CROSSOVER_RATIO, label: 'r = √2' }]}
           series={[{ name: 'Light damper', points: ratioLine(curvePoints(machine({ dampingNsPerM: LIGHT_C }))) }, { name: 'Heavy damper', points: ratioLine(curvePoints(machine({ dampingNsPerM: HEAVY_C }))) }]}
           summary="Both curves cross at 1.41 times the natural frequency." /> : null}
-        <LinePlot testId="v04-trace" height={240} x={{ name: 'Time', unit: 's', min: 0, max: period }} y={{ name: 'Force', unit: 'N', min: -1250, max: 1250, step: 500 }}
+        {forceShown ? <LinePlot testId="v04-trace" height={240} x={{ name: 'Time', unit: 's', min: 0, max: period }} y={{ name: 'Force', unit: 'N', min: -1250, max: 1250, step: 500 }}
           series={[{ name: 'Force on the floor', points: traceOf(samples, 'floorForce') }, { name: 'Shaking force', points: traceOf(samples, 'force') }, { name: 'Spring part', points: traceOf(samples, 'springForce') }, { name: 'Damper part', points: traceOf(samples, 'damperForce') }]}
-          {...(watched && now ? { cursor: { x: t, ys: [now.floorForce!] } } : {})} summary={'One cycle of the forces. ' + described} />
+          {...(watched && now ? { cursor: { x: t, ys: [now.floorForce!] } } : {})} summary={'One cycle of the forces. ' + described} /> : null}
       </> : null}
       {step === 3 && more && open ? <>
         <PlotTable caption="The three mounts at 600 rev/min" columns={mountColumns} rows={MOUNTS.map(mountRow)} testId="v04-mounts" />
@@ -228,7 +237,7 @@ export function TryIsolation() {
       </> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v04-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: t, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      {running ? <NumberControl label="Time within the cycle" unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(period.toFixed(3))} step={0.001} testId="v04-time" /> : null}
+      {running ? <NumberControl label="Time within the cycle" unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(period.toFixed(3))} step={0.001} error={timeError} testId="v04-time" /> : null}
       <div className="vel-controls">
         {running ? <>
           <Button onClick={() => jump(t - period / 20)} data-testid="v04-back">Back one twentieth</Button>
@@ -243,7 +252,7 @@ export function TryIsolation() {
         <div><dt>Shaking force F₀</dt><dd>200 N</dd></div>
         <div><dt>Running speed</dt><dd>{p ? `${fig((p.speedRadPerS * 60) / (2 * Math.PI), 0)} rev/min (${sig(p.speedRadPerS)} rad/s)` : '0 rev/min'}</dd></div>
       </dl>
-      {more && step !== 1 ? <PlotTable caption="One cycle of the case on the stage" columns={['t (s)', 'Shaking force (N)', 'x (mm)', 'Spring part (N)', 'Damper part (N)', 'Floor force (N)']}
+      {more && step !== 1 && forceShown ? <PlotTable caption="One cycle of the case on the stage" columns={['t (s)', 'Shaking force (N)', 'x (mm)', 'Spring part (N)', 'Damper part (N)', 'Floor force (N)']}
         rows={samples.map((q) => [fig(q.timeS, 4), fig(q.force!, 1), fig(1000 * q.displacement!, 3), fig(q.springForce!, 1), fig(q.damperForce!, 1), fig(q.floorForce!, 1)])} testId="v04-table" /> : null}
       <p>Steady running only: the run-up is not computed. A shaking force of fixed size, ideal mounts and a rigid floor. Draft content, faculty review pending.</p>
     </div></details>

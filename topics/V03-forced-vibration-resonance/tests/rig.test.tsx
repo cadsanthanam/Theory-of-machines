@@ -129,15 +129,17 @@ describe('watching the lag and starting from rest', () => {
     expect(screen.getByTestId('v03-off').textContent).toBe('The swing has gone off the scale and is still growing: 125 mm at 0.623 s.');
   });
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped'].filter((id) => screen.queryByTestId(id));
+    const answers = () => ['v03-peak', 'v03-heavier', 'v03-twice', 'v03-lag-times', 'v03-died', 'v03-undamped', 'v03-table'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
     const activities = [
       ['1. Sweep the forcing speed', 'My guess: where will the swing be largest?', 'Below 20 rad/s', ['v03-peak', 'v03-heavier', 'v03-twice'], () => { speed(10); speed(30); speed(20); }],
-      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
-      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
+      ['2. Watch the lag', 'My guess: at 20 rad/s, how will the mass move against the force?', 'In step', ['v03-lag-times', 'v03-table'], () => { pick('Forcing speed', '20 rad/s'); goTo(0.32); }],
+      ['3. Start from rest', 'My guess: how will the swing begin?', 'It grows for ever', ['v03-died', 'v03-undamped', 'v03-table'], () => { fireEvent.click(screen.getByTestId('v03-switch')); goTo(2); }],
     ] as const;
     for (const [name, legend, option, shown, act] of activities) {
       const first = open();
       step(name);
+      more();
       expect(screen.getByRole('group', { name: legend }).compareDocumentPosition(screen.getByTestId('v03-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       pick(legend, option);
@@ -145,6 +147,7 @@ describe('watching the lag and starting from rest', () => {
       first.unmount();
       const second = open();
       step(name);
+      more();
       expect(answers()).toEqual([]);
       act();
       expect(answers()).toEqual(shown);
@@ -157,6 +160,45 @@ describe('watching the lag and starting from rest', () => {
     pick('My guess: where will the swing be largest?', 'Below 20 rad/s');
     expect((screen.getByRole('radio', { name: 'Below 20 rad/s' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('what the screen refuses and takes back', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    step('2. Watch the lag');
+    const box = within(screen.getByTestId('v03-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v03-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v03-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v03-time').textContent).not.toContain('Type a time');
+  });
+  it('names the damped case under More while the stage shows no damper', () => {
+    open();
+    step('3. Start from rest');
+    fireEvent.click(screen.getByTestId('v03-no-damper'));
+    pick('My guess: how will the swing begin?', 'It grows for ever');
+    const heading = screen.getByTestId('v03-with-damper');
+    expect(heading.textContent).toBe('With the damper fitted:');
+    expect(heading.nextElementSibling).toBe(screen.getByTestId('v03-died'));
+  });
+  it('stops the clock when Undo takes the speed back to zero', () => {
+    open();
+    speed(5);
+    fireEvent.click(screen.getByTestId('v03-play'));
+    expect(screen.getByTestId('v03-play').textContent).toBe('Pause');
+    fireEvent.click(screen.getByTestId('v03-undo'));
+    expect(screen.getByTestId('v03-play').textContent).toBe('Play');
   });
 });
 

@@ -2,7 +2,7 @@
 // Experiment. It also marks a learner's drawing of the m r polygon (topic SSOT 3.7). Every force and unbalance comes from model.ts;
 // this file scales, places, rounds, words and compares. No React and no SVG.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
-import { PRESET, forceAtSpeed, query, snapshotOf, solve, unbalanceFromForce } from './model';
+import { PRESET, correctionFor, forceAtSpeed, query, snapshotOf, solve, sumArrows, unbalanceFromForce } from './model';
 import type { Params, PointMass, QueryData, RunData } from './model';
 
 export type Point = readonly [number, number];
@@ -152,7 +152,7 @@ export function releaseSentence(params: Params, phiRad = 0): string {
   if (q.senseAtRelease === 'either-way') return STATE_SENTENCES.eitherWay;
   const run = solved(params);
   // The heavy side of the disc as it stands, with any placed mass fitted, as an angle on the disc.
-  const heavy = wrapDeg(degrees(params.trialMass ? Math.atan2(run.residualY!, run.residualX!) : numberOf(run.unbalanceAngle)));
+  const heavy = degrees(numberOf(params.trialMass ? run.residualAngle : run.unbalanceAngle));
   return `The disc turns ${q.senseAtRelease} by ${fig(Math.abs(degrees(numberOf(q.turnToRest))), 0)}° until its heavy side, the ${fig(heavy, 0)}° line, is at the bottom.`;
 }
 /** The weight moment at release, and the largest it can be, as the "More" list prints them. */
@@ -167,9 +167,9 @@ const placeOf = (deg: number): string => PLACES.find(([a]) => Math.abs(wrapDeg(d
 export function textAlternative(params: Params, phiRad: number): string {
   const q = at(params, phiRad), heaviest = params.masses.reduce((a, b) => (b.massKg > a.massKg ? b : a));
   const turned = fig(wrapDeg(degrees(q.phiRad)), 0), place = placeOf(degrees(heaviest.angleRad + q.phiRad));
-  // With a placed mass fitted, the force is the one that is left, and it points along the model's components of it.
+  // With a placed mass fitted, the force and its direction are those of what is left.
   const force = params.trialMass ? q.residualForceOnBearings! : q.forceOnBearings;
-  const toward = params.trialMass ? wrapDeg(degrees(Math.atan2(q.residualForceOnBearingsY!, q.residualForceOnBearingsX!))) : typeof q.forceOnBearingsAngle === 'number' ? degrees(q.forceOnBearingsAngle) : null;
+  const angle = params.trialMass ? q.residualForceOnBearingsAngle : q.forceOnBearingsAngle, toward = typeof angle === 'number' ? degrees(angle) : null;
   const push = toward !== null && force > 1e-9 ? `The two bearings together are pushed ${forceText(force)} toward ${fig(toward, 0)}°.` : 'The bearings feel no force.';
   const placed = params.trialMass ? ` The ${balanceMassText(params.trialMass.massKg)} balance mass is ${placeOf(degrees(params.trialMass.angleRad + q.phiRad))}.` : '';
   return `Disc turned ${turned}°. The ${massText(heaviest.massKg)} mass is ${place}.${placed} ${push}`;
@@ -183,7 +183,7 @@ export function knifeAlternative(params: Params, phiRad: number): string {
 /** The heavy side of the disc as it stands, with any placed mass fitted, as an angle on the disc. Null when balanced. */
 export function heavySideDeg(params: Params): number | null {
   const run = solved(params);
-  if (params.trialMass) return run.residualClosed ? null : wrapDeg(degrees(Math.atan2(run.residualY!, run.residualX!)));
+  if (params.trialMass) return run.residualClosed ? null : degrees(numberOf(run.residualAngle));
   return run.balanced ? null : degrees(numberOf(run.unbalanceAngle));
 }
 /**
@@ -287,11 +287,7 @@ export interface Construction {
   /** The exact unbalance, from the model. */
   readonly exactKgmm: number;
   readonly exactDeg: number;
-  /** τ: how far a reading may lie from the exact U, as a vector. */
-  readonly boundKgmm: number;
 }
-/** The share of the perimeter of the closed polygon that bounds a reading (SSOT 3.7). */
-const BOUND_SHARE = 0.025;
 const SURFACE = { halfWidthU: 120, gridU: 10, snapDeg: 1, snapU: 0.5, undoSteps: 30 } as const;
 export const DRAWING_SURFACE = SURFACE;
 export function constructionOf(params: Params, unitKgmm: number): Construction {
@@ -302,7 +298,6 @@ export function constructionOf(params: Params, unitKgmm: number): Construction {
   return {
     unitKgmm, scaleText: `10 units = ${String(10 * unitKgmm)} kg·mm`, targets, heads,
     exactKgmm: kgmm(run.unbalance), exactDeg: degrees(numberOf(run.unbalanceAngle)),
-    boundKgmm: BOUND_SHARE * kgmm(run.sumMassRadius + run.unbalance),
   };
 }
 
@@ -321,7 +316,8 @@ const ANGLE_ROOM_DEG = 1;
 const JOINED_U = 0.05;
 const apart = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const near = (slack: number) => slack + 1e-9;
-const fits = (s: Segment, t: TargetArrow): boolean =>
+/** Whether a drawn arrow is the target's within the room of SSOT 3.7. */
+export const arrowFits = (s: Segment, t: TargetArrow): boolean =>
   Math.abs(lengthOf(s) - t.lengthU) <= near(lengthRoom(t.lengthU)) && angleApart(directionOf(s), t.angleDeg) <= near(ANGLE_ROOM_DEG);
 const units = (u: number): string => fig(u, 1);
 /** A given or a whole value without a trailing ".0". */
@@ -347,7 +343,7 @@ export interface DrawingFault {
 export function markDrawing(c: Construction, arrows: readonly Segment[], closing: Segment | null, want: 'unbalance' | 'balance'): DrawingFault | null {
   const open = c.targets.map((_, i) => i), wrong: Segment[] = [];
   for (const drawn of arrows) {
-    const hit = open.find((i) => fits(drawn, c.targets[i]!));
+    const hit = open.find((i) => arrowFits(drawn, c.targets[i]!));
     if (hit === undefined) wrong.push(drawn);
     else open.splice(open.indexOf(hit), 1);
   }
@@ -373,30 +369,26 @@ export function markDrawing(c: Construction, arrows: readonly Segment[], closing
 }
 
 /**
- * Marks the reading (SSOT 3.7): first against the side the learner drew (±1 % or ±0.5 units, ±1°), then against the exact value within τ.
- * `sizeKgmm` and `angleDeg` are what the learner typed; `want` says whether the reading is of U or of the balance, −U. Null when it passes.
- */
-export function markReading(c: Construction, closing: Segment, sizeKgmm: number, angleDeg: number, want: 'unbalance' | 'balance'): string | null {
-  const side = lengthOf(closing), direction = directionOf(closing), readU = sizeKgmm / c.unitKgmm;
-  if (Math.abs(readU - side) > near(lengthRoom(side)) || angleApart(angleDeg, direction) > near(ANGLE_ROOM_DEG))
-    return `Your closing side measures ${units(side)} units at ${units(direction)}°; your reading gives ${units(readU)} units at ${units(angleDeg)}°.`;
-  const exactDeg = wrapDeg(c.exactDeg + (want === 'balance' ? 180 : 0));
-  const miss = Math.hypot(sizeKgmm * Math.cos(radians(angleDeg)) - c.exactKgmm * Math.cos(radians(exactDeg)), sizeKgmm * Math.sin(radians(angleDeg)) - c.exactKgmm * Math.sin(radians(exactDeg)));
-  return miss <= near(c.boundKgmm) ? null : 'Your reading is not close enough to the polygon of these masses. Check each arrow and measure the closing side again.';
-}
-/**
  * The reading rule of SSOT 3.7 as numbers for the answer fields: the closing side the learner drew, in kg·mm and degrees, with the
  * room each may be read with. It is only there once every arrow and the closing side (from the start to the last head) pass the
- * geometry marking; otherwise the first fault is given.
+ * geometry marking; otherwise the first fault is given. With a balance radius it also gives the balance mass for that reading, by the
+ * model's one-plane rule. The outer bound τ needs no test of its own: a reading that passes this rule lies inside it (SSOT 3.7).
  */
 export type Reading =
   | { readonly fault: DrawingFault }
-  | { readonly sizeKgmm: number; readonly sizeRoomKgmm: number; readonly angleDeg: number; readonly angleRoomDeg: number };
-export function readingOf(c: Construction, arrows: readonly Segment[], closing: Segment | null): Reading {
+  | {
+    readonly sizeKgmm: number; readonly sizeRoomKgmm: number; readonly angleDeg: number; readonly angleRoomDeg: number;
+    readonly balance?: { readonly massKg: number; readonly massRoomKg: number; readonly angleDeg: number };
+  };
+export function readingOf(c: Construction, arrows: readonly Segment[], closing: Segment | null, balanceRadiusM?: number): Reading {
   const fault = arrows.length ? markDrawing(c, arrows, closing, 'unbalance') : { arrow: 1, message: 'Draw the polygon in the drawing kit first.' };
   if (fault || !closing) return { fault: fault ?? { arrow: 0, message: 'Draw the closing side from the start to the last head.' } };
-  const side = lengthOf(closing);
-  return { sizeKgmm: side * c.unitKgmm, sizeRoomKgmm: lengthRoom(side) * c.unitKgmm, angleDeg: directionOf(closing), angleRoomDeg: ANGLE_ROOM_DEG };
+  const side = lengthOf(closing), sizeKgmm = side * c.unitKgmm, sizeRoomKgmm = lengthRoom(side) * c.unitKgmm, angleDeg = directionOf(closing);
+  const read = { sizeKgmm, sizeRoomKgmm, angleDeg, angleRoomDeg: ANGLE_ROOM_DEG };
+  if (balanceRadiusM === undefined) return read;
+  const balanceFor = (size: number) => correctionFor(sumArrows([{ weight: size / 1000, angle_rad: radians(angleDeg) }]), { kind: 'add', given: 'radius', radiusM: balanceRadiusM }).data;
+  const found = balanceFor(sizeKgmm);
+  return { ...read, balance: { massKg: numberOf(found.correctionMass), massRoomKg: numberOf(balanceFor(sizeRoomKgmm).correctionMass), angleDeg: degrees(numberOf(found.correctionAngle)) } };
 }
 /** After Check: what the drawing gives and what is exact. */
 export const drawingSummary = (c: Construction, closing: Segment): string =>

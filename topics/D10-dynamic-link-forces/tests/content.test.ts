@@ -191,7 +191,15 @@ describe('questions and feedback', () => {
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
     expect(Object.keys(TITLES).sort()).toEqual(all.map((p) => p.id).sort());
     for (const p of all) if (p.figure) expect(FIGURES).toHaveProperty(p.figure);
-    for (const p of worked) expect(p.methods![0]!.steps.length).toBeGreaterThan(2);
+    // The shared card shows the first method only, so a worked example has one, with its second way of getting there under a check line.
+    for (const p of worked) {
+      expect(p.methods, p.id).toHaveLength(1);
+      expect(p.explanation, p.id).toBe('');
+      expect(p.methods![0]!.steps.length, p.id).toBeGreaterThan(2);
+      expect(p.methods![0]!.steps.filter((s) => s.startsWith('Check')), p.id).toHaveLength(1);
+    }
+    // The pin force asked in the third example is derived in the steps a learner sees.
+    expect(byId('P005').methods![0]!.steps.join(' ')).toContain('every pin carries 21.65 N');
     for (const p of [...practice, ...items]) expect(p.methods![0]!.steps.length).toBeGreaterThan(1);
     for (const p of [...practice, ...items]) for (const hint of HINTS[p.id]!) expect(p.hint).toContain(hint);
     expect(Object.keys(HINTS).sort()).toEqual([...practice, ...items].map((p) => p.id).sort());
@@ -212,6 +220,12 @@ describe('questions and feedback', () => {
       const other = reply(String(f.expected * 1.7 + 13));
       expect(other).toContain(advice.otherwise);
     });
+  });
+  it('no reply to a wrong answer states the value or settles the choice', () => {
+    const said = (p: GearProblem) => Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]));
+    expect(said(byId('P108')).join(' ')).not.toMatch(/work is zero|average torque is|torque is positive|torque is negative/);
+    expect(said(byId('P102')).join(' ')).not.toMatch(/middle/);
+    for (const id of ['P003', 'P101', 'P106']) expect(said(byId(id)).join(' '), id).not.toMatch(/crank holds back|is counter-clockwise|T is positive/);
   });
   it('each concept check has one reply for each option, and only the right one says so', () => {
     for (const c of lesson.concepts) {

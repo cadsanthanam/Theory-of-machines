@@ -112,6 +112,8 @@ test('F02 More: the work over a turn, the collar, the angle box and Undo', async
   await activity(page, 2);
   await handle(page).fill('360');
   await more(page);
+  await expect(page.getByTestId('f02-numbers')).not.toContainText('Torque');
+  await page.getByRole('group', { name: /^My guess/ }).getByText('Less', { exact: true }).click();
   await expect(page.getByTestId('f02-numbers')).toContainText('24.10 N·m');
   await expect(page.locator('.vel-more')).toContainText('Raising: 151.4 J in, 48 J to the load, 103.4 J to friction.');
   await page.getByText('Add the collar').click();

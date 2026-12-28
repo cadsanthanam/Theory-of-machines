@@ -27,7 +27,7 @@ const STEPS: readonly (readonly [Step, string])[] = [[1, '1. Pull and let go'], 
 const INSTRUCTION: Record<Step, string> = {
   1: 'Pull the mass to one side and let it go.',
   2: 'Choose a heavier mass or a stiffer spring and let it go again.',
-  3: 'Let the mass go and watch the two bars.',
+  3: 'Press Show energy, let the mass go and watch the two bars.',
 };
 const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]> = {
   1: ['My guess: will a bigger pull take longer to come back?', ['Longer', 'Less time', 'The same time']],
@@ -49,6 +49,12 @@ function Choice<T extends string | number>({ name, legend, options, value, onPic
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
     <label key={v} className={value === v ? 'gear-option picked' : 'gear-option'}><input type="radio" name={name} value={v} checked={value === v} onChange={() => onPick(v)} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>;
 }
+
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
 
 export function TryVibration() {
   const [step, setStep] = useState<Step>(1), [now, setNow] = useState<Case>(RIG), [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
@@ -96,10 +102,11 @@ export function TryVibration() {
   };
   const jump = (t: number) => { setPlaying(false); setTyped(null); moveTo(Math.max(0, Math.min(AXIS_S, t))); };
   const scrub = (text: string) => {
-    const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+    const t = timeIn(text, AXIS_S);
     setPlaying(false); setTyped(text);
-    if (text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= AXIS_S + 5e-4) moveTo(Math.min(AXIS_S, t));
+    if (t !== null) moveTo(t);
   };
+  const timeError = typed === null || timeIn(typed, AXIS_S) !== null ? undefined : `Type a time from 0 to ${AXIS_S.toFixed(3)} s. The drawing still shows ${time.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   // Among the changes of mass and spring the unchanged rig is called what its button calls it.
@@ -178,7 +185,7 @@ export function TryVibration() {
       </> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v01-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: time, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(AXIS_S.toFixed(3))} step={0.001} testId="v01-time" />
+      <NumberControl label="Time along the axis" unit="s" text={typed ?? time.toFixed(3)} onText={scrub} min={0} max={Number(AXIS_S.toFixed(3))} step={0.001} error={timeError} testId="v01-time" />
       <div className="vel-controls">
         <Button onClick={() => jump(time - STEP_S)} data-testid="v01-back">Back {STEP_S} s</Button>
         <Button onClick={() => jump(time + STEP_S)} data-testid="v01-forward">Forward {STEP_S} s</Button>
@@ -190,7 +197,7 @@ export function TryVibration() {
         <div><dt>Position at release x0</dt><dd>{fig(1000 * now.x0M, 0)} mm</dd></div>
         <div><dt>Velocity at release v0</dt><dd>{now.v0MPerS} m/s</dd></div>
       </dl>
-      {table}
+      {open ? table : null}
       <p>Ideal spring with no mass, no friction and no air. Draft content, faculty review pending.</p>
     </div></details>
   </section>;

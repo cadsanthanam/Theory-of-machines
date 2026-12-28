@@ -234,10 +234,12 @@ export interface RunData extends CorrectionData {
   /** Force of the disc on its two bearings together. The steady weight of the rotor is not part of it. */
   readonly rotatingForce: number;
   readonly correctionMassRadius: number;
-  /** The six residual quantities are there only with a trial mass. */
+  /** The seven residual quantities are there only with a trial mass. */
   readonly residual?: number;
   readonly residualX?: number;
   readonly residualY?: number;
+  /** The angle of U′ on the disc: the heavy side with the trial mass fitted. */
+  readonly residualAngle?: number | Withheld;
   readonly residualClosed?: boolean;
   readonly residualShare?: number | Withheld;
   readonly residualForce?: number;
@@ -256,6 +258,7 @@ function solveCase(p: Params): Outcome<RunData> {
   const correction = correctionFor(u, p.correction);
   const trial = p.trialMass && {
     residual: stands.size, residualX: stands.x, residualY: stands.y, residualClosed: stands.balanced,
+    residualAngle: stands.angle_rad ?? withheld('underdetermined', 'rad', 'balanced: there is no unbalance left to point anywhere'),
     residualShare: u.balanced ? withheld('underdetermined', '1', 'the masses alone are already balanced, so there is no shake to compare with') : stands.size / u.size,
     residualForce: w2 * stands.size,
   };
@@ -319,6 +322,8 @@ export interface QueryData {
   readonly residualForceOnBearingsX?: number;
   readonly residualForceOnBearingsY?: number;
   readonly residualForceOnBearings?: number;
+  /** Where the force left with the trial mass points, in the fixed frame. */
+  readonly residualForceOnBearingsAngle?: number | Withheld;
   /** Turning moment of gravity about the axis, counter-clockwise positive, with the trial mass when there is one. */
   readonly weightMoment: number;
   /** What the disc does if let go on level knife edges at this angle. */
@@ -329,6 +334,7 @@ export interface QueryData {
 
 /** A vector fixed to the disc, seen in the fixed frame when the disc has turned through φ. */
 const turned = (x: number, y: number, phi: number): { x: number; y: number } => ({ x: x * Math.cos(phi) - y * Math.sin(phi), y: x * Math.sin(phi) + y * Math.cos(phi) });
+const noForce = (): Withheld => withheld('underdetermined', 'rad', 'there is no force to point anywhere');
 const position = (m: PointMass, phi: number): Position => ({ xM: m.radiusM * Math.cos(m.angleRad + phi), yM: m.radiusM * Math.sin(m.angleRad + phi) });
 
 function release(stands: ArrowSum, phi: number): Pick<QueryData, 'senseAtRelease' | 'turnToRest'> {
@@ -352,8 +358,8 @@ export function query(run: Run<Params, RunData>, phiRad: number): Outcome<QueryD
     massPositions: p.masses.map((m) => position(m, phi)),
     ...(p.trialMass ? { trialMassPosition: position(p.trialMass, phi) } : {}),
     forceOnBearingsX: force.x, forceOnBearingsY: force.y, forceOnBearings: u.rotatingForce,
-    forceOnBearingsAngle: u.balanced || w2 === 0 ? withheld('underdetermined', 'rad', 'there is no force to point anywhere') : inTurn(Math.atan2(force.y, force.x)),
-    ...(p.trialMass ? { residualForceOnBearingsX: left.x, residualForceOnBearingsY: left.y, residualForceOnBearings: w2 * stands.size } : {}),
+    forceOnBearingsAngle: u.balanced || w2 === 0 ? noForce() : inTurn(Math.atan2(force.y, force.x)),
+    ...(p.trialMass ? { residualForceOnBearingsX: left.x, residualForceOnBearingsY: left.y, residualForceOnBearings: w2 * stands.size, residualForceOnBearingsAngle: stands.balanced || w2 === 0 ? noForce() : inTurn(Math.atan2(left.y, left.x)) } : {}),
     weightMoment: -STANDARD_GRAVITY_M_S2 * turned(stands.x, stands.y, phi).x,
     ...release(stands, phi),
   };

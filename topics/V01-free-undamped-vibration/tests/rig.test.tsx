@@ -137,20 +137,28 @@ describe('the three activities', () => {
       () => { pick('What if', 'Four times the mass'); goTo(0.7); },
       () => { goTo(0.4); },
     ];
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const table = () => screen.queryByTestId('v01-table');
     for (const step of [1, 2, 3] as const) {
       const first = open();
       to(step);
+      more();
+      expect(table()).toBeNull();
       const radios = screen.getByRole('group', { name: GUESSES[step - 1]! });
       expect(radios.compareDocumentPosition(screen.getByTestId('v01-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(document.body.textContent).not.toMatch(/Why|fastest at the centre|Twice the mass gives/);
       guess(step);
       expect(document.body.textContent).toMatch(answers[step - 1]!);
+      expect(table()).not.toBeNull();
       first.unmount();
       const second = open();
       to(step);
+      more();
       expect(document.body.textContent).not.toMatch(answers[step - 1]!);
+      expect(table()).toBeNull();
       act[step - 1]!();
       expect(document.body.textContent).toMatch(answers[step - 1]!);
+      expect(table()).not.toBeNull();
       second.unmount();
     }
   });
@@ -159,6 +167,33 @@ describe('the three activities', () => {
     pick('My guess: will a bigger pull take longer to come back?', 'Longer');
     expect((screen.getByRole('radio', { name: 'Longer' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+describe('what the screen asks for and refuses', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    const box = within(screen.getByTestId('v01-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v01-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v01-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v01-time').textContent).not.toContain('Type a time');
+  });
+  it('names the button that fills the two bars in the instruction of the third activity', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '3. Follow the energy' }));
+    expect(screen.getByTestId('v01-instruction').textContent).toBe('Press Show energy, let the mass go and watch the two bars.');
+    expect(screen.getByRole('button', { name: 'Show energy' })).toBeTruthy();
   });
 });
 

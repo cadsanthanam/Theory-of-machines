@@ -98,7 +98,7 @@ describe('the two ways it swings', () => {
 
 describe('the guess stays optional', () => {
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides'].filter((id) => screen.queryByTestId(id));
+    const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides', 'v05-table'].filter((id) => screen.queryByTestId(id));
     const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
     const names = ['1. Find the two ways it swings', '2. Pull one mass only', '3. Tune the absorber'];
     const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(names[activity - 1]!); more(); };
@@ -108,7 +108,7 @@ describe('the guess stays optional', () => {
       () => { fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } }); type('0.4'); },
       () => { for (const k of [1100, 1700, 1600]) spring(k); },
     ];
-    const shown = [['v05-equation', 'v05-node'], ['v05-shares', 'v05-parts'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
+    const shown = [['v05-equation', 'v05-node', 'v05-table'], ['v05-shares', 'v05-parts', 'v05-table'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
     for (const activity of [1, 2, 3] as const) {
       const first = open();
       to(activity);
@@ -185,6 +185,51 @@ describe('tuning the absorber', () => {
     click('v05-spring-up');
     expect(root().getAttribute('data-explored')).toBe('true');
     expect(screen.getByTestId('v05-sides').textContent).toContain('in step');
+  });
+});
+
+describe('what the screen refuses and takes back', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    const box = within(screen.getByTestId('v05-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v05-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v05-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.2');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v05-time').textContent).not.toContain('Type a time');
+  });
+  it('holds the masses again when the middle spring is changed', () => {
+    open();
+    step('2. Pull one mass only');
+    fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } });
+    type('0.4');
+    expect(screen.getByTestId('v05-start').textContent).toContain('both have been let go');
+    click('v05-weak');
+    expect(screen.getByTestId('v05-start').textContent).toBe('Mass 1 is pulled 8 mm and mass 2 is held at rest.');
+    expect(rig()).toEqual(['8.000', '0.000']);
+  });
+  it('names the tuned spring under More while the stage has another one', () => {
+    open();
+    step('3. Tune the absorber');
+    guess(3);
+    const summary = screen.getByText('More');
+    (summary.parentElement as HTMLDetailsElement).open = true;
+    fireEvent(summary.parentElement!, new Event('toggle'));
+    const remarks = screen.getAllByTestId('v05-remark').map((p) => p.textContent!);
+    expect(remarks.filter((s) => /new resonances|Started from rest/.test(s))).toEqual([
+      expect.stringContaining('With the 1600 N/m spring the two new resonances'),
+      expect.stringContaining('Started from rest with the 1600 N/m spring'),
+    ]);
+    expect(screen.getByTestId('v05-response').textContent + screen.getByTestId('v05-response').innerHTML).toContain('With the 1600 N/m spring the machine is still');
   });
 });
 

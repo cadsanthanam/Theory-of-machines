@@ -66,12 +66,6 @@ const keys = () => [...screen.getByTestId('f03-strip').querySelectorAll('.plot-l
 const BOTH = ['Uniform pressure (new faces)', 'Uniform wear (run-in faces)'];
 const torques = () => screen.queryByTestId('f03-metrics')?.textContent ?? '';
 const all = () => screen.getByTestId('f03-experiment').textContent!;
-/** The text on the page while the table under the graph stays closed. */
-const visible = () => {
-  const copy = screen.getByTestId('f03-experiment').cloneNode(true) as HTMLElement;
-  for (const closed of copy.querySelectorAll('details.plot-values')) closed.remove();
-  return copy.textContent!;
-};
 const table = () => screen.getByTestId('f03-strip-table').textContent!;
 
 describe('the three activities', () => {
@@ -89,15 +83,14 @@ describe('the three activities', () => {
     open();
     assume('pressure');
     expect(says()).toBe('New faces press evenly: 1.415 MPa everywhere.');
-    expect([curves(), faint()]).toEqual(['uniformPressure', 'uniformWear']);
-    expect(keys()).toEqual(BOTH);
-    expect(plot()).toMatch(/Uniform pressure is a level line at 1\.415 MPa\. Drawn faint, for comparison: Uniform wear falls from 2\.122 MPa/);
-    expect(screen.getByTestId('f03-strip').querySelectorAll('[data-faint="true"] path')).toHaveLength(1);
+    // The curve for run-in faces answers the guess: it is not drawn, listed or described yet.
+    expect([curves(), faint()]).toEqual(['uniformPressure', null]);
+    expect(plot()).toMatch(/Uniform pressure is a level line at 1\.415 MPa\./);
+    expect(plot()).not.toMatch(/Uniform wear/);
+    expect(screen.getByTestId('f03-strip').querySelectorAll('[data-faint="true"] path')).toHaveLength(0);
     expect(torques()).toContain('28.00 N·m');
-    // The other curve is drawn faint, so the closed table lists it; its torque is not drawn and is nowhere.
-    expect(all()).not.toMatch(/27\.00/);
-    expect(visible()).not.toMatch(/2\.122|1\.061/);
-    expect(table()).toMatch(/Uniform pressure \(MPa\)Uniform wear \(MPa\)301\.4152\.122/);
+    expect(all()).not.toMatch(/27\.00|2\.122|1\.061/);
+    expect(table()).not.toMatch(/2\.122/);
     expect((screen.getByTestId('f03-strip').querySelector('details.plot-values') as HTMLDetailsElement).open).toBe(false);
     expect(rig().getAttribute('aria-label')).not.toMatch(/Uniform wear/);
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(1);
@@ -193,6 +186,48 @@ describe('the three activities', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Near the hole' }));
     expect((screen.getByRole('radio', { name: 'Near the hole' }) as HTMLInputElement).checked).toBe(true);
     expect(document.body.textContent).not.toMatch(/correct|wrong/i);
+  });
+});
+
+// What answers each guess: absent on entry, shown after a guess, shown after the action without one.
+describe('the guesses', () => {
+  const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
+  const more = () => { (document.querySelector('details.vel-more') as HTMLDetailsElement).open = true; };
+  const panel = () => document.querySelector('details.vel-more')!.textContent!;
+  const faintWear = () => faint() === 'uniformWear' && /Uniform wear falls/.test(plot());
+  describe('of activity 1: the curve for run-in faces', () => {
+    const absent = () => { expect(faint()).toBeNull(); expect(all()).not.toMatch(/2\.122/); expect(screen.getByTestId('f03-waiting').textContent).toContain('after your guess'); };
+    it('is not there on entry, nor after new faces are chosen', () => {
+      open();
+      expect(curves()).toBeNull();
+      expect(all()).not.toMatch(/2\.122/);
+      assume('pressure');
+      absent();
+    });
+    it('is drawn faint after a guess', () => { open(); pick('Near the outside'); assume('pressure'); expect(faintWear()).toBe(true); expect(screen.queryByTestId('f03-waiting')).toBeNull(); });
+    it('stays after run-in faces have been chosen, without a guess', () => {
+      open();
+      assume('wear');
+      expect(curves()).toBe('uniformWear');
+      assume('pressure');
+      expect(faintWear()).toBe(true);
+    });
+  });
+  const later = [
+    { n: 2, pick: 'Both the same', held: () => [screen.queryByTestId('f03-ring-table')], act: () => slide(55) },
+    { n: 3, pick: 'Further apart', held: () => [screen.queryByTestId('f03-sweep-table'), screen.queryByTestId('f03-ratio'), screen.queryByTestId('f03-ratio-table'), /falls towards 1/.test(panel()) || null], act: () => slide(55) },
+  ];
+  for (const a of later) describe(`of activity ${a.n}`, () => {
+    const enter = () => { open(); activity(a.n); more(); };
+    const absent = () => { expect(a.held().filter(Boolean)).toEqual([]); expect(screen.getByTestId('f03-waiting').textContent).toContain('after your guess'); };
+    const present = () => { expect(a.held().filter((x) => !x)).toEqual([]); expect(screen.queryByTestId('f03-waiting')).toBeNull(); };
+    it('holds the answer on entry', () => { enter(); absent(); });
+    it('shows it after a guess', () => { enter(); pick(a.pick); present(); });
+    it('shows it after the action without a guess, until Reset', () => {
+      enter(); a.act(); present();
+      fireEvent.click(screen.getByTestId('f03-reset'));
+      absent();
+    });
   });
 });
 

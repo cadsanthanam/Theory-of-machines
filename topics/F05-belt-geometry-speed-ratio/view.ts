@@ -198,8 +198,8 @@ export function fitInput(): F05Input {
   return inputFor({ ...base, lengthM: FIT_LENGTH_M });
 }
 
-/** What the learner has done: a drive played, the belt unrolled to the end, or a centre distance shown. */
-export interface Tried { readonly played?: Drive; readonly unrolled?: boolean; readonly centreMm?: number }
+/** What the learner has done: a drive put on the pulleys or played, the belt unrolled to the end, or a centre distance shown. */
+export interface Tried { readonly shown?: Drive; readonly played?: Drive; readonly unrolled?: boolean; readonly centreMm?: number }
 
 /** Whether what was tried completes the activity (SSOT 3.3). */
 export function explored(id: ActivityId, tried: readonly Tried[]): boolean {
@@ -208,6 +208,21 @@ export function explored(id: ActivityId, tried: readonly Tried[]): boolean {
   const seen = new Set(tried.flatMap((t) => (t.centreMm === undefined ? [] : [t.centreMm])));
   return seen.size >= 3 && [...seen].some((c) => c <= CROSSED_CLOSE_MM);
 }
+
+/**
+ * Whether what answers the activity's guess may be shown: after a guess, or after the learner has done what the guess is about.
+ * For the first activity that is putting the crossed belt on; for the other two, completing them.
+ */
+export function revealed(id: ActivityId, guessed: boolean, tried: readonly Tried[]): boolean {
+  if (guessed) return true;
+  return id === 'A001' ? tried.some((t) => t.shown === 'crossed' || t.played === 'crossed') : explored(id, tried);
+}
+/** The line under More while the answers wait. */
+export const WAITING_LINES: Readonly<Record<ActivityId, string>> = {
+  A001: 'What to observe, the numbers and the two drawings appear after your guess, or once you have chosen Crossed.',
+  A002: 'What to observe and the numbers appear after your guess, or once you have unrolled the belt.',
+  A003: `What to observe, the numbers and the table appear after your guess, or once you have tried three shaft distances, one of them ${CROSSED_CLOSE_MM} mm or closer.`,
+};
 
 /** The "What you found" sentence of an activity. */
 export function foundSentence(id: ActivityId): string {

@@ -308,6 +308,44 @@ describe('F06 properties', () => {
     }
   });
 
+  it('draws every point of the preset curve from the limit, the mass, the ratio and the no-power speed of the fixtures', () => {
+    const of = (id: string, output: string) => fixtures.find((f) => f.id === `F06-${id}`)!.expected.find((e) => e.output === output)!.value as number;
+    const ratio = of('F1', 'limitingRatio'), v0 = of('F2', 'noPowerSpeedMPerS'), curve = valid(preset).powerCurve!;
+    expect(curve).toHaveLength(101);
+    curve.forEach((p, i) => {
+      const v = (v0 * i) / 100;
+      expect(p.beltSpeedMPerS).toBeCloseTo(v, 9);
+      expect(p.powerW).toBeCloseTo((900 - 0.35 * v * v) * (1 - 1 / ratio) * v, 6);
+    });
+  });
+
+  it('gives the half rim pull and the two gripping tensions the reference prints', () => {
+    const { lesson } = JSON.parse(readFileSync(new URL('../draft/fixtures.json', import.meta.url), 'utf8')) as { lesson: { key: string; value: number }[] };
+    const want = (key: string) => lesson.find((e) => e.key === key)!.value;
+    const atLimitData = valid(preset);
+    expect(atLimitData.tightGrippingTensionN).toBeCloseTo(want('c4.grippingTight'), 9);
+    expect(atLimitData.slackGrippingTensionN).toBeCloseTo(want('c4.grippingSlack'), 9);
+    const range = valid({ ...common, given: 'power-required', loadPowerW: 3000, tensionLimitN: 900 });
+    expect(range.halfRimPullN).toBeCloseTo(want('c4.halfRimPull'), 9);
+    const belt = (mu: number, wrapDeg: number, m: number, v: number) =>
+      ({ section: 'flat', frictionCoefficient: mu, wrapDriverRad: (wrapDeg * Math.PI) / 180, beltMassPerMetre: m, beltSpeedMPerS: v }) as const;
+    const second = valid({ ...belt(0.35, 170, 0.25, 12), given: 'initial-tension', initialTensionN: 500, loadPowerW: 2500 });
+    expect(second.halfRimPullN).toBeCloseTo(want('p006.halfRimPull'), 9);
+    const fifth = valid({ ...belt(0.3, 160, 0.3, 10), given: 'initial-tension', initialTensionN: 450, loadPowerW: 3000 });
+    expect(fifth.halfRimPullN).toBeCloseTo(want('p105.halfRimPull'), 9);
+    expect(fifth.tightGrippingTensionN).toBeCloseTo(want('p105.grippingTight'), 9);
+    expect(fifth.slackGrippingTensionN).toBeCloseTo(want('p105.grippingSlack'), 9);
+    for (const [pair, tight, slack] of [[[600, 300], 'A', 'A'], [[650, 290], 'B', 'B']] as const) {
+      const d = valid({ ...belt(0.3, 160, 0.2, 10), given: 'tension-pair', tightTensionN: pair[0], slackTensionN: pair[1] });
+      expect(d.tightGrippingTensionN).toBeCloseTo(want('p101.grippingTight' + tight), 9);
+      expect(d.slackGrippingTensionN).toBeCloseTo(want('p101.grippingSlack' + slack), 9);
+    }
+    // A pair whose slack side is not above T_c has no gripping ratio, and so no gripping tensions either.
+    const impossible = valid({ ...common, given: 'tension-pair', tightTensionN: 900, slackTensionN: 20 });
+    expect(impossible.tightGrippingTensionN).toBeUndefined();
+    expect(impossible.slackGrippingTensionN).toBeUndefined();
+  });
+
   it('never reports a pair below the limit as slipping, nor one above it as holding', () => {
     for (const g of GRID) {
       const L = ratioOf(g.mu, g.theta), tc = g.m * g.v * g.v, slackGrip = 100;

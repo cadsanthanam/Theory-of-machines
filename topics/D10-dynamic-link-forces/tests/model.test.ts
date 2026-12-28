@@ -299,4 +299,24 @@ describe('what the screens draw', () => {
     }
     expect((turn.rockerSwingRad! * 180) / Math.PI).toBeCloseTo(n('shared.swingDeg'), 9);
   });
+  it('every term of the two moment equations of the rocker-first solution', () => {
+    const k = model.rockerFirstTerms(PRESET, q);
+    close([k.crossG4, k.crossG3, k.k1, k.k2, k.D, k.nx, k.ny], [n('p001.crossG4'), n('p001.crossG3'), n('p001.k1'), n('p001.k2'), n('p001.D'), n('p001.numeratorX'), n('p001.numeratorY')], 'terms');
+    close(k.P3, v('p001.P3'), 'P3'); close(k.P4, v('p001.P4'), 'P4');
+    close([k.nx / k.D, k.ny / k.D], q.F43.vectorN, 'F43');
+  });
+  it('the work a load couple takes over one swing of the rocker', () => {
+    expect(runOf({ ...PRESET, rockerLoadCoupleNm: -1.5 }).turn.loadWorkPerSwingJ).toBeCloseTo(n('shared.loadWork'), 9);
+    expect(runOf(PRESET).turn.loadWorkPerSwingJ).toBe(0);
+  });
+  it('the speed at which the inertia asks for as much torque as the weights', () => {
+    const want = (fixture('D10-F8-3').expected as { speedOfEqualTorques: { value: number } }).speedOfEqualTorques.value;
+    const preset = model.equalTorqueSpeed(PRESET, deg(90));
+    expect(preset.status).toBe('valid');
+    expect(Math.abs((preset as { valueSI: number }).valueSI - want)).toBeLessThanOrEqual(1e-8);
+    // The answer does not depend on the speed, the plane or the load the parameters happen to carry.
+    expect(model.equalTorqueSpeed({ ...PRESET, crankSpeedRadPerS: 7, plane: 'vertical', rockerLoadCoupleNm: -1.5 }, deg(90))).toEqual(preset);
+    // Links without mass ask for no torque either way: there is no such speed.
+    expect(model.equalTorqueSpeed({ ...PRESET, crankMassKg: 0, couplerMassKg: 0, rockerMassKg: 0, couplerInertiaKgM2: 0, rockerInertiaKgM2: 0 }, deg(90)).valueSI).toBeNull();
+  });
 });

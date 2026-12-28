@@ -87,7 +87,12 @@ export interface F06Data {
   readonly slackTensionN?: number;
   /** Absent also when the slack side is not above T_c. */
   readonly grippingRatio?: number;
+  /** T - T_c of the two sides, present with the gripping ratio. */
+  readonly tightGrippingTensionN?: number;
+  readonly slackGrippingTensionN?: number;
   readonly rimPullN?: number;
+  /** Half the rim pull: what the load adds to T_0 on the tight side and takes from it on the slack side. */
+  readonly halfRimPullN?: number;
   readonly powerW?: number;
   /** (T_1 + T_2) / 2: approximate. */
   readonly initialTensionN?: number;
@@ -295,8 +300,9 @@ export function solveBeltTension(input: F06Input): Outcome<F06Data> {
   const tensions = (tight: number, slack: number, pull: number, power: number, initial: number, gripping: number | undefined): Partial<F06Data> => ({
     tightTensionN: tight + 0,
     slackTensionN: slack + 0,
-    ...(gripping === undefined ? {} : { grippingRatio: gripping }),
+    ...(gripping === undefined ? {} : { grippingRatio: gripping, tightGrippingTensionN: tight - tc, slackGrippingTensionN: slack - tc }),
     rimPullN: pull + 0,
+    halfRimPullN: pull / 2 + 0,
     powerW: power + 0,
     initialTensionN: initial + 0,
   });

@@ -127,9 +127,36 @@ describe('the dampers and the mounts', () => {
   });
 });
 
+describe('the floor force waits for a guess or Play', () => {
+  it('holds the line under the machine, the cycle table and the trace of a case that has not been played', () => {
+    open();
+    step('2. Add damping');
+    const summary = screen.getByText('More');
+    (summary.parentElement as HTMLDetailsElement).open = true;
+    fireEvent(summary.parentElement!, new Event('toggle'));
+    const values = () => screen.getByTestId('v04-values').textContent;
+    const shown = () => ['v04-table', 'v04-trace'].filter((id) => screen.queryByTestId(id));
+    for (const act of [() => {}, () => pick('Damper', 'Heavy damper (2000 N·s/m)')]) {
+      act();
+      expect(values()).not.toContain('Force on the floor');
+      expect(values()).toContain('Machine swing');
+      expect(shown()).toEqual([]);
+    }
+    fireEvent.click(screen.getByTestId('v04-forward'));
+    expect(values()).toContain('Force on the floor up to');
+    expect(shown()).toEqual(['v04-table', 'v04-trace']);
+    pick('Speed', '600 rev/min');
+    expect(values()).not.toContain('Force on the floor');
+    expect(shown()).toEqual([]);
+    guess(2);
+    expect(values()).toContain('Force on the floor up to');
+    expect(shown()).toEqual(['v04-table', 'v04-trace']);
+  });
+});
+
 describe('the guess stays optional', () => {
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor', 'v04-parts', 'v04-both', 'v04-mounts', 'v04-sink', 'v04-rule', 'v04-compare'].filter((id) => screen.queryByTestId(id));
+    const answers = () => ['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor', 'v04-parts', 'v04-both', 'v04-mounts', 'v04-sink', 'v04-rule', 'v04-compare', 'v04-table', 'v04-trace'].filter((id) => screen.queryByTestId(id));
     const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
     const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(activity === 2 ? '2. Add damping' : '3. Choose the mounts'); more(); };
     const forward = () => fireEvent.click(screen.getByTestId('v04-forward'));
@@ -138,7 +165,7 @@ describe('the guess stays optional', () => {
       () => { forward(); pick('Damper', 'Heavy damper (2000 N·s/m)'); forward(); pick('Speed', '600 rev/min'); forward(); pick('Damper', 'Light damper (400 N·s/m)'); forward(); },
       () => { pick('Mounts', 'Stiff (160 kN/m)'); forward(); pick('Mounts', 'Medium (40 kN/m)'); forward(); pick('Mounts', 'Soft (25 kN/m)'); forward(); },
     ];
-    const shown = [['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor'], ['v04-parts', 'v04-both'], ['v04-mounts', 'v04-sink', 'v04-rule']];
+    const shown = [['v04-peak', 'v04-begin', 'v04-speeds', 'v04-floor'], ['v04-parts', 'v04-both', 'v04-table', 'v04-trace'], ['v04-mounts', 'v04-sink', 'v04-rule', 'v04-table']];
     for (const activity of [1, 2, 3] as const) {
       const first = open();
       to(activity);
@@ -151,9 +178,31 @@ describe('the guess stays optional', () => {
       to(activity);
       expect(answers()).toEqual([]);
       act[activity - 1]!();
-      expect(answers()).toEqual(activity === 2 ? [...shown[1]!, 'v04-compare'] : shown[activity - 1]);
+      expect(answers()).toEqual(activity === 2 ? ['v04-parts', 'v04-both', 'v04-compare', 'v04-table', 'v04-trace'] : shown[activity - 1]);
       second.unmount();
     }
+  });
+});
+
+describe('what the screen refuses', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    step('2. Add damping');
+    const box = within(screen.getByTestId('v04-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v04-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.02');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v04-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.02');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v04-time').textContent).not.toContain('Type a time');
   });
 });
 
