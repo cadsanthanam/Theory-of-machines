@@ -63,7 +63,7 @@ export const lesson: LessonData = {
     question: `Four ways to lift a follower ${pre.liftMm} mm in a tenth of a second. Which needs the least acceleration, and which asks for an acceleration that is not a finite number?`,
     paragraphs: [
       'A cam on a packaging line lifts a pusher, holds it while a carton slides under, and lowers it again, once every turn. An engine’s valve is opened the same way. Before anyone cuts the cam, someone has to decide how the follower should move: how fast it starts, how fast it goes, and how it stops.',
-      'That choice is called the motion law. In this topic you will compare four of them on one motion.',
+      'That choice is called the motion law.',
     ],
     guess: `The follower rises ${pre.liftMm} mm while the cam turns ${deg(pre.riseDeg)}. Which law do you think needs the smallest acceleration: moving at a steady speed, or starting and stopping gently?`,
     guessNote: 'Write your guess down. The experiment will show you.',

@@ -86,7 +86,7 @@ export type Quantity = 's' | 'v' | 'a' | 'j';
 export const ACTIVITIES: readonly Activity[] = [
   { key: 'read', name: 'Read the diagram', instruction: 'Turn the cam and follow the dot along the diagram.', startDeg: 0, quantity: 's' },
   { key: 'laws', name: 'Same lift, four laws', instruction: 'Choose a law for the rise, then press Show velocity.', startDeg: 0, quantity: 's', guess: 'Which law will need the least acceleration?' },
-  { key: 'jumps', name: 'Find the jumps', instruction: 'Show acceleration and step the cam through the start of the rise.', startDeg: 350, quantity: 'a', guess: 'Will the cycloidal law jump?' },
+  { key: 'jumps', name: 'Find the jumps', instruction: 'Step the cam through the start of the rise and watch the acceleration.', startDeg: 350, quantity: 'a', guess: 'Will the cycloidal law jump?' },
 ];
 export const NEXT_QUANTITY: Record<'s' | 'v' | 'a', { readonly to: 's' | 'v' | 'a'; readonly label: string }> = { s: { to: 'v', label: 'Show velocity' }, v: { to: 'a', label: 'Show acceleration' }, a: { to: 's', label: 'Show displacement' } };
 export const done = {

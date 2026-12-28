@@ -71,6 +71,69 @@ describe('the three activities', () => {
     expect(screen.getByTestId('c02-value').textContent).toContain('Not defined here');
     expect(screen.getByTestId('c02-not-finite').textContent).toContain('not finite');
   });
+  // What answers a guess: absent on entry, shown after a guess, shown after the activity's action without one.
+  const guess = (option: string) => fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: option }));
+  const laws = () => { open(); fireEvent.click(screen.getByTestId('c02-next')); more(); };
+  const lawsAbsent = () => {
+    expect(screen.queryByTestId('c02-laws')).toBeNull();
+    expect(screen.queryByTestId('c02-table')).toBeNull();
+    expect(screen.getByTestId('c02-tables-held').textContent).toContain('after your guess');
+  };
+  const lawsPresent = () => {
+    expect(screen.getByTestId('c02-laws').querySelectorAll('tbody tr')).toHaveLength(4);
+    expect(screen.getByTestId('c02-table')).not.toBeNull();
+    expect(screen.queryByTestId('c02-tables-held')).toBeNull();
+  };
+  it('holds back the table of the four laws on entry', () => {
+    laws();
+    lawsAbsent();
+    pick('Law for the rise', 'Cycloidal');
+    lawsAbsent();
+  });
+  it('shows the table of the four laws after a guess', () => {
+    laws();
+    guess('Cycloidal');
+    lawsPresent();
+  });
+  it('shows the table of the four laws once the velocity is shown, without a guess', () => {
+    laws();
+    fireEvent.click(screen.getByTestId('c02-show'));
+    lawsPresent();
+  });
+  const cycloidal = () => { open(); fireEvent.click(screen.getByRole('button', { name: '3. Find the jumps' })); more(); pick('Law for the rise', 'Cycloidal'); };
+  // The first point drawn: at 0° when the rise is drawn, past the end of the rise when it is left blank.
+  const firstX = () => Number(/^M([\d.]+)/.exec(screen.getByTestId('c02-diagram').querySelector('[data-series^=Acceleration] path')!.getAttribute('d')!)![1]);
+  const riseAbsent = () => {
+    expect(screen.queryByTestId('c02-joins')).toBeNull();
+    expect(screen.queryByTestId('c02-jerk')).toBeNull();
+    expect(screen.queryByTestId('c02-table')).toBeNull();
+    expect(screen.getByTestId('c02-held').textContent).toContain('left blank');
+    return firstX();
+  };
+  const risePresent = () => {
+    expect(screen.getByTestId('c02-joins')).not.toBeNull();
+    expect(screen.getByTestId('c02-jerk')).not.toBeNull();
+    expect(screen.queryByTestId('c02-held')).toBeNull();
+  };
+  it('holds back the cycloidal rise on entry', () => {
+    cycloidal();
+    const blank = riseAbsent();
+    fireEvent.change(slider(), { target: { value: '120' } });
+    expect(screen.queryByTestId('c02-state')).toBeNull();
+    guess('No, it does not');
+    expect(firstX()).toBeLessThan(blank);
+  });
+  it('shows the cycloidal rise after a guess', () => {
+    cycloidal();
+    guess('Yes, it jumps');
+    risePresent();
+  });
+  it('shows the cycloidal rise once the cam is stepped onto its start, without a guess', () => {
+    cycloidal();
+    for (let i = 0; i < 10; i++) fireEvent.click(screen.getByTestId('c02-forward'));
+    risePresent();
+    expect(says()).not.toBe('');
+  });
   it('stops a step on a join that it would pass', () => {
     open();
     slide(117);
