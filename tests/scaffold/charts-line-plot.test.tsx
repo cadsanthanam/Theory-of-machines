@@ -59,6 +59,42 @@ describe('LinePlot', () => {
     expect(container.textContent).toContain('half way');
     expect(container.querySelectorAll('[data-dot]')).toHaveLength(2);
   });
+  it('draws a faint series thin and pale behind the others, in the legend too, keeping its dashes', () => {
+    const { container } = render(<LinePlot {...base} series={[{ name: 'This run', points: wave }, { name: 'The run before', points: wave, faint: true, dots: [[0, 10]] }, { name: 'Third', points: wave }]} />);
+    const drawn = [...container.querySelectorAll('[data-series]')];
+    expect(drawn.map((g) => g.getAttribute('data-series'))).toEqual(['The run before', 'Third', 'This run']); // back to front
+    expect(drawn.map((g) => g.hasAttribute('data-faint'))).toEqual([true, false, false]);
+    const faint = drawn[0]!.querySelector('path')!, full = drawn[2]!.querySelector('path')!;
+    expect(Number(faint.getAttribute('stroke-width'))).toBeLessThan(Number(full.getAttribute('stroke-width')));
+    expect([faint.getAttribute('stroke-opacity'), full.getAttribute('stroke-opacity')]).toEqual(['0.55', null]);
+    expect(faint.getAttribute('stroke-dasharray')).toBe('8 5');
+    expect(drawn[0]!.querySelector('[data-dot]')!.getAttribute('fill-opacity')).toBe('0.55');
+    const samples = [...container.querySelectorAll('.plot-legend line')];
+    expect(samples.map((l) => l.getAttribute('stroke-opacity'))).toEqual([null, '0.55', null]);
+  });
+  it('moves a line label that would cover another one, and leaves labels that have room where they were', () => {
+    const labels = (lines: LinePlotProps['lines']) => {
+      const view = render(<LinePlot {...base} lines={lines!} />);
+      const all = [...view.container.querySelectorAll('[data-line] text')].map((t) => {
+        const x = Number(t.getAttribute('x')), y = Number(t.getAttribute('y')), w = t.textContent!.length * 7.4, end = t.getAttribute('text-anchor') === 'end';
+        return { x0: end ? x - w : x, x1: end ? x : x + w, y0: y - 11, y1: y + 4, y };
+      });
+      view.unmount();
+      return all;
+    };
+    const apart = (all: ReturnType<typeof labels>) => all.every((a, i) => all.slice(i + 1).every((b) => !(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1)));
+    const far = labels([{ axis: 'x', at: 0.4, label: 'first' }, { axis: 'x', at: 1.6, label: 'second' }, { axis: 'y', at: -5, label: 'limit' }]);
+    expect(far[0]!.y).toBe(far[1]!.y); // both on the usual row
+    for (const near of [
+      [{ axis: 'x', at: 0.95, label: 'resonance' }, { axis: 'x', at: 1, label: 'natural frequency' }, { axis: 'x', at: 1.05, label: 'damped' }],
+      [{ axis: 'y', at: 5, label: 'largest so far' }, { axis: 'y', at: 5.2, label: 'the limit' }, { axis: 'y', at: 4.8, label: 'mean torque' }],
+      [{ axis: 'y', at: 9.8, label: 'static value' }, { axis: 'x', at: 1.95, label: 'end of range' }],
+    ] as const) {
+      const all = labels(near);
+      expect(all).toHaveLength(near.length);
+      expect(apart(all), near.map((l) => l.label).join(', ')).toBe(true);
+    }
+  });
   it('fills between the points and a level in two parts, above and below, and names them', () => {
     const { container } = render(<LinePlot {...base} areas={[{ points: wave, level: 0, above: 'more than the mean', below: 'less than the mean' }]} />);
     const above = container.querySelector('[data-side=above]')!, below = container.querySelector('[data-side=below]')!;

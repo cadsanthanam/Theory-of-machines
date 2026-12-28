@@ -1,0 +1,11 @@
+/* D12 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.d12-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.d12-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.d12-stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.d12-stage:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.d12-view{margin:0;min-width:0;width:100%;max-width:560px;justify-self:center}
+.d12-view figcaption{margin-bottom:4px;font-size:14px;color:var(--muted)}
+.d12-check{width:fit-content;max-width:100%;margin:4px 0;align-self:start;justify-self:start}
+.d12-pair{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* The lesson's drawings have no stage class, and an SVG label is black unless told otherwise: it must follow the theme. */
+.d12-figure svg text{fill:var(--text)}
