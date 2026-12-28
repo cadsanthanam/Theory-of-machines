@@ -37,6 +37,10 @@ export interface CamEvent { readonly kind: 'lowest' | 'highest'; readonly theta_
 
 export interface DiscCamData {
   readonly baseRadius: number;
+  /** The farthest the disc reaches from the turning centre, R + q. */
+  readonly largestRadius: number;
+  /** Knife edge and roller: the nearest and farthest the trace point comes to the turning centre. */
+  readonly traceDistance?: readonly [number, number];
   /** Absent for a flat face. */
   readonly primeRadius?: number;
   /** The path of the trace point as seen from the cam. Absent for a flat face. */
@@ -156,7 +160,8 @@ export function solve(input: DiscCamInput): Outcome<DiscCamData> {
   const v = c.value, { tip, R, q, e, Rr } = v, x = extremes(v), moves = q > 0, roller = tip === 'roller';
   const data: DiscCamData = {
     baseRadius: R - q,
-    ...(tip === 'flat' ? {} : { primeRadius: R - q + Rr, pitchCurve: { centreCamFrame: [0, -q + 0] as const, radius: R + Rr } }),
+    largestRadius: R + q,
+    ...(tip === 'flat' ? {} : { traceDistance: [R + Rr - q, R + Rr + q] as const, primeRadius: R - q + Rr, pitchCurve: { centreCamFrame: [0, -q + 0] as const, radius: R + Rr } }),
     // Along a line from the turning centre the gap is smallest on the line through both centres and largest square to it.
     ...(roller ? { pitchGap: { squareToCircles: Rr, smallestAlongRay: Rr, largestAlongRay: Math.sqrt((R + Rr) ** 2 - q * q) - Math.sqrt(R * R - q * q) } } : {}),
     lowestHeight: x.low, highestHeight: x.high, lift: x.high - x.low,

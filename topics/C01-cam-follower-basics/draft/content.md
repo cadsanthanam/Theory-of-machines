@@ -46,7 +46,7 @@ A cam and its follower are joined by a higher pair. <!-- link: M01 Concepts, "Co
 **What you will be able to do.**
 1. Describe any follower in three words: how it moves, what touches the cam, and where its line lies.
 2. Name the trace point, base circle, prime circle, pitch curve and cam profile on a drawing, and work out their radii for a round disc cam.
-3. Explain why the follower's motion is set by the path of its trace point. Find the lift and the cam angle of the rise from one turn, with the follower in line and off to one side.
+3. Explain what decides how the follower moves, using one cam and three followers. Find the lift and the cam angle of the rise from one turn, with the follower in line and off to one side.
 
 **Primary action:** Start the experiment. Secondary link: Concepts.
 
@@ -256,9 +256,9 @@ In line, the bracket is never negative, and it gets smaller as Re grows. So with
 - A flat face on the same line still lifts 20.00 mm in 180°, because a flat plate rests on the top of the disc wherever its line is. <!-- source: ch04 L85 -->
 
 **Equations (More).** Write Re = R for a knife edge and Re = R + Rr for a roller. They hold while the follower's line is less than Re − q from the turning centre.
-- Lowest height: y_lo = √((Re − q)² − e²).
-- Highest height: y_hi = √((Re + q)² − e²).
-- Lift: h = y_hi − y_lo.
+- Lowest height: yₗₒ = √((Re − q)² − e²).
+- Highest height: yₕᵢ = √((Re + q)² − e²).
+- Lift: h = yₕᵢ − yₗₒ.
 - Rise: β = 180° + asin(e/(Re − q)) − asin(e/(Re + q)).
 - Return: 360° − β.
 
@@ -725,7 +725,7 @@ Which is the pitch curve? Curve B has radius 62 mm, the disc centre is 9 mm from
 - a roller of radius 8 mm on a line 12 mm to the right of the turning centre;
 - the cam turns anticlockwise.
 
-Give the lift and the cam angle of the rise. What would a flat face on the same line give? You may read the values from the displacement diagram instead of calculating.
+Give the lift and the cam angle of the rise. What would a flat face on the same line give?
 
 **Fields.**
 - Roller lift: answer: 20.38 mm
@@ -763,7 +763,7 @@ Give the lift and the cam angle of the rise. What would a flat face on the same 
 - The pitch circle has radius R + Rr about the disc centre.
 - In line, the lift is 2q for every tip.
 - Knife edge: y = −q cos θ + √(R² − (e − q sin θ)²). The roller uses R + Rr. The flat face has y = R − q cos θ.
-- With an offset: y_lo = √((Re − q)² − e²), y_hi = √((Re + q)² − e²), and the rise is 180° + asin(e/(Re − q)) − asin(e/(Re + q)). These hold while the follower's line is less than Re − q from the turning centre.
+- With an offset: yₗₒ = √((Re − q)² − e²), yₕᵢ = √((Re + q)² − e²), and the rise is 180° + asin(e/(Re − q)) − asin(e/(Re + q)). These hold while the follower's line is less than Re − q from the turning centre.
 
 **Take-away.** The follower moves as its trace point moves around the cam. For a roller, that path is the pitch curve, not the cam's edge.
 
