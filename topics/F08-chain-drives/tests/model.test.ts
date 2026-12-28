@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import * as model from '../model';
+import { chainRun } from '../run';
 import type { Params, QueryData, RunData } from '../model';
 import { createRun } from '../../../src/shared/scientific-run';
 import type { Run } from '../../../src/shared/scientific-run';
@@ -392,6 +393,13 @@ describe('input and state rules', () => {
     for (const key of lengthKeys) expect(Object.keys(data())).not.toContain(key);
     expect(Object.keys(data({ lengthMode: 'given-links', links: 92 }))).not.toContain('pitchesShortFormula');
     for (const key of ['leastDriverTeeth', 'leastTeethBound']) expect(Object.keys(data())).not.toContain(key);
+  });
+
+  it('accepts a run as the run adapter records it, with no solver setting', async () => {
+    const run = await chainRun.run(P);
+    expect(run.input.solverConfig).toEqual({});
+    expect(model.solve(run.input)).toEqual(run.result);
+    expect(run.result.status).toBe('valid');
   });
 
   it('a snapshot of another model, version or setting is unsupported', () => {

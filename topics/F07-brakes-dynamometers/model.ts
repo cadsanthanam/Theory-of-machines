@@ -4,7 +4,7 @@
 // The limiting tension ratio e^(mu theta) belongs to F06 and is taken from its `wrapRatio`; it is never written here. The friction
 // law is F01's, as a concept only (one contact, mu times N), so nothing is imported from F01. Closed forms only. No React, no drawing.
 import type { Diagnostic, Failure, Model, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
-import { wrapRatio } from '../F06-belt-tension-power/model';
+import { MODEL_VERSION as F06_MODEL_VERSION, wrapRatio } from '../F06-belt-tension-power/model';
 
 export const TOPIC_ID = 'F07';
 export const MODEL_ID = 'f07-brake-dynamometer';
@@ -420,7 +420,8 @@ const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI'
 export function solve(input: Snapshot<F07Input>): Outcome<F07Data> {
   const supported = isRecord(input) && Object.keys(input).sort().join() === SNAPSHOT_KEYS.join()
     && input.topicId === TOPIC_ID && input.modelId === MODEL_ID && input.modelVersion === MODEL_VERSION && input.schemaVersion === SCHEMA_VERSION
-    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).length === 0;
+    && input.conventionId === CONVENTION_ID && isRecord(input.solverConfig) && Object.keys(input.solverConfig).join() === 'modelF06'
+    && input.solverConfig.modelF06 === F06_MODEL_VERSION;
   if (!supported) return { status: 'unsupported', diagnostics: [note('f07.unsupported-snapshot', 'This is not a run of this model.', 'input')] };
   return solveBrake(input.parametersSI);
 }

@@ -30,7 +30,8 @@ describe('D08 runs', () => {
     const a = await adapter.run(PRESET), b = await adapter.run(Object.fromEntries(Object.entries(PRESET).reverse()) as unknown as Params);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd08-two-plane-balance', modelVersion: metadata.modelApiVersion, conventionId: 'rotor-ccw-v1', parametersSI: PRESET, solverConfig: { method: 'closed form', zeroRule: 1e-12, modelD07: '0.1.0' } });
+    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd08-two-plane-balance', modelVersion: metadata.modelApiVersion, conventionId: 'rotor-ccw-v1', parametersSI: PRESET });
+    expect(a.input.solverConfig).toEqual({ modelD07: '0.1.0' });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with every input', async () => {
