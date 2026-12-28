@@ -205,7 +205,7 @@ export function TryDamping() {
         <div><dt>Velocity at release v0</dt><dd>{now.v0MPerS} m/s</dd></div>
         <div><dt>Settling band</dt><dd>{fig(1000 * now.bandM, 0)} mm each side</dd></div>
       </dl>
-      {table}
+      {open ? table : null}
       <p>Ideal damper whose force grows with speed, a spring with no mass and no dry friction. Draft content, faculty review pending.</p>
     </div></details>
   </section>;

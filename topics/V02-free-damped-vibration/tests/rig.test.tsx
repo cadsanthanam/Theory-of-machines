@@ -134,8 +134,9 @@ describe('the three activities', () => {
     expect(screen.getByTestId('v02-trace').textContent).toContain('Curve through the tops');
   });
   it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
-    const answers = () => ['v02-falls', 'v02-tops', 'v02-under', 'v02-band-table', 'v02-three', 'v02-compare'].filter((id) => screen.queryByTestId(id));
-    const to = (activity: 1 | 2) => { if (activity === 2) step('2. Try three dampers'); };
+    const answers = () => ['v02-falls', 'v02-tops', 'v02-under', 'v02-band-table', 'v02-three', 'v02-compare', 'v02-table'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const to = (activity: 1 | 2) => { if (activity === 2) step('2. Try three dampers'); more(); };
     for (const activity of [1, 2] as const) {
       const first = open();
       to(activity);
@@ -143,16 +144,24 @@ describe('the three activities', () => {
       expect(radios.compareDocumentPosition(screen.getByTestId('v02-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       guess(activity);
-      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under']);
+      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops', 'v02-table'] : ['v02-under', 'v02-band-table', 'v02-three', 'v02-table']);
       first.unmount();
       const second = open();
       to(activity);
       expect(answers()).toEqual([]);
       if (activity === 1) goTo(1);
       else { goTo(1.5); pick('Damper', 'Critical, 100 N·s/m'); goTo(0.3); pick('Damper', 'Heavy, 200 N·s/m'); goTo(0.6); }
-      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under', 'v02-compare']);
+      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops', 'v02-table'] : ['v02-under', 'v02-band-table', 'v02-three', 'v02-compare', 'v02-table']);
       second.unmount();
     }
+  });
+  it('has the table from the start in the third activity, which asks for no guess', () => {
+    open();
+    step('3. Measure the damping');
+    const summary = screen.getByText('More');
+    (summary.parentElement as HTMLDetailsElement).open = true;
+    fireEvent(summary.parentElement!, new Event('toggle'));
+    expect(screen.getByTestId('v02-table')).toBeTruthy();
   });
   it('lists the tops and the falls of the pull on the rig, and lets Play take the stop sentence away', () => {
     open();

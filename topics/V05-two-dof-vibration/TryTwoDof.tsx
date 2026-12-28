@@ -270,7 +270,7 @@ export function TryTwoDof() {
           <div><dt>Forcing speed ω</dt><dd>{MACHINE.forcingRadPerS} rad/s ({sig3((MACHINE.forcingRadPerS * 30) / Math.PI)} rev/min)</dd></div>
         </>}
       </dl>
-      {more && step === 1 ? <PlotTable caption="The trace at every fiftieth sample" columns={TRACE_COLUMNS} rows={traceRows(samples)} testId="v05-table" /> : null}
+      {more && open && step === 1 ? <PlotTable caption="The trace at every fiftieth sample" columns={TRACE_COLUMNS} rows={traceRows(samples)} testId="v05-table" /> : null}
       <p>No damping anywhere, massless springs and two masses only: the values belong to this model, not to a measured machine. Draft content, faculty review pending.</p>
     </div></details>
   </section>;

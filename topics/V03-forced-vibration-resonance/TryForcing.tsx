@@ -147,7 +147,7 @@ export function TryForcing() {
       <LinePlot testId="v03-force" height={150} x={axis} y={F_AXIS} series={[{ name: 'Force', points: lineOf(shown, 'force') }]} {...(time > 0 && here ? { cursor: { x: time, ys: [here.force] } } : {})} summary={'Force against time. ' + summary} />
     </>;
   }
-  const table = more && step !== 1 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(step === 2 ? lagAll : startAll)} testId="v03-table" /> : null;
+  const table = more && open && step !== 1 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(step === 2 ? lagAll : startAll)} testId="v03-table" /> : null;
   const full = more && open && step === 1 && whole ? [fullCurve(RIG.dampingNsPerM), fullCurve(HEAVIER_C)] : null;
   const phase = more && open && step === 2 ? fullCurve(RIG.dampingNsPerM).lag : null;
 
