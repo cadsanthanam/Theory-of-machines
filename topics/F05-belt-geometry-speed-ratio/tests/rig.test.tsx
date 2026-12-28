@@ -68,6 +68,7 @@ const drive = () => screen.getByTestId('f05-drive');
 const belt = (name: 'Open' | 'Crossed') => fireEvent.click(within(screen.getByRole('group', { name: 'The belt' })).getByRole('radio', { name }));
 const more = () => { const d = document.querySelector('details.vel-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
 const to = (step: number) => fireEvent.change(screen.getByTestId('f05-slider'), { target: { value: String(step) } });
+const guess = (name: string) => fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name }));
 
 describe('open or crossed', () => {
   it('shows no numbers until the learner does something', () => {
@@ -108,6 +109,7 @@ describe('open or crossed', () => {
   });
   it('moves the mark along the belt from More', () => {
     open();
+    guess('The opposite way to the motor');
     more();
     fireEvent.change(screen.getByTestId('f05-scrub'), { target: { value: '1.2' } });
     expect(drive().querySelector('[data-mark]')!.getAttribute('data-piece')).toBe('arc-driver');
@@ -171,6 +173,7 @@ describe('moving the shafts closer', () => {
   });
   it('shows the crossed belt and the belt from stock under More', () => {
     start();
+    guess('Less');
     more();
     expect(screen.getByTestId('f05-table').querySelectorAll('tbody tr')).toHaveLength(5);
     fireEvent.click(screen.getByTestId('f05-crossed'));
@@ -178,6 +181,43 @@ describe('moving the shafts closer', () => {
     fireEvent.click(screen.getByTestId('f05-fit'));
     expect(state()).toContain('A 3.000 m belt fits with the shafts 938.20 mm apart.');
     expect(screen.getByTestId('f05-distance').textContent).toBe('938.20 mm');
+  });
+});
+
+// What answers each guess under More: absent on entry, shown after a guess, shown after the activity's action without one.
+describe('the guesses', () => {
+  const activities = [
+    { n: 1, tab: '1. Open or crossed', pick: 'The same way as the motor', held: ['f05-observe', 'f05-more', 'f05-two'], act: () => belt('Crossed') },
+    { n: 2, tab: '2. Measure the belt', pick: 'Shorter', held: ['f05-observe', 'f05-more'], act: () => fireEvent.click(screen.getByTestId('f05-unroll')) },
+    { n: 3, tab: '3. Move the shafts closer', pick: 'More', held: ['f05-observe', 'f05-more', 'f05-table'], act: () => { to(1); to(3); } },
+  ];
+  const enter = (tab: string) => { open(); fireEvent.click(screen.getByRole('button', { name: tab })); more(); };
+  for (const a of activities) describe(`of activity ${a.n}`, () => {
+    const absent = () => { for (const id of a.held) expect(screen.queryByTestId(id), id).toBeNull(); expect(screen.getByTestId('f05-waiting').textContent).toContain('after your guess'); };
+    const present = () => { for (const id of a.held) expect(screen.queryByTestId(id), id).not.toBeNull(); expect(screen.queryByTestId('f05-waiting')).toBeNull(); };
+    it('holds the answers on entry', () => { enter(a.tab); absent(); });
+    it('shows them after a guess', () => { enter(a.tab); guess(a.pick); present(); });
+    it('shows them after the action without a guess, until Reset', () => {
+      const still = window.matchMedia;
+      window.matchMedia = ((q: string) => ({ matches: q.includes('reduce') })) as typeof window.matchMedia;
+      try {
+        enter(a.tab); a.act(); present();
+        fireEvent.click(screen.getByTestId('f05-reset'));
+        more(); absent();
+      } finally { window.matchMedia = still; }
+    });
+  });
+  it('keeps them after the crossed belt is taken off again', () => {
+    open(); more(); belt('Crossed'); belt('Open');
+    expect(screen.queryByTestId('f05-more')).not.toBeNull();
+  });
+  it('asks above the drawing', () => {
+    for (const a of activities) {
+      enter(a.tab);
+      const question = screen.getByRole('group', { name: /^My guess/ });
+      expect(question.compareDocumentPosition(drive()) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
+      cleanup();
+    }
   });
 });
 
