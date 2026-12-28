@@ -1,0 +1,36 @@
+/* D02. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d02-.
+   The Experiment is one grid: on a phone the plots with their handle, then the readouts, the instruction, what is seen, the controls and More;
+   from 800 px the plots and the readouts side by side. */
+.d02-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "plots" "side" "task" "said" "buttons" "more"}
+@media(min-width:800px){.d02-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"nav nav" "task task" "plots side" "said said" "buttons buttons" "more more";column-gap:16px}}
+.d02-try>*{min-width:0}
+.d02-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.d02-task{grid-area:task}.d02-task .vel-note{margin-top:8px}
+.d02-plots{grid-area:plots;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d02-side{grid-area:side;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d02-said{grid-area:said}.d02-said p:empty{min-height:0;margin:0}
+.d02-buttons{grid-area:buttons}.d02-buttons .vel-badge{margin:0}
+.d02-more{grid-area:more}
+.d02-stack{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);min-width:0}.d02-stack>*{min-width:0}
+.d02-handle{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.d02-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.d02-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;line-height:20px}
+.d02-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.d02-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px;min-width:0}.d02-readouts .d02-wide{grid-column:1/-1}
+.d02-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
+.d02-readouts dd{margin:2px 0 0;font-size:17px;line-height:23px;font-weight:600;font-variant-numeric:tabular-nums}
+.d02-readouts .d02-wide dd{font-size:15px;line-height:21px}
+.d02-hidden{margin:0;padding:28px 12px;border:1px dashed var(--control-border);border-radius:8px;text-align:center;color:var(--muted);font-weight:600}
+.d02-note{margin:0;font-size:14px;line-height:21px}
+.d02-invalid{margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
+.d02-then{display:grid;gap:8px;justify-items:start;margin-top:8px}.d02-then p{margin:0}
+.d02-sub>summary,.d02-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d02-slot{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.d02-hints:empty{display:none}
+.d02-hints ol{margin:0 0 8px;padding-left:22px}.d02-hints li{margin-bottom:4px}
+/* The part of a torque or a ledger below its level is hatched as well as coloured. */
+.d02-defs{position:absolute;width:0;height:0;overflow:hidden}
+.d02-lesson .plot .plot-svg .plot-fill-below{fill:url(#d02-hatch);fill-opacity:1}
+.d02-lesson .plot .plot-legend .plot-fill-below{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--marker) 65%,transparent) 0 2px,color-mix(in srgb,var(--marker) 14%,transparent) 2px 5px)}
+/* The hidden pattern sits inside the lesson root: a figure's own rule for every svg must not reach it. */
+.d02-lesson>svg.d02-defs{border:0;background:none}
