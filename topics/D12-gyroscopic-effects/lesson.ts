@@ -8,11 +8,10 @@ const turbine = shipRun('port'), disc = wheelRunOf(3000);
 export const lesson: LessonData = {
   topicId: 'D12',
   overview: {
-    question: 'A ship’s turbine spins clockwise when you look at it from the stern. Why does the bow rise when the ship turns to port?',
+    question: 'A ship’s turbine spins clockwise when you look at it from the stern. What does the turbine do to the ship in a turn, and why?',
     paragraphs: [
       'The bow is the front of a ship and the stern is the back. Facing the bow, port is on your left and starboard is on your right.',
-      'A ship’s turbine spins thousands of times a minute. When the ship turns, the turbine pushes on its bearings, and the bow lifts or dips. The same thing happens to an aircraft with a heavy propeller, and to a bicycle wheel you hold by one end of its axle.',
-      'In this lesson you will find how big that push is, which way it acts, and what the ship or aircraft does because of it. You will also find the forces it puts on the bearings.',
+      'A ship’s turbine spins thousands of times a minute. When the ship turns, the turbine pushes on its bearings, and the bow moves. The same thing happens to an aircraft with a heavy propeller, and to a bicycle wheel you hold by one end of its axle.',
       'You will also need: vectors with three components, and the right-hand rule for a cross product; angular speed, 1 rev/min = π/30 rad/s; and the moment of a force about a point.',
     ],
     guess: 'A ship’s turbine spins clockwise when you look at it from the stern. The ship turns to port. Will the bow rise, dip, swing sideways, or do nothing?',
@@ -36,7 +35,7 @@ export const lesson: LessonData = {
         replies: ['Right. H = I ω, so twice ω gives twice H.', 'H depends on how fast the rotor spins, not only on its size.', 'The speed is not squared in H. Only the radius of gyration is squared, inside I.'] },
       body: ['I = m k², where k is the radius of gyration. A heavier rotor, a bigger one or a faster one has more H. The unit is kg·m² × rad/s, which is N·m·s.', 'For a plain disc of radius a, k = a/√2, so I = ½ m a².'],
       equations: ['I = m k²', 'H = I ω, with ω in rad/s'],
-      example: `The ship’s turbine has I = ${sig3(turbine.inertiaKgM2)} kg·m² and spins at 3600 rev/min, which is 377 rad/s. So H = ${sig3(turbine.angularMomentum.size)} N·m·s, pointing forward.` },
+      example: `The ship’s turbine has I = ${turbine.inertiaKgM2.toFixed(1)} kg·m² and spins at 3600 rev/min, which is 377 rad/s. So H = ${sig3(turbine.angularMomentum.size)} N·m·s, pointing forward.` },
     { id: 'turn', title: 'Turning the axis needs a couple', gist: 'To turn a spinning rotor’s axis, you must apply a couple about a third axis, at right angles to both the spin and the turn.', figure: 'turn',
       check: { task: 'The ship turns about the vertical. The couple on the rotor is about which axis?', options: ['The vertical (z).', 'The shaft (x).', 'The side-to-side axis (y).'], answer: 2,
         replies: ['That is the axis of the turn. The couple is at right angles to the turn.', 'That is the spin axis. The couple is at right angles to the spin too.', 'Right. ẑ × x̂ = ŷ: the couple is about the side-to-side axis.'] },

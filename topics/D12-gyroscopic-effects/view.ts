@@ -24,7 +24,9 @@ export const SPINS_RPM = [1500, 3000, 6000] as const;
 export type SpinRpm = (typeof SPINS_RPM)[number];
 export const wheel = (rpm: number, spinSense: SpinSense = 1): WheelInput => ({ wheelMassKg: 1.2, radiusOfGyrationM: 0.0424264068711928, pivotDistanceM: 0.1, spinRateRadPerS: radPerS(rpm), spinSense });
 export const wheelRunOf = (rpm: number, spinSense: SpinSense = 1): WheelRun => dataOf(solveWheel(wheel(rpm, spinSense)));
-const senseWords = (s: WheelRun['precessionSense']) => (s === 'anticlockwise-from-above' ? 'anticlockwise' : 'clockwise');
+export const senseWords = (s: WheelRun['precessionSense']): string => (s === 'anticlockwise-from-above' ? 'anticlockwise' : 'clockwise');
+/** +1: the axle goes round anticlockwise seen from above; −1: clockwise. */
+export const turnSign = (s: WheelRun['precessionSense']): 1 | -1 => (s === 'anticlockwise-from-above' ? 1 : -1);
 export function releaseSentence(rpm: number, spinSense: SpinSense = 1): string {
   const r = wheelRunOf(rpm, spinSense);
   return `It does not fall. It goes round the stand once every ${sig3(r.turnPeriodS)} s, ${senseWords(r.precessionSense)} seen from above: ${sig3(Math.abs(r.precessionRevPerMin))} rev/min.`;
@@ -91,12 +93,6 @@ export function bearingSentence(manoeuvre: Manoeuvre, spinSense: SpinSense = 1):
   const side = (y: number) => (y > 0 ? 'port' : 'starboard');
   return `${sig3(r.bearingCouplePairN!)} N on each bearing, sideways: the rotor pushes the front bearing to ${side(r.rotorOnFrontBearingN![1])} and the back one to ${side(r.rotorOnBackBearingN![1])}.`;
 }
-export interface TableRow { readonly name: string; readonly unit: string; readonly x: string; readonly y: string; readonly z: string }
-export function componentRows(run: VehicleRun): readonly TableRow[] {
-  const row = (name: string, unit: string, v: Vec3): TableRow => ({ name, unit, x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]) });
-  return [row('Angular momentum H', 'N·m·s', run.angularMomentum.vector), row('Turn Ω', 'rad/s', run.precession.vector), row('Couple on the rotor', 'N·m', run.activeCouple.vector), row('Couple on the ship', 'N·m', run.reactiveCouple.vector)];
-}
-
 // ── The drawings. Seen from above: x to the right, y up. Seen from starboard: x to the right, z up. ─────────────────────
 export type Point = readonly [x: number, y: number];
 export const fromAbove = (v: Vec3): Point => [v[0], v[1]];
@@ -106,11 +102,6 @@ export function arrowIn(view: (v: Vec3) => Point, v: Vec3): Point | null {
   const [x, y] = view(v), size = Math.hypot(x, y);
   return size > 1e-9 * Math.hypot(...v) ? [x / size, y / size] : null;
 }
-/** Bearings of the ship's rotor along x, midway about the rotor, in metres. */
-export const bearingPoints = (spanM: number) => ({ front: [spanM / 2, 0, 0] as Vec3, back: [-spanM / 2, 0, 0] as Vec3 });
-export const description = (manoeuvre: Manoeuvre, spinSense: SpinSense): string =>
-  `A ship seen from above and from starboard. Its rotor lies along the ship, spin arrow ${spinSense === 1 ? 'forward' : 'backward'}. ${shipSentence(manoeuvre, spinSense)}`;
-
 // ── What the screens draw and tabulate ─────────────────────────────────────────────────────────────────────────────────
 /** A vector that points at the viewer, or away, in a view: it has no arrow there, only a dot or a cross. Seen from starboard, the viewer is at −y. */
 export function headOn(view: (v: Vec3) => Point, v: Vec3): 'toward' | 'away' | null {

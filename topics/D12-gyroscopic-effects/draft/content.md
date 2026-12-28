@@ -9,11 +9,9 @@
 
 **Ship words.** The **bow** is the front of a ship and the **stern** is the back. Facing the bow, **port** is on your left and **starboard** is on your right.
 
-**Question.** A ship's turbine spins clockwise when you look at it from the stern. Why does the bow rise when the ship turns to port?
+**Question.** A ship's turbine spins clockwise when you look at it from the stern. What does the turbine do to the ship in a turn, and why?
 
-A ship's turbine spins thousands of times a minute. When the ship turns, the turbine pushes on its bearings, and the bow lifts or dips. The same thing happens to an aircraft with a heavy propeller, and to a bicycle wheel you hold by one end of its axle.
-
-In this lesson you will find how big that push is, which way it acts, and what the ship or aircraft does because of it. You will also find the forces it puts on the bearings.
+A ship's turbine spins thousands of times a minute. When the ship turns, the turbine pushes on its bearings, and the bow moves. The same thing happens to an aircraft with a heavy propeller, and to a bicycle wheel you hold by one end of its axle.
 
 **Your guess (not marked).** A ship's turbine spins clockwise when you look at it from the stern. The ship turns to port. Will the bow rise, dip, swing sideways, or do nothing? Write your guess down. The Experiment will show you.
 
@@ -298,7 +296,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 **Solution.**
 1. Use x forward, y to port, z up. Clockwise seen from the stern: by the right-hand rule the spin arrow points forward, along +x.
 2. I = m k² = 1800 × 0.35² = 220.5 kg·m².
-3. ω = 3600 × π/30 = 376.99 rad/s. H = I ω = 220.5 × 376.99 = 83 127 N·m·s, along +x.
+3. ω = 3600 × π/30 = 376.991 rad/s. H = I ω = 220.5 × 376.991 = 83 127 N·m·s, along +x.
 4. Ω = v / R = 12 / 240 = 0.05 rad/s. A turn to port is anticlockwise seen from above, so Ω is about +z.
 5. Couple on the rotor: M = Ω × H = 0.05 × 83 127 (ẑ × x̂) = 4156 N·m along +y.
 6. Couple on the ship: 4156 N·m about −y. A turn about −y carries the bow upward: the bow rises and the stern dips.
@@ -333,7 +331,7 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 
 **Solution.**
 1. Clockwise seen from the cockpit, looking forward: the spin arrow points forward, +x.
-2. I = 40 × 0.25² = 2.5 kg·m². ω = 2400 × π/30 = 251.3 rad/s. H = 2.5 × 251.3 = 628.3 N·m·s along +x.
+2. I = 40 × 0.25² = 2.5 kg·m². ω = 2400 × π/30 = 251.33 rad/s. H = 2.5 × 251.33 = 628.3 N·m·s along +x.
 3. Ω = 60 / 150 = 0.4 rad/s. A right turn is clockwise seen from above, so Ω is about −z.
 4. M = Ω × H = 0.4 × 628.3 ((−ẑ) × x̂) = 251.3 N·m along −y, on the rotor.
 5. On the aircraft: 251.3 N·m about +y. A turn about +y carries the nose downward: the nose drops.
@@ -368,8 +366,8 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 2. I = 2.2 × 0.30² = 0.198 kg·m². ω = 240 × π/30 = 25.13 rad/s. H = 0.198 × 25.13 = 4.976 N·m·s along +x.
 3. The weight acts at the centre, 0.18 m out. Its couple about the knot: m g d = 2.2 × 9.80665 × 0.18 = 3.883 N·m, about +y. It would tip the wheel down.
 4. For steady turning, Ω × H must equal this couple. With H along +x, ẑ × x̂ = ŷ, so Ω is about +z: anticlockwise seen from above.
-5. Ω = m g d / (I ω) = 3.883 / 4.976 = 0.780 rad/s, which is 0.780 × 30/π = 7.45 rev/min.
-6. One turn: 2π / 0.780 = 8.05 s.
+5. Ω = m g d / (I ω) = 3.883 / 4.976 = 0.7803 rad/s, which is 0.7803 × 30/π = 7.45 rev/min.
+6. One turn: 2π / 0.7803 = 8.05 s.
 
 **What it means.** The weight does not pull the wheel down. It swings the axle round. A real wheel let go like this dips about 3° and nods as it goes round.
 
@@ -453,12 +451,12 @@ When the ship pitches, the couple is about the vertical. Then the bearing forces
 | M far too large | Change the turntable speed to rad/s first: 30 rev/min is 3.142 rad/s. |
 
 **Full solution.**
-1. I = ½ × 5 × 0.15² = 0.05625 kg·m². ω = 1500 × π/30 = 157.1 rad/s. H = 0.05625 × 157.1 = 8.836 N·m·s along +x, toward the front bearing.
+1. I = ½ × 5 × 0.15² = 0.05625 kg·m². ω = 1500 × π/30 = 157.08 rad/s. H = 0.05625 × 157.08 = 8.836 N·m·s along +x, toward the front bearing.
 2. Ω = 30 × π/30 = 3.142 rad/s, about +z.
 3. M = Ω × H = 3.142 × 8.836 = 27.76 N·m about +y, on the disc. On the frame it is about −y: it tries to lift the front end.
 4. Gyroscopic force on each bearing: 27.76 / 0.300 = 92.53 N. The disc pushes the front bearing up and the back bearing down.
 5. Half the weight: 5 × 9.80665 / 2 = 24.52 N.
-6. Front: 92.53 − 24.52 = 68.01 N upward on the bearing. The front bearing must hold the axle down. Back: 92.53 + 24.52 = 117.04 N downward.
+6. Front: 92.53 − 24.52 = 68.01 N upward on the bearing. The front bearing must hold the axle down. Back, keeping more decimals: 92.528 + 24.5166 = 117.04 N downward.
 
 **What it means.** Here the gyroscopic force is larger than the weight on the bearing. An open bearing would let the axle lift out.
 

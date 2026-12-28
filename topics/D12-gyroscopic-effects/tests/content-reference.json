@@ -5,6 +5,7 @@
     "gravity_rounded": 9.81,
     "ship_centripetal_N": 1080.0,
     "ship_centripetal_per_bearing_N": 540.0,
+    "ship_rotor_weight_N": 17651.969999999998,
     "t2_momentum": 4.523893421169301,
     "nod_1500_deg": 15.321985158345601,
     "nod_3000_deg": 3.8304962895864003,

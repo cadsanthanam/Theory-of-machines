@@ -52,7 +52,6 @@ describe('Activities 2 and 3', () => {
     expect(view.bearingSentence('bow-rising')).toBe('1660 N on each bearing, sideways: the rotor pushes the front bearing to starboard and the back one to port.');
     expect(view.shipRun('port').downwardLoadFrontN).toBeCloseTo(val('F6', 'downwardFront'), 6);
     expect(view.shipRun('bow-rising').bearingCouplePairN).toBeCloseTo(val('F15', 'pair'), 6);
-    expect(view.componentRows(view.shipRun('port')).map((r) => [r.x, r.y, r.z])).toEqual([['83 100', '0', '0'], ['0', '0', '0.0500'], ['0', '4160', '0'], ['0', '−4160', '0']]);
   });
   it('words the four cases of a reversed spin', () => {
     expect(view.reversalSentence('port', 1)).toBe('Turning to port, the rotor pushes the bow up.');
@@ -65,6 +64,44 @@ describe('Activities 2 and 3', () => {
   });
 });
 
+describe('the arrows as a table', () => {
+  const numbersOf = (row: readonly string[]) => row.slice(1, 4).map((x) => Number(x.replace('−', '-').replace(' ', '')));
+  const three = (x: number) => Number(x.toPrecision(3));
+  const at = (id: string, key: string, i: number) => (fx(id).expected as unknown as Record<string, { value: number[] }>)[key]!.value[i]!;
+  it('lists the ship’s vectors and the pushes on its bearings, as the fixtures have them', () => {
+    const port = view.shipRows('port');
+    expect(numbersOf(port[0]!)).toEqual([three(at('F6', 'H', 0)), 0, 0]);
+    expect(numbersOf(port[2]!)).toEqual([0, three(val('F6', 'size')), 0]);
+    expect(numbersOf(port[3]!)).toEqual([0, -three(val('F6', 'size')), 0]);
+    expect(numbersOf(port[4]!)).toEqual([0, 0, -three(val('F6', 'downwardFront'))]);
+    expect(numbersOf(port[5]!)).toEqual([0, 0, -three(val('F6', 'downwardBack'))]);
+    expect([port[2]![6], port[4]![6], port[5]![6]]).toEqual(['port (+y)', 'down', 'down']);
+    const rising = view.shipRows('bow-rising');
+    expect(numbersOf(rising[2]!)).toEqual([0, 0, three(val('F15', 'size'))]);
+    expect(numbersOf(rising[4]!)[1]).toBe(-three(val('F15', 'pair')));
+    expect([rising[4]![6], rising[5]![6]]).toEqual(['to starboard and down', 'to port and down']);
+    expect(view.shipRows('rolling')[2]![6]).toContain('Not defined');
+  });
+  it('lists the three vectors of the wheel', () => {
+    const rows = view.standRows(3000, 1, 0);
+    expect(numbersOf(rows[0]!)).toEqual([three(view.wheelRunOf(3000).angularMomentumSize), 0, 0]);
+    expect(numbersOf(rows[1]!)).toEqual([0, three(val('F1', 'weightCouple')), 0]);
+    expect(rows[2]![3]).toBe(String(view.wheelRunOf(3000).precessionRateRadPerS.toPrecision(3)));
+    expect(rows[2]![6]).toBe('up (+z)');
+    expect(view.standRows(3000, -1, 0)[0]![6]).toBe('along the axle, toward the pivot');
+  });
+  it('fills the four cases only as they are tried', () => {
+    expect(view.fourCases([]).map((r) => r[3])).toEqual(['not tried yet', 'not tried yet', 'not tried yet', 'not tried yet']);
+    expect(view.fourCases([['port', 1], ['port', -1], ['starboard', 1], ['starboard', -1]]).map((r) => r[3])).toEqual(['rises', 'falls', 'falls', 'rises']);
+  });
+  it('says when the minute is over, and what the two views show', () => {
+    expect(view.endSentence(3000)).toBe(`The wheel has been round the stand ${Math.floor(60 / val('F1', 'period'))} times in a minute. Press Reset this to start again.`);
+    expect(view.altText('port')).toBe('Spin arrow forward, 83 100 N·m·s. Turn about the vertical, 0.0500 rad/s. Couple on the rotor 4160 N·m about +y; the ship is pushed bow up.');
+    expect(view.altText('straight')).toContain('The axis is not turned');
+    expect(view.altText('rolling')).toContain('No gyroscopic couple.');
+  });
+});
+
 describe('the drawings', () => {
   it('see x and y from above, x and z from starboard, and nothing of an arrow that points at the viewer', () => {
     const r = view.shipRun('port');
@@ -72,8 +109,6 @@ describe('the drawings', () => {
     expect(view.arrowIn(view.fromAbove, r.activeCouple.vector)).toEqual([0, 1]);
     expect(view.arrowIn(view.fromStarboard, r.precession.vector)).toEqual([0, 1]);
     expect(view.arrowIn(view.fromStarboard, r.activeCouple.vector)).toBeNull();
-    const b = view.bearingPoints(view.ship('port').bearingSpanM!);
-    expect(b.front[0] - b.back[0]).toBeCloseTo(1.5, 12);
   });
   it('carries the wheel round at the model’s rate', () => {
     const T = view.wheelRunOf(3000).turnPeriodS, quarter = view.wheelAt(3000, T / 4);
