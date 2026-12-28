@@ -131,8 +131,6 @@ export function falls(c: Case): number[] {
   const h = tops(c).slice(0, 4).map((t) => 1000 * t.displacementM);
   return h.slice(1).map((x, i) => h[i]! - x);
 }
-/** What the Experiment says in place of an observation until the guess of the activity is made. */
-export const GUESS_FIRST = 'Make your guess to see what you should see.';
 /** The first four tops of a case, as a sentence; nothing for a mass that was not pulled. */
 export function topsListSentence(c: Case): string {
   const h = tops(c).slice(0, 4).map((t) => sig(1000 * t.displacementM));

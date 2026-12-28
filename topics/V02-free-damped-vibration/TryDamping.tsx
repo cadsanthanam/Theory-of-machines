@@ -15,7 +15,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { DragArea, RIG_H, RIG_W, Rig } from './Rig';
 import {
-  AXIS_END, AXIS_S, DAMPERS, DAMPER_CHOICES, DRAG_MM, GUESS_FIRST, MEASURE_C, positionTable, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
+  AXIS_END, AXIS_S, DAMPERS, DAMPER_CHOICES, DRAG_MM, MEASURE_C, positionTable, PULLS_MM, PULL_STOP, RATES, RIG, ZERO_PULL,
   at, bandColumns, bandRows, compareSentence, damperOf, damperSentence, falls, fig, justUnderSentence, legendName, lineOf, measureSentence, plotSummary, pullText, rateText, sameCase, samples,
   shortFormSentence, sig, solved, stageText, tableColumns, tableRows, topCurve, topDots, topText, topsListSentence, topsSentence, traceUpTo, watchedAfter, withDamper,
 } from './view';
@@ -104,13 +104,13 @@ export function TryDamping() {
 
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, damper = damperOf(now);
   const allThree = DAMPER_KEYS.every((d) => watched.some((c) => c.dampingNsPerM === DAMPERS[d]));
-  // What a run has shown waits for the guess of its activity; the third activity has no guess. The two sentences about the handle do not wait.
-  const open = step === 3 || guess !== null;
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional. The third activity has no guess.
+  const open = step === 3 || guess !== null || (step === 1 ? watched.length > 0 : allThree);
   const seenSays = step === 2 ? (seen && damper ? damperSentence(damper) : '') : step === 1 && seen ? topsSentence() : '';
   const says = step === 3 ? compared
     : x0Mm === 0 ? ZERO_PULL
       : stopped ? PULL_STOP
-        : seenSays && !open ? GUESS_FIRST : seenSays;
+        : seenSays;
 
   const curveThrough: PlotSeries = { name: 'Curve through the tops', points: topCurve(all) };
   const series: PlotSeries[] = step === 3 ? [{ name: legendName(now), points: lineOf(all), dots: topDots(now, AXIS_S).slice(0, 4) }]
@@ -144,7 +144,7 @@ export function TryDamping() {
       <div>{trace}</div>
     </div>
     <p className="vel-observation" role="status" data-testid="v02-says">{says}</p>
-    {step === 2 && allThree && open ? <p className="vel-observation" role="status" data-testid="v02-compare">{compareSentence()}</p> : null}
+    {step === 2 && allThree ? <p className="vel-observation" role="status" data-testid="v02-compare">{compareSentence()}</p> : null}
     {atEnd ? <p className="vel-note" role="status" data-testid="v02-end">{AXIS_END}</p> : null}
 
     <div className="vel-controls">

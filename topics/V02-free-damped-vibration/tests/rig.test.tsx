@@ -46,7 +46,6 @@ const pick = (group: string, option: string) => fireEvent.click(within(screen.ge
 const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const open = () => render(createElement(MemoryRouter, null, createElement(TryDamping)));
 const series = () => screen.getByTestId('v02-trace').querySelectorAll('[data-series]').length;
-const PROMPT = 'Make your guess to see what you should see.';
 const GUESSES = ['My guess: how does each top compare with the one before?', 'My guess: which damper brings the mass back soonest?'] as const;
 const guess = (activity: 1 | 2) => pick(GUESSES[activity - 1]!, activity === 1 ? 'No pattern' : 'Light');
 
@@ -64,8 +63,6 @@ describe('the three activities', () => {
     goTo(0.8);
     expect(says()).toBe('');
     goTo(1);
-    expect(says()).toBe(PROMPT);
-    guess(1);
     expect(says()).toBe('Each top is 0.532 of the one before: just over half.');
     fireEvent.click(screen.getByTestId('v02-reset'));
     expect(says()).toBe('');
@@ -96,8 +93,6 @@ describe('the three activities', () => {
     step('2. Try three dampers');
     expect(series()).toBe(1);
     goTo(1.5);
-    expect(says()).toBe(PROMPT);
-    guess(2);
     expect(says()).toContain('With the light damper');
     pick('Damper', 'Critical, 100 N·s/m');
     expect(series()).toBe(2);
@@ -138,16 +133,25 @@ describe('the three activities', () => {
     expect(series()).toBe(2);
     expect(screen.getByTestId('v02-trace').textContent).toContain('Curve through the tops');
   });
-  it('puts the guess above the stage and keeps what answers it until the guess is made', () => {
-    open();
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
     const answers = () => ['v02-falls', 'v02-tops', 'v02-under', 'v02-band-table', 'v02-three', 'v02-compare'].filter((id) => screen.queryByTestId(id));
+    const to = (activity: 1 | 2) => { if (activity === 2) step('2. Try three dampers'); };
     for (const activity of [1, 2] as const) {
-      if (activity === 2) step('2. Try three dampers');
+      const first = open();
+      to(activity);
       const radios = screen.getByRole('group', { name: GUESSES[activity - 1]! });
       expect(radios.compareDocumentPosition(screen.getByTestId('v02-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(answers()).toEqual([]);
       guess(activity);
       expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under']);
+      first.unmount();
+      const second = open();
+      to(activity);
+      expect(answers()).toEqual([]);
+      if (activity === 1) goTo(1);
+      else { goTo(1.5); pick('Damper', 'Critical, 100 N·s/m'); goTo(0.3); pick('Damper', 'Heavy, 200 N·s/m'); goTo(0.6); }
+      expect(answers()).toEqual(activity === 1 ? ['v02-falls', 'v02-tops'] : ['v02-under', 'v02-compare']);
+      second.unmount();
     }
   });
   it('lists the tops and the falls of the pull on the rig, and lets Play take the stop sentence away', () => {
