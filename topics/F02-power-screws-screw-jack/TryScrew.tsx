@@ -13,8 +13,8 @@ import { EfficiencyPlot } from './Figures';
 import { Badge, Grab, Jack, Key, Ramp } from './Rig';
 import type { ForceKind } from './Rig';
 import {
-  ACTIVITIES, ADD_COLLAR, CLOSE_TO_EDGE, CURVE_HEADERS, JACK_STAGE, LAB_LINKS, NOT_ANIMATED, ONE_TURN, PLAYBACK_NOTE, PLAY_SECONDS, RAMP_STAGE,
-  REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, angle, curveRows, dataOf, explored, force, jackScene, letGoSentence, metrics,
+  ACTIVITIES, ADD_COLLAR, CURVE_HEADERS, JACK_STAGE, LAB_LINKS, NOT_ANIMATED, ONE_TURN, PLAYBACK_NOTE, PLAY_SECONDS, RAMP_STAGE,
+  REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
   moreLines, observation, rampScene, rigLines, runStaysNote, stageText, startsRows, stateSentence, travelLine, unwrapSentence, valueOf,
 } from './view';
 import type { ActivityId, Case } from './view';
@@ -45,7 +45,7 @@ function RampStage({ c, forces, frictionLine }: { c: Case; forces: boolean; fric
   const stage = useStageScale(RAMP_STAGE.width), s = rampScene(c), d = dataOf(c);
   const said = `One turn of the thread, unrolled: ${s.run}, ${s.labels.rise}, ${s.labels.angle}.${frictionLine ? ` Dashed line: ${s.frictionLine.label}.` : ''}`;
   const rows: (readonly [ForceKind, string])[] = [['W', 'W, weight of the load']];
-  if (s.push) rows.push(['push', `Ft, level push ${force(Math.abs(c.operation === 'raise' ? valueOf(d.threadForceRaiseN) : d.threadForceLowerN))} N`]);
+  if (s.push) rows.push(['push', `Fₜ, level push ${force(Math.abs(c.operation === 'raise' ? valueOf(d.threadForceRaiseN) : d.threadForceLowerN))} N`]);
   if (s.normal) rows.push(['N', `N, normal force ${force(c.operation === 'raise' ? valueOf(d.threadNormalRaiseN) : d.threadNormalLowerN)} N`]);
   if (s.friction) rows.push(['friction', `friction ${force(c.operation === 'raise' ? valueOf(d.threadFrictionRaiseN) : d.threadFrictionLowerN)} N`]);
   return <div data-testid="f02-ramp">
@@ -136,7 +136,7 @@ export function TryScrew() {
 
   const sentence = id === 'A001' ? (unwrapped ? unwrapSentence(starts, tried.A001.every((x) => x.starts === 1)) : '')
     : id === 'A002' ? (op ? stateSentence(c) : '')
-      : released ? letGoSentence(c) + (starts === 2 && !collar ? ' ' + CLOSE_TO_EDGE : '') : '';
+      : released ? [letGoSentence(c), edgeRemark(c)].filter(Boolean).join(' ') : '';
   const found = id === 'A001' ? (explored('A001', tried.A001) ? runStaysNote() : '')
     : observation(id, tried[id]);
   const label = stageText(c, { ramp: id !== 'A001' || unwrapped, released: released || operation !== 'let-go' })
@@ -162,7 +162,7 @@ export function TryScrew() {
         </fieldset> : null}
         {a.handle ? <div className="vel-handle">
           <label htmlFor="f02-handle">{a.handle.label}: <span data-testid="f02-value">{Math.round(psi)}°{op ? (op === 'raise' ? ', raising' : ', lowering') : ''}</span></label>
-          <input id="f02-handle" type="range" min={-FULL} max={FULL} step={a.handle.step} value={Math.round(signed)} aria-label={a.handle.label} aria-valuetext={valueText}
+          <input id="f02-handle" type="range" min={a.handle.min} max={a.handle.max} step={a.handle.step} value={Math.round(signed)} aria-label={a.handle.label} aria-valuetext={valueText}
             onChange={(e) => slide(Number(e.target.value))} />
           <p className="f02-ends" aria-hidden="true"><span>← lower</span><span>raise →</span></p>
         </div> : null}

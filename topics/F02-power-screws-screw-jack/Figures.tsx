@@ -10,7 +10,7 @@ import { PROBLEM_FIGURES, items, solved } from './content';
 import { Arrow, Badge, Jack, Key, Label, Leader, Ramp, STYLES } from './Rig';
 import type { Point } from './Rig';
 import {
-  DEG, JACK_STAGE, LAB_LINKS, SCREW_STAGE, STARTS_CHOICES, angle, curveMarks, dataOf, efficiencyCurve, figureTexts, jackScene, percent, rampScene, screwScene,
+  CURVE_HEADERS, DEG, JACK_STAGE, LAB_LINKS, SCREW_STAGE, STARTS_CHOICES, angle, curveMarks, curveRows, dataOf, efficiencyCurve, figureTexts, jackScene, percent, rampScene, screwScene,
 } from './view';
 import type { Case } from './view';
 
@@ -64,7 +64,7 @@ const oneTurnFlat = <Fig caption={`${TEXT.oneTurnFlat!.title}. The ramp is drawn
   <div className="f02-unroll" role="group" aria-label={TEXT.oneTurnFlat!.alt}>
     <div className="f02-unroll-screw"><Screw starts={1} label="The screw with one turn of its thread filled darker." marked dims={false} /></div>
     <p aria-hidden="true">↓ unrolled</p>
-    <Stage box={[0, 200, 640, 190]} label={TEXT.oneTurnFlat!.alt}>{(u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />}</Stage>
+    <Stage box={[0, 200, 640, 190]} label="The ramp of one turn, with its rise, its run, its sloping side and its slope marked.">{(u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />}</Stage>
   </div>
 </Fig>;
 
@@ -73,7 +73,7 @@ function Forces({ operation, text }: { operation: 'raise' | 'lower'; text: 'forc
   const t = TEXT[text]!, [weight, push, normal, friction, note] = t.labels as [string, string, string, string, string];
   return <Fig caption={`${t.title}. ${note.charAt(0).toUpperCase()}${note.slice(1)}; the arrows share one force scale.`}>
     <Stage box={[0, 0, 640, 480]} label={t.alt}>{(u) => <Ramp s={rampScene({ starts: 1, operation }, DRAWN_SLOPE_RAD)} u={u} dims="none" />}</Stage>
-    <Key rows={[['W', `weight ${weight}`], ['push', <>level push F<sub>t</sub> = {push}</>], ['N', `normal force ${normal}`], ['friction', friction]]} />
+    <Key rows={[['W', `weight ${weight}`], ['push', <>level push Fₜ = {push}</>], ['N', `normal force ${normal}`], ['friction', friction]]} />
   </Fig>;
 }
 
@@ -102,7 +102,7 @@ const collar = <Fig caption={`${TEXT.collar!.title}. The ring between the load c
       <line x1={164} y1={145} x2={204} y2={145} stroke="var(--muted)" strokeWidth={1.5 * u} />
       <Label x={208} y={150} u={u}>{THREAD_FRICTION}</Label>
     </>}</Stage>
-    <Stage box={[0, 0, 360, 220]} label={`The ring from above, with its friction radius R c and the friction torque ${MC.replace('_', ' ')} against the turning.`}>{(u) => <>
+    <Stage box={[0, 0, 360, 220]} label={`The ring from above, with its friction radius ${RC} and the friction torque ${MC} against the turning.`}>{(u) => <>
       <circle cx={110} cy={115} r={72} fill="var(--marker)" fillOpacity={0.3} stroke="var(--text)" strokeWidth={1.5 * u} />
       <circle cx={110} cy={115} r={42} fill="var(--stage)" stroke="var(--text)" strokeWidth={1.5 * u} />
       <circle cx={110} cy={115} r={57} fill="none" stroke="var(--muted)" strokeWidth={1.5 * u} strokeDasharray={`${5 * u} ${4 * u}`} />
@@ -121,7 +121,7 @@ const collar = <Fig caption={`${TEXT.collar!.title}. The ring between the load c
 </Fig>;
 
 /** Thread efficiency against lead angle, with the holding region, the best point, the three cases of the jack and the run shown. */
-export function EfficiencyPlot({ run }: { run: Case }) {
+export function EfficiencyPlot({ run, table = false }: { run: Case; table?: boolean }) {
   const marks = curveMarks(run), cases = STARTS_CHOICES.map((starts) => curveMarks({ starts }).run);
   const all = efficiencyCurve().map((p): PlotPoint => [p.leadDeg, 100 * p.share]);
   const holding: PlotPoint[] = [...all.filter(([x]) => x < marks.holdingUpToDeg), [marks.holdingUpToDeg, 100 * marks.edgeShare]];
@@ -132,7 +132,8 @@ export function EfficiencyPlot({ run }: { run: Case }) {
       series={[{ name: 'Thread efficiency', points: all, dots: [[marks.best.leadDeg, 100 * marks.best.share], ...cases.map((c): PlotPoint => [c.leadDeg, 100 * c.share])] }]}
       areas={[{ points: holding, level: 0, above: `holds its load (up to ${phi})` }]}
       lines={[{ axis: 'x', at: marks.holdingUpToDeg, label: phi }]}
-      cursor={{ x: marks.run.leadDeg, ys: [100 * marks.run.share] }} />
+      cursor={{ x: marks.run.leadDeg, ys: [100 * marks.run.share] }}
+      {...(table ? { table: { caption: 'Points of the graph', columns: CURVE_HEADERS, rows: curveRows() } } : {})} />
     <p className="vel-note">Dots: the jack with one, two and three starts ({cases.map((c) => `${percent(c.share)} %`).join(', ')}) and the best point ({percent(marks.best.share)} % at {angle(marks.best.leadDeg * DEG)}). Larger dot: the case shown. On the edge of holding: {percent(marks.edgeShare)} %.</p>
   </div>;
 }
@@ -188,7 +189,7 @@ function Second() {
 function Third() {
   const [run, rise, , friction, part] = PROBLEM_FIGURES.p003!.labels as [string, string, string, string, string];
   return <CaseFig id="p003" problemId="F02-P003" caption={`Dashed line: ${friction}. Also ${part}.`}>
-    <Sketch slopeDeg={14} rise={rise} base={run} friction label={PROBLEM_FIGURES.p003!.alt} />
+    <Sketch slopeDeg={14} rise={rise} base={run} friction label="Sketch of the ramp and the dashed line." />
   </CaseFig>;
 }
 
@@ -205,7 +206,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   forcesLowering: <Forces operation="lower" text="forcesLowering" />,
   threeRamps,
   collar,
-  efficiencyGraph: <div className="f02-figplot"><p className="vel-note">{TEXT.efficiencyGraph!.title}, for the jack&rsquo;s coefficient of friction.</p><EfficiencyPlot run={{ starts: 1 }} /></div>,
+  efficiencyGraph: <div className="f02-figplot"><p className="vel-note">{TEXT.efficiencyGraph!.title}, for the jack&rsquo;s coefficient of friction.</p><EfficiencyPlot run={{ starts: 1 }} table /></div>,
   p001: <First />,
   p002: <Second />,
   p003: <Third />,

@@ -38,8 +38,8 @@ The thread is square, and all of its contact is taken at the middle of the threa
 | Symbol | Meaning | Unit |
 |---|---|---|
 | W | load along the screw's axis | N |
-| d_o | outside diameter of the thread | mm |
-| d_m | mean diameter, at the middle of the thread's depth | mm |
+| dₒ | outside diameter of the thread | mm |
+| dₘ | mean diameter, at the middle of the thread's depth | mm |
 | d_c | core diameter, at the bottom of the grooves | mm |
 | p | pitch: distance between neighbouring crests | mm |
 | n | number of starts | — |
@@ -47,14 +47,14 @@ The thread is square, and all of its contact is taken at the middle of the threa
 | λ | lead angle: the slope of the unwrapped thread | ° |
 | μ | coefficient of friction at the thread | — |
 | φ | friction angle, tan φ = μ | ° |
-| F_t | level push on the thread, at the mean radius | N |
+| Fₜ | level push on the thread, at the mean radius | N |
 | N | normal force: the push at right angles to the thread | N |
-| M_r, M_l | torque to raise, torque to lower | N·m |
+| Mᵣ, Mₗ | torque to raise, torque to lower | N·m |
 | μ_c, R_c | coefficient of friction and friction radius at the collar | —, mm |
 | M_c | friction torque of the collar | N·m |
 | F, ℓ | push on the handle and the handle's length | N, mm |
 | η | efficiency of the thread alone | % |
-| η_o | overall efficiency, with the collar | % |
+| ηₒ | overall efficiency, with the collar | % |
 | λ*, η* | best lead angle and the efficiency there | °, % |
 
 <!-- block: F02-intro.outcomes --> <!-- in order: LO1, LO2, LO3 -->
@@ -110,10 +110,10 @@ A square thread has crests and grooves with square corners, and its depth is hal
 The same ramp can be made steeper in two ways: more lead, or a smaller diameter.
 
 **Equations.**
-- d_m = d_o − p/2, for a square thread
-- tan λ = L / (π d_m)
+- dₘ = dₒ − p/2, for a square thread
+- tan λ = L / (π dₘ)
 
-**Example.** The jack's screw has an outside diameter of 30 mm and a pitch of 6 mm. So d_m = 30 − 3 = 27 mm. The run is π × 27 = 84.8 mm, the rise is 6 mm, and the slope is 4.0°. <!-- src: f02:L7, L8; ch:L36, L37, L39 -->
+**Example.** The jack's screw has an outside diameter of 30 mm and a pitch of 6 mm. So dₘ = 30 − 3 = 27 mm. The run is π × 27 = 84.8 mm, the rise is 6 mm, and the slope is 4.0°. <!-- src: f02:L7, L8; ch:L36, L37, L39 -->
 
 **Misconception.** <!-- M-a --> "The rise of the ramp is the pitch." The rise is the lead. For two or more starts the lead is larger than the pitch.
 
@@ -142,8 +142,8 @@ To move up, friction is at its limit and acts down the slope. The friction angle
 The formula only works while λ + φ is below 90°. At 90° or more, no torque can raise the load.
 
 **Equations.**
-- Level push at the mean radius: F_t = W tan(λ + φ), when λ + φ is below 90°
-- Torque to raise: M_r = (W d_m/2) tan(λ + φ)
+- Level push at the mean radius: Fₜ = W tan(λ + φ), when λ + φ is below 90°
+- Torque to raise: Mᵣ = (W dₘ/2) tan(λ + φ)
 
 **Example.** For the jack, W = 8000 N, λ = 4.05° and φ = 8.53°. The push at the thread is 1785 N, and the torque to raise is 24.10 N·m. <!-- src: f02:L8, L10; ch:L40 -->
 
@@ -174,10 +174,10 @@ If the thread is steeper than the friction angle, the load drives the screw down
 One formula covers both. A positive answer means turn it down. A negative answer means hold it back with that much torque.
 
 **Equations.**
-- Torque to lower: M_l = (W d_m/2) tan(φ − λ)
-- M_l positive: turn it down; M_l negative: hold it back; M_l zero: the load is on the edge
+- Torque to lower: Mₗ = (W dₘ/2) tan(φ − λ)
+- Mₗ positive: turn it down; Mₗ negative: hold it back; Mₗ zero: the load is on the edge
 
-**Example.** For the jack, W d_m/2 = 8000 N × 0.0135 m = 108 N·m. So M_l = 108 N·m × tan 4.485° = 8.47 N·m, turned the lowering way. With three starts the answer is negative: the load must be held back with 6.51 N·m. <!-- src: f02:L13, L53; ch:L41, L55; 108 and angles f02 section 9 -->
+**Example.** For the jack, W dₘ/2 = 8000 N × 0.0135 m = 108 N·m. So Mₗ = 108 N·m × tan 4.485° = 8.47 N·m, turned the lowering way. With three starts the answer is negative: the load must be held back with 6.51 N·m. <!-- src: f02:L13, L53; ch:L41, L55; 108 and angles f02 section 9 -->
 
 **Misconception.** <!-- M-b --> "Lowering a load needs no torque, because gravity does the work." In a screw that holds its load, the friction the thread can give is more than gravity's pull down the slope. So the load stays until you turn.
 
@@ -243,7 +243,7 @@ Because the collar only adds friction, a whole jack may hold its load even when 
 
 **Equations.**
 - M_c = μ_c W R_c
-- Whole jack: raise M_r + M_c; lower M_l + M_c
+- Whole jack: raise Mᵣ + M_c; lower Mₗ + M_c
 - Push on the handle: F = torque / ℓ
 
 **Example.** With μ_c = 0.12 and R_c = 20 mm, M_c = 0.12 × 8000 × 0.020 = 19.20 N·m. Raising now needs 43.30 N·m and lowering 27.67 N·m. <!-- src: f02:L23; ch:L43 -->
@@ -275,8 +275,8 @@ But a thread that holds its load can be no steeper than the friction angle. At t
 The collar does not get round this. A jack that holds its load is under half efficient too.
 
 **Equations.**
-- η = work on the load / work put in = W L / (2π M_r) = tan λ / tan(λ + φ)
-- With the collar, the overall efficiency: η_o = W L / (2π (M_r + M_c))
+- η = work on the load / work put in = W L / (2π Mᵣ) = tan λ / tan(λ + φ)
+- With the collar, the overall efficiency: ηₒ = W L / (2π (Mᵣ + M_c))
 - Best lead angle λ* = 45° − φ/2; best efficiency η* = (1 − sin φ)/(1 + sin φ), for μ above 0
 - On the holding edge: η = (1 − μ²)/2
 
@@ -309,7 +309,7 @@ Answer: B.
 - "The thread alone would not hold the load, but the collar's friction does. Lowering needs {M} N·m." <!-- when: let go, the collar holds what the thread cannot -->
 - "On the edge. The collar's friction only just holds the load." <!-- when: let go, whole jack on the edge -->
 - "The load runs down by itself, even with the collar's friction." <!-- when: let go, runs down even with the collar -->
-- "Raising needs {M_r} N·m at the thread." <!-- when: raising, thread only -->
+- "Raising needs {Mᵣ} N·m at the thread." <!-- when: raising, thread only -->
 - "Raising needs {M} N·m at the screw: {F} N on the end of the {ℓ} mm handle." <!-- when: raising with the collar -->
 - "Lowering still needs {M} N·m, because friction holds the load. Turn the handle the lowering way." <!-- when: lowering, turn it down -->
 - "Lowering needs no torque: the load is on the edge of running down." <!-- when: lowering, no torque -->
@@ -343,7 +343,7 @@ Answer: B.
 
 **What you found.** "One turn of the thread is a ramp that rises 6 mm over a run of 84.8 mm: a slope of 4.0°." <!-- exact observation sentence, after the first Unwrap; after a second number of starts it is the sentence for that number, above -->
 
-**More.** tan λ = L / (π d_m), with d_m = d_o − p/2 = 27 mm. The pitch against the lead. The sloping side of the ramp is 85.0 mm long with one start. <!-- src: f02:L7 -->
+**More.** tan λ = L / (π dₘ), with dₘ = dₒ − p/2 = 27 mm. The pitch against the lead. The sloping side of the ramp is 85.0 mm long with one start. <!-- src: f02:L7 -->
 
 <!-- Completion: explored after Unwrap with two different numbers of starts; no score, replay free. Transfer: P004, P101, P102. -->
 
@@ -353,7 +353,7 @@ Answer: B.
 
 **Starting state.** Paused. The single-start jack, without the collar, handle at 0°.
 
-**Your task.** "Turn the handle to raise the load, then turn it the other way to lower it." <!-- exact instruction sentence -->
+**Your task.** "Turn the handle to raise the load. Then press Reset this and turn it the other way to lower it." <!-- exact instruction sentence -->
 
 **Optional guess.** "Will lowering take more torque than raising, less, or the same?" Options: More / Less / The same. <!-- not marked -->
 
@@ -428,30 +428,30 @@ Answer: B.
 
 <!-- block: F02-solve.methods --> <!-- methods M1 to M5 of SSOT 3.4 -->
 Five methods are taught here.
-- The shape of the thread: mean diameter, lead from pitch and starts, and lead angle (Worked problem 1; Practice problem 1).
-- The torque to raise and to lower, and which way your hand acts (Worked problem 1; Practice problems 1, 2 and 4).
-- The collar's torque, the totals, the push on the handle and the overall efficiency (Worked problem 2; Practice problems 1 and 4).
-- Whether the thread, and the whole jack with its collar, holds the load (Worked problems 1 and 2; Practice problems 2 and 4).
-- Efficiency, the best lead angle and the most efficient thread that holds (Worked problem 3; Practice problem 3).
+- The shape of the thread: mean diameter, lead from pitch and starts, and lead angle (Worked example 1; Practice 1).
+- The torque to raise and to lower, and which way your hand acts (Worked example 1; Practice 1, 2 and 4).
+- The collar's torque, the totals, the push on the handle and the overall efficiency (Worked example 2; Practice 1 and 4).
+- Whether the thread, and the whole jack with its collar, holds the load (Worked examples 1 and 2; Practice 2 and 4).
+- Efficiency, the best lead angle and the most efficient thread that holds (Worked example 3; Practice 3).
 
 A lowering torque or push is entered as a size, and which way your hand acts is chosen separately. In the working, a lowering torque can come out negative: that means you hold the load back.
 
 **How your answers are marked.** These rules mark the practice problems and the questions. A number is accepted within a small limit either side of the correct value before it is rounded, so an answer rounded as shown is accepted. The usual limits are: a torque, 0.005 N·m plus 1 % of the value; a force, 0.05 N plus 1 %; an angle, 0.05° plus 0.2 %; a length, 0.05 mm plus 0.2 %; an efficiency, 0.05 of a percent point plus 0.5 %; a work, 0.05 J plus 1 %. A number of starts must be exact. A state or a direction is marked on its own, apart from the size.
 
-Some boxes have other limits, so that a common wrong method does not pass. Practice problem 1: the torques to raise, the total torque to lower and the pushes on the handle use 0.5 % in place of 1 %, and the small lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 3: both torques use 0.5 %. Question 4: the push to raise uses 0.05 N plus 0.3 %, and the push to lower 0.05 N plus 0.1 %. Question 5: the lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 6: the best efficiency of a holding thread uses 0.05 of a percent point plus 0.2 %.
+Some boxes have other limits, so that a common wrong method does not pass. Practice 1: the torques to raise, the total torque to lower and the pushes on the handle use 0.5 % in place of 1 %, and the small lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 3: both torques use 0.5 %. Question 4: the push to raise uses 0.05 N plus 0.3 %, and the push to lower 0.05 N plus 0.1 %. Question 5: the lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 6: the best efficiency of a holding thread uses 0.05 of a percent point plus 0.2 %.
 
 If your answer is within the box's limit of the value that a common mistake gives, you see a note about that mistake (the nearest one, if there are two). A correct answer is marked correct first. Give an efficiency in percent: if you type a fraction such as 0.317, you are asked for the percent. <!-- the printed answer value always lies inside the limit; a slip value is matched with the box's own atol and rtol taken on the slip value -->
 
-### Worked problem 1: The screw jack without its collar
+### Worked example 1: The screw jack without its collar
 <!-- block: F02-P001; kind worked; method M1, M2, M4 -->
 **Problem.** A screw jack carries 8000 N. Its square thread has an outside diameter of 30 mm and a pitch of 6 mm, single start; μ = 0.15. Leave out the collar. (a) Find the mean diameter, the lead and the lead angle. (b) Does the thread hold its load? (c) Find the torque to raise the load and the torque to lower it. (d) How efficient is the thread, and how much work goes to friction in one turn?
 
 **Given.**
 - W = 8000 N
-- d_o = 30 mm, p = 6 mm, one start
+- dₒ = 30 mm, p = 6 mm, one start
 - μ = 0.15
 
-**Find.** d_m, L, λ; the state; M_r and M_l; the efficiency; the work lost in one turn.
+**Find.** dₘ, L, λ; the state; Mᵣ and Mₗ; the efficiency; the work lost in one turn.
 
 **Figure 9 — The jack of this problem.** <!-- figure F02-FIG7. Brief: Draw: a side view of the screw jack with a downward arrow labelled "load 8000 N"; beside it one turn of the thread unrolled into a right-angled ramp, its upright labelled "lead", its base labelled "π × mean diameter" and its angle "λ". Label the thread "30 mm outside, 6 mm pitch, one start, μ = 0.15". Do not write the mean diameter, the lead angle or any torque. Scale/units: none. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A screw jack carrying 8000 N. Its square thread is 30 mm across the outside, with a 6 mm pitch and one start. Beside it, one turn is unrolled into a ramp whose rise is the lead and whose run is π times the mean diameter."
 
@@ -472,11 +472,11 @@ If your answer is within the box's limit of the value that a common mistake give
 Options of `state`: It holds / On the edge / It runs down. Options of `sense`: Turn it down / Hold it back.
 
 **Solution.**
-1. A square thread is half its pitch deep, 3 mm here. So d_m = 30 − 3 = **27 mm**. With one start, L = p = **6 mm**.
+1. A square thread is half its pitch deep, 3 mm here. So dₘ = 30 − 3 = **27 mm**. With one start, L = p = **6 mm**.
 2. One turn unwrapped is a ramp 6 mm high on a base of π × 27 = 84.8 mm. tan λ = 6 / 84.82 = 0.07074, so **λ = 4.05°**.
 3. Friction angle: φ = tan⁻¹ 0.15 = 8.53°. The slope 4.05° is gentler than 8.53°, so the thread **holds its load**.
-4. Raising: M_r = (W d_m/2) tan(λ + φ). W d_m/2 = 8000 N × 0.0135 m = 108 N·m, and λ + φ = 12.577°. M_r = 108 × tan 12.577° = **24.10 N·m**.
-5. Lowering: M_l = 108 × tan(φ − λ) = 108 × tan 4.485° = **8.47 N·m**. It is positive, so you turn the screw down: friction still holds the load.
+4. Raising: Mᵣ = (W dₘ/2) tan(λ + φ). W dₘ/2 = 8000 N × 0.0135 m = 108 N·m, and λ + φ = 12.577°. Mᵣ = 108 × tan 12.577° = **24.10 N·m**.
+5. Lowering: Mₗ = 108 × tan(φ − λ) = 108 × tan 4.485° = **8.47 N·m**. It is positive, so you turn the screw down: friction still holds the load.
 6. Efficiency: η = tan λ / tan(λ + φ) = 0.07074 / 0.2231 = **31.7 %**.
 7. Check by work. One turn takes 2π × 24.10 = 151.4 J and lifts 8000 N by 6 mm, which is 48 J. 48 / 151.4 = 31.7 %. The other **103.4 J** goes to friction at the thread.
 
@@ -484,18 +484,18 @@ Options of `state`: It holds / On the edge / It runs down. Options of `sense`: T
 
 [Open this case in the lab](/#/lab/F02/experiment) <!-- preset: Activity 2 (F02-A002), its starting state: one start, without the collar -->
 
-### Worked problem 2: The collar and the handle
+### Worked example 2: The collar and the handle
 <!-- block: F02-P002; kind worked; method M3, M4 -->
-**Problem.** The jack of Worked problem 1 carries 8000 N on a square thread of 30 mm outside diameter and 6 mm pitch, with one start and μ = 0.15. It also has a collar: μ_c = 0.12 on a friction radius of 20 mm. The handle is 400 mm long. (a) Find the collar torque, the total torques to raise and to lower, and the pushes on the handle. (b) Find the overall efficiency. (c) The same jack is made with three starts. Does the thread hold its load? Does the jack? What does it take to lower and to raise it now?
+**Problem.** The jack of Worked example 1 carries 8000 N on a square thread of 30 mm outside diameter and 6 mm pitch, with one start and μ = 0.15. It also has a collar: μ_c = 0.12 on a friction radius of 20 mm. The handle is 400 mm long. (a) Find the collar torque, the total torques to raise and to lower, and the pushes on the handle. (b) Find the overall efficiency. (c) The same jack is made with three starts. Does the thread hold its load? Does the jack? What does it take to lower and to raise it now?
 
 **Given.**
-- W = 8000 N, d_o = 30 mm, d_m = 27 mm, p = 6 mm, one start, μ = 0.15
-- from Worked problem 1: thread torque 24.10 N·m to raise, 8.47 N·m to lower; φ = 8.53°
+- W = 8000 N, dₒ = 30 mm, dₘ = 27 mm, p = 6 mm, one start, μ = 0.15
+- from Worked example 1: thread torque 24.10 N·m to raise, 8.47 N·m to lower; φ = 8.53°
 - collar: μ_c = 0.12, R_c = 20 mm (given)
 - handle ℓ = 400 mm
 - part (c): three starts
 
-**Find.** M_c, the totals and handle pushes; the overall efficiency η_o; the states with three starts and the new torques.
+**Find.** M_c, the totals and handle pushes; the overall efficiency ηₒ; the states with three starts and the new torques.
 
 **Figure 10 — The jack with its collar and handle.** <!-- figure F02-FIG8. Brief: Draw: the jack of Figure 9 with the collar picked out and labelled "collar, μ_c = 0.12, friction radius 20 mm" and a handle labelled "400 mm" with a push arrow F. Beside it two unrolled ramps on one base, labelled "one start" and "three starts", with no angles written. Scale/units: none. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A screw jack with a collar under its load cup and a 400 mm handle. Beside it are two ramps on the same base, one for the single-start thread and a steeper one for three starts."
 
@@ -523,27 +523,27 @@ Options of `thread3` and `jack3`: It holds / On the edge / It runs down. Options
 1. Collar: M_c = μ_c W R_c = 0.12 × 8000 × 0.020 = **19.20 N·m**, against the turning both ways.
 2. Raising: thread and collar together, 24.095 + 19.20 = 43.295, so **43.30 N·m**. On the 0.4 m handle: 43.295 / 0.4 = **108.2 N**.
 3. Lowering: 8.47 + 19.20 = **27.67 N·m**, turned the lowering way. On the handle: 27.67 / 0.4 = **69.2 N**.
-4. Overall efficiency: in one turn the load gains W × L = 8000 × 0.006 = 48 J, and you put in 2π × 43.295 = 272.0 J. η_o = 48 / 272.0 = **17.6 %**.
+4. Overall efficiency: in one turn the load gains W × L = 8000 × 0.006 = 48 J, and you put in 2π × 43.295 = 272.0 J. ηₒ = 48 / 272.0 = **17.6 %**.
 5. Three starts: L = 3 × 6 = 18 mm, and the run is still π × 27 = 84.82 mm. tan λ = 18 / 84.82, so λ = 11.98°. That is steeper than φ = 8.53°: the **thread runs down** by itself.
 6. The thread alone, lowering: 108 × tan(8.53° − 11.98°) = −6.51 N·m. It would have to be held back with 6.51 N·m.
 7. With the collar: −6.51 + 19.20 = **+12.69 N·m**, turned the lowering way. The **jack as a whole holds** its load. On the handle: 12.69 / 0.4 = 31.7 N.
-8. Raising with three starts: at the thread, 108 × tan(11.98° + 8.53°) = 108 × tan 20.51° = 40.40 N·m. With the collar, 40.40 + 19.20 = **59.60 N·m**, which is 59.60 / 0.4 = 149.0 N on the handle. The load gains 8000 × 0.018 = 144 J per turn and you put in 2π × 59.60 = 374.5 J, so η_o = 144 / 374.5 = **38.5 %**.
+8. Raising with three starts: at the thread, 108 × tan(11.98° + 8.53°) = 108 × tan 20.51° = 40.40 N·m. With the collar, 40.40 + 19.20 = **59.60 N·m**, which is 59.60 / 0.4 = 149.0 N on the handle. The load gains 8000 × 0.018 = 144 J per turn and you put in 2π × 59.60 = 374.5 J, so ηₒ = 144 / 374.5 = **38.5 %**.
 
 **Meaning.** The collar's friction holds a load that the thread alone would let run down. It also takes a large part of your work. Whether such a jack is safe is not something this calculation can say. <!-- src: f02:L15 to L25, L46 to L65; ch:L43, L44, L53 to L58; 272.0 J and 144 J f02 section 9; 20.51° f02 section 11 -->
 
 [Open this case in the lab](/#/lab/F02/experiment) <!-- preset: Activity 3 (F02-A003), three starts, "Add the collar's friction" in More, for part (c); parts (a) and (b) are in Activity 2, More -->
 
-### Worked problem 3: The best lead angle, and the best one that holds
+### Worked example 3: The best lead angle, and the best one that holds
 <!-- block: F02-P003; kind worked; method M5 -->
-**Problem.** A square thread runs with μ = 0.15. (a) At what lead angle is the thread most efficient, and how efficient is it there? Does such a thread hold its load? (b) What is the most efficient thread with this μ that still holds? (c) On the jack of Worked problem 1, with a mean diameter of 27 mm, what lead would put the thread on the edge of holding?
+**Problem.** A square thread runs with μ = 0.15. (a) At what lead angle is the thread most efficient, and how efficient is it there? Does such a thread hold its load? (b) What is the most efficient thread with this μ that still holds? (c) On the jack of Worked example 1, with a mean diameter of 27 mm, what lead would put the thread on the edge of holding?
 
 **Given.**
 - μ = 0.15
-- part (c): d_m = 27 mm
+- part (c): dₘ = 27 mm
 
 **Find.** The best lead angle λ* and the best efficiency η*; whether that thread holds; the efficiency on the holding edge; the lead on the edge.
 
-**Figure 11 — A ramp and the friction angle.** <!-- figure F02-FIG9. Brief: Draw: one turn of a thread unrolled into a ramp, its run labelled "π d_m", its rise "L" and its slope "λ"; from the same corner a dashed line labelled "friction angle φ (μ = 0.15)". Beside it "part (c): d_m = 27 mm, L = ?". Do not write the best lead angle, any efficiency or the lead on the edge. Scale/units: none. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "One turn of a thread unrolled into a ramp of rise L and run π times the mean diameter, with a dashed line at the friction angle for a coefficient of 0.15."
+**Figure 11 — A ramp and the friction angle.** <!-- figure F02-FIG9. Brief: Draw: one turn of a thread unrolled into a ramp, its run labelled "π dₘ", its rise "L" and its slope "λ"; from the same corner a dashed line labelled "friction angle φ (μ = 0.15)". Beside it "part (c): dₘ = 27 mm, L = ?". Do not write the best lead angle, any efficiency or the lead on the edge. Scale/units: none. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "One turn of a thread unrolled into a ramp of rise L and run π times the mean diameter, with a dashed line at the friction angle for a coefficient of 0.15."
 
 **Answer fields.**
 
@@ -564,22 +564,22 @@ Options of `holds`: It holds / On the edge / It runs down.
 4. 40.73° is much steeper than 8.53°: such a thread **does not hold** its load.
 5. (b) A thread that holds is no steeper than φ. The efficiency rises with the lead angle all the way up to 40.73°. So the best holding thread is on the edge, λ = φ.
 6. There η = tan φ / tan 2φ = (1 − μ²)/2 = (1 − 0.0225)/2 = **48.9 %**, under one half.
-7. (c) On the edge tan λ = μ, so L = π d_m μ = π × 27 × 0.15 = **12.7 mm**.
+7. (c) On the edge tan λ = μ, so L = π dₘ μ = π × 27 × 0.15 = **12.7 mm**.
 
 **Meaning.** Two starts of 6 mm pitch give a lead of 12 mm, a slope of 8.05°, just inside the edge. Its efficiency, 47.5 %, is close to the best a holding thread can do with this μ. <!-- src: f02:L28, L31, L66, L67, L85; ch:L46, L49, L59, L60; sin and φ/2 f02 section 9 -->
 
 [Open this case in the lab](/#/lab/F02/experiment) <!-- preset: Activity 3 (F02-A003), More: the graph of efficiency against lead angle, for parts (a) and (b); part (c) has no lab case -->
 
-### Practice problem 1: A two-start jack
+### Practice 1: A two-start jack
 <!-- block: F02-P004; kind practice; method M1, M2, M3, M4 -->
 **Problem.** A screw jack lifts 25 kN. Its square thread has an outside diameter of 50 mm, a pitch of 8 mm and two starts; μ = 0.12. The collar has μ_c = 0.10 on a friction radius of 30 mm, and the handle is 600 mm long. Find the lead angle, say whether the thread holds its load, and find the thread torques to raise and to lower, the thread efficiency, the total torques, the pushes on the handle and the overall efficiency.
 
 **Given.**
 - W = 25 000 N
-- d_o = 50 mm, p = 8 mm, two starts, μ = 0.12
+- dₒ = 50 mm, p = 8 mm, two starts, μ = 0.12
 - μ_c = 0.10, R_c = 30 mm, ℓ = 600 mm
 
-**Find.** λ; the state; M_r, M_l, η; the totals, handle pushes and η_o.
+**Find.** λ; the state; Mᵣ, Mₗ, η; the totals, handle pushes and ηₒ.
 
 **Answer fields.**
 
@@ -602,44 +602,44 @@ Options of `state`: It holds / On the edge / It runs down. Options of `sense` an
 
 **Hint 1.** Lead = pitch × starts. Mean diameter = outside diameter − pitch/2.
 
-**Hint 2.** M = (W d_m/2) tan(φ + λ) to raise and (W d_m/2) tan(φ − λ) to lower. Then add the collar's μ_c W R_c to both.
+**Hint 2.** M = (W dₘ/2) tan(φ + λ) to raise and (W dₘ/2) tan(φ − λ) to lower. Then add the collar's μ_c W R_c to both.
 
 **Feedback.**
 - `lam`: If 3.17 °: "8 mm is the pitch. With two starts the lead is 16 mm." If 5.82 °: "Use the mean diameter, 46 mm, not the outside diameter." Otherwise: "tan λ = lead / (π × mean diameter)."
 - `state`: If It runs down: "Compare the lead angle with the friction angle again: they are close, but one is smaller." If On the edge: "It is close, but the two angles are not equal." Otherwise: "Compare the lead angle with tan⁻¹ 0.12."
-- `Mr`: If 101.5 N·m: "That uses the pitch as the lead. With two starts the lead is 16 mm." If 140.4 N·m: "Use the mean diameter, 46 mm, not the outside diameter." If 209.4 N·m: "That includes the collar. This box is the thread alone." If 132.7 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." Otherwise: "M_r = (W d_m/2) tan(λ + φ), with W d_m/2 = 575 N·m."
-- `Ml`: If 36.92 N·m: "That uses the pitch as the lead." If 5.34 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 134.4 N·m: "Lowering, friction changes direction: use tan(φ − λ)." Otherwise: "M_l = (W d_m/2) tan(φ − λ)."
-- `sense`: If Hold it back: "The thread is gentler than the friction angle, so the load will not run down by itself. You must turn it down."
+- `Mr`: If 101.5 N·m: "That uses the pitch as the lead. With two starts the lead is 16 mm." If 140.4 N·m: "Use the mean diameter, 46 mm, not the outside diameter." If 209.4 N·m: "That includes the collar. This box is the thread alone." If 132.7 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." Otherwise: "Mᵣ = (W dₘ/2) tan(λ + φ), with W dₘ/2 = 575 N·m."
+- `Ml`: If 36.92 N·m: "That uses the pitch as the lead." If 5.34 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 134.4 N·m: "Lowering, friction changes direction: use tan(φ − λ)." Otherwise: "Mₗ = (W dₘ/2) tan(φ − λ)."
+- `sense`: If Hold it back: "First settle whether the load runs down by itself: compare the lead angle with the friction angle."
 - `eta`: If 92.3 %: "Efficiency is tan λ / tan(λ + φ), not tan λ / tan φ." If 31.4 %: "That uses the pitch as the lead." Otherwise: "η = tan λ / tan(λ + φ)."
 - `Mrt`: If 134.4 N·m: "Add the collar's torque, 75.00 N·m." If 207.7 N·m: "The thread part uses tan(λ + φ), not tan λ + tan φ." Otherwise: "Total = thread torque + μ_c W R_c."
 - `Mlt`: If 5.27 N·m: "The collar rubs when lowering too: add 75.00 N·m." If 69.73 N·m: "The collar resists turning both ways, so add it; do not subtract it." Otherwise: "Total = thread torque to lower + collar torque."
-- `sensec`: If Hold it back: "The collar only adds friction to a thread that already holds. You must turn it down."
+- `sensec`: If Hold it back: "The collar's friction acts against the turning both ways. Add its torque to the thread's lowering torque, with its sign, and look at the sign of the sum."
 - `Fr`: If 224.1 N: "That leaves out the collar." If 346.1 N: "The thread part uses tan(λ + φ), not tan λ + tan φ." Otherwise: "Push = total torque / handle length, with the length in metres."
 - `Fl`: If 8.8 N: "That leaves out the collar." If 116.2 N: "The collar torque must be added, not subtracted." Otherwise: "Push = total torque to lower / 0.6 m."
-- `etao`: If 47.4 %: "That is the thread alone. Use the total torque with the collar." Otherwise: "η_o = W L / (2π × total torque to raise)."
+- `etao`: If 47.4 %: "That is the thread alone. Use the total torque with the collar." Otherwise: "ηₒ = W L / (2π × total torque to raise)."
 
 **Full solution.**
-1. d_m = 50 − 4 = 46 mm and L = 2 × 8 = 16 mm. tan λ = 16 / (π × 46) = 0.1107, so λ = **6.32°**.
+1. dₘ = 50 − 4 = 46 mm and L = 2 × 8 = 16 mm. tan λ = 16 / (π × 46) = 0.1107, so λ = **6.32°**.
 2. φ = tan⁻¹ 0.12 = 6.84°. λ is less than φ: **it holds**, only just.
-3. W d_m/2 = 25 000 × 0.023 = 575 N·m.
-4. M_r = 575 × tan 13.16° = **134.4 N·m**. M_l = 575 × tan 0.525° = **5.27 N·m**, turned down.
+3. W dₘ/2 = 25 000 × 0.023 = 575 N·m.
+4. Mᵣ = 575 × tan 13.16° = **134.4 N·m**. Mₗ = 575 × tan 0.525° = **5.27 N·m**, turned down.
 5. η = tan 6.32° / tan 13.16° = **47.4 %**.
 6. M_c = 0.10 × 25 000 × 0.030 = 75.00 N·m.
 7. Raising: 134.448 + 75.00 = 209.448, so **209.4 N·m**; on the handle 209.448 / 0.6 = **349.1 N**. Lowering: 5.268 + 75.00 = **80.27 N·m**, turned down; on the handle 80.27 / 0.6 = **133.8 N**.
-8. In one turn the load gains 25 000 × 0.016 = 400 J and you put in 2π × 209.448 = 1316.0 J. η_o = 400 / 1316.0 = **30.4 %**.
+8. In one turn the load gains 25 000 × 0.016 = 400 J and you put in 2π × 209.448 = 1316.0 J. ηₒ = 400 / 1316.0 = **30.4 %**.
 
 **After a right answer.** The thread is very close to the holding edge, so lowering it takes little torque at the thread. Most of the lowering torque is the collar's. <!-- src: f02:L92 to L103; ch:L62 to L68; steps and slips f02 section 9; 132.7, 5.34, 207.7, 346.1 and 1316.0 f02 section 11 -->
 
-### Practice problem 2: A lead screw
+### Practice 2: A lead screw
 <!-- block: F02-P005; kind practice; method M2, M4 -->
 **Problem.** A lead screw carries 5 kN. Its square thread has a mean diameter of 40 mm and a lead of 20 mm; μ = 0.10; no collar. Does it hold its load? Find the torque to raise the load, the torque needed while lowering and which way it acts, and the efficiency.
 
 **Given.**
 - W = 5000 N
-- d_m = 40 mm, L = 20 mm
+- dₘ = 40 mm, L = 20 mm
 - μ = 0.10
 
-**Find.** The state; M_r; the lowering torque and its direction; η.
+**Find.** The state; Mᵣ; the lowering torque and its direction; η.
 
 **Answer fields.**
 
@@ -658,22 +658,22 @@ Options of `state`: It holds / On the edge / It runs down. Options of `sense`: T
 **Hint 2.** A negative lowering torque means you must hold the load back.
 
 **Feedback.**
-- `state`: If It holds: "The lead angle is 9.04° and the friction angle 5.71°. The thread is steeper than friction can hold." Otherwise: "Compare tan⁻¹(L / (π d_m)) with tan⁻¹ μ."
-- `Mr`: If 25.92 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." If 52.67 N·m: "Use the mean radius, half of 40 mm." Otherwise: "M_r = (W d_m/2) tan(λ + φ), with W d_m/2 = 100 N·m."
-- `Ml`: If 11.65 N·m: "Use the mean radius, half of 40 mm." If 26.33 N·m: "That is the torque to raise. Lowering uses tan(φ − λ)." Otherwise: "M_l = 100 × tan(φ − λ); give its size here."
-- `sense`: If Turn it down: "The lowering torque is negative: the load drives the screw, so your hand holds it back."
+- `state`: If It holds: "Find the lead angle, tan⁻¹(L / (π dₘ)), and the friction angle, tan⁻¹ μ. Which is larger?" If On the edge: "On the edge the two angles are equal. Find tan⁻¹(L / (π dₘ)) and tan⁻¹ μ and compare them."
+- `Mr`: If 25.92 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." If 52.67 N·m: "Use the mean radius, half of 40 mm." Otherwise: "Mᵣ = (W dₘ/2) tan(λ + φ), with W dₘ/2 = 100 N·m."
+- `Ml`: If 11.65 N·m: "Use the mean radius, half of 40 mm." If 26.33 N·m: "That is the torque to raise. Lowering uses tan(φ − λ)." Otherwise: "Mₗ = 100 × tan(φ − λ); give its size here."
+- `sense`: If Turn it down: "Work out tan(φ − λ) and look at its sign: that tells you which way your hand acts."
 - `eta`: If 159.2 %: "Efficiency is tan λ / tan(λ + φ), never more than 100 %." Otherwise: "η = tan λ / tan(λ + φ)."
 
 **Full solution.**
 1. λ = tan⁻¹(20 / (π × 40)) = 9.04°. φ = tan⁻¹ 0.10 = 5.71°. λ is more than φ: **it runs down**.
-2. W d_m/2 = 5000 × 0.020 = 100 N·m.
+2. W dₘ/2 = 5000 × 0.020 = 100 N·m.
 3. Raising: 100 × tan 14.75° = **26.33 N·m**.
 4. Lowering: 100 × tan(5.71° − 9.04°) = 100 × tan(−3.33°) = −5.82 N·m. **Hold it back with 5.82 N·m.**
 5. Efficiency: tan 9.04° / tan 14.75° = **60.4 %**.
 
 **After a right answer.** This screw wastes less of your work than the jack, and the price is that it cannot hold its load by itself. <!-- src: f02:L104 to L112; ch:L69 to L73; steps and slips f02 section 9 -->
 
-### Practice problem 3: The best thread for one μ
+### Practice 3: The best thread for one μ
 <!-- block: F02-P006; kind practice; method M5 -->
 **Problem.** With μ = 0.10, at what lead angle is a square thread most efficient, and how efficient is it? Does that thread hold its load? What is the most efficient thread that still holds its load?
 
@@ -699,9 +699,9 @@ Options of `holds`: It holds / On the edge / It runs down.
 
 **Feedback.**
 - `lamBest`: If 39.29 °: "Subtract half the friction angle, not all of it." If 47.86 °: "The half friction angle is subtracted from 45°, not added." Otherwise: "Find φ = tan⁻¹ 0.10, then 45° − φ/2."
-- `etaBest`: If 49.5 %: "That is the best thread that holds. The best of all is steeper." Otherwise: "η* = (1 − sin φ)/(1 + sin φ)."
-- `holds`: If It holds: "Compare the best lead angle with the friction angle: it is far steeper."
-- `etaEdge`: If 81.9 %: "That thread does not hold. A holding thread is no steeper than 5.71°." If 45 %: "Square μ before you subtract it: (1 − μ²)/2." Otherwise: "On the edge η = (1 − μ²)/2."
+- `etaBest`: If 49.5 %: "That is the value on the holding edge. This box asks for the best of all lead angles." Otherwise: "η* = (1 − sin φ)/(1 + sin φ)."
+- `holds`: If It holds: "Compare the best lead angle with the friction angle." If On the edge: "On the edge the two angles are equal. Compare the best lead angle with the friction angle."
+- `etaEdge`: If 81.9 %: "That is for the best of all lead angles. This box asks for a thread that holds, which is no steeper than 5.71°." If 45 %: "Square μ before you subtract it: (1 − μ²)/2." Otherwise: "On the edge η = (1 − μ²)/2."
 
 **Full solution.**
 1. φ = tan⁻¹ 0.10 = 5.71°.
@@ -711,13 +711,13 @@ Options of `holds`: It holds / On the edge / It runs down.
 
 **After a right answer.** Less friction makes the best thread much better, but the best holding thread can never pass one half. <!-- src: f02:L121 to L123; slips f02 section 9 -->
 
-### Practice problem 4: A small press screw
+### Practice 4: A small press screw
 <!-- block: F02-P007; kind practice; method M2, M3, M4 -->
 **Problem.** A small press screw carries 4000 N. Its square thread has an outside diameter of 24 mm, a pitch of 5 mm and three starts; μ = 0.12. Its collar has μ_c = 0.15 on a friction radius of 12 mm; the handle is 250 mm long. Does the thread alone hold the load? Does the press with its collar? Find the torque and the handle push to lower the load, and to raise it.
 
 **Given.**
 - W = 4000 N
-- d_o = 24 mm, p = 5 mm, three starts, μ = 0.12
+- dₒ = 24 mm, p = 5 mm, three starts, μ = 0.12
 - μ_c = 0.15, R_c = 12 mm, ℓ = 250 mm
 
 **Find.** Both states; the total torque and handle push to lower and to raise; the overall efficiency.
@@ -737,27 +737,27 @@ Options of `holds`: It holds / On the edge / It runs down.
 
 Options of `thread` and `press`: It holds / On the edge / It runs down. Options of `sense`: Turn it down / Hold it back.
 
-**Hint 1.** First the thread alone: compare λ and φ, and find (W d_m/2) tan(φ − λ).
+**Hint 1.** First the thread alone: compare λ and φ, and find (W dₘ/2) tan(φ − λ).
 
 **Hint 2.** Add the collar's μ_c W R_c to the lowering torque. If the sum is positive, the press holds.
 
 **Feedback.**
-- `thread`: If It holds: "With three starts the lead is 15 mm and the slope 12.52°, steeper than 6.84°." Otherwise: "Compare the lead angle with tan⁻¹ 0.12."
-- `press`: If It runs down: "The collar's friction torque is larger than the torque needed to hold the thread back." Otherwise: "Add the collar torque to the thread's lowering torque and look at the sign."
-- `Mlt`: If 4.28 N·m: "That is the thread alone. Add the collar." If 11.48 N·m: "The thread's lowering torque is negative. Add the collar's torque to it, keeping that sign." If 9.16 N·m: "That uses the pitch as the lead. With three starts the lead is 15 mm." Otherwise: "Total = thread torque to lower, with its sign, + collar torque."
-- `sense`: If Hold it back: "With its collar the press holds the load, so you turn the screw down."
+- `thread`: If It holds: "With three starts the lead is three pitches. Find the lead angle from it and compare it with tan⁻¹ 0.12." Otherwise: "Compare the lead angle with tan⁻¹ 0.12."
+- `press`: If It runs down: "Add the collar torque to the thread's lowering torque, with its sign, and look at the sign of the sum." If On the edge: "On the edge the two torques would cancel exactly. Add them, keeping the sign of the thread torque, and look at the sum."
+- `Mlt`: If 4.28 N·m: "That is the thread alone. Add the collar." If 11.48 N·m: "Add the collar's torque to the thread's lowering torque with the sign that torque has." If 9.16 N·m: "That uses the pitch as the lead. With three starts the lead is 15 mm." Otherwise: "Total = thread torque to lower, with its sign, + collar torque."
+- `sense`: If Hold it back: "Add the thread's lowering torque, with its sign, to the collar torque. The sign of the sum tells you which way to act."
 - `Fl`: If 17.1 N: "That is the thread without its collar." If 36.6 N: "That uses the pitch as the lead." Otherwise: "Push = total torque / 0.25 m."
-- `Mrt`: If 15.11 N·m: "Add the collar's 7.20 N·m." If 15.62 N·m: "That uses the pitch as the lead." Otherwise: "Total = (W d_m/2) tan(λ + φ) + μ_c W R_c."
+- `Mrt`: If 15.11 N·m: "Add the collar's 7.20 N·m." If 15.62 N·m: "That uses the pitch as the lead." Otherwise: "Total = (W dₘ/2) tan(λ + φ) + μ_c W R_c."
 - `Fr`: If 60.4 N: "That leaves out the collar." If 62.5 N: "That uses the pitch as the lead." Otherwise: "Push = total torque / 0.25 m."
-- `etao`: If 63.2 %: "That is the thread alone. Use the total torque with the collar." Otherwise: "η_o = W L / (2π × total torque to raise)."
+- `etao`: If 63.2 %: "That is the thread alone. Use the total torque with the collar." Otherwise: "ηₒ = W L / (2π × total torque to raise)."
 
 **Full solution.**
-1. d_m = 24 − 2.5 = 21.5 mm, L = 3 × 5 = 15 mm, λ = **12.52°**. φ = 6.84°: the thread **runs down**.
-2. W d_m/2 = 4000 × 0.01075 = 43 N·m. Lowering, thread alone: 43 × tan(6.84° − 12.52°) = −4.28 N·m.
+1. dₘ = 24 − 2.5 = 21.5 mm, L = 3 × 5 = 15 mm, λ = **12.52°**. φ = 6.84°: the thread **runs down**.
+2. W dₘ/2 = 4000 × 0.01075 = 43 N·m. Lowering, thread alone: 43 × tan(6.84° − 12.52°) = −4.28 N·m.
 3. Collar: 0.15 × 4000 × 0.012 = 7.20 N·m.
 4. Total to lower: −4.28 + 7.20 = **+2.92 N·m**, turned down: **the press holds**. On the handle: 2.92 / 0.25 = **11.7 N**.
 5. Total to raise: the thread alone needs 43 × tan(12.52° + 6.84°) = 43 × tan 19.36° = 15.11 N·m. With the collar, 15.11 + 7.20 = **22.31 N·m**, which is 22.31 / 0.25 = **89.2 N** on the handle.
-6. In one turn the load gains 4000 × 0.015 = 60 J and you put in 2π × 22.31 = 140.2 J. η_o = 60 / 140.2 = **42.8 %**.
+6. In one turn the load gains 4000 × 0.015 = 60 J and you put in 2π × 22.31 = 140.2 J. ηₒ = 60 / 140.2 = **42.8 %**.
 
 **After a right answer.** Here the collar is what holds the load. If the collar were greased so that it rubbed less, the same press could start to run back. <!-- src: f02:L124 to L144; steps and slips f02 section 9; 63.2 % f02:L130 -->
 
@@ -768,7 +768,7 @@ Six questions, one at a time. Check your answer, ask for a hint, and try again a
 
 **How your answers are marked.** These rules mark the practice problems and the questions. A number is accepted within a small limit either side of the correct value before it is rounded, so an answer rounded as shown is accepted. The usual limits are: a torque, 0.005 N·m plus 1 % of the value; a force, 0.05 N plus 1 %; an angle, 0.05° plus 0.2 %; a length, 0.05 mm plus 0.2 %; an efficiency, 0.05 of a percent point plus 0.5 %; a work, 0.05 J plus 1 %. A number of starts must be exact. A state or a direction is marked on its own, apart from the size.
 
-Some boxes have other limits, so that a common wrong method does not pass. Practice problem 1: the torques to raise, the total torque to lower and the pushes on the handle use 0.5 % in place of 1 %, and the small lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 3: both torques use 0.5 %. Question 4: the push to raise uses 0.05 N plus 0.3 %, and the push to lower 0.05 N plus 0.1 %. Question 5: the lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 6: the best efficiency of a holding thread uses 0.05 of a percent point plus 0.2 %.
+Some boxes have other limits, so that a common wrong method does not pass. Practice 1: the torques to raise, the total torque to lower and the pushes on the handle use 0.5 % in place of 1 %, and the small lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 3: both torques use 0.5 %. Question 4: the push to raise uses 0.05 N plus 0.3 %, and the push to lower 0.05 N plus 0.1 %. Question 5: the lowering torque of the thread alone uses 0.01 N·m plus 1 %. Question 6: the best efficiency of a holding thread uses 0.05 of a percent point plus 0.2 %.
 
 If your answer is within the box's limit of the value that a common mistake gives, you see a note about that mistake (the nearest one, if there are two). A correct answer is marked correct first. Give an efficiency in percent: if you type a fraction such as 0.317, you are asked for the percent. <!-- the printed answer value always lies inside the limit; a slip value is matched with the box's own atol and rtol taken on the slip value -->
 
@@ -777,7 +777,7 @@ If your answer is within the box's limit of the value that a common mistake give
 **Question.** A square thread has three starts, an outside diameter of 40 mm and a pitch of 4 mm. Find its lead, its mean diameter and its lead angle.
 
 **Given.**
-- three starts, d_o = 40 mm, p = 4 mm
+- three starts, dₒ = 40 mm, p = 4 mm
 
 **Answer fields.**
 
@@ -793,8 +793,8 @@ If your answer is within the box's limit of the value that a common mistake give
 
 **Feedback.**
 - `lead`: If 4 mm: "That is the pitch. With three starts the screw moves three pitches in one turn." Otherwise: "Lead = number of starts × pitch."
-- `dm`: If 40 mm: "That is the outside diameter. Take off half the pitch." If 36 mm: "That is the core diameter, at the bottom of the grooves. The mean diameter takes off half the pitch, not the whole pitch." Otherwise: "d_m = d_o − p/2."
-- `lam`: If 1.92 °: "That is the pitch. With three starts the screw moves three pitches in one turn." If 5.45 °: "Use the mean diameter, 38 mm, not the outside diameter." If 6.06 °: "That uses the core diameter, 36 mm. The thread is unwrapped at the mean diameter." Otherwise: "tan λ = lead / (π × mean diameter)."
+- `dm`: If 40 mm: "That is the outside diameter. Take off half the pitch." If 36 mm: "That is the core diameter, at the bottom of the grooves. The mean diameter takes off half the pitch, not the whole pitch." Otherwise: "dₘ = dₒ − p/2."
+- `lam`: If 1.92 °: "That is the pitch. With three starts the screw moves three pitches in one turn." If 5.45 °: "Use the mean diameter, not the outside diameter." If 6.06 °: "That uses the core diameter, 36 mm. The thread is unwrapped at the mean diameter." Otherwise: "tan λ = lead / (π × mean diameter)."
 
 **Short solution.** Lead 3 × 4 = 12 mm; mean diameter 40 − 2 = 38 mm; λ = tan⁻¹(12 / (π × 38)) = 5.74°. <!-- src: f02:L147, L148, L149 -->
 
@@ -804,7 +804,7 @@ If your answer is within the box's limit of the value that a common mistake give
 
 **Given.**
 - 50 mm in 10 turns
-- p = 2.5 mm, d_m = 30 mm
+- p = 2.5 mm, dₘ = 30 mm
 
 **Answer fields.**
 
@@ -829,7 +829,7 @@ If your answer is within the box's limit of the value that a common mistake give
 
 **Given.**
 - W = 12 000 N
-- d_o = 39 mm, p = 6 mm, one start, μ = 0.13
+- dₒ = 39 mm, p = 6 mm, one start, μ = 0.13
 
 **Answer fields.**
 
@@ -843,14 +843,14 @@ Options of `sense`: Turn it down / Hold it back.
 
 **Hint 1.** The mean diameter is 36 mm. Find λ and φ.
 
-**Hint 2.** Raise: (W d_m/2) tan(φ + λ). Lower: (W d_m/2) tan(φ − λ).
+**Hint 2.** Raise: (W dₘ/2) tan(φ + λ). Lower: (W dₘ/2) tan(φ − λ).
 
 **Feedback.**
-- `Mr`: If 39.54 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." If 43.13 N·m: "Use the mean radius, 18 mm, not half of 39 mm." If 42.15 N·m: "Use the mean diameter, 36 mm, not the outside diameter, 39 mm." Otherwise: "M_r = (W d_m/2) tan(λ + φ), with W d_m/2 = 216 N·m."
-- `Ml`: If 16.62 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 39.81 N·m: "Lowering is not raising backwards: friction changes direction, so use tan(φ − λ)." If 18.84 N·m: "Use the mean diameter, 36 mm, not 39 mm." If 17.88 N·m: "Use the mean radius, 18 mm, not half of 39 mm." If 0 N·m: "Friction still holds the load: lowering needs torque." Otherwise: "M_l = (W d_m/2) tan(φ − λ)."
-- `sense`: If Hold it back: "λ = 3.04° is gentler than φ = 7.41°, so the load does not run down. You must turn it down."
+- `Mr`: If 39.54 N·m: "tan(λ + φ) is not tan λ + tan φ. Add the angles first." If 43.13 N·m: "Use the mean radius, 18 mm, not half of 39 mm." If 42.15 N·m: "Use the mean diameter, 36 mm, not the outside diameter, 39 mm." Otherwise: "Mᵣ = (W dₘ/2) tan(λ + φ), with W dₘ/2 = 216 N·m."
+- `Ml`: If 16.62 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 39.81 N·m: "Lowering is not raising backwards: friction changes direction, so use tan(φ − λ)." If 18.84 N·m: "Use the mean diameter, 36 mm, not 39 mm." If 17.88 N·m: "Use the mean radius, 18 mm, not half of 39 mm." If 0 N·m: "Friction still holds the load: lowering needs torque." Otherwise: "Mₗ = (W dₘ/2) tan(φ − λ)."
+- `sense`: If Hold it back: "Compare λ with φ, or look at the sign of (W dₘ/2) tan(φ − λ)."
 
-**Short solution.** d_m = 36 mm, λ = 3.04°, φ = 7.41°, W d_m/2 = 216 N·m. Raise 216 × tan 10.444° = 39.81 N·m. Lower 216 × tan 4.370° = 16.51 N·m, turned down. <!-- src: f02:L154 to L163; steps and slips f02 sections 9 and 11 -->
+**Short solution.** dₘ = 36 mm, λ = 3.04°, φ = 7.41°, W dₘ/2 = 216 N·m. Raise 216 × tan 10.444° = 39.81 N·m. Lower 216 × tan 4.370° = 16.51 N·m, turned down. <!-- src: f02:L154 to L163; steps and slips f02 sections 9 and 11 -->
 
 ### Question 4: The pushes on a handle
 <!-- block: F02-P104; kind item; lo LO2 -->
@@ -858,7 +858,7 @@ Options of `sense`: Turn it down / Hold it back.
 
 **Given.**
 - W = 20 000 N
-- d_o = 44 mm, p = 8 mm, one start, μ = 0.11
+- dₒ = 44 mm, p = 8 mm, one start, μ = 0.11
 - μ_c = 0.14, R_c = 25 mm, ℓ = 500 mm
 
 **Answer fields.**
@@ -878,9 +878,9 @@ Options of `sense`: Turn it down / Hold it back.
 **Feedback.**
 - `Fr`: If 278.9 N: "The thread part uses tan(λ + φ), not tan λ + tan φ." If 139.9 N: "The collar's friction is missing: it adds 70.00 N·m." Otherwise: "Push = (thread torque + collar torque) / 0.5 m."
 - `Fl`: If 36.8 N: "The collar's friction is missing: it rubs when lowering too." If 103.2 N: "The collar resists turning both ways, so add it when lowering too." Otherwise: "Push = (thread torque to lower + collar torque) / 0.5 m."
-- `sense`: If Hold it back: "The thread alone already holds the load, and the collar adds friction. You must turn the screw down."
+- `sense`: If Hold it back: "Take the thread's lowering torque with its sign, add the collar's torque, and look at the sign of the sum."
 
-**Short solution.** d_m = 40 mm, λ = 3.64°, φ = 6.28°, W d_m/2 = 400 N·m. Thread: raise 400 × tan 9.9199° = 69.95 N·m; lower 400 × tan 2.635° = 18.41 N·m. Collar: 0.14 × 20 000 × 0.025 = 70.00 N·m. Totals 69.95 + 70.00 = 139.95 N·m and 18.41 + 70.00 = 88.41 N·m. Pushes 139.95 / 0.5 = 279.9 N and 88.41 / 0.5 = 176.8 N, turned down to lower. <!-- src: f02:L164 to L176; steps f02 section 9; 278.9 f02 section 11 -->
+**Short solution.** dₘ = 40 mm, λ = 3.64°, φ = 6.28°, W dₘ/2 = 400 N·m. Thread: raise 400 × tan 9.9199° = 69.95 N·m; lower 400 × tan 2.635° = 18.41 N·m. Collar: 0.14 × 20 000 × 0.025 = 70.00 N·m. Totals 69.95 + 70.00 = 139.95 N·m and 18.41 + 70.00 = 88.41 N·m. Pushes 139.95 / 0.5 = 279.9 N and 88.41 / 0.5 = 176.8 N, turned down to lower. <!-- src: f02:L164 to L176; steps f02 section 9; 278.9 f02 section 11 -->
 
 ### Question 5: Will it run back?
 <!-- block: F02-P105; kind item; lo LO3 -->
@@ -888,7 +888,7 @@ Options of `sense`: Turn it down / Hold it back.
 
 **Given.**
 - W = 6000 N
-- d_o = 35.5 mm, p = 7 mm, two starts, μ = 0.12
+- dₒ = 35.5 mm, p = 7 mm, two starts, μ = 0.12
 - part (b): collar μ_c = 0.10, R_c = 20 mm
 
 **Answer fields.**
@@ -910,15 +910,15 @@ Options of `stays` and `staysc`: stays up / runs down. Options of `sense` and `s
 **Hint 2.** A negative lowering torque is a holding-back torque. For part (b), add the collar's μ_c W R_c to it, keeping the sign.
 
 **Feedback.**
-- `stays`: If stays up: "With two starts the lead is 14 mm, not 7 mm: the slope is 7.93°, steeper than 6.84°."
-- `Ml`: If 1.85 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 4.80 N·m: "That uses the pitch as the lead. With two starts the lead is 14 mm." Otherwise: "M_l = (W d_m/2) tan(φ − λ); give its size here."
-- `sense`: If Turn it down: "The lowering torque is negative: the load drives the screw."
+- `stays`: If stays up: "With two starts the lead is two pitches, not one. Find λ from that and compare it with tan⁻¹ 0.12."
+- `Ml`: If 1.85 N·m: "tan(φ − λ) is not tan φ − tan λ. Subtract the angles first." If 4.80 N·m: "That uses the pitch as the lead. With two starts the lead is 14 mm." Otherwise: "Mₗ = (W dₘ/2) tan(φ − λ); give its size here."
+- `sense`: If Turn it down: "Look at the sign of (W dₘ/2) tan(φ − λ): it says whether you turn the load down or hold it back."
 - `eta`: If 116.1 %: "Efficiency is tan λ / tan(λ + φ), never more than 100 %." If 36.4 %: "That uses the pitch as the lead." Otherwise: "η = tan λ / tan(λ + φ)."
 - `staysc`: If runs down: "Add the collar's friction torque to the thread's lowering torque and look at the sign."
-- `Mlc`: If 13.82 N·m: "The thread's lowering torque is negative. Add the collar's torque to it, keeping that sign." If 1.82 N·m: "That is the thread alone. Add the collar's torque." If 16.80 N·m: "That uses the pitch as the lead. With two starts the lead is 14 mm." Otherwise: "Total = thread torque to lower, with its sign, + μ_c W R_c."
-- `sensec`: If Hold it back: "The collar's friction is larger than the torque that held the load back, so now you must turn the screw down."
+- `Mlc`: If 13.82 N·m: "Add the collar's torque to the thread's lowering torque with the sign that torque has." If 1.82 N·m: "That is the thread alone. Add the collar's torque." If 16.80 N·m: "That uses the pitch as the lead. With two starts the lead is 14 mm." Otherwise: "Total = thread torque to lower, with its sign, + μ_c W R_c."
+- `sensec`: If Hold it back: "Add the collar torque to the thread's lowering torque, keeping its sign, and look at the sign of the sum."
 
-**Short solution.** d_m = 32 mm, L = 14 mm, λ = 7.93°, φ = 6.84°: λ is larger, so it runs down. W d_m/2 = 96 N·m. Lowering 96 × tan(6.843° − 7.928°) = −1.82 N·m, so hold it back with 1.82 N·m. Efficiency tan 7.93° / tan 14.77° = 52.8 %. With the collar: M_c = 0.10 × 6000 × 0.020 = 12.00 N·m, and −1.82 + 12.00 = 10.18 N·m. The whole screw holds the load, and you turn it down with 10.18 N·m. <!-- src: f02:L177 to L186; steps and slips f02 sections 9 and 11 -->
+**Short solution.** dₘ = 32 mm, L = 14 mm, λ = 7.93°, φ = 6.84°: λ is larger, so it runs down. W dₘ/2 = 96 N·m. Lowering 96 × tan(6.843° − 7.928°) = −1.82 N·m, so hold it back with 1.82 N·m. Efficiency tan 7.93° / tan 14.77° = 52.8 %. With the collar: M_c = 0.10 × 6000 × 0.020 = 12.00 N·m, and −1.82 + 12.00 = 10.18 N·m. The whole screw holds the load, and you turn it down with 10.18 N·m. <!-- src: f02:L177 to L186; steps and slips f02 sections 9 and 11 -->
 
 ### Question 6: Holding and efficient at once?
 <!-- block: F02-P106; kind item; lo LO3 -->
@@ -943,9 +943,9 @@ Options of `possible`: is possible / is not possible.
 **Hint 2.** On the holding edge, η = (1 − μ²)/2.
 
 **Feedback.**
-- `possible`: If is possible: "A thread with 55 % efficiency is steeper than the friction angle of 4.6°, so it lets the load run down."
-- `etaHold`: If 85.2 %: "That is the best of all threads. It is far steeper than the friction angle, so it does not hold." If 50 %: "(1 − μ²)/2 is just under one half." Otherwise: "Use (1 − μ²)/2."
-- `etaBest`: If 49.7 %: "That is the best that holds. The best of all is steeper." Otherwise: "η* = (1 − sin φ)/(1 + sin φ)."
+- `possible`: If is possible: "A holding thread is no steeper than the friction angle. Find the best efficiency such a thread can reach, then compare it with 55 %."
+- `etaHold`: If 85.2 %: "That is the best of all threads. This box asks for the best one that holds its load." If 50 %: "Do not round to one half: take μ² from 1 before you halve." Otherwise: "Use (1 − μ²)/2."
+- `etaBest`: If 49.7 %: "That is the value on the holding edge. This box asks for the best of all lead angles." Otherwise: "η* = (1 − sin φ)/(1 + sin φ)."
 - `lamBest`: If 40.43 °: "Subtract half the friction angle from 45°, not all of it." Otherwise: "λ* = 45° − φ/2."
 
 **Short solution.** No. A thread that holds reaches at most (1 − 0.08²)/2 = 49.7 %. The best with this μ is 85.2 % at 42.71°, and that thread does not hold. <!-- src: f02:L187 to L190; slips f02 section 9 -->
@@ -967,14 +967,14 @@ Key ideas:
 | Quantity | Formula | Condition |
 |---|---|---|
 | Lead | L = n p | n starts, pitch p |
-| Mean diameter | d_m = d_o − p/2 | square thread, half a pitch deep |
-| Lead angle | tan λ = L / (π d_m) | one turn unwrapped at d_m |
-| Torque to raise | M_r = (W d_m/2) tan(λ + φ) | λ + φ below 90° |
-| Torque to lower | M_l = (W d_m/2) tan(φ − λ) | positive: turn it down; negative: hold it back |
-| Holds its load | λ < φ for the thread; M_l + M_c above zero for the whole jack | on the edge when equal |
+| Mean diameter | dₘ = dₒ − p/2 | square thread, half a pitch deep |
+| Lead angle | tan λ = L / (π dₘ) | one turn unwrapped at dₘ |
+| Torque to raise | Mᵣ = (W dₘ/2) tan(λ + φ) | λ + φ below 90° |
+| Torque to lower | Mₗ = (W dₘ/2) tan(φ − λ) | positive: turn it down; negative: hold it back |
+| Holds its load | λ < φ for the thread; Mₗ + M_c above zero for the whole jack | on the edge when equal |
 | Collar | M_c = μ_c W R_c, added to raising and to lowering | R_c given here |
 | Push on the handle | F = torque / ℓ | ℓ in metres |
-| Efficiency | η = W L / (2π M_r) = tan λ / tan(λ + φ) | thread alone; with the collar use the total torque |
+| Efficiency | η = W L / (2π Mᵣ) = tan λ / tan(λ + φ) | thread alone; with the collar use the total torque |
 | Best lead angle | 45° − φ/2, with η = (1 − sin φ)/(1 + sin φ) | μ above 0 |
 | Holding costs efficiency | η at most (1 − μ²)/2 for a thread that holds | μ up to about 0.58; rougher threads that hold are poorer still; a jack that holds is under 50 % too |
 
@@ -1003,7 +1003,7 @@ This topic uses a square thread with all its contact at the middle of its depth,
 | distance from one crest to the next | pitch, p | mm |
 | threads wound side by side | starts, n | — |
 | how far the screw moves in one turn | lead, L | mm |
-| diameter at the middle of the thread's depth | mean diameter, d_m | mm |
+| diameter at the middle of the thread's depth | mean diameter, dₘ | mm |
 | diameter at the bottom of the grooves | core diameter, d_c | mm |
 | slope of one turn laid flat | lead angle, λ | ° |
 | the slope at which friction only just holds | friction angle, φ | ° |

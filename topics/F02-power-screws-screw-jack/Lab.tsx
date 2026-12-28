@@ -28,7 +28,7 @@ const base = `/lab/${metadata.id}/`;
 function Solve() {
   return <div className="gear-page" data-testid="gear-solve">
     <h2>Worked examples and practice</h2>
-    <p>Study a worked example one step at a time. Then try the practice problem beside it without looking.</p>
+    <p>Study a worked example one step at a time. Then try, without looking, a practice problem that uses the same method. The list below says which.</p>
     <section className="panel f02-methods"><p>{METHODS_INTRO}</p>
       <ul>{METHODS.map((m) => <li key={m.name}><strong>{m.name}.</strong> {m.text.charAt(0).toUpperCase() + m.text.slice(1)}</li>)}</ul>
       <p>{SIZES_NOTE}</p>

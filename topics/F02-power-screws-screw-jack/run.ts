@@ -28,7 +28,7 @@ export const screwRun = defineStructuredSweptRun({
     handleLengthM: { label: 'length of the handle', unitSI: 'm' },
     operation: { label: 'what is done with the handle: raise, lower or let-go', unitSI: '' },
   },
-  // The model takes the empty record as its solver settings (SSOT 2.7).
+  // No setting of its own: the adapter records the F01 model version, which the model's `solve` requires (SSOT 2.7).
   solver: {},
   read: validate,
   solve: (p: ScrewRunInput) => solveScrew(p),
