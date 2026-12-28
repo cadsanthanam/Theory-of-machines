@@ -450,6 +450,7 @@ Recorded, not fixed: each needs the owner, the plan's author or an upstream topi
 | 5.5-F24 | The Explore controls are fewer than 3.3 and 4: no firing-order control, no delay for every cylinder, no rig as the cylinder, no saved comparison of two runs (the energy plot draws the activity's start beside the present run) | 3.3, 4 | Not built |
 | 5.5-F25 | `run.ts` (`shaftRun`) is used by its test only; the screens call the model directly, so no screen holds a run identity or an export | 2.6, 4.1 | Export is not built |
 | 5.5-F26 | Symbols with a subscript that Unicode has no letter for (C_E, ΔE_eq) keep the underscore | 3 | Others are written with true subscripts |
+| 5.5-F27 | Each run record goes back into its own model (tested), so replay is not affected and the adapter is unchanged. The record carries `method: "closed form and exact integration"` and the consumed versions `modelD02` and `modelD05`, both 0.1.0. It does not carry `plotStepDeg`, which 4.1 names; no screen records a run yet | 4.1 |
 
 ## 6. Implementation and readiness
 
