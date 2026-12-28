@@ -61,3 +61,14 @@ describe('D01 runs', () => {
   });
   it('the settings match the reference engine', () => { expect(resultsOf(RIG).strokeM).toBeCloseTo(2 * RIG.crankRadiusM, 12); });
 });
+
+describe('D01: a recorded run is accepted by its own model', () => {
+  it('takes back the snapshot it wrote', async () => {
+    const run = await adapter.run(RIG);
+    expect(run.input.solverConfig).toEqual({ method: 'closed form', curveStepDeg: 1, extremaGrid: 3600, goldenMaxIter: 200, modelM04: '0.1.0', modelK02: '0.2.0', modelK06: '0.1.0' });
+    // As a saved file gives it back.
+    const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
+    expect(adapter.model.solve(saved)).toEqual(run.result);
+    for (const solverConfig of [{}, { ...saved.solverConfig, method: 'other' }, { ...saved.solverConfig, modelK02: '9.9.9' }]) expect(adapter.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
+  });
+});
