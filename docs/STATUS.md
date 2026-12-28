@@ -4,7 +4,7 @@ Operational record, not a normative SSOT. Update on substantive gates; verify cu
 
 ## 28 December 2026 · Runtime drafts for Chapters 4 to 7: all 30 lessons built, audited and repaired
 
-The owner said "resume the work". The screens for the remaining topics were built, an independent read-only audit of all 30 lessons and the shared plot was run, and its findings were repaired. This entry replaces the "next action" of the entries below. On the owner's word ("Push it", 28 December) `integration/wave1-2026-12-22` was pushed without force at `9bdb520`, the commit that added this entry on top of `0dda793`. `origin/development` is still at `c7a8563` and `origin/main` at `aaca015`; neither was touched.
+The owner said "resume the work". The screens for the remaining topics were built, an independent read-only audit of all 30 lessons and the shared plot was run, and its findings were repaired. This entry replaces the "next action" of the entries below. On the owner's word ("Push it", 28 December) `integration/wave1-2026-12-22` was pushed without force at `9bdb520`, the commit that added this entry on top of `0dda793`. On the owner's further word ("Update development", the same day) `development` was fast-forwarded to the head of this branch and pushed without force, so the two branches are again at one commit. `origin/main` is at `aaca015`, untouched.
 
 **Where the 30 topics stand**
 
@@ -70,7 +70,7 @@ Seven read-only passes covered the 30 lessons and `src/shared/charts/`. Each rec
 
 Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED; nothing here is reviewed, approved or qualified. A pass in Chromium on this machine is not a three-browser or device qualification.
 
-**Next permissible action:** the owner's decisions above, including whether `development` is to be brought up to this branch. No further work on these 30 topics is planned without them. M01 remains the one topic under Q3/Q4 qualification.
+**Next permissible action:** the owner's decisions above. No further work on these 30 topics is planned without them. M01 remains the one topic under Q3/Q4 qualification.
 
 ## 24 December 2026 · Runtime drafts for Chapters 4 to 7: run stopped at the owner's word
 
