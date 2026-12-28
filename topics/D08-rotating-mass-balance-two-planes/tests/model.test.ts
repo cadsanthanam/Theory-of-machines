@@ -4,6 +4,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import { PRESET as D07_PRESET, snapshotOf as d07Snapshot, solve as d07Solve } from '../../D07-rotating-mass-balance-one-plane/model';
 import * as model from '../model';
+import { twoPlaneBalanceRun } from '../run';
 import { createRun } from '../../../src/shared/scientific-run';
 import type { AxialArrow, Params, QueryData, RunData, ShaftMass } from '../model';
 import type { Outcome, Run, Snapshot } from '../../../src/shared/scientific-run';
@@ -732,9 +733,15 @@ describe('input rules', () => {
     expect(d.referenceZ).toBe(raw.planes.lM);
     expect(at(raw, 0).trialMassPositions).toBeUndefined();
   });
+  it('accepts a run as the run adapter records it, with the one-plane model version and nothing else', async () => {
+    const run = await twoPlaneBalanceRun.run(model.PRESET);
+    expect(run.input.solverConfig).toEqual({ modelD07: '0.1.0' });
+    expect(model.solve(run.input)).toEqual(run.result);
+    expect(run.result.status).toBe('valid');
+  });
   it('refuses a snapshot of another model, version or solver setting, and passes a refused run on to the query', () => {
     const good = model.snapshotOf(preset());
-    for (const patch of [{ topicId: 'D07' }, { modelId: 'd07-one-plane-balance' }, { modelVersion: '0.2.0' }, { schemaVersion: 2 }, { conventionId: 'other' }, { solverConfig: { n: 1 } }]) {
+    for (const patch of [{ topicId: 'D07' }, { modelId: 'd07-one-plane-balance' }, { modelVersion: '0.2.0' }, { schemaVersion: 2 }, { conventionId: 'other' }, { solverConfig: {} }, { solverConfig: { modelD07: '0.2.0' } }, { solverConfig: { modelD07: '0.1.0', n: 1 } }, { solverConfig: { n: 1 } }]) {
       const r = model.solve({ ...good, ...patch });
       expect([r.status, codes(r)]).toEqual(['unsupported', ['d08.unsupported-snapshot']]);
     }
