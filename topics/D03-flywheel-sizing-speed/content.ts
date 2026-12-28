@@ -6,7 +6,7 @@ import { DEG, RPM, choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
 import { d02Query, d02Run } from '../D02-turning-moment-energy/model';
 import type { D02CurveRun, D02Params, D02Query, TorqueCurve } from '../D02-turning-moment-energy/model';
-import { d03Query, d03Rim, inertiaFor, largestNetTorque, rimSpeedAtStress } from './model';
+import { d03Query, d03Rim, inertiaFor, largestNetTorque, rimSpeedAtStress, timeMeanFromCycle } from './model';
 import type { D03Query, D03Params, D03Run, RimParams, SpeedStatement } from './model';
 import { curveOf, decimalsFor, fig, rpm, sig, solve } from './view';
 
@@ -125,18 +125,8 @@ const solution = (steps: readonly string[]) => [{ name: 'Solution', steps }];
 const list = (items: readonly string[]): string => `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 const degrees = (values: readonly number[]) => values.map((v) => `${sig(v)}°`);
 
-const INERTIA = 'Flywheel inertia', COEFFICIENT = 'C_s', HIGHEST = 'Highest speed', LOWEST = 'Lowest speed', ONE_TURN = fig(TWO_PI, 6);
+const INERTIA = 'Flywheel inertia', COEFFICIENT = 'Cₛ', HIGHEST = 'Highest speed', LOWEST = 'Lowest speed', ONE_TURN = fig(TWO_PI, 6);
 const COEFFICIENT_RPM = 'The speed went in as rev/min. Turn it into rad/s.';
-
-export const TITLES: Readonly<Record<string, string>> = {
-  'D03-P001': 'Inertia for an allowed change', 'D03-P002': 'A new curve, a tighter machine', 'D03-P003': 'Speeds from a given flywheel',
-  'D03-P004': 'A load that changes too', 'D03-P005': 'A speed known at one angle', 'D03-P006': 'Exact and estimate, a new curve',
-  'D03-P007': 'Time for one turn', 'D03-P008': 'A medium flywheel', 'D03-P009': 'Will it finish the turn?', 'D03-P010': 'Where does it stop?',
-  'D03-P011': 'A cast-iron rim (extra)', 'D03-P012': 'A steel rim (extra)',
-  'D03-P101': 'Coefficient from a flywheel', 'D03-P102': 'Inertia for a speed band', 'D03-P106': 'Heavier and slower',
-  'D03-P103': 'Highest and lowest speeds', 'D03-P104': 'Mark the fastest point', 'D03-P105': 'Exact and estimate',
-  'D03-P109': 'Middle speed and time average', 'D03-P107': 'Will this machine complete the cycle?', 'D03-P108': 'The lightest flywheel that can run',
-};
 
 // ---- Numbers of the worked solutions.
 const dE = swingOf(first), dEv = swingOf(varying), dEl = swingOf(lines), dEs = swingOf(six);
@@ -149,9 +139,13 @@ const exact6 = speeds(CASES.P006).high, estimate6 = estimateTop(CASES.P006), eSi
 const t7 = valid(run(CASES.P007).cycleTimeS), mean7 = valid(run(CASES.P007).timeMeanSpeedRadS), gap7 = (100 * (s3.mid - mean7)) / s3.mid;
 const sizedMean = valid(run(CASES.P001).timeMeanSpeedRadS), sizedGap = (100 * (s1.mid - sizedMean)) / s1.mid;
 const s8 = speeds(CASES.P008), t8 = valid(run(CASES.P008).cycleTimeS), mean8 = valid(run(CASES.P008).timeMeanSpeedRadS), gap8 = (100 * (s8.mid - mean8)) / s8.mid;
-/** The time-average speed as a learner gets it from the time printed in the problem. */
-const fromTime = (seconds: number, places: number) => TWO_PI / Number(seconds.toFixed(places));
-const given8 = fromTime(t8, 6);
+/** The time-average speed of one turn as a learner gets it from the time printed in the problem, and its distance below the middle speed. */
+const fromTime = (seconds: number, places: number, speedMidRadS: number) => {
+  const r = timeMeanFromCycle(TWO_PI, Number(seconds.toFixed(places)), speedMidRadS);
+  if (r.status !== 'valid') throw new Error('D03 content: ' + r.diagnostics[0]!.message);
+  return r.data!;
+};
+const given8 = fromTime(t8, 6, s8.mid).timeMeanSpeedRadS;
 const I9 = CASES.P009.inertiaKgM2, w9 = 60 * RPM, held9 = heldAt(CASES.P009), stall9 = stallDeg(CASES.P009), smallest9 = run(CASES.P009).smallestInertiaKgM2;
 const w10 = 100 * RPM, held10 = heldAt(CASES.P010), stall10 = stallDeg(CASES.P010), smallest10 = run(CASES.P010).smallestInertiaKgM2;
 const eTopV = highestOf(varying).value, stopE10 = eTopV - held10;
@@ -163,11 +157,11 @@ const limitSpeed = valid(rimSpeedAtStress(STRESS_LIMIT_PA, RIMS.P011.densityKgM3
 export const worked: readonly GearProblem[] = [
   { id: 'D03-P001', kind: 'worked', figure: 'band-case',
     prompt: `An engine drives a machine with a fluctuation of energy of ${fig(dE, 2)} J. The machine runs at a middle speed of 300 rev/min and the speed must stay within 2 % in total. Find the flywheel inertia, and the lowest and highest speeds in rev/min.`,
-    given: [`ΔE = ${fig(dE, 2)} J`, `N_mid = 300 rev/min, so ω_mid = ${fig(W300, 3)} rad/s`, `C_s = 0.02 (2 % in total)`],
+    given: [`ΔE = ${fig(dE, 2)} J`, `N_mid = 300 rev/min, so ω_mid = ${fig(W300, 3)} rad/s`, `Cₛ = 0.02 (2 % in total)`],
     fields: [field('inertia', INERTIA, 'kg·m²', sizedFirst, 0.005), revMin('lowest', LOWEST, rpm(s1.low)), revMin('highest', HIGHEST, rpm(s1.high))],
     methods: solution([
       `The middle speed is ${fig(W300, 4)} rad/s, and its square is ${fig(W300 * W300, 2)} rad²/s².`,
-      `The product of that square and C_s = 0.02 is ${fig(W300 * W300 * 0.02, 3)} rad²/s².`,
+      `The product of that square and Cₛ = 0.02 is ${fig(W300 * W300 * 0.02, 3)} rad²/s².`,
       `The inertia is I = ${fig(dE, 2)} / ${fig(W300 * W300 * 0.02, 3)} = ${fig(sizedFirst, 2)} kg·m².`,
       `The whole spread of speed is 0.02 × ${fig(W300, 3)} = ${fig(spread1, 4)} rad/s, half above, half below.`,
       `The speed runs from ${fig(s1.low, 3)} to ${fig(s1.high, 3)} rad/s.`,
@@ -175,14 +169,14 @@ export const worked: readonly GearProblem[] = [
       `Check. ½ × ${fig(sizedFirst, 3)} × (${fig(s1.high, 4)}² − ${fig(s1.low, 4)}²) gives back the swing of ${fig(dE, 1)} J.`,
     ]), slip: '', explanation: '' },
   { id: 'D03-P003', kind: 'worked', figure: 'speeds-light',
-    prompt: `An engine and load have a fluctuation of energy of ${fig(dE, 2)} J. The flywheel is only ${fig(lightInertia, 4)} kg·m² and the middle speed 300 rev/min. Find C_s, the highest and lowest speeds in rad/s, and where they happen.`,
+    prompt: `An engine and load have a fluctuation of energy of ${fig(dE, 2)} J. The flywheel is only ${fig(lightInertia, 4)} kg·m² and the middle speed 300 rev/min. Find Cₛ, the highest and lowest speeds in rad/s, and where they happen.`,
     given: [`ΔE = ${fig(dE, 2)} J`, `I = ${fig(lightInertia, 4)} kg·m²`, `ω_mid = ${fig(W300, 3)} rad/s`,
       `Stored energy highest at ${sig(top[0]!)}° and again at ${sig(top[1]!)}°, lowest at ${sig(bottom[0]!)}° and again at ${sig(bottom[1]!)}°`],
     fields: [field('coefficient', COEFFICIENT, '', s3.c, 0.00005), radS('highest', HIGHEST, s3.high), radS('lowest', LOWEST, s3.low),
       angle('angle', 'Angle of the highest speed', top[0]!, 0.1, [top[1]!])],
     methods: solution([
-      `The coefficient is C_s = ΔE / (I ω_mid²) = ${fig(dE, 2)} / (${fig(lightInertia, 4)} × ${fig(W300 * W300, 2)}) = ${sig(s3.c)}.`,
-      `Half of the spread is ω_mid C_s / 2 = ${fig((s3.high - s3.low) / 2, 3)} rad/s.`,
+      `The coefficient is Cₛ = ΔE / (I ω_mid²) = ${fig(dE, 2)} / (${fig(lightInertia, 4)} × ${fig(W300 * W300, 2)}) = ${sig(s3.c)}.`,
+      `Half of the spread is ω_mid Cₛ / 2 = ${fig((s3.high - s3.low) / 2, 3)} rad/s.`,
       `The highest speed is ${fig(W300, 3)} + ${fig((s3.high - s3.low) / 2, 3)} = ${fig(s3.high, 3)} rad/s.`,
       `The lowest speed is ${fig(W300, 3)} − ${fig((s3.high - s3.low) / 2, 3)} = ${fig(s3.low, 3)} rad/s.`,
       `The highest speed is at ${list(degrees(top))}, and the lowest at ${list(degrees(bottom))}.`,
@@ -238,7 +232,7 @@ export const worked: readonly GearProblem[] = [
     ]), slip: '', explanation: '' },
   { id: 'D03-P011', kind: 'worked', figure: 'rim-case',
     prompt: `Put a flywheel of ${fig(sizedFirst, 3)} kg·m² in a cast-iron rim of density 7200 kg/m³ and mean radius 0.45 m, its width twice its thickness. Find the mass, the thickness, the width, the rim speed and the hoop stress at the highest speed, ${fig(RIMS.P011.speedRadS, 3)} rad/s.`,
-    given: [`I = ${fig(sizedFirst, 3)} kg·m²`, 'R = 0.45 m, ρ = 7200 kg/m³', 'Width = 2 × thickness', `ω_max = ${fig(RIMS.P011.speedRadS, 3)} rad/s`],
+    given: [`I = ${fig(sizedFirst, 3)} kg·m²`, 'R = 0.45 m, ρ = 7200 kg/m³', 'Width = 2 × thickness', `ωₘₐₓ = ${fig(RIMS.P011.speedRadS, 3)} rad/s`],
     fields: [field('mass', 'Rim mass', 'kg', rim11.massKg, 0.005), field('thickness', 'Thickness', 'mm', 1000 * rim11.thicknessM, 0.05),
       field('width', 'Width', 'mm', 1000 * rim11.widthM, 0.05), field('rimspeed', 'Rim speed', 'm/s', rim11.rimSpeedMS, 0.005), field('stress', 'Hoop stress', 'MPa', rim11.hoopStressPa / 1e6, 0.005)],
     methods: solution([
@@ -253,21 +247,21 @@ export const worked: readonly GearProblem[] = [
 ];
 
 export const HINTS: Readonly<Record<string, readonly string[]>> = {
-  'D03-P002': ['Turn 240 rev/min into rad/s.', '"3 % in total" is the whole band, so C_s = 0.03.', 'The band is 1.5 % below and 1.5 % above the middle speed.'],
-  'D03-P004': ['The angles come from the energy curve.', 'Find C_s first, with the speed in rad/s.', 'Put half of the spread on each side of the middle speed.'],
+  'D03-P002': ['Turn 240 rev/min into rad/s.', '"3 % in total" is the whole band, so Cₛ = 0.03.', 'The band is 1.5 % below and 1.5 % above the middle speed.'],
+  'D03-P004': ['The angles come from the energy curve.', 'Find Cₛ first, with the speed in rad/s.', 'Put half of the spread on each side of the middle speed.'],
   'D03-P006': ['E is 0 at 0°, so the reference energy is 0.', 'Square the speed, add 2E/I, then take the square root.', 'For the estimate add E/(I ω_ref) to ω_ref.'],
-  'D03-P008': ['Find C_s and the band first.', 'The time-average speed is the angle of one turn divided by the time.', `One turn is ${ONE_TURN} rad.`],
+  'D03-P008': ['Find Cₛ and the band first.', 'The time-average speed is the angle of one turn divided by the time.', `One turn is ${ONE_TURN} rad.`],
   'D03-P010': ['Find the energy the flywheel holds, ½ I ω².', 'The speed reaches zero where the stored energy has fallen by that much.', 'Try angles between 90° and 100° in the energy formula.'],
   'D03-P012': ['The mass is I / R².', 'The section is the mass divided by ρ × 2πR.', 'The rim speed is R ω, with ω in rad/s.'],
-  'D03-P101': ['Turn the speed into rad/s.', 'Rearrange ΔE = I ω² C_s.', 'Divide the swing by I times the square of the speed.'],
-  'D03-P102': ['Find the whole spread first.', 'Above and below together make C_s.', 'Use I = ΔE / (ω² C_s).'],
-  'D03-P106': ['Ask where the swing of energy comes from.', 'Write C_s = ΔE / (I ω_mid²).', 'The speed enters squared.'],
-  'D03-P103': ['Find C_s first.', 'Put half of the spread on each side.', 'The fastest point is where the stored energy is highest.'],
+  'D03-P101': ['Turn the speed into rad/s.', 'Rearrange ΔE = I ω² Cₛ.', 'Divide the swing by I times the square of the speed.'],
+  'D03-P102': ['Find the whole spread first.', 'Above and below together make Cₛ.', 'Use I = ΔE / (ω² Cₛ).'],
+  'D03-P106': ['Ask where the swing of energy comes from.', 'Write Cₛ = ΔE / (I ω_mid²).', 'The speed enters squared.'],
+  'D03-P103': ['Find Cₛ first.', 'Put half of the spread on each side.', 'The fastest point is where the stored energy is highest.'],
   'D03-P104': ['Look at the energy curve, not the torque.', 'The speed is highest where the energy is highest.', 'The energy turns from rising to falling where the torque comes back down to the load.'],
   'D03-P105': ['E is 0 at 0°.', 'Square the speed, add 2E/I, then take the root.', 'The estimate adds E/(I ω_ref).'],
   'D03-P109': ['Turn the middle speed into rad/s.', 'The time-average speed is the angle of one turn divided by the time.', 'Keep at least five figures in the two speeds before you take the gap.'],
   'D03-P107': ['Find the energy the flywheel holds.', 'From the fastest point the energy falls by the whole swing.', 'Compare the two.'],
-  'D03-P108': ['The limit is where the lowest speed reaches zero.', 'That happens when C_s = 2.', 'Put C_s = 2 into I = ΔE / (ω² C_s).'],
+  'D03-P108': ['The limit is where the lowest speed reaches zero.', 'That happens when Cₛ = 2.', 'Put Cₛ = 2 into I = ΔE / (ω² Cₛ).'],
 };
 const hintOf = (id: string) => HINTS[id]!.map((x, i) => `${i + 1}. ${x}`).join(' ');
 
@@ -289,7 +283,7 @@ export const practice: readonly GearProblem[] = [
     fields: [field('inertia', INERTIA, 'kg·m²', inertia2, 0.005), revMin('lowest', LOWEST, rpm(s2.low)), revMin('highest', HIGHEST, rpm(s2.high))],
     hint: hintOf('D03-P002'), slip: '',
     advice: {
-      inertia: wrong('Use I = ΔE / (ω² C_s), with ω in rad/s and C_s = 0.03.',
+      inertia: wrong('Use I = ΔE / (ω² Cₛ), with ω in rad/s and Cₛ = 0.03.',
         [sized(lines, 240, 0.03), SMALL_P002], [sized(lines, W240, 0.015), 'That uses 1.5 % as the whole spread. The spread is 3 %.'], [inertia2 / 100, SMALL_P002]),
       lowest: wrong('The lowest speed is the middle speed less half the spread.', [rpm(slip2.low), '3 % in total is 1.5 % on each side, not 3 %.']),
       highest: wrong('The highest speed is the middle speed plus half the spread.', [rpm(slip2.high), '3 % in total is 1.5 % on each side, not 3 %.']),
@@ -301,14 +295,14 @@ export const practice: readonly GearProblem[] = [
       `Half the spread is 1.5 % of 240 rev/min, so the speed runs from ${fig(rpm(s2.low), 1)} to ${fig(rpm(s2.high), 1)} rev/min.`,
     ]), explanation: 'A bigger swing and a slower shaft both ask for a much heavier flywheel.' },
   { id: 'D03-P004', kind: 'practice',
-    prompt: `An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes 1500 + 180 sin θ N·m. The stored energy is highest at ${sig(topV[0]!)}° and again at ${sig(topV[1]!)}°, and lowest at ${sig(bottomV[0]!)}° and again at ${sig(bottomV[1]!)}°. The fluctuation of energy is ${fig(dEv, 2)} J. The flywheel is 6 kg·m² and the middle speed 400 rev/min. Find C_s, and the highest and lowest speeds in rad/s.`,
+    prompt: `An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes 1500 + 180 sin θ N·m. The stored energy is highest at ${sig(topV[0]!)}° and again at ${sig(topV[1]!)}°, and lowest at ${sig(bottomV[0]!)}° and again at ${sig(bottomV[1]!)}°. The fluctuation of energy is ${fig(dEv, 2)} J. The flywheel is 6 kg·m² and the middle speed 400 rev/min. Find Cₛ, and the highest and lowest speeds in rad/s.`,
     given: [`ΔE = ${fig(dEv, 2)} J`, 'I = 6 kg·m²', 'N_mid = 400 rev/min'],
     fields: [field('coefficient', COEFFICIENT, '', s4.c, 0.00005), radS('highest', HIGHEST, s4.high), radS('lowest', LOWEST, s4.low), whereV],
     hint: hintOf('D03-P004'), slip: '',
     advice: {
-      coefficient: wrong('Use C_s = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P004, speed: mid(400) }).c, COEFFICIENT_RPM]),
-      highest: wrong('Add half of ω C_s to the middle speed.', [slip4.high, 'You added the whole spread. Add half of it.']),
-      lowest: wrong('Take half of ω C_s from the middle speed.', [slip4.low, 'You took the whole spread. Take half of it.']),
+      coefficient: wrong('Use Cₛ = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P004, speed: mid(400) }).c, COEFFICIENT_RPM]),
+      highest: wrong('Add half of ω Cₛ to the middle speed.', [slip4.high, 'You added the whole spread. Add half of it.']),
+      lowest: wrong('Take half of ω Cₛ from the middle speed.', [slip4.low, 'You took the whole spread. Take half of it.']),
       where: ['That is where the energy, and so the speed, is lowest.', '', 'The start of the cycle is not special. Look for the highest energy.'],
     },
     methods: solution([
@@ -320,7 +314,7 @@ export const practice: readonly GearProblem[] = [
     ]), explanation: 'A heavy flywheel at a high speed makes the change of speed small.' },
   { id: 'D03-P006', kind: 'practice',
     prompt: `An engine gives T = 600 + 250 sin θ − 100 cos 2θ N·m against a steady load equal to its mean. It turns at 200 rev/min at 0°, with a flywheel of 3 kg·m². The highest stored energy is ${fig(eSix, 2)} J. Find the highest speed exactly and by the estimate, both in rad/s, and the error of the estimate.`,
-    given: ['ω_ref = 200 rev/min at 0°, where E = 0', 'I = 3 kg·m²', `E_max = ${fig(eSix, 2)} J`],
+    given: ['ω_ref = 200 rev/min at 0°, where E = 0', 'I = 3 kg·m²', `Eₘₐₓ = ${fig(eSix, 2)} J`],
     fields: [radS('exact', 'Highest speed, exact', exact6), radS('estimate', 'Highest speed, estimate', estimate6),
       field('error', 'How far the estimate is above the exact value', '%', (100 * (estimate6 - exact6)) / exact6, 0.005)],
     hint: hintOf('D03-P006'), slip: '',
@@ -338,16 +332,16 @@ export const practice: readonly GearProblem[] = [
       `The estimate is (${fig(estimate6, 3)} − ${fig(exact6, 3)}) / ${fig(exact6, 3)} = ${sig((100 * (estimate6 - exact6)) / exact6)} % above the exact value.`,
     ]), explanation: 'The lowest speed hardly differs, because the energy is close to zero there.' },
   { id: 'D03-P008', kind: 'practice',
-    prompt: `An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load, with a flywheel of 2 kg·m² at a middle speed of 300 rev/min. One turn takes ${fig(t8, 6)} s. Find C_s, the lowest and highest speeds in rad/s, the time-average speed, and the gap between it and the middle speed. Keep at least five figures in the two speeds before you take the gap.`,
+    prompt: `An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load, with a flywheel of 2 kg·m² at a middle speed of 300 rev/min. One turn takes ${fig(t8, 6)} s. Find Cₛ, the lowest and highest speeds in rad/s, the time-average speed, and the gap between it and the middle speed. Keep at least five figures in the two speeds before you take the gap.`,
     given: [`ΔE = ${fig(dE, 2)} J`, 'I = 2 kg·m²', 'N_mid = 300 rev/min', `Time for one turn: ${fig(t8, 6)} s`],
     fields: [field('coefficient', COEFFICIENT, '', s8.c, 0.00005), radS('lowest', LOWEST, s8.low), radS('highest', HIGHEST, s8.high), radS('average', 'Time-average speed', mean8),
       field('gap', 'Gap between the two speeds, as a share of the middle speed', '%', gap8, 0.005, 3),
       choice('larger', 'Which is larger?', ['the time-average speed', 'the middle speed', 'they are equal'], mean8 < s8.mid ? 1 : 0)],
     hint: hintOf('D03-P008'), slip: '',
     advice: {
-      coefficient: wrong('Use C_s = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P008, speed: mid(300) }).c, COEFFICIENT_RPM]),
-      lowest: wrong('Take half of ω C_s from the middle speed.', [slip8.low, 'You took the whole spread. Take half of it.']),
-      highest: wrong('Add half of ω C_s to the middle speed.', [slip8.high, 'You added the whole spread. Add half of it.']),
+      coefficient: wrong('Use Cₛ = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P008, speed: mid(300) }).c, COEFFICIENT_RPM]),
+      lowest: wrong('Take half of ω Cₛ from the middle speed.', [slip8.low, 'You took the whole spread. Take half of it.']),
+      highest: wrong('Add half of ω Cₛ to the middle speed.', [slip8.high, 'You added the whole spread. Add half of it.']),
       average: wrong(`Divide ${ONE_TURN} rad by the time for one turn.`, [s8.mid, 'That is the middle speed. The time average comes from the time.'],
         [360 / t8, `You divided 360 degrees. Use radians: one turn is ${ONE_TURN} rad.`]),
       gap: wrong('Take the average from the middle speed and divide by the middle speed.'),
@@ -362,7 +356,7 @@ export const practice: readonly GearProblem[] = [
     ]), explanation: 'The change of speed here is larger than with a heavy flywheel, so the two speeds differ more.' },
   { id: 'D03-P010', kind: 'practice',
     prompt: `An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes 1500 + 180 sin θ N·m. It turns at 100 rev/min at its fastest point, ${sig(topV[0]!)}°, with a flywheel of 6 kg·m². Find where it stops, and the inertia the flywheel must exceed to complete the turn.`,
-    given: [`N_ref = 100 rev/min at ${sig(topV[0]!)}°`, 'I = 6 kg·m²', `E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ) J, with E_max = ${fig(eTopV, 2)} J and fluctuation ${fig(dEv, 2)} J`],
+    given: [`N_ref = 100 rev/min at ${sig(topV[0]!)}°`, 'I = 6 kg·m²', `E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ) J, with Eₘₐₓ = ${fig(eTopV, 2)} J and fluctuation ${fig(dEv, 2)} J`],
     fields: [angle('stall', 'Angle where it stops', stall10, 0.5), field('smallest', 'Inertia the flywheel must exceed', 'kg·m²', smallest10, 0.005)],
     hint: hintOf('D03-P010'), slip: '',
     advice: {
@@ -412,7 +406,7 @@ const max104 = highestOf(mark);
 const exact105 = speeds(CASES.P105).high, estimate105 = estimateTop(CASES.P105), e105 = highestOf(varying).value;
 const t109 = valid(run(CASES.P109).cycleTimeS), s109 = speeds(CASES.P109);
 // The question gives the time of one turn, so its answers come from that printed time.
-const mean109 = fromTime(t109, 5), gap109 = (100 * (s109.mid - mean109)) / s109.mid;
+const given109 = fromTime(t109, 5, s109.mid), mean109 = given109.timeMeanSpeedRadS, gap109 = 100 * given109.shortfallShare;
 const exactMean109 = valid(run(CASES.P109).timeMeanSpeedRadS);
 const w107 = 120 * RPM, held107 = heldAt(CASES.P107), smallest107 = run(CASES.P107).smallestInertiaKgM2, fastest107 = highestOf(lines).deg;
 const limit108 = run(CASES.P108).smallestInertiaKgM2;
@@ -423,33 +417,33 @@ export const items: readonly GearProblem[] = [
     given: [`ΔE = ${fig(dEv, 2)} J`, 'I = 8 kg·m²', 'N_mid = 450 rev/min'],
     fields: [field('coefficient', COEFFICIENT, '', c101, 0.00005)],
     hint: hintOf('D03-P101'), slip: '',
-    advice: { coefficient: wrong('C_s = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P101, speed: mid(450) }).c, 'The speed must be in rad/s, not rev/min.']) },
+    advice: { coefficient: wrong('Cₛ = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P101, speed: mid(450) }).c, 'The speed must be in rad/s, not rev/min.']) },
     methods: solution([
       `The speed is ${fig(W450, 3)} rad/s.`,
       `I ω² = 8 × ${fig(W450 * W450, 2)} = ${fig(8 * W450 * W450, 0)} J.`,
-      `C_s = ${fig(dEv, 2)} / ${fig(8 * W450 * W450, 0)} = ${sig(c101)}.`,
+      `Cₛ = ${fig(dEv, 2)} / ${fig(8 * W450 * W450, 0)} = ${sig(c101)}.`,
     ]), explanation: 'The spread here is under 3 % of the middle speed.' },
   { id: 'D03-P102', kind: 'item', lo: 'LO1',
     prompt: `A fluctuation of energy of ${fig(dEl, 1)} J. The speed must stay within 1.5 % above and below 360 rev/min. Find the inertia.`,
     given: [`ΔE = ${fig(dEl, 1)} J`, '1.5 % above and below', 'N_mid = 360 rev/min'],
     fields: [field('inertia', INERTIA, 'kg·m²', I102, 0.005)],
     hint: hintOf('D03-P102'), slip: '',
-    advice: { inertia: wrong('Use C_s as the whole spread and ω in rad/s.', [sized(lines, 360 * RPM, 0.015), '1.5 % above and below is 3 % in total.']) },
+    advice: { inertia: wrong('Use Cₛ as the whole spread and ω in rad/s.', [sized(lines, 360 * RPM, 0.015), '1.5 % above and below is 3 % in total.']) },
     methods: solution([
-      'The whole spread is twice 1.5 %, so C_s = 0.03.',
-      `The speed is ${fig(360 * RPM, 4)} rad/s, and ω² C_s = ${fig((360 * RPM) ** 2, 2)} × 0.03 = ${fig((360 * RPM) ** 2 * 0.03, 3)} rad²/s².`,
+      'The whole spread is twice 1.5 %, so Cₛ = 0.03.',
+      `The speed is ${fig(360 * RPM, 4)} rad/s, and ω² Cₛ = ${fig((360 * RPM) ** 2, 2)} × 0.03 = ${fig((360 * RPM) ** 2 * 0.03, 3)} rad²/s².`,
       `I = ${fig(dEl, 1)} / ${fig((360 * RPM) ** 2 * 0.03, 3)} = ${fig(I102, 2)} kg·m².`,
     ]), explanation: 'Reading the words as the whole spread doubles the flywheel.' },
   { id: 'D03-P106', kind: 'item', lo: 'LO1',
-    prompt: 'A machine’s flywheel is replaced by one with three times the moment of inertia, and the middle speed is halved. The engine and the load stay the same. By what factor does C_s change?',
+    prompt: 'A machine’s flywheel is replaced by one with three times the moment of inertia, and the middle speed is halved. The engine and the load stay the same. By what factor does Cₛ change?',
     given: ['Same torque curve and same load', 'Three times the inertia', 'Half the middle speed'],
-    fields: [choice('factor', 'What happens to C_s', FACTOR_TEXT, FACTORS.findIndex((f) => Math.abs(f - ratio) < 1e-9))],
+    fields: [choice('factor', 'What happens to Cₛ', FACTOR_TEXT, FACTORS.findIndex((f) => Math.abs(f - ratio) < 1e-9))],
     hint: hintOf('D03-P106'), slip: '',
-    advice: { factor: ['That counts the heavier flywheel and leaves out the slower speed.', 'The speed enters squared. Half the speed gives a quarter.', '', 'That is the factor turned upside down. C_s is the swing divided by I ω_mid².'] },
+    advice: { factor: ['That counts the heavier flywheel and leaves out the slower speed.', 'The speed enters squared. Half the speed gives a quarter.', '', 'That is the factor turned upside down. Cₛ is the swing divided by I ω_mid².'] },
     methods: solution([
       'The swing of energy comes from the torque curve and the load, so it stays.',
       'The product I ω_mid² becomes 3 × (1/2)² = 3/4 of what it was.',
-      'Since C_s = ΔE / (I ω_mid²), C_s becomes 4/3 as large.',
+      'Since Cₛ = ΔE / (I ω_mid²), Cₛ becomes 4/3 as large.',
     ]), explanation: 'A heavier flywheel does not make up for a slower shaft so easily, because the speed enters squared.' },
   { id: 'D03-P103', kind: 'item', lo: 'LO2',
     prompt: `A fluctuation of energy of ${fig(dEs, 2)} J, a flywheel of 4 kg·m² and a middle speed of 250 rev/min. The stored energy is highest at ${sig(highestOf(six).deg)}° and lowest at ${sig(lowestDegs(six)[0]!)}°. Find the highest and lowest speeds in rad/s, and say where the shaft is fastest.`,
@@ -458,8 +452,8 @@ export const items: readonly GearProblem[] = [
       choice('where', 'Where the shaft is fastest', [`at ${sig(lowestDegs(six)[0]!)}°`, `at ${sig(highestOf(six).deg)}°`], 1)],
     hint: hintOf('D03-P103'), slip: '',
     advice: {
-      highest: wrong('Add half of ω C_s to the middle speed.', [s103.low, 'The two speeds are swapped.'], [slip103.high, 'You added the whole spread. Add half of it.']),
-      lowest: wrong('Take half of ω C_s from the middle speed.', [s103.high, 'The two speeds are swapped.'], [slip103.low, 'You took the whole spread. Take half of it.']),
+      highest: wrong('Add half of ω Cₛ to the middle speed.', [s103.low, 'The two speeds are swapped.'], [slip103.high, 'You added the whole spread. Add half of it.']),
+      lowest: wrong('Take half of ω Cₛ from the middle speed.', [s103.high, 'The two speeds are swapped.'], [slip103.low, 'You took the whole spread. Take half of it.']),
       where: ['The energy is lowest there, so the shaft is slowest.', ''],
     },
     methods: solution([
@@ -484,7 +478,7 @@ export const items: readonly GearProblem[] = [
     ]), explanation: `The greatest torque, at ${sig(torquePeak104)}°, comes well before the fastest point.` },
   { id: 'D03-P105', kind: 'item', lo: 'LO3',
     prompt: `For T = 1500 + 450 sin 3θ against 1500 + 180 sin θ N·m, the highest stored energy is ${fig(e105, 3)} J. The shaft turns at 20 rad/s at 0°, with a flywheel of 2 kg·m². Find the highest speed exactly and by the estimate, both in rad/s, and say how far the estimate is out.`,
-    given: ['ω_ref = 20 rad/s at 0°, where E = 0', 'I = 2 kg·m²', `E_max = ${fig(e105, 3)} J`],
+    given: ['ω_ref = 20 rad/s at 0°, where E = 0', 'I = 2 kg·m²', `Eₘₐₓ = ${fig(e105, 3)} J`],
     fields: [radS('exact', 'Highest speed, exact', exact105), radS('estimate', 'Highest speed, estimate', estimate105),
       field('error', 'How far the estimate is above the exact value', '%', (100 * (estimate105 - exact105)) / exact105, 0.005)],
     hint: hintOf('D03-P105'), slip: '',
@@ -500,21 +494,21 @@ export const items: readonly GearProblem[] = [
       `The estimate is (${fig(estimate105, 4)} − ${fig(exact105, 4)}) / ${fig(exact105, 4)} = ${sig((100 * (estimate105 - exact105)) / exact105)} % above the exact value.`,
     ]), explanation: 'The change of speed here is moderate, and so is the error of the estimate.' },
   { id: 'D03-P109', kind: 'item', lo: 'LO3',
-    prompt: `A torque curve made of straight lines has a fluctuation of energy of ${fig(dEl, 1)} J. The flywheel is 4 kg·m² and the middle speed 200 rev/min. One turn takes ${fig(t109, 5)} s. Find C_s, the time-average speed in rad/s, and the gap between it and the middle speed as a share of the middle speed, and say which is larger.`,
+    prompt: `A torque curve made of straight lines has a fluctuation of energy of ${fig(dEl, 1)} J. The flywheel is 4 kg·m² and the middle speed 200 rev/min. One turn takes ${fig(t109, 5)} s. Find Cₛ, the time-average speed in rad/s, and the gap between it and the middle speed as a share of the middle speed, and say which is larger.`,
     given: [`ΔE = ${fig(dEl, 1)} J, I = 4 kg·m²`, 'N_mid = 200 rev/min', `Time for one turn: ${fig(t109, 5)} s`],
     fields: [field('coefficient', COEFFICIENT, '', s109.c, 0.00005), radS('average', 'Time-average speed', mean109),
       field('gap', 'Gap between the two speeds, as a share of the middle speed', '%', gap109, 0.005),
       choice('larger', 'Which is larger?', ['the time-average speed', 'the middle speed', 'they are equal'], mean109 < s109.mid ? 1 : 0)],
     hint: hintOf('D03-P109'), slip: '',
     advice: {
-      coefficient: wrong('Use C_s = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P109, speed: mid(200) }).c, COEFFICIENT_RPM]),
+      coefficient: wrong('Use Cₛ = ΔE / (I ω²), with ω in rad/s.', [speeds({ ...CASES.P109, speed: mid(200) }).c, COEFFICIENT_RPM]),
       average: wrong(`Divide ${ONE_TURN} rad by the time for one turn.`, [s109.mid, 'That is the middle speed. The time average comes from the time.'],
         [360 / t109, `You divided 360 degrees. Use radians: one turn is ${ONE_TURN} rad.`]),
       gap: wrong('Take the average from the middle speed and divide by the middle speed.', [(100 * (s109.mid - exactMean109)) / exactMean109, 'You divided by the time average. Divide by the middle speed.']),
       larger: ['Compare your two speeds.', '', 'Compare your two speeds.'],
     },
     methods: solution([
-      `The middle speed is ${fig(s109.mid, 3)} rad/s and I ω² = ${fig(4 * s109.mid * s109.mid, 1)} J, so C_s = ${fig(dEl, 1)} / ${fig(4 * s109.mid * s109.mid, 1)} = ${sig(s109.c)}.`,
+      `The middle speed is ${fig(s109.mid, 3)} rad/s and I ω² = ${fig(4 * s109.mid * s109.mid, 1)} J, so Cₛ = ${fig(dEl, 1)} / ${fig(4 * s109.mid * s109.mid, 1)} = ${sig(s109.c)}.`,
       `The time-average speed is ${ONE_TURN} / ${fig(t109, 5)} = ${fig(mean109, 4)} rad/s.`,
       `The gap is ${fig(s109.mid, 5)} − ${fig(mean109, 5)} = ${fig(s109.mid - mean109, 5)} rad/s.`,
       `As a share of the middle speed that is ${fig(s109.mid - mean109, 5)} / ${fig(s109.mid, 5)} = ${sig(gap109)} %. The time average is below.`,
@@ -526,7 +520,7 @@ export const items: readonly GearProblem[] = [
       field('held', 'Energy the flywheel holds at the fastest point', 'J', held107, 0.5), field('smallest', 'Inertia the flywheel must exceed', 'kg·m²', smallest107, 0.005)],
     hint: hintOf('D03-P107'), slip: '',
     advice: {
-      completes: ['Compare the energy it holds with the energy the turn takes out.', '', 'Work out the inertia it must exceed: it is more than 10 kg·m².', 'The load equals the engine’s torque on average. Compare the two energies.'],
+      completes: ['Compare the energy it holds with the energy the turn takes out.', '', 'Work out the inertia it must exceed, and compare it with the flywheel fitted.', 'The load equals the engine’s torque on average. Compare the two energies.'],
       held: wrong('The flywheel holds ½ I ω², with ω in rad/s.'),
       smallest: wrong('The flywheel must hold the whole swing: I = 2 ΔE / ω².', [smallest107 / 2, 'The 2 is missing: ½ I ω² must equal the swing.']),
     },
@@ -543,7 +537,7 @@ export const items: readonly GearProblem[] = [
     fields: [field('limit', 'Inertia that the flywheel must exceed', 'kg·m²', limit108, 0.005)],
     hint: hintOf('D03-P108'), slip: '',
     advice: {
-      limit: wrong('Set C_s = 2, with ω in rad/s.', [sized(first, W150, 1), 'That gives C_s = 1. The limit is C_s = 2, where the lowest speed reaches zero.'], [limit108 / 2, 'That gives C_s = 4, which is past the limit.']),
+      limit: wrong('Set Cₛ = 2, with ω in rad/s.', [sized(first, W150, 1), 'That gives Cₛ = 1. The limit is Cₛ = 2, where the lowest speed reaches zero.'], [limit108 / 2, 'That gives Cₛ = 4, which is past the limit.']),
     },
     methods: solution([
       `The speed is ${fig(W150, 3)} rad/s, and its square is ${fig(W150 * W150, 2)} rad²/s².`,

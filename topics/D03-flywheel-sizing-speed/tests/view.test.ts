@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
-  ALLOWED_STEPS, CONTROLS, CURVE_CHOICES, EXPLORE_KEYS, FASTEST_DEG, HANDLES, INERTIA_STEPS, LIGHT_INERTIA, PRESETS, SIZED_INERTIA, TABLE_HEAD, TOO_LIGHT_STEPS,
+  ALLOWED_STEPS, CONTROLS, CURVE_CHOICES, ENGINE_NOTE, FASTEST_DEG, INERTIA_STEPS, LIGHT_INERTIA, PRESETS, SIZED_INERTIA, TABLE_HEAD, TOO_LIGHT_STEPS,
   angleLabel, axesOf, completed, cursorRows, decimalsFor, energyPlot, fig, flywheelPose, gapSentence, inertiaStep, moreObservation, moreReadouts, observation, paramsOf,
-  rangeAround, read, readingAt, readouts, runOf, sig, signed, sizingOf, speedPlot, stateSentence, tableRows, textsOf, ticksOf,
+  rangeAround, read, readingAt, readouts, runOf, sig, signed, sizingOf, speedPlot, stateSentence, tableRows, textsOf, ticksOf, tracedTo,
 } from '../view';
 import type { Settings } from '../view';
 import type { D03Run } from '../model';
@@ -36,7 +36,6 @@ describe('the settings of the activities', () => {
     for (const v of [...INERTIA_STEPS, ...TOO_LIGHT_STEPS]) { expect(v).toBeGreaterThanOrEqual(CONTROLS.inertiaKgM2.min); expect(v).toBeLessThanOrEqual(CONTROLS.inertiaKgM2.max); }
     for (const v of ALLOWED_STEPS) { expect(v).toBeGreaterThanOrEqual(CONTROLS.allowedPct.min); expect(v).toBeLessThanOrEqual(CONTROLS.allowedPct.max); }
     expect([inertiaStep(0.5), inertiaStep(1), inertiaStep(20)]).toEqual([0.1, 1, 1]);
-    expect(Object.values(HANDLES).flat().every((k) => EXPLORE_KEYS.includes(k))).toBe(true);
     expect(CURVE_CHOICES.map(([k]) => k)).toEqual(['formula', 'lines', 'engine']);
   });
 });
@@ -66,6 +65,13 @@ describe('readouts', () => {
     expect(rows['Time for one cycle']).toBe(`${value('F2a', 'cycleTimeS').toFixed(4)} s`);
     expect(rows['Time average compared with the middle speed']).toBe(`${fig(100 * value('F2a', 'timeMeanLessMidpointShare'), 4)} %`);
     expect(rows['Energy the flywheel holds at the middle speed']).toBe(`${value('F1', 'flywheelEnergyAtMidJ').toFixed(0)} J`);
+  });
+  it('leaves the smallest flywheel out while it would answer a guess', () => {
+    expect(moreReadouts(runOf(PRESETS[3])).map(([k]) => k)).toContain('The flywheel must have more than');
+    expect(moreReadouts(runOf(PRESETS[3]), false).map(([k]) => k)).toEqual(moreReadouts(runOf(PRESETS[3])).map(([k]) => k).filter((k) => k !== 'The flywheel must have more than'));
+  });
+  it('says at what speed the rig’s torque curve was worked out', () => {
+    expect(ENGINE_NOTE).toContain(`${((fixture('F7').inputs as { energy: { curve: { engine: { crankSpeedRadS: number } } } }).energy.curve.engine.crankSpeedRadS / RPM).toFixed(1)} rev/min`);
   });
   it('says why there is no speed where the flywheel is too light or stops', () => {
     const light: Settings = { ...PRESETS[1], inertiaKgM2: 0.1 };
@@ -125,6 +131,17 @@ describe('plots and drawing', () => {
     expect(low[0]!.deg).toBeCloseTo(value('F2a', 'speedMinAngleRad') / DEG, 6);
     expect(plot.y.min).toBeLessThanOrEqual(Math.min(...plot.energy.map((p) => p.value)));
     expect(plot.alt).toContain('at 81.12° and 261.1°');
+  });
+  it('traces the curves only as far as the cursor has been, without the fastest and slowest lines', () => {
+    const plot = speedPlot(run), traced = tracedTo(plot, 40);
+    expect(traced.markers).toEqual([]);
+    for (const pieces of [traced.exact, traced.estimate, traced.gap!.points]) {
+      expect(pieces.flat().length).toBeGreaterThan(1);
+      expect(Math.max(...pieces.flat().map((p) => p.deg))).toBeLessThanOrEqual(40);
+    }
+    expect(tracedTo(plot, 0).exact.flat()).toHaveLength(1);
+    expect(tracedTo(plot, 360).exact).toEqual(plot.exact);
+    expect(traced.band).toEqual(plot.band);
   });
   it('draws the speed, its band, its estimate and the gap', () => {
     const plot = speedPlot(run);

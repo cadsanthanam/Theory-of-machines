@@ -57,13 +57,13 @@ export type CodedNumeric = Numeric & { readonly code?: string };
 
 export const SENTENCES = {
   steady: 'The speed does not change.',
-  noRunningSpeed: 'Not defined: no flywheel this light can run at this mean speed with this torque curve.',
+  noRunningSpeed: 'Not defined: no flywheel this light can run at this middle speed with this torque curve.',
   unbalanced: 'The engine and the load do not balance over a cycle, so the speed never settles.',
   noCurve: 'A table of areas gives the swing of energy, not the energy at each angle. The speed curve needs the torque curve itself.',
   noEnergyLeft: 'The flywheel does not hold this much energy. The machine stops.',
   inertia: 'The flywheel\'s inertia must be a positive number.',
   speed: 'The speed must be a positive number of revolutions per minute.',
-  fluctuation: 'Give the allowed change of speed as a share of the mean speed, more than 0 and less than 200 %.',
+  fluctuation: 'Give the allowed change of speed as a share of the middle speed, more than 0 and less than 200 %.',
   angle: 'Give an angle inside the cycle.',
   notFinite: 'This value is not a number the model can use.',
   timeCreeps: 'Not defined: at exactly this inertia the speed only creeps towards zero, so the time has no finite value.',
@@ -98,7 +98,7 @@ function checkParams(raw: unknown): Diagnostic[] {
   onlyKeys(found, raw, ['energy', 'inertiaKgM2', 'speed'], '');
   inertiaRule(found, raw.inertiaKgM2);
   const speed = raw.speed;
-  if (!isRecord(speed) || (speed.kind !== 'midpoint' && speed.kind !== 'at-angle')) found.push(note('D03.speed-kind-unknown', 'Say which speed is given: the mean speed, or the speed at an angle.', ['speed.kind']));
+  if (!isRecord(speed) || (speed.kind !== 'midpoint' && speed.kind !== 'at-angle')) found.push(note('D03.speed-kind-unknown', 'Say which speed is given: the middle speed, or the speed at an angle.', ['speed.kind']));
   else {
     onlyKeys(found, speed, speed.kind === 'midpoint' ? ['kind', 'speedRadS'] : ['kind', 'angleRad', 'speedRadS'], 'speed.');
     speedRule(found, speed.speedRadS);
@@ -370,6 +370,20 @@ export function inertiaFor(fluctuationOfEnergyJ: number, speedMidRadS: number, c
   inRange(faults, coefficient, 'coefficient', (v) => v > 0 && v < 2, 'D03.fluctuation-out-of-range', SENTENCES.fluctuation);
   if (faults.length) return { status: 'invalid-input', diagnostics: faults };
   return { status: 'valid', data: { inertiaKgM2: fluctuationOfEnergyJ / (speedMidRadS * speedMidRadS * coefficient) }, diagnostics: [] };
+}
+
+/**
+ * The time-average speed of a cycle that sweeps `cycleSpanRad` in `cycleTimeS`, ω = span / t_c, and how far it lies below a middle speed, as
+ * a share of the middle speed (negative where it lies above). For a stated cycle time, such as one a question prints.
+ */
+export function timeMeanFromCycle(cycleSpanRad: number, cycleTimeS: number, speedMidRadS: number): Outcome<{ timeMeanSpeedRadS: number; shortfallShare: number }> {
+  const faults: Diagnostic[] = [];
+  inRange(faults, cycleSpanRad, 'cycleSpanRad', (v) => v > 0, 'D03.not-finite', SENTENCES.notFinite);
+  inRange(faults, cycleTimeS, 'cycleTimeS', (v) => v > 0, 'D03.not-finite', SENTENCES.notFinite);
+  speedRule(faults, speedMidRadS, 'speedMidRadS');
+  if (faults.length) return { status: 'invalid-input', diagnostics: faults };
+  const timeMeanSpeedRadS = cycleSpanRad / cycleTimeS;
+  return { status: 'valid', data: { timeMeanSpeedRadS, shortfallShare: (speedMidRadS - timeMeanSpeedRadS) / speedMidRadS }, diagnostics: [] };
 }
 
 /** The speed after the flywheel gives out `energyGivenJ` (negative where it takes energy in): ω₂ = √(ω₁² − 2E/I). */
