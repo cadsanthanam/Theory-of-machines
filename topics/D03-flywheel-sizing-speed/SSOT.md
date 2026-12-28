@@ -529,6 +529,7 @@ Recorded, not fixed: each needs the owner or the plan's author.
 | 5.5-F40 | **Audit repair of the screens.** The two marked answers of P109 that come from the printed cycle time, the time-average speed and its gap, are now outputs of the model (`timeMeanFromCycle`), tested against the fixtures' written values. The engine-rig curve of Explore carries the inertia forces of its own speed, 100 rad/s, whatever speed is set; a note on screen says so | 2.7, 3.5; owner |
 | 5.5-F41 | **Recorded, not changed.** The plots sample every 2°, not the 1° of 2.8. The middle-speed control is offered in Explore only, not in the Guided activities. Some percentages and shares (the time average against the middle speed, the swing as a share of the energy held, the errors of the estimate, the gap worked in P008) are formed in the topic's view, content and lesson files from the model's outputs | 2.2, 2.8; owner |
 | 5.5-F42 | **Recorded, not built.** The saved written observation (3.3), the JSON and CSV export, the print record and the import (4.1; master E1) do not exist | 3.3, 4.1; owner |
+| 5.5-F43 | **Recorded, not changed.** The run adapter records `solverConfig` `{ timeHalvings: 20, limitRelTol: 1e-12, plotStepDeg: 2 }` with the D02 model version, not the settings written in 4.1. A saved run is accepted by the adapter's own replay (tested); this model has no other snapshot check | 4.1; owner |
 
 ## 6. Implementation and readiness
 
