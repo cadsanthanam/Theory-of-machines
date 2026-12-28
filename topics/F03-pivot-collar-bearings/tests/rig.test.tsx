@@ -60,6 +60,10 @@ const assume = (name: 'pressure' | 'wear') => fireEvent.click(screen.getByRole('
 const slide = (v: number) => fireEvent.change(screen.getByRole('slider'), { target: { value: String(v) } });
 const rig = () => screen.getByTestId('f03-rig');
 const curves = () => screen.queryByTestId('f03-strip')?.getAttribute('data-curves') ?? null;
+const faint = () => screen.queryByTestId('f03-strip')?.getAttribute('data-faint') ?? null;
+const plot = () => screen.getByTestId('f03-strip').querySelector('.plot-svg')!.getAttribute('aria-label')!;
+const keys = () => [...screen.getByTestId('f03-strip').querySelectorAll('.plot-legend li')].map((li) => li.textContent);
+const BOTH = ['Uniform pressure (new faces)', 'Uniform wear (run-in faces)'];
 const torques = () => screen.queryByTestId('f03-metrics')?.textContent ?? '';
 const all = () => screen.getByTestId('f03-experiment').textContent!;
 
@@ -78,14 +82,19 @@ describe('the three activities', () => {
     open();
     assume('pressure');
     expect(says()).toBe('New faces press evenly: 1.415 MPa everywhere.');
-    expect(curves()).toBe('uniformPressure');
+    expect([curves(), faint()]).toEqual(['uniformPressure', 'uniformWear']);
+    expect(keys()).toEqual(BOTH);
+    expect(plot()).toMatch(/Uniform pressure is a level line at 1\.415 MPa\. Drawn faint, for comparison: Uniform wear falls from 2\.122 MPa/);
+    expect(screen.getByTestId('f03-strip').querySelectorAll('[data-faint="true"] path')).toHaveLength(1);
     expect(torques()).toContain('28.00 N·m');
     expect(all()).not.toMatch(/27\.00|2\.122|1\.061/);
     expect(rig().getAttribute('aria-label')).not.toMatch(/Uniform wear/);
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(1);
     assume('wear');
     expect(says()).toBe('Run-in faces press hardest at the inner edge, twice as hard there as at the outer edge: 2.122 MPa against 1.061 MPa.');
-    expect(curves()).toBe('uniformPressure uniformWear');
+    expect([curves(), faint()]).toEqual(['uniformWear', 'uniformPressure']);
+    expect(keys()).toEqual(BOTH);
+    expect(plot()).toMatch(/Drawn faint, for comparison: Uniform pressure is a level line/);
     expect(torques()).toContain('27.00 N·m');
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(2);
   });
@@ -109,7 +118,8 @@ describe('the three activities', () => {
     open();
     activity(2);
     expect(says()).toBe('Uniform pressure (new faces): the ring at 30 mm carries 266.7 N and gives 0.40 N·m for each millimetre of its width.');
-    expect(curves()).toBe('uniformPressure');
+    expect([curves(), faint()]).toEqual(['uniformPressure', 'uniformWear']);
+    expect(keys()).toEqual(BOTH);
     expect(rig().querySelectorAll('[data-radius]')).toHaveLength(0);
     expect(screen.getByTestId('f03-bars').querySelectorAll('[data-bar]')).toHaveLength(1);
     // More, which the learner has to open, lists both results here; the stage and what stands beside it show the chosen one only.

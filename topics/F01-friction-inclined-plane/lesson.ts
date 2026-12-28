@@ -1,7 +1,6 @@
 // F01 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts, and every label and
 // option set of the lab comes from view.ts, so that the words and the rig agree. All cases are newly authored; wording is draft.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { metadata } from './topic';
 import { DEG, RIG, angle, dataOf, effortsOf, fig, force, newtons, rigFrictionAngle, two, valueOf } from './view';
 
 const size = (x: number): number => Math.abs(x);
@@ -23,7 +22,6 @@ export const lesson: LessonData = {
       'The answer depends on friction, the grip between the crate and the ramp. Friction is not a fixed force. It gives only what is needed to stop the crate slipping, up to a limit. In this topic you find that limit, see when it is reached, and work out which way friction acts.',
       'The same ramp comes back later in this chapter. A screw thread is a ramp wrapped round a cylinder, so the screw jack in the next topic uses what you learn here.',
       'Skills you will use: weight W = m g; splitting a force into two parts at right angles; sine, cosine and tangent of an angle in degrees and their inverses; Newton\'s second law along a line; v² = 2 a s for a body that starts from rest.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'The crate rests on a gentle ramp and does not move. Is there a friction force on it at all?',
     guessNote: 'Write your guess down. The experiment will show you.',

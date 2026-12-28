@@ -1,7 +1,6 @@
 // F02 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts,
 // and every figure name is one of view.ts's figureTexts(). All cases are newly authored; wording is draft.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { metadata } from './topic';
 import { DEG, RIG, STARTS_CHOICES, angle, dataOf, fig, force, mm, percent, torque, valueOf } from './view';
 
 const [one, two, three] = STARTS_CHOICES.map((starts) => dataOf({ starts })) as [ReturnType<typeof dataOf>, ReturnType<typeof dataOf>, ReturnType<typeof dataOf>];
@@ -25,7 +24,6 @@ export const lesson: LessonData = {
       'A screw jack lifts a heavy load with a small push on a long handle. A screw thread does the work. Screw threads also do the clamping in a bench vice and the pressing in a press screw.',
       'One turn of a screw thread, laid out flat, is a ramp. You already know how a crate behaves on a ramp. In this topic you wrap that ramp round a screw, and find the torque to raise a load, the torque to lower it, and whether the screw holds by itself.',
       'Skills you will use: torque as force times radius; work as torque times the angle turned; tangent and inverse tangent in degrees; the friction angle φ, with tan φ = μ.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'You turn the handle to lower the load. Do you have to push at all, or does the load come down by itself?',
     guessNote: 'Write your guess down. The experiment will show you.',

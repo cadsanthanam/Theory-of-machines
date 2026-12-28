@@ -107,6 +107,9 @@ export function TryBearing() {
     : id === 'A002' ? {} : { innerRadiusM: innerMm / 1000, ...(coneDeg === null ? {} : { halfAngleRad: coneDeg * DEG }) };
   const seen: readonly Assumption[] = id === 'A003' ? ASSUMPTIONS : ASSUMPTIONS.filter((x) => mine.some((t) => t.shown === x));
   const acted = id !== 'A001' || mine.length > 0 || closed;
+  // The graph draws both pressure curves once it appears: the chosen one in full, the other faint. The third activity compares both in full.
+  const full: readonly Assumption[] = id !== 'A003' && shown ? [shown] : seen;
+  const faint = ASSUMPTIONS.filter((x) => !full.includes(x));
   const radii: readonly Assumption[] = id === 'A002' && !explored('A002', mine) ? [] : seen;
   const label = !acted ? ENTRY_TEXT : stageText(c, seen) + (id === 'A002' ? ` A thin ring is marked at ${radiusMm} mm radius.` : '');
 
@@ -125,7 +128,7 @@ export function TryBearing() {
         <Stage c={c} label={label} radii={radii} thinM={id === 'A002' ? radiusMm / 1000 : null} labels={acted} friction={acted} onRadius={id === 'A002' ? slideRing : undefined} />
       </div>
       <div className="f03-side">
-        {seen.length ? <PressureStrip c={c} shown={seen} top={STRIP_TOP_MPA[id]} lead={id === 'A003' ? null : shown} cursorM={id === 'A002' ? radiusMm / 1000 : undefined} testId="f03-strip" />
+        {seen.length ? <PressureStrip c={c} shown={full} faint={faint} top={STRIP_TOP_MPA[id]} lead={id === 'A003' ? null : shown} cursorM={id === 'A002' ? radiusMm / 1000 : undefined} testId="f03-strip" />
           : <p className="vel-note f03-empty">The pressure graph appears when you choose an assumption.</p>}
         {torques.length ? <dl className="vel-numbers f03-metrics" aria-label="Friction torques" data-testid="f03-metrics">{torques.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl> : null}
 

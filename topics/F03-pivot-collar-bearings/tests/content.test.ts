@@ -292,7 +292,8 @@ describe('every number a learner reads', () => {
 describe('the reading sections', () => {
   it('say that the content is a draft, how long the topic takes, and what comes before', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
-    expect(lesson.overview.paragraphs).toContain('About 45 minutes (an estimate).');
+    // The shared Overview prints the study time from the manifest; the lesson text does not repeat it.
+    expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/minutes/);
     // The shared page lists the outcomes itself and prints the note directly under the guess, so neither is repeated or answered here.
     expect(lesson.overview.paragraphs.join(' ')).not.toContain('By the end of this topic');
     expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/uniform|run-in|spread|where on the ring/i);
