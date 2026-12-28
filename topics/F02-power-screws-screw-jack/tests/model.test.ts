@@ -4,9 +4,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Run, Snapshot } from '../../../src/shared/scientific-run';
-import { F01_LIMITS, perWeight, solveBlock } from '../../F01-friction-inclined-plane/model';
+import { F01_LIMITS, MODEL_VERSION as F01_VERSION, perWeight, solveBlock } from '../../F01-friction-inclined-plane/model';
 import * as M from '../model';
 import type { F02Data, F02Input, Quantity } from '../model';
+import { screwRun } from '../run';
 
 interface Entry { output?: string; value?: number | string; unit?: string; atol?: number; rtol?: number; source: string; status?: string; code?: string; atPsiRad?: number; agreesWith?: string }
 interface Case {
@@ -41,7 +42,7 @@ const UNITS: Record<string, string | undefined> = {
 
 const inputOf = (c: { inputs: Record<string, unknown> }) => Object.fromEntries(Object.entries(c.inputs).map(([k, v]) => [k, v === 'NaN' ? NaN : v])) as unknown as F02Input;
 const snapshot = (parametersSI: F02Input): Snapshot<F02Input> =>
-  ({ topicId: 'F02', modelId: 'f02-square-screw', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-xy-ccw-v1', parametersSI, solverConfig: {} });
+  ({ topicId: 'F02', modelId: 'f02-square-screw', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-xy-ccw-v1', parametersSI, solverConfig: { modelF01: '0.1.0' } });
 const runOf = (p: F02Input): Run<F02Input, F02Data> => ({ runId: 'test', input: snapshot(p), result: M.solve(snapshot(p)) });
 const solved = (p: F02Input): F02Data => {
   const r = M.solve(snapshot(p));
@@ -506,10 +507,31 @@ describe('input rules and refusals that the fixtures do not cover', () => {
   });
   it('refuses a snapshot of another model, version, convention or solver setting', () => {
     const good = snapshot(P);
-    for (const other of [{ ...good, topicId: 'F01' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'G-xy-ccw-v1' }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
+    for (const other of [{ ...good, topicId: 'F01' }, { ...good, modelId: 'x' }, { ...good, modelVersion: '0.2.0' }, { ...good, schemaVersion: 2 }, { ...good, conventionId: 'G-xy-ccw-v1' }, { ...good, solverConfig: {} }, { ...good, solverConfig: { modelF01: '0.2.0' } }, { ...good, solverConfig: { modelF01: F01_VERSION, method: 'x' } }, { ...good, solverConfig: { method: 'x' } }, { ...good, extra: 1 }]) {
       const r = M.solve(other as Snapshot<F02Input>);
       expect([r.status, r.diagnostics.map((d) => d.code), r.data]).toEqual(['unsupported', ['f02.unsupported-snapshot'], undefined]);
     }
+  });
+  it('accepts the snapshot that a run records, with the F01 model version and nothing else', () => {
+    const recorded = screwRun.snapshot(P);
+    expect(recorded.solverConfig).toEqual({ modelF01: F01_VERSION });
+    expect(M.solve(recorded)).toEqual(M.solveScrew(P));
+    expect(M.solve(recorded).status).toBe('valid');
+  });
+  it('gives the lead that puts the thread on the holding edge: the fixture value at the jack', () => {
+    const f7 = fixtures.find((f) => f.id === 'F02-F7')!, named = f7.properties!.find((n) => n.property.startsWith('lead that puts'))!;
+    near(1000 * solved(inputOf(f7)).leadOnHoldingEdgeM, named.value!, named.atol!, named.rtol!, 'lead on the holding edge');
+  });
+  it('gives the state of a thread at the best lead angle from the fixtures angle, and none without friction', () => {
+    for (const id of ['F02-F7', 'F02-F14']) {
+      const f = fixtures.find((x) => x.id === id)!, best = f.expected.find((e) => e.output === 'bestLeadAngleRad')!.value as number;
+      expect(best, id).toBeGreaterThan(Math.atan((f.inputs as unknown as F02Input).muThread));
+      expect(solved(inputOf(f)).bestAngleThreadState, id).toBe('overhauling');
+    }
+    // At mu = tan 30 deg the best angle 45 deg - phi/2 is phi itself; rougher than that, the best thread holds.
+    expect(solved(at({ muThread: Math.tan(30 * DEG) })).bestAngleThreadState).toBe('edge');
+    expect(solved(at({ muThread: 1 })).bestAngleThreadState).toBe('self-locking');
+    expect(solved(at({ muThread: 0 }))).not.toHaveProperty('bestAngleThreadState');
   });
   it('a thread that cannot raise the load: the raise run is singular, the others are valid', () => {
     const steep = at({ loadN: 1000, outsideDiameterM: 0.007, pitchM: 0.005, starts: 4, muThread: 1, ...COLLAR });

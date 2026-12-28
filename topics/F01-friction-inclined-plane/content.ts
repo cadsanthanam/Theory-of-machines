@@ -348,7 +348,7 @@ export const MARKING_NOTE = 'How answers are marked. Your number is compared wit
 export const WORKED_LAB_LINK = LAB_LINK;
 
 // Assessment
-export const ASSESSMENT_NOTE = 'Answer the questions one at a time. Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit.';
+export const ASSESSMENT_NOTE = 'Check your answer, ask for a hint, and try again as often as you like. Enter every number as a size; choose a direction separately. Your number is compared with the value worked out with no rounding on the way. A force is accepted within 0.05 N plus 1 % of that value. An acceleration is accepted within 0.005 plus 1 %, and an angle within 0.05° plus 0.2 %. A choice is marked on its own, apart from the numbers. If a wrong number is within the same margin of the value that a common slip gives, you see the note for that slip, the closer one if two fit.';
 
 const q1 = CASES.P101, d1 = dataOf(q1), free8 = dataOf(pushed(q1, 0)), opposed = dataOf(pushed(q1, -q1.pushN)), floor = CASES.P101b, dFloor = dataOf(floor);
 const q2 = CASES.P102, d2 = dataOf(q2), noPull = dataOf(unpushed(q2)), rope80 = q2.pushN;

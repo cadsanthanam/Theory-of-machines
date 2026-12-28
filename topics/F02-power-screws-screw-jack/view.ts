@@ -224,9 +224,9 @@ export const ACTIVITIES: Readonly<Record<ActivityId, Activity>> = {
   },
   A002: {
     id: 'A002', title: 'Raise and lower', goal: 'Find what it takes to raise and to lower the load.',
-    instruction: 'Turn the handle to raise the load, then turn it the other way to lower it.',
+    instruction: 'Turn the handle to raise the load. Then press Reset this and turn it the other way to lower it.',
     guess: { question: 'Will lowering take more torque than raising, less, or the same?', options: ['More', 'Less', 'The same'] },
-    action: null, startsChoices: null, handle: { label: 'Turn of the handle', unit: '°', min: 0, max: 360, step: 10, start: 0 }, play: true, start: { starts: 1 },
+    action: null, startsChoices: null, handle: { label: 'Turn of the handle', unit: '°', min: -360, max: 360, step: 10, start: 0 }, play: true, start: { starts: 1 },
   },
   A003: {
     id: 'A003', title: 'Will it run back?', goal: 'Find out whether a screw holds its load.',
@@ -252,6 +252,13 @@ export function threeStartsSentence(): string {
   return `With three starts the slope (${angle(d.leadAngleRad)}) is steeper than the friction angle (${angle(d.frictionAngleRad)}). The thread no longer holds the load by itself.`;
 }
 export const CLOSE_TO_EDGE = 'It is close to the edge.';
+/** How near the friction angle a holding thread's slope is before the lab says so: a display choice. */
+export const CLOSE_TO_EDGE_RAD = 1 * DEG;
+/** The remark after Let go about a thread that holds, but not by much; empty otherwise. With the collar the margin is another one. */
+export function edgeRemark(c: Case): string {
+  const d = dataOf(c);
+  return !c.collar && d.threadState === 'self-locking' && d.frictionAngleRad - d.leadAngleRad <= CLOSE_TO_EDGE_RAD ? CLOSE_TO_EDGE : '';
+}
 
 /** Whether the cases tried so far show what the observation says (SSOT 3.3). */
 export function explored(id: ActivityId, tried: readonly Case[]): boolean {
@@ -290,7 +297,7 @@ export function moreLines(id: ActivityId, c: Case): readonly string[] {
   const d = dataOf(c);
   if (id === 'A001') {
     return [
-      `tan λ = L / (π d_m), with d_m = d_o − p/2 = ${mm(d.meanDiameterM)} mm.`,
+      `tan λ = L / (π dₘ), with dₘ = dₒ − p/2 = ${mm(d.meanDiameterM)} mm.`,
       `Pitch ${mm(RIG.pitchM)} mm, lead ${mm(d.leadM)} mm with ${startsWords(c.starts)}.`,
       `The sloping side of the ramp is ${fig(1000 * d.unwrappedSlopeLengthM, 1)} mm long with ${startsWords(c.starts)}.`,
     ];
