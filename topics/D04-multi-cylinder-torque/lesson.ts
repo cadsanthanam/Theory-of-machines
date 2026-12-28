@@ -60,7 +60,7 @@ export const lesson: LessonData = {
         'For one cylinder on a 360° cycle with 400 + 250 sin θ − 90 cos 2θ + 60 sin 3θ + 25 cos 6θ N·m, three cylinders 120° apart give 1200 + 180 sin 3θ + 75 cos 6θ N·m.',
         'This also shows a warning. A curve whose waves repeat only an even number of times gains nothing from a second cylinder half a turn later: every wave survives.'],
       equations: ['For even spacing, T = n T_m1 + n × (waves of one cylinder with k = n, 2n, …)'] },
-    { id: 'timing', title: 'Bad timing', gist: 'Working strokes that come close together leave a long stretch with no drive, and the energy swings widely.', figure: 'order',
+    { id: 'timing', title: 'Bad timing', gist: 'Working strokes that come close together leave a long stretch with no drive, and the energy swings widely.', figure: 'timing',
       check: { task: 'Why can two cylinders be worse than one?', options: ['Because two cylinders do more work.', 'Because the two working strokes can come one after the other.', 'Because a firing order is missing.'], answer: 1,
         replies: ['More work is not the problem. It is when the work comes.', 'Right. Then a whole turn has no drive.', 'The order does not change the combined curve.'] },
       body: [`Take two four-stroke cylinders. With delays 0° and 360°, a working stroke comes every turn. The swing is ${fig4(swing(two))} J.`,
@@ -81,4 +81,42 @@ export const lesson: LessonData = {
       { objective: 'LO4', prompt: 'Why can two cylinders be worse than one?', answer: 'The two working strokes can come one after the other, leaving a whole turn with no drive.' },
     ],
   },
+};
+
+// ---- The figures of the written pages: a title, an optional note, and the words that replace the drawing for a reader who cannot see it.
+export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; readonly note?: string }>> = {
+  'two-cylinders': { title: 'Two cylinders on one shaft, a whole turn apart', note: `720° = one cycle. At 90°: ${fig4(meet.partsNm[0]!)} + ${fig4(meet.partsNm[1]!)} = ${fig4(meet.torqueNm)} N·m.`, text: `Two equal curves, one a whole turn later than the other, and their sum. At 90° one cylinder gives ${fig4(meet.partsNm[0]!)} N·m and the other +${fig4(meet.partsNm[1]!)} N·m, so the shaft has ${fig4(meet.torqueNm)} N·m.` },
+  order: { title: 'Two firing orders, one combined curve', note: 'Same sum.', text: 'Two firing orders give different delays to the cylinders but the same combined curve.' },
+  timing: { title: 'Two cylinders 180° apart', note: 'No working stroke in the first turn.', text: 'Two cylinders 180° apart put both working strokes in the second turn and none in the first.' },
+  bars: { title: 'The swing of energy, several cylinders against one large one', text: `As cylinders are added, the group’s swing falls while the swing of one large cylinder doing the same work rises. For 1, 2, 3, 4 and 6 cylinders the group swings by ${[one, two, three, four, six].map((r) => fig4(swing(r))).join(', ')} J.` },
+  waves: { title: 'Three cylinders keep only the third and sixth waves', note: 'Waves 1 and 2 cancel; 3 and 6 remain.', text: 'The sum of three cylinders is flatter than one: only the waves repeating three and six times a cycle remain.' },
+};
+
+// ---- The words of the three activities. What the learner sees is worded from the model in view.ts.
+export type Activity = 1 | 2 | 3;
+export interface ActivityText {
+  readonly title: string; readonly start: string; readonly act: string; readonly predict: string;
+  /** The answers offered for the guess; none is marked. */
+  readonly options: readonly string[];
+  readonly lookFor: string;
+}
+export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
+  1: { title: 'Add a second cylinder',
+    start: `One cylinder on a 720° cycle, paused, with the cursor at 0°. Its swing of energy is ${fig4(swing(one))} J.`,
+    act: 'Add a second cylinder that fires 360° after the first. Move the cursor and watch the two parts and their sum.',
+    predict: 'Will the fluctuation of energy double, stay about the same, or fall?',
+    options: ['Double', 'Stay about the same', 'Fall'],
+    lookFor: 'the thin curves of each cylinder, the heavy sum, and the line “One cylinder doing the same work”.' },
+  2: { title: 'Count up',
+    start: 'Two cylinders 360° apart, paused.',
+    act: 'Try three, four and six cylinders, spaced evenly over the 720° cycle.',
+    predict: 'With four cylinders, how much smaller will the swing be than for one cylinder doing the same work?',
+    options: ['About 4 times', 'About 10 times', 'More than that'],
+    lookFor: 'how the sum flattens, and where the torque falls below zero.' },
+  3: { title: 'Space them badly',
+    start: 'Two cylinders 360° apart, paused.',
+    act: 'Make the second cylinder fire 180° after the first instead of 360°.',
+    predict: 'The two cylinders now fire close together. Better or worse than one cylinder?',
+    options: ['Better', 'Worse'],
+    lookFor: 'which half of the cycle has the working strokes, and how deep the energy curve goes.' },
 };
