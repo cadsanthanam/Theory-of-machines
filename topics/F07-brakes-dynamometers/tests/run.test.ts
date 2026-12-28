@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
 import type { Snapshot } from '../../../src/shared/scientific-run';
-import { F07_PRESETS, query, solveBrake } from '../model';
+import { F07_PRESETS, query, solve, solveBrake } from '../model';
 import type { F07Input } from '../model';
 import { brakeRun as adapter } from '../run';
 import { metadata } from '../topic';
@@ -46,7 +46,9 @@ describe('F07 runs', () => {
     const a = await adapter.run(band), b = await adapter.run(Object.fromEntries(Object.entries(band).reverse()) as unknown as F07Input);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f07-brake-dynamometer', modelVersion: metadata.modelApiVersion, conventionId: 'F-xy-ccw-v1', parametersSI: band, solverConfig: { method: 'closed form', modelF06: '0.1.0' } });
+    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f07-brake-dynamometer', modelVersion: metadata.modelApiVersion, conventionId: 'F-xy-ccw-v1', parametersSI: band, solverConfig: { modelF06: '0.1.0' } });
+    // SSOT 2.2: version 0.1.0 has no solver setting of its own, so the model takes the snapshot once the recorded belt version is set aside
+    expect(solve({ ...(a.input as Snapshot<F07Input>), solverConfig: {} }).status).toBe('valid');
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with the inputs', async () => {

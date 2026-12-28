@@ -210,21 +210,30 @@ export function ropeMetrics(weightN: number): { readonly readings: readonly Row[
 }
 
 const moment = (newtonMetres: number): string => `${fig(newtonMetres, 2)} N·m`;
-/** The first activity's More: the three moments about the pivot, then what else the pull does. */
+/**
+ * The first activity's More: the three moments about the pivot, then what else the pull does, each with the value for the drum
+ * turning the other way in brackets. The height at which the brake grips by itself is given only where friction helps: the other
+ * way round no face below the pivot makes it grip.
+ */
 export function blockMore(faceMm: number, sense: DrumSense): readonly Row[] {
   const p = blockCase(faceMm, sense), d = dataOf(p), other = dataOf(blockCase(faceMm, reversed(sense)));
-  const height: Row = ['Grips by itself with the face this far below the pivot', lengthText(Math.abs(numberOf(d.selfLockHeightM)))];
-  const arm: Row = ['Arm of N with friction, b − s μ c', `${fig(numberOf(d.leverArmOfNormalM), 3)} m`];
-  if (d.normalForceN === undefined) return [['Moment of the pull, F a', moment(p.pullN * p.leverArmM)], arm, height];
-  const reverse = (show: (data: F07Data) => string): string => (other.normalForceN === undefined ? '' : ` (${show(other)} reversed)`);
+  const helping = d.frictionRole === 'helps' || d.frictionRole === 'self-locking';
+  const gripAt = helping ? numberOf(d.selfLockHeightM) : 0;
+  const height: readonly Row[] = gripAt > 0 ? [['Grips by itself with the face this far below the pivot', lengthText(gripAt)]] : [];
+  const armWords = d.frictionRole === 'neutral' ? 'b' : helping ? 'b − μ c' : 'b + μ c';
+  const armValue = `${fig(numberOf(d.leverArmOfNormalM), 3)} m`;
+  if (d.normalForceN === undefined) return [['Moment of the pull, F a', moment(p.pullN * p.leverArmM)], [`Arm of N with friction, ${armWords}`, armValue], ...height];
+  const compared = other.normalForceN !== undefined;
+  const reverse = (show: (data: F07Data) => string): string => (compared ? ` (${show(other)} reversed)` : '');
+  const armReversed = compared && d.frictionRole !== 'neutral' ? ` (${helping ? 'b + μ c' : 'b − μ c'} reversed)` : '';
   const pivot = (x: F07Data) => forceText(numberOf(x.pivotForceSizeN)), bearing = (x: F07Data) => forceText(numberOf(x.bearingForceSizeN));
   return [
     ['Moment of the pull, F a', moment(p.pullN * p.leverArmM)],
     ['Moment of the push, N b', moment(d.normalForceN * p.blockArmM)],
     [`Moment of friction, μ N c${d.frictionRole === 'helps' ? ', with the pull' : d.frictionRole === 'opposes' ? ', against the pull' : ''}`,
       moment(numberOf(d.frictionForceN) * Math.abs(p.faceHeightM))],
-    [arm[0], arm[1] + reverse((x) => `${fig(numberOf(x.leverArmOfNormalM), 3)} m`)],
-    height,
+    [`Arm of N with friction, ${armWords}${armReversed}`, armValue + reverse((x) => `${fig(numberOf(x.leverArmOfNormalM), 3)} m`)],
+    ...height,
     ['Force of the pivot pin on the lever', pivot(d) + reverse(pivot)],
     ['Force of the bearing on the drum', bearing(d) + reverse(bearing)],
     ['Heat rate', powerText(numberOf(d.heatRateW)) + reverse((x) => powerText(numberOf(x.heatRateW)))],

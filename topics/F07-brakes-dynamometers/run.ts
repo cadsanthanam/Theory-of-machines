@@ -44,7 +44,8 @@ export const brakeRun = defineStructuredSweptRun<F07Input, F07Data, F07Sample>({
   upstream: metadata.modelDependencies,
   conventionId: CONVENTION_ID,
   parameters: PARAMETERS,
-  solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },
+  // The specification's solver configuration is empty (SSOT 2.2); the shared adapter adds the belt model's version to it.
+  solver: {},
   coordinate: WRAP_ANGLE,
   read: (raw) => validate(raw),
   solve: solveBrake,
