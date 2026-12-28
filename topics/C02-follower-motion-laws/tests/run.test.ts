@@ -49,4 +49,13 @@ describe('C02 runs', () => {
     const input = motionRun.snapshot(PRESET);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'C03' }, { ...input, solverConfig: { method: 'other' } }]) expect(motionRun.model.solve(other as Snapshot<MotionInput>).status).toBe('unsupported');
   });
+  it('a recorded run is accepted by its own model, also after being read back from a file', async () => {
+    const run = await motionRun.run(PRESET);
+    const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<MotionInput>;
+    expect(motionRun.model.solve(read)).toEqual(run.result);
+    expect(solve(read.parametersSI)).toEqual(run.result);
+    // SSOT 2.6: no solver setting, and no model of another topic is used.
+    expect(read.solverConfig).toEqual({});
+    for (const solverConfig of [{ method: 'closed form' }, { modelC01: metadata.modelApiVersion }]) expect(motionRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });
