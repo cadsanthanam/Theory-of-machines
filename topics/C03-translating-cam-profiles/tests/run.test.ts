@@ -57,8 +57,8 @@ describe('C03 runs', () => {
     const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<CamInput>;
     expect(camRun.model.solve(read)).toEqual(run.result);
     expect(solve(read.parametersSI)).toEqual(run.result);
-    // The motion-law model the cam is built on, and no setting of this topic.
-    expect(read.solverConfig).toEqual({ modelC02: '0.1.0' });
-    for (const solverConfig of [{}, { modelC02: '9.9.9' }, { modelC01: '0.1.0' }, { modelC02: '0.1.0', method: 'closed form' }]) expect(camRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+    // What the calculation records about itself: its method and the models it is built on.
+    expect(read.solverConfig).toEqual({ method: 'closed form and bisection', modelC02: '0.1.0' });
+    for (const solverConfig of [{}, { method: 'other', modelC02: '0.1.0' }, { method: 'closed form and bisection' }, { method: 'closed form and bisection', modelC02: '9.9.9' }, { method: 'closed form and bisection', modelC02: '0.1.0', modelC01: '0.1.0' }]) expect(camRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
   });
 });
