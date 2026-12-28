@@ -22,7 +22,7 @@ You will also learn how much of each pulley the belt covers. That matters later,
 **Guess first.** An open flat belt joins a small pulley to a large one (open means the belt does not cross itself). Does it cover more than half of the small pulley, less than half, or exactly half?
 
 <!-- guessNote, shown after the guess -->
-Less than half, for an open belt. In the drive you will study it covers 165.6° of the small pulley and 194.4° of the large one. <!-- src: f05:L8 -->
+Write your guess down. The first activity of the experiment shows it.
 
 <!-- block: F05-intro.figure -->
 <!-- figure: F05-FIG1 -->
