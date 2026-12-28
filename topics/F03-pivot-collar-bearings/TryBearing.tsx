@@ -16,8 +16,8 @@ import type { Assumption } from './model';
 import { ConeSection, FRICTION_ROW, Key, PressureStrip, RING_VIEW, Ring, THIN_ROW, TorqueBars, radiusRows } from './Rig';
 import {
   ACTIVITIES, ASSUMPTIONS, ASSUMPTION_NAMES, CONE_ANGLES_DEG, DEG, ENTRY_TEXT, FACE_NAMES, LAB_LINKS, RATIO_HEADERS, RIG, RING_HEADERS,
-  RING_STAGE, STRIP_TOP_MPA, SWEEP_HEADERS, explored, fig, metrics, moreLines, observation, pressureSentence, ratioPoints,
-  ratioRows, rigLines, ringRows, ringScene, ringSentence, stageText, stateSentences, sweepRows,
+  RING_STAGE, STRIP_TOP_MPA, SWEEP_HEADERS, WAITING_LINES, explored, fig, metrics, moreLines, observation, pressureSentence, ratioPoints,
+  ratioRows, revealed, rigLines, ringRows, ringScene, ringSentence, stageText, stateSentences, sweepRows,
 } from './view';
 import type { ActivityId, Case, Tried } from './view';
 
@@ -28,6 +28,7 @@ const CHOICE_LABELS: Readonly<Record<Assumption, string>> = {
   uniformWear: `${ASSUMPTION_NAMES.uniformWear} (${FACE_NAMES.uniformWear})`,
 };
 /** The equations of More: those of the concept blocks of the same idea. */
+const RATIO_RULE = lesson.concepts.find((c) => c.id === 'agree')!.equations!;
 const EQUATIONS: Readonly<Record<ActivityId, readonly string[]>> = (() => {
   const of = (...ids: string[]) => ids.flatMap((id) => lesson.concepts.find((c) => c.id === id)!.equations!);
   return { A001: of('spread'), A002: of('rings', 'frictionRadius'), A003: of('solidAndCone', 'agree') };
@@ -110,7 +111,9 @@ export function TryBearing() {
   const acted = id !== 'A001' || mine.length > 0 || closed;
   // The graph draws both pressure curves once it appears: the chosen one in full, the other faint. The third activity compares both in full.
   const full: readonly Assumption[] = id !== 'A003' && shown ? [shown] : seen;
-  const faint = ASSUMPTIONS.filter((x) => !full.includes(x));
+  // What answers the guess waits for the guess, or for the learner to have done what it is about. The guess stays optional.
+  const show = revealed(id, guess[id] !== '', mine);
+  const faint = ASSUMPTIONS.filter((x) => !full.includes(x) && (show || id !== 'A001' || x !== 'uniformWear'));
   const radii: readonly Assumption[] = id === 'A002' && !explored('A002', mine) ? [] : seen;
   const label = !acted ? ENTRY_TEXT : stageText(c, seen) + (id === 'A002' ? ` A thin ring is marked at ${radiusMm} mm radius.` : '');
 
@@ -135,6 +138,7 @@ export function TryBearing() {
       <div className="f03-side">
         {seen.length ? <PressureStrip c={c} shown={full} faint={faint} top={STRIP_TOP_MPA[id]} lead={id === 'A003' ? null : shown} cursorM={id === 'A002' ? radiusMm / 1000 : undefined} testId="f03-strip" />
           : <p className="vel-note f03-empty">The pressure graph appears when you choose an assumption.</p>}
+        {id === 'A001' && seen.length && !show ? <p className="vel-note" data-testid="f03-waiting">{WAITING_LINES[id]}</p> : null}
         {torques.length ? <dl className="vel-numbers f03-metrics" aria-label="Friction torques" data-testid="f03-metrics">{torques.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl> : null}
 
         {a.chooses ? <fieldset className="gear-options f03-choice"><legend>Assumption</legend>
@@ -169,15 +173,16 @@ export function TryBearing() {
         {coneDeg === null ? null : <ConeSection innerM={innerMm / 1000} deg={coneDeg} testId="f03-cone" />}
       </> : null}
       {moreLines(id, { ...c, seen }).map((line) => <p key={line} data-testid="f03-more-line">{line}</p>)}
-      {id === 'A002' ? <PlotTable caption="The thin ring: load and torque for each millimetre of its width" columns={RING_HEADERS} rows={ringRows()} testId="f03-ring-table" /> : null}
-      {id === 'A003' ? <>
+      {id !== 'A001' && !show ? <p className="vel-note" data-testid="f03-waiting">{WAITING_LINES[id]}</p> : null}
+      {id === 'A002' && show ? <PlotTable caption="The thin ring: load and torque for each millimetre of its width" columns={RING_HEADERS} rows={ringRows()} testId="f03-ring-table" /> : null}
+      {id === 'A003' && show ? <>
         <p><strong>{coneDeg === null ? 'Every hole, flat face.' : `Every hole, cone of half-angle ${coneDeg}°.`}</strong></p>
         <PlotTable caption="Both torques as the inner radius changes" columns={SWEEP_HEADERS} rows={sweepRows(coneDeg === null ? undefined : coneDeg * DEG)} testId="f03-sweep-table" />
         <p><strong>Torque ratio against the size of the hole.</strong></p>
         <RatioPlot innerM={innerMm / 1000} />
         <PlotTable caption="Points of the graph" columns={RATIO_HEADERS} rows={ratioRows()} testId="f03-ratio-table" />
       </> : null}
-      <ul className="f03-equations" aria-label="Equations">{EQUATIONS[id].map((e) => <li key={e}>{e}</li>)}</ul>
+      <ul className="f03-equations" aria-label="Equations">{EQUATIONS[id].filter((e) => id !== 'A003' || show || !RATIO_RULE.includes(e)).map((e) => <li key={e}>{e}</li>)}</ul>
       <p>{rigLines(c).join('. ')}.</p>
       <p className="vel-note">One coefficient of friction everywhere on the face, and two ideal pressure laws. Draft content, faculty review pending.</p>
     </div></details>

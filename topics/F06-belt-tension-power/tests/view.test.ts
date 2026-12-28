@@ -2,10 +2,10 @@
 // (the independent reference).
 import { describe, expect, it } from 'vitest';
 import {
-  ACTIVITIES, DEG, DRIVE, KEY_FORCE_N, LAB_LINKS, LOAD_STEPS_W, NO_GRIP_SENTENCE, NO_TENSION_SENTENCE, PRESET, PRESET_BELT,
+  ACTIVITIES, DEG, DRIVE, KEY_FORCE_N, LAB_LINKS, LOAD_STEPS_W, MARKER_STOP_DEG, NO_GRIP_SENTENCE, NO_TENSION_SENTENCE, PRESET, PRESET_BELT,
   PULLEY_STAGE, SPEED_HEADERS, V_BELT, degrees, driveScene, explored, fig, figureTexts, force, foundSentence, grooveScene, limitInput,
-  loadHeaders, loadInput, loadRows, marker, massLeftOutSentence, metrics, moreLines, observation, observeLines, overLimitSentence, pairInput,
-  pieceScene, power, powerPlot, presetInitialN, pulleyScene, rangeLine, requiredInput, speedRows, speedSteps, splitBars, stageText, startLines,
+  labSentences, loadHeaders, loadInput, loadRows, marker, massLeftOutSentence, metrics, moreLines, observation, observeLines, overLimitSentence, pairInput,
+  pieceScene, power, powerPlot, presetInitialN, pulleyScene, rangeLine, requiredInput, revealed, speedPoints, speedRows, speedSteps, splitBars, stageText, startLines,
   stateSentences, thickness, wrapLabels, wrapRows,
 } from '../view';
 import { solved } from '../content';
@@ -93,6 +93,50 @@ describe('the text alternative and the numbers beside the stage', () => {
     expect(metrics()).toEqual([['State', 'on the point of slipping'], ['Tight side', '900.0 N'], ['Slack side', `${n1(out('F1', T2))} N`], ['Power', kw(out('F1', P))]]);
     expect(metrics(loadInput(400, 3000))[0]).toEqual(['State', 'slips']);
     expect(metrics(limitInput({ beltSpeedMPerS: 55 }))).toEqual([['State', 'slower speed needed']]);
+  });
+  it('calls a tension the belt’s only where the belt carries it, and needed where it slips', () => {
+    const names = (p: Parameters<typeof metrics>[0]) => metrics(p).map(([name]) => name);
+    expect(names(limitInput())).toEqual(['State', 'Tight side', 'Slack side', 'Power']);
+    expect(names(loadInput(T0_PRESET, 3000))).toEqual(['State', 'Tight side', 'Slack side', 'Load']);
+    expect(names(loadInput(400, 3000))).toEqual(['State', 'Tight side needed', 'Slack side needed', 'Load']);
+    expect(names(loadInput(T0_PRESET, 5000))).toEqual(['State', 'Tight side needed', 'Slack side needed', 'Load']);
+    expect(pulleyScene(loadInput(400, 3000)).spans.map((s) => s.text))
+      .toEqual([`tight needs ${n1(out('F11', T1, 4))} N`, `slack needs ${n1(out('F11', T2, 4))} N`]);
+    expect(pulleyScene(loadInput(T0_PRESET, 3000)).spans[0].text).toBe(`tight ${n1(out('F10', T1, 4))} N`);
+  });
+});
+
+describe('what answers a guess', () => {
+  const speed = (v: number) => ({ speedMPerS: v }), steps = speedSteps();
+  it('waits for a guess, or for the learner to have done what it is about', () => {
+    for (const id of ['A001', 'A002', 'A003'] as const) {
+      expect(revealed(id, false, [])).toBe(false);
+      expect(revealed(id, true, [])).toBe(true);
+    }
+    expect(revealed('A001', false, [{ reachedTightEnd: true }])).toBe(true);
+    expect(revealed('A002', false, [{ initialTensionN: presetInitialN(), loadPowerW: 5000 }])).toBe(false);
+    expect(revealed('A002', false, [{ initialTensionN: presetInitialN(), loadPowerW: 5000 }, { initialTensionN: 400, loadPowerW: 3000 }])).toBe(true);
+    // the third: the power has been seen to fall as the speed went up, whatever the hold mark does
+    expect(revealed('A003', false, [speed(steps[0]!)])).toBe(false);
+    expect(revealed('A003', false, [speed(steps[5]!), { held: true }])).toBe(false);
+    expect(revealed('A003', false, [speed(steps[6]!)])).toBe(false);
+    // 40 m/s carries more than the starting 9.42 m/s, so the jump there shows only a rise; 30 then 40 shows the fall
+    expect(revealed('A003', false, [speed(steps[8]!)])).toBe(false);
+    expect(revealed('A003', false, [speed(steps[6]!), speed(steps[8]!)])).toBe(true);
+    expect(revealed('A003', false, [speed(steps[11]!)])).toBe(true);
+  });
+  it('keeps the sentence about the best speed back, and the initial tension there', () => {
+    const fast = limitInput({ beltSpeedMPerS: 40 });
+    expect(stateSentences(fast)).toHaveLength(2);
+    expect(labSentences('A003', fast, false)).toEqual([stateSentences(fast)[0]]);
+    expect(labSentences('A003', fast, true)).toEqual(stateSentences(fast));
+    expect(startLines('A003', false)[0]).not.toContain('best speed');
+    expect(startLines('A003')[0]).toContain('at the best speed');
+  });
+  it('gives the graph one point for each speed tried, and none where the belt cannot run', () => {
+    expect(speedPoints([])).toEqual([]);
+    expect(speedPoints([40, 9.42477796076938, 40, 55]).map((q) => [q.speedMPerS, q.powerKW.toFixed(2)]))
+      .toEqual([[9.42477796076938, (out('F1', P) / 1000).toFixed(2)], [40, (out('F3', P, 7) / 1000).toFixed(2)]]);
   });
 });
 
@@ -201,7 +245,9 @@ describe('the pulley', () => {
   });
   it('labels the marker with the tension at its angle', () => {
     const at = samples(1)[3]!;
-    expect(marker(at.atPsiRad!).label).toBe(`${n1(at.value as number)} N at 90°`);
+    expect(at.atPsiRad).toBeCloseTo(MARKER_STOP_DEG * DEG, 12);
+    expect(marker(MARKER_STOP_DEG * DEG).label).toBe(`${n1(at.value as number)} N at 90°`);
+    expect(observeLines('A001')[0]).toContain(`${n1(at.value as number)} N at 90°`);
   });
 });
 
@@ -231,7 +277,9 @@ describe('the short piece, the drive and the V-groove', () => {
   });
   it('splits each tension and shows what each wrap can hold', () => {
     const { bars, caption } = splitBars();
-    expect(bars.map((b) => b.centrifugalN + b.grippingN)).toEqual(bars.map((b) => b.totalN));
+    expect(bars[0].grippingN).toBeCloseTo(L('c4.grippingTight'), 9);
+    expect(bars[1].grippingN).toBeCloseTo(L('c4.grippingSlack'), 9);
+    expect(bars.map((b) => b.totalN.toFixed(1))).toEqual(['900.0', n1(out('F1', T2))]);
     expect(bars[0].centrifugalN).toBeCloseTo(out('F1', 'centrifugalTensionN'), 9);
     expect(caption).toBe(`gripping ratio ${n3(out('F1', 'grippingRatio'))}`);
     expect(wrapLabels()).toEqual([`holds ${n3(out('F1', R))}`, `holds ${n3(out('F6', R))}`]);
@@ -251,7 +299,12 @@ describe('the graph, the range line and the figures', () => {
     expect(plot.peak.powerKW).toBeCloseTo(out('F2', PB) / 1000, 9);
     expect(plot.zero.speedMPerS).toBeCloseTo(out('F2', V0), 9);
     expect(plot.current!.powerKW).toBeCloseTo(out('F1', P) / 1000, 9);
-    expect(plot.curve.length).toBeGreaterThan(20);
+    expect(plot.curve).toHaveLength(101);
+    for (const i of [10, 37, 60, 90]) {
+      const v = (out('F2', V0) * i) / 100;
+      expect(plot.curve[i]!.speedMPerS).toBeCloseTo(v, 9);
+      expect(plot.curve[i]!.powerKW).toBeCloseTo(((900 - 0.35 * v * v) * (1 - 1 / out('F1', R)) * v) / 1000, 9);
+    }
     expect(plot.hold).toBeNull();
     expect(powerPlot(55, 4000).current).toBeNull();
     expect(powerPlot(55, 4000).hold).toEqual({ powerKW: 4, label: 'greatest found 4.00 kW' });

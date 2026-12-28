@@ -35,7 +35,11 @@ test('F06 activity 1: the marker is dragged from the slack end to the tight end'
   await open(page);
   await slide(page, 54);
   await expect(page.locator('[data-label=marker]')).toContainText('at 89.4°');
+  // The button puts the marker at 90°, which its equal steps pass by.
+  await page.getByTestId('f06-stop').click();
+  await expect(page.locator('[data-label=marker]')).toContainText('615.8 N at 90°');
   // Pressing the belt at its tight end takes the marker there.
+  await page.getByTestId('f06-pulley').scrollIntoViewIfNeeded();
   const box = (await page.getByTestId('f06-pulley').boundingBox())!;
   await page.mouse.click(box.x + (box.width * (170 - 12.5)) / 480, box.y + (box.height * (180 - 99)) / 360);
   await expect(page.locator('[data-label=marker]')).toContainText('900.0 N at 165.6°');
@@ -68,16 +72,33 @@ test('F06 activity 3: the speed rises past the best, and at 55 m/s the belt is s
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 3);
+  // On entry the graph has no curve, peak or zero.
+  const line = page.getByTestId('f06-plot').locator('[data-series] path');
+  await expect(line).toHaveAttribute('d', '');
+  await expect(page.getByTestId('f06-experiment')).not.toContainText('Peak');
+  await page.screenshot({ path: 'w1-evidence/f06-speed-entry.png', fullPage: true });
   await slide(page, 5);
   await page.getByTestId('f06-hold').click();
+  await expect(line).toHaveAttribute('d', '');
   await slide(page, 7);
   await expect(says(page)).toContainText('10.19 kW');
   await expect(page.getByTestId('f06-plot').locator('[data-series]')).toHaveCount(1);
+  await expect(line).not.toHaveAttribute('d', '');
   await page.screenshot({ path: 'w1-evidence/f06-speed.png', fullPage: true });
   await slide(page, 11);
   await expect(state(page)).toContainText('Run it slower.');
   await expect(page.locator('[data-belt=loose] path').first()).not.toHaveCSS('stroke', 'none');
   await page.screenshot({ path: 'w1-evidence/f06-loose.png', fullPage: true });
+});
+
+test('F06 drawings: only the one that can be dragged keeps a finger from scrolling the page', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await expect(page.getByTestId('f06-pulley')).toHaveCSS('touch-action', 'none');
+  await activity(page, 2);
+  await expect(page.getByTestId('f06-pulley')).toHaveCSS('touch-action', 'auto');
+  await page.goto('/Theory-of-machines/#/lab/F06/concepts');
+  await expect(page.locator('.f06-drive').first()).toHaveCSS('touch-action', 'auto');
 });
 
 test('F06 by keyboard: an arrow moves the marker one step', async ({ page }) => {

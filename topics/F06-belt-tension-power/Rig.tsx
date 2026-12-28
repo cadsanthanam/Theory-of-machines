@@ -5,12 +5,12 @@ import type { PointerEvent } from 'react';
 import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import type { F06Input } from './model';
-import { CURSOR_STEPS, DRIVE, PIECE_STAGE, PULLEY_STAGE, driveScene, grooveScene, marker, pieceScene, pulleyScene, rangeLine } from './view';
+import { CURSOR_STEPS, DRIVE, PIECE_STAGE, PULLEY_STAGE, driveScene, grooveScene, marker, pieceScene, pulleyScene, rangeLine, wrapLabels } from './view';
 import type { Point } from './view';
 
 const pt = (p: Point): string => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
 const poly = (points: readonly Point[]): string => `M${points.map(pt).join('L')}Z`;
-/** The drawn width of a part of the belt whose tension the model does not give. */
+/** The drawn width of a part of the belt whose tension the model does not give; on the pulley such a part is only a dashed line. */
 const PLAIN = 5;
 
 /** A straight arrow with a filled head. */
@@ -29,13 +29,13 @@ export interface PulleyProps {
   readonly testId?: string;
   /** Show the tensions on the two straight parts and the key bar. */
   readonly values?: boolean;
-  /** The marker, at this step of the wrap (0 at the slack end, CURSOR_STEPS at the tight end). */
-  readonly markerStep?: number | null;
+  /** The marker, at this angle round the wrap from the slack end. */
+  readonly markerRad?: number | null;
   /** Called with a step when the belt is pressed or the marker dragged. */
   readonly onMarker?: ((step: number) => void) | undefined;
 }
 
-export function PulleyDrawing({ p, label, testId, values, markerStep, onMarker }: PulleyProps) {
+export function PulleyDrawing({ p, label, testId, values, markerRad, onMarker }: PulleyProps) {
   const { width, height } = PULLEY_STAGE, { svg, u } = useStageScale(width);
   const scene = pulleyScene(p), { centre, radius, arc } = scene;
   const [tight, slack] = scene.spans;
@@ -44,6 +44,9 @@ export function PulleyDrawing({ p, label, testId, values, markerStep, onMarker }
   /** A point of the belt moved outwards from the pulley's centre by `by`. */
   const out = (q: Point, by: number): Point => ({ x: q.x + ((q.x - centre.x) / radius) * by, y: q.y + ((q.y - centre.y) / radius) * by });
   const band = () => {
+    // With no tension along the arc there is no thickness to draw: a dashed line, not a belt that reads as thin.
+    if (arc.some((a) => a.thickness === null))
+      return <path data-belt="arc" data-plain="true" d={`M${arc.map((a) => pt(out(a, PLAIN / 2))).join('L')}`} fill="none" stroke="var(--coupler)" strokeWidth={2 * u} strokeDasharray={`${7 * u} ${4 * u}`} />;
     const outer = arc.map((a) => out(a, a.thickness ?? PLAIN)), inner = [...arc].reverse();
     return <path data-belt="arc" d={poly([...outer, ...inner])} fill="var(--coupler)" />;
   };
@@ -54,7 +57,7 @@ export function PulleyDrawing({ p, label, testId, values, markerStep, onMarker }
   /** Where a straight part is at a distance across the stage. */
   const spanY = (s: typeof tight, x: number): number => s.from.y + ((s.to.y - s.from.y) * (x - s.from.x)) / (s.to.x - s.from.x);
 
-  const at = markerStep === null || markerStep === undefined || scene.arc[markerStep]!.tensionN === null ? null : marker(arc[markerStep]!.psiRad, p);
+  const at = markerRad === null || markerRad === undefined || arc[0]!.tensionN === null ? null : marker(markerRad, p);
   const pick = (e: PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect(), scale = width / (box.width || width);
     const x = (e.clientX - box.left) * scale, y = (e.clientY - box.top) * scale;
@@ -99,7 +102,7 @@ export const MARKER_STEPS = CURSOR_STEPS;
 
 /** The open drive of the topic: the tight straight part thicker, and the two wraps shaded when asked. */
 export function DriveDrawing({ label, wraps }: { label: string; wraps?: boolean }) {
-  const s = driveScene(), { driver, driven, tight, slack } = s;
+  const s = driveScene(), { driver, driven, tight, slack } = s, [smallHolds, largeHolds] = wrapLabels();
   const width = driven.x + driven.radius + 20, height = 2 * driver.y, { svg, u } = useStageScale(width);
   const arcs = [
     { pulley: driver, from: tight.to, to: slack.from, large: 0 },
@@ -114,8 +117,10 @@ export function DriveDrawing({ label, wraps }: { label: string; wraps?: boolean 
     <line x1={slack.from.x} y1={slack.from.y} x2={slack.to.x} y2={slack.to.y} stroke="var(--coupler)" strokeWidth={2 * u} />
     <TurnArrow centreMm={[driver.x, -driver.y]} radiusMm={driver.radius * 0.6} sense={1} u={u} />
     {wraps ? <>
+      <text x={4} y={driver.y - driver.radius - 24 * u} fontSize={12 * u}>{smallHolds}</text>
       <text x={driver.x} y={driver.y - driver.radius - 8 * u} fontSize={12 * u} fontWeight={700} textAnchor="middle">{driver.wrap}</text>
       <text x={driven.x} y={driven.y + 4 * u} fontSize={12 * u} fontWeight={700} textAnchor="middle">{driven.wrap}</text>
+      <text x={driven.x} y={driven.y + 20 * u} fontSize={12 * u} textAnchor="middle">{largeHolds}</text>
     </> : <>
       <text x={(tight.from.x + tight.to.x) / 2} y={(tight.from.y + tight.to.y) / 2 - 8 * u} fontSize={13 * u} textAnchor="middle">{tight.label}</text>
       <text x={(slack.from.x + slack.to.x) / 2} y={(slack.from.y + slack.to.y) / 2 + 16 * u} fontSize={13 * u} textAnchor="middle">{slack.label}</text>

@@ -39,6 +39,87 @@ const pulley = () => screen.getByTestId('f06-pulley');
 const slide = (v: number) => fireEvent.change(screen.getByTestId('f06-slider'), { target: { value: String(v) } });
 const more = () => { const d = document.querySelector('details.vel-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
 const activity = (name: string) => fireEvent.click(within(screen.getByRole('navigation', { name: 'Activities' })).getByRole('button', { name }));
+const guess = (option: string) => fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: option }));
+const text = () => screen.getByTestId('f06-experiment').textContent!;
+/** Everything that answers a guess is away: what to observe, the numbers, the table and the sentence of what was found. */
+function nothingGivenAway() {
+  for (const id of ['f06-observe', 'f06-more', 'f06-table']) expect(screen.queryByTestId(id)).toBeNull();
+  expect(screen.getByTestId('f06-waiting')).not.toBeNull();
+  expect(says()).toBe('');
+}
+const givenAway = () => {
+  for (const id of ['f06-observe', 'f06-more', 'f06-table']) expect(screen.getByTestId(id)).not.toBeNull();
+  expect(screen.queryByTestId('f06-waiting')).toBeNull();
+};
+/** The line drawn through the power at every speed, as the path of the graph. */
+const curve = () => screen.getByTestId('f06-plot').querySelector('[data-series="Flat belt"] path')!.getAttribute('d');
+const dots = () => screen.getByTestId('f06-plot').querySelectorAll('[data-dot]').length;
+/** The peak, the zero and their values, wherever they could be printed, the picture's own words among them. */
+const PEAK_AND_ZERO = /10\.19 kW|29\.28|50\.71|726\.0 N|at the best speed|no power at|[Pp]eak /;
+const spoken = () => screen.getByTestId('f06-experiment').innerHTML;
+
+describe('what answers a guess', () => {
+  for (const [name, option] of [['1. Follow the tension', 'Yes'], ['2. Load the belt', 'Smaller'], ['3. Run it faster', 'It only falls']] as const) {
+    it(`is not there on entry and comes with the guess: ${name}`, () => {
+      open();
+      activity(name);
+      more();
+      nothingGivenAway();
+      guess(option);
+      givenAway();
+    });
+  }
+  it('comes without a guess once the marker has reached the tight end', () => {
+    open();
+    more();
+    slide(54);
+    nothingGivenAway();
+    slide(MARKER_STEPS);
+    expect(says()).toContain('Each bit of wrap multiplies the grip.');
+    givenAway();
+  });
+  it('comes without a guess once the belt has slipped at both settings', () => {
+    open();
+    activity('2. Load the belt');
+    more();
+    slide(8);
+    nothingGivenAway();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Initial tension' })).getByRole('radio', { name: '400 N' }));
+    givenAway();
+  });
+  it('shows no curve, peak or zero of the power before a guess or the speed has shown it', () => {
+    open();
+    activity('3. Run it faster');
+    more();
+    expect([curve(), dots()]).toEqual(['', 0]);
+    expect(spoken()).not.toMatch(PEAK_AND_ZERO);
+    nothingGivenAway();
+    // one speed up (15 m/s): the two points tried, and still no curve
+    slide(2);
+    expect([curve(), dots()]).toEqual(['', 2]);
+    expect(spoken()).not.toMatch(PEAK_AND_ZERO);
+    nothingGivenAway();
+  });
+  it('draws the curve, its peak and its zero with the guess', () => {
+    open();
+    activity('3. Run it faster');
+    guess('It only rises');
+    expect(curve()).toMatch(/^M.+L/);
+    expect(dots()).toBe(2);
+    expect(text()).toContain('Peak 10.19 kW at 29.28 m/s; no power at 50.71 m/s.');
+  });
+  it('draws them without a guess once the power has been seen to fall', () => {
+    open();
+    activity('3. Run it faster');
+    more();
+    slide(7);
+    nothingGivenAway();
+    slide(8);
+    expect(curve()).toMatch(/^M.+L/);
+    expect(text()).toContain('Peak 10.19 kW at 29.28 m/s');
+    givenAway();
+  });
+});
 
 describe('following the tension', () => {
   it('shows no numbers until the marker moves', () => {
@@ -60,6 +141,7 @@ describe('following the tension', () => {
   });
   it('shows the short piece, the table and the V-belt under More', () => {
     open();
+    guess('Yes');
     more();
     expect(screen.getByTestId('f06-table').querySelectorAll('tbody tr')).toHaveLength(7);
     fireEvent.click(within(screen.getByRole('group', { name: 'The belt' })).getByRole('radio', { name: 'V-belt, 40° groove' }));
@@ -97,10 +179,19 @@ describe('running it faster', () => {
     expect(screen.getByTestId('f06-tiles').textContent).toContain('slower speed needed');
   });
   it('opens at the activity a worked example asks for, once', () => {
-    askFor('A003');
+    askFor({ activity: 'A003' });
     open();
     expect(screen.getByTestId('f06-experiment').getAttribute('data-activity')).toBe('A003');
     expect(askedFor()).toBeNull();
+  });
+  it('opens the load of the third worked example at 3 kW', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    fireEvent.click(within(screen.getByTestId('gear-F06-P005')).getByTestId('f06-lab-link'));
+    cleanup();
+    open();
+    expect(screen.getByTestId('f06-experiment').getAttribute('data-activity')).toBe('A002');
+    expect(screen.getByTestId('f06-value').textContent).toBe('3.00 kW');
+    expect(screen.getByTestId('f06-tiles').textContent).toContain('3.00 kW');
   });
 });
 

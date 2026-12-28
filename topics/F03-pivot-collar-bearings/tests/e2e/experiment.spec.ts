@@ -45,9 +45,10 @@ test('F03 activity 1: new faces, run-in faces, then the hole closed', async ({ p
   await expect(page.getByTestId('f03-metrics')).toContainText('28.00 N·m');
   await expect(page.getByTestId('f03-metrics')).not.toContainText('27.00');
   await expect(page.getByTestId('f03-strip')).toHaveAttribute('data-curves', 'uniformPressure');
-  await expect(page.getByTestId('f03-strip')).toHaveAttribute('data-faint', 'uniformWear');
-  await expect(page.getByTestId('f03-strip').locator('.plot-legend li:visible')).toHaveText(['Uniform pressure (new faces)', 'Uniform wear (run-in faces)']);
+  await expect(page.getByTestId('f03-strip')).not.toHaveAttribute('data-faint', /./);
+  await expect(page.getByTestId('f03-waiting')).toBeVisible();
   await assume(page, 'wear');
+  await expect(page.getByTestId('f03-strip').locator('.plot-legend li:visible')).toHaveText(['Uniform pressure (new faces)', 'Uniform wear (run-in faces)']);
   await expect(says(page)).toContainText('2.122 MPa against 1.061 MPa');
   await expect(page.getByTestId('f03-metrics')).toContainText('27.00 N·m');
   await more(page);
@@ -124,7 +125,7 @@ test('F03 at 320 and 390 px: no sideways scroll, labels inside their drawings an
     await activity(page, 2);
     for (const v of ['30', '60']) { await page.getByRole('slider', { name: 'Radius of the thin ring' }).fill(v); await assume(page, 'wear'); await check(`ring ${v} at ${width}`); }
     await activity(page, 3);
-    if (!await page.getByTestId('f03-sweep-table').isVisible()) await more(page);
+    if (!await page.locator('details.vel-more').evaluate((d) => (d as HTMLDetailsElement).open)) await more(page);
     for (const angle of [60, 30]) {
       await page.getByText(`Half-angle ${angle}°`).click();
       for (const v of ['0', '25', '55']) { await page.getByRole('slider', { name: 'Inner radius' }).fill(v); await check(`cone ${angle} hole ${v} at ${width}`); }

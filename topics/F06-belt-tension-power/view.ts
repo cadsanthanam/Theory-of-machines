@@ -162,7 +162,9 @@ export function metrics(p: F06Input = PRESET): readonly (readonly [string, strin
   const d = r.data;
   const rows: (readonly [string, string])[] = [['State', BADGES[d.slipState!]]];
   if (d.tightTensionN !== undefined) {
-    rows.push(['Tight side', `${force(d.tightTensionN)} N`], ['Slack side', `${force(d.slackTensionN!)} N`]);
+    // A belt that slips does not carry these tensions: they are what the load would need.
+    const needed = d.slipState === 'slipping' ? ' needed' : '';
+    rows.push([`Tight side${needed}`, `${force(d.tightTensionN)} N`], [`Slack side${needed}`, `${force(d.slackTensionN!)} N`]);
     rows.push([p.given === 'tension-limit' ? 'Power' : 'Load', power(d.powerW!)]);
   }
   return rows;
@@ -221,7 +223,7 @@ export const ACTIVITIES: Readonly<Record<ActivityId, Activity>> = {
     steps: [
       'Step the belt speed: 5, 9.42, 15, 20, 25, 29, 30, 35, 40, 45, 50, 55 m/s.',
       'Watch the point move on the graph. The hold mark keeps the greatest power found.',
-      'Go past the best speed, to 55 m/s.',
+      'Go on to the fastest speed, 55 m/s.',
     ],
   },
 };
@@ -244,6 +246,34 @@ export function explored(id: ActivityId, tried: readonly Tried[]): boolean {
   }
   const best = dataOf().bestSpeedMPerS!;
   return tried.some((t) => t.speedMPerS !== undefined && t.speedMPerS > best) && tried.some((t) => t.held === true);
+}
+
+/** The power at a speed step with the tight side at its limit; none where the belt's own mass is over the limit. */
+const powerAtSpeedW = (v: number): number => {
+  const r = solveBeltTension(limitInput({ beltSpeedMPerS: v }));
+  return r.status === 'valid' ? r.data.powerW! : 0;
+};
+/**
+ * Whether what answers the activity's guess may be shown: after a guess, or after the learner has done what the guess is about.
+ * For the first two activities that is completing them; for the third, having seen the power fall as the speed went up.
+ */
+export function revealed(id: ActivityId, guessed: boolean, tried: readonly Tried[]): boolean {
+  if (guessed) return true;
+  if (id !== 'A003') return explored(id, tried);
+  const speeds = [PRESET.beltSpeedMPerS, ...tried.flatMap((t) => (t.speedMPerS === undefined ? [] : [t.speedMPerS]))];
+  return speeds.some((slower) => speeds.some((faster) => faster > slower && powerAtSpeedW(faster) < powerAtSpeedW(slower)));
+}
+/** The state sentences as the lab prints them: the sentence about the best speed waits, as the peak of the graph does. */
+export function labSentences(id: ActivityId, p: F06Input, show: boolean): readonly string[] {
+  const all = stateSentences(p);
+  return id === 'A003' && !show ? all.slice(0, 1) : all;
+}
+/** The speeds tried, as points of the graph; a speed the belt cannot run at gives no point. */
+export function speedPoints(speeds: readonly number[]) {
+  return [...new Set(speeds)].sort((a, b) => a - b).flatMap((v) => {
+    const r = solveBeltTension(limitInput({ beltSpeedMPerS: v }));
+    return r.status === 'valid' ? [{ speedMPerS: v, powerKW: r.data.powerW! / 1000, label: `${power(r.data.powerW!)} at ${speedStep(v)} m/s` }] : [];
+  });
 }
 
 /** The "What you found" sentence of an activity. */
@@ -271,7 +301,7 @@ export function observeLines(id: ActivityId): readonly string[] {
   if (id === 'A001') {
     const d = dataOf();
     return [
-      `${force(d.slackTensionN!)} N at the slack end, ${force(sampleOf(PRESET, 90 * DEG).tensionN)} N at 90°, ${force(d.tightTensionN!)} N at the tight end.`,
+      `With the flat belt: ${force(d.slackTensionN!)} N at the slack end, ${force(sampleOf(PRESET, MARKER_STOP_DEG * DEG).tensionN)} N at ${MARKER_STOP_DEG}°, ${force(d.tightTensionN!)} N at the tight end.`,
       'The growth is faster near the tight end: each bit of wrap multiplies.',
     ];
   }
@@ -319,15 +349,18 @@ export function speedRows(): readonly (readonly string[])[] {
   });
 }
 
-/** The line or lines that open each activity. */
-export function startLines(id: ActivityId): readonly string[] {
+/** The angle of the first activity's extra stop, which the marker's equal steps do not reach, in degrees. */
+export const MARKER_STOP_DEG = 90;
+
+/** The line or lines that open each activity. What answers the third guess is left out until it may be shown. */
+export function startLines(id: ActivityId, show = true): readonly string[] {
   const d = dataOf();
   if (id === 'A001') {
     return [`The small pulley with the belt at its limit: μ = ${fig(PRESET.frictionCoefficient, 2)}, wrap ${degrees(d.governingWrapRad)}°, ${fig(PRESET.beltMassPerMetre, 2)} kg/m, limit ${LIMIT_N} N, belt at ${speed(PRESET.beltSpeedMPerS)} m/s. The marker is at the slack end.`];
   }
   if (id === 'A002') return [`The same drive with no load and an initial tension of ${force(presetInitialN())} N.`];
   const best = dataOf(limitInput({ beltSpeedMPerS: d.bestSpeedMPerS! }));
-  return [`The drive at ${speed(PRESET.beltSpeedMPerS)} m/s with its tight side at ${LIMIT_N} N. At every speed the initial tension is set again, so that the tight side is at ${LIMIT_N} N when the belt is about to slip: ${force(presetInitialN())} N at ${speed(PRESET.beltSpeedMPerS)} m/s, ${force(best.initialTensionN!)} N at the best speed.`];
+  return [`The drive at ${speed(PRESET.beltSpeedMPerS)} m/s with its tight side at ${LIMIT_N} N. At every speed the initial tension is set again, so that the tight side is at ${LIMIT_N} N when the belt is about to slip: ${force(presetInitialN())} N at ${speed(PRESET.beltSpeedMPerS)} m/s${show ? `, ${force(best.initialTensionN!)} N at the best speed` : ''}.`];
 }
 
 /** The load the second activity's More quotes, W. */
@@ -339,7 +372,7 @@ export function moreLines(id: ActivityId): readonly string[] {
     const vee = dataOf(limitInput(V_BELT));
     return [
       'The short piece and its three forces, as in Idea 1.',
-      `At the point of slipping: (T_1 − T_c)/(T_2 − T_c) = e^(μθ) and T = T_c + (T_2 − T_c) e^(μψ), with T_c = ${force(d.centrifugalTensionN)} N.`,
+      `At the point of slipping: (T₁ − T_c)/(T₂ − T_c) = e^(μθ) and T = T_c + (T₂ − T_c) e^(μψ), with T_c = ${force(d.centrifugalTensionN)} N.`,
       `Choose the V-belt with a ${GROOVE_DEG}° groove: the limiting ratio becomes ${ratio(vee.limitingRatio)}, the slack side ${force(vee.slackTensionN!)} N and the power ${power(vee.powerW!)}.`,
     ];
   }
@@ -353,9 +386,9 @@ export function moreLines(id: ActivityId): readonly string[] {
     ];
   }
   return [
-    `At the best speed T_c = T_max/3 = ${force(dataOf(limitInput({ beltSpeedMPerS: d.bestSpeedMPerS! })).centrifugalTensionN)} N.`,
-    `No power at ${speed(d.noPowerSpeedMPerS!)} m/s, where T_c = T_max.`,
-    `The best speed comes from the formula v = √(T_max/(3m)), ${speed(d.bestSpeedMPerS!)} m/s.`,
+    `At the best speed T_c = Tₘₐₓ/3 = ${force(dataOf(limitInput({ beltSpeedMPerS: d.bestSpeedMPerS! })).centrifugalTensionN)} N.`,
+    `No power at ${speed(d.noPowerSpeedMPerS!)} m/s, where T_c = Tₘₐₓ.`,
+    `The best speed comes from the formula v = √(Tₘₐₓ/(3m)), ${speed(d.bestSpeedMPerS!)} m/s.`,
     'The graph’s points are also listed in a table.',
   ];
 }
@@ -399,7 +432,7 @@ export function pulleyScene(p: F06Input = PRESET) {
     return {
       from, to: away(from, upward), label,
       thickness: tensionN === undefined ? null : thickness(tensionN),
-      text: tensionN === undefined ? label : `${label} ${force(tensionN)} N`,
+      text: tensionN === undefined ? label : `${label}${d.slipState === 'slipping' ? ' needs' : ''} ${force(tensionN)} N`,
     };
   };
   const needed = d.wrapNeededRad;
@@ -464,11 +497,14 @@ export function driveScene() {
 /** The two tensions as bars, each split into what carries the belt round the curve and what grips. */
 export function splitBars(p: F06Input = PRESET) {
   const d = dataOf(p), tc = d.centrifugalTensionN;
-  const bar = (name: string, total: number) => ({
-    label: `${name} ${force(total)} N`, totalN: total, centrifugalN: tc, grippingN: total - tc,
-    centrifugalLabel: `T_c = ${force(tc)} N`, grippingLabel: `gripping ${force(total - tc)} N`,
+  const bar = (name: string, total: number, grippingN: number) => ({
+    label: `${name} ${force(total)} N`, totalN: total, centrifugalN: tc, grippingN,
+    centrifugalLabel: `T_c = ${force(tc)} N`, grippingLabel: `gripping ${force(grippingN)} N`,
   });
-  return { bars: [bar('tight', d.tightTensionN!), bar('slack', d.slackTensionN!)] as const, caption: `gripping ratio ${ratio(d.grippingRatio!)}` };
+  return {
+    bars: [bar('tight', d.tightTensionN!, d.tightGrippingTensionN!), bar('slack', d.slackTensionN!, d.slackGrippingTensionN!)] as const,
+    caption: `gripping ratio ${ratio(d.grippingRatio!)}`,
+  };
 }
 
 /** Power against belt speed with the tight side kept at its limit: the model's curve in kW. */
@@ -585,8 +621,12 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
 }
 
 /** The worked problems that open the lab at a case. */
-export const LAB_LINKS: readonly { readonly problemId: string; readonly to: string; readonly label: string; readonly activity: ActivityId; readonly note: string }[] = [
+export const LAB_LINKS: readonly {
+  readonly problemId: string; readonly to: string; readonly label: string; readonly activity: ActivityId; readonly note: string;
+  /** The load step the second activity starts at. */
+  readonly loadW?: number;
+}[] = [
   { problemId: 'F06-P001', to: '/lab/F06/experiment', label: 'Open this case in the lab', activity: 'A001', note: '' },
   { problemId: 'F06-P002', to: '/lab/F06/experiment', label: 'Open this case in the lab', activity: 'A003', note: '' },
-  { problemId: 'F06-P005', to: '/lab/F06/experiment', label: 'Open this case in the lab', activity: 'A002', note: '' },
+  { problemId: 'F06-P005', to: '/lab/F06/experiment', label: 'Open this case in the lab', activity: 'A002', note: '', loadW: RANGE_LINE.loadW },
 ];
