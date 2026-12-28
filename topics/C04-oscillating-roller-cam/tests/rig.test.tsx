@@ -130,7 +130,51 @@ describe('the three activities', () => {
   });
 });
 
+// What answers the guess: absent on entry, shown after a guess, shown after the activity's action without one.
+describe('the guess about the direction', () => {
+  const activity3 = () => { open(); fireEvent.click(screen.getByRole('button', { name: /^3\./ })); more(); };
+  const absent = () => {
+    expect(screen.queryByTestId('c04-pressure')).toBeNull();
+    expect(screen.getByTestId('c04-held').textContent).toContain('after your guess');
+    expect(says()).toBe('');
+  };
+  const present = () => {
+    expect(screen.getByTestId('c04-pressure').querySelectorAll('[data-series]')).toHaveLength(2);
+    expect(screen.queryByTestId('c04-held')).toBeNull();
+  };
+  it('holds back the plot of the two directions on entry, also while the cam is turned', () => {
+    activity3();
+    absent();
+    fireEvent.change(slider(), { target: { value: '300' } });
+    absent();
+  });
+  it('shows it after a guess', () => {
+    activity3();
+    fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: 'Clockwise' }));
+    present();
+  });
+  it('shows it once the cam is reversed, without a guess', () => {
+    activity3();
+    fireEvent.click(screen.getByTestId('c04-reverse'));
+    present();
+  });
+});
+
 describe('placing your own points', () => {
+  it('starts again when the law of the rise changes, so no point keeps a verdict from another cam', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c04-next'));
+    more();
+    const target = stationTarget(START, 60);
+    fireEvent.change(screen.getByTestId('c04-mark-station'), { target: { value: '60' } });
+    fireEvent.change(screen.getByTestId('c04-mark-distance'), { target: { value: String(target.distanceMm) } });
+    fireEvent.change(screen.getByTestId('c04-mark-direction'), { target: { value: String(target.directionDeg) } });
+    fireEvent.click(screen.getByTestId('c04-mark'));
+    expect(screen.getByTestId('c04-mark-says').textContent).toBe('Station 60°: That is the point.');
+    fireEvent.change(screen.getByTestId('c04-riseLaw'), { target: { value: 'cycloidal' } });
+    expect(screen.getByTestId('c04-mark-says').textContent).toBe('');
+  });
+
   it('says what is wrong with a point and draws your curve from six points', () => {
     open();
     fireEvent.click(screen.getByTestId('c04-next'));
