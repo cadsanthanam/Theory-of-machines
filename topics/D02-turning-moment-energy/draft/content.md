@@ -19,26 +19,17 @@ In the last topic you found the torque that an engine puts on its crankshaft. Th
 
 The engine's turning moment (its torque) rises and falls within each turn. The machine asks for a steady torque. Sometimes the engine gives more than the machine takes, and sometimes less.
 
-The spare energy goes into the moving parts, and they speed up a little. When the engine falls short, the parts give it back, and they slow down a little. An engineer who wants to choose a flywheel first needs to know how much energy goes in and out in each turn.
+The difference does not disappear. It goes into the moving parts or comes out of them, so their speed changes a little within each turn. An engineer who wants to choose a flywheel first needs to know how much energy goes in and out in each turn.
 
 To study this, we use a simple torque curve written as a formula. The engine rig appears later, as one of the curves you can try.
 
-Here is the one idea of this topic. The area under the torque curve is work. Where the torque is above the load the shaft takes in energy, and where it is below, the shaft gives it back. The fluctuation of energy is the gap between the most and the least energy the shaft holds in one cycle.
-
-Time: about 45 minutes.
-
-By the end you can:
-- find the work done in one cycle and the mean torque;
-- find where the torque curve crosses the load line, and say if the stored energy is at a high or a low there;
-- find the fluctuation of energy, by integration or from a table of areas;
-- say when there is no steady fluctuation, and why.
+Here is the one idea to start from: the area under the torque curve is work.
 
 **Your guess.** Picture a torque that rises and falls twice in each turn. Where in the turn does the shaft hold the most energy: (a) where the torque is greatest, (b) where the torque has fallen back to the load, or (c) where the torque is smallest? — **Note.** Write your guess down. The first experiment lets you test it.
 
-**Figure 1: Torque above, stored energy below.** Draw: two plots, one above the other, sharing the same crank-angle axis from 0° to 360°. Upper: the torque curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m and a level load line at 1000 N·m, labelled "load". Areas above the load line are shaded one way and areas below it another way, with a hatch. Lower: the stored energy, with a marker at each crossing labelled "high" or "low" and a bracket from the lowest to the highest value. Before the first guess, the lower plot is hidden. **Text alternative:** The upper curve runs between about 717 and 1550 N·m and crosses the level load line at 1000 N·m four times in a turn, at 8.9°, 81.1°, 188.9° and 261.1°. The lower plot of the stored energy is hidden until you have made your guess.
+**Figure 1: Torque above, stored energy below.** Draw: two plots, one above the other, sharing the same crank-angle axis from 0° to 360°. Upper: the torque curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m and a level load line at 1000 N·m, labelled "load". Areas above the load line are shaded one way and areas below it another way, with a hatch, and named only "above the load" and "below the load". Lower: the stored energy, with a marker at each crossing labelled "high" or "low" and a bracket from the lowest to the highest value. The Overview draws the upper plot only and says that the lower one is hidden until the guess in the Experiment. **Text alternative:** The upper curve runs between about 717 and 1550 N·m and crosses the level load line at 1000 N·m four times in a turn, at 8.9°, 81.1°, 188.9° and 261.1°. The lower plot of the stored energy is hidden until your guess in the Experiment.
 
-**Before you start.**
-- Slider-crank forces and torque: what a crank torque is, and that a positive torque drives the shaft while a negative torque holds it back.
+**Two facts to have ready.** (The page itself prints the estimated time, the objectives of the topic and, under "Before you start", the earlier topic: Slider-crank forces and torque, what a crank torque is, and that a positive torque drives the shaft while a negative torque holds it back.)
 - Work of a torque: torque × angle turned, with the angle in radians. One turn, 360°, is 6.283 rad, and 1° is 0.01745 rad.
 - The area under a graph: a triangle is half of base × height, and a trapezium is the average of its two sides × width.
 - Integrals of waves. The sign ∫ from 0 to θ means: add up the small pieces from 0 to θ. For a whole number k, ∫ sin kθ dθ = (1 − cos kθ) / k and ∫ cos kθ dθ = (sin kθ) / k, both from 0 to θ. Over a whole number of waves both are zero.
@@ -64,7 +55,7 @@ Meta: SSOT 2.1 Quantities, 2.4.11 and 2.5
 | T | Engine torque on the crankshaft, positive when it drives the shaft | N·m |
 | T_L | Load torque of the driven machine, positive when it opposes the turning | N·m |
 | W | Work done by the engine torque in one cycle | J |
-| T_m | Mean torque, W / Θ | N·m |
+| Tₘ | Mean torque, W / Θ | N·m |
 | E | Stored energy: the energy taken in by the turning parts since θ = 0 | J |
 | ΔE | Fluctuation of energy: the highest E less the lowest E | J |
 | C_E | Coefficient of fluctuation of energy, ΔE / W | none |
@@ -107,10 +98,10 @@ Watch the cycle angle. It is 6.283 rad for one turn, and 12.57 rad for a cycle o
 Over a whole turn a sine or cosine term of a torque formula does no work, because it gives as much as it takes. So only the constant part of the formula does work.
 
 **Equations.**
-- T_m = W / Θ
+- Tₘ = W / Θ
 - Θ = 2π for one turn, 4π for two turns
 
-**Example.** The curve T = 1000 + 400 sin 2θ − 150 cos 4θ does 1000 × 6.283 = 6283 J in a turn, so T_m = 6283 / 6.283 = 1000 N·m. A second curve does 2513 J in a cycle of two turns, so its mean is 2513 / 12.566 = 200.0 N·m. Dividing by one turn would give 400.0.
+**Example.** The curve T = 1000 + 400 sin 2θ − 150 cos 4θ does 1000 × 6.283 = 6283 J in a turn, so Tₘ = 6283 / 6.283 = 1000 N·m. A second curve does 2513 J in a cycle of two turns, so its mean is 2513 / 12.566 = 200.0 N·m. Dividing by one turn would give 400.0.
 
 **Quick check.** An engine does 2011 J in a cycle of two turns. What is its mean torque? Options: (a) 320 N·m. (b) 160 N·m. (c) 80 N·m. Answer: (b). Replies: (a) Not quite. That divides by one turn, but the cycle has two. (b) Right. 2011 / 12.566 = 160.0 N·m. (c) Not quite. Two turns are 4π radians, not 8π.
 <!-- /block -->
@@ -180,7 +171,7 @@ Find E at every crossing, and at the start. Take the largest and the smallest. T
 The coefficient C_E = ΔE / W says what share of the work of a cycle swings back and forth. It has a value only when the work per cycle is positive.
 
 **Equations.**
-- ΔE = E_max − E_min
+- ΔE = Eₘₐₓ − Eₘᵢₙ
 - C_E = ΔE / W
 
 **Example.** For T = 1000 + 400 sin 2θ − 150 cos 4θ: ΔE = 412.26 + 12.26 = 424.5 J and C_E = 424.5 / 6283 = 0.06756.
@@ -239,7 +230,7 @@ The coefficient also needs work to compare with. If the work per cycle is zero, 
 
 <!-- block: D02-A001 kind: activity -->
 ### Activity 1. Where the energy peaks
-Meta: mode Guided; preset: T_m 1000 N·m, sin 2θ term 400 N·m, cos 4θ term −150 N·m, load at the mean, cursor 0°, energy curve hidden until the prediction; handle: the cursor; SSOT 3.3
+Meta: mode Guided; preset: Tₘ 1000 N·m, sin 2θ term 400 N·m, cos 4θ term −150 N·m, load at the mean, cursor 0°, energy curve hidden until the prediction or until the cursor has reached 90°; handle: the cursor; SSOT 3.3
 
 **Start.** The torque curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m with a steady load equal to its mean, 1000 N·m. The cursor is at 0°, where the torque is 850 N·m and the stored energy is 0.
 
@@ -371,40 +362,6 @@ Meta: objectives O1, O2; fixture D02-F11; SSOT 3.4
 **After a right answer.** The curve dips below zero, so on balance the engine drives, but for part of each turn it holds the shaft back.
 <!-- /block -->
 
-<!-- block: D02-P011 kind: practice -->
-### Practice 2. Work and mean over two turns
-Meta: objective O1; fixture D02-F28; SSOT 3.4
-
-**Problem.** A torque diagram over a cycle of two turns is made of straight lines through (0°, 100), (180°, 1300), (360°, 100), (540°, −500) and (720°, 100 N·m). Find the work per cycle and the mean torque.
-
-**Given.**
-- Corners: (0°, 100), (180°, 1300), (360°, 100), (540°, −500), (720°, 100 N·m)
-- One cycle is two turns, 720° = 12.566 rad
-
-**Find.**
-- Work per cycle — **answer 3142 J** · tolerance within 0.5 J + 0.5 % <!-- field: work; digits: 4; source: d02:L975 -->
-- Mean torque — **answer 250.0 N·m** · tolerance within 0.05 N·m + 0.5 % <!-- field: mean; digits: 4; source: d02:L976 -->
-
-**Hints.** 1. Each half of a turn is 3.1416 rad. 2. Each piece is a trapezium. 3. Divide the work by the angle of the whole cycle.
-
-**Feedback.**
-- Work per cycle, otherwise: "Add the four trapeziums with their signs, with widths in radians." <!-- field: work -->
-- Mean torque, otherwise: "Divide the work of the cycle by 12.566 rad." <!-- field: mean -->
-- slip 500.0 N·m (mean torque): "This cycle is two turns. Divide the work by 4π, not 2π." <!-- field: mean -->
-- slip 220.0 N·m (mean torque): "That is the average of the five listed torques. The mean is the work divided by the angle." <!-- field: mean -->
-
-**Full solution.**
-1. Each width is 180°, or 3.1416 rad.
-2. From 0° to 180°: ½ × (100 + 1300) × 3.1416 = 2199.1 J.
-3. From 180° to 360°: the same size, 2199.1 J.
-4. From 360° to 540°: ½ × (100 − 500) × 3.1416 = −628.3 J.
-5. From 540° to 720°: the same again, −628.3 J.
-6. The work per cycle is 2199.1 + 2199.1 − 628.3 − 628.3 = 3141.6 J, that is 3142 J.
-7. The mean torque is 3141.6 / 12.566 = 250.0 N·m.
-
-**After a right answer.** The angle to divide by is always the angle of one whole cycle.
-<!-- /block -->
-
 <!-- block: D02-P003 kind: worked figure: D02-FIG7 -->
 ### Worked example 2. Engine and load both change
 Meta: objective O2; fixture D02-F2; SSOT 3.4
@@ -443,7 +400,7 @@ Meta: objective O2; fixture D02-F2; SSOT 3.4
 <!-- /block -->
 
 <!-- block: D02-P004 kind: practice -->
-### Practice 3. Highs and lows with a steady load
+### Practice 2. Highs and lows with a steady load
 Meta: objective O2; fixture D02-F12; SSOT 3.4
 
 **Problem.** An engine torque is T = 800 + 300 sin 2θ + 200 cos θ N·m. The load is steady and equal to the mean torque. Find where the curve crosses the load line, and say at each crossing whether the stored energy is at a high or a low.
@@ -519,7 +476,7 @@ This is the curve of Figure 1: torque above, stored energy below.
 <!-- /block -->
 
 <!-- block: D02-P006 kind: practice -->
-### Practice 4. Fluctuation by integration, a new curve
+### Practice 3. Fluctuation by integration, a new curve
 Meta: objective O3; fixture D02-F13; SSOT 3.4
 
 **Problem.** An engine gives T = 600 + 250 sin θ − 100 cos 2θ N·m. The load is steady and equal to the mean torque. Find the fluctuation of energy and its coefficient, the coefficient to at least three significant figures.
@@ -583,7 +540,7 @@ Figure 3 shows these six areas as bars, with the running total.
 <!-- /block -->
 
 <!-- block: D02-P008 kind: practice -->
-### Practice 5. A table of areas with new scales
+### Practice 4. A table of areas with new scales
 Meta: objective O3; fixture D02-F14; SSOT 3.4
 
 **Problem.** A printed torque diagram has 1 mm = 250 N·m and 1 mm = 4°. The areas between the torque curve and the mean torque line, + above and − below, are in turn +180, −260, +410, −150, +90 and −270 mm². Find the fluctuation of energy.
@@ -642,7 +599,7 @@ Figure 4 shows this curve and load.
 <!-- /block -->
 
 <!-- block: D02-P010 kind: practice -->
-### Practice 6. Engine and steady load: is the swing steady?
+### Practice 5. Engine and steady load: is the swing steady?
 Meta: objective O4; fixture D02-F15; SSOT 3.4
 
 **Problem.** An engine gives T = 1200 + 500 sin 2θ N·m to a machine that needs a steady 1300 N·m. Is there a steady fluctuation of energy?
@@ -671,6 +628,40 @@ Meta: objective O4; fixture D02-F15; SSOT 3.4
 4. The shaft slows down every turn, so no steady fluctuation exists.
 
 **After a right answer.** Crossings show where the energy turns; only a balanced cycle makes it repeat.
+<!-- /block -->
+
+<!-- block: D02-P011 kind: practice -->
+### Practice 6. Work and mean over two turns
+Meta: objective O1; fixture D02-F28; SSOT 3.4
+
+**Problem.** A torque diagram over a cycle of two turns is made of straight lines through (0°, 100), (180°, 1300), (360°, 100), (540°, −500) and (720°, 100 N·m). Find the work per cycle and the mean torque.
+
+**Given.**
+- Corners: (0°, 100), (180°, 1300), (360°, 100), (540°, −500), (720°, 100 N·m)
+- One cycle is two turns, 720° = 12.566 rad
+
+**Find.**
+- Work per cycle — **answer 3142 J** · tolerance within 0.5 J + 0.5 % <!-- field: work; digits: 4; source: d02:L975 -->
+- Mean torque — **answer 250.0 N·m** · tolerance within 0.05 N·m + 0.5 % <!-- field: mean; digits: 4; source: d02:L976 -->
+
+**Hints.** 1. Each half of a turn is 3.1416 rad. 2. Each piece is a trapezium. 3. Divide the work by the angle of the whole cycle.
+
+**Feedback.**
+- Work per cycle, otherwise: "Add the four trapeziums with their signs, with widths in radians." <!-- field: work -->
+- Mean torque, otherwise: "Divide the work of the cycle by 12.566 rad." <!-- field: mean -->
+- slip 500.0 N·m (mean torque): "This cycle is two turns. Divide the work by 4π, not 2π." <!-- field: mean -->
+- slip 220.0 N·m (mean torque): "That is the average of the five listed torques. The mean is the work divided by the angle." <!-- field: mean -->
+
+**Full solution.**
+1. Each width is 180°, or 3.1416 rad.
+2. From 0° to 180°: ½ × (100 + 1300) × 3.1416 = 2199.1 J.
+3. From 180° to 360°: the same size, 2199.1 J.
+4. From 360° to 540°: ½ × (100 − 500) × 3.1416 = −628.3 J.
+5. From 540° to 720°: the same again, −628.3 J.
+6. The work per cycle is 2199.1 + 2199.1 − 628.3 − 628.3 = 3141.6 J, that is 3142 J.
+7. The mean torque is 3141.6 / 12.566 = 250.0 N·m.
+
+**After a right answer.** The angle to divide by is always the angle of one whole cycle.
 <!-- /block -->
 
 <!-- block: D02-P101 kind: item lo: O1 -->
@@ -957,11 +948,11 @@ Meta: SSOT 3.7; [Memory] statements: the take-away and the common mistakes
 | Quantity | Formula | Condition |
 |---|---|---|
 | Work per cycle | W = ∫₀^Θ T dθ | θ in radians |
-| Mean torque | T_m = W / Θ | Θ = 2π for one turn, 4π for two |
+| Mean torque | Tₘ = W / Θ | Θ = 2π for one turn, 4π for two |
 | Stored energy | E(θ) = ∫₀^θ (T − T_L) dθ | E = 0 at θ = 0 |
 | High or low | T = T_L | High: curve goes down through the line. Low: it goes up |
 | Crossing on a straight piece | start angle + width × g₁ / (g₁ + g₂) | gaps g₁, g₂ to the load line, on opposite sides |
-| Fluctuation of energy | ΔE = E_max − E_min | The cycle balances |
+| Fluctuation of energy | ΔE = Eₘₐₓ − Eₘᵢₙ | The cycle balances |
 | Coefficient of fluctuation of energy | C_E = ΔE / W | The work per cycle is positive |
 | Area on a printed diagram | 1 mm² = k_T × k_θ | k_θ in radians per mm |
 

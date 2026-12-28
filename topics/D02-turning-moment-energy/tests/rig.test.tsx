@@ -13,11 +13,12 @@ import { AlignedPlots } from '../Plots';
 import { EngineDrawing } from '../Rig';
 import { TryEnergy } from '../TryEnergy';
 import { ACTIVITIES } from '../lesson';
-import { observation, sig } from '../view';
+import { observation, sig, signed } from '../view';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
 type Fixture = { id: string; expected: Record<string, { value: unknown }> };
-const value = <T = number,>(id: string, key: string) => (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D02-' + id)!.expected[key]!.value as T;
+const expected = (id: string) => (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D02-' + id)!.expected;
+const value = <T = number,>(id: string, key: string) => expected(id)[key]!.value as T;
 const swing = (id: string) => sig(value(id, 'fluctuationOfEnergyJ'));
 
 describe('labels of the engine drawing', () => {
@@ -66,7 +67,7 @@ describe('the activities', () => {
     expect(screen.queryByTestId('d02-energy')).toBeNull();
     expect(screen.getByTestId('d02-hidden')).toBeTruthy();
     type('d02-thetaDeg', '45');
-    expect(says()).toContain('Make your guess');
+    expect(says()).toContain('Guess, or move the cursor to 90° or beyond');
     fireEvent.click(screen.getByRole('radio', { name: 'At 90°' }));
     expect(document.body.textContent).not.toMatch(/Right\.|Not quite|correct answer/);
     expect(says()).toBe(observation(1));
@@ -79,6 +80,83 @@ describe('the activities', () => {
     fireEvent.click(screen.getByTestId('d02-reset'));
     expect(screen.queryByTestId('d02-energy')).toBeNull();
     expect(says()).toBe('');
+  });
+  // What answers a guess: absent on entry, there after a guess, and there after the action alone.
+  const answers = () => ({ said: says(), why: screen.queryByText('Why?'), crossings: screen.queryByTestId('d02-crossings') });
+  it('holds what answers the first guess until the learner has guessed or has taken the cursor past the asked angles', () => {
+    open();
+    more();
+    expect(answers()).toEqual({ said: '', why: null, crossings: null });
+    expect(screen.queryByTestId('d02-energy')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/still rising|passed its peak|Highs:|energy taken in|energy given back/);
+    fireEvent.click(screen.getByRole('radio', { name: 'At 45°' }));
+    expect(screen.getByTestId('d02-energy')).toBeTruthy();
+    expect(document.body.textContent).toContain('energy taken in');
+    expect(answers().why).not.toBeNull();
+    expect(document.body.textContent).toContain('Highs:');
+    fireEvent.click(screen.getByTestId('d02-reset'));
+    expect(screen.queryByTestId('d02-energy')).toBeNull();
+    type('d02-thetaDeg', '89');
+    expect(screen.queryByTestId('d02-energy')).toBeNull();
+    type('d02-thetaDeg', '90');
+    expect(screen.getByTestId('d02-energy')).toBeTruthy();
+    expect(says()).toBe(observation(1));
+    expect(answers().why).not.toBeNull();
+    // Going back does not hide what has been seen.
+    type('d02-thetaDeg', '10');
+    expect(says()).toBe(observation(1));
+    expect(screen.getByRole('radio', { name: 'At 45°' })).toHaveProperty('checked', false);
+  });
+  it('holds what answers the second guess until a guess or a changed term', () => {
+    open();
+    toActivity(2);
+    more();
+    expect(answers().why).toBeNull();
+    expect(document.body.textContent).not.toMatch(/gives as much as it takes|high point also moves|swing grows/);
+    // A guess alone brings the reasons, and the sentence about what is seen waits for the first action.
+    fireEvent.click(screen.getByRole('radio', { name: 'Both change' }));
+    expect(answers().why).not.toBeNull();
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByTestId('d02-reset'));
+    expect(answers().why).toBeNull();
+    // An entry the model refuses changes no term.
+    type('d02-sin2Nm', '700');
+    expect(says()).toBe('');
+    expect(answers().why).toBeNull();
+    type('d02-sin2Nm', '600');
+    expect(says()).toBe(observation(2));
+    expect(answers().why).not.toBeNull();
+  });
+  it('holds the reasons of the third activity until a guess or the last area', () => {
+    open();
+    toActivity(3);
+    more();
+    expect(answers().why).toBeNull();
+    for (let i = 0; i < 6; i++) fireEvent.click(screen.getByTestId('d02-add'));
+    expect(answers().why).not.toBeNull();
+    // The engine rig is named once under More.
+    expect(document.querySelector('.d02-more')!.textContent!.match(/swings by/g)).toHaveLength(1);
+  });
+  it('takes the guess and the instruction of the last step into Explore, by either button', () => {
+    for (const button of ['d02-to-explore', 'd02-next']) {
+      open();
+      toActivity(3);
+      for (let i = 0; i < 6; i++) fireEvent.click(screen.getByTestId('d02-add'));
+      fireEvent.click(screen.getByRole('radio', { name: 'No, it cannot' }));
+      fireEvent.click(screen.getByTestId(button));
+      expect(screen.getByTestId('d02-instruction').textContent).toBe(ACTIVITIES[3].then!.act);
+      expect(screen.getByRole('radio', { name: 'No, it cannot' })).toHaveProperty('checked', true);
+      // Reset this starts the step again: the instruction stays and the guess is cleared.
+      type('d02-loadNm', '1600');
+      fireEvent.click(screen.getByTestId('d02-reset'));
+      expect(screen.getByTestId('d02-instruction').textContent).toBe(ACTIVITIES[3].then!.act);
+      expect(screen.getByRole('radio', { name: 'No, it cannot' })).toHaveProperty('checked', false);
+      cleanup();
+    }
+    open();
+    nav('Explore');
+    expect(screen.queryByRole('radio', { name: 'No, it cannot' })).toBeNull();
+    expect(screen.getByTestId('d02-instruction').textContent).toContain('Choose a curve');
   });
   it('makes the swing bigger one term at a time and keeps a run to compare', () => {
     open();
@@ -163,6 +241,13 @@ describe('the hints and the marker of the questions', () => {
     for (let i = 0; i < 3; i++) fireEvent.click(within(card).getByTestId('d02-hint'));
     expect(within(card).getByTestId('d02-full-solution')).toBeTruthy();
   });
+  it('shows every worked example and every practice problem, each practice beside the worked example of its method', () => {
+    lab('solve');
+    const cards = [...document.querySelectorAll('[data-testid^=gear-D02-]')].map((c) => `${c.getAttribute('data-testid')!.slice(9)} ${c.querySelector('h3')!.textContent}`);
+    expect(cards).toEqual(['P001 Worked example 1', 'P002 Practice 1', 'P003 Worked example 2', 'P004 Practice 2', 'P005 Worked example 3', 'P006 Practice 3',
+      'P007 Worked example 4', 'P008 Practice 4', 'P009 Worked example 5', 'P010 Practice 5', 'P011 Practice 6']);
+    expect(screen.getByTestId('d02-extra').textContent).toContain('Practice 6 has no worked example of its own.');
+  });
   it('offers hints straight away on a practice problem, without the shared hint button', () => {
     lab('solve');
     const card = screen.getByTestId('gear-D02-P002');
@@ -179,6 +264,23 @@ describe('the hints and the marker of the questions', () => {
     expect((card.querySelector('#D02-P104-angle') as HTMLInputElement).value).toBe('169');
     fireEvent.click(within(card).getByTestId('gear-check'));
     expect(within(card).getByTestId('gear-result').textContent).toContain('Right.');
+  });
+});
+
+describe('the written pages', () => {
+  it('draws the Overview figure with no word about where the energy goes, and says where the guess is made', () => {
+    lab('intro');
+    const figure = document.querySelector('[data-figure=energy-pair]')!;
+    expect(figure.textContent).toContain('+ above the load');
+    expect(document.body.textContent).not.toMatch(/energy taken in|energy given back|until you have made your guess/);
+    expect(figure.textContent).toContain('hidden until your guess in the Experiment');
+  });
+  it('gives the values at the crossings under the plots of stored energy', () => {
+    lab('concepts');
+    for (const key of ['pair-crossings', 'pair-bracket']) {
+      const rows = [...document.querySelector(`[data-figure=${key}] .plot-values`)!.querySelectorAll('tbody tr')];
+      expect(rows.map((r) => r.lastElementChild!.textContent), key).toEqual((expected('F1').energyAtCrossingsJ as unknown as { value: number }[]).map((v) => signed(v.value)));
+    }
   });
 });
 
