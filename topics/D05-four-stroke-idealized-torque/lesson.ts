@@ -99,3 +99,43 @@ export const lesson: LessonData = {
     ],
   },
 };
+
+// ---- The figures of the written pages: a title, an optional note, and the words that replace the drawing for a reader who cannot see it.
+const c = (w: number) => fig4(w);
+export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; readonly note?: string }>> = {
+  strokes: { title: 'Four strokes over two turns of the crank', note: '720° = one cycle, two turns.', text: 'Four strokes of 180° each along 720°. In suction and expansion the piston moves toward the shaft; in compression and exhaust it moves away. Only in expansion does the gas push in the direction the piston moves, so only expansion drives the crank.' },
+  shape: { title: 'The same stroke works as triangles and through a real crank', note: `Triangle peaks ${preset.strokePeakTorquesNm.map(c).join(', ')} N·m.`, text: `A curve with three small dips and one tall pulse, for the triangles and for a crank of 40 mm with a rod of 140 mm. The triangle peaks are ${preset.strokePeakTorquesNm.map(c).join(', ')} N·m. The real-crank curve peaks lower, at ${c(crank.strokePeakTorquesNm[2]!)} N·m, earlier in the expansion stroke.` },
+  bars: { title: 'The four stroke works, the net work and the mean torque', note: '1500 turns a minute = 750 cycles a minute.', text: `One tall positive bar and three short negative bars add up to ${whole(preset.netWorkPerCycleJ)} J. The mean torque line, ${mean} N·m, lies close to zero compared with the peak. Every two turns make one cycle.` },
+  energy: { title: 'The stored energy over one cycle', text: `The stored energy falls during suction, compression and the first few degrees of expansion, rises steeply through most of expansion, then falls again. The gap between its lowest and highest values is ${c(swing.swingJ)} J.` },
+  motored: { title: 'A cycle that does not pay', note: `Net work ${whole(motored.netWorkPerCycleJ)} J per cycle.`, text: `The working triangle is small, the mean line is below zero, and a motor must supply ${whole(-motored.powerW)} W to keep the engine turning.` },
+  motor: { title: 'The motor that drives the engine', text: `An electric motor turns the engine’s shaft and puts ${whole(-motored.powerW)} W into it.` },
+};
+
+// ---- The words of the three activities. What the learner sees is worded from the model in view.ts.
+export type Activity = 1 | 2 | 3;
+export interface ActivityText {
+  readonly title: string; readonly start: string; readonly act: string; readonly predict: string;
+  /** The answers offered for the guess; none is marked. */
+  readonly options: readonly string[];
+  readonly lookFor: string;
+}
+export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
+  1: { title: 'Four strokes, one that pays',
+    start: 'You see the torque over 720° with the four stroke names under it. The cursor is at 0°, the start of suction.',
+    act: 'Move the cursor through the two turns and watch which strokes push the crank and which hold it back.',
+    predict: 'Where will the mean line lie: near the top of the working stroke, about halfway up, or close to zero?',
+    options: ['Near the top', 'About halfway up', 'Close to zero'],
+    lookFor: 'which side of zero each stroke lies on, and the height of the mean line.' },
+  2: { title: 'From work to power',
+    start: `The engine runs at 1500 rev/min and gives ${whole(preset.netWorkPerCycleJ)} J of net work in each cycle.`,
+    act: 'Find the power. Then change the speed with the slider.',
+    predict: `What is the power: ${at(750, 1500)} W or ${whole(750 * 25)} W? Or type your own value.`,
+    options: [`${at(750, 1500)} W`, `${whole(750 * 25)} W`],
+    lookFor: 'how the number of cycles per second compares with the number of turns per second.' },
+  3: { title: 'What the flywheel must carry',
+    start: 'The engine runs at 1500 rev/min. The stored-energy curve is hidden.',
+    act: 'Show the stored-energy curve. Then change one stroke at a time.',
+    predict: 'If the compression stroke takes more work, will the swing of energy get bigger or smaller?',
+    options: ['Bigger', 'Smaller'],
+    lookFor: 'where the energy is lowest and highest, and how the swing changes.' },
+};
