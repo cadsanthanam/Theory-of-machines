@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import { CASES, paramsOf } from '../content';
 import {
-  ARROW_SCALE_TEXT, EXPERIMENT, FORCE_SCALE_TEXT, STATE_SENTENCES, arrowHint, balanceMassKg, constructionOf, directionOf, discAt, discDrawing, drawingSummary,
-  fig, forceText, gapOf, lengthOf, markDrawing, markReading, massTable, momentSentences, nudged, phasorDrawing, playAngleRad, radians, releaseSentence,
+  ARROW_SCALE_TEXT, EXPERIMENT, FORCE_SCALE_TEXT, STATE_SENTENCES, arrowHint, balanceMassKg, constructionOf, discAt, discDrawing, drawingSummary,
+  fig, forceText, gapOf, markDrawing, readingOf, massTable, momentSentences, nudged, phasorDrawing, playAngleRad, radians, releaseSentence,
   residualSentence, secondSpeedSentence, segmentAt, sig, slowedBadge, solved, speedSentence, stateSentences, textAlternative, withBalanceAt, withExactBalance,
 } from '../view';
 import type { Construction, Point, Segment } from '../view';
@@ -112,11 +112,10 @@ describe('the learner-built polygon', () => {
     const arrows = c.targets.map((t) => { const s = segmentAt(head, t.lengthU, t.angleDeg); head = s.to; return s; });
     return { arrows, end: head };
   };
-  it.each(cases)('%s: the targets, the exact value and the bound are those of the reference', (_, fixture, data) => {
+  it.each(cases)('%s: the targets and the exact value are those of the reference', (_, fixture, data) => {
     const c = constructionOf(paramsOf(data.masses), data.unitKgmm);
     expect(c.exactKgmm).toBeCloseTo(1000 * value(fixture, 'unbalance'), 9);
     expect(radians(c.exactDeg)).toBeCloseTo(value(fixture, 'unbalanceAngle'), 12);
-    expect(c.boundKgmm).toBeCloseTo(1000 * value(fixture, 'graphicalTolerance'), 9);
     expect(c.scaleText).toBe(`10 units = ${10 * data.unitKgmm} kg·mm`);
   });
   const c = constructionOf(paramsOf(CASES.P102.masses), CASES.P102.unitKgmm), good = exact(c), origin: Point = [0, 0];
@@ -140,29 +139,50 @@ describe('the learner-built polygon', () => {
     expect(markDrawing(c, good.arrows, null, 'unbalance')!.message).toBe('Draw the closing side from the start to the last head.');
     expect(markDrawing(c, good.arrows, closeU, 'balance')!.message).toBe('Draw the closing side from the last head back to the start.');
   });
-  it('takes a reading of the learner’s own side, and names it when the reading does not match', () => {
-    const size = lengthOf(closeU) * c.unitKgmm, angle = directionOf(closeU);
-    expect(markReading(c, closeU, size, angle, 'unbalance')).toBeNull();
-    expect(markReading(c, closeBalance, size, directionOf(closeBalance), 'balance')).toBeNull();
-    expect(markReading(c, closeU, size * 1.02, angle, 'unbalance')).toBe('Your closing side measures 78.8 units at 122.5°; your reading gives 80.3 units at 122.5°.');
-    expect(markReading(c, closeU, size, angle + 1.5, 'unbalance')).not.toBeNull();
-    // a side that is not of this polygon, read correctly, still fails the outer bound
-    const other: Segment = segmentAt(origin, 100, 90);
-    expect(markReading(c, other, 100 * c.unitKgmm, 90, 'unbalance')).toContain('not close enough');
+  it('takes a reading of the learner’s own side, with the room of SSOT 3.7', () => {
+    const read = readingOf(c, good.arrows, closeU);
+    if ('fault' in read) throw new Error(read.fault.message);
+    expect(read.sizeKgmm).toBeCloseTo(1000 * value('F33', 'unbalance'), 9);
+    expect(radians(read.angleDeg)).toBeCloseTo(value('F33', 'unbalanceAngle'), 12);
+    // 1 % of 78.8 units is more than 0.5 units, and one unit is 1 kg·mm in this case; the angle may be 1° off.
+    expect(read.sizeRoomKgmm).toBeCloseTo(10 * value('F33', 'unbalance'), 9);
+    expect(read.angleRoomDeg).toBe(1);
+    expect(read.balance).toBeUndefined();
+    expect(readingOf(c, [], null)).toEqual({ fault: { arrow: 1, message: 'Draw the polygon in the drawing kit first.' } });
+    expect(readingOf(c, good.arrows, null)).toEqual({ fault: { arrow: 0, message: 'Draw the closing side from the start to the last head.' } });
+    expect('fault' in readingOf(c, good.arrows.slice(0, 2), closeU)).toBe(true);
     expect(drawingSummary(c, closeU)).toBe('Your polygon gives 78.8 kg·mm at 122.5°. The exact unbalance is 78.8 kg·mm at 122.5°.');
   });
-  // With every arrow and the reading at a corner of what is allowed, the reading still lies inside the bound (SSOT 3.7).
-  it.each(cases)('%s: a drawing that passes the geometry and the reading rule is inside the bound', (_, __, data) => {
-    const k = constructionOf(paramsOf(data.masses), data.unitKgmm);
+  it('gives the balance mass and angle of a reading at the radius of practice problem 2', () => {
+    const k = constructionOf(paramsOf(CASES.P006.masses), CASES.P006.unitKgmm), drawn = exact(k);
+    const read = readingOf(k, drawn.arrows, { from: origin, to: drawn.end }, 0.1);
+    if ('fault' in read) throw new Error(read.fault.message);
+    expect(read.balance!.massKg).toBeCloseTo(value('F29', 'correctionMass'), 12);
+    expect(radians(read.balance!.angleDeg)).toBeCloseTo(value('F29', 'correctionAngle'), 12);
+    // The room of the mass is the room of U divided by the radius of 100 mm.
+    expect(read.balance!.massRoomKg).toBeCloseTo(read.sizeRoomKgmm / 100, 12);
+  });
+  // With every arrow and the reading at a corner of what is allowed, the reading still lies inside the outer bound of the reference, so
+  // the reading rule needs no second test (SSOT 3.7).
+  it.each(cases)('%s: a reading that passes lies inside the outer bound', (_, fixture, data) => {
+    const k = constructionOf(paramsOf(data.masses), data.unitKgmm), bound = 1000 * value(fixture, 'graphicalTolerance');
+    const at = (size: number, deg: number): Point => [size * Math.cos(radians(deg)), size * Math.sin(radians(deg))];
+    const exactU = at(k.exactKgmm, k.exactDeg);
     let drawings: { arrows: Segment[]; head: Point }[] = [{ arrows: [], head: [0, 0] }];
     for (const t of k.targets) {
       const slack = Math.max(0.01 * t.lengthU, 0.5);
       drawings = drawings.flatMap((d) => [-1, 1].flatMap((l) => [-1, 1].map((a) => { const s = segmentAt(d.head, t.lengthU + l * slack, t.angleDeg + a); return { arrows: [...d.arrows, s], head: s.to }; })));
     }
+    let worst = 0;
     for (const d of drawings) {
-      const side: Segment = { from: [0, 0], to: d.head }, length = lengthOf(side), slack = Math.max(0.01 * length, 0.5);
-      expect(markDrawing(k, d.arrows, side, 'unbalance')).toBeNull();
-      for (const l of [-1, 1]) for (const a of [-1, 1]) expect(markReading(k, side, (length + l * slack) * k.unitKgmm, directionOf(side) + a, 'unbalance')).toBeNull();
+      const read = readingOf(k, d.arrows, { from: [0, 0], to: d.head });
+      if ('fault' in read) throw new Error(read.fault.message);
+      for (const l of [-1, 1]) for (const a of [-1, 1]) {
+        const got = at(read.sizeKgmm + l * read.sizeRoomKgmm, read.angleDeg + a * read.angleRoomDeg);
+        worst = Math.max(worst, Math.hypot(got[0] - exactU[0], got[1] - exactU[1]));
+      }
     }
+    expect(worst).toBeGreaterThan(0.5 * bound);
+    expect(worst).toBeLessThanOrEqual(bound);
   });
 });

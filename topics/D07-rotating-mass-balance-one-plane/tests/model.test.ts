@@ -732,9 +732,27 @@ describe('input rules', () => {
 describe('states of SSOT 2.6', () => {
   it('leaves the residual quantities out when there is no trial mass', () => {
     const d = solved(preset());
-    for (const key of ['residual', 'residualX', 'residualY', 'residualClosed', 'residualShare', 'residualForce', 'correctionRadius', 'radiusNeeded']) expect(d).not.toHaveProperty(key);
+    for (const key of ['residual', 'residualX', 'residualY', 'residualAngle', 'residualClosed', 'residualShare', 'residualForce', 'correctionRadius', 'radiusNeeded']) expect(d).not.toHaveProperty(key);
     const q = at(preset(), 0);
-    for (const key of ['trialMassPosition', 'residualForceOnBearings', 'residualForceOnBearingsX', 'residualForceOnBearingsY']) expect(q).not.toHaveProperty(key);
+    for (const key of ['trialMassPosition', 'residualForceOnBearings', 'residualForceOnBearingsX', 'residualForceOnBearingsY', 'residualForceOnBearingsAngle']) expect(q).not.toHaveProperty(key);
+  });
+  it('points what is left with a trial mass, on the disc and in the fixed frame', () => {
+    // A trial mass whose m r is that of U makes the two arrows equal, so what is left points halfway between them.
+    const balance = byId('D07-F1').expected.correctionMass as number, unbalanceDeg = (byId('D07-F1').expected.unbalanceAngle as number) / DEG;
+    for (const trialDeg of [0, 90]) {
+      const p = preset({ trialMass: { massKg: balance, radiusM: 0.16, angleRad: trialDeg * DEG } }), halfway = (unbalanceDeg + trialDeg) / 2;
+      expect((solved(p).residualAngle as number) / DEG).toBeCloseTo(halfway, 9);
+      expect((at(p, 0).residualForceOnBearingsAngle as number) / DEG).toBeCloseTo(halfway, 9);
+      expect((at(p, 100 * DEG).residualForceOnBearingsAngle as number) / DEG).toBeCloseTo(halfway + 100, 9);
+    }
+  });
+  it('gives what is left no direction when nothing is left, and its force none at rest', () => {
+    const closed = preset({ trialMass: { massKg: byId('D07-F1').expected.correctionMass as number, radiusM: 0.16, angleRad: byId('D07-F1').expected.correctionAngle as number } });
+    expect(solved(closed).residualAngle).toMatchObject({ valueSI: null, status: 'underdetermined' });
+    expect(at(closed, 1).residualForceOnBearingsAngle).toMatchObject({ valueSI: null, status: 'underdetermined' });
+    const still = preset({ speedRadPerS: 0, trialMass: { massKg: 0.1, radiusM: 0.16, angleRad: 0 } });
+    expect(typeof solved(still).residualAngle).toBe('number');
+    expect(at(still, 1).residualForceOnBearingsAngle).toMatchObject({ valueSI: null, status: 'underdetermined' });
   });
   it('places the masses and the trial mass, and turns the force with the disc', () => {
     const p = preset({ trialMass: { massKg: 0.1, radiusM: 0.16, angleRad: Math.PI } }), q = at(p, Math.PI / 2);

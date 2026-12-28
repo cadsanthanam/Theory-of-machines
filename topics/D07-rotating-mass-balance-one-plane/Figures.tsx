@@ -1,6 +1,7 @@
 // The figures of the written pages of D07, and the problems as those pages take them: each with its hints, the drawing kit where the learner
 // draws, and the way into the Experiment where the specification gives one. All drawings are original, in the style of the Experiment disc.
 // Every value comes from model.ts through view.ts, content.ts and lesson.ts; nothing here works a force or an unbalance out.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
@@ -124,10 +125,27 @@ const c4 = CASES.P004;
 function ForceGraph() {
   const marks = FORCE_GRAPH.map((p) => [p.rpm, p.newtons] as const);
   return <LinePlot testId="d07-force-graph" height={240} x={{ name: 'Speed', unit: 'rev/min', min: 0, max: 2000, step: 500 }} y={{ name: 'Force', unit: 'N', min: 0, max: 250, step: 50 }}
-    series={[{ name: 'Force on the two bearings', points: forceCurve(c4.forceN, c4.rpm, c4.newRpm[0] + 200), dots: marks }]} summary={words('forceGraph')} />;
+    series={[{ name: 'Force on the two bearings', points: forceCurve(c4.forceN, c4.rpm, c4.newRpm[0] + 200), dots: marks }]} summary={words('forceGraph')}
+    table={{ caption: 'The marked points', columns: ['Speed (rev/min)', 'Force (N)'], rows: FORCE_GRAPH.map((p) => [fig(p.rpm, 0), sig(p.newtons)]) }} />;
 }
 
 const inLab = (id: 'P001' | 'P005') => <p className="d07-try-link"><Link className="gear-link" to={`/lab/D07/experiment?case=${id}`} data-testid={'d07-open-' + id}>Try it in the lab</Link></p>;
+/** The way into the lab of practice problem 1, whose case prints marked answers: only after a right answer, or once the solution is shown
+ *  (SSOT 3.4). */
+function LabAfter({ id }: { id: 'P005' }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  // The shared card gives its figure no news of the answer, so this reads what the card prints.
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? inLab(id) : null}</div>;
+}
 const twoKit = constructionOf(paramsOf(p2.masses), p2.unitKgmm);
 const kitOf = { 'D07-P006': constructionOf(paramsOf(CASES.P006.masses), CASES.P006.unitKgmm), 'D07-P102': constructionOf(paramsOf(CASES.P102.masses), CASES.P102.unitKgmm) } as const;
 const listed = (masses: readonly { kg: number; mm: number; deg: number }[]) => masses.map((m) => `${massText(m.kg)} at ${m.mm} mm and ${m.deg}°`).join(', ');
@@ -137,7 +155,7 @@ function Extras({ p }: { p: GearProblem }) {
   const id = p.id, kit = kitOf[id as keyof typeof kitOf];
   return <>
     {id === 'D07-P005' ? <figure className="gear-figure"><DiscPicture params={paramsOf(CASES.P005.masses)} label={`End view of the three masses: ${listed(CASES.P005.masses)}.`} /></figure> : null}
-    {id === 'D07-P005' ? inLab('P005') : null}
+    {id === 'D07-P005' ? <LabAfter id="P005" /> : null}
     {/* For question 2 the ladder of the kit is the hint: it starts at the first step that is off. */}
     {id === 'D07-P102' ? null : <Hints lines={HINTS[id]!} />}
     {kit ? <DrawingKit id={id} c={kit} practice={p.kind === 'practice'} {...(id === 'D07-P102' ? { rungs: [HINTS[id]![1]!, HINTS[id]![2]!] as const } : {})} /> : null}

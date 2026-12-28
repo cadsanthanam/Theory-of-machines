@@ -8,7 +8,7 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { ASSESSMENT_NOTE, CASES, FORCE_GRAPH, HINTS, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import type { Given } from '../content';
-import { FIGURES, OUTCOMES, lesson } from '../lesson';
+import { FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Fixture = { id: string; inputs: Record<string, unknown>; expected: Record<string, unknown> };
@@ -210,7 +210,7 @@ const POOLS: Readonly<Record<string, number[]>> = {
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...OUTCOMES]) expect(strangers(line, PRESET_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, PRESET_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     const pools: Readonly<Record<string, number[]>> = { fourMasses: POOLS.P001!, drawnPolygon: POOLS.P002!, addOrRemove: POOLS.P003!, forceGraph: POOLS.P004! };
     for (const [key, f] of Object.entries(FIGURES)) for (const line of [f.title, f.text]) expect(strangers(line, pools[key] ?? PRESET_POOL), `${key}: ${line}`).toEqual([]);
@@ -299,6 +299,17 @@ describe('questions and feedback', () => {
       if (good[i] !== '0') hidden(other);
     });
   });
+  it('gives no marked answer away in a reply to a choice', () => {
+    const said = (id: string, field: string, picked: number) => (items.find((p) => p.id === 'D07-' + id)!.advice![field] as readonly string[])[picked]!;
+    // The second disc stays nowhere and the moment turns clockwise: neither reply names the disc that stays, the line or the sense.
+    expect(said('P107', 'stays', 1)).toBe('The masses of disc B are at the same radius and are not equal, so gravity can turn it. Work out m r for each mass of both discs.');
+    expect(said('P108', 'way', 1)).toBe('The heavy side is on the right, and gravity pulls it down. Picture which way that turns the disc.');
+    expect(said('P104', 'option_e', 1)).toBe('Work out its m r: a smaller mass farther out can give the same m r as a larger one closer in.');
+  });
+  it('the second objective does not answer the guess of the Overview', () => {
+    expect(metadata.objectives[1]!.title).toBe('Find the balance mass at a given radius, or the radius for a given mass, and the angle where it goes, and check that the polygon closes');
+    for (const o of metadata.objectives) expect(o.title).not.toMatch(/opposite|heav/i);
+  });
   it('each concept check has one reply for each option, and only the right one says so', () => {
     expect(lesson.concepts).toHaveLength(6);
     for (const c of lesson.concepts) {
@@ -308,9 +319,8 @@ describe('questions and feedback', () => {
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
   });
-  it('asks for recall of every objective, has an outcome for each, and ends the scope line with the draft notice', () => {
+  it('asks for recall of every objective, and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
-    expect(OUTCOMES).toHaveLength(metadata.objectives.length);
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.topicId).toBe(metadata.id);
   });

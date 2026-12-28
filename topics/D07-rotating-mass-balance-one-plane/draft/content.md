@@ -1,9 +1,9 @@
 <!--
 Front matter (not learner text)
 topic: D07 Rotating mass balance: one plane
-content version: D07-content-0.2
-date: 24 December 2026
-SSOT revision: 0.4 (topics/D07-rotating-mass-balance-one-plane/SSOT.md)
+content version: D07-content-0.3
+date: 28 December 2026
+SSOT revision: 0.7 (topics/D07-rotating-mass-balance-one-plane/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -51,7 +51,7 @@ Text alternative: "End view of a disc on its shaft. Three masses are fixed to th
 - **θ (theta):** the angle of a mass on the disc, measured from the 0° mark, counter-clockwise as you look at the end of the shaft, as in every drawing here. **Clockwise** and **counter-clockwise** always mean as seen from that same end.
 - **m:** a mass, in kg. **r:** its distance from the axis of the shaft, in m or mm. **ω (omega):** how fast the disc turns, in rad/s.
 - **m r:** the mass times its distance, in kg·mm (1 kg·m = 1000 kg·mm) or g·mm for small ones.
-- **U:** the unbalance, all the m r of the disc added as arrows. It has a size and a direction. **|U|** means its size alone. **U_x** and **U_y** are its parts to the right and upward.
+- **U:** the unbalance, all the m r of the disc added as arrows. It has a size and a direction. **|U|** means its size alone. **Uₓ** and **U_y** are its parts to the right and upward.
 - **m_c** and **r_c:** the balance mass and its distance from the axis (c for correction).
 - **Force on the bearings:** the force from the turning masses on the two bearings, both together, in N.
 - **g:** the pull of gravity on each kilogram. Use 9.81 m/s² in your working. The experiment uses 9.80665, which gives the same answers to three figures.
@@ -252,13 +252,13 @@ The exact balance angle is 211.985°, between two whole degrees, so a tiny force
 <!-- block: D07-solve kind: overview -->
 # Solved problems
 
-Five methods are taught here, each with a worked problem and a practice problem:
+Five methods are taught here, each with a worked example and a practice problem:
 
 - adding m r by parts (a table of x and y parts);
 - adding m r by drawing the polygon to scale;
 - choosing the balance: add or remove, radius given or mass given;
 - the force on the bearings, and the force at a new speed from the square of the speed ratio;
-- the turning moment on knife edges, g |U| (inside the third worked problem and the third practice problem).
+- the turning moment on knife edges, g |U| (inside worked example 3 and practice 3).
 
 How answers are checked: a number is accepted if it is within 0.5 % of the answer plus a small fixed amount; an angle within 0.5° either way. Type answers in the unit shown beside the box.
 
@@ -287,13 +287,13 @@ Text alternative: "End view of a disc with four masses: 1.2 kg at 100 mm on the 
 **Steps.**
 
 1. Work out m r for each mass: 1.2 × 100 = 120, 0.8 × 140 = 112, 1.5 × 90 = 135, 0.6 × 120 = 72 kg·mm.
-2. The x parts, m r cos θ: 103.9230, −19.4486, −126.8585 and 36.0000 kg·mm. Their sum is U_x = −6.384 kg·mm.
+2. The x parts, m r cos θ: 103.9230, −19.4486, −126.8585 and 36.0000 kg·mm. Their sum is Uₓ = −6.384 kg·mm.
 3. The y parts, m r sin θ: 60.0000, 110.2985, −46.1727 and −62.3538 kg·mm. Their sum is U_y = 61.77 kg·mm.
 4. Size: |U| = √(6.384² + 61.77²) = 62.10 kg·mm.
-5. Angle: a calculator gives tan⁻¹(61.77 / −6.384) = −84.10°. But U_x is negative and U_y positive, so U points up and to the left, in the second quarter. Add 180°: −84.10° + 180° = 95.90°.
+5. Angle: a calculator gives tan⁻¹(61.77 / −6.384) = −84.10°. But Uₓ is negative and U_y positive, so U points up and to the left, in the second quarter. Add 180°: −84.10° + 180° = 95.90°.
 6. Speed: ω = 450 × π/30 = 47.12 rad/s. Force on the bearings = ω² |U| = 47.12² × 0.06210 = 137.9 N. (|U| must be in kg·m here: 62.10 kg·mm = 0.06210 kg·m.)
 7. Balance: m_c = |U| / r_c = 62.10 / 150 = 0.4140 kg, at 95.90° + 180° = 275.90°.
-8. Check that the arrows close. The balance arrow is 0.4140 × 150 = 62.10 kg·mm at 275.90°. Its parts are 62.10 × cos 275.90° = 6.38 and 62.10 × sin 275.90° = −61.77 kg·mm. Added to U_x and U_y: −6.38 + 6.38 = 0 and 61.77 − 61.77 = 0. Nothing is left over.
+8. Check that the arrows close. The balance arrow is 0.4140 × 150 = 62.10 kg·mm at 275.90°. Its parts are 62.10 × cos 275.90° = 6.38 and 62.10 × sin 275.90° = −61.77 kg·mm. Added to Uₓ and U_y: −6.38 + 6.38 = 0 and 61.77 − 61.77 = 0. Nothing is left over.
 
 **Answer.** U = **62.1 kg·mm at 95.9°**; force on the bearings **138 N**; balance mass **0.414 kg at 275.9°**, at 150 mm.
 
@@ -391,7 +391,7 @@ Text alternative: "Graph of force against speed. The curve passes through 20 N a
 1. Make a table: m r, then m r cos θ and m r sin θ for each mass.
 2. Both sums come out negative. Which quarter is the angle in?
 
-**Full solution.** m r: 100, 105 and 100 kg·mm. x parts: 100.000, −74.246, −34.202; sum U_x = −8.448 kg·mm. y parts: 0, 74.246, −93.969; sum U_y = −19.723 kg·mm. |U| = 21.46 kg·mm. A calculator gives tan⁻¹(−19.723 / −8.448) = 66.81°; both parts are negative, so U is in the third quarter: 66.81° + 180° = 246.81°. ω = 900 × π/30 = 94.25 rad/s; force = 94.25² × 0.02146 = 190.6 N. Balance: 21.46 / 180 = 0.1192 kg, at 246.81° − 180° = 66.81°.
+**Full solution.** m r: 100, 105 and 100 kg·mm. x parts: 100.000, −74.246, −34.202; sum Uₓ = −8.448 kg·mm. y parts: 0, 74.246, −93.969; sum U_y = −19.723 kg·mm. |U| = 21.46 kg·mm. A calculator gives tan⁻¹(−19.723 / −8.448) = 66.81°; both parts are negative, so U is in the third quarter: 66.81° + 180° = 246.81°. ω = 900 × π/30 = 94.25 rad/s; force = 94.25² × 0.02146 = 190.6 N. Balance: 21.46 / 180 = 0.1192 kg, at 246.81° − 180° = 66.81°.
 
 **Answers.** U = 21.5 kg·mm at 246.8°; force 191 N; balance 0.119 kg at 66.8°.
 
@@ -407,7 +407,7 @@ For the author: fields and marking (rules of SSOT 3.6). |U| expected 21.4563 kg�
 
 **Given.** 1.2 kg at 70 mm, at 300°; 0.9 kg at 100 mm, at 10°; 0.6 kg at 150 mm, at 100°. Scale: 10 units = 15 kg·mm. The balance mass goes at 100 mm.
 
-**Find.** Build the polygon with the drawing kit (see worked problem 2) and find the unbalance (kg·mm and degrees) and the balance mass (kg and degrees).
+**Find.** Build the polygon with the drawing kit (see worked example 2) and find the unbalance (kg·mm and degrees) and the balance mass (kg and degrees).
 
 **Hints.**
 
@@ -436,7 +436,7 @@ For the author: construction marking (SSOT 3.7). Each arrow: direction within ±
 1. Only m r is fixed: r = |U| / m.
 2. On knife edges the largest moment is g |U|, with |U| in kg·m.
 
-**Full solution.** m r: 360 and 300 kg·mm. x parts 275.776 and −281.908, so U_x = −6.132 kg·mm; y parts 231.404 and 102.606, so U_y = 334.0 kg·mm. |U| = 334.1 kg·mm at 91.05° (U_x negative, U_y positive: second quarter). (a) r = 334.1 / 2.5 = 133.6 mm, at 91.05° + 180° = 271.05°. (b) m = 334.1 / 100 = 3.34 kg. (c) g |U| = 9.81 × 0.3341 = 3.28 N·m.
+**Full solution.** m r: 360 and 300 kg·mm. x parts 275.776 and −281.908, so Uₓ = −6.132 kg·mm; y parts 231.404 and 102.606, so U_y = 334.0 kg·mm. |U| = 334.1 kg·mm at 91.05° (Uₓ negative, U_y positive: second quarter). (a) r = 334.1 / 2.5 = 133.6 mm, at 91.05° + 180° = 271.05°. (b) m = 334.1 / 100 = 3.34 kg. (c) g |U| = 9.81 × 0.3341 = 3.28 N·m.
 
 **Answers.** (a) 134 mm at 271.1°; (b) 3.34 kg; (c) 3.28 N·m.
 
@@ -476,7 +476,7 @@ For the author: marking (SSOT 3.6). 83.8916 N and 120.804 N, atol 0.05 N, rtol 0
 <!-- block: D07-assessment kind: overview -->
 # Assessment
 
-Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
+Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.
 
 <!-- block: D07-P101 kind: item -->
 ## Question 1. The unbalance of three masses
@@ -545,7 +545,7 @@ A disc carries 2.5 kg at 90 mm at 70° and 1.8 kg at 110 mm at 200°. A balance 
 - 250°: "Opposite the heavier mass is not opposite the unbalance: the 1.8 kg mass pulls too."
 - 0.0253 kg: "Divide m r by the radius: 180.4 kg·mm ÷ 140 mm."
 
-**Short solution (after a correct answer).** m r 225 and 198 kg·mm; U_x = 76.955 − 186.059 = −109.1, U_y = 211.431 − 67.720 = 143.7 kg·mm; |U| = 180.4 kg·mm at 127.2°. Balance 180.4 / 140 = 1.29 kg at 127.2° + 180° = 307.2°.
+**Short solution (after a correct answer).** m r 225 and 198 kg·mm; Uₓ = 76.955 − 186.059 = −109.1, U_y = 211.431 − 67.720 = 143.7 kg·mm; |U| = 180.4 kg·mm at 127.2°. Balance 180.4 / 140 = 1.29 kg at 127.2° + 180° = 307.2°.
 
 For the author: marking. Mass expected 1.28882 kg; atol 0.0005 kg, rtol 0.005. Angle expected 307.206°; within 0.5° on the circle. The printed answer 1.29 kg at 307.2° is accepted; 127.2°, 250° and 0.0253 kg are rejected.
 
@@ -570,7 +570,7 @@ A disc carries 0.4 kg at 150 mm at 0° and 0.3 kg at 200 mm at 90°. Choose ever
 - Choosing (b): "That doubles the shake: the balance goes opposite U, at 225°."
 - Choosing (c): "0.7 kg is the two masses added as numbers; the balance needs m r = 84.9 kg·mm."
 - Choosing (d): "180° is opposite the heavier mass only; three quarters of the shake is left."
-- Missing (e): "0.283 kg at 300 mm has the same m r as 0.566 kg at 150 mm, so it balances too."
+- Missing (e): "Work out its m r: a smaller mass farther out can give the same m r as a larger one closer in."
 
 **Short solution (after a correct answer).** m r 60 and 60 kg·mm, so U = 84.9 kg·mm at 45°. The balance needs m r = 84.9 kg·mm at 225°: (a) gives 0.566 × 150 = 84.9 and (e) gives 0.283 × 300 = 84.9, both at 225°. (b) leaves 200 % of the shake, (c) 23.7 %, (d) 76.6 %.
 
@@ -635,8 +635,7 @@ Disc A carries 0.3 kg at 100 mm on its 0° line and 0.2 kg at 150 mm on its 180�
 
 **Feedback on common slips.**
 
-- Choosing disc B to stay: "The masses of disc B are at the same radius, so the heavier one wins: U = 10 kg·mm at 0°."
-- Choosing disc A to turn: "On disc A the lighter mass is further out: 0.2 × 150 = 0.3 × 100, so the pulls cancel."
+- Choosing disc B to stay: "The masses of disc B are at the same radius and are not equal, so gravity can turn it. Work out m r for each mass of both discs."
 
 **Short solution (after a correct answer).** Disc A: m r 30 and 30 kg·mm, opposite each other, so U = 0 and it stays. Disc B: m r 30 and 20 kg·mm, so U = 10 kg·mm on its 0° line. That line starts level on the right; gravity turns the disc clockwise a quarter turn, 90°, until the 0° line, with the 0.3 kg mass, is at the bottom.
 
@@ -660,7 +659,7 @@ A disc has an unbalance of 12 kg·mm. It is set on level knife edges with its he
 
 - 117.7: "Change kg·mm to kg·m: 12 kg·mm = 0.012 kg·m."
 - 0.012: "Multiply by g to turn m r into a moment."
-- Counter-clockwise: "The heavy side is on the right and falls, so the disc turns clockwise."
+- Counter-clockwise: "The heavy side is on the right, and gravity pulls it down. Picture which way that turns the disc."
 
 **Short solution (after a correct answer).** 9.81 × 0.012 = 0.118 N·m, clockwise. Once balanced, U = 0, so the moment is 0.
 
@@ -678,8 +677,8 @@ For the author: marking. Size of the moment expected 0.1176798 N·m; atol 0.0005
 
 | Quantity | Formula | Holds when |
 |---|---|---|
-| Unbalance | U = Σ m r, added as arrows: U_x = Σ m r cos θ, U_y = Σ m r sin θ | all the masses are in one plane |
-| Its size and angle | \|U\| = √(U_x² + U_y²); the angle from U_x and U_y, in the right quarter | — |
+| Unbalance | U = Σ m r, added as arrows: Uₓ = Σ m r cos θ, U_y = Σ m r sin θ | all the masses are in one plane |
+| Its size and angle | \|U\| = √(Uₓ² + U_y²); the angle from Uₓ and U_y, in the right quarter | — |
 | Balance | m_c r_c = \|U\|, at the angle of U + 180°; or remove m r = \|U\| at the angle of U | any radius |
 | Force on the two bearings together | F = ω² \|U\|, turning with the disc | ω in rad/s, \|U\| in kg·m |
 | Knife edges | largest moment g \|U\|; rests with U pointing down; a balanced disc stays anywhere | level knife edges |

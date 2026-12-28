@@ -10,6 +10,7 @@
 .d07-diagram figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .try-velocity.d07-try .vel-stage{touch-action:auto}
 .try-velocity .vel-stage .d07-hit{fill:transparent;cursor:grab;touch-action:none}.try-velocity .vel-stage .d07-hit:active{cursor:grabbing}
+.d07-try .gear-table caption{text-align:left;font-weight:600;padding:0 8px 4px}
 .d07-done{margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--success);font-weight:600;font-size:15px;line-height:22px}
 .d07-why>summary,.d07-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 /* Figures: two drawings side by side where there is room. */

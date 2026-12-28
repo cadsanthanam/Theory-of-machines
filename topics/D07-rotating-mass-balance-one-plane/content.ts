@@ -1,7 +1,8 @@
 // D07 written problems: four worked examples, four practice problems and eight questions, two for each objective.
-// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once; every other number a learner reads
-// or is marked against is computed from them by model.ts. tests/content.test.ts compares each one with draft/fixtures.json, which the
-// independent Python reference writes without the model. All cases are newly authored; wording is draft.
+// The wording is the audited lesson manuscript (draft/content.md). Each case states its givens once. Every marked answer is computed from
+// them by model.ts; some working figures and slip values are arithmetic in this file on the givens and the model's values.
+// tests/content.test.ts compares the numbers with draft/fixtures.json, which the independent Python reference writes without the model.
+// All cases are newly authored; wording is draft.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { ChoiceField, NumberField } from '../../src/shared/learning/grade';
@@ -143,7 +144,7 @@ export const TITLES: Readonly<Record<string, string>> = {
   'D07-P101': 'The unbalance of three masses', 'D07-P102': 'Build the polygon', 'D07-P103': 'Where does the balance go?', 'D07-P104': 'Which placements balance?',
   'D07-P105': 'A new speed', 'D07-P106': 'How fast may it run?', 'D07-P107': 'Two discs on knife edges', 'D07-P108': 'The turning moment on knife edges',
 };
-/** Shown under worked problem 1 only if the page can open that case in the Experiment. */
+/** Shown under worked example 1 only if the page can open that case in the Experiment. */
 export const TRY_IN_LAB: Readonly<Record<string, string>> = {
   'D07-P001': `Open this case in the Experiment to watch the disc with these four masses turn at ${c1.rpm} rev/min. Then choose another speed and watch how the force changes.`,
 };
@@ -180,13 +181,13 @@ export const worked: readonly GearProblem[] = [
     methods: [{ name: 'By parts', steps: [
       'Principle. Add m r as arrows, by their x and y parts. The force is ω² |U|. The balance is m_c r_c = |U|, opposite U.',
       `Work out m r for each mass: ${products(c1.masses, u1.mr)} kg·mm.`,
-      `The x parts, m r cos θ: ${list(u1.xs.map((v) => fig(v, 4)))} kg·mm. Their sum is U_x = ${fig(u1.x, 3)} kg·mm.`,
+      `The x parts, m r cos θ: ${list(u1.xs.map((v) => fig(v, 4)))} kg·mm. Their sum is Uₓ = ${fig(u1.x, 3)} kg·mm.`,
       `The y parts, m r sin θ: ${list(u1.ys.map((v) => fig(v, 4)))} kg·mm. Their sum is U_y = ${fig(u1.y, 2)} kg·mm.`,
       `Size: |U| = √(${fig(Math.abs(u1.x), 3)}² + ${fig(u1.y, 2)}²) = ${fig(u1.size, 2)} kg·mm.`,
-      `Angle: a calculator gives tan⁻¹(${fig(u1.y, 2)} / ${fig(u1.x, 3)}) = ${fig(calculator1, 2)}°. But U_x is negative and U_y positive, so U points up and to the left, in the second quarter. Add 180°: ${fig(calculator1, 2)}° + 180° = ${fig(u1.deg, 2)}°.`,
+      `Angle: a calculator gives tan⁻¹(${fig(u1.y, 2)} / ${fig(u1.x, 3)}) = ${fig(calculator1, 2)}°. But Uₓ is negative and U_y positive, so U points up and to the left, in the second quarter. Add 180°: ${fig(calculator1, 2)}° + 180° = ${fig(u1.deg, 2)}°.`,
       `Speed: ω = ${c1.rpm} × π/30 = ${fig(omega(c1.rpm), 2)} rad/s. Force on the bearings = ω² |U| = ${fig(omega(c1.rpm), 2)}² × ${fig(u1.kgM, 5)} = ${fig(f1, 1)} N. (|U| must be in kg·m here: ${fig(u1.size, 2)} kg·mm = ${fig(u1.kgM, 5)} kg·m.)`,
       `Balance: m_c = |U| / r_c = ${fig(u1.size, 2)} / ${c1.balanceMm} = ${fig(b1.kg, 4)} kg, at ${fig(u1.deg, 2)}° + 180° = ${fig(b1.deg, 2)}°.`,
-      `Check that the arrows close. The balance arrow is ${fig(b1.kg, 4)} × ${c1.balanceMm} = ${fig(u1.size, 2)} kg·mm at ${fig(b1.deg, 2)}°. Its parts are ${fig(u1.size, 2)} × cos ${fig(b1.deg, 2)}° = ${fig(bx1, 2)} and ${fig(u1.size, 2)} × sin ${fig(b1.deg, 2)}° = ${fig(by1, 2)} kg·mm. Added to U_x and U_y: ${added([u1.x, bx1], 2)} = 0 and ${added([u1.y, by1], 2)} = 0. Nothing is left over.`,
+      `Check that the arrows close. The balance arrow is ${fig(b1.kg, 4)} × ${c1.balanceMm} = ${fig(u1.size, 2)} kg·mm at ${fig(b1.deg, 2)}°. Its parts are ${fig(u1.size, 2)} × cos ${fig(b1.deg, 2)}° = ${fig(bx1, 2)} and ${fig(u1.size, 2)} × sin ${fig(b1.deg, 2)}° = ${fig(by1, 2)} kg·mm. Added to Uₓ and U_y: ${added([u1.x, bx1], 2)} = 0 and ${added([u1.y, by1], 2)} = 0. Nothing is left over.`,
       `What it means. The balance goes almost straight down on the disc. It does not go opposite the heaviest mass, the ${kgText(c1.masses[2].kg)} kg at ${c1.masses[2].deg}°, which would be ${fig(wrapDeg(c1.masses[2].deg + 180), 0)}°.`,
     ] }],
     explanation: '',
@@ -250,7 +251,7 @@ export const worked: readonly GearProblem[] = [
     explanation: '',
   },
 ];
-/** The points marked on the graph of worked problem 4. */
+/** The points marked on the graph of worked example 4. */
 export const FORCE_GRAPH: readonly { readonly rpm: number; readonly newtons: number }[] =
   [c4.newRpm[1], c4.rpm, rpm4, c4.newRpm[0]].map((rpm) => ({ rpm, newtons: forceAtSpeed(u4, speedOf(rpm)) }));
 
@@ -265,7 +266,7 @@ export const practice: readonly GearProblem[] = [
     hint: hintOf('D07-P005'),
     methods: [{ name: 'Full solution', steps: [
       `m r: ${list(u5.mr.map((v) => fig(v, 0)))} kg·mm.`,
-      `x parts: ${u5.xs.map((v) => fig(v, 3)).join(', ')}; sum U_x = ${fig(u5.x, 3)} kg·mm.`,
+      `x parts: ${u5.xs.map((v) => fig(v, 3)).join(', ')}; sum Uₓ = ${fig(u5.x, 3)} kg·mm.`,
       `y parts: ${u5.ys.map((v) => fig(v, Math.abs(v) < 1e-9 ? 0 : 3)).join(', ')}; sum U_y = ${fig(u5.y, 3)} kg·mm.`,
       `|U| = ${fig(u5.size, 2)} kg·mm.`,
       `A calculator gives tan⁻¹(${fig(u5.y, 3)} / ${fig(u5.x, 3)}) = ${fig(calculator5, 2)}°; both parts are negative, so U is in the third quarter: ${fig(calculator5, 2)}° + 180° = ${fig(u5.deg, 2)}°.`,
@@ -282,7 +283,7 @@ export const practice: readonly GearProblem[] = [
   },
   {
     id: 'D07-P006', kind: 'practice', slip: 'Check each arrow’s length and angle, then measure the closing side.',
-    prompt: `The balance mass goes at ${c6.balanceMm} mm. Build the polygon with the drawing kit (see worked problem 2) and find the unbalance (kg·mm and degrees) and the balance mass (kg and degrees).`,
+    prompt: `The balance mass goes at ${c6.balanceMm} mm. Build the polygon with the drawing kit (see worked example 2) and find the unbalance (kg·mm and degrees) and the balance mass (kg and degrees).`,
     given: [...c6.masses.map(massLine), `Scale: ${k6.scaleText}`],
     fields: [sizeField(u6.size, 0), angle('unbalanceAngle', 'Angle of the unbalance', u6.deg), massField(b6.kg, 2), angle('balanceAngle', 'Angle of the balance mass', b6.deg)],
     hint: hintOf('D07-P006'),
@@ -307,8 +308,8 @@ export const practice: readonly GearProblem[] = [
     hint: hintOf('D07-P007'),
     methods: [{ name: 'Full solution', steps: [
       `m r: ${list(u7.mr.map((v) => fig(v, 0)))} kg·mm.`,
-      `x parts ${list(u7.xs.map((v) => fig(v, 3)))}, so U_x = ${fig(u7.x, 3)} kg·mm; y parts ${list(u7.ys.map((v) => fig(v, 3)))}, so U_y = ${fig(u7.y, 1)} kg·mm.`,
-      `|U| = ${fig(u7.size, 1)} kg·mm at ${fig(u7.deg, 2)}° (U_x negative, U_y positive: second quarter).`,
+      `x parts ${list(u7.xs.map((v) => fig(v, 3)))}, so Uₓ = ${fig(u7.x, 3)} kg·mm; y parts ${list(u7.ys.map((v) => fig(v, 3)))}, so U_y = ${fig(u7.y, 1)} kg·mm.`,
+      `|U| = ${fig(u7.size, 1)} kg·mm at ${fig(u7.deg, 2)}° (Uₓ negative, U_y positive: second quarter).`,
       `(a) r = ${fig(u7.size, 1)} / ${c7.balanceKg} = ${fig(radius7, 1)} mm, at ${fig(u7.deg, 2)}° + 180° = ${fig(deg7, 2)}°.`,
       `(b) m = ${fig(u7.size, 1)} / ${c7.balanceMm} = ${fig(b7.kg, 2)} kg.`,
       `(c) g |U| = 9.81 × ${fig(u7.kgM, 4)} = ${fig(moment7, 2)} N·m.`,
@@ -349,9 +350,9 @@ export const practice: readonly GearProblem[] = [
 
 // ---- Assessment ------------------------------------------------------------------------------------------------------------------------
 
-export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Answer one at a time. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
+export const ASSESSMENT_NOTE = 'Eight questions, two for each thing you set out to learn. Ask for a hint when you need one; you can try again as often as you like. After a correct answer a short solution appears.';
 export const SOLVE_NOTE: readonly string[] = [
-  'Five methods are taught here, each with a worked problem and a practice problem: adding m r by parts (a table of x and y parts); adding m r by drawing the polygon to scale; choosing the balance (add or remove, radius given or mass given); the force on the bearings, and the force at a new speed from the square of the speed ratio; and the turning moment on knife edges, g |U| (inside the third worked problem and the third practice problem).',
+  'Five methods are taught here, each with a worked example and a practice problem: adding m r by parts (a table of x and y parts); adding m r by drawing the polygon to scale; choosing the balance (add or remove, radius given or mass given); the force on the bearings, and the force at a new speed from the square of the speed ratio; and the turning moment on knife edges, g |U| (inside worked example 3 and practice 3).',
   'How answers are checked: a number is accepted if it is within 0.5 % of the answer plus a small fixed amount; an angle within 0.5° either way. Type answers in the unit shown beside the box.',
   'Working values are shown to four figures but carried in full, so your last figure may differ by one.',
 ];
@@ -368,7 +369,7 @@ const optionReplies: readonly string[] = [
   `That doubles the shake: the balance goes opposite U, at ${fig(want104.deg, 0)}°.`,
   `${kgText(c104.options[2].kg)} kg is the two masses added as numbers; the balance needs m r = ${sig(a4.size)} kg·mm.`,
   `${c104.options[3].deg}° is opposite the heavier mass only; three quarters of the shake is left.`,
-  `${c104.options[4].kg} kg at ${c104.options[4].mm} mm has the same m r as ${c104.options[0].kg} kg at ${c104.options[0].mm} mm, so it balances too.`,
+  'Work out its m r: a smaller mass farther out can give the same m r as a larger one closer in.',
 ];
 
 export const items: readonly GearProblem[] = [
@@ -393,7 +394,7 @@ export const items: readonly GearProblem[] = [
     `A disc carries ${c103.masses.map((g) => `${kgText(g.kg)} kg at ${g.mm} mm at ${g.deg}°`).join(' and ')}. A balance mass is to go at ${c103.balanceMm} mm. Find its mass and its angle.`,
     [massField(b103.kg, 2), angle('balanceAngle', 'Its angle', b103.deg)],
     'The balance goes opposite U.',
-    `m r ${list(a3.mr.map((v) => fig(v, 0)))} kg·mm; U_x = ${added(a3.xs, 3)} = ${fig(a3.x, 1)}, U_y = ${added(a3.ys, 3)} = ${fig(a3.y, 1)} kg·mm; |U| = ${fig(a3.size, 1)} kg·mm at ${fig(a3.deg, 1)}°. Balance ${fig(a3.size, 1)} / ${c103.balanceMm} = ${fig(b103.kg, 2)} kg at ${fig(a3.deg, 1)}° + 180° = ${fig(b103.deg, 1)}°.`,
+    `m r ${list(a3.mr.map((v) => fig(v, 0)))} kg·mm; Uₓ = ${added(a3.xs, 3)} = ${fig(a3.x, 1)}, U_y = ${added(a3.ys, 3)} = ${fig(a3.y, 1)} kg·mm; |U| = ${fig(a3.size, 1)} kg·mm at ${fig(a3.deg, 1)}°. Balance ${fig(a3.size, 1)} / ${c103.balanceMm} = ${fig(b103.kg, 2)} kg at ${fig(a3.deg, 1)}° + 180° = ${fig(b103.deg, 1)}°.`,
     {
       balanceMass: wrong(MASS_HELP, [a3.kgM * (c103.balanceMm / 1000), `Divide m r by the radius: ${fig(a3.size, 1)} kg·mm ÷ ${c103.balanceMm} mm.`]),
       balanceAngle: wrong(BALANCE_ANGLE_HELP,
@@ -433,7 +434,7 @@ export const items: readonly GearProblem[] = [
     'Compare the m r of the two masses on each disc, not the masses.',
     `Disc A: m r ${list(uA.mr.map((v) => fig(v, 0)))} kg·mm, opposite each other, so U = 0 and it stays. Disc B: m r ${list(uB.mr.map((v) => fig(v, 0)))} kg·mm, so U = ${fig(uB.size, 0)} kg·mm on its 0° line. That line starts level on the right; gravity turns the disc clockwise a quarter turn, ${fig(turnB, 0)}°, until the 0° line, with the ${c107.discB[0].kg} kg mass, is at the bottom.`,
     {
-      stays: ['', `The masses of disc B are at the same radius, so the heavier one wins: U = ${fig(uB.size, 0)} kg·mm at ${fig(uB.deg, 0)}°. On disc A the lighter mass is further out: ${c107.discA[1].kg} × ${c107.discA[1].mm} = ${c107.discA[0].kg} × ${c107.discA[0].mm}, so the pulls cancel.`],
+      stays: ['', 'The masses of disc B are at the same radius and are not equal, so gravity can turn it. Work out m r for each mass of both discs.'],
       line: ['', 'An unbalanced disc comes to rest with U pointing down. Find which way U points on that disc.'],
       way: ['', 'Think which side is heavy, and which way it falls under gravity.'],
     }),
@@ -451,7 +452,7 @@ export const items: readonly GearProblem[] = [
         [moment108 * 1000, `Change kg·mm to kg·m: ${c108.kgmm} kg·mm = ${fig(c108.kgmm / 1000, 3)} kg·m.`],
         [rounded(moment108 * 1000, 4), `Change kg·mm to kg·m: ${c108.kgmm} kg·mm = ${fig(c108.kgmm / 1000, 3)} kg·m.`],
         [c108.kgmm / 1000, 'Multiply by g to turn m r into a moment.']),
-      way: ['', 'The heavy side is on the right and falls, so the disc turns clockwise.'],
+      way: ['', 'The heavy side is on the right, and gravity pulls it down. Picture which way that turns the disc.'],
       momentAfter: wrong('After balancing there is no heavy side. What is |U| then?'),
     }),
 ];

@@ -107,9 +107,17 @@ export function AnglesSense({ rim, u }: { rim: number; u: number }) {
   </g>;
 }
 
+/** Stage units (mm of the disc drawing) for one drawing unit of the force arrow, on a disc of this rim radius. */
+const forceStep = (rim: number): number => (FORCE_STEP * rim) / TOPIC_RIM;
+/** Whether the force arrow of this case stays on the drawing at every rotor angle: it is no longer than the nearest side is far. */
+export function forceArrowFits(params: Params): boolean {
+  const d = discDrawing(params, 0);
+  return !d.force || Math.hypot(d.force.dx, d.force.dy) * forceStep(d.rimMm) <= stageBox(d.rimMm).top;
+}
+
 /** The disc at one rotor angle with its masses and, unless left out, the force it puts on its two bearings. */
 export function Disc({ params, phiRad, u, force = true, children }: { params: Params; phiRad: number; u: number; force?: boolean; children?: ReactNode }) {
-  const d = discDrawing(params, phiRad), rim = d.rimMm, box = stageBox(rim), step = (FORCE_STEP * rim) / TOPIC_RIM;
+  const d = discDrawing(params, phiRad), rim = d.rimMm, box = stageBox(rim), step = forceStep(rim);
   const bar = EXPERIMENT.forceScale.units * step, top = -box.top + 18 * u;
   const all = d.balance ? [...d.masses, d.balance] : d.masses;
   const { places, zero } = placeLabels(all, all.map((m) => m.label), u, box.half, { rim, deg: (d.markRad * 180) / Math.PI });
