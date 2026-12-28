@@ -166,6 +166,18 @@ describe('marking', () => {
     }
   });
 
+  it.each(all.filter((x) => x.kind !== 'worked'))('$id gives no marked number of its own away in a hint or a reply', (p) => {
+    const says = [...(p.hints ?? []), ...strings(Object.values(p.advice!).map((a) => ('slips' in a ? [a.otherwise, a.slips.map((s) => s.says)] : a)))];
+    // Numbers of the givens are not an answer handed over: 180° or a diameter named in a sentence.
+    const givens = (p.given ?? []).join(' ');
+    for (const f of p.fields) {
+      if (f.kind === 'choice') continue;
+      const answer = f.expected.toFixed(f.decimals);
+      if (givens.includes(answer)) continue;
+      for (const s of says) expect(s, `${p.id} ${f.id}`).not.toMatch(new RegExp(`(?<![\\d.])${answer.replace('.', '\\.')}(?!\\.?\\d)`));
+    }
+  });
+
   it.each(all.filter((x) => x.kind !== 'worked'))('$id shows the sentence of each slip', (p) => {
     p.fields.forEach((f, i) => {
       const advice = p.advice![f.id]!, values = shown(p);
@@ -257,13 +269,16 @@ describe('every number a learner reads', () => {
   it('nothing a learner reads is broken or names an internal id', () => {
     const texts = [...strings(all), ...strings(lesson), ...strings(predictions, []), ...strings(figureTexts(), []), ...strings(glossary, []), ...strings(neighbours, ['to']), ASSESSMENT_NOTE];
     for (const text of texts) expect(text).not.toMatch(/undefined|NaN|Infinity|infeasible|invalid|\$\{|F0\d|−0(?![.\d])|\bLO\d|\bM-[a-e]\b/);
+    // a symbol written with an underscore, such as C_new
+    for (const text of texts) expect(text).not.toMatch(/\w_\w/);
   });
 });
 
 describe('the reading sections', () => {
-  it('say that the content is a draft, how long the topic takes, and what comes before', () => {
+  it('say that the content is a draft and what comes before, and leave the time to the shared page', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
-    expect(lesson.overview.paragraphs).toContain('About 45 minutes (an estimate).');
+    expect(strings(lesson.overview.paragraphs).filter((p) => /minutes/.test(p))).toEqual([]);
+    expect(ASSESSMENT_NOTE).not.toContain('at a time');
     expect(lesson.overview.prior.map((p) => [p.to, p.label])).toEqual([['/lab/G01/concepts', 'Gear terminology and ratio']]);
     expect(neighbours.next.title).toBe('Belt tension and power');
   });

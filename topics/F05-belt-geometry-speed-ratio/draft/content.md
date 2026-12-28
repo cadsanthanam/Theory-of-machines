@@ -106,7 +106,7 @@ Answer: B.
 
 ### Idea 2: How much of each pulley the belt covers
 <!-- block: F05-C2; maps to ConceptData -->
-**Gist.** An open belt covers less than half of the small pulley and more than half of the large one.
+**Gist.** The straight parts are tilted, and the tilt sets how much of each pulley the belt covers.
 
 **Predict first.** Does the belt cover half of each pulley?
 
@@ -228,7 +228,7 @@ Answer: B.
 
 ### Idea 5: Which way it turns
 <!-- block: F05-C5; maps to ConceptData -->
-**Gist.** An open belt turns both pulleys the same way. A crossed belt turns them opposite ways.
+**Gist.** The belt carries the motion from rim to rim, so the way it runs round a pulley sets the way that pulley turns.
 
 **Predict first.** The motor turns anticlockwise. Which way does the machine pulley turn with a crossed belt?
 
@@ -276,7 +276,7 @@ To find that shortest belt, put C = R + r into the exact length. A crossed belt 
 
 **Equations.**
 - first value: 2C² − bC + (R ∓ r)² = 0, where b = L − π(R + r); take the larger root
-- correction: C_new = C + (L − L(C)) / (2 cos γ)
+- corrected C = C + (L − L(C)) / (2 cos γ)
 - shortest open belt: the exact open length with C = R + r, where sin γ = (R − r)/(R + r)
 - shortest crossed belt: 2π(R + r)
 
@@ -415,7 +415,7 @@ Answer: B.
 - At 340 mm no belt is drawn: "The pulleys would touch. Move the shafts apart: they must be more than 350 mm apart."
 <!-- src: f05:L8, L48, L53, L62 -->
 
-**Observation.** "The closer the shafts, the less the belt wraps the small pulley. At 400 mm it wraps only 136.0°." <!-- src: f05:L53 -->
+**Observation.** "The closer the shafts, the less the open belt wraps the small pulley. At 400 mm it wraps only 136.0°." <!-- src: f05:L53 -->
 
 **More.**
 - The open belt at each step: <!-- src: f05:L36 to L60; ch:L145 to L153 -->
@@ -471,7 +471,7 @@ Options of `sense`: The same way as the motor / The opposite way to the motor.
 4. **Length.** Each straight part is C cos γ = 1190.59 mm. The curves are 100 × 2.89094 = 289.09 mm and 250 × 3.39225 = 848.06 mm. L = 2 × 1190.59 + 289.09 + 848.06 = 3518.33 mm, that is **3.518 m**.
 5. **Short formula.** 2C + π(R + r) + (R − r)²/C = 2400 + 1099.56 + 18.75 = 3518.31 mm. It is 0.02 mm short. (approximate, and good enough here)
 6. **Middle line.** It runs half a thickness outside each pulley. The straight parts stay the same, and the two curves together gain π × t, because the wraps add to a full turn. π × 5 = 15.7 mm, so **3.534 m**.
-7. **Speeds.** Thin belt: n₂ = 900 × 200/500 = **360.0 rev/min**. With thickness: 900 × 205/505 = 365.35, so **365.3 rev/min**. With slip: 360.0 × 0.97 = **349.2 rev/min**. With both: 365.35 × 0.97 = **354.4 rev/min**.
+7. **Speeds.** Thin belt: n₂ = 900 × 200/500 = **360.0 rev/min**. With thickness: 900 × 205/505 = 365.347, so **365.3 rev/min**. With slip: 360.0 × 0.97 = **349.2 rev/min**. With both: 365.347 × 0.97 = **354.4 rev/min**.
 8. **Direction.** An open belt: **anticlockwise, the same way as the motor**.
 9. **Rim speed of the motor pulley.** v = π × 0.200 × 900/60 = **9.42 m/s**. This would be the belt speed if the belt were thin.
 
@@ -563,6 +563,7 @@ Options of `sense`: The same way as the driver / The opposite way to the driver.
 - `nt`: If 499.2 rev/min: "Add the thickness to both diameters, not only the driver's." If 480.0 rev/min: "You left out the thickness." Otherwise: "(d₁ + t)/(d₂ + t)."
 - `ns`: If 489.6 rev/min: "Slip makes the driven pulley slower: multiply by 0.98." Otherwise: "Take 2 % off the thin-belt speed."
 - `nb`: If 502.5 rev/min: "Slip makes the driven pulley slower: multiply by 0.98, not 1.02." If 492.6 rev/min: "You left out the slip." If 470.4 rev/min: "You left out the thickness." Otherwise: "Use both."
+- `sense`: If the opposite way: "An open belt runs round both pulleys the same way."
 - `v`: If 33.93 m/s: "Use the driver's diameter with the driver's speed." If 11.76 m/s: "That is the speed of the middle of the 6 mm belt. This box asks for the rim speed of the driver, so use its own diameter, 150 mm." Otherwise: "v = π d₁ n₁/60, with d₁ in metres."
 
 **Full solution.**
@@ -708,7 +709,7 @@ Options of `sense`: The same way as the driver / The opposite way to the driver.
 
 <!-- block: F05-assessment.rules -->
 <!-- the printed answer is always accepted -->
-Two questions for each objective, one at a time. Check your answer, ask for a hint, and try again as often as you like. A shaft speed is accepted within 0.05 rev/min plus 0.2 % of the answer, an angle within 0.05° plus 0.2 %, a belt length within 0.0005 m plus 0.05 %, a difference of lengths within 0.05 mm plus 2 %, and a centre distance within 0.05 mm plus 0.01 %. A choice, such as a direction, is marked on its own, apart from the numbers.
+Two questions for each objective. Check your answer, ask for a hint, and try again as often as you like. A shaft speed is accepted within 0.05 rev/min plus 0.2 % of the answer, an angle within 0.05° plus 0.2 %, a belt length within 0.0005 m plus 0.05 %, a difference of lengths within 0.05 mm plus 2 %, and a centre distance within 0.05 mm plus 0.01 %. A choice, such as a direction, is marked on its own, apart from the numbers.
 
 ### Question 1: Speed of the driven pulley
 <!-- block: F05-P101; kind item; lo LO1 -->
@@ -852,7 +853,7 @@ Options of `which`: The 180 mm pulley / The 540 mm pulley / Both are the same.
 **Hint 2.** Short formula: 2C + π(R + r) + (R + r)²/C.
 
 **Feedback.**
-- `len`: If 2.577 m: "That is the short formula. With the shafts this close it is 21.8 mm short." Otherwise: "2C cos γ + (π + 2γ)(R + r)."
+- `len`: If 2.577 m: "That is the short formula. With the shafts this close it is well short." Otherwise: "2C cos γ + (π + 2γ)(R + r)."
 - `err`: If 321.8 mm: "For a crossed belt the last term of the short formula has (R + r)², not (R − r)²." If 21.0 mm: "Subtract first and round after." Otherwise: "Exact length minus short formula."
 
 **Short solution.** γ = 53.13°; L = 600.00 + 1998.47 = 2598.47 mm, that is 2.598 m. The short formula gives 2576.64 mm, 21.8 mm short. <!-- src: f05:L167 to L176, L461, L469 -->

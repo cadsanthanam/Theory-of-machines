@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { canonicalJson, type Run, type Snapshot } from '../../../src/shared/scientific-run';
 import * as M from '../model';
 import type { BeltGeometry, BeltGeometryInput, Drive, F05Data, F05Input, Quantity } from '../model';
+import { lessonValue } from './reference';
 
 interface Entry { output: string; value?: unknown; unit?: string; atol?: number; rtol?: number; source: string; status?: string; code?: string; atLengthM?: number }
 interface Case {
@@ -509,5 +510,69 @@ describe('F05 beltGeometry', () => {
     const extra = M.beltGeometry({ ...pair, given: 'centre-distance', centreDistanceM: 1, slip: 0 } as unknown as BeltGeometryInput);
     expect([extra.status, extra.code, extra.diagnostics[0]!.fields]).toEqual(['invalid-input', 'f05.not-valid', ['slip']]);
     expect(M.beltGeometry({ ...pair, given: 'centre-distance' } as unknown as BeltGeometryInput).code).toBe('f05.not-valid');
+  });
+});
+
+// The terms the printed working shows are fields of the model; their expected values are the reference's `lesson` block.
+describe('the terms of the formulas, for the printed working', () => {
+  const run = (drive: Drive, d1: number, d2: number, size: { centreDistanceM: number } | { beltLengthM: number }): F05Data =>
+    solved({ drive, driverDiameterM: d1, drivenDiameterM: d2, ...size, given: 'centreDistanceM' in size ? 'centre-distance' : 'belt-length', beltThicknessM: 0, slip: 0, driverSpeedRadPerS: 1 } as F05Input);
+  const is = (got: number, key: string) => same(got, lessonValue(key), key);
+
+  it('gives the sine of the belt-line angle of each case', () => {
+    is(run('open', 0.2, 0.5, { centreDistanceM: 1.2 }).sinBeltLineAngle, 'preset.sineOpen');
+    is(run('crossed', 0.2, 0.5, { centreDistanceM: 1.2 }).sinBeltLineAngle, 'preset.sineCrossed');
+    is(run('open', 0.15, 0.45, { centreDistanceM: 0.9 }).sinBeltLineAngle, 'p003.sine');
+    is(run('crossed', 0.3, 0.6, { centreDistanceM: 1.5 }).sinBeltLineAngle, 'p004.sine');
+    is(run('open', 0.2, 0.5, { centreDistanceM: 0.35 * (1 + 1e-12) + 1e-12 }).sinBeltLineAngle, 'p005.touchSine');
+    is(run('crossed', 0.16, 0.4, { centreDistanceM: 0.8 }).sinBeltLineAngle, 'p104.sine');
+    is(run('crossed', 0.3, 0.5, { centreDistanceM: 0.5 }).sinBeltLineAngle, 'p106.sine');
+  });
+
+  it('gives half of each rim, the extra curve and the last term of the short formula', () => {
+    const open = run('open', 0.2, 0.5, { centreDistanceM: 1.2 }), crossed = run('crossed', 0.2, 0.5, { centreDistanceM: 1.2 });
+    is(open.halfRimsM, 'preset.piSum');
+    is(open.extraArcM, 'preset.extraArc');
+    is(open.shortFormulaLastTermM, 'preset.openTerm');
+    is(crossed.shortFormulaLastTermM, 'preset.crossedTerm');
+    const p105 = run('open', 0.24, 0.6, { centreDistanceM: 1.5 });
+    is(p105.halfRimsM, 'p105.piSum');
+    is(p105.extraArcM, 'p105.extraArc');
+    is(run('crossed', 0.25, 0.35, { beltLengthM: 3 }).halfRimsM, 'p006.piSum');
+    // Crossed, the extra curve is on R + r: with half of each rim it makes the two curves.
+    same(crossed.halfRimsM + crossed.extraArcM, lessonValue('preset.crossedCurves'), 'preset.crossedCurves');
+  });
+
+  it('gives the one correction by hand with a belt of a given length, and not otherwise', () => {
+    const cases = [
+      ['p005.open', run('open', 0.2, 0.5, { beltLengthM: 3.2 })], ['p005.crossed', run('crossed', 0.2, 0.5, { beltLengthM: 3.2 })],
+      ['p006', run('crossed', 0.25, 0.35, { beltLengthM: 3 })],
+    ] as const;
+    for (const [key, d] of cases) {
+      const h = d.handCorrection!;
+      is(h.beltLengthM, `${key}.length`);
+      is(h.beltLineAngleRad, `${key}.gamma`);
+      is(h.twiceCosine, `${key}.twiceCos`);
+      near(h.excessM, lessonValue(`${key}.excess`), 1e-12, 0, `${key}.excess`);
+      near(h.moveM, lessonValue(`${key}.move`), 1e-12, 0, `${key}.move`);
+    }
+    is(cases[0][1].handCorrection!.bM, 'p005.b');
+    is(cases[2][1].handCorrection!.bM, 'p006.b');
+    is(cases[2][1].handCorrection!.rootTermM2, 'p006.rootTerm');
+    const p107 = run('open', 0.2, 0.4, { beltLengthM: 3 }).handCorrection!;
+    is(p107.bM, 'p107.b');
+    is(p107.rootTermM2, 'p107.rootTerm');
+    expect(run('open', 0.2, 0.5, { centreDistanceM: 1.2 })).not.toHaveProperty('handCorrection');
+  });
+
+  it('turns the short formula round, also for a belt too short to fit, and says when there is no root', () => {
+    const at = M.shortFormulaCentreDistance;
+    is(at('open', 0.25, 0.35, 3)!, 'p006.slipOpenShort');
+    is(at('open', 0.4, 0.8, 3)!, 'p107.slipDiameters');
+    is(at('crossed', 0.2, 0.4, 3)!, 'p107.slipCrossed');
+    is(at('open', 0.2, 0.3, 1.2)!, 'p108.slipOpenShort');
+    is(at('open', 0.2, 0.3, 2.4)!, 'p108.slipOpenShortB');
+    expect(at('crossed', 0.2, 0.3, 1.2)).toBeNull();
+    same(at('open', 0.2, 0.5, 3.2)!, run('open', 0.2, 0.5, { beltLengthM: 3.2 }).shortFormulaCentreDistanceM!);
   });
 });
