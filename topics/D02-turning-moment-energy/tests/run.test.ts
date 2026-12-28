@@ -63,4 +63,14 @@ describe('D02 runs', () => {
     const input = adapter.snapshot(PRESET);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'D01' }, { ...input, solverConfig: { ...input.solverConfig, plotStepDeg: 2 } }]) expect(adapter.model.solve(other as Snapshot<D02Params>).status).toBe('unsupported');
   });
+  it('a recorded run, saved and read back, is accepted by its own model; other solver settings are refused', async () => {
+    for (const params of [PRESET, LEDGER, inputs('F3')]) {
+      const run = await adapter.run(params);
+      const saved = JSON.parse(JSON.stringify(run.input)) as Snapshot<D02Params>;
+      expect(adapter.model.solve(saved)).toEqual(run.result);
+    }
+    const input = adapter.snapshot(PRESET);
+    for (const solverConfig of [{}, { ...input.solverConfig, extra: 1 }, { ...input.solverConfig, modelD01: '9.9.9' }])
+      expect(adapter.model.solve({ ...input, solverConfig } as Snapshot<D02Params>).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });
