@@ -145,8 +145,9 @@ describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const text of words(p)) expect(strangers(text, PROBLEM_POOLS[id.slice(4)]!), text).toEqual([]); });
   it('the Overview, Concepts and Recap', () => { for (const text of strings(lesson)) expect(strangers(text, RIG_POOL), text).toEqual([]); });
   it('the figure captions', () => {
-    const pools: Readonly<Record<string, number[]>> = { 'upright-stroke': PROBLEM_POOLS.P001!, 'four-forces': PROBLEM_POOLS.P003!, 'double-arm': [...PROBLEM_POOLS.P005!, 100, 300] };
-    for (const [key, f] of Object.entries(FIGURES)) for (const text of [f.title, f.text]) expect(strangers(text, pools[key] ?? RIG_POOL), `${key}: ${text}`).toEqual([]);
+    // 1000 and 2000 are the force scales of two drawings, in newtons for each grid square.
+    const pools: Readonly<Record<string, number[]>> = { 'upright-stroke': PROBLEM_POOLS.P001!, 'four-forces': [...PROBLEM_POOLS.P003!, 1000], 'double-arm': [...PROBLEM_POOLS.P005!, 100, 300, 2000] };
+    for (const [key, f] of Object.entries(FIGURES)) for (const text of [f.title, f.text, f.note ?? '']) expect(strangers(text, pools[key] ?? RIG_POOL), `${key}: ${text}`).toEqual([]);
   });
   it('the words of the activities', () => { for (const text of strings(ACTIVITIES)) expect(strangers(text, [...RIG_POOL, 75, 200]), text).toEqual([]); });
   it('the check would see a wrong figure', () => {

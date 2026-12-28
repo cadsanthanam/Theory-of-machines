@@ -41,11 +41,18 @@ test('D01 activity 1 by keyboard: the crank turns degree by degree to 90°, and 
   expect(await angle(page)).toBe(3);
   await typed(page, 'd01-thetaDeg').fill('90');
   await expect(readout(page, 3)).toHaveText('48.00 N·m');
-  await expect(page.getByTestId('d01-says')).toContainText('It is largest near 75°, 49.93 N·m, not at 90°');
+  // The first guess is still open: nothing says where the torque is largest until the crank reaches the folded stop.
+  await expect(page.getByTestId('d01-says')).toHaveText('');
+  await more(page);
+  await expect(page.getByTestId('d01-wait')).toBeVisible();
+  await expect(page.getByTestId('d01-arm')).toHaveCount(0);
   await page.getByTestId('d01-play').click();
   await expect(page.getByTestId('d01-play')).toHaveText('Play', { timeout: 6000 });
   expect(await angle(page)).toBe(180);
   await expect(readout(page, 3)).toHaveText('0 N·m');
+  await expect(page.getByTestId('d01-says')).toContainText('It is largest near 75°, 49.93 N·m, not at 90°');
+  await expect(page.getByTestId('d01-arm')).toBeVisible();
+  expect(await page.getByTestId('d01-engine').evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
 });
 
 test('D01 Play turns the crank and Pause holds it', async ({ page }) => {
@@ -66,6 +73,8 @@ test('D01 activity 2: the speed in steps at the extended stop, then the reversal
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
+  await expect(readout(page, 0)).toHaveText('1200 N');
+  await page.getByRole('group', { name: 'Crank speed in steps' }).getByText('100 rad/s', { exact: true }).click();
   await expect(readout(page, 0)).toHaveText('788.6 N');
   await page.getByRole('group', { name: 'Crank speed in steps' }).getByText('200 rad/s').click();
   await expect(readout(page, 0)).toHaveText('−445.7 N');
