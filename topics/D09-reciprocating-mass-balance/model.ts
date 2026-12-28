@@ -71,6 +71,7 @@ export const REASONS = {
   cancel: 'these parts cancel, so there is nothing to point anywhere',
   zeroAllRound: 'this is zero all the way round the turn, so no angle is its largest',
   noShare: 'there is no once-a-turn force to take a share of',
+  noExact: 'the exact force is zero here, so there is nothing to take a share of',
 } as const;
 
 /** The angle brought into 0 up to, but not including, 2π. */
@@ -332,6 +333,8 @@ export type MotionState = 'running' | 'no-reciprocating-mass' | 'at-rest';
 
 export interface CounterweightData {
   readonly counterweight: { readonly massRadiusKgM: number; readonly massKg?: number };
+  /** The share at which the largest once-a-turn force left is least: along (1 - c) P and across c P are then equal. */
+  readonly bestShare: number;
   /** The once-a-turn part left over a turn: sizes. */
   readonly primaryLeftLargest: { readonly along: number; readonly across: number; readonly any: number };
   /** Every part included. */
@@ -394,6 +397,7 @@ function counterweightData(p: Params, one: OneCylinder, weight: Counterweight): 
   const over = (f: (left: ReturnType<typeof leftBy>) => number) => largest((angle) => f(leftBy(one, c, angle)), tie, one.P);
   return {
     counterweight: { massRadiusKgM, ...(weight.radiusM === undefined ? {} : { massKg: massRadiusKgM / weight.radiusM }) },
+    bestShare: 0.5,
     primaryLeftLargest: { along: (1 - c) * one.P, across: c * one.P, any: Math.max(1 - c, c) * one.P },
     exactLeftLargest: {
       along: over((left) => Math.abs(left.alongExact)),
@@ -482,6 +486,8 @@ export interface CylinderForces {
   readonly secondary: number;
   /** primary + secondary: approximate. */
   readonly shortForm: number;
+  /** What the short form misses here: exact less short, and its size as a share of P and of the exact force. */
+  readonly shortFormMiss: { readonly forceN: number; readonly percentOfP: number | Withheld; readonly percentOfExact: number | Withheld };
 }
 export interface EngineForces {
   readonly exactForce: number;
@@ -495,6 +501,8 @@ export interface EngineForces {
 export interface LeftForces {
   readonly alongExact: number;
   readonly alongPrimary: number;
+  /** The short form of the force left along the stroke: the once-a-turn part left and the secondary. Approximate. */
+  readonly alongShort: number;
   readonly across: number;
   /** The once-a-turn part left: (alongPrimary, across). */
   readonly primarySize: number;
@@ -509,14 +517,24 @@ export interface QueryData {
   readonly counterweightLeft?: LeftForces;
 }
 
+function shortFormMiss(one: OneCylinder, exact: number, short: number): CylinderForces['shortFormMiss'] {
+  const forceN = exact - short + 0;
+  return {
+    forceN,
+    percentOfP: one.P === 0 ? underdetermined('%', REASONS.noShare) : (100 * Math.abs(forceN)) / one.P,
+    // Of the exact force, with its sign: positive where the short form is the smaller of the two.
+    percentOfExact: one.P === 0 || isZeroOnScale(Math.abs(exact), one.P) ? underdetermined('%', REASONS.noExact) : (100 * forceN) / exact,
+  };
+}
 function cylinderForces(one: OneCylinder, cylinder: Cylinder, theta: number): CylinderForces {
-  const angle = inTurn(theta + cylinder.crankAngleRad);
+  const angle = inTurn(theta + cylinder.crankAngleRad), exactForce = one.exact(angle), shortForm = one.short(angle);
   return {
     crankAngleRad: angle,
-    exactForce: one.exact(angle),
+    exactForce,
     primary: one.P * Math.cos(angle) + 0,
     secondary: (one.P / one.n) * Math.cos(2 * angle) + 0,
-    shortForm: one.short(angle),
+    shortForm,
+    shortFormMiss: shortFormMiss(one, exactForce, shortForm),
   };
 }
 function engineForces(cylinders: readonly Cylinder[], each: readonly CylinderForces[]): EngineForces {
@@ -530,7 +548,7 @@ function engineForces(cylinders: readonly Cylinder[], each: readonly CylinderFor
 function leftAt(one: OneCylinder, share: number, theta: number): LeftForces {
   const left = leftBy(one, share, theta), primarySize = Math.hypot(left.alongPrimary, left.across);
   const primaryDirectionRad = isZeroOnScale(primarySize, one.P) ? underdetermined('rad', REASONS.cancel) : inTurn(Math.atan2(left.across, left.alongPrimary));
-  return { ...left, primarySize, primaryDirectionRad };
+  return { ...left, alongShort: one.short(theta) - share * one.P * Math.cos(theta) + 0, primarySize, primaryDirectionRad };
 }
 
 /** The closed forms at crank angle θ of cylinder 1, from 0 to 2π. Every angle is evaluated directly; nothing is stepped or interpolated. */

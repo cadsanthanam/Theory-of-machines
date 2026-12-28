@@ -3,7 +3,7 @@
 // owner's query; this file scales, places, rounds and words. No React and no SVG.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { d01ForcesAt } from '../D01-slider-crank-forces-torque/model';
-import { PRESET, query, snapshotOf, solve } from './model';
+import { PRESET, SHORT_FORM_POOR_SHARE, query, snapshotOf, solve } from './model';
 import type { Cylinder, Order, Params, QueryData, RunData } from './model';
 
 export type Point = readonly [number, number];
@@ -164,7 +164,7 @@ export function stateSentences(params: Params): string[] {
   if (run.motionState === 'at-rest') return [STATE_SENTENCES.atRest];
   if (params.cylinders.length === 1) {
     return params.counterweight?.share === 0.5
-      ? [`The once-a-turn shake is now ${forceText(run.primaryAmplitude / 2)} in every direction: half of it has moved across the stroke.`]
+      ? [`The once-a-turn shake is now ${forceText(run.primaryLeftLargest!.any)} in every direction: half of it has moved across the stroke.`]
       : [];
   }
   if (run.balanceState === 'primary-and-secondary-balanced') {
@@ -283,7 +283,7 @@ export function forceCurves(params: Params = presetCase()): CurvePlot {
       { id: 'secondary', label: 'twice a turn, approximate', style: 'dashed-long', values: rows.map((c) => c.secondary) },
       { id: 'sum', label: 'sum, approximate', style: 'dotted', values: rows.map((c) => c.shortForm) },
     ],
-    textAlternative: `A wave that repeats once a turn, ${forceText(run.primaryAmplitude)} high, and a smaller wave that repeats twice a turn, ${forceText(run.secondaryAmplitude)} high. Their sum lies ${run.shortFormLargestError.forceN <= 0.05 * run.primaryAmplitude ? 'almost on top of' : 'near'} the exact force. At a quarter turn the exact force is ${forceText(quarter.exactForce)} and the sum is ${forceText(quarter.shortForm)}.`,
+    textAlternative: `A wave that repeats once a turn, ${forceText(run.primaryAmplitude)} high, and a smaller wave that repeats twice a turn, ${forceText(run.secondaryAmplitude)} high. Their sum lies ${run.shortFormLargestError.forceN <= SHORT_FORM_POOR_SHARE * run.primaryAmplitude ? 'almost on top of' : 'near'} the exact force. At a quarter turn the exact force is ${forceText(quarter.exactForce)} and the sum is ${forceText(quarter.shortForm)}.`,
   };
 }
 /** Activity 1, "More": the exact force less the short form. */
@@ -292,7 +292,7 @@ export function gapCurve(params: Params = presetCase()): CurvePlot {
   const worst = run.shortFormLargestError.forceN;
   return {
     title: 'What the short form misses', xLabel: X_LABEL, yLabel: 'Exact minus short form (N)', limitN: Math.max(1, Math.ceil(worst)), angleDeg,
-    curves: [{ id: 'gap', label: 'exact minus sum', style: 'solid', values: rows.map((c) => c.exactForce - c.shortForm) }],
+    curves: [{ id: 'gap', label: 'exact minus sum', style: 'solid', values: rows.map((c) => c.shortFormMiss.forceN) }],
     textAlternative: `The gap between the exact force and the short form over one turn. It is at most ${forceText(worst)}.`,
   };
 }

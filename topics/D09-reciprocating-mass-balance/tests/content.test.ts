@@ -6,9 +6,10 @@ import type { GearProblem } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
-import { ASSESSMENT_NOTE, BEST_SHARE, CASES, HINTS, LAB_CASES, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
+import { shownAnswer } from '../../../src/shared/gears/Problems';
+import { ASSESSMENT_NOTE, CASES, HINTS, LAB_CASES, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import type { Given } from '../content';
-import { FIGURES, OUTCOMES, lesson } from '../lesson';
+import { FIGURES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Bag = Record<string, unknown>;
@@ -94,7 +95,7 @@ const WANT: Readonly<Record<string, Readonly<Record<string, Want>>>> = {
   P101: { P: f('F35', 'primaryAmplitude'), S: f('F35', 'secondaryAmplitude'), primary: f('F35', 'primary'), secondary: f('F35', 'secondary'), sum: f('F35', 'shortForm') },
   P102: { exact: f('F36', 'exactForce'), short: f('F36', 'shortForm'), apart: f('F36', 'apartPercentOfP', PERCENT) },
   P103: { along: f('F37', 'primaryLeftAlong'), across: f('F37', 'primaryLeftAcross'), largest: f('F37', 'primaryLeftLargestAny') },
-  P104: { share: [BEST_SHARE, SHARE], largest: f('F38', 'primaryLeftLargestAny'), mass: f('F38', 'counterweightMassKg', KG) },
+  P104: { share: [(inputsOf('F38') as { counterweight: { share: number } }).counterweight.share, SHARE], largest: f('F38', 'primaryLeftLargestAny'), mass: f('F38', 'counterweightMassKg', KG) },
   P105: { ...four('F39', 'before'), ...four('F39', 'after', 1) },
   P106: { force: f('F40', 'primaryForce'), couple: f('F40', 'primaryCouple', NM) },
 };
@@ -160,7 +161,6 @@ describe('answers and tolerances', () => {
   });
   it('the numbers the feedback names are the values it speaks of', () => {
     const said = (p: string, id: string) => { const a = byId(p).advice![id]!; return 'slips' in a ? a.slips.map((s) => s.says).join(' ') : ''; };
-    expect(said('P005', 'exact')).toContain(`${(p5('exactForce') - shortP5).toFixed(2)} N more than the short form`);
     expect(said('P104', 'share')).toContain(`leaves ${Math.round(2 * num('F38', 'primaryLeftLargestAny'))} N across`);
     expect(said('P106', 'couple')).toContain('50 mm from the middle, not 100 mm');
   });
@@ -214,7 +214,7 @@ const LESSON_POOL = poolOf(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F21
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...OUTCOMES]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     const pools: Readonly<Record<string, number[]>> = { p001SideView: POOLS.P001!, p002Curves: POOLS.P002!, p003Diagrams: POOLS.P003!, p004Diagrams: POOLS.P004! };
     for (const [key, x] of Object.entries(FIGURES)) for (const line of [x.title, x.text]) expect(strangers(line, pools[key] ?? LESSON_POOL), `${key}: ${line}`).toEqual([]);
@@ -224,6 +224,24 @@ describe('every printed number is a number of the reference', () => {
     expect(strangers('P = 568.49 N at 97.4°', POOLS.P001!)).toEqual([]);
     expect(strangers('P = 568.59 N at 97.6°', POOLS.P001!)).toEqual(['568.59', '97.6']);
     expect(strangers('the force is −189.50 N and 165 N', POOLS.P001!)).toEqual(['165']);
+  });
+});
+
+describe('what a learner reads', () => {
+  const replies = (p: GearProblem) => Object.values(p.advice ?? {}).flatMap((a) => ('slips' in a ? [a.otherwise, ...a.slips.map((s) => s.says)] : [...a]));
+  it('a balanced force or couple is answered as a plain zero', () => {
+    const zeros = all.flatMap((p) => p.fields.flatMap((x) => (x.kind === 'number' && Math.abs(x.expected) < 1e-6 ? [[`${p.id}.${x.id}`, x] as const] : [])));
+    expect(zeros.map(([name]) => name)).toContain('D09-P004.force1');
+    for (const [name, x] of zeros) expect([x.expected, shownAnswer(x)], name).toEqual([0, `0 ${x.unit}`]);
+  });
+  it('no reply says how a choice or a value comes out', () => {
+    // each of these told the learner a marked answer before the learner had it
+    for (const p of [...practice, ...items]) for (const said of replies(p)) {
+      expect(said, p.id).not.toMatch(/they add to (0|nothing)|come back to the start|arrows cancel|cancel in both|is zero in both|that force is the same|two point one way|N more than the short form|% of P|only as long as one/);
+    }
+  });
+  it('calls the cards by the names they carry', () => {
+    for (const line of [...all.flatMap(words), ...strings(lesson), ...strings(FIGURES), ASSESSMENT_NOTE, ...SOLVE_NOTE]) expect(line).not.toMatch(/(worked|practice) problem \d/i);
   });
 });
 
@@ -243,8 +261,8 @@ function printedSums(line: string): { sum: string; got: number; want: number; pl
     return [{ sum: `${left} = ${m[1]}`, got, want: Number(m[1]!.replace('−', '-')), places: m[2]?.length ?? 0 }];
   });
 }
-/** Working values are shown to four or five figures but carried in full, so the last figure may differ by one. */
-const offBy = (s: { got: number; want: number; places: number }) => Math.abs(s.got - s.want) > Math.max(1.5 * 10 ** -s.places, 0.002 * Math.abs(s.want));
+/** A line repeats from the figures it prints: the result is the sum of the printed operands to the printed places. */
+const offBy = (s: { got: number; want: number; places: number }) => Math.abs(s.got - s.want) > 0.5 * 10 ** -s.places + 1e-9;
 
 describe('printed arithmetic', () => {
   const lines = [...all.flatMap(words), ...strings(lesson)];
@@ -256,7 +274,7 @@ describe('printed arithmetic', () => {
   it('the check would see a wrong one', () => {
     expect(printedSums('F = 799.44 × (cos 45° + 0.25 ÷ 87.77) = 576.6 N').filter(offBy)).toHaveLength(1);
     expect(printedSums('across −⅔ × 568.49 × sin 30° = −198.50 N').filter(offBy)).toHaveLength(1);
-    expect(printedSums('P = 1.5 × 0.055 × 104.72² = 904.71 N and 96 ÷ 80 = 1.20 kg').filter(offBy)).toEqual([]);
+    expect(printedSums('P = 1.5 × 0.055 × 104.7198² = 904.71 N and 96 ÷ 80 = 1.20 kg').filter(offBy)).toEqual([]);
   });
 });
 
@@ -301,9 +319,8 @@ describe('questions and feedback', () => {
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
   });
-  it('asks for recall of every objective, has an outcome for each, and ends the scope line with the draft notice', () => {
+  it('asks for recall of every objective and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
-    expect(OUTCOMES).toHaveLength(metadata.objectives.length);
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.topicId).toBe(metadata.id);
   });
