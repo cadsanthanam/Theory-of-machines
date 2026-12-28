@@ -101,6 +101,7 @@ describe('readings at an angle', () => {
     expect(cursorRows(run, 0, true).at(-1)![0]).toBe('Estimate, approximate');
     const stalled = runOf({ ...PRESETS[3], inertiaKgM2: 8 }).data as D03Run;
     expect(cursorRows(stalled, 300, false).at(-1)![1]).toBe('the machine has stopped');
+    expect(cursorRows(stalled, 0, false).at(-1)![1]).toBe('not reached');
   });
   it('lists the angles of the table', () => {
     const rows = tableRows(run);

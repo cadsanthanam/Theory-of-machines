@@ -86,7 +86,8 @@ const base: Settings = { curve: 'formula', statement: 'midpoint', inertiaKgM2: 2
 export const PRESETS: Readonly<Record<Activity, Settings>> = {
   1: base,
   2: { ...base, inertiaKgM2: SIZED_INERTIA },
-  3: { ...base, statement: 'at-angle', inertiaKgM2: 12, speedRevMin: SLOW_REV_MIN, angleDeg: FASTEST_DEG },
+  // The cursor starts just past the angle where the speed is given, so that there is a speed to read at every flywheel.
+  3: { ...base, statement: 'at-angle', inertiaKgM2: 12, speedRevMin: SLOW_REV_MIN, angleDeg: FASTEST_DEG, thetaDeg: Math.ceil(FASTEST_DEG) },
 };
 export const INERTIA_STEPS = [2, 5, 10, 20, 40] as const;
 export const ALLOWED_STEPS = [1, 4, 2] as const;
@@ -193,15 +194,17 @@ export function readingAt(run: D03Run, thetaDeg: number): Reading {
   return { thetaDeg, energyJ, speedRadS: value(d.speedRadS), estimateRadS: value(d.speedLinearisedRadS), flywheelJ: value(d.flywheelEnergyJ), timeS: value(d.timeFromRefS) };
 }
 
-const speedText = (radS: number | null): string => (radS === null ? 'the machine has stopped' : `${sig(rpm(radS))} rev/min (${sig(radS)} rad/s)`);
+/** In a stopped run the angles before the one where the speed is given belong to the next turn, which the machine never reaches. */
+const before = (run: D03Run, thetaDeg: number): boolean => run.stallAngleRad !== undefined && run.params.speed.kind === 'at-angle' && thetaDeg * DEG < run.params.speed.angleRad - 1e-9;
+const speedText = (radS: number | null, none: string): string => (radS === null ? none : `${sig(rpm(radS))} rev/min (${sig(radS)} rad/s)`);
 /** The values beside the cursor. The estimate is shown only when asked for. */
 export function cursorRows(run: D03Run, thetaDeg: number, showEstimate: boolean): Rows {
-  const p = readingAt(run, thetaDeg);
+  const p = readingAt(run, thetaDeg), none = before(run, thetaDeg) ? 'not reached' : 'the machine has stopped';
   return [
     ['Crank angle', `${sig(p.thetaDeg)}°`],
     ['Stored energy', `${signed(p.energyJ)} J`],
-    ['Speed', speedText(p.speedRadS)],
-    ...(showEstimate ? [['Estimate, approximate', speedText(p.estimateRadS)] as const] : []),
+    ['Speed', speedText(p.speedRadS, none)],
+    ...(showEstimate ? [['Estimate, approximate', speedText(p.estimateRadS, none)] as const] : []),
   ];
 }
 
@@ -277,9 +280,11 @@ export function energyPlot(run: D03Run, options: { readonly y?: Range } = {}): E
 
 export interface SpeedPlot {
   readonly title: string; readonly yLabel: string; readonly xLabel: string; readonly spanDeg: number; readonly ticksDeg: readonly number[]; readonly y: Range;
-  /** The exact speed, in rev/min. More than one piece only where a stopped run wraps past the end of the cycle. */
+  /** The unit of every speed of this plot. */
+  readonly unit: SpeedUnit;
+  /** The exact speed. More than one piece only where a stopped run wraps past the end of the cycle. */
   readonly exact: readonly (readonly Point[])[];
-  /** The straight-line estimate, in rev/min. */
+  /** The straight-line estimate. */
   readonly estimate: readonly (readonly Point[])[];
   readonly estimateLabel: string;
   /** The speed band; null where the machine stops or the model gives no speeds. */
@@ -290,11 +295,13 @@ export interface SpeedPlot {
   readonly markers: readonly Marker[];
   /** Where the curve ends at nothing. */
   readonly stop: { readonly deg: number; readonly label: string } | null;
-  /** The estimate less the exact speed, magnified, in rev/min. */
+  /** The estimate less the exact speed, magnified. */
   readonly gap: { readonly points: readonly (readonly Point[])[]; readonly y: Range; readonly title: string } | null;
   readonly alt: string;
 }
-export function speedPlot(run: D03Run, options: { readonly y?: Range } = {}): SpeedPlot {
+export type SpeedUnit = 'rev/min' | 'rad/s';
+export function speedPlot(run: D03Run, options: { readonly y?: Range; readonly unit?: SpeedUnit } = {}): SpeedPlot {
+  const unit = options.unit ?? 'rev/min', shown = (radS: number): number => (unit === 'rad/s' ? radS : rpm(radS));
   const spanDeg = (run.energyRun as D02CurveRun).cycleSpanRad / DEG;
   const readings = samplesOf(run).map((deg) => readingAt(run, deg));
   const pieces = (value: (r: Reading) => number | null): Point[][] => {
@@ -308,33 +315,33 @@ export function speedPlot(run: D03Run, options: { readonly y?: Range } = {}): Sp
     }
     return out;
   };
-  const exact = pieces((r) => (r.speedRadS === null ? null : rpm(r.speedRadS)));
-  const estimate = pieces((r) => (r.speedRadS === null || r.estimateRadS === null ? null : rpm(r.estimateRadS)));
-  const gapPoints = pieces((r) => (r.speedRadS === null || r.estimateRadS === null ? null : rpm(r.estimateRadS - r.speedRadS)));
+  const exact = pieces((r) => (r.speedRadS === null ? null : shown(r.speedRadS)));
+  const estimate = pieces((r) => (r.speedRadS === null || r.estimateRadS === null ? null : shown(r.estimateRadS)));
+  const gapPoints = pieces((r) => (r.speedRadS === null || r.estimateRadS === null ? null : shown(r.estimateRadS - r.speedRadS)));
   const stopped = run.stallAngleRad !== undefined;
   const high = run.speedMaxRadS, low = run.speedMinRadS, mid = run.speedMidRadS, mean = run.timeMeanSpeedRadS;
-  const band = !stopped && high.status === 'valid' && low.status === 'valid' ? { low: rpm(low.valueSI!), high: rpm(high.valueSI!) } : null;
+  const band = !stopped && high.status === 'valid' && low.status === 'valid' ? { low: shown(low.valueSI!), high: shown(high.valueSI!) } : null;
   const markers: Marker[] = !band ? [] : extremePoints(run).map((m) => {
     const value = m.kind === 'high' ? band.high : band.low;
-    return { deg: m.deg, value, kind: m.kind, label: m.kind === 'high' ? 'fastest' : 'slowest', valueText: `${sig(value)} rev/min` };
+    return { deg: m.deg, value, kind: m.kind, label: m.kind === 'high' ? 'fastest' : 'slowest', valueText: `${sig(value)} ${unit}` };
   });
   const stop = stopped ? { deg: (run.stallAngleRad! / DEG) % spanDeg, label: 'stops here' } : null;
   const values = [...exact, ...estimate].flat().map((p) => p.value);
   const gaps = gapPoints.flat().map((p) => p.value);
   const of = (kind: 'high' | 'low') => listed(markers.filter((m) => m.kind === kind).map((m) => `${sig(m.deg)}°`));
   const alt = stop
-    ? `The speed curve starts at ${sig((run.params.speed as { angleRad: number }).angleRad / DEG)}° at ${sig(rpm(run.params.speed.speedRadS))} rev/min, falls, and reaches zero at ${sig(stop.deg)}°, before the turn is complete.`
+    ? `The speed curve starts at ${sig((run.params.speed as { angleRad: number }).angleRad / DEG)}° at ${sig(shown(run.params.speed.speedRadS))} ${unit}, falls, and reaches zero at ${sig(stop.deg)}°, before the turn is complete.`
     : band && markers.length
-      ? `The speed runs from ${sig(band.low)} to ${sig(band.high)} rev/min. It is fastest at ${of('high')} and slowest at ${of('low')}.`
-      : band ? `The speed is steady at ${sig(band.high)} rev/min.` : 'No speed curve.';
+      ? `The speed runs from ${sig(band.low)} to ${sig(band.high)} ${unit}. It is fastest at ${of('high')} and slowest at ${of('low')}.`
+      : band ? `The speed is steady at ${sig(band.high)} ${unit}.` : 'No speed curve.';
   return {
-    title: 'Speed against crank angle', yLabel: 'Speed (rev/min)', xLabel: angleLabel(spanDeg), spanDeg, ticksDeg: ticksOf(spanDeg),
+    title: 'Speed against crank angle', yLabel: `Speed (${unit})`, unit, xLabel: angleLabel(spanDeg), spanDeg, ticksDeg: ticksOf(spanDeg),
     y: options.y ?? rangeAround(stop ? [0, ...values] : values),
     exact, estimate, estimateLabel: 'approximate', band,
-    midpoint: !stopped && mid.status === 'valid' ? rpm(mid.valueSI!) : null,
-    timeMean: mean.status === 'valid' ? rpm(mean.valueSI!) : null,
+    midpoint: !stopped && mid.status === 'valid' ? shown(mid.valueSI!) : null,
+    timeMean: mean.status === 'valid' ? shown(mean.valueSI!) : null,
     markers, stop,
-    gap: gaps.length ? { points: gapPoints, y: rangeAround([0, ...gaps]), title: 'Estimate less exact speed (rev/min), magnified' } : null,
+    gap: gaps.length ? { points: gapPoints, y: rangeAround([0, ...gaps]), title: `Estimate less exact speed (${unit}), magnified` } : null,
     alt,
   };
 }
@@ -367,8 +374,8 @@ export function flywheelPose(thetaDeg: number): { readonly centre: readonly [num
 export const TABLE_HEAD = ['Crank angle (degrees)', 'Stored energy (J)', 'Speed (rad/s)', 'Speed (rev/min)', 'Estimate, approximate (rad/s)', 'Estimate, approximate (rev/min)'] as const;
 export const tableRows = (run: D03Run): readonly (readonly string[])[] =>
   samplesOf(run, 10).map((deg) => {
-    const p = readingAt(run, deg);
-    const pair = (radS: number | null) => (radS === null ? ['stopped', 'stopped'] : [sig(radS), sig(rpm(radS))]);
+    const p = readingAt(run, deg), none = before(run, deg) ? 'not reached' : 'stopped';
+    const pair = (radS: number | null) => (radS === null ? [none, none] : [sig(radS), sig(rpm(radS))]);
     return [sig(deg), signed(p.energyJ), ...pair(p.speedRadS), ...pair(p.speedRadS === null ? null : p.estimateRadS)];
   });
 
@@ -406,6 +413,24 @@ export function read(texts: Texts, kept: Settings): Entry {
   }
   return Object.keys(errors).length ? { settings: null, errors } : { settings: { ...kept, ...value }, errors };
 }
+
+// ---- A kept run beside the present one (master U5): the inputs that differ, and the four readings of each.
+export function changedInputs(kept: Settings, now: Settings): string {
+  const curveName = (c: CurveChoice) => CURVE_CHOICES.find(([k]) => k === c)![1], statementName = (c: Statement) => STATEMENT_CHOICES.find(([k]) => k === c)![1];
+  const changes: string[] = [];
+  if (kept.curve !== now.curve) changes.push(`Torque curve: ${curveName(kept.curve)} → ${curveName(now.curve)}`);
+  if (kept.statement !== now.statement) changes.push(`Given speed: ${statementName(kept.statement)} → ${statementName(now.statement)}`);
+  const keys: readonly Key[] = now.statement === 'at-angle' ? ['inertiaKgM2', 'speedRevMin', 'angleDeg'] : ['inertiaKgM2', 'speedRevMin'];
+  for (const key of keys) {
+    const c = CONTROLS[key], text = (x: number) => `${sig(x)}${c.unit === 'degrees' ? '°' : ` ${c.unit}`}`;
+    if (Math.abs(kept[key] - now[key]) > 1e-9) changes.push(`${c.label}: ${text(kept[key])} → ${text(now[key])}`);
+  }
+  return changes.length ? `${changes.join('. ')}.` : 'No input has changed.';
+}
+export const compareRows = (kept: Outcome<D03Run>, now: Outcome<D03Run>): readonly (readonly string[])[] => {
+  const after = readouts(now);
+  return readouts(kept).map(([name, value], i) => [name, value, after[i]![1]]);
+};
 
 // ---- What an activity shows after its first action. Every number is the model's.
 const coefficientText = (s: Settings) => sig(completed(s).coefficientOfFluctuationOfSpeed.valueSI!);
