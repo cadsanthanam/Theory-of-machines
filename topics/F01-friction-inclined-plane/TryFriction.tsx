@@ -15,8 +15,8 @@ import { Badge, Handle, Key, Scene, add, axes, times } from './Rig';
 import type { Point } from './Rig';
 import {
   ACTIVITIES, DEG, END_OF_RUN, LAB_LINK, PLAYBACK_NOTE, PLAYBACK_SLOWDOWN, PLAY_HELD, RIG, SCRUB_STEP_S, STAGE, TABLE_HEADERS, UNITS_PER_N,
-  dataOf, explored, familyOf, fig, handleDeg, hiddenSettings, holdMark, metrics, motionAt, motionLine, moreLines, newtons, observation, scene, slideEndS, slideLine,
-  stageText, stateSentence, tableRow,
+  WAITING_LINES, dataOf, explored, familyOf, fig, handleDeg, hiddenSettings, holdMark, metrics, motionAt, motionLine, moreLines, newtons, observation, revealed, scene,
+  slideEndS, slideLine, stageText, stateSentence, tableRow,
 } from './view';
 import type { ActivityId } from './view';
 
@@ -106,6 +106,7 @@ export function TryFriction() {
   const space = (e: KeyboardEvent) => { if (a.play && e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const found = explored(id, tried[id]) ? observation(id) : '';
+  const show = revealed(id, guess !== null, tried[id]);
   const moving = time > 0 && end !== null ? motionLine(c, time) : '';
   const note = atEnd ? END_OF_RUN : heldPlay ? PLAY_HELD : '';
   const atLimit = changed && (value === a.handle.min || value === a.handle.max) ? a.endOfRange : '';
@@ -163,7 +164,8 @@ export function TryFriction() {
         <div><dt>g</dt><dd>{RIG.gravityMPerS2} m/s²</dd></div>
         {hiddenSettings(id).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
       </dl>
-      {moreLines(id).map((line) => <p key={line} data-testid="f01-more-line">{line}</p>)}
+      {moreLines(id, show).map((line) => <p key={line} data-testid="f01-more-line">{line}</p>)}
+      {show ? null : <p className="vel-note" data-testid="f01-waiting">{WAITING_LINES[id]}</p>}
       {time > 0 ? <p data-testid="f01-slide">{slideLine(c)}</p> : null}
       <label className="gear-option f01-check"><input type="checkbox" checked={showR} onChange={(e) => setShowR(e.target.checked)} /><span className="gear-dot" aria-hidden="true" />Show the ramp&rsquo;s total push R</label>
       {a.play ? <label className="gear-select">Playback speed<select value={rate} data-testid="f01-rate" onChange={(e) => setRate(Number(e.target.value))}>
