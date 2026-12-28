@@ -1,0 +1,13 @@
+/* C01 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.c01-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.c01-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.c01-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.c01-stage>div{min-width:0}
+.c01-cam-side{width:100%;max-width:420px;margin:0 auto}
+.c01-try .c01-cam{cursor:grab;touch-action:none}.c01-try .c01-cam:active{cursor:grabbing}
+.c01-figure{max-width:420px}
+.c01-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c01-field input{min-height:44px;max-width:220px;font-weight:400}
+.c01-sizes{display:grid;gap:8px;margin:0}.c01-sizes h2{margin:0;font-size:15px}.c01-sizes button{justify-self:start}
+.c01-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.c01-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.c01-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

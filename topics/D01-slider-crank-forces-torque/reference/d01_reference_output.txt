@@ -1689,4 +1689,54 @@ Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural sc
     rig at 30 deg, at rest: torque arm and OM = x tan phi    0.025000 m, 0.025000 m
     P106: theta + phi                                        37.1808 deg
   route pairs in this section that differ beyond tolerance: 0
+
+================================================================================================
+21. Runtime wave 2: numbers of the written sections that no fixture holds
+================================================================================================
+    radialForceAtRest90N                                     -357.770876399966 N
+    rigEffortAtExtendedStop50N                               +1097.14285714286 N
+    rigEffortAtExtendedStop150N                              +274.285714285714 N
+    rigEffortAtExtendedStop200N                              -445.714285714286 N
+    rigReversal09RadS                                        +153.704261489394 rad/s
+    rigReversal11RadS                                        +187.860764042593 rad/s
+    rig000MassTimesD2xKgM                                    -0.0411428571428571 kg m
+    rig060MassTimesD2xKgM                                    -0.011435709879031 kg m
+    rig120MassTimesD2xKgM                                    +0.020564290120969 kg m
+    p002SlipInertiaTakenAwayN                                +1151.98850924642 N
+    p003SinSlant                                             +0.160696902421635
+    p003CosSlant                                             +0.987003802197383
+    p003ThetaPlusSlantDeg                                    +49.2473492326296 deg
+    p004SinSlant                                             +0.176776695296637
+    p004CosSlant                                             +0.984250984251476
+    p004ThetaPlusSlantDeg                                    +145.182067403159 deg
+    p004SlipSideThrustWithCrankAngleN                        -2869.25008734852 N
+    p005ShortInertiaForceN                                   +252.661872667888 N
+    p005ShortPistonEffortN                                   +6886.60743261492 N
+    p005ShortTorqueArmM                                      +0.101036297108185 m
+    p005ShortLowPercent                                      +0.625731242818811 %
+    p005ThetaPlusSlantDeg                                    +76.7786548809604 deg
+    p006ShortMassTimesAccelerationN                          +738.199940601261 N
+    p006ShortTorqueArmM                                      -0.0297395824400428 m
+    p006ThetaPlusSlantDeg                                    +234.745087491705 deg
+    p006SlipWithoutWeightNm                                  -30.9648133768637 N m
+    p008MassTimesD2xKgM                                      -0.0680123702872393 kg m
+    p008CosSlant                                             +0.996337738343514
+    p008SlipReversalCrankOnlyRadS                            +126.343446949728 rad/s
+    p101SlipInertiaForceN                                    +1480.4406601634 N
+    p101SlipPistonEffortN                                    -680.440660163404 N
+    p103SlipSideThrustN                                      +2860.2086222261 N
+    p104ThetaPlusSlantDeg                                    +149.24734923263 deg
+    p105SlipTorqueNm                                         +210 N m
+    p105ThetaPlusSlantDeg                                    +43.244296645318 deg
+    p106SlipWithoutInertiaNm                                 +50.2514879722347 N m
+    p106SlipInertiaAddedNm                                   +166.05692575162 N m
+    p106ThetaPlusSlantDeg                                    +37.1807557814583 deg
+    p107MassTimesD2xKgM                                      -0.108 kg m
+    p107SlipRadS                                             +133.630620956212 rad/s
+    p108SlipExtendedStopRadS                                 +133.333333333333 rad/s
+    p002BoreAreaM2                                           +0.00502654824574367 m2
+    p103SinSlant                                             +0.218869840891137
+    p103CosSlant                                             +0.975754063659634
+    rig030ThetaPlusSlantDeg                                  +38.2132107017382 deg
+    rigMostNegativeInertiaForceN                             -229.697008302024 N
 END

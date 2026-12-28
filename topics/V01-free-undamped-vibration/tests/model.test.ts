@@ -11,8 +11,8 @@ type Fixture = { id: string; model: string; inputsSI: Record<string, unknown>; q
 const fixtures = file.fixtures as unknown as Fixture[];
 const byId = (id: string) => fixtures.find((f) => f.id === id)!;
 
-/** Numbers of the lesson's side notes that the model does not give: it refuses the case they belong to. */
-const NOT_MODEL_OUTPUTS = ['V01-F10 doublingTimeForTheSideNoteS'];
+/** Values of a refused case that another entry of the model gives, each checked in its own test below. */
+const OWN_TEST = ['V01-F10 doublingTimeForTheSideNoteS'];
 
 const ok = <T>(r: Outcome<T>): T => {
   if (r.status !== 'valid') throw new Error(`${r.status} ${r.diagnostics.map((d) => d.code).join()}`);
@@ -137,25 +137,27 @@ function atPosition(i: Record<string, number>): Got {
 
 /** Fixtures whose whole content is a refusal. */
 const REFUSALS = ['V01-F9', 'V01-F10', 'V01-F11', 'V01-F15', 'V01-F33'];
+/** Parts of the worked steps and named slips: numbers of the written sections, checked there (content.test.ts), not results of the model. */
+const PRINTED = ['V01-F35', 'V01-F36'];
 
 describe('every fixture of this topic', () => {
-  it('is here: 35 fixtures with unique names and 173 expected values', () => {
-    expect(fixtures).toHaveLength(35);
-    expect(new Set(fixtures.map((f) => f.id)).size).toBe(35);
-    expect(fixtures.reduce((n, f) => n + (f.expected?.length ?? 0), 0)).toBe(173);
+  it('is here: 37 fixtures with unique names and 210 expected values', () => {
+    expect(fixtures).toHaveLength(37);
+    expect(new Set(fixtures.map((f) => f.id)).size).toBe(37);
+    expect(fixtures.reduce((n, f) => n + (f.expected?.length ?? 0), 0)).toBe(210);
     expect(file.conventionId).toBe(model.CONVENTION_ID);
     expect(file.gravityMPerS2).toBe(model.GRAVITY_M_S2);
   });
-  for (const f of fixtures.filter((x) => !REFUSALS.includes(x.id))) it(f.id, () => {
+  for (const f of fixtures.filter((x) => !REFUSALS.includes(x.id) && !PRINTED.includes(x.id))) it(f.id, () => {
     const got = values(f);
     for (const e of f.expected ?? []) {
       expect(Object.keys(got), e.quantity).toContain(e.quantity);
       expect(Math.abs(got[e.quantity]! - e.value), e.quantity).toBeLessThanOrEqual(e.atol + e.rtol * Math.abs(e.value));
     }
   });
-  it('skips only the values the model does not give', () => {
+  it('leaves out of the loop only the values that have their own test', () => {
     const skipped = fixtures.filter((f) => REFUSALS.includes(f.id)).flatMap((f) => (f.expected ?? []).map((e) => `${f.id} ${e.quantity}`));
-    expect(skipped).toEqual(NOT_MODEL_OUTPUTS);
+    expect(skipped).toEqual(OWN_TEST);
   });
 
   it('V01-F0: the block is at rest position a quarter period after release', () => {
@@ -168,6 +170,13 @@ describe('every fixture of this topic', () => {
     expect(r.diagnostics.map((d) => d.code)).toEqual([want.code]);
     expect(r.data).toBeUndefined();
     if (want.field) expect(r.diagnostics[0]!.fields).toEqual([want.field]);
+  });
+  it('V01-F10: the doubling time of the side note comes from its own entry, which takes only a spring that pushes away', () => {
+    const f = byId('V01-F10'), want = f.expected![0]!, { massKg, stiffnessNPerM } = f.inputsSI as unknown as TranslationalParameters;
+    const got = ok(model.runAwayDoublingTime({ massKg, stiffnessNPerM })).doublingTimeS;
+    expect(Math.abs(got - want.value)).toBeLessThanOrEqual(want.atol + want.rtol * want.value);
+    for (const bad of [0, 1000, -0.01, -2e9, NaN]) expect(model.runAwayDoublingTime({ massKg, stiffnessNPerM: bad }).status, String(bad)).toBe('invalid-input');
+    expect(model.runAwayDoublingTime({ massKg: 0, stiffnessNPerM }).status).toBe('invalid-input');
   });
   it('V01-F11: a mass of zero or below is refused', () => {
     const f = byId('V01-F11');

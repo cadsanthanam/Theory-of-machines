@@ -826,3 +826,564 @@ P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
   F6 grid360leastAt in rad                                   0.261799387799149
   F6 grid3600greatestAt in rad                               5.74387856831334
   F6 grid3600leastAt in rad                                  0.263544717051144
+
+==============================================================================
+21. NUMBERS PRINTED BY THE APP'S WRITTEN SECTIONS (every value above is unchanged)
+==============================================================================
+  written p001.AMm                                           (1.83697019872103e-15, 30)
+  written p001.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p001.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p001.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p001.O4Mm                                          (80, 0)
+  written p001.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p001.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p001.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p001.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p001.w3                                            -21.6795364043204
+  written p001.w4                                            36.0554905146422
+  written p001.al3                                           3098.43965453684
+  written p001.al4                                           2617.31443021215
+  written p001.aA                                            (-1.83697019872103e-14, -300)
+  written p001.aASize                                        300
+  written p001.aB                                            (-126.431727492826, -160.81865097606)
+  written p001.aBSize                                        204.566908904105
+  written p001.aG3                                           (-63.2158637464132, -230.40932548803)
+  written p001.aG3Size                                       238.924052161046
+  written p001.aG4                                           (-63.2158637464132, -80.4093254880302)
+  written p001.aG4Size                                       102.283454452052
+  written p001.vG3                                           (-2.63983198885747, -0.541554311759458)
+  written p001.vG3Size                                       2.6948087134304
+  written p001.vG4                                           (-1.13983198885747, -0.541554311759458)
+  written p001.vG4Size                                       1.26194216801248
+  written p001.mG3v                                          58.3316846017335
+  written p001.Ial3                                          -4.03036411722729
+  written p001.mG4v                                          27.744355350031
+  written p001.Ial4                                          9.24811845001033
+  written p001.kinetic                                       91.2937942845476
+  written p001.weightPower                                   0
+  written p001.loadPower                                     0
+  written p001.weight2                                       1.4709975
+  written p001.weight3                                       1.96133
+  written p001.weight4                                       2.353596
+  written p001.I3                                            6e-05
+  written p001.I4                                            9.8e-05
+  written p001.P3                                            (12.6431727492826, 46.081865097606)
+  written p001.P3Size                                        47.7848104322092
+  written p001.P4                                            (15.1718072991392, 19.2982381171273)
+  written p001.P4Size                                        24.5480290684926
+  written p001.F43                                           (17.7880920122332, -3.28535727189076)
+  written p001.F43Size                                       18.0889410922707
+  written p001.F14                                           (2.61628471309406, -22.583595389018)
+  written p001.F14Size                                       22.7346371511587
+  written p001.F32                                           (30.4312647615159, 42.7965078257153)
+  written p001.F32Size                                       52.5128837244917
+  written p001.F12                                           (-30.4312647615159, -42.7965078257153)
+  written p001.F12Size                                       52.5128837244917
+  written p001.C3                                            -0.18590637927221
+  written p001.C4                                            -0.256496814160791
+  written p001.k1                                            -1.02598725664316
+  written p001.k2                                            -0.755173078027428
+  written p001.T                                             0.912937942845476
+  written p001.inertiaCouple4                                -0.256496814160791
+  written p001.crossG4                                       -0.769490442482373
+  written p001.crossG3                                       0.941079457299639
+  written p001.D                                             -0.00415692193816531
+  written p001.numeratorX                                    -0.0739437099237553
+  written p001.numeratorY                                    0.0136569737182336
+  written shared.frameO2                                     (30.4312647615159, 42.7965078257153)
+  written shared.frameO4                                     (-2.61628471309406, 22.583595389018)
+  written shared.frameSum                                    (27.8149800484218, 65.3801032147333)
+  written shared.wrongProduct                                9129.37942845476
+  written p002.AMm                                           (1.83697019872103e-15, 30)
+  written p002.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p002.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p002.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p002.O4Mm                                          (80, 0)
+  written p002.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p002.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p002.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p002.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p002.w3                                            -0.216795364043204
+  written p002.w4                                            0.360554905146422
+  written p002.al3                                           0
+  written p002.al4                                           0
+  written p002.aA                                            (0, 0)
+  written p002.aASize                                        0
+  written p002.aB                                            (0, 0)
+  written p002.aBSize                                        0
+  written p002.aG3                                           (0, 0)
+  written p002.aG3Size                                       0
+  written p002.aG4                                           (0, 0)
+  written p002.aG4Size                                       0
+  written p002.vG3                                           (-0.0263983198885747, -0.00541554311759458)
+  written p002.vG3Size                                       0.026948087134304
+  written p002.vG4                                           (-0.0113983198885747, -0.00541554311759458)
+  written p002.vG4Size                                       0.0126194216801248
+  written p002.weight2                                       1.4709975
+  written p002.weight3                                       1.96133
+  written p002.weight4                                       2.353596
+  written p002.I3                                            6e-05
+  written p002.I4                                            9.8e-05
+  written p002.P3                                            (0, -1.96133)
+  written p002.P3Size                                        1.96133
+  written p002.P4                                            (0, -2.353596)
+  written p002.P4Size                                        2.353596
+  written p002.F43                                           (-0.77892226007433, 0.462632228117597)
+  written p002.F43Size                                       0.905951690617306
+  written p002.F14                                           (-0.77892226007433, 2.8162282281176)
+  written p002.F14Size                                       2.92196189572788
+  written p002.F32                                           (-0.77892226007433, -1.4986977718824)
+  written p002.F32Size                                       1.68902779689518
+  written p002.F12                                           (0.77892226007433, 2.9696952718824)
+  written p002.F12Size                                       3.07014818780462
+  written p002.C3                                            0
+  written p002.C4                                            0
+  written p002.k1                                            0.0353510670288121
+  written p002.k2                                            0.0489939774759899
+  written p002.T                                             -0.0233676678022299
+  written p002.inertiaCouple4                                0
+  written p002.crossG4                                       0.0353510670288121
+  written p002.crossG3                                       -0.0489939774759899
+  written p002.D                                             -0.00415692193816531
+  written p002.numeratorX                                    0.00323791903102828
+  written p002.numeratorY                                    -0.00192312605836433
+  written p002.inertiaF12                                    (-0.304312647615159, -0.427965078257153)
+  written p002.inertiaF32                                    (0.304312647615159, 0.427965078257153)
+  written p002.inertiaF43                                    (0.177880920122332, -0.0328535727189076)
+  written p002.inertiaF14                                    (0.0261628471309406, -0.22583595389018)
+  written p002.inertiaT                                      0.00912937942845476
+  written p002.totalF12                                      (0.474609612459171, 2.54173019362525)
+  written p002.totalF12Size                                  2.58566174536131
+  written p002.totalF32                                      (-0.474609612459171, -1.07073269362525)
+  written p002.totalF32Size                                  1.17120569732077
+  written p002.totalF43                                      (-0.601041339951998, 0.429778655398689)
+  written p002.totalF43Size                                  0.738891321486183
+  written p002.totalF14                                      (-0.75275941294339, 2.59039227422742)
+  written p002.totalF14Size                                  2.69755053115821
+  written p002.kinetic10                                     0.0912937942845476
+  written p002.gravityPower                                  0.233676678022299
+  written p002.netPower                                      -0.142382883737751
+  written p002.totalT                                        -0.0142382883737751
+  written p002.ratio                                         2.55961185372543
+  written p003.AMm                                           (-30, 3.67394039744206e-15)
+  written p003.BMm                                           (19.0909090909091, 34.4975744745641)
+  written p003.G3Mm                                          (-5.45454545454546, 17.2487872372821)
+  written p003.G4Mm                                          (49.5454545454545, 17.2487872372821)
+  written p003.O4Mm                                          (80, 0)
+  written p003.G3minusAMm                                    (24.5454545454545, 17.2487872372821)
+  written p003.G4minusO4Mm                                   (-30.4545454545455, 17.2487872372821)
+  written p003.uMm                                           (-60.9090909090909, 34.4975744745641)
+  written p003.wMm                                           (49.0909090909091, 34.4975744745641)
+  written p003.w3                                            27.2727272727273
+  written p003.w4                                            27.2727272727273
+  written p003.al3                                           3502.0264996906
+  written p003.al4                                           -2822.52882064616
+  written p003.aA                                            (300, -3.67394039744206e-14)
+  written p003.aASize                                        300
+  written p003.aB                                            (142.67468069121, 146.258311615301)
+  written p003.aBSize                                        204.32219220363
+  written p003.aG3                                           (221.337340345605, 73.1291558076504)
+  written p003.aG3Size                                       233.105323106114
+  written p003.aG4                                           (71.3373403456048, 73.1291558076504)
+  written p003.aG4Size                                       102.161096101815
+  written p003.vG3                                           (-0.470421470107693, -2.33057851239669)
+  written p003.vG3Size                                       2.37758124193128
+  written p003.vG4                                           (-0.470421470107693, -0.830578512396694)
+  written p003.vG4Size                                       0.954545454545455
+  written p003.mG3v                                          -54.9110152380252
+  written p003.Ial3                                          5.73058881767553
+  written p003.mG4v                                          -22.6315492709992
+  written p003.Ial4                                          -7.54384975699973
+  written p003.kinetic                                       -79.3558254483486
+  written p003.weightPower                                   0
+  written p003.loadPower                                     0
+  written p003.weight2                                       1.4709975
+  written p003.weight3                                       1.96133
+  written p003.weight4                                       2.353596
+  written p003.I3                                            6e-05
+  written p003.I4                                            9.8e-05
+  written p003.P3                                            (-44.267468069121, -14.6258311615301)
+  written p003.P3Size                                        46.6210646212228
+  written p003.P4                                            (-17.1209616829452, -17.5509973938361)
+  written p003.P4Size                                        24.5186630644356
+  written p003.F43                                           (-11.192486851991, -11.8261106545861)
+  written p003.F43Size                                       16.2827717280108
+  written p003.F14                                           (5.92847483095418, 5.72488673924998)
+  written p003.F14Size                                       8.24142839552085
+  written p003.F32                                           (-55.4599549211119, -26.4519418161162)
+  written p003.F32Size                                       61.445193674485
+  written p003.F12                                           (55.4599549211119, 26.4519418161162)
+  written p003.F12Size                                       61.445193674485
+  written p003.C3                                            -0.210121589981436
+  written p003.C4                                            0.276607824423323
+  written p003.k1                                            1.10643129769329
+  written p003.k2                                            -0.19444087431118
+  written p003.T                                             -0.793558254483486
+  written p003.inertiaCouple4                                0.276607824423323
+  written p003.crossG4                                       0.82982347326997
+  written p003.crossG3                                       0.404562464292616
+  written p003.D                                             -0.00379473319220206
+  written p003.numeratorX                                    0.0424725013605353
+  written p003.numeratorY                                    0.0448769346356123
+  written p003.slipNoCouples.F12                             54.9655500332554
+  written p003.slipNoCouples.F43                             11.9965171504711
+  written p003.slipNoCouples.F14                             14.3506573853931
+  written p003.slipNoCouples.T                               -0.775425645090244
+  written p003.slipSign                                      0.793558254483486
+  written p004.AMm                                           (35.3553390593274, 35.3553390593274)
+  written p004.BMm                                           (136.992844096685, 99.1504608930632)
+  written p004.G3Mm                                          (86.174091578006, 67.2528999761953)
+  written p004.G4Mm                                          (143.496422048342, 49.5752304465316)
+  written p004.O4Mm                                          (150, 0)
+  written p004.G3minusAMm                                    (50.8187525186786, 31.8975609168679)
+  written p004.G4minusO4Mm                                   (-6.50357795165771, 49.5752304465316)
+  written p004.uMm                                           (-13.0071559033154, 99.1504608930632)
+  written p004.wMm                                           (101.637505037357, 63.7951218337358)
+  written p004.w3                                            -14.5422146544447
+  written p004.w4                                            4.90659551532647
+  written p004.al3                                           521.70431002851
+  written p004.al4                                           1126.14473348213
+  written p004.aA                                            (-56.5685424949238, -56.5685424949238)
+  written p004.aASize                                        80
+  written p004.aB                                            (-111.344626246807, -17.0349556914363)
+  written p004.aBSize                                        112.640203788213
+  written p004.aG3                                           (-83.9565843708652, -36.8017490931801)
+  written p004.aG3Size                                       91.6682976581304
+  written p004.aG4                                           (-55.6723131234033, -8.51747784571816)
+  written p004.aG4Size                                       56.3201018941067
+  written p004.vG3                                           (-0.950352384566776, 0.675196354775368)
+  written p004.vG3Size                                       1.16578718999383
+  written p004.vG4                                           (-0.243245603380228, -0.0319104264111799)
+  written p004.vG4Size                                       0.245329775766323
+  written p004.mG3v                                          21.9759733279442
+  written p004.Ial3                                          -3.64163331004011
+  written p004.mG4v                                          4.14415252418396
+  written p004.Ial4                                          1.38138417472799
+  written p004.kinetic                                       23.8598767168161
+  written p004.weightPower                                   0
+  written p004.loadPower                                     -14.7197865459794
+  written p004.weight2                                       0
+  written p004.weight3                                       3.92266
+  written p004.weight4                                       2.941995
+  written p004.I3                                            0.00048
+  written p004.I4                                            0.00025
+  written p004.P3                                            (33.5826337483461, 14.720699637272)
+  written p004.P3Size                                        36.6673190632522
+  written p004.P4                                            (16.701693937021, 2.55524335371545)
+  written p004.P4Size                                        16.896030568232
+  written p004.F43                                           (37.7650594679825, 29.3470520700403)
+  written p004.F43Size                                       47.8272849095776
+  written p004.F14                                           (21.0633655309615, 26.7918087163249)
+  written p004.F14Size                                       34.0802931587015
+  written p004.F32                                           (71.3476932163286, 44.0677517073124)
+  written p004.F32Size                                       83.8597642962861
+  written p004.F12                                           (-71.3476932163286, -44.0677517073124)
+  written p004.F12Size                                       83.8597642962861
+  written p004.C3                                            -0.250418068813685
+  written p004.C4                                            -3.28153618337053
+  written p004.k1                                            -4.12614473348213
+  written p004.k2                                            0.573534582782088
+  written p004.T                                             0.964491581569887
+  written p004.inertiaCouple4                                -0.281536183370533
+  written p004.crossG4                                       -0.844608550111599
+  written p004.crossG3                                       -0.323116513968404
+  written p004.D                                             -0.0109071985640374
+  written p004.numeratorX                                    -0.411911002399965
+  written p004.numeratorY                                    -0.320094124197075
+  written p004.slipNoLoad.F12                                50.855459218359
+  written p004.slipNoLoad.F43                                15.3454332713193
+  written p004.slipNoLoad.F14                                11.5312127642701
+  written p004.slipNoLoad.T                                  0.596496917920402
+  written p004.slipLoadSign.F12                              17.8564052044556
+  written p004.slipLoadSign.F43                              19.0334251458096
+  written p004.slipLoadSign.F14                              35.8221602347026
+  written p004.slipLoadSign.T                                0.228502254270917
+  written p004.slipNoCouples.F12                             79.8482986534856
+  written p004.slipNoCouples.F43                             43.6163795718366
+  written p004.slipNoCouples.F14                             29.5653824778579
+  written p004.slipNoCouples.T                               1.02099780995269
+  written p005.AMm                                           (1.83697019872103e-15, 30)
+  written p005.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p005.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p005.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p005.O4Mm                                          (80, 0)
+  written p005.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p005.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p005.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p005.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p005.w3                                            -0.216795364043204
+  written p005.w4                                            0.360554905146422
+  written p005.al3                                           0
+  written p005.al4                                           0
+  written p005.aA                                            (0, 0)
+  written p005.aASize                                        0
+  written p005.aB                                            (0, 0)
+  written p005.aBSize                                        0
+  written p005.aG3                                           (0, 0)
+  written p005.aG3Size                                       0
+  written p005.aG4                                           (0, 0)
+  written p005.aG4Size                                       0
+  written p005.vG3                                           (-0.0263983198885747, -0.00541554311759458)
+  written p005.vG3Size                                       0.026948087134304
+  written p005.vG4                                           (-0.0113983198885747, -0.00541554311759458)
+  written p005.vG4Size                                       0.0126194216801248
+  written p005.weight2                                       1.4709975
+  written p005.weight3                                       1.96133
+  written p005.weight4                                       2.353596
+  written p005.I3                                            6e-05
+  written p005.I4                                            9.8e-05
+  written p005.P3                                            (0, 0)
+  written p005.P3Size                                        0
+  written p005.P4                                            (0, 0)
+  written p005.P4Size                                        0
+  written p005.F43                                           (18.0277452573211, 11.9895955285046)
+  written p005.F43Size                                       21.650635094611
+  written p005.F14                                           (18.0277452573211, 11.9895955285046)
+  written p005.F14Size                                       21.650635094611
+  written p005.F32                                           (18.0277452573211, 11.9895955285046)
+  written p005.F32Size                                       21.650635094611
+  written p005.F12                                           (-18.0277452573211, -11.9895955285046)
+  written p005.F12Size                                       21.650635094611
+  written p005.C3                                            0
+  written p005.C4                                            -1.5
+  written p005.k1                                            -1.5
+  written p005.k2                                            0
+  written p005.T                                             0.540832357719632
+  written p005.inertiaCouple4                                0
+  written p005.crossG4                                       0
+  written p005.crossG3                                       0
+  written p005.D                                             -0.00415692193816531
+  written p005.numeratorX                                    -0.0749399297558135
+  written p005.numeratorY                                    -0.0498398126821694
+  written p005.sine                                          0.989743318610787
+  written p006.inertiaT                                      0.228234485711369
+  written p006.inertiaF43                                    (4.4470230030583, -0.821339317972689)
+  written p006.T100                                          0.912937942845476
+  written p006.F43at100                                      (17.7880920122332, -3.28535727189076)
+  written p006.slowT                                         0.540832357719632
+  written p006.slowF43                                       (18.0277452573211, 11.9895955285046)
+  written p006.F43                                           (22.4747682603794, 11.1682562105319)
+  written p006.slipHalvedT                                   0.99730132914237
+  written p006.slipHalvedF43                                 28.8416631630986
+  written p006.slipSizes                                     26.1728703676786
+  written p101.slipEndInertia                                0.00081
+  written p101.slipEndCouple                                 1.215
+  written p102.L2                                            0.01
+  written p103.AMm                                           (20, 34.6410161513775)
+  written p103.BMm                                           (103.437697488705, 89.7604377537802)
+  written p103.G3Mm                                          (61.7188487443523, 62.2007269525789)
+  written p103.G4Mm                                          (106.718848744352, 44.8802188768901)
+  written p103.O4Mm                                          (110, 0)
+  written p103.G3minusAMm                                    (41.7188487443523, 27.5597108012013)
+  written p103.G4minusO4Mm                                   (-3.28115125564768, 44.8802188768901)
+  written p103.uMm                                           (-6.56230251129536, 89.7604377537802)
+  written p103.wMm                                           (83.4376974887046, 55.1194216024026)
+  written p103.w3                                            -15.4566608156095
+  written p103.w4                                            13.66413528849
+  written p103.al3                                           1306.84443695838
+  written p103.al4                                           1840.36214238941
+  written p103.aA                                            (-72, -124.707658144959)
+  written p103.aASize                                        144
+  written p103.aB                                            (-163.966473256438, -28.8360581651178)
+  written p103.aBSize                                        166.48279972014
+  written p103.aG3                                           (-117.983236628219, -76.7718581550385)
+  written p103.aG3Size                                       140.762077030171
+  written p103.aG4                                           (-81.9832366282191, -14.4180290825589)
+  written p103.aG4Size                                       83.2413998600701
+  written p103.vG3                                           (-1.6524798670522, 0.555165905340831)
+  written p103.vG3Size                                       1.74324378486365
+  written p103.vG4                                           (-0.613249382510869, -0.0448340946591687)
+  written p103.vG4Size                                       0.61488608798205
+  written p103.mG3v                                          45.7031415121342
+  written p103.Ial3                                          -5.04986280020796
+  written p103.mG4v                                          12.730647129796
+  written p103.Ial4                                          4.24354904326533
+  written p103.kinetic                                       57.6274748849876
+  written p103.weightPower                                   0
+  written p103.loadPower                                     0
+  written p103.weight2                                       0
+  written p103.weight3                                       2.941995
+  written p103.weight4                                       2.4516625
+  written p103.I3                                            0.00025
+  written p103.I4                                            0.00016875
+  written p103.P3                                            (35.3949709884657, 23.0315574465116)
+  written p103.P3Size                                        42.2286231090512
+  written p103.P4                                            (20.4958091570548, 3.60450727063973)
+  written p103.P4Size                                        20.8103499650175
+  written p103.F43                                           (12.9166456442543, 12.6237214196596)
+  written p103.F43Size                                       18.0609544925069
+  written p103.F14                                           (-7.57916351280047, 9.01921414901983)
+  written p103.F14Size                                       11.7809143711193
+  written p103.F32                                           (48.3116166327201, 35.6552788661711)
+  written p103.F32Size                                       60.0442437931509
+  written p103.F12                                           (-48.3116166327201, -35.6552788661711)
+  written p103.F12Size                                       60.0442437931509
+  written p103.C3                                            -0.326711109239595
+  written p103.C4                                            -0.310561111528212
+  written p103.k1                                            -1.24224444611285
+  written p103.k2                                            0.341336212040744
+  written p103.T                                             0.960457914749793
+  written p103.inertiaCouple4                                -0.310561111528212
+  written p103.crossG4                                       -0.931683334584638
+  written p103.crossG3                                       -0.0146251028011493
+  written p103.D                                             -0.00785111457055621
+  written p103.numeratorX                                    -0.101410064820316
+  written p103.numeratorY                                    -0.0991102831725317
+  written p103.slipNoCouples.F43                             11.9497510732009
+  written p103.slipNoCouples.T                               0.973896477365503
+  written p103.slipSign                                      -0.960457914749793
+  written p104.AMm                                           (-42.2861679353659, -15.3909064496551)
+  written p104.BMm                                           (48.7508696485239, 46.35257731948)
+  written p104.G3Mm                                          (3.23235085657901, 15.4808354349124)
+  written p104.G4Mm                                          (84.3754348242619, 23.17628865974)
+  written p104.O4Mm                                          (120, 0)
+  written p104.G3minusAMm                                    (45.5185187919449, 30.8717418845675)
+  written p104.G4minusO4Mm                                   (-35.624565175738, 23.17628865974)
+  written p104.uMm                                           (-71.2491303514761, 46.35257731948)
+  written p104.wMm                                           (91.0370375838898, 61.7434837691351)
+  written p104.w3                                            2.12786070836085
+  written p104.w4                                            0.842155855599482
+  written p104.al3                                           7.10590471516795
+  written p104.al4                                           -13.3936514801323
+  written p104.aA                                            (1.52230204567317, 0.554072632187583)
+  written p104.aASize                                        1.62
+  written p104.aB                                            (0.671362036110069, 0.921411544701616)
+  written p104.aBSize                                        1.14005535753281
+  written p104.aG3                                           (1.09683204089162, 0.7377420884446)
+  written p104.aG3Size                                       1.321856238397
+  written p104.aG4                                           (0.335681018055034, 0.460705772350808)
+  written p104.aG4Size                                       0.570027678766407
+  written p104.vG3                                           (0.0266546721431014, -0.156859939972031)
+  written p104.vG3Size                                       0.159108492278336
+  written p104.vG4                                           (-0.0195180472058639, -0.0300014361659332)
+  written p104.vG4Size                                       0.035791623862978
+  written p104.mG3v                                          -0.0302702684417859
+  written p104.Ial3                                          0.00533623249930225
+  written p104.mG4v                                          -0.00570462837755169
+  written p104.Ial4                                          -0.00190154279251723
+  written p104.kinetic                                       -0.0325402071125526
+  written p104.weightPower                                   0.620774489127812
+  written p104.loadPower                                     0
+  written p104.weight2                                       1.96133
+  written p104.weight3                                       3.4323275
+  written p104.weight4                                       2.745862
+  written p104.I3                                            0.000352916666666667
+  written p104.I4                                            0.000168583333333333
+  written p104.P3                                            (-0.383891214312067, -3.69053723095561)
+  written p104.P3Size                                        3.71044977293798
+  written p104.P4                                            (-0.0939906850554096, -2.87485961625823)
+  written p104.P4Size                                        2.87639567202942
+  written p104.F43                                           (-2.44005272779996, 0.0877316995651064)
+  written p104.F43Size                                       2.44162940790625
+  written p104.F14                                           (-2.34606204274455, 2.96259131582333)
+  written p104.F14Size                                       3.77901500565935
+  written p104.F32                                           (-2.82394394211203, -3.6028055313905)
+  written p104.F32Size                                       4.57764864151993
+  written p104.F12                                           (2.82394394211203, 5.5641355313905)
+  written p104.F12Size                                       6.23973265451922
+  written p104.C3                                            -0.00250779220572802
+  written p104.C4                                            0.00225794641202564
+  written p104.k1                                            0.106851925430685
+  written p104.k2                                            0.158644190025358
+  written p104.T                                             -0.108885782706727
+  written p104.inertiaCouple4                                0.00225794641202564
+  written p104.crossG4                                       0.104593979018659
+  written p104.crossG3                                       -0.15613639781963
+  written p104.D                                             -0.00861897084696501
+  written p104.numeratorX                                    0.0210307433259653
+  written p104.numeratorY                                    -0.000756156960906345
+  written p104.slipNoCrankWeight                             4.57764864151993
+  written p104.slipNoWeights                                 -0.00542336785209211
+  written p105.AMm                                           (15, -25.9807621135332)
+  written p105.BMm                                           (18.7571305406266, 33.9014887635063)
+  written p105.G3Mm                                          (16.8785652703133, 3.96036332498658)
+  written p105.G4Mm                                          (49.3785652703133, 16.9507443817532)
+  written p105.O4Mm                                          (80, 0)
+  written p105.G3minusAMm                                    (1.87856527031328, 29.9411254385197)
+  written p105.G4minusO4Mm                                   (-30.6214347296867, 16.9507443817532)
+  written p105.uMm                                           (-61.2428694593734, 33.9014887635063)
+  written p105.wMm                                           (3.75713054062656, 59.8822508770395)
+  written p105.w3                                            28.5293862911431
+  written p105.w4                                            -26.2428694593734
+  written p105.al3                                           -5245.11214335005
+  written p105.al4                                           -3505.85943025744
+  written p105.aA                                            (-150, 259.807621135332)
+  written p105.aASize                                        300
+  written p105.aB                                            (161.031095456664, 191.361336242362)
+  written p105.aBSize                                        250.100329292937
+  written p105.aG3                                           (5.51554772833225, 225.584478688847)
+  written p105.aG3Size                                       225.651896274023
+  written p105.aG4                                           (80.5155477283321, 95.680668121181)
+  written p105.aG4Size                                       125.050164646469
+  written p105.vG3                                           (1.74387427772621, 1.55359431426989)
+  written p105.vG3Size                                       2.3355412198989
+  written p105.vG4                                           (0.444836172049556, 0.803594314269893)
+  written p105.vG4Size                                       0.918500431078071
+  written p105.mG3v                                          72.017037057908
+  written p105.Ial3                                          -8.97838982867996
+  written p105.mG4v                                          27.0491205431209
+  written p105.Ial4                                          9.01637351437362
+  written p105.kinetic                                       99.1041412867225
+  written p105.weightPower                                   0
+  written p105.loadPower                                     -26.2428694593734
+  written p105.weight2                                       1.4709975
+  written p105.weight3                                       1.96133
+  written p105.weight4                                       2.353596
+  written p105.I3                                            6e-05
+  written p105.I4                                            9.8e-05
+  written p105.P3                                            (-1.10310954566645, -45.1168957377693)
+  written p105.P3Size                                        45.1303792548045
+  written p105.P4                                            (-19.3237314547997, -22.9633603490834)
+  written p105.P4Size                                        30.0120395151525
+  written p105.F43                                           (1.89344238327477, -39.816674722589)
+  written p105.F43Size                                       39.8616696843376
+  written p105.F14                                           (21.2171738380745, -16.8533143735056)
+  written p105.F14Size                                       27.0961744725576
+  written p105.F32                                           (0.790332837608318, -84.9335704603583)
+  written p105.F32Size                                       84.9372475250926
+  written p105.F12                                           (-0.790332837608318, 84.9335704603583)
+  written p105.F12Size                                       84.9372475250926
+  written p105.C3                                            0.314706728601003
+  written p105.C4                                            1.34357422416523
+  written p105.k1                                            2.37429689666092
+  written p105.k2                                            -0.262980036442912
+  written p105.T                                             1.25347010746096
+  written p105.inertiaCouple4                                0.343574224165229
+  written p105.crossG4                                       1.03072267249569
+  written p105.crossG3                                       -0.0517266921580911
+  written p105.D                                             -0.00379473319220206
+  written p105.numeratorX                                    -0.00718510865933493
+  written p105.numeratorY                                    0.151093657172921
+  written p105.slipLoadSign                                  0.728612718273491
+  written p105.slipNoLoad                                    0.991041412867225
+  written p106.omega4At8                                     0.981319103065293
+  written p106.ratioRounded                                  0.1226625
+  written p106.torqueRounded                                 0.49065
+  written p106.slipDivided                                   32.6091685161771
+  written p107.slipT                                         1.36940691426821
+  written p107.slipF43                                       27.1334116384061
+  written p107.T                                             2.05411037140232
+  written p107.F43                                           40.7001174576092
+  written shared.uprightLoadT                                0.517464689917402
+  written shared.ratio3606                                   0.360554905146422
+  written shared.stopPin48                                   25.1557647468726
+  written shared.stopPin240                                  21.650635094611
+  written shared.slowLeast                                   -0.913874857051938
+  written shared.slowGreatest                                0.650824087964315
+  written shared.swingDeg                                    51.611661102718
+  written shared.loadWork                                    1.35119012799887
+  written shared.peakF12                                     166.411564101775
+  written shared.peakF12Deg                                  28.4
+  written shared.peakF32                                     166.411564101775
+  written shared.peakF32Deg                                  28.4
+  written shared.peakF43                                     93.4750043683032
+  written shared.peakF43Deg                                  26.3
+  written shared.peakF14                                     76.0625481469949
+  written shared.peakF14Deg                                  29.3
+  written shared.turnSeconds10                               0.628318530717959
+  written shared.turnSeconds50                               0.125663706143592
+  written shared.turnSeconds100                              0.0628318530717959
+  written shared.upright10T                                  -0.0142382883737751
+  written shared.weightT                                     -0.0233676678022299
+  written shared.weightsOverInertia10                        2.55961185372543
+  written shared.weightsOverInertia100                       0.0255961185372543

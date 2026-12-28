@@ -1,5 +1,5 @@
 // F03 manifest. Preview-only draft from the topic specification (revision 0.3); not reviewed, not faculty-approved.
-// estimatedMinutes is a placeholder that the manifest shape requires. It is not an estimate and must not be shown (SSOT 1.1, 5.5-F14).
+// estimatedMinutes is an unmeasured planning figure [New], to be replaced by a measured one (SSOT 1.1, 5.5-F35).
 export const metadata = {
   id:"F03",title:"Pivot and collar bearings",family:"Friction and drives",slug:"pivot-collar-bearings",
   prerequisites:["F01"],

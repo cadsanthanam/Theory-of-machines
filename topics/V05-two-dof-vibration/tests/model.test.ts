@@ -229,11 +229,10 @@ const checks: Record<string, (f: Fixture) => void> = {
   },
   // The motion from rest at the tuned speed: the steady motion plus the free motion that cancels its starting speeds.
   'V05-F24': ({ inputsSI, expected }) => {
-    const r = forced(inputsSI), pair = pairOf(inputsSI), w = inputsSI.forcingRadPerS as number;
-    const [b1, b2] = model.modeShares(pair, -w * r.amplitude1M!, -w * r.amplitude2M!)!, [w1, w2] = frequencies(pair);
-    const x1 = (t: number) => r.amplitude1M! * Math.sin(w * t) + (b1 / w1) * Math.sin(w1 * t) + (b2 / w2) * Math.sin(w2 * t);
-    const step = (2 * PI) / w / 200;
-    near(Math.max(...Array.from({ length: 2001 }, (_, i) => Math.abs(x1(i * step)))), expected.largestMachineSwingTenPeriodsM);
+    const p = { variant: 'translational', ...inputsSI } as unknown as model.ForcedParameters;
+    near(model.largestSwingFromRest(p)!, expected.largestMachineSwingTenPeriodsM);
+    // At a natural frequency there is no steady motion to start from.
+    expect(model.largestSwingFromRest({ ...p, springMiddleNPerM: 0, springLeftNPerM: p.mass1Kg * p.forcingRadPerS ** 2 })).toBeUndefined();
   },
   'V05-F25': checkDesign, 'V05-F26': checkDesign, 'V05-F32': checkDesign,
   'V05-F27': ({ inputsSI, expected }) => {

@@ -1,0 +1,23 @@
+{
+ "generator": "reference/make_content_reference.py",
+ "values": {
+  "gravity": 9.80665,
+  "w1_low_omegaSquared": 367.749375,
+  "w1_high_omegaSquared": 432.72951674689625,
+  "w2_load": 220.649625,
+  "w2_massHeight": 0.6,
+  "w2_riseSquared": 417.749375,
+  "w2_fallSquared": 317.749375,
+  "w2_mean_rpm": 182.6992626259388,
+  "p2_load": 333.42609999999996,
+  "p2_massHeight": 1.1489125293076055,
+  "p2_riseSquared": 325.0257008033901,
+  "p2_fallSquared": 255.39463842111098,
+  "p2_mean_rpm": 162.38359414737917,
+  "watt_speed_1": 300,
+  "watt_speed_2": 320,
+  "watt_height_300_mm": 9.936213855661316,
+  "watt_height_320_mm": 8.733000459077331,
+  "q3_height_mm": 223.60679774997897
+ }
+}

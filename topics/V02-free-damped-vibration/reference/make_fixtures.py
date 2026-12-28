@@ -243,6 +243,57 @@ F.append(case("V02-F38", "Helper domain", {"cases": ["later top >= earlier top",
               state={"status": "invalid-input", "codes": ["v02.tops-not-decreasing", "v02.top-not-positive"], "source": "SSOT 2.6 (by rule)"},
               model="v02-free-damped/decrementFromTops"))
 
+def printed(fid, purpose, rows):
+    """Numbers the written sections print, worked out here from the closed forms of SSOT 2.4, not taken from the model."""
+    return {"id": fid, "purpose": purpose, "model": "printed values", "inputsSI": {},
+            "expected": [{"quantity": q, "unit": u, "value": x, "rtol": RTOL, "atol": 1e-9 * abs(x), "atolScale": q, "source": "closed form"} for q, u, x in rows]}
+
+
+def delta(z):
+    return 2 * math.pi * z / math.sqrt(1 - z * z)
+
+
+def crit_time(wn, fraction):
+    """The time at which (1 + wn t) e^(-wn t) falls to the fraction, by halving."""
+    lo, hi = 0.0, 100.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if (1 + mid) * math.exp(-mid) > fraction else (lo, mid)
+    return lo / wn
+
+
+d10, d20, d05, d15 = delta(0.1), delta(0.2), delta(0.05), delta(0.15)
+tops10 = [0.02 * math.exp(-n * d10) for n in range(4)]
+wd1 = 25.0 * math.sqrt(0.96)
+F.append(printed("V02-F39", "Figures of the Overview, the concepts and the worked examples", [
+    ("fallFirstToSecond", "m", tops10[0] - tops10[1]), ("fallSecondToThird", "m", tops10[1] - tops10[2]), ("fallThirdToFourth", "m", tops10[2] - tops10[3]),
+    ("shortFormTooHighPercent(z=0.3)", "", 100 * (1 / math.sqrt(1 - 0.09) - 1)),
+    ("P001 oneLessZetaSquared", "", 0.96), ("P001 sqrtOneLessZetaSquared", "", math.sqrt(0.96)), ("P001 twoPiZeta", "", 2 * math.pi * 0.2), ("P001 topRatio", "", math.exp(d20)),
+    ("P001 decay@t=0.1", "", math.exp(-0.5)), ("P001 wdt@t=0.1", "rad", wd1 * 0.1), ("P001 cos", "", math.cos(wd1 * 0.1)), ("P001 sin", "", math.sin(wd1 * 0.1)),
+    ("P001 sineCoefficient", "m", 5 * 0.01 / wd1),
+    ("P002 root", "", math.sqrt(4 * math.pi ** 2 + (math.log(4) / 4) ** 2)),
+    ("P003 nextTopFraction", "", math.exp(-d05)), ("P003 ln5OverDelta", "", math.log(5) / d05), ("P003 wholeCycles", "", float(math.floor(math.log(5) / d05) + 1)),
+    ("P004 ratio@0.4", "", 5 * math.exp(-4)), ("P004 ratio@0.5", "", 6 * math.exp(-5)), ("P004 ratio@0.47", "", 5.7 * math.exp(-4.7)), ("P004 ratio@0.474", "", 5.74 * math.exp(-4.74)),
+    ("P004 rootOfZetaSquaredLessOne", "", math.sqrt(2.5 ** 2 - 1)),
+    ("P004 C1", "m", 0.03 * (2.5 + math.sqrt(5.25)) / (2 * math.sqrt(5.25))), ("P004 C2", "m", -0.03 * (2.5 - math.sqrt(5.25)) / (2 * math.sqrt(5.25))),
+    ("P004 C1OverBand", "", (2.5 + math.sqrt(5.25)) / (2 * math.sqrt(5.25)) * 0.03 / 0.0015),
+]))
+wd7 = 5.0 * math.sqrt(1 - 0.16)
+z7 = 0.4
+s1h, s2h = -5 * (2.6 - math.sqrt(2.6 ** 2 - 1)), -5 * (2.6 + math.sqrt(2.6 ** 2 - 1))
+s1q, s2q = -10 * (2 - math.sqrt(3)), -10 * (2 + math.sqrt(3))
+F.append(printed("V02-F40", "Figures of the practice problems and the assessment replies", [
+    ("P005 topRatio", "", math.exp(d15)), ("P005 topAfter2CyclesAsFraction", "", math.exp(-2 * d15)), ("P005 ln10OverDelta", "", math.log(10) / d15),
+    ("P005 wholeCycles", "", float(math.floor(math.log(10) / d15) + 1)),
+    ("P006 topRatio", "", 9.0 / 2.0), ("P006 zetaShortForm", "", math.log(4.5) / 3 / (2 * math.pi)),
+    ("P007 wd(c=8)", "rad/s", wd7), ("P007 zeta(c=52)", "", 2.6), ("P007 C1(c=52)", "m", -s2h * 0.05 / (s1h - s2h)), ("P007 criticalWnT", "", 5 * crit_time(5.0, 0.05)),
+    ("P007 halfSwing1", "m", 0.05 * math.exp(-z7 * 5 * math.pi / wd7)), ("P007 halfSwing2", "m", 0.05 * math.exp(-z7 * 5 * 2 * math.pi / wd7)), ("P007 halfSwing3", "m", 0.05 * math.exp(-z7 * 5 * 3 * math.pi / wd7)),
+    ("P007 halfPeriod1", "s", math.pi / wd7), ("P007 halfPeriod2", "s", 2 * math.pi / wd7), ("P007 halfPeriod3", "s", 3 * math.pi / wd7),
+    ("P101 criticalDamping", "N*s/m", 2 * math.sqrt(5400.0 * 6.0)), ("P101 sqrtKM", "N*s/m", math.sqrt(5400.0 * 6.0)),
+    ("P105 logDecrement", "", delta(0.06)), ("P106 topAfter13CyclesAsFraction", "", 0.8 ** 13),
+    ("P108 halfPeriod(P)", "s", math.pi / (10 * math.sqrt(0.75))), ("P108 C1(Q)", "m", -s2q * 0.04 / (s1q - s2q)), ("P108 slowRoot(Q)", "1/s", -s1q),
+]))
+
 doc = {"topicId": "V02", "contentVersion": "0.3", "status": "draft, Phase B, not reviewed",
        "generatedBy": "reference/make_fixtures.py from reference/v02_reference_output.txt (which it first reproduces)",
        "tolerance": "pass when |actual - expected| <= atol + rtol |expected| (SSOT 5.1)",

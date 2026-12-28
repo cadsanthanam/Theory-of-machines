@@ -5395,5 +5395,1357 @@
         }
       ]
     }
+  ],
+  "lesson": [
+    {
+      "key": "strip.r30.up",
+      "value": 1.4147106052612919,
+      "unit": "MPa",
+      "source": "f03:L428"
+    },
+    {
+      "key": "strip.r30.uw",
+      "value": 2.122065907891938,
+      "unit": "MPa",
+      "source": "f03:L429"
+    },
+    {
+      "key": "strip.r40.up",
+      "value": 1.4147106052612919,
+      "unit": "MPa",
+      "source": "f03:L430"
+    },
+    {
+      "key": "strip.r40.uw",
+      "value": 1.5915494309189533,
+      "unit": "MPa",
+      "source": "f03:L431"
+    },
+    {
+      "key": "strip.r45.up",
+      "value": 1.4147106052612919,
+      "unit": "MPa",
+      "source": "f03:L432"
+    },
+    {
+      "key": "strip.r45.uw",
+      "value": 1.414710605261292,
+      "unit": "MPa",
+      "source": "f03:L433"
+    },
+    {
+      "key": "strip.r50.up",
+      "value": 1.4147106052612919,
+      "unit": "MPa",
+      "source": "f03:L434"
+    },
+    {
+      "key": "strip.r50.uw",
+      "value": 1.2732395447351628,
+      "unit": "MPa",
+      "source": "f03:L435"
+    },
+    {
+      "key": "strip.r60.up",
+      "value": 1.4147106052612919,
+      "unit": "MPa",
+      "source": "f03:L436"
+    },
+    {
+      "key": "strip.r60.uw",
+      "value": 1.061032953945969,
+      "unit": "MPa",
+      "source": "f03:L437"
+    },
+    {
+      "key": "strip.edgeRatio",
+      "value": 2.0,
+      "unit": "1",
+      "source": "f03:L438"
+    },
+    {
+      "key": "strip.pxr",
+      "value": 63.66197723675814,
+      "unit": "N/mm",
+      "source": "f03:L439"
+    },
+    {
+      "key": "ring.friction.radius",
+      "value": 46.66666666666667,
+      "unit": "mm",
+      "source": "f03:L440"
+    },
+    {
+      "key": "ring.r30.upLoad",
+      "value": 266.66666666666663,
+      "unit": "N",
+      "source": "f03:L441"
+    },
+    {
+      "key": "ring.r30.upTorque",
+      "value": 0.39999999999999997,
+      "unit": "N.m",
+      "source": "f03:L442"
+    },
+    {
+      "key": "ring.r30.uwLoad",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f03:L443"
+    },
+    {
+      "key": "ring.r30.uwTorque",
+      "value": 0.6,
+      "unit": "N.m",
+      "source": "f03:L444"
+    },
+    {
+      "key": "ring.r40.upLoad",
+      "value": 355.5555555555555,
+      "unit": "N",
+      "source": "f03:L445"
+    },
+    {
+      "key": "ring.r40.upTorque",
+      "value": 0.711111111111111,
+      "unit": "N.m",
+      "source": "f03:L446"
+    },
+    {
+      "key": "ring.r40.uwLoad",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f03:L447"
+    },
+    {
+      "key": "ring.r40.uwTorque",
+      "value": 0.8,
+      "unit": "N.m",
+      "source": "f03:L448"
+    },
+    {
+      "key": "ring.friction.upLoad",
+      "value": 414.8148148148148,
+      "unit": "N",
+      "source": "f03:L449"
+    },
+    {
+      "key": "ring.friction.upTorque",
+      "value": 0.9679012345679012,
+      "unit": "N.m",
+      "source": "f03:L450"
+    },
+    {
+      "key": "ring.friction.uwLoad",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f03:L451"
+    },
+    {
+      "key": "ring.friction.uwTorque",
+      "value": 0.9333333333333333,
+      "unit": "N.m",
+      "source": "f03:L452"
+    },
+    {
+      "key": "ring.r50.upLoad",
+      "value": 444.44444444444446,
+      "unit": "N",
+      "source": "f03:L453"
+    },
+    {
+      "key": "ring.r50.upTorque",
+      "value": 1.1111111111111114,
+      "unit": "N.m",
+      "source": "f03:L454"
+    },
+    {
+      "key": "ring.r50.uwLoad",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f03:L455"
+    },
+    {
+      "key": "ring.r50.uwTorque",
+      "value": 1.0,
+      "unit": "N.m",
+      "source": "f03:L456"
+    },
+    {
+      "key": "ring.r60.upLoad",
+      "value": 533.3333333333333,
+      "unit": "N",
+      "source": "f03:L457"
+    },
+    {
+      "key": "ring.r60.upTorque",
+      "value": 1.5999999999999999,
+      "unit": "N.m",
+      "source": "f03:L458"
+    },
+    {
+      "key": "ring.r60.uwLoad",
+      "value": 400.0,
+      "unit": "N",
+      "source": "f03:L459"
+    },
+    {
+      "key": "ring.r60.uwTorque",
+      "value": 1.2,
+      "unit": "N.m",
+      "source": "f03:L460"
+    },
+    {
+      "key": "preset.percentMore",
+      "value": 3.7037037037037104,
+      "unit": "percent",
+      "source": "f03:L461"
+    },
+    {
+      "key": "preset.ratioSolid",
+      "value": 1.3333333333333333,
+      "unit": "1",
+      "source": "f03:L462"
+    },
+    {
+      "key": "sweep.ri0.up",
+      "value": 24.0,
+      "unit": "N.m",
+      "source": "f03:L463"
+    },
+    {
+      "key": "sweep.ri0.uw",
+      "value": 18.0,
+      "unit": "N.m",
+      "source": "f03:L464"
+    },
+    {
+      "key": "sweep.ri0.percentMore",
+      "value": 33.333333333333336,
+      "unit": "percent",
+      "source": "f03:L465"
+    },
+    {
+      "key": "sweep.ri0.radiusRatio",
+      "value": 0.0,
+      "unit": "1",
+      "source": "f03:L466"
+    },
+    {
+      "key": "sweep.ri5.up",
+      "value": 24.153846153846153,
+      "unit": "N.m",
+      "source": "f03:L467"
+    },
+    {
+      "key": "sweep.ri5.uw",
+      "value": 19.5,
+      "unit": "N.m",
+      "source": "f03:L468"
+    },
+    {
+      "key": "sweep.ri5.percentMore",
+      "value": 23.865877712031555,
+      "unit": "percent",
+      "source": "f03:L469"
+    },
+    {
+      "key": "sweep.ri5.radiusRatio",
+      "value": 0.08333333333333333,
+      "unit": "1",
+      "source": "f03:L470"
+    },
+    {
+      "key": "sweep.ri10.up",
+      "value": 24.571428571428573,
+      "unit": "N.m",
+      "source": "f03:L471"
+    },
+    {
+      "key": "sweep.ri10.uw",
+      "value": 20.999999999999996,
+      "unit": "N.m",
+      "source": "f03:L472"
+    },
+    {
+      "key": "sweep.ri10.percentMore",
+      "value": 17.006802721088466,
+      "unit": "percent",
+      "source": "f03:L473"
+    },
+    {
+      "key": "sweep.ri10.radiusRatio",
+      "value": 0.16666666666666666,
+      "unit": "1",
+      "source": "f03:L474"
+    },
+    {
+      "key": "sweep.ri15.up",
+      "value": 25.200000000000003,
+      "unit": "N.m",
+      "source": "f03:L475"
+    },
+    {
+      "key": "sweep.ri15.uw",
+      "value": 22.5,
+      "unit": "N.m",
+      "source": "f03:L476"
+    },
+    {
+      "key": "sweep.ri15.percentMore",
+      "value": 12.000000000000004,
+      "unit": "percent",
+      "source": "f03:L477"
+    },
+    {
+      "key": "sweep.ri15.radiusRatio",
+      "value": 0.25,
+      "unit": "1",
+      "source": "f03:L478"
+    },
+    {
+      "key": "sweep.ri20.up",
+      "value": 25.999999999999996,
+      "unit": "N.m",
+      "source": "f03:L479"
+    },
+    {
+      "key": "sweep.ri20.uw",
+      "value": 24.0,
+      "unit": "N.m",
+      "source": "f03:L480"
+    },
+    {
+      "key": "sweep.ri20.percentMore",
+      "value": 8.333333333333325,
+      "unit": "percent",
+      "source": "f03:L481"
+    },
+    {
+      "key": "sweep.ri20.radiusRatio",
+      "value": 0.3333333333333333,
+      "unit": "1",
+      "source": "f03:L482"
+    },
+    {
+      "key": "sweep.ri25.up",
+      "value": 26.941176470588243,
+      "unit": "N.m",
+      "source": "f03:L483"
+    },
+    {
+      "key": "sweep.ri25.uw",
+      "value": 25.499999999999996,
+      "unit": "N.m",
+      "source": "f03:L484"
+    },
+    {
+      "key": "sweep.ri25.percentMore",
+      "value": 5.6516724336793756,
+      "unit": "percent",
+      "source": "f03:L485"
+    },
+    {
+      "key": "sweep.ri25.radiusRatio",
+      "value": 0.4166666666666667,
+      "unit": "1",
+      "source": "f03:L486"
+    },
+    {
+      "key": "sweep.ri30.up",
+      "value": 28.0,
+      "unit": "N.m",
+      "source": "f03:L487"
+    },
+    {
+      "key": "sweep.ri30.uw",
+      "value": 27.0,
+      "unit": "N.m",
+      "source": "f03:L488"
+    },
+    {
+      "key": "sweep.ri30.percentMore",
+      "value": 3.7037037037037104,
+      "unit": "percent",
+      "source": "f03:L489"
+    },
+    {
+      "key": "sweep.ri30.radiusRatio",
+      "value": 0.5,
+      "unit": "1",
+      "source": "f03:L490"
+    },
+    {
+      "key": "sweep.ri35.up",
+      "value": 29.157894736842103,
+      "unit": "N.m",
+      "source": "f03:L491"
+    },
+    {
+      "key": "sweep.ri35.uw",
+      "value": 28.5,
+      "unit": "N.m",
+      "source": "f03:L492"
+    },
+    {
+      "key": "sweep.ri35.percentMore",
+      "value": 2.3084025854108865,
+      "unit": "percent",
+      "source": "f03:L493"
+    },
+    {
+      "key": "sweep.ri35.radiusRatio",
+      "value": 0.5833333333333334,
+      "unit": "1",
+      "source": "f03:L494"
+    },
+    {
+      "key": "sweep.ri40.up",
+      "value": 30.399999999999995,
+      "unit": "N.m",
+      "source": "f03:L495"
+    },
+    {
+      "key": "sweep.ri40.uw",
+      "value": 30.0,
+      "unit": "N.m",
+      "source": "f03:L496"
+    },
+    {
+      "key": "sweep.ri40.percentMore",
+      "value": 1.3333333333333108,
+      "unit": "percent",
+      "source": "f03:L497"
+    },
+    {
+      "key": "sweep.ri40.radiusRatio",
+      "value": 0.6666666666666666,
+      "unit": "1",
+      "source": "f03:L498"
+    },
+    {
+      "key": "sweep.ri45.up",
+      "value": 31.71428571428571,
+      "unit": "N.m",
+      "source": "f03:L499"
+    },
+    {
+      "key": "sweep.ri45.uw",
+      "value": 31.5,
+      "unit": "N.m",
+      "source": "f03:L500"
+    },
+    {
+      "key": "sweep.ri45.percentMore",
+      "value": 0.680272108843535,
+      "unit": "percent",
+      "source": "f03:L501"
+    },
+    {
+      "key": "sweep.ri45.radiusRatio",
+      "value": 0.75,
+      "unit": "1",
+      "source": "f03:L502"
+    },
+    {
+      "key": "sweep.ri50.up",
+      "value": 33.090909090909086,
+      "unit": "N.m",
+      "source": "f03:L503"
+    },
+    {
+      "key": "sweep.ri50.uw",
+      "value": 33.0,
+      "unit": "N.m",
+      "source": "f03:L504"
+    },
+    {
+      "key": "sweep.ri50.percentMore",
+      "value": 0.2754820936639035,
+      "unit": "percent",
+      "source": "f03:L505"
+    },
+    {
+      "key": "sweep.ri50.radiusRatio",
+      "value": 0.8333333333333334,
+      "unit": "1",
+      "source": "f03:L506"
+    },
+    {
+      "key": "sweep.ri55.up",
+      "value": 34.52173913043478,
+      "unit": "N.m",
+      "source": "f03:L507"
+    },
+    {
+      "key": "sweep.ri55.uw",
+      "value": 34.5,
+      "unit": "N.m",
+      "source": "f03:L508"
+    },
+    {
+      "key": "sweep.ri55.percentMore",
+      "value": 0.06301197227472861,
+      "unit": "percent",
+      "source": "f03:L509"
+    },
+    {
+      "key": "sweep.ri55.radiusRatio",
+      "value": 0.9166666666666666,
+      "unit": "1",
+      "source": "f03:L510"
+    },
+    {
+      "key": "solid.up",
+      "value": 1.061032953945969,
+      "unit": "MPa",
+      "source": "f03:L511"
+    },
+    {
+      "key": "solid.uwEdge",
+      "value": 0.5305164769729845,
+      "unit": "MPa",
+      "source": "f03:L512"
+    },
+    {
+      "key": "narrow.up",
+      "value": 6.642988929053023,
+      "unit": "MPa",
+      "source": "f03:L513"
+    },
+    {
+      "key": "narrow.uwInner",
+      "value": 6.9449429712827095,
+      "unit": "MPa",
+      "source": "f03:L514"
+    },
+    {
+      "key": "narrow.uwOuter",
+      "value": 6.366197723675818,
+      "unit": "MPa",
+      "source": "f03:L515"
+    },
+    {
+      "key": "two.load",
+      "value": 6000.0,
+      "unit": "N",
+      "source": "f03:L516"
+    },
+    {
+      "key": "two.pressure",
+      "value": 0.7073553026306459,
+      "unit": "MPa",
+      "source": "f03:L517"
+    },
+    {
+      "key": "two.torqueEach",
+      "value": 14.0,
+      "unit": "N.m",
+      "source": "f03:L518"
+    },
+    {
+      "key": "cone60.normal",
+      "value": 13856.40646055102,
+      "unit": "N",
+      "source": "f03:L519"
+    },
+    {
+      "key": "cone60.up",
+      "value": 32.331615074619044,
+      "unit": "N.m",
+      "source": "f03:L520"
+    },
+    {
+      "key": "cone60.uw",
+      "value": 31.176914536239792,
+      "unit": "N.m",
+      "source": "f03:L521"
+    },
+    {
+      "key": "cone60.gain",
+      "value": 1.1547005383792517,
+      "unit": "1",
+      "source": "f03:L522"
+    },
+    {
+      "key": "cone30.normal",
+      "value": 24000.000000000004,
+      "unit": "N",
+      "source": "f03:L523"
+    },
+    {
+      "key": "cone30.up",
+      "value": 56.00000000000001,
+      "unit": "N.m",
+      "source": "f03:L524"
+    },
+    {
+      "key": "cone30.uw",
+      "value": 54.00000000000001,
+      "unit": "N.m",
+      "source": "f03:L525"
+    },
+    {
+      "key": "cone30.gain",
+      "value": 2.0000000000000004,
+      "unit": "1",
+      "source": "f03:L526"
+    },
+    {
+      "key": "p001.area",
+      "value": 8482.300164692442,
+      "unit": "mm2",
+      "source": "f03:L527"
+    },
+    {
+      "key": "p001.cubes",
+      "value": 189000.0,
+      "unit": "mm3",
+      "source": "f03:L528"
+    },
+    {
+      "key": "p001.squares",
+      "value": 2700.0,
+      "unit": "mm2",
+      "source": "f03:L529"
+    },
+    {
+      "key": "p001.pxr",
+      "value": 63.66197723675814,
+      "unit": "N/mm",
+      "source": "f03:L530"
+    },
+    {
+      "key": "p001.rfUpM",
+      "value": 0.04666666666666667,
+      "unit": "m",
+      "source": "f03:L531"
+    },
+    {
+      "key": "p001.rfUwM",
+      "value": 0.045,
+      "unit": "m",
+      "source": "f03:L532"
+    },
+    {
+      "key": "p001.omega",
+      "value": 25.132741228718345,
+      "unit": "rad/s",
+      "source": "f03:L533"
+    },
+    {
+      "key": "p001.oneCollar",
+      "value": 8482.300164692442,
+      "unit": "N",
+      "source": "f03:L534"
+    },
+    {
+      "key": "p001.quotient",
+      "value": 1.4147106052612919,
+      "unit": "1",
+      "source": "f03:L535"
+    },
+    {
+      "key": "p001.each",
+      "value": 6000.0,
+      "unit": "N",
+      "source": "f03:L536"
+    },
+    {
+      "key": "p002.area",
+      "value": 7853.981633974483,
+      "unit": "mm2",
+      "source": "f03:L537"
+    },
+    {
+      "key": "p002.pxr",
+      "value": 63.66197723675813,
+      "unit": "N/mm",
+      "source": "f03:L538"
+    },
+    {
+      "key": "p002.rfUpM",
+      "value": 0.03333333333333334,
+      "unit": "m",
+      "source": "f03:L539"
+    },
+    {
+      "key": "p002.rfUwM",
+      "value": 0.025,
+      "unit": "m",
+      "source": "f03:L540"
+    },
+    {
+      "key": "p002.omega",
+      "value": 15.707963267948966,
+      "unit": "rad/s",
+      "source": "f03:L541"
+    },
+    {
+      "key": "p002.percentMore",
+      "value": 33.33333333333336,
+      "unit": "percent",
+      "source": "f03:L542"
+    },
+    {
+      "key": "p003.sin",
+      "value": 0.8660254037844386,
+      "unit": "1",
+      "source": "f03:L543"
+    },
+    {
+      "key": "p003.gain",
+      "value": 1.1547005383792517,
+      "unit": "1",
+      "source": "f03:L544"
+    },
+    {
+      "key": "p003.rfUpM",
+      "value": 0.03888888888888888,
+      "unit": "m",
+      "source": "f03:L545"
+    },
+    {
+      "key": "p003.rfUwM",
+      "value": 0.037500000000000006,
+      "unit": "m",
+      "source": "f03:L546"
+    },
+    {
+      "key": "p003.omega",
+      "value": 20.94395102393195,
+      "unit": "rad/s",
+      "source": "f03:L547"
+    },
+    {
+      "key": "p003.percentMore",
+      "value": 3.7037037037036784,
+      "unit": "percent",
+      "source": "f03:L548"
+    },
+    {
+      "key": "p004.area",
+      "value": 10367.255756846318,
+      "unit": "mm2",
+      "source": "f03:L549"
+    },
+    {
+      "key": "p004.oneCollar",
+      "value": 4146.902302738527,
+      "unit": "N",
+      "source": "f03:L550"
+    },
+    {
+      "key": "p004.quotient",
+      "value": 7.234315595086151,
+      "unit": "1",
+      "source": "f03:L551"
+    },
+    {
+      "key": "p004.each",
+      "value": 3750.0,
+      "unit": "N",
+      "source": "f03:L552"
+    },
+    {
+      "key": "p004.pressure",
+      "value": 0.3617157797543076,
+      "unit": "MPa",
+      "source": "f03:L553"
+    },
+    {
+      "key": "p004.rfUpMm",
+      "value": 56.36363636363636,
+      "unit": "mm",
+      "source": "f03:L554"
+    },
+    {
+      "key": "p004.rfUpM",
+      "value": 0.05636363636363636,
+      "unit": "m",
+      "source": "f03:L555"
+    },
+    {
+      "key": "p004.rfUwMm",
+      "value": 55.00000000000001,
+      "unit": "mm",
+      "source": "f03:L556"
+    },
+    {
+      "key": "p004.rfUwM",
+      "value": 0.05500000000000001,
+      "unit": "m",
+      "source": "f03:L557"
+    },
+    {
+      "key": "p004.omega",
+      "value": 12.566370614359172,
+      "unit": "rad/s",
+      "source": "f03:L558"
+    },
+    {
+      "key": "p004.pxr",
+      "value": 19.89436788648692,
+      "unit": "N/mm",
+      "source": "f03:L559"
+    },
+    {
+      "key": "p004.pin",
+      "value": 0.49735919716217286,
+      "unit": "MPa",
+      "source": "f03:L560"
+    },
+    {
+      "key": "p004.pout",
+      "value": 0.28420525552124165,
+      "unit": "MPa",
+      "source": "f03:L561"
+    },
+    {
+      "key": "p004.slipSevenPressure",
+      "value": 0.41338946257635145,
+      "unit": "MPa",
+      "source": "f03:L562"
+    },
+    {
+      "key": "p004.slipOnePressure",
+      "value": 2.8937262380344606,
+      "unit": "MPa",
+      "source": "f03:L563"
+    },
+    {
+      "key": "p004.slipTimesEightUp",
+      "value": 541.090909090909,
+      "unit": "N.m",
+      "source": "f03:L564"
+    },
+    {
+      "key": "p004.slipOneCollarUp",
+      "value": 8.454545454545453,
+      "unit": "N.m",
+      "source": "f03:L565"
+    },
+    {
+      "key": "p004.slipRevPerMinUp",
+      "value": 8116.363636363635,
+      "unit": "W",
+      "source": "f03:L566"
+    },
+    {
+      "key": "p004.slipTimesEightUw",
+      "value": 528.0000000000001,
+      "unit": "N.m",
+      "source": "f03:L567"
+    },
+    {
+      "key": "p004.slipOneCollarUw",
+      "value": 8.250000000000002,
+      "unit": "N.m",
+      "source": "f03:L568"
+    },
+    {
+      "key": "p004.slipRevPerMinUw",
+      "value": 7920.000000000002,
+      "unit": "W",
+      "source": "f03:L569"
+    },
+    {
+      "key": "p004.slipInnerOne",
+      "value": 3.978873577297383,
+      "unit": "MPa",
+      "source": "f03:L570"
+    },
+    {
+      "key": "p004.slipOuterOne",
+      "value": 2.273642044169933,
+      "unit": "MPa",
+      "source": "f03:L571"
+    },
+    {
+      "key": "p005.area",
+      "value": 11309.733552923255,
+      "unit": "mm2",
+      "source": "f03:L572"
+    },
+    {
+      "key": "p005.pxr",
+      "value": 47.74648292756861,
+      "unit": "N/mm",
+      "source": "f03:L573"
+    },
+    {
+      "key": "p005.rfUpM",
+      "value": 0.06125,
+      "unit": "m",
+      "source": "f03:L574"
+    },
+    {
+      "key": "p005.rfUwM",
+      "value": 0.06,
+      "unit": "m",
+      "source": "f03:L575"
+    },
+    {
+      "key": "p005.omega",
+      "value": 31.41592653589793,
+      "unit": "rad/s",
+      "source": "f03:L576"
+    },
+    {
+      "key": "p005.torqueUpFine",
+      "value": 27.5625,
+      "unit": "N.m",
+      "source": "f03:L577"
+    },
+    {
+      "key": "p005.difference",
+      "value": 0.5625,
+      "unit": "N.m",
+      "source": "f03:L578"
+    },
+    {
+      "key": "p005.percentMore",
+      "value": 2.0833333333333335,
+      "unit": "percent",
+      "source": "f03:L579"
+    },
+    {
+      "key": "p005.slipHoleForgotten",
+      "value": 0.5092958178940651,
+      "unit": "MPa",
+      "source": "f03:L580"
+    },
+    {
+      "key": "p005.slipDoubledRadii",
+      "value": 0.1989436788648692,
+      "unit": "MPa",
+      "source": "f03:L581"
+    },
+    {
+      "key": "p005.slipOuterRadius",
+      "value": 33.75,
+      "unit": "N.m",
+      "source": "f03:L582"
+    },
+    {
+      "key": "p005.slipRevPerMinUp",
+      "value": 8268.75,
+      "unit": "W",
+      "source": "f03:L583"
+    },
+    {
+      "key": "p005.slipRevPerMinUw",
+      "value": 8100.0,
+      "unit": "W",
+      "source": "f03:L584"
+    },
+    {
+      "key": "p005.slipLargerTorque",
+      "value": 2.0408163265306123,
+      "unit": "percent",
+      "source": "f03:L585"
+    },
+    {
+      "key": "p006.sin",
+      "value": 0.7071067811865476,
+      "unit": "1",
+      "source": "f03:L586"
+    },
+    {
+      "key": "p006.omega",
+      "value": 12.566370614359172,
+      "unit": "rad/s",
+      "source": "f03:L587"
+    },
+    {
+      "key": "p006.rfUpMm",
+      "value": 26.666666666666668,
+      "unit": "mm",
+      "source": "f03:L588"
+    },
+    {
+      "key": "p006.rfUpM",
+      "value": 0.02666666666666667,
+      "unit": "m",
+      "source": "f03:L589"
+    },
+    {
+      "key": "p006.rfUwMm",
+      "value": 20.0,
+      "unit": "mm",
+      "source": "f03:L590"
+    },
+    {
+      "key": "p006.rfUwM",
+      "value": 0.02,
+      "unit": "m",
+      "source": "f03:L591"
+    },
+    {
+      "key": "p006.slipLoad",
+      "value": 8000.0,
+      "unit": "N",
+      "source": "f03:L592"
+    },
+    {
+      "key": "p006.slipTimesSin",
+      "value": 5656.85424949238,
+      "unit": "N",
+      "source": "f03:L593"
+    },
+    {
+      "key": "p006.slipFlatUp",
+      "value": 21.333333333333336,
+      "unit": "N.m",
+      "source": "f03:L594"
+    },
+    {
+      "key": "p006.slipTimesSinUp",
+      "value": 15.084944665313017,
+      "unit": "N.m",
+      "source": "f03:L595"
+    },
+    {
+      "key": "p006.slipFlatPowerUp",
+      "value": 268.08257310632905,
+      "unit": "W",
+      "source": "f03:L596"
+    },
+    {
+      "key": "p006.slipFlatUw",
+      "value": 16.0,
+      "unit": "N.m",
+      "source": "f03:L597"
+    },
+    {
+      "key": "p006.slipTimesSinUw",
+      "value": 11.313708498984761,
+      "unit": "N.m",
+      "source": "f03:L598"
+    },
+    {
+      "key": "p006.slipFlatPowerUw",
+      "value": 201.06192982974676,
+      "unit": "W",
+      "source": "f03:L599"
+    },
+    {
+      "key": "p007.muW",
+      "value": 960.0,
+      "unit": "N",
+      "source": "f03:L600"
+    },
+    {
+      "key": "p007.cubes",
+      "value": 12250.0,
+      "unit": "mm3",
+      "source": "f03:L601"
+    },
+    {
+      "key": "p007.squares",
+      "value": 400.0,
+      "unit": "mm2",
+      "source": "f03:L602"
+    },
+    {
+      "key": "p007.rfUpM",
+      "value": 0.020416666666666666,
+      "unit": "m",
+      "source": "f03:L603"
+    },
+    {
+      "key": "p007.rfUwM",
+      "value": 0.02,
+      "unit": "m",
+      "source": "f03:L604"
+    },
+    {
+      "key": "p007.percentMore",
+      "value": 2.083333333333326,
+      "unit": "percent",
+      "source": "f03:L605"
+    },
+    {
+      "key": "p007.slipLargerTorque",
+      "value": 2.040816326530623,
+      "unit": "percent",
+      "source": "f03:L606"
+    },
+    {
+      "key": "p101.pxr",
+      "value": 63.66197723675813,
+      "unit": "N/mm",
+      "source": "f03:L607"
+    },
+    {
+      "key": "p101.slipDoubledRadii",
+      "value": 0.2652582384864922,
+      "unit": "MPa",
+      "source": "f03:L608"
+    },
+    {
+      "key": "p102.pxr",
+      "value": 31.830988618379067,
+      "unit": "N/mm",
+      "source": "f03:L609"
+    },
+    {
+      "key": "p102.perMm",
+      "value": 200.0,
+      "unit": "N",
+      "source": "f03:L610"
+    },
+    {
+      "key": "p102.uniformPressure",
+      "value": 1.2732395447351628,
+      "unit": "MPa",
+      "source": "f03:L611"
+    },
+    {
+      "key": "p102.slipNoTwo",
+      "value": 6.366197723675813,
+      "unit": "MPa",
+      "source": "f03:L612"
+    },
+    {
+      "key": "p102.slipAreaShare",
+      "value": 400.00000000000006,
+      "unit": "N",
+      "source": "f03:L613"
+    },
+    {
+      "key": "p102.slipWholeLoad",
+      "value": 10000.0,
+      "unit": "N",
+      "source": "f03:L614"
+    },
+    {
+      "key": "p103.omega",
+      "value": 37.69911184307752,
+      "unit": "rad/s",
+      "source": "f03:L615"
+    },
+    {
+      "key": "p103.powerW",
+      "value": 2035.7520395261859,
+      "unit": "W",
+      "source": "f03:L616"
+    },
+    {
+      "key": "p103.eachLoad",
+      "value": 6000.0,
+      "unit": "N",
+      "source": "f03:L617"
+    },
+    {
+      "key": "p103.eachTorque",
+      "value": 18.0,
+      "unit": "N.m",
+      "source": "f03:L618"
+    },
+    {
+      "key": "p103.slipUniformPressure",
+      "value": 55.62,
+      "unit": "N.m",
+      "source": "f03:L619"
+    },
+    {
+      "key": "p103.slipDoubledRadii",
+      "value": 108.0,
+      "unit": "N.m",
+      "source": "f03:L620"
+    },
+    {
+      "key": "p103.slipRevPerMin",
+      "value": 19.44,
+      "unit": "kW",
+      "source": "f03:L621"
+    },
+    {
+      "key": "p103.slipPressurePower",
+      "value": 2.0968246007119715,
+      "unit": "kW",
+      "source": "f03:L622"
+    },
+    {
+      "key": "p103.slipDoubledPower",
+      "value": 4.071504079052372,
+      "unit": "kW",
+      "source": "f03:L623"
+    },
+    {
+      "key": "p103.slipWholeLoadEach",
+      "value": 162.0,
+      "unit": "N.m",
+      "source": "f03:L624"
+    },
+    {
+      "key": "p104.sin",
+      "value": 0.9659258262890683,
+      "unit": "1",
+      "source": "f03:L625"
+    },
+    {
+      "key": "p104.rfUpM",
+      "value": 0.04666666666666667,
+      "unit": "m",
+      "source": "f03:L626"
+    },
+    {
+      "key": "p104.omega",
+      "value": 18.84955592153876,
+      "unit": "rad/s",
+      "source": "f03:L627"
+    },
+    {
+      "key": "p104.torqueFine",
+      "value": 33.81902189339605,
+      "unit": "N.m",
+      "source": "f03:L628"
+    },
+    {
+      "key": "p104.slipFlat",
+      "value": 32.66666666666667,
+      "unit": "N.m",
+      "source": "f03:L629"
+    },
+    {
+      "key": "p104.slipWear",
+      "value": 32.61119968291762,
+      "unit": "N.m",
+      "source": "f03:L630"
+    },
+    {
+      "key": "p104.slipTimesSin",
+      "value": 31.55357699210957,
+      "unit": "N.m",
+      "source": "f03:L631"
+    },
+    {
+      "key": "p104.slipCosine",
+      "value": 126.21430796843829,
+      "unit": "N.m",
+      "source": "f03:L632"
+    },
+    {
+      "key": "p104.slipFlatWear",
+      "value": 31.500000000000004,
+      "unit": "N.m",
+      "source": "f03:L633"
+    },
+    {
+      "key": "p104.slipFlatPower",
+      "value": 615.7521601035995,
+      "unit": "W",
+      "source": "f03:L634"
+    },
+    {
+      "key": "p104.slipWearPower",
+      "value": 614.7066320916227,
+      "unit": "W",
+      "source": "f03:L635"
+    },
+    {
+      "key": "p104.slipRevPerMin",
+      "value": 6087.423940811289,
+      "unit": "W",
+      "source": "f03:L636"
+    },
+    {
+      "key": "p105.ri12.radiusRatio",
+      "value": 0.15,
+      "unit": "1",
+      "source": "f03:L637"
+    },
+    {
+      "key": "p105.ri12.percentMore",
+      "value": 18.210459987397616,
+      "unit": "percent",
+      "source": "f03:L638"
+    },
+    {
+      "key": "p105.ri12.slipLargerTorque",
+      "value": 15.405117270788919,
+      "unit": "percent",
+      "source": "f03:L639"
+    },
+    {
+      "key": "p105.ri32.radiusRatio",
+      "value": 0.4,
+      "unit": "1",
+      "source": "f03:L640"
+    },
+    {
+      "key": "p105.ri32.percentMore",
+      "value": 6.122448979591829,
+      "unit": "percent",
+      "source": "f03:L641"
+    },
+    {
+      "key": "p105.ri32.slipLargerTorque",
+      "value": 5.769230769230768,
+      "unit": "percent",
+      "source": "f03:L642"
+    },
+    {
+      "key": "p105.ri44.radiusRatio",
+      "value": 0.55,
+      "unit": "1",
+      "source": "f03:L643"
+    },
+    {
+      "key": "p105.ri44.percentMore",
+      "value": 2.809573361082215,
+      "unit": "percent",
+      "source": "f03:L644"
+    },
+    {
+      "key": "p105.ri44.slipLargerTorque",
+      "value": 2.7327935222672104,
+      "unit": "percent",
+      "source": "f03:L645"
+    },
+    {
+      "key": "p106.rfUwMm",
+      "value": 60.00000000000001,
+      "unit": "mm",
+      "source": "f03:L646"
+    },
+    {
+      "key": "p106.rfUwM",
+      "value": 0.060000000000000005,
+      "unit": "m",
+      "source": "f03:L647"
+    },
+    {
+      "key": "p106.pxr",
+      "value": 9.94718394324346,
+      "unit": "N/mm",
+      "source": "f03:L648"
+    },
+    {
+      "key": "p106.pin",
+      "value": 0.49735919716217286,
+      "unit": "MPa",
+      "source": "f03:L649"
+    },
+    {
+      "key": "p106.slipOuter",
+      "value": 0.09947183943243457,
+      "unit": "MPa",
+      "source": "f03:L650"
+    },
+    {
+      "key": "p106.slipUniform",
+      "value": 0.1657863990540576,
+      "unit": "MPa",
+      "source": "f03:L651"
+    },
+    {
+      "key": "p106.percentMore",
+      "value": 14.814814814814804,
+      "unit": "percent",
+      "source": "f03:L652"
+    }
   ]
 }

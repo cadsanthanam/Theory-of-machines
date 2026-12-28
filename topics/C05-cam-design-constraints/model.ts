@@ -188,6 +188,8 @@ export interface LawStroke {
   /** Largest sizes: m/s, m/s² and m/s³ for a sliding follower; rad/s and rad/s² for a swinging one, which has no jerk figure. */
   readonly velocity: number; readonly acceleration: number; readonly jerk?: number;
   readonly pressureAngle?: number; readonly camAngle?: number;
+  /** The smallest convex radius of the pitch curve on this stroke alone (knife edge and roller, no corners). */
+  readonly leastPitchCurveRadius?: number;
 }
 export interface LawRow {
   readonly law: LawKey;
@@ -310,6 +312,40 @@ function searchOf(input: CamInput, change: Exclude<Change, 'law'>, limit: number
   return { forLimit: searchFor((x) => margin(changed(input, change, x, stroke), stroke), from, to, step, rad(1)), stroke };
 }
 
+/**
+ * The offset at which the rise and the return reach the same largest pressure angle, found between the two ends of the search range by
+ * bisection; null where the range holds no such offset.
+ */
+export function equalStrokesOffset(input: CamInput): { readonly offset: number; readonly pressureAngle: number } | null {
+  const sizes = (offset: number) => {
+    const made = built({ ...input, offset });
+    return made ? translating.pressurePeaks(made) : null;
+  };
+  const gap = (offset: number) => {
+    const peaks = sizes(offset);
+    return peaks ? sizeOn(peaks, 'rise') - sizeOn(peaks, 'return') : NaN;
+  };
+  let lo = -0.015, hi = 0.015;
+  if (!(gap(lo) > 0 && gap(hi) < 0) && !(gap(lo) < 0 && gap(hi) > 0)) return null;
+  const below = gap(lo) < 0;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    if (gap(mid) < 0 === below) lo = mid;
+    else hi = mid;
+  }
+  return { offset: hi, pressureAngle: sizeOn(sizes(hi)!, 'rise') };
+}
+
+/** The stroke angle, shorter than the one given, at which the cam comes to a point; null where no stroke from 10° up does. */
+export function pointedStrokeAngle(input: CamInput, stroke: 'rise' | 'return'): number | null {
+  const now = stroke === 'rise' ? input.program.riseAngle : input.program.returnAngle;
+  const found = searchFor((x) => {
+    const made = built(changed(input, 'stroke-angle', x, stroke));
+    return made ? translating.leastTravelRate(made).value : -1;
+  }, rad(10), now, SEARCH_STEP['stroke-angle'], rad(1));
+  return found.state === 'found' ? found.value : null;
+}
+
 function costsOf(input: CamInput, change: Exclude<Change, 'law'>, search: Search): Costs | undefined {
   const value = change === 'base-radius' ? search.combined?.value : search.forLimit?.value;
   if (value === undefined || value === null) return undefined;
@@ -343,7 +379,8 @@ function slidingLaws(input: CamInput): LawRow[] {
       law,
       strokes: peaksOfMotion(cam.motion.input).map((m) => {
         const phi = peaks.find((p) => p.stroke === m.stroke);
-        return { stroke: m.stroke, velocity: m.velocity, acceleration: m.acceleration, jerk: m.jerk, ...(phi ? { pressureAngle: phi.size, camAngle: phi.camAngle } : {}) };
+        const own = flat || corners(cam) ? null : translating.leastPitchCurveRadiusOn(cam, m.stroke);
+        return { stroke: m.stroke, velocity: m.velocity, acceleration: m.acceleration, jerk: m.jerk, ...(phi ? { pressureAngle: phi.size, camAngle: phi.camAngle } : {}), ...(own ? { leastPitchCurveRadius: own.radius } : {}) };
       }),
       stepsInAcceleration: cam.motion.joins.map((j) => ({ angle: j.angle, step: j.steps.a })),
       ...(least ? { leastPitchCurveRadius: least.radius, camRadiusThere: least.camRadiusThere } : {}),

@@ -396,7 +396,7 @@ Hints:
 1. The start part shrinks as e^(−ζωn t).
 2. Solve e^(−ζωn t) = 0.05.
 
-Solution: ζωn = 2.00 per second; ln(20)/(ζωn) = 1.50 s. The exact value is 1.45 s, and the swing first reaches 95 % of its steady size at 1.56 s. Any answer from 1.43 s to 1.51 s is accepted.
+Solution: ζωn = 2.00 per second; ln(20)/(ζωn) = 1.50 s. The exact value is 1.45 s, and the swing first reaches 95 % of its steady size at 1.56 s. Any answer from 1.44 s to 1.51 s is accepted.
 
 Feedback on common slips:
 - 0.150 s: "Use ζωn = 2.00 per second, not ωn."

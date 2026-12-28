@@ -53,6 +53,8 @@ export interface DiscCamData {
   readonly returnAngle?: number;
   readonly lineLabel: LineLabel;
   readonly events: readonly CamEvent[];
+  /** Flat face only: the two ends of the range that `faceTouchOffset` covers in one turn, leftmost first. */
+  readonly faceTouchRange?: readonly [number, number];
 }
 
 export interface DiscCamPosition {
@@ -161,6 +163,8 @@ export function solve(input: DiscCamInput): Outcome<DiscCamData> {
     ...(moves ? { lowestAngle: x.thetaLow, highestAngle: x.thetaHigh, riseAngle: x.rise, returnAngle: TWO_PI - x.rise } : {}),
     lineLabel: e === 0 ? { kind: 'in-line' } : { kind: 'offset', side: e > 0 ? 'right' : 'left', size_m: Math.abs(e) },
     events: moves ? [{ kind: 'lowest', theta_rad: x.thetaLow }, { kind: 'highest', theta_rad: x.thetaHigh }] : [],
+    // q sin(theta) - e runs between these two values: the disc centre goes q to each side of the turning centre.
+    ...(tip === 'flat' ? { faceTouchRange: [-q - e + 0, q - e + 0] as const } : {}),
   };
   return { status: 'valid', data, diagnostics: moves ? [] : [note('no-lift', 'This disc turns about its own centre, so the follower does not move.', 'q')] };
 }

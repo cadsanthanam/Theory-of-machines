@@ -1,0 +1,14 @@
+{
+  "note": "Written by reference/make_content_reference.py. Do not edit by hand.",
+  "values": {
+    "gravity": 9.80665,
+    "gravity_rounded": 9.81,
+    "ship_centripetal_N": 1080.0,
+    "ship_centripetal_per_bearing_N": 540.0,
+    "t2_momentum": 4.523893421169301,
+    "nod_1500_deg": 15.321985158345601,
+    "nod_3000_deg": 3.8304962895864003,
+    "nod_6000_deg": 0.9576240723966001,
+    "nod_string_wheel_deg": 3.060004260694823
+  }
+}

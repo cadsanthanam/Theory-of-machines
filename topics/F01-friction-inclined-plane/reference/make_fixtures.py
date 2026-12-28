@@ -488,6 +488,12 @@ DOC = {
 }
 
 
+# Added for the lesson screens (runtime wave 2): a second block beside the fixtures, for the numbers of section 12 of the
+# reference output. The fixtures themselves are unchanged.
+section12 = next(i for i, line in enumerate(OUT) if line.startswith("12. ")) + 1
+DOC["lesson"] = [{"key": k, "value": v, "unit": u, "source": src(v, (section12, len(OUT)))} for k, v, u in R.lesson_values()]
+
+
 def clean(o):
     if isinstance(o, dict):
         return {k: clean(v) for k, v in o.items() if not k.startswith("_")}

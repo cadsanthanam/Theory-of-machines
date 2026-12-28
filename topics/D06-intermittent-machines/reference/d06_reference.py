@@ -981,6 +981,7 @@ def main():
     revision_03(Eh, f, tc, pr, I1, w1, w2, wm, E9, I12, p12, w12)
     audit_repair(Eh, pr, I1, w1, wm, I12, p12, w12, E9)
     audit_items()
+    written_values()
     emit("END")
 
 
@@ -1175,6 +1176,188 @@ def audit_repair(Eh, pr, I1, w1, wm, I12, p12, w12, E9):
 
     emit("")
     emit(f"  route pairs that differ beyond tolerance in sections 21 to 23: {len(FAILS) - before}")
+
+
+# ---------------------------------------------------------------- section 26 (runtime wave 2)
+
+WRITTEN = {}
+
+
+def written_values():
+    """Section 26 (runtime wave 2): slip answers and quoted values of the written sections and of the screen
+    that no fixture holds. Each is worked out here without the application model and stored in the "written"
+    block of draft/fixtures.json. Appended at the end so that no earlier line moves."""
+    header("26. Runtime wave 2: numbers of the written sections and the screen that no fixture holds")
+
+    def put(key, value, unit=""):
+        line(f"  {key}", value, unit)
+        WRITTEN[key] = {"value": value, "unit": unit or "1", "line": f"d06:L{len(OUT)}"}
+
+    pi = math.pi
+    w230, w270, w280, w300, w220 = (n * RPM for n in (230, 270, 280, 300, 220))
+    w240, w216, w285 = 240 * RPM, 216 * RPM, 285 * RPM
+    E1 = 0.5 * 300e6 * pi * 0.020 * 0.012 ** 2
+    E2 = 0.5 * 350e6 * pi * 0.025 * 0.010 ** 2
+    F2 = 350e6 * pi * 0.025 * 0.010
+    f1, turns = 0.06, 9
+    span = TWO_PI * turns
+    I10 = E1 * (1 - f1) / (w270 ** 2 * 0.10)
+
+    # Slips of the practice problems and assessment items.
+    put("p002SlipRadius", F2 / 2 / 1000, "kN")
+    put("p002SlipFace", 350e6 * pi * 0.025 ** 2 / 4 / 1000, "kN")
+    put("p002SlipNoHalf", F2 * 0.010, "J")
+    put("p004SlipTimesRate", E2 * 20, "W")
+    put("p004SlipByRate", E2 / 20, "W")
+    put("p006SlipShare", 0.010 / 0.080)
+    put("p006SlipMotor", E2 * 0.010 / 0.080, "J")
+    put("p006SlipFlywheel", E2 * (1 - 0.010 / 0.080), "J")
+    dE6 = E2 * (1 - 0.0625)
+    put("p006SlipWholeEnergy", E2 / (w300 ** 2 * 0.08), "kg m2")
+    put("p006SlipHalfBand", dE6 / (w300 ** 2 * 0.04), "kg m2")
+    put("p006SlipRevMin", dE6 / (300.0 ** 2 * 0.08), "kg m2")
+    put("p006SlipBefore", 300 * 1.08, "rev/min")
+    put("p006SlipAfter", 300 * 0.92, "rev/min")
+    put("p008SlipTimesRate", 3000 * 30, "W")
+    put("p008SlipWholeInertia", 2 * 3000 / (w300 ** 2 - w285 ** 2), "kg m2")
+    put("p008SlipRevMin", 2 * 2400 / (300.0 ** 2 - 285.0 ** 2), "kg m2")
+    put("p010SlipSpeed", math.sqrt(w300 ** 2 - 2 * 5000 / 20) / RPM, "rev/min")
+    put("p010SlipRefill", 5000 / 1500, "s")
+    put("p010SlipRate", 3600 / (4250 / 1500))
+    I12 = 0.1 * dE6 / (w300 ** 2 * 0.08)
+    held12 = 0.5 * I12 * w300 ** 2
+    T_m12, T_p12 = E2 / (TWO_PI * 15), E2 / (0.0625 * TWO_PI * 15)
+    put("p012SlipNoHalf", 2 * held12, "J")
+    put("p012SlipPunchOnly", held12 / T_p12 / DEG, "deg")
+    put("p012SlipWholeEnergy", 2 * E2 / w300 ** 2, "kg m2")
+    put("p101SlipRadius", 0.5 * 400e6 * pi * 0.008 * 0.008 ** 2, "J")
+    put("p102SlipTimesRate", 1200 * 45, "W")
+    put("p102SlipByRate", 1200 / 45, "W")
+    put("p104SlipWholeEnergy", 2350 / (w220 ** 2 * 0.06), "kg m2")
+    put("p104SlipHalfBand", 2160 / (w220 ** 2 * 0.03), "kg m2")
+    put("p105SlipRatio", 15 / 10)
+    put("p105SlipCube", (15 / 10) ** 3)
+    put("p106SlipRefill", 6000 / 1800, "s")
+    put("p106SlipSpeed", math.sqrt(w280 ** 2 - 2 * 6000 / 25) / RPM, "rev/min")
+    held7 = 0.5 * 3.5 * w230 ** 2
+    E7 = 480 * pi
+    put("p107SlipPunchOnly", held7 / (E7 / (0.04 * TWO_PI * 12)) / DEG, "deg")
+    put("p107SlipWholeEnergy", 2 * E7 / w230 ** 2, "kg m2")
+    put("p108SlipShafts", 2000 * 36 / 3240, "J")
+
+    # Givens, steps and quoted values of the written sections.
+    area1 = pi * 0.020 * 0.012
+    put("sharedAreaPreset", area1, "m2")
+    put("sharedAreaPresetMm2", area1 * 1e6, "mm2")
+    put("sharedMid270", w270, "rad/s")
+    put("sharedMid270Squared", w270 ** 2, "rad2/s2")
+    put("sharedPunchPowerKW", E1 / 0.12 / 1000, "kW")
+    put("sharedCrankPunchDeg", f1 * 360, "deg")
+    put("p003Cycle", 60 / 24, "s")
+    put("p004Cycle", 60 / 20, "s")
+    put("p002Area", pi * 0.025 * 0.010, "m2")
+    put("p005Fast", w270 * 1.05, "rad/s")
+    put("p005Slow", w270 * 0.95, "rad/s")
+    put("p006Mid", w300, "rad/s")
+    put("p006MidSquared", w300 ** 2, "rad2/s2")
+    put("p007From", w240, "rad/s")
+    put("p007To", w216, "rad/s")
+    put("p007FromSquared", w240 ** 2, "rad2/s2")
+    put("p007ToSquared", w216 ** 2, "rad2/s2")
+    put("p007Difference", w240 ** 2 - w216 ** 2, "rad2/s2")
+    put("p007Percent", 100 * 24 / 228, "%")
+    put("p008From", w300, "rad/s")
+    put("p008To", w285, "rad/s")
+    put("p008FromSquared", w300 ** 2, "rad2/s2")
+    put("p008ToSquared", w285 ** 2, "rad2/s2")
+    put("p008Difference", w300 ** 2 - w285 ** 2, "rad2/s2")
+    w320 = 320 * RPM
+    put("p009Before", w320, "rad/s")
+    put("p009BeforeSquared", w320 ** 2, "rad2/s2")
+    put("p009AfterSquared", w320 ** 2 - 2 * 6240 / 30, "rad2/s2")
+    put("p010Before", w300, "rad/s")
+    put("p010BeforeSquared", w300 ** 2, "rad2/s2")
+    put("p010AfterSquared", w300 ** 2 - 2 * 4250 / 20, "rad2/s2")
+    put("p010Cycle", 5000 / 1500, "s")
+    put("p011Speed", w270, "rad/s")
+    put("p011SpeedSquared", w270 ** 2, "rad2/s2")
+    put("p011Net", E1 / (f1 * span) - E1 / span, "N m")
+    put("p011Percent", 75, "%")
+    put("p012SpeedSquared", w300 ** 2, "rad2/s2")
+    put("p012Speed", w300, "rad/s")
+    put("p012MotorTorque", T_m12, "N m")
+    put("p012PunchTorque", T_p12, "N m")
+    put("p012Net", T_p12 - T_m12, "N m")
+    put("p012StopRad", held12 / (T_p12 - T_m12), "rad")
+    put("p012Percent", 100 * held12 / (T_p12 - T_m12) / (0.0625 * TWO_PI * 15), "%")
+    area101 = pi * 0.016 * 0.008
+    put("p101Area", area101, "m2")
+    put("p101ForceKN", 400e6 * area101 / 1000, "kN")
+    put("p102Cycle", math.floor(1000 * 60 / 45) / 1000, "s")
+    put("p104Speed", w220, "rad/s")
+    put("p104SpeedSquared", w220 ** 2, "rad2/s2")
+    put("p104Product", w220 ** 2 * 0.06, "rad2/s2")
+    put("p106Before", w280, "rad/s")
+    put("p106BeforeSquared", w280 ** 2, "rad2/s2")
+    put("p106AfterSquared", w280 ** 2 - 2 * 4920 / 25, "rad2/s2")
+    put("p107Speed", w230, "rad/s")
+    put("p107SpeedSquared", w230 ** 2, "rad2/s2")
+    put("p107StopRad", held7 / (E7 / (0.04 * TWO_PI * 12) - E7 / (TWO_PI * 12)), "rad")
+    put("p107Percent", 70, "%")
+    put("p108Share", 0.25 / 2.5)
+    put("p008FromMotor", 1500 * 0.4, "J")
+    put("p009FromMotor", 2200 * 0.8, "J")
+    put("p010FromMotor", 1500 * 0.5, "J")
+    put("p106FromMotor", 1800 * 0.6, "J")
+    put("p107PunchAngle", 0.04 * 12 * 360, "deg")
+    put("p107NetTorque", E7 / (0.04 * TWO_PI * 12) - E7 / (TWO_PI * 12), "N m")
+
+    # A motor too small: the speed at the start of each hole, from the speed before the punch of the just-enough
+    # motor, with the F4 flywheel. Route: hole by hole, the energy held less what a hole takes from it.
+    def slowdown(shape, power, inertia):
+        T_m = E1 / span
+        height = E1 / (f1 * span) * (1 if shape == "rectangle" else 2)
+        thp = f1 * span
+
+        def walk(torque, n=200000):
+            h, led, lo, hi = thp / n, 0.0, 0.0, 0.0
+            for i in range(n):
+                th = (i + 0.5) * h
+                load = height if shape == "rectangle" else height * (1 - abs(2 * th / thp - 1))
+                led += (torque - load) * h
+                lo, hi = min(lo, led), max(hi, led)
+            return lo, hi
+
+        lo, hi = walk(T_m)
+        swing = hi - lo
+        top = w270 + swing / (2 * inertia * w270)
+        before = math.sqrt(top ** 2 - 2 * hi / inertia)
+        torque = power * 2.0 / span
+        draw = -walk(torque)[0]
+        short = E1 - power * 2.0
+        held, holes = 0.5 * inertia * before ** 2, 0
+        speeds = [before]
+        while held > draw:
+            holes += 1
+            held -= short
+            speeds.append(math.sqrt(max(2 * held / inertia, 0.0)))
+        return holes, speeds
+
+    holes, speeds = slowdown("rectangle", 500.0, I10)
+    put("slowdownHoles", holes)
+    put("slowdownSecondSpeed", speeds[1], "rad/s")
+    put("slowdownStoppingSpeed", speeds[holes], "rad/s")
+    put("slowdownTriangleHoles", slowdown("triangle", 500.0, I10)[0])
+
+    # Where the too-light flywheel of F3 stops with the punch force falling instead of the flat pulse (section 22).
+    held3 = 0.5 * 0.15 * I10 * w270 ** 2
+    Tpk = 2 * E1 / (f1 * span)
+    k, A = Tpk / (2 * f1 * span), Tpk - E1 / span
+    put("fallingForceStallDeg", (A - math.sqrt(A * A - 4 * k * held3)) / (2 * k) / DEG, "deg")
+
+    # Results a page states that the model works out: the falling force's extra share, and the small motor's energy in one cycle of F4.
+    put("fallingForceExtraShare", KEPT["F2.dE"][0] / KEPT["F1.dE"][0] - 1)
+    put("p011MotorPerCycle", 500.0 * 2.0, "J")
 
 
 # ---------------------------------------------------------------- --fixtures: draft/fixtures.json (pure data)
@@ -1428,7 +1611,8 @@ def fixtures():
             "toleranceRule": "a numeric value passes when |actual - expected| <= atol + rtol * scale. Statuses and "
                              "codes are exact. A line may print degrees, rev/min or per-minute and per-hour rates "
                              "where the data is in rad, rad/s or per second",
-            "fixtures": out}
+            "fixtures": out,
+            "written": WRITTEN}
 
 
 if __name__ == "__main__":

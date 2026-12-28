@@ -232,6 +232,16 @@ describe('properties (SSOT 5.2)', () => {
   });
 });
 
+describe('the worst two-term torque error over a turn', () => {
+  it('is that of the reference for the rig (D01-F2), found again with mirror angles', () => {
+    const want = fixtures.find((c) => c.id === 'D01-F2')!.expected!;
+    const out = data<{ largestTorqueErrorNm: number; angleRad: number }>(model.d01ShortFormError(RIG));
+    expect(out.largestTorqueErrorNm).toBeCloseTo(want['rig.largestTorqueErrorNm']!.value as number, 7);
+    expect(out.angleRad).toBeCloseTo(want['rig.largestTorqueErrorAngleRad']!.value as number, 4);
+  });
+  it('refuses what the model refuses', () => { expect(model.d01ShortFormError({ ...RIG, crankRadiusM: 0.5 }).status).toBe('invalid-input'); });
+});
+
 describe('input rules no fixture covers', () => {
   const refused = (p: unknown) => {
     const r = model.validateD01Params(p);
@@ -281,5 +291,22 @@ describe('input rules no fixture covers', () => {
     expect(rest).toMatchObject({ status: 'valid', data: { inertiaForceAwayFromShaftN: 0 }, diagnostics: [{ code: 'D01.static-case' }] });
     expect(model.d01InertiaForceAt({ ...mechanism, rodLengthM: 0.03 }, 1).status).toBe('invalid-input');
     expect(model.d01InertiaForceAt(RIG, 1)).toMatchObject({ status: 'invalid-input', diagnostics: [{ code: 'D01.unknown-field' }] });
+  });
+});
+
+describe('the short-form error over a turn', () => {
+  const curve = data<{ angleRad: readonly number[]; errorNm: readonly number[] }>(model.d01ShortFormErrorCurve(RIG));
+  const want = (id: string, key: string) => fixtures.find((c) => c.id === 'D01-' + id)!.expected![key]!.value as number;
+
+  it('is the short-form torque less the exact torque of the reference', () => {
+    expect(curve.errorNm).toHaveLength(361);
+    for (const [id, angle] of [['F1-000', 0], ['F1-030', 30], ['F1-060', 60], ['F1-090', 90], ['F1-120', 120], ['F1-150', 150], ['F1-180', 180]] as const)
+      expect(curve.errorNm[angle], id).toBeCloseTo(want(id, 'approxTwoHarmonic.crankTorqueNm') - want(id, 'crankTorqueNm'), 8);
+  });
+  it('nowhere exceeds the largest error of the reference, and comes close to it', () => {
+    const top = Math.max(...curve.errorNm.map(Math.abs)), limit = want('F2', 'rig.largestTorqueErrorNm');
+    expect(top).toBeLessThanOrEqual(limit + 1e-9);
+    expect(top).toBeGreaterThan(0.999 * limit);
+    expect(model.d01ShortFormErrorCurve({ ...RIG, rodLengthM: 0.03 }).status).toBe('invalid-input');
   });
 });
