@@ -59,6 +59,12 @@ const caseOf = (step: Step, i: Inputs) => step === 1 ? atRpm(i.rpm)
   : step === 2 ? machine({ dampingNsPerM: i.damper === 'light' ? LIGHT_C : HEAVY_C, speedRadPerS: RUN_SPEEDS.find((s) => s.id === i.speed)!.speedRadPerS })
     : machine({ stiffnessNPerM: MOUNTS.find((m) => m.id === i.mount)!.k });
 
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
+
 export function TryIsolation() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState<number | null>(null), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
@@ -107,10 +113,11 @@ export function TryIsolation() {
   };
   const jump = (to: number) => { if (!running) return; setPlaying(false); setTyped(null); seen(); setTime(Math.max(0, Math.min(period, to))); };
   const scrub = (text: string) => {
-    const value = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+    const value = timeIn(text, period);
     setPlaying(false); setTyped(text);
-    if (running && text.trim() !== '' && Number.isFinite(value) && value >= 0 && value <= period + 5e-4) { seen(); setTime(Math.min(period, value)); }
+    if (running && value !== null) { seen(); setTime(value); }
   };
+  const timeError = typed === null || timeIn(typed, period) !== null ? undefined : `Type a time from 0 to ${period.toFixed(3)} s. The drawing still shows ${t.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const largest = largestVisited(visited);
@@ -228,7 +235,7 @@ export function TryIsolation() {
       </> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v04-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: t, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      {running ? <NumberControl label="Time within the cycle" unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(period.toFixed(3))} step={0.001} testId="v04-time" /> : null}
+      {running ? <NumberControl label="Time within the cycle" unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(period.toFixed(3))} step={0.001} error={timeError} testId="v04-time" /> : null}
       <div className="vel-controls">
         {running ? <>
           <Button onClick={() => jump(t - period / 20)} data-testid="v04-back">Back one twentieth</Button>
