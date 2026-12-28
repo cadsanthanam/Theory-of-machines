@@ -197,7 +197,7 @@ export function TryVibration() {
         <div><dt>Position at release x0</dt><dd>{fig(1000 * now.x0M, 0)} mm</dd></div>
         <div><dt>Velocity at release v0</dt><dd>{now.v0MPerS} m/s</dd></div>
       </dl>
-      {table}
+      {open ? table : null}
       <p>Ideal spring with no mass, no friction and no air. Draft content, faculty review pending.</p>
     </div></details>
   </section>;
