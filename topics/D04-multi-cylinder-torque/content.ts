@@ -72,7 +72,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The shaft feels the two cylinders added at the same angle, each read at its own point of the cycle.',
   },
   {
-    id: 'D04-P1', kind: 'practice',
+    id: 'D04-P1', kind: 'practice', figure: 'hints-D04-P1',
     prompt: 'A cylinder has stroke works −40, −260, +1300 and −60 J, as triangles. Two of them on one shaft fire 360° apart. Find the shaft torque at 450°, the work per cycle, the mean torque and the fluctuation of energy.',
     fields: [torque('T450', 'Shaft torque at 450°', at(larger, 450).torqueNm, 1), energy('W', 'Work per cycle', larger.energy.workPerCycleJ, 0), torque('Tm', 'Mean torque', larger.energy.meanTorqueNm, 1), energy('dE', 'Fluctuation of energy', swing(larger), 1)],
     advice: {
@@ -81,7 +81,6 @@ export const solved: readonly GearProblem[] = [
       Tm: wrong('divide the work per cycle by 4π.', [larger.energy.meanTorqueNm / 2, 'there are two cylinders.'], [2 * larger.energy.meanTorqueNm, 'a cycle is two turns. Divide by 4π, not 2π.']),
       dE: wrong('the part of the tall triangle above the mean line is a smaller triangle of the same shape.', [swing(largerOne), 'that is one cylinder on its own. There are two, a whole turn apart.']),
     },
-    hint: 'At 450° the second cylinder is where the first is at 90°. The peak of a triangle is twice its area divided by π. The work per cycle is twice one cylinder’s. The shaft torque is the same in every turn: a tall triangle above zero, then a shallow one below. The swing is the part of the tall triangle above the mean line.',
     methods: method(
       `At 450° cylinder 1 is at its expansion peak and cylinder 2 is in suction at 90°: the sum is ${fig4(at(larger, 450).torqueNm)} N·m. Work ${whole(larger.energy.workPerCycleJ)} J, mean ${fig4(larger.energy.meanTorqueNm)} N·m.`,
       `In every turn the shaft torque is a triangle of area 1300 − 40 = 1260 J and peak ${fig4(at(larger, 450).torqueNm)} N·m, then one of −260 − 60 = −320 J. The part of the tall triangle above the mean is a smaller triangle of the same shape, so ΔE = 1260 × (1 − ${fig4(larger.energy.meanTorqueNm)}/${fig4(at(larger, 450).torqueNm)})² = ${fig4(swing(larger))} J.`,
@@ -104,18 +103,17 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'For four-stroke cylinders divide 720°, never 360°.',
   },
   {
-    id: 'D04-P2', kind: 'practice',
+    id: 'D04-P2', kind: 'practice', figure: 'hints-D04-P2',
     prompt: 'Six cylinders on a 720° cycle fire in the order 1-5-3-6-2-4. Give the firing delays of cylinders 1 to 6.',
     fields: delayFields(order6, 'd', 'Delay of cylinder'),
     advice: delayAdvice(order6, 'd', 'the delay of a cylinder comes from its place in the order, times 720°/6.',
       [(_d, i) => 120 * i, 'those are the delays in the order of firing. Cylinder 5 fires second, so cylinder 5 gets the second delay. List them by cylinder number.'],
       [(d) => d / 2, 'the cycle is 720°, not 360°, so the step is 120°, not 60°.']),
-    hint: 'The step is 720°/6. A cylinder’s place in the order gives its delay. Write the delays by cylinder number, not by place.',
     methods: method(`Places: 1 first (0°), 5 second (120°), 3 third (240°), 6 fourth (360°), 2 fifth (480°), 4 sixth (600°). By cylinder: ${listed(order6)}.`),
     slip: '', explanation: 'The swing of energy is the same as for six evenly spaced cylinders in any order.',
   },
   {
-    id: 'D04-W3', kind: 'worked',
+    id: 'D04-W3', kind: 'worked', figure: 'plot-D04-W3',
     prompt: 'One cylinder’s torque on a 360° cycle is 400 + 250 sin θ − 90 cos 2θ + 60 sin 3θ + 25 cos 6θ N·m. Three such cylinders have cranks 120° apart. Find the combined torque, the fluctuations of energy and the equal-basis ratio. Read the fluctuation of one cylinder from the table under the plot.',
     fields: [energy('dE1', 'Fluctuation of one', swing(w3one), 1), energy('dE3', 'Fluctuation of three', swing(w3), 1), energy('dEeq', 'Equal-basis fluctuation', w3.equalBasis.singleFluctuationJ, 0), ratio('r', 'Equal-basis ratio', w3.equalBasis.ratio.valueSI!, 2)],
     methods: method(
@@ -128,7 +126,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Only the waves that repeat a multiple of three times a cycle survive.',
   },
   {
-    id: 'D04-P3', kind: 'practice',
+    id: 'D04-P3', kind: 'practice', figure: 'hints-D04-P3',
     prompt: 'One cylinder gives 300 + 120 sin θ + 80 cos 2θ − 40 sin 3θ + 30 sin 4θ N·m on a 360° cycle. Two such cylinders are 180° apart. Find the fluctuation of energy of the shaft and of one cylinder, and the equal-basis ratio. Read the fluctuation of one cylinder from the table under the plot.',
     fields: [energy('dE2', 'Fluctuation of two', swing(p3), 1), energy('dE1', 'Fluctuation of one', swing(p3one), 1), ratio('r', 'Equal-basis ratio', p3.equalBasis.ratio.valueSI!, 3)],
     advice: {
@@ -136,7 +134,6 @@ export const solved: readonly GearProblem[] = [
       dE1: wrong('read the highest and lowest stored energy of one cylinder from the table.', [swing(p3), 'that is the shaft with two cylinders. Read one cylinder on its own.']),
       r: wrong('divide the swing of one cylinder doing the same work by the swing of the two.', [swing(p3one) / swing(p3), 'the fair comparison is one cylinder doing the same work: twice one cylinder’s fluctuation.']),
     },
-    hint: 'Which values of k are multiples of 2? The stored energy of the sum is 80 sin 2θ + 15(1 − cos 4θ); the torque crosses its mean at 45°, 135°, 225° and 315°. On an equal basis compare with twice one cylinder’s fluctuation.',
     methods: method(
       `The shaft torque is ${whole(p3.energy.meanTorqueNm)} + 160 cos 2θ + 60 sin 4θ N·m. The stored energy 80 sin 2θ + 15(1 − cos 4θ) runs from −50 J to 110 J, so the fluctuation is ${fig4(swing(p3))} J.`,
       `One cylinder swings by ${fig4(swing(p3one))} J (from the table under the plot), so the equal-basis ratio is 2 × ${fig4(swing(p3one))} / ${whole(swing(p3))} = ${fig4(p3.equalBasis.ratio.valueSI!)}.`,
@@ -144,7 +141,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Two cylinders half a turn apart cancel the waves that repeat an odd number of times.',
   },
   {
-    id: 'D04-W4', kind: 'worked',
+    id: 'D04-W4', kind: 'worked', figure: 'plot-D04-W4',
     prompt: 'The cylinder with stroke works −30, −220, +1050 and −50 J is used in groups of 1, 2, 3, 4 and 6, evenly spaced on 720°. Find each fluctuation of energy and its ratio to one cylinder doing the same work.',
     fields: [ratio('r2', 'Ratio, two cylinders', two.equalBasis.ratio.valueSI!, 3), ratio('r3', 'Ratio, three cylinders', three.equalBasis.ratio.valueSI!, 3), ratio('r4', 'Ratio, four cylinders', four.equalBasis.ratio.valueSI!, 2), ratio('r6', 'Ratio, six cylinders', six.equalBasis.ratio.valueSI!, 2)],
     methods: method(
@@ -157,19 +154,18 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'More cylinders, evenly spaced, swing far less than one large cylinder doing the same work.',
   },
   {
-    id: 'D04-P4', kind: 'practice',
+    id: 'D04-P4', kind: 'practice', figure: 'hints-D04-P4',
     prompt: `Two cylinders with stroke works −40, −260, +1300 and −60 J, as triangles, fire 360° apart. Their shaft swings by ${fig4(swing(larger))} J. One such cylinder alone swings by ${fig4(swing(largerOne))} J. Find the swing of one cylinder doing the same work as the two, and how many times smaller the swing of the two is.`,
     fields: [energy('dEeq', 'Equal-basis fluctuation', larger.equalBasis.singleFluctuationJ, 0), ratio('r', 'Equal-basis ratio', larger.equalBasis.ratio.valueSI!, 3)],
     advice: {
       dEeq: wrong('one cylinder doing all the work of the two swings twice as much as one of them.', [swing(largerOne), `one cylinder doing all ${whole(larger.energy.workPerCycleJ)} J swings twice as much as one doing ${whole(largerOne.energy.workPerCycleJ)} J.`]),
       r: wrong('divide the equal-basis swing by the swing of the two.', [swing(largerOne) / swing(larger), 'that compares with one small cylinder, which does half the work.']),
     },
-    hint: 'The two cylinders do twice the work of one. Make one cylinder twice as strong: its swing doubles. Divide by the swing of the two.',
     methods: method(`The equal-basis cylinder swings by 2 × ${fig4(swing(largerOne))} = ${fig4(larger.equalBasis.singleFluctuationJ)} J. The ratio is ${fig4(larger.equalBasis.singleFluctuationJ)} / ${fig4(swing(larger))} = ${fig4(larger.equalBasis.ratio.valueSI!)}.`),
     slip: '', explanation: 'Compare with one cylinder doing the same work, not with one of the small cylinders.',
   },
   {
-    id: 'D04-W5', kind: 'worked',
+    id: 'D04-W5', kind: 'worked', figure: 'plot-D04-W5',
     prompt: 'Two engine rigs (crank 40 mm, rod 140 mm, reciprocating mass 0.8 kg, 100 rad/s, a 1200 N gas load that drives on both strokes) share one shaft, their cranks 90° apart, on a 360° cycle. Compare two rigs with one.',
     given: [`One rig: ${whole(rig.energy.workPerCycleJ)} J per turn, mean torque ${fig4(rig.energy.meanTorqueNm)} N·m, fluctuation ${fig4(swing(rig))} J, coefficient ${fig4(coeff(rig))}`],
     fields: [torque('Tm2', 'Mean torque of two', rigs.energy.meanTorqueNm, 2), energy('dE2', 'Fluctuation of two', swing(rigs), 2), ratio('r', 'Equal-basis ratio', rigs.equalBasis.ratio.valueSI!, 3)],
@@ -193,7 +189,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Working strokes that come one after the other leave a whole turn with no drive.',
   },
   {
-    id: 'D04-P5', kind: 'practice',
+    id: 'D04-P5', kind: 'practice', figure: 'hints-D04-P5',
     prompt: 'Three cylinders, each with stroke works −30, −220, +1050 and −50 J, as triangles on 720°, fire at 0°, 180° and 360°. Find the fluctuation of energy, its coefficient, and how many times it is that of three evenly spaced cylinders.',
     fields: [energy('dE', 'Fluctuation of energy', swing(bunched), 1), coefficient(coeff(bunched)), ratio('times', 'Times the evenly spaced value', swing(bunched) / swing(three), 3)],
     advice: {
@@ -201,7 +197,6 @@ export const solved: readonly GearProblem[] = [
       CE: wrong('divide the fluctuation of energy by the work per cycle.', [coeff(three), 'that is the evenly spaced value. These delays are 0°, 180° and 360°.']),
       times: wrong('divide the bunched swing by the evenly spaced one.', [swing(three) / swing(bunched), 'the ratio is upside down. Divide the bunched swing by the even one.']),
     },
-    hint: `Even spacing would be 240°. In each half turn the three strokes add to one triangle. Find the stored energy at the end of each half turn, then where the torque crosses its mean. Compare with the ${fig4(swing(three))} J of three evenly spaced cylinders.`,
     methods: method(
       `The triangles of the four half turns are ${list(halfTurns(preset, [0, 1, 2]), signedWhole)} J, against a mean of ${(bunched.energy.workPerCycleJ / 4).toFixed(1)} J per half turn. The stored energy at the ends is ${list(storedEnds(bunched), (x) => (Math.abs(x) < 1e-6 ? '0' : x % 1 ? fig4(x) : whole(x)))} J.`,
       `It is highest, ${fig4(extreme(bunched, 'energyMax').valueJ)} J, where the first triangle falls back to the mean, and lowest, ${fig4(extreme(bunched, 'energyMin').valueJ)} J, where the third climbs to it. So ΔE = ${fig4(swing(bunched))} J and C_E = ${fig4(coeff(bunched))}, ${fig4(swing(bunched) / swing(three))} times the ${fig4(swing(three))} J of three evenly spaced cylinders.`,
@@ -220,73 +215,90 @@ export const solved: readonly GearProblem[] = [
   },
 ];
 
+/** The hints of each practice problem and question, opened one at a time (topic SSOT 3.4 and 3.5; wording of the manuscript). */
+export const HINTS: Readonly<Record<string, readonly string[]>> = {
+  'D04-P1': ['At 450° the second cylinder is where the first is at 90°.', 'The peak of a triangle is twice its area divided by π.', 'The work per cycle is twice one cylinder’s.', 'The shaft torque is the same in every turn: a tall triangle above zero, then a shallow one below. The swing is the part of the tall triangle above the mean line.'],
+  'D04-P2': ['The step is 720°/6.', 'A cylinder’s place in the order gives its delay.', 'Write the delays by cylinder number, not by place.'],
+  'D04-P3': ['Which values of k are multiples of 2?', 'The stored energy of the sum is 80 sin 2θ + 15(1 − cos 4θ); the torque crosses its mean at 45°, 135°, 225° and 315°.', 'On an equal basis compare with twice one cylinder’s fluctuation.'],
+  'D04-P4': ['The two cylinders do twice the work of one.', 'Make one cylinder twice as strong: its swing doubles.', 'Divide by the swing of the two.'],
+  'D04-P5': ['Even spacing would be 240°.', 'In each half turn the three strokes add to one triangle. Find the stored energy at the end of each half turn, then where the torque crosses its mean.', `Compare with the ${fig4(swing(three))} J of three evenly spaced cylinders.`],
+  'D04-T1': ['Read cylinder 1 at 420°.', 'The second cylinder is 360° behind: read it at 60°.', 'Add with signs.'],
+  'D04-T2': ['The work per cycle of one cylinder is the sum of its four stroke works.', 'Divide the work by the angle of one cycle in radians.'],
+  'D04-T3': ['How long is one four-stroke cycle?', 'Divide it by the number of cylinders.'],
+  'D04-T4': ['The step is 720°/3.', 'Compare the two sets of delays, not their order.'],
+  'D04-T5': ['The fluctuation is the highest stored energy minus the lowest.', 'The coefficient is the fluctuation divided by the work per cycle.'],
+  'D04-T6': ['One cylinder doing the same work does three times the work.', 'Its swing is three times as large.'],
+  'D04-T7': ['In which turn do the two working strokes fall?', 'How long does the shaft go without one?'],
+  'D04-T8': ['The even spacing for four cylinders is 720°/4.', 'With 90° spacing, which part of the cycle has no working stroke?', 'For 180° spacing you can use one cylinder’s net work divided by 4.'],
+};
+
 const half = (id: string) => `the four-stroke cycle is 720°, not 360°: divide 720° by the number of cylinders for ${id}.`;
 export const items: readonly GearProblem[] = [
   {
-    id: 'D04-T1', kind: 'item', lo: 'LO1', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Two such cylinders fire 360° apart. Find the shaft torque at 420°.',
+    id: 'D04-T1', kind: 'item', lo: 'LO1', figure: 'hints-D04-T1', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Two such cylinders fire 360° apart. Find the shaft torque at 420°.',
     fields: [torque('T420', 'Shaft torque at 420°', at(itemTwo, 420).torqueNm, 1)],
     advice: { T420: wrong('read cylinder 1 at 420°, cylinder 2 at 60°, and add with signs.', [2 * at(itemTwo, 420).partsNm[0]!, 'the second cylinder is 360° behind. At 420° it is where the first was at 60°.']) },
-    hint: 'Read cylinder 1 at 420°. The second cylinder is 360° behind: read it at 60°. Add with signs.', slip: '',
+    slip: '',
     explanation: `${fig4(at(itemTwo, 420).partsNm[0]!)} − ${fig4(-at(itemTwo, 420).partsNm[1]!)} = ${fig4(at(itemTwo, 420).torqueNm)} N·m.`,
   },
   {
-    id: 'D04-T2', kind: 'item', lo: 'LO1', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Three such cylinders fire 240° apart. Find the work per cycle and the mean torque of the shaft.',
+    id: 'D04-T2', kind: 'item', lo: 'LO1', figure: 'hints-D04-T2', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Three such cylinders fire 240° apart. Find the work per cycle and the mean torque of the shaft.',
     fields: [energy('W', 'Work per cycle', itemThree.energy.workPerCycleJ, 0), torque('Tm', 'Mean torque', itemThree.energy.meanTorqueNm, 1)],
     advice: {
       W: wrong('add the four stroke works of one cylinder, then multiply by three.', [itemOne.energy.workPerCycleJ, 'that is one cylinder. There are three.']),
       Tm: wrong('divide the work per cycle by the angle of one cycle in radians.', [2 * itemThree.energy.meanTorqueNm, 'the cycle is 720°. Divide the work by 4π, not 2π.']),
     },
-    hint: 'The work per cycle of one cylinder is the sum of its four stroke works. Divide the work by the angle of one cycle in radians.', slip: '',
+    slip: '',
     explanation: `3 × ${whole(itemOne.energy.workPerCycleJ)} = ${whole(itemThree.energy.workPerCycleJ)} J; ${whole(itemThree.energy.workPerCycleJ)} / 4π = ${fig4(itemThree.energy.meanTorqueNm)} N·m.`,
   },
   {
-    id: 'D04-T3', kind: 'item', lo: 'LO2', prompt: 'Five cylinders on a four-stroke cycle are evenly spaced. Give their firing delays.',
+    id: 'D04-T3', kind: 'item', lo: 'LO2', figure: 'hints-D04-T3', prompt: 'Five cylinders on a four-stroke cycle are evenly spaced. Give their firing delays.',
     fields: delayFields(five, 'd', 'Delay of cylinder'),
     advice: delayAdvice(five, 'd', 'divide the cycle by the number of cylinders and take that step each time.', [(d) => d / 2, half('five')]),
-    hint: 'How long is one four-stroke cycle? Divide it by the number of cylinders.', slip: '', explanation: `720°/5 = ${delaysDeg(five)[1]}°.`,
+    slip: '', explanation: `720°/5 = ${delaysDeg(five)[1]}°.`,
   },
   {
-    id: 'D04-T4', kind: 'item', lo: 'LO2', prompt: 'Three cylinders on a 720° cycle fire in the order 1-3-2, or in the order 1-2-3. Give the delays of cylinders 1, 2 and 3 for each order. Does the shaft torque curve change?',
+    id: 'D04-T4', kind: 'item', lo: 'LO2', figure: 'hints-D04-T4', prompt: 'Three cylinders on a 720° cycle fire in the order 1-3-2, or in the order 1-2-3. Give the delays of cylinders 1, 2 and 3 for each order. Does the shaft torque curve change?',
     fields: [...delayFields(order132, 'a', 'Order 1-3-2: cylinder'), ...delayFields(order123, 'b', 'Order 1-2-3: cylinder'), choice('change', 'Does the shaft curve change?', ['yes', 'no'], 1)],
     advice: {
       ...delayAdvice(order132, 'a', 'a cylinder’s place in the order, times the step of 720°/3, gives its delay.', [(d) => d / 2, half('three')]),
       ...delayAdvice(order123, 'b', 'a cylinder’s place in the order, times the step of 720°/3, gives its delay.', [(d) => d / 2, half('three')]),
       change: ['the order only says which cylinder fires at each delay. The shaft adds the same three curves.', ''],
     },
-    hint: 'The step is 720°/3. Compare the two sets of delays, not their order.', slip: '', explanation: `Both orders use ${listed(order123)}, so the curve is the same.`,
+    slip: '', explanation: `Both orders use ${listed(order123)}, so the curve is the same.`,
   },
   {
-    id: 'D04-T5', kind: 'item', lo: 'LO3', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Three such cylinders fire 240° apart. Read the fluctuation of energy of the shaft from the table under the plot, and find its coefficient.',
+    id: 'D04-T5', kind: 'item', lo: 'LO3', figure: 'hints-D04-T5', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Three such cylinders fire 240° apart. Read the fluctuation of energy of the shaft from the table under the plot, and find its coefficient.',
     fields: [energy('dE', 'Fluctuation of energy', swing(itemThree), 1), coefficient(coeff(itemThree))],
     advice: {
       dE: wrong('take the highest stored energy in the table minus the lowest.', [swing(itemOne), 'that is one cylinder on its own. Read the table for all three.']),
       CE: wrong('divide the fluctuation by the work per cycle of the shaft.', [swing(itemThree) / itemOne.energy.workPerCycleJ, 'divide by the work of all three cylinders, not of one.']),
     },
-    hint: 'The fluctuation is the highest stored energy minus the lowest. The coefficient is the fluctuation divided by the work per cycle.', slip: '',
+    slip: '',
     explanation: `ΔE = ${fig4(swing(itemThree))} J and C_E = ${fig4(swing(itemThree))} / ${whole(itemThree.energy.workPerCycleJ)} = ${fig4(coeff(itemThree))}.`,
   },
   {
-    id: 'D04-T6', kind: 'item', lo: 'LO3', prompt: `A cylinder with stroke works −35, −210, +1100 and −45 J as triangles on 720° swings by ${fig4(swing(itemOne))} J on its own. Three such cylinders, 240° apart, swing by ${fig4(swing(itemThree))} J. How many times smaller is the swing of the three than that of one cylinder doing the same work?`,
+    id: 'D04-T6', kind: 'item', lo: 'LO3', figure: 'hints-D04-T6', prompt: `A cylinder with stroke works −35, −210, +1100 and −45 J as triangles on 720° swings by ${fig4(swing(itemOne))} J on its own. Three such cylinders, 240° apart, swing by ${fig4(swing(itemThree))} J. How many times smaller is the swing of the three than that of one cylinder doing the same work?`,
     fields: [ratio('r', 'Equal-basis ratio', itemThree.equalBasis.ratio.valueSI!, 3)],
     advice: { r: wrong('one cylinder doing the same work swings three times as much as one of the three.', [swing(itemOne) / swing(itemThree), `that compares with the one small cylinder. The fair comparison is one cylinder doing all ${whole(itemThree.energy.workPerCycleJ)} J.`]) },
-    hint: 'One cylinder doing the same work does three times the work. Its swing is three times as large.', slip: '',
+    slip: '',
     explanation: `3 × ${fig4(swing(itemOne))} = ${fig4(itemThree.equalBasis.singleFluctuationJ)} J, and ${fig4(itemThree.equalBasis.singleFluctuationJ)} / ${fig4(swing(itemThree))} = ${fig4(itemThree.equalBasis.ratio.valueSI!)}.`,
   },
   {
-    id: 'D04-T7', kind: 'item', lo: 'LO4', prompt: 'Take cylinders with stroke works −30, −220, +1050 and −50 J, as triangles on 720°. One pair of them fires 360° apart, another 180° apart. Which shaft runs smoother, and why?',
+    id: 'D04-T7', kind: 'item', lo: 'LO4', figure: 'hints-D04-T7', prompt: 'Take cylinders with stroke works −30, −220, +1050 and −50 J, as triangles on 720°. One pair of them fires 360° apart, another 180° apart. Which shaft runs smoother, and why?',
     fields: [choice('pick', 'The answer', ['A. The pair 360° apart, because the working strokes are spread over the cycle.', 'B. The pair 180° apart, because the two strokes come one straight after the other.', 'C. Both the same, because they do the same work.', 'D. The pair 180° apart, because it has the smaller delay.'], 0)],
     advice: { pick: ['', 'the two working strokes come one after the other, so a whole turn has none.', 'the work is the same, but not when it comes.', 'the two working strokes come one after the other, so a whole turn has none.'] },
-    hint: 'In which turn do the two working strokes fall? How long does the shaft go without one?', slip: '', explanation: `360° apart swings by ${fig4(swing(two))} J, 180° apart by ${fig4(swing(close))} J.`,
+    slip: '', explanation: `360° apart swings by ${fig4(swing(two))} J, 180° apart by ${fig4(swing(close))} J.`,
   },
   {
-    id: 'D04-T8', kind: 'item', lo: 'LO4', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Four such cylinders run on one shaft, first spaced 90° apart, then 180° apart. Find both fluctuations of energy, from the table under the plot or by hand, and their ratio.',
+    id: 'D04-T8', kind: 'item', lo: 'LO4', figure: 'hints-D04-T8', prompt: 'A cylinder has stroke works −35, −210, +1100 and −45 J as triangles on 720°. Four such cylinders run on one shaft, first spaced 90° apart, then 180° apart. Find both fluctuations of energy, from the table under the plot or by hand, and their ratio.',
     fields: [energy('dE90', 'Fluctuation, 90° apart', swing(itemNinety), 0), energy('dE180', 'Fluctuation, 180° apart', swing(itemSpread), 1), ratio('ratio', '90° value ÷ 180° value', swing(itemNinety) / swing(itemSpread), 3)],
     advice: {
       dE90: wrong('with 90° spacing a long part of the cycle has no working stroke, so the swing is large.', [swing(itemSpread), 'that is the value for 180° apart.']),
       dE180: wrong('with 180° spacing every half turn has the same triangle: use one cylinder’s net work divided by 4.', [swing(itemNinety), 'that is the value for 90° apart.']),
       ratio: wrong('divide the 90° value by the 180° value.', [swing(itemSpread) / swing(itemNinety), '90° spacing is for a 360° cycle. On 720° it leaves 270° of the cycle without a working stroke, so it swings far more.']),
     },
-    hint: 'The even spacing for four cylinders is 720°/4. With 90° spacing, which part of the cycle has no working stroke? For 180° spacing you can use one cylinder’s net work divided by 4.', slip: '',
+    slip: '',
     explanation: `${fig4(swing(itemNinety))} J against ${fig4(swing(itemSpread))} J (${whole(itemOne.energy.workPerCycleJ)} J ÷ 4): a ratio of ${fig4(swing(itemNinety) / swing(itemSpread))}.`,
   },
 ];

@@ -7,7 +7,7 @@ import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import extra from './content-reference.json';
-import { items, solved } from '../content';
+import { items, solved, HINTS } from '../content';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
 
@@ -79,7 +79,7 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _topic, overview: { prior, ...overview }, recap: { recall, ...recap }, ...rest } = lesson; void _topic;
 const learner = [
   ...strings({ overview, recap, ...rest }), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((r) => [r.prompt, r.answer]),
-  ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
+  ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice), ...(HINTS[p.id] ?? [])]),
 ];
 
 describe('numbers in the text', () => {
@@ -124,6 +124,14 @@ describe('questions and feedback', () => {
       for (const s of advice.slips) expect(reply(String(s.value))).toContain(s.says);
       expect(reply(String(f.expected + 0.37 * Math.abs(f.expected) + 111.3))).toContain(advice.otherwise);
     });
+  });
+});
+
+describe('hints', () => {
+  it('gives every practice problem and question its hints, opened from the figure place of its card', () => {
+    const asked = [...solved, ...items].filter((p) => p.kind !== 'worked');
+    expect(Object.keys(HINTS).sort()).toEqual(asked.map((p) => p.id).sort());
+    for (const p of asked) { expect(HINTS[p.id]!.length).toBeGreaterThanOrEqual(2); expect([p.figure, p.hint]).toEqual(['hints-' + p.id, undefined]); }
   });
 });
 
