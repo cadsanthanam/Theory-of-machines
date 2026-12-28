@@ -99,6 +99,8 @@ export interface ForcedQuery {
   readonly startPart?: number;
   /** e^(−ζωn t): how much of the start part's swing is left. */
   readonly startShareLeft?: number;
+  /** With no damper at the natural frequency: the distance from rest that the swing cannot have passed by this time. */
+  readonly swingBoundM?: number;
 }
 
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });
@@ -372,12 +374,13 @@ export function query(run: { readonly input: ForcedSnapshot }, tSI: number): Out
   if (!Number.isFinite(tSI)) return invalid([note('v03.not-valid', 'Enter a number for time.', 'timeS')]);
   if (tSI < 0 || tSI > TIME_MAX_S) return { status: 'unsupported', diagnostics: [note('v03.time-out-of-range', `Time must be from 0 s to ${TIME_MAX_S} s.`, 'timeS')] };
   const p = checked.value.parametersSI, k = parts(p);
-  if (k.none && (k.slow / 2) * (1 + k.wn * tSI) + Math.hypot(p.x0M, p.v0MPerS / k.wn) > v01.SWING_MAX_M)
+  const bound = (k.slow / 2) * (1 + k.wn * tSI) + Math.hypot(p.x0M, p.v0MPerS / k.wn);
+  if (k.none && bound > v01.SWING_MAX_M)
     return { status: 'unsupported', diagnostics: [note('v03.swing-beyond-limit', `By ${short(tSI)} s the swing would be more than 1 m, outside this model.`, 'timeS')] };
   const at = motion(p, k)(tSI), force = p.forceAmplitudeN * Math.sin(p.forcingRadPerS * tSI);
   const data: ForcedQuery = {
     timeS: tSI, force, displacement: at.x, velocity: at.v, acceleration: (force - p.dampingNsPerM * at.v - p.stiffnessNPerM * at.x) / p.massKg + 0,
-    ...(k.none ? {} : { steadyPart: at.steadyX, startPart: at.freeX }),
+    ...(k.none ? { swingBoundM: bound } : { steadyPart: at.steadyX, startPart: at.freeX }),
     ...(k.zeta > 0 && k.zeta < 1 ? { startShareLeft: Math.exp(-k.zeta * k.wn * tSI) } : {}),
   };
   return { status: 'valid', data, diagnostics: [] };
@@ -421,3 +424,28 @@ export function firstReachLevel(parametersSI: ForcedParameters, levelM: number):
 }
 
 export const v03Model = Object.freeze({ kind: 'swept', validate, solve, query } as const);
+
+export interface ResonanceTestInput {
+  readonly massKg: number;
+  readonly stiffnessNPerM: number;
+  readonly forceAmplitudeN: number;
+  /** The steady swing measured while the force repeats at the natural frequency. */
+  readonly amplitudeM: number;
+}
+export interface ResonanceTestOutput {
+  readonly slowPushDisplacementM: number;
+  readonly magnificationFactor: number;
+  readonly dampingRatio: number;
+  readonly criticalDampingNsPerM: number;
+  readonly dampingNsPerM: number;
+}
+/** The damper from one swing measured at the natural frequency, where MF = 1/(2ζ) exactly. */
+export function dampingFromResonance(raw: ResonanceTestInput): Outcome<ResonanceTestOutput> {
+  const { massKg, stiffnessNPerM, forceAmplitudeN, amplitudeM } = raw;
+  if (!Number.isFinite(amplitudeM) || amplitudeM <= 0 || amplitudeM > v01.SWING_MAX_M) return invalid([note('v03.not-valid', 'Enter a swing greater than zero and no more than 1 m.', 'amplitudeM')]);
+  const bad: Diagnostic[] = [];
+  checkNumber(bad, massKg, 'massKg'); checkNumber(bad, stiffnessNPerM, 'stiffnessNPerM'); checkNumber(bad, forceAmplitudeN, 'forceAmplitudeN');
+  if (bad.length) return invalid(bad);
+  const slow = forceAmplitudeN / stiffnessNPerM, mf = amplitudeM / slow, zeta = 1 / (2 * mf), cc = damping(massKg, stiffnessNPerM, 0).criticalDampingNsPerM;
+  return { status: 'valid', diagnostics: [], data: { slowPushDisplacementM: slow, magnificationFactor: mf, dampingRatio: zeta, criticalDampingNsPerM: cc, dampingNsPerM: zeta * cc } };
+}

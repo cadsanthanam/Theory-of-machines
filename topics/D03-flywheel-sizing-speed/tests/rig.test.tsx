@@ -11,7 +11,7 @@ import file from '../draft/fixtures.json';
 import Lab from '../Lab';
 import { AlignedPlots } from '../Plots';
 import { FlywheelDrawing, RimDrawing } from '../Rig';
-import { TryFlywheel } from '../TryFlywheel';
+import { TURN_SEEN_DEG, TryFlywheel } from '../TryFlywheel';
 import { ACTIVITIES } from '../lesson';
 import { observation } from '../view';
 
@@ -85,10 +85,9 @@ describe('the activities', () => {
     expect(screen.queryByTestId('d03-speed')).toBeNull();
     expect(screen.getByTestId('d03-hidden')).toBeTruthy();
     expect(says()).toBe('');
-    step('d03-inertia-steps', '40');
-    expect(says()).toContain('Make your guess');
-    expect(readout()[1]).toBe('0.01075');
     guess('Neither changes');
+    step('d03-inertia-steps', '40');
+    expect(readout()[1]).toBe('0.01075');
     expect(document.body.textContent).not.toMatch(/Right\.|Not quite|correct answer/);
     expect(says()).toBe(observation(1));
     expect(series('d03-speed')).toEqual(['Exact speed']);
@@ -110,7 +109,7 @@ describe('the activities', () => {
     expect(box('d03-inertiaKgM2').value).toBe('50');
     type('d03-inertiaKgM2', '0.1');
     expect(screen.queryByTestId('d03-invalid')).toBeNull();
-    expect(screen.getByTestId('d03-stale').textContent).toContain('previous flywheel');
+    expect(screen.getByTestId('d03-stale').textContent).toContain('table show the previous case');
     expect(screen.getByTestId('d03-state').textContent).toContain('no flywheel this light');
     expect(screen.getByTestId('d03-speed')).toBeTruthy();
     fireEvent.click(screen.getByTestId('d03-reset'));
@@ -180,6 +179,94 @@ describe('the activities', () => {
     type('d03-angleDeg', 'x');
     expect(screen.getByTestId('d03-invalid')).toBeTruthy();
     expect(screen.getByTestId('d03-next').getAttribute('href')).toBe('/lab/D03/solve');
+    fireEvent.click(screen.getByRole('radio', { name: 'The engine rig, driven on both strokes' }));
+    expect(screen.getByTestId('d03-engine-note').textContent).toContain('954.9 rev/min');
+  });
+});
+
+// The guess is optional: what answers it appears once the learner has guessed, or has done what it is about.
+describe('what answers a guess', () => {
+  const further = () => [...screen.getByTestId('d03-further-values').querySelectorAll('dt')].map((dt) => dt.textContent);
+  const answers = () => [screen.queryByTestId('d03-further'), document.querySelector('.d03-more .d03-sub'), screen.queryByTestId('d03-table')];
+  const absent = () => { for (const a of answers()) expect(a).toBeNull(); expect(document.querySelector('.d03-more')!.textContent).not.toMatch(/swing belongs|speed follows the stored energy|runs out on the way/); };
+  const present = () => { for (const a of answers()) expect(a).not.toBeNull(); };
+  const drawn = () => screen.getByTestId('d03-speed').querySelector('[data-series="Exact speed"] path')!.getAttribute('d')!.length;
+  const marks = () => [screen.getByTestId('d03-speed').textContent, screen.getByTestId('d03-speed').querySelector('svg')!.getAttribute('aria-label')].join(' ');
+
+  it('activity 1: absent on entry and after another action, present after a guess', () => {
+    open(); more();
+    absent();
+    expect(screen.queryByTestId('d03-speed')).toBeNull();
+    step('d03-allowed-steps', '4 %');
+    absent();
+    expect(screen.queryByTestId('d03-speed')).toBeNull();
+    expect(says()).toBe('Guess, or change the flywheel, to see the speed plot and what you should see.');
+    guess('Neither changes');
+    present();
+    expect(screen.getByTestId('d03-speed')).toBeTruthy();
+    expect(says()).toBe(observation(1));
+  });
+  it('activity 1: present after the flywheel is changed, without a guess, until Reset', () => {
+    open(); more();
+    step('d03-inertia-steps', '40');
+    present();
+    expect(says()).toBe(observation(1));
+    step('d03-inertia-steps', '20');
+    present();
+    fireEvent.click(screen.getByTestId('d03-reset'));
+    absent();
+    expect(screen.queryByTestId('d03-speed')).toBeNull();
+  });
+  it('activity 2: the curve is traced with the cursor, and the rest waits until it has been to 270°', () => {
+    expect(TURN_SEEN_DEG).toBe(270);
+    open(); toActivity(2); more();
+    absent();
+    expect(marks()).not.toMatch(/fastest|slowest/);
+    expect(says()).toBe('');
+    const entry = drawn();
+    type('d03-thetaDeg', '100');
+    const traced = drawn();
+    expect(traced).toBeGreaterThan(entry);
+    absent();
+    expect(marks()).not.toMatch(/fastest|slowest/);
+    expect(says()).toBe(`Guess, or move the cursor to 270°, to see what you should see.`);
+    type('d03-thetaDeg', '40');
+    expect(drawn()).toBe(traced);
+    type('d03-thetaDeg', String(TURN_SEEN_DEG));
+    present();
+    expect(marks()).toMatch(/fastest/);
+    expect(drawn()).toBeGreaterThan(traced);
+    expect(says()).toBe(observation(2));
+  });
+  it('activity 2: present after a guess without moving the cursor', () => {
+    open(); toActivity(2); more();
+    const entry = drawn();
+    guess('Where the torque is greatest');
+    present();
+    expect(marks()).toMatch(/fastest/);
+    expect(drawn()).toBeGreaterThan(entry);
+  });
+  it('activity 3: the smallest flywheel waits until one that stops has been tried', () => {
+    open(); toActivity(3); more();
+    absent();
+    expect(further()).not.toContain('The flywheel must have more than');
+    step('d03-inertia-steps', '10');
+    absent();
+    expect(further()).not.toContain('The flywheel must have more than');
+    expect(says()).toBe('Guess, or go on to lighter flywheels, to see what you should see.');
+    step('d03-inertia-steps', '9');
+    present();
+    expect(further()).toContain('The flywheel must have more than');
+    expect(says()).toBe(observation(3));
+  });
+  it('activity 3: present after a guess with no flywheel tried, and Explore holds nothing back', () => {
+    open(); toActivity(3); more();
+    guess('About 10 kg·m²');
+    present();
+    expect(further()).toContain('The flywheel must have more than');
+    nav('Explore'); more();
+    expect(further()).toContain('The flywheel must have more than');
+    expect(screen.getByTestId('d03-table')).toBeTruthy();
   });
 });
 
@@ -236,8 +323,12 @@ describe('each section draws itself', () => {
     for (const key of ['band-case', 'speeds-light', 'estimate-angle', 'average', 'stall-case', 'rim-case']) expect(document.querySelector(`[data-figure=${key}] svg[role=img]`), key).not.toBeNull();
     expect([...document.querySelectorAll('[data-figure=average] [data-series]')].map((g) => g.getAttribute('data-series')).sort()).toEqual(['Exact speed', 'Middle speed', 'Time-average speed']);
   });
-  it('hides the speed on the Overview', () => {
-    lab('intro');
+  it('hides the speed on the Overview, where nothing answers the guess or is said twice', () => {
+    const { container } = lab('intro');
     expect(document.querySelectorAll('[data-figure=energy-speed] svg[role=img]')).toHaveLength(1);
+    const text = container.textContent!;
+    expect(text).toContain('until your guess in the Experiment');
+    expect(text).not.toMatch(/cannot remove the swing|lends the same energy|swing of energy stays|By the end you can/);
+    expect(text.match(/45 minutes/g)).toHaveLength(1);
   });
 });

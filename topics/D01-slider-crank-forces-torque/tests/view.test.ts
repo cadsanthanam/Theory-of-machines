@@ -32,16 +32,16 @@ describe('controls', () => {
       expect(entry).toMatchObject({ errors: {}, message: '', settings: PRESETS[a] });
       expect(PRESETS[a].thetaDeg).toBeGreaterThanOrEqual(CURSOR[a].min);
     }
-    expect(PRESETS[1].speedRadS).toBe(0);
+    expect([PRESETS[1].speedRadS, PRESETS[2].speedRadS]).toEqual([0, 0]);
     expect(SPEED_STEPS).toEqual([0, 50, 100, 150, 200]);
     expect(Object.keys(CONTROLS).filter((k) => CONTROLS[k as keyof typeof CONTROLS].explore)).toEqual(['massKg', 'crankMm', 'rodMm']);
   });
   it('keeps the previous picture for an unusable entry, with a message', () => {
     const texts = textsOf(RIG);
     expect(read({ ...texts, speedRadS: 'fast' }, 0, false)).toMatchObject({ settings: null, errors: { speedRadS: 'Enter a number.' } });
-    expect(read({ ...texts, speedRadS: '1001' }, 0, false).errors.speedRadS).toBe('Use from 0 to 1000.');
+    expect(read({ ...texts, speedRadS: '1001' }, 0, false).errors.speedRadS).toBe('Enter a value from 0 to 1000.');
     expect(read({ ...texts, speedRadS: '900' }, 0, false).settings?.speedRadS).toBe(900);
-    expect(read({ ...texts, gasN: '-500' }, 0, false).errors.gasN).toBe('Use from 0 to 3000.');
+    expect(read({ ...texts, gasN: '-500' }, 0, false).errors.gasN).toBe('Enter a value from 0 to 3000.');
     expect(read({ ...texts, gasN: '-500' }, 0, true).settings?.gasN).toBe(-500);
     const short = read({ ...texts, rodMm: '40' }, 0, true);
     expect(short.settings).toBeNull();
@@ -99,7 +99,7 @@ describe('the curves and the table', () => {
   it('gives the torque plot with the gas load alone, the short form on request and the driving bands', () => {
     const plot = torquePlot(RIG, rows, 2, false), short = torquePlot(RIG, rows, 3, true);
     expect(plot.series.map((s) => s.key)).toEqual(['torque', 'alone']);
-    expect(short.series.map((s) => [s.key, s.line])).toEqual([['torque', 'solid'], ['short', 'dashed'], ['alone', 'faint']]);
+    expect(short.series.map((s) => [s.key, s.faint === true])).toEqual([['torque', false], ['short', false], ['alone', true]]);
     const rest = { ...RIG, speedRadS: 0 };
     expect(torquePlot(rest, curveOf(rest), 1, false).series.map((s) => s.key)).toEqual(['torque']);
     expect(plot.series[1]!.values[75]).toBeCloseTo(value('F23', 'atRest.greatestTorqueNm'), 2);
@@ -135,12 +135,16 @@ describe('sentences', () => {
     expect(say({ ...RIG, speedRadS: 0, thetaDeg: 30 })).toContain('at rest');
     expect(say(RIG)).toContain('cannot turn the shaft');
     expect(say({ ...at30, massKg: 0 })).toContain('no mass');
-    expect(say({ ...RIG, speedRadS: 200 })).toContain('being pulled');
+    expect(say({ ...RIG, speedRadS: 200 })).toContain('being pulled: the shaft is dragging');
+    // A load that pushes away from the shaft: the sentence about dragging is not true, so it is not said.
+    expect(say({ ...RIG, speedRadS: 0, gasN: -500, thetaDeg: 30 })).toContain('The rod is being pulled.');
+    expect(say({ ...RIG, speedRadS: 0, gasN: -500, thetaDeg: 30 })).not.toContain('dragging');
+    expect(say({ ...RIG, speedRadS: 0, gasN: 0, massKg: 0, thetaDeg: 30 })).not.toContain('just enough');
   });
   it('words the reversal speed, and the reason where there is none', () => {
-    expect(reversalText(forcesOf(RIG))).toBe('170.8 rad/s (1631 rev/min)');
-    expect(reversalText(forcesOf({ ...RIG, thetaDeg: 120 }))).toContain('same way as the gas load');
-    expect(reversalText(forcesOf({ ...RIG, thetaDeg: 75 }))).toContain('higher than the model allows');
+    expect(reversalText(RIG)).toBe('170.8 rad/s (1631 rev/min)');
+    expect(reversalText({ ...RIG, thetaDeg: 120 })).toContain('same way as the gas load');
+    expect(reversalText({ ...RIG, thetaDeg: 75 })).toContain('This speed is higher than the model allows');
   });
   it('words what each activity shows with the reference numbers', () => {
     const one = observation(1, PRESETS[1]), two = observation(2, PRESETS[2]), three = observation(3, PRESETS[3]);

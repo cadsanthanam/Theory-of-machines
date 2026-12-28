@@ -103,8 +103,31 @@ export interface VelocityRatios {
   readonly withSlip: number;
   readonly withBoth: number;
 }
+/** The one correction by hand of the short formula's centre distance Cs, as the worked problems print it (SSOT 2.4). */
+export interface HandCorrection {
+  /** b = L - pi (R + r). */
+  readonly bM: number;
+  /** 8 h^2 under the root, with h = R - r (open) or R + r (crossed). */
+  readonly rootTermM2: number;
+  /** The exact length, the belt-line angle and 2 cos(gamma) with the shafts Cs apart. */
+  readonly beltLengthM: number;
+  readonly beltLineAngleRad: number;
+  readonly twiceCosine: number;
+  /** That length minus the belt's. */
+  readonly excessM: number;
+  /** excess / (2 cos gamma): move the shafts in by this. */
+  readonly moveM: number;
+}
 /** Outputs of SSOT 2.5. A quantity that does not apply is absent, never zero. */
 export interface F05Data extends BeltGeometry {
+  /** (R - r) / C (open) or (R + r) / C (crossed). */
+  readonly sinBeltLineAngle: number;
+  /** The next three are terms of the length formulas at C: pi (R + r), then 2 gamma times the short side, then the short side squared over C. */
+  readonly halfRimsM: number;
+  readonly extraArcM: number;
+  readonly shortFormulaLastTermM: number;
+  /** With `belt-length` only. */
+  readonly handCorrection?: HandCorrection;
   readonly wrapSmallerRad: number;
   readonly smallerWrapPulley: Pulley;
   /** The short length formula at C: approximate. */
@@ -235,6 +258,19 @@ function centreDistanceFor(drive: Drive, r1: number, r2: number, length: number)
   return low + (high - low) / 2;
 }
 
+/** The larger root of 2 C^2 - b C + h^2 = 0, with b = L - pi (R + r): NaN when there is no real root. */
+const largerRoot = (b: number, h: number): number => (b + Math.sqrt(b * b - 8 * h * h)) / 4;
+
+/**
+ * The short length formula turned round, for a belt of the given length: approximate. It answers also for a belt too short to fit,
+ * which `beltGeometry` refuses, because a learner can still work the formula through. Null when it has no real root.
+ */
+export function shortFormulaCentreDistance(drive: Drive, driverDiameterM: number, drivenDiameterM: number, beltLengthM: number): number | null {
+  const r1 = driverDiameterM / 2, r2 = drivenDiameterM / 2, h = drive === 'open' ? Math.abs(r2 - r1) : r1 + r2;
+  const root = largerRoot(beltLengthM - Math.PI * (r1 + r2), h);
+  return Number.isFinite(root) ? root : null;
+}
+
 /**
  * The geometry of an open or a crossed belt on two circles, without thickness, slip or speed (SSOT 2.7). Give exactly the one of
  * `centreDistanceM` and `beltLengthM` that `given` names, and no other key.
@@ -259,8 +295,8 @@ export function beltGeometry(input: BeltGeometryInput): BeltGeometryResult {
       return { status: 'infeasible', code: d.code, diagnostics: [d], shortestBeltM };
     }
     c = centreDistanceFor(drive, r1, r2, length);
-    // The larger root of 2 C^2 - b C + h^2 = 0, the short formula turned round: approximate.
-    const h = shapeAt(drive, r1, r2, c).h, b = length - Math.PI * sum, root = (b + Math.sqrt(b * b - 8 * h * h)) / 4;
+    // The short formula turned round: approximate.
+    const root = largerRoot(length - Math.PI * sum, shapeAt(drive, r1, r2, c).h);
     found = { shortestBeltM, shortFormulaCentreDistanceM: root, shortFormulaCentreExcessM: root - c };
   }
   const s = shapeAt(drive, r1, r2, c), sin = Math.sin(s.g), cos = Math.cos(s.g), side = drive === 'open' ? 1 : -1;
@@ -312,6 +348,16 @@ export function solveBeltDrive(input: F05Input): Outcome<F05Data> {
   const c1 = (d1 + t) / 2, c2 = (d2 + t) / 2, short = drive === 'open' ? Math.abs(c2 - c1) : c1 + c2;
   const centreLine = c - short > TOUCHING_BAND * c ? shapeAt(drive, c1, c2, c).length : undefined;
 
+  const halfRimsM = Math.PI * (r1 + r2), cs = g.shortFormulaCentreDistanceM;
+  let handCorrection: HandCorrection | undefined;
+  if (cs !== undefined) {
+    const at = shapeAt(drive, r1, r2, cs), excessM = at.length - g.beltLengthM, twiceCosine = 2 * Math.cos(at.gamma);
+    handCorrection = {
+      bM: g.beltLengthM - halfRimsM, rootTermM2: 8 * shape.h * shape.h, beltLengthM: at.length, beltLineAngleRad: at.gamma, twiceCosine,
+      excessM, moveM: excessM / twiceCosine,
+    };
+  }
+
   const sign = drive === 'open' ? 1 : -1;
   const velocityRatio: VelocityRatios = {
     thinNoSlip: sign * (d1 / d2),
@@ -321,6 +367,11 @@ export function solveBeltDrive(input: F05Input): Outcome<F05Data> {
   };
   const data: F05Data = {
     ...g,
+    sinBeltLineAngle: shape.h / c,
+    halfRimsM,
+    extraArcM: 2 * shape.gamma * shape.h,
+    shortFormulaLastTermM: (shape.h * shape.h) / c,
+    ...(handCorrection === undefined ? {} : { handCorrection }),
     wrapSmallerRad: Math.min(g.wrapDriverRad, g.wrapDrivenRad),
     smallerWrapPulley: g.wrapDriverRad === g.wrapDrivenRad ? 'equal' : g.wrapDriverRad < g.wrapDrivenRad ? 'driver' : 'driven',
     shortFormulaLengthM,

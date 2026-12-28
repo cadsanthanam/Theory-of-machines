@@ -1,11 +1,11 @@
 // D02 worked examples, practice and questions. The wording is the audited lesson manuscript (draft/content.md).
-// Every number a learner reads or is marked against is computed from model.ts and compared with draft/fixtures.json
-// by tests/content.test.ts.
+// Every answer a learner is marked against is a value of model.ts. A few lines of the displayed working are arithmetic written here (topic SSOT
+// 5.5-F45); tests/content.test.ts compares every printed number with draft/fixtures.json.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { DEG, choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
 import type { AreasCurve, D02Params, HarmonicCurve, PolylineCurve } from './model';
-import { decimalsFor, fig, ledgerRunOf, plain, readingAt, sig, signed, signedPlain, solve } from './view';
+import { decimalsFor, fig, ledgerRunOf, ordinal, plain, readingAt, sig, signed, signedPlain, solve } from './view';
 
 const TWO_PI = 2 * Math.PI;
 /** A torque written as a mean and terms of [waves in one turn, cosine part, sine part]. */
@@ -82,15 +82,6 @@ const gap = (id: CaseId, deg: number) => { const p = readingAt(run(id), deg); re
 const dropped = (x: number) => fig(Math.abs(x), 2);
 const totalsMax = (t: readonly number[]) => Math.max(...t), totalsMin = (t: readonly number[]) => Math.min(...t);
 
-export const TITLES: Readonly<Record<string, string>> = {
-  'D02-P001': 'Work and mean of a straight-line curve', 'D02-P002': 'Work, mean and crossings, new corners', 'D02-P011': 'Work and mean over two turns',
-  'D02-P003': 'Engine and load both change', 'D02-P004': 'Highs and lows with a steady load', 'D02-P005': 'Fluctuation by integration',
-  'D02-P006': 'Fluctuation by integration, a new curve', 'D02-P007': 'Fluctuation from a table of areas', 'D02-P008': 'A table of areas with new scales',
-  'D02-P009': 'A load the engine never reaches', 'D02-P010': 'Engine and steady load: is the swing steady?',
-  'D02-P101': 'Work and mean of a formula curve', 'D02-P102': 'The mean torque from a plot', 'D02-P103': 'Where is the stored energy highest?',
-  'D02-P104': 'Mark the highest point', 'D02-P105': 'Fluctuation and coefficient', 'D02-P106': 'Complete the ledger', 'D02-P107': 'An engine and its load', 'D02-P108': 'A torque and no load',
-};
-
 const WORK = 'Work per turn', MEAN = 'Mean torque', NET = 'Work in less work out, per turn', SWING = 'Fluctuation of energy', COEFFICIENT = 'Coefficient of fluctuation of energy';
 const LINES_DIAGRAM = 'A torque diagram over one turn is made of straight lines through';
 const pointsText = (id: CaseId) => cornersOf(id).map(([d, t], i, all) => `(${d}°, ${fig(t, 0)}${i === all.length - 1 ? ' N·m' : ''})`);
@@ -160,8 +151,8 @@ export const worked: readonly GearProblem[] = [
     methods: solution([
       `Keep a running total: ${totalsText(p7.runningTotalsMm2)}.`,
       'The total ends at 0, so the areas agree with each other.',
-      `The highest total is ${signedPlain(totalsMax(p7.runningTotalsMm2))} mm², after the fifth area.`,
-      `The lowest total is ${signedPlain(totalsMin(p7.runningTotalsMm2))} mm², after the fourth area.`,
+      `The highest total is ${signedPlain(totalsMax(p7.runningTotalsMm2))} mm², after the ${ordinal(p7.highestAfterArea)} area.`,
+      `The lowest total is ${signedPlain(totalsMin(p7.runningTotalsMm2))} mm², after the ${ordinal(p7.lowestAfterArea)} area.`,
       `The swing is ${plain(totalsMax(p7.runningTotalsMm2))} + ${plain(-totalsMin(p7.runningTotalsMm2))} = ${plain(p7.fluctuationMm2)} mm².`,
       `One mm² is 400 × 5 × ${RAD_PER_DEG} = ${sig(p7.joulesPerMm2, 5)} J.`,
       `The fluctuation is ${plain(p7.fluctuationMm2)} × ${sig(p7.joulesPerMm2, 5)} = ${fig(p7.fluctuationOfEnergyJ.valueSI!, 0)} J, that is ${three(p7.fluctuationOfEnergyJ.valueSI!)} J.`,
@@ -232,25 +223,6 @@ export const practice: readonly GearProblem[] = [
       `The mean torque is ${sig(r2.workPerCycleJ)} / ${fig(TWO_PI, 4)} = ${sig(r2.meanTorqueNm)} N·m.`,
       `The gaps to the mean line are ${fig(gap('P002', 0), 0)} at 0° and ${signedPlain(gap('P002', 90))} at 90°. The curve goes up through it at ${fig(-gap('P002', 0), 0)} / ${fig(gap('P002', 90) - gap('P002', 0), 0)} × 90° = ${sig(crossingDeg('P002', 0))}°.`,
       `The gaps are ${signedPlain(gap('P002', 90))} at 90° and ${fig(gap('P002', 180), 0)} at 180°. The curve goes down through it at 90° + ${fig(gap('P002', 90), 0)} / ${fig(gap('P002', 90) - gap('P002', 180), 0)} × 90° = ${sig(crossingDeg('P002', 1))}°.`,
-    ]) },
-  { id: 'D02-P011', kind: 'practice',
-    prompt: `A torque diagram over a cycle of two turns is made of straight lines through ${through('P011')}. Find the work per cycle and the mean torque.`,
-    given: [corners('P011'), `One cycle is two turns, 720° = ${sig(2 * TWO_PI, 5)} rad`],
-    fields: [field('work', 'Work per cycle', 'J', r11.workPerCycleJ, ENERGY), field('mean', MEAN, 'N·m', r11.meanTorqueNm, TORQUE)],
-    hint: hintOf('D02-P011'), slip: '',
-    advice: {
-      work: wrong('Add the four trapeziums with their signs, with widths in radians.'),
-      mean: wrong(`Divide the work of the cycle by ${sig(2 * TWO_PI, 5)} rad.`, [r11.workPerCycleJ / TWO_PI, TWO_TURNS_SLIP], [averageOfCorners('P011'), AVERAGE_SLIP]),
-    },
-    explanation: 'The angle to divide by is always the angle of one whole cycle.',
-    methods: solution([
-      `Each width is 180°, or ${rad(180)} rad.`,
-      `From 0° to 180°: ½ × (100 + 1300) × ${rad(180)} = ${fig(piece('P011', 0, 180), 1)} J.`,
-      `From 180° to 360°: the same size, ${fig(piece('P011', 180, 360), 1)} J.`,
-      `From 360° to 540°: ½ × (100 − 500) × ${rad(180)} = ${fig(piece('P011', 360, 540), 1)} J.`,
-      `From 540° to 720°: the same again, ${fig(piece('P011', 540, 720), 1)} J.`,
-      `The work per cycle is ${fig(piece('P011', 0, 180), 1)} + ${fig(piece('P011', 180, 360), 1)} − ${fig(-piece('P011', 360, 540), 1)} − ${fig(-piece('P011', 540, 720), 1)} = ${fig(r11.workPerCycleJ, 1)} J, that is ${sig(r11.workPerCycleJ)} J.`,
-      `The mean torque is ${fig(r11.workPerCycleJ, 1)} / ${sig(2 * TWO_PI, 5)} = ${sig(r11.meanTorqueNm)} N·m.`,
     ]) },
   { id: 'D02-P004', kind: 'practice',
     prompt: 'An engine torque is T = 800 + 300 sin 2θ + 200 cos θ N·m. The load is steady and equal to the mean torque. Find where the curve crosses the load line, and say at each crossing whether the stored energy is at a high or a low.',
@@ -334,6 +306,25 @@ export const practice: readonly GearProblem[] = [
       `The curve crosses the load at ${[0, 1, 2].map((i) => sig(crossingDeg('P010', i)) + '°').join(', ')} and ${sig(crossingDeg('P010', 3))}°.`,
       `Work in less work out is (${fig(r10.meanTorqueNm, 0)} − 1300) × ${fig(TWO_PI, 4)} = ${sig(r10.netWorkPerCycleJ)} J.`,
       'The shaft slows down every turn, so no steady fluctuation exists.',
+    ]) },
+  { id: 'D02-P011', kind: 'practice',
+    prompt: `A torque diagram over a cycle of two turns is made of straight lines through ${through('P011')}. Find the work per cycle and the mean torque.`,
+    given: [corners('P011'), `One cycle is two turns, 720° = ${sig(2 * TWO_PI, 5)} rad`],
+    fields: [field('work', 'Work per cycle', 'J', r11.workPerCycleJ, ENERGY), field('mean', MEAN, 'N·m', r11.meanTorqueNm, TORQUE)],
+    hint: hintOf('D02-P011'), slip: '',
+    advice: {
+      work: wrong('Add the four trapeziums with their signs, with widths in radians.'),
+      mean: wrong(`Divide the work of the cycle by ${sig(2 * TWO_PI, 5)} rad.`, [r11.workPerCycleJ / TWO_PI, TWO_TURNS_SLIP], [averageOfCorners('P011'), AVERAGE_SLIP]),
+    },
+    explanation: 'The angle to divide by is always the angle of one whole cycle.',
+    methods: solution([
+      `Each width is 180°, or ${rad(180)} rad.`,
+      `From 0° to 180°: ½ × (100 + 1300) × ${rad(180)} = ${fig(piece('P011', 0, 180), 1)} J.`,
+      `From 180° to 360°: the same size, ${fig(piece('P011', 180, 360), 1)} J.`,
+      `From 360° to 540°: ½ × (100 − 500) × ${rad(180)} = ${fig(piece('P011', 360, 540), 1)} J.`,
+      `From 540° to 720°: the same again, ${fig(piece('P011', 540, 720), 1)} J.`,
+      `The work per cycle is ${fig(piece('P011', 0, 180), 1)} + ${fig(piece('P011', 180, 360), 1)} − ${fig(-piece('P011', 360, 540), 1)} − ${fig(-piece('P011', 540, 720), 1)} = ${fig(r11.workPerCycleJ, 1)} J, that is ${sig(r11.workPerCycleJ)} J.`,
+      `The mean torque is ${fig(r11.workPerCycleJ, 1)} / ${sig(2 * TWO_PI, 5)} = ${sig(r11.meanTorqueNm)} N·m.`,
     ]) },
 ];
 

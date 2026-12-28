@@ -55,6 +55,8 @@ describe('labels of the rig', () => {
 });
 
 const says = () => screen.getByTestId('v05-says').textContent;
+const GUESSES = [['My guess: which way will be faster?', 'Together'], ['My guess: what will the right mass do?', 'Stays still'], ['My guess: what will the small spring do?', 'One setting is best']] as const;
+const guess = (activity: 1 | 2 | 3) => { const [legend, option] = GUESSES[activity - 1]!; fireEvent.click(within(screen.getByRole('group', { name: legend })).getByRole('radio', { name: option })); };
 const root = () => screen.getByTestId('v05-experiment');
 const open = () => render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
 const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
@@ -74,6 +76,7 @@ describe('the two ways it swings', () => {
   });
   it('speaks for each start once its axis is complete, keeps the first faint and then counts as explored', () => {
     open();
+    guess(1);
     type('1.257');
     expect(says()).toBe('Together they swing 3.18 times a second, and the middle spring is never stretched.');
     expect(screen.getByTestId('v05-end').textContent).toContain('Press Reset this');
@@ -93,10 +96,45 @@ describe('the two ways it swings', () => {
   });
 });
 
+describe('the guess stays optional', () => {
+  it('puts the guess above the stage, keeps it optional, and shows what answers it only after a guess or the action', () => {
+    const answers = () => ['v05-equation', 'v05-node', 'v05-shares', 'v05-parts', 'v05-nine', 'v05-response', 'v05-still', 'v05-sides'].filter((id) => screen.queryByTestId(id));
+    const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+    const names = ['1. Find the two ways it swings', '2. Pull one mass only', '3. Tune the absorber'];
+    const to = (activity: 1 | 2 | 3) => { if (activity > 1) step(names[activity - 1]!); more(); };
+    const spring = (k: number) => fireEvent.change(screen.getByTestId('v05-spring'), { target: { value: String(k) } });
+    const act = [
+      () => { type('1.257'); fireEvent.click(within(screen.getByRole('group', { name: 'Start' })).getByRole('radio', { name: 'Opposite' })); type('1.257'); },
+      () => { fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } }); type('0.4'); },
+      () => { for (const k of [1100, 1700, 1600]) spring(k); },
+    ];
+    const shown = [['v05-equation', 'v05-node'], ['v05-shares', 'v05-parts'], ['v05-nine', 'v05-response', 'v05-still', 'v05-sides']];
+    for (const activity of [1, 2, 3] as const) {
+      const first = open();
+      to(activity);
+      expect(screen.getByRole('group', { name: GUESSES[activity - 1]![0] }).compareDocumentPosition(screen.getByTestId('v05-rig')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(answers()).toEqual([]);
+      act[activity - 1]!();
+      expect(answers()).toEqual(shown[activity - 1]);
+      first.unmount();
+      const second = open();
+      to(activity);
+      expect(answers()).toEqual([]);
+      if (activity === 2) fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } });
+      if (activity === 3) { spring(1100); spring(1600); }
+      guess(activity);
+      // The two sides of the still mark belong to the learner's own setting, so they need the action.
+      expect(answers()).toEqual(shown[activity - 1]);
+      second.unmount();
+    }
+  });
+});
+
 describe('pulling one mass', () => {
   it('asks for a pull first, then says where the swing went once it has had the time', () => {
     open();
     step('2. Pull one mass only');
+    guess(2);
     expect(rig()).toEqual(['0.000', '0.000']);
     click('v05-play');
     expect(says()).toBe('Pull the left mass first.');
@@ -105,7 +143,7 @@ describe('pulling one mass', () => {
     type('0.2');
     expect(says()).toBe('');
     type('0.4');
-    expect(says()).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full pull, 8 mm if you pulled 8 mm.');
+    expect(says()).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full 8 mm.');
     expect(root().getAttribute('data-explored')).toBe('true');
     click('v05-weak');
     expect(says()).toBe('');
@@ -130,6 +168,7 @@ describe('tuning the absorber', () => {
   it('adds a point at each setting, says when the machine stands still and marks it', () => {
     open();
     step('3. Tune the absorber');
+    guess(3);
     const dots = () => screen.getByTestId('v05-curve').querySelectorAll('[data-dot]').length;
     expect(dots()).toBe(1);
     expect(says()).toBe('');

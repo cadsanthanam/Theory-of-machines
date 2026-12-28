@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
   BENCH_SPEEDS, MOUNTS, NOT_RUNNING, RIG, TABLE_RPM, at, atRpm, beginSentence, benchRow, benchSentence, compareSentence, crossoverRpm, cycle, damperSentence, fig,
-  floorSentence, isolationArea, largestVisited, machine, machineText, mountRow, mountSentence, naturalRpm, newtons, peakSentence, periodOf, rateText, sig, speedRow, traceOf, visitedCurve,
+  floorSentence, isolationArea, largestVisited, machine, machineText, mountRow, mountSentence, naturalRpm, newtons, partsSentence, peakSentence, periodOf, quickRuleSentence, rateText, sig, speedRow, traceOf, visitedCurve,
 } from '../view';
+import { PRESET_FORCE, makeSnapshot, solve } from '../model';
 
 const said = file.fixtures.find((f) => f.id === 'V04-F44')!.expectedState as { 'A001@190': string; 'A001@600': string; A002: string[]; A003: string[]; movingFloor: string[] };
 
@@ -84,5 +85,16 @@ describe('tables, curves and points', () => {
     expect(all[200]!.displacement).toBeCloseTo(all[0]!.displacement!, 12);
     expect(traceOf(all, 'displacement')[50]![1]).toBeCloseTo(1000 * at(RIG, periodOf(RIG) / 4).displacement!, 9);
     expect(Math.max(...traceOf(all, 'floorForce').map((p) => p[1]))).toBeCloseTo(26.6, 1);
+  });
+});
+
+describe('the two sentences under More that had no test', () => {
+  it('says the spring and damper parts with each damper, and the lag', () => {
+    expect(partsSentence()).toMatch(/^At 600 rev\/min the springs and the dampers pass [\d.]+ N and [\d.]+ N with the light damper, and [\d.]+ N and [\d.]+ N with the heavy one\. The floor force lags the shaking force by /);
+    const [light, heavy] = [400, 2000].map((c) => ({ ...PRESET_FORCE, dampingNsPerM: c })).map((p) => { const r = solve(makeSnapshot(p)); if (r.status !== 'valid') throw new Error(r.status); return r.data; });
+    for (const x of [light!.springPartN!, light!.damperPartN!, heavy!.springPartN!, heavy!.damperPartN!]) expect(partsSentence()).toContain(`${sig(x)} N`);
+  });
+  it('sets the quick rule against the exact ratio with damping', () => {
+    expect(quickRuleSentence()).toBe('For one tenth of the force the quick rule r = √(1 + 1/TR) gives r = 3.32. With ζ = 0.05 the exact ratio is 3.40: a little damping asks for slightly softer mounts.');
   });
 });

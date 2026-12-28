@@ -1,5 +1,7 @@
 // V01 written sections: every number against draft/fixtures.json (written by the reference script, not by the model), the printed arithmetic,
 // the answer rule, the slips and the language.
+import { isValidElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -7,6 +9,8 @@ import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { HINTS, items, solved } from '../content';
+import { figures } from '../Figures';
+import { energySentence, pushSentence, rateOfRigSentence, ratiosSentence, releaseSentence, sharesSentence, whatIfSentence } from '../view';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
 
@@ -45,6 +49,13 @@ describe('every marked number comes from the fixtures', () => {
     const rest = all.flatMap((p) => p.fields.filter((f) => f.kind === 'number' && !listed.has(`${p.id} ${f.id}`)).map((f) => [p.id, f.id, (f as NumberField).expected]));
     expect(rest).toEqual([['V01-P004', 'a', 0.4], ['V01-P004', 'c', 1.5]]); // the period given in the question, and the mass factor given in it
   });
+  it('the two answers that repeat a figure of their question are model outputs and equal the fixture inputs', () => {
+    const given = file.fixtures.find((f) => f.id === 'V01-F19')!.inputsSI as { periodS: number; massFactor: number };
+    const expected = (id: string) => (byId('P004').fields.find((x) => x.id === id) as NumberField).expected;
+    expect(expected('a')).toBeCloseTo(given.periodS, 12);
+    expect(expected('c')).toBeCloseTo(given.massFactor, 12);
+    expect(fixtureValue('F19', 'periodWithMassAndStiffnessTimes1.5')).toBeCloseTo(given.periodS, 12);
+  });
   it('the changes that keep the time of one swing are those of the fixture', () => {
     const state = file.fixtures.find((f) => f.id === 'V01-F29')!.expectedState as { correctChoices: string[] };
     const same = byId('P106').fields.filter((f) => f.kind === 'choice' && f.answer === 0).map((f) => f.id);
@@ -78,7 +89,16 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _t, ...rest } = lesson; void _t;
 const written = { ...rest, recap: { ...rest.recap, recall: rest.recap.recall.map(({ prompt, answer }) => ({ prompt, answer })) } };
 const problemText = (p: GearProblem) => [p.prompt, p.explanation, ...(p.given ?? []), ...strings(p.methods), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)];
+/** What a learner reads or hears on the drawings: their text alternatives, their labels and their captions. */
+const drawn = Object.values(figures).flatMap((figure) => {
+  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>([^<]*)<\/figcaption>|<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1] ?? m[2] ?? m[3]!);
+});
+/** The sentences of the Experiment that carry numbers. */
+const spoken = [rateOfRigSentence(), ratiosSentence(), sharesSentence(), releaseSentence([20, 30]), whatIfSentence('built'), whatIfSentence('mass'), whatIfSentence('stiffness'), energySentence(), pushSentence()];
 const texts: readonly (readonly [string, string])[] = [
+  ...drawn.map((s) => ['drawing', s] as const),
+  ...spoken.map((s) => ['experiment', s] as const),
   ...strings(written).filter((s) => !s.startsWith('/lab/')).map((s) => ['lesson', s] as const),
   ...all.flatMap((p) => problemText(p).map((s) => [p.id, s] as const)),
   ...Object.entries(HINTS).flatMap(([id, lines]) => lines.map((s) => [id, s] as const)),
@@ -89,9 +109,40 @@ describe('every printed number is one the fixtures hold', () => {
     const lost = texts.flatMap(([where, s]) => printed(s).filter((n) => !known(n)).map((n) => `${where}: ${n} in "${s}"`));
     expect(lost).toEqual([]);
   });
+  it('reads the drawings too', () => { expect(drawn.length).toBeGreaterThan(30); expect(drawn.join(' ')).toContain('24.5 mm'); });
   it('looks at many numbers, and would not accept a wrong one', () => {
     expect(texts.reduce((n, [, s]) => n + printed(s).length, 0)).toBeGreaterThan(500);
     expect([known('0.314'), known('0.3147'), known('17.23')]).toEqual([true, false, false]);
+  });
+});
+
+/** The parts and slips the text file works out, each compared with the fixture of the same name (topic SSOT 5.5-F33). */
+const PARTS: readonly (readonly [quantity: string, problem: string, decimals: number])[] = [
+  ['P001 cos', 'P001', 4], ['P001 sin', 'P001', 4], ['P005 cos', 'P005', 4], ['P005 sin', 'P005', 4],
+  ['P003 wn t at 0.005 s', 'P003', 3], ['P003 cos at 0.005 s', 'P003', 3], ['P003 wn t at 0.010 s', 'P003', 3], ['P003 cos at 0.010 s', 'P003', 3], ['P006 wn t', 'P006', 3], ['P006 cos', 'P006', 3],
+  ['P001 -x0 wn sin', 'P001', 3], ['P001 v0 cos', 'P001', 3], ['P005 -x0 wn sin', 'P005', 3], ['P005 v0 cos', 'P005', 3], ['P001 spring energy at start', 'P001', 3], ['P001 motion energy at start', 'P001', 3],
+  ['P001 8 cos', 'P001', 3], ['P001 -15 sin', 'P001', 2], ['P005 -7 cos', 'P005', 2], ['P005 24 sin', 'P005', 2], ['P103 5 cos', 'P103', 2], ['P103 12 sin', 'P103', 2],
+  ['P001 sum of squares', 'P001', 0], ['P005 sum of squares', 'P005', 0],
+];
+describe('the arithmetic of the text file against the fixtures, by name', () => {
+  it.each(PARTS)('%s', (quantity, problem, decimals) => {
+    expect(problemText(byId(problem)).join(' ')).toContain(Math.abs(fixtureValue('F35', quantity)).toFixed(decimals));
+  });
+  it('gives each named slip', () => {
+    const slips = (p: string, field: string) => (byId(p).advice![field] as { slips: readonly { value: number; says: string }[] }).slips;
+    const concept = (id: string) => JSON.stringify(lesson.concepts.find((x) => x.id === id));
+    const slip = (name: string) => fixtureValue('F36', name);
+    expect(slips('P005', 'amp').map((x) => x.value)).toContainEqual(expect.closeTo(slip('P005 slip, X as a sum'), 9));
+    expect(slips('P105', 'tn').map((x) => x.value)).toEqual([expect.closeTo(slip('P105 slip, mass factor'), 9), expect.closeTo(slip('P105 slip, divided'), 9)]);
+    expect(problemText(byId('P004')).join(' ')).toContain(slip('P004 slip, period times 1.5').toFixed(2));
+    expect(slips('P108', 'x')[0]!.says).toContain(slip('P108 spring share at half amplitude').toFixed(3));
+    expect(concept('pull')).toContain(`${slip('C1 force at 30 mm')} N`);
+    expect(concept('pull')).toContain(`${slip('C1 one and a half times')} N`);
+    expect(concept('period')).toContain(`${slip('C2 one third').toFixed(3)} s`);
+    expect(concept('period')).toContain(`${slip('C2 divided by 2 pi too').toFixed(4)} s`);
+    expect(concept('hanging')).toContain(`${slip('C6 factor for millimetres').toFixed(0)} times`);
+    expect(concept('energy')).toContain(slip('C5 equal share position').toFixed(3));
+    expect(concept('disc')).toContain(`${slip('C7 thicker shaft factor')} times`);
   });
 });
 

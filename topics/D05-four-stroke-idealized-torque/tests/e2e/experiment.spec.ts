@@ -49,7 +49,7 @@ test('D05 activity 2: the speed changes the power and a zero speed is refused', 
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 2);
-  await expect(readout(page, 2)).toHaveText('Make your guess first');
+  await expect(readout(page, 2)).toHaveText('Guess or change the speed');
   await page.getByRole('radio', { name: '18750 W' }).check();
   await expect(readout(page, 2)).toHaveText('9375 W (9.375 kW)');
   const speed = page.getByTestId('d05-rpm').locator('input[type=text]');

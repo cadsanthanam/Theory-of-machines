@@ -23,7 +23,7 @@ The pointer of a spring scale has to settle quickly, or you cannot read it. A do
 - find the critical damping coefficient and the damping ratio, say which of the three kinds of motion you have, and find the damped frequency and period;
 - work out the damping of a real system from two tops of its trace;
 - say how high each top of a lightly damped motion will be, and how many swings it takes to fall to a given fraction;
-- compare how a light, a critical and a heavy damper bring the mass back to rest, and explain why critical damping is the least damping that brings it back without a swing past the centre.
+- compare how a light, a critical and a heavy damper bring the mass back to rest, and say which of them swing past the centre.
 
 About 45 minutes.
 
@@ -337,7 +337,7 @@ Given: m = 8 kg; k = 800 N/m; x0 = 30 mm, let go at rest; (a) c = 160 N·s/m; (b
 3. **(b)** ζ = 400/160 = 2.50, over-damped. √(ζ² − 1) = 2.291, so the roots are s1 = −10 × (2.5 − 2.291) = −2.09 per second and s2 = −47.9 per second. With v0 = 0, C1 = −s2 x0/(s1 − s2) = +31.4 mm and C2 = s1 x0/(s1 − s2) = −1.37 mm, and x = C1 e^(s1 t) + C2 e^(s2 t).
    x(0.2 s) = 20.7 mm; x(0.5 s) = 11.0 mm. 
    For the band time the fast part has long died away, so solve C1 e^(s1 t) = 1.5 mm: t ≈ ln(C1/band)/|s1| = ln 20.9/2.09 = 1.46 s. It stays within 1.5 mm only from then, about three times as long as in (a).
-4. **(c)** v0 = −0.9 m/s. B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = 0.0500 s: it crosses the centre once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = 0.150 s: x = (0.030 − 0.6 × 0.150) × e^(−1.5) = −13.4 mm. Then it comes back without crossing again.
+4. **(c)** v0 = −0.9 m/s. B = v0 + ωn x0 = −0.9 + 0.3 = −0.6 m/s. x = (x0 + B t) e^(−ωn t) is zero at t = x0/(−B) = 0.0500 s: it crosses the centre once. Its furthest point is where v = 0, at t = (B − ωn x0)/(ωn B) = 0.150 s: x = (0.030 − 0.6 × 0.150) × e^(−1.5) = −0.0134 m = −13.4 mm. Then it comes back without crossing again.
 
 Answers: (a) 12.2 mm, 1.21 mm, 0.474 s; (b) 20.7 mm, 11.0 mm, 1.46 s; (c) yes, at 0.0500 s, and 13.4 mm past the centre.
 

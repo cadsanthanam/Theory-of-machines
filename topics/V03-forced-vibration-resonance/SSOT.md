@@ -23,10 +23,10 @@ Sole topic SSOT for V03. It replaces the starter (revision 0.1-authoring). Maste
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| LO1 | Find the steady amplitude and the phase lag for a harmonic force, from m, k, c, F0 and the forcing frequency, by way of r and ζ | C1, C5, C6 | V03-A001 (More: table) | P001, P003 (worked); P006, P008 (practice) | P101, P102 | F0, F1, F19, F21, F24, F26, F29, F30 |
-| LO2 | Describe the three parts of the response curve (slow forcing, forcing near the natural frequency, fast forcing) and how the lag passes from 0 through 90° to 180° | C2, C3, C4, C6 | V03-A001, V03-A002 | P001, P002 (worked); P006 (practice) | P103, P104 | F1, F2, F31, F32, F41, F42 |
-| LO3 | Find where the amplitude is largest and how large, tell that place from the natural frequency and from the damped frequency, and say when there is no peak at all | C4, C5 | V03-A001 (hold mark, More) | P002 (worked); P007 (practice) | P105, P106 | F3 to F7, F16, F18, F20, F25, F33, F34 |
-| LO4 | Tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the matching speed | C7, C8 | V03-A003 | P004, P005 (worked); P009, P010 (practice) | P107, P108 | F8 to F13, F22, F23, F27, F28, F35, F36, F40, F44 |
+| LO1 | Find how far the mass swings and how far behind the force it is, from the mass, spring, damper, force and forcing speed | C1, C5, C6 | V03-A001 (More: table) | P001, P003 (worked); P006, P008 (practice) | P101, P102 | F0, F1, F19, F21, F24, F26, F29, F30 |
+| LO2 | Describe how the swing and the lag change from very slow forcing to very fast forcing | C2, C3, C4, C6 | V03-A001, V03-A002 | P001, P002 (worked); P006 (practice) | P103, P104 | F1, F2, F31, F32, F41, F42 |
+| LO3 | Find at which forcing speed the swing is largest and how large it is, and say when there is no peak at all | C4, C5 | V03-A001 (hold mark, More) | P002 (worked); P007 (practice) | P105, P106 | F3 to F7, F16, F18, F20, F25, F33, F34 |
+| LO4 | Tell the starting motion from the steady motion, estimate how long the start takes to die away, and say what happens with no damper at the natural frequency | C7, C8 | V03-A003 | P004, P005 (worked); P009, P010 (practice) | P107, P108 | F8 to F13, F22, F23, F27, F28, F35, F36, F40, F44 |
 
 Excluded content, and why (pending FV-4 and VD-7): the response to a rotating out-of-balance mass, whose curve rises with r² (FV-4; not planned); the force passed to the floor and a moving support (V04 owns them); two masses and the absorber (V05); damping other than viscous; a force that is not a pure sine (a sum of harmonics); the energy fed in per cycle as a quantity of its own; vibration instruments. The chapter plan places them elsewhere or leaves them out until faculty decide; none is designed here.
 
@@ -176,6 +176,8 @@ Swept model `v03-forced-harmonic` (query t, 0 ≤ t ≤ 60 s):
 | query `force` F(t) | F0 sin ωt | N | as x(t) |
 | query `steadyPart` x_p(t), `startPart` x_free(t) | X sin(ωt − φ); V02's query | m | not (c = 0 and r = 1) |
 | query `startShareLeft` | e^(−ζωn t), the factor by which the start part's swing has shrunk | number (%) | 0 < ζ < 1 |
+| query `swingBoundM` | (X0/2)(1 + ωn t) + √(x0² + (v0/ωn)²): the swing has not passed this distance from rest | mm (1 d.p.) | c = 0 and ω = ωn |
+| helper `dampingFromResonance` | from m, k, F0 and the swing X measured at ω = ωn: MF = X/(F0/k), ζ = 1/(2 MF), c = 2ζ√(km) | number, N·s/m | 0 < X ≤ 1 m |
 
 An output that does not apply is omitted from the run, with an applicability record holding the reason sentence of 2.6, never a zero or a filler value (master S2). Signed values appear only in More and in Solved problems; learner sentences give sizes with the direction in words (VC7).
 
@@ -611,12 +613,16 @@ Reconciliation with the sibling specifications (revision 0.3, after `grep -rn "V
 | 5.5-F32 | Not built in the runtime: the JSON, CSV and print exports, import and the notebook observation, and the links from a solved case into the Experiment | Runtime | Open, for the owner: as V01 5.5-F31 |
 | 5.5-F33 | The manuscript accepted 1.43 s to 1.51 s for P009; with the rule of 3.6 the lower end is 1.434 s, so 1.43 s is marked wrong | Runtime | **Corrected** in `draft/content.md` to 1.44 s to 1.51 s (F46) |
 | 5.5-F34 | A few short sentences the runtime needs are not in the manuscript (for example the end of a time axis, and the descriptions of the drawings for readers who cannot see them) | Runtime | Added in plain words; wording for faculty review |
+| 5.5-F35 | The Overview answered its own guess (a paragraph on machines that shake at one speed, and the titles of 1.2), printed the outcomes twice and used "matching speed" before saying what it is | audit of 28 December 2026 | The sentence moved to the first concept; the outcome paragraph removed; the titles of 1.2 and `topic.ts` reworded; "matching speed" is defined where the Experiment first uses it |
+| 5.5-F36 | 3.3 gives each observation with no condition | coordinator ruling of 28 December 2026, as amended (the guess stays optional) | The guess stands above the stage, unmarked and optional. An observation is said when its run has been watched; "The swing is largest near 20 rad/s" only when 20 rad/s has been tried, otherwise the speeds tried are compared. The largest-so-far line, the whole curve, the phase curve and the worked sentences under More appear once the learner has guessed or has done what the guess is about: the speed swept past the matching speed, or a run watched |
+| 5.5-F37 | Specified or expected but not built, and small departures | 3.3, 3.5, 3.7, 4 | Not built: the three-run comparison of A002, the Assessment navigator, the Recap's next-topic link, the explored state of A002 and A003, and some columns of the trace table. The runtime prints 0.999 s where the manuscript has 1.00 s; the time control of A002 stops at 0.628 s of a 0.6283 s axis; some wording differs from the manuscript; the symbols ωn, ωd, cc, x0 and v0 are written on the line. `forcedRun` in `run.ts` is used by tests only |
+| 5.5-F38 | Which printed numbers are not model outputs | `content.ts`, `view.ts`, `lesson.ts`, the drawings; audit of 28 December 2026 | Every marked answer is a model output. Parts inside printed working (the in-phase and across terms, angles, sines and cosines), values that known slips give, and unit conversions are arithmetic outside the model; the parts are fixture F45 and the slips F46 |
 
 No other error was found on re-reading revision 0.2.
 
 ## 6. Implementation and readiness
 
-Later T2 files, only after scope approval and the master Q3/Q4 queue (V03 follows V01 and V02, all after D09; VD-9): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts`, `model.ts` (section 2, importing V01's and V02's models through their approved APIs), `Lab.tsx`, original assets V03-FIG1 to V03-FIG7, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): the spring-damper-mass drawing kit with a force arrow (CX-11), the time-trace plot part, the response-curve plot part with gaps and a hold mark, the slow-motion clock. None changes a master contract as far as this file can tell. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no model and no test. The Phase B drafts `draft/content.md` (3.0) and `draft/fixtures.json` (5.1) exist; they are drafts awaiting review, not accepted content.
+Since the wave 1 runtime work (preview only) the folder holds `topic.ts`, `model.ts` (which imports the V01 and V02 models), `run.ts`, the lesson and problem files, the Experiment and their tests; the drawings are built in code. `draft/content.md` and `draft/fixtures.json` remain the manuscript and the reference data. No master Q3 or Q4 gate has been run.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
@@ -624,9 +630,9 @@ Later T2 files, only after scope approval and the master Q3/Q4 queue (V03 follow
 | Source intake (T0) | BLOCKED | No source opened (1.4, VD-12) |
 | Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation. Depends on the V01 and V02 drafts, also unreviewed |
 | Source/rights and faculty content review | BLOCKED | No source opened (1.4, VD-12); FV-1, FV-2, FV-4, FV-5, FV-6 to FV-9; every `[Memory]` statement (FV-7) |
-| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
-| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
-| Performance/security/export | BLOCKED | Not executed: nothing built |
+| Scientific and content tests | BLOCKED | Unit and browser tests of the preview draft exist (`tests/README.md`) and pass where run; they are not the qualification of master Q3, and no independent review has read them |
+| Integrated browser/UX/accessibility | BLOCKED | Browser specs and the accessibility sweep run on a temporary preview build; no full gate run and no user check |
+| Performance/security/export | BLOCKED | Not executed; the exports are not built (5.5-F32) |
 | Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of V01, V02, the chapter plan or its decisions VD-1 to VD-12 |
 
 Record of revision 0.2: baseline `fa2c29a`, branch `claude/content-v03`. Record of revision 0.3: baseline `eed47aa` (branch `integration/wave1-2026-12-22`), branch `claude/phase-b-vibrations`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for V03.

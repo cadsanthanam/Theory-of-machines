@@ -19,7 +19,7 @@ upward from the follower's lowest position.
 
 A cam on a packaging line lifts a pusher, holds it while a carton slides under, and lowers it again, once every turn. An engine's valve is opened the same way. Before anyone cuts the cam, someone has to decide how the follower should move: how fast it starts, how fast it goes, and how it stops.
 
-That choice is called the motion law. In this topic you will compare four of them on one motion.
+That choice is called the motion law.
 
 **Guess first.** The follower rises 20 mm while the cam turns 120°. Which law do you think needs the smallest acceleration: moving at a steady speed, or starting and stopping gently? Write your guess down. The experiment will show you.
 
@@ -311,7 +311,7 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 
 **Optional guess (unmarked).** Will the cycloidal law jump?
 
-**Instruction.** Show acceleration and step the cam through the start of the rise.
+**Instruction.** Step the cam through the start of the rise and watch the acceleration.
 
 **Steps.**
 1. Start at 350° with acceleration shown.

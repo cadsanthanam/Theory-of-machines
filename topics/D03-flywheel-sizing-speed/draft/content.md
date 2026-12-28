@@ -17,28 +17,18 @@ Meta: SSOT 1.3 and 3.1; [Memory] statements: the refresher and the one idea; fig
 
 The engine of the last topic now drives a machine that needs a steady speed. Think of a generator: if its speed wanders, its voltage wanders too. The 2 % in this lesson is a teaching figure, not a standard for any machine.
 
-The engine's torque swings inside each turn. So the shaft speeds up and slows down. A flywheel is a heavy wheel on the shaft. It cannot remove the swing of energy, but it can make the change of speed small. The engineer must choose how heavy it is.
+The engine's torque swings inside each turn. So the shaft speeds up and slows down. A flywheel is a heavy wheel on the shaft, fitted to make the change of speed small. The engineer must choose how heavy it is.
 
-Here is the one idea of this topic. A flywheel does not add power. It lends energy when the engine is weak and takes it back when the engine is strong. A heavier flywheel lends the same energy for a smaller change of speed. "Heavier" in this lesson means a larger moment of inertia I, not only more mass.
+Here is the one idea of this topic. A flywheel does not add power. It lends energy when the engine is weak and takes it back when the engine is strong. "Heavier" in this lesson means a larger moment of inertia I, not only more mass.
 
-Three things to remember before you begin. A turning flywheel holds the energy ½ I ω², where I is its moment of inertia and ω is its speed in rad/s. To turn rev/min into rad/s, multiply by 2π/60: 300 rev/min is 31.42 rad/s. And the last topic gave you the fluctuation of energy: the most stored energy less the least, in one cycle. This lesson also calls it the swing of energy.
-
-Time: about 45 minutes.
-
-By the end you can:
-- find the flywheel that keeps the speed within a stated change, and do it the other way round;
-- find the highest and lowest speeds, and say where in the turn each happens;
-- tell an exact speed from a straight-line estimate, and the middle speed from the average over time;
-- see when a flywheel is too light, and where the machine stops.
+Three things to remember before you begin. A turning flywheel holds the energy ½ I ω², where I is its moment of inertia, in kg·m², and ω is its speed in rad/s. To turn rev/min into rad/s, multiply by 2π/60: 300 rev/min is 31.42 rad/s. And the last topic gave you the fluctuation of energy: the most stored energy less the least, in one cycle. This lesson also calls it the swing of energy.
 
 **Your guess.** You fit a flywheel twice as heavy. What happens to the swing of energy? (a) It halves. (b) It stays the same. (c) It doubles. — **Note.** Write your guess down. The first experiment will test it.
 
-**Figure 1: Energy above, speed below.** Draw: two plots, one above the other, sharing one crank-angle axis from 0° to 360°. Upper: the stored energy of the engine, with a marker at its highest and lowest points. Lower: the shaft speed, with a band from the lowest to the highest speed. Carry a dotted line from each upper marker down to the lower plot. Before the first guess, the lower plot is hidden. **Text alternative:** Two plots share one crank-angle axis from 0° to 360°. The stored energy runs from −12.26 J, at 8.884° and again at 188.9°, to 412.3 J, at 81.12° and again at 261.1°. **Text alternative added after the first guess:** The lower plot appears. The speed runs from 296.8 to 303.2 rev/min, and its highest and lowest points lie directly under those of the energy.
+**Figure 1: Energy above, speed below.** Draw: two plots, one above the other, sharing one crank-angle axis from 0° to 360°. Upper: the stored energy of the engine, with a marker at its highest and lowest points. Lower: the shaft speed, with a band from the lowest to the highest speed. Carry a dotted line from each upper marker down to the lower plot. On the Overview the lower plot is hidden; it appears in the Experiment after a guess or a change of flywheel. **Text alternative:** Two plots share one crank-angle axis from 0° to 360°. The stored energy runs from −12.26 J, at 8.884° and again at 188.9°, to 412.3 J, at 81.12° and again at 261.1°.
 
 **Before you start.**
 - Turning moment and energy: how to get the stored energy and its swing from a torque curve.
-- Kinetic energy of a turning body: ½ I ω², with ω in rad/s.
-- The moment of inertia I, in kg·m², as a given number.
 <!-- /block -->
 
 <!-- block: D03-scope kind: scope -->
@@ -60,13 +50,13 @@ Meta: SSOT 2.1 Quantities and 2.5
 | I | Moment of inertia of the flywheel and all turning parts | kg·m² |
 | ω | Speed of the shaft | rad/s |
 | N | Speed in revolutions per minute; ω = 2πN/60 | rev/min |
-| ω_max, ω_min | Highest and lowest speeds in a cycle | rad/s |
-| ω_mid | Middle speed (textbooks call it the mean speed): half of ω_max + ω_min | rad/s |
-| C_s | Coefficient of fluctuation of speed: (ω_max − ω_min)/ω_mid | none |
+| ωₘₐₓ, ωₘᵢₙ | Highest and lowest speeds in a cycle | rad/s |
+| ω_mid | Middle speed (textbooks call it the mean speed): half of ωₘₐₓ + ωₘᵢₙ | rad/s |
+| Cₛ | Coefficient of fluctuation of speed: (ωₘₐₓ − ωₘᵢₙ)/ω_mid | none |
 | E | Stored energy: energy taken in by the turning parts since θ = 0 | J |
-| E_max, E_min | Highest and lowest stored energy in a cycle | J |
+| Eₘₐₓ, Eₘᵢₙ | Highest and lowest stored energy in a cycle | J |
 | E_ref | Stored energy at θ_ref | J |
-| ΔE | Fluctuation of energy, or swing of energy: E_max − E_min | J |
+| ΔE | Fluctuation of energy, or swing of energy: Eₘₐₓ − Eₘᵢₙ | J |
 | W | Work done in one cycle | J |
 | C_E | Coefficient of fluctuation of energy: ΔE/W | none |
 | ω_ref | Speed known at θ_ref | rad/s |
@@ -98,48 +88,48 @@ The flywheel makes no energy of its own. Over a whole cycle of steady running it
 
 <!-- block: D03-C2 kind: concept -->
 ### 2. The swing of energy fixes the change of speed
-Meta: SSOT 3.2 C2; [Memory] statements: the midpoint identity (2.4.3), the definition of C_s; figure D03-FIG2
+Meta: SSOT 3.2 C2; [Memory] statements: the midpoint identity (2.4.3), the definition of Cₛ; figure D03-FIG2
 
-**In one line.** The swing of energy equals the change of the flywheel's energy between the fastest and slowest points: ΔE = I ω_mid² C_s.
+**In one line.** The swing of energy equals the change of the flywheel's energy between the fastest and slowest points: ΔE = I ω_mid² Cₛ.
 
-The energy held goes from ½ I ω_min² at the slowest point to ½ I ω_max² at the fastest. The difference is exactly the fluctuation of energy ΔE, the swing of energy.
+The energy held goes from ½ I ωₘᵢₙ² at the slowest point to ½ I ωₘₐₓ² at the fastest. The difference is exactly the fluctuation of energy ΔE, the swing of energy.
 
-We measure the change of speed by C_s, the coefficient of fluctuation of speed. It is the whole spread, highest less lowest, divided by the middle speed. Textbooks call ω_mid the mean speed. Some books quote 1/C_s instead, the coefficient of steadiness. With the middle speed a short and exact formula follows.
+We measure the change of speed by Cₛ, the coefficient of fluctuation of speed. It is the whole spread, highest less lowest, divided by the middle speed. Textbooks call ω_mid the mean speed. Some books quote 1/Cₛ instead, the coefficient of steadiness. With the middle speed a short and exact formula follows.
 
 **Equations.**
-- ΔE = ½ I (ω_max² − ω_min²) = I ω_mid² C_s
-- C_s = (ω_max − ω_min) / ω_mid
-- ω_max = ω_mid (1 + C_s/2), ω_min = ω_mid (1 − C_s/2)
+- ΔE = ½ I (ωₘₐₓ² − ωₘᵢₙ²) = I ω_mid² Cₛ
+- Cₛ = (ωₘₐₓ − ωₘᵢₙ) / ω_mid
+- ωₘₐₓ = ω_mid (1 + Cₛ/2), ωₘᵢₙ = ω_mid (1 − Cₛ/2)
 
-**Example.** A flywheel of 2 kg·m² runs between 9 and 11 rad/s. The swing of energy is 40 J. The middle speed is 10 rad/s and C_s = 0.2.
+**Example.** A flywheel of 2 kg·m² runs between 9 and 11 rad/s. The swing of energy is 40 J. The middle speed is 10 rad/s and Cₛ = 0.2.
 
-**Quick check.** A flywheel of 2 kg·m² runs between 29 and 31 rad/s. What are ΔE and C_s? Options: (a) 120 J and 0.06667. (b) 4 J and 0.06667. (c) 120 J and 2. Answer: (a). Replies: (a) Right. ½ × 2 × (31² − 29²) = 120 J, and 2/30 = 0.06667. (b) Not quite. Square the speeds before you take the difference. (c) Not quite. C_s is the spread divided by the middle speed, not the spread itself.
+**Quick check.** A flywheel of 2 kg·m² runs between 29 and 31 rad/s. What are ΔE and Cₛ? Options: (a) 120 J and 0.06667. (b) 4 J and 0.06667. (c) 120 J and 2. Answer: (a). Replies: (a) Right. ½ × 2 × (31² − 29²) = 120 J, and 2/30 = 0.06667. (b) Not quite. Square the speeds before you take the difference. (c) Not quite. Cₛ is the spread divided by the middle speed, not the spread itself.
 
-**Figure 2: The speed band.** Draw: speed against crank angle for the sized flywheel of the next idea, one wave per half turn. Mark a top line "ω_max", a bottom line "ω_min" and a dashed middle line "ω_mid". Show the whole spread with an arrow labelled "C_s × ω_mid". **Text alternative:** The speed curve stays between a top line ω_max = 303.0 rev/min and a bottom line ω_min = 297.0 rev/min, with a middle line ω_mid = 300.0 rev/min halfway between them. An arrow labelled C_s × ω_mid spans the whole spread of 6.0 rev/min.
+**Figure 2: The speed band.** Draw: speed against crank angle for the sized flywheel of the next idea, one wave per half turn. Mark a top line "ωₘₐₓ", a bottom line "ωₘᵢₙ" and a dashed middle line "ω_mid". Show the whole spread with an arrow labelled "Cₛ × ω_mid". **Text alternative:** The speed curve stays between a top line ωₘₐₓ = 303.0 rev/min and a bottom line ωₘᵢₙ = 297.0 rev/min, with a middle line ω_mid = 300.0 rev/min halfway between them. An arrow labelled Cₛ × ω_mid spans the whole spread of 6.0 rev/min.
 <!-- /block -->
 
 <!-- block: D03-C3 kind: concept -->
 ### 3. Sizing the flywheel
 Meta: SSOT 3.2 C3; [Memory] statements: "in total" against "above and below" (2.4.5)
 
-**In one line.** I = ΔE / (ω_mid² C_s), where C_s is the whole spread, not the half spread.
+**In one line.** I = ΔE / (ω_mid² Cₛ), where Cₛ is the whole spread, not the half spread.
 
 Turn the formula of the last idea round. You know ΔE from the torque curve, the middle speed from the machine, and how much change of speed you can allow.
 
-Read the words with care. "Within 2 % in total" means C_s = 0.02: the whole band from slowest to fastest is 2 % of the middle speed. "Within 2 % above and below" means C_s = 0.04, and needs only half the flywheel.
+Read the words with care. "Within 2 % in total" means Cₛ = 0.02: the whole band from slowest to fastest is 2 % of the middle speed. "Within 2 % above and below" means Cₛ = 0.04, and needs only half the flywheel.
 
 A heavier flywheel does not change ΔE. ΔE belongs to the torque curve and the load. A heavier flywheel only changes speed less.
 
 **Equations.**
-- I = ΔE / (ω_mid² C_s)
-- flywheel inertia I (kg·m²) = swing of energy ΔE (J) ÷ [ middle speed ω_mid (rad/s), squared × whole spread C_s (no unit) ]
-- I = C_E W / (ω_mid² C_s), when you know the coefficient of fluctuation of energy C_E and the work per cycle W
+- I = ΔE / (ω_mid² Cₛ)
+- flywheel inertia I (kg·m²) = swing of energy ΔE (J) ÷ [ middle speed ω_mid (rad/s), squared × whole spread Cₛ (no unit) ]
+- I = C_E W / (ω_mid² Cₛ), when you know the coefficient of fluctuation of energy C_E and the work per cycle W
 
 **Example.** ΔE = 424.51 J and ω_mid = 31.416 rad/s. For 2 % in total, I = 21.51 kg·m². Read as 2 % above and below, the same numbers give 10.75 kg·m².
 
 **The same with C_E.** The curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load does the work W = 2π × 1000 = 6283.2 J in one turn. So C_E = 424.51 / 6283.2 = 0.067563, and I = 0.067563 × 6283.2 / (31.416² × 0.02) = 21.51 kg·m².
 
-**Quick check.** A machine must stay within 1 % above and below 300 rev/min. What is C_s? Options: (a) 0.01. (b) 0.02. (c) 0.005. Answer: (b). Replies: (a) Not quite. That is only one side of the band. (b) Right. 1 % up and 1 % down make a spread of 2 %. (c) Not quite. The spread is twice 1 %, not half of it.
+**Quick check.** A machine must stay within 1 % above and below 300 rev/min. What is Cₛ? Options: (a) 0.01. (b) 0.02. (c) 0.005. Answer: (b). Replies: (a) Not quite. That is only one side of the band. (b) Right. 1 % up and 1 % down make a spread of 2 %. (c) Not quite. The spread is twice 1 %, not half of it.
 
 **Figure 2, with a second band.** As in Figure 2, with a second, narrower band for a flywheel twice as heavy. **Text alternative:** The wider band runs from 297.0 to 303.0 rev/min. The narrower band of the heavier flywheel runs from 298.5 to 301.5 rev/min about the same middle speed of 300.0 rev/min.
 <!-- /block -->
@@ -170,24 +160,24 @@ Meta: SSOT 3.2 C5; [Memory] statements: the linearised curve (2.4.6), time-avera
 
 **In one line.** A straight-line estimate of the speed is good for a small change of speed, and poor for a large one.
 
-The exact speed needs a square root. For a small change of speed there is a shortcut: the speed change is the energy change divided by I ω. It is only an estimate, and it grows worse as C_s grows.
+The exact speed needs a square root. For a small change of speed there is a shortcut: the speed change is the energy change divided by I ω. It is only an estimate, and it grows worse as Cₛ grows.
 
 The shortcut can be written in two ways. If you know the speed at one angle, start from that angle and divide by I ω_ref. If the middle speed is stated, start from the slowest point and divide by I ω_mid. The second form meets the exact curve at the slowest and fastest points and lies a little below it in between.
 
 There are two kinds of average too. The middle speed ω_mid is halfway between the highest and lowest. The time-average speed is one cycle's angle divided by one cycle's time. The shaft spends longer at low speed, so the two differ. For one curve the time average lies below the middle speed, for another it lies above.
 
-The usual method also has a small fault. It works out the piston's inertia as if the crank turned at a perfectly steady speed. To see how much that matters, take a small single-cylinder engine on a test bench, with its cylinder horizontal; we call it the engine rig. With a light flywheel of 0.05 kg·m² at 100 rad/s, the usual method gives C_s = 0.05631. Letting the piston follow the real, changing speed gives 0.05569, about 1.1 % less.
+The usual method also has a small fault. It works out the piston's inertia as if the crank turned at a perfectly steady speed. To see how much that matters, take a small single-cylinder engine on a test bench, with its cylinder horizontal; we call it the engine rig. With a light flywheel of 0.05 kg·m² at 100 rad/s, the usual method gives Cₛ = 0.05631. Letting the piston follow the real, changing speed gives 0.05569, about 1.1 % less.
 
 **Equations.**
 - speed known at one angle: ω ≈ ω_ref + [E(θ) − E(θ_ref)] / (I ω_ref)
-- middle speed stated: ω ≈ ω_min + [E(θ) − E_min] / (I ω_mid)
+- middle speed stated: ω ≈ ωₘᵢₙ + [E(θ) − Eₘᵢₙ] / (I ω_mid)
 - t_c = ∫ dθ / ω, time-average speed = cycle angle / t_c
 
-**Example.** Take the curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m, with the middle speed in the shortcut and the start at the slowest point. With the sized flywheel (C_s = 0.02) the estimate is never more than 0.005 % of the middle speed away, and the time average is 0.0019 % below the middle speed. With a flywheel twenty times lighter (C_s = 0.4) the estimate is out by up to 2.0 % of the middle speed, and the time average is 0.7723 % below. In this form the largest gap is ω_mid C_s² / 8. For the torque T − T_L = −400 sin θ + 200 sin 2θ N·m with C_s = 0.4 the time average is 3.681 % above.
+**Example.** Take the curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m, with the middle speed in the shortcut and the start at the slowest point. With the sized flywheel (Cₛ = 0.02) the estimate is never more than 0.005 % of the middle speed away, and the time average is 0.0019 % below the middle speed. With a flywheel twenty times lighter (Cₛ = 0.4) the estimate is out by up to 2.0 % of the middle speed, and the time average is 0.7723 % below. In this form the largest gap is ω_mid Cₛ² / 8. For the torque T − T_L = −400 sin θ + 200 sin 2θ N·m with Cₛ = 0.4 the time average is 3.681 % above.
 
-**Quick check.** When is the straight-line estimate good? Options: (a) When the flywheel is light. (b) When C_s is small. (c) Always. Answer: (b). Replies: (a) Not quite. A light flywheel changes speed a lot, and the estimate is then poor. (b) Right. A small change of speed makes the shortcut close to the exact value. (c) Not quite. With C_s = 0.4 even the middle-speed form is out by 2 % at its worst.
+**Quick check.** When is the straight-line estimate good? Options: (a) When the flywheel is light. (b) When Cₛ is small. (c) Always. Answer: (b). Replies: (a) Not quite. A light flywheel changes speed a lot, and the estimate is then poor. (b) Right. A small change of speed makes the shortcut close to the exact value. (c) Not quite. With Cₛ = 0.4 even the middle-speed form is out by 2 % at its worst.
 
-**Figure 3: Exact and estimate.** Draw: for C_s = 0.4, two speed curves on one axis, the exact one solid and the middle-speed estimate dashed, labelled "estimate". Add a small plot of the gap between them, magnified. **Text alternative:** With C_s = 0.4 both curves run between 25.13 and 37.70 rad/s. They meet at the slowest and fastest points. Between them the dashed estimate lies below the solid curve, by at most 0.6283 rad/s, which is 2.0 % of the middle speed of 31.42 rad/s.
+**Figure 3: Exact and estimate.** Draw: for Cₛ = 0.4, two speed curves on one axis, the exact one solid and the middle-speed estimate dashed, labelled "estimate". Add a small plot of the gap between them, magnified. **Text alternative:** With Cₛ = 0.4 both curves run between 25.13 and 37.70 rad/s. They meet at the slowest and fastest points. Between them the dashed estimate lies below the solid curve, by at most 0.6283 rad/s, which is 2.0 % of the middle speed of 31.42 rad/s.
 <!-- /block -->
 
 <!-- block: D03-C6 kind: concept -->
@@ -198,13 +188,13 @@ Meta: SSOT 3.2 C6; [Memory] statements: the stall condition (2.4.8), the smalles
 
 There are two ways to say what speed you want. Each has its own test.
 
-If you state the middle speed, a running machine needs the lowest speed above zero. That means C_s below 2. The flywheel must be more than ΔE / (2 ω_mid²).
+If you state the middle speed, a running machine needs the lowest speed above zero. That means Cₛ below 2. The flywheel must be more than ΔE / (2 ω_mid²).
 
-If you know the speed at one moment, the flywheel holds ½ I ω_ref² at that moment. Going forward, the stored energy can fall by E(θ_ref) − E_min. If the flywheel holds less than that, the speed reaches zero part way round. That is a stall.
+If you know the speed at one moment, the flywheel holds ½ I ω_ref² at that moment. Going forward, the stored energy can fall by E(θ_ref) − Eₘᵢₙ. If the flywheel holds less than that, the speed reaches zero part way round. That is a stall.
 
 **Equations.**
 - middle speed stated: I > ΔE / (2 ω_mid²)
-- speed known at θ_ref: I > 2 [E(θ_ref) − E_min] / ω_ref²
+- speed known at θ_ref: I > 2 [E(θ_ref) − Eₘᵢₙ] / ω_ref²
 
 **Example.** For the curve T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m, the swing is 424.5 J. At a middle speed of 300 rev/min the flywheel must be more than 0.2151 kg·m². At 60 rev/min, a flywheel of 4.839 kg·m² cannot run: between the two ends of its band its energy could change by at most 382.1 J. A flywheel of 17.205 kg·m² that turns at 60 rev/min at its fastest point stops at 162.2°.
 
@@ -238,17 +228,18 @@ The rim is pulled outward as it spins. The stress in the ring, called hoop stres
 
 <!-- block: D03-A001 kind: activity -->
 ### Activity 1. Size the flywheel
+Meta: the guess is optional. In every activity what answers it (the observation, Why, More and, where named, a plot or a table) waits until the learner has guessed or has done the action: activity 1, changed the flywheel; activity 2, moved the cursor to 270° (the speed curve is drawn only as far as the cursor has been); activity 3, taken the flywheel to one that stops.
 Meta: Guided; preset: the harmonic torque T = 1000 + 400 sin 2θ − 150 cos 4θ N·m with a steady load equal to the mean, middle speed 300 rev/min, I = 20 kg·m², allowed change 2 %; handles: inertia steps 2, 5, 10, 20, 40 kg·m², then the allowed change; SSOT 3.3
 
-**Start.** The machine is paused. The torque is T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load. The flywheel is 20 kg·m² at a middle speed of 300 rev/min. Read the four numbers: the swing of energy is 424.5 J, C_s is 0.02151, and the speed runs from 296.8 to 303.2 rev/min.
+**Start.** The machine is paused. The torque is T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load. The flywheel is 20 kg·m² at a middle speed of 300 rev/min. Read the four numbers: the swing of energy is 424.5 J, Cₛ is 0.02151, and the speed runs from 296.8 to 303.2 rev/min.
 
 **Predict (not marked).** If the flywheel is made twice as heavy, what happens to the swing of energy? To the change of speed?
 
 **Do.** Set the flywheel to 2, then 5, 10, 20 and 40 kg·m². Then move the allowed change of speed to 1 % in total, then 4 %, and back to 2 %.
 
-**Look for.** The swing of energy, C_s at each step, and the flywheel needed for each allowed change.
+**Look for.** The swing of energy, Cₛ at each step, and the flywheel needed for each allowed change.
 
-**What you should see.** The swing of energy stays 424.5 J. C_s falls: 0.2151, 0.08602, 0.04301, 0.02151 and 0.01075. For 2 % in total you need 21.51 kg·m², which keeps the speed between 297.0 and 303.0 rev/min. For 1 % you need 43.01 kg·m², and for 4 % you need 10.75 kg·m².
+**What you should see.** The swing of energy stays 424.5 J. Cₛ falls: 0.2151, 0.08602, 0.04301, 0.02151 and 0.01075. For 2 % in total you need 21.51 kg·m², which keeps the speed between 297.0 and 303.0 rev/min. For 1 % you need 43.01 kg·m², and for 4 % you need 10.75 kg·m².
 
 **Why.** The swing belongs to the engine and the load. A heavier flywheel takes in the same energy with a smaller change of speed.
 
@@ -302,7 +293,7 @@ Meta: objective O1; fixture D03-F1; SSOT 3.4
 **Given.**
 - ΔE = 424.51 J
 - N_mid = 300 rev/min, so ω_mid = 31.416 rad/s
-- C_s = 0.02 (2 % in total)
+- Cₛ = 0.02 (2 % in total)
 
 **Find.**
 - Flywheel inertia — **answer 21.51 kg·m²** · tolerance within 0.005 kg·m² + 0.5 % <!-- field: inertia; digits: 4; source: d03:L28 -->
@@ -311,7 +302,7 @@ Meta: objective O1; fixture D03-F1; SSOT 3.4
 
 **Solution.**
 1. The middle speed is 31.4159 rad/s, and its square is 986.96 rad²/s².
-2. The product of that square and C_s = 0.02 is 19.739 rad²/s².
+2. The product of that square and Cₛ = 0.02 is 19.739 rad²/s².
 3. The inertia is I = 424.51 / 19.739 = 21.51 kg·m².
 4. The whole spread of speed is 0.02 × 31.416 = 0.6283 rad/s, half above, half below.
 5. The speed runs from 31.102 to 31.730 rad/s.
@@ -338,9 +329,9 @@ Meta: objective O1; fixture D03-F8; SSOT 3.4
 - Lowest speed — **answer 236.4 rev/min** · tolerance within 0.1 rev/min <!-- field: lowest; digits: 4; source: d03:L175 -->
 - Highest speed — **answer 243.6 rev/min** · tolerance within 0.1 rev/min <!-- field: highest; digits: 4; source: d03:L175 -->
 
-**Hints.** 1. Turn 240 rev/min into rad/s. 2. "3 % in total" is the whole band, so C_s = 0.03. 3. The band is 1.5 % below and 1.5 % above the middle speed.
+**Hints.** 1. Turn 240 rev/min into rad/s. 2. "3 % in total" is the whole band, so Cₛ = 0.03. 3. The band is 1.5 % below and 1.5 % above the middle speed.
 
-**Feedback.** - Flywheel inertia, otherwise: "Use I = ΔE / (ω² C_s), with ω in rad/s and C_s = 0.03." <!-- field: inertia -->
+**Feedback.** - Flywheel inertia, otherwise: "Use I = ΔE / (ω² Cₛ), with ω in rad/s and Cₛ = 0.03." <!-- field: inertia -->
 - slip 0.6279 kg·m² (flywheel inertia): "That is far too small. Check that the speed is in rad/s, not rev/min, and that 3 % went in as 0.03." <!-- field: inertia -->
 - slip 114.5 kg·m² (flywheel inertia): "That uses 1.5 % as the whole spread. The spread is 3 %." <!-- field: inertia -->
 - slip 0.5726 kg·m² (flywheel inertia): "That is far too small. Check that the speed is in rad/s, not rev/min, and that 3 % went in as 0.03." <!-- field: inertia -->
@@ -362,7 +353,7 @@ Meta: objective O1; fixture D03-F8; SSOT 3.4
 ### Worked example 2. Speeds from a given flywheel
 Meta: objective O2; fixture D03-F2b; SSOT 3.4
 
-**Problem.** An engine and load have a fluctuation of energy of 424.51 J. The flywheel is only 1.0753 kg·m² and the middle speed 300 rev/min. Find C_s, the highest and lowest speeds in rad/s, and where they happen.
+**Problem.** An engine and load have a fluctuation of energy of 424.51 J. The flywheel is only 1.0753 kg·m² and the middle speed 300 rev/min. Find Cₛ, the highest and lowest speeds in rad/s, and where they happen.
 
 **Given.**
 - ΔE = 424.51 J
@@ -371,14 +362,14 @@ Meta: objective O2; fixture D03-F2b; SSOT 3.4
 - Stored energy highest at 81.12° and again at 261.1°, lowest at 8.884° and again at 188.9°
 
 **Find.**
-- C_s — **answer 0.4000** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L73 -->
+- Cₛ — **answer 0.4000** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L73 -->
 - Highest speed — **answer 37.70 rad/s** · tolerance within 0.01 rad/s <!-- field: highest; digits: 4; source: d03:L74 -->
 - Lowest speed — **answer 25.13 rad/s** · tolerance within 0.01 rad/s <!-- field: lowest; digits: 4; source: d03:L75 -->
 - Angle of the highest speed — **answer 81.12 °** (261.1° is also right) · tolerance within 0.1° of either <!-- field: angle; digits: 4; source: d03:L74, d03:L528 -->
 
 **Solution.**
-1. The coefficient is C_s = ΔE / (I ω_mid²) = 424.51 / (1.0753 × 986.96) = 0.4000.
-2. Half of the spread is ω_mid C_s / 2 = 6.283 rad/s.
+1. The coefficient is Cₛ = ΔE / (I ω_mid²) = 424.51 / (1.0753 × 986.96) = 0.4000.
+2. Half of the spread is ω_mid Cₛ / 2 = 6.283 rad/s.
 3. The highest speed is 31.416 + 6.283 = 37.699 rad/s.
 4. The lowest speed is 31.416 − 6.283 = 25.133 rad/s.
 5. The highest speed is at 81.12° and 261.1°, and the lowest at 8.884° and 188.9°.
@@ -392,7 +383,7 @@ Meta: objective O2; fixture D03-F2b; SSOT 3.4
 ### Practice 2. A load that changes too
 Meta: objective O2; fixture D03-F9; SSOT 3.4
 
-**Problem.** An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes 1500 + 180 sin θ N·m. The stored energy is highest at 53.73° and again at 306.3°, and lowest at 126.3° and again at 233.7°. The fluctuation of energy is 496.95 J. The flywheel is 6 kg·m² and the middle speed 400 rev/min. Find C_s, and the highest and lowest speeds in rad/s.
+**Problem.** An engine gives T = 1500 + 450 sin 3θ N·m to a machine that takes 1500 + 180 sin θ N·m. The stored energy is highest at 53.73° and again at 306.3°, and lowest at 126.3° and again at 233.7°. The fluctuation of energy is 496.95 J. The flywheel is 6 kg·m² and the middle speed 400 rev/min. Find Cₛ, and the highest and lowest speeds in rad/s.
 
 **Given.**
 - ΔE = 496.95 J
@@ -400,18 +391,18 @@ Meta: objective O2; fixture D03-F9; SSOT 3.4
 - N_mid = 400 rev/min
 
 **Find.**
-- C_s — **answer 0.04720** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L179 -->
+- Cₛ — **answer 0.04720** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L179 -->
 - Highest speed — **answer 42.88 rad/s** · tolerance within 0.01 rad/s <!-- field: highest; digits: 4; source: d03:L180 -->
 - Lowest speed — **answer 40.90 rad/s** · tolerance within 0.01 rad/s <!-- field: lowest; digits: 4; source: d03:L181 -->
 - Where the shaft is fastest — choice: (a) at 126.3° and 233.7° (b) at 53.73° and 306.3° (c) at 0° ; **correct (b)** <!-- field: where -->
 
-**Hints.** 1. The angles come from the energy curve. 2. Find C_s first, with the speed in rad/s. 3. Put half of the spread on each side of the middle speed.
+**Hints.** 1. The angles come from the energy curve. 2. Find Cₛ first, with the speed in rad/s. 3. Put half of the spread on each side of the middle speed.
 
-**Feedback.** - C_s, otherwise: "Use C_s = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
-- slip 0.0005177 (C_s): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
-- Highest speed, otherwise: "Add half of ω C_s to the middle speed." <!-- field: highest -->
+**Feedback.** - Cₛ, otherwise: "Use Cₛ = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
+- slip 0.0005177 (Cₛ): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
+- Highest speed, otherwise: "Add half of ω Cₛ to the middle speed." <!-- field: highest -->
 - slip 43.87 rad/s (highest speed): "You added the whole spread. Add half of it." <!-- field: highest -->
-- Lowest speed, otherwise: "Take half of ω C_s from the middle speed." <!-- field: lowest -->
+- Lowest speed, otherwise: "Take half of ω Cₛ from the middle speed." <!-- field: lowest -->
 - slip 39.91 rad/s (lowest speed): "You took the whole spread. Take half of it." <!-- field: lowest -->
 - Where the shaft is fastest, (a): "That is where the energy, and so the speed, is lowest." <!-- field: where -->
 - Where the shaft is fastest, (c): "The start of the cycle is not special. Look for the highest energy." <!-- field: where -->
@@ -464,7 +455,7 @@ Meta: objective O3; fixture D03-F10; SSOT 3.4
 **Given.**
 - ω_ref = 200 rev/min at 0°, where E = 0
 - I = 3 kg·m²
-- E_max = 517.17 J
+- Eₘₐₓ = 517.17 J
 
 **Find.**
 - Highest speed, exact — **answer 27.99 rad/s** · tolerance within 0.01 rad/s <!-- field: exact; digits: 4; source: d03:L185 -->
@@ -523,7 +514,7 @@ Meta: objective O3; fixture D03-F2b; SSOT 3.4
 ### Practice 4. A medium flywheel
 Meta: objective O3; fixture D03-F11; SSOT 3.4
 
-**Problem.** An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load, with a flywheel of 2 kg·m² at a middle speed of 300 rev/min. One turn takes 0.200441 s. Find C_s, the lowest and highest speeds in rad/s, the time-average speed, and the gap between it and the middle speed. Keep at least five figures in the two speeds before you take the gap.
+**Problem.** An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load, with a flywheel of 2 kg·m² at a middle speed of 300 rev/min. One turn takes 0.200441 s. Find Cₛ, the lowest and highest speeds in rad/s, the time-average speed, and the gap between it and the middle speed. Keep at least five figures in the two speeds before you take the gap.
 
 **Given.**
 - ΔE = 424.51 J
@@ -532,20 +523,20 @@ Meta: objective O3; fixture D03-F11; SSOT 3.4
 - Time for one turn: 0.200441 s
 
 **Find.**
-- C_s — **answer 0.2151** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L191 -->
+- Cₛ — **answer 0.2151** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L191 -->
 - Lowest speed — **answer 28.04 rad/s** · tolerance within 0.01 rad/s <!-- field: lowest; digits: 4; source: d03:L192 -->
 - Highest speed — **answer 34.79 rad/s** · tolerance within 0.01 rad/s <!-- field: highest; digits: 4; source: d03:L192 -->
 - Time-average speed — **answer 31.35 rad/s** · tolerance within 0.01 rad/s <!-- field: average; digits: 4; source: d03:L194 -->
 - Gap between the two speeds, as a share of the middle speed — **answer 0.220 %** · tolerance within 0.005 percentage points + 0.5 % of the value <!-- field: gap; digits: 3; source: d03:L195 -->
 - Which is larger? — choice: (a) the time-average speed (b) the middle speed (c) they are equal ; **correct (b)** <!-- field: larger -->
 
-**Hints.** 1. Find C_s and the band first. 2. The time-average speed is the angle of one turn divided by the time. 3. One turn is 6.283185 rad.
+**Hints.** 1. Find Cₛ and the band first. 2. The time-average speed is the angle of one turn divided by the time. 3. One turn is 6.283185 rad.
 
-**Feedback.** - C_s, otherwise: "Use C_s = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
-- slip 0.002358 (C_s): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
-- Lowest speed, otherwise: "Take half of ω C_s from the middle speed." <!-- field: lowest -->
+**Feedback.** - Cₛ, otherwise: "Use Cₛ = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
+- slip 0.002358 (Cₛ): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
+- Lowest speed, otherwise: "Take half of ω Cₛ from the middle speed." <!-- field: lowest -->
 - slip 24.66 rad/s (lowest speed): "You took the whole spread. Take half of it." <!-- field: lowest -->
-- Highest speed, otherwise: "Add half of ω C_s to the middle speed." <!-- field: highest -->
+- Highest speed, otherwise: "Add half of ω Cₛ to the middle speed." <!-- field: highest -->
 - slip 38.17 rad/s (highest speed): "You added the whole spread. Add half of it." <!-- field: highest -->
 - Time-average speed, otherwise: "Divide 6.283185 rad by the time for one turn." <!-- field: average -->
 - slip 31.42 rad/s (time-average speed): "That is the middle speed. The time average comes from the time." <!-- field: average -->
@@ -605,7 +596,7 @@ Meta: objective O4; fixture D03-F12; SSOT 3.4
 **Given.**
 - N_ref = 100 rev/min at 53.73°
 - I = 6 kg·m²
-- E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ) J, with E_max = 218.48 J and fluctuation 496.95 J
+- E(θ) = 150 (1 − cos 3θ) − 180 (1 − cos θ) J, with Eₘₐₓ = 218.48 J and fluctuation 496.95 J
 
 **Find.**
 - Angle where it stops — **answer 97.46 °** · tolerance within 0.5° <!-- field: stall; digits: 4; source: d03:L201 -->
@@ -640,7 +631,7 @@ Meta: optional (FD-8), no objective; fixture D03-F6; SSOT 3.4
 - I = 21.506 kg·m²
 - R = 0.45 m, ρ = 7200 kg/m³
 - Width = 2 × thickness
-- ω_max = 31.730 rad/s
+- ωₘₐₓ = 31.730 rad/s
 
 **Find.**
 - Rim mass — **answer 106.2 kg** · tolerance within 0.005 kg + 0.5 % <!-- field: mass; digits: 4; source: d03:L130 -->
@@ -713,18 +704,18 @@ Meta: objective O1; fixture D03-F14; SSOT 3.5
 - N_mid = 450 rev/min
 
 **Find.**
-- C_s — **answer 0.02797** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L211 -->
+- Cₛ — **answer 0.02797** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L211 -->
 
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
-**Hints.** 1. Turn the speed into rad/s. 2. Rearrange ΔE = I ω² C_s. 3. Divide the swing by I times the square of the speed.
+**Hints.** 1. Turn the speed into rad/s. 2. Rearrange ΔE = I ω² Cₛ. 3. Divide the swing by I times the square of the speed.
 
-**Feedback.** - C_s, otherwise: "C_s = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
-- slip 0.0003068 (C_s): "The speed must be in rad/s, not rev/min." <!-- field: coefficient -->
+**Feedback.** - Cₛ, otherwise: "Cₛ = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
+- slip 0.0003068 (Cₛ): "The speed must be in rad/s, not rev/min." <!-- field: coefficient -->
 
 **Full solution.**
 1. The speed is 47.124 rad/s.
 2. I ω² = 8 × 2220.66 = 17765 J.
-3. C_s = 496.95 / 17765 = 0.02797.
+3. Cₛ = 496.95 / 17765 = 0.02797.
 
 **After a right answer.** The spread here is under 3 % of the middle speed.
 <!-- /block -->
@@ -744,14 +735,14 @@ Meta: objective O1; fixture D03-F15; SSOT 3.5
 - Flywheel inertia — **answer 25.45 kg·m²** · tolerance within 0.005 kg·m² + 0.5 % <!-- field: inertia; digits: 4; source: d03:L215 -->
 
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
-**Hints.** 1. Find the whole spread first. 2. Above and below together make C_s. 3. Use I = ΔE / (ω² C_s).
+**Hints.** 1. Find the whole spread first. 2. Above and below together make Cₛ. 3. Use I = ΔE / (ω² Cₛ).
 
-**Feedback.** - Flywheel inertia, otherwise: "Use C_s as the whole spread and ω in rad/s." <!-- field: inertia -->
+**Feedback.** - Flywheel inertia, otherwise: "Use Cₛ as the whole spread and ω in rad/s." <!-- field: inertia -->
 - slip 50.90 kg·m² (flywheel inertia): "1.5 % above and below is 3 % in total." <!-- field: inertia -->
 
 **Full solution.**
-1. The whole spread is twice 1.5 %, so C_s = 0.03.
-2. The speed is 37.6991 rad/s, and ω² C_s = 1421.22 × 0.03 = 42.637 rad²/s².
+1. The whole spread is twice 1.5 %, so Cₛ = 0.03.
+2. The speed is 37.6991 rad/s, and ω² Cₛ = 1421.22 × 0.03 = 42.637 rad²/s².
 3. I = 1085.1 / 42.637 = 25.45 kg·m².
 
 **After a right answer.** Reading the words as the whole spread doubles the flywheel.
@@ -761,7 +752,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 ### Question 3. Heavier and slower
 Meta: objective O1; fixture D03-F28; SSOT 3.5
 
-**Problem.** A machine's flywheel is replaced by one with three times the moment of inertia, and the middle speed is halved. The engine and the load stay the same. By what factor does C_s change?
+**Problem.** A machine's flywheel is replaced by one with three times the moment of inertia, and the middle speed is halved. The engine and the load stay the same. By what factor does Cₛ change?
 
 **Given.**
 - Same torque curve and same load
@@ -769,19 +760,19 @@ Meta: objective O1; fixture D03-F28; SSOT 3.5
 - Half the middle speed
 
 **Find.**
-- What happens to C_s — choice: (a) it becomes 1/3 as large (b) it becomes 2/3 as large (c) it becomes 4/3 as large (d) it becomes 3/4 as large ; **correct (c)** <!-- field: factor; source: d03:L682 -->
+- What happens to Cₛ — choice: (a) it becomes 1/3 as large (b) it becomes 2/3 as large (c) it becomes 4/3 as large (d) it becomes 3/4 as large ; **correct (c)** <!-- field: factor; source: d03:L682 -->
 
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
-**Hints.** 1. Ask where the swing of energy comes from. 2. Write C_s = ΔE / (I ω_mid²). 3. The speed enters squared.
+**Hints.** 1. Ask where the swing of energy comes from. 2. Write Cₛ = ΔE / (I ω_mid²). 3. The speed enters squared.
 
-**Feedback.** - What happens to C_s, (a): "That counts the heavier flywheel and leaves out the slower speed." <!-- field: factor -->
-- What happens to C_s, (b): "The speed enters squared. Half the speed gives a quarter." <!-- field: factor -->
-- What happens to C_s, (d): "That is the factor turned upside down. C_s is the swing divided by I ω_mid²." <!-- field: factor -->
+**Feedback.** - What happens to Cₛ, (a): "That counts the heavier flywheel and leaves out the slower speed." <!-- field: factor -->
+- What happens to Cₛ, (b): "The speed enters squared. Half the speed gives a quarter." <!-- field: factor -->
+- What happens to Cₛ, (d): "That is the factor turned upside down. Cₛ is the swing divided by I ω_mid²." <!-- field: factor -->
 
 **Full solution.**
 1. The swing of energy comes from the torque curve and the load, so it stays.
 2. The product I ω_mid² becomes 3 × (1/2)² = 3/4 of what it was.
-3. Since C_s = ΔE / (I ω_mid²), C_s becomes 4/3 as large.
+3. Since Cₛ = ΔE / (I ω_mid²), Cₛ becomes 4/3 as large.
 
 **After a right answer.** A heavier flywheel does not make up for a slower shaft so easily, because the speed enters squared.
 <!-- /block -->
@@ -803,12 +794,12 @@ Meta: objective O2; fixture D03-F16; SSOT 3.5
 - Where the shaft is fastest — choice: (a) at 18.59° (b) at 161.4° ; **correct (b)** <!-- field: where -->
 
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
-**Hints.** 1. Find C_s first. 2. Put half of the spread on each side. 3. The fastest point is where the stored energy is highest.
+**Hints.** 1. Find Cₛ first. 2. Put half of the spread on each side. 3. The fastest point is where the stored energy is highest.
 
-**Feedback.** - Highest speed, otherwise: "Add half of ω C_s to the middle speed." <!-- field: highest -->
+**Feedback.** - Highest speed, otherwise: "Add half of ω Cₛ to the middle speed." <!-- field: highest -->
 - slip 23.63 rad/s (highest speed): "The two speeds are swapped." <!-- field: highest -->
 - slip 31.28 rad/s (highest speed): "You added the whole spread. Add half of it." <!-- field: highest -->
-- Lowest speed, otherwise: "Take half of ω C_s from the middle speed." <!-- field: lowest -->
+- Lowest speed, otherwise: "Take half of ω Cₛ from the middle speed." <!-- field: lowest -->
 - slip 28.73 rad/s (lowest speed): "The two speeds are swapped." <!-- field: lowest -->
 - slip 21.08 rad/s (lowest speed): "You took the whole spread. Take half of it." <!-- field: lowest -->
 - Where the shaft is fastest, (a): "The energy is lowest there, so the shaft is slowest." <!-- field: where -->
@@ -859,7 +850,7 @@ Meta: objective O3; fixture D03-F18; SSOT 3.5
 **Given.**
 - ω_ref = 20 rad/s at 0°, where E = 0
 - I = 2 kg·m²
-- E_max = 218.475 J
+- Eₘₐₓ = 218.475 J
 
 **Find.**
 - Highest speed, exact — **answer 24.87 rad/s** · tolerance within 0.01 rad/s <!-- field: exact; digits: 4; source: d03:L668 -->
@@ -888,7 +879,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 ### Question 7. Middle speed and time average
 Meta: objective O3; fixture D03-F29; SSOT 3.5
 
-**Problem.** A torque curve made of straight lines has a fluctuation of energy of 1085.1 J. The flywheel is 4 kg·m² and the middle speed 200 rev/min. One turn takes 0.30483 s. Find C_s, the time-average speed in rad/s, and the gap between it and the middle speed as a share of the middle speed, and say which is larger.
+**Problem.** A torque curve made of straight lines has a fluctuation of energy of 1085.1 J. The flywheel is 4 kg·m² and the middle speed 200 rev/min. One turn takes 0.30483 s. Find Cₛ, the time-average speed in rad/s, and the gap between it and the middle speed as a share of the middle speed, and say which is larger.
 
 **Given.**
 - ΔE = 1085.1 J, I = 4 kg·m²
@@ -896,7 +887,7 @@ Meta: objective O3; fixture D03-F29; SSOT 3.5
 - Time for one turn: 0.30483 s
 
 **Find.**
-- C_s — **answer 0.6184** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L689 -->
+- Cₛ — **answer 0.6184** · tolerance within 0.00005 + 0.5 % <!-- field: coefficient; digits: 4; source: d03:L689 -->
 - Time-average speed — **answer 20.61 rad/s** · tolerance within 0.01 rad/s <!-- field: average; digits: 4; source: d03:L692 -->
 - Gap between the two speeds, as a share of the middle speed — **answer 1.584 %** · tolerance within 0.005 percentage points + 0.5 % of the value <!-- field: gap; digits: 4; source: d03:L693, d03:L696 -->
 - Which is larger? — choice: (a) the time-average speed (b) the middle speed (c) they are equal ; **correct (b)** <!-- field: larger -->
@@ -904,8 +895,8 @@ Meta: objective O3; fixture D03-F29; SSOT 3.5
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
 **Hints.** 1. Turn the middle speed into rad/s. 2. The time-average speed is the angle of one turn divided by the time. 3. Keep at least five figures in the two speeds before you take the gap.
 
-**Feedback.** - C_s, otherwise: "Use C_s = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
-- slip 0.006782 (C_s): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
+**Feedback.** - Cₛ, otherwise: "Use Cₛ = ΔE / (I ω²), with ω in rad/s." <!-- field: coefficient -->
+- slip 0.006782 (Cₛ): "The speed went in as rev/min. Turn it into rad/s." <!-- field: coefficient -->
 - Time-average speed, otherwise: "Divide 6.283185 rad by the time for one turn." <!-- field: average -->
 - slip 20.94 rad/s (time-average speed): "That is the middle speed. The time average comes from the time." <!-- field: average -->
 - slip 1181 rad/s (time-average speed): "You divided 360 degrees. Use radians: one turn is 6.283185 rad." <!-- field: average -->
@@ -914,7 +905,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 - Which is larger, (a) or (c): "Compare your two speeds." <!-- field: larger -->
 
 **Full solution.**
-1. The middle speed is 20.944 rad/s and I ω² = 1754.6 J, so C_s = 1085.1 / 1754.6 = 0.6184.
+1. The middle speed is 20.944 rad/s and I ω² = 1754.6 J, so Cₛ = 1085.1 / 1754.6 = 0.6184.
 2. The time-average speed is 6.283185 / 0.30483 = 20.6121 rad/s.
 3. The gap is 20.94395 − 20.61210 = 0.33185 rad/s.
 4. As a share of the middle speed that is 0.33185 / 20.94395 = 1.584 %. The time average is below.
@@ -942,7 +933,7 @@ Meta: hints are not shown before the first Check of this item; after a wrong Che
 **Hints.** 1. Find the energy the flywheel holds. 2. From the fastest point the energy falls by the whole swing. 3. Compare the two.
 
 **Feedback.** - Will it complete the turn, (a): "Compare the energy it holds with the energy the turn takes out." <!-- field: completes -->
-- Will it complete the turn, (c): "Work out the inertia it must exceed: it is more than 10 kg·m²." <!-- field: completes -->
+- Will it complete the turn, (c): "Work out the inertia it must exceed, and compare it with the flywheel fitted." <!-- field: completes -->
 - Will it complete the turn, (d): "The load equals the engine's torque on average. Compare the two energies." <!-- field: completes -->
 - Energy the flywheel holds, otherwise: "The flywheel holds ½ I ω², with ω in rad/s." <!-- field: held -->
 - Inertia the flywheel must exceed, otherwise: "The flywheel must hold the whole swing: I = 2 ΔE / ω²." <!-- field: smallest -->
@@ -972,11 +963,11 @@ Meta: objective O4; fixture D03-F20; SSOT 3.5
 - Inertia that the flywheel must exceed — **answer 0.8602 kg·m²** · tolerance within 0.005 kg·m² + 0.5 % <!-- field: limit; digits: 4; source: d03:L241 -->
 
 Meta: hints are not shown before the first Check of this item; after a wrong Check they are offered one at a time, with retry without penalty.
-**Hints.** 1. The limit is where the lowest speed reaches zero. 2. That happens when C_s = 2. 3. Put C_s = 2 into I = ΔE / (ω² C_s).
+**Hints.** 1. The limit is where the lowest speed reaches zero. 2. That happens when Cₛ = 2. 3. Put Cₛ = 2 into I = ΔE / (ω² Cₛ).
 
-**Feedback.** - Inertia that the flywheel must exceed, otherwise: "Set C_s = 2, with ω in rad/s." <!-- field: limit -->
-- slip 1.720 kg·m² (inertia to exceed): "That gives C_s = 1. The limit is C_s = 2, where the lowest speed reaches zero." <!-- field: limit -->
-- slip 0.4301 kg·m² (inertia to exceed): "That gives C_s = 4, which is past the limit." <!-- field: limit -->
+**Feedback.** - Inertia that the flywheel must exceed, otherwise: "Set Cₛ = 2, with ω in rad/s." <!-- field: limit -->
+- slip 1.720 kg·m² (inertia to exceed): "That gives Cₛ = 1. The limit is Cₛ = 2, where the lowest speed reaches zero." <!-- field: limit -->
+- slip 0.4301 kg·m² (inertia to exceed): "That gives Cₛ = 4, which is past the limit." <!-- field: limit -->
 
 **Full solution.**
 1. The speed is 15.708 rad/s, and its square is 246.74 rad²/s².
@@ -992,7 +983,7 @@ Meta: SSOT 3.7; [Memory] statements: the take-away, the common mistakes, the gov
 **Ideas.**
 - The flywheel takes in and gives back the swing of energy of the engine.
 - The heavier it is, the smaller the change of speed for the same swing.
-- With the middle speed, I = ΔE / (ω² C_s) is exact.
+- With the middle speed, I = ΔE / (ω² Cₛ) is exact.
 - The shaft is fastest where the stored energy is highest.
 - A flywheel too light runs out of energy and the machine stops.
 - A flywheel smooths the speed inside one cycle. A governor is for a change of load that lasts.
@@ -1002,13 +993,13 @@ Meta: SSOT 3.7; [Memory] statements: the take-away, the common mistakes, the gov
 | Quantity | Formula | Condition |
 |---|---|---|
 | Energy of a flywheel | ½ I ω² | ω in rad/s |
-| Swing of energy | ΔE = ½ I (ω_max² − ω_min²) = I ω_mid² C_s | Exact, ω_mid halfway between the extremes |
-| Coefficient of fluctuation of speed | C_s = (ω_max − ω_min) / ω_mid | The whole spread |
-| Sizing | I = ΔE / (ω_mid² C_s) = C_E W / (ω_mid² C_s) | 0 < C_s < 2 |
+| Swing of energy | ΔE = ½ I (ωₘₐₓ² − ωₘᵢₙ²) = I ω_mid² Cₛ | Exact, ω_mid halfway between the extremes |
+| Coefficient of fluctuation of speed | Cₛ = (ωₘₐₓ − ωₘᵢₙ) / ω_mid | The whole spread |
+| Sizing | I = ΔE / (ω_mid² Cₛ) = C_E W / (ω_mid² Cₛ) | 0 < Cₛ < 2 |
 | Speed at any angle | ω = √(ω_ref² + 2 [E − E_ref] / I) | Exact |
 | Speed, estimate from a known angle | ω ≈ ω_ref + [E − E_ref] / (I ω_ref) | Small change of speed only |
-| Speed, estimate with the middle speed | ω ≈ ω_min + [E − E_min] / (I ω_mid) | Small change of speed only |
-| Completes the cycle | I > 2 [E_ref − E_min] / ω_ref² | Speed known at one angle |
+| Speed, estimate with the middle speed | ω ≈ ωₘᵢₙ + [E − Eₘᵢₙ] / (I ω_mid) | Small change of speed only |
+| Completes the cycle | I > 2 [E_ref − Eₘᵢₙ] / ω_ref² | Speed known at one angle |
 
 **Mistakes.**
 - "A heavier flywheel lowers the swing of energy." → The swing belongs to the engine and the load.
@@ -1016,7 +1007,7 @@ Meta: SSOT 3.7; [Memory] statements: the take-away, the common mistakes, the gov
 - "The shaft is fastest where the torque is greatest." → It is fastest where the stored energy is highest.
 - "The average speed over time is always below the middle speed." → It can be below or above; it depends on the curve.
 
-**Limits.** The shaft is stiff. The inertia is one constant number. The usual method takes the torque curve at a steady speed; on the engine rig with a light flywheel, letting the piston follow the real speed changes C_s by about 1.1 %. There is no friction beyond the load.
+**Limits.** The shaft is stiff. The inertia is one constant number. The usual method takes the torque curve at a steady speed; on the engine rig with a light flywheel, letting the piston follow the real speed changes Cₛ by about 1.1 %. There is no friction beyond the load.
 
 **Recall.**
 
@@ -1024,7 +1015,7 @@ Meta: SSOT 3.7; [Memory] statements: the take-away, the common mistakes, the gov
 |---|---|
 | Why does a flywheel not add power? | It gives back over a cycle exactly what it takes in; it only moves energy in time. |
 | Where is the shaft fastest? | Where the stored energy is highest, at one of the points where the torque comes back down to the load. |
-| When does the straight-line estimate fail? | When the speed changes a lot, that is, when C_s is large. |
+| When does the straight-line estimate fail? | When the speed changes a lot, that is, when Cₛ is large. |
 | What does a machine need in order to finish a turn from a known speed? | The flywheel must hold more energy than the turn takes out before giving any back. |
 
 **Next.** The four-stroke engine, whose flywheel is sized with the same formula over two turns.

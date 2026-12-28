@@ -79,10 +79,13 @@ describe('the three activities', () => {
     expect(document.body.textContent).not.toMatch(/Right\.|Not quite|correct answer/);
     expect(says()).toBe('');
   });
-  it('turns the crank by hand to 90° and reads the reference numbers', () => {
+  it('turns the crank by hand to 90° and reads the reference numbers, and says what it saw at the folded stop', () => {
     open();
     type('d01-thetaDeg', '90');
     expect(readout()[3]).toBe(`${sig(-value('F1-090', 'dxDthetaM') * RIG.gasN)} N·m`);
+    expect(says()).toBe('');
+    type('d01-thetaDeg', '180');
+    type('d01-thetaDeg', '90');
     expect(says()).toContain('largest near 75°');
     expect(says()).toContain('49.93 N·m');
     expect(drawn('across')!.getAttribute('data-newton')).toBe('1200.000');
@@ -106,6 +109,9 @@ describe('the three activities', () => {
   it('raises the speed in steps and compares with the step before', () => {
     open();
     fireEvent.click(screen.getByTestId('d01-next'));
+    expect(readout()[0]).toBe('1200 N');
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByRole('radio', { name: '100 rad/s' }));
     expect(readout()[0]).toBe(N(value('F8a', 'pistonEffortTowardShaftN')));
     fireEvent.click(screen.getByRole('radio', { name: '200 rad/s' }));
     expect(readout()[0]).toBe('−445.7 N');
@@ -183,5 +189,70 @@ describe('each section draws itself', () => {
     const rod = document.querySelector('[data-figure=engine] [data-force=rod]')!;
     expect(Number(rod.getAttribute('data-newton'))).toBeCloseTo(value('F1-030', 'rodForceCompressionN'), 2);
     expect(forcesOf({ ...RIG, thetaDeg: 30 }).crankAngleRad).toBeCloseTo(30 * DEG, 9);
+  });
+});
+
+describe('what answers a guess waits for the guess or the action', () => {
+  const guess = () => fireEvent.click(within(screen.getByRole('group', { name: /My guess/ })).getAllByRole('radio')[0]!);
+  const drawnTo = () => screen.getByTestId('d01-torque').querySelector('svg')!.getAttribute('aria-label')!;
+  it('activity 1: the curve goes only as far as the crank has turned, and nothing under More gives the angle away', () => {
+    const kept = () => { more(); return [screen.queryByTestId('d01-arm') !== null, screen.queryByTestId('d01-table') !== null, document.querySelector('.d01-more')!.textContent!.includes('Why?')]; };
+    open();
+    expect(kept()).toEqual([false, false, false]);
+    expect(drawnTo()).toContain('as far as you have turned the crank, 0°');
+    type('d01-thetaDeg', '40');
+    type('d01-thetaDeg', '20');
+    expect(drawnTo()).toContain('turned the crank, 40°');
+    expect(kept()).toEqual([false, false, false]);
+    expect(says()).toBe('');
+    guess();
+    expect(kept()).toEqual([true, true, true]);
+    expect(drawnTo()).toContain('driving from 0° to 180°');
+    expect(says()).toContain('largest near 75°');
+    cleanup();
+    open();
+    type('d01-thetaDeg', '180');
+    expect(kept()).toEqual([true, true, true]);
+    expect(says()).toContain('largest near 75°');
+  });
+  it('activity 2: the reason, the check values and what was seen wait for a guess or a speed above zero', () => {
+    const kept = () => { more(); return [document.querySelector('.d01-more')!.textContent!.includes('Why?'), document.querySelector('.d01-more')!.textContent!.includes('times the reversal speed:')]; };
+    open();
+    toActivity(2);
+    expect(kept()).toEqual([false, false]);
+    expect(says()).toBe('');
+    guess();
+    expect(kept()).toEqual([true, true]);
+    cleanup();
+    open();
+    toActivity(2);
+    fireEvent.click(screen.getByRole('radio', { name: '50 rad/s' }));
+    expect(kept()).toEqual([true, true]);
+    expect(says()).toContain('It reverses at');
+  });
+  it('activity 3: the reason and what was seen wait for a guess or for the cylinder above the shaft', () => {
+    const kept = () => { more(); return document.querySelector('.d01-more')!.textContent!.includes('Why?'); };
+    open();
+    toActivity(3);
+    expect(kept()).toBe(false);
+    fireEvent.click(screen.getByTestId('d01-short'));
+    expect([kept(), says()]).toEqual([false, '']);
+    fireEvent.click(screen.getByRole('radio', { name: 'Cylinder below the shaft' }));
+    expect([kept(), says()]).toEqual([false, '']);
+    guess();
+    expect(kept()).toBe(true);
+    cleanup();
+    open();
+    toActivity(3);
+    fireEvent.click(screen.getByRole('radio', { name: 'Cylinder above the shaft' }));
+    expect(kept()).toBe(true);
+    expect(says()).toContain('rises to 171.3 rad/s');
+  });
+});
+
+describe('what a finger can do', () => {
+  it('lets the engine drawing scroll the page, since nothing on it is dragged', () => {
+    open();
+    expect(screen.getByTestId('d01-engine').getAttribute('class')).toContain('d01-still');
   });
 });

@@ -31,15 +31,29 @@ function Choice<T extends string | number>({ name, legend, options, value, onPic
     <label key={v} className={value === v ? 'gear-option picked' : 'gear-option'}><input type="radio" name={name} value={v} checked={value === v} onChange={() => onPick(v)} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>;
 }
 
-interface State { readonly texts: Texts; readonly beta: StrokeElevationDeg; readonly good: Settings; readonly entry: Pick<Entry, 'errors' | 'message'> }
-const startOf = (a: Activity): State => ({ texts: textsOf(PRESETS[a]), beta: PRESETS[a].betaDeg, good: PRESETS[a], entry: { errors: {}, message: '' } });
+interface State {
+  readonly texts: Texts; readonly beta: StrokeElevationDeg; readonly good: Settings; readonly entry: Pick<Entry, 'errors' | 'message'>;
+  /** The farthest crank angle reached, and whether the action the activity's guess is about has been carried out. */
+  readonly reach: number; readonly done: boolean;
+}
+const startOf = (a: Activity): State => ({ texts: textsOf(PRESETS[a]), beta: PRESETS[a].betaDeg, good: PRESETS[a], entry: { errors: {}, message: '' }, reach: PRESETS[a].thetaDeg, done: false });
+/** The action each guess is about: the crank turned to the other end of the stroke; the speed raised from rest; the cylinder put above the shaft. */
+const doneBy = (a: Activity, s: Settings): boolean => (a === 1 ? s.thetaDeg >= CURSOR[1].max : a === 2 ? s.speedRadS > 0 : s.betaDeg === 90);
+/** What each activity keeps back until the guess is made or the action is done. */
+const WAIT: Readonly<Record<Activity, string>> = {
+  1: 'The torque arm curve, the table of values and the reason appear here after you make a guess or turn the crank to the other end of the stroke.',
+  2: 'The check values and the reason appear here after you make a guess or raise the speed.',
+  3: 'The reason appears here after you make a guess or choose “Cylinder above the shaft”.',
+};
 
 export function TryEngine() {
   const [activity, setActivity] = useState<Activity>(1), [state, setState] = useState<State>(() => startOf(1));
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
   const [short, setShort] = useState(false), [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false);
   const turned = useRef(0);
-  const { texts, beta, good, entry } = state, words = ACTIVITIES[activity], range = CURSOR[activity];
+  const { texts, beta, good, entry, reach } = state, words = ACTIVITIES[activity], range = CURSOR[activity];
+  // What answers a guess waits for the guess or for the action it is about.
+  const revealed = guess !== null || state.done;
 
   // The engine without its crank angle: the curves and the table change only with it, not with the cursor.
   const { crankMm, rodMm, massKg, speedRadS, gasN, betaDeg } = good;
@@ -56,9 +70,10 @@ export function TryEngine() {
     setState((now) => {
       const next = { ...now.texts, ...change }, r = read(next, nextBeta, activity === 3), errors = { ...r.errors };
       const angle = r.settings?.thetaDeg;
-      if (angle !== undefined && angle > range.max) errors.thetaDeg = `Use from ${range.min} to ${range.max}.`;
+      if (angle !== undefined && angle > range.max) errors.thetaDeg = `Enter a value from ${range.min} to ${range.max}.`;
       const usable = r.settings && !errors.thetaDeg ? r.settings : null;
-      return { texts: next, beta: nextBeta, good: usable ?? now.good, entry: { errors, message: r.message } };
+      const shown = usable ?? now.good;
+      return { texts: next, beta: nextBeta, good: shown, entry: { errors, message: r.message }, reach: Math.max(now.reach, shown.thetaDeg), done: now.done || doneBy(activity, shown) };
     });
   };
   const set = (key: Key) => (text: string) => { setPlaying(false); apply({ [key]: text }); };
@@ -66,7 +81,10 @@ export function TryEngine() {
   const go = (a: Activity) => { if (a === activity) return; setActivity(a); restart(a); };
   /** A step of the speed keeps the run before it, so that the two can be compared. */
   const stepSpeed = (speed: number) => { if (speed === good.speedRadS) return; setPlaying(false); setKept(engine); apply({ speedRadS: String(Number(speed.toFixed(4))) }); };
-  const turnTo = (deg: number) => setState((now) => ({ ...now, texts: { ...now.texts, thetaDeg: String(deg) }, good: { ...now.good, thetaDeg: deg }, entry: { errors: {}, message: '' } }));
+  const turnTo = (deg: number) => setState((now) => {
+    const shown = { ...now.good, thetaDeg: deg };
+    return { ...now, texts: { ...now.texts, thetaDeg: String(deg) }, good: shown, entry: { errors: {}, message: '' }, reach: Math.max(now.reach, deg), done: now.done || doneBy(activity, shown) };
+  });
   const play = () => {
     if (playing) { setPlaying(false); return; }
     turned.current = good.thetaDeg >= range.max ? range.min : good.thetaDeg;
@@ -82,15 +100,18 @@ export function TryEngine() {
   const invalid = Object.keys(entry.errors).length > 0 || entry.message !== '';
   const isRig = ENGINE_KEYS.every((k) => good[k] === PRESETS[activity][k]) || activity === 2;
   const angle = fig(good.thetaDeg, Number.isInteger(good.thetaDeg) ? 0 : 1);
-  const curves = plot.series.map((s) => ({ name: activity === 2 && s.key === 'torque' ? `At ${good.speedRadS} rad/s` : s.name, values: s.values }));
-  if (before && kept) curves.push({ name: `At ${kept.speedRadS} rad/s, before`, values: before });
+  // While the first guess is open, the torque is drawn only as far as the crank has been turned.
+  const partly = activity === 1 && !revealed, drawnTo = Math.round(reach) + 1;
+  const curves = plot.series.map((s) => ({ name: activity === 2 && s.key === 'torque' ? `At ${good.speedRadS} rad/s` : s.name, values: partly ? s.values.slice(0, drawnTo) : s.values, ...(s.faint ? { faint: true } : {}) }));
+  if (before && kept) curves.push({ name: `At ${kept.speedRadS} rad/s, before`, values: before, faint: true });
   const then = kept && kept.speedRadS !== good.speedRadS ? forcesOf(kept, good.thetaDeg * DEG) : null;
   const number = (key: Key, min: number = CONTROLS[key].min, max: number = CONTROLS[key].max) => <NumberControl label={CONTROLS[key].label} unit={CONTROLS[key].unit} text={texts[key]} onText={set(key)}
     min={min} max={max} step={CONTROLS[key].step} error={entry.errors[key]} testId={`d01-${key}`} />;
 
   const reversal = forcesOf(engine, 0).reversalSpeedRadS;
   const trace = <TurnPlot testId="d01-torque" curves={curves} yName="Torque" unit="N·m" limit={plot.limit} shade={['driving the crank', 'resisting it']}
-    cursorDeg={good.thetaDeg} summary={torqueSummary(rows.map((r) => r.torque), Math.round(good.thetaDeg))} height={250} />;
+    cursorDeg={good.thetaDeg} height={250}
+    summary={partly ? `Crank torque in newton metres against crank angle, drawn as far as you have turned the crank, ${Math.round(reach)}°. At ${angle}° it is ${sig(rows[Math.round(good.thetaDeg)]!.torque)} N·m.` : torqueSummary(rows.map((r) => r.torque), Math.round(good.thetaDeg))} />;
 
   return <section className="try-velocity d01-try" data-testid="d01-experiment" aria-label="Forces and torque in an engine" data-activity={activity} data-angle={good.thetaDeg}>
     <nav className="d01-steps" aria-label="Activities">{ACTIVITY_LIST.map((a) => <Button key={a} tone={a === activity ? 'primary' : 'secondary'} aria-current={a === activity ? 'step' : undefined} onClick={() => go(a)}>{a}. {ACTIVITIES[a].title}</Button>)}</nav>
@@ -113,14 +134,15 @@ export function TryEngine() {
       {invalid ? <p className="d01-invalid" role="alert" data-testid="d01-invalid">{entry.message} {HELD}</p> : null}
       <dl className="d01-readouts" aria-label={`Values at ${angle}°`} data-testid="d01-readouts">
         {readouts(d).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
-        {activity === 3 ? <div className="d01-wide"><dt>Reversal speed at this crank angle</dt><dd>{reversalText(d)}</dd></div> : null}
+        {activity === 3 ? <div className="d01-wide"><dt>Reversal speed at this crank angle</dt><dd>{reversalText(good)}</dd></div> : null}
       </dl>
       {trace}
+      {partly ? <p className="vel-note">The curve is drawn as far as you have turned the crank.</p> : null}
     </div>
 
     <div className="d01-said">
       <p className="vel-state" role="status" data-testid="d01-state">{stateSentence(good, d)}</p>
-      <p className="vel-observation" role="status" data-testid="d01-says">{acted ? (isRig ? seen : CHANGED) : ''}</p>
+      <p className="vel-observation" role="status" data-testid="d01-says">{acted ? (isRig ? (revealed ? seen : '') : CHANGED) : ''}</p>
       {activity === 2 && then && kept ? <p className="vel-observation" data-testid="d01-compare">Only the crank speed changed: {kept.speedRadS} rad/s before, {good.speedRadS} rad/s now. At {angle}° the piston effort was {sig(then.pistonEffortTowardShaftN)} N and is {sig(d.pistonEffortTowardShaftN)} N; the torque was {sig(then.crankTorqueNm)} N·m and is {sig(d.crankTorqueNm)} N·m.</p> : null}
     </div>
 
@@ -142,13 +164,15 @@ export function TryEngine() {
     </div> : null}
 
     <details className="vel-more d01-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
-      <p>{words.more}</p>
-      <details className="d01-sub"><summary>Why?</summary><p>{words.why}</p></details>
+      {revealed ? <>
+        <p>{words.more}</p>
+        <details className="d01-sub"><summary>Why?</summary><p>{words.why}</p></details>
+      </> : <p data-testid="d01-wait">{WAIT[activity]}</p>}
       <dl className="vel-numbers" aria-label="The torque found two ways" data-testid="d01-two-ways">
         {twoWays(good, d).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         {good.betaDeg === 0 ? <div><dt>Guide force with the piston’s weight</dt><dd>{sig(d.guideForceOnPistonYN)} N</dd></div> : null}
       </dl>
-      {activity === 1 ? <TurnPlot testId="d01-arm" curves={[{ name: 'Torque arm', values: rows.map((r) => r.arm) }]} yName="Torque arm" unit="m" limit={0.05} cursorDeg={good.thetaDeg}
+      {activity === 1 && revealed ? <TurnPlot testId="d01-arm" curves={[{ name: 'Torque arm', values: rows.map((r) => r.arm) }]} yName="Torque arm" unit="m" limit={0.05} cursorDeg={good.thetaDeg}
         lines={[{ axis: 'y', at: good.crankMm / 1000, label: 'crank radius' }]} summary={`Torque arm in metres against crank angle, with the crank radius as a dashed line. At ${angle}° it is ${sig(d.torqueArmM)} m.`} /> : null}
       {activity === 2 && reversal.status === 'valid' ? <div className="vel-controls" role="group" aria-label="Speeds around the reversal speed at the extended end">
         {SPEED_CHECKS.map(([k, text]) => <Button key={k} onClick={() => { turnTo(0); stepSpeed(k * reversal.valueSI); }} data-testid={`d01-check-${k}`}>{text}</Button>)}
@@ -158,7 +182,7 @@ export function TryEngine() {
       </fieldset> : null}
       {activity === 1 ? null : <ForcePlot rows={rows} cursorDeg={good.thetaDeg} angle={angle} />}
       {activity === 3 ? <ErrorPlot engine={engine} cursorDeg={good.thetaDeg} /> : null}
-      <PlotTable caption="The values at every degree of the turn" columns={TABLE_HEAD} rows={tableRows(rows)} testId="d01-table" />
+      {partly ? null : <PlotTable caption="The values at every degree of the turn" columns={TABLE_HEAD} rows={tableRows(rows)} testId="d01-table" />}
       <p className="vel-note">The rod has no mass, the pins and the guide have no friction, and the crank speed is steady. Draft content, faculty review pending.</p>
     </div> : null}</details>
   </section>;

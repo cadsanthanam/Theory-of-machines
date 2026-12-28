@@ -7,9 +7,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
 import { askFor, askedFor } from '../labCase';
+import { figures } from '../Figures';
 import { arcPath, covered, DriveDrawing } from '../Rig';
 import { TryBelt } from '../TryBelt';
 import { DRIVE_STAGE, dataOf, driveScene, fitInput, stepInput, CENTRE_STEPS_MM } from '../view';
+import file from '../draft/fixtures.json';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
 
@@ -42,6 +44,14 @@ describe('the drawing agrees with the model', () => {
         expect(q.centre[1] + q.radius).toBeLessThanOrEqual(DRIVE_STAGE.height);
       }
     }
+  });
+  it('draws the Overview with its sizes, an arrow on the driver alone and no shaded wrap', () => {
+    const { container } = render(createElement(MemoryRouter, null, figures.drive));
+    const svg = container.querySelector('svg')!;
+    expect(svg.querySelectorAll('[data-turn]')).toHaveLength(1);
+    expect(svg.querySelector('[data-wrap]')).toBeNull();
+    expect([...svg.querySelectorAll('text')].map((t) => t.textContent)).toEqual(
+      ['driver (motor)', 'driven (machine)', '200 mm', '500 mm', '1.2 m', '900 rev/min anticlockwise']);
   });
   it('draws the pulleys and no belt when they would touch', () => {
     const { container } = render(createElement(DriveDrawing, { p: stepInput(340), label: 'no belt', values: true, speed: true }));
@@ -81,6 +91,20 @@ describe('open or crossed', () => {
     fireEvent.click(screen.getByTestId('f05-play'));
     expect(says()).toBe('Open: both pulleys turn the same way, and the small one is wrapped 165.6°. Crossed: they turn opposite ways, and both are wrapped 213.9°.');
     expect(screen.getByTestId('f05-turns').textContent).toContain('Machine pulley: clockwise.');
+  });
+  it('with motion reduced, says how far each pulley has turned at the joint the mark is on', () => {
+    const still = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes('reduce') })) as typeof window.matchMedia;
+    try {
+      open();
+      fireEvent.click(screen.getByTestId('f05-play'));
+      // The first joint is the end of the first straight part; the motor pulley has a radius of 0.1 m.
+      const preset = file.fixtures.find((f) => f.id === 'F05-F1')!;
+      const out = (name: string) => (preset.expected as { output: string; value?: unknown }[]).find((e) => e.output === name)!.value as number;
+      const motor = out('spanLengthM') / 0.1, machine = motor * Math.abs(out('velocityRatio.withBoth'));
+      const deg = (rad: number) => ((rad * 180) / Math.PI).toFixed(0);
+      expect(screen.getByTestId('f05-turned').textContent).toBe(`The motor pulley has turned ${deg(motor)}° and the machine pulley ${deg(machine)}°.`);
+    } finally { window.matchMedia = still; }
   });
   it('moves the mark along the belt from More', () => {
     open();
@@ -125,11 +149,25 @@ describe('moving the shafts closer', () => {
     to(2);
     expect(says()).toBe('');
     to(3);
-    expect(says()).toBe('The closer the shafts, the less the belt wraps the small pulley. At 400 mm it wraps only 136.0°.');
+    expect(says()).toBe('The closer the shafts, the less the open belt wraps the small pulley. At 400 mm it wraps only 136.0°.');
     to(5);
     expect(state()).toBe('The pulleys would touch. Move the shafts apart: they must be more than 350 mm apart.');
     expect(drive().querySelector('[data-belt]')).toBeNull();
     expect(screen.queryByTestId('f05-tiles')).toBeNull();
+  });
+  it('does not count the crossed belt of More as a shaft distance, and switches the slider off beside it', () => {
+    start();
+    to(2);
+    more();
+    const slider = () => screen.getByTestId('f05-slider') as HTMLInputElement;
+    expect(slider().disabled).toBe(false);
+    fireEvent.click(screen.getByTestId('f05-crossed'));
+    expect(says()).toBe('');
+    expect([slider().disabled, slider().getAttribute('aria-valuetext')]).toEqual([true, '400 mm apart']);
+    fireEvent.click(screen.getByTestId('f05-fit'));
+    expect(slider().getAttribute('aria-valuetext')).toBe('938.20 mm apart');
+    fireEvent.click(screen.getByTestId('f05-fit'));
+    expect([slider().disabled, slider().getAttribute('aria-valuetext')]).toEqual([false, '600 mm apart']);
   });
   it('shows the crossed belt and the belt from stock under More', () => {
     start();

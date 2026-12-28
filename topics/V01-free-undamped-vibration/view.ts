@@ -85,7 +85,8 @@ const side = (x: number) => (x > 0 ? 'right' : 'left');
 export function stageText(q: FreeQuery): string {
   const x = 1000 * q.displacement, v = q.velocity;
   const where = Math.abs(x) < 0.05 ? 'at its rest position' : `${sig(Math.abs(x))} mm ${side(x)} of rest`;
-  const moving = Math.abs(v) < 5e-4 ? (q.timeS === 0 ? 'held still' : 'at rest for an instant') : `moving ${side(v)} at ${sig(Math.abs(v))} m/s`;
+  // A block with no energy never moves; otherwise a velocity of nearly zero is the instant at which it turns round.
+  const moving = Math.abs(v) < 5e-4 ? (q.timeS === 0 ? 'held still' : q.totalEnergyJ === 0 ? 'at rest' : 'at rest for an instant') : `moving ${side(v)} at ${sig(Math.abs(v))} m/s`;
   return `Block ${where}, ${moving}, at ${q.timeS === 0 ? '0' : sig(q.timeS)} s.`;
 }
 export const pullText = (mm: number): string => (mm === 0 ? 'At the rest position' : `${fig(Math.abs(mm), 0)} mm ${side(mm)} of rest`);
@@ -119,5 +120,18 @@ export function pushSentence(): string {
 /** Full scale of the energy bars, in J. */
 export const ENERGY_SCALE_J = 0.25;
 export const energyText = (q: FreeQuery): string => `Spring ${sig(q.springEnergyJ)} J, moving block ${sig(q.motionEnergyJ)} J, together ${sig(q.totalEnergyJ)} J.`;
+/** The lines under More, all of the rig as built. */
+export function rateOfRigSentence(): string {
+  const out = solved(RIG);
+  return `ωn = √(k/m) = ${sig(out.naturalFrequencyRadPerS)} rad/s, so fn = ωn/2π = ${sig(out.naturalFrequencyHz)} Hz.`;
+}
+export function ratiosSentence(): string {
+  const period = (massKg: number) => sig(solved({ ...RIG, massKg }).naturalPeriodS);
+  return `Twice the mass gives ${period(2 * RIG.massKg)} s and half the mass ${period(RIG.massKg / 2)} s. The time of one swing grows with √(m/k).`;
+}
+export function sharesSentence(): string {
+  const out = solved(RIG);
+  return `The block is fastest at the centre, ${sig(out.greatestSpeed)} m/s, which is ωn X. The spring and the block hold equal shares one eighth of a period after release, ${sig(1000 * out.equalShareDisplacement)} mm from the centre, ${sig(out.equalShareEnergyJ)} J each.`;
+}
 export const tableColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'Spring energy (J)', 'Motion energy (J)', 'Total energy (J)'] as const;
 export const tableRows = (all: readonly FreeQuery[]): string[][] => all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.springEnergyJ, 4), fig(q.motionEnergyJ, 4), fig(q.totalEnergyJ, 4)]);

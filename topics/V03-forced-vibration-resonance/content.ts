@@ -4,7 +4,7 @@
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { Outcome } from '../../src/shared/scientific-run';
-import { evaluate, makeSnapshot, query, solve } from './model';
+import { dampingFromResonance, evaluate, makeSnapshot, query, solve } from './model';
 import type { ForcedOutput, ForcedParameters, SteadyOutput } from './model';
 import { fig, sig, steadyInputs } from './view';
 
@@ -69,12 +69,14 @@ const hinted = (id: string) => ({ id, figure: 'hints-' + id });
 // The values of the problems, all from the model.
 const p1 = run(CASES.P001), p1r = p1.frequencyRatio, p1inPhase = 1 - p1r * p1r, p1across = 2 * p1.dampingRatio * p1r, p1size = Math.hypot(p1inPhase, p1across);
 const p2 = run(CASES.P002), p2peak = stat({ ...CASES.P002, forcingRadPerS: p2.peakFrequencyRadPerS! });
-const p3 = run(CASES.P003), p3measured = 0.03, p3factor = p3measured / p3.slowPushDisplacementM, p3zeta = 1 / (2 * p3factor), p3c = p3zeta * p3.criticalDampingNsPerM;
-const p4 = run(CASES.P004), p4rate = p4.dampingRatio * p4.naturalFrequencyRadPerS, p4exact = startTime(CASES.P004), p4left = Math.exp(-p4rate * 0.5);
+/** The damper that a swing measured at the natural frequency gives. */
+const resonanceTest = (p: ForcedParameters, amplitudeM: number) => ok(dampingFromResonance({ massKg: p.massKg, stiffnessNPerM: p.stiffnessNPerM, forceAmplitudeN: p.forceAmplitudeN, amplitudeM }));
+const p3 = run(CASES.P003), p3test = resonanceTest(CASES.P003, 0.03), p3factor = p3test.magnificationFactor, p3zeta = p3test.dampingRatio, p3c = p3test.dampingNsPerM;
+const p4 = run(CASES.P004), p4rate = p4.dampingRatio * p4.naturalFrequencyRadPerS, p4exact = startTime(CASES.P004), p4left = ok(query({ input: makeSnapshot(CASES.P004) }, 0.5)).startShareLeft!;
 const p5 = run(CASES.P005), p5off = run(CASES.P005off), p5at1 = x(CASES.P005, 1), p5angle = p5.naturalFrequencyRadPerS * 1;
 const p6 = run(CASES.P006), p6slip = stat(CASES.P006slip), p6noQuadrant = (Math.atan((2 * p6.dampingRatio * p6.frequencyRatio) / (1 - p6.frequencyRatio ** 2)) * 180) / Math.PI;
 const p7 = run(CASES.P007);
-const p8 = run(CASES.P008), p8measured = 0.04, p8factor = p8measured / p8.slowPushDisplacementM, p8zeta = 1 / (2 * p8factor), p8c = p8zeta * p8.criticalDampingNsPerM;
+const p8 = run(CASES.P008), p8test = resonanceTest(CASES.P008, 0.04), p8factor = p8test.magnificationFactor, p8zeta = p8test.dampingRatio, p8c = p8test.dampingNsPerM;
 const p9 = run(CASES.P009), p9rate = p9.dampingRatio * p9.naturalFrequencyRadPerS, p9exact = startTime(CASES.P009), p9reach = p9.firstReach95S!.valueSI!;
 const p10 = run(CASES.P010), p10off = run(CASES.P010off), p10at = x(CASES.P010, 0.5);
 const p101 = run(CASES.P101), p101free = run(CASES.P101free), p102 = run(CASES.P102), p102slip = stat(CASES.P102slip);
@@ -298,7 +300,7 @@ export const items: readonly GearProblem[] = [
     `1 − 2ζ² = −0.28 is negative. The swing is largest as r goes to 0 and falls for every r above 0: MF = ${fig(p106slow.magnificationFactor!, 0)} near r = 0, ${sig(p106half.magnificationFactor!)} at r = 0.5 and ${sig(p106one.magnificationFactor!)} at r = 1.`),
   item('V03-P107', 'LO4', 'A block of 3 kg on a spring of 4800 N/m with a damper of 24 N·s/m is at rest when a force of 12 N at its natural frequency is switched on. Estimate how long the start takes to die away to 5 % of the steady swing.',
     [estimate('t', 'Time for the start to die away', p107.startDiedAwayShortFormS!, p107exact)],
-    { t: wrong('find ζ and ωn, multiply them, then use ln 20.', [p107.startDiedAwayShortFormS! / 10, 'use ζωn = 4.00 per second, not ωn.'], [p107.startDiedAwayShortFormS! * p107.naturalFrequencyRadPerS, 'the exponent is ζωn t, not ζ t.']) },
+    { t: wrong('find ζ and ωn, multiply them, then use ln 20.', [p107.startDiedAwayShortFormS! / 10, 'use ζωn = 4.00 per second, not ωn.'], [p107.startDiedAwayShortFormS! * p107.naturalFrequencyRadPerS, 'the exponent is ζωn t, not ζ t.'], [Number((p107.startDiedAwayShortFormS! * p107.naturalFrequencyRadPerS).toFixed(1)), 'the exponent is ζωn t, not ζ t.']) },
     `ln(20)/${sig(p107rate)} = ${sig(p107.startDiedAwayShortFormS!)} s. The exact time is ${sig(p107exact)} s.`),
   item('V03-P108', 'LO4', 'A block of 1 kg on a spring of 400 N/m with a damper of 8 N·s/m is forced by 8 N at 30 rad/s. It is started once from rest and once after being pulled 30 mm to the right. Find the steady swing in each case.',
     [ans('a', 'X from rest', 'mm', 1000 * p108.steadyAmplitudeM!, 1, 0.05), ans('b', 'X from 30 mm', 'mm', 1000 * p108.steadyAmplitudeM!, 1, 0.05)],

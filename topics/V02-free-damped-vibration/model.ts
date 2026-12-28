@@ -51,6 +51,10 @@ export interface DampedOutput extends Partial<Omit<v01.FreeOutput, 'variant' | '
   readonly criticalDampingNsPerM: number;
   readonly dampingRatio: number;
   readonly regime: Regime;
+  /** 2π/ωn: the time of one swing of the same mass and spring with no damper. */
+  readonly undampedPeriodS: number;
+  /** How far ωd lies below ωn, in per cent. Below critical damping only. */
+  readonly frequencyLoweringPercent?: number;
   readonly dampedFrequencyRadPerS?: number;
   readonly dampedFrequencyHz?: number;
   readonly dampedPeriodS?: number;
@@ -276,14 +280,14 @@ export function solve(input: DampedSnapshot): Outcome<DampedOutput> {
   const p = checked.value.parametersSI, k = constants(p), { wn, cc, zeta, regime } = k;
   const notApplicable: Record<string, string> = {}, diagnostics: Diagnostic[] = [];
   const skip = (reason: string, ...quantities: string[]) => { for (const q of quantities) notApplicable[q] = reason; };
-  let data: DampedOutput = { naturalFrequencyRadPerS: wn, criticalDampingNsPerM: cc, dampingRatio: zeta, regime, notApplicable };
+  let data: DampedOutput = { naturalFrequencyRadPerS: wn, criticalDampingNsPerM: cc, dampingRatio: zeta, regime, undampedPeriodS: (2 * Math.PI) / wn, notApplicable };
   if (regime === 'undamped') {
     // V01 owns the undamped motion: its run outputs, with the damping quantities of this topic added.
     const free = v01.solve(v01.makeSnapshot({ variant: 'translational', massKg: p.massKg, stiffnessNPerM: p.stiffnessNPerM, x0M: p.x0M, v0MPerS: p.v0MPerS }));
     if (free.status !== 'valid') return { status: 'invalid-input', diagnostics: free.diagnostics };
     const { variant, ...outputs } = free.data;
     void variant; // V02 has one variant only
-    data = { ...data, ...outputs, dampedFrequencyRadPerS: wn, dampedFrequencyHz: outputs.naturalFrequencyHz, dampedPeriodS: outputs.naturalPeriodS, logDecrement: 0, topRatio: 1, nextTopFraction: 1 };
+    data = { ...data, ...outputs, dampedFrequencyRadPerS: wn, dampedFrequencyHz: outputs.naturalFrequencyHz, dampedPeriodS: outputs.naturalPeriodS, frequencyLoweringPercent: 0, logDecrement: 0, topRatio: 1, nextTopFraction: 1 };
     const first = outputs.firstPeakTimeS;
     if (first.status === 'valid') data = { ...data, tops: Array.from({ length: TOPS_SHOWN }, (_, n) => ({ timeS: first.valueSI + n * outputs.naturalPeriodS, displacementM: outputs.amplitude })).filter((top) => top.timeS <= TIME_MAX_S) };
     else skip(AT_REST, 'tops', 'curveThroughTops');
@@ -292,14 +296,14 @@ export function solve(input: DampedSnapshot): Outcome<DampedOutput> {
   } else {
     if (regime === 'under-damped') {
       const root = Math.sqrt(-k.less), wd = wn * root, delta = (2 * Math.PI * zeta) / root, ratio = Math.exp(delta);
-      data = { ...data, dampedFrequencyRadPerS: wd, dampedFrequencyHz: wd / (2 * Math.PI), dampedPeriodS: (2 * Math.PI) / wd, logDecrement: delta, decrementShortForm: 2 * Math.PI * zeta, shortFormErrorPercent: (100 * zeta * zeta) / (1 + root) };
+      data = { ...data, dampedFrequencyRadPerS: wd, dampedFrequencyHz: wd / (2 * Math.PI), dampedPeriodS: (2 * Math.PI) / wd, frequencyLoweringPercent: (100 * zeta * zeta) / (1 + root), logDecrement: delta, decrementShortForm: 2 * Math.PI * zeta, shortFormErrorPercent: (100 * zeta * zeta) / (1 + root) };
       if (Number.isFinite(ratio)) data = { ...data, topRatio: ratio, nextTopFraction: 1 / ratio };
       else skip('Not shown: each top is too small to compare with the one before.', 'topRatio', 'nextTopFraction');
       if (moves(p)) data = { ...data, tops: topsOf(p, k) };
       else skip(AT_REST, 'tops', 'curveThroughTops');
       skip(NOT_BELOW_CRITICAL, 'repeatedRootPerS', 'rootsPerS', 'crossingTimeS');
     } else {
-      skip(NO_SWING_PERIOD, 'dampedFrequencyRadPerS', 'dampedFrequencyHz', 'dampedPeriodS');
+      skip(NO_SWING_PERIOD, 'dampedFrequencyRadPerS', 'dampedFrequencyHz', 'dampedPeriodS', 'frequencyLoweringPercent');
       skip(NO_SWING_TOPS, 'logDecrement', 'topRatio', 'nextTopFraction', 'decrementShortForm', 'shortFormErrorPercent', 'tops', 'curveThroughTops');
       if (regime === 'critically damped') {
         data = { ...data, repeatedRootPerS: -wn };

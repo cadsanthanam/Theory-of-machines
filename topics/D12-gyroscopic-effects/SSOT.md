@@ -583,6 +583,7 @@ Topic-level findings (not about the plan):
 | 5.5-F35 | The Overview lists the formal objectives of `topic.ts`, not the learner wording of the manuscript ("What you will be able to do") | 3.1 | The shared page prints them from the manifest |
 | 5.5-F36 | Play adds up the time of each frame, at most 250 ms a frame, through the shared play clock; 4 asks for the time from the elapsed clock | 4 | Recorded; a slow or hidden page falls behind real time |
 | 5.5-F37 | In Activity 1, "Back 5°" and "On 5°" and a typed angle count as letting the wheel go. The bearings of the ship are not labelled front and back (the labels "stern" and "bow" give the way round). The spin arrow of the wheel is drawn on the near side | 3.3, 4 | Recorded |
+| 5.5-F38 | What answers an open guess appears once the learner has guessed or carried out the action it is about; the guess stays optional. The formula under More in Activity 1 waits for a guess or a second spin let go; the rule under More in Activity 3 and the sentence on either reversal wait for a guess or a changed case | 3.3, 4 | Departure recorded |
 
 ## 6. Implementation and readiness
 

@@ -623,6 +623,9 @@ Found while writing the runtime draft (wave 1, 24 December 2026).
 | C03-T27 | The run adapter `run.ts` is used by its test only; the screens call the model through `view.ts`, and the run records the manifest's model API version "0.1.0" beside the model's own "0.1.0-draft" | Left until the run store of section 4.1 is built (C03-T16) |
 | C03-T28 | Some view and screen tests compare sentences and cells with values typed into the test | They agree with C03-F3, F7 and F9; left as they are |
 | C03-T29 | Some working lines of the written problems only combine printed figures (a sum, a difference, a printed product) | Arithmetic in `content.ts`, not model outputs; `tests/content.test.ts` compares the printed figures with the fixtures and checks that the sums repeat |
+| C03-T30 | 3.3: activity 3 opens with an unmarked guess, but More answered it before anything was done (the pressure angle plot and the pressure angles in the table) | In activity 3 they are shown after a guess, or once the cam has been turned through both strokes. The guess stays optional |
+| C03-T31 | 3.7: points placed by the learner kept their verdicts when a law, the top wait, the roller or the tip was changed, so they described another cam | The construction starts again whenever anything that shapes the curve changes |
+| C03-T32 | 3.4: the practice problem with no worked example was below the row that leads to the assessment | The page is laid out by the topic so that all nine cards come before that row |
 
 ## 6. Findings
 

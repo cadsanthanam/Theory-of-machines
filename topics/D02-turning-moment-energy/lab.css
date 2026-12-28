@@ -1,9 +1,13 @@
 /* D02. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d02-.
-   The Experiment is one grid: on a phone the plots with their handle, then the readouts, the instruction, what is seen, the controls and More;
-   from 800 px the plots and the readouts side by side. */
-.d02-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "plots" "side" "task" "said" "buttons" "more"}
+   The Experiment is one grid: on a phone the instruction with the guess, then the plots with their handle, the readouts, what is seen, the
+   controls and More; from 800 px the plots and the readouts side by side. The guess stands above the plots at every width.
+   No drawing of this topic is dragged, so a finger on one scrolls the page. */
+.d02-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "plots" "side" "said" "buttons" "more"}
 @media(min-width:800px){.d02-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"nav nav" "task task" "plots side" "said said" "buttons buttons" "more more";column-gap:16px}}
 .d02-try>*{min-width:0}
+.d02-lesson .vel-stage{touch-action:auto}
+/* The pages let long words break anywhere; a column of numbers must not. A wide table scrolls in its own box. */
+.d02-lesson .plot-table{overflow-wrap:normal}
 .d02-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
 .d02-task{grid-area:task}.d02-task .vel-note{margin-top:8px}
 .d02-plots{grid-area:plots;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}

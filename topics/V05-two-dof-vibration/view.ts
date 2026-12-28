@@ -59,9 +59,11 @@ export function singleMassSentences(): string[] {
 
 // ── Activity 2 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const BEFORE_PULL = 'Pull the left mass first.';
+/** Under More in place of what would answer the guess, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'What is under More here appears once you have made your guess or tried it yourself.';
 export function handOverSentence(pullMm: number, weak: boolean): string {
   const time = freeOf(pulled(pullMm, weak)).handOverTimeS!;
-  if (!weak) return `The swing passes to the other mass and back: after ${sig3(time)} s the first is still and the second swings the full pull, ${pullMm} mm if you pulled ${pullMm} mm.`;
+  if (!weak) return `The swing passes to the other mass and back: after ${sig3(time)} s the first is still and the second swings the full ${pullMm} mm.`;
   const times = Math.round(time / freeOf(pulled(pullMm)).handOverTimeS!);
   return `With a weak middle spring the hand-over takes ${times === 10 ? 'ten' : times} times as long, ${sig3(time)} s.`;
 }
@@ -70,10 +72,10 @@ export const sharesSentence = (pullMm: number): string => {
   const [a, b] = freeOf(pulled(pullMm)).modeShares!;
   return `The motion is a mix of the two ways, with shares ${fixed(mm(a), 2)} mm and ${fixed(mm(b), 2)} mm.`;
 };
-/** The product form of the motion of an equal pair pulled at one mass: half the difference and half the sum of the two frequencies. */
+/** The product form of the motion of an equal pair pulled at one mass, from the model; to three figures with no trailing zeros. */
 export function productForm(pullMm: number, weak = false): string {
-  const [w1, w2] = speeds(pairOf(pulled(pullMm, weak)));
-  return `x₁ = ${pullMm} cos ${sig3((w2 - w1) / 2)}t cos ${sig3((w1 + w2) / 2)}t mm`;
+  const form = freeOf(pulled(pullMm, weak)).productForm!, short = (x: number) => String(Number(x.toPrecision(3)));
+  return `x₁ = ${short(mm(form.amplitudeM))} cos ${short(form.slowRadPerS)}t cos ${short(form.fastRadPerS)}t mm`;
 }
 export const VALUE_TIMES_S = [0.05, 0.1, 0.2, 0.5] as const;
 export const valueRows = (pullMm: number, weak = false) => VALUE_TIMES_S.map((t) => { const q = motionAt(pulled(pullMm, weak), t); return { t, x1Mm: mm(q.x1), x2Mm: mm(q.x2) }; });
@@ -113,6 +115,20 @@ export function moreAbsorber(): string[] {
   ];
 }
 export const stillSentence = SENTENCES.machineStill;
+export const endSentence = SENTENCES.endOfAxis;
+
+// ── The values of the drawings of the lesson ─────────────────────────────────────────────────────────────────────────
+/** The two parts of mass 1 after a 10 mm pull, at every fiftieth sample. */
+export const partRows = (samples: readonly FreeQuery[]): string[][] => samples.filter((_, i) => i % TABLE_EVERY === 0)
+  .map((q) => [fixed(q.timeS, 3), fixed(mm(q.x1), 2), fixed(mm(q.modeParts![0][0]), 2), fixed(mm(q.modeParts![1][0]), 2)]);
+export const bothRows = (samples: readonly FreeQuery[]): string[][] => samples.filter((_, i) => i % TABLE_EVERY === 0)
+  .map((q) => [fixed(q.timeS, 3), fixed(mm(q.x1), 2), fixed(mm(q.x2), 2)]);
+export const RESPONSE_COLUMNS = ['Forcing speed (rad/s)', 'Machine swing (mm)'] as const;
+/** The tuned machine’s steady swing every 2 rad/s of the plot’s range. */
+export const responseRows = (): string[][] => Array.from({ length: (AMPLITUDE_RANGE.to - AMPLITUDE_RANGE.from) / 2 + 1 }, (_, i) => {
+  const w = AMPLITUDE_RANGE.from + 2 * i, x1 = forcedAt(TUNED_SPRING, w).amplitude1M;
+  return [String(w), x1 === undefined ? 'no steady value' : sig3(mm(Math.abs(x1)))];
+});
 
 // ── What the screens draw ────────────────────────────────────────────────────────────────────────────────────────────
 /** The trace of one mass up to the time reached: the samples before it and the exact value at it. Empty before anything has moved. */

@@ -26,6 +26,7 @@ test('D02 at 320 px: every label of a drawing is inside it, and no page scrolls 
   for (const section of ['intro', 'concepts', 'solve', 'assessment', 'summary']) {
     await open(page, section);
     await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
+    for (const values of await page.locator('.plot-values > summary').all()) await values.click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), section).toBeLessThanOrEqual(0);
   }
 });
@@ -33,6 +34,8 @@ test('D02 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('D02 Solved problems: steps one at a time, then a practice problem with hints one at a time', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
+  await expect(page.locator('.gear-card')).toHaveCount(11);
+  await expect(page.getByTestId('d02-extra').getByRole('heading', { name: 'Practice 6' })).toBeVisible();
   const worked = page.getByTestId('gear-D02-P001'), practice = page.getByTestId('gear-D02-P002');
   await worked.getByTestId('gear-step').click();
   await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(1);

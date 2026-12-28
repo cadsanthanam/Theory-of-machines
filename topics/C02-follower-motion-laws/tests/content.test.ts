@@ -91,8 +91,11 @@ describe('numbers against the independent reference', () => {
     const order = Object.entries(F28.largestAcceleration).sort((a, b) => a[1] - b[1]).map(([law]) => law);
     expect([1, 2, 3].map((n) => option('P107', `place${n}`)!.split(' ').join('-').replace('-and-retardation', ''))).toEqual(order);
     expect(option('P107', 'nojump')).toBe('cycloidal');
+    // A velocity step is an acceleration that is not finite, so it has no place in an order of accelerations.
+    expect(F27.joinsUVStroke.map((j) => j.class)).toContain('velocity-step');
     expect(option('P107', 'uv')).toBe('Nowhere in the order');
     expect(option('P108', 'less')).toBe(F29.a < F29.b ? 'A' : 'B');
+    expect(F27.joinsUVStroke[0]!.class).toBe('velocity-step');
     expect(option('P106', 'acc')).toMatch(/^Not a finite number/);
   });
 });

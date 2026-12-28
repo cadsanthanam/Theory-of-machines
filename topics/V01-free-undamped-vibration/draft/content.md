@@ -22,7 +22,7 @@ To understand the bounce you need three answers. How long does one swing take? H
 **You will be able to:**
 - find how fast a mass on a spring swings, in rad/s and in Hz, and how long one swing takes, from the mass and the spring, from how far the mass sinks when it is hung on the spring, or for a disc on a shaft;
 - write down where the mass is at any time after it is let go, and how far it swings;
-- say how the time of one swing changes when the mass or the spring changes, and why the size of the pull does not change it;
+- say how the time of one swing changes when the mass or the spring changes, and what the size of the pull does to it;
 - follow the energy as it passes between the spring and the mass, and use it to find the speed.
 
 About 45 minutes.
@@ -59,7 +59,7 @@ This topic uses an ideal spring: it has no mass, and its force grows exactly wit
 <!-- block: V01-C1 kind: concept -->
 [title: What pulls the mass back; figure V01-FIG2]
 
-**Gist.** When you pull the block to one side, the spring pulls it back toward its rest position. Pull twice as far and the spring pulls twice as hard.
+**Gist.** When you pull the block to one side, the spring pulls it back toward its rest position. The further you pull, the harder it pulls.
 
 The rest position is where the spring is neither stretched nor squashed, so it pushes nothing. Pull the block 20 mm to the right and the spring is stretched by 20 mm. A spring of 1000 N/m then pulls with 1000 × 0.020 = 20 N, toward the wall. Push the block 20 mm to the left and the spring is squashed; it pushes with 20 N, to the right. Either way the force points back toward the rest position.
 
@@ -81,7 +81,7 @@ Let the block go and it moves to the other side, stops for an instant, and comes
 
 The formulas of vibration use a third way of saying the same thing: the angular frequency ωn, in radians per second. One swing is one full turn of 2π radians, so ωn = 2π fn. For the rig of this topic ωn is 20.0 rad/s, which is 3.18 Hz.
 
-**Watch out.** √(k/m) gives ωn, in rad/s, not the frequency in hertz: fn = ωn/2π. A formula that needs ωn, such as the x = x0 cos ωn t of Concept 4, must not be given a value in Hz. Putting 3.18 where 20.0 belongs gives an answer more than six times too small.
+**Watch out.** √(k/m) gives ωn, in rad/s, not the frequency in hertz: fn = ωn/2π. A formula that needs ωn, such as the x = x0 cos ωn t of Concept 4, must not be given a value in Hz. Putting 3.18 where 20.0 belongs in that formula describes a block that swings more than six times too slowly.
 
 **Equations.** fn = 1/Tn; ωn = 2π fn; Tn = 2π/ωn
 

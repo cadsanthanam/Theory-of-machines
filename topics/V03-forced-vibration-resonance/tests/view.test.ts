@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
   LAG_AXIS_S, RIG, at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestVisited, leavesScale, leftSentence,
-  noDamperSentence, offSentence, peakSentence, pointRow, settleSentence, sig, startEnd, startSamples, steadyAt, sweepSentence, sweepText, tableRows, twiceForceSentence, undampedSentence,
+  noDamperSentence, offSentence, peakSentence, pointRow, settleSentence, sig, startEnd, startSamples, steadyAt, response, sweepSentence, sweepText, tableRows, twiceForceSentence, undampedSentence,
   visitedCurve, withCase,
 } from '../view';
 
@@ -52,8 +52,10 @@ describe('the curve and the samples', () => {
 
 describe('sentences of the Experiment', () => {
   it('sweeping the speed', () => {
-    expect(sweepSentence()).toBe('The swing is largest near 20 rad/s: 100 mm, five times what the same force does when it is applied slowly.');
-    expect(peakSentence()).toBe('The true peak is at 19.8 rad/s, 101 mm; the damped frequency of a free swing is 19.9 rad/s.');
+    expect(sweepSentence(new Set([10, 30]))).toBe(`Of the speeds you have tried, 10 rad/s gives the largest swing: ${sig(response(withCase({ forcingRadPerS: 10 })).mm)} mm.`);
+    expect(sweepSentence(new Set([30]))).toBe('');
+    expect(sweepSentence(new Set([10, 20, 30]))).toBe('The swing is largest near 20 rad/s: 100 mm, five times what the same force does when it is applied slowly.');
+    expect(peakSentence()).toBe('The true peak is at 19.8 rad/s, 100.5 mm; the damped frequency of a free swing is 19.9 rad/s.');
     expect(heavierSentence()).toBe('With a heavier damper, 20 N·s/m, the peak is 51.0 mm at 19.2 rad/s.');
     expect(twiceForceSentence()).toBe('With twice the force the swing at 20 rad/s is 200 mm, and the peak is still at 19.8 rad/s.');
     expect(pointRow(10)).toEqual(['10', '0.500', '1.32', '26.4', '7.6°']);

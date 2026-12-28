@@ -58,6 +58,8 @@ export interface IsolationOutput {
   readonly frequencyRatio: number;
   /** How far the mounts are squeezed by the weight at rest. */
   readonly staticDeflectionM: number;
+  /** The weight the mounts carry: what squeezes them by the static deflection. */
+  readonly weightN: number;
   /** V03's magnification factor and lag (in `base`, the lag of the mount's stretch behind the support). */
   readonly magnificationFactor?: number;
   readonly lagRad?: number;
@@ -66,6 +68,9 @@ export interface IsolationOutput {
   readonly largestTransmissibility?: number;
   readonly largestTransmissibilityRatio?: number;
   readonly transmissibilityAtResonance?: number;
+  /** The speed of the largest transmissibility; and, for a shaken machine, the largest force on the floor. Damped mounts only. */
+  readonly largestTransmissibilitySpeedRadPerS?: number;
+  readonly largestFloorForceAmplitudeN?: number;
   readonly transmissibilityShortForm?: number;
   readonly shortFormErrorPercent?: number;
   // force
@@ -233,15 +238,20 @@ function outputs(p: IsolationParameters, s: v03.SteadyOutput): { data: Isolation
   const region: Region = none || square < 2 * (1 - CROSSOVER_BAND) ? 'below-crossover' : square > 2 * (1 + CROSSOVER_BAND) ? 'isolating' : 'crossover';
   const notApplicable: Record<string, string> = {}, diagnostics: Diagnostic[] = [];
   const skip = (reason: string, ...quantities: string[]) => { for (const q of quantities) notApplicable[q] = reason; };
+  const sink = weightDeflection(p.massKg, p.stiffnessNPerM);
   let data: IsolationOutput = {
     variant: p.variant, state: s.state, region, naturalFrequencyRadPerS: s.naturalFrequencyRadPerS, criticalDampingNsPerM: s.criticalDampingNsPerM,
-    dampingRatio: zeta, frequencyRatio: ratio, staticDeflectionM: weightDeflection(p.massKg, p.stiffnessNPerM), notApplicable,
+    dampingRatio: zeta, frequencyRatio: ratio, staticDeflectionM: sink, weightN: sink * p.stiffnessNPerM, notApplicable,
     ...(p.variant === 'base' ? { supportForceN: supportForce(p.stiffnessNPerM, p.baseAmplitudeM) } : {}),
   };
   if (zeta > 0) {
     const top = Math.sqrt(2 / (Math.sqrt(1 + 8 * zeta * zeta) + 1));
-    data = { ...data, largestTransmissibilityRatio: top, largestTransmissibility: ratiosAt(top, zeta).transmissibility, transmissibilityAtResonance: ratiosAt(1, zeta).transmissibility };
-  } else skip(NO_DAMPER_PEAK, 'largestTransmissibility', 'largestTransmissibilityRatio', 'transmissibilityAtResonance');
+    const largest = ratiosAt(top, zeta).transmissibility;
+    data = {
+      ...data, largestTransmissibilityRatio: top, largestTransmissibility: largest, transmissibilityAtResonance: ratiosAt(1, zeta).transmissibility,
+      largestTransmissibilitySpeedRadPerS: top * s.naturalFrequencyRadPerS, ...(p.variant === 'force' ? { largestFloorForceAmplitudeN: largest * p.forceAmplitudeN } : {}),
+    };
+  } else skip(NO_DAMPER_PEAK, 'largestTransmissibility', 'largestTransmissibilityRatio', 'transmissibilityAtResonance', 'largestTransmissibilitySpeedRadPerS', 'largestFloorForceAmplitudeN');
   const forceOnly = ['machineSwingM', 'floorForceAmplitudeN', 'isolationPercent', 'forceMultiple', 'springPartN', 'damperPartN', 'floorForceLagRad', 'floorForceLagDeg'];
   const baseOnly = ['absoluteMotionRatio', 'instrumentSwingM', 'stretchRatio', 'mountStretchM', 'mountForceN', 'motionLagDeg', 'stretchLagDeg'];
   if (none) {
@@ -378,4 +388,9 @@ export function transmissibilityCurve(rawSI: unknown, view: 'linear' | 'logarith
     return { ratio, speedRadPerS: ratio * wn, transmissibility: gap ? null : at.transmissibility, stretchRatio: gap ? null : at.stretchRatio, isLimit: ratio === 0 };
   });
   return { status: 'valid', diagnostics: [], data: { points } };
+}
+
+/** The size of the shaking force of an out-of-balance, mᵤ e ω²: a mass mᵤ at a distance e from the axis, turning at ω. */
+export function outOfBalanceForceN(outOfBalanceKgM: number, speedRadPerS: number): number {
+  return outOfBalanceKgM * speedRadPerS * speedRadPerS;
 }

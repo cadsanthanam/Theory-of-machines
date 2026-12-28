@@ -109,7 +109,7 @@ describe('the activities', () => {
     expect(foundSentence('A002')).toBe(`Two straight parts of ${out('F1', 'spanLengthM').toFixed(3)} m and two curved parts make ${out('F1', 'beltLengthM').toFixed(3)} m of belt.`);
     // 400 mm, the closest step where a belt still fits, is the second variant of F3.
     expect(inputOfCase('F3', 'centreDistanceM', 2)).toBe(0.4);
-    expect(foundSentence('A003')).toBe(`The closer the shafts, the less the belt wraps the small pulley. At 400 mm it wraps only ${deg(out('F3', 'wrapSmallerRad', 2))}°.`);
+    expect(foundSentence('A003')).toBe(`The closer the shafts, the less the open belt wraps the small pulley. At 400 mm it wraps only ${deg(out('F3', 'wrapSmallerRad', 2))}°.`);
   });
   it('offer a guess, steps and lines', () => {
     for (const id of ['A001', 'A002', 'A003'] as const) {

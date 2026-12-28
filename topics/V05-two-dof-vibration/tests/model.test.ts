@@ -152,7 +152,9 @@ const checks: Record<string, (f: Fixture) => void> = {
     const r = solve(inputsSI), [w1, w2] = frequencies(r), T = r.handOverTimeS!, x10 = inputsSI.x10M as number;
     near(T, expected.handOverTimeS); near(2 * T, expected.backAtMass1S);
     const slow = (w2 - w1) / 2, fast = (w2 + w1) / 2, show = (w: number) => String(Number(w.toPrecision(12)));
-    near(`x1 = x10 cos(${show(slow)}t) cos(${show(fast)}t), x2 = x10 sin(${show(slow)}t) sin(${show(fast)}t)`, expected.productForm);
+    const form = r.productForm!;
+    expect(form.amplitudeM).toBe(x10);
+    near(`x1 = x10 cos(${show(form.slowRadPerS)}t) cos(${show(form.fastRadPerS)}t), x2 = x10 sin(${show(form.slowRadPerS)}t) sin(${show(form.fastRadPerS)}t)`, expected.productForm);
     for (const t of [0.07, 0.4, 3]) {
       const q = at(snapshot(inputsSI), t);
       expect(q.x1).toBeCloseTo(x10 * Math.cos(slow * t) * Math.cos(fast * t), 12);
@@ -254,8 +256,13 @@ const checks: Record<string, (f: Fixture) => void> = {
     });
   },
   'V05-F31': ({ inputsSI, expected }) => {
-    const r = solve(without(inputsSI, 'x10M')), x10 = inputsSI.x10M as number;
-    near(ratio(r.modes[0]) * x10, expected.x20ForLowerModeM); near(ratio(r.modes[1]) * x10, expected.x20ForHigherModeM);
+    const r = solve({ ...inputsSI, x20M: 0 }), [lower, higher] = r.pureModeX20M!;
+    near(lower, expected.x20ForLowerModeM); near(higher, expected.x20ForHigherModeM);
+    // A start in a mode's own shape keeps that shape: mass 2 stays the same multiple of mass 1.
+    for (const [i, x20] of [lower, higher].entries()) {
+      const q = at(snapshot({ ...inputsSI, x20M: x20 }), 0.37);
+      expect(q.x2 / q.x1).toBeCloseTo(ratio(r.modes[i as 0 | 1]), 9);
+    }
   },
   'V05-F33': ({ inputsSI, expected }) => {
     const [tuned, other] = inputsSI.forcingRadPerS as number[];
@@ -444,3 +451,19 @@ describe('input rules not covered by a fixture', () => {
     expect(r.notApplicable.machineAloneAmplitudeM).toBeDefined();
   });
 });
+
+describe('the two outputs made for the screens', () => {
+  it('gives the product form only for an equal pair with only mass 1 pulled, and pure-mode starts only for a joined pair', () => {
+    const free = (over: Partial<model.TranslationalParameters>) => data<FreeOutput>(model.solve(model.makeSnapshot({ ...model.PRESET, ...over })));
+    expect(free({}).productForm!.amplitudeM).toBe(model.PRESET.x10M);
+    for (const over of [{ x20M: 0.01 }, { x10M: 0, x20M: 0.01 }, { mass2Kg: 3 }, { springRightNPerM: 500 }]) {
+      const r = free(over);
+      expect(r.productForm, JSON.stringify(over)).toBeUndefined();
+      expect(r.notApplicable.productForm).toBeDefined();
+    }
+    const apart = free({ springMiddleNPerM: 0, x20M: 0 });
+    expect(apart.pureModeX20M).toBeUndefined();
+    expect(apart.notApplicable.pureModeX20M).toBeDefined();
+  });
+});
+

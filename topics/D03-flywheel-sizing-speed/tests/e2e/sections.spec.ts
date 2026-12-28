@@ -12,6 +12,8 @@ test('D03 Overview, Concepts and Recap: the question, the ideas with their figur
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   await open(page, 'intro');
   await expect(page.locator('[data-figure=energy-speed] .plot')).toHaveCount(1);
+  await expect(page.getByTestId('lesson-content')).toContainText('until your guess in the Experiment');
+  await expect(page.getByTestId('lesson-content')).not.toContainText('lends the same energy');
   await page.getByRole('link', { name: 'Read the concepts' }).click();
   for (const key of ['energy-speed-labelled', 'band', 'band-two', 'markers', 'estimate', 'stall', 'rim']) await expect(page.locator(`[data-figure=${key}]`).first(), key).toBeVisible();
   await expect(page.locator('[data-figure=markers] .plot')).toHaveCount(2);

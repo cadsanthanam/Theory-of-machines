@@ -5,7 +5,7 @@
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import type { NumberField } from '../../src/shared/learning/grade';
-import { solveBeltDrive } from './model';
+import { shortFormulaCentreDistance, solveBeltDrive } from './model';
 import type { F05Data } from './model';
 import { DEG, STOCK_LENGTH_M, beltSpeed, dataOf, diff, drivenSpeeds, fig, fineDeg, inputFor, metres, mm, mmFine, rpm, signedRatio, wayWords, wrapDeg } from './view';
 import type { DriveCase } from './view';
@@ -64,8 +64,6 @@ const of = (c: DriveCase, change: Partial<DriveCase> = {}): F05Data => dataOf(in
 const speedsOf = (c: DriveCase) => drivenSpeeds(inputFor(c));
 /** Radii in mm, smaller first. */
 const radii = (c: DriveCase): readonly [r: number, R: number] => [Math.min(c.d1Mm, c.d2Mm) / 2, Math.max(c.d1Mm, c.d2Mm) / 2];
-/** π(R + r), m. */
-const piSum = (c: DriveCase): number => (Math.PI * (c.d1Mm + c.d2Mm)) / 2000;
 const large = (d: F05Data): number => Math.max(d.wrapDriverRad, d.wrapDrivenRad);
 /** The same drive with each diameter taken for a radius: the slip "diameters as radii". */
 const doubled = (c: DriveCase): F05Data => of(c, { d1Mm: 2 * c.d1Mm, d2Mm: 2 * c.d2Mm });
@@ -85,20 +83,14 @@ const [r5, R5] = radii(c5);
 const open5 = of(c5), crossed5 = of(c5, { drive: 'crossed' });
 const cs5 = open5.shortFormulaCentreDistanceM!, xcs5 = crossed5.shortFormulaCentreDistanceM!;
 /** The exact length at the short formula's centre distance, and the one correction by hand. */
-function checkAt(c: DriveCase, cM: number) {
-  const { lengthM, ...rest } = c;
-  const d = of({ ...rest, cMm: 1000 * cM });
-  const twiceCos = 2 * Math.cos(d.beltLineAngleRad), excessM = d.beltLengthM - lengthM!;
-  return { d, twiceCos, excessM, moveM: excessM / twiceCos };
-}
-const open5s = checkAt(c5, cs5), crossed5s = checkAt({ ...c5, drive: 'crossed' }, xcs5);
+const hand5 = open5.handCorrection!, xhand5 = crossed5.handCorrection!;
 /** The open drive with its pulleys all but touching (C = R + r), for the parts of the shortest belt. */
 const touching = of({ drive: 'open', d1Mm: c5.d1Mm, d2Mm: c5.d2Mm, cMm: (r5 + R5) * (1 + 1e-9) });
 
 // Practice problem 3
 const c6 = CASES.P006;
 const [r6, R6] = radii(c6);
-const d6 = of(c6), d6s = checkAt(c6, d6.shortFormulaCentreDistanceM!), open6 = of(c6, { drive: 'open' });
+const d6 = of(c6), hand6 = d6.handCorrection!, open6 = of(c6, { drive: 'open' });
 
 const gammaFig = (rad: number): string => `${fineDeg(rad)}°`;
 const wrapFig = (rad: number): string => `${wrapDeg(rad)}°`;
@@ -106,8 +98,6 @@ const speedFig = (w: number): string => `${rpm(w)} rev/min`;
 const mFig = (x_m: number): string => `${metres(x_m)} m`;
 const mmValue = (x_m: number): string => `${mmFine(x_m)} mm`;
 const turnOf = (w: number): string => (w < 0 ? 'clockwise' : 'anticlockwise');
-/** b = L − π(R + r), m. */
-const bOf = (c: DriveCase): number => c.lengthM! - piSum(c);
 const thickDiameters = (c: DriveCase): string => `${c.d1Mm + c.tMm!}/${c.d2Mm + c.tMm!}`;
 const kept = (c: DriveCase): string => fig(1 - c.slipPercent! / 100, 2);
 const givenDrive = (c: DriveCase): string => `d₁ = ${c.d1Mm} mm, d₂ = ${c.d2Mm} mm, C = ${c.cMm} mm`;
@@ -128,12 +118,12 @@ const worked: readonly F05Problem[] = [
     ],
     methods: [{ name: 'Solution', steps: [
       `Radii. r = ${r1} mm (motor), R = ${R1} mm (machine).`,
-      `Belt-line angle. Open belt: sin γ = (R − r)/C = ${R1 - r1}/${c1.cMm} = ${fig((R1 - r1) / c1.cMm, 3)}, so γ = ${gammaFig(d1.beltLineAngleRad)} (${fig(d1.beltLineAngleRad, 4)} rad).`,
+      `Belt-line angle. Open belt: sin γ = (R − r)/C = ${R1 - r1}/${c1.cMm} = ${fig(d1.sinBeltLineAngle, 3)}, so γ = ${gammaFig(d1.beltLineAngleRad)} (${fig(d1.beltLineAngleRad, 4)} rad).`,
       `Wraps. The motor pulley is the small one: π − 2γ = ${wrapFig(d1.wrapDriverRad)} (${fig(d1.wrapDriverRad, 5)} rad). The machine pulley: π + 2γ = ${wrapFig(d1.wrapDrivenRad)} (${fig(d1.wrapDrivenRad, 5)} rad). Together they make 360°.`,
       `Length. Each straight part is C cos γ = ${mmValue(d1.spanLengthM)}. The curves are ${r1} × ${fig(d1.wrapDriverRad, 5)} = ${mmValue(d1.arcDriverM)} and ${R1} × ${fig(d1.wrapDrivenRad, 5)} = ${mmValue(d1.arcDrivenM)}. L = 2 × ${mmFine(d1.spanLengthM)} + ${mmFine(d1.arcDriverM)} + ${mmFine(d1.arcDrivenM)} = ${mmValue(d1.beltLengthM)}, that is ${mFig(d1.beltLengthM)}.`,
-      `Short formula. 2C + π(R + r) + (R − r)²/C = ${2 * c1.cMm} + ${mmFine(piSum(c1))} + ${fig((R1 - r1) ** 2 / c1.cMm, 2)} = ${mmValue(d1.shortFormulaLengthM)}. It is ${diff(d1.shortFormulaShortfallM)} mm short. (approximate, and good enough here)`,
+      `Short formula. 2C + π(R + r) + (R − r)²/C = ${2 * c1.cMm} + ${mmFine(d1.halfRimsM)} + ${fig(1000 * d1.shortFormulaLastTermM, 2)} = ${mmValue(d1.shortFormulaLengthM)}. It is ${diff(d1.shortFormulaShortfallM)} mm short. (approximate, and good enough here)`,
       `Middle line. It runs half a thickness outside each pulley. The straight parts stay the same, and the two curves together gain π × t, because the wraps add to a full turn. π × ${c1.tMm} = ${mm(d1.centreLineLengthM! - d1.beltLengthM)} mm, so ${mFig(d1.centreLineLengthM!)}.`,
-      `Speeds. Thin belt: n₂ = ${c1.revPerMin} × ${c1.d1Mm}/${c1.d2Mm} = ${speedFig(s1.thin)}. With thickness: ${c1.revPerMin} × ${thickDiameters(c1)} = ${fig(revs(s1.thick), 2)}, so ${speedFig(s1.thick)}. With slip: ${rpm(s1.thin)} × ${kept(c1)} = ${speedFig(s1.slipping)}. With both: ${fig(revs(s1.thick), 2)} × ${kept(c1)} = ${speedFig(s1.both)}.`,
+      `Speeds. Thin belt: n₂ = ${c1.revPerMin} × ${c1.d1Mm}/${c1.d2Mm} = ${speedFig(s1.thin)}. With thickness: ${c1.revPerMin} × ${thickDiameters(c1)} = ${fig(revs(s1.thick), 3)}, so ${speedFig(s1.thick)}. With slip: ${rpm(s1.thin)} × ${kept(c1)} = ${speedFig(s1.slipping)}. With both: ${fig(revs(s1.thick), 3)} × ${kept(c1)} = ${speedFig(s1.both)}.`,
       `Direction. An open belt: ${turnOf(s1.both)}, the same way as the motor.`,
       `Rim speed of the motor pulley. v = π × ${fig(c1.d1Mm / 1000, 3)} × ${c1.revPerMin}/60 = ${beltSpeed(d1.beltSpeedMPerS)} m/s. This would be the belt speed if the belt were thin.`,
       `Meaning. You would order a belt of about ${mFig(d1.beltLengthM)} on the pulleys, and the machine would turn at about ${fig(revs(s1.both), 0)} rev/min, not ${fig(revs(s1.thin), 0)}. The thick belt and the slip pull the speed in opposite directions.`,
@@ -152,11 +142,11 @@ const worked: readonly F05Problem[] = [
       ratioField('ratio', 'ω₂/ω₁, with its sign', d2.velocityRatio.withBoth),
     ],
     methods: [{ name: 'Solution', steps: [
-      `Belt-line angle. Crossed: sin γ = (R + r)/C = ${R1 + r1}/${c2.cMm} = ${fig((R1 + r1) / c2.cMm, 4)}, so γ = ${gammaFig(d2.beltLineAngleRad)}.`,
+      `Belt-line angle. Crossed: sin γ = (R + r)/C = ${R1 + r1}/${c2.cMm} = ${fig(d2.sinBeltLineAngle, 4)}, so γ = ${gammaFig(d2.beltLineAngleRad)}.`,
       `Wraps. Both pulleys: π + 2γ = ${wrapFig(d2.wrapDriverRad)} (${fig(d2.wrapDriverRad, 5)} rad). On the small pulley that is ${wrapFig(d2.wrapDriverRad - d1.wrapDriverRad)} more than with the open belt.`,
       `Length. Each straight part is C cos γ = ${mmValue(d2.spanLengthM)}. The two curves together are ${fig(d2.wrapDriverRad, 5)} × ${R1 + r1} = ${mmValue(d2.arcDriverM + d2.arcDrivenM)}. L = 2 × ${mmFine(d2.spanLengthM)} + ${mmFine(d2.arcDriverM + d2.arcDrivenM)} = ${mmValue(d2.beltLengthM)}, that is ${mFig(d2.beltLengthM)}.`,
       `Compare. The open belt is ${fig(1000 * d1.beltLengthM, 3)} mm. ${fig(1000 * d2.beltLengthM, 3)} − ${fig(1000 * d1.beltLengthM, 3)} = ${fig(1000 * (d2.beltLengthM - d1.beltLengthM), 3)} mm, so the crossed belt is ${diff(d2.beltLengthM - d1.beltLengthM)} mm longer.`,
-      `Short formula. ${2 * c2.cMm} + ${mmFine(piSum(c2))} + ${fig((R1 + r1) ** 2 / c2.cMm, 2)} = ${mmValue(d2.shortFormulaLengthM)}, ${diff(d2.shortFormulaShortfallM)} mm short. (approximate)`,
+      `Short formula. ${2 * c2.cMm} + ${mmFine(d2.halfRimsM)} + ${fig(1000 * d2.shortFormulaLastTermM, 2)} = ${mmValue(d2.shortFormulaLengthM)}, ${diff(d2.shortFormulaShortfallM)} mm short. (approximate)`,
       `Speed. ${c2.revPerMin} × ${thickDiameters(c2)} × ${kept(c2)} = ${speedFig(s2.both)} with both. A crossed belt reverses the direction: ${turnOf(s2.both)}, the opposite way to the motor.`,
       `Signed ratio. ω₂/ω₁ = −(${thickDiameters(c2)}) × ${kept(c2)} = ${signedRatio(d2.velocityRatio.withBoth, 4)}.`,
       'Meaning. Crossing the belt reverses the machine and costs a little more belt. It also covers more of each pulley.',
@@ -173,13 +163,13 @@ const worked: readonly F05Problem[] = [
       centreField('xc', 'Crossed: centre distance, exact', crossed5.centreDistanceM, 2), angleField('xwrap', 'Crossed: wrap on each pulley', crossed5.wrapDriverRad),
     ],
     methods: [{ name: 'Solution', steps: [
-      `Can it fit? With the pulleys touching, C = R + r = ${r5 + R5} mm, and sin γ = (R − r)/C = ${R5 - r5}/${r5 + R5}, so γ = ${fig(touching.beltLineAngleRad / DEG, 3)}° (${fig(touching.beltLineAngleRad, 5)} rad). Each straight part is ${r5 + R5} × cos γ = ${mmValue(touching.spanLengthM)}. The curves are π(R + r) = ${mmValue(piSum(c5))} and 2γ(R − r) = 2 × ${fig(touching.beltLineAngleRad, 5)} × ${R5 - r5} = ${mmValue(2 * touching.beltLineAngleRad * (R5 - r5) / 1000)}. The shortest open belt is 2 × ${mmFine(touching.spanLengthM)} + ${mmFine(piSum(c5))} + ${mmFine(2 * touching.beltLineAngleRad * (R5 - r5) / 1000)} = ${mmValue(open5.shortestBeltM!)}, ${mFig(open5.shortestBeltM!)}. ${mFig(c5.lengthM)} is longer, so it fits.`,
-      `Short formula. b = L − π(R + r) = ${metres(c5.lengthM)} − ${fig(piSum(c5), 5)} = ${fig(bOf(c5), 5)} m. Solve 2C² − bC + (R − r)² = 0: C = (b + √(b² − 8(R − r)²))/4 = ${mmValue(cs5)}. (approximate)`,
-      `Check. The exact length at ${mmValue(cs5)} is ${fig(open5s.d.beltLengthM, 6)} m, a little too long. There γ = ${gammaFig(open5s.d.beltLineAngleRad)} and 2 cos γ = ${fig(open5s.twiceCos, 3)}.`,
-      `Correct. Too long by ${fig(1000 * open5s.excessM, 3)} mm, so move the shafts in by ${fig(1000 * open5s.excessM, 3)}/${fig(open5s.twiceCos, 3)} = ${fig(1000 * open5s.moveM, 3)} mm: C = ${mmValue(open5.centreDistanceM)}.`,
+      `Can it fit? With the pulleys touching, C = R + r = ${r5 + R5} mm, and sin γ = (R − r)/C = ${R5 - r5}/${r5 + R5}, so γ = ${fig(touching.beltLineAngleRad / DEG, 3)}° (${fig(touching.beltLineAngleRad, 5)} rad). Each straight part is ${r5 + R5} × cos γ = ${mmValue(touching.spanLengthM)}. The curves are π(R + r) = ${mmValue(touching.halfRimsM)} and 2γ(R − r) = 2 × ${fig(touching.beltLineAngleRad, 5)} × ${R5 - r5} = ${mmValue(touching.extraArcM)}. The shortest open belt is 2 × ${mmFine(touching.spanLengthM)} + ${mmFine(touching.halfRimsM)} + ${mmFine(touching.extraArcM)} = ${mmValue(open5.shortestBeltM!)}, ${mFig(open5.shortestBeltM!)}. ${mFig(c5.lengthM)} is longer, so it fits.`,
+      `Short formula. b = L − π(R + r) = ${metres(c5.lengthM)} − ${fig(open5.halfRimsM, 5)} = ${fig(hand5.bM, 5)} m. Solve 2C² − bC + (R − r)² = 0: C = (b + √(b² − 8(R − r)²))/4 = ${mmValue(cs5)}. (approximate)`,
+      `Check. The exact length at ${mmValue(cs5)} is ${fig(hand5.beltLengthM, 6)} m, a little too long. There γ = ${gammaFig(hand5.beltLineAngleRad)} and 2 cos γ = ${fig(hand5.twiceCosine, 3)}.`,
+      `Correct. Too long by ${fig(1000 * hand5.excessM, 3)} mm, so move the shafts in by ${fig(1000 * hand5.excessM, 3)}/${fig(hand5.twiceCosine, 3)} = ${fig(1000 * hand5.moveM, 3)} mm: C = ${mmValue(open5.centreDistanceM)}.`,
       `Wrap on the small pulley: ${wrapFig(open5.wrapSmallerRad)}.`,
       `Crossed. The shortest crossed belt is 2π(R + r) = ${mFig(crossed5.shortestBeltM!)}. The short formula, with (R + r)², gives ${mmValue(xcs5)}.`,
-      `Check and correct. The exact length at ${mmValue(xcs5)} is ${fig(crossed5s.d.beltLengthM, 5)} m, ${mmFine(crossed5s.excessM)} mm too long. There 2 cos γ = ${fig(crossed5s.twiceCos, 3)}, so move in by ${mmFine(crossed5s.moveM)} mm: C = ${mmValue(crossed5.centreDistanceM)}, with a wrap of ${wrapFig(crossed5.wrapDriverRad)} on each pulley.`,
+      `Check and correct. The exact length at ${mmValue(xcs5)} is ${fig(xhand5.beltLengthM, 5)} m, ${mmFine(xhand5.excessM)} mm too long. There 2 cos γ = ${fig(xhand5.twiceCosine, 3)}, so move in by ${mmFine(xhand5.moveM)} mm: C = ${mmValue(crossed5.centreDistanceM)}, with a wrap of ${wrapFig(crossed5.wrapDriverRad)} on each pulley.`,
       `Meaning. The short formula is very close for the open belt and ${mmFine(crossed5.shortFormulaCentreExcessM!)} mm out for the crossed one. The crossed belt needs the shafts closer.`,
     ] }],
   },
@@ -189,11 +179,12 @@ const bothHints = (p: F05Problem): F05Problem => ({ ...p, hint: p.hints!.join(' 
 
 // Slip values of the practice problems: the value each named mistake gives.
 const wide3 = doubled(c3), wide4 = doubled(c4);
-const rim = (dMm: number, revPerMin: number): number => (Math.PI * dMm * revPerMin) / 60000;
-const thinRevs = (c: DriveCase): number => (c.revPerMin! * c.d1Mm) / c.d2Mm;
-const inverted = (c: DriveCase): number => (c.revPerMin! * c.d2Mm) / c.d1Mm;
-const driverOnly = (c: DriveCase): number => (c.revPerMin! * (c.d1Mm + c.tMm!)) / c.d2Mm;
-const thickRevs = (c: DriveCase): number => (c.revPerMin! * (c.d1Mm + c.tMm!)) / (c.d2Mm + c.tMm!);
+// Each is a run of the model on the wrong drive.
+/** The two diameters changed over, thin belt: the ratio used upside down. */
+const inverted = (c: DriveCase): number => revs(speedsOf({ ...c, d1Mm: c.d2Mm, d2Mm: c.d1Mm }).thin);
+/** The thickness added to the driver only, with the slip left out unless it is asked for. */
+const driverOnly = (c: DriveCase, slipPercent = 0): number => revs(of(c, { d1Mm: c.d1Mm + c.tMm!, tMm: 0, slipPercent }).drivenSpeedRadPerS);
+/** The slip added where it is taken off: a wrong sum on a speed of the model. */
 const added = (c: DriveCase, n: number): number => n * (1 + c.slipPercent! / 100);
 const ADD_TO_BOTH = 'Add the thickness to both diameters.';
 
@@ -217,19 +208,19 @@ const practice: readonly F05Problem[] = [
         [180, 'Half a turn is right only for equal pulleys.'], [wide3.wrapDriverRad / DEG, 'Use radii, not diameters, to find γ.']),
       wrap2: wrong('180° + 2γ.', [d3.wrapDriverRad / DEG, 'That is the small pulley’s wrap.'], [wide3.wrapDrivenRad / DEG, 'Use radii, not diameters, to find γ.']),
       len: wrong('Two straight parts C cos γ plus two curves.',
-        [2 * d3.spanLengthM + piSum(c3), 'Add the extra 2γ(R − r): the large pulley’s curve is longer than half its rim.'],
-        [d3.beltLengthM + piSum(c3), 'Use radii in π(R + r), not diameters.']),
+        [d3.beltLengthM - d3.extraArcM, 'Add the extra 2γ(R − r): the large pulley’s curve is longer than half its rim.'],
+        [d3.beltLengthM + d3.halfRimsM, 'Use radii in π(R + r), not diameters.']),
       n: wrong('n₁ d₁ = n₂ d₂.', [inverted(c3), 'The larger pulley turns slower: multiply by d₁/d₂.']),
       nt: wrong('(d₁ + t)/(d₂ + t).', [driverOnly(c3), 'Add the thickness to both diameters, not only the driver’s.'], [revs(s3.thin), 'You left out the thickness.']),
-      ns: wrong(`Take ${c3.slipPercent} % off the thin-belt speed.`, [added(c3, thinRevs(c3)), `Slip makes the driven pulley slower: multiply by ${kept(c3)}.`]),
-      nb: wrong('Use both.', [added(c3, thickRevs(c3)), `Slip makes the driven pulley slower: multiply by ${kept(c3)}, not ${fig(1 + c3.slipPercent / 100, 2)}.`],
+      ns: wrong(`Take ${c3.slipPercent} % off the thin-belt speed.`, [added(c3, revs(s3.thin)), `Slip makes the driven pulley slower: multiply by ${kept(c3)}.`]),
+      nb: wrong('Use both.', [added(c3, revs(s3.thick)), `Slip makes the driven pulley slower: multiply by ${kept(c3)}, not ${fig(1 + c3.slipPercent / 100, 2)}.`],
         [revs(s3.thick), 'You left out the slip.'], [revs(s3.slipping), 'You left out the thickness.']),
       sense: ['', 'An open belt runs round both pulleys the same way.'],
-      v: wrong('v = π d₁ n₁/60, with d₁ in metres.', [rim(c3.d2Mm, c3.revPerMin), 'Use the driver’s diameter with the driver’s speed.'],
+      v: wrong('v = π d₁ n₁/60, with d₁ in metres.', [of(c3, { d1Mm: c3.d2Mm }).beltSpeedMPerS, 'Use the driver’s diameter with the driver’s speed.'],
         [d3.beltSpeedCentreLineMPerS, `That is the speed of the middle of the ${c3.tMm} mm belt. This box asks for the rim speed of the driver, so use its own diameter, ${c3.d1Mm} mm.`]),
     },
     methods: [{ name: 'Full solution', steps: [
-      `r = ${r3} mm, R = ${R3} mm. sin γ = ${R3 - r3}/${c3.cMm} = ${fig((R3 - r3) / c3.cMm, 4)}, so γ = ${gammaFig(d3.beltLineAngleRad)}.`,
+      `r = ${r3} mm, R = ${R3} mm. sin γ = ${R3 - r3}/${c3.cMm} = ${fig(d3.sinBeltLineAngle, 4)}, so γ = ${gammaFig(d3.beltLineAngleRad)}.`,
       `Wraps: π − 2γ = ${wrapFig(d3.wrapDriverRad)} and π + 2γ = ${wrapFig(d3.wrapDrivenRad)}.`,
       `Straight parts ${fig(d3.spanLengthM, 5)} m each; curves ${fig(d3.arcDriverM, 5)} m and ${fig(d3.arcDrivenM, 5)} m. L = 2 × ${fig(d3.spanLengthM, 5)} + ${fig(d3.arcDriverM, 5)} + ${fig(d3.arcDrivenM, 5)}, that is ${mFig(d3.beltLengthM)}. The short formula is ${diff(d3.shortFormulaShortfallM)} mm short.`,
       `n₂ = ${c3.revPerMin} × ${c3.d1Mm}/${c3.d2Mm} = ${speedFig(s3.thin)}; with thickness ${c3.revPerMin} × ${thickDiameters(c3)} = ${speedFig(s3.thick)}; with slip ${speedFig(s3.slipping)}; with both ${speedFig(s3.both)}.`,
@@ -258,8 +249,8 @@ const practice: readonly F05Problem[] = [
       len: wrong('2C cos γ + (π + 2γ)(R + r).', [o4.beltLengthM, 'That is the open belt.']),
       n: wrong('n₁ d₁ = n₂ d₂.', [inverted(c4), 'The larger pulley turns slower: multiply by d₁/d₂.']),
       nt: wrong('(d₁ + t)/(d₂ + t).', [driverOnly(c4), ADD_TO_BOTH]),
-      ns: wrong(`Take ${c4.slipPercent} % off.`, [added(c4, thinRevs(c4)), `Slip makes the driven pulley slower: multiply by ${kept(c4)}.`]),
-      nb: wrong('Use both.', [added(c4, thickRevs(c4)), `Slip makes the driven pulley slower: multiply by ${kept(c4)}, not ${fig(1 + c4.slipPercent / 100, 2)}.`],
+      ns: wrong(`Take ${c4.slipPercent} % off.`, [added(c4, revs(s4.thin)), `Slip makes the driven pulley slower: multiply by ${kept(c4)}.`]),
+      nb: wrong('Use both.', [added(c4, revs(s4.thick)), `Slip makes the driven pulley slower: multiply by ${kept(c4)}, not ${fig(1 + c4.slipPercent / 100, 2)}.`],
         [revs(s4.thick), 'You left out the slip.'], [revs(s4.slipping), 'You left out the thickness.']),
       sense: ['A crossed belt turns the two pulleys opposite ways.', ''],
       o1: wrong('180° − 2γ, with sin γ = (R − r)/C.', [o4.wrapDrivenRad / DEG, 'That is the large pulley’s wrap. The driver is the small one.']),
@@ -268,7 +259,7 @@ const practice: readonly F05Problem[] = [
       extra: wrong('Subtract the open length from the crossed length before rounding.'),
     },
     methods: [{ name: 'Full solution', steps: [
-      `r = ${r4} mm, R = ${R4} mm. Crossed: sin γ = ${R4 + r4}/${c4.cMm} = ${fig((R4 + r4) / c4.cMm, 1)}, so γ = ${gammaFig(d4.beltLineAngleRad)}.`,
+      `r = ${r4} mm, R = ${R4} mm. Crossed: sin γ = ${R4 + r4}/${c4.cMm} = ${fig(d4.sinBeltLineAngle, 1)}, so γ = ${gammaFig(d4.beltLineAngleRad)}.`,
       `Wrap on both: π + 2γ = ${wrapFig(d4.wrapDriverRad)}.`,
       `L = 2C cos γ + (π + 2γ)(R + r) = ${fig(2 * d4.spanLengthM, 4)} + ${fig(d4.arcDriverM + d4.arcDrivenM, 4)} m, so ${mFig(d4.beltLengthM)}.`,
       `Speeds: ${c4.revPerMin} × ${c4.d1Mm}/${c4.d2Mm} = ${speedFig(s4.thin)}; with thickness ${c4.revPerMin} × ${thickDiameters(c4)} = ${speedFig(s4.thick)}; with slip ${speedFig(s4.slipping)}; with both ${speedFig(s4.both)}.`,
@@ -296,10 +287,10 @@ const practice: readonly F05Problem[] = [
       smin: wrong('With the pulleys touching, a crossed belt has no straight parts: 2π(R + r).', [open6.shortestBeltM!, 'That is the shortest open belt. A crossed belt needs more.']),
     },
     methods: [{ name: 'Full solution', steps: [
-      `R + r = ${R6} + ${r6} = ${R6 + r6} mm. b = ${metres(c6.lengthM)} − ${fig(piSum(c6), 4)} = ${fig(bOf(c6), 4)} m.`,
-      `Short formula: C = (b + √(b² − ${fig(8 * ((R6 + r6) / 1000) ** 2, 2)}))/4 = ${mm(d6.shortFormulaCentreDistanceM!)} mm.`,
-      `The exact length there is ${fig(d6s.d.beltLengthM, 5)} m, ${mmFine(d6s.excessM)} mm too long. γ = ${gammaFig(d6s.d.beltLineAngleRad)} and 2 cos γ = ${fig(d6s.twiceCos, 3)}.`,
-      `C = ${mm(d6.shortFormulaCentreDistanceM!)} − ${mmFine(d6s.excessM)}/${fig(d6s.twiceCos, 3)}, that is ${mm(d6.centreDistanceM)} mm.`,
+      `R + r = ${R6} + ${r6} = ${R6 + r6} mm. b = ${metres(c6.lengthM)} − ${fig(d6.halfRimsM, 4)} = ${fig(hand6.bM, 4)} m.`,
+      `Short formula: C = (b + √(b² − ${fig(hand6.rootTermM2, 2)}))/4 = ${mm(d6.shortFormulaCentreDistanceM!)} mm.`,
+      `The exact length there is ${fig(hand6.beltLengthM, 5)} m, ${mmFine(hand6.excessM)} mm too long. γ = ${gammaFig(hand6.beltLineAngleRad)} and 2 cos γ = ${fig(hand6.twiceCosine, 3)}.`,
+      `C = ${mm(d6.shortFormulaCentreDistanceM!)} − ${mmFine(hand6.excessM)}/${fig(hand6.twiceCosine, 3)}, that is ${mm(d6.centreDistanceM)} mm.`,
       `Shortest crossed belt: 2π × ${fig((R6 + r6) / 1000, 3)} = ${mFig(d6.shortestBeltM!)}.`,
     ] }],
     explanation: `The short formula puts the shafts ${mmFine(d6.shortFormulaCentreExcessM!)} mm too far apart. That small gap would leave the belt a little tight.`,
@@ -312,21 +303,15 @@ const question = (p: Omit<F05Problem, 'kind' | 'slip' | 'hint'>): F05Problem => 
 
 // Assessment
 const c101 = CASES.P101, c102 = CASES.P102, c103 = CASES.P103, c104 = CASES.P104, c105 = CASES.P105, c106 = CASES.P106, c107 = CASES.P107, c108 = CASES.P108;
-const d101 = of(c101), d102 = of(c102), d103 = of(c103), wide103 = doubled(c103);
+const d101 = of(c101), d102 = of(c102), s102 = speedsOf(c102), d103 = of(c103), wide103 = doubled(c103);
 const d104 = of(c104), open104 = of(c104, { drive: 'open' });
 const d105 = of(c105), d106 = of(c106), open106 = of(c106, { drive: 'open' });
 const d107 = of(c107), crossed107 = of(c107, { drive: 'crossed' });
 const d108 = of(c108), open108 = of(c108, { drive: 'open' });
 const short108 = solveBeltDrive(inputFor({ ...c108, lengthM: P108_SHORT_BELT_M }));
 const openShort108 = solveBeltDrive(inputFor({ ...c108, drive: 'open', lengthM: P108_SHORT_BELT_M }));
-/**
- * The larger root of the open-belt short formula for a belt that cannot be fitted. The model gives no centre distance for such a
- * belt (SSOT 2.4), so the wrong value a learner may reach is worked out here.
- */
-function openShortRootM(c: DriveCase, lengthM: number): number {
-  const [r, R] = radii(c), h = (R - r) / 1000, b = lengthM - piSum(c);
-  return (b + Math.sqrt(b * b - 8 * h * h)) / 4;
-}
+/** What the open-belt short formula gives, also for a belt that cannot be fitted: a learner may reach it. */
+const openShortRootM = (c: DriveCase, lengthM: number): number => shortFormulaCentreDistance('open', c.d1Mm / 1000, c.d2Mm / 1000, lengthM)!;
 const roundedDiff106 = 1000 * (Number(metres(d106.beltLengthM)) - Number(metres(d106.shortFormulaLengthM)));
 
 const WHICH = [`The ${c103.d1Mm} mm pulley`, `The ${c103.d2Mm} mm pulley`, 'Both are the same'] as const;
@@ -353,10 +338,10 @@ export const items: readonly F05Problem[] = [
     hints: [ADD_TO_BOTH, `Then take ${c102.slipPercent} % off: multiply by ${kept(c102)}.`],
     advice: {
       n: wrong('n₂ = n₁ (d₁ + t)/(d₂ + t) × (1 − s).',
-        [driverOnly(c102) * (1 - c102.slipPercent / 100), 'Add the thickness to both pulleys, not only the driver.'],
-        [added(c102, thickRevs(c102)), `Slip makes the driven pulley slower: multiply by ${kept(c102)}, not ${fig(1 + c102.slipPercent / 100, 2)}.`],
-        [thinRevs(c102) * (1 - c102.slipPercent / 100), 'You left out the belt’s thickness.'],
-        [thickRevs(c102), 'You left out the slip.']),
+        [driverOnly(c102, c102.slipPercent), 'Add the thickness to both pulleys, not only the driver.'],
+        [added(c102, revs(s102.thick)), `Slip makes the driven pulley slower: multiply by ${kept(c102)}, not ${fig(1 + c102.slipPercent / 100, 2)}.`],
+        [revs(s102.slipping), 'You left out the belt’s thickness.'],
+        [revs(s102.thick), 'You left out the slip.']),
       sense: ['A crossed belt turns the two pulleys opposite ways.', ''],
     },
     explanation: `n₂ = ${c102.revPerMin} × ${thickDiameters(c102)} × ${kept(c102)} = ${speedFig(d102.drivenSpeedRadPerS)}, the opposite way to the driver.`,
@@ -387,7 +372,7 @@ export const items: readonly F05Problem[] = [
       wrap: wrong('180° + 2γ with sin γ = (R + r)/C.', [open104.wrapSmallerRad / DEG, 'For a crossed belt use R + r, not R − r.'],
         [360 - d104.wrapDriverRad / DEG, 'A crossed belt covers more than half of each pulley: 180° + 2γ.']),
     },
-    explanation: `sin γ = ${radii(c104)[0] + radii(c104)[1]}/${c104.cMm} = ${fig((radii(c104)[0] + radii(c104)[1]) / c104.cMm, 2)}, γ = ${gammaFig(d104.beltLineAngleRad)}, wrap = 180° + 2γ = ${wrapFig(d104.wrapDriverRad)} (${fig(d104.wrapDriverRad, 3)} rad) on both.`,
+    explanation: `sin γ = ${radii(c104)[0] + radii(c104)[1]}/${c104.cMm} = ${fig(d104.sinBeltLineAngle, 2)}, γ = ${gammaFig(d104.beltLineAngleRad)}, wrap = 180° + 2γ = ${wrapFig(d104.wrapDriverRad)} (${fig(d104.wrapDriverRad, 3)} rad) on both.`,
   }),
   question({
     id: 'F05-P105', lo: 'LO3',
@@ -396,19 +381,19 @@ export const items: readonly F05Problem[] = [
     fields: [lengthField('len', 'Belt length, exact', d105.beltLengthM)],
     hints: ['Two straight parts C cos γ, plus π(R + r), plus 2γ(R − r) with γ in radians.', 'sin γ = (R − r)/C.'],
     advice: {
-      len: wrong('2C cos γ + π(R + r) + 2γ(R − r).', [2 * d105.spanLengthM + piSum(c105), 'Add the extra 2γ(R − r): the large pulley’s curve is longer than half its rim.'],
-        [d105.beltLengthM + piSum(c105), 'Use radii in π(R + r), not diameters.']),
+      len: wrong('2C cos γ + π(R + r) + 2γ(R − r).', [d105.beltLengthM - d105.extraArcM, 'Add the extra 2γ(R − r): the large pulley’s curve is longer than half its rim.'],
+        [d105.beltLengthM + d105.halfRimsM, 'Use radii in π(R + r), not diameters.']),
     },
-    explanation: `γ = ${gammaFig(d105.beltLineAngleRad)}; L = ${fig(2 * d105.spanLengthM, 4)} + ${fig(piSum(c105), 4)} + ${fig(d105.arcDriverM + d105.arcDrivenM - piSum(c105), 4)} = ${mFig(d105.beltLengthM)}. The short formula also gives ${mFig(d105.shortFormulaLengthM)} here (only ${diff(d105.shortFormulaShortfallM)} mm short), so its answer is accepted.`,
+    explanation: `γ = ${gammaFig(d105.beltLineAngleRad)}; L = ${fig(2 * d105.spanLengthM, 4)} + ${fig(d105.halfRimsM, 4)} + ${fig(d105.extraArcM, 4)} = ${mFig(d105.beltLengthM)}. The short formula also gives ${mFig(d105.shortFormulaLengthM)} here (only ${diff(d105.shortFormulaShortfallM)} mm short), so its answer is accepted.`,
   }),
   question({
     id: 'F05-P106', lo: 'LO3',
     prompt: `A crossed belt joins pulleys of ${c106.d1Mm} mm and ${c106.d2Mm} mm diameter with the shafts only ${fig(c106.cMm / 1000, 1)} m apart. Find the exact length, and say by how many millimetres the short formula misses it.`,
     given: [`d = ${c106.d1Mm} mm and ${c106.d2Mm} mm, C = ${c106.cMm} mm`],
     fields: [lengthField('len', 'Belt length, exact', d106.beltLengthM), differenceField('err', 'Difference between the exact and short-formula lengths', d106.shortFormulaShortfallM, 1)],
-    hints: [`sin γ = (R + r)/C, which is ${fig((radii(c106)[0] + radii(c106)[1]) / c106.cMm, 1)} here.`, 'Short formula: 2C + π(R + r) + (R + r)²/C.'],
+    hints: [`sin γ = (R + r)/C, which is ${fig(d106.sinBeltLineAngle, 1)} here.`, 'Short formula: 2C + π(R + r) + (R + r)²/C.'],
     advice: {
-      len: wrong('2C cos γ + (π + 2γ)(R + r).', [d106.shortFormulaLengthM, `That is the short formula. With the shafts this close it is ${diff(d106.shortFormulaShortfallM)} mm short.`]),
+      len: wrong('2C cos γ + (π + 2γ)(R + r).', [d106.shortFormulaLengthM, `That is the short formula. With the shafts this close it is well short.`]),
       err: wrong('Exact length minus short formula.',
         [1000 * (d106.beltLengthM - open106.shortFormulaLengthM), 'For a crossed belt the last term of the short formula has (R + r)², not (R − r)².'],
         [roundedDiff106, 'Subtract first and round after.']),
@@ -426,7 +411,7 @@ export const items: readonly F05Problem[] = [
         [1000 * openShortRootM({ ...c107, d1Mm: 2 * c107.d1Mm, d2Mm: 2 * c107.d2Mm }, c107.lengthM), 'Use radii in π(R + r) and in (R − r)², not diameters.'],
         [1000 * crossed107.shortFormulaCentreDistanceM!, 'That has (R + r)², which is for a crossed belt.']),
     },
-    explanation: `b = ${fig(bOf(c107), 4)} m; C = (b + √(b² − ${fig(8 * ((radii(c107)[1] - radii(c107)[0]) / 1000) ** 2, 2)}))/4 = ${mm(d107.shortFormulaCentreDistanceM!)} mm. The exact value differs by only ${fig(1000 * d107.shortFormulaCentreExcessM!, 3)} mm.`,
+    explanation: `b = ${fig(d107.handCorrection!.bM, 4)} m; C = (b + √(b² − ${fig(d107.handCorrection!.rootTermM2, 2)}))/4 = ${mm(d107.shortFormulaCentreDistanceM!)} mm. The exact value differs by only ${fig(1000 * d107.shortFormulaCentreExcessM!, 3)} mm.`,
   }),
   question({
     id: 'F05-P108', lo: 'LO4',
@@ -447,4 +432,4 @@ export const items: readonly F05Problem[] = [
   }),
 ];
 
-export const ASSESSMENT_NOTE = 'Two questions for each objective, one at a time. Check your answer, ask for a hint, and try again as often as you like. A shaft speed is accepted within 0.05 rev/min plus 0.2 % of the answer, an angle within 0.05° plus 0.2 %, a belt length within 0.0005 m plus 0.05 %, a difference of lengths within 0.05 mm plus 2 %, and a centre distance within 0.05 mm plus 0.01 %. A choice, such as a direction, is marked on its own, apart from the numbers. Draft questions, faculty review pending.';
+export const ASSESSMENT_NOTE = 'Two questions for each objective. Check your answer, ask for a hint, and try again as often as you like. A shaft speed is accepted within 0.05 rev/min plus 0.2 % of the answer, an angle within 0.05° plus 0.2 %, a belt length within 0.0005 m plus 0.05 %, a difference of lengths within 0.05 mm plus 2 %, and a centre distance within 0.05 mm plus 0.01 %. A choice, such as a direction, is marked on its own, apart from the numbers. Draft questions, faculty review pending.';

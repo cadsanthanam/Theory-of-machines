@@ -8,7 +8,7 @@ Expected values come from `../draft/fixtures.json`, written by `../reference/d02
 - `run.test.ts`: the run adapter: the model's own numbers, a stable identity and refusals.
 - `view.test.ts`: what the screens will print and draw: rounding, typed values, geometry and sentences.
 - `content.test.ts`: every marked answer and printed number of the written sections against the fixtures, the wrong methods they refuse, and the wording rules.
-- `rig.test.tsx`: the screens without a browser: the engine drawing's labels, the shared angle axis, the three activities and Explore, the hints and the marker of the questions, and every section drawing itself.
+- `rig.test.tsx`: the screens without a browser: the engine drawing's labels, the shared angle axis, the three activities and Explore, what answers each guess (absent on entry, there after a guess and after the action alone), the last step carried into Explore, every practice problem on the Solved page, the Overview without the answer to its guess, the hints and the marker of the questions, and every section drawing itself.
 - `e2e/experiment.spec.ts`: the Experiment in a browser, by pointer and keyboard, at phone widths and with reduced motion.
 - `e2e/sections.spec.ts`: the written sections in a browser.
 

@@ -399,18 +399,14 @@ export function observation(activity: Activity): string {
   return `The total goes ${[start!, ...middle].map(signedPlain).join(', ')} and back to ${plain(end)}. The highest is after the ${ordinal(view.highest!.after)} area, the lowest after the ${ordinal(view.lowest!.after)}, ${plain(run.fluctuationMm2)} mm² apart. `
     + `One mm² is ${plain(LEDGER.torqueScaleNmPerMm)} × ${plain(LEDGER.angleScaleRadPerMm / DEG)} × ${sig(DEG, 6)} = ${sig(run.joulesPerMm2, 5)} J, so the fluctuation is ${plain(run.fluctuationMm2)} × ${sig(run.joulesPerMm2, 5)} = ${sig(run.fluctuationOfEnergyJ.valueSI!)} J.`;
 }
-/** The further line each activity offers. */
-export function moreObservation(activity: Activity): string {
+/** The further line of the first two activities. The third one's, about the engine rig, is in the words of the activity (lesson.ts). */
+export function moreObservation(activity: 1 | 2): string {
   if (activity === 1) {
     const run = runOf(PRESET), high = turningPoints(run, 'high'), low = turningPoints(run, 'low');
     return `Highs: ${signed(high.value)} J at ${list(high.degs.map((d) => sig(d) + '°'))}. Lows: ${signed(low.value)} J at ${list(low.degs.map((d) => sig(d) + '°'))}. The work per turn is ${sig(run.workPerCycleJ)} J and the mean torque is ${sig(run.meanTorqueNm)} N·m.`;
   }
-  if (activity === 2) {
-    const highDeg = (sin2Nm: number) => sig(turningPoints(runOf({ ...PRESET, sin2Nm }), 'high').degs[0]!);
-    return `The high point also moves: it is at ${highDeg(SIN2_STEPS[0])}° with a two-per-turn term of ${SIN2_STEPS[0]} N·m and at ${highDeg(SIN2_STEPS[2])}° with ${SIN2_STEPS[2]} N·m (and half a turn later in each case).`;
-  }
-  const rig = runOf({ ...PRESET, curve: 'engine' });
-  return `The engine rig, driven on both strokes, does ${sig(rig.workPerCycleJ)} J per turn and swings by ${sig(rig.fluctuationOfEnergyJ.valueSI!)} J.`;
+  const highDeg = (sin2Nm: number) => sig(turningPoints(runOf({ ...PRESET, sin2Nm }), 'high').degs[0]!);
+  return `The high point also moves: it is at ${highDeg(SIN2_STEPS[0])}° with a two-per-turn term of ${SIN2_STEPS[0]} N·m and at ${highDeg(SIN2_STEPS[2])}° with ${SIN2_STEPS[2]} N·m (and half a turn later in each case).`;
 }
 /** The last step of the third activity: a load the curve never reaches. */
 export function loadObservation(): string {

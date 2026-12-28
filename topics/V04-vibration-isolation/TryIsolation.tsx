@@ -19,7 +19,7 @@ import { CROSSOVER_RATIO } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
   BENCH_SPEEDS, DAMPERS, HEAVY_C, LIGHT_C, MOUNTS, NOT_RUNNING, RATES, RIG, RUN_SPEEDS, SPEED_MAX_RPM, SPEED_STEP_RPM, SWEPT_PAST_RPM, TABLE_RPM,
-  at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, crossoverRpm, curvePoints, cycle, damperSentence, fig, floorSentence, instrument, isolationArea,
+  MORE_WAITS, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, crossoverRpm, curvePoints, cycle, damperSentence, fig, floorSentence, instrument, isolationArea,
   largestVisited, machine, machineText, mountColumns, mountRow, mountSentence, naturalRpm, newtons, partsSentence, peakSentence, periodOf, quickRuleSentence, rateText, ratioLine,
   restText, sig, solved, speedColumns, speedRow, traceOf, visitedCurve,
 } from './view';
@@ -115,8 +115,10 @@ export function TryIsolation() {
 
   const largest = largestVisited(visited);
   const explored = step === 1 ? [...visited].some((v) => v > SWEPT_PAST_RPM) : step === 2 ? played.size === 4 : played.size === MOUNTS.length;
-  const says = step === 1 ? (rpm === 0 ? NOT_RUNNING : floorSentence(atRpm(rpm)))
-    : !watched ? '' : step === 2 ? damperSentence(caseOf(2, inputs)) : mountSentence(MOUNTS.find((m) => m.id === mount)!.k);
+  // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
+  const open = guess !== null || explored;
+  const seenSays = step === 1 ? (rpm === 0 ? '' : floorSentence(atRpm(rpm))) : !watched ? '' : step === 2 ? damperSentence(caseOf(2, inputs)) : mountSentence(MOUNTS.find((m) => m.id === mount)!.k);
+  const says = step === 1 && rpm === 0 ? NOT_RUNNING : seenSays;
   const stageCase = p ?? RIG, mm = now ? 1000 * now.displacement! : 0;
   const described = p ? machineText(p, t % period) : restText;
   const [scaleN, markN] = SCALE[step];
@@ -142,19 +144,20 @@ export function TryIsolation() {
   const current = step === 1 && rpm > 0 ? solved(atRpm(rpm)).transmissibility! : null;
   const plot = step === 1 ? <LinePlot testId="v04-curve" height={300} x={RPM_X} y={TR_Y} areas={[AREA_RPM]}
     series={[{ name: 'Your points', points: curve, dots: curve.filter((q): q is PlotPoint => q !== null) }]}
-    lines={[...LINES_RPM, ...(largest ? [{ axis: 'y' as const, at: largest.share, label: `largest so far: ${newtons(largest.forceN)}` }] : [])]}
+    lines={[...LINES_RPM, ...(largest && open ? [{ axis: 'y' as const, at: largest.share, label: `largest so far: ${newtons(largest.forceN)}` }] : [])]}
     {...(current !== null ? { cursor: { x: rpm, ys: [current] } } : {})}
-    summary={largest ? `The share of the force that reaches the floor at each speed you have tried. The largest floor force so far is ${newtons(largest.forceN)}.` : 'An empty graph of the share of the force against the running speed. Each speed you try adds one point.'} /> : null;
+    summary={largest ? `The share of the force that reaches the floor at each speed you have tried.${open ? ` The largest floor force so far is ${newtons(largest.forceN)}.` : ''}` : 'An empty graph of the share of the force against the running speed. Each speed you try adds one point.'} /> : null;
 
-  const full = more && step === 1 && whole ? curvePoints(RIG) : null;
+  const full = more && open && step === 1 && whole ? curvePoints(RIG) : null;
   const rpmLine = (c: number) => curvePoints(machine({ dampingNsPerM: c })).map((q): PlotPoint | null => (q.transmissibility === null || q.ratio * naturalRpm > SPEED_MAX_RPM ? null : [q.ratio * naturalRpm, q.transmissibility]));
   const floorCase = instrument({ speedRadPerS: bench });
-  const floorNow = more && step === 1 ? cycle(floorCase) : [], floorStill = more && step === 1 ? at(floorCase, periodOf(floorCase) / 4) : null;
-  const floorCurve = more && step === 1 ? curvePoints(floorCase) : [];
+  const floorNow = more && open && step === 1 ? cycle(floorCase) : [], floorStill = more && open && step === 1 ? at(floorCase, periodOf(floorCase) / 4) : null;
+  const floorCurve = more && open && step === 1 ? curvePoints(floorCase) : [];
 
   return <section className="try-velocity" data-testid="v04-experiment" aria-label="A machine on spring and damper mounts" data-step={step} data-time={(running ? t : 0).toFixed(4)} data-explored={explored} onKeyDown={space}>
     <nav className="v04-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v04-instruction">{INSTRUCTION[step]}</p>
+    <div className="gear-controls"><Choice name="v04-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className={step === 1 ? 'v04-stage v04-two' : 'v04-stage'}>{plot ? <div>{plot}</div> : null}{rig}</div>
     <p className="vel-observation" role="status" data-testid="v04-says">{says}</p>
@@ -175,11 +178,11 @@ export function TryIsolation() {
         <Choice name="v04-run-speed" legend="Speed" options={RUN_SPEEDS.map((s) => [s.id, s.label] as const)} value={speed} onPick={(s) => { if (s !== speed) { commit({ speed: s }); hold(); } }} />
       </> : null}
       {step === 3 ? <Choice name="v04-mount" legend="Mounts" options={MOUNTS.map((m) => [m.id, m.label] as const)} value={mount} onPick={(m) => { if (m !== mount) { commit({ mount: m }); hold(); } }} /> : null}
-      <Choice name="v04-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {step === 1 ? <>
+      {!open ? <p data-testid="v04-more-waits">{MORE_WAITS}</p> : null}
+      {step === 1 && open ? <>
         <p data-testid="v04-begin">{beginSentence()}</p>
         <p data-testid="v04-peak">{peakSentence()}</p>
         <label className={whole ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v04-whole" /><span className="gear-dot" aria-hidden="true" />Show the whole curve</label>
@@ -207,20 +210,20 @@ export function TryIsolation() {
         </section> : null}
       </> : null}
       {step === 2 && more ? <>
-        <p data-testid="v04-parts">{partsSentence()}</p>
-        <LinePlot testId="v04-both" height={260} x={R_X} y={TR_Y} lines={[{ axis: 'y', at: 1, label: 'TR = 1' }, { axis: 'x', at: CROSSOVER_RATIO, label: 'r = √2' }]}
+        {open ? <p data-testid="v04-parts">{partsSentence()}</p> : null}
+        {open ? <LinePlot testId="v04-both" height={260} x={R_X} y={TR_Y} lines={[{ axis: 'y', at: 1, label: 'TR = 1' }, { axis: 'x', at: CROSSOVER_RATIO, label: 'r = √2' }]}
           series={[{ name: 'Light damper', points: ratioLine(curvePoints(machine({ dampingNsPerM: LIGHT_C }))) }, { name: 'Heavy damper', points: ratioLine(curvePoints(machine({ dampingNsPerM: HEAVY_C }))) }]}
-          summary="Both curves cross at 1.41 times the natural frequency." />
+          summary="Both curves cross at 1.41 times the natural frequency." /> : null}
         <LinePlot testId="v04-trace" height={240} x={{ name: 'Time', unit: 's', min: 0, max: period }} y={{ name: 'Force', unit: 'N', min: -1250, max: 1250, step: 500 }}
           series={[{ name: 'Force on the floor', points: traceOf(samples, 'floorForce') }, { name: 'Shaking force', points: traceOf(samples, 'force') }, { name: 'Spring part', points: traceOf(samples, 'springForce') }, { name: 'Damper part', points: traceOf(samples, 'damperForce') }]}
           {...(watched && now ? { cursor: { x: t, ys: [now.floorForce!] } } : {})} summary={'One cycle of the forces. ' + described} />
       </> : null}
-      {step === 3 && more ? <>
+      {step === 3 && more && open ? <>
         <PlotTable caption="The three mounts at 600 rev/min" columns={mountColumns} rows={MOUNTS.map(mountRow)} testId="v04-mounts" />
         <LinePlot testId="v04-sink" height={220} x={{ name: 'Isolation', unit: '%', min: 0, max: 100, step: 20 }} y={{ name: 'Squeeze δst', unit: 'mm', min: 0, max: 50, step: 10 }}
-          series={[{ name: 'The three mounts', points: MOUNTS.map((m): PlotPoint => { const s = solved(machine({ stiffnessNPerM: m.k })); return [s.isolationPercent!, 1000 * s.staticDeflectionM]; }) }]}
+          series={[{ name: 'Mounts with the rig’s damper', points: sinkCurve(), dots: mountPoints() }]}
           cursor={{ x: solved(caseOf(3, inputs)).isolationPercent!, ys: [1000 * solved(caseOf(3, inputs)).staticDeflectionM] }}
-          summary="Softer mounts sink further and isolate more." />
+          summary="The curve rises ever more steeply: softer mounts sink further and isolate more. The three mounts are marked on it, and the line cursor is at the mounts on the stage." />
         <p data-testid="v04-rule">{quickRuleSentence()}</p>
       </> : null}
 
@@ -240,8 +243,8 @@ export function TryIsolation() {
         <div><dt>Shaking force F₀</dt><dd>200 N</dd></div>
         <div><dt>Running speed</dt><dd>{p ? `${fig((p.speedRadPerS * 60) / (2 * Math.PI), 0)} rev/min (${sig(p.speedRadPerS)} rad/s)` : '0 rev/min'}</dd></div>
       </dl>
-      {more && step === 3 ? <PlotTable caption="One cycle of the case on the stage" columns={['t (s)', 'Shaking force (N)', 'x (mm)', 'Floor force (N)']}
-        rows={samples.map((q) => [fig(q.timeS, 4), fig(q.force!, 1), fig(1000 * q.displacement!, 3), fig(q.floorForce!, 1)])} testId="v04-table" /> : null}
+      {more && step !== 1 ? <PlotTable caption="One cycle of the case on the stage" columns={['t (s)', 'Shaking force (N)', 'x (mm)', 'Spring part (N)', 'Damper part (N)', 'Floor force (N)']}
+        rows={samples.map((q) => [fig(q.timeS, 4), fig(q.force!, 1), fig(1000 * q.displacement!, 3), fig(q.springForce!, 1), fig(q.damperForce!, 1), fig(q.floorForce!, 1)])} testId="v04-table" /> : null}
       <p>Steady running only: the run-up is not computed. A shaking force of fixed size, ideal mounts and a rigid floor. Draft content, faculty review pending.</p>
     </div></details>
   </section>;
