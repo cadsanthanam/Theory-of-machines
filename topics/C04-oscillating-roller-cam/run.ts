@@ -20,8 +20,7 @@ export const swingRun = defineStructuredSweptRun({
     rollerRadius: { label: 'radius of the roller', unitSI: 'm' },
     direction: { label: 'way the cam turns', unitSI: '' },
   },
-  // The specification names no solver setting: only the versions of other topics' models are recorded.
-  solver: {},
+  solver: { method: { label: 'method', unitSI: '', value: 'closed form and bisection' } },
   coordinate: { label: 'cam angle from the start of the rise', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI },
   read: validate,
   solve: (p: SwingCamInput) => solve(p),

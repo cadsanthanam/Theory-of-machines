@@ -19,8 +19,7 @@ export const discCamRun = defineStructuredSweptRun({
     e: { label: 'follower line from the turning centre, to the right positive', unitSI: 'm' },
     Rr: { label: 'radius of the roller', unitSI: 'm' },
   },
-  // The specification names no solver setting: only the versions of other topics' models are recorded.
-  solver: {},
+  solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },
   coordinate: { label: 'cam angle, anticlockwise from the starting position', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI, roundedBounds: true },
   read: validate,
   solve: (p: DiscCamInput) => solve(p),

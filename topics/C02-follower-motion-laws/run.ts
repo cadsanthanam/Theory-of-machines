@@ -21,8 +21,7 @@ export const motionRun = defineStructuredSweptRun({
     returnLaw: { label: 'law of the return', unitSI: '' },
     camSpeed: { label: 'speed of the cam', unitSI: 'rad/s' },
   },
-  // The specification names no solver setting: only the versions of other topics' models are recorded.
-  solver: {},
+  solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },
   coordinate: { label: 'cam angle from the start of the rise', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI },
   read: validate,
   solve: (p: MotionInput) => solve(p),

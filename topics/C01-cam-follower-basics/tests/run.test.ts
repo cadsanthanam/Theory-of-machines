@@ -53,8 +53,8 @@ describe('C01 runs', () => {
     const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<DiscCamInput>;
     expect(discCamRun.model.solve(read)).toEqual(run.result);
     expect(solve(read.parametersSI)).toEqual(run.result);
-    // SSOT 2.4: no solver setting, and no model of another topic is used.
-    expect(read.solverConfig).toEqual({});
-    for (const solverConfig of [{ method: 'closed form' }, { modelC01: metadata.modelApiVersion }]) expect(discCamRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+    // What the calculation records about itself: its method, and no model of another topic is used.
+    expect(read.solverConfig).toEqual({ method: 'closed form' });
+    for (const solverConfig of [{}, { method: 'other' }, { method: 'closed form', modelC01: metadata.modelApiVersion }]) expect(discCamRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
   });
 });

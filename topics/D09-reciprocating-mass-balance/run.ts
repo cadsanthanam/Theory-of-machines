@@ -3,7 +3,8 @@
 // model's own rules. The models whose equations D09 consumes (D01, K06, D07 and D08) are recorded with their versions.
 import { defineStructuredSweptRun } from '../../src/shared/plant/bench/runAdapter';
 import type { Outcome } from '../../src/shared/scientific-run';
-import { CONVENTION_ID, MODEL_ID, query, snapshotOf, solve, validate } from './model';
+import { ZERO_FACTOR } from '../D07-rotating-mass-balance-one-plane/model';
+import { CONVENTION_ID, HARMONIC_POINTS_MAX, HARMONIC_POINTS_MIN, MODEL_ID, query, snapshotOf, solve, validate } from './model';
 import type { Params, QueryData, RunData } from './model';
 import { metadata } from './topic';
 
@@ -26,8 +27,12 @@ export const reciprocatingBalanceRun = defineStructuredSweptRun<Params, RunData,
     cylinders: { label: 'cylinders in order along the shaft: crank angle and distance from the middle of the engine of each', unitSI: 'rad and m' },
     counterweight: { label: 'share of the mass times crank radius carried opposite the crank, and the radius of the counterweight', unitSI: '1 and m' },
   },
-  // The specification names no solver setting: only the versions of other topics' models are recorded.
-  solver: {},
+  solver: {
+    method: { label: 'method', unitSI: '', value: 'closed form at each crank angle; harmonics by the trapezoid rule; largest values by grid and golden section' },
+    zeroRule: { label: 'part of a natural scale below which a sum of arrows counts as zero', unitSI: '1', value: ZERO_FACTOR },
+    harmonicPointsMin: { label: 'fewest points of a turn used for the harmonics', unitSI: '1', value: HARMONIC_POINTS_MIN },
+    harmonicPointsMax: { label: 'most points of a turn used for the harmonics', unitSI: '1', value: HARMONIC_POINTS_MAX },
+  },
   coordinate: CRANK_ANGLE,
   read: (raw) => validate(raw),
   solve: solved,

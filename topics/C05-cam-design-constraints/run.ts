@@ -19,8 +19,7 @@ export const designRun = defineStructuredSweptRun({
     searchFrom: { label: 'start of the search range', unitSI: '' },
     searchTo: { label: 'end of the search range', unitSI: '' },
   },
-  // The specification names no solver setting: only the versions of other topics' models are recorded.
-  solver: {},
+  solver: { method: { label: 'method', unitSI: '', value: 'grid and bisection' } },
   coordinate: { label: 'cam angle from the start of the rise', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI },
   read: validate,
   solve: (p: DesignInput) => solve(p),
