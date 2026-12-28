@@ -219,7 +219,7 @@ export function foundSentence(id: ActivityId): string {
     const d = dataOf();
     return `Two straight parts of ${metres(d.spanLengthM)} m and two curved parts make ${metres(d.beltLengthM)} m of belt.`;
   }
-  return `The closer the shafts, the less the belt wraps the small pulley. At ${CROSSED_CLOSE_MM} mm it wraps only ${wrapDeg(dataOf(stepInput(CROSSED_CLOSE_MM)).wrapSmallerRad)}°.`;
+  return `The closer the shafts, the less the open belt wraps the small pulley. At ${CROSSED_CLOSE_MM} mm it wraps only ${wrapDeg(dataOf(stepInput(CROSSED_CLOSE_MM)).wrapSmallerRad)}°.`;
 }
 /** The "What you found" sentence for what was tried, or an empty string while there is nothing to say yet. */
 export const observation = (id: ActivityId, tried: readonly Tried[]): string => (explored(id, tried) ? foundSentence(id) : '');
@@ -283,9 +283,9 @@ export function moreLines(id: ActivityId): readonly string[] {
     ];
   }
   if (id === 'A002') {
-    const d = dataOf(), p = F05_DEFAULT_INPUT, piSum = (Math.PI * (p.driverDiameterM + p.drivenDiameterM)) / 2;
+    const d = dataOf(), p = F05_DEFAULT_INPUT;
     return [
-      `The exact formula, term by term: 2C cos γ = ${fig(2 * d.spanLengthM, 4)} m, π(R + r) = ${fig(piSum, 4)} m, 2γ(R − r) = ${fig(d.arcDriverM + d.arcDrivenM - piSum, 4)} m.`,
+      `The exact formula, term by term: 2C cos γ = ${fig(2 * d.spanLengthM, 4)} m, π(R + r) = ${fig(d.halfRimsM, 4)} m, 2γ(R − r) = ${fig(d.extraArcM, 4)} m.`,
       `The short formula (approximate) gives ${metres(d.shortFormulaLengthM)} m, ${diff(d.shortFormulaShortfallM)} mm short of the exact length.`,
       `The belt is ${size(p.beltThicknessM)} mm thick. Its middle line is π × ${size(p.beltThicknessM)} = ${mm(d.centreLineLengthM! - d.beltLengthM)} mm longer than the length on the pulleys: ${metres(d.centreLineLengthM!)} m. Belt makers may quote either length, so check which one is meant.`,
     ];
@@ -355,10 +355,9 @@ export function driveScene(p: F05Input = F05_DEFAULT_INPUT) {
     { pulley: 'driver' as const, words: turnWord(p.driverSpeedRadPerS) },
     { pulley: 'driven' as const, words: turnWord(d.drivenSpeedRadPerS) },
   ];
-  const small = p.driverDiameterM <= p.drivenDiameterM ? pulleys[0] : pulleys[1];
   return {
     pulleys, belt, arrows, senses,
-    gamma: { at: small.centre, label: `γ = ${fineDeg(d.beltLineAngleRad)}°` },
+    gamma: { label: `γ = ${fineDeg(d.beltLineAngleRad)}°` },
     scale: { length: SPEED_SCALE.length, label: SPEED_SCALE.label },
   };
 }

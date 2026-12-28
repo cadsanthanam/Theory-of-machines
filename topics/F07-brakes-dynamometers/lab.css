@@ -4,6 +4,8 @@
 @media(min-width:900px){.f07-stage-row{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 .f07-stage-row>div{min-width:0}
 .f07-stage{display:block;width:100%;margin:0 auto}
+/* No drawing of this topic is dragged, so a finger that starts on one scrolls the page (the shared stage style forbids it). */
+.vel-stage.f07-stage{touch-action:auto}
 .f07-under{margin:4px 0 0;font-size:13px;line-height:18px}
 .f07-badge{display:inline-block;margin:6px 0 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600}
 .f07-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 8px;padding:0}
@@ -18,7 +20,7 @@
 .f07-figure svg{width:100%}
 .f07-two{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:600px){.f07-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .f07-two>*{min-width:0}
-.f07-predict{margin:0 0 4px}
+.f07-two .f07-badge{margin:4px 0 0}
 .f07-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .f07-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .f07-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

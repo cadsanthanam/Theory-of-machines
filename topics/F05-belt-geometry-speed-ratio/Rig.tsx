@@ -61,8 +61,10 @@ export interface DriveProps {
   readonly values?: boolean;
   /** The belt-speed arrows and their scale. */
   readonly speed?: boolean;
-  /** The curved arrows of the pulleys. */
-  readonly senses?: boolean;
+  /** The curved arrows of the pulleys, or of the driver alone. */
+  readonly senses?: boolean | 'driver';
+  /** The shaded angles of wrap; drawn unless this is false. */
+  readonly wraps?: boolean;
   /** The straight parts numbered. */
   readonly numbers?: boolean;
   /** The mark on the belt and a spoke on each pulley, at this distance after `loops` whole belt lengths. */
@@ -78,7 +80,7 @@ export interface DriveProps {
   readonly children?: (u: number) => ReactNode;
 }
 
-export function DriveDrawing({ p, label, testId, values, speed, senses, numbers, mark, pieces, triangle, ghost, names = true, pointer, className, children }: DriveProps) {
+export function DriveDrawing({ p, label, testId, values, speed, senses, wraps = true, numbers, mark, pieces, triangle, ghost, names = true, pointer, className, children }: DriveProps) {
   const { width, height } = DRIVE_STAGE, { svg, u } = useStageScale(width);
   const scene = driveScene(p), behind = ghost ? driveScene(ghost) : null;
   const belt = scene?.belt ?? null;
@@ -123,12 +125,12 @@ export function DriveDrawing({ p, label, testId, values, speed, senses, numbers,
       <line x1={scene.pulleys[0].centre[0]} y1={scene.pulleys[0].centre[1]} x2={scene.pulleys[1].centre[0]} y2={scene.pulleys[1].centre[1]} stroke="var(--ground)" strokeWidth={0.8 * u} strokeDasharray={`${8 * u} ${3 * u} ${2 * u} ${3 * u}`} />
       {behind ? <g>{behind.pulleys.map((q) => <circle key={q.which} cx={q.centre[0]} cy={q.centre[1]} r={q.radius} fill="none" stroke="var(--ground)" strokeWidth={u} strokeDasharray={`${5 * u} ${4 * u}`} />)}{behind.belt ? beltShape(behind.belt, true) : null}</g> : null}
       {scene.pulleys.map((q) => <circle key={q.which} data-pulley={q.which} cx={q.centre[0]} cy={q.centre[1]} r={q.radius} fill="var(--surface)" fillOpacity={0.75} stroke="var(--ground)" strokeWidth={1.4 * u} />)}
-      {belt ? belt.wraps.map((a) => <path key={a.pulley} data-wrap={a.pulley} d={sectorPath(a)} fill="var(--accent-soft)" fillOpacity={0.7} />) : null}
+      {belt && wraps ? belt.wraps.map((a) => <path key={a.pulley} data-wrap={a.pulley} d={sectorPath(a)} fill="var(--accent-soft)" fillOpacity={0.7} />) : null}
       {scene.pulleys.map((q) => <circle key={q.which} cx={q.centre[0]} cy={q.centre[1]} r={2.2 * u} fill="var(--ground)" />)}
       {belt ? beltShape(belt, false) : null}
       {parts()}
       {moving()}
-      {belt && senses ? scene.senses.map((s, i) => <TurnArrow key={s.pulley} centreMm={[scene.pulleys[i]!.centre[0], -scene.pulleys[i]!.centre[1]]} radiusMm={scene.pulleys[i]!.radius * 0.62} sense={s.words === 'anticlockwise' ? 1 : -1} u={u} />) : null}
+      {belt && senses ? scene.senses.filter((s) => senses === true || s.pulley === senses).map((s, i) => <TurnArrow key={s.pulley} centreMm={[scene.pulleys[i]!.centre[0], -scene.pulleys[i]!.centre[1]]} radiusMm={scene.pulleys[i]!.radius * 0.62} sense={s.words === 'anticlockwise' ? 1 : -1} u={u} />) : null}
       {speed ? scene.arrows.map((a, i) => <SpeedArrow key={i} from={a.from} to={a.to} u={u} />) : null}
       {triangle && belt ? <Triangle p={p} u={u} /> : null}
       {belt && pieces !== null && pieces !== undefined ? covered(p, pieces).map((f, i) => {

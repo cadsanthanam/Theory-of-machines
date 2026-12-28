@@ -61,7 +61,8 @@ export function TryBelt() {
     const i = Math.min(CENTRE_STEPS_MM.length - 1, Math.max(0, next));
     rest(); setStep(i); setExtra(null); setActed(true); note({ centreMm: CENTRE_STEPS_MM[i]! });
   };
-  const showExtra = (next: Extra) => { rest(); setExtra(next); setActed(true); if (next === 'crossed') note({ centreMm: CROSSED_CLOSE_MM }); };
+  // A case shown from More is not a shaft distance the learner stepped to, so it is not counted as one.
+  const showExtra = (next: Extra) => { rest(); setExtra(next); setActed(true); };
   const play = () => {
     setActed(true);
     if (!playing) note({ played: drive });
@@ -98,6 +99,8 @@ export function TryBelt() {
   const sentences = acted && (key !== 'A002' || done) ? stateSentences(p) : [];
   const says = observation(key, tried);
   const [nextKey, nextText] = NEXT[key];
+  // The shaft distance on the stage. While a case from More is shown the slider is off: it holds only the steps.
+  const apart = extra === 'fit' ? `${mmFine(dataOf(p).centreDistanceM)} mm` : `${extra === 'crossed' ? CROSSED_CLOSE_MM : cMm} mm`;
   const turned = reduced && key === 'A001' && joint >= 0 && fits
     ? (() => { const now = markAt(p, along), round = markAt(p, length); return `The motor pulley has turned ${degrees(now.driverTurnRad + loops * round.driverTurnRad)}° and the machine pulley ${degrees(now.drivenTurnRad + loops * round.drivenTurnRad)}°.`; })() : '';
   const label = acted ? stageText(p) : ENTRY_TEXT;
@@ -121,8 +124,8 @@ export function TryBelt() {
 
     <div className="gear-controls">
       {key === 'A001' ? <Choice name="f05-drive-kind" legend="The belt" options={[['open', 'Open'], ['crossed', 'Crossed']]} value={drive} onPick={pickDrive} /> : null}
-      {key === 'A003' ? <label className="f05-range"><span>Shaft distance: <span data-testid="f05-distance">{extra === 'fit' ? `${mmFine(dataOf(p).centreDistanceM)} mm` : `${extra === 'crossed' ? CROSSED_CLOSE_MM : cMm} mm`}</span></span>
-        <input type="range" min={0} max={CENTRE_STEPS_MM.length - 1} step={1} value={step} aria-valuetext={`${cMm} mm apart`} onKeyDown={stepKeys} onChange={(e) => goTo(Number(e.target.value))} data-testid="f05-slider" />
+      {key === 'A003' ? <label className="f05-range"><span>Shaft distance: <span data-testid="f05-distance">{apart}</span></span>
+        <input type="range" min={0} max={CENTRE_STEPS_MM.length - 1} step={1} value={step} disabled={extra !== null} aria-valuetext={`${apart} apart`} onKeyDown={stepKeys} onChange={(e) => goTo(Number(e.target.value))} data-testid="f05-slider" />
         <span className="f05-ends" aria-hidden="true"><span>{CENTRE_STEPS_MM[0]} mm</span><span>{CENTRE_STEPS_MM[CENTRE_STEPS_MM.length - 1]} mm</span></span></label> : null}
     </div>
 

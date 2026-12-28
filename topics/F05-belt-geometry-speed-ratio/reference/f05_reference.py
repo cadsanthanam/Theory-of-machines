@@ -714,6 +714,19 @@ def lesson_values():
     add("p107.slipCrossed", a_centre_short("crossed", 0.2, 0.4, 3.0)[0], "m")
     add("p108.slipOpenShort", a_centre_short("open", 0.2, 0.3, 1.2)[0], "m")
     add("p108.slipOpenShortB", a_centre_short("open", 0.2, 0.3, 2.4)[0], "m")
+
+    # terms that the printed working shows and the model gives as fields of their own (appended)
+    add("preset.sineOpen", 0.15 / 1.2)
+    add("preset.sineCrossed", 0.35 / 1.2)
+    add("p003.sine", 0.15 / 0.9)
+    add("p004.sine", 0.45 / 1.5)
+    add("p005.touchSine", 0.15 / 0.35)
+    add("p104.sine", 0.28 / 0.8)
+    add("p106.sine", 0.4 / 0.5)
+    Cs = a_centre_short("crossed", 0.25, 0.35, 3.0)[0]
+    add("p006.move", (a_length_at("crossed", 0.25, 0.35, Cs) - 3.0) / (2 * math.cos(a_gamma("crossed", 0.25, 0.35, Cs))), "m")
+    add("p006.rootTerm", 8 * 0.3 ** 2, "m2")
+    add("p107.rootTerm", 8 * 0.1 ** 2, "m2")
     return v
 
 

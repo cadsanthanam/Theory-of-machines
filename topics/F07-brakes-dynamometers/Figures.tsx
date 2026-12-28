@@ -10,18 +10,7 @@ import type { ActivityId } from './labCase';
 import { FIGURES } from './lesson';
 import type { BlockInput } from './model';
 import { BandDrawing, BlockDrawing, RopeDrawing } from './Rig';
-import { EXPERIMENT, bandCase, blockCase, stageText } from './view';
-
-/** The "Predict first" line of each idea, from the manuscript. */
-export const PREDICTIONS: Readonly<Record<string, string>> = {
-  brake: 'Where does the drum’s energy go when the brake stops it?',
-  direction: 'The drum turns counter-clockwise. Which way does it drag the block?',
-  lever: 'If the rubbing face were level with the pivot, would the direction of rotation matter?',
-  selfhelp: 'Is more help from friction always better?',
-  band: 'Which end of the band is tight: the one on the lever, or the one where the drum runs in?',
-  bandDirection: 'Reverse the drum. Does the braking torque go up or down?',
-  rope: 'With the same two readings, would a thicker rope mean more power or less?',
-};
+import { BADGES, EXPERIMENT, bandCase, blockCase, stageText } from './view';
 
 const text = (key: string): string => FIGURES[key]!.text;
 function Fig({ name, children }: { name: string; children: ReactNode }) {
@@ -35,7 +24,8 @@ export const lessonFigures: Readonly<Record<string, ReactNode>> = {
   frictionForces: <Fig name="frictionForces"><BlockDrawing input={preset()} forces="all" turning="ccw" label={text('frictionForces')} /></Fig>,
   leverForces: <Fig name="leverForces"><div className="f07-two">
     <BlockDrawing input={preset()} forces="lever" dims turning="hidden" label={stageText(preset())} />
-    <BlockDrawing input={blockCase(EXPERIMENT.faceStepsMm[5]) as BlockInput} forces="lever" dims turning="hidden" label={stageText(blockCase(EXPERIMENT.faceStepsMm[5]))} />
+    <div><BlockDrawing input={blockCase(EXPERIMENT.faceStepsMm[5]) as BlockInput} forces="lever" dims turning="hidden" label={stageText(blockCase(EXPERIMENT.faceStepsMm[5]))} />
+      <p className="f07-badge">{BADGES['self-locking']}</p></div>
   </div></Fig>,
   bandBoth: <Fig name="bandBoth"><div className="f07-two">{(['cw', 'ccw'] as const).map((s) =>
     <BandDrawing key={s} input={bandCase(s)} tensions values turning={s} label={stageText(bandCase(s))} />)}</div></Fig>,

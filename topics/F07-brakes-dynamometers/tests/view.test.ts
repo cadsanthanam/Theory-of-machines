@@ -72,11 +72,25 @@ describe('the activities against the reference', () => {
   it('the moments, pin and bearing forces and heat of More are those printed', () => {
     const more = Object.fromEntries(v.blockMore(40, 'ccw'));
     expect(more).toMatchObject({ 'Moment of the pull, F a': '108.00 N·m', 'Moment of the push, N b': '114.69 N·m', 'Moment of friction, μ N c, with the pull': '6.69 N·m',
-      'Arm of N with friction, b − s μ c': '0.226 m (0.254 m reversed)', 'Force of the pivot pin on the lever': '341.6 N (286.8 N reversed)',
+      'Arm of N with friction, b − μ c (b + μ c reversed)': '0.226 m (0.254 m reversed)', 'Force of the pivot pin on the lever': '341.6 N (286.8 N reversed)',
       'Force of the bearing on the drum': '506.3 N (450.5 N reversed)', 'Heat rate': '841 W (748 W reversed)' });
     expect(Object.fromEntries(v.blockMore(40, 'cw'))).toHaveProperty(['Moment of friction, μ N c, against the pull'], '5.95 N·m');
     expect(v.blockMore(700, 'ccw').map((r) => r[0])).not.toContain('Moment of the push, N b');
     expect(v.bandMore().map((r) => r[1])).toEqual(['2.669 with θ = 3.927 rad', 'F a = T b, with T the tension at the lever end', '89.9 N', '239.9 N', '6.29 kW', '2.36 kW']);
+  });
+  // The height is the reference's (F5: 685.7 mm), on the sense it is given for; the other way round there is no such height (SSOT 3.4).
+  it('More gives the self-grip height only where friction helps, and names the arm that is used', () => {
+    const height = 'Grips by itself with the face this far below the pivot';
+    const rows = (face: number, sense: 'ccw' | 'cw') => Object.fromEntries(v.blockMore(face, sense));
+    for (const face of faces) {
+      expect(rows(face, 'cw'), `cw ${face}`).not.toHaveProperty([height]);
+      if (face === 0) expect(rows(face, 'ccw')).not.toHaveProperty([height]);
+      else expect(rows(face, 'ccw')[height], `ccw ${face}`).toBe('685.7 mm');
+    }
+    expect(Object.keys(rows(40, 'cw'))).toContain('Arm of N with friction, b + μ c (b − μ c reversed)');
+    expect(rows(40, 'cw')['Arm of N with friction, b + μ c (b − μ c reversed)']).toBe('0.254 m (0.226 m reversed)');
+    expect(rows(0, 'ccw')).toHaveProperty(['Arm of N with friction, b'], '0.240 m (0.240 m reversed)');
+    expect(rows(700, 'ccw')).toHaveProperty(['Arm of N with friction, b − μ c'], '−0.005 m');
   });
   it('the tension round the band at the reference angles', () => {
     for (const c of casesOf('F9')) {

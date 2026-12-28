@@ -8,7 +8,7 @@ import { askFor } from './labCase';
 import { predictions } from './lesson';
 import { DriveDrawing, Strip } from './Rig';
 import { F05_DEFAULT_INPUT } from './model';
-import { LAB_LINKS, PRESET, STOCK_LENGTH_M, dataOf, figureTexts, inputFor, stepInput } from './view';
+import { DRIVE_STAGE, LAB_LINKS, PRESET, STOCK_LENGTH_M, dataOf, driveScene, figureTexts, inputFor, stepInput } from './view';
 
 const texts = figureTexts();
 const text = (key: string) => texts[key]!;
@@ -28,8 +28,19 @@ const pair = (children: (p: typeof open) => ReactNode) => <div className="f05-tw
 
 const stock = inputFor({ drive: 'open', d1Mm: PRESET.d1Mm, d2Mm: PRESET.d2Mm, lengthM: STOCK_LENGTH_M });
 
+/** The sizes, the shaft distance and the motor's speed on the Overview drawing: view.ts's labels of it, after the two pulley names. */
+function driveLabels(u: number): ReactNode {
+  const [small, large] = driveScene(open)!.pulleys, [, , d1, d2, apart, motor] = text('drive').labels!;
+  return <g data-label="sizes" fontSize={12 * u}>
+    <text x={small.centre[0]} y={small.centre[1] + small.radius + 14 * u} textAnchor="middle">{d1}</text>
+    <text x={large.centre[0]} y={large.centre[1] + 18 * u} textAnchor="middle">{d2}</text>
+    <text x={(small.centre[0] + large.centre[0]) / 2} y={small.centre[1] - 5 * u} textAnchor="middle">{apart}</text>
+    <text x={4} y={DRIVE_STAGE.height - 6}>{motor}</text>
+  </g>;
+}
+
 export const figures: Readonly<Record<string, ReactNode>> = {
-  drive: <Fig name="drive"><DriveDrawing p={open} label={text('drive').alt} senses /></Fig>,
+  drive: <Fig name="drive"><DriveDrawing p={open} label={text('drive').alt} senses="driver" wraps={false}>{driveLabels}</DriveDrawing></Fig>,
   triangle: <Fig name="triangle" concept="tangent">{pair((p) => <DriveDrawing p={p} label={`${p.drive === 'open' ? 'Open' : 'Crossed'} belt with its right-angled triangle`} triangle names={false} />)}</Fig>,
   wraps: <Fig name="wraps" concept="wrap">{pair((p) => <DriveDrawing p={p} label={`${p.drive === 'open' ? 'Open' : 'Crossed'} belt with the angle of each pulley that it covers shaded`} values names={false} />)}</Fig>,
   unrolled: <Fig name="unrolled" concept="length">

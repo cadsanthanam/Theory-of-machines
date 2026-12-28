@@ -6596,6 +6596,66 @@
       "value": 0.8057495677949134,
       "unit": "m",
       "source": "f05:L596"
+    },
+    {
+      "key": "preset.sineOpen",
+      "value": 0.125,
+      "unit": "1",
+      "source": "f05:L597"
+    },
+    {
+      "key": "preset.sineCrossed",
+      "value": 0.2916666666666667,
+      "unit": "1",
+      "source": "f05:L598"
+    },
+    {
+      "key": "p003.sine",
+      "value": 0.16666666666666666,
+      "unit": "1",
+      "source": "f05:L599"
+    },
+    {
+      "key": "p004.sine",
+      "value": 0.3,
+      "unit": "1",
+      "source": "f05:L600"
+    },
+    {
+      "key": "p005.touchSine",
+      "value": 0.4285714285714286,
+      "unit": "1",
+      "source": "f05:L601"
+    },
+    {
+      "key": "p104.sine",
+      "value": 0.35000000000000003,
+      "unit": "1",
+      "source": "f05:L602"
+    },
+    {
+      "key": "p106.sine",
+      "value": 0.8,
+      "unit": "1",
+      "source": "f05:L603"
+    },
+    {
+      "key": "p006.move",
+      "value": 0.00038401988264036703,
+      "unit": "m",
+      "source": "f05:L604"
+    },
+    {
+      "key": "p006.rootTerm",
+      "value": 0.72,
+      "unit": "m2",
+      "source": "f05:L605"
+    },
+    {
+      "key": "p107.rootTerm",
+      "value": 0.08000000000000002,
+      "unit": "m2",
+      "source": "f05:L606"
     }
   ]
 }

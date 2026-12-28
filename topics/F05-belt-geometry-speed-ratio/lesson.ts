@@ -2,7 +2,6 @@
 // name is one of view.ts's figureTexts(). The wording is the draft manuscript's.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { F05_DEFAULT_INPUT } from './model';
-import { metadata } from './topic';
 import { CROSSED_CLOSE_MM, PRESET, beltSpeed, dataOf, diff, drivenSpeeds, figureTexts, fitInput, inputFor, metres, mm, mmFine, rpm, signedRatio, size, stepInput, trim, wrapDeg, fineDeg } from './view';
 
 const open = dataOf(), crossed = dataOf(stepInput(PRESET.cMm, 'crossed'));
@@ -19,7 +18,7 @@ const checkSpeed = trim(rpm(dataOf(inputFor(CHECK)).drivenSpeedRadPerS));
 const d1 = PRESET.d1Mm, d2 = PRESET.d2Mm, r = d1 / 2, R = d2 / 2, C = PRESET.cMm, n1 = PRESET.revPerMin;
 const t = size(F05_DEFAULT_INPUT.beltThicknessM), apart = `${trim((C / 1000).toFixed(1))} m`;
 const smallWrap = `${wrapDeg(open.wrapSmallerRad)}°`, largeWrap = `${wrapDeg(open.wrapDrivenRad)}°`, crossedWrap = `${wrapDeg(crossed.wrapDriverRad)}°`;
-const radiiOpen = `(${R} − ${r})/${C} = ${trim(((R - r) / C).toFixed(4))}`, radiiCrossed = `(${R} + ${r})/${C} = ${trim(((R + r) / C).toFixed(4))}`;
+const radiiOpen = `(${R} − ${r})/${C} = ${trim(open.sinBeltLineAngle.toFixed(4))}`, radiiCrossed = `(${R} + ${r})/${C} = ${trim(crossed.sinBeltLineAngle.toFixed(4))}`;
 
 export const lesson: LessonData = {
   topicId: 'F05',
@@ -31,7 +30,6 @@ export const lesson: LessonData = {
       'All three come from the shape of the belt. It has two straight parts and two curved parts. The straight parts just touch the pulleys.',
       'You will also learn how much of each pulley the belt covers. That matters later, when the belt has to pull a load.',
       'Skills you will use: a tangent is at right angles to the radius where it touches; arc length is radius times angle in radians; degrees to radians; Pythagoras’ rule; rev/min to rad/s; rim speed is angular speed times radius.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'An open flat belt joins a small pulley to a large one (open means the belt does not cross itself). Does it cover more than half of the small pulley, less than half, or exactly half?',
     guessNote: 'Write your guess down. The first activity of the experiment shows it.',
@@ -83,7 +81,7 @@ export const lesson: LessonData = {
     },
     {
       id: 'wrap', title: 'How much of each pulley the belt covers', figure: 'wraps',
-      gist: 'An open belt covers less than half of the small pulley and more than half of the large one.',
+      gist: 'The straight parts are tilted, and the tilt sets how much of each pulley the belt covers.',
       body: [
         'The angle of wrap is the angle of the pulley that the belt touches. Half a turn is 180°.',
         'The straight parts are tilted by γ. So each curved part is shorter or longer than half a turn by 2γ.',
@@ -152,7 +150,7 @@ export const lesson: LessonData = {
     },
     {
       id: 'direction', title: 'Which way it turns', figure: 'directions',
-      gist: 'An open belt turns both pulleys the same way. A crossed belt turns them opposite ways.',
+      gist: 'The belt carries the motion from rim to rim, so the way it runs round a pulley sets the way that pulley turns.',
       body: [
         'An open belt runs round both pulleys the same way. So both turn the same way.',
         'A crossed belt runs round them opposite ways. So they turn opposite ways.',
@@ -181,7 +179,7 @@ export const lesson: LessonData = {
         'To find that shortest belt, put C = R + r into the exact length. A crossed belt then has no straight parts, so it is 2π(R + r). An open belt still has two straight parts.',
         'A common mistake: "The short formula’s centre distance is exact." It is never too small, and it is usually a little too large.',
       ],
-      equations: ['first value: 2C² − bC + (R ∓ r)² = 0, where b = L − π(R + r); take the larger root', 'correction: C_new = C + (L − L(C)) / (2 cos γ)', 'shortest open belt: the exact open length with C = R + r, where sin γ = (R − r)/(R + r)', 'shortest crossed belt: 2π(R + r)'],
+      equations: ['first value: 2C² − bC + (R ∓ r)² = 0, where b = L − π(R + r); take the larger root', 'corrected C = C + (L − L(C)) / (2 cos γ)', 'shortest open belt: the exact open length with C = R + r, where sin γ = (R − r)/(R + r)', 'shortest crossed belt: 2π(R + r)'],
       example: `A ${metres(fit.beltLengthM)} m open belt on the ${d1} mm and ${d2} mm pulleys. The short formula gives C = ${mmFine(fit.shortFormulaCentreDistanceM!)} mm. The true length there is a little over ${metres(fit.beltLengthM)} m. One correction gives C = ${mmFine(fit.centreDistanceM)} mm.`,
       check: {
         task: `For the open drive of this topic (shafts ${apart} apart), you move the shafts ${MOVE_MM} mm further apart. The belt must be longer by about:`,
