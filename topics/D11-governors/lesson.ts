@@ -86,3 +86,48 @@ export const lesson: LessonData = {
     ],
   },
 };
+
+// ---- The figures of the written pages: a title, an optional note, and the words that replace the drawing for a reader who cannot see it.
+export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; readonly note?: string }>> = {
+  setup: { title: 'An engine, a generator and a governor', text: 'An engine drives a generator that lights some lamps. A governor spins on top of the engine. Its sleeve moves a lever that opens or closes the throttle.' },
+  speed: { title: 'Two kinds of speed change', note: 'A sketch.', text: 'A graph of speed against time. The speed wobbles a little in every cycle. When the load drops, the whole level moves up, and then comes back down.' },
+  ball: { title: 'The forces on one ball', note: 'For a Watt governor.', text: 'A ball on an arm. Its weight pulls down and the arm pulls up and inward. Together they make one level pull toward the spindle.' },
+  pair: { title: 'A Watt governor and a Porter governor at the same place', text: 'Two governors drawn from the front. The first has only two arms with balls. The second also has a heavy sleeve joined to the balls by two lower arms.' },
+  'watt-half': { title: 'Watt governor', text: 'A Watt governor from the front: a spindle, two arms of length L from a pivot at the top, and a ball at the end of each. The balls are r from the spindle and h below the pivot.' },
+  'porter-half': { title: 'Porter governor', text: 'A Porter governor from the front: the same two arms and balls, with two lower arms down to a heavy sleeve on the spindle.' },
+  friction: { title: 'Friction at the sleeve', text: 'When the sleeve tries to rise, friction pushes down on it. When it tries to fall, friction pushes up. So there are two speed curves with a gap between them.' },
+  'rising-half': { title: 'Sleeve rising', text: 'The sleeve rising: its weight pulls down and the friction force also points down.' },
+  'falling-half': { title: 'Sleeve falling', text: 'The sleeve falling: its weight pulls down and the friction force points up.' },
+  'band-plot': { title: 'Rising and falling speeds', text: 'Speed against ball radius for the governor with friction. The rising speed is above the falling speed at every radius, and the gap between them is shaded as the dead band.' },
+  hartnell: { title: 'A Hartnell governor', text: 'A Hartnell governor. Two bent levers turn about pivots near the spindle. A ball sits on top of each upright arm, and the level arms push the sleeve against a spring.' },
+  classes: { title: 'Controlling force for three spring settings', note: 'The lines are carried on past the inner stop to show where they cross the axis.', text: 'Controlling force against ball radius: three straight lines. The line of the weakest spring setting meets the radius axis to the right of the spindle, so it is stable. The middle one passes through the origin, so it is isochronous. The line of the strongest setting meets the axis to the left of the spindle, so it is unstable.' },
+};
+
+// ---- The words of the three activities. What the learner sees is worded from the model in view.ts.
+export type Activity = 1 | 2 | 3;
+export interface ActivityText {
+  readonly title: string; readonly start: string; readonly act: string; readonly predict: string;
+  /** The answers offered for the guess; none is marked. */
+  readonly options: readonly string[];
+  readonly lookFor: string;
+}
+export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
+  1: { title: 'Change the load',
+    start: 'The engine drives the generator at full load. The throttle is wide open and the sleeve rests on its bottom stop.',
+    act: 'Switch the load from full to half to none and watch the balls.',
+    predict: 'Before you switch to no load: will the engine run faster, slower or at the same speed?',
+    options: ['Faster', 'Slower', 'The same'],
+    lookFor: 'where the balls go, how far the sleeve rises and what speed the engine settles at.' },
+  2: { title: 'The sticky sleeve',
+    start: 'There is friction at the sleeve.',
+    act: 'Change the speed slowly, up and then down, with the slider or the − and + buttons.',
+    predict: 'Before your first step up: will the sleeve move at once, or only after a bit more speed?',
+    options: ['Moves at once', 'Needs a bit more speed'],
+    lookFor: 'the speed at which the sleeve first moves, going up and coming down.' },
+  3: { title: 'Set the spring',
+    start: 'This is a Hartnell governor: a spring replaces the heavy sleeve.',
+    act: 'Choose a spring setting, then run it through the travel. Do all three settings.',
+    predict: 'Before the strongest setting: will the governor be stable, hold one speed, or fail to hold a speed?',
+    options: ['Stable', 'One speed', 'Cannot hold a speed'],
+    lookFor: 'whether the speed rises, stays the same or falls as the balls go out.' },
+};
