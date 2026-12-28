@@ -61,8 +61,20 @@ export interface ShipDrawingProps {
   readonly rising?: boolean;
   /** The distance between the bearings, written under them. */
   readonly span?: string;
+  /** Seen from above, draw the turn as a curved arrow instead of a dot or a cross. */
+  readonly curved?: boolean;
 }
-export function ShipDrawing({ u, view, manoeuvre, sense = 1, momentum = true, turn = 'Ω', couple = true, rising, span }: ShipDrawingProps) {
+/** A turn seen from above: an arc of two thirds of a circle, anticlockwise for Ω toward the viewer. */
+function Curve({ at, anticlockwise, colour }: { at: Spot; anticlockwise: boolean; colour: string }) {
+  const r = 17, spot = (deg: number) => ({ x: at.x + r * Math.cos((deg * Math.PI) / 180), y: at.y - r * Math.sin((deg * Math.PI) / 180) });
+  const [from, to, before] = anticlockwise ? [-30, 210, 188] : [210, -30, -8];
+  const a = spot(from), b = spot(to);
+  return <g data-curve={anticlockwise ? 'anticlockwise' : 'clockwise'}>
+    <path d={`M${a.x.toFixed(2)} ${a.y.toFixed(2)}A${r} ${r} 0 1 ${anticlockwise ? 0 : 1} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`} fill="none" stroke={colour} strokeWidth={3} />
+    <Arrow from={spot(before)} to={b} colour={colour} name="turn" />
+  </g>;
+}
+export function ShipDrawing({ u, view, manoeuvre, sense = 1, momentum = true, turn = 'Ω', couple = true, rising, span, curved }: ShipDrawingProps) {
   const run = shipRun(manoeuvre, sense), plane = PLANE[view];
   const spin = arrowIn(plane, run.angularMomentum.vector)!;
   const turning = run.precession.size > 0, pushes = couple && run.tendency !== 'none';
@@ -101,7 +113,9 @@ export function ShipDrawing({ u, view, manoeuvre, sense = 1, momentum = true, tu
       ? (omega[1] !== 0 ? vertical(omega[1], 'var(--coupler)', 'turn', turn, '9 5')
         // Rolling: Ω lies along the axle, so it is drawn a little below it.
         : <g><Arrow from={{ x: G.x, y: G.y + 24 }} to={{ x: G.x + omega[0] * 60, y: G.y + 24 }} colour="var(--coupler)" name="turn" dash="9 5" /><Label x={G.x + omega[0] * 60 + 8} y={G.y + 29} u={u} anchor="start" name="turn">{turn}</Label></g>)
-      : headMark(run.precession.vector, 'var(--coupler)', 'turn', turn)) : null}
+      : curved && view === 'above'
+        ? <g><Curve at={corner} anticlockwise={run.precession.vector[2] > 0} colour="var(--coupler)" /><Label x={corner.x} y={corner.y - 23} u={u} name="turn">{turn}</Label></g>
+        : headMark(run.precession.vector, 'var(--coupler)', 'turn', turn)) : null}
     {pushes ? (m ? vertical(m[1], 'var(--output)', 'couple', 'M on rotor', '3 4') : headMark(run.activeCouple.vector, 'var(--output)', 'couple', 'M on rotor')) : null}
     {bow !== null ? <g data-push={run.tendency}>
       <path d={`M322 ${G.y + bow * 14}Q354 ${G.y + bow * 40} 334 ${G.y + bow * 74}`} fill="none" stroke="var(--marker)" strokeWidth={3.5} strokeDasharray="10 4 3 4" />
@@ -152,7 +166,7 @@ function Above({ u, psi = 0, sense = 1, momentum, couple, turn = 0 }: StandDrawi
     <line x1={O.x} y1={O.y} x2={centre.x} y2={centre.y} stroke="var(--moving)" strokeWidth={5} />
     <rect data-wheel="true" x={centre.x - 6} y={centre.y - 48} width={12} height={96} rx={4} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} transform={`rotate(${((-psi * 180) / Math.PI).toFixed(3)} ${centre.x.toFixed(2)} ${centre.y.toFixed(2)})`} />
     <circle cx={O.x} cy={O.y} r={7} fill="var(--ground)" />
-    {momentum ? <g><Arrow from={centre} to={out(D + sense * 48)} colour="var(--moving)" name="H" /><Label x={out(D + 58).x} y={out(D + 58).y + 5} u={u} name="H">H</Label></g> : null}
+    {momentum ? <g><Arrow from={centre} to={out(D + sense * 48)} colour="var(--moving)" name="H" /><Label x={out(D + sense * 58).x} y={out(D + sense * 58).y + 5} u={u} name="H">H</Label></g> : null}
     {couple ? <g><Arrow from={O} to={across(62)} colour="var(--output)" name="couple" dash="3 4" /><Label x={across(86).x} y={across(86).y + 5} u={u} name="couple">m g d</Label></g> : null}
     {turn !== 0 ? <g><HeadOn at={{ x: 26, y: 28 }} toward={turn > 0} colour="var(--coupler)" name="turn" /><Label x={44} y={33} u={u} anchor="start" name="turn">Ω</Label></g> : null}
     <Triad x={24} y={274} u={u} view="above" />

@@ -11,7 +11,7 @@ test('D12 Overview, Concepts and Recap: question, objectives, eight ideas with a
   if (mode !== 'preview') return;
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   await open(page, 'intro');
-  await expect(page.getByRole('heading', { name: /Why does the bow rise when the ship turns to port\?/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /What does the turbine do to the ship in a turn, and why\?/ })).toBeVisible();
   await expect(page.locator('.gear-goals li')).toHaveCount(4);
   await page.getByRole('link', { name: 'Read the concepts' }).click();
   await expect(page.locator('[data-concept]')).toHaveCount(8);
@@ -38,7 +38,7 @@ test('D12 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('D12 Solved problems: steps one at a time, then a practice problem with a hint, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
-  const worked = page.getByTestId('gear-D12-W1'), practice = page.getByTestId('gear-D12-P3');
+  const worked = page.getByTestId('gear-D12-P001'), practice = page.getByTestId('gear-D12-P006');
   for (let i = 0; i < 8; i++) { await worked.getByTestId('gear-step').click(); await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(i + 1); }
   await expect(worked.getByTestId('gear-step')).toHaveText('All steps shown');
   await worked.getByTestId('gear-answers').click();
@@ -62,7 +62,7 @@ test('D12 Assessment: eight questions, feedback names the slip, and answers surv
   await open(page, 'assessment');
   await expect(page.locator('.gear-card')).toHaveCount(8);
   await expect(page.getByTestId('gear-solution-button')).toHaveCount(0);
-  const q = page.getByTestId('gear-D12-T1');
+  const q = page.getByTestId('gear-D12-P101');
   await q.locator('input[type=text]').nth(0).fill('1125');
   await q.getByTestId('gear-check').click();
   await expect(q.getByTestId('gear-result')).toContainText('multiply by π/30');

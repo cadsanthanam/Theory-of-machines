@@ -11,6 +11,8 @@ values = {"gravity": G, "gravity_rounded": 9.81}
 # The force that carries the ship rotor's centre round the turn, m v^2 / R, and half of it on each bearing.
 values["ship_centripetal_N"] = 1800 * 12 ** 2 / 240
 values["ship_centripetal_per_bearing_N"] = values["ship_centripetal_N"] / 2
+# First worked example: the weight of the ship rotor.
+values["ship_rotor_weight_N"] = 1800 * G
 # Third question: the angular momentum of the wheel at 1200 rev/min.
 values["t2_momentum"] = 2.5 * 0.12 ** 2 * 1200 * RPM
 
