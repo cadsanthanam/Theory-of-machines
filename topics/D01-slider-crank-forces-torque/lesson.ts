@@ -5,7 +5,7 @@ import type { LessonData } from '../../src/shared/gears/lesson';
 import { DEG } from '../../src/shared/learning/authoring';
 import { STANDARD_GRAVITY_M_S2, d01ShortFormError, d01WorkBetween } from './model';
 import { at } from './content';
-import { RIG, fig, forcesOf, paramsOf, runOf, sig } from './view';
+import { RIG, fig, forcesOf, paramsOf, rpmOf, runOf, sig } from './view';
 import type { Activity, Settings } from './view';
 
 const rig = (thetaDeg: number, change: Partial<Settings> = {}) => forcesOf({ ...RIG, ...change, thetaDeg });
@@ -32,8 +32,8 @@ export const lesson: LessonData = {
     question: 'The gas pushes on the piston with the same force all the way along. Why is the turning push on the shaft so different from one crank position to another, and weaker early in the stroke when the engine runs fast?',
     paragraphs: [
       `A small single-cylinder engine stands on a test bench, with its cylinder horizontal. We call it the engine rig. Its crank is ${RIG.crankMm} mm long and its connecting rod ${RIG.rodMm} mm. The piston and the parts that move with it have a mass of ${RIG.massKg} kg. The crank turns at ${RIG.speedRadS} rad/s, and the gas pushes on the piston with a steady ${gas} N. A belt from the shaft drives a load.`,
-      'An engineer wants to know what turning push the shaft really gets. It is not simply the gas force.',
-      'Here is the one idea of this topic. The crank does not feel the gas force. It feels what is left after the piston has been speeded up or slowed down. And only the part of that force which acts across the crank turns the shaft.',
+      'An engineer wants to know what turning push the shaft really gets.',
+      'Here is the one idea of this topic. The crank does not feel the gas force. It feels what is left after the piston has been speeded up or slowed down.',
       'Before you start, recall the free-body diagram. It shows every force on one body. Newton’s second law: the forces on a body add up to its mass times its acceleration. A force turns a body about a point by the force times its distance from the point, measured at right angles.',
       'Other books use other names. The extended stop is the inner (or top) dead centre, and the folded stop is the outer (or bottom) dead centre. The crank-pin effort is the crank effort or tangential force, and the crank torque is the turning moment. The rod force is the thrust in the connecting rod, and the side thrust is the thrust on the cylinder wall.',
     ],
@@ -60,7 +60,7 @@ export const lesson: LessonData = {
     ['F_Q', 'Rod force, positive when the rod is pushed (compression)', 'N'],
     ['F_N', 'Side thrust: force of the cylinder wall on the piston, at right angles to the stroke, positive toward the side the crank pin is on during the first half turn', 'N'],
     ['F_T', 'Crank-pin effort: the part of the rod’s push across the crank, counter-clockwise positive', 'N'], ['F_R', 'Radial force: the part of the rod’s push along the crank, positive toward the shaft', 'N'],
-    ['T', 'Crank torque, counter-clockwise positive', 'N·m'], ['ω_rev', 'Reversal speed: the crank speed at which the piston effort is zero at a given angle', 'rad/s'],
+    ['T', 'Crank torque, counter-clockwise positive', 'N·m'], ['ωᵣₑᵥ', 'Reversal speed: the crank speed at which the piston effort is zero at a given angle', 'rad/s'],
   ],
   concepts: [
     { id: 'piston', title: 'The forces on the piston along the stroke', figure: 'piston',
@@ -83,7 +83,7 @@ export const lesson: LessonData = {
         `Where the piston is fastest, its acceleration is zero, and so is the inertia force. On the engine rig this happens at ${deg2(zeroAccel)}°.`,
         'Use the exact form unless a question asks for the short form.',
       ],
-      equations: ['F_I = −m_R a', 'Exact: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² − sin² θ)^(3/2)], with n = l / r', 'Short form, approximate: a ≈ −r ω² (cos θ + cos 2θ / n)', 'At the extended stop a = −r ω² (1 + r / l); at the folded stop a = +r ω² (1 − r / l)'],
+      equations: ['F_I = −m_R a', 'Exact: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / √((n² − sin² θ)³)], with n = l / r', 'Short form, approximate: a ≈ −r ω² (cos θ + cos 2θ / n)', 'At the extended stop a = −r ω² (1 + r / l); at the folded stop a = +r ω² (1 − r / l)'],
       example: `On the engine rig at ${RIG.speedRadS} rad/s the inertia force is ${plus(stop.inertiaForceAwayFromShaftN)} N at the extended stop and ${sig(folded.inertiaForceAwayFromShaftN)} N at the folded stop. It is a little lower still, ${sig(dip.inertiaForceAwayFromShaftN)} N, near ${fig(dipDeg, 0)}° and ${fig(360 - dipDeg, 0)}°. So the piston effort is largest there, ${sig(dip.pistonEffortTowardShaftN)} N, and not at the folded stop, where it is ${sig(folded.pistonEffortTowardShaftN)} N.`,
       check: { task: 'The piston is at the folded stop, at rest for an instant. Which way does its inertia force point?', options: ['Nowhere: the piston is not moving.', 'Toward the shaft.', 'Away from the shaft.'], answer: 1,
         replies: ['Not quite. The piston is at rest, but its speed is changing. The inertia force follows the acceleration, not the speed.', 'Right. The acceleration points away from the shaft here, so the inertia force points toward it.', 'Not quite. That is the extended stop. At the folded stop the acceleration points away from the shaft.'] } },
@@ -149,11 +149,11 @@ export const lesson: LessonData = {
       gist: 'The inertia force grows with the square of the crank speed; where it pulls against the gas load, there is one speed at which it cancels the load completely.',
       body: [
         'At an angle where the piston accelerates toward the shaft, the inertia force takes away from a gas load that pushes toward the shaft. At low speed it takes a little; as the speed rises it takes more, in proportion to ω².',
-        'At one speed, the reversal speed ω_rev, it takes all of it. The piston effort is zero. Above that speed the effort changes sign: the rod is pulled, and the shaft drags the piston along.',
+        'At one speed, the reversal speed ωᵣₑᵥ, it takes all of it. The piston effort is zero. Above that speed the effort changes sign: the rod is pulled, and the shaft drags the piston along.',
         'Where the piston accelerates away from the shaft, the inertia force adds to such a load. When the gas load and weight push toward the shaft, no speed can make the effort zero there. And where the acceleration is zero, the speed does not change the effort at all.',
       ],
-      equations: ['F_P = (F_L + W) + m_R × (d²x/dθ²) × ω², where d²x/dθ² = a / ω²', 'ω_rev = √(−(F_L + W) / (m_R × d²x/dθ²)), only where the inside of the root is positive'],
-      example: `At the extended stop of the engine rig, ω_rev = ${sig(reversal)} rad/s. At 120° the piston accelerates away from the shaft, so there is no reversal speed.`,
+      equations: ['F_P = (F_L + W) + m_R × (d²x/dθ²) × ω², where d²x/dθ² = a / ω²', 'ωᵣₑᵥ = √(−(F_L + W) / (m_R × d²x/dθ²)), only where the inside of the root is positive'],
+      example: `At the extended stop of the engine rig, ωᵣₑᵥ = ${sig(reversal)} rad/s. At 120° the piston accelerates away from the shaft, so there is no reversal speed.`,
       check: { task: 'At 1.1 times the reversal speed, what is the piston effort?', options: ['Zero.', 'A little more than the gas load.', 'A little less than zero: the rod is pulled.'], answer: 2,
         replies: ['Not quite. It is zero only at the reversal speed itself.', 'Not quite. Above the reversal speed the inertia takes more than the whole load.', `Right. On the engine rig it is ${fig(fast.pistonEffortTowardShaftN, 1)} N: the rod is pulled.`] } },
   ],
@@ -171,7 +171,7 @@ export const lesson: LessonData = {
       ['Crank-pin effort; radial force', 'F_T = F_Q sin(θ + φ), F_R = F_Q cos(θ + φ)', 'F_R positive toward the shaft'],
       ['Torque arm', 'r sin(θ + φ) / cos φ = −dx/dθ', 'in-line engine'],
       ['Crank torque', 'T = F_T r = F_P × torque arm', 'any speed, including rest'],
-      ['Reversal speed', 'ω_rev = √(−(F_L + W) / (m_R × d²x/dθ²))', 'only where the root is real'],
+      ['Reversal speed', 'ωᵣₑᵥ = √(−(F_L + W) / (m_R × d²x/dθ²))', 'only where the root is real'],
       ['Short-form torque', 'T ≈ F_P,short r (sin θ + sin 2θ / (2n))', 'approximate; F_P,short uses the short-form acceleration'],
     ],
     mistakes: [
@@ -193,17 +193,17 @@ export const lesson: LessonData = {
 
 // ---- The figures of the written pages: a title and the words that replace the drawing for a reader who cannot see it.
 const u = at('P001'), c = at('P005'), at60 = rig(60).reversalSpeedRadS.valueSI!;
-export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string }>> = {
-  engine: { title: 'The engine and the forces on its parts', text: `A ${RIG.crankMm} mm crank stands at 30° about the shaft centre on the left. A ${RIG.rodMm} mm rod joins the crank pin to a piston that slides along a horizontal line to the right; the rod slants ${fig(slant, 3)}° to that line. The gas pushes the piston toward the shaft with ${gas} N. The rod pushes the piston along its own length, away from the crank pin, and the cylinder wall pushes the piston sideways toward the crank pin’s side. At the other end the rod pushes the crank pin, from the piston toward the pin.` },
+export const FIGURES: Readonly<Record<string, { readonly title: string; readonly text: string; /** Printed after the title under the drawing. */ readonly note?: string }>> = {
+  engine: { title: 'The engine and the forces on its parts', note: `Crank r = ${RIG.crankMm} mm, rod l = ${RIG.rodMm} mm, θ = 30°, rod slant φ = ${fig(slant, 3)}°, gas load ${gas} N.`, text: `A ${RIG.crankMm} mm crank stands at 30° about the shaft centre on the left. A ${RIG.rodMm} mm rod joins the crank pin to a piston that slides along a horizontal line to the right; the rod slants ${fig(slant, 3)}° to that line. The gas pushes the piston toward the shaft with ${gas} N. The rod pushes the piston along its own length, away from the crank pin, and the cylinder wall pushes the piston sideways toward the crank pin’s side. At the other end the rod pushes the crank pin, from the piston toward the pin.` },
   piston: { title: 'Free body of the piston along the stroke', text: `The piston is pushed toward the shaft by ${gas} N of gas. A dashed arrow of ${sig(at30.inertiaForceAwayFromShaftN)} N points away from the shaft: the share used to speed the piston up. Along the stroke the rod pushes back on the piston with ${sig(at30.pistonEffortTowardShaftN)} N, away from the shaft; this is equal and opposite to the piston effort that the piston passes to the rod.` },
-  inertia: { title: 'Inertia force against crank angle', text: `The inertia force is largest away from the shaft at the extended stop, ${sig(stop.inertiaForceAwayFromShaftN)} N, falls through zero at ${deg2(zeroAccel)}° and is ${sig(folded.inertiaForceAwayFromShaftN)} N at the folded stop. It is a little lower still, ${sig(dip.inertiaForceAwayFromShaftN)} N, near ${fig(dipDeg, 0)}° and ${fig(360 - dipDeg, 0)}°. It returns through zero at ${fig(zeroAgain, 1)}° and back to ${sig(stop.inertiaForceAwayFromShaftN)} N at 360°.` },
-  split: { title: 'The rod’s push on the crank pin, split in two', text: `The rod pushes on the crank pin along the rod with ${sig(at30.rodForceCompressionN)} N, at ${fig(30 + slant, 3)}° to the crank. This push is drawn as two parts: ${sig(at30.crankPinEffortN)} N at right angles to the crank, which turns it, and ${sig(at30.crankRadialForceTowardShaftN)} N along the crank toward the shaft, which only loads the bearing.` },
-  arm: { title: 'The torque arm against crank angle', text: `The torque arm is zero at both stops. On the first half turn it rises to ${sig(whole.longestTorqueArmM)} m at ${deg2(zeroAccel)}°, a little more than the crank of ${fig(r, 3)} m, and falls back to zero. On the second half turn it is the same shape below the axis, down to ${fig(-whole.longestTorqueArmM, 5)} m.` },
-  torque: { title: 'The crank torque over one turn', text: `The torque is zero at both stops. It is positive on the first half turn, up to ${sig(whole.greatestTorqueNm)} N·m near ${fig(greatestDeg, 0)}°, and negative on the second, down to ${sig(whole.mostNegativeTorqueNm)} N·m near ${fig(leastDeg, 0)}°. The two halves are mirror images, so the work over the turn is zero.` },
-  'upright-stroke': { title: 'The forces along the stroke of the upright engine', text: `In the upright engine at 40° the piston is pushed down, toward the shaft, by ${sig(u.gasLoadTowardShaftN)} N of gas and ${sig(u.weightTowardShaftN)} N of weight. A dashed inertia arrow of ${sig(u.inertiaForceAwayFromShaftN)} N points up. The piston passes ${sig(u.pistonEffortTowardShaftN)} N down to the rod.` },
-  'four-forces': { title: 'The four forces', text: `The rod pushes the piston and the crank pin with ${sig(u.rodForceCompressionN)} N. The wall pushes the piston sideways with ${sig(u.wallForceOnPistonYN)} N, toward the crank pin’s side. At the crank pin the rod’s push has ${sig(u.crankPinEffortN)} N across the crank and ${sig(u.crankRadialForceTowardShaftN)} N along the crank toward the shaft.` },
-  'double-arm': { title: 'The torque arm of the worked engine', text: `With the 100 mm crank at 60° and the 300 mm rod, the rod’s line meets the line through the shaft centre at M, ${sig(c.torqueArmM)} m from O. The piston effort of ${sig(c.pistonEffortTowardShaftN)} N times this torque arm gives ${sig(c.crankTorqueNm)} N·m.` },
-  'effort-speed': { title: 'Piston effort against crank speed', text: `Two falling curves start at ${gas} N at rest. At the extended stop the effort is ${fig(slow.pistonEffortTowardShaftN, 1)} N at ${sig(0.9 * reversal)} rad/s, zero at ${sig(reversal)} rad/s and ${fig(fast.pistonEffortTowardShaftN, 1)} N at ${sig(1.1 * reversal)} rad/s. At 60° it falls more slowly and reaches zero at ${sig(at60)} rad/s.` },
+  inertia: { title: 'Inertia force against crank angle', note: `Away from the shaft is positive. Zero at ${deg2(zeroAccel)}° and ${fig(zeroAgain, 1)}°.`, text: `The inertia force is largest away from the shaft at the extended stop, ${sig(stop.inertiaForceAwayFromShaftN)} N, falls through zero at ${deg2(zeroAccel)}° and is ${sig(folded.inertiaForceAwayFromShaftN)} N at the folded stop. It is a little lower still, ${sig(dip.inertiaForceAwayFromShaftN)} N, near ${fig(dipDeg, 0)}° and ${fig(360 - dipDeg, 0)}°. It returns through zero at ${fig(zeroAgain, 1)}° and back to ${sig(stop.inertiaForceAwayFromShaftN)} N at 360°.` },
+  split: { title: 'The rod’s push on the crank pin, split in two', note: `The angle between crank and rod is θ + φ = ${fig(30 + slant, 3)}°.`, text: `The rod pushes on the crank pin along the rod with ${sig(at30.rodForceCompressionN)} N, at ${fig(30 + slant, 3)}° to the crank. This push is drawn as two parts: ${sig(at30.crankPinEffortN)} N at right angles to the crank, which turns it, and ${sig(at30.crankRadialForceTowardShaftN)} N along the crank toward the shaft, which only loads the bearing.` },
+  arm: { title: 'The torque arm against crank angle', note: `The dashed line is the crank radius, ${fig(r, 3)} m.`, text: `The torque arm is zero at both stops. On the first half turn it rises to ${sig(whole.longestTorqueArmM)} m at ${deg2(zeroAccel)}°, a little more than the crank of ${fig(r, 3)} m, and falls back to zero. On the second half turn it is the same shape below the axis, down to ${fig(-whole.longestTorqueArmM, 5)} m.` },
+  torque: { title: 'The crank torque over one turn', note: `Greatest ${sig(whole.greatestTorqueNm)} N·m at ${fig(greatestDeg, 1)}°, most negative ${sig(whole.mostNegativeTorqueNm)} N·m at ${fig(leastDeg, 1)}°.`, text: `The torque is zero at both stops. It is positive on the first half turn, up to ${sig(whole.greatestTorqueNm)} N·m near ${fig(greatestDeg, 0)}°, and negative on the second, down to ${sig(whole.mostNegativeTorqueNm)} N·m near ${fig(leastDeg, 0)}°. The two halves are mirror images, so the work over the turn is zero.` },
+  'upright-stroke': { title: 'The forces along the stroke of the upright engine', note: 'The weight is drawn longer than to scale, so that it can be seen.', text: `In the upright engine at 40° the piston is pushed down, toward the shaft, by ${sig(u.gasLoadTowardShaftN)} N of gas and ${sig(u.weightTowardShaftN)} N of weight. A dashed inertia arrow of ${sig(u.inertiaForceAwayFromShaftN)} N points up. The piston passes ${sig(u.pistonEffortTowardShaftN)} N down to the rod.` },
+  'four-forces': { title: 'The four forces', note: '1000 N for each grid square.', text: `The rod pushes the piston and the crank pin with ${sig(u.rodForceCompressionN)} N. The wall pushes the piston sideways with ${sig(u.wallForceOnPistonYN)} N, toward the crank pin’s side. At the crank pin the rod’s push has ${sig(u.crankPinEffortN)} N across the crank and ${sig(u.crankRadialForceTowardShaftN)} N along the crank toward the shaft.` },
+  'double-arm': { title: 'The torque arm of the worked engine', note: `OM = ${sig(c.torqueArmM)} m. 2000 N for each grid square.`, text: `With the 100 mm crank at 60° and the 300 mm rod, the rod’s line meets the line through the shaft centre at M, ${sig(c.torqueArmM)} m from O. The piston effort of ${sig(c.pistonEffortTowardShaftN)} N times this torque arm gives ${sig(c.crankTorqueNm)} N·m.` },
+  'effort-speed': { title: 'Piston effort against crank speed', note: `Zero at ${sig(reversal)} rad/s (${sig(rpmOf(reversal))} rev/min) at the extended stop and at ${sig(at60)} rad/s at 60°.`, text: `Two falling curves start at ${gas} N at rest. At the extended stop the effort is ${fig(slow.pistonEffortTowardShaftN, 1)} N at ${sig(0.9 * reversal)} rad/s, zero at ${sig(reversal)} rad/s and ${fig(fast.pistonEffortTowardShaftN, 1)} N at ${sig(1.1 * reversal)} rad/s. At 60° it falls more slowly and reaches zero at ${sig(at60)} rad/s.` },
 };
 
 // ---- The words of the three activities. What the learner should see is worded from the model in view.ts (observation).
@@ -218,10 +218,10 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
     why: 'At rest the piston effort equals the gas load, so the torque is the gas load times the torque arm, and the torque arm is longest near 75°. Only the part of the rod’s push across the crank turns the shaft.',
     more: 'The torque arm curve, and the torque found as F_T × r and as F_P × torque arm side by side: they agree at every angle. The force arrows show which body each force acts on.' },
   2: { title: 'What the piston’s mass takes away', mode: 'Guided',
-    start: 'The crank of the engine rig is at the extended end, where the crank and rod lie in one line.',
+    start: 'The crank of the engine rig is at the extended end, where the crank and rod lie in one line. It is not turning yet.',
     predict: 'The crank now turns fast. At the extended end, will the push on the crank pin be more than, equal to or less than the gas load? Then: find the speed at which the rod stops pushing.',
     options: ['More than the gas load', 'Equal to the gas load', 'Less than the gas load'],
-    act: 'Set the speed to 0, then raise it in steps to 200 rad/s. Then move the speed freely until the piston effort reads zero.',
+    act: 'The speed starts at 0. Raise it in steps to 200 rad/s. Then move the speed until the piston effort changes sign. Under More, “At the reversal speed” sets the speed where it is zero.',
     lookFor: 'The piston effort at the extended end, and the dashed inertia arrow.',
     why: 'At the extended end the piston accelerates toward the shaft, so its inertia force points away from the shaft and grows with ω².',
     more: `The inertia force arrow, and a check at 0.9 and 1.1 times the reversal speed: ${plus(slow.pistonEffortTowardShaftN)} N and ${fig(fast.pistonEffortTowardShaftN, 1)} N.` },

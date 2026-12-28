@@ -141,7 +141,8 @@ export interface EngineDrawingProps extends Omit<EngineProps, 'u' | 'box'> {
 /** The engine as a drawing of its own: it measures itself when it appears, so its labels keep their size wherever it is put. */
 export function EngineDrawing({ stage, label, testId, ...engine }: EngineDrawingProps) {
   const box = svgBox(stage), { svg, u } = useStageScale(box.width);
-  return <svg ref={svg} className={box.height > box.width ? 'vel-stage d01-tall' : 'vel-stage'} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} role="img" aria-label={label} data-testid={testId}
+  // Nothing on the drawing is dragged, so a finger on it must still scroll the page.
+  return <svg ref={svg} className={box.height > box.width ? 'vel-stage d01-still d01-tall' : 'vel-stage d01-still'} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} role="img" aria-label={label} data-testid={testId}
     data-crank-angle={(engine.d.crankAngleRad * 180 / Math.PI).toFixed(1)}>
     <Engine {...engine} box={box} u={u} />
   </svg>;

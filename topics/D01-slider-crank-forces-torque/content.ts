@@ -161,11 +161,11 @@ export const worked: readonly GearProblem[] = [
     methods: [{ name: 'Solution', steps: [
       `At the extended stop, d²x/dθ² = −r (1 + r / l) = ${f(stop.d2xDtheta2M, 6)} m.`,
       `Set F_P = ${gas7} + ${m7} × (${f(stop.d2xDtheta2M, 6)}) × ω² = 0, with m_R × d²x/dθ² = ${f(m7 * stop.d2xDtheta2M, 6)} kg·m.`,
-      `So ω_rev = √(${gas7} / ${f(-m7 * stop.d2xDtheta2M, 6)}) = ${sig(w0)} rad/s, which is ${sig(rpmOf(w0))} rev/min.`,
-      `Check at 0.9 ω_rev: F_P = ${gas7} × (1 − 0.81) = ${plus(low.pistonEffortTowardShaftN, 1)} N.`,
-      `Check at 1.1 ω_rev: F_P = ${gas7} × (1 − 1.21) = ${plus(high.pistonEffortTowardShaftN, 1)} N: the rod is pulled.`,
+      `So ωᵣₑᵥ = √(${gas7} / ${f(-m7 * stop.d2xDtheta2M, 6)}) = ${sig(w0)} rad/s, which is ${sig(rpmOf(w0))} rev/min.`,
+      `Check at 0.9 ωᵣₑᵥ: F_P = ${gas7} × (1 − 0.81) = ${plus(low.pistonEffortTowardShaftN, 1)} N.`,
+      `Check at 1.1 ωᵣₑᵥ: F_P = ${gas7} × (1 − 1.21) = ${plus(high.pistonEffortTowardShaftN, 1)} N: the rod is pulled.`,
       `At 60° the exact acceleration gives d²x/dθ² = a / ω² = ${f(at60.d2xDtheta2M, 6)} m.`,
-      `So m_R × d²x/dθ² = ${f(m7 * at60.d2xDtheta2M, 6)} kg·m, and ω_rev = √(${gas7} / ${f(-m7 * at60.d2xDtheta2M, 6)}) = ${sig(w60)} rad/s.`,
+      `So m_R × d²x/dθ² = ${f(m7 * at60.d2xDtheta2M, 6)} kg·m, and ωᵣₑᵥ = √(${gas7} / ${f(-m7 * at60.d2xDtheta2M, 6)}) = ${sig(w60)} rad/s.`,
       'It is higher than at the stop, because the piston accelerates less toward the shaft at 60°.',
       `At 120°, d²x/dθ² = ${plus(at120.d2xDtheta2M, 6)} m: the piston accelerates away from the shaft.`,
       'Its inertia force then points toward the shaft and adds to the gas load, so no speed gives zero.',
@@ -271,7 +271,7 @@ export const practice: readonly GearProblem[] = [
     methods: solution([
       `From the exact acceleration formula at ${CASES.P008.angleDeg}°: d²x/dθ² = a / ω² = ${f(q0.d2xDtheta2M, 6)} m.`,
       `So m_R × d²x/dθ² = ${f(q.reciprocatingMassKg * q0.d2xDtheta2M, 6)} kg·m.`,
-      `ω_rev = √(${qGas} / ${f(-q.reciprocatingMassKg * q0.d2xDtheta2M, 6)}) = ${sig(wq)} rad/s, which is ${sig(rpmOf(wq))} rev/min.`,
+      `ωᵣₑᵥ = √(${qGas} / ${f(-q.reciprocatingMassKg * q0.d2xDtheta2M, 6)}) = ${sig(wq)} rad/s, which is ${sig(rpmOf(wq))} rev/min.`,
       `At ${P008_RPM} rev/min, ω = ${f(P008_RPM * RPM, 2)} rad/s, above the reversal speed.`,
       `F_P = ${qGas} − ${f(-q.reciprocatingMassKg * q0.d2xDtheta2M, 6)} × (${f(P008_RPM * RPM, 2)})² = ${sig(qFast.pistonEffortTowardShaftN)} N.`,
       `The rod slant gives cos φ = ${f(qCos, 5)}, so F_Q = ${f(qFast.pistonEffortTowardShaftN, 2)} / ${f(qCos, 5)} = ${sig(qFast.rodForceCompressionN)} N.`,
@@ -406,7 +406,7 @@ export const items: readonly GearProblem[] = [
     methods: solution([
       `At the extended stop, d²x/dθ² = −${fig(s7.crankRadiusM, 3)} × (1 + ${fig(1000 * s7.crankRadiusM, 0)} / ${fig(1000 * s7.rodLengthM, 0)}) = ${f(t7.d2xDtheta2M, 6)} m.`,
       `m_R × d²x/dθ² = ${s7.reciprocatingMassKg} × (${f(t7.d2xDtheta2M, 6)}) = ${f(d2Product(s7, t7), 5)} kg·m.`,
-      `ω_rev = √(${gasForce(s7)} / ${f(-d2Product(s7, t7), 5)}) = ${f(w7, 2)} rad/s.`,
+      `ωᵣₑᵥ = √(${gasForce(s7)} / ${f(-d2Product(s7, t7), 5)}) = ${f(w7, 2)} rad/s.`,
       `In rev/min: ${f(w7, 2)} × 60 / 2π = ${sig(rpmOf(w7))} rev/min.`,
     ]) },
   { id: 'D01-P108', kind: 'item', lo: 'LO4', figure: 'hints-D01-P108',
@@ -422,6 +422,6 @@ export const items: readonly GearProblem[] = [
       `At 40° and 320°, d²x/dθ² = ${f(t8.d2xDtheta2M, 6)} m: the piston accelerates toward the shaft.`,
       `At 100°, d²x/dθ² = ${plus(t8At100.d2xDtheta2M, 6)} m: it accelerates away, so there is no reversal speed.`,
       `At 320°, m_R × d²x/dθ² = ${f(d2Product(s8, t8), 6)} kg·m.`,
-      `ω_rev = √(${gasForce(s8)} / ${f(-d2Product(s8, t8), 6)}) = ${sig(w8)} rad/s.`,
+      `ωᵣₑᵥ = √(${gasForce(s8)} / ${f(-d2Product(s8, t8), 6)}) = ${sig(w8)} rad/s.`,
     ]) },
 ];

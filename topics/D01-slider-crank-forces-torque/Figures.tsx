@@ -10,11 +10,11 @@ import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
 import { ArrowSample, Engine, EngineDrawing, ForceKey, svgBox } from './Rig';
 import type { Box } from './Rig';
-import { RIG, arrowsOf, curveOf, effortAgainstSpeed, fig, forcesOf, niceLimit, rpmOf, runOf, sig, stageOf } from './view';
+import { RIG, arrowsOf, curveOf, effortAgainstSpeed, forcesOf, niceLimit, runOf, sig, stageOf } from './view';
 import type { ArrowKey, Settings } from './view';
 import type { D01Forces } from './model';
 
-export interface TurnCurve { readonly name: string; /** One value for every degree from 0. */ readonly values: readonly number[] }
+export interface TurnCurve { readonly name: string; /** One value for every degree from 0. */ readonly values: readonly number[]; /** Kept only to compare with. */ readonly faint?: boolean }
 export interface TurnPlotProps {
   /** Drawn solid, dashed, dotted, in this order. */
   readonly curves: readonly TurnCurve[];
@@ -33,7 +33,7 @@ export interface TurnPlotProps {
 }
 /** A plot of values against crank angle over one turn, with the two stops named. */
 export function TurnPlot({ curves, yName, unit, limit, shade, cursorDeg, dots, lines = [], summary, height = 240, testId }: TurnPlotProps) {
-  const series = curves.map((c, i) => ({ name: c.name, points: c.values.map((v, deg): PlotPoint => [deg, v]), ...(i === 0 && dots ? { dots } : {}) }));
+  const series = curves.map((c, i) => ({ name: c.name, points: c.values.map((v, deg): PlotPoint => [deg, v]), ...(c.faint ? { faint: true } : {}), ...(i === 0 && dots ? { dots } : {}) }));
   const cursor = cursorDeg === undefined ? {} : { cursor: { x: cursorDeg, ys: [curves[0]!.values[Math.round(cursorDeg)] ?? 0] } };
   return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary} series={series} {...cursor}
     x={{ name: 'Crank angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: yName, unit, min: -limit, max: limit }}
@@ -42,16 +42,16 @@ export function TurnPlot({ curves, yName, unit, limit, shade, cursorDeg, dots, l
     {...(shade ? { areas: [{ points: series[0]!.points, level: 0, above: shade[0], below: shade[1] }] } : {})} />;
 }
 
-function Fig({ k, note, children }: { k: string; note?: ReactNode; children: ReactNode }) {
-  return <figure className="gear-figure" data-figure={k}>{children}<figcaption>{FIGURES[k]!.title}.{note ? <> {note}</> : null}</figcaption></figure>;
+function Fig({ k, children }: { k: string; children: ReactNode }) {
+  const { title, note } = FIGURES[k]!;
+  return <figure className="gear-figure" data-figure={k}>{children}<figcaption>{title}.{note ? ` ${note}` : ''}</figcaption></figure>;
 }
 const words = (k: string) => FIGURES[k]!.text;
 const only = (s: Pick<Settings, 'crankMm' | 'rodMm'>, d: D01Forces, keys: readonly ArrowKey[], perSquare?: number) => arrowsOf(s, d, perSquare).filter((a) => keys.includes(a.key));
-const scaleNote = (perSquare: number) => `${perSquare} N for each grid square.`;
 
 function EngineFigure() {
   const d = forcesOf(RIG, 30 * DEG), arrows = only(RIG, d, ['gas', 'rod', 'wall', 'pin']);
-  return <Fig k="engine" note={`Crank r = ${RIG.crankMm} mm, rod l = ${RIG.rodMm} mm, θ = 30°, rod slant φ = ${fig(d.rodSlantRad / DEG, 3)}°, gas load ${RIG.gasN} N.`}>
+  return <Fig k="engine">
     <EngineDrawing crankMm={RIG.crankMm} rodMm={RIG.rodMm} betaDeg={0} d={d} arrows={arrows} stage={stageOf(RIG)} label={words('engine')} />
     <ForceKey arrows={arrows} values={false} />
   </Fig>;
@@ -60,7 +60,7 @@ function EngineFigure() {
 /** The crank pin of the rig at 30°, cut out of the engine drawing. */
 function SplitFigure() {
   const d = forcesOf(RIG, 30 * DEG), arrows = only(RIG, d, ['pin', 'across', 'along']);
-  return <Fig k="split" note={`The angle between crank and rod is θ + φ = ${fig(30 + d.rodSlantRad / DEG, 3)}°.`}>
+  return <Fig k="split">
     <EngineDrawing crankMm={RIG.crankMm} rodMm={RIG.rodMm} betaDeg={0} d={d} arrows={arrows} stage={{ x: -45, y: -35, width: 140, height: 95 }} label={words('split')} />
     <ForceKey arrows={arrows} />
   </Fig>;
@@ -115,14 +115,14 @@ function UprightFigure() {
     { k: 'weight', symbol: 'W', sub: '', name: 'Weight of the piston', newton: d.weightTowardShaftN, toShaft: true },
     { k: 'inertia', symbol: 'F', sub: 'I', name: 'Inertia force on piston', newton: d.inertiaForceAwayFromShaftN, toShaft: false },
   ];
-  return <Fig k="upright-stroke" note="The weight is drawn longer than to scale, so that it can be seen."><FreeBody pushes={pushes} upright label={words('upright-stroke')} /><PushKey pushes={pushes} /></Fig>;
+  return <Fig k="upright-stroke"><FreeBody pushes={pushes} upright label={words('upright-stroke')} /><PushKey pushes={pushes} /></Fig>;
 }
 
 const settingsOfP001: Settings = { crankMm: 1000 * CASES.P001.params.crankRadiusM, rodMm: 1000 * CASES.P001.params.rodLengthM, massKg: CASES.P001.params.reciprocatingMassKg, speedRadS: CASES.P001.params.crankSpeedRadS, gasN: 0, betaDeg: 90, thetaDeg: CASES.P001.angleDeg };
 function FourForcesFigure() {
   const d = at('P001'), arrows = only(settingsOfP001, d, ['rod', 'wall', 'pin', 'across', 'along'], 1000);
   const r = settingsOfP001.crankMm, l = settingsOfP001.rodMm, stage: Box = { x: -r - 70, y: -r - 45, width: 2 * r + 140, height: 2 * r + l + 90 };
-  return <Fig k="four-forces" note={scaleNote(1000)}>
+  return <Fig k="four-forces">
     <EngineDrawing crankMm={r} rodMm={l} betaDeg={90} d={d} arrows={arrows} stage={stage} label={words('four-forces')} />
     <ForceKey arrows={arrows} />
   </Fig>;
@@ -130,7 +130,7 @@ function FourForcesFigure() {
 function DoubleArmFigure() {
   const p = CASES.P005.params, r = 1000 * p.crankRadiusM, l = 1000 * p.rodLengthM, d = at('P005'), arrows = only({ crankMm: r, rodMm: l }, d, ['effort'], 2000);
   const stage: Box = { x: -r - 30, y: -r - 30, width: 2 * r + l + 70, height: 2 * r + 60 }, box = svgBox(stage), { svg, u } = useStageScale(box.width);
-  return <Fig k="double-arm" note={`OM = ${sig(d.torqueArmM)} m. ${scaleNote(2000)}`}>
+  return <Fig k="double-arm">
     <svg ref={svg} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} role="img" aria-label={words('double-arm')}><Engine crankMm={r} rodMm={l} betaDeg={0} d={d} arrows={arrows} box={box} u={u} arm /></svg>
     <ForceKey arrows={arrows} />
   </Fig>;
@@ -139,31 +139,32 @@ function DoubleArmFigure() {
 function InertiaFigure() {
   const rows = curveOf(RIG), run = runOf(RIG), zero = run.longestTorqueArmAngleRad / DEG, dip = run.largestPistonEffortAngleRad / DEG, low = forcesOf(RIG, run.largestPistonEffortAngleRad).inertiaForceAwayFromShaftN;
   const stop = rows[0]!.inertia, folded = rows[180]!.inertia;
-  return <Fig k="inertia" note={`Away from the shaft is positive. Zero at ${fig(zero, 2)}° and ${fig(360 - zero, 1)}°.`}>
+  return <Fig k="inertia">
     <TurnPlot curves={[{ name: 'Inertia force', values: rows.map((r) => r.inertia) }]} yName="Inertia force" unit="N" limit={niceLimit(rows.map((r) => r.inertia), 500)}
       dots={[[0, stop], [zero, 0], [dip, low], [180, folded], [360 - dip, low], [360 - zero, 0], [360, stop]]} summary={words('inertia')} />
   </Fig>;
 }
 function ArmFigure() {
   const rows = curveOf(RIG), run = runOf(RIG), most = run.longestTorqueArmAngleRad / DEG, r = RIG.crankMm / 1000;
-  return <Fig k="arm" note={`The dashed line is the crank radius, ${fig(r, 3)} m.`}>
+  return <Fig k="arm">
     <TurnPlot curves={[{ name: 'Torque arm', values: rows.map((x) => x.arm) }]} yName="Torque arm" unit="m" limit={0.05}
       dots={[[most, run.longestTorqueArmM], [360 - most, -run.longestTorqueArmM]]} lines={[{ axis: 'y', at: r, label: 'crank radius' }]} summary={words('arm')} />
   </Fig>;
 }
 function TorqueFigure() {
   const rows = curveOf(RIG), run = runOf(RIG), rest = runOf({ ...RIG, speedRadS: 0 }).torqueCurve.torqueNm;
-  return <Fig k="torque" note={`Greatest ${sig(run.greatestTorqueNm)} N·m at ${fig(run.greatestTorqueAngleRad / DEG, 1)}°, most negative ${sig(run.mostNegativeTorqueNm)} N·m at ${fig(run.mostNegativeTorqueAngleRad / DEG, 1)}°.`}>
-    <TurnPlot curves={[{ name: `At ${RIG.speedRadS} rad/s`, values: rows.map((r) => r.torque) }, { name: 'At rest (gas load alone)', values: rest }]} yName="Torque" unit="N·m" limit={60}
+  return <Fig k="torque">
+    <TurnPlot curves={[{ name: `At ${RIG.speedRadS} rad/s`, values: rows.map((r) => r.torque) }, { name: 'At rest (gas load alone)', values: rest, faint: true }]} yName="Torque" unit="N·m" limit={60}
       shade={['driving the crank', 'resisting it']} dots={[[run.greatestTorqueAngleRad / DEG, run.greatestTorqueNm], [run.mostNegativeTorqueAngleRad / DEG, run.mostNegativeTorqueNm]]} summary={words('torque')} />
   </Fig>;
 }
 function EffortSpeedFigure() {
   const speeds = Array.from({ length: 71 }, (_, i) => 5 * i), stop = forcesOf(RIG, 0), w0 = stop.reversalSpeedRadS.valueSI!, w60 = forcesOf(RIG, 60 * DEG).reversalSpeedRadS.valueSI!;
-  const marks = effortAgainstSpeed(RIG, 0, [0.9 * w0, w0, 1.1 * w0]);
-  return <Fig k="effort-speed" note={`Zero at ${sig(w0)} rad/s (${sig(rpmOf(w0))} rev/min) at the extended stop and at ${sig(w60)} rad/s at 60°.`}>
-    <LinePlot x={{ name: 'Crank speed', unit: 'rad/s', min: 0, max: 350, step: 50 }} y={{ name: 'Piston effort', unit: 'N', min: -1500, max: 1500, step: 500 }} height={240}
-      series={[{ name: 'At the extended stop', points: effortAgainstSpeed(RIG, 0, speeds), dots: marks }, { name: 'At 60°', points: effortAgainstSpeed(RIG, 60 * DEG, speeds), dots: effortAgainstSpeed(RIG, 60 * DEG, [w60]) }]}
+  const marks = effortAgainstSpeed(RIG, 0, [0.9 * w0, w0, 1.1 * w0]), first = effortAgainstSpeed(RIG, 0, speeds), second = effortAgainstSpeed(RIG, 60 * DEG, speeds);
+  const limit = niceLimit([...first, ...second].map(([, n]) => n), 1500);
+  return <Fig k="effort-speed">
+    <LinePlot x={{ name: 'Crank speed', unit: 'rad/s', min: 0, max: 350, step: 50 }} y={{ name: 'Piston effort', unit: 'N', min: -limit, max: limit, step: limit / 4 }} height={240}
+      series={[{ name: 'At the extended stop', points: first, dots: marks }, { name: 'At 60°', points: second, dots: effortAgainstSpeed(RIG, 60 * DEG, [w60]) }]}
       summary={words('effort-speed')} />
   </Fig>;
 }
