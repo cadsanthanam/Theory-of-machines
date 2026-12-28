@@ -589,7 +589,7 @@ Options of `centre`: No limit / Zero / The same as at the edge.
 1. **Normal force.** N = W / sin 60° = 15 000 / 0.8660 = **17 321 N**, more than the load.
 2. **Friction radii,** as for a flat ring: uniform pressure (2/3)(50³ − 25³)/(50² − 25²) = **38.89 mm**; uniform wear (50 + 25)/2 = **37.50 mm**.
 3. **Torque.** M = μ W R_f / sin β, with R_f in metres. Uniform pressure: 0.08 × 15 000 × 0.03889 / 0.8660 = **53.89 N·m**. Uniform wear: 0.08 × 15 000 × 0.0375 / 0.8660 = **51.96 N·m**.
-4. **Power.** ω = 2π × 200/60 = 20.94 rad/s. P = M ω: 53.89 × 20.94 = **1.13 kW** (uniform pressure) and 51.96 × 20.94 = **1.09 kW** (uniform wear).
+4. **Power.** ω = 2π × 200/60 = 20.944 rad/s. P = M ω: 53.89 × 20.944 = 1129 W = **1.13 kW** (uniform pressure) and 51.96 × 20.944 = 1088 W = **1.09 kW** (uniform wear).
 5. **Flat collar** of the same radii: **46.67 N·m** (uniform pressure) and **45.00 N·m** (uniform wear). The cone gives 1 / sin 60° = 1.155 times as much under either assumption. The difference between the assumptions, 3.7 %, does not change.
 
 **Meaning.** The wedge shape raises the force between the faces, and friction rises with it. <!-- src: f03:L80 to L92, L340 -->
