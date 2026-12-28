@@ -594,3 +594,13 @@ Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver t
   p107.slipCrossed = 0.982982035429199 m
   p108.slipOpenShort = 0.201084630169527 m
   p108.slipOpenShortB = 0.805749567794913 m
+  preset.sineOpen = 0.125 1
+  preset.sineCrossed = 0.291666666666667 1
+  p003.sine = 0.166666666666667 1
+  p004.sine = 0.3 1
+  p005.touchSine = 0.428571428571429 1
+  p104.sine = 0.35 1
+  p106.sine = 0.8 1
+  p006.move = 0.000384019882640367 m
+  p006.rootTerm = 0.72 m2
+  p107.rootTerm = 0.08 m2

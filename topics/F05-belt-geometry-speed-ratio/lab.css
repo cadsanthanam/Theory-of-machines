@@ -5,6 +5,8 @@
 .f05-stage>div{min-width:0}
 .f05-strip{margin-top:8px}
 .f05-grab{cursor:grab}.f05-grab:active{cursor:grabbing}
+/* Only the drawing that can be dragged keeps a finger from scrolling the page. */
+.f05-drive:not(.f05-grab),.vel-stage.f05-strip{touch-action:auto}
 .f05-turns{margin:6px 0 0;font-size:13px;line-height:18px}
 .f05-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0;padding:0}
 .f05-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f05-tiles dt{font-size:12px;color:var(--muted)}.f05-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
