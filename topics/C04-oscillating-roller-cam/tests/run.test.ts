@@ -52,4 +52,13 @@ describe('C04 runs', () => {
     const input = swingRun.snapshot(preset);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'C03' }, { ...input, solverConfig: { method: 'other' } }]) expect(swingRun.model.solve(other as Snapshot<SwingCamInput>).status).toBe('unsupported');
   });
+  it('a recorded run is accepted by its own model, also after being read back from a file', async () => {
+    const run = await swingRun.run(preset);
+    const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<SwingCamInput>;
+    expect(swingRun.model.solve(read)).toEqual(run.result);
+    expect(solve(read.parametersSI)).toEqual(run.result);
+    // The motion-law model the cam is built on, and no setting of this topic.
+    expect(read.solverConfig).toEqual({ modelC02: '0.1.0' });
+    for (const solverConfig of [{}, { modelC02: '9.9.9' }, { modelC01: '0.1.0' }, { modelC02: '0.1.0', method: 'closed form' }]) expect(swingRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });
