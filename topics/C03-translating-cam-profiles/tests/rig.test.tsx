@@ -146,7 +146,54 @@ describe('the three activities', () => {
   });
 });
 
+// What answers the guess: absent on entry, shown after a guess, shown after the activity's action without one.
+describe('the guess about the two strokes', () => {
+  const activity3 = () => { open(); fireEvent.click(screen.getByRole('button', { name: '3. Watch the pressure angle' })); more(); };
+  const columns = () => screen.getByTestId('c03-table').querySelectorAll('thead th').length;
+  const absent = () => {
+    expect(screen.queryByTestId('c03-pressure')).toBeNull();
+    expect(columns()).toBe(6);
+    expect(screen.getByTestId('c03-table').querySelector('thead')!.textContent).not.toContain('Pressure');
+    expect(screen.getByTestId('c03-held').textContent).toContain('after your guess');
+  };
+  const present = () => {
+    expect(screen.getByTestId('c03-pressure')).not.toBeNull();
+    expect(columns()).toBe(7);
+    expect(screen.queryByTestId('c03-held')).toBeNull();
+  };
+  it('holds back the plot and the column on entry, also part of the way round', () => {
+    activity3();
+    absent();
+    fireEvent.change(slider(), { target: { value: '150' } });
+    absent();
+  });
+  it('shows them after a guess', () => {
+    activity3();
+    fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: 'The return' }));
+    present();
+  });
+  it('shows them once the cam is turned through both strokes, without a guess', () => {
+    activity3();
+    fireEvent.change(slider(), { target: { value: '270' } });
+    present();
+  });
+});
+
 describe('placing your own points', () => {
+  it('starts again when the law of the rise changes, so no point keeps a verdict from another cam', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c03-next'));
+    more();
+    fireEvent.change(screen.getByTestId('c03-mark-station'), { target: { value: '30' } });
+    fireEvent.change(screen.getByTestId('c03-mark-distance'), { target: { value: String(stationTarget(START, 30).distanceMm) } });
+    fireEvent.change(screen.getByTestId('c03-mark-direction'), { target: { value: '30' } });
+    fireEvent.click(screen.getByTestId('c03-mark'));
+    expect(screen.getByTestId('c03-mark-says').textContent).toContain('where it belongs');
+    fireEvent.change(screen.getByTestId('c03-riseLaw'), { target: { value: 'cycloidal' } });
+    expect(screen.getByTestId('c03-mark-says').textContent).toBe('');
+    expect(document.querySelectorAll('[data-mark]')).toHaveLength(0);
+  });
+
   it('says which part of a point is wrong and draws your curve from six points', () => {
     open();
     fireEvent.click(screen.getByTestId('c03-next'));
@@ -180,8 +227,11 @@ describe('each section draws itself', () => {
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
   });
-  it('shows the practice problem that has no worked partner', () => {
-    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+  it('shows all nine worked and practice cards, the one with no worked partner above the Next row', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    expect(container.querySelectorAll('article.gear-card')).toHaveLength(9);
     expect(within(screen.getByTestId('c03-spare')).getByTestId('gear-C03-P009')).not.toBeNull();
+    const next = screen.getByRole('link', { name: 'Next: Assessment' });
+    expect(screen.getByTestId('gear-C03-P009').compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
