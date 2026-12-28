@@ -1,0 +1,216 @@
+// @vitest-environment jsdom
+// The labels of the drawings on a phone and on a wide stage, the arrows against the model, the three activities, and each section.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import { solved } from '../content';
+import { figures } from '../Figures';
+import Lab from '../Lab';
+import { lesson } from '../lesson';
+import { SHIP_H, SHIP_W, STAND_H, STAND_W, ShipDrawing, StandDrawing } from '../Rig';
+import type { ShipDrawingProps, StandDrawingProps } from '../Rig';
+import { TryGyro } from '../TryGyro';
+import { MANOEUVRES } from '../view';
+
+afterEach(cleanup);
+interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
+/** Text boxes in screen pixels for a drawing shown `px` pixels wide. A letter of the 14 px label is at most 8 px wide on average. */
+function boxes(px: number, width: number, drawing: (u: number) => ReactElement): Box[] {
+  const u = width / px, { container } = render(<svg>{drawing(u)}</svg>);
+  const all = [...container.querySelectorAll('text')].map((t): Box => {
+    const size = Number(t.getAttribute('font-size')) / u, w = (t.textContent!.length * 7.8 * size) / 14, x = Number(t.getAttribute('x')) / u, y = Number(t.getAttribute('y')) / u;
+    const anchor = t.getAttribute('text-anchor'), left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return { name: t.textContent!, x0: left, x1: left + w, y0: y - 0.75 * size, y1: y + 0.22 * size };
+  });
+  cleanup();
+  return all;
+}
+function clear(px: number, width: number, height: number, name: string, drawing: (u: number) => ReactElement) {
+  const all = boxes(px, width, drawing), tall = (height * px) / width;
+  for (const b of all) { expect(b.x0, `${name}: ${b.name}`).toBeGreaterThanOrEqual(0); expect(b.x1, `${name}: ${b.name}`).toBeLessThanOrEqual(px); expect(b.y0, `${name}: ${b.name}`).toBeGreaterThanOrEqual(0); expect(b.y1, `${name}: ${b.name}`).toBeLessThanOrEqual(tall); }
+  all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${name}: ${a.name} on ${b.name}, ${px} px`).toBe(false)));
+}
+const SHIPS: Omit<ShipDrawingProps, 'u'>[] = [
+  ...(['above', 'starboard'] as const).flatMap((view) => MANOEUVRES.flatMap((manoeuvre) => ([1, -1] as const).map((sense) => ({ view, manoeuvre, sense })))),
+  ...(['above', 'starboard'] as const).map((view) => ({ view, manoeuvre: 'port', momentum: false, couple: false, turn: 'turn to port', span: '1.5 m' }) as const),
+  { view: 'starboard', manoeuvre: 'bow-rising', turn: null, couple: false, rising: true, span: '1.5 m' },
+];
+const STANDS: Omit<StandDrawingProps, 'u'>[] = [
+  ...Array.from({ length: 24 }, (_, i) => ({ view: 'above', psi: (i * Math.PI) / 12, sense: i % 2 ? -1 : 1, momentum: true, couple: true, turn: i % 2 ? -1 : 1 }) as const),
+  { view: 'side', momentum: true, couple: true, turn: 1, spin: true },
+  { view: 'side', sense: -1, momentum: true, couple: true, turn: -1, spin: true },
+  { view: 'side', momentum: true, couple: true, turn: 1, spin: true, length: 'd = 100 mm' },
+  { view: 'side', hung: true, spin: true, length: '0.18 m' },
+  { view: 'side', turn: -1, turnText: '0.5 rev/s', length: '40 mm' },
+];
+describe('labels of the drawings', () => {
+  for (const px of [270, 296, 520]) it(`stay inside the drawing and apart at ${px} px`, () => {
+    for (const s of SHIPS) clear(px, SHIP_W, SHIP_H, `${s.view} ${s.manoeuvre} ${s.sense ?? 1}`, (u) => <ShipDrawing {...s} u={u} />);
+    for (const s of STANDS) clear(px, STAND_W, STAND_H, `stand ${s.view} ${(s.psi ?? 0).toFixed(2)}`, (u) => <StandDrawing {...s} u={u} />);
+  });
+});
+
+/** Where an arrow ends, on screen. */
+function tip(container: Element, name: string) {
+  const line = container.querySelector(`[data-arrow="${name}"] line`);
+  return line ? { dx: Number(line.getAttribute('x2')) - Number(line.getAttribute('x1')), dy: Number(line.getAttribute('y2')) - Number(line.getAttribute('y1')) } : null;
+}
+const mark = (container: Element, name: string) => container.querySelector(`[data-arrow="${name}"][data-head]`)?.getAttribute('data-head') ?? null;
+const ship = (p: Omit<ShipDrawingProps, 'u'>) => render(<svg><ShipDrawing {...p} u={1} /></svg>).container;
+
+describe('the arrows follow the model', () => {
+  it('a turn to port: Ω out of the view from above, M to port, the bow pushed up in the side view', () => {
+    const above = ship({ view: 'above', manoeuvre: 'port' });
+    expect(tip(above, 'H')!.dx).toBeGreaterThan(0);
+    expect(mark(above, 'turn')).toBe('toward');
+    expect(tip(above, 'couple')!.dy).toBeLessThan(0);
+    expect(above.querySelector('[data-push]')).toBeNull();
+    cleanup();
+    const side = ship({ view: 'starboard', manoeuvre: 'port' });
+    expect(tip(side, 'turn')!.dy).toBeLessThan(0);
+    expect(mark(side, 'couple')).toBe('away');
+    expect(tip(side, 'push')!.dy).toBeLessThan(0);
+    expect(side.querySelector('[data-push]')!.getAttribute('data-push')).toBe('pitch-up');
+    expect(side.textContent).toContain('bow up');
+  });
+  it('reversing the spin turns H and M round; bow rising swings the bow to starboard', () => {
+    const above = ship({ view: 'above', manoeuvre: 'port', sense: -1 });
+    expect(tip(above, 'H')!.dx).toBeLessThan(0);
+    expect(tip(above, 'couple')!.dy).toBeGreaterThan(0);
+    cleanup();
+    const rising = ship({ view: 'above', manoeuvre: 'bow-rising' });
+    expect(tip(rising, 'turn')!.dy).toBeGreaterThan(0);
+    expect(mark(rising, 'couple')).toBe('toward');
+    expect(rising.textContent).toContain('bow to starboard');
+  });
+  it('rolling and straight ahead draw no couple', () => {
+    for (const manoeuvre of ['rolling', 'straight'] as const) {
+      const c = ship({ view: 'above', manoeuvre });
+      expect(c.querySelector('[data-arrow="couple"]')).toBeNull();
+      expect(c.querySelector('[data-push]')).toBeNull();
+      cleanup();
+    }
+  });
+  it('the wheel is carried anticlockwise, with H outward', () => {
+    const c = render(<svg><StandDrawing view="above" psi={Math.PI / 2} momentum couple turn={1} u={1} /></svg>).container;
+    expect(tip(c, 'H')!.dy).toBeLessThan(0);
+    expect(tip(c, 'couple')!.dx).toBeLessThan(0);
+    expect(mark(c, 'turn')).toBe('toward');
+  });
+});
+
+const says = () => screen.getByTestId('d12-says').textContent;
+const root = () => screen.getByTestId('d12-experiment');
+const open = () => render(createElement(MemoryRouter, null, createElement(TryGyro)));
+const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (id: string) => fireEvent.click(screen.getByTestId(id));
+const pick = (group: string, name: string) => fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('radio', { name }));
+const openMore = () => { const d = document.querySelector('details.vel-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
+
+describe('the wheel that does not fall', () => {
+  it('speaks only once the wheel is let go, and counts as explored after two spins', () => {
+    open();
+    expect(says()).toBe('');
+    expect(screen.getByTestId('d12-held').textContent).toContain('has not been let go');
+    expect(screen.queryByRole('group', { name: /guess/ })).toBeNull();
+    click('d12-release');
+    expect(says()).toBe('It does not fall. It goes round the stand once every 3.62 s, anticlockwise seen from above: 16.6 rev/min.');
+    expect(screen.getByTestId('d12-release').textContent).toBe('Pause');
+    click('d12-release');
+    expect(screen.getByTestId('d12-release').textContent).toBe('Play');
+    expect(root().getAttribute('data-explored')).toBe('false');
+    pick('My guess: at another spin it will go round', 'slower');
+    pick('Spin (rev/min)', '6000');
+    expect(says()).toBe('');
+    expect(root().getAttribute('data-time')).toBe('0.000');
+    click('d12-release');
+    expect(says()).toBe('At 3000 rev/min it went round at 16.6 rev/min, at 6000 rev/min at 8.28 rev/min. More spin, slower turning: twice the spin, half the turning.');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    click('d12-reset');
+    expect(says()).toBe('');
+    expect(root().getAttribute('data-explored')).toBe('false');
+  });
+  it('in More: steps the angle by 5°, spins it the other way and shows the arrows', () => {
+    open();
+    expect(screen.queryByTestId('d12-table')).toBeNull();
+    openMore();
+    expect(screen.getByTestId('d12-formula').textContent).toContain('1.18 N·m');
+    click('d12-forward');
+    expect(Number(root().getAttribute('data-time'))).toBeCloseTo(3.62 / 72, 2);
+    expect(within(screen.getByTestId('d12-angle')).getByRole('textbox')).toHaveProperty('value', '5');
+    click('d12-other-way');
+    expect(screen.getByTestId('d12-release').textContent).toBe('Release');
+    click('d12-release');
+    expect(says()).toBe('Now it goes round clockwise seen from above.');
+    expect(screen.getByTestId('d12-table').textContent).toContain('down (−z)');
+    expect(screen.getByTestId('d12-nod').textContent).toContain('15° at 1500');
+  });
+});
+
+describe('turning the ship', () => {
+  it('starts straight, says which way the bow is pushed and counts both turns', () => {
+    open();
+    step('2. Turn the ship');
+    expect(says()).toBe('Going straight, the rotor’s axis is not turned, so there is no gyroscopic couple.');
+    expect(screen.queryByTestId('d12-table')).toBeNull();
+    pick('The ship', 'Turn to port');
+    expect(says()).toBe('Turning to port, the rotor pushes the bow up.');
+    expect(screen.getByTestId('d12-table').textContent).toContain('4160');
+    expect(root().getAttribute('data-explored')).toBe('false');
+    pick('The ship', 'Turn to starboard');
+    expect(says()).toBe('Turning to starboard, the rotor pushes the bow down.');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    openMore();
+    expect(screen.getByTestId('d12-bearings').textContent).toBe('Going straight, each bearing carries 8830 N. Turning to starboard, the front bearing carries 11 600 N and the back one 6060 N.');
+    pick('Other motions', 'Rolling');
+    expect(says()).toContain('Rolling turns the rotor about its own axis.');
+    click('d12-undo');
+    expect(says()).toBe('Turning to starboard, the rotor pushes the bow down.');
+  });
+});
+
+describe('reversing the spin', () => {
+  it('starts at the turn to port, reverses, and fills the four cases', () => {
+    open();
+    step('3. Reverse the spin');
+    expect(says()).toBe('Turning to port, the rotor pushes the bow up.');
+    expect(screen.queryByTestId('d12-table')).toBeNull();
+    pick('Rotor spin, seen from the stern', 'Anticlockwise');
+    expect(says()).toBe('Now the bow goes down. Reversing the spin reverses the couple.');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    expect(screen.queryByTestId('d12-either')).toBeNull();
+    openMore();
+    expect(screen.getByTestId('d12-four').textContent).toContain('not tried yet');
+    click('d12-other-turn');
+    expect(says()).toBe('Reverse both, and the bow rises again.');
+    pick('Rotor spin, seen from the stern', 'Clockwise');
+    expect(screen.getByTestId('d12-either').textContent).toBe('Reversing either the spin or the turn reverses the effect.');
+    expect(screen.getByTestId('d12-four').textContent).not.toContain('not tried yet');
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+    expect(container.innerHTML).not.toMatch(/NaN/);
+  });
+  it('has a drawing for every figure the lesson and the problems name', () => {
+    const named = [lesson.overview.figure, ...lesson.concepts.flatMap((c) => (c.figure ? [c.figure] : [])), ...solved.flatMap((p) => (p.figure ? [p.figure] : []))];
+    for (const key of named) expect(figures[key], key).toBeTruthy();
+    expect(solved.every((p) => p.figure?.startsWith('case-'))).toBe(true);
+  });
+  it('draws no couple, push or force on the drawing of a problem', () => {
+    for (const p of solved) {
+      const { container } = render(createElement('div', null, figures[p.figure!]));
+      for (const name of ['couple', 'push', 'pair-front', 'weight']) expect(container.querySelector(`[data-arrow="${name}"]`), `${p.id} ${name}`).toBeNull();
+      expect(container.querySelector('[data-push]'), p.id).toBeNull();
+      // The toy gyroscope is asked for its spin: its drawing has no spin arrow of either kind.
+      if (p.id === 'D12-P3') { expect(container.querySelector('[data-spin]')).toBeNull(); expect(container.querySelector('[data-arrow="H"]')).toBeNull(); }
+      cleanup();
+    }
+  });
+});

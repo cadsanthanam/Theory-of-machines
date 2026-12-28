@@ -6,6 +6,7 @@ import type { D06Params } from '../model';
 import {
   CONTROLS, EXPLORE_KEYS, HANDLES, INERTIA_STEPS_KGM2, PRESETS, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, cursorMaxS, cursorRows, decimalsFor, energyBars, fig, moreObservation, moreReadouts, observation, paramsOf, pressPose,
   read, reading, readouts, sig, slowdownRows, speedPlot, stallInertia, stallParams, stateSentence, tableRows, textsOf,
+  axesOf, changedInputs, compareRows, drawable, playRate, roundRange, slowdownPlot,
 } from '../view';
 
 type Fixture = { id: string; expected: Record<string, unknown> };
@@ -166,5 +167,49 @@ describe('the words of the activities', () => {
     expect(moreObservation(3)).toContain(`${sig(value('F3', 'smallestInertiaKgM2') * 0.75)} kg·m²`);
     expect(moreObservation(3)).toContain(`${fig(value('F3', 'stallAngleRad') / DEG, 1)}°`);
     expect(moreObservation(3)).toContain('75 % of the way');
+  });
+});
+
+describe('what the screens add', () => {
+  it('names the flywheel turn and the crank angle at the cursor', () => {
+    const rows = Object.fromEntries(cursorRows(P, 1).map((r) => [r.id, r.value]));
+    expect(rows.turn).toBe('5 of 9');
+    expect(Number(rows.crank)).toBeCloseTo(Number(rows.angle) / 9, 1);
+    expect(cursorRows(P, 2).find((r) => r.id === 'turn')!.value).toBe('9 of 9');
+  });
+  it('holds the axes of an activity wide enough for every value its control reaches', () => {
+    for (const s of THICKNESS_STEPS_MM) {
+      const p = paramsOf({ ...PRESETS[2], thicknessMm: s }), axes = axesOf(2), band = speedPlot(p)!.bandRevMin;
+      expect(anglePlot(p)!.torqueRange.max).toBeLessThanOrEqual(axes.torque!.max);
+      expect(anglePlot(p)!.energyRange.min).toBeGreaterThanOrEqual(axes.energy!.min);
+      expect(band.min).toBeGreaterThanOrEqual(axes.speed!.min);
+      expect(band.max).toBeLessThanOrEqual(axes.speed!.max);
+    }
+    for (const i of INERTIA_STEPS_KGM2) {
+      const band = speedPlot(paramsOf({ ...PRESETS[3], inertiaKgM2: i }))!.bandRevMin;
+      expect(band.min).toBeGreaterThanOrEqual(axesOf(3).speed!.min);
+      expect(band.max).toBeLessThanOrEqual(axesOf(3).speed!.max);
+    }
+    expect(roundRange(256.5, 283.5)).toEqual({ min: 250, max: 290 });
+    expect(roundRange(0, 100, 0).min).toBe(0);
+  });
+  it('names the changed input and puts the two runs side by side', () => {
+    const thicker = { ...PRESETS[2], thicknessMm: 16 };
+    expect(changedInputs(PRESETS[2], thicker)).toBe('Changed: Plate thickness: 12 mm → 16 mm.');
+    expect(changedInputs(PRESETS[2], PRESETS[2])).toBe('No input has changed.');
+    expect(changedInputs({ ...PRESETS[2], motorW: 500 }, PRESETS[2])).toContain('500 W → just big enough');
+    const rows = compareRows(P, paramsOf(thicker));
+    expect(rows[0]).toEqual(['Energy of one hole', `${sig(value('F1', 'energyPerOperationJ'))} J`, '2413 J']);
+  });
+  it('steps down hole by hole with a motor too small, and draws nothing else for it', () => {
+    const s = slowdownPlot(WEAK)!;
+    expect(s.holes).toBe(value('F4', 'holesBeforeStoppingFromSizedSpeed'));
+    expect(s.cut).toBe(false);
+    expect(s.starts).toHaveLength(s.holes + 1);
+    expect(s.steps).toHaveLength(2 * s.holes + 1);
+    for (let i = 1; i < s.starts.length; i++) expect(s.starts[i]![1]).toBeLessThan(s.starts[i - 1]![1]);
+    expect(slowdownPlot(P)).toBeNull();
+    expect([drawable(P), drawable(stallParams()), drawable(WEAK)]).toEqual([true, true, false]);
+    expect(playRate(PRESETS[1]) * 8).toBeCloseTo(2, 12);
   });
 });

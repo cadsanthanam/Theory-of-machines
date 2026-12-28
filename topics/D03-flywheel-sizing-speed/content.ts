@@ -161,7 +161,7 @@ const rim11 = rimOf(RIMS.P011), rim12 = rimOf(RIMS.P012);
 const limitSpeed = valid(rimSpeedAtStress(STRESS_LIMIT_PA, RIMS.P011.densityKgM3));
 
 export const worked: readonly GearProblem[] = [
-  { id: 'D03-P001', kind: 'worked', figure: 'band',
+  { id: 'D03-P001', kind: 'worked', figure: 'band-case',
     prompt: `An engine drives a machine with a fluctuation of energy of ${fig(dE, 2)} J. The machine runs at a middle speed of 300 rev/min and the speed must stay within 2 % in total. Find the flywheel inertia, and the lowest and highest speeds in rev/min.`,
     given: [`ΔE = ${fig(dE, 2)} J`, `N_mid = 300 rev/min, so ω_mid = ${fig(W300, 3)} rad/s`, `C_s = 0.02 (2 % in total)`],
     fields: [field('inertia', INERTIA, 'kg·m²', sizedFirst, 0.005), revMin('lowest', LOWEST, rpm(s1.low)), revMin('highest', HIGHEST, rpm(s1.high))],
@@ -188,7 +188,7 @@ export const worked: readonly GearProblem[] = [
       `The highest speed is at ${list(degrees(top))}, and the lowest at ${list(degrees(bottom))}.`,
       `Check. ½ × ${fig(lightInertia, 4)} × (${fig(s3.high, 3)}² − ${fig(s3.low, 3)}²) gives back ${fig(dE, 1)} J.`,
     ]), slip: '', explanation: '' },
-  { id: 'D03-P005', kind: 'worked', figure: 'estimate',
+  { id: 'D03-P005', kind: 'worked', figure: 'estimate-angle',
     prompt: `An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load. With a flywheel of ${fig(I5, 4)} kg·m² it turns at ${fig(W300, 3)} rad/s at 0°, where the stored energy is 0. Find the highest speed exactly and by the straight-line estimate, both in rad/s, and say how far the estimate is out.`,
     given: [`ω_ref = ${fig(W300, 3)} rad/s at θ_ref = 0°`, `I = ${fig(I5, 4)} kg·m²`, `Highest stored energy ${fig(eHigh, 2)} J at ${sig(top[0]!)}°`],
     fields: [radS('exact', 'Highest speed, exact', exact5), radS('estimate', 'Highest speed, estimate', estimate5),
@@ -217,7 +217,7 @@ export const worked: readonly GearProblem[] = [
       `With the sized flywheel of ${fig(sizedFirst, 2)} kg·m² the gap is only ${fig(sizedGap, 4)} %.`,
       `Check. The average lies between the lowest speed ${fig(s3.low, 2)} and the highest ${fig(s3.high, 2)} rad/s.`,
     ]), slip: '', explanation: '' },
-  { id: 'D03-P009', kind: 'worked', figure: 'stall',
+  { id: 'D03-P009', kind: 'worked', figure: 'stall-case',
     prompt: `An engine gives T = 1000 + 400 sin 2θ − 150 cos 4θ N·m against a steady 1000 N·m load. The machine turns at 60 rev/min at its fastest point, ${sig(top[0]!)}°, with a flywheel of ${fig(I9, 3)} kg·m². Will it complete the turn? How far does the shaft get?`,
     given: [`N_ref = 60 rev/min at ${sig(top[0]!)}°`, `I = ${fig(I9, 3)} kg·m²`, `From ${sig(top[0]!)}° the stored energy falls by ${fig(dE, 2)} J before it rises`,
       `E(θ) = 200 (1 − cos 2θ) − 37.5 sin 4θ J, with E(${sig(top[0]!)}°) = ${fig(eHigh, 2)} J, E(160°) = ${fig(E(first, 160), 2)} J and E(165°) = ${fig(E(first, 165), 2)} J`],
@@ -236,7 +236,7 @@ export const worked: readonly GearProblem[] = [
       `To finish, the flywheel must be more than 2 × ${fig(dE, 2)} / ${fig(w9 * w9, 3)} = ${fig(smallest9, 2)} kg·m².`,
       'Check. This limit equals the flywheel that keeps this machine within 2 % in total at 300 rev/min only because of the two speeds chosen. It is not a rule.',
     ]), slip: '', explanation: '' },
-  { id: 'D03-P011', kind: 'worked', figure: 'rim',
+  { id: 'D03-P011', kind: 'worked', figure: 'rim-case',
     prompt: `Put a flywheel of ${fig(sizedFirst, 3)} kg·m² in a cast-iron rim of density 7200 kg/m³ and mean radius 0.45 m, its width twice its thickness. Find the mass, the thickness, the width, the rim speed and the hoop stress at the highest speed, ${fig(RIMS.P011.speedRadS, 3)} rad/s.`,
     given: [`I = ${fig(sizedFirst, 3)} kg·m²`, 'R = 0.45 m, ρ = 7200 kg/m³', 'Width = 2 × thickness', `ω_max = ${fig(RIMS.P011.speedRadS, 3)} rad/s`],
     fields: [field('mass', 'Rim mass', 'kg', rim11.massKg, 0.005), field('thickness', 'Thickness', 'mm', 1000 * rim11.thicknessM, 0.05),

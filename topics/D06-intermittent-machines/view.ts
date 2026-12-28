@@ -1,6 +1,7 @@
 // D06 view: display units, rounding, labels, plot and drawing geometry. It computes no physics: every speed, energy, angle and time comes
 // from model.ts (and, for the stored energy of the built curve, from D02's model). The press drawing is a picture of the flywheel angle only,
 // with no claim about a real press's kinematics.
+import { decimalsOf, niceStep } from '../../src/shared/charts/ticks';
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { Numeric, Outcome } from '../../src/shared/scientific-run';
@@ -271,6 +272,9 @@ export const cursorRows = (p: D06Params, timeS: number): Readout[] => {
     { id: 'speed', label: 'Speed', unit: 'rev/min', value: sig(r.speedRevMin) },
     { id: 'torque', label: 'Punch torque', unit: 'N·m', value: sig(r.torqueNm) },
     { id: 'energy', label: 'Stored energy', unit: 'J', value: sig(r.storedEnergyJ) },
+    { id: 'crank', label: 'Crank angle', unit: '°', value: fig(r.pose.crankDeg, 1) },
+    // One turn of the flywheel in nine of them: which one the machine is in.
+    { id: 'turn', label: 'Flywheel turn', unit: '', value: `${Math.min(p.flywheelTurnsPerCycle!, Math.floor(r.flywheelDeg / 360 + 1e-9) + 1)} of ${p.flywheelTurnsPerCycle!}` },
   ];
 };
 
@@ -366,3 +370,67 @@ export function moreObservation(activity: Activity): string {
   const stall = solved(stallParams());
   return `Now suppose the motor is just big enough and the speed just before the punch is fixed at ${STALL_SPEED_REV_MIN} rev/min. A flywheel of ${sig(stallInertia())} kg·m² then holds too little energy. With the flat pulse it stops at ${fig(need(stall.stallAngleRad) / DEG, 1)}° of flywheel angle, ${fig(100 * need(d06During(stall).stallShare), 0)} % of the way through the punch.`;
 }
+
+// ---- Plot axes. A guided activity holds them while its control moves, so that two values can be compared by eye.
+/** A round range around the values, with a margin; never below `floor`. Layout only. */
+export function roundRange(low: number, high: number, floor = -Infinity): Range {
+  const pad = (high - low || Math.abs(high) || 1) * 0.12;
+  const step = niceStep(high - low + 2 * pad, 4), places = decimalsOf(step);
+  const snap = (k: number) => Number((k * step).toFixed(places));
+  return { min: Math.max(floor, snap(Math.floor((low - pad) / step))), max: snap(Math.ceil((high + pad) / step)) };
+}
+export interface Axes { readonly torque?: Range; readonly energy?: Range; readonly speed?: Range }
+/** The settings whose curves reach furthest in an activity: the thickest plate of the second, the lightest flywheel of the third. */
+const widest: Readonly<Record<Activity, Partial<Settings>>> = { 1: {}, 2: { thicknessMm: CONTROLS.thicknessMm.max }, 3: { inertiaKgM2: CONTROLS.inertiaKgM2.min } };
+export function axesOf(activity: Activity): Axes {
+  const p = paramsOf({ ...PRESETS[activity], ...widest[activity] });
+  const angle = anglePlot(p)!, speed = speedPlot(p)!.bandRevMin;
+  return { torque: angle.torqueRange, energy: angle.energyRange, speed: activity === 3 ? { min: 0, max: roundRange(speed.min, speed.max).max } : roundRange(speed.min, speed.max, 0) };
+}
+
+// ---- A motor too small, drawn: the speed at the start of each hole, level until the next, and the hole in which the press stops.
+export interface SlowdownPlot {
+  /** The holes punched before the one in which the press stops. */
+  readonly holes: number;
+  readonly steps: readonly (readonly [hole: number, revMin: number])[];
+  readonly starts: readonly (readonly [hole: number, revMin: number])[];
+  /** The list of speeds stops before the press does. */
+  readonly cut: boolean;
+}
+export function slowdownPlot(p: D06Params): SlowdownPlot | null {
+  const r = d06Slowdown(p);
+  if (r.status !== 'valid' || r.data.holes === null) return null;
+  const starts = r.data.startSpeedsRadS.map((w, i) => [i + 1, rpm(w)] as const);
+  return {
+    holes: r.data.holes, starts, cut: starts.length < r.data.holes + 1,
+    steps: starts.flatMap(([hole, v], i) => (i + 1 < starts.length ? [[hole, v], [hole + 1, v]] as const : [[hole, v]] as const)),
+  };
+}
+
+// ---- A kept run beside the present one.
+const LABELS: Readonly<Record<SettingKey, string>> = {
+  thicknessMm: 'Plate thickness', inertiaKgM2: 'Flywheel inertia', holeMm: 'Hole diameter', strengthMPa: 'Shear strength', holesPerMinute: 'Holes a minute', motorW: 'Motor power',
+};
+const entryText = (key: SettingKey, v: number | null) => (v === null ? 'just big enough' : `${v}${CONTROLS[key].unit ? ' ' + CONTROLS[key].unit : ''}`);
+export function changedInputs(kept: Settings, now: Settings): string {
+  const changes = SETTING_KEYS.filter((k) => kept[k] !== now[k]).map((k) => `${LABELS[k]}: ${entryText(k, kept[k])} → ${entryText(k, now[k])}`);
+  return changes.length ? `Changed: ${changes.join('; ')}.` : 'No input has changed.';
+}
+const COMPARED = ['energy', 'power', 'share', 'before', 'after', 'force', 'highest', 'lowest', 'coefficient'] as const;
+export function compareRows(kept: D06Params, now: D06Params): readonly (readonly [string, string, string])[] {
+  const all = (p: D06Params) => [...readouts(p), ...moreReadouts(p)];
+  const a = all(kept), b = all(now);
+  const written = (r: Readout) => (r.unit && r.value !== '—' ? `${r.value} ${r.unit}` : r.value);
+  return COMPARED.map((id) => {
+    const x = a.find((r) => r.id === id)!, y = b.find((r) => r.id === id)!;
+    return [x.label, written(x), written(y)] as const;
+  });
+}
+
+// ---- Play: one cycle of the machine, slowed.
+export const SECONDS_PER_CYCLE = 8;
+export const PLAY_BADGE = 'Slowed';
+/** Seconds of the machine for one second of watching: the asked cycle shown in SECONDS_PER_CYCLE. */
+export const playRate = (s: Settings): number => 60 / s.holesPerMinute / SECONDS_PER_CYCLE;
+/** A case whose speed against time can be drawn: it runs, or runs and stops. */
+export const drawable = (p: D06Params): boolean => { const { status } = solve(p); return status === 'valid' || status === 'event-limited'; };

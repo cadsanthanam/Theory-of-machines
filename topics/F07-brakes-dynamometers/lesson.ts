@@ -61,10 +61,10 @@ export const OUTCOMES: readonly string[] = [
 export const lesson: LessonData = {
   topicId: 'F07',
   overview: {
-    question: 'Why does the direction of rotation matter?',
+    question: 'Does it matter to a brake which way the drum turns?',
     paragraphs: [
       'A hoist lifts a load on a drum. When the motor stops, a brake must hold the drum, or the load comes down. In an engine test bed a rope is wrapped round the flywheel. The rope holds the flywheel back. Two readings on the rope, together with the speed of the engine, tell you how much power the engine is giving.',
-      'The same band brake stops the drum easily when it turns one way, and needs more than two and a half times the pull when it turns the other way. Why does the direction of rotation matter?',
+      'A band brake is a belt wrapped part of the way round such a drum and pulled by a lever. In this topic you find out how hard it holds, and what that depends on.',
       'You will also use these school skills: the moment of a force about a point (force × distance at right angles), with its sense; a lever in balance; torque = force × radius; power = torque × angular speed; changing rev/min to rad/s (multiply by π/30); the e^x key of a calculator and the ln key, which undoes it; radians from degrees.',
       'Every coefficient of friction in this topic is a round number chosen for teaching, not data for a real lining. Nothing here says whether a real brake is strong enough, stays cool or is safe.',
     ],

@@ -1,7 +1,6 @@
 // F03 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts, and every figure
 // name is one of view.ts's figureTexts(). All cases are newly authored; wording is draft.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { metadata } from './topic';
 import { DEG, NARROW_INNER_M, RIG, dataOf, fig, force, inputOf, percent, power, pressure, radiusFine, size, thinRing, torque, valueOf } from './view';
 
 const collar = dataOf(), solid = dataOf({ innerRadiusM: 0 }), narrow = dataOf({ innerRadiusM: NARROW_INNER_M });
@@ -23,22 +22,15 @@ const moreCollar = percent(valueOf(collar.percentMore)), moreSolid = percent(val
 export const lesson: LessonData = {
   topicId: 'F03',
   overview: {
-    question: 'A shaft presses on a ring and turns. Why do two engineers get two friction torques from the same dimensions?',
+    question: 'A shaft presses on a ring and turns. Can two engineers get two friction torques from the same dimensions?',
     paragraphs: [
       "A ship's propeller pushes its shaft along its own length. A ring on the shaft, the thrust collar, presses on a fixed ring and takes that push. The foot of a vertical shaft, the pivot, does the same job. So does the collar under the load cup of a screw jack.",
       'The two rings are pressed together and one of them turns. So they rub, and friction resists the turning. You need the size of that resisting torque to know what the drive must supply and how much power is lost.',
-      'The torque depends on where on the ring the load presses hardest. Nobody can see that from outside. So engineers assume it, and there are two usual assumptions. In this topic you work out both.',
-      'One assumption is meant for new faces, which are fresh and fit each other well. The other is meant for run-in faces, which have been used until they have worn to fit each other.',
       `You will follow one collar through the lesson: we call it the lesson's collar. It carries ${loadKN} kN on a ring from ${inner} mm to ${outer} mm radius. The coefficient of friction is ${mu} and the shaft turns at ${rev} rev/min.`,
-      'By the end of this topic you can:',
-      'Say what uniform pressure and uniform wear each assume, and when each is used. Find the pressure on the face under each. Explain why uniform wear gives a pressure without limit at the centre of a face with no hole.',
-      'Calculate the friction radius, the friction torque and the power lost in a flat pivot, one or several collars, and a conical pivot, under a named assumption.',
-      'Compare the two assumptions for one bearing. Say which gives more torque and by how much, and why they nearly agree for a narrow ring.',
       'Skills you will use: torque as force times radius; the area of a circle and of a ring; pressure as force divided by area (1 MPa is 1 N on each square millimetre); power as torque times angular speed; rev/min to rad/s; the sine of an angle.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'Two engineers use the same collar, the same load and the same coefficient of friction. What could still make their torques different? The choices: How they take the load to be spread over the face / How fast they take the shaft to turn / Nothing: the two torques must be equal.',
-    guessNote: `They assume different ways for the load to press on the face. For the lesson's collar one gets ${Mup} N·m, by taking the load to press evenly (uniform pressure). The other gets ${Muw} N·m, by taking the face to have worn evenly (uniform wear).`,
+    guessNote: 'Write your guess down. The experiment will show you.',
     figure: 'collarRing',
     figureTitle: 'A collar on a fixed ring',
     prior: [

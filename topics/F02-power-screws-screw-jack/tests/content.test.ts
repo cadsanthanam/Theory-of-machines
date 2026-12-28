@@ -279,7 +279,8 @@ describe('the words', () => {
   it('ends the scope with the draft sentence and recalls all three objectives', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(['LO1', 'LO2', 'LO3']);
-    expect(lesson.overview.paragraphs).toContain(`About ${metadata.estimatedMinutes} minutes (an estimate).`);
+    // The shared Overview prints the study time from the manifest; the lesson text does not repeat it.
+    expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/minutes/);
   });
   it('gives only the right option of a quick check the word "Right."', () => {
     for (const c of lesson.concepts) {
@@ -290,8 +291,10 @@ describe('the words', () => {
   it('links the prerequisites by their titles', () => {
     expect(lesson.overview.prior.map((p) => [p.to, p.label])).toEqual([['/lab/M01/concepts', 'Links, joints and constrained motion'], ['/lab/F01/concepts', 'Friction and inclined plane']]);
   });
-  it('gives the lowering torque to turn down, the number fixtures hold, in the guess note', () => {
-    expect(lesson.overview.guessNote).toContain(`${out('F1', 'threadTorqueLowerNm').toFixed(2)} N·m`);
+  it('leaves the guess unanswered under it, and answers it in the idea on lowering with the number the fixtures hold', () => {
+    expect(lesson.overview.guessNote).toBe('Write your guess down. The experiment will show you.');
+    expect(lesson.concepts.find((c) => c.id === 'lowering')!.check!.replies.join(' ')).toContain(`${out('F1', 'threadTorqueLowerNm').toFixed(2)} N·m`);
+    expect(lesson.overview.paragraphs.join(' ')).not.toContain('By the end of this topic');
   });
   it('lists the given cases that the problems use', () => {
     expect([CASES.P001.loadN, CASES.P004.loadN, CASES.P103.loadN, CASES.P105.outsideMm]).toEqual([8000, 25000, 12000, 35.5]);

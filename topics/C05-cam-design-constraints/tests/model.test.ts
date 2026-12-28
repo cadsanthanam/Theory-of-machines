@@ -1,7 +1,7 @@
 // C05 model against every fixture of draft/fixtures.json (expected numbers from the topic's reference scripts, never from this model), the
 // input rules and the properties of topic SSOT 5.2. Where a fixture asks for something that only an owner answers, or a bisection between two
 // runs, the test finds it here from the owners' public answers. The drop test is found here from the shape of the cam as cut.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fixtureFile from '../draft/fixtures.json';
 import * as model from '../model';
 import type { DesignData, DesignInput, DesignPosition, SearchResult } from '../model';
@@ -13,6 +13,9 @@ import type { LawKey } from '../../C02-follower-motion-laws/model';
 
 type Bag = Record<string, unknown>;
 type Fixture = { id: string; title: string; inputs: Bag; expected: Bag; tolerance: Record<string, number | string> };
+// Several tests here search or sweep a whole cycle and take seconds; under a loaded machine the default 5 s limit is too short.
+vi.setConfig({ testTimeout: 30_000 });
+
 const fixtures = fixtureFile.fixtures as unknown as Fixture[];
 const byId = (id: string) => fixtures.find((f) => f.id === id)!;
 

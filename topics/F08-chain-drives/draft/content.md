@@ -19,7 +19,7 @@ markers: a line "block: ID kind: K" inside an HTML comment starts a block; a lin
 
 **Why it matters.** The chain of a bicycle or a motorcycle carries the drive from the pedals or the engine to the back wheel. In a factory, chains drive conveyors. A chain gives up friction altogether and grips with teeth, so it cannot slip.
 
-**The question.** A chain cannot slip, so is the speed it delivers perfectly steady? Why do sprockets with few teeth run rough?
+**The question.** A chain cannot slip, so is the speed it delivers perfectly steady? Does the number of teeth on a sprocket make any difference?
 
 **Before you start.**
 

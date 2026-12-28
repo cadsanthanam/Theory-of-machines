@@ -68,8 +68,6 @@ export const lesson: LessonData = {
       'Here is the one idea of this topic. In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching.',
       'The same idea works for any machine whose load comes in short pulses: a shearing machine, a riveter, a forging hammer or a stone crusher.',
       `Three things to remember before you begin. Work is force times distance. Power is energy each second. A turning speed of ${STALL_SPEED_REV_MIN} rev/min is ${fig(w270, 2)} rad/s.`,
-      `Time: about ${metadata.estimatedMinutes} minutes.`,
-      'By the end you can: find the energy of one hole from the force and the distance; find the motor power from the energy and the time of one cycle; find how much energy the flywheel gives, and how heavy it must be; and find the speed after the punch, and see when a motor or a flywheel is too small.',
       'Before you start, also recall work, power and the area of a circle.',
     ],
     guess: 'During the punch, how much of the work comes from the motor? (a) Nearly all. (b) About half. (c) Very little.',
@@ -217,7 +215,7 @@ export const FIGURES: Readonly<Record<string, { readonly title: string; readonly
   'cycle-again': { title: 'Figure 1 again. One cycle of the press', text: `The punch fills ${fig(punchTime, 2)} s of the time line of ${fig(cycle, 0)} s. The three bars read ${sig(energy)} J for one hole, ${sig(fromMotor)} J from the motor during the punch and ${sig(flywheel)} J from the flywheel.` },
   'press-plots': { title: 'Figure 4. The press on the flywheel shaft', text: `The load is a short flat pulse of ${fig(numberOf(press.pulseTorqueNm), 0)} N·m over the first ${sig(punchDeg)}° of ${sig(cycleDeg)}°; the motor gives a steady ${fig(numberOf(press.motorTorqueNm), 0)} N·m. The stored energy drops by ${sig(flywheel)} J during the pulse and climbs slowly back to zero. The speed falls from ${fig(before10, 1)} to ${fig(after10, 1)} rev/min in ${fig(punchTime, 2)} s and recovers over the other ${fig(numberOf(press.rechargeTimeS), 2)} s.` },
   'cycle-share': { title: 'Figures 1 and 4 again', text: `The shaded punch takes ${fig(punchTime, 2)} s of the time line of ${fig(cycle, 0)} s and ${sig(punchDeg)}° of the angle axis of ${sig(cycleDeg)}°: a share of ${fig(share, 2)} on each.` },
-  'two-failures': { title: 'Figure 5. Two failures', text: `On the left, with a ${WEAK_MOTOR_W} W motor of steady torque and a flywheel of ${fig(sizedInertia, 0)} kg·m², the speed at the start of each hole steps down from ${fig(sizedRevMin.before, 1)} rev/min like a staircase: the press punches ${slow.holes} holes and stops in the next one. On the right, a flywheel of ${sig(stallInertia())} kg·m² that starts a punch at ${STALL_SPEED_REV_MIN} rev/min drops to zero speed after ${sig(stallDeg)}° of the punch’s ${sig(punchDeg)}°.` },
+  'two-failures': { title: 'Figure 5. Two failures', text: `In the first graph, with a ${WEAK_MOTOR_W} W motor of steady torque and a flywheel of ${fig(sizedInertia, 0)} kg·m², the speed at the start of each hole steps down from ${fig(sizedRevMin.before, 1)} rev/min like a staircase: the press punches ${slow.holes} holes and stops in the next one. In the second graph, a flywheel of ${sig(stallInertia())} kg·m² that starts a punch at ${STALL_SPEED_REV_MIN} rev/min drops to zero speed after ${sig(stallDeg)}° of the punch’s ${sig(punchDeg)}°.` },
 };
 
 // ---- The words of the three activities.

@@ -112,7 +112,7 @@ export function readingAt(run: D02CurveRun, thetaDeg: number): Reading {
 export function cursorRows(run: D02CurveRun, thetaDeg: number, showEnergy: boolean): Rows {
   const p = readingAt(run, thetaDeg);
   return [
-    ['Crank angle', `${sig(p.thetaDeg)}°`],
+    ['Crank angle', `${plain(p.thetaDeg)}°`],
     ['Torque', `${sig(p.torqueNm)} N·m`],
     ['Load', `${sig(p.loadNm)} N·m`],
     ...(showEnergy ? [['Stored energy', `${signed(p.energyJ)} J`] as const] : []),
@@ -139,10 +139,8 @@ export function ticksOf(spanDeg: number): readonly number[] {
   const step = spanDeg <= 360 ? 30 : spanDeg <= 720 ? 60 : 360 * Math.ceil(spanDeg / 360 / 12);
   return Array.from({ length: Math.floor(spanDeg / step + 1e-7) + 1 }, (_, i) => i * step);
 }
-export function angleLabel(spanDeg: number): string {
-  const turns = spanDeg / 360, rad = sig(spanDeg * DEG);
-  return `Crank angle (degrees); ${Math.abs(turns - 1) < 1e-7 ? `one turn = ${rad} rad` : `one cycle of ${sig(turns)} turns = ${rad} rad`}`;
-}
+/** The title of an angle axis, with the length of the cycle in both units. Short, so that it fits a plot on a phone. */
+export const angleLabel = (spanDeg: number): string => `Crank angle; ${plain(spanDeg)}° = ${sig(spanDeg * DEG)} rad`;
 
 // ---- Plot 1: torque with the load line, shaded above and below it.
 export interface Area { readonly fromDeg: number; readonly toDeg: number; readonly kind: 'above' | 'below'; readonly torque: readonly Point[]; readonly load: readonly Point[] }
@@ -216,13 +214,15 @@ export function energyPlot(run: D02CurveRun, options: { readonly turns?: number;
     ? { deg: run.energyMax.angleRad / DEG, fromJ: run.energyMin.valueJ, toJ: run.energyMax.valueJ, label: `ΔE = ${sig(swing.valueSI!)} J` }
     : null;
   const endJ = energy[energy.length - 1]!.value;
+  // Room above the highest level, so that its label stays clear of the words at the crossings.
+  const values = energy.map((p) => p.value), head = bracket ? [bracket.toJ + 0.25 * (bracket.toJ - Math.min(0, ...values))] : [];
   const points = markers.map((m) => `a ${m.kind} of ${signed(m.value)} J at ${sig(m.deg)}°`).join(', ');
   const alt = `The stored energy starts at 0${points ? ` and has ${points}` : ''}. ` + (unbalanced
     ? `It does not come back: each cycle ends ${sig(Math.abs(net))} J ${net < 0 ? 'lower' : 'higher'} than it began.`
     : bracket ? `A bracket from ${signed(bracket.fromJ)} to ${signed(bracket.toJ)} J is labelled ${bracket.label}.` : 'It does not swing.');
   return {
     title: 'Stored energy against crank angle', yLabel: 'Stored energy (J)', xLabel: angleLabel(oneDeg), spanDeg, ticksDeg: ticksOf(spanDeg),
-    y: options.y ?? rangeOf(energy.map((p) => p.value)), energy, markers, bracket, endJ, note: unbalanced ? swing.reason ?? '' : '', alt,
+    y: options.y ?? rangeOf([...values, ...head]), energy, markers, bracket, endJ, note: unbalanced ? swing.reason ?? '' : '', alt,
   };
 }
 
@@ -245,7 +245,7 @@ export const TABLE_HEAD = ['Crank angle (degrees)', 'Torque (N·m)', 'Load (N·m
 export const tableRows = (run: D02CurveRun): readonly (readonly string[])[] =>
   samplesOf(run).map((d) => {
     const r = readingAt(run, d);
-    return [sig(d), sig(r.torqueNm), sig(r.loadNm), sig(Math.abs(r.torqueNm - r.loadNm) < 1e-9 ? 0 : r.torqueNm - r.loadNm), signed(r.energyJ)];
+    return [plain(Number(d.toFixed(3))), sig(r.torqueNm), sig(r.loadNm), sig(Math.abs(r.torqueNm - r.loadNm) < 1e-9 ? 0 : r.torqueNm - r.loadNm), signed(r.energyJ)];
   });
 
 // ---- Compare: the kept run beside the present one.
@@ -314,6 +314,58 @@ export function ledgerView(curve: AreasCurve = LEDGER, added: number = curve.sig
   const alt = `${n} of ${count} areas added${n ? `: ${bars.map((b) => b.areaText).join(', ')} mm². The running totals read ${bars.map((b) => b.totalText).join(', ')} mm².` : '. The running total is 0.'}${done ? ' ' + resultText : ''}`;
   return { bars, count, highest, lowest, scaleText, resultText, alt };
 }
+
+/** The bars and the running total of the ledger on one axis of area numbers: each bar, and the total after it, is centred on its number. */
+export interface LedgerPlot {
+  readonly x: Range; readonly y: Range;
+  /** The running total as a step line: [area number, mm²]. Empty before the first area. */
+  readonly steps: readonly (readonly [number, number])[];
+  readonly bars: readonly { readonly after: number; readonly fromX: number; readonly toX: number; readonly areaMm2: number }[];
+  /** Marked once every area has been added. */
+  readonly marks: readonly { readonly after: number; readonly totalMm2: number; readonly label: string }[];
+}
+export function ledgerPlot(curve: AreasCurve = LEDGER, added: number = curve.signedAreasMm2.length): LedgerPlot {
+  const view = ledgerView(curve, added), totals = ledgerRunOf(curve).runningTotalsMm2;
+  const steps = view.bars.flatMap((b) => [[b.after - 0.5, b.totalMm2], [b.after + 0.5, b.totalMm2]] as const);
+  return {
+    x: { min: 0.5, max: view.count + 0.5 }, y: rangeOf([...curve.signedAreasMm2, ...totals]),
+    steps: view.bars.length ? [[0.5, totals[0]!], ...steps] : [],
+    bars: view.bars.map((b) => ({ after: b.after, fromX: b.after - 0.34, toX: b.after + 0.34, areaMm2: b.areaMm2 })),
+    marks: view.highest && view.lowest ? [{ ...view.highest, label: `highest total ${signedPlain(view.highest.totalMm2)}` }, { ...view.lowest, label: `lowest total ${signedPlain(view.lowest.totalMm2)}` }] : [],
+  };
+}
+export const LEDGER_HEAD = ['Area number', 'Area (mm²)', 'Running total (mm²)'] as const;
+export const ledgerRows = (view: LedgerView): readonly (readonly string[])[] => [['start', '', '0'], ...view.bars.map((b) => [String(b.after), b.areaText, b.totalText])];
+/** The readouts of the ledger: what has been added, and at the end the extremes and the fluctuation. */
+export function ledgerReadouts(added: number): Rows {
+  const view = ledgerView(LEDGER, added), run = ledgerRunOf();
+  const rows: [string, string][] = [['Areas added', `${view.bars.length} of ${view.count}`], ['Running total', `${view.bars.length ? view.bars[view.bars.length - 1]!.totalText : '0'} mm²`]];
+  if (view.highest && view.lowest) rows.push(['Highest total', `${signedPlain(view.highest.totalMm2)} mm²`], ['Lowest total', `${signedPlain(view.lowest.totalMm2)} mm²`], ['Fluctuation of energy', `${sig(run.fluctuationOfEnergyJ.valueSI!)} J`]);
+  return rows;
+}
+
+// ---- What the plots need beyond the two views above.
+/** Torque less load at every sample. */
+export const netPoints = (run: D02CurveRun): readonly Point[] => samplesOf(run).map((d) => { const r = readingAt(run, d); return { deg: d, value: r.torqueNm - r.loadNm }; });
+/**
+ * The word beside each crossing on the stored-energy plot. A label to the right of its line in the first half of the axis and to the left of it
+ * in the second half takes about 52 of 360 parts of a narrow plot. Where the words would meet, every crossing gets H or L instead.
+ */
+export function crossingLabels(markers: readonly Pick<Marker, 'deg' | 'kind'>[], spanDeg: number): readonly string[] {
+  const fit = (word: (m: Pick<Marker, 'deg' | 'kind'>) => string, parts: number) => {
+    const wide = (parts / 360) * spanDeg, taken: (readonly [number, number])[] = [];
+    return markers.map((m) => {
+      const a = m.deg <= spanDeg / 2 ? m.deg : m.deg - wide, b = a + wide;
+      if (!taken.every(([c, d]) => b <= c || a >= d)) return '';
+      taken.push([a, b]);
+      return word(m);
+    });
+  };
+  const long = fit((m) => m.kind, 52);
+  return long.every(Boolean) ? long : fit((m) => (m.kind === 'high' ? 'H' : 'L'), 22);
+}
+/** The last step of the third activity has been set up: the first torque curve against the high load. */
+export const isLoadStep = (s: Settings): boolean => s.curve === 'formula' && s.meanNm === PRESET.meanNm && s.sin2Nm === PRESET.sin2Nm && s.cos4Nm === PRESET.cos4Nm && s.loadNm === HIGH_LOAD_NM;
 
 // ---- The engine rig beside its torque curve. Engine frame in millimetres: shaft O at the origin, +x toward the piston.
 export function enginePose(thetaDeg: number): { readonly O: Vec; readonly A: Vec; readonly B: Vec } {

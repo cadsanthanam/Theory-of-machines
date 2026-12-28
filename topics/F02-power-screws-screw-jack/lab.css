@@ -1,0 +1,36 @@
+/* F02 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f02-lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.try-velocity.f02-try{max-width:960px;width:100%}
+.f02-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f02-stage{display:grid;gap:12px 20px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f02-stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.f02-stage>div{min-width:0}
+.f02-jack .vel-stage{max-width:320px;margin:0 auto}
+.vel-stage .f02-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .f02-hit:active{cursor:grabbing}
+.f02-empty{min-height:44px}
+.f02-starts{margin:10px 0 4px}
+.f02-ends{display:flex;justify-content:space-between;margin:0;font-size:14px;line-height:20px}
+.f02-state{min-height:34px;margin:6px 0 0}
+.f02-note{min-height:18px}.f02-found{margin:4px 0 8px;font-size:15px;line-height:22px;font-weight:600}.f02-found:empty{margin:0}
+.f02-guess{margin:12px 0 0}
+.f02-check{width:fit-content;max-width:100%}
+
+/* The badge: a shape and a word. */
+.f02-badge{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border:2px solid var(--text);border-radius:6px;font-size:15px;line-height:22px;font-weight:600}
+.f02-badge[data-state=edge]{border-style:dashed}.f02-badge[data-state=runs-back]{border-radius:999px}
+.f02-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.f02-key li{display:inline-flex;align-items:center;gap:6px}
+/* The shared figure rule stretches every drawing of a figure; the small shapes of the badge and of the key keep their size. */
+.gear-figure .f02-badge svg,.gear-figure .f02-key svg{display:inline-block;flex:none;border:0;border-radius:0;background:none}
+.gear-figure .f02-badge svg{width:18px;height:18px}.gear-figure .f02-key svg{width:34px;height:12px}
+.gear-figure.f02-jackfig svg,.gear-figure .f02-jackfig svg{max-width:340px;margin:0 auto}
+.f02-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}.f02-grid>div{min-width:0}
+.gear-read .f02-grid p{margin:0 0 4px;font-size:14px;line-height:20px}.f02-grid svg{max-width:300px}
+.f02-unroll{display:grid;gap:4px}.gear-figure .f02-unroll-screw svg{max-width:150px;margin:0 auto}
+.gear-read .f02-unroll p{margin:0;text-align:center;font-size:14px}
+.gear-read .f02-ramprow p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px;font-size:14px;line-height:20px}
+.f02-figplot{min-width:0}.f02-plot{min-width:0}
+.f02-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f02-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f02-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.f02-methods ul{margin:0 0 10px;padding-left:22px}.f02-methods summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}

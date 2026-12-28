@@ -115,7 +115,8 @@ const REFERENCE: Readonly<Record<string, Ref>> = {
   },
   'F04-P108': {
     t: time(out('F20', 'slipTimeS')), work: joules(out('F20', 'workByEngineJ'), [out('F20', 'energyToDrivenJ')]),
-    q: joules(out('F20', 'heatJ'), [0, out('F20', 'workByEngineJ')]),
+    // one reply for any wrong heat: the margin of this answer is wide enough to take 225 J for a typed 0
+    q: joules(out('F20', 'heatJ')),
   },
 };
 

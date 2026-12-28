@@ -66,20 +66,24 @@ export type PointName = 'O2' | 'A' | 'B' | 'O4' | 'G3' | 'G4';
 /** Point names as a learner reads them. */
 export const POINT_LABEL: Readonly<Record<PointName, string>> = { O2: 'O₂', A: 'A', B: 'B', O4: 'O₄', G3: 'G₃', G4: 'G₄' };
 const mm = ([x, y]: Vec): Vec => [1000 * x + 0, 1000 * y + 0];
-export function poseOf(q: D10Query): Readonly<Record<PointName, Vec>> {
-  return { O2: [0, 0], A: mm(q.A), B: mm(q.B), O4: [LINKS_MM.frame, 0], G3: mm(q.G3), G4: mm(q.G4) };
+export function poseOf(q: D10Query, frameMm: number = LINKS_MM.frame): Readonly<Record<PointName, Vec>> {
+  return { O2: [0, 0], A: mm(q.A), B: mm(q.B), O4: [frameMm, 0], G3: mm(q.G3), G4: mm(q.G4) };
 }
 export const LINKS: readonly { readonly name: 'frame' | 'crank' | 'coupler' | 'rocker'; readonly from: PointName; readonly to: PointName }[] = [
   { name: 'frame', from: 'O2', to: 'O4' }, { name: 'crank', from: 'O2', to: 'A' }, { name: 'coupler', from: 'A', to: 'B' }, { name: 'rocker', from: 'O4', to: 'B' },
 ];
 export type Box = Readonly<{ x: number; y: number; width: number; height: number }>;
-/** Holds the linkage at every crank angle with its longest arrows. y is up; a screen flips it. */
-export const STAGE: Box = { x: -90, y: -90, width: 250, height: 220 };
+/** For each activity, a frame that holds the linkage at every crank angle with every arrow the activity can draw. y is up; a screen flips it. */
+export const STAGES: Readonly<Record<Activity, Box>> = {
+  1: { x: -44, y: -46, width: 158, height: 152 },
+  2: { x: -72, y: -92, width: 192, height: 228 },
+  3: { x: -54, y: -56, width: 160, height: 156 },
+};
 
 // ---- Arrows and couples.
 export const SQUARE_MM = 10;
-/** Newtons for each grid square, by activity. */
-export const N_PER_SQUARE: Readonly<Record<Activity, number>> = { 1: 10, 2: 10, 3: 50 };
+/** Newtons for each grid square, by activity. Activity 2 plays a whole turn at 100 rad/s, where a pin force passes 150 N: hence 20 N there. */
+export const N_PER_SQUARE: Readonly<Record<Activity, number>> = { 1: 10, 2: 20, 3: 50 };
 export const scaleNote = (activity: Activity): string => `Force scale: ${N_PER_SQUARE[activity]} N per grid square.`;
 /** An arrow shorter than this on the screen is drawn as a ring with its value. */
 export const MIN_ARROW_PX = 2;
@@ -265,13 +269,15 @@ const COUNT: Readonly<Record<number, readonly [string, string]>> = { 10: ['Ten t
 /** Activity 2: one run, or the two latest runs of different speeds compared. */
 export function speedObservation(s: Settings, latest: number, earlier?: number): string {
   const now = speedRun(s, latest);
-  if (earlier === undefined || earlier === latest) return `At ${latest} rad/s the crank ${act(now.torqueNm)}, and the pin at A carries ${sig(now.pinAN)} N.`;
+  const where = s.thetaDeg === 90 ? '' : `With the crank at ${degrees(s.thetaDeg)}°: `;
+  if (earlier === undefined || earlier === latest) return `${where}${where ? 'at' : 'At'} ${latest} rad/s the crank ${act(now.torqueNm)}, and the pin at A carries ${sig(now.pinAN)} N.`;
   const [low, high] = [speedRun(s, Math.min(latest, earlier)), speedRun(s, Math.max(latest, earlier))];
   const values = `${sig(low.torqueNm)} N·m at ${low.speedRadS} rad/s`, then = `${sig(high.torqueNm)} N·m at ${high.speedRadS} rad/s`;
   // Only the inertia part grows with the square of the speed, so the ratio is said only with no load and no weight.
-  if (s.load || s.plane === 'vertical') return `${values}; ${then}.`;
+  if (s.load || s.plane === 'vertical') return `${where}${values}; ${then}.`;
   const k = high.speedRadS / low.speedRadS, words = COUNT[k];
-  return words ? `${words[0]} the speed, ${words[1]} the torque: ${values}, ${then}.` : `${k} times the speed, ${k * k} times the torque: ${values}, ${then}.`;
+  const said = words ? `${words[0]} the speed, ${words[1]} the torque: ${values}, ${then}.` : `${k} times the speed, ${k * k} times the torque: ${values}, ${then}.`;
+  return where ? where + said : said;
 }
 
 /** Activity 3, after the turn has played. */
@@ -280,6 +286,12 @@ export function turnObservation(turn: D10Turn): string {
 }
 export function cursorObservation(s: Settings): string {
   return `At ${degrees(s.thetaDeg)}°, the crank ${act(solvedAt(s).torqueNm, 'pushes with')}.`;
+}
+
+/** The part of the curve that Play has drawn: from `startDeg` on by `turnedDeg`, past 360° round to 0°. Null elsewhere breaks the line. */
+export function drawnCurve(points: TorquePlot['points'], startDeg: number, turnedDeg: number): readonly (readonly [number, number] | null)[] {
+  if (turnedDeg >= 360) return points;
+  return points.map((p) => (((p[0] - startDeg + 720) % 360) <= turnedDeg + 1e-9 ? p : null));
 }
 
 export const SECONDS_PER_TURN = 8;

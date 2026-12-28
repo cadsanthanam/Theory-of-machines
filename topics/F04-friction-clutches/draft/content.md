@@ -364,7 +364,7 @@ Answer: B.
 
 **Your task.** "Add a plate and count the pairs of faces that rub." <!-- exact instruction sentence -->
 
-**Optional guess, before you start.** "If you add a plate, can the clutch carry more, less or the same?" Options: More / Less / The same. <!-- not marked -->
+**Optional guess, before you start.** "If you add a plate, can the clutch carry more, less or the same?" Options: More torque / Less torque / The same. <!-- not marked -->
 
 **What to do.**
 1. Count the pairs of faces on the drawing.
@@ -408,7 +408,7 @@ Answer: B.
 
 **Your task.** "Tilt the faces closer to the shaft (make β smaller) and watch the normal force." <!-- exact instruction sentence -->
 
-**Optional guess.** "As the faces tilt closer to the shaft, is the normal force more, less or the same?" Options: More / Less / The same. <!-- not marked -->
+**Optional guess.** "As the faces tilt closer to the shaft, is the normal force more, less or the same?" Options: More force / Less force / The same. <!-- not marked -->
 
 **What to do.**
 1. Step the half-angle β down from 90°: 60°, 45°, 30°, 20°, 12.5°, 10°.
@@ -449,7 +449,7 @@ Answer: B.
 
 **Your task.** "Press Play and watch the two speeds meet." <!-- exact instruction sentence -->
 
-**Optional guess.** "Is the energy turned to heat more, less or the same as the energy still moving at the end?" Options: More / Less / The same. <!-- not marked -->
+**Optional guess.** "Is the energy turned to heat more, less or the same as the energy still moving at the end?" Options: More heat / Less heat / The same. <!-- not marked -->
 
 **What to do.**
 1. Press Play.

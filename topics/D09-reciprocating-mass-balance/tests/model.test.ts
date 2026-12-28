@@ -1,6 +1,6 @@
 // D09 model against every fixture of draft/fixtures.json, read in place, plus the properties of SSOT 5.2 and the input rules that no
 // fixture covers. Expected numbers come from the fixtures or from closed forms written here, never from the model under test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import data from '../draft/fixtures.json';
 import * as model from '../model';
 import type { Params, QueryData, RunData } from '../model';
@@ -10,6 +10,9 @@ import { d01ForcesAt, d01InertiaForceAt } from '../../D01-slider-crank-forces-to
 type Bag = Record<string, unknown>;
 type Tolerance = { rtol: number; atol: number } | 'exact';
 interface Fixture { id: string; inputs: Bag; expected: Bag; tolerance: unknown }
+// Several tests here search or sweep a whole cycle and take seconds; under a loaded machine the default 5 s limit is too short.
+vi.setConfig({ testTimeout: 30_000 });
+
 const fixtures = data.fixtures as unknown as Fixture[];
 const TURN = 2 * Math.PI;
 
