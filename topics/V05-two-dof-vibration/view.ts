@@ -20,6 +20,7 @@ export function dataOf<T>(r: Outcome<T>): T {
 }
 
 export const pairOf = (p: TranslationalParameters): Modes => modesOf(p.mass1Kg, p.mass2Kg, p.springLeftNPerM, p.springMiddleNPerM, p.springRightNPerM);
+export const PRESET_PAIR: Modes = pairOf(PRESET);
 export const freeOf = (p: TranslationalParameters): FreeOutput => dataOf(solve(makeSnapshot(p)));
 export const motionAt = (p: TranslationalParameters, t: number): FreeQuery => freeMotionAt(pairOf(p), p.x10M, p.x20M, t);
 export const speeds = (pair: Modes): readonly [number, number] => [pair.modes[0].naturalFrequencyRadPerS, pair.modes[1].naturalFrequencyRadPerS];
@@ -112,3 +113,44 @@ export function moreAbsorber(): string[] {
   ];
 }
 export const stillSentence = SENTENCES.machineStill;
+
+// ── What the screens draw ────────────────────────────────────────────────────────────────────────────────────────────
+/** The trace of one mass up to the time reached: the samples before it and the exact value at it. Empty before anything has moved. */
+export function traceUpTo(samples: readonly FreeQuery[], at: FreeQuery, mass: 'x1' | 'x2'): (readonly [number, number])[] {
+  if (at.timeS <= 0) return [];
+  return [...samples.filter((q) => q.timeS < at.timeS), at].map((q) => [q.timeS, mm(q[mass])] as const);
+}
+/** The table of a trace shows every fiftieth sample. */
+export const TABLE_EVERY = 50;
+export const TRACE_COLUMNS = ['t (s)', 'x₁ (mm)', 'x₂ (mm)', 'v₁ (mm/s)', 'v₂ (mm/s)', 'Middle spring stretch (mm)'] as const;
+export const traceRows = (samples: readonly FreeQuery[]): string[][] => samples.filter((_, i) => i % TABLE_EVERY === 0)
+  .map((q) => [fixed(q.timeS, 3), fixed(mm(q.x1), 2), fixed(mm(q.x2), 2), fixed(mm(q.v1), 1), fixed(mm(q.v2), 1), fixed(mm(q.stretch), 2)]);
+export function equationText(): string {
+  const pair = pairOf(PRESET), [a, b, c] = pair.frequencyEquation, space = (x: number) => fixed(x, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${space(a)}ω⁴ − ${space(-b)}ω² + ${space(c)} = 0, so ω² = ${space(pair.modes[0].naturalFrequencySquared)} or ${space(pair.modes[1].naturalFrequencySquared)}.`;
+}
+/** Where the middle spring stays still in the opposite way of swinging, as a fraction of its length from mass 1. */
+export const NODE_FRACTION = pairOf(PRESET).modes[1].nodeFraction!;
+export const AMPLITUDE_RANGE = { from: 10, to: 32 } as const;
+/** The size of the machine's steady swing against the forcing speed, with the tuned absorber: a gap where there is none to draw. */
+export function responsePoints(): (readonly [number, number] | null)[] {
+  return Array.from({ length: 10 * (AMPLITUDE_RANGE.to - AMPLITUDE_RANGE.from) + 1 }, (_, i) => {
+    const w = AMPLITUDE_RANGE.from + i / 10, x1 = forcedAt(TUNED_SPRING, w).amplitude1M;
+    return x1 === undefined || Math.abs(mm(x1)) > CURVE_SCALE_MM ? null : [w, Math.abs(mm(x1))] as const;
+  });
+}
+/** The settings the learner has tried, as points of the curve; neighbours are joined. */
+export const visitedCurve = (visited: readonly number[]): (readonly [number, number] | null)[] => SPRINGS.map((k) => (visited.includes(k) ? [k, curvePoint(k).swingMm] as const : null));
+export const SETTING_COLUMNS = ['Absorber spring (N/m)', 'Machine swing (mm)', 'Direction', 'Small mass swing (mm)'] as const;
+export const settingRow = (springNPerM: number): string[] => {
+  const p = curvePoint(springNPerM);
+  return [String(springNPerM), p.tuned ? '0' : sig3(p.swingMm), p.tuned ? 'still' : p.direction === 'opposite' ? 'opposite to the force' : 'in step with the force', sig3(p.absorberMm)];
+};
+export const NINE_SETTINGS = [1000, 1200, 1400, 1500, 1600, 1700, 1800, 2000, 2200] as const;
+/** The steady motion at a time: both masses move as sin ωt, each with its own size and sign. */
+export function steadyAt(springNPerM: number, t: number): { x1Mm: number; x2Mm: number; force: number } {
+  const f = forcedAt(springNPerM), s = Math.sin(MACHINE.forcingRadPerS * t);
+  return { x1Mm: mm(f.amplitude1M!) * s, x2Mm: mm(f.amplitude2M!) * s, force: s };
+}
+/** The position in words, for the drawing's text alternative. */
+export const placeText = (xMm: number): string => (Math.abs(xMm) < 0.005 ? 'at rest' : `${fixed(Math.abs(xMm), 2)} mm ${xMm > 0 ? 'right' : 'left'}`);

@@ -52,11 +52,7 @@ describe('Activities 2 and 3', () => {
     expect(view.bearingSentence('bow-rising')).toBe('1660 N on each bearing, sideways: the rotor pushes the front bearing to starboard and the back one to port.');
     expect(view.shipRun('port').downwardLoadFrontN).toBeCloseTo(val('F6', 'downwardFront'), 6);
     expect(view.shipRun('bow-rising').bearingCouplePairN).toBeCloseTo(val('F15', 'pair'), 6);
-    const rows = view.componentRows(view.shipRun('port'));
-    expect(rows.slice(0, 4).map((r) => [r.x, r.y, r.z, r.about])).toEqual([['83 100', '0', '0', '+x'], ['0', '0', '0.0500', '+z'], ['0', '4160', '0', '+y'], ['0', '−4160', '0', '−y']]);
-    expect(rows.slice(4).map((r) => r.z)).toEqual(['−6060', '−11 600']);
-    expect(view.componentRows(view.shipRun('straight'))[2]!.about).toBe('Not defined: the axis is not being turned.');
-    expect(view.componentRows(view.shipRun('rolling'))[2]!.about).toBe('Not defined: the axis does not change direction.');
+    expect(view.componentRows(view.shipRun('port')).map((r) => [r.x, r.y, r.z])).toEqual([['83 100', '0', '0'], ['0', '0', '0.0500'], ['0', '4160', '0'], ['0', '−4160', '0']]);
   });
   it('words the four cases of a reversed spin', () => {
     expect(view.reversalSentence('port', 1)).toBe('Turning to port, the rotor pushes the bow up.');

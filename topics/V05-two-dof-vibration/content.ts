@@ -63,7 +63,7 @@ const NODE = 'Measured from mass 1 the node is at 1/(1 − X₂/X₁).';
 
 export const solved: readonly GearProblem[] = [
   {
-    id: 'V05-W1', kind: 'worked',
+    id: 'V05-W1', kind: 'worked', figure: 'case-W1',
     prompt: 'A chain: a wall, a spring k₁ = 2400 N/m, a mass m₁ = 3 kg, a spring k₂ = 1200 N/m, a mass m₂ = 1.5 kg. Find the two natural frequencies, the two shapes and the node of the opposite mode.',
     fields: [radps('w1', 'Lower natural frequency', w1w[0]), radps('w2', 'Higher natural frequency', w1w[1]), ratio('r1', 'Shape of the lower mode', shape(w1, 0)), ratio('r2', 'Shape of the higher mode', shape(w1, 1)), ratio('s', 'Node, fraction of spring 2 from mass 1', w1.modes[1].nodeFraction!, 3)],
     methods: method(
@@ -77,7 +77,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The two frequencies belong to the pair, not to either mass on its own.',
   },
   {
-    id: 'V05-W2', kind: 'worked',
+    id: 'V05-W2', kind: 'worked', figure: 'case-W1',
     prompt: `A wall, a spring of 2400 N/m, a mass of 3 kg, a spring of 1200 N/m and a mass of 1.5 kg form a chain. Its natural frequencies are ${whole(w1w[0])} and ${whole(w1w[1])} rad/s, with shapes +2 and −1. Mass 1 is pulled 6 mm to the right while mass 2 is held at rest, and both are released. Find both displacements at 0.05 s.`,
     fields: [move('A1', 'Share of the lower mode at mass 1', w2shares[0]), move('A2', 'Share of the higher mode at mass 1', w2shares[1]), n('x1', 'Mass 1 at 0.05 s', 'mm', mm(w2a.x1), 3, 0.05), move('x2', 'Mass 2 at 0.05 s', w2a.x2)],
     methods: method(
@@ -90,7 +90,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Mass 2 was held at rest, yet a moment later it is the one moving most. Because the two shares are unequal, the swing never passes across completely.',
   },
   {
-    id: 'V05-W3', kind: 'worked',
+    id: 'V05-W3', kind: 'worked', figure: 'case-W3',
     prompt: 'Rotor 1 (2 kg·m²) and rotor 2 (6 kg·m²) are on a solid steel shaft 50 mm across and 1.2 m long (G = 80 GPa). The shaft can turn freely in its bearings. Find the natural frequency of torsional vibration and the node.',
     fields: [n('w', 'Natural frequency', 'rad/s', w3.naturalFrequencyRadPerS, 0, 0.01), ratio('r', 'Ratio of the twists', (w3.shapeRatio as { value: number }).value, 3), n('pos', 'Node from rotor 1', 'm', w3.nodePositionM!, 3, 0.001)],
     methods: method(
@@ -103,7 +103,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The still point is near the heavy rotor, which hardly moves.',
   },
   {
-    id: 'V05-W4', kind: 'worked',
+    id: 'V05-W4', kind: 'worked', figure: 'case-W4',
     prompt: 'A machine of 150 kg on mounts of 540 kN/m must run at 60 rad/s, where a shaking force of 180 N acts. Design an absorber whose mass may swing 4 mm, and find the two new natural frequencies.',
     fields: [n('k2', 'Absorber spring', 'N/m', w4.absorberStiffnessNPerM, 0, 1), n('m2', 'Absorber mass', 'kg', w4.absorberMassKg, 1, 0.01), radps('w1', 'Lower new frequency', w4.newNaturalFrequenciesRadPerS[0]), radps('w2', 'Higher new frequency', w4.newNaturalFrequenciesRadPerS[1])],
     methods: method(
@@ -117,7 +117,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: `While the machine speeds up it must pass the new resonance at ${sig3(w4.newNaturalFrequenciesRevPerMin[0])} rev/min.`,
   },
   {
-    id: 'V05-P1', kind: 'practice',
+    id: 'V05-P1', kind: 'practice', figure: 'case-P1',
     prompt: 'A chain: a wall, a spring k₁ = 4000 N/m, a mass m₁ = 5 kg, a spring k₂ = 1500 N/m, a mass m₂ = 2 kg. Find the two frequencies, the two shapes and the node. Then mass 2 is pulled 10 mm to the right while mass 1 is held at rest, and both are released. Find both displacements at 0.05 s.',
     fields: [radps('w1', 'Lower natural frequency', p1w[0]), radps('w2', 'Higher natural frequency', p1w[1]), ratio('r1', 'Shape of the lower mode', shape(p1, 0)), ratio('r2', 'Shape of the higher mode', shape(p1, 1)), ratio('s', 'Node, fraction from mass 1', p1.modes[1].nodeFraction!, 3), move('x1', 'Mass 1 at 0.05 s', p1x.x1), move('x2', 'Mass 2 at 0.05 s', p1x.x2)],
     advice: {
@@ -138,7 +138,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'A free motion is found by sharing the start between the two shapes.',
   },
   {
-    id: 'V05-P2', kind: 'practice',
+    id: 'V05-P2', kind: 'practice', figure: 'case-P2',
     prompt: 'Rotor 1 (0.4 kg·m²) and rotor 2 (0.6 kg·m²) are joined by a shaft of stiffness 2160 N·m/rad and can turn freely. Find the natural frequency of torsional vibration and the node.',
     fields: [radps('w', 'Natural frequency', p2.naturalFrequencyRadPerS), n('f', 'Frequency', 'Hz', p2.naturalFrequencyHz, 1, 0.001), ratio('s', 'Node, fraction from rotor 1', p2.nodeFraction!, 3)],
     advice: {
@@ -151,7 +151,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The node is nearer the heavier rotor.',
   },
   {
-    id: 'V05-P3', kind: 'practice',
+    id: 'V05-P3', kind: 'practice', figure: 'case-P3',
     prompt: 'A 60 kg machine on 96 kN/m is shaken by 120 N at 40 rad/s. An absorber mass of 6 kg is fitted, tuned to 40 rad/s. Find its spring, its swing and the two new natural frequencies. Then the speed rises to 42 rad/s. The force stays 120 N and the absorber is not changed. Find the machine’s swing.',
     fields: [n('k2', 'Absorber spring', 'N/m', p3.absorberStiffnessNPerM, 0, 1), move('X2', 'Absorber swing (size)', p3.absorberSwingM!), radps('w1', 'Lower new frequency', p3.newNaturalFrequenciesRadPerS[0]), radps('w2', 'Higher new frequency', p3.newNaturalFrequenciesRadPerS[1]), move('X1', 'Machine swing at 42 rad/s (size)', Math.abs(p3off.amplitude1M!))],
     advice: {
@@ -266,3 +266,5 @@ export const items: readonly GearProblem[] = [
     explanation: `It stands still at ${sig3(t8own)} rad/s, swings ${sig3(mm(Math.abs(t8off.amplitude1M!)))} mm at 66 rad/s (${sig3(mm(Math.abs(t8off.machineAloneAmplitudeM!)))} mm without the absorber), and has no steady swing at ${sig3(t8new[0])} rad/s. The other new resonance is at ${sig3(t8new[1])} rad/s.`,
   },
 ];
+
+export const ASSESSMENT_NOTE = 'Eight new questions. Check your answer, ask for a hint if you need one, and try again.';

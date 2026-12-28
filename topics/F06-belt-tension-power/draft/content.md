@@ -14,7 +14,7 @@ A motor drives a machine through a flat belt. The belt is loaded now: the machin
 
 The belt pulls by friction. One side of the belt is tight and the other side is slack. The difference between the two tensions is what turns the machine.
 
-Friction has a limit, so the difference has a limit too. In this topic you find that limit and see what raises it: more wrap, more initial tension, the right speed, or a V-shaped belt.
+Friction has a limit, so the difference has a limit too. In this topic you find that limit and see what changes it: the wrap, the initial tension, the speed of the belt and the shape of the belt.
 
 By the end you can say whether a given load will run, and how many belts it needs.
 
@@ -23,7 +23,7 @@ By the end you can say whether a given load will run, and how many belts it need
 Options: Yes, every time / No, only up to a certain speed / Speed makes no difference.
 
 <!-- guessNote, shown after the guess -->
-No. The belt's own mass takes more of the tension the faster it goes. With its tight side kept at the limit of 900 N at every speed, the belt in this topic carries most at 29.28 m/s, and nothing at all at 50.71 m/s. <!-- src: f06:L10 -->
+Write your guess down. The third activity of the experiment shows it.
 
 <!-- block: F06-intro.figure -->
 <!-- figure: F06-FIG1 -->

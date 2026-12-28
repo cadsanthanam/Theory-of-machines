@@ -1,5 +1,5 @@
 // Hints one at a time, for a problem card of the shared Solved-problems and Assessment pages (the card shows this in its figure place).
-// Practice problems and questions offer two hints on request (topic SSOT 3.4 and 3.5); `afterWrong` and `solution` are kept for topics that wait.
+// For a question nothing shows until a check on the card has come out wrong; the full solution follows the last hint.
 // The shared card does not tell its figure how a check went, so this reads the marks the card prints.
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../src/shared/ui/Button';
@@ -22,11 +22,11 @@ export function Hints({ lines, afterWrong = false, solution }: HintsProps) {
     return () => seen.disconnect();
   }, [open]);
   const done = count >= lines.length;
-  return <div className="d12-hints" ref={box} data-testid="d12-hints">
+  return <div className="d06-hints" ref={box} data-testid="d06-hints">
     {open ? <>
       <ol aria-live="polite" hidden={count === 0}>{lines.slice(0, count).map((line) => <li key={line}>{line}</li>)}</ol>
-      {done ? null : <Button onClick={() => setCount(count + 1)} data-testid="d12-hint">{count === 0 ? 'Show a hint' : 'Show the next hint'}</Button>}
-      {done && solution ? <details data-testid="d12-full-solution"><summary>Full solution</summary><ol>{solution.map((s) => <li key={s}>{s}</li>)}</ol></details> : null}
+      {done ? null : <Button onClick={() => setCount(count + 1)} data-testid="d06-hint">{count === 0 ? 'Show a hint' : 'Show the next hint'}</Button>}
+      {done && solution ? <details data-testid="d06-full-solution"><summary>Full solution</summary><ol>{solution.map((s) => <li key={s}>{s}</li>)}</ol></details> : null}
     </> : null}
   </div>;
 }

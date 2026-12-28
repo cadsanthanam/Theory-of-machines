@@ -20,7 +20,9 @@ typesetting: in e^(μθ), e^(μψ) and e^x the part after ^ is to be typeset as 
 
 **Why it matters.** A hoist lifts a load on a drum. When the motor stops, a brake must hold the drum, or the load comes down. In an engine test bed a rope is wrapped round the flywheel. The rope holds the flywheel back. Two readings on the rope, together with the speed of the engine, tell you how much power the engine is giving.
 
-**The question.** The same band brake stops the drum easily when it turns one way, and needs more than two and a half times the pull when it turns the other way. Why does the direction of rotation matter?
+**The question.** Does it matter to a brake which way the drum turns?
+
+A band brake is a belt wrapped part of the way round such a drum and pulled by a lever. In this topic you find out how hard it holds, and what that depends on.
 
 **Before you start.**
 

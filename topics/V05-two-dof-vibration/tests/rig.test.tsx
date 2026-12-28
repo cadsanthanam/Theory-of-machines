@@ -1,0 +1,173 @@
+// @vitest-environment jsdom
+// The labels of the rig on a phone and on a wide stage, the three activities, and each section of the lesson drawing itself.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { createElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import { figures } from '../Figures';
+import Lab from '../Lab';
+import { lesson } from '../lesson';
+import { solved } from '../content';
+import { RIG_H, RIG_W, Rig } from '../Rig';
+import type { RigProps } from '../Rig';
+import { TryTwoDof } from '../TryTwoDof';
+
+afterEach(cleanup);
+interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
+/** Text boxes in screen pixels for a stage of `px` pixels. A letter of the 14 px label is at most 8 px wide on average. */
+function boxes(px: number, props: Omit<RigProps, 'u'>): Box[] {
+  const u = RIG_W / px, { container } = render(<svg><Rig {...props} u={u} /></svg>);
+  const all = [...container.querySelectorAll('text')].map((t): Box => {
+    const size = Number(t.getAttribute('font-size') ?? t.style.fontSize.replace('px', '')) / u, w = (t.textContent!.length * 7.8 * size) / 14, x = Number(t.getAttribute('x')) / u, y = Number(t.getAttribute('y')) / u;
+    const anchor = t.getAttribute('text-anchor') ?? t.style.textAnchor, left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return { name: t.textContent!, x0: left, x1: left + w, y0: y - 0.75 * size, y1: y + 0.22 * size };
+  });
+  cleanup();
+  return all;
+}
+const pairCase = { masses: ['2.00 kg', '2.00 kg'], springs: { left: '800 N/m' } } as const;
+const machineCase = { masses: ['20.0 kg', '4.00 kg'], walls: 1, small: true } as const;
+const CASES: Omit<RigProps, 'u'>[] = [
+  ...[-10, 0, 10].flatMap((x1Mm) => [-10, 0, 10].map((x2Mm) => ({ ...pairCase, x1Mm, x2Mm }))),
+  ...[-15, 0, 15].flatMap((x1Mm) => [-25, 25].map((x2Mm) => ({ ...machineCase, x1Mm, x2Mm, force: Math.sign(x1Mm) || 1 }))),
+  { x1Mm: 0, x2Mm: 0, walls: 1, springs: { left: '2400 N/m', middle: '1200 N/m' }, masses: ['3 kg', '1.5 kg'], named: true },
+  { x1Mm: 0, x2Mm: 0, walls: 1, small: true, force: 1, springs: { left: '540 kN/m', middle: 'k₂' }, masses: ['150 kg', 'm₂'], named: true },
+  { x1Mm: 10, x2Mm: -10, springs: { left: 'kA', middle: 'kc', right: 'kB' }, masses: ['1', '2'], named: true },
+];
+describe('labels of the rig', () => {
+  for (const px of [270, 296, 520]) it(`stay inside the stage and apart at ${px} px`, () => {
+    for (const c of CASES) {
+      const all = boxes(px, c), height = (RIG_H * px) / RIG_W;
+      for (const b of all) { expect(b.x0, b.name).toBeGreaterThanOrEqual(0); expect(b.x1, b.name).toBeLessThanOrEqual(px); expect(b.y0, b.name).toBeGreaterThanOrEqual(0); expect(b.y1, b.name).toBeLessThanOrEqual(height); }
+      all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${a.name} on ${b.name}, ${px} px`).toBe(false)));
+    }
+  });
+  it('keeps the two blocks apart and inside the walls at the largest swings', () => {
+    for (const c of CASES) {
+      const { container } = render(<svg><Rig {...c} u={1} /></svg>);
+      const [a, b] = [...container.querySelectorAll('[data-block] rect')].map((r) => ({ from: Number(r.getAttribute('x')), to: Number(r.getAttribute('x')) + Number(r.getAttribute('width')) }));
+      expect(a!.from).toBeGreaterThan(30);
+      expect(b!.from - a!.to).toBeGreaterThan(14);
+      expect(b!.to).toBeLessThan(290);
+      cleanup();
+    }
+  });
+});
+
+const says = () => screen.getByTestId('v05-says').textContent;
+const root = () => screen.getByTestId('v05-experiment');
+const open = () => render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
+const step = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (id: string) => fireEvent.click(screen.getByTestId(id));
+const type = (value: string) => fireEvent.change(within(screen.getByTestId('v05-time')).getByRole('textbox'), { target: { value } });
+const rig = () => [screen.getByTestId('v05-rig').getAttribute('data-x1'), screen.getByTestId('v05-rig').getAttribute('data-x2')];
+const series = (id: string) => [...screen.getByTestId(id).querySelectorAll('[data-series]')].map((g) => g.getAttribute('data-series'));
+
+describe('the two ways it swings', () => {
+  it('starts with both masses pulled together and an empty time axis', () => {
+    open();
+    expect(rig()).toEqual(['10.000', '10.000']);
+    expect(screen.getByTestId('v05-trace').querySelectorAll('[data-series] path')).toHaveLength(2);
+    expect([...screen.getByTestId('v05-trace').querySelectorAll('[data-series] path')].map((p) => p.getAttribute('d'))).toEqual(['', '']);
+    expect(says()).toBe('');
+    expect(screen.getByTestId('v05-rate-badge').textContent).toBe('Slowed 4 times');
+  });
+  it('speaks for each start once its axis is complete, keeps the first faint and then counts as explored', () => {
+    open();
+    type('1.257');
+    expect(says()).toBe('Together they swing 3.18 times a second, and the middle spring is never stretched.');
+    expect(screen.getByTestId('v05-end').textContent).toContain('Press Reset this');
+    expect(screen.getByTestId('v05-play').getAttribute('aria-disabled')).toBe('true');
+    expect(root().getAttribute('data-explored')).toBe('false');
+    fireEvent.click(within(screen.getByRole('group', { name: 'Start' })).getByRole('radio', { name: 'Opposite' }));
+    expect(rig()).toEqual(['10.000', '-10.000']);
+    expect(says()).toBe('');
+    expect(series('v05-trace')).toEqual(['Mass 2, together', 'Mass 1, together', 'Mass 2', 'Mass 1']);
+    expect(screen.getByTestId('v05-trace').querySelectorAll('[data-faint]')).toHaveLength(2);
+    type('1.257');
+    expect(says()).toBe('Opposite, with the middle spring working, they swing 4.77 times a second.');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    click('v05-reset');
+    expect(series('v05-trace')).toHaveLength(2);
+    expect(root().getAttribute('data-explored')).toBe('false');
+  });
+});
+
+describe('pulling one mass', () => {
+  it('asks for a pull first, then says where the swing went once it has had the time', () => {
+    open();
+    step('2. Pull one mass only');
+    expect(rig()).toEqual(['0.000', '0.000']);
+    click('v05-play');
+    expect(says()).toBe('Pull the left mass first.');
+    fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '8' } });
+    expect(rig()).toEqual(['8.000', '0.000']);
+    type('0.2');
+    expect(says()).toBe('');
+    type('0.4');
+    expect(says()).toBe('The swing passes to the other mass and back: after 0.314 s the first is still and the second swings the full pull, 8 mm if you pulled 8 mm.');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    click('v05-weak');
+    expect(says()).toBe('');
+    expect(screen.getByTestId('v05-rate-badge').textContent).toBe('Slowed 2 times');
+    type('1');
+    expect(says()).toBe('');
+    type('3.2');
+    expect(says()).toBe('With a weak middle spring the hand-over takes ten times as long, 3.14 s.');
+  });
+  it('steps the pull with the two buttons and undoes it', () => {
+    open();
+    step('2. Pull one mass only');
+    fireEvent.change(screen.getByTestId('v05-pull'), { target: { value: '5' } });
+    click('v05-pull-up');
+    expect(screen.getByTestId('v05-pull-text').textContent).toBe('6 mm');
+    click('v05-undo');
+    expect(screen.getByTestId('v05-pull-text').textContent).toBe('5 mm');
+  });
+});
+
+describe('tuning the absorber', () => {
+  it('adds a point at each setting, says when the machine stands still and marks it', () => {
+    open();
+    step('3. Tune the absorber');
+    const dots = () => screen.getByTestId('v05-curve').querySelectorAll('[data-dot]').length;
+    expect(dots()).toBe(1);
+    expect(says()).toBe('');
+    expect(rig()).toEqual(['15.000', '-25.000']);
+    for (const k of [1100, 1200, 1300, 1400, 1500]) fireEvent.change(screen.getByTestId('v05-spring'), { target: { value: String(k) } });
+    expect(dots()).toBe(6);
+    expect(says()).toBe('The machine still swings 1.67 mm.');
+    expect(screen.queryByTestId('v05-sides')).toBeNull();
+    click('v05-spring-up');
+    expect(says()).toBe('With the 1600 N/m spring the machine stands still, and the small mass swings 25.0 mm instead.');
+    expect(rig()).toEqual(['0.000', '-25.000']);
+    expect(screen.getByTestId('v05-curve').querySelectorAll('[data-line=x]')).toHaveLength(1);
+    expect(root().getAttribute('data-explored')).toBe('false');
+    click('v05-spring-up');
+    expect(root().getAttribute('data-explored')).toBe('true');
+    expect(screen.getByTestId('v05-sides').textContent).toContain('in step');
+  });
+});
+
+describe('each section draws itself', () => {
+  for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
+    expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+  it('has a drawing for every figure the lesson and the problems name', () => {
+    const named = [lesson.overview.figure, ...lesson.concepts.flatMap((c) => (c.figure ? [c.figure] : [])), ...solved.flatMap((p) => (p.figure ? [p.figure] : []))];
+    for (const key of named) expect(figures[key], key).toBeTruthy();
+    expect(solved.every((p) => p.figure)).toBe(true);
+  });
+  it('draws each problem with the figures it is about, and no answer on a practice drawing', () => {
+    for (const p of solved) {
+      const { container } = render(createElement('div', null, figures[p.figure!]));
+      const labels = [...container.querySelectorAll('text')].map((t) => t.textContent!);
+      // Every given figure on the drawing is in the problem's own words.
+      for (const label of labels.filter((s) => /^\d/.test(s) && /kg|N/.test(s))) expect(p.prompt, `${p.id} ${label}`).toContain(label.replace(/\s*(kg·m²|N·m\/rad|kN\/m|N\/m|kg)$/, ''));
+      if (p.kind === 'practice') expect(labels).not.toContain('node');
+      cleanup();
+    }
+  });
+});

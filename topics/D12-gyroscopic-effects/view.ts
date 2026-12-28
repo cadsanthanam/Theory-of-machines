@@ -1,13 +1,13 @@
 // D12 view: the cases of the three activities, their sentences, and the drawing geometry in two plane views. Every couple, direction,
 // force and rate comes from model.ts; this file places, rounds and words. Axes: x forward, y to port, z up.
-import { RAD_S_PER_REV_MIN, queryWheel, solveVehicle, solveWheel } from './model';
+import { MAX_TIME_S, RAD_S_PER_REV_MIN, queryWheel, solveVehicle, solveWheel } from './model';
 import type { PrecessionAxis, SpinSense, Tendency, Vec3, VehicleInput, VehicleRun, WheelInput, WheelRun } from './model';
 import type { Outcome } from '../../src/shared/scientific-run';
 
 export const radPerS = (rpm: number): number => rpm * RAD_S_PER_REV_MIN;
 /** Three significant figures, with a true minus sign and a space before the last three digits of a number of five or more digits. */
 export function sig3(x: number): string {
-  if (Math.abs(x) < 1e-12) return '0'; // nothing, or the rounding left over from a cosine of a right angle
+  if (x === 0) return '0';
   const r = Number(Math.abs(x).toPrecision(3)), digits = Math.max(0, 2 - Math.floor(Math.log10(r)));
   let s = r.toFixed(digits);
   if (r >= 10000) s = s.replace(/(\d)(?=\d{3}(?!\d))/, '$1 ');
@@ -91,18 +91,10 @@ export function bearingSentence(manoeuvre: Manoeuvre, spinSense: SpinSense = 1):
   const side = (y: number) => (y > 0 ? 'port' : 'starboard');
   return `${sig3(r.bearingCouplePairN!)} N on each bearing, sideways: the rotor pushes the front bearing to ${side(r.rotorOnFrontBearingN![1])} and the back one to ${side(r.rotorOnBackBearingN![1])}.`;
 }
-export interface TableRow { readonly name: string; readonly unit: string; readonly x: string; readonly y: string; readonly z: string; readonly size: string; readonly about: string }
-/** The axis a model vector lies along, or why it has no direction. The model's vectors here lie along one axis each. */
-function aboutWords(v: Vec3, none: string): string {
-  const i = v.findIndex((c) => c !== 0);
-  return i < 0 ? none : `${v[i]! > 0 ? '+' : '−'}${'xyz'[i]}`;
-}
+export interface TableRow { readonly name: string; readonly unit: string; readonly x: string; readonly y: string; readonly z: string }
 export function componentRows(run: VehicleRun): readonly TableRow[] {
-  const none = run.precession.size === 0 ? 'Not defined: the axis is not being turned.' : 'Not defined: the axis does not change direction.';
-  const row = (name: string, unit: string, v: Vec3, missing = none): TableRow => ({ name, unit, x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]), size: sig3(Math.hypot(...v)), about: aboutWords(v, missing) });
-  const force = (name: string, v: Vec3): TableRow => ({ name, unit: 'N', x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]), size: sig3(Math.hypot(...v)), about: 'a force' });
-  return [row('Angular momentum H', 'N·m·s', run.angularMomentum.vector), row('Turn Ω', 'rad/s', run.precession.vector), row('Couple on the rotor', 'N·m', run.activeCouple.vector), row('Couple on the ship', 'N·m', run.reactiveCouple.vector),
-    ...(run.rotorOnFrontBearingN && run.rotorOnBackBearingN ? [force('Push on the front bearing', run.rotorOnFrontBearingN), force('Push on the back bearing', run.rotorOnBackBearingN)] : [])];
+  const row = (name: string, unit: string, v: Vec3): TableRow => ({ name, unit, x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]) });
+  return [row('Angular momentum H', 'N·m·s', run.angularMomentum.vector), row('Turn Ω', 'rad/s', run.precession.vector), row('Couple on the rotor', 'N·m', run.activeCouple.vector), row('Couple on the ship', 'N·m', run.reactiveCouple.vector)];
 }
 
 // ── The drawings. Seen from above: x to the right, y up. Seen from starboard: x to the right, z up. ─────────────────────
@@ -118,3 +110,69 @@ export function arrowIn(view: (v: Vec3) => Point, v: Vec3): Point | null {
 export const bearingPoints = (spanM: number) => ({ front: [spanM / 2, 0, 0] as Vec3, back: [-spanM / 2, 0, 0] as Vec3 });
 export const description = (manoeuvre: Manoeuvre, spinSense: SpinSense): string =>
   `A ship seen from above and from starboard. Its rotor lies along the ship, spin arrow ${spinSense === 1 ? 'forward' : 'backward'}. ${shipSentence(manoeuvre, spinSense)}`;
+
+// ── What the screens draw and tabulate ─────────────────────────────────────────────────────────────────────────────────
+/** A vector that points at the viewer, or away, in a view: it has no arrow there, only a dot or a cross. Seen from starboard, the viewer is at −y. */
+export function headOn(view: (v: Vec3) => Point, v: Vec3): 'toward' | 'away' | null {
+  if (arrowIn(view, v) !== null || Math.hypot(...v) === 0) return null;
+  return (view === fromAbove ? v[2] > 0 : v[1] < 0) ? 'toward' : 'away';
+}
+export const PUSHED: Record<Exclude<Tendency, 'none'>, string> = { 'pitch-up': 'bow up', 'pitch-down': 'bow down', 'yaw-port': 'bow to port', 'yaw-starboard': 'bow to starboard' };
+export const SPIN_SEEN: Record<SpinSense, string> = { 1: 'clockwise', [-1]: 'anticlockwise' } as Record<SpinSense, string>;
+const AXIS_WORDS = ['forward', 'backward', 'port', 'starboard', 'up', 'down'] as const;
+/** The signed axis a vector lies along, in words and letters. */
+function along([x, y, z]: Vec3): string {
+  const [size, letter, i] = x !== 0 ? [x, 'x', 0] as const : y !== 0 ? [y, 'y', 2] as const : [z, 'z', 4] as const;
+  return `${AXIS_WORDS[i + (size > 0 ? 0 : 1)]} (${size > 0 ? '+' : '−'}${letter})`;
+}
+const TURN_ABOUT: Record<string, string> = { x: 'the ship’s length', y: 'the side-to-side axis', z: 'the vertical' };
+/** The text of the two views of the ship. */
+export function altText(manoeuvre: Manoeuvre, spinSense: SpinSense = 1): string {
+  const r = shipRun(manoeuvre, spinSense), spin = `Spin arrow ${spinSense === 1 ? 'forward' : 'backward'}, ${sig3(r.angularMomentum.size)} N·m·s.`;
+  if (r.precession.size === 0) return `${spin} The axis is not turned, so there is no gyroscopic couple.`;
+  const turn = ` Turn about ${TURN_ABOUT[ship(manoeuvre).precessionAxis[1]!]}, ${sig3(r.precession.size)} rad/s.`;
+  const a = r.activeCoupleAxis.value;
+  if (!a || r.tendency === 'none') return `${spin}${turn} No gyroscopic couple.`;
+  return `${spin}${turn} Couple on the rotor ${sig3(r.activeCouple.size)} N·m about ${axisName(a)}; the ship is pushed ${PUSHED[r.tendency]}.`;
+}
+export const COMPONENT_COLUMNS = ['Quantity', 'x', 'y', 'z', 'Size', 'Unit', 'About, or which way'] as const;
+const cells = (name: string, v: Vec3, unit: string, words: string): readonly string[] => [name, sig3(v[0]), sig3(v[1]), sig3(v[2]), sig3(Math.hypot(...v)), unit, words];
+/** The ship's vectors, with the pushes of the rotor on its two bearings. */
+export function shipRows(manoeuvre: Manoeuvre, spinSense: SpinSense = 1): readonly (readonly string[])[] {
+  const r = shipRun(manoeuvre, spinSense), none = `Not defined: ${r.zeroCoupleReason ?? ''}`;
+  const axis = (v: Vec3) => (Math.hypot(...v) === 0 ? none : along(v));
+  const push = ([, y, z]: Vec3) => [y > 0 ? 'to port' : y < 0 ? 'to starboard' : '', z < 0 ? 'down' : z > 0 ? 'up' : ''].filter(Boolean).join(' and ');
+  return [
+    cells('Angular momentum H', r.angularMomentum.vector, 'N·m·s', along(r.angularMomentum.vector)),
+    cells('Turn Ω', r.precession.vector, 'rad/s', r.precession.size === 0 ? 'none: the axis is not turned' : along(r.precession.vector)),
+    cells('Couple on the rotor', r.activeCouple.vector, 'N·m', axis(r.activeCouple.vector)),
+    cells('Couple on the ship', r.reactiveCouple.vector, 'N·m', axis(r.reactiveCouple.vector)),
+    cells('Rotor on front bearing', r.rotorOnFrontBearingN!, 'N', push(r.rotorOnFrontBearingN!)),
+    cells('Rotor on back bearing', r.rotorOnBackBearingN!, 'N', push(r.rotorOnBackBearingN!)),
+  ];
+}
+/** The wheel's three vectors at a time after release, in the frame of the stand. */
+export function standRows(rpm: number, spinSense: SpinSense, timeS: number): readonly (readonly string[])[] {
+  const at = wheelAt(rpm, timeS, spinSense), r = wheelRunOf(rpm, spinSense);
+  // Rounding leaves tiny parts where the model has none.
+  const clean = (v: Vec3): Vec3 => { const size = Math.hypot(...v); return v.map((c) => (Math.abs(c) < 1e-9 * size ? 0 : c)) as unknown as Vec3; };
+  return [
+    cells('Angular momentum H', clean(at.angularMomentum), 'N·m·s', spinSense === 1 ? 'along the axle, away from the pivot' : 'along the axle, toward the pivot'),
+    cells('Couple of the weight', clean(at.weightCouple), 'N·m', 'level, at right angles to the axle'),
+    cells('Turning Ω', [0, 0, r.precessionRateRadPerS], 'rad/s', r.precessionRateRadPerS > 0 ? 'up (+z)' : 'down (−z)'),
+  ];
+}
+/** The angle the axle has turned through since release, in degrees from 0 to 360. */
+export const turnedDeg = (rpm: number, timeS: number, spinSense: SpinSense = 1): number => ((Math.abs(wheelAt(rpm, timeS, spinSense).azimuthRad) * 180) / Math.PI) % 360;
+export const timeOfDeg = (rpm: number, deg: number): number => (deg / 360) * wheelRunOf(rpm).turnPeriodS;
+export const endSentence = (rpm: number): string => `The wheel has been round the stand ${Math.floor(MAX_TIME_S / wheelRunOf(rpm).turnPeriodS)} times in a minute. Press Reset this to start again.`;
+export const FOUR_COLUMNS = ['Spin, seen from the stern', 'Turn', 'Changed from the first case', 'Bow'] as const;
+export type Tried = readonly (readonly [Manoeuvre, SpinSense])[];
+/** The four cases of spin and turn, filled in as they are tried. */
+export function fourCases(tried: Tried): readonly (readonly string[])[] {
+  const combos = [['port', 1, 'nothing'], ['port', -1, 'the spin'], ['starboard', 1, 'the turn'], ['starboard', -1, 'the spin and the turn']] as const;
+  return combos.map(([turn, sense, changed]) => {
+    const seen = tried.some(([m, s]) => m === turn && s === sense), r = shipRun(turn, sense);
+    return [SPIN_SEEN[sense], 'to ' + turn, changed, seen && r.tendency !== 'none' ? (r.tendency === 'pitch-up' ? 'rises' : 'falls') : 'not tried yet'];
+  });
+}

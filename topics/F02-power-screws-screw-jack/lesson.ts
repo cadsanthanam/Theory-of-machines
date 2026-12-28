@@ -21,18 +21,14 @@ export const lesson: LessonData = {
   overview: {
     question: 'When you let go of the handle, does the load stay up or run back down?',
     paragraphs: [
-      'You stop turning the handle of a screw jack that is holding up a beam. Why does the load not come back down? And what does that cost you in effort?',
+      'You stop turning the handle of a screw jack that is holding up a beam. What happens to the load next? And what does it cost you in effort?',
       'A screw jack lifts a heavy load with a small push on a long handle. A screw thread does the work. Screw threads also do the clamping in a bench vice and the pressing in a press screw.',
       'One turn of a screw thread, laid out flat, is a ramp. You already know how a crate behaves on a ramp. In this topic you wrap that ramp round a screw, and find the torque to raise a load, the torque to lower it, and whether the screw holds by itself.',
-      'By the end of this topic you can:',
-      'Find the lead of a thread from its pitch and number of starts, the mean diameter of a square thread, and the lead angle. Describe one turn of the thread as a ramp.',
-      "Calculate the torque to raise and to lower a load, say whether lowering means turning the screw down or holding it back, add the collar's friction, and find the push on the handle.",
-      'Decide whether a screw holds its load, with and without its collar. Calculate the efficiency, and explain why a screw that holds its load is less than half efficient.',
       'Skills you will use: torque as force times radius; work as torque times the angle turned; tangent and inverse tangent in degrees; the friction angle φ, with tan φ = μ.',
       `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'You turn the handle to lower the load. Do you have to push at all, or does the load come down by itself?',
-    guessNote: `With the jack in this topic you still have to push. Its thread needs ${Ml} N·m to turn the load down. A coarser thread on the same screw would let the load run down by itself.`,
+    guessNote: 'Write your guess down. The experiment will show you.',
     figure: 'screwJack',
     figureTitle: 'The screw jack',
     prior: [

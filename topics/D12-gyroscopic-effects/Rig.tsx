@@ -1,179 +1,197 @@
-// The drawings of D12: the ship seen from above and from starboard, the wheel on its stand seen from above and turning with the axle, and
-// the arrows they share. Directions and couples come from the model's vectors; arrow lengths show direction only, because H, Ω and M have
-// different units (their sizes are in the table). Each drawing is its own component so that its labels are sized when it appears.
-import type { ReactNode } from 'react';
-import { useStageScale } from '../../src/shared/gears/useStageScale';
-import type { Tendency, VehicleRun, WheelPoint, WheelRun } from './model';
-import { arrowIn, fromAbove, fromStarboard } from './view';
-import type { Point } from './view';
+// The drawn ship and wheel on its stand, each in two plane views. Drawing only: every direction comes from the run or the query through
+// view.ts, and arrows have one fixed length each, because H, Ω and M have different units and their sizes are in the table.
+// Labels keep their size on screen: `u` is stage units per screen pixel. Screen y runs down; the y of a view's vector runs up.
+import { arrowIn, fromAbove, fromStarboard, headOn, shipRun, PUSHED } from './view';
+import type { Manoeuvre } from './view';
+import type { SpinSense, Vec3 } from './model';
 
-export type ViewName = 'above' | 'side';
-type P = readonly [number, number];
-const INK = { spin: 'var(--moving)', turn: 'var(--output)', couple: 'var(--coupler)', frame: 'var(--text)', hull: 'var(--ground)' } as const;
-const DASH = { spin: undefined, turn: '7 4', couple: '9 3 2 3' } as const;
+export const SHIP_W = 360, SHIP_H = 250, STAND_W = 360, STAND_H = 300;
+export type ViewName = 'above' | 'starboard';
+export const PLANE = { above: fromAbove, starboard: fromStarboard } as const;
 
-export function Arrow({ from, to, u, colour, dash, width = 3 }: { from: P; to: P; u: number; colour: string; dash?: string | undefined; width?: number }) {
-  const dx = to[0] - from[0], dy = to[1] - from[1], size = Math.hypot(dx, dy) || 1, ux = dx / size, uy = dy / size, head = 8 * u, half = 4.5 * u;
-  const bx = to[0] - ux * head, by = to[1] - uy * head;
-  return <g>
-    <line x1={from[0]} y1={from[1]} x2={bx} y2={by} stroke={colour} strokeWidth={width * u} {...(dash ? { strokeDasharray: dash } : {})} />
-    <polygon points={`${to[0]},${to[1]} ${bx - uy * half},${by + ux * half} ${bx + uy * half},${by - ux * half}`} fill={colour} />
+type Spot = { readonly x: number; readonly y: number };
+export function Arrow({ from, to, colour, name, dash, width = 3 }: { from: Spot; to: Spot; colour: string; name: string; dash?: string; width?: number }) {
+  const length = Math.hypot(to.x - from.x, to.y - from.y) || 1, ux = (to.x - from.x) / length, uy = (to.y - from.y) / length;
+  const at = (back: number, side: number) => `${(to.x - ux * back - uy * side).toFixed(2)} ${(to.y - uy * back + ux * side).toFixed(2)}`;
+  return <g data-arrow={name} stroke={colour} fill="none" strokeWidth={width}>
+    <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} strokeDasharray={dash} />
+    <path d={`M${at(9, 5.5)}L${at(0, 0)}L${at(9, -5.5)}`} />
   </g>;
 }
-/** A vector at right angles to the drawing: a dot when it comes toward the viewer, a cross when it goes away. */
-export function Through({ at, out, u, colour }: { at: P; out: boolean; u: number; colour: string }) {
-  const r = 8 * u;
-  return <g stroke={colour} strokeWidth={2 * u} fill="none">
-    <circle cx={at[0]} cy={at[1]} r={r} />
-    {out ? <circle cx={at[0]} cy={at[1]} r={2 * u} fill={colour} /> : <path d={`M${at[0] - r * 0.6} ${at[1] - r * 0.6}l${r * 1.2} ${r * 1.2}M${at[0] + r * 0.6} ${at[1] - r * 0.6}l${-r * 1.2} ${r * 1.2}`} />}
+/** A vector at right angles to the view: a dot comes toward the viewer, a cross goes away. */
+export function HeadOn({ at, toward, colour, name }: { at: Spot; toward: boolean; colour: string; name: string }) {
+  return <g data-arrow={name} data-head={toward ? 'toward' : 'away'} stroke={colour} strokeWidth={2.5} fill="none">
+    <circle cx={at.x} cy={at.y} r={10} />
+    {toward ? <circle cx={at.x} cy={at.y} r={2.5} fill={colour} /> : <path d={`M${at.x - 6} ${at.y - 6}L${at.x + 6} ${at.y + 6}M${at.x - 6} ${at.y + 6}L${at.x + 6} ${at.y - 6}`} />}
   </g>;
 }
-export function Label({ at, u, children, anchor = 'middle', colour = 'var(--text)', size = 12 }: { at: P; u: number; children: ReactNode; anchor?: 'start' | 'middle' | 'end'; colour?: string; size?: number }) {
-  return <text x={at[0]} y={at[1]} fontSize={size * u} textAnchor={anchor} fill={colour} stroke="var(--surface)" strokeWidth={3 * u} paintOrder="stroke">{children}</text>;
+export function Label({ x, y, u, anchor = 'middle', size = 14, children, name }: { x: number; y: number; u: number; anchor?: 'start' | 'middle' | 'end'; size?: number; children: string; name?: string }) {
+  // No outline: a label inside a group of lines must not be thickened by its stroke.
+  return <text x={x} y={y} fontSize={size * u} textAnchor={anchor} stroke="none" data-label={name}>{children}</text>;
 }
-
-/** An arrow of a model vector from a point of a view, or a dot or cross when it has no part in that plane, with its label at the end. */
-function VectorMark({ view, vector, at, length, u, kind, label, offset = 1 }: {
-  view: ViewName; vector: readonly [number, number, number]; at: P; length: number; u: number; kind: 'spin' | 'turn' | 'couple'; label: string; offset?: 1 | -1;
-}) {
-  const project = view === 'above' ? fromAbove : fromStarboard, direction: Point | null = arrowIn(project, vector);
-  if (direction) {
-    const end: P = [at[0] + direction[0] * length, at[1] - direction[1] * length];
-    const flat = Math.abs(direction[0]) > 0.5;
-    return <g data-vector={kind}>
-      <Arrow from={at} to={end} u={u} colour={INK[kind]} dash={DASH[kind]} />
-      <Label u={u} colour={INK[kind]} at={flat ? [end[0], end[1] - 8 * u] : [end[0] + 8 * u * offset, end[1] + 4 * u]} anchor={flat ? 'middle' : offset > 0 ? 'start' : 'end'}>{label}</Label>
-    </g>;
-  }
-  // Out of the drawing: above, toward the viewer is +z; from starboard, toward the viewer is −y.
-  const out = view === 'above' ? vector[2] > 0 : vector[1] < 0, mark: P = [at[0] + 26 * offset, at[1] - 46];
-  return <g data-vector={kind} data-through={out ? 'out' : 'in'}>
-    <Through at={mark} out={out} u={u} colour={INK[kind]} />
-    <Label u={u} colour={INK[kind]} at={[mark[0] + 12 * u * offset, mark[1] + 4 * u]} anchor={offset > 0 ? 'start' : 'end'}>{label} {out ? 'out' : 'in'}</Label>
-  </g>;
-}
-
-/** The three axes of the vehicle as they look in one view. */
-export function Triad({ view, at, u }: { view: ViewName; at: P; u: number }) {
-  const [x, y] = at;
+/** The three axes in the corner of a view: two in the plane, the third toward or away from the viewer. */
+export function Triad({ x, y, u, view }: { x: number; y: number; u: number; view: ViewName }) {
+  const up = view === 'above' ? 'y' : 'z', out = view === 'above' ? 'z' : 'y';
   return <g data-triad={view}>
-    <Arrow from={at} to={[x + 30, y]} u={u} colour={INK.frame} width={1.5} />
-    <Arrow from={at} to={[x, y - 30]} u={u} colour={INK.frame} width={1.5} />
-    <Through at={at} out={view === 'above'} u={u * 0.7} colour={INK.frame} />
-    <Label u={u} at={[x + 34, y + 4 * u]} anchor="start">x</Label>
-    <Label u={u} at={[x, y - 34]}>{view === 'above' ? 'y' : 'z'}</Label>
-    <Label u={u} at={[x - 8 * u, y + 15 * u]} anchor="start">{view === 'above' ? 'z out' : 'y in'}</Label>
+    <Arrow from={{ x, y }} to={{ x: x + 30, y }} colour="var(--muted)" name="axis-x" width={2} />
+    <Arrow from={{ x, y }} to={{ x, y: y - 30 }} colour="var(--muted)" name={'axis-' + up} width={2} />
+    {/* Seen from above, z comes toward the viewer; seen from starboard, y goes away. */}
+    <g stroke="var(--muted)" strokeWidth={1.5} fill="var(--stage)"><circle cx={x} cy={y} r={6} />
+      {view === 'above' ? <circle cx={x} cy={y} r={1.8} fill="var(--muted)" /> : <path d={`M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x - 4} ${y + 4}L${x + 4} ${y - 4}`} />}</g>
+    <Label x={x + 34} y={y + 5} u={u} anchor="start">x</Label>
+    <Label x={x + 9} y={y - 24} u={u} anchor="start">{up}</Label>
+    <Label x={x - 8} y={y + 17} u={u} anchor="end">{out}</Label>
   </g>;
 }
 
-const BOW_WORDS: Record<Exclude<Tendency, 'none'>, string> = { 'pitch-up': 'bow up', 'pitch-down': 'bow down', 'yaw-port': 'bow to port', 'yaw-starboard': 'bow to starboard' };
-/** The push on the vehicle, at its bow, in the view whose plane holds it. */
-function Push({ view, tendency, u }: { view: ViewName; tendency: Tendency; u: number }) {
-  if (tendency === 'none') return null;
-  const vertical = tendency === 'pitch-up' || tendency === 'pitch-down';
-  if (vertical !== (view === 'side')) return null;
-  const up = tendency === 'pitch-up' || tendency === 'yaw-port', from: P = [292, up ? 92 : 68], to: P = [292, up ? 40 : 122];
-  return <g data-push={tendency}>
-    <path d={`M${from[0]} ${from[1]}Q ${318} ${(from[1] + to[1]) / 2} ${to[0]} ${to[1]}`} fill="none" stroke={INK.turn} strokeWidth={3 * u} />
-    <Arrow from={[to[0] + 6, to[1] + (up ? 9 : -9)]} to={to} u={u} colour={INK.turn} />
-    <Label u={u} at={[312, up ? 22 : 164]} anchor="end">{BOW_WORDS[tendency]}</Label>
+// ── The ship ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+const G = { x: 180, y: 125 };
+export interface ShipDrawingProps {
+  readonly u: number;
+  readonly view: ViewName;
+  readonly manoeuvre: Manoeuvre;
+  readonly sense?: SpinSense;
+  /** Draw the spin arrow H. */
+  readonly momentum?: boolean;
+  /** Draw the turn of the axis Ω, with its name. */
+  readonly turn?: string | null;
+  /** Draw the couple on the rotor and what it does to the bow. */
+  readonly couple?: boolean;
+  /** A given motion of the bow, drawn without its answer. */
+  readonly rising?: boolean;
+  /** The distance between the bearings, written under them. */
+  readonly span?: string;
+}
+export function ShipDrawing({ u, view, manoeuvre, sense = 1, momentum = true, turn = 'Ω', couple = true, rising, span }: ShipDrawingProps) {
+  const run = shipRun(manoeuvre, sense), plane = PLANE[view];
+  const spin = arrowIn(plane, run.angularMomentum.vector)!;
+  const turning = run.precession.size > 0, pushes = couple && run.tendency !== 'none';
+  const inPlane = (v: Vec3) => arrowIn(plane, v);
+  const omega = inPlane(run.precession.vector), m = inPlane(run.activeCouple.vector);
+  /** Where a vector at right angles to the view is marked. */
+  const corner = { x: G.x - 100, y: G.y - 38 };
+  const tipX = G.x + spin[0] * 100;
+  // The push on the bow is drawn in the view where the bow moves: up and down from starboard, sideways from above.
+  const bow = !pushes ? null : (run.tendency === 'pitch-up' || run.tendency === 'pitch-down') === (view === 'starboard')
+    ? (run.tendency === 'pitch-up' || run.tendency === 'yaw-port' ? -1 : 1) : null;
+  const vertical = (dir: number, colour: string, name: string, label: string, dash: string) => <g>
+    <Arrow from={G} to={{ x: G.x, y: G.y - dir * 72 }} colour={colour} name={name} dash={dash} />
+    <Label x={G.x + 9} y={dir > 0 ? G.y - 66 : G.y + 80} u={u} anchor="start" name={name}>{label}</Label>
+  </g>;
+  const headMark = (v: Vec3, colour: string, name: string, label: string) => {
+    const side = headOn(plane, v);
+    return side ? <g><HeadOn at={corner} toward={side === 'toward'} colour={colour} name={name} /><Label x={corner.x} y={corner.y - 16} u={u} name={name}>{label}</Label></g> : null;
+  };
+  return <g data-ship={view} data-tendency={run.tendency}>
+    {view === 'above'
+      ? <path data-hull="true" d="M30 40H268Q326 56 346 125Q326 194 268 210H30Z" fill="none" stroke="var(--ground)" strokeWidth={2.5} />
+      : <path data-hull="true" d="M28 101H348Q334 140 296 166H52Z" fill="none" stroke="var(--ground)" strokeWidth={2.5} />}
+    <line x1={G.x - 54} x2={G.x + 54} y1={G.y} y2={G.y} stroke="var(--moving)" strokeWidth={4} />
+    <rect data-rotor="true" x={G.x - 32} y={G.y - 16} width={64} height={32} rx={5} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} />
+    {[-50, 50].map((dx) => <rect key={dx} data-bearing={dx > 0 ? 'front' : 'back'} x={G.x + dx - 5} y={G.y - 17} width={10} height={34} rx={2} fill="var(--stage)" stroke="var(--text)" strokeWidth={2} />)}
+    <Label x={86} y={G.y + 32} u={u}>stern</Label>
+    <Label x={280} y={G.y + 32} u={u}>bow</Label>
+    {span ? <g stroke="var(--muted)" strokeWidth={1.2}><path d={`M${G.x - 50} ${G.y + 36}V${G.y + 48}M${G.x + 50} ${G.y + 36}V${G.y + 48}M${G.x - 50} ${G.y + 42}H${G.x + 50}`} fill="none" />
+      <Label x={G.x} y={G.y + 66} u={u} name="span">{span}</Label></g> : null}
+    {momentum ? <g>
+      <Arrow from={G} to={{ x: tipX, y: G.y }} colour="var(--moving)" name="H" />
+      <Label x={tipX} y={G.y - 11} u={u} name="H">H</Label>
+    </g> : null}
+    {turn && turning ? (omega
+      ? (omega[1] !== 0 ? vertical(omega[1], 'var(--coupler)', 'turn', turn, '9 5')
+        // Rolling: Ω lies along the axle, so it is drawn a little below it.
+        : <g><Arrow from={{ x: G.x, y: G.y + 24 }} to={{ x: G.x + omega[0] * 60, y: G.y + 24 }} colour="var(--coupler)" name="turn" dash="9 5" /><Label x={G.x + omega[0] * 60 + 8} y={G.y + 29} u={u} anchor="start" name="turn">{turn}</Label></g>)
+      : headMark(run.precession.vector, 'var(--coupler)', 'turn', turn)) : null}
+    {pushes ? (m ? vertical(m[1], 'var(--output)', 'couple', 'M on rotor', '3 4') : headMark(run.activeCouple.vector, 'var(--output)', 'couple', 'M on rotor')) : null}
+    {bow !== null ? <g data-push={run.tendency}>
+      <path d={`M322 ${G.y + bow * 14}Q354 ${G.y + bow * 40} 334 ${G.y + bow * 74}`} fill="none" stroke="var(--marker)" strokeWidth={3.5} strokeDasharray="10 4 3 4" />
+      <Arrow from={{ x: 340, y: G.y + bow * 64 }} to={{ x: 331, y: G.y + bow * 78 }} colour="var(--marker)" name="push" />
+      <Label x={356} y={bow < 0 ? G.y - 93 : G.y + 104} u={u} anchor="end" name="push">{run.tendency === 'none' ? '' : PUSHED[run.tendency]}</Label>
+    </g> : null}
+    {rising ? <g>
+      <Arrow from={{ x: 336, y: G.y - 26 }} to={{ x: 336, y: G.y - 78 }} colour="var(--coupler)" name="rising" dash="9 5" />
+      <Label x={356} y={G.y - 93} u={u} anchor="end" name="rising">bow rising</Label>
+    </g> : null}
+    <Triad x={24} y={222} u={u} view={view} />
   </g>;
 }
 
-export interface ShipViewProps {
-  readonly view: ViewName;
-  readonly run: VehicleRun;
-  /** The words that replace the drawing. */
-  readonly text: string;
-  readonly vectors?: boolean;
-  readonly reactive?: boolean;
-  readonly aircraft?: boolean;
+// ── The wheel on its stand ───────────────────────────────────────────────────────────────────────────────────────────
+export interface StandDrawingProps {
+  readonly u: number;
+  /** From above, fixed to the ground; or from the side, turning with the axle. */
+  readonly view: 'above' | 'side';
+  /** The angle the axle has turned, anticlockwise seen from above. */
+  readonly psi?: number;
+  readonly sense?: SpinSense;
+  readonly momentum?: boolean;
+  /** The weight and its couple about the pivot. */
+  readonly couple?: boolean;
+  /** The turning round the stand: +1 anticlockwise seen from above, −1 clockwise, 0 not drawn. */
+  readonly turn?: -1 | 0 | 1;
+  /** A curved arrow round the axle, for the way the wheel spins. */
+  readonly spin?: boolean;
+  /** The distance from the pivot to the wheel, written under it. */
+  readonly length?: string;
+  /** Held by a string from above instead of resting on a post. */
+  readonly hung?: boolean;
+  /** A figure beside the turning arrow. */
+  readonly turnText?: string;
 }
-/** A ship, or an aircraft, with its rotor along x between two bearings. */
-export function ShipView({ view, run, text, vectors = true, reactive = true, aircraft = false }: ShipViewProps) {
-  const { svg, u } = useStageScale(320);
-  const centre: P = [160, 80], front: P = [205, 80], back: P = [115, 80];
-  return <svg ref={svg} viewBox="0 0 320 190" role="img" aria-label={`${view === 'above' ? 'Seen from above' : 'Seen from starboard'}. ${text}`} data-view={view}>
-    {aircraft
-      ? view === 'above'
-        ? <path d="M40 80Q50 66 90 66L130 66L140 14L172 14L180 66L250 66Q294 70 298 80Q294 90 250 94L180 94L172 146L140 146L130 94L90 94Q50 94 40 80ZM52 80L40 46L64 46L80 76M52 80L40 114L64 114L80 84" fill="none" stroke={INK.hull} strokeWidth={2 * u} />
-        : <path d="M40 76L40 40L60 40L86 64L250 62Q298 70 298 80Q290 98 240 100L90 100Q50 92 40 76Z" fill="none" stroke={INK.hull} strokeWidth={2 * u} />
-      : view === 'above'
-        ? <path d="M30 46L220 46Q272 52 300 80Q272 108 220 114L30 114Z" fill="none" stroke={INK.hull} strokeWidth={2 * u} />
-        : <path d="M30 60L300 60Q286 112 240 116L48 116Q32 96 30 60Z" fill="none" stroke={INK.hull} strokeWidth={2 * u} />}
-    <line x1={back[0] - 8} x2={front[0] + 8} y1={centre[1]} y2={centre[1]} stroke={INK.hull} strokeWidth={4 * u} />
-    <rect x={135} y={66} width={50} height={28} rx={4} fill="var(--accent-soft)" stroke={INK.spin} strokeWidth={2 * u} />
-    {[back, front].map((p) => <rect key={p[0]} x={p[0] - 7} y={p[1] - 12} width={14} height={24} fill="var(--surface)" stroke={INK.frame} strokeWidth={2 * u} />)}
-    {aircraft ? <line x1={302} x2={302} y1={52} y2={108} stroke={INK.spin} strokeWidth={5 * u} strokeLinecap="round" /> : null}
-    {vectors ? <>
-      <VectorMark view={view} vector={run.angularMomentum.vector} at={run.angularMomentum.vector[0] < 0 ? [135, 80] : [185, 80]} length={44} u={u} kind="spin" label="H" />
-      {run.precession.size > 0 ? <VectorMark view={view} vector={run.precession.vector} at={[76, 80]} length={44} u={u} kind="turn" label="Ω" offset={-1} /> : null}
-      {run.activeCouple.size > 0 ? <VectorMark view={view} vector={run.activeCouple.vector} at={[150, 80]} length={50} u={u} kind="couple" label="M" /> : null}
-    </> : null}
-    {reactive ? <Push view={view} tendency={run.tendency} u={u} /> : null}
-    <Label u={u} at={[back[0], 146]}>back bearing</Label>
-    <Label u={u} at={[front[0] + 14, 146]}>front bearing</Label>
-    <Triad view={view} at={[18, 164]} u={u} />
-    <Label u={u} at={[310, 182]} anchor="end">{aircraft ? 'nose →' : 'bow →'}</Label>
-  </svg>;
+export function StandDrawing(p: StandDrawingProps) {
+  return p.view === 'above' ? <Above {...p} /> : <Side {...p} />;
 }
-
-export interface StandViewProps {
-  readonly view: ViewName;
-  readonly run: WheelRun | null;
-  readonly point: WheelPoint | null;
-  readonly spinSense: 1 | -1;
-  readonly text: string;
-  /** Show the turn Ω. Not before the wheel has been let go: which way it goes round is the thing to find out. */
-  readonly turning?: boolean;
+function Above({ u, psi = 0, sense = 1, momentum, couple, turn = 0 }: StandDrawingProps) {
+  const O = { x: 180, y: 150 }, D = 80, c = Math.cos(psi), s = Math.sin(psi);
+  const out = (r: number) => ({ x: O.x + r * c, y: O.y - r * s });
+  /** Level, at right angles to the axle, the way the weight's couple points. */
+  const across = (r: number) => ({ x: O.x - r * s, y: O.y - r * c });
+  const centre = out(D);
+  return <g data-stand="above">
+    <circle cx={O.x} cy={O.y} r={D} fill="none" stroke="var(--grid)" strokeWidth={2} strokeDasharray="5 6" />
+    <line x1={O.x} y1={O.y} x2={centre.x} y2={centre.y} stroke="var(--moving)" strokeWidth={5} />
+    <rect data-wheel="true" x={centre.x - 6} y={centre.y - 48} width={12} height={96} rx={4} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} transform={`rotate(${((-psi * 180) / Math.PI).toFixed(3)} ${centre.x.toFixed(2)} ${centre.y.toFixed(2)})`} />
+    <circle cx={O.x} cy={O.y} r={7} fill="var(--ground)" />
+    {momentum ? <g><Arrow from={centre} to={out(D + sense * 48)} colour="var(--moving)" name="H" /><Label x={out(D + 58).x} y={out(D + 58).y + 5} u={u} name="H">H</Label></g> : null}
+    {couple ? <g><Arrow from={O} to={across(62)} colour="var(--output)" name="couple" dash="3 4" /><Label x={across(86).x} y={across(86).y + 5} u={u} name="couple">m g d</Label></g> : null}
+    {turn !== 0 ? <g><HeadOn at={{ x: 26, y: 28 }} toward={turn > 0} colour="var(--coupler)" name="turn" /><Label x={44} y={33} u={u} anchor="start" name="turn">Ω</Label></g> : null}
+    <Triad x={24} y={274} u={u} view="above" />
+  </g>;
 }
-/** The wheel on its stand: from above, or from the side turning with the axle. Without a run the wheel is not spinning and droops. */
-export function StandView({ view, run, point, spinSense, text, turning = true }: StandViewProps) {
-  const { svg, u } = useStageScale(240);
-  const label = `${view === 'above' ? 'Seen from above' : 'Seen from the side, turning with the axle'}. ${text}`;
-  if (view === 'above') {
-    const psi = point?.azimuthRad ?? 0, o: P = [120, 120], c: P = [o[0] + 66 * Math.cos(psi), o[1] - 66 * Math.sin(psi)];
-    const along = (k: number): P => [o[0] + k * Math.cos(psi), o[1] - k * Math.sin(psi)];
-    return <svg ref={svg} viewBox="0 0 240 240" role="img" aria-label={label} data-view="above" data-azimuth={psi.toFixed(4)}>
-      <circle cx={o[0]} cy={o[1]} r={66} fill="none" stroke={INK.hull} strokeWidth={u} strokeDasharray={`${3 * u} ${4 * u}`} />
-      <line x1={o[0]} y1={o[1]} x2={c[0]} y2={c[1]} stroke={INK.frame} strokeWidth={3 * u} />
-      <rect x={c[0] - 7} y={c[1] - 26} width={14} height={52} rx={6} fill="var(--accent-soft)" stroke={INK.spin} strokeWidth={2 * u} transform={`rotate(${(-psi * 180) / Math.PI} ${c[0]} ${c[1]})`} />
-      <circle cx={o[0]} cy={o[1]} r={7 * u} fill="var(--surface)" stroke={INK.frame} strokeWidth={2 * u} />
-      {run ? <>
-        <Arrow from={along(spinSense > 0 ? 74 : 112)} to={along(spinSense > 0 ? 112 : 74)} u={u} colour={INK.spin} />
-        <Label u={u} at={[along(102)[0] - 11 * u * Math.sin(psi), along(102)[1] + u * (4 - 11 * Math.cos(psi))]} colour={INK.spin}>H</Label>
-      </> : null}
-      {run && turning ? <>
-        <path d={spinSense > 0 ? 'M148 120A28 28 0 0 0 120 92' : 'M148 120A28 28 0 0 1 120 148'} fill="none" stroke={INK.turn} strokeWidth={3 * u} strokeDasharray={DASH.turn} />
-        <Arrow from={spinSense > 0 ? [132, 94] : [132, 146]} to={spinSense > 0 ? [118, 92] : [118, 148]} u={u} colour={INK.turn} />
-        <Label u={u} at={spinSense > 0 ? [150, 92] : [150, 156]} colour={INK.turn}>Ω</Label>
-      </> : null}
-      <Label u={u} at={[120, spinSense > 0 ? 142 : 104]}>pivot</Label>
-      <Triad view="above" at={[24, 206]} u={u} />
-      <Label u={u} at={[234, 232]} anchor="end">from above</Label>
-    </svg>;
-  }
-  const droop = run ? 0 : 38, pivot: P = [62, 92], centre: P = [pivot[0] + 96 * Math.cos((droop * Math.PI) / 180), pivot[1] + 96 * Math.sin((droop * Math.PI) / 180)];
-  return <svg ref={svg} viewBox="0 0 240 240" role="img" aria-label={label} data-view="side">
-    <line x1={pivot[0]} y1={pivot[1]} x2={pivot[0]} y2={200} stroke={INK.hull} strokeWidth={6 * u} />
-    <line x1={24} x2={100} y1={200} y2={200} stroke={INK.hull} strokeWidth={6 * u} />
-    <line x1={pivot[0]} y1={pivot[1]} x2={centre[0]} y2={centre[1]} stroke={INK.frame} strokeWidth={3 * u} />
-    <rect x={centre[0] - 7} y={centre[1] - 34} width={14} height={68} rx={6} fill="var(--accent-soft)" stroke={INK.spin} strokeWidth={2 * u} transform={`rotate(${droop} ${centre[0]} ${centre[1]})`} />
-    <circle cx={pivot[0]} cy={pivot[1]} r={6 * u} fill="var(--surface)" stroke={INK.frame} strokeWidth={2 * u} />
-    <Arrow from={[centre[0], centre[1]]} to={[centre[0], centre[1] + 66]} u={u} colour={INK.frame} width={2} />
-    <Label u={u} at={[centre[0] + 8, centre[1] + 62]} anchor="start">weight</Label>
-    {run ? <>
-      <Arrow from={[spinSense > 0 ? centre[0] + 10 : centre[0] + 58, centre[1]]} to={[spinSense > 0 ? centre[0] + 58 : centre[0] + 10, centre[1]]} u={u} colour={INK.spin} />
-      <Label u={u} at={[centre[0] + 40, centre[1] - 10]} colour={INK.spin}>H</Label>
-      <Through at={[pivot[0] - 26, pivot[1]]} out={false} u={u} colour={INK.couple} />
-      <Label u={u} at={[pivot[0] - 26, pivot[1] + 24 * u]} colour={INK.couple}>M in</Label>
-    </> : null}
-    {run && turning ? <>
-      <Arrow from={[pivot[0], spinSense > 0 ? pivot[1] - 8 : 24]} to={[pivot[0], spinSense > 0 ? 24 : pivot[1] - 8]} u={u} colour={INK.turn} dash={DASH.turn} />
-      <Label u={u} at={[pivot[0] + 10, 34]} anchor="start" colour={INK.turn}>Ω</Label>
-    </> : null}
-    <Label u={u} at={[110, 82]}>100 mm</Label>
-    <Triad view="side" at={[176, 204]} u={u} />
-    <Label u={u} at={[234, 234]} anchor="end">side, with the axle</Label>
-  </svg>;
+function Side({ u, sense = 1, momentum, couple, turn = 0, spin, length, hung, turnText }: StandDrawingProps) {
+  const P = { x: 80, y: 120 }, centre = { x: 220, y: 120 };
+  return <g data-stand="side">
+    {hung ? <g><line x1={P.x} x2={P.x} y1={14} y2={P.y} stroke="var(--coupler)" strokeWidth={2} /><Label x={P.x - 8} y={30} u={u} anchor="end">string</Label></g>
+      : <g stroke="var(--ground)"><path d={`M${P.x} ${P.y}V262`} strokeWidth={7} fill="none" /><path d={`M${P.x - 40} 264H${P.x + 40}`} strokeWidth={5} /></g>}
+    <line x1={P.x} x2={centre.x} y1={P.y} y2={P.y} stroke="var(--moving)" strokeWidth={5} />
+    <rect data-wheel="true" x={centre.x - 7} y={36} width={14} height={168} rx={5} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} />
+    <circle cx={P.x} cy={P.y} r={7} fill="var(--ground)" />
+    {spin ? <g data-spin={sense}>
+      <path d={`M162 ${P.y - 22}A9 22 0 1 0 162 ${P.y + 22}`} fill="none" stroke="var(--marker)" strokeWidth={2.5} />
+      <Arrow from={{ x: 154, y: P.y + sense * 14 }} to={{ x: 163, y: P.y + sense * 23 }} colour="var(--marker)" name="spin" width={2.5} />
+    </g> : null}
+    {momentum ? <g>
+      <Arrow from={centre} to={{ x: centre.x + sense * 88, y: P.y }} colour="var(--moving)" name="H" />
+      <Label x={centre.x + sense * 84} y={P.y - 11} u={u} name="H">H</Label>
+    </g> : null}
+    {couple ? <g>
+      <Arrow from={centre} to={{ x: centre.x, y: 196 }} colour="var(--marker)" name="weight" />
+      <Label x={centre.x + 14} y={190} u={u} anchor="start" name="weight">m g</Label>
+      {/* The weight’s couple points into the page: level, at right angles to the axle. */}
+      <HeadOn at={{ x: 132, y: 70 }} toward={false} colour="var(--output)" name="couple" />
+      <Label x={132} y={50} u={u} name="couple">m g d</Label>
+    </g> : null}
+    {turn !== 0 ? <g>
+      <Arrow from={{ x: P.x, y: turn > 0 ? P.y - 8 : 40 }} to={{ x: P.x, y: turn > 0 ? 40 : P.y - 8 }} colour="var(--coupler)" name="turn" dash="9 5" />
+      <Label x={P.x - 10} y={66} u={u} anchor="end" name="turn">Ω</Label>
+      {turnText ? <Label x={P.x + 8} y={32} u={u} anchor="start" name="turnText">{turnText}</Label> : null}
+    </g> : null}
+    {length ? <g stroke="var(--muted)" strokeWidth={1.2}>
+      <path d={`M${P.x + 8} 228V244M${centre.x} 228V244M${P.x + 8} 236H${centre.x}`} fill="none" />
+      <Label x={(P.x + centre.x) / 2 + 6} y={228} u={u} name="length">{length}</Label>
+    </g> : null}
+    <Label x={352} y={286} u={u} anchor="end">axle →</Label>
+    <Arrow from={{ x: 300, y: 250 }} to={{ x: 300, y: 222 }} colour="var(--muted)" name="up" width={2} />
+    <Label x={310} y={236} u={u} anchor="start">z</Label>
+  </g>;
 }
