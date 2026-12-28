@@ -14,7 +14,7 @@ Sole topic SSOT for F02. It replaces the starter (revision 0.1-authoring). Maste
 | Prerequisites | M01 and F01 (as in the starter). **M01** is a learning prerequisite: the screw pair turns and advances together, and lead is the advance per turn (M01 lesson, "Screw lead"). **F01** is a learning and a candidate model prerequisite: one turn of the thread, unwrapped, is F01's ramp with a horizontal push, and F02 takes the push, its domain and the holding state from F01's per-unit-weight entry `perWeight` (2.4, 2.7). Neither edge is approved; no API is frozen |
 | Required prior skills (not edges) | Torque = force × radius; work = torque × angle turned; tangent and arctangent in degrees; the friction angle tan φ = μ and the three friction states (F01 C2 to C5) |
 | Model ownership | F02 owns model `f02-square-screw` (section 2.7). It consumes F01's block-on-plane relations (candidate) and M01's lead relation (candidate); see 2.7 and findings 5.5-F8, 5.5-F9. No topic proposes to consume F02's model (F03 uses its jack in words, in F03-P007) |
-| Duration | About 45 minutes: an unmeasured planning figure `[New]`, the manifest's `estimatedMinutes`, to be replaced by a measured one; wave 2 shows "About 45 minutes (an estimate)" in the Overview. The title bar shows no duration, because none is approved (master U2) (5.5-F33) |
+| Duration | About 45 minutes: an unmeasured planning figure `[New]`, the manifest's `estimatedMinutes`, to be replaced by a measured one; the shared Overview prints it from the manifest ("About 45 minutes for the topic"), and the lesson text does not repeat it. The title bar shows no duration, because none is approved (master U2) (5.5-F33) |
 | Difficulty | intermediate (P001, P004, P005 introductory to intermediate; P002, P003, P007 intermediate), pending faculty (FF-4) |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
 | Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (F02-C1 to F02-C7); Experiment activities F02-A001 to F02-A003; worked and practice problems F02-P001 to F02-P007; assessment items F02-P101 to F02-P106; figures F02-FIG1 to F02-FIG9; fixtures F02-F0 to F02-F35. The Phase B manuscript `draft/content.md` carries every block under these IDs (section 3, block map) |
@@ -289,7 +289,7 @@ Learner headings in the manuscript carry descriptive titles numbered within the 
 
 - **Application and question.** The screw jack under a beam and the driving question (1.3). Figure F02-FIG1 (original, procedural): a screw jack under a beam in side view, the screw with one turn of its thread highlighted, the load cup, the collar ring and the handle; labels "load 8 kN", "handle".
 - **Prerequisite refresher.** Two sentences and two links: "In Links, joints and constrained motion you met the screw pair: it turns and advances together, by its lead in each turn. In Friction and inclined plane you met a crate on a ramp and the friction angle. Here the ramp is wrapped round a screw."
-- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Printed once, by the shared Overview, from the manifest's planning figure of 45 minutes `[New]`, until a measured one exists (1.1); the lesson text does not repeat it.
 - **Teaching values.** The sentences of 1.3.
 - **Guess first** (optional, unmarked; added in revision 0.3 for the Overview's prediction, WD-4): "You turn the handle to lower the load. Do you have to push at all, or does the load come down by itself?" Options: I have to push / It comes down by itself. The note answers it for this jack: 8.47 N·m to turn it down; a coarser thread on the same screw lets the load run down (f02:L13, L53).
 - **Primary action.** Start experiment; secondary link: Concepts.
@@ -691,3 +691,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Revision 0.3, runtime wave 2 stage B, 28 December 2026:** the six screens built as a preview-only draft; no approval. Findings 5.5-F39 to 5.5-F42; section 6 brought up to date. Status still draft; T0 and every gate BLOCKED.
 
 **Revision 0.3, addition of 28 December 2026:** the Overview opens with "What happens to the load next?" in place of "Why does the load not come back down?", which half answered the guess below it (provisional presentation decision, as 5.5-F39; `draft/content.md` unchanged).
+
+**Addition of 28 December 2026 (revision unchanged):** the Overview paragraph that repeated the study time is removed. The shared page's line, which remains, does not say that the figure is an estimate (for the owner).

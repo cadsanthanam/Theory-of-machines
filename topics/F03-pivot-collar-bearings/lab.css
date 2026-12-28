@@ -28,8 +28,6 @@
 .f03-figplot,.f03-strip,.f03-plot{min-width:0}
 .f03-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.f03-three>div{min-width:0}
 .gear-read .f03-three p{margin:0 0 4px;font-size:14px;line-height:20px}.f03-three p::first-letter{text-transform:uppercase}
-/* The key of a graph lists only the curves drawn: the first series is uniform pressure, the second uniform wear. */
-.f03-strip[data-curves=uniformPressure] .plot-legend li:nth-child(2),.f03-strip[data-curves=uniformWear] .plot-legend li:nth-child(1){display:none}
 /* The curve of the assumption chosen is drawn heavier. */
 .f03-strip[data-lead=uniformPressure] [data-series^="Uniform pressure"] path{stroke-width:4.5}
 .f03-strip[data-lead=uniformWear] [data-series^="Uniform wear"] path{stroke-width:4.5}

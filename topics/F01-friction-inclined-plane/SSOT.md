@@ -14,7 +14,7 @@ Sole topic SSOT for F01. It replaces the starter (revision 0.1-authoring). Maste
 | Prerequisite | M01 (as in the starter). It is a **learning** prerequisite: F01 uses the idea of a sliding pair, a body that may move along a guide but not into it (M01's prismatic pair). F01 imports **no** M01 model API |
 | Required prior skills (not edges) | Weight W = m g; resolving a force into two parts at right angles; sine, cosine, tangent and their inverses in degrees; Newton's second law along a line; v² = 2 a s from rest |
 | Model ownership | F01 owns model `f01-block-on-plane` (section 2.7). It consumes no other topic's model. Candidate consumers (2.7): F02 by a model edge (the efforts and the no-push state per unit weight); F03, F04, F06 and F07 by concept edges (the friction law, applied by each with one μ); D11 by the direction rule FR1 in words. No API is frozen |
-| Duration | About 45 minutes: an unmeasured planning figure `[New]`, the manifest's `estimatedMinutes`, to be replaced by a measured one; wave 2 shows "About 45 minutes (an estimate)" in the Overview. The title bar shows no duration, because none is approved (master U2) (5.5-F31) |
+| Duration | About 45 minutes: an unmeasured planning figure `[New]`, the manifest's `estimatedMinutes`, to be replaced by a measured one; the shared Overview prints it from the manifest ("About 45 minutes for the topic"), and the lesson text does not repeat it. The title bar shows no duration, because none is approved (master U2) (5.5-F31) |
 | Difficulty | introductory to intermediate (P001, P003 to P007 introductory; P002 intermediate), pending faculty (FF-4) |
 | Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
 | Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (F01-C1 to F01-C7); Experiment activities F01-A001 to F01-A003; worked and practice problems F01-P001 to F01-P007; assessment items F01-P101 to F01-P106; figures F01-FIG1 to F01-FIG9; fixtures F01-F0 to F01-F41. The Phase B manuscript `draft/content.md` carries every block under these IDs (section 3, block map) |
@@ -289,7 +289,7 @@ Every number in the manuscript is printed by `reference/f01_reference.py` (secti
 - **Prerequisite refresher.** One sentence and a link: "In Links, joints and constrained motion you met the sliding pair: a block on a guide can move along it but not into it. Here the guide is a ramp, and we ask what holds the block still."
 - **Running example.** The opening paragraphs state the crate that the topic follows (40 kg, μs = 0.30, μk = 0.25) before any block uses it.
 - **Guess.** "The crate rests on a gentle ramp and does not move. Is there a friction force on it at all?" Options: Yes, No; not marked.
-- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** "About 45 minutes (an estimate)", a planning figure `[New]`, until a measured one exists (1.1).
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Printed once, by the shared Overview, from the manifest's planning figure of 45 minutes `[New]`, until a measured one exists (1.1); the lesson text does not repeat it.
 - **Teaching values.** The sentence of 1.3.
 - **Primary action.** Start experiment; secondary link: Concepts.
 
@@ -654,3 +654,5 @@ FD-5, FD-6, FD-7, FD-8 and FD-11 are not used by F01. Proposals of this file tha
 **Close-out, 24 December 2026 (revision unchanged):** 3.1 now shows the 45-minute planning figure, as 1.1 does.
 
 **Revision 0.3, runtime wave 2 stage B, 28 December 2026:** the screens (`Lab.tsx`, `TryFriction.tsx`, `Rig.tsx`, `Figures.tsx`), their unit and browser tests, preview-only draft; findings 5.5-F35 and F36. No change to the model, a fixture or a revision number. No approval; status still draft; T0 and every gate BLOCKED.
+
+**Addition of 28 December 2026 (revision unchanged):** the Overview paragraph that repeated the study time is removed. The shared page's line, which remains, does not say that the figure is an estimate (for the owner).

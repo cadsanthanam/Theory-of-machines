@@ -1,7 +1,6 @@
 // F03 text of the Overview, Concepts and Recap sections. Every computed number comes from model.ts through view.ts, and every figure
 // name is one of view.ts's figureTexts(). All cases are newly authored; wording is draft.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { metadata } from './topic';
 import { DEG, NARROW_INNER_M, RIG, dataOf, fig, force, inputOf, percent, power, pressure, radiusFine, size, thinRing, torque, valueOf } from './view';
 
 const collar = dataOf(), solid = dataOf({ innerRadiusM: 0 }), narrow = dataOf({ innerRadiusM: NARROW_INNER_M });
@@ -29,7 +28,6 @@ export const lesson: LessonData = {
       'The two rings are pressed together and one of them turns. So they rub, and friction resists the turning. You need the size of that resisting torque to know what the drive must supply and how much power is lost.',
       `You will follow one collar through the lesson: we call it the lesson's collar. It carries ${loadKN} kN on a ring from ${inner} mm to ${outer} mm radius. The coefficient of friction is ${mu} and the shaft turns at ${rev} rev/min.`,
       'Skills you will use: torque as force times radius; the area of a circle and of a ring; pressure as force divided by area (1 MPa is 1 N on each square millimetre); power as torque times angular speed; rev/min to rad/s; the sine of an angle.',
-      `About ${metadata.estimatedMinutes} minutes (an estimate).`,
     ],
     guess: 'Two engineers use the same collar, the same load and the same coefficient of friction. What could still make their torques different? The choices: How they take the load to be spread over the face / How fast they take the shaft to turn / Nothing: the two torques must be equal.',
     guessNote: 'Write your guess down. The experiment will show you.',

@@ -148,15 +148,16 @@ export function stageText(c: Case | F03Input = {}, shown: readonly Assumption[] 
   const parts = ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => said[a]);
   return [faceWords(p, d), ...(parts.length ? parts : ['No values are shown yet.'])].join(' ');
 }
-/** The text alternative of the pressure graph, for the curves shown. */
-export function stripSummary(c: Case | F03Input = {}, shown: readonly Assumption[] = ASSUMPTIONS): string {
+/** The text alternative of the pressure graph: the curves drawn in full, then those drawn faint for comparison. */
+export function stripSummary(c: Case | F03Input = {}, shown: readonly Assumption[] = ASSUMPTIONS, faint: readonly Assumption[] = []): string {
   const p = asInput(c), d = dataOf(p);
   const said: Readonly<Record<Assumption, string>> = {
     uniformPressure: `Uniform pressure is a level line at ${pressure(d.pressurePa.uniformPressure)} MPa.`,
     uniformWear: isSolid(d) ? `Uniform wear is ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge and rises without limit towards the centre.`
       : `Uniform wear falls from ${pressure(valueOf(d.innerEdgePressurePa.uniformWear))} MPa at the inner edge to ${pressure(d.outerEdgePressurePa.uniformWear)} MPa at the outer edge.`,
   };
-  return ['Pressure against radius.', ...ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => said[a])].join(' ');
+  const compared = ASSUMPTIONS.filter((a) => faint.includes(a)).map((a) => said[a]);
+  return ['Pressure against radius.', ...ASSUMPTIONS.filter((a) => shown.includes(a)).map((a) => said[a]), ...(compared.length ? ['Drawn faint, for comparison:', ...compared] : [])].join(' ');
 }
 /** The compact strip: both torques with their names. */
 export function metrics(c: Case | F03Input = {}): readonly (readonly [string, string])[] {

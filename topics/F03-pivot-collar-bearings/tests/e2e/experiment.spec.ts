@@ -45,7 +45,8 @@ test('F03 activity 1: new faces, run-in faces, then the hole closed', async ({ p
   await expect(page.getByTestId('f03-metrics')).toContainText('28.00 N·m');
   await expect(page.getByTestId('f03-metrics')).not.toContainText('27.00');
   await expect(page.getByTestId('f03-strip')).toHaveAttribute('data-curves', 'uniformPressure');
-  await expect(page.getByTestId('f03-strip').locator('.plot-legend li:visible')).toHaveText(['Uniform pressure (new faces)']);
+  await expect(page.getByTestId('f03-strip')).toHaveAttribute('data-faint', 'uniformWear');
+  await expect(page.getByTestId('f03-strip').locator('.plot-legend li:visible')).toHaveText(['Uniform pressure (new faces)', 'Uniform wear (run-in faces)']);
   await assume(page, 'wear');
   await expect(says(page)).toContainText('2.122 MPa against 1.061 MPa');
   await expect(page.getByTestId('f03-metrics')).toContainText('27.00 N·m');

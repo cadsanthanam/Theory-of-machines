@@ -279,7 +279,8 @@ describe('the words', () => {
   it('ends the scope with the draft sentence and recalls all three objectives', () => {
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(['LO1', 'LO2', 'LO3']);
-    expect(lesson.overview.paragraphs).toContain(`About ${metadata.estimatedMinutes} minutes (an estimate).`);
+    // The shared Overview prints the study time from the manifest; the lesson text does not repeat it.
+    expect(lesson.overview.paragraphs.join(' ')).not.toMatch(/minutes/);
   });
   it('gives only the right option of a quick check the word "Right."', () => {
     for (const c of lesson.concepts) {

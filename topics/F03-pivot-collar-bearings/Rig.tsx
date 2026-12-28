@@ -189,6 +189,8 @@ export interface StripProps {
   readonly c: Case | F03Input;
   /** The assumptions whose curve is drawn. */
   readonly shown: readonly Assumption[];
+  /** Curves drawn thin and pale behind the others, for comparison. */
+  readonly faint?: readonly Assumption[];
   /** The top of the pressure scale, in MPa: fixed for an activity. */
   readonly top: number;
   /** The curve drawn heavier. */
@@ -203,19 +205,20 @@ export const SERIES: Readonly<Record<Assumption, string>> = {
   uniformPressure: `${ASSUMPTION_NAMES.uniformPressure} (${FACE_NAMES.uniformPressure})`,
   uniformWear: `${ASSUMPTION_NAMES.uniformWear} (${FACE_NAMES.uniformWear})`,
 };
-export function PressureStrip({ c, shown, top, lead = null, cursorM, summary, testId }: StripProps) {
+export function PressureStrip({ c, shown, faint = [], top, lead = null, cursorM, summary, testId }: StripProps) {
   const p = 'outerRadiusM' in c ? c : inputOf(c), points = stripPoints(p);
   const series = ASSUMPTIONS.map((a) => ({
     name: SERIES[a],
-    points: shown.includes(a) ? points.map((q): PlotPoint | null => {
+    faint: faint.includes(a),
+    points: shown.includes(a) || faint.includes(a) ? points.map((q): PlotPoint | null => {
       const value = a === 'uniformPressure' ? q.uniformPressureMPa : q.uniformWearMPa;
       return value === null ? null : [q.radiusMm, value];
     }) : [],
   }));
   const at = cursorM === undefined ? null : sampleOf(p, cursorM).pressurePa;
-  const noLimit = dataOf(p).faceState !== 'ring' && shown.includes('uniformWear');
-  return <div className="f03-strip" data-lead={lead ?? undefined} data-testid={testId} data-curves={ASSUMPTIONS.filter((a) => shown.includes(a)).join(' ')}>
-    <LinePlot summary={summary ?? stripSummary(p, shown)} height={230}
+  const noLimit = dataOf(p).faceState !== 'ring' && (shown.includes('uniformWear') || faint.includes('uniformWear'));
+  return <div className="f03-strip" data-lead={lead ?? undefined} data-testid={testId} data-curves={ASSUMPTIONS.filter((a) => shown.includes(a)).join(' ')} data-faint={ASSUMPTIONS.filter((a) => faint.includes(a)).join(' ') || undefined}>
+    <LinePlot summary={summary ?? stripSummary(p, shown, faint)} height={230}
       x={{ name: 'Radius', unit: 'mm', min: 0, max: 1000 * p.outerRadiusM, step: 10 }} y={{ name: 'Pressure', unit: 'MPa', min: 0, max: top, step: top > 3 ? 2 : 0.5 }}
       series={series}
       {...(noLimit ? { lines: [{ axis: 'x' as const, at: 0, label: NO_LIMIT }] } : {})}
