@@ -327,7 +327,7 @@ Some problems below ask for a fluctuation of energy ΔE that has no short hand m
 1. Moving a wave that repeats k times by 120° turns it by k × 120°. Three copies cancel unless k × 120° is a whole number of turns, that is unless k is a multiple of 3.
 2. So the survivors are k = 3 and k = 6: the shaft torque is 1200 + 180 sin 3θ + 75 cos 6θ N·m.
 3. One cylinder: work 2513 J, fluctuation 550.6 J (from the table under the plot), coefficient 0.2191.
-4. Three: work 7540 J. The stored energy of the two surviving waves is E = −60 cos 3θ + 12.5 sin 6θ. It turns where the torque crosses its mean, at sin 3θ = −0.3274. There E is 64.43 J above or below zero, so the fluctuation is 128.9 J and the coefficient 0.01709.
+4. Three: work 7540 J. The stored energy of the two surviving waves is E = 60(1 − cos 3θ) + 12.5 sin 6θ, from −4.427 J to 124.4 J. It turns where the torque crosses its mean, at sin 3θ = −0.3274. So the fluctuation is 128.9 J and the coefficient 0.01709.
 5. One cylinder doing the same work swings by 3 × 550.6 = 1652 J, 12.82 times as much.
 
 | Key (not shown) | Quantity | Unit | Answer | Accepted |

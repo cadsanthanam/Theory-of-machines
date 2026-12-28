@@ -1,6 +1,6 @@
 // D04 view: the cases of the three activities, their sentences, the table under the plot and the data the plots need. Every torque, energy
 // and delay comes from model.ts; this file only picks, converts units, rounds and words.
-import { d04FourStrokeCylinder, d04Query, d04Run } from './model';
+import { d04EvenSumOfWaves, d04FourStrokeCylinder, d04Query, d04Run } from './model';
 import type { D04Firing, D04Params, D04Run } from './model';
 import type { Outcome } from '../../src/shared/scientific-run';
 
@@ -26,6 +26,17 @@ export const fourStroke = (works: readonly number[] = PRESET_WORKS): Single => d
 /** A curve given by its mean and its waves, each [times a cycle, cosine, sine], on a 360° cycle. */
 export const waves = (meanTorqueNm: number, terms: readonly (readonly [number, number, number])[]): Single =>
   ({ kind: 'harmonic', cycleSpanRad: CYCLE_2, meanTorqueNm, harmonics: terms.map(([order, cosNm, sinNm]) => ({ order, cosNm, sinNm })) });
+/** A curve of waves as it is written: the mean, then each wave with its sign. */
+export function wavesText(single: Single): string {
+  if (single.kind !== 'harmonic') throw new Error('D04 view: not a curve of waves');
+  const wave = (value: number, name: string, order: number) => (value === 0 ? '' : ` ${value < 0 ? '−' : '+'} ${fig4(Math.abs(value)).replace(/\.0+$/, '')} ${name} ${order === 1 ? '' : order}θ`);
+  return fig4(single.meanTorqueNm).replace(/\.0+$/, '') + single.harmonics.map((h) => wave(h.cosNm, 'cos', h.order) + wave(h.sinNm, 'sin', h.order)).join('');
+}
+/** The text of the sum of n evenly spaced cylinders with such a curve. */
+export const evenSumText = (single: Single, cylinders: number): string => {
+  if (single.kind !== 'harmonic') throw new Error('D04 view: not a curve of waves');
+  return wavesText(d04EvenSumOfWaves(single, cylinders));
+};
 /** The curve of the "other curve" card: 1000 + 400 sin 2θ − 150 cos 4θ. */
 export const EVEN_WAVES: Single = waves(1000, [[2, 0, 400], [4, -150, 0]]);
 
@@ -69,6 +80,9 @@ export const partsSentence = (run: D04Run, angleDeg: number): string => {
   return `At ${whole(angleDeg)}°: ${p.partsNm.map((x) => (x > 0 ? '+' : '') + fig4(x)).join(' and ')} N·m, sum ${fig4(p.torqueNm)} N·m.`;
 };
 export const secondAdded = (cylinders: number): boolean => cylinders >= 2;
+/** The line under the plots: the parts and their sum at the cursor, or the one torque. */
+export const stateAt = (run: D04Run, angleDeg: number): string =>
+  run.params.cylinders > 1 ? partsSentence(run, angleDeg) : `At ${whole(angleDeg)}°: the torque on the shaft is ${fig4(at(run, angleDeg).torqueNm)} N·m.`;
 
 // ── Activity 2 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const COUNTS = [3, 4, 6] as const;
@@ -79,8 +93,8 @@ export function countSentence(): string {
 }
 export const countsTried = (tried: readonly number[]): boolean => COUNTS.every((n) => tried.includes(n));
 export function sameOrderSentence(): string {
-  const a = delaysDeg(runOf(params(4, ordered(1, 3, 4, 2)))), b = delaysDeg(runOf(params(4, ordered(1, 2, 4, 3))));
-  const same = [...a].sort((x, y) => x - y).join() === [...b].sort((x, y) => x - y).join();
+  const a = curve(runOf(params(4, ordered(1, 3, 4, 2)))), b = curve(runOf(params(4, ordered(1, 2, 4, 3))));
+  const same = a.every((p, i) => Math.abs(p.torqueNm - b[i]!.torqueNm) < 1e-6);
   return `Firing orders 1-3-4-2 and 1-2-4-3 give ${same ? 'the same curve' : 'different curves'}.`;
 }
 export const otherCurve = (cylinders: number): D04Run => runOf(params(cylinders, { kind: 'even' }, EVEN_WAVES, CYCLE_2));

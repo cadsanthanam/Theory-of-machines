@@ -211,6 +211,26 @@ export function d04Run(params: D04Params): Outcome<D04Run> {
   };
 }
 
+/** The work the shaft receives in each half turn of the cycle: the change of the stored energy over it, and the work of the mean torque. */
+export function d04HalfTurnWorksJ(run: D04Run): number[] {
+  const stored = (angle: number) => (d04Query(run, angle) as { data: D04Query }).data.storedEnergyJ.valueSI!;
+  return Array.from({ length: Math.round(run.cycleSpanRad / Math.PI) }, (_, k) => stored((k + 1) * Math.PI) - stored(k * Math.PI) + run.energy.meanTorqueNm * Math.PI);
+}
+
+/** One arrangement's fluctuation of energy beside another's: how much more it is, and how many times it. */
+export function d04SwingComparison(run: D04Run, against: D04Run): { readonly extraJ: number; readonly times: Numeric } {
+  const mine = run.energy.fluctuationOfEnergyJ.valueSI!, theirs = against.energy.fluctuationOfEnergyJ.valueSI!;
+  const times: Numeric = theirs > 1e-9 * Math.max(mine, 1) ? { valueSI: mine / theirs, unitSI: '1', status: 'valid' } : { valueSI: null, unitSI: '1', status: 'singular', reason: 'Not defined: the other torque does not fluctuate.' };
+  return { extraJ: mine - theirs, times };
+}
+
+type Harmonic = Extract<TorqueCurve, { kind: 'harmonic' }>;
+/** The sum of n evenly spaced copies of a curve given by waves: n times the mean, and n times each wave that repeats a multiple of n times. */
+export function d04EvenSumOfWaves(single: Harmonic, cylinders: number): Harmonic {
+  return { ...single, meanTorqueNm: cylinders * single.meanTorqueNm,
+    harmonics: single.harmonics.filter((h) => h.order % cylinders === 0).map((h) => ({ order: h.order, cosNm: cylinders * h.cosNm, sinNm: cylinders * h.sinNm })) };
+}
+
 /** The torque and stored energy of the shaft, and each cylinder's torque, at one crank angle. */
 export function d04Query(run: D04Run, crankAngleRad: number): Outcome<D04Query> {
   if (!Number.isFinite(crankAngleRad)) return { status: 'invalid-input', diagnostics: [note('D04.not-finite', `${OUTSIDE}: enter a number.`, 'crankAngleRad')] };
