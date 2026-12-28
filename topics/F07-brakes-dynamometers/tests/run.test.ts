@@ -47,8 +47,8 @@ describe('F07 runs', () => {
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
     expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'f07-brake-dynamometer', modelVersion: metadata.modelApiVersion, conventionId: 'F-xy-ccw-v1', parametersSI: band, solverConfig: { modelF06: '0.1.0' } });
-    // SSOT 2.2: version 0.1.0 has no solver setting of its own, so the model takes the snapshot once the recorded belt version is set aside
-    expect(solve({ ...(a.input as Snapshot<F07Input>), solverConfig: {} }).status).toBe('valid');
+    // SSOT 2.2: the solver configuration is the belt model's version and nothing else, and the model takes the run as it was recorded
+    expect(solve(a.input as Snapshot<F07Input>)).toEqual(a.result);
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with the inputs', async () => {

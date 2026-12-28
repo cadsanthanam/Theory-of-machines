@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson, type Run, type Snapshot } from '../../../src/shared/scientific-run';
 import * as M from '../model';
+import { brakeRun } from '../run';
 import type { F07Data, F07Input } from '../model';
 
 type Tolerance = 'exact' | { rtol: number; atol: number };
@@ -39,7 +40,7 @@ function parametersOf(c: Case): F07Input {
   return Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v === 'NaN' ? Number.NaN : v])) as unknown as F07Input;
 }
 const snapshot = (parametersSI: F07Input): Snapshot<F07Input> => ({
-  topicId: 'F07', modelId: 'f07-brake-dynamometer', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-xy-ccw-v1', parametersSI, solverConfig: {},
+  topicId: 'F07', modelId: 'f07-brake-dynamometer', modelVersion: '0.1.0', schemaVersion: 1, conventionId: 'F-xy-ccw-v1', parametersSI, solverConfig: { modelF06: '0.1.0' },
 });
 const runOf = (input: F07Input): Run<F07Input, F07Data> => ({ runId: 'test', input: snapshot(input), result: M.solve(snapshot(input)) });
 
@@ -465,9 +466,15 @@ describe('input rules', () => {
     for (const input of [block({ mu: 5e-324 }), block({ faceHeightM: 5e-324 }), readings({ springReadingN: 5e-324, deadWeightN: 100_000, ropeTurns: 0.25 })])
       canonicalJson(valid(input));
   });
+  it('accepts a run as the run adapter records it, with the belt model version and nothing else', async () => {
+    const run = await brakeRun.run(block() as F07Input);
+    expect(run.input.solverConfig).toEqual({ modelF06: '0.1.0' });
+    expect(M.solve(run.input)).toEqual(run.result);
+    expect(run.result.status).toBe('valid');
+  });
   it('rejects a snapshot of another model, version, convention or solver setting', () => {
     const good = snapshot(block());
-    for (const patch of [{ topicId: 'F06' }, { modelId: 'x' }, { modelVersion: '0.2.0' }, { schemaVersion: 2 }, { conventionId: 'x' }, { solverConfig: { steps: 1 } }, { more: 1 }]) {
+    for (const patch of [{ topicId: 'F06' }, { modelId: 'x' }, { modelVersion: '0.2.0' }, { schemaVersion: 2 }, { conventionId: 'x' }, { solverConfig: {} }, { solverConfig: { modelF06: '0.2.0' } }, { solverConfig: { modelF06: '0.1.0', steps: 1 } }, { solverConfig: { steps: 1 } }, { more: 1 }]) {
       const out = M.solve({ ...good, ...patch } as Snapshot<F07Input>);
       expect([out.status, out.diagnostics[0]!.code]).toEqual(['unsupported', 'f07.unsupported-snapshot']);
     }
