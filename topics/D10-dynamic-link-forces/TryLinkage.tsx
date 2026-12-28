@@ -1,6 +1,7 @@
 // D10 Experiment: the four-bar with its force arrows, three activities, the free-body diagrams and the torque over one turn (topic SSOT 3.3 and
 // 4). Every force, couple and torque comes from model.ts through view.ts; this file holds the inputs, turns the crank and shows the sentences.
-// Nothing but the linkage (and, in activity 1, the load) is drawn until the learner has acted.
+// Nothing but the linkage (and, in activity 1, the load) is drawn until the learner has acted. What answers an activity's guess waits until the
+// learner has guessed or has done what the guess is about; the guess is never required.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -23,11 +24,15 @@ import type { Activity, Settings, Speed } from './view';
 const ACTIVITY_LIST: readonly Activity[] = [1, 2, 3];
 /** The answer's place before the learner acts, by activity. */
 const WAITING: Readonly<Record<Activity, string>> = { 1: 'choose Turn slowly', 2: 'choose a speed or press Play', 3: 'press Play' };
+/** What each activity's guess is about: the deed that answers it. */
+const UNTIL: Readonly<Record<Activity, string>> = { 1: 'choose Turn slowly', 2: 'run two different speeds', 3: 'watch one full turn' };
 type Plane = Settings['plane'];
 /** One turn that Play has started: where from, and how far it has gone. */
 interface Turning { readonly start: number; readonly turned: number }
 
 const tenth = (deg: number) => Math.round(deg * 10) / 10;
+/** A stop angle as the words of More print it. */
+const stopName = (deg: number) => fig(deg, Math.abs(deg - Math.round(deg)) < 1e-6 ? 0 : 2);
 
 function Choice<T extends string>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -60,10 +65,14 @@ export function TryLinkage() {
   const arrows = shown ? [...pinArrows(q, n), ...(activity === 2 && inertia ? inertiaArrows(q, n) : [])] : [];
   const couples = appliedCouples(q, params).filter((c) => shown || c.key === 'M4');
   const full = curve !== null && curve.turned >= 360;
+  // A run of each speed is listed once, so two runs are two different speeds.
+  const answered = guess !== null || (activity === 1 ? slow : activity === 2 ? runs.length >= 2 : full);
 
   const put = (deg: number) => { setTheta(deg); setText(String(deg)); setError(''); };
   /** The learner moves the cursor: a turn that was under way is over. */
   const move = (deg: number) => { setPlaying(false); turning.current = null; put(tenth(Math.min(360, Math.max(0, deg)))); };
+  /** The crank exactly at an angle where the rocker stops: no step of the cursor lands on every one. */
+  const toStop = (deg: number) => { setPlaying(false); turning.current = null; setTheta(deg); setText(stopName(deg)); setError(''); };
   const typed = (value: string) => {
     setPlaying(false); turning.current = null; setText(value);
     const x = parseNumber(value);
@@ -165,11 +174,15 @@ export function TryLinkage() {
 
     <details key={activity} className="vel-more d10-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       <div onKeyDown={keys}><NumberControl label="Crank angle θ₂" unit="degrees" text={text} onText={typed} min={0} max={360} step={CURSOR_FINE_STEP_DEG} error={error || undefined} testId="d10-angle" /></div>
-      {/* The words of More quote the answers of the activity, so they wait for the learner to act. */}
-      {shown ? <>
+      {activity === 1 ? <div className="d10-stops" role="group" aria-label="Crank angles where the rocker stops">
+        {wholeTurn.rockerStopsRad.map((a) => <Button key={a} onClick={() => toStop(a / DEG)}>Rocker stop at {stopName(a / DEG)}°</Button>)}
+      </div> : null}
+      {/* The words of More answer the guess of the activity, so they wait for the guess or the deed. */}
+      {answered ? <>
         <p data-testid="d10-further">{words.more}</p>
         <details className="d10-sub"><summary>Why?</summary><p>{words.why}</p></details>
-      </> : <p>The numbers, diagrams and explanation appear once you {WAITING[activity]}.</p>}
+      </> : <p data-testid="d10-until">The explanation{activity === 3 ? ' and the numbers of the turn appear' : ' appears'} after your guess, or once you {UNTIL[activity]}.</p>}
+      {activity !== 3 && !shown ? <p>The numbers and free-body diagrams appear once you {WAITING[activity]}.</p> : null}
       {activity !== 3 ? <fieldset className="d10-toggles"><legend>Change the case</legend>
         {activity === 2 ? <>
           <Check label="Show the inertia forces, dashed, on the drawing" checked={inertia} onChange={setInertia} testId="d10-inertia" />
@@ -188,7 +201,7 @@ export function TryLinkage() {
         <div><dt>Torque by the power balance</dt><dd>{sig(q.torqueByPowerNm)} N·m</dd></div>
         <div><dt>Torque from the forces</dt><dd>{sig(q.torqueNm)} N·m</dd></div>
       </dl> : null}
-      {shown && activity === 3 ? <TurnNumbers /> : null}
+      {answered && activity === 3 ? <TurnNumbers /> : null}
       {shown && activity !== 3 ? <>
         <h3 className="d10-h">The three free-body diagrams at {angle}°</h3>
         <p className="d10-note">{scaleNote(activity)}</p>
@@ -201,7 +214,9 @@ export function TryLinkage() {
 
 /** Activity 3 in More: the greatest values, the mean with and without the load, and the curve as a table. */
 function TurnNumbers() {
-  const preset = paramsOf(PRESETS[3]), turn = turnOf(preset), loaded = turnOf(paramsOf({ ...PRESETS[3], load: true }));
+  // Each turn solves every tenth of a degree, so both are worked out once, not at every step of the cursor.
+  const preset = useMemo(() => paramsOf(PRESETS[3]), []), turn = useMemo(() => turnOf(preset), [preset]);
+  const loaded = useMemo(() => turnOf(paramsOf({ ...PRESETS[3], load: true })), []);
   const at = (e: { readonly angleRad: number; readonly torqueNm: number }) => `${sig(e.torqueNm)} N·m at ${fig(e.angleRad / DEG, 1)}°`;
   const mean = (value: number | null) => (value === null ? 'Not defined' : `${fig(value, 3)} N·m`);
   return <>

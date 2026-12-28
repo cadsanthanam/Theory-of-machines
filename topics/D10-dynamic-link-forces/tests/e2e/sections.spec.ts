@@ -36,6 +36,19 @@ test('D10 at 320 px: every label of a drawing is inside it, and no page scrolls 
   }
 });
 
+test('D10 at 320 px: the values of a plot open in a table whose numbers do not break', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, 'concepts');
+  for (const [key, rows] of [['torque-speed', 11], ['turn', 13]] as const) {
+    const figure = page.locator(`[data-figure=${key}]`);
+    await figure.locator('.plot-values > summary').click();
+    await expect(figure.locator('tbody tr')).toHaveCount(rows);
+    await expect(figure.locator('.plot-table')).toHaveCSS('overflow-wrap', 'normal');
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test('D10 Solved problems: steps one at a time, the diagrams on request, then a practice problem with hints', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
