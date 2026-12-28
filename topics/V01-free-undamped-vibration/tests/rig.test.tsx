@@ -162,6 +162,33 @@ describe('the three activities', () => {
   });
 });
 
+describe('what the screen asks for and refuses', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    const box = within(screen.getByTestId('v01-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v01-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v01-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.1');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v01-time').textContent).not.toContain('Type a time');
+  });
+  it('names the button that fills the two bars in the instruction of the third activity', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '3. Follow the energy' }));
+    expect(screen.getByTestId('v01-instruction').textContent).toBe('Press Show energy, let the mass go and watch the two bars.');
+    expect(screen.getByRole('button', { name: 'Show energy' })).toBeTruthy();
+  });
+});
+
 describe('each section draws itself', () => {
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));

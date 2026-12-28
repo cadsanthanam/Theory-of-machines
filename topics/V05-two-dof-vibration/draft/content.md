@@ -256,10 +256,10 @@ Nothing is soaked up. At the tuned speed the machine does not move, so the force
 | Machine swing (mm), in step with the force or opposite to it | 15.0 in step | 8.33 in step | 3.57 in step | 1.67 in step | 0 | 1.47 opposite | 2.78 opposite | 5.00 opposite | 6.82 opposite |
 
 - The small mass swings 25.0 mm at every setting here, because the machine is at its own resonance.
-- The two new resonances are at 153 and 238 rev/min (16.0 and 25.0 rad/s).
+- With the 1600 N/m spring the two new resonances are at 153 and 238 rev/min (16.0 and 25.0 rad/s).
 - Without the absorber the machine has no steady swing at this speed.
 - At 19 and 21 rad/s the tuned machine swings 2.85 and 2.44 mm, against 51.3 and 48.8 mm without the absorber.
-- Started from rest, with no damping, the machine is not still: in the first ten forcing periods it swings up to 11.2 mm. Only the steady part is still.
+- Started from rest with the 1600 N/m spring and no damping, the machine is not still: in the first ten forcing periods it swings up to 11.2 mm. Only the steady part is still.
 
 ## Solved problems
 

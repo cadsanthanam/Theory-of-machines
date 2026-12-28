@@ -67,6 +67,12 @@ const FIRST: Inputs = { start: 'together', pull: null, weak: false, spring: SPRI
 const freeCase = (step: Step, i: Inputs) => step === 1 ? (i.start === 'together' ? TOGETHER : OPPOSITE) : pulled(i.pull ?? 0, i.weak);
 const axisOf = (step: Step, i: Inputs) => (step === 2 && i.weak ? WEAK_AXIS_S : AXIS_S);
 
+/** The time typed into the box, or null when it is not a time from 0 to the end of the axis. */
+const timeIn = (text: string, end: number): number | null => {
+  const t = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
+};
+
 export function TryTwoDof() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(FIRST), [past, setPast] = useState<readonly Inputs[]>([]);
   // The time reached in the current case, and the furthest reached: a sentence that needs the motion to have happened reads the second.
@@ -121,7 +127,7 @@ export function TryTwoDof() {
   };
   const pickStart = (s: Start) => { if (s === start) return; commit({ start: s }); restart(); };
   const pickPull = (p: number) => { if (p === pull) return; commit({ pull: p }); setFreed(false); restart(); };
-  const pickWeak = (w: boolean) => { if (w === weak) return; commit({ weak: w }); setRate(null); restart(); };
+  const pickWeak = (w: boolean) => { if (w === weak) return; commit({ weak: w }); setRate(null); setFreed(false); restart(); };
   const pickSpring = (k: number) => {
     if (k === spring) return;
     commit({ spring: k });
@@ -144,11 +150,12 @@ export function TryTwoDof() {
     if (step === 2 && released(far, weak)) setOut(true);
   };
   const scrub = (text: string) => {
-    const value = Number(text.trim().replace(/\u2212/g, '-').replace(',', '.'));
-    if (text.trim() !== '' && Number.isFinite(value) && value >= 0 && value <= axis + 5e-4) jump(value);
+    const value = timeIn(text, axis);
+    if (value !== null) jump(value);
     else stop();
     setTyped(text);
   };
+  const timeError = typed === null || timeIn(typed, axis) !== null ? undefined : `Type a time from 0 to ${axis.toFixed(3)} s. The drawing still shows ${t.toFixed(3)} s.`;
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const explored = step === 1 ? done.length === 2 : step === 2 ? out : absorberExplored(visited);
@@ -243,7 +250,7 @@ export function TryTwoDof() {
       {more && open && step === 3 ? <AbsorberMore spring={spring} visited={visited} /> : null}
 
       <label className="gear-select">Playback speed<select value={rate} data-testid="v05-rate" onChange={(e) => { setRate(Number(e.target.value) as Rate); clock.current = { from: t, screen: 0 }; }}>{RATES.map((r) => <option key={r} value={r}>{rateText(r)}</option>)}</select></label>
-      <NumberControl label={free ? 'Time after release' : 'Time within the steady swing'} unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(axis.toFixed(3))} step={0.001} testId="v05-time" />
+      <NumberControl label={free ? 'Time after release' : 'Time within the steady swing'} unit="s" text={typed ?? t.toFixed(3)} onText={scrub} min={0} max={Number(axis.toFixed(3))} step={0.001} error={timeError} testId="v05-time" />
       <div className="vel-controls">
         <Button onClick={() => jump(t - axis / 20)} data-testid="v05-back">Back one twentieth</Button>
         <Button onClick={() => jump(t + axis / 20)} data-testid="v05-forward">Forward one twentieth</Button>
@@ -295,7 +302,7 @@ function AbsorberMore({ spring, visited }: { spring: number; visited: readonly n
     <LinePlot testId="v05-response" height={260} x={{ name: 'Forcing speed', unit: 'rad/s', min: AMPLITUDE_RANGE.from, max: AMPLITUDE_RANGE.to, step: 2 }} y={{ name: 'Machine swing', unit: 'mm', min: 0, max: CURVE_SCALE_MM, step: 5 }}
       series={[{ name: `With the ${TUNED_SPRING} N/m spring`, points }]}
       lines={[{ axis: 'x', at: low.naturalFrequencyRadPerS, label: `${fixed(low.naturalFrequencyRadPerS, 1)} rad/s` }, { axis: 'x', at: MACHINE.forcingRadPerS, label: 'running' }, { axis: 'x', at: high.naturalFrequencyRadPerS, label: `${fixed(high.naturalFrequencyRadPerS, 1)} rad/s` }]}
-      summary="With the absorber the machine is still at the running speed, and has no steady swing at two new speeds, one below and one above it."
+      summary={`With the ${TUNED_SPRING} N/m spring the machine is still at the running speed, and has no steady swing at two new speeds, one below and one above it.`}
       table={{ caption: 'The swing at chosen forcing speeds', columns: RESPONSE_COLUMNS, rows: responseRows(), testId: 'v05-response-table' }} />
   </>;
 }

@@ -157,6 +157,28 @@ describe('the guess stays optional', () => {
   });
 });
 
+describe('what the screen refuses', () => {
+  it('names a time it cannot use and says what the drawing still shows', () => {
+    open();
+    step('2. Add damping');
+    const box = within(screen.getByTestId('v04-time')).getByRole('textbox');
+    const stage = () => screen.getByTestId('v04-experiment').getAttribute('data-time');
+    const type = (value: string) => fireEvent.change(box, { target: { value } });
+    type('0.02');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    const shown = stage();
+    for (const bad of ['99', '-1', 'abc', '']) {
+      type(bad);
+      expect(box.getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByTestId('v04-time').textContent).toMatch(new RegExp(`Type a time from 0 to [0-9.]+ s\\. The drawing still shows ${Number(shown).toFixed(3)} s\\.`));
+      expect(stage()).toBe(shown);
+    }
+    type('0.02');
+    expect(box.getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByTestId('v04-time').textContent).not.toContain('Type a time');
+  });
+});
+
 describe('each section draws itself', () => {
   for (const section of ['intro', 'concepts', 'experiment', 'solve', 'assessment', 'summary'] as const) it(section, () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
