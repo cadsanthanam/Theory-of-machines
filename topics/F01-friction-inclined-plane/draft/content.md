@@ -628,7 +628,7 @@ Options of the state fields: held / about to slip / sliding. Options of the dire
 **Feedback.**
 - `state20`: If about to slip: "Compare the friction needed with the limit μs N: here the need is far below it." If sliding: "Compare the friction needed with the limit μs N. Here the need is much smaller." Otherwise: "Find the friction needed and compare it with μs N."
 - `Ff20`: If 50.7 N: "That is the most friction could give, μs N. First find what balance needs: W sin α − 20 N." If 25.6 N: "Remember the 20 N push: it does part of the holding." If 45.6 N: "The push acts up the slope and helps, so subtract it from W sin α." Otherwise: "Friction needed = W sin α − 20 N."
-- `dir20`: If down the slope: "Without friction the weight's 25.6 N down the slope beats your 20 N push, so the box would slip down. Friction acts up."
+- `dir20`: If down the slope: "Without friction the weight's 25.6 N down the slope beats your 20 N push, so the box would slip down. Which way must friction act to stop that?"
 - `state90`: If held: "The need, 64.4 N, is more than the limit 50.7 N, so friction cannot hold it." If about to slip: "The need is more than the limit, not equal to it." Otherwise: "Compare 64.4 N with μs N = 50.7 N."
 - `Ff90`: If 50.7 N: "That is μs N, the limit at rest. Decide the state first: it applies only on the point of slipping." If 64.4 N: "That is the friction balance would need. Compare it with the limit before you use it." Otherwise: "Decide the state first, then use the rule for that state, with N = W cos α."
 - `dir90`: If up the slope: "Friction acts against the way the box moves or would move. Find that way from the sign of W sin α − 90 N."
@@ -766,7 +766,7 @@ Options of `state` and `state2`: held / about to slip / sliding. Options of `dir
 **Feedback.**
 - `state`: If about to slip: "Compare the friction needed with the limit μs N: here the need is well below it." If sliding: "Friction can give more than balance needs here, so nothing moves." Otherwise: "Compare the friction needed with μs N."
 - `Ff`: If 146.7 N: "That is the most friction could give, μs N. Unless the box is on the point of slipping or sliding, friction is only what balance needs." If 120.0 N: "μk N applies only while the box slides." If 124.4 N: "Remember the 50 N push: friction need only make up W sin α − 50 N." If 174.4 N: "The push helps hold the box, so subtract it." Otherwise: "Friction needed = W sin α − 50 N."
-- `dir`: If down the slope: "Without friction the box would slip down (124.4 N down against 50 N up), so friction acts up."
+- `dir`: If down the slope: "Without friction the box would slip down (124.4 N down against 50 N up). Which way must friction act to stop that?"
 - `state2`: If held: "On a level floor N = W. Work out the most friction can give, μs N, and compare it with the push." If sliding: "The push is equal to the limit, not more than it."
 
 **Short solution.** (a) W = 294.3 N; N = W cos 25° = 266.7 N; limit μs N = 146.7 N. Friction needed = 124.4 − 50 = 74.4 N, up the slope. It is less than the limit: held, friction 74.4 N up the slope. (b) N = W = 196.2 N, and μs N = 0.50 × 196.2 = 98.1 N, exactly the push: about to slip. <!-- src: f01:L188 to L191; (b) f01:L422 -->
@@ -802,7 +802,7 @@ Options of `state`: held / about to slip / sliding. Options of `dir` and `adir`:
 - `Ff`: If 37.3 N: "The rope pulls partly away from the ramp, so N is less than W cos α: 116.6 − 40.0 = 76.6 N." If 30.6 N: "While sliding use μk = 0.32, not μs." If 52.9 N: "That is what balance would need. Compare it with the limit before you use it." Otherwise: "Decide the state first, then use the rule for that state, with N = W cos α − F sin θ."
 - `dir`: If up the slope: "Friction acts against the way the crate moves or would move. Find that way first."
 - `a`: If 1.30 m/s²: "The rope pulls partly away from the ramp, so N is less than W cos α: 116.6 − 40.0 = 76.6 N." If 1.86 m/s²: "While sliding use μk = 0.32, not μs." Otherwise: "Add the forces along the ramp, each with its direction, then divide by the mass."
-- `adir`: If down the slope: "The rope's 69.3 N along the ramp beats the weight's 16.4 N, so it moves up."
+- `adir`: If down the slope: "The rope's 69.3 N along the ramp beats the weight's 16.4 N down the slope. The larger of the two sets the direction."
 
 **Short solution.** W = 117.72 N. N = 116.6 − 80 sin 30° = 116.6 − 40.0 = 76.6 N; limit 0.40 × 76.6 = 30.6 N. Friction needed = 16.4 − 69.3 = −52.9 N: it would have to act down the slope, and 52.9 N is more than 30.6 N, so the crate slides up. Friction μk N = 24.5 N down the slope; a = (69.3 − 16.4 − 24.5) / 12 = 2.37 m/s² up the slope. <!-- src: f01:L193 to L198; W sin f01:L408 -->
 
