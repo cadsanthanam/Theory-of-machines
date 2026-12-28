@@ -52,6 +52,8 @@ export interface F01Data {
   readonly weightN: number;
   /** atan of muStatic: also the steepest slope a block stays on. */
   readonly frictionAngleRad: number;
+  /** tan of the run's slope: the coefficient at rest of a pair whose block, with no push, starts to slide at this slope. */
+  readonly steepestSlopeCoefficient: number;
   readonly effortStartUpN: Quantity;
   readonly normalAtStartUpN: Quantity;
   readonly effortLimitDownN: Quantity;
@@ -208,7 +210,7 @@ export function solveBlock(input: F01Input): Outcome<F01Data> {
   const { massKg: m, slopeRad: alpha, muStatic, muKinetic, effortMode, effortN, effortAngleRad: theta, gravityMPerS2: g, runLengthM } = checked.value;
   const weightN = m * g, e = efforts(alpha, muStatic, theta, weightN, 'N');
   const always: F01Data = {
-    weightN, frictionAngleRad: Math.atan(muStatic),
+    weightN, frictionAngleRad: Math.atan(muStatic), steepestSlopeCoefficient: Math.tan(alpha),
     effortStartUpN: e.startUp, normalAtStartUpN: e.startUpNormal, effortLimitDownN: e.limitDown, normalAtLimitDownN: e.limitDownNormal,
     leastEffortStartUpN: e.least, leastEffortAngleRad: e.leastAngle, normalAtLeastEffortN: e.leastNormal,
     horizontalStartUpN: e.horizontalUp, horizontalLimitDownN: e.horizontalDown,

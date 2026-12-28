@@ -25,7 +25,7 @@ That choice is called the motion law. In this topic you will compare four of the
 
 **Figure brief.** A cam and roller follower beside its displacement diagram, with one dot on both. Caption: "The cam turns at 200 rev/min. The follower rises 20 mm in a tenth of a second, waits, comes back and waits again."
 
-**Text alternative.** A cam with a follower on top of it. Next to it, a graph of the follower's height against the cam angle: it climbs from 0 to 20 mm, stays level, falls back to 0 and stays level.
+**Text alternative.** A follower in its guide beside a dial that shows how far the cam has turned; the cam’s shape is not drawn. Next to it, a graph of the follower's height against the cam angle: it climbs from 0 to 20 mm, stays level, falls back to 0 and stays level.
 
 **What you need already.** In *Cam and follower basics* you followed one point of the follower, its trace point, and measured how far it was above its lowest position. Here you choose how that point should move. <!-- link: C01 -->
 
@@ -125,7 +125,7 @@ A cam angle where one piece of the motion ends and the next begins is called a j
 **Gist.** Write every law for a stroke of unit size, then stretch it to fit your lift and your time.
 
 **Body.**
-- u is the fraction of the stroke already done: u = (θ − θ0)/β, where θ0 is the cam angle where the stroke starts.
+- u is the fraction of the stroke already done: u = (θ − θ₀)/β, where θ₀ is the cam angle where the stroke starts.
 - A rise is s = h f(u). A return is s = h(1 − f(u)): the same law, turned upside down.
 - Velocity v = (h/T) f′(u). Acceleration a = (h/T²) f″(u). Jerk j = (h/T³) f‴(u). On a return all three change sign. Here f′(u) is the slope of f against u, f″(u) is the slope of f′, and f‴(u) is the slope of f″.
 - Up is positive, so the velocity on the way back down is negative.
@@ -139,7 +139,7 @@ A cam angle where one piece of the motion ends and the next begins is called a j
 - Answer: negative.
 - Replies:
   - positive: "The follower is coming down, and up is positive."
-  - negative: "Right."
+  - negative: "Right. It is coming down, and up is positive."
   - zero: "It is zero only at the ends of the stroke and in the dwells."
 
 <!-- block: C02-C4 kind: concept -->
@@ -201,7 +201,7 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 - Answer: no, it is not a finite number.
 - Replies:
   - zero: "It is zero just before and just after, but at that instant the velocity changes in no time."
-  - not finite: "Right."
+  - not finite: "Right. The velocity changes in no time at all."
   - very large: "However large you choose it, a change in no time is larger."
 
 **Common mistakes.** The cycloidal law still has a jump: its jerk jumps. A jump does not mean "very large".
@@ -322,7 +322,7 @@ At 30° of a 120° rise (u = 1/4), with a 20 mm lift, the four are at 5.00 mm, 2
 - Simple harmonic: "The acceleration goes from 0 to 9.87 m/s² in no time at all, so the jerk here is not a finite number."
 - Uniform velocity: "The velocity goes from 0 to 0.200 m/s in no time at all, so the acceleration here is not a finite number."
 - Uniform acceleration and retardation: "The acceleration goes from 0 to 8.00 m/s² in no time at all, so the jerk here is not a finite number."
-- Cycloidal: "Velocity and acceleration both start from zero, so neither jumps. Only the jerk jumps, by 790 m/s³, and it is still a number."
+- Cycloidal: "Velocity and acceleration both carry on smoothly, so neither jumps. Only the jerk jumps, by 790 m/s³, and it is still a number."
 
 **Done when.** The cursor has been stepped onto the start of the rise for two laws.
 
@@ -600,7 +600,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 **Fields.**
 - (a): answer: 300 rev/min
   - slip: 31.4. "That is in rad/s. The box asks for rev/min."
-  - slip: 1200. "That is four times too large: one turn takes 4 × 0.050 = 0.200 s, so 60/0.200 = 300."
+  - slip: 1200. "That is four times too large: one turn takes 4 × 0.050 = 0.200 s."
 - (b): answer: 0.025 s
   - slip: 0.050. "The wait is half as long as the rise in angle, so it takes half the time."
 
@@ -641,7 +641,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 - (a): answer: 0.600 m/s
   - slip: 0.300. "That is h/T, the value for uniform velocity. This law peaks at twice it."
 - (b): answer: 70°
-  - slip: 140. "The velocity is largest half way, at 70°."
+  - slip: 140. "The velocity is largest half way through the rise, not at its end."
 - (c): answer: 12.9 m/s²
   - slip: 6.43. "The acceleration is 4h/T², not 2h/T²."
 - (d): answer: 24.50 mm
@@ -757,7 +757,7 @@ One question at a time. You can retry as often as you like and ask for two hints
 
 **Speed and time.** ω = 2πN/60; t = θ/ω; T = β/ω.
 
-**One stroke.** u = (θ − θ0)/β. Rise s = h f(u); return s = h(1 − f(u)). v = (h/T) f′, a = (h/T²) f″, j = (h/T³) f‴, with every sign reversed on a return.
+**One stroke.** u = (θ − θ₀)/β. Rise s = h f(u); return s = h(1 − f(u)). v = (h/T) f′, a = (h/T²) f″, j = (h/T³) f‴, with every sign reversed on a return.
 
 **The four laws.** Uniform velocity f = u. Simple harmonic f = (1 − cos πu)/2. Uniform acceleration and retardation f = 2u², then 1 − 2(1 − u)². Cycloidal f = u − sin(2πu)/(2π).
 

@@ -32,7 +32,7 @@ export function show(s: Settings) {
   const mm = (x: number | undefined) => toMm(x ?? NaN), deg = (x: number | undefined) => toDeg(x ?? NaN);
   return {
     R: s.discMm, q: s.offCentreMm, Rr: s.rollerMm, e: s.lineMm,
-    base: mm(d.baseRadius), prime: mm(d.primeRadius), pitch: mm(d.pitchCurve?.radius), lift: mm(d.lift),
+    base: mm(d.baseRadius), largest: mm(d.largestRadius), near: mm(d.traceDistance?.[0]), far: mm(d.traceDistance?.[1]), prime: mm(d.primeRadius), pitch: mm(d.pitchCurve?.radius), lift: mm(d.lift),
     low: mm(d.lowestHeight), high: mm(d.highestHeight), lowAt: deg(d.lowestAngle), highAt: deg(d.highestAngle), rise: deg(d.riseAngle), fall: deg(d.returnAngle),
     flatLift: mm(flat.lift), flatRise: deg(flat.riseAngle),
   };
@@ -85,11 +85,11 @@ const describeAdvice = (group: 'P006', count: number, lines: readonly string[]):
     const i = Number(f.id.slice(-1)), w = words(`${group}-${i}` as keyof typeof SAID);
     const says = f.options.map((option, k) => {
       if (k === f.answer) return '';
-      if (f.id.startsWith('moves')) return 'Look at how the follower is held. A guide means it slides; a pin means it swings.';
-      if (f.id.startsWith('touches')) return 'Look at the end of the follower: a sharp point, a small wheel or a flat plate.';
-      if (w.moves === 'swings') return 'A follower that swings has no line of sliding, so the line is not used.';
-      if (option === 'In line') return `In line means the line passes through the turning centre. This one misses it by ${plain(toMm(w.lineLabel?.kind === 'offset' ? w.lineLabel.size_m : 0))} mm.`;
-      return option === 'Not used' ? 'The line is left out only for a follower that swings. This one slides in a guide.' : 'The size is right. Look again at which side of the turning centre the line passes.';
+      if (f.id.startsWith('moves')) return 'look at how the follower is held. A guide means it slides; a pin means it swings.';
+      if (f.id.startsWith('touches')) return 'look at the end of the follower: a sharp point, a small wheel or a flat plate.';
+      if (w.moves === 'swings') return 'a follower that swings has no line of sliding, so the line is not used.';
+      if (option === 'In line') return `in line means the line passes through the turning centre. This one misses it by ${plain(toMm(w.lineLabel?.kind === 'offset' ? w.lineLabel.size_m : 0))} mm.`;
+      return option === 'Not used' ? 'the line is left out only for a follower that swings. This one slides in a guide.' : 'the size is right. Look again at which side of the turning centre the line passes.';
     });
     return [f.id, says] as const;
   }));
@@ -97,7 +97,7 @@ const describeAdvice = (group: 'P006', count: number, lines: readonly string[]):
 const pre = show(CASES.preset), p3 = show(CASES.P003), p4 = show(CASES.P004), p5k = show(knife(CASES.P005)), p5r = show(CASES.P005), p5f = show(flat(CASES.P005));
 const pre60 = at(CASES.preset, 60), pre90 = at(CASES.preset, 90), pre120 = at(CASES.preset, 120);
 const p3k90 = at(knife(CASES.P003), 90), p3r90 = at(CASES.P003, 90), p3f120 = at(flat(CASES.P003), 120);
-const nearP4 = p4.base, farP4 = p4.R + p4.q, sq = (x: number) => fig(x * x, 0);
+const nearP4 = p4.near, farP4 = p4.far, sq = (x: number) => fig(x * x, 0);
 
 export const solved: readonly CamProblem[] = ([
   { id: 'C01-P001', kind: 'worked', prompt: 'Circles and heights of a roller follower. Find the base circle, the prime circle, the pitch curve and the lift, and the roller’s displacement at three cam angles.',
@@ -121,7 +121,7 @@ export const solved: readonly CamProblem[] = ([
       base: wrong('the base circle is the disc radius less the off-centre distance.'),
       prime: wrong('the prime circle is the base circle plus the roller radius.', [p3.R - p3.Rr, `the prime circle is the base circle plus the roller radius: ${plain(p3.base)} + ${p3.Rr}. It is not the disc radius less the roller.`]),
       pitch: wrong('the roller’s centre is one roller radius outside the disc, all the way round.'),
-      lift: wrong('the lift is twice the off-centre distance.', [p3.R + p3.q, `${plain(p3.R + p3.q)} mm is the cam’s largest radius. The lift is the change in height, twice the off-centre distance.`], [p3.base, `${plain(p3.base)} mm is the base circle. The lift is twice the off-centre distance.`]),
+      lift: wrong('the lift is twice the off-centre distance.', [p3.largest, `${plain(p3.largest)} mm is the cam’s largest radius. The lift is the change in height, twice the off-centre distance.`], [p3.base, `${plain(p3.base)} mm is the base circle. The lift is twice the off-centre distance.`]),
       knife90: wrong('at 90° the disc centre is level with the turning centre, to one side. The tip stays one disc radius from it.'),
       roller90: wrong('at 90° the disc centre is level with the turning centre, to one side. The roller’s centre stays on the pitch circle.'),
       flat120: wrong('a flat face’s height is R − q cos θ.'),
@@ -168,12 +168,12 @@ export const solved: readonly CamProblem[] = ([
       len('rlow', 'Roller, lowest height', p5r.low), ang('rlowat', 'Roller, cam angle of the lowest', p5r.lowAt), len('rhigh', 'Roller, highest height', p5r.high), ang('rhighat', 'Roller, cam angle of the highest', p5r.highAt), len('rlift', 'Roller, lift', p5r.lift), ang('rrise', 'Roller, rise angle', p5r.rise),
       len('flift', 'Flat face, lift', p5f.lift), ang('frise', 'Flat face, rise angle', p5f.rise)],
     methods: [{ name: 'Solution', steps: [
-      `Knife edge. The tip is always ${mm(p5k.R)} from C, and C is ${mm(p5k.q)} from O. So the tip is between ${mm(p5k.base)} and ${mm(p5k.R + p5k.q)} from O.`,
-      `Lowest y = √(${plain(p5k.base)}² − ${p5k.e}²) = ${mm2(p5k.low)}. Highest y = √(${plain(p5k.R + p5k.q)}² − ${p5k.e}²) = ${mm2(p5k.high)}. Lift = ${mm2(p5k.lift)}, more than 2q.`,
-      `The lowest point comes at θ = 360° − asin(${p5k.e}/${plain(p5k.base)}) = 360° − ${d3(360 - p5k.lowAt)} = ${d3(p5k.lowAt)}. The highest comes at θ = 180° − asin(${p5k.e}/${plain(p5k.R + p5k.q)}) = 180° − ${d3(180 - p5k.highAt)} = ${d3(p5k.highAt)}.`,
+      `Knife edge. The tip is always ${mm(p5k.R)} from C, and C is ${mm(p5k.q)} from O. So the tip is between ${mm(p5k.near)} and ${mm(p5k.far)} from O.`,
+      `Lowest y = √(${plain(p5k.near)}² − ${p5k.e}²) = ${mm2(p5k.low)}. Highest y = √(${plain(p5k.far)}² − ${p5k.e}²) = ${mm2(p5k.high)}. Lift = ${mm2(p5k.lift)}, more than 2q.`,
+      `The lowest point comes at θ = 360° − asin(${p5k.e}/${plain(p5k.near)}) = 360° − ${d3(360 - p5k.lowAt)} = ${d3(p5k.lowAt)}. The highest comes at θ = 180° − asin(${p5k.e}/${plain(p5k.far)}) = 180° − ${d3(180 - p5k.highAt)} = ${d3(p5k.highAt)}.`,
       `Rise = ${d3(p5k.highAt)} − ${d3(p5k.lowAt)} + 360° = ${d3(p5k.rise)}, about ${d1(p5k.rise)}. Return = ${d1(p5k.fall)}. The rise is slower than the return.`,
-      `Roller. Now the trace point is ${mm(p5r.pitch)} from C, so between ${mm(p5r.pitch - p5r.q)} and ${mm(p5r.pitch + p5r.q)} from O.`,
-      `Lowest √(${plain(p5r.pitch - p5r.q)}² − ${p5r.e}²) = ${mm2(p5r.low)}; highest √(${plain(p5r.pitch + p5r.q)}² − ${p5r.e}²) = ${mm2(p5r.high)}; lift ${mm2(p5r.lift)}.`,
+      `Roller. Now the trace point is ${mm(p5r.pitch)} from C, so between ${mm(p5r.near)} and ${mm(p5r.far)} from O.`,
+      `Lowest √(${plain(p5r.near)}² − ${p5r.e}²) = ${mm2(p5r.low)}; highest √(${plain(p5r.far)}² − ${p5r.e}²) = ${mm2(p5r.high)}; lift ${mm2(p5r.lift)}.`,
       `The lowest point is at ${d3(p5r.lowAt)} and the highest at ${d3(p5r.highAt)}. The rise is ${d3(p5r.rise)}, about ${d1(p5r.rise)}.`,
       `Flat face. It lifts ${mm2(p5f.lift)}, lowest at 0° and highest at 180°, whatever the line.`,
       'What it means. The same offset changes the knife edge most, the roller less, and the flat face not at all. The roller acts like a knife edge on the larger pitch circle, so the offset is a smaller part of its distances.',
@@ -234,7 +234,7 @@ export const items: readonly CamProblem[] = [
       base: wrong('the base circle is the disc’s nearest point to the turning centre.', [p103.R, 'the base circle is about the turning centre, not the disc centre.']),
       prime: wrong('the roller adds its radius to the base circle.', [p103.base, `that is the base circle. The roller’s centre is ${p103.Rr} mm farther out.`]),
       pitch: wrong('the roller’s centre is one roller radius outside the disc, all the way round.'),
-      lift: wrong('the lift is twice the off-centre distance.', [p103.R + p103.q, `${plain(p103.R + p103.q)} mm is the cam’s largest radius. The lift is the change in height, 2 × ${p103.q}.`]),
+      lift: wrong('the lift is twice the off-centre distance.', [p103.largest, `${plain(p103.largest)} mm is the cam’s largest radius. The lift is the change in height, 2 × ${p103.q}.`]),
     },
     hints: ['Base circle: the disc’s nearest point to the turning centre.', 'The roller adds its radius to the base circle. The lift is twice the off-centre distance.'],
     slip: '', explanation: 'Rb = R − q, Rp = Rb + Rr, the pitch curve has radius R + Rr about the disc centre, and the lift is 2q.' },
@@ -253,13 +253,13 @@ export const items: readonly CamProblem[] = [
     fields: [choice('higher', 'Which is higher', ['The knife edge', 'The flat face'], p105f.s > p105k.s ? 1 : 0), len('knife', 'Knife edge at 60°', p105k.s), len('flat', 'Flat face at 60°', p105f.s), len('roller', 'Roller at 60°', p105r.s)],
     advice: {
       higher: ['a sharp point on a circle rises less at middle angles.', ''],
-      knife: wrong('the tip stays one disc radius from the disc centre. Find its height, then subtract the lowest height.', [p105f.s, 'that is the flat face’s value. A sharp point on a circle rises less at middle angles.'], [p105k.y, `that is the height above the turning centre. Subtract the lowest height, ${plain(p105.R - p105.q)} mm.`]),
+      knife: wrong('the tip stays one disc radius from the disc centre. Find its height, then subtract the lowest height.', [p105f.s, 'that is the flat face’s value. A sharp point on a circle rises less at middle angles.'], [p105k.y, `that is the height above the turning centre. Subtract the lowest height, ${plain(p105.base)} mm.`]),
       flat: wrong('a flat face’s displacement is q(1 − cos θ).'),
       roller: wrong('the roller’s centre stays one roller radius outside the disc.', [p105k.s, `the roller moves like a point on the ${plain(p105.pitch)} mm pitch circle, not on the ${p105.R} mm disc.`]),
     },
     hints: ['Flat face: s = q(1 − cos θ). Knife edge: the tip stays one disc radius from the disc centre.', `At 60° the disc centre is at (${p105.q} sin 60°, −${p105.q} cos 60°) = (${fig(p105f.centreX, 2)}, ${fig(p105f.centreY, 2)}) mm.`],
     slip: '', explanation: 'At middle angles the flat face is highest and the knife edge lowest.' },
-  { id: 'C01-P106', kind: 'item', lo: 'LO3', prompt: 'A roller on an offset line. Give the lift and the cam angle of the rise. What would a flat face on the same line give? You may read the values from the displacement diagram instead of calculating.',
+  { id: 'C01-P106', kind: 'item', lo: 'LO3', prompt: 'A roller on an offset line. Give the lift and the cam angle of the rise. What would a flat face on the same line give?',
     given: [`A disc of radius ${mm(p106.R)}, turned about a point ${mm(p106.q)} from its centre`, `A roller of radius ${mm(p106.Rr)} on a line ${mm(p106.e)} to the right of the turning centre`, 'The cam turns anticlockwise'], figure: 'offset-case',
     fields: [len('lift', 'Roller lift', p106.lift), ang('rise', 'Roller rise angle', p106.rise), len('flatlift', 'Flat face lift', p106f.lift), ang('flatrise', 'Flat face rise angle', p106f.rise)],
     advice: {
@@ -268,7 +268,7 @@ export const items: readonly CamProblem[] = [
       flatlift: wrong('a flat face rests on the top of the disc wherever its line is.', [p106.lift, 'that is the roller’s lift. A flat face does not notice where its line is.']),
       flatrise: wrong('a flat face moves the same way wherever its line is.', [p106.rise, 'that is the roller’s rise. A flat face does not notice where its line is.']),
     },
-    hints: [`The roller’s centre is always ${mm(p106.pitch)} from the disc centre. How near and how far from the turning centre can it be?`, `Lowest y = √(${plain(p106.pitch - p106.q)}² − ${p106.e}²), highest y = √(${plain(p106.pitch + p106.q)}² − ${p106.e}²); rise = 180° + asin(${p106.e}/${plain(p106.pitch - p106.q)}) − asin(${p106.e}/${plain(p106.pitch + p106.q)}).`],
+    hints: [`The roller’s centre is always ${mm(p106.pitch)} from the disc centre. How near and how far from the turning centre can it be?`, `Lowest y = √(${plain(p106.near)}² − ${p106.e}²), highest y = √(${plain(p106.far)}² − ${p106.e}²); rise = 180° + asin(${p106.e}/${plain(p106.near)}) − asin(${p106.e}/${plain(p106.far)}).`],
     slip: '', explanation: 'On a line off the centre the roller lifts a little more than twice the off-centre distance, and takes more than half a turn to rise.' },
 ];
 export const ASSESSMENT_NOTE = 'A calculated length is accepted within 0.5 percent or 0.02 mm of the answer, whichever is larger; an angle within 0.5°. These rules are tighter than 2 percent because here the answer for the wrong follower is often within 2 percent of the right one. Draft questions, faculty review pending.';

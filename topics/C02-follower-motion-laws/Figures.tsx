@@ -5,10 +5,10 @@ import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { at, CASES, items, solved } from './content';
 import type { MotionProblem } from './content';
-import { FIGURES } from './lesson';
+import { ACCELERATION_WORDS, FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { FollowerDrawing } from './Rig';
-import { bottomDeg, curve, EXPERIMENT_LAWS, fig, jumpLines, LAW_NAME, marks, motionOf, plain, plotPoints, positionAt, sig3, START } from './view';
+import { bottomDeg, curve, EXPERIMENT_LAWS, fig, jumpLines, LAW_NAME, marks, motionOf, onRise, partTimes, plotPoints, positionAt, START } from './view';
 import type { Quantity, Settings } from './view';
 
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -19,10 +19,7 @@ const angleAxis = { name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 
 const whole = (s: Settings) => curve(s, 's', 2).flat();
 const riseOnly = (s: Settings): PlotPoint[] => Array.from({ length: s.riseDeg / 2 + 1 }, (_, i) => [2 * i, 1000 * positionAt(s, 2 * i).displacement.valueSI!] as const);
 
-const times = (() => {
-  const d = motionOf(START), ends = [0, START.riseDeg, START.riseDeg + START.topDeg, START.riseDeg + START.topDeg + START.returnDeg, 360];
-  return { angles: ends.map((a) => plain(a) + '°'), seconds: ends.map((a) => (a === 0 ? '0' : sig3((a / 360) * d.turnTime))) };
-})();
+const times = partTimes(START);
 const overview = <Fig name="overview"><div className="c02-pair">
   <FollowerDrawing s={START} thetaDeg={60} />
   <LinePlot height={220} x={angleAxis} y={{ name: 'Displacement', unit: 'mm', min: 0, max: 25, step: 5 }} series={[{ name: 'Follower', points: whole(START) }]} summary={FIGURES.overview.text} />
@@ -37,16 +34,15 @@ const stroke = <Fig name="stroke"><LinePlot height={200} x={{ name: 'Fraction of
   series={[{ name: 'Simple harmonic', points: unit(START), dots: unit(START).filter((_, i) => i % (START.riseDeg / 8) === 0) }]} summary={FIGURES.stroke.text} /></Fig>;
 const fourLaws = <Fig name="four-laws"><LinePlot height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: START.riseDeg, step: 30 }} y={{ name: 'Displacement', unit: 'mm', min: 0, max: 20, step: 5 }}
   series={EXPERIMENT_LAWS.map((riseLaw) => ({ name: capital(LAW_NAME[riseLaw]), points: riseOnly({ ...START, riseLaw }) }))} summary={FIGURES['four-laws'].text} /></Fig>;
-const onRiseOnly = (points: readonly (PlotPoint | null)[]) => points.filter((p) => p === null || p[0] <= START.riseDeg);
 const rateY = (q: Quantity) => ({ name: 'Acceleration', unit: 'm/s²', min: q === 'a' ? -20 : -1, max: q === 'a' ? 20 : 1, step: 10 });
 const rateAxis = { name: 'Cam angle', unit: 'degrees', min: 0, max: START.riseDeg, step: 30 } as const;
 const jump = <Fig name="jump"><LinePlot height={200} x={rateAxis} y={rateY('a')}
-  series={[{ name: 'Acceleration', points: onRiseOnly(plotPoints(START, 'a')), dots: marks(START, 'a').filter((p) => p[0] <= START.riseDeg) }, { name: 'Jump', points: onRiseOnly(jumpLines(START, 'a')) }]} summary={FIGURES.jump.text} /></Fig>;
+  series={[{ name: 'Acceleration', points: onRise(START, plotPoints(START, 'a')), dots: onRise(START, marks(START, 'a')) }, { name: 'Jump', points: onRise(START, jumpLines(START, 'a')) }]} summary={FIGURES.jump.text} /></Fig>;
 const accelerations = <Fig name="accelerations"><div className="c02-four">{EXPERIMENT_LAWS.map((riseLaw) => {
   const s = { ...START, riseLaw }, bad = motionOf(s).joins.some((j) => j.class === 'velocity-step' && j.angle < 1e-9);
   return <div key={riseLaw}><h3>{capital(LAW_NAME[riseLaw])}{bad ? ': not finite at both ends' : ''}</h3>
-    <LinePlot height={180} x={rateAxis} y={rateY('a')} series={[{ name: 'Acceleration', points: onRiseOnly(plotPoints(s, 'a')) }]}
-      lines={bad ? [{ axis: 'x', at: 0 }, { axis: 'x', at: s.riseDeg }] : []} summary={`${capital(LAW_NAME[riseLaw])}: acceleration over one rise. ${FIGURES.accelerations.text}`} /></div>;
+    <LinePlot height={180} x={rateAxis} y={rateY('a')} series={[{ name: 'Acceleration', points: onRise(s, plotPoints(s, 'a')) }]}
+      lines={bad ? [{ axis: 'x', at: 0 }, { axis: 'x', at: s.riseDeg }] : []} summary={`${capital(LAW_NAME[riseLaw])}: acceleration over one rise. ${ACCELERATION_WORDS[riseLaw as keyof typeof ACCELERATION_WORDS]}`} /></div>;
 })}</div></Fig>;
 
 const P1 = CASES.P001, third = at(P1, 50);
