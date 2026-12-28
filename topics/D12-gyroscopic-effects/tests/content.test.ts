@@ -7,7 +7,7 @@ import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import extra from './content-reference.json';
-import { items, solved } from '../content';
+import { HINTS, items, solved } from '../content';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
 
@@ -70,7 +70,7 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _topic, overview: { prior, ...overview }, recap: { recall, ...recap }, ...rest } = lesson; void _topic;
 const learner = [
   ...strings({ overview, recap, ...rest }), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((r) => [r.prompt, r.answer]),
-  ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
+  ...all.flatMap((p) => [p.prompt, ...(HINTS[p.id] ?? []), p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
 ];
 
 describe('numbers in the text', () => {
@@ -89,6 +89,17 @@ describe('numbers in the text', () => {
     expect(learner.flatMap((s) => tokens(s).filter((t) => t.replace('.', '').length > 1 && !found(t)).map((t) => `${t} in "${s.slice(0, 60)}"`))).toEqual([]);
   });
   it('would notice a wrong one', () => { expect(found('4156')).toBe(true); expect(found('4987.3')).toBe(false); });
+});
+
+describe('hints', () => {
+  it('gives every practice problem and question steps to open one at a time', () => {
+    const asked = [...solved.filter((p) => p.kind === 'practice'), ...items];
+    expect(Object.keys(HINTS).sort()).toEqual(asked.map((p) => p.id).sort());
+    for (const p of asked) {
+      expect(HINTS[p.id]!.length, p.id).toBeGreaterThanOrEqual(2);
+      expect([p.figure, p.hint]).toEqual(['hints-' + p.id, undefined]);
+    }
+  });
 });
 
 describe('questions and feedback', () => {

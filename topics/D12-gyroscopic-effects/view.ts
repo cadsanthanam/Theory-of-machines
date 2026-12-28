@@ -7,7 +7,7 @@ import type { Outcome } from '../../src/shared/scientific-run';
 export const radPerS = (rpm: number): number => rpm * RAD_S_PER_REV_MIN;
 /** Three significant figures, with a true minus sign and a space before the last three digits of a number of five or more digits. */
 export function sig3(x: number): string {
-  if (x === 0) return '0';
+  if (Math.abs(x) < 1e-12) return '0'; // nothing, or the rounding left over from a cosine of a right angle
   const r = Number(Math.abs(x).toPrecision(3)), digits = Math.max(0, 2 - Math.floor(Math.log10(r)));
   let s = r.toFixed(digits);
   if (r >= 10000) s = s.replace(/(\d)(?=\d{3}(?!\d))/, '$1 ');
@@ -91,10 +91,18 @@ export function bearingSentence(manoeuvre: Manoeuvre, spinSense: SpinSense = 1):
   const side = (y: number) => (y > 0 ? 'port' : 'starboard');
   return `${sig3(r.bearingCouplePairN!)} N on each bearing, sideways: the rotor pushes the front bearing to ${side(r.rotorOnFrontBearingN![1])} and the back one to ${side(r.rotorOnBackBearingN![1])}.`;
 }
-export interface TableRow { readonly name: string; readonly unit: string; readonly x: string; readonly y: string; readonly z: string }
+export interface TableRow { readonly name: string; readonly unit: string; readonly x: string; readonly y: string; readonly z: string; readonly size: string; readonly about: string }
+/** The axis a model vector lies along, or why it has no direction. The model's vectors here lie along one axis each. */
+function aboutWords(v: Vec3, none: string): string {
+  const i = v.findIndex((c) => c !== 0);
+  return i < 0 ? none : `${v[i]! > 0 ? '+' : '−'}${'xyz'[i]}`;
+}
 export function componentRows(run: VehicleRun): readonly TableRow[] {
-  const row = (name: string, unit: string, v: Vec3): TableRow => ({ name, unit, x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]) });
-  return [row('Angular momentum H', 'N·m·s', run.angularMomentum.vector), row('Turn Ω', 'rad/s', run.precession.vector), row('Couple on the rotor', 'N·m', run.activeCouple.vector), row('Couple on the ship', 'N·m', run.reactiveCouple.vector)];
+  const none = run.precession.size === 0 ? 'Not defined: the axis is not being turned.' : 'Not defined: the axis does not change direction.';
+  const row = (name: string, unit: string, v: Vec3, missing = none): TableRow => ({ name, unit, x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]), size: sig3(Math.hypot(...v)), about: aboutWords(v, missing) });
+  const force = (name: string, v: Vec3): TableRow => ({ name, unit: 'N', x: sig3(v[0]), y: sig3(v[1]), z: sig3(v[2]), size: sig3(Math.hypot(...v)), about: 'a force' });
+  return [row('Angular momentum H', 'N·m·s', run.angularMomentum.vector), row('Turn Ω', 'rad/s', run.precession.vector), row('Couple on the rotor', 'N·m', run.activeCouple.vector), row('Couple on the ship', 'N·m', run.reactiveCouple.vector),
+    ...(run.rotorOnFrontBearingN && run.rotorOnBackBearingN ? [force('Push on the front bearing', run.rotorOnFrontBearingN), force('Push on the back bearing', run.rotorOnBackBearingN)] : [])];
 }
 
 // ── The drawings. Seen from above: x to the right, y up. Seen from starboard: x to the right, z up. ─────────────────────
