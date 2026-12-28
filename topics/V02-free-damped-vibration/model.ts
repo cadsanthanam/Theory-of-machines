@@ -41,7 +41,7 @@ export interface DampedParameters {
 }
 export const PRESET: DampedParameters = Object.freeze({ massKg: 2.5, stiffnessNPerM: 1000, dampingNsPerM: 10, x0M: 0.02, v0MPerS: 0, bandM: 0.001 });
 /** The V02 snapshot also records which V01 model it used, so that a run repeats only with the same one. */
-export type DampedSnapshot = Snapshot<DampedParameters> & { readonly consumedModels: Readonly<Record<string, string>> };
+export type DampedSnapshot = Snapshot<DampedParameters>;
 
 export type Regime = 'undamped' | 'under-damped' | 'critically damped' | 'over-damped';
 export type Top = Readonly<{ timeS: number; displacementM: number }>;
@@ -128,10 +128,12 @@ export function validate(rawSI: unknown): v01.Validation<DampedParameters> {
   return bad.length ? { ok: false, diagnostics: bad } : { ok: true, value };
 }
 
+/** The version of each model of another topic that this one calls: all that a snapshot's solver configuration holds. */
+const upstreamVersions = (): Record<string, string> => ({ modelV01: v01.MODEL_VERSION });
 export function makeSnapshot(parametersSI: DampedParameters): DampedSnapshot {
-  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: {}, consumedModels: { [v01.MODEL_ID]: v01.MODEL_VERSION } };
+  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: upstreamVersions() };
 }
-const SNAPSHOT_KEYS = ['conventionId', 'consumedModels', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
+const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
 type Checked = { readonly ok: true; readonly value: DampedSnapshot } | { readonly ok: false; readonly status: 'invalid-input' | 'unsupported'; readonly diagnostics: Diagnostic[] };
 function checkSnapshot(raw: unknown): Checked {
   const unsupported = (field: string): Checked => ({ ok: false, status: 'unsupported', diagnostics: [note('v02.unsupported-snapshot', 'This case was not made for this version of the model.', field)] });
@@ -140,9 +142,8 @@ function checkSnapshot(raw: unknown): Checked {
   if (strange !== undefined) return unsupported(strange);
   const wanted = makeSnapshot(PRESET);
   for (const key of ['topicId', 'modelId', 'modelVersion', 'schemaVersion', 'conventionId'] as const) if (raw[key] !== wanted[key]) return unsupported(key);
-  if (!isRecord(raw.solverConfig) || Object.keys(raw.solverConfig).length) return unsupported('solverConfig');
-  const used = raw.consumedModels;
-  if (!isRecord(used) || Object.keys(used).length !== 1 || used[v01.MODEL_ID] !== v01.MODEL_VERSION) return unsupported('consumedModels');
+  const config = raw.solverConfig, needed = Object.entries(upstreamVersions());
+  if (!isRecord(config) || Object.keys(config).length !== needed.length || needed.some(([key, version]) => config[key] !== version)) return unsupported('solverConfig');
   const checked = validate(raw.parametersSI);
   return checked.ok ? { ok: true, value: makeSnapshot(checked.value) } : { ok: false, status: 'invalid-input', diagnostics: checked.diagnostics };
 }

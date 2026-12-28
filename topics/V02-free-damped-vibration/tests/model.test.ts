@@ -228,7 +228,10 @@ describe('every fixture of this topic', () => {
       const f = byId(id), out = solved(rig(f.inputsSI as Partial<DampedParameters>)), want = f.expectedState as { regime: string; notApplicable: string[]; consumes?: string };
       expect(out.regime).toBe(want.regime);
       for (const q of want.notApplicable) { expect(out).not.toHaveProperty(q); expect(out.notApplicable[q]).toBeTruthy(); }
-      if (want.consumes) expect(model.makeSnapshot(model.PRESET).consumedModels).toHaveProperty(want.consumes);
+      if (want.consumes) {
+        expect(want.consumes).toBe(v01.MODEL_ID);
+        expect(model.makeSnapshot(model.PRESET).solverConfig).toEqual({ modelV01: v01.MODEL_VERSION });
+      }
     }
   });
   it('V02-F21 and F28: the critical damper is the soonest of the three compared, and c = 100 is the critical trace', () => {
@@ -344,7 +347,7 @@ describe('input rules that no fixture covers', () => {
   });
   it('refuses another snapshot, another V01 and a time that is not a number', () => {
     const snapshot = model.makeSnapshot(model.PRESET);
-    for (const patch of [{ modelVersion: '0.2.0' }, { solverConfig: { steps: 1 } }, { consumedModels: { 'v01-free-undamped': '9' } }]) {
+    for (const patch of [{ modelVersion: '0.2.0' }, { solverConfig: { steps: 1 } }, { solverConfig: {} }, { solverConfig: { modelV01: '9' } }, { solverConfig: { ...snapshot.solverConfig, steps: 1 } }, { consumedModels: {} }]) {
       const r = model.solve({ ...snapshot, ...patch });
       expect([r.status, r.diagnostics[0]!.code]).toEqual(['unsupported', 'v02.unsupported-snapshot']);
     }

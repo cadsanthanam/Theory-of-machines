@@ -111,6 +111,8 @@ export const ZERO_PULL = 'The mass was not pulled or pushed, so it stays at rest
 export const PULL_STOP = 'The pull stops at 20 mm on this rig.';
 export const AXIS_END = 'The trace has reached the end of the time axis. Press Reset this to start again.';
 export const MARK_TWO = 'Mark two tops.', MARK_SECOND = 'Mark a second top.', MARK_SAME = 'Choose two different tops.';
+/** Under More in place of the table and the answers, until the learner has guessed or tried it. */
+export const MORE_WAITS = 'The table of the motion, and the other answers to your guess, appear here once you have made your guess or tried it yourself.';
 export const topsSentence = (): string => `Each top is ${sig(solved(RIG).nextTopFraction!)} of the one before: just over half.`;
 export function damperSentence(d: Damper): string {
   const time = sig(bandTime(withDamper(DAMPERS[d])));
