@@ -298,3 +298,74 @@ export function drawingText(s: Settings, thetaDeg: number): string {
   return `A cam with a ${tip} follower, the cam turned ${plain(thetaDeg, 1)}°. Base circle ${s.baseMm} mm, follower line ${s.offsetMm ? lineText(s.offsetMm) : 'through the centre'}. The follower has risen ${fig(mm(p.s), 2)} mm of ${s.liftMm} mm.${turnsBack(s) ? ' The dotted part of the cam cannot be followed.' : ''}`;
 }
 
+// The four parts of the turn, named under the displacement diagram.
+export function segments(s: Settings): readonly { readonly name: string; readonly from: number; readonly to: number }[] {
+  const a = s.riseDeg, b = a + s.topDeg, c = b + s.returnDeg;
+  return [{ name: 'Rise', from: 0, to: a }, { name: 'Wait at the top', from: a, to: b }, { name: 'Return', from: b, to: c }, { name: 'Wait at the bottom', from: c, to: 360 }].filter((x) => x.to > x.from);
+}
+/** Where the cam comes to a sharp point, on the cam turned to `thetaDeg`; null when it has none. */
+export function sharpPoint(s: Settings, thetaDeg: number): Point | null {
+  const v = solutionOf(s).data.profileVerdict;
+  if (v.verdict !== 'sharp-point') return null;
+  return ground(toPoint(pointAt(s, v.leastTravelRateAt / DEG).profilePoint), thetaDeg);
+}
+/** The two ends of every jump of the pressure angle, from the plot’s own points. */
+export const jumpEnds = (points: readonly (Point | null)[]): readonly Point[] => points.flatMap((p, i) => (p && (points[i - 1] === null || points[i + 1] === null) ? [p] : []));
+
+/** The pressure angles with the follower’s line 10 mm each side of the centre, where the cam is large enough for that. */
+export const SIDE_MM = [-10, 10] as const;
+export const SIDE_HEADERS = ['The follower’s line', 'Largest on the rise', 'Largest on the return', 'Low wait', 'High wait'] as const;
+export function sideRows(s: Settings): readonly (readonly string[])[] {
+  const prime = mm(camOf(s).primeRadius);
+  return SIDE_MM.filter((e) => Math.abs(e) < prime).map((offsetMm) => {
+    const cam = { ...s, offsetMm }, p = peaksOf(cam), w = solutionOf(cam).data.dwellPressureAngles;
+    // Size and side in words, as everywhere else on the page.
+    const deg = (x: number | undefined) => (x === undefined ? '' : `${fig(Math.abs(x) / DEG, 1)}°, ${lean(x)}`);
+    return [lineText(offsetMm), fig(p.rise, 1) + '°', fig(p.fall, 1) + '°', deg(w?.low), deg(w?.high)];
+  });
+}
+
+// The learner’s own construction: a cam drawn from the points they placed (SSOT 3.7, steps K5 and K6). This is geometry of what they
+// marked, not the model’s cam, which is shown only when they ask to compare.
+export interface Placed { readonly thetaDeg: number; readonly point: Point }
+const along = (deg: number): Point => [Math.sin(deg * DEG), Math.cos(deg * DEG)];
+/** The face of a flat follower through a placed point, at right angles to its station line. */
+export function faceThrough(p: Placed, halfMm: number): readonly [Point, Point] {
+  const [x, y] = along(p.thetaDeg), [px, py] = p.point;
+  return [[px - y * halfMm, py + x * halfMm], [px + y * halfMm, py - x * halfMm]];
+}
+/** The curve through the points (knife edge), inside the roller circles about them, or touching the faces through them. `marks` are in station order. */
+export function camFromPoints(s: Settings, marks: readonly Placed[]): readonly Point[] {
+  const n = marks.length;
+  if (n < 3) return [];
+  if (s.tip === 'flat-face') {
+    // Each face is the line x·u = h. The curve they touch is h u + h′ u′, with h carried smoothly from station to station.
+    const h = marks.map((m) => { const [x, y] = along(m.thetaDeg); return x * m.point[0] + y * m.point[1]; });
+    const t = (i: number) => (marks[((i % n) + n) % n]!.thetaDeg + 360 * Math.floor(i / n)) * DEG, at = (i: number) => h[((i % n) + n) % n]!;
+    const slope = (i: number) => (at(i + 1) - at(i - 1)) / (t(i + 1) - t(i - 1));
+    const out: Point[] = [];
+    for (let i = 0; i < n; i++) {
+      const span = t(i + 1) - t(i);
+      for (let k = 0; k < 12; k++) {
+        const u = k / 12, u2 = u * u, u3 = u2 * u, a = t(i) + u * span;
+        const value = (2 * u3 - 3 * u2 + 1) * at(i) + (u3 - 2 * u2 + u) * span * slope(i) + (3 * u2 - 2 * u3) * at(i + 1) + (u3 - u2) * span * slope(i + 1);
+        const rate = ((6 * u2 - 6 * u) * at(i) + (6 * u - 6 * u2) * at(i + 1)) / span + (3 * u2 - 4 * u + 1) * slope(i) + (3 * u2 - 2 * u) * slope(i + 1);
+        out.push([value * Math.sin(a) + rate * Math.cos(a), value * Math.cos(a) - rate * Math.sin(a)]);
+      }
+    }
+    out.push(out[0]!);
+    return out;
+  }
+  const curve = throughPoints(marks.map((m) => m.point), 16);
+  if (s.tip !== 'roller') return curve;
+  // The roller’s radius straight in from the curve, at right angles to it.
+  const ring = curve.slice(0, -1), m = ring.length;
+  const out = ring.map((p, i) => {
+    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len;
+    if (nx * p[0] + ny * p[1] > 0) { nx = -nx; ny = -ny; }
+    return [p[0] + s.rollerMm * nx, p[1] + s.rollerMm * ny] as Point;
+  });
+  out.push(out[0]!);
+  return out;
+}

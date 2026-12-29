@@ -2,7 +2,7 @@
 // model; the rest checks the words, the drawing geometry, the marking rule and the fields of "Change the cam".
 import { describe, expect, it } from 'vitest';
 import ref from '../draft/fixtures.json';
-import { ACTIVITIES, angleSentence, curves, displacementCurve, done, drawingText, dwellSentence, ground, inputOf, insideTurnBack, jumpSentence, lineText, markPoint, peaksOf, pitchSentence, pressureText, profileSentence, read, START, STATIONS, stations, stationTarget, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip } from '../view';
+import { ACTIVITIES, angleSentence, camFromPoints, curves, faceThrough, fig, fromPolar, jumpEnds, pressurePoints, segments, sharpPoint, sideRows, displacementCurve, done, drawingText, dwellSentence, ground, inputOf, insideTurnBack, jumpSentence, lineText, markPoint, peaksOf, pitchSentence, pressureText, profileSentence, read, START, STATIONS, stations, stationTarget, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip } from '../view';
 import type { Settings } from '../view';
 
 const expected = <T,>(id: string): T => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
@@ -150,4 +150,60 @@ describe('a roller cam that turns back on itself', () => {
     expect(pressureText(START)).toContain('22.2° on the return');
     expect(pressureText(withTip(START, 'flat-face'))).toContain('zero all the way round');
   });
+});
+
+describe('the parts named under the displacement diagram', () => {
+  it('covers the whole turn and leaves out a wait of no length', () => {
+    expect(segments(START).map((x) => [x.name, x.from, x.to])).toEqual([['Rise', 0, 120], ['Wait at the top', 120, 180], ['Return', 180, 270], ['Wait at the bottom', 270, 360]]);
+    expect(segments({ ...START, topDeg: 0 }).map((x) => x.name)).toEqual(['Rise', 'Return', 'Wait at the bottom']);
+  });
+});
+
+describe('the pressure angles 10 mm each side', () => {
+  const f9 = (ref.fixtures as unknown as { id: string; expected: Record<string, { peaks: { size: number }[]; lowDwellAngle: number; highDwellAngle: number }> }[]).find((f) => f.id === 'C03-F9')!.expected;
+  const degrees = (rad: number) => fig((Math.abs(rad) * 180) / Math.PI, 1) + '°';
+  it('agrees with the reference values', () => {
+    expect(sideRows(START)).toEqual(['-10', '10'].map((e) => {
+      const x = f9[e]!;
+      const side = (rad: number) => `${degrees(rad)}, ${rad > 0 ? 'leaning left' : 'leaning right'}`;
+      return [lineText(Number(e)), degrees(x.peaks[0]!.size), degrees(x.peaks[1]!.size), side(x.lowDwellAngle), side(x.highDwellAngle)];
+    }));
+  });
+  it('gives no row for a line outside the prime circle', () => {
+    expect(sideRows({ ...START, tip: 'knife-edge', baseMm: 10 })).toEqual([]);
+  });
+});
+
+describe('rings on the drawing and the plot', () => {
+  it('rings the sharp point of the flat face on a base of 20 mm, at 180°', () => {
+    const s = { ...START, tip: 'flat-face' as const, baseMm: 20 };
+    const p = sharpPoint(s, 0)!;
+    expect(Math.hypot(p[0], p[1])).toBeGreaterThan(20);
+    // Turned by the angle of the sharp point, it stands at the top, where the face is.
+    expect(sharpPoint(s, 180)![1]).toBeGreaterThan(0);
+    expect(sharpPoint(START, 0)).toBeNull();
+    expect(sharpPoint({ ...s, baseMm: 30 }, 0)).toBeNull();
+  });
+  it('marks both ends of every jump of the pressure angle', () => {
+    const jumps = jumpEnds(pressurePoints({ ...START, tip: 'knife-edge', riseLaw: 'uniform-velocity' }));
+    expect(jumps.length).toBeGreaterThanOrEqual(2);
+    expect(jumps.map((p) => Math.round(p[0]))).toContain(120);
+    expect(jumpEnds(pressurePoints(START))).toEqual([]);
+  });
+});
+
+describe('the learner’s own cam', () => {
+  const marks = (s: Settings) => STATIONS.map((thetaDeg) => { const t = stationTarget(s, thetaDeg); return { thetaDeg, point: fromPolar(t.distanceMm, t.directionDeg) }; });
+  const modelCam = (s: Settings) => curves(s, 1).cam.flatMap((piece) => piece.points);
+  const worst = (s: Settings) => { const cam = modelCam(s); return Math.max(...camFromPoints(s, marks(s)).map(([x, y]) => Math.min(...cam.map(([a, b]) => Math.hypot(x - a, y - b))))); };
+  // Twelve exact points: the curve carried between them stays close to the model’s cam.
+  it('is close to the model’s cam from exact points, for each tip', () => {
+    for (const s of [START, { ...START, tip: 'knife-edge' as const, baseMm: 40 }, { ...START, tip: 'flat-face' as const }, { ...START, offsetMm: 5 }]) expect(worst(s), s.tip).toBeLessThan(1.5);
+  });
+  it('sets a face through each point at right angles to its station line', () => {
+    const [a, b] = faceThrough({ thetaDeg: 90, point: [30, 0] }, 10);
+    expect([a[0], b[0]].map((x) => Math.round(x))).toEqual([30, 30]);
+    expect([Math.round(a[1]), Math.round(b[1])]).toEqual([10, -10]);
+  });
+  it('draws nothing from fewer than three points', () => { expect(camFromPoints(START, marks(START).slice(0, 2))).toEqual([]); });
 });

@@ -146,3 +146,39 @@ test('C03 with reduced motion: nothing starts by itself, and Play still turns th
   await page.getByTestId('c03-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
 });
+
+test('C03 opens a worked example’s cam from its card and builds its points', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C03/solve');
+  await page.getByTestId('c03-open-P002').click();
+  await expect(page.getByTestId('c03-case')).toContainText('The cam of Worked example');
+  await expect(says(page)).toContainText('the face must be');
+  await page.getByTestId('c03-hold').click();
+  await expect(page.getByTestId('c03-count')).toHaveText('1 of 12 stations');
+  await more(page);
+  await expect(page.getByTestId('c03-equations')).toBeVisible();
+  await expect(page.getByTestId('c03-construct')).toBeVisible();
+  await page.getByTestId('c03-next').click();
+  await expect(page.getByTestId('c03-open-P002')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('C03 activity 2: undo, redo and the learner’s own cam', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  await more(page);
+  for (const [station, distance] of [[0, 40], [60, 50], [120, 60], [180, 60], [240, 45], [300, 40]] as const) {
+    await page.getByTestId('c03-mark-station').selectOption(String(station));
+    await page.getByTestId('c03-mark-distance').fill(String(distance));
+    await page.getByTestId('c03-mark-direction').fill(String(station));
+    await page.getByTestId('c03-mark').click();
+  }
+  await page.getByTestId('c03-undo').click();
+  await expect(page.getByTestId('c03-draw-cam')).toBeDisabled();
+  await page.getByTestId('c03-redo').click();
+  await page.getByTestId('c03-rings').click();
+  await page.getByTestId('c03-draw-cam').click();
+  await expect(page.getByTestId('c03-own-cam')).toContainText('drawn from your circles');
+});
