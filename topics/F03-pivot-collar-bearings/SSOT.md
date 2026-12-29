@@ -673,3 +673,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Guess pass, 28 December 2026 (revision unchanged; draft).** In the Experiment what answers a guess waits for the guess or the action (5.5-F48, 5.5-F40 brought up to date).
 
 **Runtime wave 3, 29 December 2026 (revision unchanged; draft).** The buttons of the Experiment's activities mark what has been explored; worked examples 1 and 2 gained the section drawing and the radius ends their figure briefs ask; the force-scale words of the cone drawing stay inside it at 320 px in Firefox. Findings 5.5-F49 to 5.5-F52; section 6 brought up to date. No approval; status still draft; T0 and every gate BLOCKED.
+
+**Pointer positions, 29 December 2026 (revision unchanged; draft).** A pointer on the draggable drawing is now read from the content box of the drawing, inside its CSS border; before, it was off by up to the border's width. No value or model changed.
