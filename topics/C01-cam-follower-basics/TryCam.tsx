@@ -115,7 +115,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
     return toDeg(Math.atan2(-(e.clientY - rect.top + vy * scale), e.clientX - rect.left + vx * scale));
   };
   const pointer = {
-    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.currentTarget.setPointerCapture(e.pointerId); hold(); drag.current = sweepOf(e); },
+    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); hold(); drag.current = sweepOf(e); },
     onPointerMove: (e: PointerEvent<SVGSVGElement>) => {
       if (drag.current === null) return;
       const now = sweepOf(e), by = wrapDeg(now - drag.current + 180) - 180;
