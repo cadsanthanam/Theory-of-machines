@@ -111,8 +111,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
   // The hand on the cam: the cam angle follows the angle the pointer sweeps about the cam centre, anticlockwise as the cam turns.
   const sweepOf = (e: PointerEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect(), scale = (rect.width || box.w) / box.w;
-    return (Math.atan2(-(e.clientY - rect.top - (box.y0 + box.h) * scale), e.clientX - rect.left + box.x0 * scale) * 180) / Math.PI;
+    // The drawing's own screen matrix allows for its border, so O is taken where it is drawn.
+    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse());
+    return (Math.atan2(-at.y, at.x) * 180) / Math.PI;
   };
   const pointer = {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => { if (held) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); hold(); drag.current = sweepOf(e); },
