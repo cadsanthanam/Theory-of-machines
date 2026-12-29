@@ -16,6 +16,14 @@
 .d04-invalid{grid-area:invalid;margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
 .d04-more{grid-area:more}
 .d04-explore{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:end}
+.d04-shaft{display:grid;gap:8px;margin:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;min-width:0}
+.d04-shaft legend{padding:0 4px;font-weight:600}
+.d04-shaft>button{justify-self:start}
+.d04-shaft .d04-invalid{grid-area:auto}
+.d04-picks,.d04-delays{display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.d04-picks label,.d04-order{display:grid;gap:4px;font-size:13px}
+.d04-picks select,.d04-order input{min-height:44px;width:100%;max-width:100%;font:inherit;font-size:16px}
+.d04-order{max-width:320px}
 .d04-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:13px}
 .d04-chips li{padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-variant-numeric:tabular-nums}
 .d04-note{margin:0 0 6px;font-size:13px}

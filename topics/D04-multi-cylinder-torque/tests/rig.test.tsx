@@ -122,6 +122,77 @@ describe('activity 3: space them badly', () => {
   });
 });
 
+describe('Explore: the shaft as the learner sets it', () => {
+  const start = () => fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
+  const choose = (name: string, value: string) => fireEvent.change(screen.getByRole('combobox', { name }), { target: { value } });
+  const one = (i: number) => screen.getByTestId(`d04-x-delay-${i}`).querySelector('input[type=text]') as HTMLInputElement;
+
+  it('carries over the shaft on screen and has no guess', () => {
+    open();
+    pick('2');
+    start();
+    expect(root().getAttribute('data-activity')).toBe('explore');
+    expect(root().getAttribute('data-cylinders')).toBe('2');
+    expect(screen.queryByText(/My guess/)).toBeNull();
+    expect(says()).toContain('2 cylinders swing by 679.5 J. One cylinder doing the same work would swing by 1742 J. Ratio: 2.563.');
+  });
+  it('takes a firing order, and shows the model\'s sentence when a cylinder is missing', () => {
+    open();
+    start();
+    choose('Cylinders on the shaft', '4');
+    choose('How they fire', 'order');
+    const order = screen.getByTestId('d04-order');
+    expect((order as HTMLInputElement).value).toBe('1-3-4-2');
+    expect(readout()[2]).toBe('187.5 J');
+    fireEvent.change(order, { target: { value: '1-3-4' } });
+    expect(screen.getByTestId('d04-shaft-invalid').textContent).toContain('The firing order must name every cylinder once.');
+    expect(readout()[2]).toBe('187.5 J');
+    fireEvent.change(order, { target: { value: '1-2-4-3' } });
+    expect(screen.queryByTestId('d04-shaft-invalid')).toBeNull();
+    expect(screen.getByRole('list', { name: 'Firing delay of each cylinder' }).textContent).toContain('Cylinder 3: 540°');
+  });
+  it('takes a delay for every cylinder and refuses one outside the cycle', () => {
+    open();
+    start();
+    choose('Cylinders on the shaft', '2');
+    choose('How they fire', 'delays');
+    fireEvent.change(one(1), { target: { value: '180' } });
+    expect(readout()[2]).toBe('1119 J');
+    fireEvent.change(one(0), { target: { value: '720' } });
+    expect(screen.getByTestId('d04-shaft-invalid').textContent).toContain('A firing delay must lie from 0 up to, but not including, the cycle angle (here 720°).');
+    expect(readout()[2]).toBe('1119 J');
+  });
+  it('offers the engine rig on a 360° cycle and keeps a run to compare', () => {
+    open();
+    start();
+    choose('Curve of each cylinder', 'rig');
+    choose('Cylinders on the shaft', '1');
+    expect(readout()[2]).toBe('28.15 J');
+    fireEvent.click(screen.getByTestId('d04-keep'));
+    choose('Cylinders on the shaft', '2');
+    choose('How they fire', 'delays');
+    fireEvent.change(one(1), { target: { value: '90' } });
+    expect(readout()[2]).toBe('18.03 J');
+    expect(says()).toContain('The kept run swings by 28.15 J and this one by 18.03 J. What changed: the number of cylinders, from 1 to 2; the firing delays, from (0°) to (0°, 90°).');
+    expect(series('d04-energy').sort()).toEqual(['Kept: 1 cylinder, delays 0°', 'Now']);
+    choose('Curve of each cylinder', 'four');
+    expect(says()).toContain('Their cycles differ, so the two are not drawn on one axis.');
+    expect(series('d04-energy')).toEqual(['Now']);
+    fireEvent.click(screen.getByTestId('d04-reset'));
+    expect(says()).not.toContain('The kept run');
+    expect(screen.getByTestId('d04-keep').getAttribute('aria-pressed')).toBe('false');
+  });
+  it('is left by choosing an activity, which starts afresh', () => {
+    open();
+    pick('2');
+    start();
+    activity(1);
+    expect(root().getAttribute('data-activity')).toBe('1');
+    expect(root().getAttribute('data-cylinders')).toBe('1');
+    expect(screen.queryByTestId('d04-shaft')).toBeNull();
+  });
+});
+
 describe('the problems', () => {
   it('open the plot and table a question asks to be read, and its hints one at a time', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'assessment' })));

@@ -1,7 +1,7 @@
 /* D05. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d05-.
    On a phone: instruction, plots, readouts and bars, what is seen, controls, More; from 900 px the plots on the left, readouts and bars at the side. */
-.d05-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "plots" "side" "said" "controls" "handle" "invalid" "more"}
-@media(min-width:900px){.d05-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"nav nav" "task task" "plots side" "said said" "controls controls" "handle handle" "invalid invalid" "more more";column-gap:16px}}
+.d05-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "case" "task" "plots" "side" "said" "controls" "handle" "invalid" "more"}
+@media(min-width:900px){.d05-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"nav nav" "case case" "task task" "plots side" "said said" "controls controls" "handle handle" "invalid invalid" "more more";column-gap:16px}}
 .d05-try>*{min-width:0}
 .d05-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
 .d05-task{grid-area:task}.d05-task .vel-note{margin-top:8px}
@@ -14,6 +14,16 @@
 .d05-invalid{grid-area:invalid;margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
 .d05-more{grid-area:more}
 .d05-explore{margin:0;padding:0;border:0;min-width:0}.d05-explore legend{padding:0;font-weight:600}
+.d05-case{grid-area:case}.d05-case p{margin:0}.d05-case a{display:inline-flex;align-items:center;min-height:44px}
+.d05-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The hatch patterns take no room, whatever a figure says about its drawings. */
+.d05-hatched .d05-defs{position:absolute;width:0;height:0;overflow:hidden;border:0;background:none}
+.d05-hatched{min-width:0}
+.d05-hatched .plot-fill-above{fill:var(--d05-up);fill-opacity:1}
+.d05-hatched .plot-fill-below{fill:var(--d05-down);fill-opacity:1}
+.d05-hatched .plot-swatch.plot-fill-above{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--accent) 16%,transparent) 0 3px,color-mix(in srgb,var(--accent) 70%,transparent) 3px 5px)}
+.d05-hatched .plot-swatch.plot-fill-below{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--marker) 16%,transparent) 0 3px,color-mix(in srgb,var(--marker) 70%,transparent) 3px 5px)}
+.d05-try-link{margin:8px 0 0}.d05-try-link a{display:inline-flex;align-items:center;min-height:44px}
 .d05-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
 .d05-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px}
 .d05-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
