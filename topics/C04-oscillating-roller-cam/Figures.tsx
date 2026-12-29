@@ -28,7 +28,8 @@ const overview = <Fig name="overview"><div className="c04-pair">
 </div></Fig>;
 
 /** A frame that holds the pivot, the cam centre and everything between and above them. */
-const armFrame = (s: Settings) => ({ x0: -s.pivotMm - 14, y0: -24, w: s.pivotMm + 34, h: s.armMm + 24 });
+// The room below is for the word under the pivot, clear of the scale bar in the corner also where a browser sets text wider.
+const armFrame = (s: Settings) => ({ x0: -s.pivotMm - 14, y0: -34, w: s.pivotMm + 34, h: s.armMm + 34 });
 const O: Point = [0, 0];
 const triangle = <Fig name="triangle"><CamDrawing box={armFrame(START)} label={FIGURES.triangle.text}>{(u) => {
   const { pivot, centre } = armAt(START, 0), along = (to: Point): Point => { const n = Math.hypot(to[0] - centre[0], to[1] - centre[1]); return [centre[0] + ((to[0] - centre[0]) * 7) / n, centre[1] + ((to[1] - centre[1]) * 7) / n]; };
