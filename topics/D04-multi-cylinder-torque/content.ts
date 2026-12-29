@@ -5,12 +5,10 @@ import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
 import { choice, num } from '../../src/shared/learning/authoring';
 import { d04HalfTurnWorksJ, d04SwingComparison } from './model';
 import type { D04Run } from './model';
-import { CYCLE_2, at, delayed, delaysDeg, evenSumText, fig4, fourStroke, ordered, params, runOf, swing, waves, wavesText, whole } from './view';
+import { CYCLE_2, RIG, at, delayed, delaysDeg, evenSumText, fig4, fourStroke, ordered, params, runOf, swing, waves, wavesText, whole } from './view';
 import type { Single } from './view';
 
 const SECOND = [-40, -260, 1300, -60], ITEM = [-35, -210, 1100, -45];
-/** The engine rig: 40 mm crank, 140 mm rod, 0.8 kg, 100 rad/s, a 1200 N gas load that drives on both strokes. */
-export const RIG: Single = { kind: 'engine', engine: { crankRadiusM: 0.04, rodLengthM: 0.14, reciprocatingMassKg: 0.8, crankSpeedRadS: 100, strokeElevationDeg: 0, gasLoad: { kind: 'per-half-turn', towardShaftN: [1200, -1200] } } };
 export const WAVES_THREE: Single = waves(400, [[1, 0, 250], [2, -90, 0], [3, 0, 60], [6, 25, 0]]);
 export const WAVES_TWO: Single = waves(300, [[1, 0, 120], [2, 80, 0], [3, 0, -40], [4, 0, 30]]);
 
