@@ -1,6 +1,7 @@
 // The drawings of the lesson and of the worked and practice problems, all original, in the style of the Experiment stage. Directions of
 // couples and forces come from model.ts through view.ts. A drawing for a problem shows what the problem gives and none of its answers.
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { Arrow, HeadOn, Label, PLANE, SHIP_H, SHIP_W, STAND_H, STAND_W, ShipDrawing, StandDrawing, Triad } from './Rig';
 import type { ShipDrawingProps, StandDrawingProps, ViewName } from './Rig';
@@ -68,7 +69,30 @@ function Rotor({ y, sense, u }: { y: number; sense: 1 | -1; u: number }) {
     <Label x={172 + sense * 130} y={y - 12} u={u} name="H">{sense === 1 ? 'H, +x' : 'H, −x'}</Label>
   </g>;
 }
+/** A right hand round an axle that turns clockwise seen from the stern: the fingers come over the top and down the near side, as the near side
+ *  moves down, and the thumb lies along the axle toward the bow. */
+function HandPicture({ u }: { u: number }) {
+  const skin = 'var(--surface)', edge = 'var(--ground)';
+  const limb = (d: string, width: number, part: string) => <g data-hand={part} fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} stroke={edge} strokeWidth={width + 4} /><path d={d} stroke={skin} strokeWidth={width} />
+  </g>;
+  return <g>
+    <line x1={24} x2={300} y1={84} y2={84} stroke="var(--moving)" strokeWidth={7} />
+    {limb('M54 176 L124 112', 34, 'arm')}
+    {[108, 130, 152, 174].map((x) => <rect key={x} data-hand="finger" x={x} y={54} width={22} height={66} rx={11} fill={skin} stroke={edge} strokeWidth={2.5} />)}
+    {limb('M188 58 L252 58', 18, 'thumb')}
+    <rect x={272} y={56} width={22} height={56} rx={5} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2.5} />
+    <path d="M92 60A10 24 0 1 0 92 108" fill="none" stroke="var(--marker)" strokeWidth={2.5} />
+    <Arrow from={{ x: 84, y: 100 }} to={{ x: 93, y: 109 }} colour="var(--marker)" name="spin" width={2.5} />
+    <Arrow from={{ x: 296, y: 84 }} to={{ x: 350, y: 84 }} colour="var(--moving)" name="H" />
+    <Label x={352} y={48} u={u} anchor="end" name="H">H, +x</Label>
+    <Label x={234} y={34} u={u}>thumb</Label>
+    <Label x={240} y={150} u={u}>fingers follow the spin</Label>
+  </g>;
+}
+const HAND_TEXT = 'A right hand curls round a spinning rotor. The fingers follow the spin and the thumb points along the axis. For a rotor turning clockwise seen from behind, the thumb points forward. Turning the other way, it points back.';
 const arrowFigure = <Fig caption="Curl the fingers of your right hand the way the rotor turns: your thumb points along H. The ship’s bow is to the right. H = I ω.">
+  <Scaled w={360} h={196} label={HAND_TEXT}>{(u) => <HandPicture u={u} />}</Scaled>
   <Scaled w={360} h={240} label="Two rotors. Turning clockwise seen from the stern, the arrow H points forward. Turning anticlockwise, it points back.">{(u) => <g>
     <Label x={180} y={20} u={u}>clockwise from the stern</Label>
     <Rotor y={64} sense={1} u={u} />
@@ -195,7 +219,7 @@ export const figures: Record<string, ReactNode> = {
   ship: shipFigure,
   aircraft: aircraft(true, false, 'An aircraft seen from above and from its starboard side. Its propeller turns clockwise seen from the cockpit, so H points toward the nose. x is toward the nose, y to the left wing and z up.'),
   bearings: bearingsFigure,
-  'case-turbine': turningShip('1.5 m'),
+  'case-turbine': <>{turningShip('1.5 m')}<p className="d12-try-link"><Link className="gear-link" to="/lab/D12/experiment?case=port">Turn this ship to port in the Experiment</Link></p></>,
   'case-aircraft': aircraft(false, true, 'An aircraft seen from above and from its starboard side, turning right. x is toward the nose, y to the left wing and z up.'),
   'case-string': stringFigure,
   'case-pitch': pitchFigure,
