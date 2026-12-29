@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D05 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -10,6 +10,19 @@ const activity = (page: Page, n: number) => page.getByRole('navigation', { name:
 const readout = (page: Page, i: number) => page.getByTestId('d05-readouts').locator('dd').nth(i);
 const more = (page: Page) => page.locator('.d05-more > summary').click();
 const cursor = (page: Page) => page.getByRole('slider', { name: /Crank angle from the start of suction/ });
+
+/** Drags a slider with the mouse, to the right and then back: both drags must move it. The box is read again each time, as the page may shift. */
+async function dragTwice(page: Page, slider: Locator) {
+  for (const [from, to] of [[0.2, 0.7], [0.7, 0.35]] as const) {
+    await slider.scrollIntoViewIfNeeded();
+    const box = (await slider.boundingBox())!, y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * from, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => slider.evaluate((e: HTMLInputElement) => (Number(e.value) - Number(e.min)) / (Number(e.max) - Number(e.min))).then((share) => Math.abs(share - to)), `dragged to ${to}`).toBeLessThan(0.08);
+  }
+}
 
 test('D05 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/D05/experiment');
@@ -127,4 +140,13 @@ test('D05 the real crank beside the triangles, the hatched areas, the energy at 
   // Each side of the mean is filled by its own pattern, and the pattern it names is on the page.
   const fills = await page.getByTestId('d05-torque').locator('[data-side]').evaluateAll((all) => all.map((p) => { const id = /url\("?[^"#]*#([^")]+)"?\)/.exec(getComputedStyle(p).fill)?.[1]; return id ? document.getElementById(id)?.tagName : null; }));
   expect(fills).toEqual(['pattern', 'pattern']);
+});
+
+test('D05 the crank cursor and a work slider follow a second drag as they did the first', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await dragTwice(page, cursor(page));
+  await activity(page, 3);
+  await more(page);
+  await dragTwice(page, page.locator('.d05-more input[type=range]').first());
 });
