@@ -27,7 +27,7 @@ const FIELDS: readonly (readonly [keyof Texts, string])[] = [['swing', 'Swing (d
 /** Rollers that keep the prime circle at 40 mm, tried with a short return. */
 const rollerCase = (rollerMm: number): Settings => ({ ...START, returnDeg: 30, rollerMm, baseMm: 40 - rollerMm });
 // The middle choice is the roller that just comes to a sharp point: the tightest radius of this pitch curve, as the model finds it.
-const ROLLERS = [8, mm(solutionOf(rollerCase(10)).data.leastPitchCurveRadius.radius), 10] as const;
+const rollers = () => [8, mm(solutionOf(rollerCase(10)).data.leastPitchCurveRadius.radius), 10] as const;
 /** The text of the fields, with a roller and base circle that are not whole millimetres shown to two decimals. */
 const shownTexts = (s: Settings): Texts => ({ ...textsOf(s), roller: plain(s.rollerMm), base: plain(s.baseMm) });
 const activityOf = (key: ActivityKey) => ACTIVITIES.find((a) => a.key === key)!;
@@ -180,7 +180,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {doing === 'carry' && more ? <div data-testid="c04-rollers">
-        <Choice name="c04-roller" legend="A short return of 30°: choose the roller (the prime circle stays at 40 mm)" options={ROLLERS.map((r) => [String(r), `${plain(r)} mm`] as const)}
+        <Choice name="c04-roller" legend="A short return of 30°: choose the roller (the prime circle stays at 40 mm)" options={rollers().map((r) => [String(r), `${plain(r)} mm`] as const)}
           value={s.returnDeg === 30 ? String(s.rollerMm) : null} onPick={(v) => { hold(); setHeld(false); setVisited(new Set()); apply(rollerCase(Number(v))); }} />
       </div> : null}
       {pressureHeld ? <p data-testid="c04-held">The plot of the two directions appears after your guess, or once you have turned the cam through the rise and the return in each direction.</p> : null}

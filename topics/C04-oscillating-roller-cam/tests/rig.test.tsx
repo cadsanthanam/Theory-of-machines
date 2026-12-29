@@ -9,10 +9,11 @@ import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CamStage, frame, PivotStations, stationFrame } from '../Rig';
 import type { Box } from '../Rig';
 import { TrySwing } from '../TrySwing';
-import { CASES, items, LAB_CASES, thirty } from '../content';
+import { CASES, items as itemList, LAB_CASES, thirty } from '../content';
 import { fromStart, ground, markPoint, pushAt, solutionOf, START, stationTarget } from '../view';
 import type { Settings } from '../view';
 
+const items = itemList();
 afterEach(cleanup);
 function labels(container: HTMLElement, box: Box, px: number) {
   const u = box.w / px;
