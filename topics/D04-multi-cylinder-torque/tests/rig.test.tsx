@@ -145,10 +145,14 @@ describe('Explore: the shaft as the learner sets it', () => {
     expect((order as HTMLInputElement).value).toBe('1-3-4-2');
     expect(readout()[2]).toBe('187.5 J');
     fireEvent.change(order, { target: { value: '1-3-4' } });
-    expect(screen.getByTestId('d04-shaft-invalid').textContent).toContain('The firing order must name every cylinder once.');
+    const message = screen.getByTestId('d04-shaft-invalid');
+    expect(message.textContent).toContain('The firing order must name every cylinder once.');
+    expect(order.getAttribute('aria-invalid')).toBe('true');
+    expect(order.getAttribute('aria-describedby')).toBe(message.id);
     expect(readout()[2]).toBe('187.5 J');
     fireEvent.change(order, { target: { value: '1-2-4-3' } });
     expect(screen.queryByTestId('d04-shaft-invalid')).toBeNull();
+    expect(order.getAttribute('aria-invalid')).toBeNull();
     expect(screen.getByRole('list', { name: 'Firing delay of each cylinder' }).textContent).toContain('Cylinder 3: 540°');
   });
   it('takes a delay for every cylinder and refuses one outside the cycle', () => {
@@ -160,6 +164,8 @@ describe('Explore: the shaft as the learner sets it', () => {
     expect(readout()[2]).toBe('1119 J');
     fireEvent.change(one(0), { target: { value: '720' } });
     expect(screen.getByTestId('d04-shaft-invalid').textContent).toContain('A firing delay must lie from 0 up to, but not including, the cycle angle (here 720°).');
+    expect(screen.getByRole('textbox', { name: /Firing delay of cylinder 1/ }).getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByRole('textbox', { name: /Firing delay of cylinder 2/ }).getAttribute('aria-invalid')).toBeNull();
     expect(readout()[2]).toBe('1119 J');
   });
   it('offers the engine rig on a 360° cycle and keeps a run to compare', () => {
@@ -181,6 +187,25 @@ describe('Explore: the shaft as the learner sets it', () => {
     fireEvent.click(screen.getByTestId('d04-reset'));
     expect(says()).not.toContain('The kept run');
     expect(screen.getByTestId('d04-keep').getAttribute('aria-pressed')).toBe('false');
+  });
+  it('draws a shaft whose cylinders cancel each other as flat, on an axis of round numbers', () => {
+    open();
+    start();
+    choose('Curve of each cylinder', 'waves');
+    for (const n of ['3', '6']) {
+      choose('Cylinders on the shaft', n);
+      expect(readout()[2]).toBe('0 J');
+      const ticks = [...screen.getByTestId('d04-energy').querySelectorAll('[data-tick="y"]')].map((t) => t.textContent);
+      expect(ticks).toEqual(['−1.0', '−0.5', '0.0', '0.5', '1.0']);
+    }
+  });
+  it('says how many times the swing is of one of these cylinders alone', () => {
+    open();
+    start();
+    choose('Curve of each cylinder', 'waves');
+    choose('Cylinders on the shaft', '2');
+    more();
+    expect(screen.getByTestId('d04-against-one').textContent).toBe('This swing is 2.000 times the swing of one of these cylinders alone.');
   });
   it('is left by choosing an activity, which starts afresh', () => {
     open();

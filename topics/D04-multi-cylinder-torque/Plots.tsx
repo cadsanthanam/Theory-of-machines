@@ -18,7 +18,10 @@ export const WAVES_ENERGY_Y: Range = { min: -1000, max: 1000 };
 
 /** A range that holds the values, on round numbers. */
 export function rangeFor(values: readonly number[]): Range {
-  const lo = Math.min(0, ...values), hi = Math.max(0, ...values), step = niceStep(hi - lo || 1, 6);
+  const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+  // Values that are nothing but rounding, as when the cylinders cancel each other, are drawn flat.
+  if (hi - lo < 1e-6) return { min: -1, max: 1, step: 0.5 };
+  const step = niceStep(hi - lo, 6);
   return { min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, step };
 }
 const cycleDeg = (run: D04Run): number => Math.round(degOf(run.cycleSpanRad));
