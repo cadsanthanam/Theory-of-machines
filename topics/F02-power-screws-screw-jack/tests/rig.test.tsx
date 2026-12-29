@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { solved } from '../content';
 import Lab from '../Lab';
-import { Jack, Ramp } from '../Rig';
+import { Jack, Ramp, pointerAt } from '../Rig';
 import { TryScrew } from '../TryScrew';
 import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText, torqueArrow } from '../view';
 import type { Case } from '../view';
@@ -369,5 +369,18 @@ describe('what the screens ask of the view', () => {
   });
   it('leaves the collar out of More until it is added', () => {
     for (const id of ['A001', 'A002', 'A003'] as const) expect(moreLines(id, { starts: 1 }).join(' ')).not.toContain('collar');
+  });
+});
+
+describe('F02 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });

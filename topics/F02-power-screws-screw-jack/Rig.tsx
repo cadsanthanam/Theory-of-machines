@@ -170,6 +170,13 @@ export function Key({ rows, line }: { rows: readonly (readonly [ForceKind, React
   </ul>;
 }
 
+/** A pointer's place in the units of a drawing `width` wide. The units fill the content box; the box the browser reports takes in the CSS border too. */
+export function pointerAt(svg: Element, e: { clientX: number; clientY: number }, width: number): [number, number] {
+  const box = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (v: string) => parseFloat(v) || 0;
+  const left = px(css.borderLeftWidth), inside = box.width - left - px(css.borderRightWidth), k = width / (inside > 0 ? inside : width);
+  return [(e.clientX - box.left - left) * k, (e.clientY - box.top - px(css.borderTopWidth)) * k];
+}
+
 /**
  * The end of the handle on the stage, which can be dragged round with a pointer. The slider beside the stage does the same from the keyboard.
  * The handle turns about a vertical axis and is seen from the side, so its circle is squashed; `onTurn` gets the angle turned since the last
@@ -178,8 +185,8 @@ export function Key({ rows, line }: { rows: readonly (readonly [ForceKind, React
 export function Grab({ at, centre, u, onTurn, onEnd }: { at: Point; centre: Point; u: number; onTurn: (deltaDeg: number) => void; onEnd: () => void }) {
   const last = useRef<number | null>(null);
   const angleAt = (e: PointerEvent<SVGCircleElement>): number => {
-    const svg = e.currentTarget.ownerSVGElement!, box = svg.getBoundingClientRect(), k = JACK_STAGE.width / (box.width || JACK_STAGE.width);
-    return (Math.atan2(((e.clientY - box.top) * k - centre[1]) / 0.25, (e.clientX - box.left) * k - centre[0]) * 180) / Math.PI;
+    const [x, y] = pointerAt(e.currentTarget.ownerSVGElement!, e, JACK_STAGE.width);
+    return (Math.atan2((y - centre[1]) / 0.25, x - centre[0]) * 180) / Math.PI;
   };
   const end = () => { if (last.current !== null) { last.current = null; onEnd(); } };
   return <g>
