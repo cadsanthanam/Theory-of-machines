@@ -71,12 +71,19 @@ describe('the activities against the reference', () => {
   });
   it('the moments, pin and bearing forces and heat of More are those printed', () => {
     const more = Object.fromEntries(v.blockMore(40, 'ccw'));
-    expect(more).toMatchObject({ 'Moment of the pull, F a': '108.00 N·m', 'Moment of the push, N b': '114.69 N·m', 'Moment of friction, μ N c, with the pull': '6.69 N·m',
+    expect(more).toMatchObject({ 'Moment of the pull, F a': '108.00 N·m, clockwise', 'Moment of the push, N b': '114.69 N·m, counter-clockwise', 'Moment of friction, μ N c, with the pull': '6.69 N·m, clockwise',
+      'Moment equation': 'N b − μ N c = F a: 114.69 − 6.69 = 108.00 N·m',
       'Arm of N with friction, b − μ c (b + μ c reversed)': '0.226 m (0.254 m reversed)', 'Force of the pivot pin on the lever': '341.6 N (286.8 N reversed)',
       'Force of the bearing on the drum': '506.3 N (450.5 N reversed)', 'Heat rate': '841 W (748 W reversed)' });
-    expect(Object.fromEntries(v.blockMore(40, 'cw'))).toHaveProperty(['Moment of friction, μ N c, against the pull'], '5.95 N·m');
+    expect(Object.fromEntries(v.blockMore(40, 'cw'))).toMatchObject({ 'Moment of friction, μ N c, against the pull': '5.95 N·m, counter-clockwise', 'Moment equation': 'N b + μ N c = F a: 102.05 + 5.95 = 108.00 N·m' });
+    expect(Object.fromEntries(v.blockMore(0, 'ccw'))).toMatchObject({ 'Moment of friction, μ N c': '0.00 N·m', 'Moment equation': 'N b = F a: 108.00 N·m = 108.00 N·m' });
+    expect(Object.fromEntries(v.blockMore(700, 'ccw'))).toHaveProperty(['Moment equation, F a = N (b − μ c)'], 'b − μ c is not above zero, so no pull is needed');
     expect(v.blockMore(700, 'ccw').map((r) => r[0])).not.toContain('Moment of the push, N b');
-    expect(v.bandMore().map((r) => r[1])).toEqual(['2.669 with θ = 3.927 rad', 'F a = T b, with T the tension at the lever end', '89.9 N', '239.9 N', '6.29 kW', '2.36 kW']);
+    expect(v.bandMore().map((r) => r[1])).toEqual(['2.669 with θ = 3.927 rad', 'F a = T b, with T the tension at the lever end', '60.00 N·m, clockwise', '60.00 N·m, counter-clockwise', '89.9 N', '239.9 N', '6.29 kW', '2.36 kW']);
+    // the moments of the band's lever are those of the reference: 120 N at 0.5 m, and the reference's lever-end tension at 0.1 m
+    const [f6] = casesOf('F6');
+    expect((f6!.expected.slackTensionN as number) * (f6!.inputs.bandArmM as number)).toBeCloseTo(60, 9);
+    expect((f6!.inputs.pullN as number) * (f6!.inputs.leverArmM as number)).toBeCloseTo(60, 9);
   });
   // The height is the reference's (F5: 685.7 mm), on the sense it is given for; the other way round there is no such height (SSOT 3.4).
   it('More gives the self-grip height only where friction helps, and names the arm that is used', () => {
@@ -99,9 +106,9 @@ describe('the activities against the reference', () => {
       expect(got.tensionN / (c.expected.tensionN as number)).toBeCloseTo(1, 9);
       expect(got.frictionPerRadianNPerRad / (c.expected.frictionPerRadianNPerRad as number)).toBeCloseTo(1, 9);
     }
-    const series = v.tensionSeries(band), table = v.tensionTable(band);
+    const series = v.tensionSeries(band);
     expect(series).toHaveLength(v.EXPERIMENT.exportIntervals + 1);
-    expect(table.map((t) => t.psiDeg)).toEqual([0, 56.25, 112.5, expect.closeTo(168.75, 9), expect.closeTo(225, 9)]);
+    [0, 56.25, 112.5, 168.75, 225].forEach((deg, k) => expect(series[25 * k]!.psiDeg).toBeCloseTo(deg, 9));
     expect(Math.max(...series.map((t) => t.tensionN))).toBeLessThan(v.EXPERIMENT.tensionPlotMaxN);
     // past the ends the marker stops at the ends
     expect([v.tensionAt(band, -3).psiRad, v.tensionAt(band, 500).psiRad]).toEqual([0, band.wrapRad]);
@@ -186,5 +193,70 @@ describe('the drawings', () => {
     expect(v.stageText(v.blockCase())).toContain('toward the pivot. Normal force 477.9 N; braking torque 26.76 N·m');
     expect(v.stageText(v.bandCase('ccw'))).toContain('tight at the lever end: 600.0 N there, 224.8 N at the pin end');
     expect(v.stageText(v.ropeCase())).toContain('Dead weight 400 N, spring balance 35.0 N.');
+  });
+});
+
+/** The moment of an arrow about the pivot, counter-clockwise positive, from the drawing's own millimetres. */
+const turning = (a: { fromMm: Point; toMm: Point }) => a.fromMm[0] * (a.toMm[1] - a.fromMm[1]) - a.fromMm[1] * (a.toMm[0] - a.fromMm[0]);
+const senseOf = (moment: number) => (Math.abs(moment) < 1e-9 ? null : moment > 0 ? 'ccw' : 'cw');
+
+describe('the moments and their senses', () => {
+  it('each sense in words is the one the drawn force turns the lever', () => {
+    for (const face of [...faces, -80]) for (const sense of senses) {
+      const input = v.blockCase(face, sense), d = v.dataOf(input), g = v.blockLayout(input), arrow = (key: string) => g.arrows.find((a) => a.key === key);
+      expect(senseOf(turning(arrow('pull')!))).toBe(v.PULL_SENSE);
+      if (d.normalForceN === undefined) continue;
+      expect(senseOf(turning(arrow('normal')!))).toBe(v.PUSH_SENSE);
+      // the friction arrow is drawn 6 mm above the face, so that it can be told from its partner: the moment is taken at the face
+      const friction = arrow('frictionOnBlock')!, atFace = { fromMm: [friction.fromMm[0], g.contactMm[1]] as Point, toMm: [friction.toMm[0], g.contactMm[1]] as Point };
+      expect(senseOf(turning(atFace)), `${face} ${sense}`).toBe(v.frictionSense(d.frictionRole!));
+    }
+    // the band's lever end goes up from the lever to the drum, so the band turns the lever the other way from the pull
+    const g = v.bandLayout(v.bandCase());
+    expect(senseOf(turning({ fromMm: g.leverRun.fromMm, toMm: g.leverRun.toMm }))).toBe(v.PUSH_SENSE);
+    expect(senseOf(turning(g.arrows[0]!))).toBe(v.PULL_SENSE);
+  });
+  it('the moment equation gives its right side from the figures it prints, at every height and either way', () => {
+    for (const face of faces) for (const sense of senses) {
+      const row = v.blockMore(face, sense).find((r) => r[0].startsWith('Moment equation'))![1];
+      const sum = /: ([\d.]+) ([−+]) ([\d.]+) = ([\d.]+) N·m$/.exec(row);
+      if (!sum) continue;
+      const got = Number(sum[1]) + (sum[2] === '+' ? 1 : -1) * Number(sum[3]);
+      expect(got.toFixed(2), row).toBe(sum[4]);
+    }
+  });
+  it('says which way the pin pushes the lever, and every force on the lever taken alone', () => {
+    expect([v.pinWords(v.blockCase()), v.pinWords(v.blockCase(40, 'cw')), v.pinWords(v.blockCase(700))]).toEqual(['down and to the right', 'down and to the left', '']);
+    // the pin force of the reference (F1)
+    const [f1] = casesOf('F1');
+    expect(v.leverText(v.blockCase())).toContain(`to the right with ${v.forceText(f1!.expected.pivotForceSizeN as number)}.`);
+    expect(v.leverText(v.blockCase())).toContain('Friction on the block, 167.3 N, acts toward the pivot.');
+    expect(v.leverText(v.blockCase(700))).toBe('The lever with its block, taken alone. The pull F, 180 N, acts down at the right end. The brake grips by itself, so the model gives no other force.');
+  });
+});
+
+describe('the change named beside the two torques', () => {
+  const torque = (face: number, sense: 'ccw' | 'cw') => v.blockMetrics(face, sense)[0]![1];
+  it('names it at every height, either way', () => {
+    expect(v.blockChange(40, 'cw')).toBe('With the drum clockwise instead of counter-clockwise, the braking torque is smaller: 23.81 N·m against 26.76 N·m.');
+    expect(v.blockChange(40, 'ccw')).toContain('is larger: 26.76 N·m against 23.81 N·m.');
+    expect(v.blockChange(0, 'cw')).toBe('With the drum clockwise instead of counter-clockwise, the braking torque is the same: 25.20 N·m.');
+    expect(v.blockChange(700, 'ccw')).toContain(`grips by itself: there is no torque value, where it was ${torque(700, 'cw')}.`);
+    expect(v.blockChange(700, 'cw')).toContain(`no longer grips by itself: its torque is ${torque(700, 'cw')}.`);
+    for (const s of [v.blockChange(40, 'cw'), v.blockChange(0, 'cw'), v.EXPLORED_LINE]) printed(s);
+  });
+});
+
+describe('when an activity counts as explored', () => {
+  const none = { block: [], band: [], tightEnd: false, weights: [] } as const;
+  it('A001 asks for both directions at one height and for the 700 mm height', () => {
+    const ex = (block: string[]) => v.explored('A001', { ...none, block });
+    expect([ex([]), ex(['40:ccw', '40:cw']), ex(['700:ccw', '600:ccw']), ex(['40:ccw', '200:cw', '700:cw'])]).toEqual([false, false, false, false]);
+    expect(ex(['40:ccw', '40:cw', '700:ccw'])).toBe(true);
+  });
+  it('A002 asks for both directions and the marker at both ends; A003 for two weights', () => {
+    expect([v.explored('A002', { ...none, band: ['cw', 'ccw'] }), v.explored('A002', { ...none, band: ['cw'], tightEnd: true })]).toEqual([false, false]);
+    expect(v.explored('A002', { ...none, band: ['cw', 'ccw'], tightEnd: true })).toBe(true);
+    expect([v.explored('A003', { ...none, weights: [400, 400] }), v.explored('A003', { ...none, weights: [400, 600] })]).toEqual([false, true]);
   });
 });

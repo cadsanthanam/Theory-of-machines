@@ -143,3 +143,60 @@ test('F07 labels of the Experiment drawings do not cover each other, before and 
   }
   expect(found).toEqual([]);
 });
+
+test('F07 activity 1: the change named, the lever alone under More, and the explored mark', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  // absent on entry: no change named, no lever alone, no mark
+  for (const id of ['f07-change', 'f07-explored']) await expect(page.getByTestId(id)).toHaveCount(0);
+  await expect(page.getByTestId('f07-block').locator('[data-arm]')).toHaveText(['a', 'b', 'c']);
+  await more(page);
+  await expect(page.getByTestId('f07-free')).toHaveCount(0);
+  // after a guess alone the lever is there, and nothing is compared or explored yet
+  await guess(page, 'Smaller');
+  await expect(page.getByTestId('f07-free').locator('[data-force=pivot]')).toHaveCount(1);
+  await expect(page.getByTestId('f07-change')).toHaveCount(0);
+  await expect(page.getByTestId('f07-table')).toContainText('108.00 N·m, clockwise');
+  await page.getByTestId('f07-reverse').click();
+  await expect(page.getByTestId('f07-change')).toContainText('the braking torque is smaller: 23.81 N·m against 26.76 N·m.');
+  await expect(page.getByTestId('f07-explored')).toHaveCount(0);
+  await slide(page, 5);
+  await expect(page.getByTestId('f07-explored')).toHaveText('You have explored this activity.');
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first()).toHaveAccessibleName(/explored$/);
+  await page.getByTestId('f07-reset').click();
+  await expect(page.getByTestId('f07-explored')).toHaveCount(0);
+});
+
+test('F07 activity 2: the table has the points of the plot, and the marker at the tight end completes it', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  await page.getByTestId('f07-reverse').click();
+  await page.getByTestId('f07-reverse').click();
+  await expect(page.getByTestId('f07-explored')).toHaveCount(0);
+  await page.getByTestId('f07-slider').focus();
+  await page.keyboard.press('End');
+  await expect(page.getByTestId('f07-explored')).toBeVisible();
+  await more(page);
+  await expect(page.getByTestId('f07-points').locator('tbody tr')).toHaveCount(101);
+});
+
+test('F07 labels of the lever alone under More do not cover each other', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const found: string[] = [];
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('about:blank');
+    await open(page);
+    await guess(page, 'Smaller');
+    await more(page);
+    for (let i = 0; i < 6; i++) for (let turn = 0; turn < 2; turn++) {
+      await slide(page, i);
+      for (const pair of await overlaps(page, 'f07-free')) found.push(`${width} px, state ${i}, turn ${turn}: ${pair}`);
+      const outside = await page.getByTestId('f07-free').evaluate((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3; }).map((t) => t.textContent); });
+      for (const text of outside) found.push(`${width} px, state ${i}, turn ${turn}: ${text} outside`);
+      await page.getByTestId('f07-reverse').click();
+    }
+  }
+  expect(found).toEqual([]);
+});

@@ -209,9 +209,13 @@ describe('the band brake', () => {
     expect(screen.getByTestId('f07-value').textContent).toContain('0.00°');
     expect(state()).toContain('only 75.04 N·m');
     expect(tiles()).toContain('Braking torque, clockwise200.3 N·m');
-    // the table beside the plot is of the drum as it turns now
+    // the table beside the plot is of the drum as it turns now, with the points the plot draws
     expect(tableText('f07-points')).toContain('224.8 N');
     expect(tableText('f07-points')).not.toContain('1601 N');
+    const drawn = screen.getByTestId('f07-plot').querySelector('[data-series] path')!.getAttribute('d')!.split(/[ML]/).filter(Boolean);
+    expect(screen.getByTestId('f07-points').querySelectorAll('tbody tr')).toHaveLength(drawn.length);
+    expect(drawn).toHaveLength(101);
+    expect(tableText('f07-table')).toContain('Moment of the band’s lever end, T b60.00 N·m, counter-clockwise');
   });
 });
 
@@ -282,5 +286,88 @@ describe('each section draws itself', () => {
     expect(screen.getByTestId('gear-F07-P007').compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(next.getAttribute('href')).toBe('/lab/F07/assessment');
     for (const id of ['P001', 'P002', 'P003', 'P004', 'P007']) expect(screen.getByTestId('gear-F07-' + id).querySelector('figure svg')).not.toBeNull();
+  });
+});
+
+describe('the change named, the lever alone and the explored mark', () => {
+  const explored = () => screen.queryByTestId('f07-explored');
+  const named = (name: string) => within(screen.getByRole('navigation', { name: 'Activities' })).getByRole('button', { name });
+
+  it('names the change beside the two torques only once both have been had', () => {
+    open();
+    const change = () => screen.queryByTestId('f07-change')?.textContent ?? '';
+    expect(change()).toBe('');
+    guess('Smaller');
+    slide(1);
+    slide(2);
+    expect(change()).toBe('');
+    reverse();
+    expect(change()).toBe('With the drum clockwise instead of counter-clockwise, the braking torque is smaller: 19.51 N·m against 35.58 N·m.');
+    fireEvent.click(screen.getByTestId('f07-reset'));
+    expect(change()).toBe('');
+    reverse();
+    expect(change()).toContain('23.81 N·m against 26.76 N·m');
+  });
+
+  it('marks the three distances of the lever on the stage with letters and no numbers', () => {
+    open();
+    expect(words('f07-block').filter((t) => ['a', 'b', 'c'].includes(t!))).toEqual(['a', 'b', 'c']);
+    expect(screen.getByTestId('f07-block').textContent).not.toMatch(/\d/);
+    // the pull has its grip mark
+    expect(screen.getByTestId('f07-block').querySelectorAll('[data-grip]')).toHaveLength(1);
+  });
+
+  it('draws the lever alone under More, with the pin force, only once the guess is open', () => {
+    open();
+    more();
+    expect(screen.queryByTestId('f07-free')).toBeNull();
+    guess('Smaller');
+    const keys = () => [...screen.getByTestId('f07-free').querySelectorAll('[data-force]')].map((g) => g.getAttribute('data-force'));
+    expect(keys()).toEqual(['pull', 'normal', 'frictionOnBlock', 'pivot']);
+    expect(screen.getByTestId('f07-free').getAttribute('aria-label')).toContain('pivot pin pushes the lever down and to the right');
+    slide(5);
+    expect(keys()).toEqual(['pull']);
+  });
+
+  it('A001 is explored after both directions at one height and the 700 mm height; reset takes the mark away', () => {
+    open();
+    reverse();
+    expect(explored()).toBeNull();
+    slide(5);
+    expect(explored()!.textContent).toBe('You have explored this activity.');
+    // the mark stays on the activity while the learner is in another
+    activity('2. Wrap a band');
+    expect(explored()).toBeNull();
+    activity('1. Which way does friction push the lever?, explored');
+    expect(explored()).not.toBeNull();
+    fireEvent.click(screen.getByTestId('f07-reset'));
+    expect(explored()).toBeNull();
+    expect(named('1. Which way does friction push the lever?')).toBeTruthy();
+  });
+
+  it('A002 is explored after both directions and the marker at the tight end; A003 after two weights', () => {
+    open();
+    activity('2. Wrap a band');
+    reverse();
+    reverse();
+    slide(50);
+    expect(explored()).toBeNull();
+    slide(100);
+    expect(explored()).not.toBeNull();
+    activity('3. Measure the power');
+    expect(explored()).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: '600 N' }));
+    expect(explored()).not.toBeNull();
+  });
+
+  it('draws the free body of each worked example, with no number on it', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const [id, figure, forces] of [['P001', 'freeP001', ['pull', 'normal', 'frictionOnBlock', 'pivot', 'pull', 'normal', 'frictionOnBlock', 'pivot']],
+      ['P002', 'freeP002', ['pull', 'tension']], ['P003', 'freeP003', ['W', 'S', 'friction', 'friction', 'friction', 'friction']]] as const) {
+      const body = screen.getByTestId('gear-F07-' + id).querySelector(`[data-figure=${figure}]`)!;
+      expect([...body.querySelectorAll('[data-force]')].map((g) => g.getAttribute('data-force')), id).toEqual(forces);
+      for (const t of body.querySelectorAll('svg text')) expect(t.textContent, id).not.toMatch(/\d/);
+    }
+    for (const id of ['P004', 'P101']) expect(document.querySelector(`[data-figure=free${id}]`)).toBeNull();
   });
 });
