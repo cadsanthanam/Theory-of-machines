@@ -1,6 +1,8 @@
 // The drawings of the lesson and of the worked examples, the two-step hints and the table of question 7. All drawings are original, in the
 // style of the Experiment rig. Positions and curves come from model.ts through view.ts and content.ts; nothing here computes a motion.
 import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { LinePlotProps } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -82,8 +84,27 @@ const question7 = <>
   <Hints lines={HINTS['V02-P107']!} />
 </>;
 
+const inLab = (id: 'P001' | 'P004' | 'P005' | 'P007') => <p className="v02-try-link"><Link className="gear-link" to={`/lab/V02/experiment?case=${id}`} data-testid={'v02-open-' + id}>Try it in the lab</Link></p>;
+/** The way into the lab of a practice problem, whose block shows marked answers: only after a right answer, or once the solution is shown. */
+function LabAfter({ id }: { id: 'P005' | 'P007' }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  // The shared card gives its figure no news of the answer, so this reads what the card prints.
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? inLab(id) : null}</div>;
+}
+
 export const figures: Readonly<Record<string, ReactNode>> = {
-  rig: rigFigure, force, tops: topsFigure, three, periods, 'two-tops': twoTops, 'no-tops': noTops, 'case-P001': caseP001,
+  rig: rigFigure, force, tops: topsFigure, three, periods, 'two-tops': twoTops, 'no-tops': noTops, 'case-P001': <>{caseP001}{inLab('P001')}</>, 'lab-V02-P004': inLab('P004'),
   ...Object.fromEntries(Object.entries(HINTS).map(([id, lines]) => ['hints-' + id, <Hints key={id} lines={lines} />])),
   'hints-V02-P107': question7,
+  'hints-V02-P005': <><Hints lines={HINTS['V02-P005']!} /><LabAfter id="P005" /></>,
+  'hints-V02-P007': <><Hints lines={HINTS['V02-P007']!} /><LabAfter id="P007" /></>,
 };

@@ -27,11 +27,13 @@ export interface RigProps {
   readonly mass: string;
   readonly spring: string;
   readonly u: number;
+  /** Stage units for one millimetre; a bigger pull than the rig's is drawn to a smaller scale. */
+  readonly perMm?: number | undefined;
   /** Arrows above the block, the velocity first and the damper's force under it. */
   readonly arrows?: readonly RigArrow[] | undefined;
 }
-export function Rig({ xMm, mass, spring, u, arrows }: RigProps) {
-  const cx = REST + PER_MM * xMm, face = cx - HALF, piston = face - ROD, size = 14 * u, text = { fontSize: size, textAnchor: 'middle' } as const;
+export function Rig({ xMm, mass, spring, u, arrows, perMm = PER_MM }: RigProps) {
+  const cx = REST + perMm * xMm, face = cx - HALF, piston = face - ROD, size = 14 * u, text = { fontSize: size, textAnchor: 'middle' } as const;
   return <g data-rig="true">
     <line x1={WALL} x2={WALL} y1={48} y2={FLOOR} stroke="var(--ground)" strokeWidth={3} />
     {[54, 66, 78, 90, 102, 114].map((y) => <line key={y} x1={WALL} x2={WALL - 10} y1={y} y2={y + 8} stroke="var(--ground)" strokeWidth={1.5} />)}

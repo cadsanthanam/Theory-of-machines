@@ -158,3 +158,23 @@ test('V02 with reduced motion: nothing starts by itself', async ({ page }) => {
   await play(page);
   await expect.poll(() => rig(page)).toBeLessThan(19);
 });
+
+test('V02 opens the block of a solved problem, and tops can be tapped', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/V02/solve');
+  await page.getByTestId('v02-open-P004').click();
+  await expect(page.getByTestId('v02-case')).toContainText('the block of worked example 3');
+  await expect(page.getByTestId('v02-rig')).toContainText('800 N/m');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(2).click();
+  const trace = page.getByTestId('v02-trace');
+  await trace.locator('[data-pick="0"]').click();
+  await trace.locator('[data-pick="1"]').click();
+  await expect(trace.locator('[data-chosen]')).toHaveCount(2);
+  await page.getByTestId('v02-do-compare').click();
+  await expect(page.getByTestId('v02-says')).toContainText('Tops 1 and 2 are 1 cycle apart');
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(2)).toContainText('Explored');
+});

@@ -4,7 +4,7 @@
 // line to compare with, and it is what the sentence of the first activity talks about.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -16,9 +16,10 @@ import { BARS_H, BARS_W, DragArea, EnergyBars, RIG_H, RIG_W, Rig } from './Rig';
 import {
   AXIS_END, AXIS_S, DRAG_MM, ENERGY_SCALE_J, PULLS_MM, PULL_STOP, PUSHED, RATES, RIG, WHAT_IFS, ZERO_PULL,
   at, caseName, MORE_WAITS, energySentence, energyText, fig, massText, peaksUpTo, plotSummary, pullText, pushSentence, rateOfRigSentence, rateText, ratiosSentence, releaseSentence, sharesSentence, sameCase, samples, sig, solved, stageText, stiffnessText,
-  tableColumns, tableRows, traceUpTo, whatIfCase, whatIfSentence,
+  problemSentence, tableColumns, tableRows, traceUpTo, whatIfCase, whatIfSentence,
 } from './view';
 import type { Case, Rate, WhatIf } from './view';
+import { CASES } from './content';
 import type { FreeQuery } from './model';
 import './lab.css';
 
@@ -35,6 +36,9 @@ const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]>
   3: ['My guess: where will the block be fastest?', ['At the ends', 'At the centre', 'Half way']],
 };
 const STEP_S = 0.01;
+/** The blocks a solved problem may put on the rig (?case=P001 or P005, SSOT 3.4). */
+const PROBLEM_CASES = { P001: { block: CASES.P001, name: 'Worked example 1', of: 'worked example 1' }, P005: { block: CASES.P005, name: 'Practice 1', of: 'practice problem 1' } } as const;
+const asCase = (id: string | null) => (id === 'P001' || id === 'P005' ? PROBLEM_CASES[id] : null);
 const whatIfOf = (c: Case): WhatIf => (c.massKg !== RIG.massKg ? 'mass' : c.stiffnessNPerM !== RIG.stiffnessNPerM ? 'stiffness' : 'built');
 
 /** The two bars as their own drawing: it is measured when it appears, so its labels keep their size. */
@@ -57,7 +61,10 @@ const timeIn = (text: string, end: number): number | null => {
 };
 
 export function TryVibration() {
-  const [step, setStep] = useState<Step>(1), [now, setNow] = useState<Case>(RIG), [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
+  // ?case=P001 or P005 holds that problem's block; ?case=P004 opens the second activity, which shows the same rule.
+  const [search] = useSearchParams(), asked = search.get('case');
+  const [step, setStep] = useState<Step>(asked === 'P004' ? 2 : 1), [now, setNow] = useState<Case>(() => asCase(asked)?.block ?? RIG),
+    [explored, setExplored] = useState<readonly Step[]>([]), [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
   const [released, setReleased] = useState<readonly Case[]>([]), [heard, setHeard] = useState(false), [past, setPast] = useState<readonly Case[]>([]);
   const [shown, setShown] = useState(false), [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
   // Whether the block was brought to the end of its travel by the drag or the slider, not by one of the offered pulls.
@@ -76,7 +83,8 @@ export function TryVibration() {
     setTime(t);
     if (heard || t < out.naturalPeriodS - 1e-9) return;
     setHeard(true);
-    if (out.amplitude > 0) setReleased((list) => [...list.filter((c) => !sameCase(c, now)), now]);
+    // A block that a solved problem put on the rig is not one of the learner's releases of the rig.
+    if (out.amplitude > 0 && !problem) setReleased((list) => [...list.filter((c) => !sameCase(c, now)), now]);
   };
   usePlayClock(playing, (seconds) => {
     clock.current.screen += seconds;
@@ -110,15 +118,20 @@ export function TryVibration() {
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   // Among the changes of mass and spring the unchanged rig is called what its button calls it.
-  const nameOf = (c: Case) => (step === 2 && sameCase(c, RIG) ? 'As built' : caseName(c));
+  const problemOf = (c: Case) => Object.values(PROBLEM_CASES).find((x) => sameCase(x.block, c)) ?? null, problem = problemOf(now);
+  const nameOf = (c: Case) => (step === 2 && sameCase(c, RIG) ? 'As built' : problemOf(c)?.name ?? caseName(c));
   const x0Mm = Math.round(1000 * now.x0M), xMm = 1000 * q.displacement, limit = step === 1 ? 37.5 : 25;
   const pulls = released.filter((c) => c.v0MPerS === 0 && c.massKg === RIG.massKg && c.stiffnessNPerM === RIG.stiffnessNPerM).map((c) => Math.round(1000 * c.x0M));
   // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
-  const open = guess !== null || (step === 1 ? pulls.length >= 2 : step === 2 ? released.some((c) => !sameCase(c, RIG)) : released.length > 0);
+  const open = problem !== null || guess !== null || (step === 1 ? pulls.length >= 2 : step === 2 ? released.some((c) => !sameCase(c, RIG)) : released.length > 0);
   const seen = step === 3 ? (shown && time > 0 ? energySentence() : '')
     : step === 2 ? (heard ? whatIfSentence(whatIfOf(now)) : '')
+      : problem ? (heard ? problemSentence(now) : '')
       : now.v0MPerS !== 0 ? (heard ? pushSentence() : '')
         : heard && x0Mm !== 0 ? releaseSentence(pulls) : '';
+  // An activity is explored once its action has been done (SSOT 3.3). It stays explored for the visit.
+  const done = step === 1 ? new Set(pulls.map(Math.abs)).size > 1 : step === 2 ? released.some((c) => !sameCase(c, RIG)) : shown && released.length > 0;
+  if (done && !explored.includes(step)) setExplored([...explored, step]);
   const says = step === 1 && now.v0MPerS === 0 && x0Mm === 0 ? ZERO_PULL
     : step === 1 && limitHit && !heard ? PULL_STOP
       : seen;
@@ -129,11 +142,12 @@ export function TryVibration() {
     {...(time > 0 ? { cursor: { x: time, ys: [xMm] } } : {})} summary={plotSummary(now, time, limit, before, nameOf)} />;
 
   return <section className="try-velocity" data-testid="v01-experiment" aria-label="A block on a spring" data-step={step} data-time={time.toFixed(4)} onKeyDown={space}>
-    <nav className="v01-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
-    <p className="vel-instruction" data-testid="v01-instruction">{INSTRUCTION[step]}</p>
-    <div className="gear-controls">
-      <Choice name="v01-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
-    </div>
+    <nav className="v01-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}{explored.includes(s) ? <> <span className="v01-explored">Explored</span></> : null}</Button>)}</nav>
+    <p className="vel-instruction" data-testid="v01-instruction">{problem ? 'Press Play to let this block go.' : INSTRUCTION[step]}</p>
+    {problem ? <p className="vel-note" data-testid="v01-case">On the rig: the block of {problem.of}. Reset this brings back the rig of the lesson.</p>
+      : <div className="gear-controls">
+        <Choice name="v01-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
+      </div>}
 
     <div className="v01-stage">
       <div>
@@ -170,7 +184,7 @@ export function TryVibration() {
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {!open ? <p data-testid="v01-more-waits">{MORE_WAITS}</p> : null}
-      {step === 1 ? <>
+      {step === 1 && !problem ? <>
         <p data-testid="v01-rate-of-rig">{rateOfRigSentence()}</p>
         {!open ? null : <details className="v01-why"><summary>Why does the pull not matter?</summary><p>Pull twice as far and the spring pulls twice as hard, so the block moves twice as fast at every stage. But it also has twice as far to go. The two cancel exactly, so one swing takes the same time.</p></details>}
         <div className="v01-card"><p><strong>Pull and push.</strong> Start {fig(1000 * PUSHED.x0M, 0)} mm right of rest and moving right at {PUSHED.v0MPerS} m/s.</p>

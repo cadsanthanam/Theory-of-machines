@@ -1,7 +1,8 @@
 // V02 written sections: every number against draft/fixtures.json (written by the reference script, not by the model), the printed arithmetic,
 // the answer rule, the slips and the language.
-import { isValidElement } from 'react';
+import { createElement, isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -95,7 +96,7 @@ const written = { ...rest, recap: { ...rest.recap, recall: rest.recap.recall.map
 const problemText = (p: GearProblem) => [p.prompt, p.explanation, ...(p.given ?? []), ...strings(p.methods), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)];
 /** What a learner reads or hears on the drawings: their text alternatives, their labels and their captions. */
 const drawn = Object.values(figures).flatMap((figure) => {
-  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  const html = isValidElement(figure) ? renderToStaticMarkup(createElement(MemoryRouter, null, figure)) : '';
   return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>([^<]*)<\/figcaption>|<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1] ?? m[2] ?? m[3]!);
 });
 /** The sentences of the Experiment that carry numbers. The one about the short form has a test of its own below. */
