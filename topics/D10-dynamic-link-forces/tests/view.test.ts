@@ -2,11 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
-  DEG, LAB_CASES, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, inputRows, labCaseOf, labCaseWords, speedPinRows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
+  DEG, LAB_CASES, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, inputRows, labCaseOf, speedPinRows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
   playbackLabel, poseOf, powerBars, queryOf, scaleNote, sig, slowObservation, speedCurve, speedObservation, stateSentence, tableRows, torquePlot, turnObservation, turnOf,
 } from '../view';
 import type { Activity, Settings } from '../view';
 import { CASES } from '../content';
+import { labCaseWords } from '../lesson';
 
 const written = (file as unknown as { written: Record<string, { value: number | number[] }> }).written;
 const n = (key: string) => written[key]!.value as number, v = (key: string) => written[key]!.value as number[];

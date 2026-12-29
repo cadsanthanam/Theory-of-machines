@@ -404,10 +404,22 @@ describe('a case opened from a solved problem', () => {
     expect(screen.getByTestId('d10-start').textContent).toBe(ACTIVITIES[2].start);
     expect(drawing().querySelectorAll('[data-arrow]')).toHaveLength(0);
   });
-  it('opens the slow case in the first activity, and nothing for another address', () => {
+  it('opens the slow case in the first activity with its guess unanswered until Turn slowly', () => {
     open('?case=P005');
+    expect(screen.getByTestId('d10-start').textContent).toContain('Opened from Worked example 3.');
+    expect(says()).toBe('');
+    expect(drawing().querySelectorAll('[data-arrow]')).toHaveLength(0);
+    // A guess is not the deed, here as in the activity opened by itself: it opens the words of More only.
+    more();
+    expect(further()).toBeNull();
+    guess(1);
+    expect(further()).not.toBeNull();
+    expect(says()).toBe('');
+    fireEvent.click(screen.getByTestId('d10-slow'));
     expect(says()).toBe('Every pin carries the same 21.7 N, and the crank needs 0.541 N·m.');
-    cleanup();
+    expect(drawing().querySelectorAll('[data-arrow]').length).toBeGreaterThan(0);
+  });
+  it('opens nothing for another address', () => {
     open('?case=P003');
     expect(tab(1).getAttribute('aria-current')).toBe('step');
     expect(says()).toBe('');
