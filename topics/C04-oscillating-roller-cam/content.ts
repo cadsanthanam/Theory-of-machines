@@ -39,6 +39,18 @@ export const thirty: Settings = { ...START, returnDeg: 30 };
 export const RETURNS = [90, 105, 120] as const;
 export const RISES = [150, 165, 180] as const;
 
+/** The written problems whose cam opens in the Experiment (?case=). P004 and P102 give an arm and an arc only, not a motion, so they have none. P107 has two swings. */
+export const LAB_CASES = ['P001', 'P002', 'P003', 'P005', 'P006', 'P007', 'P008', 'P101', 'P103', 'P104', 'P105', 'P106', 'P107short', 'P107', 'P108'] as const;
+export type LabId = (typeof LAB_CASES)[number];
+export const problemOf = (id: LabId): string => 'C04-' + id.slice(0, 4);
+export function labStart(id: LabId): Settings {
+  // The first, second, fifth and seventh examples work on the preset follower; the eighth on the follower of the third.
+  if (id === 'P001' || id === 'P002' || id === 'P005' || id === 'P007') return CASES.preset;
+  if (id === 'P008') return CASES.P003;
+  if (id === 'P106') return CASES.P105;
+  return CASES[id];
+}
+
 /** Swing, arm direction and places at one cam angle, in millimetres and degrees. */
 export function at(s: Settings, thetaDeg: number) {
   const p = pointAt(s, thetaDeg);
@@ -270,3 +282,11 @@ export const items: readonly SwingProblem[] = ([
     slip: '', explanation: 'A slower return swings the arm more slowly and brings the angle under the limit.' },
 ] as readonly SwingProblem[]).map(withHint);
 export const ASSESSMENT_NOTE = 'An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for an angle, unless the question gives its own. A “largest” pressure angle, and any box marked size, takes no sign. For a distance read off the construction, the margin is 3 percent of the arc travel. Draft questions, faculty review pending.';
+
+const KIND_NAME = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+const PART_NAME: Partial<Record<LabId, string>> = { P107short: ', the smaller swing', P107: ', the larger swing' };
+/** The name the pages give the card of a case: its kind and its place among the cards of that kind. */
+export function cardName(id: LabId): string {
+  const all = [...solved, ...items], p = all.find((x) => x.id === problemOf(id))!;
+  return `${KIND_NAME[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}${PART_NAME[id] ?? ''}`;
+}

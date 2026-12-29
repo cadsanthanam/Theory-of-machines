@@ -62,11 +62,14 @@ test('C04 activity 2: hold the cam, step the pivot round, then show the cam', as
   await page.screenshot({ path: 'w1-evidence/c04-turns-back.png', fullPage: true });
 });
 
-test('C04 activity 3: reversing the cam compares the two directions', async ({ page }) => {
+test('C04 activity 3: turning both strokes in each direction compares the two directions', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
   await activity(page, 3);
+  await page.getByRole('slider', { name: /^Cam angle/ }).fill('270');
   await page.getByTestId('c04-reverse').click();
+  await expect(says(page)).toHaveText('');
+  await page.getByRole('slider', { name: /^Cam angle/ }).fill('0');
   await expect(says(page)).toHaveText('Anticlockwise the largest pressure angle is 12.6° on the rise and 27.4° on the return; clockwise it is 22.9° and 17.7°.');
   const slider = page.getByRole('slider', { name: /^Cam angle/ });
   await slider.fill('50');
@@ -140,4 +143,21 @@ test('C04 with reduced motion: nothing starts by itself, and Play still turns th
   expect(await theta(page)).toBe(0);
   await page.getByTestId('c04-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
+});
+
+test('C04 opens a worked example’s cam from its card and builds its points', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C04/solve');
+  await page.getByTestId('c04-open-P001').click();
+  await expect(page.getByTestId('c04-case')).toContainText('The cam of Worked example');
+  await expect(says(page)).toContainText('The arm starts');
+  await page.getByTestId('c04-hold').click();
+  await expect(page.getByTestId('c04-count')).toHaveText('1 of 12 stations');
+  await more(page);
+  await expect(page.getByTestId('c04-rate-table')).toBeVisible();
+  await expect(page.getByTestId('c04-construct')).toBeVisible();
+  await page.getByTestId('c04-next').click();
+  await expect(page.getByTestId('c04-open-P001')).toBeVisible();
+  expect(errors).toEqual([]);
 });

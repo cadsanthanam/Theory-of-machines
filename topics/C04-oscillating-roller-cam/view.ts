@@ -3,7 +3,7 @@
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { armPoint, prepare, query, solve, toCam, validate } from './model';
+import { NOMINAL_LIFT_M, armPoint, prepare, query, solve, toCam, validate } from './model';
 import type { Direction, SwingCam, SwingCamData, SwingCamInput, SwingPosition, Vec } from './model';
 
 /** The follower and cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -270,3 +270,53 @@ export function drawingText(s: Settings, thetaDeg: number): string {
   return `A cam with a roller on a swinging arm, the cam turned ${plain(thetaDeg, 1)}° ${directionText(s.direction)}. Pivot ${s.pivotMm} mm from the cam centre, arm ${s.armMm} mm. The arm has swung ${fig(p.swing / DEG, 2)}° of ${s.swingDeg}°.`;
 }
 
+/** The four parts of the turn, named under the swing diagram. */
+export function segments(s: Settings): readonly { readonly name: string; readonly from: number; readonly to: number }[] {
+  const a = s.riseDeg, b = a + s.topDeg, c = b + s.returnDeg;
+  return [{ name: 'Rise', from: 0, to: a }, { name: 'Wait at the top', from: a, to: b }, { name: 'Return', from: b, to: c }, { name: 'Wait at the bottom', from: c, to: 360 }].filter((x) => x.to > x.from);
+}
+/** Where the cam comes to a sharp point, on the cam turned to `thetaDeg`; null when it has none. */
+export function sharpPoint(s: Settings, thetaDeg: number): Point | null {
+  const v = solutionOf(s).data.profileVerdict;
+  if (v.verdict !== 'sharp-point') return null;
+  return ground(toPoint(pointAt(s, v.leastTravelRateAt / DEG).profilePoint), thetaDeg, s);
+}
+/** A drag let go within half a degree of a join ends on the join. */
+export function snapped(s: Settings, thetaDeg: number): number {
+  const join = camOf(s).joins.map((j) => j / DEG).find((j) => Math.abs(wrapDeg(thetaDeg - j + 180) - 180) <= 0.5);
+  return join === undefined ? thetaDeg : Math.round(wrapDeg(join) * 1e9) / 1e9;
+}
+/** How much slower than the real cam the screen turns it. */
+export const slowedText = (s: Settings): string => `Slowed down ${plain((s.rpm * SPEEDS.turnSeconds) / 60, 1)} times`;
+
+export const RATE_HEADERS = ['Largest on the stroke', 'On the rise', 'On the return'] as const;
+/** The arm’s angular velocity and acceleration and the speed of the roller’s centre along its arc, at the cam speed given. */
+export function rateRows(s: Settings): readonly (readonly string[])[] {
+  const rates = solutionOf(s).data.rates, one = (stroke: 'rise' | 'return') => rates.find((r) => r.stroke === stroke)!;
+  const rise = one('rise'), fall = one('return');
+  return [['Arm’s angular velocity (rad/s)', fig(rise.angularVelocity, 2), fig(fall.angularVelocity, 2)], ['Arm’s angular acceleration (rad/s²)', fig(rise.angularAcceleration, 1), fig(fall.angularAcceleration, 1)],
+    ['Speed of the roller’s centre along its arc (m/s)', fig(rise.centreSpeed, 3), fig(fall.centreSpeed, 3)]];
+}
+/** Every value the calculation uses, the ones without a field of their own included. */
+export function valueRows(s: Settings): readonly (readonly [string, string])[] {
+  return [
+    ['Pivot from the cam centre', `${plain(s.pivotMm)} mm`], ['Arm length', `${plain(s.armMm)} mm`], ['Base circle radius', `${plain(s.baseMm)} mm`], ['Roller radius', `${plain(s.rollerMm)} mm`],
+    ['The cam turns', directionText(s.direction)], ['Swing', `${plain(s.swingDeg)}°`], ['Rise', `${s.riseDeg}°, ${s.riseLaw.replace(/-/g, ' ')}`], ['Wait at the top', `${s.topDeg}°`],
+    ['Return', `${s.returnDeg}°, ${s.returnLaw.replace(/-/g, ' ')}`], ['Wait at the bottom', `${bottomDeg(s)}°`], ['Cam speed', `${plain(s.rpm)} rev/min`],
+    ['Lift used to read the shape of the motion', `${plain(mm(NOMINAL_LIFT_M))} mm; its size has no effect on the swing`],
+  ];
+}
+
+/** The learner’s own cam: the curve through their points, taken the roller’s radius straight in at right angles. `marks` are in station order. */
+export function camFromPoints(s: Settings, marks: readonly Point[]): readonly Point[] {
+  if (marks.length < 3) return [];
+  const ring = throughPoints(marks, 16).slice(0, -1), m = ring.length;
+  const out = ring.map((p, i) => {
+    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len;
+    if (nx * p[0] + ny * p[1] > 0) { nx = -nx; ny = -ny; }
+    return [p[0] + s.rollerMm * nx, p[1] + s.rollerMm * ny] as Point;
+  });
+  out.push(out[0]!);
+  return out;
+}

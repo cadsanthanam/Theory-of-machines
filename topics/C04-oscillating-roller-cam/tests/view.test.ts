@@ -2,7 +2,7 @@
 // model; the rest checks the words, the drawing geometry, the marking rule and the fields of "Change the follower".
 import { describe, expect, it } from 'vitest';
 import ref from '../draft/fixtures.json';
-import { ACTIVITIES, armAt, curves, directionSentence, done, dwellSentence, ground, markPoint, peaksOf, pitchSentence, placingSays, ratesSentence, read, reversed, START, STATIONS, stations, stationTarget, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, verdictSentence } from '../view';
+import { ACTIVITIES, armAt, camFromPoints, curves, fig, fromStart, rateRows, segments, sharpPoint, slowedText, snapped, valueRows, directionSentence, done, dwellSentence, ground, markPoint, peaksOf, pitchSentence, placingSays, ratesSentence, read, reversed, START, STATIONS, stations, stationTarget, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, verdictSentence } from '../view';
 import type { Settings } from '../view';
 
 const expected = <T,>(id: string): T => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
@@ -121,5 +121,63 @@ describe('activities', () => {
     expect(done.watch(359)).toBe(false); expect(done.watch(360)).toBe(true);
     expect(done.carry(new Set(STATIONS.slice(0, 11)))).toBe(false); expect(done.carry(new Set(STATIONS))).toBe(true);
     expect(done.reverse(new Set(['clockwise']))).toBe(false); expect(done.reverse(new Set(['clockwise', 'counter-clockwise']))).toBe(true);
+  });
+});
+
+describe('the parts named under the swing diagram, the badge and the snap', () => {
+  it('names the four parts and leaves out a wait of no length', () => {
+    expect(segments(START).map((x) => [x.name, x.from, x.to])).toEqual([['Rise', 0, 120], ['Wait at the top', 120, 180], ['Return', 180, 270], ['Wait at the bottom', 270, 360]]);
+    expect(segments({ ...START, topDeg: 0 })).toHaveLength(3);
+  });
+  it('says how much slower than the cam the screen turns it', () => {
+    expect(slowedText(START)).toBe('Slowed down 20 times');
+    expect(slowedText({ ...START, rpm: 300 })).toBe('Slowed down 30 times');
+  });
+  it('ends a drag on a join only when it is within half a degree of one', () => {
+    expect([snapped(START, 119.6), snapped(START, 120.4), snapped(START, 359.7), snapped(START, 119), snapped(START, 45)]).toEqual([120, 120, 0, 119, 45]);
+  });
+});
+
+describe('the rates and the values under More', () => {
+  const f6 = (ref.fixtures as unknown as { id: string; expected: { rates: { angularVelocity_rad_per_s: number; angularAcceleration_rad_per_s2: number; centreSpeed_m_per_s: number }[] } }[]).find((f) => f.id === 'C04-F6')!.expected.rates;
+  it('agrees with the reference rates at 200 rev/min', () => {
+    const [rise, fall] = f6;
+    expect(rateRows(START).map((r) => r.slice(1))).toEqual([
+      [fig(rise!.angularVelocity_rad_per_s, 2), fig(fall!.angularVelocity_rad_per_s, 2)], [fig(rise!.angularAcceleration_rad_per_s2, 1), fig(fall!.angularAcceleration_rad_per_s2, 1)],
+      [fig(rise!.centreSpeed_m_per_s, 3), fig(fall!.centreSpeed_m_per_s, 3)],
+    ]);
+  });
+  it('lists every value in use, the lift that only reads the shape included', () => {
+    const rows = new Map(valueRows(START));
+    expect(rows.get('Cam speed')).toBe('200 rev/min');
+    expect(rows.get('The cam turns')).toBe('anticlockwise');
+    expect(rows.get('Rise')).toBe('120°, simple harmonic');
+    expect(rows.get('Lift used to read the shape of the motion')).toBe('50 mm; its size has no effect on the swing');
+  });
+});
+
+describe('the ring at a sharp point', () => {
+  // The roller of the reference’s sharp-point case (C04-F18): the prime circle stays at 40 mm with a 30° return.
+  const sharp = { ...START, returnDeg: 30, rollerMm: 8.742953386842652, baseMm: 40 - 8.742953386842652 };
+  it('is there only when the cam comes to a point', () => {
+    expect(sharpPoint(sharp, 0)).not.toBeNull();
+    expect(sharpPoint(START, 0)).toBeNull();
+    expect(sharpPoint({ ...START, returnDeg: 30, rollerMm: 8, baseMm: 32 }, 0)).toBeNull();
+  });
+});
+
+describe('the learner’s own cam', () => {
+  const marks = (s: Settings) => STATIONS.map((thetaDeg) => { const t = stationTarget(s, thetaDeg); return fromStart(t.distanceMm, t.directionDeg); });
+  it('is close to the model’s cam from exact points', () => {
+    for (const s of [START, { ...START, direction: 'clockwise' as const }]) {
+      const cam = curves(s, 1).cam.flatMap((piece) => piece.points);
+      const worst = Math.max(...camFromPoints(s, marks(s)).map(([x, y]) => Math.min(...cam.map(([a, b]) => Math.hypot(x - a, y - b)))));
+      expect(worst, s.direction).toBeLessThan(1.5);
+    }
+  });
+  it('is the roller’s radius inside the curve through the points', () => {
+    const ring = marks(START), cam = camFromPoints(START, ring);
+    for (const [x, y] of ring) expect(Math.min(...cam.map(([a, b]) => Math.hypot(x - a, y - b)))).toBeCloseTo(START.rollerMm, 1);
+    expect(camFromPoints(START, ring.slice(0, 2))).toEqual([]);
   });
 });
