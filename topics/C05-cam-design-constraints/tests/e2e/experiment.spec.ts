@@ -126,3 +126,66 @@ test('C05 with reduced motion: nothing starts by itself, and Play still turns th
   await page.getByTestId('c05-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
 });
+
+test('C05 opens a worked example’s cam from its card and finds the least base circle', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C05/solve');
+  await page.getByTestId('c05-open-P001').click();
+  await expect(page.getByTestId('c05-case')).toContainText('The cam of Worked example 1');
+  await page.getByTestId('c05-find').click();
+  await expect(says(page)).toContainText('A base circle of 32.9 mm');
+  await more(page);
+  await page.getByTestId('c05-row-next').click();
+  await expect(page.getByTestId('c05-row')).toContainText('row 1 of 5');
+  await expect(page.getByTestId('c05-values')).toBeVisible();
+  await page.getByTestId('c05-next').click();
+  await expect(page.getByTestId('c05-open-P001')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+// WebKit can start a text selection on a press, and the next drag then turns nothing. So the cam is dragged several times in a row.
+test('C05 the cam can be dragged twice in a row', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const drawing = page.getByTestId('c05-cam');
+  await drawing.scrollIntoViewIfNeeded();
+  const box = (await drawing.boundingBox())!;
+  const at = (deg: number) => { const r = Math.min(box.width, box.height) * 0.3; return [box.x + box.width / 2 + r * Math.cos((deg * Math.PI) / 180), box.y + box.height / 2 - r * Math.sin((deg * Math.PI) / 180)] as const; };
+  let was = await theta(page);
+  for (const [from, to] of [[0, 90], [0, 90], [90, 180], [180, 90]] as const) {
+    await page.mouse.move(...at(from));
+    await page.mouse.down();
+    for (let i = 1; i <= 6; i++) await page.mouse.move(...at(from + ((to - from) * i) / 6));
+    await page.mouse.up();
+    await expect.poll(async () => Math.abs(((((await theta(page)) - was) % 360) + 540) % 360 - 180), { message: `the drag from ${from} to ${to}` }).toBeGreaterThan(5);
+    was = await theta(page);
+  }
+  expect(await page.evaluate(() => String(getSelection()))).toBe('');
+});
+
+// The drawing has a border. A position read from its outer box is a pixel out, which close to the turning centre shows as a wrong angle.
+test('C05 a drag turns the cam by the angle the pointer sweeps about O', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const drawing = page.getByTestId('c05-cam');
+  await drawing.scrollIntoViewIfNeeded();
+  // O on the screen, found from inside the drawing's border.
+  const o = await drawing.evaluate((el) => {
+    const svg = el as unknown as SVGSVGElement, outer = svg.getBoundingClientRect(), css = getComputedStyle(svg), view = svg.viewBox.baseVal;
+    const left = parseFloat(css.borderLeftWidth), top = parseFloat(css.borderTopWidth), scale = (outer.width - left - parseFloat(css.borderRightWidth)) / view.width;
+    return { x: outer.left + left + (0 - view.x) * scale, y: outer.top + top + (0 - view.y) * scale, border: left };
+  });
+  expect(o.border).toBeGreaterThan(0);
+  // Whole pixels, 12 px from O: every browser reports those as they are. A browser places a drawing to 1/64 px, under 0.1 degrees here; a pixel is 5 degrees.
+  const at = (deg: number) => [Math.round(o.x + 12 * Math.cos((deg * Math.PI) / 180)), Math.round(o.y - 12 * Math.sin((deg * Math.PI) / 180))] as const;
+  const angle = ([x, y]: readonly [number, number]) => (Math.atan2(o.y - y, x - o.x) * 180) / Math.PI;
+  for (const [first, last] of [[10, 130], [200, 290]] as const) {
+    const from = at(first), to = at(last), before = await theta(page), turned = angle(to) - angle(from);
+    await page.mouse.move(...from);
+    await page.mouse.down();
+    await page.mouse.move(...to);
+    await expect.poll(async () => Math.abs(((((await theta(page)) - before - turned) % 360) + 540) % 360 - 180), { message: `from ${first} to ${last}` }).toBeLessThan(0.2);
+    await page.mouse.up();
+  }
+});

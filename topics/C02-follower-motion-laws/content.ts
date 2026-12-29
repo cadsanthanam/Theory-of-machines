@@ -35,6 +35,15 @@ export const CASES = {
   P108B: motion(20, 120, 60, 90, 300, 'cycloidal', 'simple-harmonic'),
 } as const;
 export type CaseId = keyof typeof CASES;
+/** The motions of the written problems, each of which opens in the Experiment (?case=). P005 and P108 have two each. */
+export const LAB_CASES = ['P001', 'P002', 'P003', 'P004', 'P005', 'P005-cycloidal', 'P006', 'P007', 'P008',
+  'P101', 'P102', 'P103', 'P104', 'P105', 'P106', 'P107', 'P108A', 'P108B'] as const;
+export type LabId = (typeof LAB_CASES)[number];
+export const labStart = (id: LabId): Settings => (id === 'P005' ? CASES.preset
+  : id === 'P005-cycloidal' ? { ...START, riseLaw: 'cycloidal', returnLaw: 'cycloidal' } : CASES[id]);
+/** The problems that compare the laws: their view lets the law of the rise be changed. */
+export const COMPARES: readonly LabId[] = ['P007', 'P008', 'P107'];
+export const problemOf = (id: LabId): string => 'C02-' + id.slice(0, 4);
 
 const omega = (s: Settings) => inputOf(s).camSpeed;
 const stroke = (s: Settings, which: 'rise' | 'return' = 'rise') => motionOf(s).strokePeaks.find((p) => p.stroke === which)!;
@@ -308,3 +317,11 @@ export const items: readonly MotionProblem[] = ([
     slip: '', explanation: 'A longer stroke angle can matter more than the number of the law.' },
 ] as readonly MotionProblem[]).map(withHint);
 export const ASSESSMENT_NOTE = 'An answer is accepted within 1 percent of the value plus a small margin (0.02 mm, 0.002 m/s, 0.02 m/s², 1 m/s³, 0.0002 s, 0.5 rev/min), and a cam angle within 0.5°. A box for a “largest” value or a “size” takes the number with no sign; every other velocity, acceleration and jump box takes the sign. Draft questions, faculty review pending.';
+
+const KIND_NAME = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+const PART_NAME: Partial<Record<LabId, string>> = { 'P005-cycloidal': ', cycloidal', P108A: ', design A', P108B: ', design B' };
+/** The name the shared pages give the card of a case: its kind and its place among the cards of that kind. */
+export function cardName(id: LabId): string {
+  const all = [...solved, ...items], p = all.find((x) => x.id === problemOf(id))!;
+  return `${KIND_NAME[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}${PART_NAME[id] ?? ''}`;
+}

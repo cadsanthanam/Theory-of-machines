@@ -85,6 +85,15 @@ const checks: Record<string, (f: Fixture) => void> = {
     length(f, gap('knife', top), f.expected.flatMinusKnife, 'flat minus knife');
     length(f, gap('roller', top), f.expected.flatMinusRoller, 'flat minus roller');
     for (const tip of ['knife', 'roller'] as const) for (let deg = 0; deg <= 180; deg++) expect(gap(tip, rad(deg))).toBeLessThanOrEqual(gap(tip, top) + 1e-12);
+    // The model's own output is the flat face over the knife edge, whichever tip is on the case.
+    for (const tip of TIPS) {
+      const out = solved(caseOf(f.inputs, tip)).flatKnifeGap!;
+      length(f, out.gap, f.expected.flatMinusKnife, `${tip} flatKnifeGap`);
+      angle(f, out.theta_rad[0], top, `${tip} flatKnifeGap angle`);
+      angle(f, out.theta_rad[1], 2 * Math.PI - top, `${tip} flatKnifeGap second angle`);
+    }
+    expect(solved(caseOf(f.inputs, 'knife', 0.01)).flatKnifeGap).toBeUndefined();
+    expect(solved(caseOf({ ...f.inputs, q: 0 }, 'knife')).flatKnifeGap).toBeUndefined();
   },
   'C01-F5': (f) => {
     for (const t of every5) {

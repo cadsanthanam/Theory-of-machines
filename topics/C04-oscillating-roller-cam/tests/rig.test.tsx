@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
 // Labels of the cam drawings on narrow and wide stages, the three activities, the point-placing tool and each section drawing itself.
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CamStage, frame, PivotStations, stationFrame } from '../Rig';
 import type { Box } from '../Rig';
 import { TrySwing } from '../TrySwing';
-import { CASES, thirty } from '../content';
+import { CASES, items, LAB_CASES, thirty } from '../content';
 import { fromStart, ground, markPoint, pushAt, solutionOf, START, stationTarget } from '../view';
 import type { Settings } from '../view';
 
@@ -92,12 +93,16 @@ describe('the three activities', () => {
     fireEvent.click(screen.getByTestId('c04-show'));
     expect(document.querySelector('[data-curve=cam]')).not.toBeNull();
   });
-  it('compares the two directions once the cam is reversed', () => {
+  it('compares the two directions once both strokes have been turned in each direction', () => {
     open();
     fireEvent.click(screen.getByRole('button', { name: '3. Which way should it turn?' }));
     expect(says()).toBe('');
+    fireEvent.change(slider(), { target: { value: '270' } });
     fireEvent.click(screen.getByTestId('c04-reverse'));
     expect(screen.getByTestId('c04-turning').textContent).toBe('Turning clockwise');
+    expect(says()).toBe('');
+    fireEvent.change(slider(), { target: { value: '0' } });
+    expect(screen.getByTestId('c04-explored-reverse').textContent).toContain('explored');
     expect(says()).toBe('Anticlockwise the largest pressure angle is 12.6° on the rise and 27.4° on the return; clockwise it is 22.9° and 17.7°.');
     fireEvent.change(slider(), { target: { value: '150' } });
     expect(screen.getByTestId('c04-state').textContent).toBe('The direction makes no difference here: 12.5° either way.');
@@ -153,9 +158,12 @@ describe('the guess about the direction', () => {
     fireEvent.click(within(screen.getByRole('group', { name: /^My guess/ })).getByRole('radio', { name: 'Clockwise' }));
     present();
   });
-  it('shows it once the cam is reversed, without a guess', () => {
+  it('shows it once both strokes have been turned in each direction, without a guess', () => {
     activity3();
+    fireEvent.change(slider(), { target: { value: '270' } });
     fireEvent.click(screen.getByTestId('c04-reverse'));
+    absent();
+    fireEvent.change(slider(), { target: { value: '0' } });
     present();
   });
 });
@@ -247,5 +255,118 @@ describe('the key of the curves', () => {
     expect(screen.getByRole('list', { name: 'The curves' }).textContent).not.toContain('Pitch curve');
     more();
     expect(screen.getByRole('list', { name: 'The curves' }).textContent).toContain('Pitch curve');
+  });
+});
+
+describe('the cam of a written problem in the Experiment', () => {
+  const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C04/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  it('opens every case the problems name', () => {
+    for (const id of LAB_CASES) {
+      at('?case=' + id);
+      expect(screen.getByTestId('c04-case').textContent).toMatch(/The cam of (Worked example|Practice|Question) \d/);
+      expect(says()).toContain('The arm starts');
+      expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+      cleanup();
+    }
+  }, 60000);
+  it('can be held, reversed and compared, with no guess', () => {
+    at('?case=P006');
+    expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
+    expect(screen.getByTestId('c04-turning').textContent).toBe('Turning clockwise');
+    fireEvent.click(screen.getByTestId('c04-reverse'));
+    expect(screen.getByTestId('c04-turning').textContent).toBe('Turning anticlockwise');
+    expect(says()).toContain('Anticlockwise the largest pressure angle is');
+    fireEvent.click(screen.getByTestId('c04-hold'));
+    expect(screen.getByTestId('c04-count').textContent).toBe('1 of 12 stations');
+    fireEvent.click(screen.getByTestId('c04-hold'));
+    more();
+    for (const id of ['c04-pressure', 'c04-construct', 'c04-rate-table', 'c04-values', 'c04-table']) expect(screen.getByTestId(id), id).toBeTruthy();
+    expect(screen.getByTestId('c04-next').getAttribute('href')).toBe('/lab/C04/solve');
+  });
+  it('says when the address names no case it knows', () => {
+    at('?case=P004');
+    expect(screen.getByTestId('c04-bad-case').textContent).toBe('This case cannot be opened. The preset is shown instead.');
+    expect(screen.getByRole('navigation', { name: 'Activities' })).toBeTruthy();
+  });
+});
+
+describe('the way from a problem into the lab', () => {
+  const page = (section: 'solve' | 'assessment') => { resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
+  const card = (id: string) => screen.getByTestId('gear-C04-' + id);
+  const link = (id: string) => within(card(id.slice(0, 4))).queryByTestId('c04-open-' + id);
+  const fill = (id: string, value: (i: number) => string) => {
+    const inside = within(card(id));
+    inside.queryAllByRole('textbox').forEach((box, i) => fireEvent.change(box, { target: { value: value(i) } }));
+    inside.queryAllByRole('group').forEach((g) => { const radios = within(g).queryAllByRole('radio'); if (radios[0]) fireEvent.click(radios[0]); });
+    fireEvent.click(inside.getByTestId('gear-check'));
+  };
+  it('is there at once on a worked example, and not where a problem gives an arc only', () => {
+    page('solve');
+    expect(link('P001')!.getAttribute('href')).toBe('/lab/C04/experiment?case=P001');
+    expect(within(card('P004')).queryByRole('link')).toBeNull();
+  });
+  it('appears on a practice problem only once the solution is open', async () => {
+    page('solve');
+    expect(link('P003')).toBeNull();
+    fill('P003', () => '1');
+    expect(link('P003')).toBeNull();
+    fireEvent.click(within(card('P003')).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(link('P003')).not.toBeNull());
+  });
+  it('appears on a question only after a right answer', async () => {
+    page('assessment');
+    const fields = items.find((p) => p.id === 'C04-P101')!.fields;
+    fill('P101', () => '1');
+    expect(link('P101')).toBeNull();
+    const numbers = fields.flatMap((f) => (f.kind === 'choice' ? [] : [f.expected.toFixed(f.decimals)]));
+    fill('P101', (i) => numbers[i]!);
+    if (fields.every((f) => f.kind !== 'choice')) await waitFor(() => expect(link('P101')).not.toBeNull());
+  });
+});
+
+describe('what the activities add', () => {
+  it('names the parts of the turn under the diagram and marks where the cursor is', () => {
+    open();
+    const current = () => within(screen.getByTestId('c04-segments')).getByText(/°/, { selector: '[aria-current=true]' }).textContent;
+    expect(current()).toBe('Rise 0° to 120°');
+    fireEvent.change(slider(), { target: { value: '200' } });
+    expect(current()).toBe('Return 180° to 270°');
+    expect(screen.getByTestId('c04-rate').textContent).toBe('Slowed down 20 times');
+  });
+  it('marks an activity as explored once its action is done', () => {
+    open();
+    expect(screen.queryByTestId('c04-explored-watch')).toBeNull();
+    fireEvent.change(slider(), { target: { value: '360' } });
+    expect(screen.getByTestId('c04-explored-watch').textContent).toContain('explored');
+  });
+  it('gives the rates and every value in use under More', () => {
+    open();
+    more();
+    expect(screen.getByTestId('c04-rate-table').textContent).toContain('Arm’s angular acceleration');
+    expect(screen.getByTestId('c04-values').textContent).toContain('Lift used to read the shape of the motion');
+  });
+  it('undoes and redoes points, draws the roller circles and the learner’s cam', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c04-next'));
+    more();
+    const place = (station: number) => {
+      const t = stationTarget(START, station);
+      fireEvent.change(screen.getByTestId('c04-mark-station'), { target: { value: String(station) } });
+      fireEvent.change(screen.getByTestId('c04-mark-distance'), { target: { value: String(t.distanceMm) } });
+      fireEvent.change(screen.getByTestId('c04-mark-direction'), { target: { value: String(t.directionDeg) } });
+      fireEvent.click(screen.getByTestId('c04-mark'));
+    };
+    const count = () => screen.getByTestId('c04-construct').querySelectorAll('[data-mark]').length;
+    for (const a of [0, 60, 120, 180, 240, 300]) place(a);
+    fireEvent.click(screen.getByTestId('c04-undo'));
+    expect(count()).toBe(5);
+    fireEvent.click(screen.getByTestId('c04-redo'));
+    expect(count()).toBe(6);
+    fireEvent.click(screen.getByTestId('c04-rings'));
+    expect(screen.getByTestId('c04-construct').querySelectorAll('[data-ring]')).toHaveLength(6);
+    fireEvent.click(screen.getByTestId('c04-draw-cam'));
+    expect(screen.getByTestId('c04-own-cam').textContent).toBe('The thick curve is your cam, drawn from your circles.');
+    fireEvent.click(screen.getByTestId('c04-compare'));
+    expect(screen.getByTestId('c04-construct').querySelector('[data-curve=program-cam]')).not.toBeNull();
   });
 });

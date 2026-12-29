@@ -78,7 +78,7 @@ export const ACTIVITIES: readonly Activity[] = [
   { key: 'laws', name: 'What a smoother law costs', instruction: 'Swap the law and compare the peaks.' },
 ];
 export type ChangeKey = Exclude<Change, 'law'>;
-export interface ChangeChoice { readonly key: ChangeKey; readonly label: string; readonly field: 'baseMm' | 'offsetMm' | 'returnDeg' | 'rollerMm'; readonly min: number; readonly max: number; readonly unit: 'mm' | '°' }
+export interface ChangeChoice { readonly key: ChangeKey; readonly label: string; readonly field: 'baseMm' | 'offsetMm' | 'returnDeg' | 'riseDeg' | 'rollerMm'; readonly min: number; readonly max: number; readonly unit: 'mm' | '°' }
 export const CHANGE_CHOICES: readonly ChangeChoice[] = [
   { key: 'base-radius', label: 'Base circle', field: 'baseMm', min: 20, max: 60, unit: 'mm' },
   { key: 'offset', label: 'Follower line', field: 'offsetMm', min: -15, max: 15, unit: 'mm' },
@@ -256,7 +256,8 @@ export function read(texts: Texts, from: Settings): Read {
   for (const key of Object.keys(RANGE) as (keyof Texts)[]) {
     const r = RANGE[key], n = parseNumber(texts[key]);
     if (n === null) errors[key] = 'Enter a number.';
-    else if (!Number.isInteger(n) || n < r.min || n > r.max) errors[key] = `${r.quantity} must be a whole number of ${r.unit} from ${fig(r.min, 0)} to ${r.max}.`;
+    // A value the cam on the page already has is kept, also where it lies outside the range offered (a problem's cam).
+    else if (texts[key] !== textsOf(from)[key] && (!Number.isInteger(n) || n < r.min || n > r.max)) errors[key] = `${r.quantity} must be a whole number of ${r.unit} from ${fig(r.min, 0)} to ${r.max}.`;
     else values[key] = n;
   }
   if (Object.keys(errors).length) return { settings: null, errors, message: '' };
@@ -375,3 +376,61 @@ export function tiles(s: Settings): readonly (readonly [string, string])[] {
   ];
 }
 
+/** The change offered for this cam. A longer stroke acts on the stroke that pushes harder, as the model's search does. */
+export function choiceFor(s: Settings, key: ChangeKey): ChangeChoice {
+  const choice = CHANGE_CHOICES.find((c) => c.key === key)!, peaks = peaksOf(s);
+  return key === 'stroke-angle' && peaks.rise > peaks.fall ? { ...choice, label: 'Rise angle', field: 'riseDeg' } : choice;
+}
+/** The values of one change's fixed table, in the units of the controls, in the table's order. */
+export function sweepValues(s: Settings, change: ChangeKey): readonly number[] {
+  return (solutionOf(s, change).data.sweep ?? []).map((row) => Math.round((change === 'stroke-angle' ? row.value / DEG : mm(row.value)) * 1e6) / 1e6);
+}
+
+/** The parts of one turn, named under the pressure-angle plot. A wait of no length is left out. */
+export function segments(s: Settings): readonly { readonly name: string; readonly from: number; readonly to: number }[] {
+  const top = s.riseDeg + s.topDeg, back = top + s.returnDeg;
+  return [{ name: 'Rise', from: 0, to: s.riseDeg }, { name: 'Wait at the top', from: s.riseDeg, to: top }, { name: 'Return', from: top, to: back }, { name: 'Wait at the bottom', from: back, to: 360 }].filter((x) => x.to > x.from);
+}
+
+/** The jerk over the rise and the wait at the top, asked of the motion topic. It is broken where two pieces meet, since it need not be finite there. */
+export function jerkPieces(s: Settings): (Point | null)[] {
+  const { program } = inputOf(s), end = accelerationEnd(s);
+  const at = (d: number) => {
+    const r = motionAt(program, d * DEG);
+    if (r.status !== 'valid' && r.status !== 'event-limited') throw new Error('C05 view: the program gives no position');
+    return r.data;
+  };
+  const edges = [...new Set([0, ...camOf(s).joins.map((j) => Math.round((j / DEG) * 1e9) / 1e9).filter((d) => d > 0 && d < end), end])].sort((a, b) => a - b);
+  return edges.slice(0, -1).flatMap((from, i) => {
+    const to = edges[i + 1]!, count = Math.max(2, Math.ceil(to - from));
+    const piece = Array.from({ length: count + 1 }, (_, k): Point => {
+      const d = from + ((to - from) * k) / count, now = at(d), side = k === 0 ? now.atJoin?.after : k === count ? now.atJoin?.before : undefined;
+      return [d, side ? side.j : now.jerk.valueSI ?? 0];
+    });
+    return i ? [null, ...piece] : piece;
+  });
+}
+
+/** Every value the cam on the page is drawn and judged with. */
+export function valueRows(s: Settings): readonly (readonly [string, string])[] {
+  const roller = s.tip === 'roller';
+  return [
+    ['Base circle radius', `${plain(s.baseMm)} mm`],
+    ['Follower’s end', roller ? `roller of radius ${plain(s.rollerMm)} mm` : 'flat face'],
+    ...(roller ? [['Follower line', lineText(s.offsetMm)] as const] : []),
+    ['Lift', `${plain(s.liftMm)} mm`],
+    ['Rise', `${plain(s.riseDeg)}°, ${lawName[s.riseLaw]}`],
+    ['Wait at the top', `${plain(s.topDeg)}°`],
+    ['Return', `${plain(s.returnDeg)}°, ${lawName[s.returnLaw]}`],
+    ['Wait at the bottom', `${plain(bottomDeg(s))}°`],
+    ['Cam speed', `${s.rpm} rev/min`],
+    ['Limit on the pressure angle', `${s.limitDeg}°`],
+  ];
+}
+/** The range and number of values that "Find the least" tries for one change. Empty where no search runs. */
+export function searchRange(s: Settings, change: ChangeKey): string {
+  const found = solutionOf(s, change).data.search?.forLimit;
+  if (!found) return '';
+  const show = (x: number) => (change === 'stroke-angle' ? `${plain(x / DEG, 1)}°` : `${change === 'offset' && x < 0 ? '−' : ''}${plain(Math.abs(mm(x)), 1)} mm`);
+  return `${found.gridPoints} values from ${show(found.from)} to ${show(found.to)}`;
+}

@@ -271,4 +271,16 @@ export const items: readonly CamProblem[] = [
     hints: [`The roller’s centre is always ${mm(p106.pitch)} from the disc centre. How near and how far from the turning centre can it be?`, `Lowest y = √(${plain(p106.near)}² − ${p106.e}²), highest y = √(${plain(p106.far)}² − ${p106.e}²); rise = 180° + asin(${p106.e}/${plain(p106.near)}) − asin(${p106.e}/${plain(p106.far)}).`],
     slip: '', explanation: 'On a line off the centre the roller lifts a little more than twice the off-centre distance, and takes more than half a turn to rise.' },
 ];
+/** The problems that name a cam: each opens it in the Experiment (?case=). The followers of P002, P006, P101 and P102 are words only. */
+export const LAB_CASES = ['P001', 'P003', 'P004', 'P005', 'P106'] as const;
+export type LabId = (typeof LAB_CASES)[number];
+/** What the Experiment shows first for a case. The offset worked example begins with its knife edge. */
+export const labStart = (id: LabId): Settings => (id === 'P001' ? CASES.preset : id === 'P005' ? knife(CASES.P005) : CASES[id]);
+const KIND_NAME = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+/** The name the shared pages give the card of a case: its kind and its place among the cards of that kind. */
+export function cardName(id: LabId): string {
+  const all = [...solved, ...items], p = all.find((x) => x.id === 'C01-' + id)!;
+  return `${KIND_NAME[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}`;
+}
+
 export const ASSESSMENT_NOTE = 'A calculated length is accepted within 0.5 percent or 0.02 mm of the answer, whichever is larger; an angle within 0.5°. These rules are tighter than 2 percent because here the answer for the wrong follower is often within 2 percent of the right one. Draft questions, faculty review pending.';

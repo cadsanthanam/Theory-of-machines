@@ -12,7 +12,7 @@ import type { SwingCamInput } from '../C04-oscillating-roller-cam/model';
 import { camRadius, equalStrokesOffset, noseRadius, pointedBaseRadius, pointedNoseReach, solve } from './model';
 import type { DesignData } from './model';
 import { bottomDeg, camOf, fig, findLeast, inputOf, lawValues, meetsLimit, mm, peaksOf, plain, pointAt, pointedReturnDeg, solutionOf, CHAPTER, START } from './view';
-import type { Settings } from './view';
+import type { ActivityKey, ChangeKey, Settings } from './view';
 
 /** A problem with its hints in order. The shared cards show `hint`, which holds them all; a screen may show them one at a time. */
 export interface DesignProblem extends GearProblem { readonly hints?: readonly string[] }
@@ -313,3 +313,23 @@ export const items: readonly DesignProblem[] = ([
     hints: ['T = β/ω, β in radians.', 'Simple harmonic π²/2 × h/T², cycloidal 2π × h/T².'], slip: '', explanation: 'Divide the lift by the square of the stroke time.' },
 ] as readonly DesignProblem[]).map(withHint);
 export const ASSESSMENT_NOTE = 'An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length, 0.2° for an angle and 0.02 m/s² for an acceleration. A whole-millimetre answer is marked exactly. Draft questions, faculty review pending.';
+
+/** The written problems whose cam opens in the Experiment (?case=), each with the cam, the activity it belongs to and the change it is about.
+ *  C05-P004 and C05-P108 give a motion only, C05-P107 no cam, and the lab draws sliding followers, so C05-P007 has none either. */
+export const LAB_CASES = ['P001', 'P002', 'P003', 'P005', 'P006', 'P008', 'P009', 'P010', 'P101', 'P102', 'P103', 'P104', 'P105', 'P106'] as const;
+export type LabId = (typeof LAB_CASES)[number];
+export const problemOf = (id: LabId): string => 'C05-' + id;
+export interface LabStart { readonly settings: Settings; readonly activity: ActivityKey; readonly change: ChangeKey }
+const lab = (settings: Settings, activity: ActivityKey = 'change', change: ChangeKey = 'base-radius'): LabStart => ({ settings, activity, change });
+export const LAB_STARTS: Readonly<Record<LabId, LabStart>> = {
+  P001: lab(brief), P002: lab(brief, 'undercut'), P003: lab(P3), P005: lab(sharp), P006: lab(P6), P008: lab(brief, 'change', 'roller-radius'), P009: lab(CHAPTER, 'laws'),
+  P010: lab(CASES.P010, 'undercut'), P101: lab(CASES.P101), P102: lab(CASES.P102, 'change', 'offset'), P103: lab(CASES.P103, 'undercut'), P104: lab(CASES.P104, 'undercut'), P105: lab(CASES.P105),
+  P106: lab(CASES.P106, 'undercut'),
+};
+
+const KIND_NAME = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+/** The name the pages give the card of a case: its kind and its place among the cards of that kind. */
+export function cardName(id: LabId): string {
+  const all = [...solved, ...items], p = all.find((x) => x.id === problemOf(id))!;
+  return `${KIND_NAME[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}`;
+}
