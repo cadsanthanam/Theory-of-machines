@@ -44,6 +44,13 @@ export function Label({ x, y, u, anchor = 'start', children }: { x: number; y: n
   return <text x={x} y={y} fontSize={14 * u} textAnchor={anchor} paintOrder="stroke" stroke="var(--stage)" strokeWidth={3 * u} fontWeight={600} style={{ fill: 'var(--text)' }}>{children}</text>;
 }
 
+/** A pointer's place in the units of a drawing `width` wide. The units fill the content box; the box the browser reports takes in the CSS border too. */
+export function pointerAt(svg: Element, e: { clientX: number; clientY: number }, width: number): [number, number] {
+  const box = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (v: string) => parseFloat(v) || 0;
+  const left = px(css.borderLeftWidth), inside = box.width - left - px(css.borderRightWidth), k = width / (inside > 0 ? inside : width);
+  return [(e.clientX - box.left - left) * k, (e.clientY - box.top - px(css.borderTopWidth)) * k];
+}
+
 export type Scene = ReturnType<typeof ringScene>;
 export interface RingProps {
   readonly s: Scene;

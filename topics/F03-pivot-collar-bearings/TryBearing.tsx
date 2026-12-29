@@ -13,7 +13,7 @@ import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { Button } from '../../src/shared/ui/Button';
 import { lesson } from './lesson';
 import type { Assumption } from './model';
-import { ConeSection, FRICTION_ROW, Key, PressureStrip, RING_VIEW, Ring, THIN_ROW, TorqueBars, radiusRows } from './Rig';
+import { ConeSection, FRICTION_ROW, Key, PressureStrip, RING_VIEW, Ring, THIN_ROW, TorqueBars, radiusRows, pointerAt } from './Rig';
 import {
   ACTIVITIES, ASSUMPTIONS, ASSUMPTION_NAMES, CONE_ANGLES_DEG, DEG, ENTRY_TEXT, FACE_NAMES, LAB_LINKS, RATIO_HEADERS, RIG, RING_HEADERS,
   RING_STAGE, STRIP_TOP_MPA, SWEEP_HEADERS, WAITING_LINES, explored, fig, metrics, moreLines, observation, pressureSentence, ratioPoints,
@@ -55,9 +55,8 @@ function Stage({ c, label, radii, thinM, labels, friction, onRadius }: {
 }) {
   const stage = useStageScale(RING_STAGE.width), s = ringScene(c, thinM);
   const at = (e: PointerEvent<SVGSVGElement>) => {
-    const box = e.currentTarget.getBoundingClientRect();
-    if (!box.width) return;
-    const k = RING_STAGE.width / box.width, dx = (e.clientX - box.left) * k - RING_STAGE.centre[0], dy = (e.clientY - box.top) * k - RING_STAGE.centre[1];
+    if (!e.currentTarget.getBoundingClientRect().width) return;
+    const [x, y] = pointerAt(e.currentTarget, e, RING_STAGE.width), dx = x - RING_STAGE.centre[0], dy = y - RING_STAGE.centre[1];
     onRadius!(Math.hypot(dx, dy) / RING_STAGE.unitsPerMm);
   };
   return <>

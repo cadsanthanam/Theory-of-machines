@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CASES, inputFor } from '../content';
 import Lab from '../Lab';
-import { CONE_VIEW, Cone, RING_VIEW, Ring, coneHeight } from '../Rig';
+import { CONE_VIEW, Cone, RING_VIEW, Ring, coneHeight, pointerAt } from '../Rig';
 import { TryBearing } from '../TryBearing';
 import {
   CHOOSE_FIRST, DEG, ENTRY_TEXT, HOLE_FOUND, RING_FOUND, SWEEP_RADII_M, coneRows, coneScene, inputOf, moreLines, rigLines, ringScene, stageText, stripSummary,
@@ -325,5 +325,18 @@ describe('what the screens ask of the view', () => {
     expect(moreLines('A003', { innerRadiusM: 0.03 })).toEqual([]);
     expect(moreLines('A003', { innerRadiusM: 0, halfAngleRad: 60 * DEG })[1]).toContain('The solid face as a cone with half-angle 60°');
     expect(coneRows(0.045)).not.toEqual(coneRows());
+  });
+});
+
+describe('F03 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });
