@@ -34,6 +34,7 @@ test('F04 activity 1 by keyboard: add a plate, then take plates away and press t
   await page.keyboard.press('Space');
   await expect(says(page)).toContainText('Now it holds.');
   await expect(says(page)).toContainText('What you found.');
+  await expect(page.getByRole('button', { name: '1. Count the pairs (done)' })).toBeVisible();
   await page.getByTestId('f04-remove').click();
   await expect(says(page)).toContainText('Slips.');
   await page.getByTestId('f04-pedal').click();

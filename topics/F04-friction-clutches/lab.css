@@ -32,3 +32,4 @@
 .f04-lab-link{margin:0}.f04-lab-link a{display:inline-flex;align-items:center;min-height:44px}
 .f04-hints:empty{display:none}
 .f04-hints ol{margin:0 0 8px;padding-left:22px}.f04-hints li{margin-bottom:4px}
+.f04-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
