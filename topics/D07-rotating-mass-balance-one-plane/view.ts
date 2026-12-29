@@ -269,6 +269,75 @@ export function massTable(params: Params) {
   };
 }
 
+// ---- Where labels stand ------------------------------------------------------------------------------------------------------------
+// A learner's drawing can have any shape, so the labels of the drawing surface are placed for the lines that are there. Screen
+// coordinates (y down) in drawing units; `u` is drawing units per screen pixel.
+
+export interface LabelBox { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
+export type Anchor = 'start' | 'middle' | 'end';
+export interface Line { readonly from: Point; readonly to: Point }
+/** The room a label takes from its anchor on the baseline: sized for the widest of the browsers, with a little to spare. */
+export function labelRoom(x: number, y: number, text: string, u: number, px = 12, anchor: Anchor = 'middle'): LabelBox {
+  const w = (text.length * 0.56 * px + 6) * u, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  return { x0, x1: x0 + w, y0: y - (px + 2) * u, y1: y + 5 * u };
+}
+const coverOf = (a: LabelBox, b: LabelBox): number => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+/** Whether a straight line runs through a box. */
+export function crossesBox(line: Line, box: LabelBox): boolean {
+  let first = 0, last = 1;
+  for (const [at, step, low, high] of [[line.from[0], line.to[0] - line.from[0], box.x0, box.x1], [line.from[1], line.to[1] - line.from[1], box.y0, box.y1]] as const) {
+    if (step === 0) { if (at <= low || at >= high) return false; continue; }
+    const a = (low - at) / step, b = (high - at) / step;
+    first = Math.max(first, Math.min(a, b));
+    last = Math.min(last, Math.max(a, b));
+  }
+  return first < last;
+}
+/**
+ * A place beside each of the first lines for its label, in the order of the texts: first at the middle, on the right of the way of travel,
+ * then along the line, on the other side and farther off. The first place that covers no label and lies on no line is taken; failing
+ * that, the one that covers least. Gives the baseline point of each label, middle anchored.
+ */
+export function placeBeside(lines: readonly Line[], texts: readonly string[], taken: readonly LabelBox[], u: number, half: number): Point[] {
+  const used = [...taken];
+  return texts.map((text, i) => {
+    const line = lines[i]!, sx = line.to[0] - line.from[0], sy = line.to[1] - line.from[1], long = Math.hypot(sx, sy) || 1, nx = -sy / long, ny = sx / long;
+    const room = labelRoom(0, 0, text, u), w = room.x1 - room.x0, h = room.y1 - room.y0, held = (v: number, size: number) => Math.max(size / 2 - half, Math.min(half - size / 2, v));
+    let best: { at: Point; box: LabelBox; cost: number } | null = null;
+    search: for (const farther of [0, 1, 2, 3, 4, 5]) {
+      for (const t of [0.5, 0.35, 0.65, 0.2, 0.8, 1.05, -0.05]) {
+        for (const side of [1, -1]) {
+          const off = side * ((Math.abs(nx) * w + Math.abs(ny) * h) / 2 + (3 + 12 * farther) * u);
+          const cx = held(line.from[0] + t * sx + off * nx, w), cy = held(line.from[1] + t * sy + off * ny, h);
+          const at: Point = [cx, cy - (room.y0 + room.y1) / 2], box = labelRoom(at[0], at[1], text, u);
+          // A covered label counts for more than any number of lines underneath.
+          const cost = used.reduce((sum, other) => sum + coverOf(box, other) / (u * u), 0) * 100 + lines.filter((l) => crossesBox(l, box)).length;
+          if (!best || cost < best.cost) best = { at, box, cost };
+          if (cost === 0) break search;
+        }
+      }
+    }
+    used.push(best!.box);
+    return best!.at;
+  });
+}
+/** The fixed labels of the drawing surface, `half` units from its middle to its edge: the 0° direction, the sense of angles and the scale. */
+export function surfaceLabels(half: number, u: number) {
+  const angle = radians(55), radius = half - 14, scaleY = half - 8;
+  return {
+    zero: { x: half - 4, y: -5 * u }, angles: { x: radius * Math.cos(angle) + 4 * u, y: -radius * Math.sin(angle) },
+    scale: { x: -half + 20, y: scaleY + 4 * u }, scaleY,
+  };
+}
+/** The room the fixed labels and the scale bar take. */
+export function surfaceRooms(half: number, u: number, scaleText: string): LabelBox[] {
+  const at = surfaceLabels(half, u);
+  return [
+    labelRoom(at.zero.x, at.zero.y, '0°', u, 13, 'end'), labelRoom(at.angles.x, at.angles.y, 'angles', u, 12, 'start'),
+    labelRoom(at.scale.x, at.scale.y, scaleText, u, 12, 'start'), { x0: -half + 6, x1: -half + 16, y0: at.scaleY - 4 * u, y1: at.scaleY + 4 * u },
+  ];
+}
+
 // ---- The learner-built polygon (SSOT 3.7) ----------------------------------------------------------------------------------------------
 
 export interface TargetArrow {
@@ -290,6 +359,9 @@ export interface Construction {
 }
 const SURFACE = { halfWidthU: 120, gridU: 10, snapDeg: 1, snapU: 0.5, undoSteps: 30 } as const;
 export const DRAWING_SURFACE = SURFACE;
+/** How far the drawing surface reaches from its middle: it widens so that no end of the drawing is out of sight. */
+export const surfaceHalf = (points: readonly Point[]): number =>
+  Math.max(SURFACE.halfWidthU, ...points.map((p) => Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1])) / SURFACE.gridU + 1) * SURFACE.gridU));
 export function constructionOf(params: Params, unitKgmm: number): Construction {
   const run = solved(params);
   let head: Point = [0, 0];

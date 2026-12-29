@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D11 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -11,6 +11,19 @@ const readout = (page: Page, i: number) => page.getByTestId('d11-readouts').loca
 const radius = async (page: Page) => Number(await page.getByTestId('d11-governor').locator('[data-governor]').getAttribute('data-radius'));
 const more = (page: Page) => page.locator('.d11-more > summary').click();
 const option = (page: Page, group: string, name: string | RegExp) => page.getByRole('group', { name: group }).getByText(name).click();
+
+/** Drags a slider with the mouse, to the right and then back: both drags must move it. The box is read again each time, as the page may shift. */
+async function dragTwice(page: Page, slider: Locator) {
+  for (const [from, to] of [[0.2, 0.7], [0.7, 0.35]] as const) {
+    await slider.scrollIntoViewIfNeeded();
+    const box = (await slider.boundingBox())!, y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * from, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => slider.evaluate((e: HTMLInputElement) => (Number(e.value) - Number(e.min)) / (Number(e.max) - Number(e.min))).then((share) => Math.abs(share - to)), `dragged to ${to}`).toBeLessThan(0.08);
+  }
+}
 
 test('D11 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/D11/experiment');
@@ -133,4 +146,23 @@ test('D11 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D11 the sliders follow a second drag as they did the first', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  // More waits until something has been tried: a change of load here.
+  await page.getByRole('radio', { name: '100 %' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await more(page);
+  await dragTwice(page, page.getByRole('slider', { name: /Read the curves/ }));
+  await activity(page, 2);
+  await dragTwice(page, page.getByRole('slider', { name: /Speed of the engine/ }));
+  await activity(page, 3);
+  await page.getByRole('radio', { name: '1500 N', exact: true }).check();
+  await page.getByTestId('d11-run').click();
+  await expect(page.getByTestId('d11-says')).toContainText('unstable', { timeout: 6000 });
+  // More may still be open from the first activity: open it only if it is closed.
+  if (!(await page.locator('.d11-more').evaluate((e: HTMLDetailsElement) => e.open))) await more(page);
+  await dragTwice(page, page.getByTestId('d11-cursor'));
 });

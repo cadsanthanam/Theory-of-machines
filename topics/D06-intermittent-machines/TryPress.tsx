@@ -1,7 +1,8 @@
 // D06 Experiment: the torque on the flywheel shaft with its stored energy, the speed against time, the press, the three energy bars, three
 // activities and Explore (topic SSOT 3.3 and 4). Every energy, speed, angle and time comes from model.ts through view.ts; this file holds the
 // inputs, moves the time cursor and shows the sentences. A case with no steady cycle to draw leaves the last one on screen and says so.
-import { useMemo, useRef, useState } from 'react';
+// On a screen narrower than the two columns each control stands next to what it changes (topic SSOT 5.5-F41).
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -10,13 +11,22 @@ import { parseNumber } from '../../src/shared/learning/grade';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { ACTIVITIES } from './lesson';
-import { AlignedPlots, EnergyChart, SlowdownChart, SpeedChart, SpeedNote, TorqueChart, energyWords, slowdownWords, speedWords, torqueWords } from './Plots';
+import { AlignedPlots, EnergyChart, MotorNote, SlowdownChart, SpeedChart, SpeedNote, TorqueChart, energyWords, motorFollows, slowdownWords, speedWords, torqueWords } from './Plots';
 import { EnergyBars, PressDrawing } from './Rig';
 import {
   CONTROLS, EXPLORE_KEYS, INERTIA_STEPS_KGM2, PLAY_BADGE, PRESETS, SECONDS_PER_CYCLE, STALL_SPEED_REV_MIN, TABLE_HEAD, THICKNESS_STEPS_MM, anglePlot, axesOf, changedInputs, compareRows, cursorMaxS, cursorRows, drawable,
   energyBars, fig, holesWords, moreObservation, moreReadouts, observation, paramsOf, playRate, read, reading, readouts, slowdownPlot, speedPlot, stallParams, stateSentence, tableRows, textsOf,
 } from './view';
 import type { Activity, Readout, SettingKey, Settings } from './view';
+
+/** The width from which lab.css puts the plots beside the bars, the readouts and the press. */
+const WIDE = '(min-width: 800px)';
+function useNarrow(): boolean {
+  return useSyncExternalStore(
+    (changed) => { const q = window.matchMedia?.(WIDE); q?.addEventListener('change', changed); return () => q?.removeEventListener('change', changed); },
+    () => typeof window.matchMedia === 'function' && !window.matchMedia(WIDE).matches,
+  );
+}
 
 type Mode = Activity | 'explore';
 const MODES: readonly Mode[] = [1, 2, 3, 'explore'];
@@ -59,7 +69,7 @@ function Choice({ name, legend, options, value, onPick }: { name: string; legend
 const written = (r: Readout) => (r.unit && r.value !== '—' ? `${r.value} ${r.unit}` : r.value);
 function Readouts({ label, rows, testId, live }: { label: string; rows: readonly Readout[]; testId: string; live?: 'polite' | 'off' }) {
   return <dl className="d06-readouts" aria-label={label} data-testid={testId} {...(live ? { 'aria-live': live } : {})}>
-    {rows.map((r) => <div key={r.id} data-row={r.id}><dt>{r.label}</dt><dd>{written(r)}</dd></div>)}
+    {rows.map((r) => <div key={r.id} data-row={r.id}><dt>{r.label}</dt><dd>{written(r)}{r.also ? <>{' '}<span className="d06-also">{r.also}</span></> : null}</dd></div>)}
   </dl>;
 }
 /** A row of buttons that set one value to a step of the activity. */
@@ -79,7 +89,7 @@ export function TryPress() {
   const [mode, setMode] = useState<Mode>(1), [state, setState] = useState<State>(() => start(1)), [cursor, setCursor] = useState<Cursor>(AT_START);
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
   const [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false), [tried, setTried] = useState<readonly number[]>([]);
-  const run = useRef(0);
+  const run = useRef(0), narrow = useNarrow();
   const { texts, good, drawn, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode];
 
   const p = useMemo(() => paramsOf(drawn), [drawn]), asked = useMemo(() => paramsOf(good), [good]);
@@ -98,7 +108,7 @@ export function TryPress() {
   const max = cursorMaxS(p), t = Math.min(cursor.t, max), at = reading(p, t)!;
   /** Until then what would answer the guess is hidden, and so are the explanations and the tables. */
   const hides = mode === 'explore' || answered ? null : ANSWERS[mode];
-  const rows = SHOWN[mode].map((id) => all.find((r) => r.id === id)!).map((r) => (hides?.rows.includes(r.id) ? { ...r, value: HIDDEN, unit: '' } : r));
+  const rows = SHOWN[mode].map((id) => all.find((r) => r.id === id)!).map((r) => (hides?.rows.includes(r.id) ? { id: r.id, label: r.label, value: HIDDEN, unit: '' } : r));
   const here = cursorRows(p, t).filter((r) => !hides?.stored || r.id !== 'energy');
   const changed = kept !== null && changedInputs(kept, good) !== 'No input has changed.';
 
@@ -165,6 +175,43 @@ export function TryPress() {
   const table = useMemo(() => (more ? tableRows(p) : []), [more, p]);
   const stallTable = useMemo(() => (stall ? tableRows(stallParams()) : []), [stall]);
 
+  // The same pieces on every screen; the width decides where each stands.
+  const thickness = mode === 'explore' ? number('thicknessMm') : null;
+  const explored = mode === 'explore' ? <>
+    <div className="gear-controls">{thickness}{(EXPLORE_KEYS as SettingKey[]).map((k) => number(k))}</div>
+    <div className="d06-row"><Button onClick={() => apply({ motorW: '' })} data-testid="d06-motor-balanced">Use the motor just big enough</Button></div>
+  </> : null;
+  const alerts = <>
+    {Object.keys(errors).length ? <p className="d06-invalid" role="alert" data-testid="d06-invalid">{HELD}</p> : null}
+    {stale ? <p className="d06-invalid" role="status" data-testid="d06-stale">{STALE}</p> : null}
+  </>;
+  const barList = <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(hides ? { hidden: hides.bars } : {})} testId="d06-bars" />;
+  const cycleList = <Readouts label="Values for one cycle" rows={rows} testId="d06-readouts" live="polite" />;
+  const cursorList = <Readouts label={`Values at the cursor, ${fig(t, 2)} s`} rows={here} testId="d06-cursor" live={playing ? 'off' : 'polite'} />;
+  const comparison = before && kept && compared ? <div data-testid="d06-compare">
+    <p className="vel-note">{changedInputs(kept, good)}</p>
+    {answered ? <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compared} />
+      : <p className="vel-note">The table of the two runs appears once you guess or {TRY[mode as Activity]}.</p>}
+  </div> : null;
+  const pressBox = <div className="d06-press-box">
+    <PressDrawing testId="d06-press" pose={at.pose}
+      label={`A press: a motor turns a flywheel, which turns nine times while the crank turns once and the ram goes down and up once. Flywheel angle ${fig(deg, 1)}°, crank angle ${fig(at.pose.crankDeg, 1)}°; the punch is ${fig(Math.abs(ram), 1)} mm ${ram < 0 ? 'above' : 'below'} the top of the ${fig(at.pose.thicknessMm, 0)} mm plate.`} />
+    <p className="vel-note">The drawing shows angles only. The ram is moved at a steady speed, not by the shape of a real crank.</p>
+  </div>;
+  const said = <div className="d06-said">
+    <p className="vel-state" role="status" data-testid="d06-state">{sentence}</p>
+    <p className="vel-observation" role="status" data-testid="d06-says">{says}</p>
+  </div>;
+  const buttons = <>
+    <Button tone="primary" onClick={play} data-testid="d06-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
+    <Button onClick={() => restart()} data-testid="d06-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+    {mode !== 1 ? <Button onClick={() => { setKept(drawn); setActed(true); }} data-testid="d06-keep">Compare: keep this run</Button> : null}
+    {kept ? <Button onClick={() => setKept(null)} data-testid="d06-unkeep">Stop comparing</Button> : null}
+    <span className="vel-badge" data-testid="d06-badge">{PLAY_BADGE}: one cycle in {SECONDS_PER_CYCLE} s</span>
+  </>;
+  /** The controls of the time move the drawing, so on a narrow screen it stands directly under them and Play. */
+  const timed = mode === 1 || mode === 'explore';
+
   return <section className="try-velocity d06-try" data-testid="d06-experiment" aria-label="Press, motor and flywheel" data-activity={mode} data-time={Number(t.toFixed(4))}>
     <nav className="d06-steps" aria-label="Activities">{MODES.map((m) => <Button key={m} tone={m === mode ? 'primary' : 'secondary'} aria-current={m === mode ? 'step' : undefined} onClick={() => go(m)}>{nameOf(m)}</Button>)}</nav>
 
@@ -182,7 +229,7 @@ export function TryPress() {
 
     <div className="d06-plots">
       <AlignedPlots plots={[
-        { key: 'torque', y: axes?.torque ?? angle.torqueRange, height: 190, node: torque },
+        { key: 'torque', y: axes?.torque ?? angle.torqueRange, height: 190, node: <div className={motorFollows(angle) ? 'd06-follows' : undefined}>{torque}<MotorNote plot={angle} /></div> },
         { key: 'energy', y: axes?.energy ?? angle.energyRange, height: 180, node: !hides?.stored ? energy : <p className="d06-hidden" data-testid="d06-hidden">The stored-energy plot appears once you answer “My guess” or {TRY[mode as Activity]}.</p> },
       ]} />
       <SpeedChart testId="d06-speed" plot={speed} kept={keptSpeed} {...(speedAxis ? { y: speedAxis } : {})} cursor={{ s: t, value: at.speedRevMin }} summary={`${speedWords(speed)} ${cursorSays} and turns at ${fig(at.speedRevMin, 1)} rev/min.`} />
@@ -198,44 +245,29 @@ export function TryPress() {
           <Steps label="Flywheel, kg·m²" values={INERTIA_STEPS_KGM2} now={good.inertiaKgM2} onPick={(v) => apply({ inertiaKgM2: String(v) })} testId="d06-inertia-steps" />
           {number('inertiaKgM2')}
         </> : null}
-        {mode === 'explore' ? <>
-          {timeControl}{timeSteps}
-          <div className="gear-controls">{(['thicknessMm', 'inertiaKgM2', ...EXPLORE_KEYS] as SettingKey[]).map((k) => number(k))}</div>
-          <div className="d06-row"><Button onClick={() => apply({ motorW: '' })} data-testid="d06-motor-balanced">Use the motor just big enough</Button></div>
-        </> : null}
+        {/* The inertia changes the speed plot, which is just above it; the time moves the drawing, which on a narrow screen is just below. */}
+        {mode === 'explore' ? <>{number('inertiaKgM2')}{timeControl}{timeSteps}{narrow ? null : explored}</> : null}
       </div>
+
+      {narrow ? <>
+        {timed ? null : alerts}
+        <div className="vel-controls d06-run">{buttons}</div>
+        {timed ? pressBox : null}
+        {mode === 'explore' ? <div className="d06-handle">{explored}{alerts}</div> : null}
+      </> : null}
     </div>
 
     <div className="d06-side">
-      {Object.keys(errors).length ? <p className="d06-invalid" role="alert" data-testid="d06-invalid">{HELD}</p> : null}
-      {stale ? <p className="d06-invalid" role="status" data-testid="d06-stale">{STALE}</p> : null}
-      <EnergyBars bars={bars.bars} maxJ={bars.maxJ} {...(hides ? { hidden: hides.bars } : {})} testId="d06-bars" />
-      <Readouts label="Values for one cycle" rows={rows} testId="d06-readouts" live="polite" />
-      <Readouts label={`Values at the cursor, ${fig(t, 2)} s`} rows={here} testId="d06-cursor" live={playing ? 'off' : 'polite'} />
-      {before && kept && compared ? <div data-testid="d06-compare">
-        <p className="vel-note">{changedInputs(kept, good)}</p>
-        {answered ? <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compared} />
-          : <p className="vel-note">The table of the two runs appears once you guess or {TRY[mode as Activity]}.</p>}
-      </div> : null}
+      {!narrow ? <>{alerts}{barList}{cycleList}{cursorList}{comparison}</>
+        : mode === 1 ? <>{said}{barList}{cursorList}{cycleList}</>
+        : mode === 'explore' ? <>{said}{barList}{cycleList}{comparison}{cursorList}</>
+        : <>{barList}{cycleList}{comparison}{said}{pressBox}{cursorList}</>}
     </div>
 
-    <div className="d06-press-box">
-      <PressDrawing testId="d06-press" pose={at.pose}
-        label={`A press: a motor turns a flywheel, which turns nine times while the crank turns once and the ram goes down and up once. Flywheel angle ${fig(deg, 1)}°, crank angle ${fig(at.pose.crankDeg, 1)}°; the punch is ${fig(Math.abs(ram), 1)} mm ${ram < 0 ? 'above' : 'below'} the top of the ${fig(at.pose.thicknessMm, 0)} mm plate.`} />
-      <p className="vel-note">The drawing shows angles only. The ram is moved at a steady speed, not by the shape of a real crank.</p>
-    </div>
-
-    <div className="d06-said">
-      <p className="vel-state" role="status" data-testid="d06-state">{sentence}</p>
-      <p className="vel-observation" role="status" data-testid="d06-says">{says}</p>
-    </div>
+    {narrow ? null : <>{pressBox}{said}</>}
 
     <div className="vel-controls d06-buttons">
-      <Button tone="primary" onClick={play} data-testid="d06-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
-      <Button onClick={() => restart()} data-testid="d06-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      {mode !== 1 ? <Button onClick={() => { setKept(drawn); setActed(true); }} data-testid="d06-keep">Compare: keep this run</Button> : null}
-      {kept ? <Button onClick={() => setKept(null)} data-testid="d06-unkeep">Stop comparing</Button> : null}
-      <span className="vel-badge" data-testid="d06-badge">{PLAY_BADGE}: one cycle in {SECONDS_PER_CYCLE} s</span>
+      {narrow ? null : buttons}
       {mode === 'explore' ? <Link className="gear-link vel-next" to="/lab/D06/solve" data-testid="d06-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(mode === 1 ? 2 : mode === 2 ? 3 : 'explore')} data-testid="d06-next">{mode === 3 ? 'Next: Explore' : `Next: activity ${mode + 1}`}</Button>}
     </div>

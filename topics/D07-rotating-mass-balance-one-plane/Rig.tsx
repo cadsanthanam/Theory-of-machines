@@ -3,7 +3,7 @@
 // screen's y is down, so y is turned over here. Labels keep their size on screen: `u` is stage units per screen pixel.
 import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { EXPERIMENT, FORCE_SCALE_TEXT, discDrawing, radians } from './view';
+import { EXPERIMENT, FORCE_SCALE_TEXT, discDrawing, labelRoom, radians } from './view';
 import type { DiagramArrow, DiscMass, Point, phasorDrawing } from './view';
 import type { Params } from './model';
 
@@ -12,6 +12,19 @@ export function Label({ x, y, u, anchor = 'middle', size = 13, bold = false, chi
   x: number; y: number; u: number; anchor?: 'start' | 'middle' | 'end'; size?: number; bold?: boolean; children: ReactNode; name?: string;
 }) {
   return <text x={x} y={y} fontSize={size * u} textAnchor={anchor} fontWeight={bold ? 700 : 500} stroke="var(--stage)" strokeWidth={3.5 * u} paintOrder="stroke" strokeLinejoin="round" data-label={name}>{children}</text>;
+}
+/**
+ * A pointer's place in the viewBox of a drawing. The viewBox is drawn in the content box of the element, inside its border and padding:
+ * measured from the bounding box alone the point is off by more the farther it is from the middle.
+ */
+export function viewPoint(svg: Element, clientX: number, clientY: number, view: readonly [x: number, y: number, width: number, height: number]): Point {
+  const r = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (name: string) => parseFloat(css.getPropertyValue(name)) || 0;
+  const left = px('border-left-width') + px('padding-left'), top = px('border-top-width') + px('padding-top');
+  const width = r.width - left - px('border-right-width') - px('padding-right'), height = r.height - top - px('border-bottom-width') - px('padding-bottom');
+  const [x, y, w, h] = view, sized = width > 0 && height > 0, scale = sized ? Math.min(width / w, height / h) : 1;
+  // A drawing whose box has another shape than its viewBox is centred in it.
+  const originX = r.left + left + (sized ? (width - w * scale) / 2 : 0), originY = r.top + top + (sized ? (height - h * scale) / 2 : 0);
+  return [x + (clientX - originX) / scale, y + (clientY - originY) / scale];
 }
 /** An arrow in screen coordinates. */
 export function Arrow({ from, to, u, colour, width = 2.5, dash, faint = false }: { from: Point; to: Point; u: number; colour: string; width?: number; dash?: boolean; faint?: boolean }) {
@@ -46,32 +59,40 @@ const FORCE_STEP = 3, TOPIC_RIM = 200;
 
 export interface Spot { readonly x: number; readonly y: number }
 export interface Area { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
-const overlaps = (a: Area, b: Area) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+const covered = (a: Area, b: Area) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
 const square = (x: number, y: number, r: number): Area => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
-/** The room a middle-anchored 13 px label takes when its baseline is at this spot. */
-const roomOf = (s: Spot, text: string, u: number): Area => { const half = (text.length * 7.4 * u) / 2; return { x0: s.x - half, x1: s.x + half, y0: s.y - 11 * u, y1: s.y + 3 * u }; };
+/** The room a middle-anchored 13 px label takes when its baseline is at this spot, sized for the widest of the browsers. */
+export const roomOf = (s: Spot, text: string, u: number): Area => { const half = (text.length * 7.8 * u) / 2; return { x0: s.x - half, x1: s.x + half, y0: s.y - 15 * u, y1: s.y + 5 * u }; };
 /** Whether the rim's line runs through this room: part of it inside the disc and part outside. */
 const acrossRim = (a: Area, rim: number) => Math.hypot(Math.max(Math.abs(a.x0), Math.abs(a.x1)), Math.max(Math.abs(a.y0), Math.abs(a.y1))) > rim
   && Math.hypot(Math.max(a.x0, -a.x1, 0), Math.max(a.y0, -a.y1, 0)) < rim;
-/** The first spot clear of everything taken and of the rim; failing that, clear of everything taken; failing that, the first. */
+/** The first spot clear of everything taken and of the rim; failing that, clear of everything taken; failing that, the one that covers least. */
 const firstFree = (spots: readonly Spot[], text: string, u: number, taken: Area[], rim?: number): Spot => {
-  const clear = (s: Spot) => !taken.some((t) => overlaps(roomOf(s, text, u), t));
-  const spot = spots.find((s) => clear(s) && (rim === undefined || !acrossRim(roomOf(s, text, u), rim))) ?? spots.find(clear) ?? spots[0]!;
+  const over = (s: Spot) => taken.reduce((sum, t) => sum + covered(roomOf(s, text, u), t), 0);
+  const clear = (s: Spot) => over(s) === 0;
+  const spot = spots.find((s) => clear(s) && (rim === undefined || !acrossRim(roomOf(s, text, u), rim))) ?? spots.find(clear)
+    ?? spots.reduce((best, s) => (over(s) < over(best) ? s : best));
   taken.push(roomOf(spot, text, u));
   return spot;
 };
 
 /** Where the labels of the masses stand, and that of the 0° mark when there is one. Sides are tried in turn: away from the shaft vertically,
- *  then towards it, then right and left. */
+ *  then towards it, then right and left, then farther off. */
 export function placeLabels(masses: readonly DiscMass[], labels: readonly string[], u: number, half: number, mark?: { readonly rim: number; readonly deg: number }, keepClear: readonly Area[] = []) {
   const taken: Area[] = [...masses.map((m) => square(m.xMm, -m.yMm, m.dotMm)), ...keepClear];
-  if (mark) for (const r of [mark.rim - 26, mark.rim - 15, mark.rim - 4]) taken.push(square(...onCircle(r, mark.deg), 3 * u));
+  // With a mark there is also the fixed x axis of DiscBase, with its label.
+  if (mark) {
+    for (const r of [mark.rim - 26, mark.rim - 15, mark.rim - 4]) taken.push(square(...onCircle(r, mark.deg), 3 * u));
+    taken.push(roomOf({ x: mark.rim + 26, y: -7 * u }, '+x', u));
+  }
   const places = masses.map((m, i) => {
-    const x = m.xMm, y = -m.yMm, text = labels[i]!, width = text.length * 7.4 * u, held = (v: number) => Math.max(-half + width / 2, Math.min(half - width / 2, v));
-    const above = { x: held(x), y: y - m.dotMm - 5 * u }, below = { x: held(x), y: y + m.dotMm + 14 * u }, side = m.dotMm + 5 * u + width / 2;
-    return firstFree([...(y <= 0 ? [above, below] : [below, above]), { x: held(x + side), y: y + 4 * u }, { x: held(x - side), y: y + 4 * u }], text, u, taken, mark?.rim);
+    const x = m.xMm, y = -m.yMm, text = labels[i]!, width = text.length * 7.8 * u, held = (v: number) => Math.max(-half + width / 2, Math.min(half - width / 2, v));
+    const above = (farther: number) => ({ x: held(x), y: y - m.dotMm - (6 + farther) * u }), below = (farther: number) => ({ x: held(x), y: y + m.dotMm + (17 + farther) * u });
+    const first = y <= 0 ? [above, below] : [below, above], side = m.dotMm + 5 * u + width / 2;
+    const beside = (dx: number, dy: number) => ({ x: held(x + dx), y: y + dy * u });
+    return firstFree([...first.map((at) => at(0)), beside(side, 4), beside(-side, 4), ...first.map((at) => at(20)), beside(side, -14), beside(-side, -14), beside(side, 22), beside(-side, 22)], text, u, taken, mark?.rim);
   });
-  const zero = mark ? firstFree(([[20, -9], [20, 9], [20, -18], [20, 18], [14, -26], [14, 26], [46, 0]] as const).map(([inside, turn]) => {
+  const zero = mark ? firstFree(([[20, -9], [20, 9], [20, -18], [20, 18], [14, -26], [14, 26], [46, 0], [40, -16], [40, 16], [68, 0]] as const).map(([inside, turn]) => {
     const [x, y] = onCircle(mark.rim - inside, mark.deg + turn);
     return { x, y: y + 4 * u };
   }), '0°', u, taken) : null;
@@ -120,7 +141,13 @@ export function Disc({ params, phiRad, u, force = true, children }: { params: Pa
   const d = discDrawing(params, phiRad), rim = d.rimMm, box = stageBox(rim), step = forceStep(rim);
   const bar = EXPERIMENT.forceScale.units * step, top = -box.top + 18 * u;
   const all = d.balance ? [...d.masses, d.balance] : d.masses;
-  const { places, zero } = placeLabels(all, all.map((m) => m.label), u, box.half, { rim, deg: (d.markRad * 180) / Math.PI });
+  // The labels of the masses keep clear of the fixed ones: the sense of angles and, with the force arrow, its scale and its value.
+  const sense = onCircle(rim + 20, 58);
+  const fixed = [labelRoom(sense[0] + 6 * u, sense[1] - 4 * u, 'angles', u, 13, 'start'), ...(force ? [
+    labelRoom(-box.half + 6 * u, top, FORCE_SCALE_TEXT, u, 12, 'start'), { x0: -box.half + 8 * u, x1: -box.half + 8 * u + bar, y0: top + 3 * u, y1: top + 13 * u },
+    labelRoom(-box.half + 6 * u, box.bottom - 8 * u, d.force ? d.force.label : 'No force on the bearings', u, 13, 'start'),
+  ] : [])];
+  const { places, zero } = placeLabels(all, all.map((m) => m.label), u, box.half, { rim, deg: (d.markRad * 180) / Math.PI }, fixed);
   return <g>
     <DiscBase rim={rim} markRad={d.markRad} u={u} zero={zero} />
     <AnglesSense rim={rim} u={u} />

@@ -5,7 +5,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import file from '../draft/fixtures.json';
 import Lab from '../Lab';
@@ -16,7 +16,7 @@ import { TryPress } from '../TryPress';
 import { ACTIVITIES } from '../lesson';
 import { anglePlot, energyBars, moreObservation, observation, pressPose, sig } from '../view';
 
-afterEach(() => { cleanup(); resetGearProblems(); });
+afterEach(() => { cleanup(); resetGearProblems(); vi.unstubAllGlobals(); });
 type Fixture = { id: string; expected: Record<string, unknown> };
 function value(id: string, path: string): number {
   let node: unknown = (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D06-' + id)!.expected;
@@ -121,7 +121,8 @@ describe('the activities', () => {
     expect(time()).toBe(0);
     expect(row('d06-readouts', 'energy')).toBe(energy());
     expect(row('d06-readouts', 'share')).toBe('hidden until you guess or try it');
-    expect(row('d06-readouts', 'before')).toBe(`${sig(value('F1', 'experimentInitialState.speedBeforeRadS') / RPM)} rev/min`);
+    const before = value('F1', 'experimentInitialState.speedBeforeRadS');
+    expect(row('d06-readouts', 'before')).toBe(`${sig(before / RPM)} rev/min ${sig(before)} rad/s`);
     expect(screen.queryByTestId('d06-energy')).toBeNull();
     expect(screen.getByTestId('d06-bars').textContent).not.toContain(share());
     expect(row('d06-cursor', 'energy')).toBeUndefined();
@@ -311,6 +312,69 @@ describe('what answers a guess waits for the guess or for the action it is about
   });
 });
 
+/** A screen narrower than the two columns: only the answer to the width question is needed. */
+const narrow = () => vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
+/** The order of these parts in the page. */
+const inOrder = (...parts: Element[]) => parts.every((p, i) => i === 0 || Boolean(parts[i - 1]!.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING));
+const the = (id: string) => screen.getByTestId(id);
+const once = (...ids: string[]) => { for (const id of ids) expect(screen.getAllByTestId(id), id).toHaveLength(1); };
+
+describe('the order of the Experiment on a phone', () => {
+  it('puts Play and the press it moves under the time cursor, before the bars and the readouts', () => {
+    narrow();
+    open();
+    expect(inOrder(the('d06-speed'), the('d06-timeS'), the('d06-to-end'), the('d06-play'), the('d06-press'), the('d06-says'), the('d06-bars'), the('d06-cursor'), the('d06-readouts'), the('d06-next'))).toBe(true);
+    once('d06-play', 'd06-reset', 'd06-press', 'd06-says', 'd06-state', 'd06-bars');
+    fireEvent.click(the('d06-play'));
+    expect(the('d06-play').textContent).toContain('Pause');
+  });
+  it('puts Play and Compare under the handle of the other activities, and the bars before the press', () => {
+    narrow();
+    open();
+    toActivity(2);
+    expect(inOrder(the('d06-speed'), the('d06-thickness-steps'), the('d06-play'), the('d06-keep'), the('d06-bars'), the('d06-readouts'), the('d06-says'), the('d06-press'), the('d06-cursor'), the('d06-next'))).toBe(true);
+    fireEvent.click(the('d06-keep'));
+    step('d06-thickness-steps', '16');
+    expect(inOrder(the('d06-play'), the('d06-unkeep'), the('d06-bars'), the('d06-compare'), the('d06-says'))).toBe(true);
+    toActivity(3);
+    expect(inOrder(the('d06-speed'), the('d06-inertia-steps'), the('d06-play'), the('d06-bars'), the('d06-readouts'), the('d06-press'))).toBe(true);
+    once('d06-play', 'd06-keep', 'd06-press', 'd06-says', 'd06-bars');
+  });
+  it('puts the inertia, the time and the press first in Explore, and what a case says under its controls', () => {
+    narrow();
+    open();
+    nav('Explore');
+    expect(inOrder(the('d06-speed'), the('d06-inertiaKgM2'), the('d06-timeS'), the('d06-play'), the('d06-press'), the('d06-thicknessMm'), the('d06-motorW'), the('d06-motor-balanced'), the('d06-state'), the('d06-bars'), the('d06-cursor'), the('d06-next'))).toBe(true);
+    type('d06-motorW', '500');
+    expect(inOrder(the('d06-motorW'), the('d06-stale'), the('d06-state'), the('d06-bars'))).toBe(true);
+    type('d06-motorW', '50');
+    expect(inOrder(the('d06-motorW'), the('d06-invalid'), the('d06-state'))).toBe(true);
+  });
+  it('keeps the two-column order from 800 px, with the press and the buttons after the readouts', () => {
+    open();
+    expect(inOrder(the('d06-timeS'), the('d06-bars'), the('d06-readouts'), the('d06-cursor'), the('d06-press'), the('d06-says'), the('d06-play'), the('d06-next'))).toBe(true);
+    nav('Explore');
+    expect(inOrder(the('d06-inertiaKgM2'), the('d06-timeS'), the('d06-thicknessMm'), the('d06-motorW'), the('d06-bars'), the('d06-press'), the('d06-play'))).toBe(true);
+  });
+});
+
+describe('a motor with power to spare', () => {
+  it('says what tells its line from the punch pulse, and draws it wide where the two lie on each other', () => {
+    open();
+    nav('Explore');
+    expect(screen.queryByTestId('d06-motor-note')).toBeNull();
+    expect(document.querySelector('.d06-follows')).toBeNull();
+    type('d06-motorW', '1000');
+    expect(the('d06-motor-note').textContent).toContain(`Dashed, the motor: ${sig(value('F25', 'motorTorqueNm'))} N·m up to ${sig(value('F25', 'motorStopsAtAngleRad') / DEG)}°`);
+    expect(document.querySelector('.d06-follows')).toBeNull();
+    type('d06-thicknessMm', '4');
+    type('d06-holesPerMinute', '10');
+    type('d06-motorW', '3000');
+    expect(the('d06-motor-note').textContent).toContain('lies on the solid punch line');
+    expect(document.querySelector('.d06-follows [data-series="Motor torque"] path')).not.toBeNull();
+  });
+});
+
 describe('a case that cannot be drawn', () => {
   it('leaves the table out and keeps the further values of the case entered', () => {
     open();
@@ -324,9 +388,11 @@ describe('a case that cannot be drawn', () => {
     expect(screen.getByTestId('d06-no-table').textContent).toContain('no steady cycle to draw');
     expect(screen.getByTestId('d06-further-of').textContent).toContain('the case you have entered');
     expect(row('d06-further-values', 'most')).toBe(sig(60 * value('F4', 'fastestSteadyRatePerS')));
+    expect(row('d06-further-values', 'short')).toBe(`${sig(value('F4', 'shortfallJ'))} J`);
     type('d06-motorW', '1000');
     expect(screen.getByTestId('d06-table')).toBeTruthy();
     expect(screen.queryByTestId('d06-no-table')).toBeNull();
+    expect(row('d06-further-values', 'short')).toBeUndefined();
   });
 });
 

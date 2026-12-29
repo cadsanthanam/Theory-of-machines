@@ -25,11 +25,28 @@ export interface TorqueChartProps {
   readonly testId?: string;
   readonly table?: PlotTableProps;
 }
+/** A motor strong enough to follow the punch: its curve is the punch's own. */
+export const motorFollows = ({ motor, punch }: AnglePlot): boolean => motor.length === punch.length && motor.every((m, i) => m.deg === punch[i]!.deg && m.value === punch[i]!.value);
 /** What the motor's curve does: it follows the punch, holds one torque, or holds it until the flywheel is full. */
-function motorWords({ motor, punch }: AnglePlot): string {
-  if (motor.length === punch.length && motor.every((m, i) => m.deg === punch[i]!.deg && m.value === punch[i]!.value)) return 'the motor has power to spare and gives the same torque as the punch asks, while it asks it';
-  const most = peakOf(motor);
-  return motor.every((m) => m.value === most) ? `the motor gives ${sig(most)} N·m` : `the motor gives ${sig(most)} N·m until the flywheel is full again, then nothing`;
+function motorWords(plot: AnglePlot): string {
+  if (motorFollows(plot)) return 'the motor has power to spare and gives the same torque as the punch asks, while it asks it';
+  const most = peakOf(plot.motor);
+  return plot.motor.every((m) => m.value === most) ? `the motor gives ${sig(most)} N·m` : `the motor gives ${sig(most)} N·m until the flywheel is full again, then nothing`;
+}
+/**
+ * What tells a spare motor's dashed line from the punch pulse where the two are narrow or lie on each other; null for a motor just big enough,
+ * whose line runs level under the pulse and needs no words.
+ */
+export function motorNote(plot: AnglePlot): string | null {
+  if (motorFollows(plot)) return 'The dashed motor line lies on the solid punch line: this motor gives the same torque as the punch takes, at the same angles.';
+  const most = peakOf(plot.motor);
+  if (plot.motor.every((m) => m.value === most)) return null;
+  // The angle at which a motor with power to spare stops: the corner where its level line ends.
+  return `Dashed, the motor: ${sig(most)} N·m up to ${sig(plot.motor[1]!.deg)}°, then nothing. Solid, the punch: ${sig(peakOf(plot.punch))} N·m up to ${sig(plot.punchDeg[1])}°.`;
+}
+export function MotorNote({ plot }: { plot: AnglePlot }) {
+  const note = motorNote(plot);
+  return note ? <p className="d06-note" data-testid="d06-motor-note">{note}</p> : null;
 }
 export const torqueWords = (plot: AnglePlot) =>
   `The torques on the flywheel shaft against its angle, over ${turnsOf(plot)} turns. The punch asks a flat pulse of ${sig(peakOf(plot.punch))} N·m over the first ${sig(plot.punchDeg[1])}° of ${sig(plot.spanDeg)}°; ${motorWords(plot)}.`;
