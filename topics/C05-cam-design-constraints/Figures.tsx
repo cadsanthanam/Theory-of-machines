@@ -1,8 +1,10 @@
 // The drawings of the lesson and the hints of the problem cards, opened one at a time. Every curve and position comes from the model
 // through view.ts; nothing here computes a cam.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { B5, items, least, solved } from './content';
-import type { DesignProblem } from './content';
+import { Link } from 'react-router-dom';
+import { B5, items, LAB_CASES, least, problemOf, solved } from './content';
+import type { DesignProblem, LabId } from './content';
 import { FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { AccelerationPlot, PressurePlot } from './PressurePlot';
@@ -18,7 +20,7 @@ const still = (s: Settings, thetaDeg: number, label: string, show: { pitch: bool
 
 const overview = <Fig name="overview"><div className="c05-two">
   {still(START, 0, FIGURES.overview.text, { pitch: false, follower: true })}
-  <PressurePlot s={START} height={220} />
+  <PressurePlot s={START} height={220} mark />
 </div></Fig>;
 
 const limitPlot = <Fig name="limit-plot"><PressurePlot s={START} /></Fig>;
@@ -49,10 +51,33 @@ export const figures: Readonly<Record<FigureKey, ReactNode>> = { overview, 'limi
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="c05-hints">{lines.map((text, i) => <details key={text} data-testid="c05-hint"><summary>{lines.length > 1 ? `Hint ${i + 1}` : 'Hint'}</summary><p>{text}</p></details>)}</div>;
 }
-// The shared cards show one hint and only on practice; the hints go in with the card's drawing so that they open one at a time.
+const casesOf = (p: DesignProblem) => LAB_CASES.filter((c) => problemOf(c) === p.id);
+const labLinks = (ids: readonly LabId[]) => <>{ids.map((id) => <p key={id} className="c05-lab-link"><Link className="gear-link" to={`/lab/C05/experiment?case=${id}`} data-testid={'c05-open-' + id}>Open this cam in the lab</Link></p>)}</>;
+/** The lab shows what a practice problem or a question asks, so their link waits until the card says Right or shows its solution. */
+function LabAfter({ ids, waiting }: { ids: readonly LabId[]; waiting: string }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? labLinks(ids) : <p className="vel-note">{waiting}</p>}</div>;
+}
+/** The way from a card to its cam in the Experiment: at once for a worked example, after the answer otherwise. */
+function toLab(p: DesignProblem): ReactNode {
+  const ids = casesOf(p);
+  if (!ids.length) return null;
+  if (p.kind === 'worked') return labLinks(ids);
+  return <LabAfter ids={ids} waiting={p.kind === 'practice' ? 'After a right answer, or once you open the solution, you can open this cam in the lab.' : 'After a right answer you can open this cam in the lab.'} />;
+}
+// The shared cards show one hint and only on practice; the way into the lab and the hints go in with the card's drawing, the hints opening one at a time.
 const withCard = (p: DesignProblem): DesignProblem => {
   const { hint: _joined, ...rest } = p; void _joined;
-  return p.hints ? { ...rest, figure: 'card-' + p.id } : rest;
+  return p.hints || casesOf(p).length ? { ...rest, figure: 'card-' + p.id } : rest;
 };
 export const workedAndPractice = solved.map(withCard), questions = items.map(withCard);
-export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.hints).map((p) => ['card-' + p.id, <Hints key={p.id} lines={p.hints!} />]));
+export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.hints || casesOf(p).length).map((p) => ['card-' + p.id, <>{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>]));

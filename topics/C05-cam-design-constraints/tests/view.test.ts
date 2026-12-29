@@ -2,8 +2,9 @@
 // models; the rest checks the words, the plot, the drawing and the fields of "Change the cam".
 import { describe, expect, it } from 'vitest';
 import ref from '../draft/fixtures.json';
+import type { LawKey } from '../../C02-follower-motion-laws/model';
 import { CASES } from '../content';
-import { accelerationEnd, accelerationPeak, accelerationPieces, accelerationRows, ACTIVITIES, camOf, changeInstruction, changeSentence, CHAPTER, CHANGE_CHOICES, curves, done, findLeast, followerAt, lawSentence, lawValues, meetsLimit, onGround, peaksOf, pointedReturnDeg, pressureCurve, read, ruleSentence, START, tableRows, textsOf, undercutSentence, verdictSentences, fig, plain } from '../view';
+import { choiceFor, jerkPieces, searchRange, segments, sweepValues, valueRows, accelerationEnd, accelerationPeak, accelerationPieces, accelerationRows, ACTIVITIES, camOf, changeInstruction, changeSentence, CHAPTER, CHANGE_CHOICES, curves, done, findLeast, followerAt, lawSentence, lawValues, meetsLimit, onGround, peaksOf, pointedReturnDeg, pressureCurve, read, ruleSentence, START, tableRows, textsOf, undercutSentence, verdictSentences, fig, plain } from '../view';
 
 const expected = <T,>(id: string): T => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
 const deg = (rad: number) => (rad * 180) / Math.PI;
@@ -134,5 +135,42 @@ describe('activities', () => {
     expect(done.change(START, false)).toBe(false); expect(done.change(START, true)).toBe(true); expect(done.change({ ...START, baseMm: 40 }, false)).toBe(true);
     expect(done.undercut(30, true)).toBe(true); expect(done.undercut(40, true)).toBe(false); expect(done.undercut(30, false)).toBe(false);
     expect(done.laws(new Set(['cycloidal', 'simple-harmonic']))).toBe(false); expect(done.laws(new Set(['cycloidal', 'simple-harmonic', 'polynomial-345']))).toBe(true);
+  });
+});
+
+describe('the change offered for a cam', () => {
+  it('makes the stroke that pushes harder longer', () => {
+    expect(choiceFor(START, 'stroke-angle')).toMatchObject({ label: 'Return angle', field: 'returnDeg' });
+    expect(choiceFor(CASES.P003, 'stroke-angle')).toMatchObject({ label: 'Rise angle', field: 'riseDeg' });
+    expect(choiceFor(CASES.P003, 'base-radius').field).toBe('baseMm');
+  });
+  it('gives the values of the fixed table in the units of the controls', () => {
+    expect(sweepValues(START, 'base-radius')).toEqual([20, 30, 40, 50, 60]);
+    expect(sweepValues(START, 'offset')).toEqual([-15, -10, -5, 0, 5, 10, 15]);
+    expect(sweepValues(START, 'stroke-angle')).toEqual([90, 60, 45, 40, 35, 30]);
+  });
+  it('says what “Find the least” tries', () => {
+    expect(searchRange(START, 'base-radius')).toMatch(/^\d+ values from 5 mm to 200 mm$/);
+  });
+  it('keeps a value the cam on the page already has, and refuses another outside the range', () => {
+    expect(read(textsOf(CASES.P101), CASES.P101)).toEqual({ settings: CASES.P101, errors: {}, message: '' });
+    expect(read({ ...textsOf(CASES.P101), base: '13' }, CASES.P101).errors.base).toContain('from 15 to 100');
+    expect(read(textsOf(CASES.P010), CASES.P010).errors).toEqual({});
+  });
+});
+
+describe('the parts named under the plot, the jerk and the values', () => {
+  it('names the four parts and leaves out a wait of no length', () => {
+    expect(segments(START).map((x) => [x.name, x.from, x.to])).toEqual([['Rise', 0, 120], ['Wait at the top', 120, 180], ['Return', 180, 240], ['Wait at the bottom', 240, 360]]);
+    expect(segments({ ...START, topDeg: 0 })).toHaveLength(3);
+  });
+  it('draws the jerk the reference states for each law on the chapter cam', () => {
+    const largest = (law: LawKey) => Math.max(...jerkPieces({ ...CHAPTER, riseLaw: law }).map((p) => (p ? Math.abs(p[1]) : 0)));
+    for (const law of ['simple-harmonic', 'cycloidal', 'polynomial-345'] as const) expect(largest(law) / lawValues(CHAPTER, law)!.jerk, law).toBeCloseTo(1, 3);
+    expect(largest('uniform-acceleration')).toBe(0);
+  });
+  it('lists every value in use, and leaves out the roller and the line for a flat face', () => {
+    expect(new Map(valueRows(START)).get('Return')).toBe('60°, simple harmonic');
+    expect(new Map(valueRows(CASES.P010)).has('Follower line')).toBe(false);
   });
 });

@@ -126,3 +126,20 @@ test('C05 with reduced motion: nothing starts by itself, and Play still turns th
   await page.getByTestId('c05-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
 });
+
+test('C05 opens a worked example’s cam from its card and finds the least base circle', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C05/solve');
+  await page.getByTestId('c05-open-P001').click();
+  await expect(page.getByTestId('c05-case')).toContainText('The cam of Worked example 1');
+  await page.getByTestId('c05-find').click();
+  await expect(says(page)).toContainText('A base circle of 32.9 mm');
+  await more(page);
+  await page.getByTestId('c05-row-next').click();
+  await expect(page.getByTestId('c05-row')).toContainText('row 1 of 5');
+  await expect(page.getByTestId('c05-values')).toBeVisible();
+  await page.getByTestId('c05-next').click();
+  await expect(page.getByTestId('c05-open-P001')).toBeVisible();
+  expect(errors).toEqual([]);
+});
