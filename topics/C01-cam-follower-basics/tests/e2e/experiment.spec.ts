@@ -191,3 +191,29 @@ test('C01 the cam can be dragged twice in a row', async ({ page }) => {
   }
   expect(await page.evaluate(() => String(getSelection()))).toBe('');
 });
+
+// The drawing has a border. A position read from its outer box is a pixel out, which close to the turning centre shows as a wrong angle.
+test('C01 a drag turns the cam by the angle the pointer sweeps about O', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const drawing = page.getByTestId('c01-cam');
+  await drawing.scrollIntoViewIfNeeded();
+  // O on the screen, found from inside the drawing's border.
+  const o = await drawing.evaluate((el) => {
+    const svg = el as unknown as SVGSVGElement, outer = svg.getBoundingClientRect(), css = getComputedStyle(svg), view = svg.viewBox.baseVal;
+    const left = parseFloat(css.borderLeftWidth), top = parseFloat(css.borderTopWidth), scale = (outer.width - left - parseFloat(css.borderRightWidth)) / view.width;
+    return { x: outer.left + left + (0 - view.x) * scale, y: outer.top + top + (0 - view.y) * scale, border: left };
+  });
+  expect(o.border).toBeGreaterThan(0);
+  // Whole pixels, 12 px from O: every browser reports those as they are. A browser places a drawing to 1/64 px, under 0.1 degrees here; a pixel is 5 degrees.
+  const at = (deg: number) => [Math.round(o.x + 12 * Math.cos((deg * Math.PI) / 180)), Math.round(o.y - 12 * Math.sin((deg * Math.PI) / 180))] as const;
+  const angle = ([x, y]: readonly [number, number]) => (Math.atan2(o.y - y, x - o.x) * 180) / Math.PI;
+  for (const [first, last] of [[10, 130], [200, 290]] as const) {
+    const from = at(first), to = at(last), before = await theta(page), turned = angle(to) - angle(from);
+    await page.mouse.move(...from);
+    await page.mouse.down();
+    await page.mouse.move(...to);
+    await expect.poll(async () => Math.abs(((((await theta(page)) - before - turned) % 360) + 540) % 360 - 180), { message: `from ${first} to ${last}` }).toBeLessThan(0.2);
+    await page.mouse.up();
+  }
+});

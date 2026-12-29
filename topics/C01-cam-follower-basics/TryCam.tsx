@@ -111,8 +111,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
   // The hand on the drawing: the cam turns by the angle the pointer sweeps about O.
   const sweepOf = (e: PointerEvent<SVGSVGElement>) => {
-    const svg = e.currentTarget, rect = svg.getBoundingClientRect(), [vx = 0, vy = 0, vw = 1] = (svg.getAttribute('viewBox') ?? '').split(' ').map(Number), scale = (rect.width || 1) / vw;
-    return toDeg(Math.atan2(-(e.clientY - rect.top + vy * scale), e.clientX - rect.left + vx * scale));
+    // The drawing's own screen matrix allows for its border, so O is taken where it is drawn.
+    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse());
+    return toDeg(Math.atan2(-at.y, at.x));
   };
   const pointer = {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); hold(); drag.current = sweepOf(e); },
