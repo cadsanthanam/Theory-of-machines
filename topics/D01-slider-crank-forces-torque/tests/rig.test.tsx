@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { DEG } from '../../../src/shared/learning/authoring';
 import file from '../draft/fixtures.json';
@@ -247,6 +247,58 @@ describe('what answers a guess waits for the guess or the action', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Cylinder above the shaft' }));
     expect(kept()).toBe(true);
     expect(says()).toContain('rises to 171.3 rad/s');
+  });
+});
+
+/** Whether the first element comes before the second in the order of the page, which is the order a keyboard and a screen reader take. */
+const before = (a: Element, b: Element) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+const playButton = () => screen.getByTestId('d01-play');
+const slider = () => screen.getByTestId('d01-thetaDeg');
+
+describe('the order of the page', () => {
+  const narrow = () => vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
+  afterEach(() => vi.unstubAllGlobals());
+  it('on a wide screen has the drawing and the plot first, then what is seen, the buttons and the activity’s own control', () => {
+    open();
+    toActivity(2);
+    const inOrder = [screen.getByTestId('d01-engine'), slider(), screen.getByTestId('d01-torque'), screen.getByTestId('d01-says'), playButton(), screen.getByRole('group', { name: 'Crank speed in steps' })];
+    inOrder.slice(1).forEach((e, i) => expect(before(inOrder[i]!, e), String(i)).toBe(true));
+  });
+  it('on a narrow screen puts the controls that move the drawing under it, before the plot', () => {
+    narrow();
+    open();
+    expect([before(screen.getByTestId('d01-engine'), slider()), before(slider(), playButton()), before(playButton(), screen.getByTestId('d01-key')), before(playButton(), screen.getByTestId('d01-torque'))]).toEqual([true, true, true, true]);
+    for (const [n, name] of [[2, 'Crank speed in steps'], [3, 'How the engine stands']] as const) {
+      toActivity(n);
+      const control = screen.getByRole('group', { name });
+      expect([before(screen.getByTestId('d01-engine'), control), before(control, slider()), before(screen.getByTestId('d01-says'), screen.getByTestId('d01-next'))]).toEqual([true, true, true]);
+      expect(screen.getAllByTestId('d01-play')).toHaveLength(1);
+      expect(screen.getAllByRole('group', { name })).toHaveLength(1);
+    }
+    fireEvent.click(screen.getByRole('radio', { name: 'Cylinder above the shaft' }));
+    expect(readout()[4]).toContain('171.3 rad/s');
+  });
+});
+
+describe('beside the controls', () => {
+  const atCursor = () => screen.getByTestId('d01-at-cursor').textContent;
+  it('says the value at the cursor when it changes', () => {
+    open();
+    expect(atCursor()).toBe('At 0°, crank torque 0 N·m.');
+    type('d01-thetaDeg', '90');
+    expect(atCursor()).toBe(`At 90°, crank torque ${sig(-value('F1-090', 'dxDthetaM') * RIG.gasN)} N·m.`);
+  });
+  it('gives the speed in rev/min under More in activity 3 too', () => {
+    open();
+    toActivity(3);
+    more();
+    expect(screen.getByTestId('d01-rpm').textContent).toBe('100.0 rad/s is 954.9 rev/min.');
+  });
+  it('names the extended stop at 360° on the torque plot, clear of the rise of the torque', () => {
+    open();
+    const names = [...screen.getByTestId('d01-torque').querySelectorAll('text')];
+    const x = (words: string) => Number(names.find((t) => t.textContent === words)!.getAttribute('x'));
+    expect(x('extended stop')).toBeGreaterThan(x('folded stop'));
   });
 });
 
