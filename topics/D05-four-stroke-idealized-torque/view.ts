@@ -133,9 +133,12 @@ export function changedSentence(k: 1 | 2, value: number, shape: StrokeShape = TR
   return `With ${STROKE_NAMES[k]} at ${k === 2 ? '+' : ''}${whole(value)} J the work is ${whole(run.netWorkPerCycleJ)} J (${whole(run.powerW)} W) and the swing ${moved} to ${fig4(swing(run))} J.`;
 }
 /** The same works drawn as triangles and through the real crank, side by side in words. */
-export function shapeSentence(works: readonly number[], rpm: number): string {
+/** The two swings are given only once the energy curve is on the page. With no expansion work there is no largest expansion torque to name. */
+export function shapeSentence(works: readonly number[], rpm: number, swings = true): string {
   const triangle = runOf(params(works, rpm)), crank = runOf(params(works, rpm, CRANK_SHAPE));
-  return `With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work. The expansion torque is largest at ${degOf(crank.strokePeakAnglesRad[2]!).toFixed(1)}°: ${fig4(crank.strokePeakTorquesNm[2]!)} N·m, against ${fig4(triangle.strokePeakTorquesNm[2]!)} N·m for the triangle. The swing of energy is ${fig4(swing(crank))} J, against ${fig4(swing(triangle))} J.`;
+  const peak = works[2] === 0 ? '' : ` The expansion torque is largest at ${degOf(crank.strokePeakAnglesRad[2]!).toFixed(1)}°: ${fig4(crank.strokePeakTorquesNm[2]!)} N·m, against ${fig4(triangle.strokePeakTorquesNm[2]!)} N·m for the triangle.`;
+  const both = swings ? ` The swing of energy is ${fig4(swing(crank))} J, against ${fig4(swing(triangle))} J.` : '';
+  return `With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work as before.${peak}${both}`;
 }
 export function flywheelSentence(run: D05Run): string {
   if (swing(run) === 0) return 'No flywheel is needed: the stored energy does not change.';

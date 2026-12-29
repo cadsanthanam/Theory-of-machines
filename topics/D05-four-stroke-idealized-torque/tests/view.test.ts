@@ -46,7 +46,11 @@ describe('Activity 3', () => {
 
 describe('the shape of the strokes and the worked engines', () => {
   it('compares the real crank with the triangles for the same works', () => {
-    expect(view.shapeSentence(view.PRESET_WORKS, 1500)).toBe('With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work. The expansion torque is largest at 435.1°: 546.1 N·m, against 668.5 N·m for the triangle. The swing of energy is 869.9 J, against 870.9 J.');
+    expect(view.shapeSentence(view.PRESET_WORKS, 1500)).toBe('With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work as before. The expansion torque is largest at 435.1°: 546.1 N·m, against 668.5 N·m for the triangle. The swing of energy is 869.9 J, against 870.9 J.');
+    expect(view.shapeSentence(view.PRESET_WORKS, 1500, false)).not.toContain('swing');
+    const idle = view.shapeSentence(view.withStroke(view.PRESET_WORKS, 2, 0), 1500);
+    expect(idle).not.toContain('largest');
+    expect(idle).toContain('as before. The swing of energy is');
   });
   it('adds the stored energy to the reading at the cursor when asked', () => {
     expect(view.cursorSentence(preset(), 180, true)).toBe('At 180°, in compression, the torque on the crank is 0 N·m. The stored energy there is −217.5 J.');
