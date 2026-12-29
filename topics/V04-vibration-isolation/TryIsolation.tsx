@@ -5,7 +5,7 @@
 // 3. Stiff, medium and soft mounts at the running speed.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
@@ -14,16 +14,18 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
+import { CaseRun } from './CaseRun';
+import { CASES } from './content';
 import { RigPicture } from './Figures';
-import { CROSSOVER_RATIO } from './model';
+import { CROSSOVER_RATIO, evaluate, transmissibilityCurve } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
   BENCH_SPEEDS, DAMPERS, HEAVY_C, LIGHT_C, MOUNTS, NOT_RUNNING, RATES, RIG, RUN_SPEEDS, SPEED_MAX_RPM, SPEED_STEP_RPM, SWEPT_PAST_RPM, TABLE_RPM,
-  MORE_WAITS, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, crossoverRpm, curvePoints, cycle, damperSentence, fig, floorSentence, instrument, isolationArea,
+  MORE_WAITS, instrument, ok, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, curvePoints, cycle, damperSentence, fig, floorSentence, isolationArea,
   largestVisited, machine, machineText, mountColumns, mountRow, mountSentence, naturalRpm, newtons, partsSentence, peakSentence, periodOf, quickRuleSentence, rateText, ratioLine,
   restText, sig, solved, speedColumns, speedRow, traceOf, visitedCurve,
 } from './view';
-import type { Rate } from './view';
+import type { LabCase, Rate } from './view';
 import './lab.css';
 
 type Step = 1 | 2 | 3;
@@ -38,11 +40,18 @@ const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]>
   2: ['My guess: where will the heavier damper pass less force?', ['At both speeds', 'At one speed', 'At neither']],
   3: ['My guess: which mounts will keep it under 20 N?', ['Stiff', 'Medium', 'Soft']],
 };
-const RPM_X = { name: 'Running speed', unit: 'rev/min', min: 0, max: SPEED_MAX_RPM, step: 100 } as const;
+/** The curve of the first activity: the frequency ratio, with the running speed of the rig on a second row (SSOT 4). */
+const SECOND_ROW = { name: 'Running speed', unit: 'rev/min', of: (r: number) => r * naturalRpm, decimals: 0 } as const;
+const CURVE_X = { name: 'Frequency ratio r', min: 0, max: 4, step: 1, below: SECOND_ROW } as const;
+/** The logarithmic view (More): r from 0.1 to 10 and the share from 0.01 to 10. */
+const LOG_X = { name: 'Frequency ratio r', min: 0.1, max: 10, scale: 'log', below: SECOND_ROW } as const;
+const LOG_Y = { name: 'Share of the force TR', min: 0.01, max: 10, scale: 'log' } as const;
+const LOG_AREA = { points: [[CROSSOVER_RATIO, 0.01], [10, 0.01]] as PlotPoint[], level: 1, below: 'Isolation: less than the shaking force' };
+const logLine = (c: number) => ratioLine(ok(transmissibilityCurve({ massKg: RIG.massKg, stiffnessNPerM: RIG.stiffnessNPerM, dampingNsPerM: c }, 'logarithmic')).points);
 const R_X = { name: 'Frequency ratio r', min: 0, max: 4, step: 1 } as const;
 const TR_Y = { name: 'Share of the force TR', min: 0, max: 6, step: 1 } as const;
-const AREA_RPM = isolationArea(crossoverRpm, SPEED_MAX_RPM);
-const LINES_RPM = [{ axis: 'y' as const, at: 1, label: 'TR = 1' }, { axis: 'x' as const, at: crossoverRpm, label: '1.41 × natural' }];
+const AREA = isolationArea(CROSSOVER_RATIO, 4);
+const LINES = [{ axis: 'y' as const, at: 1, label: 'TR = 1' }, { axis: 'x' as const, at: CROSSOVER_RATIO, label: 'r = √2' }];
 /** The arrows' scale of each activity and the force of its scale mark. */
 const SCALE: Record<Step, readonly [scaleN: number, markN: number]> = { 1: [1250, 500], 2: [1250, 500], 3: [250, 100] };
 
@@ -65,11 +74,38 @@ const timeIn = (text: string, end: number): number | null => {
   return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
 };
 
+/** The cases a worked example may put on the stage (?case=P001 to P004, SSOT 3.4). */
+function labCase(id: string | null): LabCase | null {
+  switch (id) {
+    case 'P001': return { of: 'worked example 1', groups: [], at: () => CASES.P001 };
+    case 'P002': return {
+      of: 'worked example 2', at: (picks) => CASES.P002[picks[0]!]![picks[1]!]!,
+      groups: [{ legend: 'Speed', options: ['150 rev/min', '1.41 times the natural speed', '600 rev/min'] }, { legend: 'Damper', options: DAMPERS.map((d) => d.label) }],
+    };
+    case 'P003': {
+      const design = ok(evaluate(CASES.P003)), still = { massKg: CASES.P003.massKg, stiffnessNPerM: design.stiffnessNPerM, forceAmplitudeN: 100, speedRadPerS: CASES.P003.speedRadPerS };
+      const critical = solved({ variant: 'force', ...still, dampingNsPerM: 0 }).criticalDampingNsPerM;
+      return {
+        of: 'worked example 3', showSink: true, note: 'The problem gives no shaking force. The drawing takes 100 N; the share TR does not depend on its size.',
+        groups: [{ legend: 'Damping', options: ['Neglected', 'ζ = 0.05'] }], at: (picks) => ({ variant: 'force', ...still, dampingNsPerM: picks[0] ? 0.05 * critical : 0 }),
+      };
+    }
+    case 'P004': return { of: 'worked example 4', groups: [], at: () => CASES.P004 };
+    default: return null;
+  }
+}
+
 export function TryIsolation() {
+  const [search] = useSearchParams(), asked = search.get('case'), lab = useMemo(() => labCase(asked), [asked]);
+  return lab ? <CaseRun key={asked} lab={lab} /> : <Activities />;
+}
+
+function Activities() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState<number | null>(null), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
   const [visited, setVisited] = useState<ReadonlySet<number>>(new Set()), [played, setPlayed] = useState<ReadonlySet<string>>(new Set()), [watched, setWatched] = useState(false);
   const [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
+  const [kept, setKept] = useState<readonly Step[]>([]), [logs, setLogs] = useState(false);
   const [whole, setWhole] = useState(false), [heavier, setHeavier] = useState(false), [bench, setBench] = useState<(typeof BENCH_SPEEDS)[number]>(BENCH_SPEEDS[2]);
   const clock = useRef({ from: 0, screen: 0 });
   const stage = useStageScale(RIG_W);
@@ -101,7 +137,7 @@ export function TryIsolation() {
     if (next > 0) setVisited(new Set([...visited, next]));
     else setPlaying(false);
   };
-  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setPlayed(new Set()); setWhole(false); setHeavier(false); };
+  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setPlayed(new Set()); setWhole(false); setHeavier(false); setLogs(false); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(); };
   const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setInputs(last); hold(); };
   const seen = () => { setWatched(true); if (step === 2) setPlayed(new Set([...played, `${damper}:${speed}`])); else if (step === 3) setPlayed(new Set([...played, mount])); };
@@ -122,6 +158,8 @@ export function TryIsolation() {
 
   const largest = largestVisited(visited);
   const explored = step === 1 ? [...visited].some((v) => v > SWEPT_PAST_RPM) : step === 2 ? played.size === 4 : played.size === MOUNTS.length;
+  // An activity stays marked explored for the visit (SSOT 3.3).
+  if (explored && !kept.includes(step)) setKept([...kept, step]);
   // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
   const open = guess !== null || explored;
   // The floor force of the case on the stage can also be read once that case has been played.
@@ -151,20 +189,21 @@ export function TryIsolation() {
 
   // The first activity plots as it goes; the other two are the machine alone.
   const current = step === 1 && rpm > 0 ? solved(atRpm(rpm)).transmissibility! : null;
-  const plot = step === 1 ? <LinePlot testId="v04-curve" height={300} x={RPM_X} y={TR_Y} areas={[AREA_RPM]}
-    series={[{ name: 'Your points', points: curve, dots: curve.filter((q): q is PlotPoint => q !== null) }]}
-    lines={[...LINES_RPM, ...(largest && open ? [{ axis: 'y' as const, at: largest.share, label: `largest so far: ${newtons(largest.forceN)}` }] : [])]}
-    {...(current !== null ? { cursor: { x: rpm, ys: [current] } } : {})}
+  const mine = curve.map((q): PlotPoint | null => (q === null ? null : [q[0] / naturalRpm, q[1]]));
+  const plot = step === 1 ? <LinePlot testId="v04-curve" height={300} x={CURVE_X} y={TR_Y} areas={[AREA]}
+    series={[{ name: 'Your points', points: mine, dots: mine.filter((q): q is PlotPoint => q !== null) }]}
+    lines={[...LINES, ...(largest && open ? [{ axis: 'y' as const, at: largest.share, label: `largest so far: ${newtons(largest.forceN)}` }] : [])]}
+    {...(current !== null ? { cursor: { x: rpm / naturalRpm, ys: [current] } } : {})}
     summary={largest ? `The share of the force that reaches the floor at each speed you have tried.${open ? ` The largest floor force so far is ${newtons(largest.forceN)}.` : ''}` : 'An empty graph of the share of the force against the running speed. Each speed you try adds one point.'} /> : null;
 
   const full = more && open && step === 1 && whole ? curvePoints(RIG) : null;
-  const rpmLine = (c: number) => curvePoints(machine({ dampingNsPerM: c })).map((q): PlotPoint | null => (q.transmissibility === null || q.ratio * naturalRpm > SPEED_MAX_RPM ? null : [q.ratio * naturalRpm, q.transmissibility]));
+  const upTo4 = (c: number) => ratioLine(curvePoints(machine({ dampingNsPerM: c })));
   const floorCase = instrument({ speedRadPerS: bench });
   const floorNow = more && open && step === 1 ? cycle(floorCase) : [], floorStill = more && open && step === 1 ? at(floorCase, periodOf(floorCase) / 4) : null;
   const floorCurve = more && open && step === 1 ? curvePoints(floorCase) : [];
 
   return <section className="try-velocity" data-testid="v04-experiment" aria-label="A machine on spring and damper mounts" data-step={step} data-time={(running ? t : 0).toFixed(4)} data-explored={explored} onKeyDown={space}>
-    <nav className="v04-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
+    <nav className="v04-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}{kept.includes(s) ? <> <span className="v04-explored">Explored</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v04-instruction">{INSTRUCTION[step]}</p>
     <div className="gear-controls"><Choice name="v04-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
@@ -195,12 +234,14 @@ export function TryIsolation() {
         <p data-testid="v04-begin">{beginSentence()}</p>
         <p data-testid="v04-peak">{peakSentence()}</p>
         <label className={whole ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} data-testid="v04-whole" /><span className="gear-dot" aria-hidden="true" />Show the whole curve</label>
-        {full ? <>
-          <label className={heavier ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={heavier} onChange={(e) => setHeavier(e.target.checked)} data-testid="v04-heavier" /><span className="gear-dot" aria-hidden="true" />Add the heavy damper</label>
-          <LinePlot testId="v04-full" height={260} x={RPM_X} y={TR_Y} lines={LINES_RPM} areas={[AREA_RPM]}
-            series={[{ name: 'Light damper', points: rpmLine(LIGHT_C) }, ...(heavier ? [{ name: 'Heavy damper', points: rpmLine(HEAVY_C) }] : [])]}
-            summary="The whole curve: near 1 for slow running, a high top near the natural speed, 1 at 1.41 times it and small beyond. Only steady values are shown." />
-        </> : null}
+        <label className={logs ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={logs} onChange={(e) => setLogs(e.target.checked)} data-testid="v04-logs" /><span className="gear-dot" aria-hidden="true" />Logarithmic view</label>
+        {full || logs ? <label className={heavier ? 'gear-option picked v04-check' : 'gear-option v04-check'}><input type="checkbox" checked={heavier} onChange={(e) => setHeavier(e.target.checked)} data-testid="v04-heavier" /><span className="gear-dot" aria-hidden="true" />Add the heavy damper</label> : null}
+        {full ? <LinePlot testId="v04-full" height={260} x={CURVE_X} y={TR_Y} lines={LINES} areas={[AREA]}
+          series={[{ name: 'Light damper', points: upTo4(LIGHT_C) }, ...(heavier ? [{ name: 'Heavy damper', points: upTo4(HEAVY_C) }] : [])]}
+          summary="The whole curve: near 1 for slow running, a high top near the natural speed, 1 at 1.41 times it and small beyond. Only steady values are shown." /> : null}
+        {logs ? <LinePlot testId="v04-log" height={300} x={LOG_X} y={LOG_Y} lines={LINES} areas={[LOG_AREA]}
+          series={[{ name: 'Light damper', points: logLine(LIGHT_C), dots: mine.filter((q): q is PlotPoint => q !== null && q[0] >= 0.1) }, ...(heavier ? [{ name: 'Heavy damper', points: logLine(HEAVY_C) }] : [])]}
+          summary="The same curve on logarithmic axes, from a tenth of the natural frequency to ten times it: level near 1 when slow, a top at the natural frequency, then falling steadily." /> : null}
         {more ? <PlotTable caption="The machine at chosen speeds, steady running" columns={speedColumns} rows={TABLE_RPM.map(speedRow)} testId="v04-speeds" /> : null}
         {more && visited.size ? <PlotTable caption="Your points" columns={speedColumns} rows={[...visited].sort((a, b) => a - b).map(speedRow)} testId="v04-points" /> : null}
         {floorStill ? <section aria-label="A moving floor" data-testid="v04-floor">

@@ -79,7 +79,9 @@ export function Jack({ s, u, weight, named, turning }: JackProps) {
     <circle cx={handle.to[0]} cy={handle.to[1]} r={5 * u} fill="var(--ground)" />
     {s.runsDown ? <g data-runs-down="true">
       <Arrow from={[48, load.y + load.height + 12]} to={[48, load.y + load.height + 92]} u={u} kind="W" />
-      <Label x={8} y={load.y + load.height + 112} u={u}>runs down</Label>
+      {/* Two lines: the words stand beside the thread, not on it, on a phone. */}
+      <Label x={8} y={load.y + load.height + 112} u={u}>runs</Label>
+      <Label x={8} y={load.y + load.height + 112 + 19 * u} u={u}>down</Label>
     </g> : null}
     {named ? <>
       <Label x={JACK_STAGE.width - 6} y={head.y + 46} u={u} anchor="end">{handleName}</Label>
@@ -103,7 +105,7 @@ export interface RampProps {
 }
 export function Ramp({ s, u, forces = true, dims = 'short', frictionLine = false }: RampProps) {
   const { foot, end, top, block } = s, [cx, cy] = block.centre;
-  const second = (forces || dims === 'full' ? 36 : 18) * u;
+  const second = (dims === 'full' ? 40 : forces ? 36 : 18) * u;
   // The lead stands clear above the block and its arrows, however low the top of the ramp is.
   const riseY = (dims === 'short' ? Math.min(top[1], 202) : top[1]) - 9 * u;
   const tip = (a: ArrowPlace): Point => a.to;
@@ -136,7 +138,8 @@ export function Ramp({ s, u, forces = true, dims = 'short', frictionLine = false
       {top[1] - riseY > 16 * u ? <line x1={end[0] - 2} y1={riseY + 6 * u} x2={end[0] - 2} y2={top[1] - 2 * u} stroke="var(--muted)" strokeWidth={1.5 * u} strokeDasharray={`${4 * u} ${4 * u}`} /> : null}
       {dims === 'short' ? <Label x={end[0]} y={foot[1] + second} u={u} anchor="end">{s.run}</Label> : <>
         <Label x={(foot[0] + end[0]) / 2} y={foot[1] + 18 * u} u={u} anchor="middle">{s.labels.base}</Label>
-        <Label x={(foot[0] + end[0]) / 2} y={(foot[1] + top[1]) / 2 - 10 * u} u={u} anchor="middle">{s.labels.slope}</Label>
+        {/* Left of the middle, so that the length of the slope stays clear of the lead on a phone. */}
+        <Label x={(foot[0] + end[0]) / 2 - 40} y={(foot[1] + top[1]) / 2 - 10 * u} u={u} anchor="middle">{s.labels.slope}</Label>
       </>}
     </> : null}
   </g>;
@@ -182,7 +185,7 @@ export function Grab({ at, centre, u, onTurn, onEnd }: { at: Point; centre: Poin
   return <g>
     <circle cx={at[0]} cy={at[1]} r={8 * u} fill="var(--stage)" stroke="var(--accent)" strokeWidth={3 * u} />
     <circle className="f02-hit" data-testid="f02-drag" cx={at[0]} cy={at[1]} r={22 * u}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); last.current = angleAt(e); }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); last.current = angleAt(e); }}
       onPointerMove={(e) => {
         if (last.current === null) return;
         const now = angleAt(e), delta = ((now - last.current + 540) % 360) - 180;

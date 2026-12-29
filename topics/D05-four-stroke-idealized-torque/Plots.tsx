@@ -68,9 +68,9 @@ export function EnergyPlot({ traces, cursorDeg, testId, height = 220 }: { traces
   const at = cursorDeg === undefined ? undefined : curveAt(main, cursorDeg);
   const wide = !!e && e.swingJ > (ENERGY_Y.max - ENERGY_Y.min) / 8; // two labels need room between their lines
   const summary = e ? `Stored energy against crank angle. Lowest ${fig4(e.lowest.energyJ)} J at ${e.lowest.deg.toFixed(1)}°, highest ${fig4(e.highest.energyJ)} J at ${e.highest.deg.toFixed(1)}°: a swing of ${fig4(e.swingJ)} J.` : 'Stored energy against crank angle. It does not change.';
-  return <LinePlot {...(testId ? { testId } : {})} x={X} y={ENERGY_Y} height={height} series={series} summary={summary}
+  return <div className="d05-energy"><LinePlot {...(testId ? { testId } : {})} x={X} y={ENERGY_Y} height={height} series={series} summary={summary}
     lines={[...BOUNDS, ...(e && e.swingJ > 0 ? [{ axis: 'y' as const, at: e.lowest.energyJ, ...(wide ? { label: 'lowest' } : {}) }, { axis: 'y' as const, at: e.highest.energyJ, label: `${wide ? 'highest, ' : ''}ΔE ${fig4(e.swingJ)} J` }] : [])]}
-    {...(at ? { cursor: { x: cursorDeg!, ys: [at.energyJ] } } : {})} />;
+    {...(at ? { cursor: { x: cursorDeg!, ys: [at.energyJ] } } : {})} /></div>;
 }
 
 /** The work of each stroke as a bar from zero, with the net work as the fifth. */

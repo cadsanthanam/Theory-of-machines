@@ -32,8 +32,10 @@ const START: Setting = { starts: 1, collar: false, unwrapped: false, released: f
 const stepOf = (v: number): number => Math.round(v / 10) * 10;
 const reducedMotion = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-function JackStage({ c, psi, label, turning, onTurn, onEnd }: { c: Case; psi: number; label: string; turning: ReturnType<typeof torqueArrow>; onTurn?: ((d: number) => void) | undefined; onEnd: () => void }) {
-  const stage = useStageScale(JACK_STAGE.width), s = jackScene(c, psi);
+function JackStage({ c, psi, label, released, turning, onTurn, onEnd }: { c: Case; psi: number; released: boolean; label: string; turning: ReturnType<typeof torqueArrow>; onTurn?: ((d: number) => void) | undefined; onEnd: () => void }) {
+  const stage = useStageScale(JACK_STAGE.width), scene = jackScene(c, psi);
+  // The mark of a load that runs down answers the guess of the third activity, so it waits for Let go.
+  const s = { ...scene, runsDown: released && scene.runsDown };
   return <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${JACK_STAGE.width} 456`} role="img" aria-label={label} data-testid="f02-rig" data-psi={psi.toFixed(2)} data-travel={(1000 * s.travelM).toFixed(3)}>
     <Jack s={s} u={stage.u} weight="W" turning={turning} />
     {onTurn ? <Grab at={s.handle.to} centre={s.handle.from} u={stage.u} onTurn={onTurn} onEnd={onEnd} /> : null}
@@ -159,7 +161,7 @@ export function TryScrew() {
 
     <div className="f02-stage">
       <div className="f02-jack">
-        <JackStage c={c} psi={id === 'A002' ? psi : 0} label={released && jackScene(c).runsDown ? label + ' A downward arrow marks the load.' : label}
+        <JackStage c={c} psi={id === 'A002' ? psi : 0} released={released} label={released && jackScene(c).runsDown ? label + ' A downward arrow marks the load.' : label}
           turning={turning} onTurn={id === 'A002' ? drag : undefined} onEnd={release} />
       </div>
       <div className="f02-side">

@@ -52,7 +52,7 @@ describe('the drawn rig', () => {
       at([0, 25, RAMP_STAGE.width, 450], (u) => <Ramp s={rampScene(c)} u={u} frictionLine />, where);
       at([0, 140, RAMP_STAGE.width, 210], (u) => <Ramp s={rampScene(c)} u={u} forces={false} />, where + ' no forces');
     }
-    at([0, 200, 640, 190], (u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />, 'figure of one turn');
+    at([0, 200, 640, 225], (u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />, 'figure of one turn');
     for (const operation of ['raise', 'lower'] as const) at([0, 0, 640, 480], (u) => <Ramp s={rampScene({ starts: 1, operation }, 18 * DEG)} u={u} dims="none" />, 'figure of the forces, ' + operation);
     expect(bad.slice(0, 12)).toEqual([]);
   });
@@ -184,6 +184,23 @@ describe('the three activities', () => {
     expect(rig().querySelector('[data-runs-down]')).toBeNull();
     expect(screen.getByTestId('f02-starts-table').querySelectorAll('tbody tr')).toHaveLength(3);
     expect(screen.getByTestId('f02-next').getAttribute('href')).toBe('/lab/F02/solve');
+  });
+  it('marks a load that runs down on the jack only once the learner has let go, with a guess or without', () => {
+    open();
+    const mark = () => rig().querySelector('[data-runs-down]');
+    starts(3); // the first activity, three starts: the jack does not yet say what letting go will do
+    expect(mark()).toBeNull();
+    activity(3);
+    starts(3);
+    expect(mark()).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'It runs down' }));
+    expect(mark()).toBeNull();
+    action();
+    expect(mark()).not.toBeNull();
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    starts(3);
+    action(); // the guess stays optional
+    expect(mark()).not.toBeNull();
   });
   it('asks above the jack, before the action', () => {
     open();
