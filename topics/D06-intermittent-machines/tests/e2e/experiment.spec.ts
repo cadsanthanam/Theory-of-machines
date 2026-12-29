@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D06 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -32,8 +32,8 @@ test('D06 entry: paused at 0 s, the pulse with upright edges over nine turns, an
   await expect(row(page, 'd06-readouts', 'energy')).toHaveText('1357 J');
   await expect(row(page, 'd06-readouts', 'power')).toHaveText('678.6 W');
   await expect(row(page, 'd06-readouts', 'share')).toHaveText('hidden until you guess or try it');
-  await expect(row(page, 'd06-readouts', 'before')).toHaveText('283.5 rev/min');
-  await expect(row(page, 'd06-readouts', 'after')).toHaveText('256.5 rev/min');
+  await expect(row(page, 'd06-readouts', 'before')).toHaveText('283.5 rev/min 29.68 rad/s');
+  await expect(row(page, 'd06-readouts', 'after')).toHaveText('256.5 rev/min 26.86 rad/s');
   await expect(page.getByTestId('d06-play')).toHaveText('Play');
   await expect(page.getByTestId('d06-says')).toHaveText('');
   await expect(page.getByTestId('d06-energy')).toHaveCount(0);
@@ -113,8 +113,8 @@ test('D06 activity 3: a lighter flywheel, the stall in More, then Explore and th
   await expect(page.getByTestId('d06-stall')).toHaveCount(0);
   await more(page);
   await guess(page, 'Less than 1');
-  await expect(row(page, 'd06-readouts', 'highest')).toHaveText('485.4 rev/min');
-  await expect(row(page, 'd06-readouts', 'lowest')).toHaveText('54.57 rev/min');
+  await expect(row(page, 'd06-readouts', 'highest')).toHaveText('485.4 rev/min 50.83 rad/s');
+  await expect(row(page, 'd06-readouts', 'lowest')).toHaveText('54.57 rev/min 5.714 rad/s');
   await expect(page.getByTestId('d06-says')).toContainText('0.7979');
   await more(page);
   await expect(page.getByTestId('d06-stall')).toContainText('stops here');
@@ -128,7 +128,7 @@ test('D06 activity 3: a lighter flywheel, the stall in More, then Explore and th
   await typed(page, 'd06-motorW').fill('1000');
   await expect(page.getByTestId('d06-state')).toContainText('power to spare');
   await expect(page.getByTestId('d06-stale')).toHaveCount(0);
-  await expect(row(page, 'd06-readouts', 'before')).toHaveText('283.1 rev/min');
+  await expect(row(page, 'd06-readouts', 'before')).toHaveText('283.1 rev/min 29.64 rad/s');
   await page.getByRole('link', { name: 'Next: solved problems' }).click();
   await expect(page.getByTestId('gear-solve')).toBeVisible();
 });
@@ -171,6 +171,68 @@ test('D06 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D06 on a phone: each control stands next to what it changes, and Play next to the press it moves', async ({ page }) => {
+  if (mode !== 'preview') return;
+  test.setTimeout(60000);
+  const box = async (locator: Locator) => (await locator.boundingBox())!;
+  const bottom = async (locator: Locator) => { const b = await box(locator); return b.y + b.height; };
+  const gap = async (upper: Locator, lower: Locator) => (await box(lower)).y - (await bottom(upper));
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank');
+    await open(page);
+    const play = page.getByTestId('d06-play'), press = page.getByTestId('d06-press'), bars = page.getByTestId('d06-bars');
+    // Play under the buttons of the time, the press under Play, and only then the bars and the values.
+    expect(await gap(page.getByTestId('d06-to-end'), play), `Play at ${width}`).toBeLessThan(30);
+    expect(await gap(play, press), `press at ${width}`).toBeLessThan(90);
+    expect(await bottom(press), `press before the bars at ${width}`).toBeLessThan((await box(bars)).y);
+    for (const [n, id] of [[2, 'd06-thicknessMm'], [3, 'd06-inertiaKgM2']] as const) {
+      await activity(page, n);
+      expect(await gap(page.getByTestId(id), play), `Play of activity ${n} at ${width}`).toBeLessThan(30);
+      expect(await gap(page.getByTestId('d06-badge'), bars), `bars of activity ${n} at ${width}`).toBeLessThan(30);
+      expect(await bottom(bars), `bars before the press at ${width}`).toBeLessThan((await box(press)).y);
+    }
+    await activity(page, 4);
+    // Under the speed plot stand its notes and the inertia, then the time, Play and the press; the other controls of the case follow.
+    expect(await gap(page.getByTestId('d06-speed'), page.getByTestId('d06-inertiaKgM2')), `inertia at ${width}`).toBeLessThan(150);
+    expect(await gap(play, press), `press in Explore at ${width}`).toBeLessThan(120); // Compare and the badge wrap in between
+    expect(await bottom(press), `press before the case at ${width}`).toBeLessThan((await box(page.getByTestId('d06-thicknessMm'))).y);
+    await typed(page, 'd06-motorW').fill('500');
+    expect(await gap(page.getByTestId('d06-motor-balanced'), page.getByTestId('d06-stale')), `what is said of the case at ${width}`).toBeLessThan(30);
+  }
+  // From the two-column width the press stands beside the plots and Play below the readouts, as before.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await expect.poll(async () => gap(page.getByTestId('d06-readouts'), page.getByTestId('d06-play'))).toBeGreaterThan(0);
+  const plot = await box(page.getByTestId('d06-speed')), beside = await box(page.getByTestId('d06-press'));
+  expect(beside.x).toBeGreaterThan(plot.x + plot.width);
+});
+
+test('D06 Explore with a motor with power to spare: its line is told from the punch pulse, and long ticks stay inside', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page);
+  await activity(page, 4);
+  const motorLine = page.getByTestId('d06-torque').locator('[data-series="Motor torque"] path'), width = () => motorLine.evaluate((e) => parseFloat(getComputedStyle(e).strokeWidth));
+  expect(await width()).toBe(2.5);
+  await typed(page, 'd06-motorW').fill('1000');
+  await expect(page.getByTestId('d06-motor-note')).toContainText('Dashed, the motor: 35.37 N·m up to 2199°');
+  await typed(page, 'd06-thicknessMm').fill('4');
+  await typed(page, 'd06-holesPerMinute').fill('10');
+  await typed(page, 'd06-motorW').fill('3000');
+  await expect(page.getByTestId('d06-motor-note')).toContainText('lies on the solid punch line');
+  expect(await width()).toBe(7);
+  // The largest hole the controls take gives the longest numbers of the three plots.
+  await typed(page, 'd06-motorW').fill('');
+  await typed(page, 'd06-holesPerMinute').fill('60');
+  await typed(page, 'd06-thicknessMm').fill('20');
+  await typed(page, 'd06-holeMm').fill('30');
+  await typed(page, 'd06-strengthMPa').fill('400');
+  await typed(page, 'd06-inertiaKgM2').fill('40');
+  await expect(page.getByTestId('d06-energy').locator('svg text[data-tick=y]').first()).toBeVisible();
+  await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test('D06 with reduced motion: nothing moves by itself, and the learner moves the cursor', async ({ page }) => {
