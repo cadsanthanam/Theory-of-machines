@@ -160,3 +160,30 @@ describe('the state and extreme sentences', () => {
     expect(view.extremeSentence({ ...START, offCentreMm: 0 })).toBe(view.NO_LIFT);
   });
 });
+
+describe('the lines added for the lab views', () => {
+  const right: Settings = { ...START, tip: 'knife', lineMm: 10 };
+  it('gives the largest gap only in line', () => {
+    expect(view.tipGapSentence(START)).toBe('The largest gap between the flat face and the knife edge is 1.27 mm, at 90° and again at 270°.');
+    expect(view.tipGapSentence(right)).toBe('');
+  });
+  it('gives the rise, the return and the lift of the follower shown', () => {
+    expect(view.riseSentence(right)).toBe('The knife edge lifts 20.71 mm: it takes 187.9° to rise and 172.1° to return.');
+    expect(view.riseSentence({ ...START, offCentreMm: 0 })).toBe(view.NO_LIFT);
+  });
+  it('tables each follower with its line to either side, from the model', () => {
+    const rows = view.sideRows(START);
+    expect(rows.map((r) => r[0])).toEqual(['Knife edge, 10 mm right', 'Knife edge, 10 mm left', 'Roller, 10 mm right', 'Roller, 10 mm left', 'Flat face, 10 mm right', 'Flat face, 10 mm left']);
+    expect(rows[0]).toEqual(['Knife edge, 10 mm right', '20.71', '340.5°', '168.5°', '187.9°']);
+    expect(rows[1]).toEqual(['Knife edge, 10 mm left', '20.71', '19.5°', '191.5°', '172.1°']);
+    expect(rows[4]).toEqual(['Flat face, 10 mm right', '20.00', '0.0°', '180.0°', '180.0°']);
+    expect(view.sideRows({ ...START, discMm: 20, offCentreMm: 15, rollerMm: 5 }, ['knife'])[0]).toEqual(['Knife edge, 10 mm right', '—', '—', '—', '—']);
+  });
+  it('shades the rise up and the return down, each named once, split at the seam', () => {
+    const areas = view.bandAreas(view.discOf(right), 25);
+    expect(areas.map((a) => [a.level, a.above ?? '', a.below ?? ''])).toEqual([[0, 'rise', ''], [0, '', ''], [25, '', 'return']]);
+    expect(areas[0]!.points[0]![0]).toBeCloseTo(340.53, 1);
+    expect(areas[0]!.points[1]![0]).toBe(360);
+    expect(areas[1]!.points[1]![0]).toBeCloseTo(168.46, 1);
+  });
+});

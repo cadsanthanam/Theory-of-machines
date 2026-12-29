@@ -2,16 +2,19 @@
 // from model.ts through view.ts; this file holds the choices, turns the cam and shows the sentences. It solves nothing.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
+import { cardName, LAB_CASES, labStart } from './content';
+import type { LabId } from './content';
 import { CamDrawing } from './Rig';
 import type { Tip } from './model';
 import {
-  ACTIVITIES, KEY_STEP_DEG, LINE_CHOICES, PLAY_SECONDS_PER_TURN, TIPS, TIP_NAME,
+  ACTIVITIES, KEY_STEP_DEG, LINE_CHOICES, PLAY_SECONDS_PER_TURN, SIDE_HEADERS, TIPS, TIP_NAME,
+  bandAreas, riseSentence, sideRows, tipGapSentence,
   circleFigures, circlesSentence, curve, diagramTop, discOf, done, eventAngles, extremeSentence, fig, gapSentence, liftAt, lineLabelText, lineSentence, plain, possibleTips,
   reachedQuarter, read, snap, stageText, stateSentence, stepTo, swapSentence, tableRows, textsOf, toDeg, touchSentence, why, wrapDeg,
 } from './view';
@@ -33,8 +36,17 @@ function Choice<T extends string | number>({ name, legend, options, value, onPic
     <label key={v} className={value === v ? 'gear-option picked' : 'gear-option'}><input type="radio" name={name} value={v} checked={value === v} onChange={() => onPick(v)} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>;
 }
 
+/** The Experiment: its three activities, or the cam of one written problem when the address names it (?case=). */
 export function TryCam() {
-  const [key, setKey] = useState<ActivityKey>('circles'), [s, setS] = useState<Settings>(activityOf('circles').start), [theta, setTheta] = useState(0);
+  const [search] = useSearchParams(), asked = search.get('case');
+  const labCase = LAB_CASES.find((c) => c === asked) ?? null;
+  return <Stage key={labCase ?? 'activities'} labCase={labCase} unopened={asked !== null && labCase === null} />;
+}
+
+function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean }) {
+  const [first] = useState<Settings>(() => (labCase ? labStart(labCase) : activityOf('circles').start));
+  const [key, setKey] = useState<ActivityKey>('circles'), [s, setS] = useState<Settings>(first), [theta, setTheta] = useState(0);
+  const [explored, setExplored] = useState<ReadonlySet<ActivityKey>>(new Set());
   const [turned, setTurned] = useState(0), [playing, setPlaying] = useState(false), [shown, setShown] = useState(false), [taken, setTaken] = useState<ReadonlySet<Tip>>(new Set());
   const [guess, setGuess] = useState<string | null>(null), [texts, setTexts] = useState<Texts>(textsOf(s)), [typed, setTyped] = useState(false), [bad, setBad] = useState<Reading | null>(null);
   const [angle, setAngle] = useState<string | null>(null), [refused, setRefused] = useState(''), [more, setMore] = useState(false);
@@ -42,21 +54,29 @@ export function TryCam() {
   const drag = useRef<number | null>(null);
 
   const activity = activityOf(key), d = useMemo(() => discOf(s), [s]);
-  const tips = useMemo(() => (key === 'swap' ? possibleTips(s) : [s.tip]), [key, s]);
+  // The activity on the screen; none while a problem's cam is shown.
+  const step = labCase ? null : key;
+  const tips = useMemo(() => (step === null || step === 'swap' ? possibleTips(s) : [s.tip]), [step, s]);
   const curves = useMemo(() => tips.map((tip) => ({ tip, points: curve({ ...s, tip }) })), [s, tips]);
   // What answers a guess is shown after a guess, or after the activity's own action: a quarter turn, or one turn with the line moved.
-  const hidden = guess !== null ? null : key === 'swap' && taken.size === 0 ? 'swap' : key === 'line' && s.lineMm !== 0 && !lineSeen ? 'line' : null;
+  const hidden = guess !== null ? null : step === 'swap' && taken.size === 0 ? 'swap' : step === 'line' && s.lineMm !== 0 && !lineSeen ? 'line' : null;
   // Until then the diagram draws only as far as the cam has been turned, for the follower on the drawing.
   const clipped = hidden === 'swap' || (hidden === 'line' && s.tip === 'flat');
   const drawn = (hidden === 'swap' ? curves.filter((c) => c.tip === s.tip) : curves).map((c) => ({ ...c, points: clipped ? c.points.filter(([deg]) => deg <= theta + 1e-9) : c.points }));
   // In the third activity the table compares the three followers on the chosen line; the diagram keeps the one on the drawing.
-  const tabled = useMemo(() => (key !== 'line' ? tips : possibleTips(s).filter((t) => hidden !== 'line' || t !== 'flat')), [key, s, tips, hidden]);
+  const tabled = useMemo(() => (step !== 'line' ? tips : possibleTips(s).filter((t) => hidden !== 'line' || t !== 'flat')), [step, s, tips, hidden]);
   const table = useMemo(() => (more ? tableRows(s, tabled) : []), [more, s, tabled]);
-  const top = diagramTop(s, typed), lift = liftAt(s, theta);
+  // A problem's cam may lift more than the fixed 25 mm, so its diagram is as tall as the tallest of its followers needs.
+  const top = labCase ? Math.max(...tips.map((tip) => diagramTop({ ...s, tip }, true))) : diagramTop(s, typed), lift = liftAt(s, theta);
+  // Dots on the lowest and highest positions of the follower on the drawing, as far as its curve is drawn.
+  const dots = eventAngles(d).filter((x) => !clipped || x.deg <= theta + 1e-9).map((x) => [x.deg, liftAt(s, x.deg)] as const);
 
   // A cam angle of a quarter turn or more, with the cam turned by hand or by Play, counts the follower on the drawing as tried.
-  if (key === 'swap' && turned > 0 && reachedQuarter(theta) && !taken.has(s.tip)) setTaken(new Set([...taken, s.tip]));
-  if (key === 'line' && !lineSeen && done.line(s.lineMm, turned)) setLineSeen(true);
+  if (step === 'swap' && turned > 0 && reachedQuarter(theta) && !taken.has(s.tip)) setTaken(new Set([...taken, s.tip]));
+  if (step === 'line' && !lineSeen && done.line(s.lineMm, turned)) setLineSeen(true);
+  // An activity whose action has been done is marked as explored, and stays marked while the page is open.
+  const finished = step === 'circles' ? done.circles(turned, shown) : step === 'swap' ? done.swap(taken) : step === 'line' ? done.line(s.lineMm, turned) : false;
+  if (finished && !explored.has(key)) setExplored(new Set([...explored, key]));
 
   usePlayClock(playing, (seconds) => {
     const step = (seconds * 360) / PLAY_SECONDS_PER_TURN;
@@ -66,7 +86,7 @@ export function TryCam() {
   const hold = () => { setPlaying(false); setAngle(null); };
   /** Turn to a cam angle and count how far the cam went. */
   const turnTo = (next: number, by: number) => { setTheta(next); setTurned((n) => n + Math.abs(by)); };
-  const key_ = (step: number) => { hold(); const next = stepTo(d, theta, step); turnTo(next, Math.min(wrapDeg(next - theta), wrapDeg(theta - next))); };
+  const key_ = (deg: number) => { hold(); const next = stepTo(d, theta, deg); turnTo(next, Math.min(wrapDeg(next - theta), wrapDeg(theta - next))); };
   const apply = (next: Settings, isTyped: boolean) => {
     const no = why(next);
     if (no) { setRefused(no); return; }
@@ -75,8 +95,8 @@ export function TryCam() {
   const pickTip = (tip: Tip) => apply({ ...s, tip }, typed);
   const pickLine = (lineMm: number) => { hold(); setTurned(0); apply({ ...s, lineMm }, typed); };
   const start = (next: ActivityKey) => {
-    const a = activityOf(next);
-    hold(); setKey(next); setS(a.start); setTexts(textsOf(a.start)); setTheta(0); setTurned(0); setShown(false); setTaken(new Set()); setLineSeen(false); setGuess(null); setTyped(false); setBad(null); setRefused('');
+    const a = labCase ? first : activityOf(next).start;
+    hold(); setKey(next); setS(a); setTexts(textsOf(a)); setTheta(0); setTurned(0); setShown(false); setTaken(new Set()); setLineSeen(false); setGuess(null); setTyped(false); setBad(null); setRefused('');
   };
   const commit = () => {
     const r = read(texts, s.tip);
@@ -105,27 +125,30 @@ export function TryCam() {
     onPointerCancel: () => { drag.current = null; },
   };
   const rangeKeys = (e: KeyboardEvent<HTMLInputElement>) => {
-    const step = { ArrowRight: KEY_STEP_DEG.arrow, ArrowUp: KEY_STEP_DEG.arrow, ArrowLeft: -KEY_STEP_DEG.arrow, ArrowDown: -KEY_STEP_DEG.arrow, PageUp: KEY_STEP_DEG.page, PageDown: -KEY_STEP_DEG.page }[e.key];
-    if (step !== undefined) { e.preventDefault(); key_(step); }
+    const by = { ArrowRight: KEY_STEP_DEG.arrow, ArrowUp: KEY_STEP_DEG.arrow, ArrowLeft: -KEY_STEP_DEG.arrow, ArrowDown: -KEY_STEP_DEG.arrow, PageUp: KEY_STEP_DEG.page, PageDown: -KEY_STEP_DEG.page }[e.key];
+    if (by !== undefined) { e.preventDefault(); key_(by); }
   };
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); hold(); setPlaying(!playing); } };
 
   const circlesDone = done.circles(turned, shown), lineDone = done.line(s.lineMm, turned);
-  const says = key === 'circles' ? (circlesDone ? circlesSentence(s) : '') : key === 'swap' ? (turned > 0 && !hidden ? swapSentence(s, theta) : '') : lineDone ? lineSentence(s) : '';
+  const says = step === null ? `${extremeSentence(s)} ${riseSentence(s)}` : step === 'circles' ? (circlesDone ? circlesSentence(s) : '') : step === 'swap' ? (turned > 0 && !hidden ? swapSentence(s, theta) : '') : lineDone ? lineSentence(s) : '';
   const event = eventAngles(d).find((x) => Math.min(wrapDeg(x.deg - theta), wrapDeg(theta - x.deg)) < 1e-6);
   const [nextKey, nextText] = NEXT[key];
   const angleText = plain(theta, 1) + '°';
   const span = d.lowestAngle === undefined || d.highestAngle === undefined ? 'The follower does not move.'
     : `Rising from ${plain(wrapDeg(toDeg(d.lowestAngle)), 1)}° to ${plain(wrapDeg(toDeg(d.highestAngle)), 1)}°, returning from there to ${plain(wrapDeg(toDeg(d.lowestAngle)), 1)}°.`;
-  const summary = `Displacement against cam angle. ${span} At ${angleText} the ${TIP_NAME[s.tip]} is ${fig(lift, 2)} mm up.`;
+  const summary = `Displacement against cam angle. ${span} The rise and the return are shaded. At ${angleText} the ${TIP_NAME[s.tip]} is ${fig(lift, 2)} mm up.`;
 
   return <section className="try-velocity c01-try" data-testid="c01-experiment" aria-label="A disc cam and its follower" data-activity={key} data-theta={theta.toFixed(2)} onKeyDown={space}>
-    <nav className="c01-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}</Button>)}</nav>
-    <p className="vel-instruction" data-testid="c01-instruction">{activity.instruction}</p>
+    {labCase ? <p className="vel-instruction" data-testid="c01-case">The cam of <strong>{cardName(labCase)}</strong>. Turn it and read the diagram. <Link className="gear-link" to="/lab/C01/experiment">Back to the three activities</Link></p> : <>
+      <nav className="c01-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}{explored.has(a.key) ? <span className="c01-explored" data-testid={'c01-explored-' + a.key}> ✓ explored</span> : null}</Button>)}</nav>
+      <p className="vel-instruction" data-testid="c01-instruction">{activity.instruction}</p>
+    </>}
+    {unopened ? <p className="gear-feedback" role="alert" data-testid="c01-bad-case">This case cannot be opened. The preset is shown instead.</p> : null}
 
     <div className="c01-stage">
       <div className="c01-cam-side">
-        <CamDrawing s={s} thetaDeg={theta} curves={key === 'circles' && shown} handle label={stageText(s, theta)} testId="c01-cam" onPointer={pointer} />
+        <CamDrawing s={s} thetaDeg={theta} curves={step === null || (step === 'circles' && shown)} handle label={stageText(s, theta)} testId="c01-cam" onPointer={pointer} />
         <div className="vel-handle">
           <label htmlFor="c01-angle">Cam angle: <span data-testid="c01-angle-text">{angleText}</span></label>
           <input id="c01-angle" type="range" min={0} max={360} step={1} value={theta} aria-valuetext={angleText} onKeyDown={rangeKeys}
@@ -135,7 +158,8 @@ export function TryCam() {
       <div>
         <LinePlot testId="c01-diagram" height={240}
           x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: 'Displacement', unit: 'mm', min: 0, max: top, step: 5 }}
-          series={drawn.map((c) => ({ name: capital(TIP_NAME[c.tip]), points: c.points }))}
+          series={drawn.map((c) => ({ name: capital(TIP_NAME[c.tip]), points: c.points, faint: drawn.length > 1 && c.tip !== s.tip, ...(c.tip === s.tip ? { dots } : {}) }))}
+          areas={bandAreas(d, top)}
           lines={eventAngles(d).map((x) => ({ axis: 'x' as const, at: x.deg, label: x.kind }))}
           cursor={{ x: theta, ys: [lift] }} summary={summary} />
         <p className="vel-note" data-testid="c01-span">{span}</p>
@@ -147,23 +171,25 @@ export function TryCam() {
     {refused ? <p className="gear-feedback" role="alert" data-testid="c01-refused">{refused}</p> : null}
 
     <div className="vel-controls">
-      {key === 'circles' ? <Button aria-pressed={shown} onClick={() => setShown(true)} data-testid="c01-show">Show the circles</Button> : null}
+      {step === 'circles' ? <Button aria-pressed={shown} onClick={() => setShown(true)} data-testid="c01-show">Show the circles</Button> : null}
       <Button tone="primary" onClick={() => { setAngle(null); setPlaying(!playing); }} data-testid="c01-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
       <Button onClick={() => start(key)} data-testid="c01-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      {nextKey ? <Button className="vel-next" onClick={() => start(nextKey)} data-testid="c01-next">{nextText}</Button> : <Link className="gear-link vel-next" to="/lab/C01/solve" data-testid="c01-next">{nextText}</Link>}
+      {labCase ? <Link className="gear-link vel-next" to={labCase === 'P106' ? '/lab/C01/assessment' : '/lab/C01/solve'} data-testid="c01-next">{labCase === 'P106' ? 'Back to the questions' : 'Back to the solved problems'}</Link> : nextKey ? <Button className="vel-next" onClick={() => start(nextKey)} data-testid="c01-next">{nextText}</Button> : <Link className="gear-link vel-next" to="/lab/C01/solve" data-testid="c01-next">{nextText}</Link>}
     </div>
 
     <div className="gear-controls">
-      {key === 'swap' ? <Choice name="c01-tip" legend="Follower" options={TIPS.map((t) => [t, capital(TIP_NAME[t])] as const)} value={s.tip} onPick={pickTip} /> : null}
-      {key === 'line' ? <Choice name="c01-line" legend="Follower’s line" options={LINE_CHOICES.map((c) => [c.mm, c.text] as const)} value={s.lineMm} onPick={pickLine} /> : null}
-      {GUESSES[key] ? <Choice name="c01-guess" legend={`My guess: ${activity.guess!}`} options={GUESSES[key]!.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /> : null}
+      {step === null || step === 'swap' ? <Choice name="c01-tip" legend="Follower" options={TIPS.map((t) => [t, capital(TIP_NAME[t])] as const)} value={s.tip} onPick={pickTip} /> : null}
+      {step === 'line' ? <Choice name="c01-line" legend="Follower’s line" options={LINE_CHOICES.map((c) => [c.mm, c.text] as const)} value={s.lineMm} onPick={pickLine} /> : null}
+      {step && GUESSES[step] ? <Choice name="c01-guess" legend={`My guess: ${activity.guess!}`} options={GUESSES[step]!.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /> : null}
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       <dl className="vel-numbers" aria-label="The circles of this cam" data-testid="c01-circles">{circleFigures(s).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
       {gapSentence(s) ? <p data-testid="c01-gap">{gapSentence(s)}</p> : null}
-      {key === 'line' && !(hidden === 'line' && clipped) ? <p data-testid="c01-extremes">{extremeSentence(s)}</p> : null}
-      {key === 'line' ? <p data-testid="c01-touch">{touchSentence(s)}</p> : null}
+      {step === 'swap' && !hidden && tipGapSentence(s) ? <p data-testid="c01-tip-gap">{tipGapSentence(s)}</p> : null}
+      {step === 'line' && !(hidden === 'line' && clipped) ? <p data-testid="c01-extremes">{extremeSentence(s)}</p> : null}
+      {step === 'line' ? <p data-testid="c01-touch">{touchSentence(s)}</p> : null}
+      {more && step === 'line' ? <PlotTable testId="c01-sides" caption="The line moved 10 mm to each side" columns={[...SIDE_HEADERS]} rows={sideRows(s, tabled).map((r) => [...r])} /> : null}
       <p>Heights of the trace point above the turning centre: knife edge y = −q cos θ + √(R² − (e − q sin θ)²); roller, the same with R + Rr in place of R; flat face y = R − q cos θ. In line the lift is 2q.</p>
       {hidden === 'swap' ? <p data-testid="c01-held">The table of the three followers appears after your guess, or once you have turned the cam a quarter turn.</p> : null}
       {hidden === 'line' ? <p data-testid="c01-held">The flat face’s values appear after your guess, or after one full turn with the line moved.</p> : null}
@@ -175,16 +201,16 @@ export function TryCam() {
         {[-KEY_STEP_DEG.page, -1, 1, KEY_STEP_DEG.page].map((step) => <Button key={step} onClick={() => key_(step)} data-testid={`c01-step${step}`}>{step < 0 ? 'Back' : 'Forward'} {Math.abs(step)}°</Button>)}
       </div>
       <label className="c01-field">Exact cam angle (degrees)<input type="text" inputMode="decimal" value={angle ?? plain(theta, 2)} onChange={(e) => scrub(e.target.value)} data-testid="c01-exact" /></label>
-      {key !== 'swap' ? <Choice name="c01-tip-more" legend="Follower" options={TIPS.map((t) => [t, capital(TIP_NAME[t])] as const)} value={s.tip} onPick={pickTip} /> : null}
+      {step === 'circles' || step === 'line' ? <Choice name="c01-tip-more" legend="Follower" options={TIPS.map((t) => [t, capital(TIP_NAME[t])] as const)} value={s.tip} onPick={pickTip} /> : null}
 
-      <form className="c01-sizes" aria-label="Change the sizes" onSubmit={(e) => { e.preventDefault(); commit(); }}>
+      {labCase ? null : <form className="c01-sizes" aria-label="Change the sizes" onSubmit={(e) => { e.preventDefault(); commit(); }}>
         <h2>Change the sizes</h2>
         {FIELDS.filter(([f]) => f !== 'roller' || s.tip === 'roller').map(([f, label]) => <label key={f} className="c01-field">{label} (mm)
           <input type="text" inputMode={f === 'line' ? 'text' : 'numeric'} value={texts[f]} aria-invalid={bad?.errors[f] ? true : undefined} onChange={(e) => setTexts({ ...texts, [f]: e.target.value })} onBlur={commit} data-testid={`c01-size-${f}`} />
           {bad?.errors[f] ? <span className="gear-error">{bad.errors[f]}</span> : null}</label>)}
         <Button type="submit">Use these sizes</Button>
         {bad ? <p className="gear-error" role="alert" data-testid="c01-sizes-error">{bad.message ? bad.message + ' ' : ''}The drawing shows the previous cam. So do the diagram and the numbers.</p> : null}
-      </form>
+      </form>}
       <p className="vel-note">On the drawing: disc radius {s.discMm} mm, its centre {s.offCentreMm} mm from the turning centre{s.tip === 'roller' ? `, roller radius ${s.rollerMm} mm` : ''}, follower {lineLabelText(s)}.</p>
       <p className="vel-note">Play turns the cam once in {PLAY_SECONDS_PER_TURN} seconds; this topic has no cam speed. Perfect rigid parts that always touch. Draft content, faculty review pending.</p>
     </div></details>

@@ -133,3 +133,41 @@ test('C01 with reduced motion: nothing starts by itself, and Play still turns th
   await page.getByTestId('c01-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
 });
+
+test('C01 a problem opens its cam: a worked example at once, a practice problem after its solution', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C01/solve');
+  await page.getByTestId('c01-open-P005').click();
+  await expect(page.getByTestId('c01-case')).toContainText('The cam of Worked example 3.');
+  await expect(says(page)).toContainText('The knife edge is lowest, 28.28 mm');
+  await expect(page.getByTestId('c01-diagram').locator('[data-series]')).toHaveCount(3);
+  await expect(page.getByRole('navigation', { name: 'Activities' })).toHaveCount(0);
+  await page.screenshot({ path: 'w1-evidence/c01-case.png', fullPage: true });
+  await page.getByTestId('c01-next').click();
+  const card = page.getByTestId('gear-C01-P004');
+  await expect(card.getByTestId('c01-open-P004')).toHaveCount(0);
+  for (const box of await card.getByRole('textbox').all()) await box.fill('1');
+  await card.getByTestId('gear-check').click();
+  await card.getByTestId('gear-solution-button').click();
+  await card.getByTestId('c01-open-P004').click();
+  await expect(says(page)).toContainText('it takes 189.2° to rise and 170.8° to return.');
+  await page.getByRole('link', { name: 'Back to the three activities' }).click();
+  await expect(page.getByRole('navigation', { name: 'Activities' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('C01 bands, dots and the explored mark', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const diagram = page.getByTestId('c01-diagram');
+  await expect(diagram.locator('.plot-legend li')).toHaveText(['rise', 'return']);
+  await expect(diagram.locator('[data-dot]')).toHaveCount(2);
+  await activity(page, 3);
+  await page.getByRole('group', { name: 'Follower’s line' }).getByText('10 mm right').click();
+  await more(page);
+  for (let i = 0; i < 14; i++) await page.getByTestId('c01-step30').click();
+  await expect(page.getByTestId('c01-explored-line')).toBeVisible();
+  await expect(page.getByTestId('c01-sides').locator('tbody tr')).toHaveCount(6);
+  await page.screenshot({ path: 'w1-evidence/c01-sides.png', fullPage: true });
+});

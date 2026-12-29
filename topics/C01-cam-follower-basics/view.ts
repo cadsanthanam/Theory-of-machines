@@ -1,5 +1,6 @@
 // C01 view: turns the model's SI results into millimetres and degrees for the drawing, the diagram and the sentences of the Experiment.
 // Every cam quantity comes from model.ts; this file converts, places, rounds and words. Lengths are shown to 0.01 mm and angles to 0.1 degree.
+import type { PlotArea } from '../../src/shared/charts/LinePlot';
 import { DEG } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import { LIMITS, query, solve, validate } from './model';
@@ -170,6 +171,27 @@ export function touchSentence(s: Settings): string {
   const where = (metres: number) => (Math.abs(toMm(metres)) < 1e-9 ? 'the line itself' : `${plain(Math.abs(toMm(metres)))} mm ${metres < 0 ? 'left' : 'right'} of its line`);
   return `With the line ${s.lineMm === 0 ? 'through the turning centre' : `${Math.abs(s.lineMm)} mm to the ${s.lineMm > 0 ? 'right' : 'left'}`}, the flat face’s touching point runs from ${where(range[0])} to ${where(range[1])}.`;
 }
+/** The largest gap between a flat face and a knife edge in line, as the model gives it. Empty off centre or for a cam that does not move. */
+export function tipGapSentence(s: Settings): string {
+  const g = discOf(s).flatKnifeGap;
+  return g ? `The largest gap between the flat face and the knife edge is ${fig(toMm(g.gap), 2)} mm, at ${g.theta_rad.map((a) => degText(a, 0)).join(' and again at ')}.` : '';
+}
+/** The rise, the return and the lift of the follower on the drawing. */
+export function riseSentence(s: Settings): string {
+  const d = discOf(s);
+  if (d.riseAngle === undefined || d.returnAngle === undefined) return NO_LIFT;
+  return `The ${TIP_NAME[s.tip]} lifts ${mmText(d.lift)}: it takes ${degText(d.riseAngle)} to rise and ${degText(d.returnAngle)} to return.`;
+}
+/** Each follower with its line 10 mm to either side of the turning centre, on the disc of `s`. A case the model refuses has no values. */
+export const SIDE_HEADERS = ['Follower and line', 'Lift (mm)', 'Lowest at', 'Highest at', 'Rise'] as const;
+export function sideRows(s: Settings, tips: readonly Tip[] = TIPS): readonly (readonly string[])[] {
+  return tips.flatMap((tip) => LINE_CHOICES.filter((c) => c.mm !== 0).map((c) => {
+    const name = `${TIP_NAME[tip].charAt(0).toUpperCase()}${TIP_NAME[tip].slice(1)}, ${c.text}`;
+    const r = solve(inputOf({ ...s, tip, lineMm: c.mm })), d = r.status === 'valid' ? r.data : undefined;
+    if (d?.lowestAngle === undefined || d.highestAngle === undefined || d.riseAngle === undefined || d.lift === undefined) return [name, '—', '—', '—', '—'];
+    return [name, fig(toMm(d.lift), 2), degText(d.lowestAngle), degText(d.highestAngle), degText(d.riseAngle)];
+  }));
+}
 /** Heights of the three followers every 30 degrees and at the lowest and highest positions of the chosen one. A follower that would lose the cam has no value. */
 export interface TableRow { readonly thetaDeg: number; readonly note: '' | 'lowest' | 'highest'; readonly values: readonly (number | null)[] }
 export function tableRows(s: Settings, tips: readonly Tip[] = TIPS): readonly TableRow[] {
@@ -197,6 +219,18 @@ export function bands(d: DiscCamData): readonly { readonly kind: 'rise' | 'retur
     return a < b ? [{ kind, fromDeg: a, toDeg: b }] : [{ kind, fromDeg: a, toDeg: 360 }, ...(b > 1e-9 ? [{ kind, fromDeg: 0, toDeg: b }] : [])];
   };
   return [...span('rise', low, high), ...span('return', high, low)];
+}
+
+/** The rise and the return as shaded stretches of the shared plot, from the floor to the top of the diagram, each named once. */
+export function bandAreas(d: DiscCamData, top: number): PlotArea[] {
+  const named = new Set<string>();
+  return bands(d).map(({ kind, fromDeg, toDeg: end }): PlotArea => {
+    const first = !named.has(kind);
+    named.add(kind);
+    // The plot fills the two sides of a level in two colours: the rise is drawn up from 0, the return down from the top.
+    const level = kind === 'rise' ? 0 : top, edge = kind === 'rise' ? top : 0;
+    return { points: [[fromDeg, edge], [end, edge]] as const, level, ...(first ? (kind === 'rise' ? { above: 'rise' } : { below: 'return' }) : {}) };
+  });
 }
 
 // The cam drawing, in millimetres with the turning centre at the origin and y upward.
