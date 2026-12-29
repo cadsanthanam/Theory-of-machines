@@ -104,7 +104,10 @@ export interface LinePlotProps {
   readonly testId?: string;
 }
 
-const CHAR = 7.4, LABEL_ROW = 18;
+const CHAR = 7.4, DIGIT = 9, LABEL_ROW = 18;
+/** The width the plot allows a text of 13 px. Inter sets a digit or a minus sign 8.4 px wide in all three engines, and Firefox's box
+ *  round a text is about 2 px wider than the text; letters and other marks average under 7.4. */
+const widthOf = (text: string) => [...text].reduce((sum, c) => sum + (/[0-9+=−-]/.test(c) ? DIGIT : CHAR), 0);
 const STYLES = [
   { colour: 'var(--moving)', dash: undefined },
   { colour: 'var(--output)', dash: '8 5' },
@@ -118,7 +121,7 @@ const strokeOf = (faint: boolean | undefined) => (faint ? { strokeWidth: 1.5, st
 
 interface Spot { readonly x: number; readonly y: number; readonly end: boolean }
 interface Box { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
-const boxOf = (s: Spot, chars: number): Box => ({ x0: s.end ? s.x - chars * CHAR : s.x, x1: s.end ? s.x : s.x + chars * CHAR, y0: s.y - 11, y1: s.y + 4 });
+const boxOf = (s: Spot, wide: number): Box => ({ x0: s.end ? s.x - wide : s.x, x1: s.end ? s.x : s.x + wide, y0: s.y - 11, y1: s.y + 4 });
 const meets = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const titleOf = (a: { readonly name: string; readonly unit?: string }) => (a.unit ? `${a.name} (${a.unit})` : a.name);
 /** Where a value stands along a logarithmic axis, from 0 at min to 1 at max. */
@@ -146,35 +149,39 @@ function useWidth() {
 }
 
 /** Ticks of one axis, their labels, and which of them have room for a label. */
-function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled: (chars: number) => number) {
+function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled: (wide: number) => number) {
   if (axis.scale === 'log') {
     const values = logTicksOf(axis.min, axis.max), texts = values.map((v) => tickText(v, decimalsOf(v)));
     // Three tenths of a power of ten lie between 1 and 2: with less room than a label needs, only the powers of ten are numbered.
-    const all = (0.3 * lengthPx) / Math.log10(axis.max / axis.min) >= labelled(Math.max(1, ...texts.map((t) => t.length)));
+    const all = (0.3 * lengthPx) / Math.log10(axis.max / axis.min) >= labelled(Math.max(CHAR, ...texts.map(widthOf)));
     return values.map((v, i) => ({ v, text: all || Math.abs(Math.log10(v) - Math.round(Math.log10(v))) < 1e-9 ? texts[i]! : '' }));
   }
   const span = axis.max - axis.min, step = axis.step ?? niceStep(span, Math.floor(lengthPx / spacingPx));
   const decimals = decimalsOf(step), values = ticksOf(axis.min, axis.max, step);
-  const chars = Math.max(1, ...values.map((v) => tickText(v, decimals).length));
-  const every = Math.max(1, Math.ceil((labelled(chars) * span) / (step * lengthPx) - 1e-9));
+  const wide = Math.max(CHAR, ...values.map((v) => widthOf(tickText(v, decimals))));
+  const every = Math.max(1, Math.ceil((labelled(wide) * span) / (step * lengthPx) - 1e-9));
   return values.map((v) => ({ v, text: Math.round(v / step) % every === 0 ? tickText(v, decimals) : '' }));
 }
 
 export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, summary, table, height = 240, testId }: LinePlotProps) {
   const [ref, width] = useWidth(), id = useId().replace(/:/g, '');
   // With a second row the title names both; where that is wider than the plot it takes two lines, and the plot gives up the room.
-  const stacked = !!x.below && `${titleOf(x)}, ${titleOf(x.below)} below`.length * CHAR > width - 8;
+  const stacked = !!x.below && widthOf(`${titleOf(x)}, ${titleOf(x.below)} below`) > width - 8;
   const top = 28, bottom = height - (x.below ? (stacked ? 72 : 58) : 42);
   const yTicks = axisTicks(y, bottom - top, 34, () => LABEL_ROW);
-  const left = 10 + CHAR * Math.max(...yTicks.map((t) => t.text.length), 1);
+  // The margin grows by CHAR for each character, which lessons that stack plots over one axis count on; the 16 px covers what digits
+  // need beyond that, up to eight of them.
+  const left = 16 + CHAR * Math.max(...yTicks.map((t) => t.text.length), 1);
   const belowText = (v: number) => (x.below ? tickText(x.below.of(v), x.below.decimals ?? 0) : '');
   // The second row is as wide as its longest number, so the first leaves that much room too.
-  const belowChars = x.below ? Math.max(belowText(x.min).length, belowText(x.max).length) : 0;
-  const xTicks = axisTicks(x, width - left - 16, 60, (chars) => Math.max(chars, belowChars) * CHAR + 10);
-  const right = width - Math.max(14, (CHAR * Math.max(...xTicks.map((t) => t.text.length), belowChars, 1)) / 2 + 4);
+  const belowWide = x.below ? Math.max(widthOf(belowText(x.min)), widthOf(belowText(x.max))) : 0;
+  const xTicks = axisTicks(x, width - left - 16, 60, (wide) => Math.max(wide, belowWide) + 10);
+  const right = width - Math.max(14, Math.max(CHAR, ...xTicks.map((t) => widthOf(t.text)), belowWide) / 2 + 4);
   // A linear axis multiplies before it divides, so that its places come out to the last digit as they always have.
   const reach = (axis: PlotAxis, length: number, v: number) => (axis.scale === 'log' ? length * along(axis, v) : (length * (v - axis.min)) / (axis.max - axis.min));
   const px = (v: number) => left + reach(x, right - left, v);
+  // A title under the plot is centred on the plot, and drawn towards the middle of the drawing where it would reach past the right edge.
+  const under = (title: string) => Math.min((left + right) / 2, Math.max(width / 2, width - 2 - widthOf(title) / 2));
   const py = (v: number) => bottom - reach(y, bottom - top, v);
   const path = (points: readonly (PlotPoint | null)[]) => {
     let open = false;
@@ -185,12 +192,13 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
       return cmd;
     }).join('');
   };
+  const xTitle = x.below ? `${stacked ? '' : titleOf(x) + ', '}${titleOf(x.below)} below` : titleOf(x);
   const halo = { stroke: 'var(--stage)', strokeWidth: 4, paintOrder: 'stroke' } as const;
   // Each label takes the first of its places that is inside the plot and free of the labels before it; its usual place when none is.
   const placed: Box[] = [];
   const spots = lines.map((l): Spot | null => {
     if (!l.label) return null;
-    const chars = l.label.length;
+    const wide = widthOf(l.label);
     let places: Spot[];
     if (l.axis === 'y') {
       const at = py(l.at), over = at - 6, under = at + 15, rows = at - top < 18 ? [under, over] : [over, under];
@@ -199,9 +207,9 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
       const at = px(l.at), leftward = at > (left + right) / 2;
       places = [0, 1, 2, 3].flatMap((row) => [leftward, !leftward].map((end) => ({ x: at + (end ? -5 : 5), y: top + 13 + 16 * row, end })));
     }
-    const free = (s: Spot) => { const b = boxOf(s, chars); return b.x0 >= left && b.x1 <= right && b.y0 >= top - 4 && b.y1 <= bottom && !placed.some((p) => meets(b, p)); };
+    const free = (s: Spot) => { const b = boxOf(s, wide); return b.x0 >= left && b.x1 <= right && b.y0 >= top - 4 && b.y1 <= bottom && !placed.some((p) => meets(b, p)); };
     const spot = places.find(free) ?? places[0]!;
-    placed.push(boxOf(spot, chars));
+    placed.push(boxOf(spot, wide));
     return spot;
   });
   const sliderStep = cursor?.step ?? (x.max - x.min) / 200;
@@ -235,8 +243,8 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
         {x.below ? xTicks.map((t) => (t.text ? <text key={t.v} x={px(t.v)} y={bottom + 32} textAnchor="middle" data-tick="below">{belowText(t.v)}</text> : null)) : null}
         {yTicks.map((t) => (t.text ? <text key={t.v} x={left - 6} y={py(t.v) + 4.5} textAnchor="end" data-tick="y">{t.text}</text> : null))}
         <text className="plot-title" x={4} y={14} textAnchor="start">{titleOf(y)}</text>
-        {stacked ? <text className="plot-title" x={(left + right) / 2} y={height - 22} textAnchor="middle">{titleOf(x)}</text> : null}
-        <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{x.below ? `${stacked ? '' : titleOf(x) + ', '}${titleOf(x.below)} below` : titleOf(x)}</text>
+        {stacked ? <text className="plot-title" x={under(titleOf(x))} y={height - 22} textAnchor="middle">{titleOf(x)}</text> : null}
+        <text className="plot-title" x={under(xTitle)} y={height - 6} textAnchor="middle">{xTitle}</text>
       </g>
       <g clipPath={`url(#${id}c)`}>
         {/* Faint ones first, so they lie behind; among the others the first series is on top. */}
